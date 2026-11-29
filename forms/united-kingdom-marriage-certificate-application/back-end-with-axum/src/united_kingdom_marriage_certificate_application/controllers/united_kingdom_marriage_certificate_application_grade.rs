@@ -5,7 +5,7 @@ use crate::support::prelude::*;
 use serde::{Deserialize, Serialize};
 
 use crate::models::united_kingdom_marriage_certificate_application_grades::Model;
-use crate::support::validation::{TEXT_MAX, plausible_date, unprocessable};
+use crate::support::validation::{plausible_date, unprocessable};
 
 #[derive(Clone, Debug, Serialize, Deserialize, Validate)]
 #[serde(rename_all = "camelCase")]
