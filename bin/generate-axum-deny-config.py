@@ -39,7 +39,10 @@ DENY_TOML = """\
 # Reference: https://embarkstudios.github.io/cargo-deny/
 
 [advisories]
-ignore = []
+# RUSTSEC-2026-0543: chrono is unmaintained, with no safe upgrade. It is only a
+# dev-dependency, reached through axa-test -> axum-test -> expect-json; the
+# crates themselves use jiff. Remove this ignore when axum-test drops chrono.
+ignore = ["RUSTSEC-2026-0543"]
 
 [licenses]
 # Every permissive license actually present across the corpus's dependency

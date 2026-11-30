@@ -34,7 +34,7 @@ impl Params {
             ($1, $2, COALESCE($3, ''), $4, $5, $6, $7) RETURNING *",
         )
         .bind(&self.name)
-        .bind(&self.birth_date)
+        .bind(self.birth_date)
         .bind(&self.sex)
         .bind(&self.postal_address_as_full_text)
         .bind(&self.country_as_iso_3166_1_alpha_2)
@@ -54,7 +54,7 @@ impl Params {
         )
         .bind(id)
         .bind(&self.name)
-        .bind(&self.birth_date)
+        .bind(self.birth_date)
         .bind(&self.sex)
         .bind(&self.postal_address_as_full_text)
         .bind(&self.country_as_iso_3166_1_alpha_2)
