@@ -1,11 +1,12 @@
 {
   "title": "Medical Forms — form-examples",
-  "summary": "Medical forms monorepo for structured clinical assessments, patient intake, cardiovascular risk calculators, administrative healthcare documents, privacy notices, and staff training checklists. 360 form projects under forms/<slug>/, each collecting data via a single-page, step-by-step questionnaire, applying a validated scoring or grading engine, and generating a clinical report with flagged issues. Every form carries a full stack: a PostgreSQL SQL schema (source of truth), generated representations (XML+DTD, FHIR HL7 R5, Protocol Buffers, OpenAPI 3.1), two front-ends (HTML and SvelteKit, both on the Lily Design System), and a Rust back-end JSON API (axum + axa + sqlx).",
+  "summary": "Medical forms monorepo for structured clinical assessments, patient intake, cardiovascular risk calculators, administrative healthcare documents, privacy notices, and staff training checklists. 383 form projects under forms/<slug>/, each collecting data via a single-page, step-by-step questionnaire, applying a validated scoring or grading engine, and generating a clinical report with flagged issues. Every form carries a full stack: a PostgreSQL SQL schema (source of truth), generated representations (XML+DTD, FHIR HL7 R5, Protocol Buffers, OpenAPI 3.1), two front-ends (HTML and SvelteKit, both on the Lily Design System), and a Rust back-end JSON API (axum + axa + sqlx).",
   "docs": [
     { "title": "Repository overview", "url": "index.md", "description": "What this repo contains, contents summary, repository structure" },
     { "title": "System spec", "url": "spec.md", "description": "The spec-driven-development contract — spec → code → regenerate → verify" },
     { "title": "Contributing", "url": "CONTRIBUTING.md", "description": "Ways to contribute, environment, workflow, verify gates" },
     { "title": "Architecture and topic guides", "url": "docs/index.md", "description": "Architecture, data model, generator pipeline, scoring engines, Lily Design System, back end, verification, i18n, tools reference" },
+    { "title": "Post-quantum cryptography", "url": "docs/post-quantum-cryptography.md", "description": "Cryptographic inventory, hybrid TLS key exchange to PostgreSQL, what a deployer must configure" },
     { "title": "Tutorials", "url": "docs/tutorials/01-quickstart.md", "description": "Quickstart, building a new form, authoring a scoring engine, the generator pipeline, consuming the API, customizing Lily" },
     { "title": "Full arc42 architecture document", "url": "arc42/index.md", "description": "" },
     { "title": "Installation", "url": "INSTALL.md", "description": "Prerequisites, running a form locally three ways, what to change before deploying" },

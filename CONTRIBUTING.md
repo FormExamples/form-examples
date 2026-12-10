@@ -61,11 +61,11 @@ doc under [`AGENTS/`](AGENTS) and [`forms/`](forms) before changing code.
 - **xmllint** (`libxml2-utils`) — XML/DTD validation.
 - **Java 21** — the HL7 FHIR validator (CI only).
 
-### Rust build performance (356 crates)
+### Rust build performance (383 crates)
 
 Each `forms/<slug>/back-end-with-axum/` is its own self-contained workspace
 (there is no repo-root `Cargo.toml` uniting them), so a plain `cargo build`
-gives every one of the 356 crates its own `target/` directory — tens of GB
+gives every one of the 383 crates its own `target/` directory — tens of GB
 in aggregate, with the same dependency versions (axa, sqlx, tokio, …)
 compiled from scratch 356 times over. Two independent fixes, both safe to
 set globally in `~/.cargo/config.toml`:

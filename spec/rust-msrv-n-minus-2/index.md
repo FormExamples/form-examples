@@ -1,6 +1,6 @@
 # Rust MSRV — current N-2
 
-Status: **implemented** as of 2026-08-29; now **1.98** across all 360 Axum crates (see Current value). The record below is of that first rollout, applied fleet-wide (355 forms,
+Status: **implemented** as of 2026-08-29; now **1.98** across all 383 Axum crates (see Current value). The record below is of that first rollout, applied fleet-wide (355 forms,
 710 `Cargo.toml`/`migration/Cargo.toml` files) via
 [`bin/axum-msrv-set`](../../bin/axum-msrv-set), MSRV set to **1.96** (stable
 was 1.98 at the time). Verified against a real `rustc +1.96` (installed via
