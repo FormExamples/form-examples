@@ -12,4 +12,5 @@ minimumReleaseAgeExclude:
   - '@lilydesignsystem/svelte-theme-picker@0.4.0'
 
 overrides:
+  '@lilydesignsystem/svelte-theme-picker': ^0.4.0
   minimatch: ^11.0.8
