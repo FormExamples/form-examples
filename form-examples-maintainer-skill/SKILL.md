@@ -79,7 +79,11 @@ truth) or the generated [`docs/tools.md`](../docs/tools.md). Categories:
   (a new CHECK), then `bin/axum-soft-delete` and
   `bin/openapi/generate-openapi-combined.py <slug>`. Also
   `generate-axum-deny-config.py`, `axum-forbid-unsafe`, `axum-msrv-set`,
-  and the axa version moves (`axum-axa-0-7`, `-0-8`, `-0-9`).
+  the axa version moves (`axum-axa-0-7` … `axum-axa-0-26`, the last also
+  moving every crate off `ring` per `spec/post-quantum-cryptography/`), and
+  `axum-tests-main` (one integration-test binary, `tests/main.rs`, per crate).
+  `bin/test-crypto-inventory` fails on a cryptographic crate missing from
+  `docs/post-quantum-cryptography.md`.
   Most have a `--check` mode that is the CI drift detector for that
   convention; several are one-shot migrations already applied fleet-wide
   (their header comment says so — do not re-run them as a gate).
