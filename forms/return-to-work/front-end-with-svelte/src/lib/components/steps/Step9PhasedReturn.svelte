@@ -18,16 +18,16 @@
   <Field label="Is a phased return applicable?">
     <RadioGroup label="Is a phased return applicable?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="phasedApplicable"
             value={opt.value}
             bind:group={pr.applicable}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

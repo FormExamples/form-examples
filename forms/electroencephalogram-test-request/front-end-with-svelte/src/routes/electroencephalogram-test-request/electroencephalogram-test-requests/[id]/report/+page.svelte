@@ -72,8 +72,9 @@
           data-variant="secondary"
           onclick={() =>
             goto(`/electroencephalogram-test-request/electroencephalogram-test-requests/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>

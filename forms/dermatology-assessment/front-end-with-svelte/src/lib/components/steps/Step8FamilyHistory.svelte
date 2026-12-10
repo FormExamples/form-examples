@@ -43,16 +43,16 @@
     <Field label={q.label}>
       <RadioGroup label={q.label}>
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name={q.name}
               value={opt.value}
               bind:group={f[q.key]}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>

@@ -59,16 +59,16 @@
   <Field label="Reassessment required at expiry?">
     <RadioGroup label="Reassessment required at expiry?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="reassessmentRequired"
             value={opt.value}
             bind:group={fs.reassessmentRequired}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

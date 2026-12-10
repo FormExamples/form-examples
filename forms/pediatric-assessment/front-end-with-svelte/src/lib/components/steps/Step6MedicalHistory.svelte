@@ -17,16 +17,16 @@
   <Field label="Does the child have any chronic conditions?">
     <RadioGroup label="Chronic conditions">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="chronic"
             value={opt.value}
             bind:group={mh.chronicConditions}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -44,16 +44,16 @@
   <Field label="Has the child had any previous hospitalizations?">
     <RadioGroup label="Hospitalizations">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="hospitalizations"
             value={opt.value}
             bind:group={mh.previousHospitalizations}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -71,16 +71,16 @@
   <Field label="Has the child had any previous surgeries?">
     <RadioGroup label="Previous surgeries">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="surgeries"
             value={opt.value}
             bind:group={mh.previousSurgeries}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -98,16 +98,16 @@
   <Field label="Does the child have recurring infections?">
     <RadioGroup label="Recurring infections">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="infections"
             value={opt.value}
             bind:group={mh.recurringInfections}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

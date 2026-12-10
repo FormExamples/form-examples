@@ -35,8 +35,9 @@
         <Button
           data-variant="secondary"
           onclick={() => goto(`/uk-nhs-digital-technology-assessment-criteria/assessments/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>

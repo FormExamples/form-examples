@@ -49,29 +49,31 @@
 
   <div class="space-y-6">
     <div class="rounded-lg border-2 border-error/40 p-4">
-      <Field label="Cardiopulmonary Resuscitation (CPR)"
-        ><RadioGroup label="Cardiopulmonary Resuscitation (CPR)"
-          >{#each yesNo as opt (opt.value)}<label
-              ><input
+      <Field label="Cardiopulmonary Resuscitation (CPR)">
+        <RadioGroup label="Cardiopulmonary Resuscitation (CPR)">
+          {#each yesNo as opt (opt.value)}<label>
+              <input
                 type="radio"
                 class="radio-input"
                 name="cpr"
                 value={opt.value}
                 bind:group={ls.cpr.refused}
               />
-              {opt.label}</label
-            >{/each}</RadioGroup
-        ></Field
-      >
+              {opt.label}
+            </label>{/each}
+        </RadioGroup>
+      </Field>
       {#if ls.cpr.refused === 'yes'}
         <div class="ml-4 mt-2 rounded border border-error/30 bg-error/10 p-3">
           <Field
             label="I confirm this refusal applies even if my life is at risk as a result"
             required
-            ><RadioGroup
+          >
+            <RadioGroup
               label="I confirm this refusal applies even if my life is at risk as a result"
-              >{#each yesNoLifeRisk as opt (opt.value)}<label
-                  ><input
+            >
+              {#each yesNoLifeRisk as opt (opt.value)}<label>
+                  <input
                     type="radio"
                     class="radio-input"
                     name="cprLifeRisk"
@@ -79,46 +81,48 @@
                     bind:group={ls.cpr.evenIfLifeAtRisk}
                     required
                   />
-                  {opt.label}</label
-                >{/each}</RadioGroup
-            ></Field
-          >
+                  {opt.label}
+                </label>{/each}
+            </RadioGroup>
+          </Field>
         </div>
-        <Field label="Specification" inputId="cprSpec"
-          ><TextAreaInput
+        <Field label="Specification" inputId="cprSpec">
+          <TextAreaInput
             id="cprSpec"
             label="Specification"
             placeholder="Any specific conditions or details about your CPR refusal"
             bind:value={ls.cpr.specification}
-          /></Field
-        >
+          />
+        </Field>
       {/if}
     </div>
 
     <div class="rounded-lg border-2 border-error/40 p-4">
-      <Field label="Mechanical Ventilation (life support machine)"
-        ><RadioGroup label="Mechanical Ventilation (life support machine)"
-          >{#each yesNo as opt (opt.value)}<label
-              ><input
+      <Field label="Mechanical Ventilation (life support machine)">
+        <RadioGroup label="Mechanical Ventilation (life support machine)">
+          {#each yesNo as opt (opt.value)}<label>
+              <input
                 type="radio"
                 class="radio-input"
                 name="mechVent"
                 value={opt.value}
                 bind:group={ls.mechanicalVentilation.refused}
               />
-              {opt.label}</label
-            >{/each}</RadioGroup
-        ></Field
-      >
+              {opt.label}
+            </label>{/each}
+        </RadioGroup>
+      </Field>
       {#if ls.mechanicalVentilation.refused === 'yes'}
         <div class="ml-4 mt-2 rounded border border-error/30 bg-error/10 p-3">
           <Field
             label="I confirm this refusal applies even if my life is at risk as a result"
             required
-            ><RadioGroup
+          >
+            <RadioGroup
               label="I confirm this refusal applies even if my life is at risk as a result"
-              >{#each yesNoLifeRisk as opt (opt.value)}<label
-                  ><input
+            >
+              {#each yesNoLifeRisk as opt (opt.value)}<label>
+                  <input
                     type="radio"
                     class="radio-input"
                     name="mechVentLifeRisk"
@@ -126,47 +130,50 @@
                     bind:group={ls.mechanicalVentilation.evenIfLifeAtRisk}
                     required
                   />
-                  {opt.label}</label
-                >{/each}</RadioGroup
-            ></Field
-          >
+                  {opt.label}
+                </label>{/each}
+            </RadioGroup>
+          </Field>
         </div>
-        <Field label="Specification" inputId="mechVentSpec"
-          ><TextAreaInput
+        <Field label="Specification" inputId="mechVentSpec">
+          <TextAreaInput
             id="mechVentSpec"
             label="Specification"
             placeholder="Any specific conditions or details"
             bind:value={ls.mechanicalVentilation.specification}
-          /></Field
-        >
+          />
+        </Field>
       {/if}
     </div>
 
     <div class="rounded-lg border-2 border-error/40 p-4">
-      <Field label="Artificial Nutrition and Hydration (including tube feeding and IV nutrition)"
-        ><RadioGroup
+      <Field label="Artificial Nutrition and Hydration (including tube feeding and IV nutrition)">
+        <RadioGroup
           label="Artificial Nutrition and Hydration (including tube feeding and IV nutrition)"
-          >{#each yesNo as opt (opt.value)}<label
-              ><input
+        >
+          {#each yesNo as opt (opt.value)}<label>
+              <input
                 type="radio"
                 class="radio-input"
                 name="anh"
                 value={opt.value}
                 bind:group={ls.artificialNutritionHydration.refused}
               />
-              {opt.label}</label
-            >{/each}</RadioGroup
-        ></Field
-      >
+              {opt.label}
+            </label>{/each}
+        </RadioGroup>
+      </Field>
       {#if ls.artificialNutritionHydration.refused === 'yes'}
         <div class="ml-4 mt-2 rounded border border-error/30 bg-error/10 p-3">
           <Field
             label="I confirm this refusal applies even if my life is at risk as a result"
             required
-            ><RadioGroup
+          >
+            <RadioGroup
               label="I confirm this refusal applies even if my life is at risk as a result"
-              >{#each yesNoLifeRisk as opt (opt.value)}<label
-                  ><input
+            >
+              {#each yesNoLifeRisk as opt (opt.value)}<label>
+                  <input
                     type="radio"
                     class="radio-input"
                     name="anhLifeRisk"
@@ -174,19 +181,19 @@
                     bind:group={ls.artificialNutritionHydration.evenIfLifeAtRisk}
                     required
                   />
-                  {opt.label}</label
-                >{/each}</RadioGroup
-            ></Field
-          >
+                  {opt.label}
+                </label>{/each}
+            </RadioGroup>
+          </Field>
         </div>
-        <Field label="Specification" inputId="anhSpec"
-          ><TextAreaInput
+        <Field label="Specification" inputId="anhSpec">
+          <TextAreaInput
             id="anhSpec"
             label="Specification"
             placeholder="Any specific conditions or details"
             bind:value={ls.artificialNutritionHydration.specification}
-          /></Field
-        >
+          />
+        </Field>
       {/if}
     </div>
   </div>
@@ -206,20 +213,20 @@
               bind:value={other.treatment}
               class="mb-2 w-full rounded border border-base-300 px-2 py-1.5 text-sm focus:border-primary focus:outline-none"
             />
-            <Field label="This refusal applies even if my life is at risk"
-              ><RadioGroup label="This refusal applies even if my life is at risk"
-                >{#each yesNoLifeRisk as opt (opt.value)}<label
-                    ><input
+            <Field label="This refusal applies even if my life is at risk">
+              <RadioGroup label="This refusal applies even if my life is at risk">
+                {#each yesNoLifeRisk as opt (opt.value)}<label>
+                    <input
                       type="radio"
                       class="radio-input"
                       name="otherLSLifeRisk-{i}"
                       value={opt.value}
                       bind:group={other.evenIfLifeAtRisk}
                     />
-                    {opt.label}</label
-                  >{/each}</RadioGroup
-              ></Field
-            >
+                    {opt.label}
+                  </label>{/each}
+              </RadioGroup>
+            </Field>
             <textarea
               placeholder="Specification"
               bind:value={other.specification}

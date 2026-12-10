@@ -35,19 +35,25 @@
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
       <a
         href="/recognition-of-stroke-in-the-emergency-room/"
-        class="text-lg font-bold text-base-content">ROSIER</a
+        class="text-lg font-bold text-base-content"
       >
+        ROSIER
+      </a>
       <div class="flex items-center gap-1">
         <a href="/recognition-of-stroke-in-the-emergency-room/" class={navClass('/')}>Welcome</a>
 
         <a
           href="/recognition-of-stroke-in-the-emergency-room/recognition-of-stroke-in-the-emergency-rooms/new"
-          class={navClass('/recognition-of-stroke-in-the-emergency-rooms/new')}>New assessment</a
+          class={navClass('/recognition-of-stroke-in-the-emergency-rooms/new')}
         >
+          New assessment
+        </a>
         <a
           href="/recognition-of-stroke-in-the-emergency-room/recognition-of-stroke-in-the-emergency-rooms"
-          class={navClass('/recognition-of-stroke-in-the-emergency-rooms')}>Dashboard</a
+          class={navClass('/recognition-of-stroke-in-the-emergency-rooms')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

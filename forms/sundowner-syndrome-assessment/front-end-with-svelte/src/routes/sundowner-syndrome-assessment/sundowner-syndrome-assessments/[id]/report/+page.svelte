@@ -67,8 +67,9 @@
           data-variant="secondary"
           onclick={() =>
             goto(`/sundowner-syndrome-assessment/sundowner-syndrome-assessments/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>

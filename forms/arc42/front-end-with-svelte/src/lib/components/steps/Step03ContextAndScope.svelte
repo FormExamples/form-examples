@@ -85,8 +85,10 @@
         <button
           type="button"
           class="text-xs text-error mt-2"
-          onclick={() => removePartnerWhere('business', i)}>Remove</button
+          onclick={() => removePartnerWhere('business', i)}
         >
+          Remove
+        </button>
       </div>
     {/each}
   </div>
@@ -144,8 +146,10 @@
         <button
           type="button"
           class="text-xs text-error mt-2"
-          onclick={() => removePartnerWhere('technical', i)}>Remove</button
+          onclick={() => removePartnerWhere('technical', i)}
         >
+          Remove
+        </button>
       </div>
     {/each}
   </div>

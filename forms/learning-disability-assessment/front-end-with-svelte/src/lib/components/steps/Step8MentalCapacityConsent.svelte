@@ -22,16 +22,16 @@
   <Field label="Can the person consent to this health check?">
     <RadioGroup label="Can the person consent to this health check?">
       {#each yesNoUnknown as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="canConsentToHealthCheck"
             value={opt.value}
             bind:group={mc.canConsentToHealthCheck}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -39,16 +39,16 @@
   <Field label="Can the person consent to medication decisions?">
     <RadioGroup label="Can the person consent to medication decisions?">
       {#each yesNoUnknown as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="canConsentToMedication"
             value={opt.value}
             bind:group={mc.canConsentToMedication}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -56,16 +56,16 @@
   <Field label="Can the person make decisions about finances?">
     <RadioGroup label="Can the person make decisions about finances?">
       {#each yesNoUnknown as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="canConsentToFinances"
             value={opt.value}
             bind:group={mc.canConsentToFinances}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -73,16 +73,16 @@
   <Field label="Is there a Lasting Power of Attorney (health and welfare)?">
     <RadioGroup label="Is there a Lasting Power of Attorney (health and welfare)?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="hasLpa"
             value={opt.value}
             bind:group={mc.hasLpa}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -96,16 +96,16 @@
   <Field label="Is a Deprivation of Liberty Safeguard (DoLS) in place?">
     <RadioGroup label="Is a Deprivation of Liberty Safeguard (DoLS) in place?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="hasDols"
             value={opt.value}
             bind:group={mc.hasDols}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -113,16 +113,16 @@
   <Field label="Is a best-interests decision required for any item in this assessment?">
     <RadioGroup label="Is a best-interests decision required for any item in this assessment?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="bestInterestsRequired"
             value={opt.value}
             bind:group={mc.bestInterestsRequired}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

@@ -39,8 +39,9 @@
         bind:value={t.rightAcousticReflexes}
       >
         <option value="">-- Select --</option>
-        {#each reflexOptions as opt (opt.value)}<option value={opt.value}>{opt.label}</option
-          >{/each}
+        {#each reflexOptions as opt (opt.value)}<option value={opt.value}>
+            {opt.label}
+          </option>{/each}
       </Select>
     </Field>
   </div>
@@ -60,8 +61,9 @@
         bind:value={t.leftAcousticReflexes}
       >
         <option value="">-- Select --</option>
-        {#each reflexOptions as opt (opt.value)}<option value={opt.value}>{opt.label}</option
-          >{/each}
+        {#each reflexOptions as opt (opt.value)}<option value={opt.value}>
+            {opt.label}
+          </option>{/each}
       </Select>
     </Field>
   </div>

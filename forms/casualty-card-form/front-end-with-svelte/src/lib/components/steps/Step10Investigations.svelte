@@ -83,8 +83,10 @@
           type="button"
           onclick={() => removeImaging(i)}
           class="mt-1 text-error hover:text-error"
-          aria-label="Remove imaging">&times;</button
+          aria-label="Remove imaging"
         >
+          &times;
+        </button>
       </div>
     {/each}
     <button

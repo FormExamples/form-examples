@@ -70,8 +70,10 @@
           onclick={() =>
             goto(
               `/model-for-end-stage-liver-disease-score/model-for-end-stage-liver-disease-scores/${id}`
-            )}>Edit</Button
+            )}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -131,11 +133,11 @@
         <tbody>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">Total bilirubin</td>
-            <td class="py-2"
-              >{data.bilirubin.bilirubin === null
+            <td class="py-2">
+              {data.bilirubin.bilirubin === null
                 ? 'Not recorded'
-                : `${data.bilirubin.bilirubin} ${biliUnit}`}</td
-            >
+                : `${data.bilirubin.bilirubin} ${biliUnit}`}
+            </td>
           </tr>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">INR</td>
@@ -143,36 +145,32 @@
           </tr>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">Serum creatinine</td>
-            <td class="py-2"
-              >{data.renal.creatinine === null
+            <td class="py-2">
+              {data.renal.creatinine === null
                 ? 'Not recorded'
-                : `${data.renal.creatinine} ${creatUnit}`}</td
-            >
+                : `${data.renal.creatinine} ${creatUnit}`}
+            </td>
           </tr>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">Dialysis rule</td>
-            <td class="py-2"
-              >{result.dialysisRuleApplied
-                ? 'Applied — creatinine set to 4.0 mg/dL'
-                : 'Not applied'}</td
-            >
+            <td class="py-2">
+              {result.dialysisRuleApplied ? 'Applied — creatinine set to 4.0 mg/dL' : 'Not applied'}
+            </td>
           </tr>
           {#if data.context.meldVariant === 'meld-na' || data.context.meldVariant === 'meld-3'}
             <tr class="border-b border-base-200">
               <td class="py-2 pr-4">Serum sodium</td>
-              <td class="py-2"
-                >{data.sodium.sodium === null ? 'Not recorded' : `${data.sodium.sodium} mEq/L`}</td
-              >
+              <td class="py-2">
+                {data.sodium.sodium === null ? 'Not recorded' : `${data.sodium.sodium} mEq/L`}
+              </td>
             </tr>
           {/if}
           {#if data.context.meldVariant === 'meld-3'}
             <tr class="border-b border-base-200">
               <td class="py-2 pr-4">Serum albumin</td>
-              <td class="py-2"
-                >{data.albumin.albumin === null
-                  ? 'Not recorded'
-                  : `${data.albumin.albumin} g/dL`}</td
-              >
+              <td class="py-2">
+                {data.albumin.albumin === null ? 'Not recorded' : `${data.albumin.albumin} g/dL`}
+              </td>
             </tr>
           {/if}
           <tr class="border-b border-base-200 font-semibold">

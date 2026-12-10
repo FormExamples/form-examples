@@ -69,8 +69,9 @@
         <Button
           data-variant="secondary"
           onclick={() => goto(`/corrected-calcium-calculator/corrected-calcium-calculators/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -128,17 +129,17 @@
         <tbody>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">Measured total calcium</td>
-            <td class="py-2"
-              >{data.calcium.totalCalcium === null
+            <td class="py-2">
+              {data.calcium.totalCalcium === null
                 ? 'Not recorded'
-                : `${data.calcium.totalCalcium} mmol/L`}</td
-            >
+                : `${data.calcium.totalCalcium} mmol/L`}
+            </td>
           </tr>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">Measured serum albumin</td>
-            <td class="py-2"
-              >{data.albumin.albumin === null ? 'Not recorded' : `${data.albumin.albumin} g/L`}</td
-            >
+            <td class="py-2">
+              {data.albumin.albumin === null ? 'Not recorded' : `${data.albumin.albumin} g/L`}
+            </td>
           </tr>
           <tr class="border-b border-base-200 font-semibold">
             <td class="py-2 pr-4">Corrected calcium (albumin-adjusted)</td>

@@ -62,16 +62,16 @@
   <Field label="Acute kidney injury superimposed on CKD?">
     <RadioGroup label="Acute kidney injury superimposed on CKD?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="akiOnCkd"
             value={opt.value}
             bind:group={c.aksuperimposedOnCkd}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -79,16 +79,16 @@
   <Field label="Nephrology referral indicated?">
     <RadioGroup label="Nephrology referral indicated?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="referral"
             value={opt.value}
             bind:group={c.nephrologyReferral}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -106,16 +106,16 @@
   <Field label="Dialysis discussion needed?">
     <RadioGroup label="Dialysis discussion needed?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="dialysis"
             value={opt.value}
             bind:group={c.dialysisDiscussionNeeded}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -123,16 +123,16 @@
   <Field label="Transplant candidate?">
     <RadioGroup label="Transplant candidate?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="transplant"
             value={opt.value}
             bind:group={c.transplantCandidate}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

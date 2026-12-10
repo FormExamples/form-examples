@@ -18,16 +18,16 @@
   <Field label="Has the proband had any prior genetic testing?">
     <RadioGroup label="Prior testing?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="priorTesting"
             value={opt.value}
             bind:group={d.priorTesting}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -40,16 +40,16 @@
   <Field label="Variants of uncertain significance (VUS) previously reported?">
     <RadioGroup label="VUS reported?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="vus"
             value={opt.value}
             bind:group={d.variantsOfUncertainSignificance}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -67,16 +67,16 @@
   <Field label="Is there a known familial pathogenic variant in a close relative?">
     <RadioGroup label="Familial variant known?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="familialVariant"
             value={opt.value}
             bind:group={d.familialVariantKnown}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -98,16 +98,16 @@
   <Field label="Has the proband had prior formal genetic counselling?">
     <RadioGroup label="Prior genetic counselling?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="priorCounselling"
             value={opt.value}
             bind:group={d.priorGeneticCounselling}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

@@ -37,18 +37,24 @@
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
       <a
         href="/agile-consulting-scorecard-for-hiring-help/"
-        class="text-lg font-bold text-base-content">Agile Consulting Scorecard</a
+        class="text-lg font-bold text-base-content"
       >
+        Agile Consulting Scorecard
+      </a>
       <div class="flex items-center gap-1">
         <a href="/agile-consulting-scorecard-for-hiring-help/" class={navClass('/')}>Welcome</a>
         <a
           href="/agile-consulting-scorecard-for-hiring-help/{plural}/new"
-          class={navClass(`/${plural}/new`)}>New scorecard</a
+          class={navClass(`/${plural}/new`)}
         >
+          New scorecard
+        </a>
         <a
           href="/agile-consulting-scorecard-for-hiring-help/{plural}"
-          class={navClass(`/${plural}`)}>Dashboard</a
+          class={navClass(`/${plural}`)}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

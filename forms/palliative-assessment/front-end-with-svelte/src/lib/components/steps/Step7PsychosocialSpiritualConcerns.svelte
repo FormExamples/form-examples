@@ -19,16 +19,16 @@
   <Field label="Mood concerns?">
     <RadioGroup label="Mood concerns?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="moodConcerns"
             value={opt.value}
             bind:group={d.moodConcerns}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -41,16 +41,16 @@
   <Field label="Anxiety concerns?">
     <RadioGroup label="Anxiety concerns?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="anxietyConcerns"
             value={opt.value}
             bind:group={d.anxietyConcerns}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -63,16 +63,16 @@
   <Field label="Existential distress?">
     <RadioGroup label="Existential distress?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="existentialDistress"
             value={opt.value}
             bind:group={d.existentialDistress}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -90,16 +90,16 @@
   <Field label="Spiritual support requested?">
     <RadioGroup label="Spiritual support requested?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="spiritualSupportRequested"
             value={opt.value}
             bind:group={d.spiritualSupportRequested}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -120,16 +120,16 @@
   <Field label="Unresolved concerns?">
     <RadioGroup label="Unresolved concerns?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="unresolvedConcerns"
             value={opt.value}
             bind:group={d.unresolvedConcerns}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

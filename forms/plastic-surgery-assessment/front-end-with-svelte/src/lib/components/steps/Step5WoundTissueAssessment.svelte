@@ -18,16 +18,16 @@
   <Field label="Open wound present?">
     <RadioGroup label="Open wound present?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="hasOpenWound"
             value={opt.value}
             bind:group={d.hasOpenWound}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -94,16 +94,16 @@
   <Field label="Signs of wound infection?">
     <RadioGroup label="Signs of wound infection?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="woundInfectionSigns"
             value={opt.value}
             bind:group={d.woundInfectionSigns}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

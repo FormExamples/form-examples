@@ -78,16 +78,16 @@
     <Field label="Able to carry/lift a patient?">
       <RadioGroup label="Able to carry/lift a patient?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="patientCarryAbility"
               value={opt.value}
               bind:group={p.patientCarryAbility}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>

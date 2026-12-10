@@ -71,8 +71,10 @@
     <a
       href="/code-of-conduct-notice/code-of-conduct-notices/new"
       class="button"
-      data-variant="primary">New notice</a
+      data-variant="primary"
     >
+      New notice
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

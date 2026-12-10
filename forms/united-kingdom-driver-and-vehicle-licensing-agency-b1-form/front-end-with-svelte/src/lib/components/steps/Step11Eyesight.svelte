@@ -12,26 +12,26 @@
 
   <Field label="Has your condition caused problems with your eyesight?" required>
     <RadioGroup label="Eyesight problems?">
-      <label
-        ><input
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="hasEyesightProblems"
           value="yes"
           bind:group={e.hasEyesightProblems}
           required
-        /> Yes</label
-      >
-      <label
-        ><input
+        /> Yes
+      </label>
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="hasEyesightProblems"
           value="no"
           bind:group={e.hasEyesightProblems}
           required
-        /> No</label
-      >
+        /> No
+      </label>
     </RadioGroup>
   </Field>
 

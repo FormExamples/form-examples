@@ -39,12 +39,16 @@
 
         <a
           href="/confusion-assessment-method/confusion-assessment-methods/new"
-          class={navClass('/confusion-assessment-methods/new')}>New assessment</a
+          class={navClass('/confusion-assessment-methods/new')}
         >
+          New assessment
+        </a>
         <a
           href="/confusion-assessment-method/confusion-assessment-methods"
-          class={navClass('/confusion-assessment-methods')}>Dashboard</a
+          class={navClass('/confusion-assessment-methods')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

@@ -28,58 +28,58 @@
     </p>
   </div>
 
-  <Field label="Reviewing Clinician Name" inputId="reviewedByClinicianName"
-    ><TextInput
+  <Field label="Reviewing Clinician Name" inputId="reviewedByClinicianName">
+    <TextInput
       id="reviewedByClinicianName"
       label="Reviewing Clinician Name"
       bind:value={h.reviewedByClinicianName}
-    /></Field
-  >
-  <Field label="Role / Title" inputId="reviewedByClinicianRole"
-    ><TextInput
+    />
+  </Field>
+  <Field label="Role / Title" inputId="reviewedByClinicianRole">
+    <TextInput
       id="reviewedByClinicianRole"
       label="Role / Title"
       placeholder="e.g. Consultant, GP, Specialist Nurse"
       bind:value={h.reviewedByClinicianRole}
-    /></Field
-  >
-  <Field label="Review Date" inputId="reviewDate"
-    ><DateInput id="reviewDate" label="Review Date" bind:value={h.reviewDate} /></Field
-  >
+    />
+  </Field>
+  <Field label="Review Date" inputId="reviewDate">
+    <DateInput id="reviewDate" label="Review Date" bind:value={h.reviewDate} />
+  </Field>
 
-  <Field label="Clinical Opinion on Capacity" inputId="clinicalOpinionOnCapacity"
-    ><TextAreaInput
+  <Field label="Clinical Opinion on Capacity" inputId="clinicalOpinionOnCapacity">
+    <TextAreaInput
       id="clinicalOpinionOnCapacity"
       label="Clinical Opinion on Capacity"
       rows={4}
       placeholder="Clinician's assessment of the patient's mental capacity to make this advance decision"
       bind:value={h.clinicalOpinionOnCapacity}
-    /></Field
-  >
+    />
+  </Field>
 
-  <Field label="Does the reviewing clinician have any concerns about this ADRT?"
-    ><RadioGroup label="Does the reviewing clinician have any concerns about this ADRT?"
-      >{#each yesNo as opt (opt.value)}<label
-          ><input
+  <Field label="Does the reviewing clinician have any concerns about this ADRT?">
+    <RadioGroup label="Does the reviewing clinician have any concerns about this ADRT?">
+      {#each yesNo as opt (opt.value)}<label>
+          <input
             type="radio"
             class="radio-input"
             name="anyConcerns"
             value={opt.value}
             bind:group={h.anyConcerns}
           />
-          {opt.label}</label
-        >{/each}</RadioGroup
-    ></Field
-  >
+          {opt.label}
+        </label>{/each}
+    </RadioGroup>
+  </Field>
   {#if h.anyConcerns === 'yes'}
-    <Field label="Details of concerns" inputId="concernsDetails"
-      ><TextAreaInput
+    <Field label="Details of concerns" inputId="concernsDetails">
+      <TextAreaInput
         id="concernsDetails"
         label="Details of concerns"
         rows={4}
         placeholder="Please describe the concerns"
         bind:value={h.concernsDetails}
-      /></Field
-    >
+      />
+    </Field>
   {/if}
 </Fieldset>

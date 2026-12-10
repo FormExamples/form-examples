@@ -17,16 +17,16 @@
   <Field label="Are you taking any ototoxic medications?">
     <RadioGroup label="Ototoxic medications">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="ototoxicMeds"
             value={opt.value}
             bind:group={m.ototoxicMedications}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -43,16 +43,16 @@
   <Field label="Do you have an autoimmune condition?">
     <RadioGroup label="Autoimmune">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="autoimmune"
             value={opt.value}
             bind:group={m.autoimmune}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -69,16 +69,16 @@
   <Field label="Have you been diagnosed with Meniere's disease?">
     <RadioGroup label="Meniere's">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="menieres"
             value={opt.value}
             bind:group={m.menieres}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -86,16 +86,16 @@
   <Field label="Have you been diagnosed with otosclerosis?">
     <RadioGroup label="Otosclerosis">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="otosclerosis"
             value={opt.value}
             bind:group={m.otosclerosis}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -103,16 +103,16 @@
   <Field label="Have you been diagnosed with an acoustic neuroma?">
     <RadioGroup label="Acoustic neuroma">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="acousticNeuroma"
             value={opt.value}
             bind:group={m.acousticNeuroma}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -120,16 +120,16 @@
   <Field label="Have you had ear infections?">
     <RadioGroup label="Ear infections">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="infections"
             value={opt.value}
             bind:group={m.infections}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

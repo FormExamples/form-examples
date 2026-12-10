@@ -67,16 +67,16 @@
   <Field label="Urgency">
     <RadioGroup label="Urgency">
       {#each urgencyOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="urgency"
             value={opt.value}
             bind:group={r.urgency}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -84,16 +84,16 @@
   <Field label="Has the patient had a previous cognitive assessment?">
     <RadioGroup label="Has the patient had a previous cognitive assessment?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="previousAssessment"
             value={opt.value}
             bind:group={r.previousCognitiveAssessment}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

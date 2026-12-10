@@ -63,8 +63,10 @@
         <Button data-variant="secondary" onclick={() => window.print()}>Print</Button>
         <Button
           data-variant="secondary"
-          onclick={() => goto(`/anion-gap-calculator/anion-gap-calculators/${id}`)}>Edit</Button
+          onclick={() => goto(`/anion-gap-calculator/anion-gap-calculators/${id}`)}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -131,41 +133,41 @@
         <tbody>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">Serum sodium</td>
-            <td class="py-2"
-              >{data.electrolytes.sodium === null
+            <td class="py-2">
+              {data.electrolytes.sodium === null
                 ? 'Not recorded'
-                : `${data.electrolytes.sodium} mmol/L`}</td
-            >
+                : `${data.electrolytes.sodium} mmol/L`}
+            </td>
           </tr>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">Serum potassium (optional)</td>
-            <td class="py-2"
-              >{data.electrolytes.potassium === null
+            <td class="py-2">
+              {data.electrolytes.potassium === null
                 ? 'Not recorded'
-                : `${data.electrolytes.potassium} mmol/L`}</td
-            >
+                : `${data.electrolytes.potassium} mmol/L`}
+            </td>
           </tr>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">Serum chloride</td>
-            <td class="py-2"
-              >{data.electrolytes.chloride === null
+            <td class="py-2">
+              {data.electrolytes.chloride === null
                 ? 'Not recorded'
-                : `${data.electrolytes.chloride} mmol/L`}</td
-            >
+                : `${data.electrolytes.chloride} mmol/L`}
+            </td>
           </tr>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">Serum bicarbonate</td>
-            <td class="py-2"
-              >{data.electrolytes.bicarbonate === null
+            <td class="py-2">
+              {data.electrolytes.bicarbonate === null
                 ? 'Not recorded'
-                : `${data.electrolytes.bicarbonate} mmol/L`}</td
-            >
+                : `${data.electrolytes.bicarbonate} mmol/L`}
+            </td>
           </tr>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">Serum albumin (optional)</td>
-            <td class="py-2"
-              >{data.albumin.albumin === null ? 'Not recorded' : `${data.albumin.albumin} g/L`}</td
-            >
+            <td class="py-2">
+              {data.albumin.albumin === null ? 'Not recorded' : `${data.albumin.albumin} g/L`}
+            </td>
           </tr>
           <tr class="border-b border-base-200 font-semibold">
             <td class="py-2 pr-4">

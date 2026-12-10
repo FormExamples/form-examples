@@ -16,24 +16,24 @@
 
   <Field label="Acute red flags">
     <CheckboxGroup label="Acute red flags">
-      <label
-        ><CheckboxInput
+      <label>
+        <CheckboxInput
           label="Suspected infective endocarditis"
           bind:checked={d.suspectedEndocarditis}
         />
-        Suspected infective endocarditis</label
-      >
-      <label
-        ><CheckboxInput
+        Suspected infective endocarditis
+      </label>
+      <label>
+        <CheckboxInput
           label="Severe symptomatic valve disease"
           bind:checked={d.severeSymptomaticValve}
         />
-        Severe symptomatic valve disease</label
-      >
-      <label
-        ><CheckboxInput label="Acute heart failure" bind:checked={d.acuteHeartFailure} />
-        Acute heart failure</label
-      >
+        Severe symptomatic valve disease
+      </label>
+      <label>
+        <CheckboxInput label="Acute heart failure" bind:checked={d.acuteHeartFailure} />
+        Acute heart failure
+      </label>
     </CheckboxGroup>
   </Field>
 

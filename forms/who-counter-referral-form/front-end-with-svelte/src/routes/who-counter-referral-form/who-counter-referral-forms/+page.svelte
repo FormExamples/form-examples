@@ -87,8 +87,10 @@
     <a
       href="/who-counter-referral-form/who-counter-referral-forms/new"
       class="button"
-      data-variant="primary">New form</a
+      data-variant="primary"
     >
+      New form
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

@@ -35,21 +35,27 @@
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
       <a
         href="/united-kingdom-council-tax-discount-application/"
-        class="text-lg font-bold text-base-content">Council Tax</a
+        class="text-lg font-bold text-base-content"
       >
+        Council Tax
+      </a>
       <div class="flex items-center gap-1">
-        <a href="/united-kingdom-council-tax-discount-application/" class={navClass('/')}>Welcome</a
-        >
+        <a href="/united-kingdom-council-tax-discount-application/" class={navClass('/')}>
+          Welcome
+        </a>
 
         <a
           href="/united-kingdom-council-tax-discount-application/united-kingdom-council-tax-discount-applications/new"
           class={navClass('/united-kingdom-council-tax-discount-applications/new')}
-          >New application</a
         >
+          New application
+        </a>
         <a
           href="/united-kingdom-council-tax-discount-application/united-kingdom-council-tax-discount-applications"
-          class={navClass('/united-kingdom-council-tax-discount-applications')}>Dashboard</a
+          class={navClass('/united-kingdom-council-tax-discount-applications')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

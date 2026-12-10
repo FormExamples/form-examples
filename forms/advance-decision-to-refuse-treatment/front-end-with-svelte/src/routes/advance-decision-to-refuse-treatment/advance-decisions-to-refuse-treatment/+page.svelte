@@ -74,8 +74,10 @@
     <a
       href="/advance-decision-to-refuse-treatment/advance-decisions-to-refuse-treatment/new"
       class="button"
-      data-variant="primary">New ADRT</a
+      data-variant="primary"
     >
+      New ADRT
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

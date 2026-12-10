@@ -36,22 +36,30 @@
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
       <a
         href="/united-kingdom-lasting-power-of-attorney-for-health-and-care-decisions/"
-        class="text-lg font-bold text-base-content">UK LPA — Health & Care</a
+        class="text-lg font-bold text-base-content"
       >
+        UK LPA — Health & Care
+      </a>
 
       <div class="flex items-center gap-1">
         <a
           href="/united-kingdom-lasting-power-of-attorney-for-health-and-care-decisions/"
-          class={navClass('/')}>Welcome</a
+          class={navClass('/')}
         >
+          Welcome
+        </a>
         <a
           href="/united-kingdom-lasting-power-of-attorney-for-health-and-care-decisions/{plural}/new"
-          class={navClass(`/${plural}/new`)}>New application</a
+          class={navClass(`/${plural}/new`)}
         >
+          New application
+        </a>
         <a
           href="/united-kingdom-lasting-power-of-attorney-for-health-and-care-decisions/{plural}"
-          class={navClass(`/${plural}`)}>Dashboard</a
+          class={navClass(`/${plural}`)}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

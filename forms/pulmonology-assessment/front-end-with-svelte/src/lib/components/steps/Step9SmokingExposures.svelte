@@ -24,8 +24,8 @@
   <Field label="Smoking status" required>
     <RadioGroup label="Smoking status">
       {#each statusOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="smokingStatus"
@@ -33,8 +33,8 @@
             bind:group={s.smokingStatus}
             required
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -48,16 +48,16 @@
   <Field label="Have you had occupational exposures (dust, chemicals, fumes)?">
     <RadioGroup label="Occupational exposures">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="occupExposure"
             value={opt.value}
             bind:group={s.occupationalExposures}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -76,16 +76,16 @@
   >
     <RadioGroup label="Biomass fuel exposure">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="biomass"
             value={opt.value}
             bind:group={s.biomassFuelExposure}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

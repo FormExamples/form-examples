@@ -17,67 +17,67 @@
   <p class="hint">Clinical findings from otoscopic examination.</p>
 
   <h3 class="subhead">Left Ear</h3>
-  <Field label="External ear appearance" inputId="leftExternalEar"
-    ><TextInput
+  <Field label="External ear appearance" inputId="leftExternalEar">
+    <TextInput
       id="leftExternalEar"
       label="External ear"
       placeholder="e.g., Normal, inflammation, discharge..."
       bind:value={e.leftExternalEar}
-    /></Field
-  >
-  <Field label="Tympanic membrane" inputId="leftTympanicMembrane"
-    ><TextInput
+    />
+  </Field>
+  <Field label="Tympanic membrane" inputId="leftTympanicMembrane">
+    <TextInput
       id="leftTympanicMembrane"
       label="Tympanic membrane"
       placeholder="e.g., Normal, perforation, retraction..."
       bind:value={e.leftTympanicMembrane}
-    /></Field
-  >
+    />
+  </Field>
   <Field label="Cerumen (earwax) present in left ear?">
-    <RadioGroup label="Cerumen left"
-      >{#each yesNo as opt (opt.value)}<label
-          ><input
+    <RadioGroup label="Cerumen left">
+      {#each yesNo as opt (opt.value)}<label>
+          <input
             type="radio"
             class="radio-input"
             name="cerumenLeft"
             value={opt.value}
             bind:group={e.cerumenLeft}
           />
-          {opt.label}</label
-        >{/each}</RadioGroup
-    >
+          {opt.label}
+        </label>{/each}
+    </RadioGroup>
   </Field>
 
   <h3 class="subhead">Right Ear</h3>
-  <Field label="External ear appearance" inputId="rightExternalEar"
-    ><TextInput
+  <Field label="External ear appearance" inputId="rightExternalEar">
+    <TextInput
       id="rightExternalEar"
       label="External ear"
       placeholder="e.g., Normal, inflammation, discharge..."
       bind:value={e.rightExternalEar}
-    /></Field
-  >
-  <Field label="Tympanic membrane" inputId="rightTympanicMembrane"
-    ><TextInput
+    />
+  </Field>
+  <Field label="Tympanic membrane" inputId="rightTympanicMembrane">
+    <TextInput
       id="rightTympanicMembrane"
       label="Tympanic membrane"
       placeholder="e.g., Normal, perforation, retraction..."
       bind:value={e.rightTympanicMembrane}
-    /></Field
-  >
+    />
+  </Field>
   <Field label="Cerumen (earwax) present in right ear?">
-    <RadioGroup label="Cerumen right"
-      >{#each yesNo as opt (opt.value)}<label
-          ><input
+    <RadioGroup label="Cerumen right">
+      {#each yesNo as opt (opt.value)}<label>
+          <input
             type="radio"
             class="radio-input"
             name="cerumenRight"
             value={opt.value}
             bind:group={e.cerumenRight}
           />
-          {opt.label}</label
-        >{/each}</RadioGroup
-    >
+          {opt.label}
+        </label>{/each}
+    </RadioGroup>
   </Field>
 
   <Field label="Any other abnormalities noted" inputId="abnormalities">

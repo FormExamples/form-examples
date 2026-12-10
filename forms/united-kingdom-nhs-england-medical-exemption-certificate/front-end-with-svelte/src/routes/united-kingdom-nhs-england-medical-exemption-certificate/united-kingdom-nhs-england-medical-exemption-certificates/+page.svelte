@@ -100,8 +100,10 @@
     <a
       href="/united-kingdom-nhs-england-medical-exemption-certificate/{plural}/new"
       class="button"
-      data-variant="primary">New application</a
+      data-variant="primary"
     >
+      New application
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

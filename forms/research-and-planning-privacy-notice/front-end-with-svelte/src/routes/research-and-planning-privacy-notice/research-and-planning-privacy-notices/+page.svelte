@@ -98,8 +98,10 @@
     <a
       href="/research-and-planning-privacy-notice/research-and-planning-privacy-notices/new"
       class="button"
-      data-variant="primary">New acknowledgement</a
+      data-variant="primary"
     >
+      New acknowledgement
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

@@ -84,9 +84,9 @@
         for each discharge summary, computed by the shared engine. Select a row to open the summary.
       </p>
     </div>
-    <a href="/hospital-discharge/hospital-discharges/new" class="button" data-variant="primary"
-      >New discharge summary</a
-    >
+    <a href="/hospital-discharge/hospital-discharges/new" class="button" data-variant="primary">
+      New discharge summary
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

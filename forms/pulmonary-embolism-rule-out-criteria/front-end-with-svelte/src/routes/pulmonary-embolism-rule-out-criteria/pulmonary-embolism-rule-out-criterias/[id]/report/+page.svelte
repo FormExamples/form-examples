@@ -65,8 +65,10 @@
           onclick={() =>
             goto(
               `/pulmonary-embolism-rule-out-criteria/pulmonary-embolism-rule-out-criterias/${id}`
-            )}>Edit</Button
+            )}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -135,8 +137,10 @@
                 <span
                   class="rounded-full border px-2 py-0.5 text-xs font-bold {criterionStatusColor(
                     c.satisfied
-                  )}">{criterionStatusLabel(c.satisfied)}</span
+                  )}"
                 >
+                  {criterionStatusLabel(c.satisfied)}
+                </span>
               </td>
             </tr>
           {/each}

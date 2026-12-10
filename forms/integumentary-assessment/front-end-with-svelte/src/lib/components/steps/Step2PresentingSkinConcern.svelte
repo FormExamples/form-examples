@@ -58,16 +58,16 @@
   <Field label="Pain at site?">
     <RadioGroup label="Pain at site?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="pain"
             value={opt.value}
             bind:group={d.pain}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -80,48 +80,48 @@
   <Field label="Itching?">
     <RadioGroup label="Itching?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="itching"
             value={opt.value}
             bind:group={d.itching}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
   <Field label="Bleeding?">
     <RadioGroup label="Bleeding?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="bleeding"
             value={opt.value}
             bind:group={d.bleeding}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
   <Field label="Discharge?">
     <RadioGroup label="Discharge?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="discharge"
             value={opt.value}
             bind:group={d.discharge}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

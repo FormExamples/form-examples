@@ -47,15 +47,15 @@
 
   <Field label="Sex">
     <RadioGroup label="Sex">
-      <label
-        ><input type="radio" class="radio-input" name="sex" value="male" bind:group={d.sex} /> Male</label
-      >
-      <label
-        ><input type="radio" class="radio-input" name="sex" value="female" bind:group={d.sex} /> Female</label
-      >
-      <label
-        ><input type="radio" class="radio-input" name="sex" value="other" bind:group={d.sex} /> Other</label
-      >
+      <label>
+        <input type="radio" class="radio-input" name="sex" value="male" bind:group={d.sex} /> Male
+      </label>
+      <label>
+        <input type="radio" class="radio-input" name="sex" value="female" bind:group={d.sex} /> Female
+      </label>
+      <label>
+        <input type="radio" class="radio-input" name="sex" value="other" bind:group={d.sex} /> Other
+      </label>
     </RadioGroup>
   </Field>
 
@@ -75,16 +75,16 @@
   <Field label="Did you require an interpreter?">
     <RadioGroup label="Did you require an interpreter?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="interpreterRequired"
             value={opt.value}
             bind:group={d.interpreterRequired}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

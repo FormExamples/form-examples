@@ -44,8 +44,9 @@
   <Field label="Employment Status" inputId="employment">
     <Select id="employment" label="Employment" bind:value={s.employment}>
       <option value="">-- Select --</option>
-      {#each employmentOptions as opt (opt.value)}<option value={opt.value}>{opt.label}</option
-        >{/each}
+      {#each employmentOptions as opt (opt.value)}<option value={opt.value}>
+          {opt.label}
+        </option>{/each}
     </Select>
   </Field>
   <Field label="Employment Details" inputId="employmentDetails">
@@ -59,16 +60,16 @@
   <Field label="Current legal issues?">
     <RadioGroup label="Legal issues">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="legal"
             value={opt.value}
             bind:group={s.legalIssues}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -81,16 +82,16 @@
   <Field label="Financial difficulties?">
     <RadioGroup label="Financial difficulties">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="financial"
             value={opt.value}
             bind:group={s.financialDifficulties}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

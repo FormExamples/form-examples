@@ -20,15 +20,15 @@
   <Field label="Currently on insulin therapy?">
     <RadioGroup label="Insulin therapy">
       {#each yesNoOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="insulinTherapy"
             value={opt.value}
             bind:group={med.insulinTherapy}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -47,15 +47,15 @@
   <Field label="Currently on sulfonylureas?">
     <RadioGroup label="Sulfonylureas">
       {#each yesNoOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="sulfonylureas"
             value={opt.value}
             bind:group={med.sulfonylureas}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

@@ -33,20 +33,24 @@
 <div class="min-h-screen bg-base-200 text-base-content">
   <nav class="border-b border-base-300 bg-base-100 shadow-sm no-print">
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
-      <a href="/knee-replacement-surgery-evaluation/" class="text-lg font-bold text-base-content"
-        >Knee Replacement Surgery Evaluation</a
-      >
+      <a href="/knee-replacement-surgery-evaluation/" class="text-lg font-bold text-base-content">
+        Knee Replacement Surgery Evaluation
+      </a>
       <div class="flex items-center gap-1">
         <a href="/knee-replacement-surgery-evaluation/" class={navClass('/')}>Welcome</a>
 
         <a
           href="/knee-replacement-surgery-evaluation/knee-replacement-surgery-evaluations/new"
-          class={navClass('/knee-replacement-surgery-evaluations/new')}>New evaluation</a
+          class={navClass('/knee-replacement-surgery-evaluations/new')}
         >
+          New evaluation
+        </a>
         <a
           href="/knee-replacement-surgery-evaluation/knee-replacement-surgery-evaluations"
-          class={navClass('/knee-replacement-surgery-evaluations')}>Dashboard</a
+          class={navClass('/knee-replacement-surgery-evaluations')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

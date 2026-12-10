@@ -36,12 +36,13 @@
       <option value="relative-in-attendance">Relative in attendance during the last illness</option>
       <option value="relative-in-district">Relative living in the registration district</option>
       <option value="person-present-at-death">Person present at the death</option>
-      <option value="occupier-of-premises">Occupier of the premises where the death occurred</option
-      >
+      <option value="occupier-of-premises">
+        Occupier of the premises where the death occurred
+      </option>
       <option value="person-arranging-funeral">Person arranging the funeral</option>
-      <option value="not-qualified"
-        >None of these (for example a friend or neighbour not otherwise involved)</option
-      >
+      <option value="not-qualified">
+        None of these (for example a friend or neighbour not otherwise involved)
+      </option>
     </Select>
   </Field>
   <Field label="Informant address" inputId="informant-informantAddress">

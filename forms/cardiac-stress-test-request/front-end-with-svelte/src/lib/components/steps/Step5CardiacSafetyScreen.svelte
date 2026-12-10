@@ -16,28 +16,27 @@
 
   <Field label="Safety factors">
     <CheckboxGroup label="Safety factors">
-      <label
-        ><CheckboxInput
+      <label>
+        <CheckboxInput
           label="Known coronary artery disease"
           bind:checked={d.safety.knownCoronaryArteryDisease}
-        /> Known coronary artery disease</label
-      >
-      <label
-        ><CheckboxInput
+        /> Known coronary artery disease
+      </label>
+      <label>
+        <CheckboxInput
           label="Recent acute coronary syndrome"
           bind:checked={d.safety.recentAcuteCoronarySyndrome}
-        /> Recent acute coronary syndrome</label
-      >
-      <label
-        ><CheckboxInput
+        /> Recent acute coronary syndrome
+      </label>
+      <label>
+        <CheckboxInput
           label="Uncontrolled hypertension"
           bind:checked={d.safety.uncontrolledHypertension}
-        /> Uncontrolled hypertension</label
-      >
-      <label
-        ><CheckboxInput label="Taking a beta-blocker" bind:checked={d.safety.betaBlocker} /> Taking a
-        beta-blocker</label
-      >
+        /> Uncontrolled hypertension
+      </label>
+      <label>
+        <CheckboxInput label="Taking a beta-blocker" bind:checked={d.safety.betaBlocker} /> Taking a beta-blocker
+      </label>
     </CheckboxGroup>
   </Field>
 

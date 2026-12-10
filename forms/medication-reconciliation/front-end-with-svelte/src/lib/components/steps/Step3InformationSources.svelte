@@ -40,9 +40,9 @@
         </Select>
       </label>
       <label class="list-cell block">
-        <span class="mb-1 block text-sm font-medium text-base-content/80"
-          >Verified (directly checked)?</span
-        >
+        <span class="mb-1 block text-sm font-medium text-base-content/80">
+          Verified (directly checked)?
+        </span>
         <Select label="Verified" bind:value={item.verified}>
           <option value="">— Select —</option>
           <option value="yes">Yes</option>

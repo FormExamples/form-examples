@@ -33,20 +33,24 @@
 <div class="min-h-screen bg-base-200 text-base-content">
   <nav class="border-b border-base-300 bg-base-100 shadow-sm no-print">
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
-      <a href="/united-kingdom-death-registration/" class="text-lg font-bold text-base-content"
-        >Death registration</a
-      >
+      <a href="/united-kingdom-death-registration/" class="text-lg font-bold text-base-content">
+        Death registration
+      </a>
       <div class="flex items-center gap-1">
         <a href="/united-kingdom-death-registration/" class={navClass('/')}>Welcome</a>
 
         <a
           href="/united-kingdom-death-registration/united-kingdom-death-registrations/new"
-          class={navClass('/united-kingdom-death-registrations/new')}>New registration</a
+          class={navClass('/united-kingdom-death-registrations/new')}
         >
+          New registration
+        </a>
         <a
           href="/united-kingdom-death-registration/united-kingdom-death-registrations"
-          class={navClass('/united-kingdom-death-registrations')}>Dashboard</a
+          class={navClass('/united-kingdom-death-registrations')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

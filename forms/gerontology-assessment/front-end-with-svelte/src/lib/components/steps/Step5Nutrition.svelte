@@ -17,30 +17,30 @@
   <p class="hint">Weight changes, appetite, swallowing, and nutritional status.</p>
 
   <Field label="Any weight changes in the last 6 months?">
-    <RadioGroup label="Weight change in 6 months"
-      >{#each yesNo as opt (opt.value)}<label
-          ><input
+    <RadioGroup label="Weight change in 6 months">
+      {#each yesNo as opt (opt.value)}<label>
+          <input
             type="radio"
             class="radio-input"
             name="weightChange"
             value={opt.value}
             bind:group={n.weightChangeLastSixMonths}
           />
-          {opt.label}</label
-        >{/each}</RadioGroup
-    >
+          {opt.label}
+        </label>{/each}
+    </RadioGroup>
   </Field>
   {#if n.weightChangeLastSixMonths === 'yes'}
-    <Field label="How much weight change? (kg)" inputId="weightChangeKg"
-      ><NumberInput
+    <Field label="How much weight change? (kg)" inputId="weightChangeKg">
+      <NumberInput
         id="weightChangeKg"
         label="Weight change kg"
         min={0}
         max={100}
         step={0.1}
         bind:value={n.weightChangeKg}
-      /></Field
-    >
+      />
+    </Field>
     <Field label="Weight change direction" required inputId="weightChangeDirection">
       <Select
         id="weightChangeDirection"
@@ -65,18 +65,18 @@
   </Field>
 
   <Field label="Any swallowing difficulties (dysphagia)?">
-    <RadioGroup label="Swallowing difficulties"
-      >{#each yesNo as opt (opt.value)}<label
-          ><input
+    <RadioGroup label="Swallowing difficulties">
+      {#each yesNo as opt (opt.value)}<label>
+          <input
             type="radio"
             class="radio-input"
             name="swallowingDifficulties"
             value={opt.value}
             bind:group={n.swallowingDifficulties}
           />
-          {opt.label}</label
-        >{/each}</RadioGroup
-    >
+          {opt.label}
+        </label>{/each}
+    </RadioGroup>
   </Field>
 
   <Field label="Dental Status" inputId="dentalStatus">
@@ -89,14 +89,14 @@
     </Select>
   </Field>
 
-  <Field label="Mini Nutritional Assessment (MNA) Score" inputId="mnaScore"
-    ><NumberInput
+  <Field label="Mini Nutritional Assessment (MNA) Score" inputId="mnaScore">
+    <NumberInput
       id="mnaScore"
       label="MNA Score"
       min={0}
       max={30}
       step={0.5}
       bind:value={n.mnaScore}
-    /></Field
-  >
+    />
+  </Field>
 </Fieldset>

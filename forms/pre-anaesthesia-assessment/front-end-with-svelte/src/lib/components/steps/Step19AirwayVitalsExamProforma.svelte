@@ -43,9 +43,10 @@
   <h3 class="step-subhead">Airway</h3>
   <div class="field-grid field-grid-3">
     {#each airwayItems as [key, label] (key)}
-      <label class="checkbox-label"
-        ><input type="checkbox" class="checkbox-input" bind:checked={a[key]} /> {label}</label
-      >
+      <label class="checkbox-label">
+        <input type="checkbox" class="checkbox-input" bind:checked={a[key]} />
+        {label}
+      </label>
     {/each}
   </div>
   <Field label="MP grade" inputId="mpGrade">
@@ -60,12 +61,12 @@
 
   <h3 class="step-subhead">Vitals</h3>
   <div class="field-grid field-grid-3">
-    <Field label="Height (cm)"
-      ><NumberInput label="Height (cm)" step="0.1" bind:value={v.heightCm} /></Field
-    >
-    <Field label="Weight (kg)"
-      ><NumberInput label="Weight (kg)" step="0.1" bind:value={v.weightKg} /></Field
-    >
+    <Field label="Height (cm)">
+      <NumberInput label="Height (cm)" step="0.1" bind:value={v.heightCm} />
+    </Field>
+    <Field label="Weight (kg)">
+      <NumberInput label="Weight (kg)" step="0.1" bind:value={v.weightKg} />
+    </Field>
     <Field label="BMI"><NumberInput label="BMI" step="0.1" bind:value={v.bmi} /></Field>
     <Field label="HR"><NumberInput label="HR" bind:value={v.hr} /></Field>
     <Field label="BP" inputId="bp"><TextInput id="bp" label="BP" bind:value={v.bp} /></Field>
@@ -77,9 +78,10 @@
   <h3 class="step-subhead">General examination</h3>
   <div class="field-grid field-grid-3">
     {#each generalExamItems as [key, label] (key)}
-      <label class="checkbox-label"
-        ><input type="checkbox" class="checkbox-input" bind:checked={g[key]} /> {label}</label
-      >
+      <label class="checkbox-label">
+        <input type="checkbox" class="checkbox-input" bind:checked={g[key]} />
+        {label}
+      </label>
     {/each}
   </div>
 </Fieldset>

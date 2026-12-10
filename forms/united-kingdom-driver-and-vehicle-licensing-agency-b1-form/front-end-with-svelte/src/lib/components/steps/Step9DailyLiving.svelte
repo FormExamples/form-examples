@@ -12,26 +12,26 @@
 
   <Field label="Do you need help from another person with your day-to-day living?" required>
     <RadioGroup label="Needs help?">
-      <label
-        ><input
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="needsHelp"
           value="yes"
           bind:group={dl.needsHelp}
           required
-        /> Yes</label
-      >
-      <label
-        ><input
+        /> Yes
+      </label>
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="needsHelp"
           value="no"
           bind:group={dl.needsHelp}
           required
-        /> No</label
-      >
+        /> No
+      </label>
     </RadioGroup>
   </Field>
 

@@ -16,22 +16,22 @@
   <Field label="ALARM red flags">
     <CheckboxGroup label="ALARM red flags">
       <label><CheckboxInput label="Dysphagia" bind:checked={d.redFlagDysphagia} /> Dysphagia</label>
-      <label
-        ><CheckboxInput label="Unexplained weight loss" bind:checked={d.redFlagWeightLoss} /> Unexplained
-        weight loss</label
-      >
+      <label>
+        <CheckboxInput label="Unexplained weight loss" bind:checked={d.redFlagWeightLoss} /> Unexplained
+        weight loss
+      </label>
       <label><CheckboxInput label="Anaemia" bind:checked={d.redFlagAnaemia} /> Anaemia</label>
-      <label
-        ><CheckboxInput label="GI bleeding" bind:checked={d.redFlagGiBleeding} /> GI bleeding (haematemesis
-        / melaena / rectal)</label
-      >
-      <label
-        ><CheckboxInput label="Abdominal / epigastric mass" bind:checked={d.redFlagAbdominalMass} /> Abdominal
-        / epigastric mass</label
-      >
-      <label
-        ><CheckboxInput label="Age 55 or over" bind:checked={d.redFlagAgeOver55} /> Age 55 or over</label
-      >
+      <label>
+        <CheckboxInput label="GI bleeding" bind:checked={d.redFlagGiBleeding} /> GI bleeding (haematemesis
+        / melaena / rectal)
+      </label>
+      <label>
+        <CheckboxInput label="Abdominal / epigastric mass" bind:checked={d.redFlagAbdominalMass} /> Abdominal
+        / epigastric mass
+      </label>
+      <label>
+        <CheckboxInput label="Age 55 or over" bind:checked={d.redFlagAgeOver55} /> Age 55 or over
+      </label>
     </CheckboxGroup>
   </Field>
 

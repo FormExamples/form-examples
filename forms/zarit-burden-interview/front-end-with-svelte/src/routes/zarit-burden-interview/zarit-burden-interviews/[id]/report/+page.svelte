@@ -70,8 +70,10 @@
         <Button data-variant="secondary" onclick={() => window.print()}>Print</Button>
         <Button
           data-variant="secondary"
-          onclick={() => goto(`/zarit-burden-interview/zarit-burden-interviews/${id}`)}>Edit</Button
+          onclick={() => goto(`/zarit-burden-interview/zarit-burden-interviews/${id}`)}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -140,8 +142,10 @@
                   <span
                     class="rounded-full border px-2 py-0.5 text-xs font-bold {itemRatingColor(
                       result.itemRatings[i] as number
-                    )}">{result.itemRatings[i]} / 4</span
+                    )}"
                   >
+                    {result.itemRatings[i]} / 4
+                  </span>
                 {/if}
               </td>
             </tr>

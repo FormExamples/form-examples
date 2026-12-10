@@ -32,9 +32,9 @@
         Four-axis interpretation grades for completed nerve conduction study / EMG reports.
       </p>
     </div>
-    <a href="/nerve-conduction-study-test-result/report" class="button" data-variant="primary"
-      >New report</a
-    >
+    <a href="/nerve-conduction-study-test-result/report" class="button" data-variant="primary">
+      New report
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

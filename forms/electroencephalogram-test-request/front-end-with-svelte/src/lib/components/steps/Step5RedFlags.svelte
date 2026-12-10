@@ -13,15 +13,15 @@
 
   <Field label="Acute red flags">
     <CheckboxGroup label="Acute red flags">
-      <label
-        ><CheckboxInput
+      <label>
+        <CheckboxInput
           label="Suspected status epilepticus"
           bind:checked={d.suspectedStatusEpilepticus}
-        /> Suspected status epilepticus</label
-      >
-      <label
-        ><CheckboxInput label="Recent seizure" bind:checked={d.recentSeizure} /> Recent seizure</label
-      >
+        /> Suspected status epilepticus
+      </label>
+      <label>
+        <CheckboxInput label="Recent seizure" bind:checked={d.recentSeizure} /> Recent seizure
+      </label>
     </CheckboxGroup>
   </Field>
 

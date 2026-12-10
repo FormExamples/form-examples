@@ -36,22 +36,26 @@
       <a
         href="/medical-human-leukocyte-and-disease-association-request/"
         class="text-lg font-bold text-base-content"
-        >Human Leukocyte and Disease Association Request</a
       >
+        Human Leukocyte and Disease Association Request
+      </a>
       <div class="flex items-center gap-1">
-        <a href="/medical-human-leukocyte-and-disease-association-request/" class={navClass('/')}
-          >Welcome</a
-        >
+        <a href="/medical-human-leukocyte-and-disease-association-request/" class={navClass('/')}>
+          Welcome
+        </a>
 
         <a
           href="/medical-human-leukocyte-and-disease-association-request/medical-human-leukocyte-and-disease-association-requests/new"
           class={navClass('/medical-human-leukocyte-and-disease-association-requests/new')}
-          >New request</a
         >
+          New request
+        </a>
         <a
           href="/medical-human-leukocyte-and-disease-association-request/medical-human-leukocyte-and-disease-association-requests"
-          class={navClass('/medical-human-leukocyte-and-disease-association-requests')}>Dashboard</a
+          class={navClass('/medical-human-leukocyte-and-disease-association-requests')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

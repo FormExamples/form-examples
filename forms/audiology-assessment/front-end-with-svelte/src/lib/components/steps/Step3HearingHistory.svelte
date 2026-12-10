@@ -17,16 +17,16 @@
   <Field label="Have you been exposed to loud noise?">
     <RadioGroup label="Noise exposure">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="noiseExposure"
             value={opt.value}
             bind:group={h.noiseExposure}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -34,16 +34,16 @@
   <Field label="Occupational noise exposure (e.g., factory, construction, military)?">
     <RadioGroup label="Occupational noise">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="occNoise"
             value={opt.value}
             bind:group={h.occupationalNoise}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -60,16 +60,16 @@
   <Field label="Recreational noise exposure (e.g., concerts, headphones, shooting)?">
     <RadioGroup label="Recreational noise">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="recNoise"
             value={opt.value}
             bind:group={h.recreationalNoise}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -86,16 +86,16 @@
   <Field label="Have you had previous hearing tests?">
     <RadioGroup label="Previous hearing tests">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="prevTests"
             value={opt.value}
             bind:group={h.previousHearingTests}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -113,16 +113,16 @@
   <Field label="Do you currently use hearing aids?">
     <RadioGroup label="Hearing aid use">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="hearingAidUse"
             value={opt.value}
             bind:group={h.hearingAidUse}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

@@ -34,8 +34,8 @@
   <Field label="Which ear is affected?" required>
     <RadioGroup label="Affected ear">
       {#each earOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="affectedEar"
@@ -43,8 +43,8 @@
             bind:group={c.affectedEar}
             required
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -52,8 +52,8 @@
   <Field label="How did the hearing difficulty start?" required>
     <RadioGroup label="Onset">
       {#each onsetOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="onset"
@@ -61,8 +61,8 @@
             bind:group={c.onset}
             required
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

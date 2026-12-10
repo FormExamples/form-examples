@@ -85,8 +85,10 @@
         <Button data-variant="secondary" onclick={() => window.print()}>Print</Button>
         <Button
           data-variant="secondary"
-          onclick={() => goto(`/diabetes-eye-screening/diabetes-eye-screenings/${id}`)}>Edit</Button
+          onclick={() => goto(`/diabetes-eye-screening/diabetes-eye-screenings/${id}`)}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -110,10 +112,10 @@
       <h2 class="mb-2 text-lg font-bold text-base-content">Interpretation</h2>
       {#if result.recallPathway === 'refer-hes-urgent'}
         <p class="text-sm text-base-content/80">
-          Worst-eye active proliferative retinopathy (R3A) — <strong
-            >urgent / fast-track referral to ophthalmology</strong
-          >. Action the referral within its local timeframe. A screening classification is not a
-          diagnosis.
+          Worst-eye active proliferative retinopathy (R3A) — <strong>
+            urgent / fast-track referral to ophthalmology
+          </strong>. Action the referral within its local timeframe. A screening classification is
+          not a diagnosis.
         </p>
       {:else if result.recallPathway === 'refer-hes'}
         <p class="text-sm text-base-content/80">
@@ -122,9 +124,9 @@
         </p>
       {:else if result.recallPathway === 'refer-slit-lamp'}
         <p class="text-sm text-base-content/80">
-          An eye is ungradable with no referable disease elsewhere — <strong
-            >re-screen or refer for slit-lamp biomicroscopy</strong
-          > to obtain a gradable assessment.
+          An eye is ungradable with no referable disease elsewhere — <strong>
+            re-screen or refer for slit-lamp biomicroscopy
+          </strong> to obtain a gradable assessment.
         </p>
       {:else if result.recallPathway === 'surveillance-6-month'}
         <p class="text-sm text-base-content/80">
@@ -133,9 +135,9 @@
         </p>
       {:else if result.recallPathway === 'routine-24-month'}
         <p class="text-sm text-base-content/80">
-          No retinopathy either eye and a low-risk prior screen — <strong
-            >routine 24-monthly (extended) screening</strong
-          >. A negative screen does not exclude future disease.
+          No retinopathy either eye and a low-risk prior screen — <strong>
+            routine 24-monthly (extended) screening
+          </strong>. A negative screen does not exclude future disease.
         </p>
       {:else if result.status === 'incomplete'}
         <p class="text-sm text-base-content/80">
@@ -169,8 +171,9 @@
             <td class="py-2 pr-4 font-medium">Right</td>
             <td class="py-2 pr-4">{retinopathyLabel(data.rightEye.retinopathy) || '—'}</td>
             <td class="py-2 pr-4">{maculopathyLabel(data.rightEye.maculopathy) || '—'}</td>
-            <td class="py-2 pr-4">{photocoagulationLabel(data.rightEye.photocoagulation) || '—'}</td
-            >
+            <td class="py-2 pr-4">
+              {photocoagulationLabel(data.rightEye.photocoagulation) || '—'}
+            </td>
             <td class="py-2">{ungradableLabel(data.rightEye.ungradable) || '—'}</td>
           </tr>
           <tr class="border-b border-base-200">

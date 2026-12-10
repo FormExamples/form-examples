@@ -33,20 +33,24 @@
 <div class="min-h-screen bg-base-200 text-base-content">
   <nav class="border-b border-base-300 bg-base-100 shadow-sm no-print">
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
-      <a href="/who-prehospital-form/" class="text-lg font-bold text-base-content"
-        >WHO Prehospital Form</a
-      >
+      <a href="/who-prehospital-form/" class="text-lg font-bold text-base-content">
+        WHO Prehospital Form
+      </a>
       <div class="flex items-center gap-1">
         <a href="/who-prehospital-form/" class={navClass('/')}>Welcome</a>
 
         <a
           href="/who-prehospital-form/who-prehospital-forms/new"
-          class={navClass('/who-prehospital-forms/new')}>New encounter</a
+          class={navClass('/who-prehospital-forms/new')}
         >
+          New encounter
+        </a>
         <a
           href="/who-prehospital-form/who-prehospital-forms"
-          class={navClass('/who-prehospital-forms')}>Dashboard</a
+          class={navClass('/who-prehospital-forms')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

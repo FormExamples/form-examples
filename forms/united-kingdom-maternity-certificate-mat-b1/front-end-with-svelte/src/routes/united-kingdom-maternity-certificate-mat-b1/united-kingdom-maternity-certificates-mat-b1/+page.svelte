@@ -83,8 +83,10 @@
     <a
       href="/united-kingdom-maternity-certificate-mat-b1/{plural}/new"
       class="button"
-      data-variant="primary">New certificate</a
+      data-variant="primary"
     >
+      New certificate
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

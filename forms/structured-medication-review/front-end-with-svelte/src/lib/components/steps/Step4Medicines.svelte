@@ -59,8 +59,9 @@
         />
       </label>
       <label class="list-cell block">
-        <span class="mb-1 block text-sm font-medium text-base-content/80">Indication recorded?</span
-        >
+        <span class="mb-1 block text-sm font-medium text-base-content/80">
+          Indication recorded?
+        </span>
         <Select label="Indication recorded?" bind:value={item.indicationRecorded}>
           <option value="">— Select —</option>
           <option value="yes">Yes</option>
@@ -107,9 +108,9 @@
         </Select>
       </label>
       <label class="list-cell block">
-        <span class="mb-1 block text-sm font-medium text-base-content/80"
-          >Anticholinergic burden (0-3)</span
-        >
+        <span class="mb-1 block text-sm font-medium text-base-content/80">
+          Anticholinergic burden (0-3)
+        </span>
         <NumberInput
           label="Anticholinergic burden points"
           min={0}
@@ -119,8 +120,9 @@
         />
       </label>
       <label class="list-cell block">
-        <span class="mb-1 block text-sm font-medium text-base-content/80">Monitoring required?</span
-        >
+        <span class="mb-1 block text-sm font-medium text-base-content/80">
+          Monitoring required?
+        </span>
         <Select label="Monitoring required?" bind:value={item.monitoringRequired}>
           <option value="">— Select —</option>
           <option value="yes">Yes</option>
@@ -128,9 +130,9 @@
         </Select>
       </label>
       <label class="list-cell block">
-        <span class="mb-1 block text-sm font-medium text-base-content/80"
-          >Monitoring up to date?</span
-        >
+        <span class="mb-1 block text-sm font-medium text-base-content/80">
+          Monitoring up to date?
+        </span>
         <Select label="Monitoring up to date?" bind:value={item.monitoringUpToDate}>
           <option value="">— Select —</option>
           <option value="yes">Yes</option>
@@ -139,9 +141,9 @@
         </Select>
       </label>
       <label class="list-cell block">
-        <span class="mb-1 block text-sm font-medium text-base-content/80"
-          >Deprescribing candidate?</span
-        >
+        <span class="mb-1 block text-sm font-medium text-base-content/80">
+          Deprescribing candidate?
+        </span>
         <Select label="Deprescribing candidate?" bind:value={item.deprescribingCandidate}>
           <option value="">— Select —</option>
           <option value="yes">Yes</option>

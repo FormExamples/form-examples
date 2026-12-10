@@ -112,9 +112,9 @@
         computed by the shared engine. Select a row to open the request.
       </p>
     </div>
-    <a href="/biopsy-test-request/biopsy-test-requests/new" class="button" data-variant="primary"
-      >New request</a
-    >
+    <a href="/biopsy-test-request/biopsy-test-requests/new" class="button" data-variant="primary">
+      New request
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

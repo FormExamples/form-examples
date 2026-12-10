@@ -13,16 +13,16 @@
 
   <Field label="Symptoms present">
     <CheckboxGroup label="Symptoms present">
-      <label
-        ><CheckboxInput label="Reduced vision" bind:checked={d.reducedVision} /> Reduced vision</label
-      >
-      <label
-        ><CheckboxInput label="Sudden visual loss" bind:checked={d.suddenLoss} /> Sudden visual loss</label
-      >
-      <label
-        ><CheckboxInput label="Flashes and/or floaters" bind:checked={d.flashesFloaters} /> Flashes and/or
-        floaters</label
-      >
+      <label>
+        <CheckboxInput label="Reduced vision" bind:checked={d.reducedVision} /> Reduced vision
+      </label>
+      <label>
+        <CheckboxInput label="Sudden visual loss" bind:checked={d.suddenLoss} /> Sudden visual loss
+      </label>
+      <label>
+        <CheckboxInput label="Flashes and/or floaters" bind:checked={d.flashesFloaters} /> Flashes and/or
+        floaters
+      </label>
       <label><CheckboxInput label="Eye pain" bind:checked={d.eyePain} /> Eye pain</label>
       <label><CheckboxInput label="Red eye" bind:checked={d.redEye} /> Red eye</label>
     </CheckboxGroup>

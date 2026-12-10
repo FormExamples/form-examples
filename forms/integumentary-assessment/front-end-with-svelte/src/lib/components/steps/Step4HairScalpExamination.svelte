@@ -51,8 +51,9 @@
   <Field label="Hair distribution" inputId="hairDistribution">
     <Select id="hairDistribution" label="Hair distribution" bind:value={d.hairDistribution}>
       <option value="">— Select —</option>
-      {#each distributionOptions as opt (opt.value)}<option value={opt.value}>{opt.label}</option
-        >{/each}
+      {#each distributionOptions as opt (opt.value)}<option value={opt.value}>
+          {opt.label}
+        </option>{/each}
     </Select>
   </Field>
 
@@ -66,16 +67,16 @@
   <Field label="Alopecia present?">
     <RadioGroup label="Alopecia present?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="alopecia"
             value={opt.value}
             bind:group={d.alopecia}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -83,9 +84,9 @@
     <Field label="Alopecia pattern" inputId="alopeciaPattern">
       <Select id="alopeciaPattern" label="Alopecia pattern" bind:value={d.alopeciaPattern}>
         <option value="">— Select —</option>
-        {#each alopeciaPatternOptions as opt (opt.value)}<option value={opt.value}
-            >{opt.label}</option
-          >{/each}
+        {#each alopeciaPatternOptions as opt (opt.value)}<option value={opt.value}>
+            {opt.label}
+          </option>{/each}
       </Select>
     </Field>
   {/if}
@@ -93,16 +94,16 @@
   <Field label="Scalp lesions present?">
     <RadioGroup label="Scalp lesions present?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="scalpLesions"
             value={opt.value}
             bind:group={d.scalpLesions}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -110,15 +111,15 @@
   <Field label="Scalp findings (tick all that apply)">
     <CheckboxGroup label="Scalp findings" class="grid grid-cols-1 gap-1 sm:grid-cols-2">
       {#each scalpFindingOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="checkbox"
             class="checkbox-input"
             value={opt.value}
             bind:group={d.scalpFindings}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </CheckboxGroup>
   </Field>

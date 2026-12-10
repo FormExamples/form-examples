@@ -33,20 +33,24 @@
 <div class="min-h-screen bg-base-200 text-base-content">
   <nav class="border-b border-base-300 bg-base-100 shadow-sm no-print">
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
-      <a href="/medical-renal-living-donor-request/" class="text-lg font-bold text-base-content"
-        >Renal Living Donor Request</a
-      >
+      <a href="/medical-renal-living-donor-request/" class="text-lg font-bold text-base-content">
+        Renal Living Donor Request
+      </a>
       <div class="flex items-center gap-1">
         <a href="/medical-renal-living-donor-request/" class={navClass('/')}>Welcome</a>
 
         <a
           href="/medical-renal-living-donor-request/medical-renal-living-donor-requests/new"
-          class={navClass('/medical-renal-living-donor-requests/new')}>New request</a
+          class={navClass('/medical-renal-living-donor-requests/new')}
         >
+          New request
+        </a>
         <a
           href="/medical-renal-living-donor-request/medical-renal-living-donor-requests"
-          class={navClass('/medical-renal-living-donor-requests')}>Dashboard</a
+          class={navClass('/medical-renal-living-donor-requests')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

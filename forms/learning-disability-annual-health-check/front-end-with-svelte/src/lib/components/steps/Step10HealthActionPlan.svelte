@@ -25,9 +25,9 @@
     <div class="flex flex-wrap items-center gap-3">
       <span class="text-sm font-semibold text-base-content/70">Live completeness</span>
       <span class="text-lg font-bold text-base-content">{grade.completenessPercent}%</span>
-      <span class="text-sm text-base-content/60"
-        >({completedCount} of {grade.componentStatuses.length} components)</span
-      >
+      <span class="text-sm text-base-content/60">
+        ({completedCount} of {grade.componentStatuses.length} components)
+      </span>
       <Badge label={statusLabel(grade.status)} colorClass={statusColor(grade.status)} />
     </div>
     <div class="mt-2 flex items-center gap-2 text-sm">

@@ -39,8 +39,9 @@
   <Field label="MRC Dyspnoea Grade" required inputId="dyspnoeaGrade">
     <Select id="dyspnoeaGrade" label="MRC dyspnoea grade" required bind:value={c.dyspnoeaGradeMRC}>
       <option value="">-- Select --</option>
-      {#each dyspnoeaOptions as opt (opt.value)}<option value={opt.value}>{opt.label}</option
-        >{/each}
+      {#each dyspnoeaOptions as opt (opt.value)}<option value={opt.value}>
+          {opt.label}
+        </option>{/each}
     </Select>
   </Field>
 </Fieldset>

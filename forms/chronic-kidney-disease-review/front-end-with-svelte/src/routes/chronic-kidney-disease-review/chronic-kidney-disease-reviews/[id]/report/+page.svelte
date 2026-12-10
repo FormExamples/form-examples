@@ -83,8 +83,9 @@
           data-variant="secondary"
           onclick={() =>
             goto(`/chronic-kidney-disease-review/chronic-kidney-disease-reviews/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -111,17 +112,19 @@
     </div>
 
     <div class="mb-6 flex flex-wrap items-center justify-center gap-3 text-sm">
-      <span class="rounded-full border px-3 py-1 font-bold {gfrCategoryColor(result.gfrCategory)}"
-        >{gfrCategoryLabel(result.gfrCategory)}</span
-      >
+      <span class="rounded-full border px-3 py-1 font-bold {gfrCategoryColor(result.gfrCategory)}">
+        {gfrCategoryLabel(result.gfrCategory)}
+      </span>
       <span
         class="rounded-full border px-3 py-1 font-bold {albuminuriaCategoryColor(
           result.albuminuriaCategory
-        )}">{albuminuriaCategoryLabel(result.albuminuriaCategory)}</span
+        )}"
       >
-      <span class="text-base-content/60"
-        >Generated {new Date(result.timestamp).toLocaleString()}</span
-      >
+        {albuminuriaCategoryLabel(result.albuminuriaCategory)}
+      </span>
+      <span class="text-base-content/60">
+        Generated {new Date(result.timestamp).toLocaleString()}
+      </span>
     </div>
 
     <!-- Blood-pressure target -->
@@ -130,9 +133,9 @@
       <p class="text-sm text-base-content/80">
         {#if result.bloodPressureTarget}
           Target
-          <strong
-            >{result.bloodPressureTarget.systolic}/{result.bloodPressureTarget.diastolic}</strong
-          >
+          <strong>
+            {result.bloodPressureTarget.systolic}/{result.bloodPressureTarget.diastolic}
+          </strong>
           mmHg — {bpNote}.
         {:else}
           No blood-pressure target derived.
@@ -188,8 +191,10 @@
                 <span
                   class="rounded-full border px-2 py-0.5 text-xs font-bold {documentedColor(
                     c.documented
-                  )}">{c.documented ? 'Recorded' : 'Outstanding'}</span
+                  )}"
                 >
+                  {c.documented ? 'Recorded' : 'Outstanding'}
+                </span>
               </td>
             </tr>
           {/each}

@@ -22,16 +22,16 @@
   <Field label="This authorization expires on" required>
     <RadioGroup id="expiration-kind" label="This authorization expires on">
       {#each kinds as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="expiration-kind"
             value={opt.value}
             bind:group={d.kind}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

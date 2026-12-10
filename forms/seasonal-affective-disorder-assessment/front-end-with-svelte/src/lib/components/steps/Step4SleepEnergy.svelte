@@ -19,16 +19,16 @@
   <Field label="Sleep length — how much do the seasons change your sleep length?">
     <RadioGroup label="Sleep length seasonal change">
       {#each SPAQ_OPTIONS as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="spaqSleepLength"
             value={opt.value}
             bind:group={e.spaq.sleepLength}
           />
-          {opt.value} — {opt.label}</label
-        >
+          {opt.value} — {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -36,16 +36,16 @@
   <Field label="Energy level — how much does your energy change with the seasons?">
     <RadioGroup label="Energy level seasonal change">
       {#each SPAQ_OPTIONS as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="spaqEnergyLevel"
             value={opt.value}
             bind:group={e.spaq.energyLevel}
           />
-          {opt.value} — {opt.label}</label
-        >
+          {opt.value} — {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -76,16 +76,16 @@
   <Field label="Hypersomnia (sleeping much more than usual)?">
     <RadioGroup label="Hypersomnia">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="hypersomnia"
             value={opt.value}
             bind:group={e.hypersomnia}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -93,16 +93,16 @@
   <Field label="Morning fatigue / difficulty waking?">
     <RadioGroup label="Morning fatigue">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="morningFatigue"
             value={opt.value}
             bind:group={e.morningFatigue}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

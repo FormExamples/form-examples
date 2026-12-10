@@ -61,8 +61,9 @@
         <Button
           data-variant="secondary"
           onclick={() => goto(`/medical-language-speaking-assessment-for-cymraeg/${plural}/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>

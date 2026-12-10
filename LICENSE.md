@@ -1,24 +1,23 @@
 # License
 
-**SPDX-License-Identifier: `CC-BY-NC-SA-4.0 OR OGL-UK-3.0`**
+**SPDX-License-Identifier: `CC-BY-SA-4.0 OR OGL-UK-3.0`**
 
 You may use the work I have personally done under **either one** of the two
 licenses below, at your option. The recipient chooses; no obligation from one
 license applies to someone who chose the other.
 
-## Option 1: CC-BY-NC-SA-4.0
+## Option 1: CC-BY-SA-4.0
 
 For the work that I've personally done, such as writing the README.md file, the
-license is Creative Commons Attribution-NonCommercial-ShareAlike 4.0
-International.
+license is Creative Commons Attribution-ShareAlike 4.0 International.
 
-- Human-readable summary: <https://creativecommons.org/licenses/by-nc-sa/4.0/>
-- Legal code: <https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode>
-- SPDX identifier: [`CC-BY-NC-SA-4.0`](https://spdx.org/licenses/CC-BY-NC-SA-4.0.html)
+- Human-readable summary: <https://creativecommons.org/licenses/by-sa/4.0/>
+- Legal code: <https://creativecommons.org/licenses/by-sa/4.0/legalcode>
+- SPDX identifier: [`CC-BY-SA-4.0`](https://spdx.org/licenses/CC-BY-SA-4.0.html)
 
 In short, you may share and adapt this work, provided you give appropriate
-credit, do not use it for commercial purposes, and distribute your adaptations
-under this same license. If your intended use does not fit those terms, ask:
+credit and distribute your adaptations under this same license. Commercial use
+is allowed. If your intended use does not fit those terms, ask:
 <joel@joelparkerhenderson.com>.
 
 ## Option 2: OGL-UK-3.0
@@ -61,13 +60,13 @@ optionally see each work's folder for a respective LICENSE.md file if available.
 
 ```yaml
 license:
-  spdx-expression: CC-BY-NC-SA-4.0 OR OGL-UK-3.0
+  spdx-expression: CC-BY-SA-4.0 OR OGL-UK-3.0
   options:
-    - spdx-id: CC-BY-NC-SA-4.0
-      name: Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
-      url: https://creativecommons.org/licenses/by-nc-sa/4.0/
+    - spdx-id: CC-BY-SA-4.0
+      name: Creative Commons Attribution-ShareAlike 4.0 International
+      url: https://creativecommons.org/licenses/by-sa/4.0/
       osi-approved: false
-      commercial-use: false
+      commercial-use: true
       attribution-required: true
       share-alike: true
     - spdx-id: OGL-UK-3.0
@@ -90,4 +89,4 @@ The full text of each license is in its own directory:
 - [GPL-2.0-only](LICENSES/gpl-2.0-only/index.md)
 - [GPL-3.0-only](LICENSES/gpl-3.0-only/index.md)
 - [OGL-UK-3.0](LICENSES/ogl-uk-3.0/index.md)
-- [CC-BY-NC-SA-4.0](LICENSES/cc-by-nc-sa-4.0/index.md)
+- [CC-BY-SA-4.0](LICENSES/cc-by-sa-4.0/index.md)

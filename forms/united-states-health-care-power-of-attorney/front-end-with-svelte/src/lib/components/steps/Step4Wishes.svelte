@@ -20,12 +20,12 @@
       bind:value={w.lifeSustainingTreatment}
     >
       <option value="">— Select —</option>
-      <option value="refuse"
-        >Refuse life-sustaining treatment if terminal or permanently unconscious</option
-      >
-      <option value="time-limited-trial"
-        >Accept a time-limited trial, then stop if no improvement</option
-      >
+      <option value="refuse">
+        Refuse life-sustaining treatment if terminal or permanently unconscious
+      </option>
+      <option value="time-limited-trial">
+        Accept a time-limited trial, then stop if no improvement
+      </option>
       <option value="want-all">Want all available treatment</option>
       <option value="agent-decides">Leave it to my agent</option>
     </Select>

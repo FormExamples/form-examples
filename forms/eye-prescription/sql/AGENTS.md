@@ -1,6 +1,6 @@
 # Eye Prescription — SQL Migrations
 
-Liquibase-formatted PostgreSQL 18 schema for the eye-prescription form.
+Liquibase-formatted PostgreSQL 19 schema for the eye-prescription form.
 See [`../AGENTS.md`](../AGENTS.md) for the form-wide design and
 [`../doc/refractive-classification-rules.md`](../doc/refractive-classification-rules.md)
 for the rules that consume this schema.

@@ -83,8 +83,10 @@
     <a
       href="/child-safeguarding-referral/child-safeguarding-referrals/new"
       class="button"
-      data-variant="primary">New referral</a
+      data-variant="primary"
     >
+      New referral
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

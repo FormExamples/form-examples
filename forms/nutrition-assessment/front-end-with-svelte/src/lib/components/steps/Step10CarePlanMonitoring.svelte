@@ -37,16 +37,16 @@
   <Field label="Is weight monitoring planned?">
     <RadioGroup label="Weight monitoring planned">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="weightMonitoringPlanned"
             value={opt.value}
             bind:group={c.weightMonitoringPlanned}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -70,16 +70,16 @@
   <Field label="Is food-intake monitoring planned (e.g. food chart)?">
     <RadioGroup label="Food-intake monitoring planned">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="foodIntakeMonitoringPlanned"
             value={opt.value}
             bind:group={c.foodIntakeMonitoringPlanned}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -87,16 +87,16 @@
   <Field label="Is referral to another service required?">
     <RadioGroup label="Referral required">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="referralRequired"
             value={opt.value}
             bind:group={c.referralRequired}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

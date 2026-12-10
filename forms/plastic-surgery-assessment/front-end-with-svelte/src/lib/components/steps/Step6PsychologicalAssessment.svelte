@@ -24,16 +24,16 @@
   <Field label="Body dysmorphic concern identified?">
     <RadioGroup label="Body dysmorphic concern identified?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="bodyDysmorphicConcern"
             value={opt.value}
             bind:group={d.bodyDysmorphicConcern}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -89,16 +89,16 @@
   <Field label="Previous mental health history?">
     <RadioGroup label="Previous mental health history?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="previousMentalHealth"
             value={opt.value}
             bind:group={d.previousMentalHealth}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -124,16 +124,16 @@
   <Field label="Positive depression screen?">
     <RadioGroup label="Positive depression screen?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="depressionScreen"
             value={opt.value}
             bind:group={d.depressionScreen}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -160,16 +160,16 @@
   <Field label="Psychological referral needed?">
     <RadioGroup label="Psychological referral needed?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="psychologicalReferralNeeded"
             value={opt.value}
             bind:group={d.psychologicalReferralNeeded}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

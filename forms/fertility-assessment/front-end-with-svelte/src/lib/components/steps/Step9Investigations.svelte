@@ -23,16 +23,16 @@
   <Field label="Transvaginal ultrasound performed?">
     <RadioGroup label="Transvaginal ultrasound performed?">
       {#each ultrasoundOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="transvaginalUltrasound"
             value={opt.value}
             bind:group={inv.transvaginalUltrasound}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -50,40 +50,40 @@
   <Field label="Hysterosalpingogram (HSG) performed?">
     <RadioGroup label="Hysterosalpingogram (HSG) performed?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="hysterosalpingogramDone"
             value={opt.value}
             bind:group={inv.hysterosalpingogramDone}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
   {#if inv.hysterosalpingogramDone === 'yes'}
     <Field label="HSG result">
       <RadioGroup label="HSG result">
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="hysterosalpingogramResult"
             value="normal"
             bind:group={inv.hysterosalpingogramResult}
-          /> Normal — both tubes patent</label
-        >
-        <label
-          ><input
+          /> Normal — both tubes patent
+        </label>
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="hysterosalpingogramResult"
             value="abnormal"
             bind:group={inv.hysterosalpingogramResult}
-          /> Abnormal (block, hydrosalpinx)</label
-        >
+          /> Abnormal (block, hydrosalpinx)
+        </label>
       </RadioGroup>
     </Field>
   {/if}
@@ -91,40 +91,40 @@
   <Field label="Hysteroscopy performed?">
     <RadioGroup label="Hysteroscopy performed?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="hysteroscopyDone"
             value={opt.value}
             bind:group={inv.hysteroscopyDone}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
   {#if inv.hysteroscopyDone === 'yes'}
     <Field label="Hysteroscopy result">
       <RadioGroup label="Hysteroscopy result">
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="hysteroscopyResult"
             value="normal"
             bind:group={inv.hysteroscopyResult}
-          /> Normal cavity</label
-        >
-        <label
-          ><input
+          /> Normal cavity
+        </label>
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="hysteroscopyResult"
             value="abnormal"
             bind:group={inv.hysteroscopyResult}
-          /> Abnormal (polyp, fibroid, septum)</label
-        >
+          /> Abnormal (polyp, fibroid, septum)
+        </label>
       </RadioGroup>
     </Field>
   {/if}
@@ -132,40 +132,40 @@
   <Field label="Laparoscopy performed?">
     <RadioGroup label="Laparoscopy performed?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="laparoscopyDone"
             value={opt.value}
             bind:group={inv.laparoscopyDone}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
   {#if inv.laparoscopyDone === 'yes'}
     <Field label="Laparoscopy result">
       <RadioGroup label="Laparoscopy result">
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="laparoscopyResult"
             value="normal"
             bind:group={inv.laparoscopyResult}
-          /> Normal</label
-        >
-        <label
-          ><input
+          /> Normal
+        </label>
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="laparoscopyResult"
             value="abnormal"
             bind:group={inv.laparoscopyResult}
-          /> Abnormal (endometriosis, adhesions)</label
-        >
+          /> Abnormal (endometriosis, adhesions)
+        </label>
       </RadioGroup>
     </Field>
   {/if}

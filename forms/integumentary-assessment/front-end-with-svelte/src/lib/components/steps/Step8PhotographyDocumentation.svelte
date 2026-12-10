@@ -19,16 +19,16 @@
   <Field label="Has the patient given consent for clinical photography?">
     <RadioGroup label="Consent for clinical photography?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="consentObtained"
             value={opt.value}
             bind:group={d.consentObtained}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -36,16 +36,16 @@
   <Field label="Were photographs taken at this assessment?">
     <RadioGroup label="Photographs taken?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="photosTaken"
             value={opt.value}
             bind:group={d.photosTaken}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

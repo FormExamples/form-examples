@@ -70,16 +70,16 @@
   <Field label="Clots present?">
     <RadioGroup label="Clots present?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="clotsPresent"
             value={opt.value}
             bind:group={m.clotsPresent}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -87,16 +87,16 @@
   <Field label="Intermenstrual bleeding?">
     <RadioGroup label="Intermenstrual bleeding?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="intermenstrualBleeding"
             value={opt.value}
             bind:group={m.intermenstrualBleeding}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -104,16 +104,16 @@
   <Field label="Post-coital bleeding?">
     <RadioGroup label="Post-coital bleeding?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="postcoitalBleeding"
             value={opt.value}
             bind:group={m.postcoitalBleeding}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

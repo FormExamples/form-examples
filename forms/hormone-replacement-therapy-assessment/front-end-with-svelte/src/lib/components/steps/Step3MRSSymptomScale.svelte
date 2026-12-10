@@ -35,9 +35,9 @@
   <h3 class="mb-3 font-semibold text-base-content/80">Somatic Symptoms</h3>
 
   <div class="mb-4">
-    <label for="hotFlushes" class="mb-1 block text-sm font-medium text-base-content/80"
-      >1. Hot flushes, sweating</label
-    >
+    <label for="hotFlushes" class="mb-1 block text-sm font-medium text-base-content/80">
+      1. Hot flushes, sweating
+    </label>
     <select
       id="hotFlushes"
       value={getVal('hotFlushes')}
@@ -50,9 +50,9 @@
   </div>
 
   <div class="mb-4">
-    <label for="heartDiscomfort" class="mb-1 block text-sm font-medium text-base-content/80"
-      >2. Heart discomfort (palpitations, tightness)</label
-    >
+    <label for="heartDiscomfort" class="mb-1 block text-sm font-medium text-base-content/80">
+      2. Heart discomfort (palpitations, tightness)
+    </label>
     <select
       id="heartDiscomfort"
       value={getVal('heartDiscomfort')}
@@ -65,9 +65,9 @@
   </div>
 
   <div class="mb-4">
-    <label for="sleepProblems" class="mb-1 block text-sm font-medium text-base-content/80"
-      >3. Sleep problems (difficulty falling asleep, waking early)</label
-    >
+    <label for="sleepProblems" class="mb-1 block text-sm font-medium text-base-content/80">
+      3. Sleep problems (difficulty falling asleep, waking early)
+    </label>
     <select
       id="sleepProblems"
       value={getVal('sleepProblems')}
@@ -80,9 +80,9 @@
   </div>
 
   <div class="mb-4">
-    <label for="jointPain" class="mb-1 block text-sm font-medium text-base-content/80"
-      >4. Joint and muscular discomfort</label
-    >
+    <label for="jointPain" class="mb-1 block text-sm font-medium text-base-content/80">
+      4. Joint and muscular discomfort
+    </label>
     <select
       id="jointPain"
       value={getVal('jointPain')}
@@ -97,9 +97,9 @@
   <h3 class="mb-3 mt-6 font-semibold text-base-content/80">Psychological Symptoms</h3>
 
   <div class="mb-4">
-    <label for="depressiveMood" class="mb-1 block text-sm font-medium text-base-content/80"
-      >5. Depressive mood (feeling down, sad, tearful)</label
-    >
+    <label for="depressiveMood" class="mb-1 block text-sm font-medium text-base-content/80">
+      5. Depressive mood (feeling down, sad, tearful)
+    </label>
     <select
       id="depressiveMood"
       value={getVal('depressiveMood')}
@@ -112,9 +112,9 @@
   </div>
 
   <div class="mb-4">
-    <label for="irritability" class="mb-1 block text-sm font-medium text-base-content/80"
-      >6. Irritability (nervousness, aggression)</label
-    >
+    <label for="irritability" class="mb-1 block text-sm font-medium text-base-content/80">
+      6. Irritability (nervousness, aggression)
+    </label>
     <select
       id="irritability"
       value={getVal('irritability')}
@@ -127,9 +127,9 @@
   </div>
 
   <div class="mb-4">
-    <label for="anxiety" class="mb-1 block text-sm font-medium text-base-content/80"
-      >7. Anxiety (inner restlessness, panic)</label
-    >
+    <label for="anxiety" class="mb-1 block text-sm font-medium text-base-content/80">
+      7. Anxiety (inner restlessness, panic)
+    </label>
     <select
       id="anxiety"
       value={getVal('anxiety')}
@@ -142,9 +142,9 @@
   </div>
 
   <div class="mb-4">
-    <label for="fatigue" class="mb-1 block text-sm font-medium text-base-content/80"
-      >8. Physical and mental exhaustion (fatigue)</label
-    >
+    <label for="fatigue" class="mb-1 block text-sm font-medium text-base-content/80">
+      8. Physical and mental exhaustion (fatigue)
+    </label>
     <select
       id="fatigue"
       value={getVal('fatigue')}
@@ -159,9 +159,9 @@
   <h3 class="mb-3 mt-6 font-semibold text-base-content/80">Urogenital Symptoms</h3>
 
   <div class="mb-4">
-    <label for="sexualProblems" class="mb-1 block text-sm font-medium text-base-content/80"
-      >9. Sexual problems (change in desire, activity, satisfaction)</label
-    >
+    <label for="sexualProblems" class="mb-1 block text-sm font-medium text-base-content/80">
+      9. Sexual problems (change in desire, activity, satisfaction)
+    </label>
     <select
       id="sexualProblems"
       value={getVal('sexualProblems')}
@@ -174,9 +174,9 @@
   </div>
 
   <div class="mb-4">
-    <label for="bladderProblems" class="mb-1 block text-sm font-medium text-base-content/80"
-      >10. Bladder problems (difficulty urinating, increased need, incontinence)</label
-    >
+    <label for="bladderProblems" class="mb-1 block text-sm font-medium text-base-content/80">
+      10. Bladder problems (difficulty urinating, increased need, incontinence)
+    </label>
     <select
       id="bladderProblems"
       value={getVal('bladderProblems')}
@@ -189,9 +189,9 @@
   </div>
 
   <div class="mb-4">
-    <label for="vaginalDryness" class="mb-1 block text-sm font-medium text-base-content/80"
-      >11. Dryness of vagina (sensation of dryness, burning, difficulty with intercourse)</label
-    >
+    <label for="vaginalDryness" class="mb-1 block text-sm font-medium text-base-content/80">
+      11. Dryness of vagina (sensation of dryness, burning, difficulty with intercourse)
+    </label>
     <select
       id="vaginalDryness"
       value={getVal('vaginalDryness')}

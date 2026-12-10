@@ -36,12 +36,15 @@
       <a href="/eye-prescription/" class="text-lg font-bold text-base-content">Eye Prescription</a>
       <div class="flex items-center gap-1">
         <a href="/eye-prescription/" class={navClass('/')}>Welcome</a>
-        <a href="/eye-prescription/eye-prescriptions/new" class={navClass('/eye-prescriptions/new')}
-          >New prescription</a
+        <a
+          href="/eye-prescription/eye-prescriptions/new"
+          class={navClass('/eye-prescriptions/new')}
         >
-        <a href="/eye-prescription/eye-prescriptions" class={navClass('/eye-prescriptions')}
-          >Dashboard</a
-        >
+          New prescription
+        </a>
+        <a href="/eye-prescription/eye-prescriptions" class={navClass('/eye-prescriptions')}>
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

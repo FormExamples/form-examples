@@ -33,20 +33,24 @@
 <div class="min-h-screen bg-base-200 text-base-content">
   <nav class="border-b border-base-300 bg-base-100 shadow-sm no-print">
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
-      <a href="/tumor-marker-test-request/" class="text-lg font-bold text-base-content"
-        >Tumor Marker Test Request</a
-      >
+      <a href="/tumor-marker-test-request/" class="text-lg font-bold text-base-content">
+        Tumor Marker Test Request
+      </a>
       <div class="flex items-center gap-1">
         <a href="/tumor-marker-test-request/" class={navClass('/')}>Welcome</a>
 
         <a
           href="/tumor-marker-test-request/tumor-marker-test-requests/new"
-          class={navClass('/tumor-marker-test-requests/new')}>New request</a
+          class={navClass('/tumor-marker-test-requests/new')}
         >
+          New request
+        </a>
         <a
           href="/tumor-marker-test-request/tumor-marker-test-requests"
-          class={navClass('/tumor-marker-test-requests')}>Vetting dashboard</a
+          class={navClass('/tumor-marker-test-requests')}
         >
+          Vetting dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

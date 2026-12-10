@@ -33,20 +33,24 @@
 <div class="min-h-screen bg-base-200 text-base-content">
   <nav class="border-b border-base-300 bg-base-100 shadow-sm no-print">
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
-      <a href="/legal-requirements-privacy-notice/" class="text-lg font-bold text-base-content"
-        >Legal Requirements Privacy Notice</a
-      >
+      <a href="/legal-requirements-privacy-notice/" class="text-lg font-bold text-base-content">
+        Legal Requirements Privacy Notice
+      </a>
       <div class="flex items-center gap-1">
         <a href="/legal-requirements-privacy-notice/" class={navClass('/')}>Welcome</a>
 
         <a
           href="/legal-requirements-privacy-notice/legal-requirements-privacy-notices/new"
-          class={navClass('/legal-requirements-privacy-notices/new')}>New acknowledgment</a
+          class={navClass('/legal-requirements-privacy-notices/new')}
         >
+          New acknowledgment
+        </a>
         <a
           href="/legal-requirements-privacy-notice/legal-requirements-privacy-notices"
-          class={navClass('/legal-requirements-privacy-notices')}>Dashboard</a
+          class={navClass('/legal-requirements-privacy-notices')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

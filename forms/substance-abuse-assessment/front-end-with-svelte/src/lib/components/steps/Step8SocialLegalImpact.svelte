@@ -36,16 +36,16 @@
   <Field label="Has employment been affected by substance use?">
     <RadioGroup label="Has employment been affected by substance use?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="employmentAffected"
             value={opt.value}
             bind:group={s.employmentAffected}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -101,16 +101,16 @@
   <Field label="Children safeguarding concerns?">
     <RadioGroup label="Children safeguarding concerns?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="childrenSafeguardingConcerns"
             value={opt.value}
             bind:group={s.childrenSafeguardingConcerns}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -127,16 +127,16 @@
   <Field label="Criminal record?">
     <RadioGroup label="Criminal record?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="criminalRecord"
             value={opt.value}
             bind:group={s.criminalRecord}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -153,16 +153,16 @@
   <Field label="Current legal issues?">
     <RadioGroup label="Current legal issues?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="currentLegalIssues"
             value={opt.value}
             bind:group={s.currentLegalIssues}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -179,16 +179,16 @@
   <Field label="DUI / DWI history?">
     <RadioGroup label="DUI / DWI history?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="duiDwiHistory"
             value={opt.value}
             bind:group={s.duiDwiHistory}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -196,16 +196,16 @@
   <Field label="Financial difficulties?">
     <RadioGroup label="Financial difficulties?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="financialDifficulties"
             value={opt.value}
             bind:group={s.financialDifficulties}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -213,16 +213,16 @@
   <Field label="Domestic violence involvement?">
     <RadioGroup label="Domestic violence involvement?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="domesticViolence"
             value={opt.value}
             bind:group={s.domesticViolence}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

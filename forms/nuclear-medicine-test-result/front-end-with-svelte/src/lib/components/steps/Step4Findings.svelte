@@ -29,27 +29,27 @@
 
   <Field label="Structured findings">
     <CheckboxGroup label="Structured findings">
-      <label
-        ><CheckboxInput label="Abnormal uptake" bind:checked={d.abnormalUptake} /> Abnormal uptake</label
-      >
-      <label
-        ><CheckboxInput label="Metastatic pattern" bind:checked={d.metastaticPattern} /> Metastatic pattern</label
-      >
-      <label
-        ><CheckboxInput label="Perfusion defect" bind:checked={d.perfusionDefect} /> Perfusion defect</label
-      >
-      <label
-        ><CheckboxInput label="Photopenic area" bind:checked={d.photopenicArea} /> Photopenic area</label
-      >
-      <label
-        ><CheckboxInput
+      <label>
+        <CheckboxInput label="Abnormal uptake" bind:checked={d.abnormalUptake} /> Abnormal uptake
+      </label>
+      <label>
+        <CheckboxInput label="Metastatic pattern" bind:checked={d.metastaticPattern} /> Metastatic pattern
+      </label>
+      <label>
+        <CheckboxInput label="Perfusion defect" bind:checked={d.perfusionDefect} /> Perfusion defect
+      </label>
+      <label>
+        <CheckboxInput label="Photopenic area" bind:checked={d.photopenicArea} /> Photopenic area
+      </label>
+      <label>
+        <CheckboxInput
           label="No significant abnormality"
           bind:checked={d.noSignificantAbnormality}
-        /> No significant abnormality</label
-      >
-      <label
-        ><CheckboxInput label="Incidental finding" bind:checked={d.incidentalFinding} /> Incidental finding</label
-      >
+        /> No significant abnormality
+      </label>
+      <label>
+        <CheckboxInput label="Incidental finding" bind:checked={d.incidentalFinding} /> Incidental finding
+      </label>
     </CheckboxGroup>
   </Field>
 

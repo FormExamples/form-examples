@@ -109,7 +109,7 @@ Where carriers diverge, the most conservative window is used:
 
 - Rust edition 2024
 - Axum 0.16 framework on axum 0.8
-- sqlx 1.1 with PostgreSQL 18
+- sqlx 1.1 with PostgreSQL 19
 - a JSON API (no server-rendered templates)
 - `serde(rename_all = "camelCase")` for front-end interop
 

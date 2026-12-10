@@ -112,8 +112,9 @@
           data-variant="secondary"
           onclick={() =>
             goto(`/wells-score-for-pulmonary-embolism/wells-score-for-pulmonary-embolisms/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -172,8 +173,10 @@
                 <span
                   class="rounded-full border px-2 py-0.5 text-xs font-bold {pointColor(
                     result.criterionPoints[row.points]
-                  )}">{result.criterionPoints[row.points]}</span
+                  )}"
                 >
+                  {result.criterionPoints[row.points]}
+                </span>
               </td>
             </tr>
           {/each}

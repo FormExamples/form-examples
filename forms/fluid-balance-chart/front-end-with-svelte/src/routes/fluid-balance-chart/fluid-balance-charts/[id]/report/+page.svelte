@@ -67,8 +67,10 @@
         <Button data-variant="secondary" onclick={() => window.print()}>Print</Button>
         <Button
           data-variant="secondary"
-          onclick={() => goto(`/fluid-balance-chart/fluid-balance-charts/${id}`)}>Edit</Button
+          onclick={() => goto(`/fluid-balance-chart/fluid-balance-charts/${id}`)}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -103,9 +105,9 @@
             <td class="py-2">{formatSignedMl(result.netBalanceMl)}</td>
           </tr>
           <tr class="border-b border-base-200">
-            <th class="py-2 pr-4 text-left font-medium text-base-content/70"
-              >Charting period observed</th
-            >
+            <th class="py-2 pr-4 text-left font-medium text-base-content/70">
+              Charting period observed
+            </th>
             <td class="py-2">{result.hoursObserved} h</td>
           </tr>
           <tr class="border-b border-base-200">
@@ -134,9 +136,9 @@
           <tbody>
             {#each intakeCategories as [cat, ml] (cat)}
               <tr class="border-b border-base-200">
-                <th class="py-2 pr-4 text-left font-medium text-base-content/70"
-                  >{categoryLabel(cat as never)}</th
-                >
+                <th class="py-2 pr-4 text-left font-medium text-base-content/70">
+                  {categoryLabel(cat as never)}
+                </th>
                 <td class="py-2">{ml} mL</td>
               </tr>
             {/each}
@@ -155,9 +157,9 @@
           <tbody>
             {#each outputCategories as [cat, ml] (cat)}
               <tr class="border-b border-base-200">
-                <th class="py-2 pr-4 text-left font-medium text-base-content/70"
-                  >{categoryLabel(cat as never)}</th
-                >
+                <th class="py-2 pr-4 text-left font-medium text-base-content/70">
+                  {categoryLabel(cat as never)}
+                </th>
                 <td class="py-2">{ml} mL</td>
               </tr>
             {/each}

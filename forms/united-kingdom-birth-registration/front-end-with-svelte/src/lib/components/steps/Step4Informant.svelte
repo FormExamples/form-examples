@@ -88,9 +88,9 @@
       <option value="uk-birth-or-adoption-certificate">UK birth or adoption certificate</option>
       <option value="biometric-immigration-document">UK biometric immigration document</option>
       <option value="uk-travel-document">UK travel document (leave to enter or remain)</option>
-      <option value="refugee-or-stateless-travel-document"
-        >Refugee or stateless person travel document</option
-      >
+      <option value="refugee-or-stateless-travel-document">
+        Refugee or stateless person travel document
+      </option>
       <option value="eu-identity-card">EU Member State identity card</option>
       <option value="proof-of-age-card">National Proof of Age Standards Scheme card</option>
       <option value="none">None of these</option>

@@ -69,8 +69,9 @@
           data-variant="secondary"
           onclick={() =>
             goto(`/parkland-formula-for-burns/parkland-formula-for-burns-calculations/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -102,10 +103,10 @@
         </p>
       {:else}
         <p class="text-sm text-base-content/80">
-          Commence crystalloid at the first-phase rate below and <strong
-            >titrate to a urine output of 0.5-1.0 mL/kg/h</strong
-          >. The Parkland volume is a starting estimate only and does not replace specialist burns
-          advice.
+          Commence crystalloid at the first-phase rate below and <strong>
+            titrate to a urine output of 0.5-1.0 mL/kg/h
+          </strong>. The Parkland volume is a starting estimate only and does not replace specialist
+          burns advice.
         </p>
       {/if}
     </div>

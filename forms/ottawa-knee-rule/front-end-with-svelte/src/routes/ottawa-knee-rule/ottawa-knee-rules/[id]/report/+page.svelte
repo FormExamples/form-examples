@@ -102,8 +102,10 @@
         <Button data-variant="secondary" onclick={() => window.print()}>Print</Button>
         <Button
           data-variant="secondary"
-          onclick={() => goto(`/ottawa-knee-rule/ottawa-knee-rules/${id}`)}>Edit</Button
+          onclick={() => goto(`/ottawa-knee-rule/ottawa-knee-rules/${id}`)}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -161,8 +163,10 @@
                 <span
                   class="rounded-full border px-2 py-0.5 text-xs font-bold {criterionColor(
                     row.present
-                  )}">{row.present ? 'Present' : 'Absent'}</span
+                  )}"
                 >
+                  {row.present ? 'Present' : 'Absent'}
+                </span>
               </td>
             </tr>
           {/each}

@@ -52,8 +52,8 @@
   <Field label="How has the condition been changing?" required>
     <RadioGroup label="Progression">
       {#each progressionOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="progression"
@@ -61,8 +61,8 @@
             bind:group={c.progression}
             required
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

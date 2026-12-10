@@ -55,16 +55,16 @@
   <Field label="Is the disease progressing?">
     <RadioGroup label="Is the disease progressing?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="diseaseProgressing"
             value={opt.value}
             bind:group={d.diseaseProgressing}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -85,16 +85,16 @@
   >
     <RadioGroup label="Surprise question">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="surpriseQuestion"
             value={opt.value}
             bind:group={d.surpriseQuestion}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

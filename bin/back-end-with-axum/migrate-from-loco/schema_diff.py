@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import subprocess,sys,glob,os,re,concurrent.futures as cf
 SP=sys.argv[1]; ROOT=sys.argv[2]
-PG=os.path.expanduser('~/.local/share/mise/installs/postgres/18/bin')
+PG=os.path.expanduser('~/.local/share/mise/installs/postgres/19/bin')
 A=['-h','127.0.0.1','-p','55432','-U','postgres']
 def run(c,**k): return subprocess.run(c,capture_output=True,text=True,**k)
 def dump(db):

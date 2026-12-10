@@ -66,8 +66,9 @@
         <Button
           data-variant="secondary"
           onclick={() => goto(`/endometriosis-assessment/endometriosis-assessments/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -79,9 +80,9 @@
       <div class="mt-2 flex flex-wrap justify-center gap-6 text-sm">
         <span>{asrmStageLabel(result.asrmStage)}</span>
         <span>ASRM points: {result.asrmPoints}</span>
-        {#if result.ehp30Score !== null}<span
-            >EHP-30: {result.ehp30Score} ({ehp30Label(result.ehp30Score)})</span
-          >{/if}
+        {#if result.ehp30Score !== null}<span>
+            EHP-30: {result.ehp30Score} ({ehp30Label(result.ehp30Score)})
+          </span>{/if}
       </div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}

@@ -17,16 +17,16 @@
   <Field label="Vision impairment?">
     <RadioGroup label="Vision impairment?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="visionImpairment"
             value={opt.value}
             bind:group={v.visionImpairment}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -34,16 +34,16 @@
     <Field label="Vision corrected with glasses or contact lenses?">
       <RadioGroup label="Vision corrected with glasses or contact lenses?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="visionCorrected"
               value={opt.value}
               bind:group={v.visionCorrected}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -52,80 +52,80 @@
   <Field label="Hearing impairment?">
     <RadioGroup label="Hearing impairment?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="hearingImpairment"
             value={opt.value}
             bind:group={v.hearingImpairment}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
   <Field label="Peripheral neuropathy (loss of sensation in the feet)?">
     <RadioGroup label="Peripheral neuropathy?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="peripheralNeuropathy"
             value={opt.value}
             bind:group={v.peripheralNeuropathy}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
   <Field label="Cataracts?">
     <RadioGroup label="Cataracts?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="cataracts"
             value={opt.value}
             bind:group={v.cataracts}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
   <Field label="Glaucoma?">
     <RadioGroup label="Glaucoma?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="glaucoma"
             value={opt.value}
             bind:group={v.glaucoma}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
   <Field label="Macular degeneration?">
     <RadioGroup label="Macular degeneration?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="macularDegeneration"
             value={opt.value}
             bind:group={v.macularDegeneration}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

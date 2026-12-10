@@ -18,16 +18,16 @@
   <Field label="Do you experience chest pain?">
     <RadioGroup label="Do you experience chest pain?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="chestPain"
             value={opt.value}
             bind:group={c.chestPain}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -96,16 +96,16 @@
     <Field label="Unstable angina (pain at rest or worsening pattern)?">
       <RadioGroup label="Unstable angina (pain at rest or worsening pattern)?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="unstableAngina"
               value={opt.value}
               bind:group={c.unstableAngina}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>

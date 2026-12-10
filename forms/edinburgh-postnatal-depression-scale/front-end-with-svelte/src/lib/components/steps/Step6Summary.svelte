@@ -27,15 +27,16 @@
         {bandLabel(grade.band)}
       </span>
       {#if missing > 0}
-        <span class="text-sm text-base-content/60"
-          >({missing} item{missing === 1 ? '' : 's'} still unanswered)</span
-        >
+        <span class="text-sm text-base-content/60">
+          ({missing} item{missing === 1 ? '' : 's'} still unanswered)
+        </span>
       {/if}
       {#if grade.selfHarmFlag}
         <span
           class="inline-block rounded-full border px-3 py-1 text-sm font-bold bg-error text-error-content border-error"
-          >Self-harm flag raised</span
         >
+          Self-harm flag raised
+        </span>
       {/if}
     </span>
   </Field>

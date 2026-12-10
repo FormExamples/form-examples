@@ -37,17 +37,21 @@
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
       <a
         href="/qrisk3-cardiovascular-disease-risk-score/"
-        class="text-lg font-bold text-base-content">QRISK3</a
+        class="text-lg font-bold text-base-content"
       >
+        QRISK3
+      </a>
       <div class="flex items-center gap-1">
         <a href="/qrisk3-cardiovascular-disease-risk-score/" class={navClass('/')}>Welcome</a>
         <a
           href="/qrisk3-cardiovascular-disease-risk-score/{plural}/new"
-          class={navClass(`/${plural}/new`)}>New assessment</a
+          class={navClass(`/${plural}/new`)}
         >
-        <a href="/qrisk3-cardiovascular-disease-risk-score/{plural}" class={navClass(`/${plural}`)}
-          >Dashboard</a
-        >
+          New assessment
+        </a>
+        <a href="/qrisk3-cardiovascular-disease-risk-score/{plural}" class={navClass(`/${plural}`)}>
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

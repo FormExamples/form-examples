@@ -71,8 +71,9 @@
           data-variant="secondary"
           onclick={() =>
             goto(`/abdominal-aortic-aneurysm-screening/abdominal-aortic-aneurysm-screenings/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>

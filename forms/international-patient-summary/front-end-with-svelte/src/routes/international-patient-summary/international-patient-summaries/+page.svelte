@@ -82,8 +82,10 @@
     <a
       href="/international-patient-summary/international-patient-summaries/new"
       class="button"
-      data-variant="primary">New IPS</a
+      data-variant="primary"
     >
+      New IPS
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

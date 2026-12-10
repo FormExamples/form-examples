@@ -45,16 +45,16 @@
     <Field label="Vestibular rehabilitation indicated?">
       <RadioGroup label="Vestibular rehabilitation indicated?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="vestibularRehabIndicated"
               value={opt.value}
               bind:group={c.vestibularRehabIndicated}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -64,32 +64,32 @@
     <Field label="ENT referral?">
       <RadioGroup label="ENT referral?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="entReferral"
               value={opt.value}
               bind:group={c.ent_referral}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
     <Field label="Neurology referral?">
       <RadioGroup label="Neurology referral?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="neurologyReferral"
               value={opt.value}
               bind:group={c.neurologyReferral}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>

@@ -15,29 +15,29 @@
 <Fieldset legend="Demographics">
   <p class="hint">Basic patient information.</p>
   <div class="field-grid">
-    <Field label="First Name" required inputId="firstName"
-      ><TextInput id="firstName" label="First Name" required bind:value={d.firstName} /></Field
-    >
-    <Field label="Last Name" required inputId="lastName"
-      ><TextInput id="lastName" label="Last Name" required bind:value={d.lastName} /></Field
-    >
+    <Field label="First Name" required inputId="firstName">
+      <TextInput id="firstName" label="First Name" required bind:value={d.firstName} />
+    </Field>
+    <Field label="Last Name" required inputId="lastName">
+      <TextInput id="lastName" label="Last Name" required bind:value={d.lastName} />
+    </Field>
   </div>
-  <Field label="Date of Birth" required inputId="dob"
-    ><DateInput id="dob" label="Date of Birth" required bind:value={d.dateOfBirth} /></Field
-  >
+  <Field label="Date of Birth" required inputId="dob">
+    <DateInput id="dob" label="Date of Birth" required bind:value={d.dateOfBirth} />
+  </Field>
   <Field label="Sex" required>
     <RadioGroup label="Sex">
       {#each sexOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="sex"
             value={opt.value}
             bind:group={d.sex}
             required
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

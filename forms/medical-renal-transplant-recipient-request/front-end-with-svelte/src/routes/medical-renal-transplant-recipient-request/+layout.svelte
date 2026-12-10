@@ -35,19 +35,25 @@
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
       <a
         href="/medical-renal-transplant-recipient-request/"
-        class="text-lg font-bold text-base-content">Renal Transplant Recipient Request</a
+        class="text-lg font-bold text-base-content"
       >
+        Renal Transplant Recipient Request
+      </a>
       <div class="flex items-center gap-1">
         <a href="/medical-renal-transplant-recipient-request/" class={navClass('/')}>Welcome</a>
 
         <a
           href="/medical-renal-transplant-recipient-request/medical-renal-transplant-recipient-requests/new"
-          class={navClass('/medical-renal-transplant-recipient-requests/new')}>New request</a
+          class={navClass('/medical-renal-transplant-recipient-requests/new')}
         >
+          New request
+        </a>
         <a
           href="/medical-renal-transplant-recipient-request/medical-renal-transplant-recipient-requests"
-          class={navClass('/medical-renal-transplant-recipient-requests')}>Dashboard</a
+          class={navClass('/medical-renal-transplant-recipient-requests')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

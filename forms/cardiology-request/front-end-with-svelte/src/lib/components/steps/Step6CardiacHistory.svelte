@@ -12,27 +12,27 @@
 
   <Field label="History and risk factors">
     <CheckboxGroup label="History and risk factors">
-      <label
-        ><CheckboxInput
+      <label>
+        <CheckboxInput
           label="Known coronary artery disease"
           bind:checked={d.knownCoronaryArteryDisease}
-        /> Known coronary artery disease</label
-      >
-      <label
-        ><CheckboxInput label="Previous myocardial infarction" bind:checked={d.previousMi} /> Previous
-        myocardial infarction</label
-      >
-      <label
-        ><CheckboxInput label="Established heart failure" bind:checked={d.heartFailure} /> Established
-        heart failure</label
-      >
-      <label
-        ><CheckboxInput label="Valve disease" bind:checked={d.valveDisease} /> Valve disease</label
-      >
+        /> Known coronary artery disease
+      </label>
+      <label>
+        <CheckboxInput label="Previous myocardial infarction" bind:checked={d.previousMi} /> Previous
+        myocardial infarction
+      </label>
+      <label>
+        <CheckboxInput label="Established heart failure" bind:checked={d.heartFailure} /> Established
+        heart failure
+      </label>
+      <label>
+        <CheckboxInput label="Valve disease" bind:checked={d.valveDisease} /> Valve disease
+      </label>
       <label><CheckboxInput label="Arrhythmia" bind:checked={d.arrhythmia} /> Arrhythmia</label>
-      <label
-        ><CheckboxInput label="Hypertension" bind:checked={d.hypertension} /> Hypertension</label
-      >
+      <label>
+        <CheckboxInput label="Hypertension" bind:checked={d.hypertension} /> Hypertension
+      </label>
       <label><CheckboxInput label="Diabetes" bind:checked={d.diabetes} /> Diabetes</label>
     </CheckboxGroup>
   </Field>

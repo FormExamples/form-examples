@@ -29,8 +29,9 @@
       <option value="">— Select —</option>
       <option value="1">I — no limitation of ordinary activity</option>
       <option value="2">II — slight limitation; comfortable at rest</option>
-      <option value="3">III — marked limitation; less than ordinary activity causes symptoms</option
-      >
+      <option value="3">
+        III — marked limitation; less than ordinary activity causes symptoms
+      </option>
       <option value="4">IV — symptoms at rest</option>
     </Select>
   </Field>

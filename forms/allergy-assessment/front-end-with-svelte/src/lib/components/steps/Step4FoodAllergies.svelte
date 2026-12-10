@@ -19,16 +19,16 @@
   <Field label="Do you have any food allergies?">
     <RadioGroup label="Do you have any food allergies?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="hasFoodAllergies"
             value={opt.value}
             bind:group={f.hasFoodAllergies}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -51,16 +51,16 @@
     <Field label="Oral allergy syndrome?">
       <RadioGroup label="Oral allergy syndrome?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="oralAllergy"
               value={opt.value}
               bind:group={f.oralAllergySyndrome}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>

@@ -129,16 +129,16 @@
   <Field label="Intravenous (IV) drug use?">
     <RadioGroup label="Intravenous (IV) drug use?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="ivDrugUse"
             value={opt.value}
             bind:group={s.ivDrugUse}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -147,16 +147,16 @@
     <Field label="Needle sharing?">
       <RadioGroup label="Needle sharing?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="needleSharing"
               value={opt.value}
               bind:group={s.needleSharing}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>

@@ -23,15 +23,15 @@
   <Field label="Do you have a history of seizures?">
     <RadioGroup label="Seizure history">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="seizureHistory"
             value={opt.value}
             bind:group={s.seizureHistory}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -74,15 +74,15 @@
     <Field label="Do you experience an aura before seizures?">
       <RadioGroup label="Seizure aura">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="seizureAura"
               value={opt.value}
               bind:group={s.aura}
-            />{opt.label}</label
-          >
+            />{opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -110,15 +110,15 @@
     <Field label="History of status epilepticus?">
       <RadioGroup label="Status epilepticus">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="statusEpilepticus"
               value={opt.value}
               bind:group={s.statusEpilepticus}
-            />{opt.label}</label
-          >
+            />{opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>

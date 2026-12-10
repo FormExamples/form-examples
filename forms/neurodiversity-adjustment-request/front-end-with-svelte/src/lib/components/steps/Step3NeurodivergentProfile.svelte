@@ -19,19 +19,18 @@
       <label><CheckboxInput label="ADHD" bind:checked={d.conditionAdhd} /> ADHD</label>
       <label><CheckboxInput label="Autism" bind:checked={d.conditionAutism} /> Autism</label>
       <label><CheckboxInput label="Dyslexia" bind:checked={d.conditionDyslexia} /> Dyslexia</label>
-      <label
-        ><CheckboxInput label="Dyspraxia" bind:checked={d.conditionDyspraxia} /> Dyspraxia</label
-      >
-      <label
-        ><CheckboxInput label="Dyscalculia" bind:checked={d.conditionDyscalculia} /> Dyscalculia</label
-      >
-      <label
-        ><CheckboxInput label="Tourette's syndrome" bind:checked={d.conditionTourettes} /> Tourette's
-        syndrome</label
-      >
-      <label
-        ><CheckboxInput label="Other neurodivergence" bind:checked={d.conditionOther} /> Other neurodivergence</label
-      >
+      <label>
+        <CheckboxInput label="Dyspraxia" bind:checked={d.conditionDyspraxia} /> Dyspraxia
+      </label>
+      <label>
+        <CheckboxInput label="Dyscalculia" bind:checked={d.conditionDyscalculia} /> Dyscalculia
+      </label>
+      <label>
+        <CheckboxInput label="Tourette's syndrome" bind:checked={d.conditionTourettes} /> Tourette's syndrome
+      </label>
+      <label>
+        <CheckboxInput label="Other neurodivergence" bind:checked={d.conditionOther} /> Other neurodivergence
+      </label>
     </CheckboxGroup>
   </Field>
 

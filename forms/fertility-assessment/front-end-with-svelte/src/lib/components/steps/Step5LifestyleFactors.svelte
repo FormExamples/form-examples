@@ -69,16 +69,16 @@
   <Field label="Tobacco / smoking status">
     <RadioGroup label="Tobacco / smoking status">
       {#each tobaccoOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="tobaccoStatus"
             value={opt.value}
             bind:group={l.tobaccoStatus}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -97,16 +97,16 @@
   <Field label="Alcohol intake">
     <RadioGroup label="Alcohol intake">
       {#each alcoholOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="alcoholLevel"
             value={opt.value}
             bind:group={l.alcoholLevel}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -123,16 +123,16 @@
   <Field label="Caffeine intake">
     <RadioGroup label="Caffeine intake">
       {#each caffeineOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="caffeineLevel"
             value={opt.value}
             bind:group={l.caffeineLevel}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -140,16 +140,16 @@
   <Field label="Recreational drug use?">
     <RadioGroup label="Recreational drug use?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="recreationalDrugs"
             value={opt.value}
             bind:group={l.recreationalDrugs}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -180,16 +180,16 @@
   <Field label="Occupational hazards (heat, chemicals, radiation)?">
     <RadioGroup label="Occupational hazards (heat, chemicals, radiation)?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="occupationalHazards"
             value={opt.value}
             bind:group={l.occupationalHazards}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

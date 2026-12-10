@@ -9,19 +9,20 @@ version = "0.1.0"
 edition = "2021"
 rust-version.workspace = true
 publish = false
+autotests = false
 description = "Inpatient Clinical Note back-end JSON API"
 default-run = "inpatient_clinical_note-cli"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [workspace.dependencies]
-axa = { version = "0.20", features = ["cursor-pagination", "postgres-sqlx", "queue", "ratelimit"] }
+axa = { version = "0.26", features = ["cursor-pagination", "post-quantum-cryptography", "postgres-sqlx", "queue", "ratelimit"] }
 
 [dependencies]
 axa = { workspace = true }
 rust_decimal = { version = "1", features = ["serde", "serde-float"] }
 serde-saphyr = "2"
-sqlx = { version = "0.9", default-features = false, features = ["derive", "json", "macros", "migrate", "postgres", "runtime-tokio", "rust_decimal", "tls-rustls-ring-webpki", "uuid"] }
+sqlx = { version = "0.9", default-features = false, features = ["derive", "json", "macros", "migrate", "postgres", "runtime-tokio", "rust_decimal", "tls-rustls-aws-lc-rs", "uuid"] }
 thiserror = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1" }
@@ -49,9 +50,14 @@ path = "src/inpatient_clinical_note/bin/main.rs"
 required-features = []
 
 [dev-dependencies]
-axa-test = "0.11"
+axa-test = "0.17"
 serial_test = { version = "4.0.1" }
 insta = { version = "1.49", features = ["redactions", "yaml", "filters"] }
+
+# One integration-test binary (bin/axum-tests-main): the files in tests/ are its modules.
+[[test]]
+name = "main"
+path = "tests/main.rs"
 
 [lib]
 path = "src/inpatient_clinical_note/lib.rs"

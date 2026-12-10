@@ -57,16 +57,16 @@
   <Field label="Cervical lymphadenopathy?">
     <RadioGroup label="Cervical lymphadenopathy?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="cervicalLymphadenopathy"
             value={opt.value}
             bind:group={n.cervicalLymphadenopathy}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -86,16 +86,16 @@
   <Field label="Thyroid enlarged?">
     <RadioGroup label="Thyroid enlarged?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="thyroidEnlarged"
             value={opt.value}
             bind:group={n.thyroidEnlarged}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -103,16 +103,16 @@
   <Field label="Neck mass?">
     <RadioGroup label="Neck mass?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="neckMass"
             value={opt.value}
             bind:group={n.neckMass}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

@@ -83,8 +83,10 @@
     <a
       href="/architecture-decision-record/architecture-decision-records/new"
       class="button"
-      data-variant="primary">New record</a
+      data-variant="primary"
     >
+      New record
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

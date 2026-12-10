@@ -12,26 +12,26 @@
 
   <Field label="Who did you last see for the treatment of this condition?" required>
     <RadioGroup label="Last seen">
-      <label
-        ><input
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="lastSeen"
           value="gp"
           bind:group={t.lastSeen}
           required
-        /> GP</label
-      >
-      <label
-        ><input
+        /> GP
+      </label>
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="lastSeen"
           value="consultant"
           bind:group={t.lastSeen}
           required
-        /> Consultant</label
-      >
+        /> Consultant
+      </label>
     </RadioGroup>
   </Field>
 

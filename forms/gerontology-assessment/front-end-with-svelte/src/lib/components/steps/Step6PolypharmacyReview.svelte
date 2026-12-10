@@ -18,66 +18,66 @@
 <Fieldset legend="Polypharmacy Review">
   <p class="hint">Medication count, high-risk medications, Beers criteria, and adherence.</p>
 
-  <Field label="Total number of regular medications" inputId="numberOfMedications"
-    ><NumberInput
+  <Field label="Total number of regular medications" inputId="numberOfMedications">
+    <NumberInput
       id="numberOfMedications"
       label="Number of medications"
       min={0}
       max={50}
       bind:value={p.numberOfMedications}
-    /></Field
-  >
+    />
+  </Field>
 
   <Field label="Are there any high-risk medications (e.g., anticoagulants, sedatives, opioids)?">
-    <RadioGroup label="High-risk medications"
-      >{#each yesNo as opt (opt.value)}<label
-          ><input
+    <RadioGroup label="High-risk medications">
+      {#each yesNo as opt (opt.value)}<label>
+          <input
             type="radio"
             class="radio-input"
             name="highRiskMedications"
             value={opt.value}
             bind:group={p.highRiskMedications}
           />
-          {opt.label}</label
-        >{/each}</RadioGroup
-    >
+          {opt.label}
+        </label>{/each}
+    </RadioGroup>
   </Field>
   {#if p.highRiskMedications === 'yes'}
-    <Field label="High-risk medication details" inputId="highRiskMedicationDetails"
-      ><TextAreaInput
+    <Field label="High-risk medication details" inputId="highRiskMedicationDetails">
+      <TextAreaInput
         id="highRiskMedicationDetails"
         label="High-risk details"
         rows={3}
         placeholder="List the high-risk medications"
         bind:value={p.highRiskMedicationDetails}
-      /></Field
-    >
+      />
+    </Field>
   {/if}
 
   <Field label="Any Beers criteria flags (potentially inappropriate medications for older adults)?">
-    <RadioGroup label="Beers criteria flags"
-      >{#each yesNo as opt (opt.value)}<label
-          ><input
+    <RadioGroup label="Beers criteria flags">
+      {#each yesNo as opt (opt.value)}<label>
+          <input
             type="radio"
             class="radio-input"
             name="beersCriteriaFlags"
             value={opt.value}
             bind:group={p.beersCriteriaFlags}
           />
-          {opt.label}</label
-        >{/each}</RadioGroup
-    >
+          {opt.label}
+        </label>{/each}
+    </RadioGroup>
   </Field>
   {#if p.beersCriteriaFlags === 'yes'}
-    <Field label="Beers criteria details" inputId="beersCriteriaDetails"
-      ><TextAreaInput
+    <Field label="Beers criteria details" inputId="beersCriteriaDetails">
+      <TextAreaInput
         id="beersCriteriaDetails"
         label="Beers details"
         rows={3}
         placeholder="List the flagged medications"
         bind:value={p.beersCriteriaDetails}
-      /></Field
-    >
+      />
+    </Field>
   {/if}
 
   <Field label="Medication Adherence" inputId="medicationAdherence">

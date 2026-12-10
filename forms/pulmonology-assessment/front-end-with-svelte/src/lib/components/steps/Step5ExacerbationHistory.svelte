@@ -48,16 +48,16 @@
   <Field label="Have you ever been intubated (placed on a ventilator) for a breathing crisis?">
     <RadioGroup label="Intubation history">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="intubation"
             value={opt.value}
             bind:group={e.intubationHistory}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

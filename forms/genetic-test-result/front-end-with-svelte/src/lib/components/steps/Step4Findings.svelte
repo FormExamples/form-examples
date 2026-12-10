@@ -40,9 +40,9 @@
       <option value="">Select…</option>
       <option value="pathogenic">Pathogenic (Class 5)</option>
       <option value="likely-pathogenic">Likely pathogenic (Class 4)</option>
-      <option value="variant-uncertain-significance"
-        >Variant of uncertain significance (Class 3)</option
-      >
+      <option value="variant-uncertain-significance">
+        Variant of uncertain significance (Class 3)
+      </option>
       <option value="likely-benign">Likely benign (Class 2)</option>
       <option value="benign">Benign (Class 1)</option>
       <option value="no-variant-detected">No variant detected</option>
@@ -61,30 +61,30 @@
 
   <Field label="Structured findings">
     <CheckboxGroup label="Structured findings">
-      <label
-        ><CheckboxInput
+      <label>
+        <CheckboxInput
           label="Pathogenic / likely-pathogenic variant found"
           bind:checked={d.pathogenicVariantFound}
-        /> Pathogenic / likely-pathogenic variant found</label
-      >
-      <label
-        ><CheckboxInput label="Variant of uncertain significance found" bind:checked={d.vusFound} /> Variant
-        of uncertain significance found</label
-      >
-      <label
-        ><CheckboxInput label="Carrier status positive" bind:checked={d.carrierStatusPositive} /> Carrier
-        status positive</label
-      >
-      <label
-        ><CheckboxInput label="Secondary / incidental finding" bind:checked={d.secondaryFinding} /> Secondary
-        / incidental finding</label
-      >
-      <label
-        ><CheckboxInput
+        /> Pathogenic / likely-pathogenic variant found
+      </label>
+      <label>
+        <CheckboxInput label="Variant of uncertain significance found" bind:checked={d.vusFound} /> Variant
+        of uncertain significance found
+      </label>
+      <label>
+        <CheckboxInput label="Carrier status positive" bind:checked={d.carrierStatusPositive} /> Carrier
+        status positive
+      </label>
+      <label>
+        <CheckboxInput label="Secondary / incidental finding" bind:checked={d.secondaryFinding} /> Secondary
+        / incidental finding
+      </label>
+      <label>
+        <CheckboxInput
           label="No clinically significant variant"
           bind:checked={d.noClinicallySignificantVariant}
-        /> No clinically significant variant</label
-      >
+        /> No clinically significant variant
+      </label>
     </CheckboxGroup>
   </Field>
 

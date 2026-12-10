@@ -82,8 +82,10 @@
     <a
       href="/emergency-medical-technician-psychomotor-examination/{plural}/new"
       class="button"
-      data-variant="primary">New examination</a
+      data-variant="primary"
     >
+      New examination
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

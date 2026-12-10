@@ -65,16 +65,16 @@
   <Field label="Interested in counselling?">
     <RadioGroup label="Interested in counselling?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="interestedInCounselling"
             value={opt.value}
             bind:group={g.interestedInCounselling}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -82,16 +82,16 @@
   <Field label="Interested in medication?">
     <RadioGroup label="Interested in medication?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="interestedInMedication"
             value={opt.value}
             bind:group={g.interestedInMedication}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -99,16 +99,16 @@
   <Field label="Interested in self-help groups?">
     <RadioGroup label="Interested in self-help groups?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="interestedInSelfHelp"
             value={opt.value}
             bind:group={g.interestedInSelfHelp}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -125,16 +125,16 @@
   <Field label="Support network available?">
     <RadioGroup label="Support network available?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="supportNetworkAvailable"
             value={opt.value}
             bind:group={g.supportNetworkAvailable}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -160,16 +160,16 @@
   <Field label="Safety plan needed?">
     <RadioGroup label="Safety plan needed?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="safetyPlanNeeded"
             value={opt.value}
             bind:group={g.safetyPlanNeeded}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

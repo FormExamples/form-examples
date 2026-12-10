@@ -38,12 +38,15 @@
       <div class="flex items-center gap-1">
         <a href="/medical-fit-note/" class={navClass('')}>Welcome</a>
 
-        <a href="/medical-fit-note/medical-fit-notes/new" class={navClass('/medical-fit-notes/new')}
-          >New fit note</a
+        <a
+          href="/medical-fit-note/medical-fit-notes/new"
+          class={navClass('/medical-fit-notes/new')}
         >
-        <a href="/medical-fit-note/medical-fit-notes" class={navClass('/medical-fit-notes')}
-          >Dashboard</a
-        >
+          New fit note
+        </a>
+        <a href="/medical-fit-note/medical-fit-notes" class={navClass('/medical-fit-notes')}>
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

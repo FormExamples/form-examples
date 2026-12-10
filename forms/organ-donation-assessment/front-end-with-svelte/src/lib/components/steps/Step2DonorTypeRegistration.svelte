@@ -24,41 +24,41 @@
 
   <Field label="Donor type" required>
     <RadioGroup label="Donor type">
-      <label
-        ><input
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="donorType"
           value="living"
           bind:group={d.donorType}
           id="donorType"
-        /> Living donor</label
-      >
-      <label
-        ><input
+        /> Living donor
+      </label>
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="donorType"
           value="deceased"
           bind:group={d.donorType}
-        /> Deceased donor</label
-      >
+        /> Deceased donor
+      </label>
     </RadioGroup>
   </Field>
 
   <Field label="Registered on a donor register?">
     <RadioGroup label="Registered on a donor register?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="registeredOnDonorRegister"
             value={opt.value}
             bind:group={d.registeredOnDonorRegister}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -109,16 +109,16 @@
   <Field label="Have you previously donated organs / tissue?">
     <RadioGroup label="Have you previously donated organs / tissue?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="previousDonation"
             value={opt.value}
             bind:group={d.previousDonation}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

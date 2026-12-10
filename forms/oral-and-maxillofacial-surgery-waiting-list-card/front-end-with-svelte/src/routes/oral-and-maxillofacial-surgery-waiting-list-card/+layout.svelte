@@ -36,21 +36,26 @@
       <a
         href="/oral-and-maxillofacial-surgery-waiting-list-card/"
         class="text-lg font-bold text-base-content"
-        >Oral and Maxillofacial Surgery Waiting List Card</a
       >
+        Oral and Maxillofacial Surgery Waiting List Card
+      </a>
       <div class="flex items-center gap-1">
-        <a href="/oral-and-maxillofacial-surgery-waiting-list-card/" class={navClass('/')}
-          >Welcome</a
-        >
+        <a href="/oral-and-maxillofacial-surgery-waiting-list-card/" class={navClass('/')}>
+          Welcome
+        </a>
 
         <a
           href="/oral-and-maxillofacial-surgery-waiting-list-card/oral-and-maxillofacial-surgery-waiting-list-cards/new"
-          class={navClass('/oral-and-maxillofacial-surgery-waiting-list-cards/new')}>New card</a
+          class={navClass('/oral-and-maxillofacial-surgery-waiting-list-cards/new')}
         >
+          New card
+        </a>
         <a
           href="/oral-and-maxillofacial-surgery-waiting-list-card/oral-and-maxillofacial-surgery-waiting-list-cards"
-          class={navClass('/oral-and-maxillofacial-surgery-waiting-list-cards')}>Dashboard</a
+          class={navClass('/oral-and-maxillofacial-surgery-waiting-list-cards')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

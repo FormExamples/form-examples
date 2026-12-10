@@ -65,8 +65,10 @@
         <Button data-variant="secondary" onclick={() => window.print()}>Print</Button>
         <Button
           data-variant="secondary"
-          onclick={() => goto(`/renal-assessment/renal-assessments/${id}`)}>Edit</Button
+          onclick={() => goto(`/renal-assessment/renal-assessments/${id}`)}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -77,9 +79,9 @@
       <div class="text-3xl font-bold">{riskLevelLabel(result.riskLevel)}</div>
       <div class="mt-2 flex flex-wrap justify-center gap-6 text-sm">
         {#if result.gfrCategory}<span>{gfrCategoryLabel(result.gfrCategory)}</span>{/if}
-        {#if result.albuminuriaCategory}<span
-            >{albuminuriaCategoryLabel(result.albuminuriaCategory)}</span
-          >{/if}
+        {#if result.albuminuriaCategory}<span>
+            {albuminuriaCategoryLabel(result.albuminuriaCategory)}
+          </span>{/if}
       </div>
       <div class="mt-2 text-sm opacity-75">
         {result.egfr != null ? `eGFR ${result.egfr} mL/min/1.73 m²` : 'eGFR unavailable'} —

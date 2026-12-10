@@ -23,8 +23,8 @@
   <Field label="Is this a new prescription or a refill?" required>
     <RadioGroup label="Is this a new prescription or a refill?">
       {#each newRefill as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="isNew"
@@ -32,8 +32,8 @@
             bind:group={r.isNewPrescription}
             required
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -41,8 +41,8 @@
   <Field label="Is this an emergency request?" required>
     <RadioGroup label="Is this an emergency request?">
       {#each emergency as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="isEmergency"
@@ -50,8 +50,8 @@
             bind:group={r.isEmergency}
             required
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

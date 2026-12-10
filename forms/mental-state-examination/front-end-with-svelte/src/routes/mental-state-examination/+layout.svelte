@@ -39,12 +39,16 @@
 
         <a
           href="/mental-state-examination/mental-state-examinations/new"
-          class={navClass('/mental-state-examinations/new')}>New examination</a
+          class={navClass('/mental-state-examinations/new')}
         >
+          New examination
+        </a>
         <a
           href="/mental-state-examination/mental-state-examinations"
-          class={navClass('/mental-state-examinations')}>Dashboard</a
+          class={navClass('/mental-state-examinations')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

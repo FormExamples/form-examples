@@ -68,16 +68,16 @@
     <Field label="PTSD screening performed?">
       <RadioGroup label="PTSD screening performed?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="ptsdScreening"
               value={opt.value}
               bind:group={ps.ptsdScreening}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -101,32 +101,32 @@
     <Field label="Critical incident exposure?">
       <RadioGroup label="Critical incident exposure?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="criticalIncidentExposure"
               value={opt.value}
               bind:group={ps.criticalIncidentExposure}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
     <Field label="Critical incident debriefed?">
       <RadioGroup label="Critical incident debriefed?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="criticalIncidentDebriefed"
               value={opt.value}
               bind:group={ps.criticalIncidentDebriefed}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>

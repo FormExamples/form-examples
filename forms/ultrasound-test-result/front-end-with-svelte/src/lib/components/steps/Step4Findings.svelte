@@ -23,23 +23,23 @@
 
   <Field label="Structured findings">
     <CheckboxGroup label="Structured findings">
-      <label
-        ><CheckboxInput label="Mass or lesion" bind:checked={d.massOrLesion} /> Mass or lesion</label
-      >
+      <label>
+        <CheckboxInput label="Mass or lesion" bind:checked={d.massOrLesion} /> Mass or lesion
+      </label>
       <label><CheckboxInput label="Cyst" bind:checked={d.cyst} /> Cyst</label>
       <label><CheckboxInput label="Gallstones" bind:checked={d.gallstones} /> Gallstones</label>
-      <label
-        ><CheckboxInput label="Hydronephrosis" bind:checked={d.hydronephrosis} /> Hydronephrosis</label
-      >
+      <label>
+        <CheckboxInput label="Hydronephrosis" bind:checked={d.hydronephrosis} /> Hydronephrosis
+      </label>
       <label><CheckboxInput label="Free fluid" bind:checked={d.freeFluid} /> Free fluid</label>
       <label><CheckboxInput label="DVT present" bind:checked={d.dvtPresent} /> DVT present</label>
       <label><CheckboxInput label="Aneurysm" bind:checked={d.aneurysm} /> Aneurysm</label>
-      <label
-        ><CheckboxInput label="Organ enlargement" bind:checked={d.organEnlargement} /> Organ enlargement</label
-      >
-      <label
-        ><CheckboxInput label="Incidental finding" bind:checked={d.incidentalFinding} /> Incidental finding</label
-      >
+      <label>
+        <CheckboxInput label="Organ enlargement" bind:checked={d.organEnlargement} /> Organ enlargement
+      </label>
+      <label>
+        <CheckboxInput label="Incidental finding" bind:checked={d.incidentalFinding} /> Incidental finding
+      </label>
     </CheckboxGroup>
   </Field>
 

@@ -38,9 +38,9 @@
       <a href="/ottawa-knee-rule/" class="text-lg font-bold text-base-content">Ottawa Knee Rule</a>
       <div class="flex items-center gap-1">
         <a href="/ottawa-knee-rule/" class={navClass('/')}>Welcome</a>
-        <a href="/ottawa-knee-rule/{plural}/new" class={navClass(`/${plural}/new`)}
-          >New assessment</a
-        >
+        <a href="/ottawa-knee-rule/{plural}/new" class={navClass(`/${plural}/new`)}>
+          New assessment
+        </a>
         <a href="/ottawa-knee-rule/{plural}" class={navClass(`/${plural}`)}>Dashboard</a>
         <PickerBar
           class="ml-2"

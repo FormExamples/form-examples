@@ -48,8 +48,9 @@
   <Field label="How important is contraceptive efficacy?" inputId="efficacyPriority">
     <Select id="efficacyPriority" label="Efficacy priority" bind:value={p.efficacyPriority}>
       <option value="">-- Select --</option>
-      {#each priorityOptions as opt (opt.value)}<option value={opt.value}>{opt.label}</option
-        >{/each}
+      {#each priorityOptions as opt (opt.value)}<option value={opt.value}>
+          {opt.label}
+        </option>{/each}
     </Select>
   </Field>
 
@@ -63,8 +64,9 @@
       bind:value={p.conveniencePriority}
     >
       <option value="">-- Select --</option>
-      {#each priorityOptions as opt (opt.value)}<option value={opt.value}>{opt.label}</option
-        >{/each}
+      {#each priorityOptions as opt (opt.value)}<option value={opt.value}>
+          {opt.label}
+        </option>{/each}
     </Select>
   </Field>
 
@@ -78,8 +80,9 @@
       bind:value={p.periodControlPriority}
     >
       <option value="">-- Select --</option>
-      {#each priorityOptions as opt (opt.value)}<option value={opt.value}>{opt.label}</option
-        >{/each}
+      {#each priorityOptions as opt (opt.value)}<option value={opt.value}>
+          {opt.label}
+        </option>{/each}
     </Select>
   </Field>
 
@@ -93,24 +96,25 @@
       bind:value={p.fertilityReturnPriority}
     >
       <option value="">-- Select --</option>
-      {#each priorityOptions as opt (opt.value)}<option value={opt.value}>{opt.label}</option
-        >{/each}
+      {#each priorityOptions as opt (opt.value)}<option value={opt.value}>
+          {opt.label}
+        </option>{/each}
     </Select>
   </Field>
 
   <Field label="Hormone-free preference">
     <RadioGroup label="Hormone-free preference">
       {#each hormoneOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="hormoneFreePreference"
             value={opt.value}
             bind:group={p.hormoneFreePreference}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

@@ -33,21 +33,25 @@
 <div class="min-h-screen bg-base-200 text-base-content">
   <nav class="border-b border-base-300 bg-base-100 shadow-sm no-print">
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
-      <a href="/history-and-physical-examination/" class="text-lg font-bold text-base-content"
-        >H&P</a
-      >
+      <a href="/history-and-physical-examination/" class="text-lg font-bold text-base-content">
+        H&P
+      </a>
 
       <div class="flex items-center gap-1">
         <a href="/history-and-physical-examination/" class={navClass('/')}>Welcome</a>
 
         <a
           href="/history-and-physical-examination/history-and-physical-examinations/new"
-          class={navClass('/history-and-physical-examinations/new')}>New clerking</a
+          class={navClass('/history-and-physical-examinations/new')}
         >
+          New clerking
+        </a>
         <a
           href="/history-and-physical-examination/history-and-physical-examinations"
-          class={navClass('/history-and-physical-examinations')}>Dashboard</a
+          class={navClass('/history-and-physical-examinations')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

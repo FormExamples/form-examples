@@ -98,8 +98,10 @@
     <a
       href="/medication-reconciliation/medication-reconciliations/new"
       class="button"
-      data-variant="primary">New reconciliation</a
+      data-variant="primary"
     >
+      New reconciliation
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

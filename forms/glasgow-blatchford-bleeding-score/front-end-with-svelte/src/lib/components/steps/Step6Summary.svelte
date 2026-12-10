@@ -18,9 +18,9 @@
 
   <Field label="Live Glasgow-Blatchford score">
     <span class="inline-flex flex-wrap items-center gap-3">
-      <strong class="text-lg text-base-content"
-        >{formatScore(grade.gbsScore, grade.complete)}</strong
-      >
+      <strong class="text-lg text-base-content">
+        {formatScore(grade.gbsScore, grade.complete)}
+      </strong>
       <span
         class="inline-block rounded-full border px-3 py-1 text-sm font-bold {riskBandColor(
           grade.riskBand

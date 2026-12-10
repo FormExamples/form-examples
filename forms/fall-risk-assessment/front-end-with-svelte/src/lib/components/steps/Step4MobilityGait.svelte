@@ -46,64 +46,64 @@
   <Field label="Unsteady gait?">
     <RadioGroup label="Unsteady gait?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="unsteadyGait"
             value={opt.value}
             bind:group={g.unsteadyGait}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
   <Field label="Difficulty rising from a chair without using arms?">
     <RadioGroup label="Difficulty rising from a chair without using arms?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="difficultyRisingFromChair"
             value={opt.value}
             bind:group={g.difficultyRisingFromChair}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
   <Field label="Balance impairment on standing or turning?">
     <RadioGroup label="Balance impairment on standing or turning?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="balanceImpairment"
             value={opt.value}
             bind:group={g.balanceImpairment}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
   <Field label="Lower-extremity weakness?">
     <RadioGroup label="Lower-extremity weakness?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="weaknessLowerExtremity"
             value={opt.value}
             bind:group={g.weaknessLowerExtremity}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -111,16 +111,16 @@
   <Field label="Orthostatic hypotension on standing?">
     <RadioGroup label="Orthostatic hypotension on standing?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="orthostaticHypotension"
             value={opt.value}
             bind:group={g.orthostaticHypotension}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -128,16 +128,16 @@
     <Field label="Severe orthostatic hypotension (symptomatic / drop ≥30 mmHg systolic)?">
       <RadioGroup label="Severe orthostatic hypotension?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="orthostaticHypotensionSevere"
               value={opt.value}
               bind:group={g.orthostaticHypotensionSevere}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>

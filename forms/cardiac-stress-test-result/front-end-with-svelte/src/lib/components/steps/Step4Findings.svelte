@@ -13,33 +13,33 @@
 
   <Field label="Structured findings">
     <CheckboxGroup label="Structured findings">
-      <label
-        ><CheckboxInput label="Ischaemic ST changes induced" bind:checked={d.ischaemicStChanges} /> Ischaemic
-        ST changes induced</label
-      >
-      <label
-        ><CheckboxInput label="Chest pain induced" bind:checked={d.chestPainInduced} /> Chest pain induced</label
-      >
-      <label
-        ><CheckboxInput label="Arrhythmia induced" bind:checked={d.arrhythmiaInduced} /> Arrhythmia induced</label
-      >
-      <label
-        ><CheckboxInput label="Terminated early" bind:checked={d.terminatedEarly} /> Terminated early</label
-      >
+      <label>
+        <CheckboxInput label="Ischaemic ST changes induced" bind:checked={d.ischaemicStChanges} /> Ischaemic
+        ST changes induced
+      </label>
+      <label>
+        <CheckboxInput label="Chest pain induced" bind:checked={d.chestPainInduced} /> Chest pain induced
+      </label>
+      <label>
+        <CheckboxInput label="Arrhythmia induced" bind:checked={d.arrhythmiaInduced} /> Arrhythmia induced
+      </label>
+      <label>
+        <CheckboxInput label="Terminated early" bind:checked={d.terminatedEarly} /> Terminated early
+      </label>
     </CheckboxGroup>
   </Field>
 
   <Field label="Overall conclusion">
     <CheckboxGroup label="Overall conclusion">
-      <label
-        ><CheckboxInput label="Positive" bind:checked={d.testPositive} /> Positive (inducible ischaemia)</label
-      >
-      <label
-        ><CheckboxInput label="Negative" bind:checked={d.testNegative} /> Negative (no inducible ischaemia)</label
-      >
-      <label
-        ><CheckboxInput label="Inconclusive" bind:checked={d.testInconclusive} /> Inconclusive / non-diagnostic</label
-      >
+      <label>
+        <CheckboxInput label="Positive" bind:checked={d.testPositive} /> Positive (inducible ischaemia)
+      </label>
+      <label>
+        <CheckboxInput label="Negative" bind:checked={d.testNegative} /> Negative (no inducible ischaemia)
+      </label>
+      <label>
+        <CheckboxInput label="Inconclusive" bind:checked={d.testInconclusive} /> Inconclusive / non-diagnostic
+      </label>
     </CheckboxGroup>
   </Field>
 

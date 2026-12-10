@@ -36,27 +36,29 @@
       <strong>Right eye:</strong>
       <span
         class="inline-block px-2 py-0.5 mr-1 rounded-full bg-base-100 border border-primary text-xs"
-        >{classLabel(r.rightEyeSphereClass)}</span
       >
-      <span class="inline-block px-2 py-0.5 rounded-full bg-base-100 border border-primary text-xs"
-        >{classLabel(r.rightEyeCylinderClass)}</span
-      >
+        {classLabel(r.rightEyeSphereClass)}
+      </span>
+      <span class="inline-block px-2 py-0.5 rounded-full bg-base-100 border border-primary text-xs">
+        {classLabel(r.rightEyeCylinderClass)}
+      </span>
     </div>
     <div>
       <strong>Left eye:</strong>
       <span
         class="inline-block px-2 py-0.5 mr-1 rounded-full bg-base-100 border border-primary text-xs"
-        >{classLabel(r.leftEyeSphereClass)}</span
       >
-      <span class="inline-block px-2 py-0.5 rounded-full bg-base-100 border border-primary text-xs"
-        >{classLabel(r.leftEyeCylinderClass)}</span
-      >
+        {classLabel(r.leftEyeSphereClass)}
+      </span>
+      <span class="inline-block px-2 py-0.5 rounded-full bg-base-100 border border-primary text-xs">
+        {classLabel(r.leftEyeCylinderClass)}
+      </span>
     </div>
     <div>
       <strong>Presbyopia:</strong>
-      <span class="inline-block px-2 py-0.5 rounded-full bg-base-100 border border-primary text-xs"
-        >{classLabel(r.presbyopiaClass)}</span
-      >
+      <span class="inline-block px-2 py-0.5 rounded-full bg-base-100 border border-primary text-xs">
+        {classLabel(r.presbyopiaClass)}
+      </span>
       <strong class="ml-3">Anisometropia:</strong>
       {r.anisometropia === null ? '—' : fmtDioptres(r.anisometropia)} D
       <strong class="ml-3">Prism:</strong>
@@ -67,13 +69,16 @@
       <span
         class="inline-block px-2 py-0.5 rounded-full text-xs font-semibold {complexityClass(
           effective
-        )}">{effective}</span
+        )}"
       >
+        {effective}
+      </span>
       {#if assessment.data.grade.overrideComplexity}
         <span
           class="inline-block px-2 py-0.5 rounded-full bg-base-100 border border-primary text-xs ml-1"
-          >overridden from {r.complexity}</span
         >
+          overridden from {r.complexity}
+        </span>
       {/if}
     </div>
     <div>
@@ -81,15 +86,18 @@
       {#if r.additionalFlags.length === 0}
         <span
           class="inline-block px-2 py-0.5 rounded-full bg-base-100 border border-primary text-xs"
-          >none</span
         >
+          none
+        </span>
       {:else}
         {#each r.additionalFlags as f (f.flagId)}
           <span
             class="inline-block px-2 py-0.5 mr-1 rounded-full text-xs border {priorityClass(
               f.priority
-            )}">{f.category}</span
+            )}"
           >
+            {f.category}
+          </span>
         {/each}
       {/if}
     </div>

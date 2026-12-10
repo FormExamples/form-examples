@@ -19,16 +19,16 @@
   <Field label="Have you had a previous heart attack (myocardial infarction)?">
     <RadioGroup label="Have you had a previous heart attack (myocardial infarction)?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="prevMI"
             value={opt.value}
             bind:group={c.previousMI}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -39,16 +39,16 @@
     <Field label="Was it within the last 6 months?">
       <RadioGroup label="Was it within the last 6 months?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="recentMI"
               value={opt.value}
               bind:group={c.recentMI}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -69,16 +69,10 @@
   <Field label="Have you had PCI (stent/angioplasty)?">
     <RadioGroup label="Have you had PCI (stent/angioplasty)?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
-            type="radio"
-            class="radio-input"
-            name="pci"
-            value={opt.value}
-            bind:group={c.pci}
-          />
-          {opt.label}</label
-        >
+        <label>
+          <input type="radio" class="radio-input" name="pci" value={opt.value} bind:group={c.pci} />
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -96,16 +90,16 @@
   <Field label="Have you had CABG (bypass surgery)?">
     <RadioGroup label="Have you had CABG (bypass surgery)?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="cabg"
             value={opt.value}
             bind:group={c.cabg}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -123,16 +117,16 @@
   <Field label="Do you have any heart valve disease?">
     <RadioGroup label="Do you have any heart valve disease?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="valvular"
             value={opt.value}
             bind:group={c.valvularDisease}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -150,16 +144,16 @@
   <Field label="Have you been diagnosed with cardiomyopathy?">
     <RadioGroup label="Have you been diagnosed with cardiomyopathy?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="cardiomyopathy"
             value={opt.value}
             bind:group={c.cardiomyopathy}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -182,16 +176,16 @@
   <Field label="Have you had pericarditis?">
     <RadioGroup label="Have you had pericarditis?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="pericarditis"
             value={opt.value}
             bind:group={c.pericarditis}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

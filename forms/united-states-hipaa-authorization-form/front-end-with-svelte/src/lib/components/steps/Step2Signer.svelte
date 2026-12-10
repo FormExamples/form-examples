@@ -20,16 +20,16 @@
   <Field label="I am signing as" required>
     <RadioGroup id="signer-relationship" label="I am signing as">
       {#each relationships as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="signer-relationship"
             value={opt.value}
             bind:group={d.relationship}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

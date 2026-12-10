@@ -35,20 +35,26 @@
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
       <a
         href="/bowel-cancer-screening-with-faecal-immunochemical-test/"
-        class="text-lg font-bold text-base-content">Bowel cancer screening (FIT)</a
+        class="text-lg font-bold text-base-content"
       >
+        Bowel cancer screening (FIT)
+      </a>
       <div class="flex items-center gap-1">
-        <a href="/bowel-cancer-screening-with-faecal-immunochemical-test/" class={navClass('/')}
-          >Welcome</a
-        >
+        <a href="/bowel-cancer-screening-with-faecal-immunochemical-test/" class={navClass('/')}>
+          Welcome
+        </a>
         <a
           href="/bowel-cancer-screening-with-faecal-immunochemical-test/fit-screenings/new"
-          class={navClass('/fit-screenings/new')}>New screening</a
+          class={navClass('/fit-screenings/new')}
         >
+          New screening
+        </a>
         <a
           href="/bowel-cancer-screening-with-faecal-immunochemical-test/fit-screenings"
-          class={navClass('/fit-screenings')}>Dashboard</a
+          class={navClass('/fit-screenings')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

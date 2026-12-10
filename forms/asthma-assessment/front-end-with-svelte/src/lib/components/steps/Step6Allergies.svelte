@@ -43,29 +43,31 @@
             class="button"
             data-variant="danger"
             onclick={() => removeEnvironmentalAllergy(i)}
-            aria-label="Remove environmental allergy">×</button
+            aria-label="Remove environmental allergy"
           >
+            ×
+          </button>
         </div>
       {/each}
-      <button type="button" class="button" onclick={addEnvironmentalAllergy}
-        >+ Add Environmental Allergy</button
-      >
+      <button type="button" class="button" onclick={addEnvironmentalAllergy}>
+        + Add Environmental Allergy
+      </button>
     </div>
   </Field>
 
   <Field label="Has allergy testing been done?">
     <RadioGroup label="Allergy testing done">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="allergyTestingDone"
             value={opt.value}
             bind:group={a.allergyTestingDone}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

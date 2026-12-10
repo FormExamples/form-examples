@@ -49,8 +49,8 @@
   <Field label="Have there been any previous autism assessments?" required>
     <RadioGroup label="Previous assessments">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="previousAssessments"
@@ -58,8 +58,8 @@
             bind:group={s.previousAssessments}
             required
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

@@ -36,22 +36,26 @@
       <a
         href="/physical-medicine-and-rehabilitation-waiting-list-card/"
         class="text-lg font-bold text-base-content"
-        >Physical Medicine and Rehabilitation Waiting List Card</a
       >
+        Physical Medicine and Rehabilitation Waiting List Card
+      </a>
       <div class="flex items-center gap-1">
-        <a href="/physical-medicine-and-rehabilitation-waiting-list-card/" class={navClass('/')}
-          >Welcome</a
-        >
+        <a href="/physical-medicine-and-rehabilitation-waiting-list-card/" class={navClass('/')}>
+          Welcome
+        </a>
 
         <a
           href="/physical-medicine-and-rehabilitation-waiting-list-card/physical-medicine-and-rehabilitation-waiting-list-cards/new"
           class={navClass('/physical-medicine-and-rehabilitation-waiting-list-cards/new')}
-          >New card</a
         >
+          New card
+        </a>
         <a
           href="/physical-medicine-and-rehabilitation-waiting-list-card/physical-medicine-and-rehabilitation-waiting-list-cards"
-          class={navClass('/physical-medicine-and-rehabilitation-waiting-list-cards')}>Dashboard</a
+          class={navClass('/physical-medicine-and-rehabilitation-waiting-list-cards')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

@@ -38,16 +38,16 @@
   <Field label="Do you have a latex allergy?">
     <RadioGroup label="Latex allergy">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="latexAllergy"
             value={opt.value}
             bind:group={a.latexAllergy}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

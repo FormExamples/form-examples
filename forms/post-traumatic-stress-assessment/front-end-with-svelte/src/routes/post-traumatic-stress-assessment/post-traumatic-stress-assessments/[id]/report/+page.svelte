@@ -70,8 +70,9 @@
           data-variant="secondary"
           onclick={() =>
             goto(`/post-traumatic-stress-assessment/post-traumatic-stress-assessments/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -150,8 +151,10 @@
                   <span
                     class="inline-block rounded-full border px-3 py-1 text-xs font-bold uppercase {severityColor(
                       rule.severity
-                    )}">{rule.severity}</span
+                    )}"
                   >
+                    {rule.severity}
+                  </span>
                 </td>
               </tr>
             {/each}

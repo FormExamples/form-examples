@@ -87,9 +87,9 @@
         engine. Select a row to open the assessment.
       </p>
     </div>
-    <a href="/emergency-department-triage-note/{plural}/new" class="button" data-variant="primary"
-      >New triage</a
-    >
+    <a href="/emergency-department-triage-note/{plural}/new" class="button" data-variant="primary">
+      New triage
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

@@ -35,19 +35,25 @@
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
       <a
         href="/medical-information-form-for-air-travel/"
-        class="text-lg font-bold text-base-content">Medical Information Form for Air Travel</a
+        class="text-lg font-bold text-base-content"
       >
+        Medical Information Form for Air Travel
+      </a>
       <div class="flex items-center gap-1">
         <a href="/medical-information-form-for-air-travel/" class={navClass('/')}>Welcome</a>
 
         <a
           href="/medical-information-form-for-air-travel/medical-information-forms-for-air-travel/new"
-          class={navClass('/medical-information-forms-for-air-travel/new')}>New MEDIF</a
+          class={navClass('/medical-information-forms-for-air-travel/new')}
         >
+          New MEDIF
+        </a>
         <a
           href="/medical-information-form-for-air-travel/medical-information-forms-for-air-travel"
-          class={navClass('/medical-information-forms-for-air-travel')}>Dashboard</a
+          class={navClass('/medical-information-forms-for-air-travel')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

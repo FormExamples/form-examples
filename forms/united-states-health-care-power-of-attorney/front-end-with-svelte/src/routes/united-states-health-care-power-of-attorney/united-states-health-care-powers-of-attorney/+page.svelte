@@ -68,8 +68,10 @@
     <a
       href="/united-states-health-care-power-of-attorney/united-states-health-care-powers-of-attorney/new"
       class="button"
-      data-variant="primary">New directive</a
+      data-variant="primary"
     >
+      New directive
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

@@ -12,9 +12,9 @@
 
   <Field label="Respiratory symptoms" inputId="symptoms">
     <CheckboxGroup label="Respiratory symptoms">
-      <label
-        ><CheckboxInput label="Breathlessness" bind:checked={d.breathlessness} /> Breathlessness</label
-      >
+      <label>
+        <CheckboxInput label="Breathlessness" bind:checked={d.breathlessness} /> Breathlessness
+      </label>
       <label><CheckboxInput label="Cough" bind:checked={d.cough} /> Cough</label>
       <label><CheckboxInput label="Wheeze" bind:checked={d.wheeze} /> Wheeze</label>
     </CheckboxGroup>

@@ -87,8 +87,10 @@
         <Button data-variant="secondary" onclick={() => window.print()}>Print</Button>
         <Button
           data-variant="secondary"
-          onclick={() => goto(`/post-anaesthesia-care-unit-record/${plural}/${id}`)}>Edit</Button
+          onclick={() => goto(`/post-anaesthesia-care-unit-record/${plural}/${id}`)}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -147,9 +149,9 @@
               <td class="py-2 pr-4">{label}</td>
               <td class="py-2 pr-4">{aldreteValueLabel(key, value)}</td>
               <td class="py-2">
-                <span class="rounded-full border px-2 py-0.5 text-xs font-bold {scoreColor(score)}"
-                  >{score}</span
-                >
+                <span class="rounded-full border px-2 py-0.5 text-xs font-bold {scoreColor(score)}">
+                  {score}
+                </span>
               </td>
             </tr>
           {/each}

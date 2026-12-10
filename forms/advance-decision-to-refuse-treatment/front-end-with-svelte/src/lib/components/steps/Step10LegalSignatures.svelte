@@ -34,10 +34,10 @@
   <div class="rounded-lg border border-base-300 p-4">
     <h3 class="mb-3 font-semibold text-base-content">Patient Signature</h3>
 
-    <Field label="I confirm that I have read and understand the contents of this ADRT" required
-      ><RadioGroup label="I confirm that I have read and understand the contents of this ADRT"
-        >{#each yesNo as opt (opt.value)}<label
-            ><input
+    <Field label="I confirm that I have read and understand the contents of this ADRT" required>
+      <RadioGroup label="I confirm that I have read and understand the contents of this ADRT">
+        {#each yesNo as opt (opt.value)}<label>
+            <input
               type="radio"
               class="radio-input"
               name="patientStatementOfUnderstanding"
@@ -45,15 +45,15 @@
               bind:group={s.patientStatementOfUnderstanding}
               required
             />
-            {opt.label}</label
-          >{/each}</RadioGroup
-      ></Field
-    >
+            {opt.label}
+          </label>{/each}
+      </RadioGroup>
+    </Field>
 
-    <Field label="Patient has signed this document" required
-      ><RadioGroup label="Patient has signed this document"
-        >{#each yesNo as opt (opt.value)}<label
-            ><input
+    <Field label="Patient has signed this document" required>
+      <RadioGroup label="Patient has signed this document">
+        {#each yesNo as opt (opt.value)}<label>
+            <input
               type="radio"
               class="radio-input"
               name="patientSignature"
@@ -61,29 +61,29 @@
               bind:group={s.patientSignature}
               required
             />
-            {opt.label}</label
-          >{/each}</RadioGroup
-      ></Field
-    >
+            {opt.label}
+          </label>{/each}
+      </RadioGroup>
+    </Field>
 
-    <Field label="Date of Patient Signature" required inputId="patientSignatureDate"
-      ><DateInput
+    <Field label="Date of Patient Signature" required inputId="patientSignatureDate">
+      <DateInput
         id="patientSignatureDate"
         label="Date of Patient Signature"
         required
         bind:value={s.patientSignatureDate}
-      /></Field
-    >
+      />
+    </Field>
   </div>
 
   <!-- Witness section -->
   <div class="mt-4 rounded-lg border border-base-300 p-4">
     <h3 class="mb-3 font-semibold text-base-content">Witness</h3>
 
-    <Field label="Witness has signed this document" required
-      ><RadioGroup label="Witness has signed this document"
-        >{#each yesNo as opt (opt.value)}<label
-            ><input
+    <Field label="Witness has signed this document" required>
+      <RadioGroup label="Witness has signed this document">
+        {#each yesNo as opt (opt.value)}<label>
+            <input
               type="radio"
               class="radio-input"
               name="witnessSignature"
@@ -91,33 +91,24 @@
               bind:group={s.witnessSignature}
               required
             />
-            {opt.label}</label
-          >{/each}</RadioGroup
-      ></Field
-    >
+            {opt.label}
+          </label>{/each}
+      </RadioGroup>
+    </Field>
 
-    <Field label="Witness Full Name" required inputId="witnessName"
-      ><TextInput
-        id="witnessName"
-        label="Witness Full Name"
-        required
-        bind:value={s.witnessName}
-      /></Field
-    >
-    <Field label="Witness Address" inputId="witnessAddress"
-      ><TextInput
-        id="witnessAddress"
-        label="Witness Address"
-        bind:value={s.witnessAddress}
-      /></Field
-    >
-    <Field label="Date of Witness Signature" inputId="witnessSignatureDate"
-      ><DateInput
+    <Field label="Witness Full Name" required inputId="witnessName">
+      <TextInput id="witnessName" label="Witness Full Name" required bind:value={s.witnessName} />
+    </Field>
+    <Field label="Witness Address" inputId="witnessAddress">
+      <TextInput id="witnessAddress" label="Witness Address" bind:value={s.witnessAddress} />
+    </Field>
+    <Field label="Date of Witness Signature" inputId="witnessSignatureDate">
+      <DateInput
         id="witnessSignatureDate"
         label="Date of Witness Signature"
         bind:value={s.witnessSignatureDate}
-      /></Field
-    >
+      />
+    </Field>
   </div>
 
   <!-- Life-sustaining treatment additional requirements -->
@@ -134,10 +125,12 @@
       <Field
         label="I have provided a written statement that my refusal of life-sustaining treatment applies even if my life is at risk"
         required
-        ><RadioGroup
+      >
+        <RadioGroup
           label="I have provided a written statement that my refusal of life-sustaining treatment applies even if my life is at risk"
-          >{#each yesNo as opt (opt.value)}<label
-              ><input
+        >
+          {#each yesNo as opt (opt.value)}<label>
+              <input
                 type="radio"
                 class="radio-input"
                 name="lifeSustainingWrittenStatement"
@@ -145,27 +138,27 @@
                 bind:group={s.lifeSustainingWrittenStatement}
                 required
               />
-              {opt.label}</label
-            >{/each}</RadioGroup
-        ></Field
-      >
+              {opt.label}
+            </label>{/each}
+        </RadioGroup>
+      </Field>
 
       {#if s.lifeSustainingWrittenStatement === 'yes'}
-        <Field label="Written Statement" inputId="lifeSustainingStatementText"
-          ><TextAreaInput
+        <Field label="Written Statement" inputId="lifeSustainingStatementText">
+          <TextAreaInput
             id="lifeSustainingStatementText"
             label="Written Statement"
             rows={4}
             placeholder="e.g. 'I understand that the treatments I have refused may be necessary to sustain my life, and I confirm that my refusal applies even if my life is at risk as a result.'"
             bind:value={s.lifeSustainingStatementText}
-          /></Field
-        >
+          />
+        </Field>
       {/if}
 
-      <Field label="Patient has signed the life-sustaining treatment refusal section" required
-        ><RadioGroup label="Patient has signed the life-sustaining treatment refusal section"
-          >{#each yesNo as opt (opt.value)}<label
-              ><input
+      <Field label="Patient has signed the life-sustaining treatment refusal section" required>
+        <RadioGroup label="Patient has signed the life-sustaining treatment refusal section">
+          {#each yesNo as opt (opt.value)}<label>
+              <input
                 type="radio"
                 class="radio-input"
                 name="lifeSustainingSignature"
@@ -173,15 +166,15 @@
                 bind:group={s.lifeSustainingSignature}
                 required
               />
-              {opt.label}</label
-            >{/each}</RadioGroup
-        ></Field
-      >
+              {opt.label}
+            </label>{/each}
+        </RadioGroup>
+      </Field>
 
-      <Field label="Witness has signed the life-sustaining treatment refusal section" required
-        ><RadioGroup label="Witness has signed the life-sustaining treatment refusal section"
-          >{#each yesNo as opt (opt.value)}<label
-              ><input
+      <Field label="Witness has signed the life-sustaining treatment refusal section" required>
+        <RadioGroup label="Witness has signed the life-sustaining treatment refusal section">
+          {#each yesNo as opt (opt.value)}<label>
+              <input
                 type="radio"
                 class="radio-input"
                 name="lifeSustainingWitnessSignature"
@@ -189,30 +182,31 @@
                 bind:group={s.lifeSustainingWitnessSignature}
                 required
               />
-              {opt.label}</label
-            >{/each}</RadioGroup
-        ></Field
-      >
+              {opt.label}
+            </label>{/each}
+        </RadioGroup>
+      </Field>
 
       {#if s.lifeSustainingWitnessSignature === 'yes'}
         <Field
           label="Life-Sustaining Witness Full Name"
           required
           inputId="lifeSustainingWitnessName"
-          ><TextInput
+        >
+          <TextInput
             id="lifeSustainingWitnessName"
             label="Life-Sustaining Witness Full Name"
             required
             bind:value={s.lifeSustainingWitnessName}
-          /></Field
-        >
-        <Field label="Life-Sustaining Witness Address" inputId="lifeSustainingWitnessAddress"
-          ><TextInput
+          />
+        </Field>
+        <Field label="Life-Sustaining Witness Address" inputId="lifeSustainingWitnessAddress">
+          <TextInput
             id="lifeSustainingWitnessAddress"
             label="Life-Sustaining Witness Address"
             bind:value={s.lifeSustainingWitnessAddress}
-          /></Field
-        >
+          />
+        </Field>
       {/if}
     </div>
   {/if}

@@ -39,12 +39,16 @@
 
         <a
           href="/anion-gap-calculator/anion-gap-calculators/new"
-          class={navClass('/anion-gap-calculators/new')}>New calculation</a
+          class={navClass('/anion-gap-calculators/new')}
         >
+          New calculation
+        </a>
         <a
           href="/anion-gap-calculator/anion-gap-calculators"
-          class={navClass('/anion-gap-calculators')}>Dashboard</a
+          class={navClass('/anion-gap-calculators')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

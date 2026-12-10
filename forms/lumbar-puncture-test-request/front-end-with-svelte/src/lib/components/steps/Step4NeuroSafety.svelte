@@ -24,24 +24,24 @@
 
   <Field label="Raised-ICP / neurological screen">
     <CheckboxGroup label="Raised-ICP / neurological screen">
-      <label
-        ><CheckboxInput
+      <label>
+        <CheckboxInput
           label="Suspected raised intracranial pressure"
           bind:checked={d.suspectedRaisedIntracranialPressure}
-        /> Suspected raised intracranial pressure</label
-      >
-      <label
-        ><CheckboxInput
+        /> Suspected raised intracranial pressure
+      </label>
+      <label>
+        <CheckboxInput
           label="New focal neurological signs"
           bind:checked={d.focalNeurologicalSigns}
-        /> New focal neurological signs</label
-      >
-      <label
-        ><CheckboxInput
+        /> New focal neurological signs
+      </label>
+      <label>
+        <CheckboxInput
           label="Reduced consciousness (GCS ≤ 9)"
           bind:checked={d.reducedConsciousness}
-        /> Reduced consciousness (GCS ≤ 9)</label
-      >
+        /> Reduced consciousness (GCS ≤ 9)
+      </label>
     </CheckboxGroup>
   </Field>
 

@@ -55,8 +55,10 @@
           onclick={() =>
             goto(
               `/cardiopulmonary-resuscitation-training/cardiopulmonary-resuscitation-trainings/${id}`
-            )}>Edit</Button
+            )}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -66,18 +68,18 @@
     <div class="mb-6 rounded-xl border-2 p-6 text-center {outcomeColor(result.outcome)}">
       <div class="text-3xl font-bold">{outcomeLabel(result.outcome)}</div>
       <div class="mt-2 flex justify-center gap-6 text-sm">
-        <span
-          >{result.criticalFailures.length} critical-action failure{result.criticalFailures
+        <span>
+          {result.criticalFailures.length} critical-action failure{result.criticalFailures
             .length === 1
             ? ''
-            : 's'}</span
-        >
-        <span
-          >{result.nonCriticalDeficiencies.length} non-critical deficienc{result
+            : 's'}
+        </span>
+        <span>
+          {result.nonCriticalDeficiencies.length} non-critical deficienc{result
             .nonCriticalDeficiencies.length === 1
             ? 'y'
-            : 'ies'}</span
-        >
+            : 'ies'}
+        </span>
         <span>{result.answeredCount} / {result.totalRules} items assessed</span>
       </div>
       <div class="mt-2 text-sm opacity-75">
@@ -136,10 +138,10 @@
         <tbody>
           {#each result.firedRules as rule (rule.id)}
             <tr class="border-b border-base-200">
-              <td class="py-2 pr-4 font-mono text-xs text-base-content/60"
-                >{rule.id}{#if rule.critical}
-                  *{/if}</td
-              >
+              <td class="py-2 pr-4 font-mono text-xs text-base-content/60">
+                {rule.id}{#if rule.critical}
+                  *{/if}
+              </td>
               <td class="py-2 pr-4">{rule.step}</td>
               <td class="py-2 pr-4">{rule.category}</td>
               <td class="py-2 pr-4">{rule.description}</td>

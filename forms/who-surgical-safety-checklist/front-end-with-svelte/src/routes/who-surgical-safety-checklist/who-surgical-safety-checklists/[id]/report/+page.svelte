@@ -53,8 +53,9 @@
           data-variant="secondary"
           onclick={() =>
             goto(`/who-surgical-safety-checklist/who-surgical-safety-checklists/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>

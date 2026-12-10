@@ -54,8 +54,10 @@
     <a
       href="/hospital-dashboard-metrics/hospital-dashboard-metrics-reports/new"
       class="button"
-      data-variant="primary">New reporting period</a
+      data-variant="primary"
     >
+      New reporting period
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

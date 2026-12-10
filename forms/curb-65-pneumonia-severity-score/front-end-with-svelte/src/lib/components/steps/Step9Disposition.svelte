@@ -19,9 +19,10 @@
 
   <Field label="Live severity score">
     <span class="inline-flex items-center gap-3">
-      <strong class="text-lg text-base-content"
-        >{scoreVariantLabel(grade.scoreVariant)} {grade.totalScore} of {maxScore}</strong
-      >
+      <strong class="text-lg text-base-content">
+        {scoreVariantLabel(grade.scoreVariant)}
+        {grade.totalScore} of {maxScore}
+      </strong>
       <span
         class="inline-block rounded-full border px-3 py-1 text-sm font-bold {riskBandColor(
           grade.riskBand

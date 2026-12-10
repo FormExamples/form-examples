@@ -37,8 +37,10 @@
         type="button"
         onclick={() => remove(i)}
         class="mt-1 text-error"
-        aria-label="Remove device">&times;</button
+        aria-label="Remove device"
       >
+        &times;
+      </button>
     </div>
   {/each}
 

@@ -46,9 +46,9 @@
     >
       <option value="">— Select —</option>
       <option value="british-or-irish">British or Irish citizen</option>
-      <option value="eu-settlement-scheme"
-        >EU Settlement Scheme (settled or pre-settled status)</option
-      >
+      <option value="eu-settlement-scheme">
+        EU Settlement Scheme (settled or pre-settled status)
+      </option>
       <option value="other">Other (from outside the UK and Ireland)</option>
     </Select>
   </Field>
@@ -65,9 +65,9 @@
       <option value="widowed">Widowed</option>
       <option value="dissolved-civil-partnership">Civil partnership dissolved</option>
       <option value="annulled">Marriage or civil partnership annulled</option>
-      <option value="currently-married-or-civil-partnered"
-        >Currently married or in a civil partnership</option
-      >
+      <option value="currently-married-or-civil-partnered">
+        Currently married or in a civil partnership
+      </option>
     </Select>
   </Field>
 

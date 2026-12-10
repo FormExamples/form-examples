@@ -66,16 +66,16 @@
   <Field label="Tissue loss present?">
     <RadioGroup label="Tissue loss present?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="tissueLoss"
             value={opt.value}
             bind:group={d.tissueLoss}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

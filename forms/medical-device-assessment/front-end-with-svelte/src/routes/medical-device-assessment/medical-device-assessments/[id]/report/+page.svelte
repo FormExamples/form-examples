@@ -75,8 +75,9 @@
         <Button
           data-variant="secondary"
           onclick={() => goto(`/medical-device-assessment/medical-device-assessments/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -127,9 +128,9 @@
             label={classLabel(r.finalDeviceClass, r.classSuffix)}
             colorClass={classColor(r.finalDeviceClass)}
           />
-          {#if overridden}<span class="override"
-              >assessor override of computed {classLabel(r.computedDeviceClass)}</span
-            >{/if}
+          {#if overridden}<span class="override">
+              assessor override of computed {classLabel(r.computedDeviceClass)}
+            </span>{/if}
         </p>
         <p><strong>Conformity route:</strong> {routeLabel(r.conformityRoute)}</p>
         <p><strong>Determining rule:</strong> {r.determiningRule || 'None'}</p>

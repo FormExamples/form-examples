@@ -20,12 +20,12 @@
     <Select id="ceremony-ceremonyType" label="Type of ceremony" bind:value={v.ceremonyType}>
       <option value="">— Select —</option>
       <option value="civil-register-office">Civil ceremony at a register office</option>
-      <option value="civil-approved-premises"
-        >Civil ceremony at approved premises (hotel, stately home, etc.)</option
-      >
-      <option value="religious-registered-building"
-        >Religious ceremony in a registered building</option
-      >
+      <option value="civil-approved-premises">
+        Civil ceremony at approved premises (hotel, stately home, etc.)
+      </option>
+      <option value="religious-registered-building">
+        Religious ceremony in a registered building
+      </option>
       <option value="anglican">Church of England or Church in Wales ceremony</option>
     </Select>
   </Field>

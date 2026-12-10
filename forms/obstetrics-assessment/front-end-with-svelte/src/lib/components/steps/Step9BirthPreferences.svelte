@@ -43,16 +43,16 @@
   <Field label="Birth partner planned?">
     <RadioGroup label="Birth partner planned?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="birthPartnerPlanned"
             value={opt.value}
             bind:group={b.birthPartnerPlanned}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -60,16 +60,16 @@
   <Field label="Written birth plan completed?">
     <RadioGroup label="Written birth plan completed?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="birthPlanCompleted"
             value={opt.value}
             bind:group={b.birthPlanCompleted}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -77,16 +77,16 @@
   <Field label="Plans to breastfeed?">
     <RadioGroup label="Plans to breastfeed?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="feedingChoiceBreast"
             value={opt.value}
             bind:group={b.feedingChoiceBreast}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -94,16 +94,16 @@
   <Field label="Plans to formula feed?">
     <RadioGroup label="Plans to formula feed?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="feedingChoiceFormula"
             value={opt.value}
             bind:group={b.feedingChoiceFormula}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -111,16 +111,16 @@
   <Field label="VBAC (vaginal birth after caesarean) requested?">
     <RadioGroup label="VBAC requested?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="vbacRequested"
             value={opt.value}
             bind:group={b.vbacRequested}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

@@ -37,164 +37,164 @@
 
   <div class="space-y-6">
     <div class="rounded-lg border border-base-300 p-4">
-      <Field label="Antibiotics"
-        ><RadioGroup label="Antibiotics"
-          >{#each yesNo as opt (opt.value)}<label
-              ><input
+      <Field label="Antibiotics">
+        <RadioGroup label="Antibiotics">
+          {#each yesNo as opt (opt.value)}<label>
+              <input
                 type="radio"
                 class="radio-input"
                 name="antibiotics"
                 value={opt.value}
                 bind:group={g.antibiotics.refused}
               />
-              {opt.label}</label
-            >{/each}</RadioGroup
-        ></Field
-      >
+              {opt.label}
+            </label>{/each}
+        </RadioGroup>
+      </Field>
       {#if g.antibiotics.refused === 'yes'}
-        <Field label="Specification" inputId="antibioticsSpec"
-          ><TextAreaInput
+        <Field label="Specification" inputId="antibioticsSpec">
+          <TextAreaInput
             id="antibioticsSpec"
             label="Specification"
             placeholder="Please specify which antibiotics or circumstances (e.g. 'only for life-threatening infections')"
             bind:value={g.antibiotics.specification}
-          /></Field
-        >
+          />
+        </Field>
       {/if}
     </div>
 
     <div class="rounded-lg border border-base-300 p-4">
-      <Field label="Blood Transfusion"
-        ><RadioGroup label="Blood Transfusion"
-          >{#each yesNo as opt (opt.value)}<label
-              ><input
+      <Field label="Blood Transfusion">
+        <RadioGroup label="Blood Transfusion">
+          {#each yesNo as opt (opt.value)}<label>
+              <input
                 type="radio"
                 class="radio-input"
                 name="bloodTransfusion"
                 value={opt.value}
                 bind:group={g.bloodTransfusion.refused}
               />
-              {opt.label}</label
-            >{/each}</RadioGroup
-        ></Field
-      >
+              {opt.label}
+            </label>{/each}
+        </RadioGroup>
+      </Field>
       {#if g.bloodTransfusion.refused === 'yes'}
-        <Field label="Specification" inputId="bloodSpec"
-          ><TextAreaInput
+        <Field label="Specification" inputId="bloodSpec">
+          <TextAreaInput
             id="bloodSpec"
             label="Specification"
             placeholder="Please specify any conditions or limitations"
             bind:value={g.bloodTransfusion.specification}
-          /></Field
-        >
+          />
+        </Field>
       {/if}
     </div>
 
     <div class="rounded-lg border border-base-300 p-4">
-      <Field label="IV Fluids"
-        ><RadioGroup label="IV Fluids"
-          >{#each yesNo as opt (opt.value)}<label
-              ><input
+      <Field label="IV Fluids">
+        <RadioGroup label="IV Fluids">
+          {#each yesNo as opt (opt.value)}<label>
+              <input
                 type="radio"
                 class="radio-input"
                 name="ivFluids"
                 value={opt.value}
                 bind:group={g.ivFluids.refused}
               />
-              {opt.label}</label
-            >{/each}</RadioGroup
-        ></Field
-      >
+              {opt.label}
+            </label>{/each}
+        </RadioGroup>
+      </Field>
       {#if g.ivFluids.refused === 'yes'}
-        <Field label="Specification" inputId="ivSpec"
-          ><TextAreaInput
+        <Field label="Specification" inputId="ivSpec">
+          <TextAreaInput
             id="ivSpec"
             label="Specification"
             placeholder="Please specify any conditions or limitations"
             bind:value={g.ivFluids.specification}
-          /></Field
-        >
+          />
+        </Field>
       {/if}
     </div>
 
     <div class="rounded-lg border border-base-300 p-4">
-      <Field label="Tube Feeding"
-        ><RadioGroup label="Tube Feeding"
-          >{#each yesNo as opt (opt.value)}<label
-              ><input
+      <Field label="Tube Feeding">
+        <RadioGroup label="Tube Feeding">
+          {#each yesNo as opt (opt.value)}<label>
+              <input
                 type="radio"
                 class="radio-input"
                 name="tubeFeeding"
                 value={opt.value}
                 bind:group={g.tubeFeeding.refused}
               />
-              {opt.label}</label
-            >{/each}</RadioGroup
-        ></Field
-      >
+              {opt.label}
+            </label>{/each}
+        </RadioGroup>
+      </Field>
       {#if g.tubeFeeding.refused === 'yes'}
-        <Field label="Specification" inputId="tubeSpec"
-          ><TextAreaInput
+        <Field label="Specification" inputId="tubeSpec">
+          <TextAreaInput
             id="tubeSpec"
             label="Specification"
             placeholder="Please specify any conditions or limitations"
             bind:value={g.tubeFeeding.specification}
-          /></Field
-        >
+          />
+        </Field>
       {/if}
     </div>
 
     <div class="rounded-lg border border-base-300 p-4">
-      <Field label="Dialysis"
-        ><RadioGroup label="Dialysis"
-          >{#each yesNo as opt (opt.value)}<label
-              ><input
+      <Field label="Dialysis">
+        <RadioGroup label="Dialysis">
+          {#each yesNo as opt (opt.value)}<label>
+              <input
                 type="radio"
                 class="radio-input"
                 name="dialysis"
                 value={opt.value}
                 bind:group={g.dialysis.refused}
               />
-              {opt.label}</label
-            >{/each}</RadioGroup
-        ></Field
-      >
+              {opt.label}
+            </label>{/each}
+        </RadioGroup>
+      </Field>
       {#if g.dialysis.refused === 'yes'}
-        <Field label="Specification" inputId="dialysisSpec"
-          ><TextAreaInput
+        <Field label="Specification" inputId="dialysisSpec">
+          <TextAreaInput
             id="dialysisSpec"
             label="Specification"
             placeholder="Please specify any conditions or limitations"
             bind:value={g.dialysis.specification}
-          /></Field
-        >
+          />
+        </Field>
       {/if}
     </div>
 
     <div class="rounded-lg border border-base-300 p-4">
-      <Field label="Non-invasive Ventilation (e.g. CPAP/BiPAP)"
-        ><RadioGroup label="Non-invasive Ventilation (e.g. CPAP/BiPAP)"
-          >{#each yesNo as opt (opt.value)}<label
-              ><input
+      <Field label="Non-invasive Ventilation (e.g. CPAP/BiPAP)">
+        <RadioGroup label="Non-invasive Ventilation (e.g. CPAP/BiPAP)">
+          {#each yesNo as opt (opt.value)}<label>
+              <input
                 type="radio"
                 class="radio-input"
                 name="ventilation"
                 value={opt.value}
                 bind:group={g.ventilation.refused}
               />
-              {opt.label}</label
-            >{/each}</RadioGroup
-        ></Field
-      >
+              {opt.label}
+            </label>{/each}
+        </RadioGroup>
+      </Field>
       {#if g.ventilation.refused === 'yes'}
-        <Field label="Specification" inputId="ventSpec"
-          ><TextAreaInput
+        <Field label="Specification" inputId="ventSpec">
+          <TextAreaInput
             id="ventSpec"
             label="Specification"
             placeholder="Please specify any conditions or limitations"
             bind:value={g.ventilation.specification}
-          /></Field
-        >
+          />
+        </Field>
       {/if}
     </div>
   </div>

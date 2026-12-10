@@ -25,16 +25,16 @@
     <Field label="Mental capacity confirmed?">
       <RadioGroup label="Mental capacity confirmed?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="mentalCapacityConfirmed"
               value={opt.value}
               bind:group={d.mentalCapacityConfirmed}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -42,16 +42,16 @@
     <Field label="Do you understand the donation procedure?">
       <RadioGroup label="Do you understand the donation procedure?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="understandsProcedure"
               value={opt.value}
               bind:group={d.understandsProcedure}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -59,16 +59,16 @@
     <Field label="Do you understand the risks involved?">
       <RadioGroup label="Do you understand the risks involved?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="understandsRisks"
               value={opt.value}
               bind:group={d.understandsRisks}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -76,16 +76,16 @@
     <Field label="Is your decision to donate voluntary and free of pressure?">
       <RadioGroup label="Is your decision to donate voluntary and free of pressure?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="voluntaryDecision"
               value={opt.value}
               bind:group={d.voluntaryDecision}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -93,16 +93,16 @@
     <Field label="Are there any coercion concerns identified?">
       <RadioGroup label="Are there any coercion concerns identified?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="coercionConcerns"
               value={opt.value}
               bind:group={d.coercionConcerns}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -121,16 +121,16 @@
     <Field label="Significant ambivalence about donation?">
       <RadioGroup label="Significant ambivalence about donation?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="ambivalence"
               value={opt.value}
               bind:group={d.ambivalence}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -163,16 +163,16 @@
     <Field label="Previous psychological / mental health issues?">
       <RadioGroup label="Previous psychological / mental health issues?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="previousPsychologicalIssues"
               value={opt.value}
               bind:group={d.previousPsychologicalIssues}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -191,16 +191,16 @@
     <Field label="Do you have a support network?">
       <RadioGroup label="Do you have a support network?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="supportNetwork"
               value={opt.value}
               bind:group={d.supportNetwork}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -208,16 +208,16 @@
     <Field label="Are you willing to proceed with donation?">
       <RadioGroup label="Are you willing to proceed with donation?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="willingToProceed"
               value={opt.value}
               bind:group={d.willingToProceed}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>

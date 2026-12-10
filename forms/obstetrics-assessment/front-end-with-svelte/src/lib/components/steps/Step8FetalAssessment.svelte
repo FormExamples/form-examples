@@ -50,16 +50,16 @@
   <Field label="Engaged?">
     <RadioGroup label="Engaged?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="engaged"
             value={opt.value}
             bind:group={f.engaged}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -92,16 +92,16 @@
   <Field label="Reduced fetal movements (clinically)?">
     <RadioGroup label="Reduced fetal movements (clinically)?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="reducedFetalMovements"
             value={opt.value}
             bind:group={f.reducedFetalMovements}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -109,16 +109,16 @@
   <Field label="Growth concern (SGA / LGA / IUGR)?">
     <RadioGroup label="Growth concern?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="growthConcern"
             value={opt.value}
             bind:group={f.growthConcern}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

@@ -19,16 +19,16 @@
   <Field label="Do you have difficulty swallowing (dysphagia)?">
     <RadioGroup label="Dysphagia">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="dysphagia"
             value={opt.value}
             bind:group={u.dysphagia}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -41,16 +41,16 @@
   <Field label="Do you have pain on swallowing (odynophagia)?">
     <RadioGroup label="Odynophagia">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="odynophagia"
             value={opt.value}
             bind:group={u.odynophagia}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -58,16 +58,16 @@
   <Field label="Do you experience heartburn or acid reflux?">
     <RadioGroup label="Heartburn">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="heartburn"
             value={opt.value}
             bind:group={u.heartburn}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -85,16 +85,16 @@
   <Field label="Do you experience nausea?">
     <RadioGroup label="Nausea">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="nausea"
             value={opt.value}
             bind:group={u.nausea}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -102,16 +102,16 @@
   <Field label="Do you experience vomiting?">
     <RadioGroup label="Vomiting">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="vomiting"
             value={opt.value}
             bind:group={u.vomiting}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -129,16 +129,16 @@
   <Field label="Do you feel full quickly after eating (early satiety)?">
     <RadioGroup label="Early satiety">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="earlySatiety"
             value={opt.value}
             bind:group={u.earlySatiety}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

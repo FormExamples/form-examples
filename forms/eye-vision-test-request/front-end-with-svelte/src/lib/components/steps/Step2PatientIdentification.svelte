@@ -44,10 +44,10 @@
 
   <Field label="Interpreter">
     <CheckboxGroup label="Interpreter">
-      <label
-        ><CheckboxInput label="Interpreter required" bind:checked={d.interpreterRequired} /> Interpreter
-        required</label
-      >
+      <label>
+        <CheckboxInput label="Interpreter required" bind:checked={d.interpreterRequired} /> Interpreter
+        required
+      </label>
     </CheckboxGroup>
   </Field>
 </Fieldset>

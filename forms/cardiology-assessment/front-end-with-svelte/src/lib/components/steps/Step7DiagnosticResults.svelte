@@ -19,16 +19,16 @@
   <Field label="Is the ECG normal?">
     <RadioGroup label="Is the ECG normal?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="ecgNormal"
             value={opt.value}
             bind:group={d.ecgNormal}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -47,16 +47,16 @@
   <Field label="Has an echocardiogram been performed?">
     <RadioGroup label="Has an echocardiogram been performed?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="echoPerformed"
             value={opt.value}
             bind:group={d.echoPerformed}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -84,16 +84,16 @@
   <Field label="Has a stress test been performed?">
     <RadioGroup label="Has a stress test been performed?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="stressTest"
             value={opt.value}
             bind:group={d.stressTestPerformed}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -125,16 +125,16 @@
   <Field label="Has cardiac catheterization been performed?">
     <RadioGroup label="Has cardiac catheterization been performed?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="cathPerformed"
             value={opt.value}
             bind:group={d.cathPerformed}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

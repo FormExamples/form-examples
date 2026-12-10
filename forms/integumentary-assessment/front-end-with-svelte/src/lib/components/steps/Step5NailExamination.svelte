@@ -66,15 +66,15 @@
   <Field label="Nail findings (tick all that apply)">
     <CheckboxGroup label="Nail findings" class="grid grid-cols-1 gap-1 sm:grid-cols-2">
       {#each findingOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="checkbox"
             class="checkbox-input"
             value={opt.value}
             bind:group={d.nailFindings}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </CheckboxGroup>
   </Field>

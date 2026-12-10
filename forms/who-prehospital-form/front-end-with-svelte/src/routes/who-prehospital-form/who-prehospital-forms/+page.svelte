@@ -105,9 +105,9 @@
         computed by the shared engine. Select a row to open the encounter.
       </p>
     </div>
-    <a href="/who-prehospital-form/who-prehospital-forms/new" class="button" data-variant="primary"
-      >New encounter</a
-    >
+    <a href="/who-prehospital-form/who-prehospital-forms/new" class="button" data-variant="primary">
+      New encounter
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

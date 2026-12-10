@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""bin/axum-axa-0-26 — move each form's `back-end-with-axum/` from axa 0.20 to 0.26, off ring.
+
+What it changes in a crate:
+
+  Cargo.toml    axa 0.26 with the `post-quantum-cryptography` feature, axa-test 0.17, and
+                sqlx's `tls-rustls-aws-lc-rs` in place of `tls-rustls-ring-webpki`
+  Cargo.lock    `cargo update -p axa -p axa-test`, so only axa's crates and what they
+                need move; unless --no-lock
+
+Why: spec/post-quantum-cryptography/ — a TLS 1.3 connection should prefer the hybrid
+`X25519MLKEM768`, and rustls's `ring` provider has no post-quantum group, so a
+dependency that selects ring removes the hybrid with no error. axa 0.25 moved every
+connection, sqlx included, to aws-lc-rs; the crate's own sqlx line must name
+`tls-rustls-aws-lc-rs` too, or sqlx goes back to ring. With these features no ring is
+built at all, and deny.toml (bin/generate-axum-deny-config.py) bans it, so
+`cargo deny check` fails if a dependency brings it back.
+
+The 0.21-0.26 upgrade guides need only the versions for these crates: none uses job-queue
+schedules, `RetryAfter`, `Defaults { .. }`, the outbox or Toasty. aws-lc-rs builds AWS-LC,
+so the build machine needs a C compiler (and CMake on some platforms).
+
+The lock step sets CARGO_RESOLVER_INCOMPATIBLE_PUBLISH_AGE=allow for that `cargo update`
+only, as axa 0.26 was two days old when the fleet moved.
+
+Usage:
+  bin/axum-axa-0-26 <slug>...          # named forms
+  bin/axum-axa-0-26 --all              # every form's Axum crate
+  bin/axum-axa-0-26 --all --no-lock    # leave Cargo.lock to `cargo update`
+  bin/axum-axa-0-26 --root DIR <slug>  # a copy of forms/ at DIR
+  bin/axum-axa-0-26 --check --all      # CI drift check (non-zero on drift)
+"""
+
+from __future__ import annotations
+
+import argparse
+import glob
+import os
+import re
+import subprocess
+import sys
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OLD_AXA = 'axa = { version = "0.20", features = ["cursor-pagination", "postgres-sqlx", "queue", "ratelimit"] }'
+NEW_AXA = ('axa = { version = "0.26", features = ["cursor-pagination", "post-quantum-cryptography", '
+           '"postgres-sqlx", "queue", "ratelimit"] }')
+OLD_TEST = 'axa-test = "0.11"\n'
+NEW_TEST = 'axa-test = "0.17"\n'
+OLD_TLS = '"tls-rustls-ring-webpki"'
+NEW_TLS = '"tls-rustls-aws-lc-rs"'
+LOCKED = (
+    re.compile(r'^name = "axa"\nversion = "0\.26\.', re.M),
+    re.compile(r'^name = "axa-test"\nversion = "0\.17\.', re.M),
+    re.compile(r'^name = "aws-lc-rs"\n', re.M),
+)
+
+
+def locked(crate: str) -> bool:
+    """Whether the crate's Cargo.lock has axa 0.26, axa-test 0.17, and aws-lc-rs.
+
+    Cargo.lock still lists ring, as an optional dependency of rustls-webpki that nothing
+    turns on; whether it is built is cargo deny's ban to check (deny.toml), not the lock's.
+    """
+    lock = open(f"{crate}/Cargo.lock").read()
+    return all(pattern.search(lock) for pattern in LOCKED)
+
+
+def drift(crate: str) -> str | None:
+    """Why a crate is not on axa 0.26 without ring, if it is not."""
+    manifest = open(f"{crate}/Cargo.toml").read()
+    if NEW_AXA not in manifest or NEW_TEST not in manifest:
+        return "Cargo.toml is not on axa 0.26 (post-quantum-cryptography) and axa-test 0.17"
+    if OLD_TLS in manifest or NEW_TLS not in manifest:
+        return "Cargo.toml's sqlx does not use tls-rustls-aws-lc-rs"
+    if not locked(crate):
+        return "Cargo.lock is not on axa 0.26 and axa-test 0.17 with aws-lc-rs"
+    return None
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("slugs", nargs="*")
+    parser.add_argument("--all", action="store_true")
+    parser.add_argument("--check", action="store_true")
+    parser.add_argument("--no-lock", action="store_true")
+    parser.add_argument("--root", default=f"{REPO}/forms")
+    args = parser.parse_args()
+    if args.all:
+        crates = sorted(os.path.dirname(c) for c in glob.glob(f"{args.root}/*/back-end-with-axum/Cargo.toml"))
+    elif args.slugs:
+        crates = [f"{args.root}/{slug}/back-end-with-axum" for slug in args.slugs]
+    else:
+        parser.error("name forms, or pass --all")
+    if args.check:
+        bad = [(crate, why) for crate in crates if (why := drift(crate))]
+        for crate, why in bad:
+            print(f"{crate.split('/')[-2]}: {why}")
+        print(f"{len(crates) - len(bad)}/{len(crates)} crates on axa 0.26 with aws-lc-rs")
+        return 1 if bad else 0
+    # Check every crate first, so one odd crate leaves the fleet as it was.
+    manifests = {crate: open(f"{crate}/Cargo.toml").read() for crate in crates}
+    odd = [c for c in crates
+           if NEW_AXA not in manifests[c]
+           and (manifests[c].count(OLD_AXA) != 1 or manifests[c].count(OLD_TEST) != 1
+                or manifests[c].count(OLD_TLS) != 1)]
+    if odd:
+        for crate in odd:
+            print(f"stopped, nothing written: {crate}: expected the axa 0.20 lines once each", file=sys.stderr)
+        return 1
+    moved = 0
+    for crate in crates:
+        new = (manifests[crate].replace(OLD_AXA, NEW_AXA).replace(OLD_TEST, NEW_TEST)
+               .replace(OLD_TLS, NEW_TLS))
+        if new != manifests[crate]:
+            open(f"{crate}/Cargo.toml", "w").write(new)
+            moved += 1
+    failed = []
+    if not args.no_lock:
+        env = {**os.environ, "CARGO_RESOLVER_INCOMPATIBLE_PUBLISH_AGE": "allow"}
+        for crate in crates:
+            if locked(crate):
+                continue
+            result = subprocess.run(["cargo", "update", "-q", "-p", "axa", "-p", "axa-test"],
+                                    cwd=crate, capture_output=True, text=True, env=env)
+            if result.returncode or not locked(crate):
+                failed.append(crate)
+                print(f"{crate.split('/')[-2]}: cargo update failed: {result.stderr.strip()[-300:]}", file=sys.stderr)
+    print(f"{moved} moved, {len(crates) - moved} already on axa 0.26, {len(failed)} lock failures")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -66,8 +66,10 @@
     <a
       href="/united-kingdom-vehicle-bill-of-sale/united-kingdom-vehicle-bills-of-sale/new"
       class="button"
-      data-variant="primary">New bill of sale</a
+      data-variant="primary"
     >
+      New bill of sale
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

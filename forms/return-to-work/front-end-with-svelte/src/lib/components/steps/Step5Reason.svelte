@@ -47,16 +47,16 @@
   <Field label="Was the absence caused by a workplace incident?">
     <RadioGroup label="Was the absence caused by a workplace incident?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="workplaceCause"
             value={opt.value}
             bind:group={d.workplaceCause}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

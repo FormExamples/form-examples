@@ -24,78 +24,78 @@
 <Fieldset legend="Lifestyle & Needs">
   <p class="hint">Help us understand your daily life and hearing needs.</p>
 
-  <Field label="Describe your social activity level" inputId="socialActivity"
-    ><TextAreaInput
+  <Field label="Describe your social activity level" inputId="socialActivity">
+    <TextAreaInput
       id="socialActivity"
       label="Social activity"
       rows={3}
       placeholder="e.g., very active social life, regular church attendance, frequent dining out..."
       bind:value={l.socialActivity}
-    /></Field
-  >
+    />
+  </Field>
 
-  <Field label="Occupation or daily activity requirements" inputId="occupationRequirements"
-    ><TextAreaInput
+  <Field label="Occupation or daily activity requirements" inputId="occupationRequirements">
+    <TextAreaInput
       id="occupationRequirements"
       label="Occupation requirements"
       rows={3}
       placeholder="e.g., retired, office environment, meetings, phone calls..."
       bind:value={l.occupationRequirements}
-    /></Field
-  >
+    />
+  </Field>
 
-  <Field label="Hobbies and leisure activities" inputId="hobbies"
-    ><TextAreaInput
+  <Field label="Hobbies and leisure activities" inputId="hobbies">
+    <TextAreaInput
       id="hobbies"
       label="Hobbies"
       rows={3}
       placeholder="e.g., music, theatre, sports, gardening..."
       bind:value={l.hobbies}
-    /></Field
-  >
+    />
+  </Field>
 
   <Field label="How comfortable are you with technology?">
-    <RadioGroup label="Technology comfort"
-      >{#each techOptions as opt (opt.value)}<label
-          ><input
+    <RadioGroup label="Technology comfort">
+      {#each techOptions as opt (opt.value)}<label>
+          <input
             type="radio"
             class="radio-input"
             name="technologyComfort"
             value={opt.value}
             bind:group={l.technologyComfort}
           />
-          {opt.label}</label
-        >{/each}</RadioGroup
-    >
+          {opt.label}
+        </label>{/each}
+    </RadioGroup>
   </Field>
 
   <Field label="Manual dexterity (ability to handle small objects)">
-    <RadioGroup label="Dexterity"
-      >{#each dexOptions as opt (opt.value)}<label
-          ><input
+    <RadioGroup label="Dexterity">
+      {#each dexOptions as opt (opt.value)}<label>
+          <input
             type="radio"
             class="radio-input"
             name="dexterity"
             value={opt.value}
             bind:group={l.dexterity}
           />
-          {opt.label}</label
-        >{/each}</RadioGroup
-    >
+          {opt.label}
+        </label>{/each}
+    </RadioGroup>
   </Field>
 
   <Field label="Vision status">
-    <RadioGroup label="Vision status"
-      >{#each dexOptions as opt (opt.value)}<label
-          ><input
+    <RadioGroup label="Vision status">
+      {#each dexOptions as opt (opt.value)}<label>
+          <input
             type="radio"
             class="radio-input"
             name="visionStatus"
             value={opt.value}
             bind:group={l.visionStatus}
           />
-          {opt.label}</label
-        >{/each}</RadioGroup
-    >
+          {opt.label}
+        </label>{/each}
+    </RadioGroup>
   </Field>
 </Fieldset>

@@ -28,15 +28,15 @@
   <Field label="Attention normal?">
     <RadioGroup label="Attention">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="attention"
             value={opt.value}
             bind:group={c.attentionNormal}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -44,15 +44,15 @@
   <Field label="Short-term memory intact?">
     <RadioGroup label="Short-term memory">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="stm"
             value={opt.value}
             bind:group={c.memoryShortTerm}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -60,15 +60,15 @@
   <Field label="Long-term memory intact?">
     <RadioGroup label="Long-term memory">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="ltm"
             value={opt.value}
             bind:group={c.memoryLongTerm}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -76,15 +76,15 @@
   <Field label="Language function normal?">
     <RadioGroup label="Language">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="languageNormal"
             value={opt.value}
             bind:group={c.languageNormal}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -103,15 +103,15 @@
   <Field label="Visuospatial function normal?">
     <RadioGroup label="Visuospatial">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="visuospatial"
             value={opt.value}
             bind:group={c.visuospatialNormal}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -119,15 +119,15 @@
   <Field label="Executive function normal?">
     <RadioGroup label="Executive function">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="executive"
             value={opt.value}
             bind:group={c.executiveFunctionNormal}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

@@ -17,16 +17,16 @@
   <Field label="Non-pharmacological plan in place?">
     <RadioGroup label="Non-pharmacological plan in place?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="nonPharmacologicalPlan"
             value={opt.value}
             bind:group={p.nonPharmacologicalPlan}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -44,16 +44,16 @@
   <Field label="Environmental modifications planned?">
     <RadioGroup label="Environmental modifications planned?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="environmentalModifications"
             value={opt.value}
             bind:group={p.environmentalModifications}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -71,16 +71,16 @@
   <Field label="Medication review required?">
     <RadioGroup label="Medication review required?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="medicationReviewRequired"
             value={opt.value}
             bind:group={p.medicationReviewRequired}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -88,16 +88,16 @@
   <Field label="Referral required?">
     <RadioGroup label="Referral required?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="referralRequired"
             value={opt.value}
             bind:group={p.referralRequired}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

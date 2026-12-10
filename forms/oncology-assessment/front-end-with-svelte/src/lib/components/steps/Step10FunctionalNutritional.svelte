@@ -74,15 +74,15 @@
   <Field label="Nutritional support required?">
     <RadioGroup label="Nutritional support">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="nutritionalSupport"
             value={opt.value}
             bind:group={fn.nutritionalSupportRequired}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

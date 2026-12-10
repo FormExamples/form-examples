@@ -35,16 +35,16 @@
   <Field label="Hearing loss?">
     <RadioGroup label="Hearing loss?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="hearingLoss"
             value={opt.value}
             bind:group={s.hearingLoss}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -53,32 +53,32 @@
     <Field label="Affected side">
       <RadioGroup label="Affected side">
         {#each sideOptions as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="hearingLossSide"
               value={opt.value}
               bind:group={s.hearingLossSide}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
     <Field label="Onset">
       <RadioGroup label="Onset">
         {#each onsetOptions as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="hearingLossOnset"
               value={opt.value}
               bind:group={s.hearingLossOnset}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -96,16 +96,16 @@
   <Field label="Tinnitus?">
     <RadioGroup label="Tinnitus?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="tinnitus"
             value={opt.value}
             bind:group={s.tinnitus}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -114,16 +114,16 @@
     <Field label="Tinnitus side">
       <RadioGroup label="Tinnitus side">
         {#each sideOptions as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="tinnitusSide"
               value={opt.value}
               bind:group={s.tinnitusSide}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -133,32 +133,32 @@
     <Field label="Otalgia (ear pain)?">
       <RadioGroup label="Otalgia (ear pain)?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="otalgia"
               value={opt.value}
               bind:group={s.otalgia}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
     <Field label="Otorrhea (ear discharge)?">
       <RadioGroup label="Otorrhea (ear discharge)?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="otorrhea"
               value={opt.value}
               bind:group={s.otorrhea}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -167,16 +167,16 @@
   <Field label="Aural fullness / pressure?">
     <RadioGroup label="Aural fullness / pressure?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="auralFullness"
             value={opt.value}
             bind:group={s.auralFullness}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -184,16 +184,16 @@
   <Field label="Vertigo (true spinning)?">
     <RadioGroup label="Vertigo (true spinning)?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="vertigo"
             value={opt.value}
             bind:group={s.vertigo}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -202,16 +202,16 @@
     <Field label="Character of dizziness">
       <RadioGroup label="Character of dizziness">
         {#each vertigoCharOptions as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="vertigoCharacter"
               value={opt.value}
               bind:group={s.vertigoCharacter}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -240,16 +240,16 @@
   <Field label="Imbalance / unsteadiness?">
     <RadioGroup label="Imbalance / unsteadiness?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="imbalance"
             value={opt.value}
             bind:group={s.imbalance}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -257,16 +257,16 @@
   <Field label="Falls in the past 12 months?">
     <RadioGroup label="Falls in the past 12 months?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="falls"
             value={opt.value}
             bind:group={s.falls}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -286,16 +286,16 @@
   <Field label="Headache or migraine history?">
     <RadioGroup label="Headache or migraine history?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="headacheMigraine"
             value={opt.value}
             bind:group={s.headacheMigraine}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -303,16 +303,16 @@
   <Field label="Neurological symptoms (weakness, double vision, slurred speech, numbness, ataxia)?">
     <RadioGroup label="Neurological symptoms?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="neurologicalSymptoms"
             value={opt.value}
             bind:group={s.neurologicalSymptoms}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

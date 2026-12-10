@@ -47,16 +47,16 @@
   <Field label="Difficult intubation?">
     <RadioGroup label="Difficult intubation?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="difficultIntubation"
             value={opt.value}
             bind:group={d.difficultIntubation}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

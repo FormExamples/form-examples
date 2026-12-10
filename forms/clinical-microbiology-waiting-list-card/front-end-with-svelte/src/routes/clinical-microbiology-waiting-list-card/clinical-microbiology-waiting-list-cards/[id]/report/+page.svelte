@@ -78,8 +78,9 @@
     >
       <div class="text-3xl font-bold">{waitingTimeStatusLabel(result.waitingTimeStatus)}</div>
       <div class="mt-2 flex flex-wrap justify-center gap-6 text-sm">
-        {#if result.clinicalPriority}<span>{clinicalPriorityLabel(result.clinicalPriority)}</span
-          >{/if}
+        {#if result.clinicalPriority}<span>
+            {clinicalPriorityLabel(result.clinicalPriority)}
+          </span>{/if}
         {#if result.targetWaitWeeks !== null}<span>Target {result.targetWaitWeeks} wk</span>{/if}
         {#if result.weeksWaited !== null}<span>Waited {result.weeksWaited} wk</span>{/if}
       </div>

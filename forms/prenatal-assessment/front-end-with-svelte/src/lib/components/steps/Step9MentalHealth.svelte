@@ -52,16 +52,16 @@
   <Field label="Do you have a support system (partner, family, friends)?">
     <RadioGroup label="Support system">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="supportSystem"
             value={opt.value}
             bind:group={m.supportSystem}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -69,16 +69,16 @@
   <Field label="Domestic violence screening: Do you feel safe at home?">
     <RadioGroup label="Safety at home">
       {#each safetyOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="domesticViolenceScreen"
             value={opt.value}
             bind:group={m.domesticViolenceScreen}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

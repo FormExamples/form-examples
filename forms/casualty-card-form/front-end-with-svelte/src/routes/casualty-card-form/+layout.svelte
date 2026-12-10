@@ -36,12 +36,12 @@
       <a href="/casualty-card-form/" class="text-lg font-bold text-base-content">Casualty Card</a>
       <div class="flex items-center gap-1">
         <a href="/casualty-card-form/" class={navClass('/')}>Welcome</a>
-        <a href="/casualty-card-form/casualty-cards/new" class={navClass('/casualty-cards/new')}
-          >New card</a
-        >
-        <a href="/casualty-card-form/casualty-cards" class={navClass('/casualty-cards')}
-          >Dashboard</a
-        >
+        <a href="/casualty-card-form/casualty-cards/new" class={navClass('/casualty-cards/new')}>
+          New card
+        </a>
+        <a href="/casualty-card-form/casualty-cards" class={navClass('/casualty-cards')}>
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

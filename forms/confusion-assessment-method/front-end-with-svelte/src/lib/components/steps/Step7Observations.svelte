@@ -75,9 +75,9 @@
         label="Recent deliriogenic medication"
         bind:checked={o.deliriogenicMedication}
       />
-      <span class="text-sm text-base-content/80"
-        >Recent deliriogenic medication (anticholinergic, benzodiazepine, opioid)</span
-      >
+      <span class="text-sm text-base-content/80">
+        Recent deliriogenic medication (anticholinergic, benzodiazepine, opioid)
+      </span>
     </label>
   </Field>
 

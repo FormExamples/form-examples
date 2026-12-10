@@ -22,16 +22,16 @@
   <Field label="Verbal ability">
     <RadioGroup label="Verbal ability">
       {#each verbalOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="verbalAbility"
             value={opt.value}
             bind:group={c.verbalAbility}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -39,16 +39,16 @@
   <Field label="Uses Easy Read materials?">
     <RadioGroup label="Uses Easy Read materials?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="usesEasyRead"
             value={opt.value}
             bind:group={c.usesEasyRead}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -56,16 +56,16 @@
   <Field label="Uses Makaton signing?">
     <RadioGroup label="Uses Makaton signing?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="usesMakaton"
             value={opt.value}
             bind:group={c.usesMakaton}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -73,16 +73,16 @@
   <Field label="Uses pictures or symbols?">
     <RadioGroup label="Uses pictures or symbols?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="usesPictures"
             value={opt.value}
             bind:group={c.usesPictures}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -90,16 +90,16 @@
   <Field label="Uses AAC (augmentative or alternative communication device)?">
     <RadioGroup label="Uses AAC device?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="usesAac"
             value={opt.value}
             bind:group={c.usesAac}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -113,16 +113,16 @@
   <Field label="Does the person need a language interpreter?">
     <RadioGroup label="Does the person need a language interpreter?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="needsInterpreter"
             value={opt.value}
             bind:group={c.needsInterpreter}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

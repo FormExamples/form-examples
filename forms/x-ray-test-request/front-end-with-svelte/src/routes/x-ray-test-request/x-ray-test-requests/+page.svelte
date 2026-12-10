@@ -110,9 +110,9 @@
         a row to open the request.
       </p>
     </div>
-    <a href="/x-ray-test-request/x-ray-test-requests/new" class="button" data-variant="primary"
-      >New request</a
-    >
+    <a href="/x-ray-test-request/x-ray-test-requests/new" class="button" data-variant="primary">
+      New request
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

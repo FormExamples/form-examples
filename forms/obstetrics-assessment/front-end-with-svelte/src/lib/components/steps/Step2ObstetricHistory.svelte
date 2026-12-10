@@ -66,16 +66,16 @@
   <Field label="Previous preterm birth (<37 weeks)?">
     <RadioGroup label="Previous preterm birth?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="previousPretermBirth"
             value={opt.value}
             bind:group={o.previousPretermBirth}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -83,16 +83,16 @@
   <Field label="Previous pre-eclampsia or eclampsia?">
     <RadioGroup label="Previous pre-eclampsia or eclampsia?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="previousPreEclampsia"
             value={opt.value}
             bind:group={o.previousPreEclampsia}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -100,16 +100,16 @@
   <Field label="Previous gestational diabetes (GDM)?">
     <RadioGroup label="Previous gestational diabetes?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="previousGestationalDiabetes"
             value={opt.value}
             bind:group={o.previousGestationalDiabetes}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -117,16 +117,16 @@
   <Field label="Previous caesarean section?">
     <RadioGroup label="Previous caesarean section?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="previousCaesarean"
             value={opt.value}
             bind:group={o.previousCaesarean}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -145,16 +145,16 @@
   <Field label="Previous shoulder dystocia?">
     <RadioGroup label="Previous shoulder dystocia?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="previousShoulderDystocia"
             value={opt.value}
             bind:group={o.previousShoulderDystocia}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -162,16 +162,16 @@
   <Field label="Previous postpartum haemorrhage (>1000 mL)?">
     <RadioGroup label="Previous postpartum haemorrhage?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="previousPostpartumHaemorrhage"
             value={opt.value}
             bind:group={o.previousPostpartumHaemorrhage}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -179,16 +179,16 @@
   <Field label="Previous large baby (>=4500 g)?">
     <RadioGroup label="Previous large baby?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="previousLargeBaby"
             value={opt.value}
             bind:group={o.previousLargeBaby}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -196,16 +196,16 @@
   <Field label="Previous small baby (<2500 g)?">
     <RadioGroup label="Previous small baby?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="previousSmallBaby"
             value={opt.value}
             bind:group={o.previousSmallBaby}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -213,16 +213,16 @@
   <Field label="Previous baby with congenital anomaly?">
     <RadioGroup label="Previous baby with congenital anomaly?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="previousCongenitalAnomaly"
             value={opt.value}
             bind:group={o.previousCongenitalAnomaly}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

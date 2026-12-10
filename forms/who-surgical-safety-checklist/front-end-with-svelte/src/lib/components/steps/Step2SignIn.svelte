@@ -20,89 +20,89 @@
 
   <Field label="1. Has the patient confirmed identity, site, procedure, and consent?">
     <RadioGroup label="Has the patient confirmed identity, site, procedure, and consent?">
-      <label
-        ><input
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="signInIdentity"
           value="yes"
           bind:group={c.signInIdentitySiteProcedureConsent}
-        /> Yes</label
-      >
+        /> Yes
+      </label>
     </RadioGroup>
   </Field>
 
   <Field label="2. Is the surgical site marked?">
     <RadioGroup label="Is the surgical site marked?">
-      <label
-        ><input
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="signInSiteMarked"
           value="yes"
           bind:group={c.signInSiteMarked}
-        /> Yes</label
-      >
-      <label
-        ><input
+        /> Yes
+      </label>
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="signInSiteMarked"
           value="not-applicable"
           bind:group={c.signInSiteMarked}
-        /> N/A</label
-      >
+        /> N/A
+      </label>
     </RadioGroup>
   </Field>
 
   <Field label="3. Anaesthesia machine and medication check complete?">
     <RadioGroup label="Anaesthesia machine and medication check complete?">
-      <label
-        ><input
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="signInAnaesthesia"
           value="yes"
           bind:group={c.signInAnaesthesiaCheckComplete}
-        /> Yes</label
-      >
+        /> Yes
+      </label>
     </RadioGroup>
   </Field>
 
   <Field label="4. Is the pulse oximeter on the patient and functioning?">
     <RadioGroup label="Is the pulse oximeter on the patient and functioning?">
-      <label
-        ><input
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="signInPulseOx"
           value="yes"
           bind:group={c.signInPulseOximeterOnPatient}
-        /> Yes</label
-      >
+        /> Yes
+      </label>
     </RadioGroup>
   </Field>
 
   <Field label="5. Does the patient have a known allergy?">
     <RadioGroup label="Does the patient have a known allergy?">
-      <label
-        ><input
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="signInAllergy"
           value="no"
           bind:group={c.signInKnownAllergy}
-        /> No</label
-      >
-      <label
-        ><input
+        /> No
+      </label>
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="signInAllergy"
           value="yes"
           bind:group={c.signInKnownAllergy}
-        /> Yes</label
-      >
+        /> Yes
+      </label>
     </RadioGroup>
   </Field>
 
@@ -119,47 +119,47 @@
 
   <Field label="6. Difficult airway or aspiration risk?">
     <RadioGroup label="Difficult airway or aspiration risk?">
-      <label
-        ><input
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="signInAirway"
           value="no"
           bind:group={c.signInDifficultAirwayAspirationRisk}
-        /> No</label
-      >
-      <label
-        ><input
+        /> No
+      </label>
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="signInAirway"
           value="yes-equipment-available"
           bind:group={c.signInDifficultAirwayAspirationRisk}
-        /> Yes — equipment and assistance available</label
-      >
+        /> Yes — equipment and assistance available
+      </label>
     </RadioGroup>
   </Field>
 
   <Field label="7. Risk of > 500 ml blood loss (7 ml/kg in children)?">
     <RadioGroup label="Risk of more than 500 ml blood loss?">
-      <label
-        ><input
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="signInBloodLoss"
           value="no"
           bind:group={c.signInBloodLossRisk}
-        /> No</label
-      >
-      <label
-        ><input
+        /> No
+      </label>
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="signInBloodLoss"
           value="yes-two-ivs-and-fluids-planned"
           bind:group={c.signInBloodLossRisk}
-        /> Yes — two IVs and fluids planned</label
-      >
+        /> Yes — two IVs and fluids planned
+      </label>
     </RadioGroup>
   </Field>
 

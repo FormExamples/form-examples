@@ -45,16 +45,16 @@
   <Field label="Cough Character">
     <RadioGroup label="Cough character">
       {#each characterOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="coughCharacter"
             value={opt.value}
             bind:group={c.character}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -63,16 +63,18 @@
     <Field label="Sputum Volume" inputId="sputumVolume">
       <Select id="sputumVolume" label="Sputum volume" bind:value={c.sputumVolume}>
         <option value="">-- Select --</option>
-        {#each volumeOptions as opt (opt.value)}<option value={opt.value}>{opt.label}</option
-          >{/each}
+        {#each volumeOptions as opt (opt.value)}<option value={opt.value}>
+            {opt.label}
+          </option>{/each}
       </Select>
     </Field>
 
     <Field label="Sputum Colour" inputId="sputumColour">
       <Select id="sputumColour" label="Sputum colour" bind:value={c.sputumColour}>
         <option value="">-- Select --</option>
-        {#each colourOptions as opt (opt.value)}<option value={opt.value}>{opt.label}</option
-          >{/each}
+        {#each colourOptions as opt (opt.value)}<option value={opt.value}>
+            {opt.label}
+          </option>{/each}
       </Select>
     </Field>
   {/if}
@@ -80,16 +82,16 @@
   <Field label="Have you coughed up blood (haemoptysis)?">
     <RadioGroup label="Haemoptysis">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="haemoptysis"
             value={opt.value}
             bind:group={c.haemoptysis}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

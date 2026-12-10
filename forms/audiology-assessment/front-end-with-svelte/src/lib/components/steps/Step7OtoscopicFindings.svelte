@@ -80,32 +80,32 @@
     <Field label="Ear wax present (Right)?">
       <RadioGroup label="Ear wax right">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="earWaxRight"
               value={opt.value}
               bind:group={o.earWaxRight}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
     <Field label="Ear wax present (Left)?">
       <RadioGroup label="Ear wax left">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="earWaxLeft"
               value={opt.value}
               bind:group={o.earWaxLeft}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -116,32 +116,32 @@
     <Field label="Discharge present (Right)?">
       <RadioGroup label="Discharge right">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="dischargeRight"
               value={opt.value}
               bind:group={o.dischargeRight}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
     <Field label="Discharge present (Left)?">
       <RadioGroup label="Discharge left">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="dischargeLeft"
               value={opt.value}
               bind:group={o.dischargeLeft}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -150,16 +150,16 @@
   <Field label="Previous ear surgery?">
     <RadioGroup label="Previous ear surgery">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="previousSurgery"
             value={opt.value}
             bind:group={o.previousSurgery}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

@@ -49,16 +49,16 @@
   <Field label="Previous similar episodes?">
     <RadioGroup label="Previous similar episodes?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="previousEpisodes"
             value={opt.value}
             bind:group={h.previousEpisodes}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

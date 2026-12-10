@@ -51,16 +51,16 @@
   <Field label="Is this a safety-critical role?">
     <RadioGroup label="Is this a safety-critical role?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="safetyCritical"
             value={opt.value}
             bind:group={j.safetyCritical}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -68,16 +68,16 @@
   <Field label="Is this a DVLA-notifiable driving role?">
     <RadioGroup label="Is this a DVLA-notifiable driving role?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="dvlaNotifiableRole"
             value={opt.value}
             bind:group={j.dvlaNotifiableRole}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

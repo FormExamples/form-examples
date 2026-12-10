@@ -28,24 +28,24 @@
 
   <Field label="Declarations" inputId="declWhollyForWork">
     <CheckboxGroup label="Declarations">
-      <label
-        ><CheckboxInput
+      <label>
+        <CheckboxInput
           label="Incurred wholly for work"
           bind:checked={claimStore.data.declarations.whollyForWork}
-        /> These expenses were incurred wholly for work</label
-      >
-      <label
-        ><CheckboxInput
+        /> These expenses were incurred wholly for work
+      </label>
+      <label>
+        <CheckboxInput
           label="No duplicate claim"
           bind:checked={claimStore.data.declarations.noDuplicateClaim}
-        /> I have not claimed any of these expenses before</label
-      >
-      <label
-        ><CheckboxInput
+        /> I have not claimed any of these expenses before
+      </label>
+      <label>
+        <CheckboxInput
           label="Receipts attached"
           bind:checked={claimStore.data.declarations.receiptsAttached}
-        /> I have attached the receipts</label
-      >
+        /> I have attached the receipts
+      </label>
     </CheckboxGroup>
   </Field>
 

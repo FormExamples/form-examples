@@ -73,8 +73,10 @@
               type="button"
               data-variant="danger"
               onclick={() => removeSurgery(i)}
-              aria-label="Remove surgery">&times;</button
+              aria-label="Remove surgery"
             >
+              &times;
+            </button>
           </div>
         {/each}
         <button class="button" type="button" onclick={addSurgery}>+ Add Surgery</button>

@@ -113,8 +113,10 @@
           onclick={() =>
             goto(
               `/recognition-of-stroke-in-the-emergency-room/recognition-of-stroke-in-the-emergency-rooms/${id}`
-            )}>Edit</Button
+            )}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -152,14 +154,14 @@
       <h2 class="mb-2 text-lg font-bold text-base-content">Blood glucose precondition</h2>
       <p class="text-sm text-base-content/80">
         Blood glucose:
-        <strong>{glucose === null ? 'Not recorded' : `${glucose} mmol/L`}</strong
-        >{#if glucose !== null && glucose < 3.5}
+        <strong>
+          {glucose === null ? 'Not recorded' : `${glucose} mmol/L`}
+        </strong>{#if glucose !== null && glucose < 3.5}
           <span class="text-error"> — below 3.5 mmol/L (hypoglycaemia mimic)</span>{/if}.
         Hypoglycaemia corrected:
-        <strong
-          >{hypoglycaemiaCorrectedLabel(data.precondition.hypoglycaemiaCorrected) ||
-            'Not recorded'}</strong
-        >.
+        <strong>
+          {hypoglycaemiaCorrectedLabel(data.precondition.hypoglycaemiaCorrected) || 'Not recorded'}
+        </strong>.
       </p>
     </div>
 
@@ -182,8 +184,9 @@
               <td class="py-2">
                 <span
                   class="rounded-full border px-2 py-0.5 text-xs font-bold {pointColor(c.point)}"
-                  >{signed(c.point)}</span
                 >
+                  {signed(c.point)}
+                </span>
               </td>
             </tr>
           {/each}

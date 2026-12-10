@@ -30,16 +30,16 @@
   <Field label="Syringe driver in use?">
     <RadioGroup label="Syringe driver in use?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="syringeDriverInUse"
             value={opt.value}
             bind:group={d.syringeDriverInUse}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -58,16 +58,16 @@
   <Field label="Anticipatory medications prescribed?">
     <RadioGroup label="Anticipatory medications prescribed?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="anticipatoryMedsPrescribed"
             value={opt.value}
             bind:group={d.anticipatoryMedsPrescribed}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

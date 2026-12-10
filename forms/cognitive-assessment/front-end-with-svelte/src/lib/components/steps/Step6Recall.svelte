@@ -26,24 +26,24 @@
     <div class="mmse-item">
       <p class="mmse-q">{item.label}</p>
       <fieldset class="radio-group" aria-label={item.label}>
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="rec-{item.key}"
             checked={rec[item.key] === 1}
             onchange={() => setScore(item.key, 1)}
-          /> Correct (1)</label
-        >
-        <label
-          ><input
+          /> Correct (1)
+        </label>
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="rec-{item.key}"
             checked={rec[item.key] === 0}
             onchange={() => setScore(item.key, 0)}
-          /> Incorrect (0)</label
-        >
+          /> Incorrect (0)
+        </label>
       </fieldset>
     </div>
   {/each}

@@ -18,10 +18,10 @@
       <label><CheckboxInput label="Numbness" bind:checked={s.symptomNumbness} /> Numbness</label>
       <label><CheckboxInput label="Weakness" bind:checked={s.symptomWeakness} /> Weakness</label>
       <label><CheckboxInput label="Pain" bind:checked={s.symptomPain} /> Pain</label>
-      <label
-        ><CheckboxInput label="Tingling / paraesthesia" bind:checked={s.symptomTingling} /> Tingling /
-        paraesthesia</label
-      >
+      <label>
+        <CheckboxInput label="Tingling / paraesthesia" bind:checked={s.symptomTingling} /> Tingling /
+        paraesthesia
+      </label>
     </CheckboxGroup>
   </Field>
 

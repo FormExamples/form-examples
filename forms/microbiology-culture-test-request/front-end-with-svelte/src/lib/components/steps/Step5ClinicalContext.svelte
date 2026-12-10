@@ -53,16 +53,16 @@
   <Field label="Clinical factors">
     <CheckboxGroup label="Clinical factors">
       <label><CheckboxInput label="Fever" bind:checked={d.fever} /> Fever</label>
-      <label
-        ><CheckboxInput label="Currently on antibiotics" bind:checked={d.currentAntibiotics} /> Currently
-        on antibiotics</label
-      >
-      <label
-        ><CheckboxInput label="Recent travel" bind:checked={d.recentTravel} /> Recent travel</label
-      >
-      <label
-        ><CheckboxInput label="Immunocompromised" bind:checked={d.immunocompromised} /> Immunocompromised</label
-      >
+      <label>
+        <CheckboxInput label="Currently on antibiotics" bind:checked={d.currentAntibiotics} /> Currently
+        on antibiotics
+      </label>
+      <label>
+        <CheckboxInput label="Recent travel" bind:checked={d.recentTravel} /> Recent travel
+      </label>
+      <label>
+        <CheckboxInput label="Immunocompromised" bind:checked={d.immunocompromised} /> Immunocompromised
+      </label>
     </CheckboxGroup>
   </Field>
 

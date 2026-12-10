@@ -35,19 +35,25 @@
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
       <a
         href="/occupational-medicine-waiting-list-card/"
-        class="text-lg font-bold text-base-content">Occupational Medicine Waiting List Card</a
+        class="text-lg font-bold text-base-content"
       >
+        Occupational Medicine Waiting List Card
+      </a>
       <div class="flex items-center gap-1">
         <a href="/occupational-medicine-waiting-list-card/" class={navClass('/')}>Welcome</a>
 
         <a
           href="/occupational-medicine-waiting-list-card/occupational-medicine-waiting-list-cards/new"
-          class={navClass('/occupational-medicine-waiting-list-cards/new')}>New card</a
+          class={navClass('/occupational-medicine-waiting-list-cards/new')}
         >
+          New card
+        </a>
         <a
           href="/occupational-medicine-waiting-list-card/occupational-medicine-waiting-list-cards"
-          class={navClass('/occupational-medicine-waiting-list-cards')}>Dashboard</a
+          class={navClass('/occupational-medicine-waiting-list-cards')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

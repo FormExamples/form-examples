@@ -37,17 +37,21 @@
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
       <a
         href="/waterlow-pressure-ulcer-risk-assessment/"
-        class="text-lg font-bold text-base-content">Waterlow</a
+        class="text-lg font-bold text-base-content"
       >
+        Waterlow
+      </a>
       <div class="flex items-center gap-1">
         <a href="/waterlow-pressure-ulcer-risk-assessment/" class={navClass('/')}>Welcome</a>
         <a
           href="/waterlow-pressure-ulcer-risk-assessment/{plural}/new"
-          class={navClass(`/${plural}/new`)}>New assessment</a
+          class={navClass(`/${plural}/new`)}
         >
-        <a href="/waterlow-pressure-ulcer-risk-assessment/{plural}" class={navClass(`/${plural}`)}
-          >Dashboard</a
-        >
+          New assessment
+        </a>
+        <a href="/waterlow-pressure-ulcer-risk-assessment/{plural}" class={navClass(`/${plural}`)}>
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

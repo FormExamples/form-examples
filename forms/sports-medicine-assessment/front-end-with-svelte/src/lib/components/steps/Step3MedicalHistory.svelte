@@ -24,16 +24,16 @@
   <Field label="Any chronic illness?">
     <RadioGroup label="Any chronic illness?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="chronicIllness"
             value={opt.value}
             bind:group={m.chronicIllness}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -51,16 +51,16 @@
   <Field label="Currently taking any medications?">
     <RadioGroup label="Currently taking any medications?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="currentMedications"
             value={opt.value}
             bind:group={m.currentMedications}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -78,16 +78,16 @@
   <Field label="Any known allergies?">
     <RadioGroup label="Any known allergies?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="allergiesKnown"
             value={opt.value}
             bind:group={m.allergiesKnown}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -105,16 +105,16 @@
   <Field label="Any prior surgery?">
     <RadioGroup label="Any prior surgery?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="priorSurgery"
             value={opt.value}
             bind:group={m.priorSurgery}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -132,16 +132,16 @@
   <Field label="Hospitalised in the last 12 months?">
     <RadioGroup label="Hospitalised in the last 12 months?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="hospitalisedLastYear"
             value={opt.value}
             bind:group={m.hospitalisedLastYear}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -149,16 +149,16 @@
   <Field label="Asthma or exercise-induced bronchospasm?">
     <RadioGroup label="Asthma or exercise-induced bronchospasm?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="asthma"
             value={opt.value}
             bind:group={m.asthmaOrExerciseInducedBronchospasm}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -166,16 +166,16 @@
   <Field label="Diabetes?">
     <RadioGroup label="Diabetes?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="diabetes"
             value={opt.value}
             bind:group={m.diabetes}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -183,16 +183,16 @@
   <Field label="Sickle cell trait or disease?">
     <RadioGroup label="Sickle cell trait or disease?">
       {#each yesNoUnknown as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="sickleCell"
             value={opt.value}
             bind:group={m.sickleCellTraitOrDisease}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -200,16 +200,16 @@
   <Field label="History of heat illness?">
     <RadioGroup label="History of heat illness?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="heatIllness"
             value={opt.value}
             bind:group={m.heatIllnessHistory}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -217,16 +217,16 @@
   <Field label="History of an eating disorder?">
     <RadioGroup label="History of an eating disorder?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="eatingDisorder"
             value={opt.value}
             bind:group={m.eatingDisorderHistory}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

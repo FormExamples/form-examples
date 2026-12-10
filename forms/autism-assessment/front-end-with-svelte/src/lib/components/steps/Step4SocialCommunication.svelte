@@ -21,8 +21,8 @@
   <Field label="How often do you maintain comfortable eye contact during conversation?" required>
     <RadioGroup label="Eye contact">
       {#each frequencyOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="eyeContact"
@@ -30,8 +30,8 @@
             bind:group={sc.eyeContact}
             required
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -39,8 +39,8 @@
   <Field label="How often do you engage in social reciprocity?" required>
     <RadioGroup label="Social reciprocity">
       {#each frequencyOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="socialReciprocity"
@@ -48,8 +48,8 @@
             bind:group={sc.socialReciprocity}
             required
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -57,8 +57,8 @@
   <Field label="How often do you find it easy to start and maintain conversations?" required>
     <RadioGroup label="Conversation skills">
       {#each frequencyOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="conversationSkills"
@@ -66,8 +66,8 @@
             bind:group={sc.conversationSkills}
             required
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

@@ -15,10 +15,10 @@
 
 <Fieldset legend="Consent & Preferences">
   <p class="hint">Please review and confirm your preferences</p>
-  <Field label="Do you consent to treatment?" required
-    ><RadioGroup label="Do you consent to treatment?"
-      >{#each yesNo as opt (opt.value)}<label
-          ><input
+  <Field label="Do you consent to treatment?" required>
+    <RadioGroup label="Do you consent to treatment?">
+      {#each yesNo as opt (opt.value)}<label>
+          <input
             type="radio"
             class="radio-input"
             name="consentTreatment"
@@ -26,18 +26,20 @@
             bind:group={c.consentToTreatment}
             required
           />
-          {opt.label}</label
-        >{/each}</RadioGroup
-    ></Field
-  >
+          {opt.label}
+        </label>{/each}
+    </RadioGroup>
+  </Field>
 
   <Field
     label="Do you acknowledge our privacy notice and agree to the use of your data for clinical purposes?"
     required
-    ><RadioGroup
+  >
+    <RadioGroup
       label="Do you acknowledge our privacy notice and agree to the use of your data for clinical purposes?"
-      >{#each yesNo as opt (opt.value)}<label
-          ><input
+    >
+      {#each yesNo as opt (opt.value)}<label>
+          <input
             type="radio"
             class="radio-input"
             name="privacyAck"
@@ -45,45 +47,52 @@
             bind:group={c.privacyAcknowledgement}
             required
           />
-          {opt.label}</label
-        >{/each}</RadioGroup
-    ></Field
-  >
+          {opt.label}
+        </label>{/each}
+    </RadioGroup>
+  </Field>
 
-  <Field label="Preferred communication method" inputId="commPref"
-    ><Select
+  <Field label="Preferred communication method" inputId="commPref">
+    <Select
       id="commPref"
       label="Preferred communication method"
       bind:value={c.communicationPreference}
-      ><option value="">-- Select --</option
-      >{#each [{ value: 'phone', label: 'Phone' }, { value: 'email', label: 'Email' }, { value: 'text', label: 'Text/SMS' }, { value: 'post', label: 'Post' }] as opt (opt.value)}<option
-          value={opt.value}>{opt.label}</option
-        >{/each}</Select
-    ></Field
-  >
+    >
+      <option value="">
+        -- Select --
+      </option>{#each [{ value: 'phone', label: 'Phone' }, { value: 'email', label: 'Email' }, { value: 'text', label: 'Text/SMS' }, { value: 'post', label: 'Post' }] as opt (opt.value)}<option
+          value={opt.value}
+        >
+          {opt.label}
+        </option>{/each}
+    </Select>
+  </Field>
 
-  <Field label="Do you have any advance directives (living will, power of attorney for healthcare)?"
-    ><RadioGroup
+  <Field
+    label="Do you have any advance directives (living will, power of attorney for healthcare)?"
+  >
+    <RadioGroup
       label="Do you have any advance directives (living will, power of attorney for healthcare)?"
-      >{#each yesNo as opt (opt.value)}<label
-          ><input
+    >
+      {#each yesNo as opt (opt.value)}<label>
+          <input
             type="radio"
             class="radio-input"
             name="advanceDirectives"
             value={opt.value}
             bind:group={c.advanceDirectives}
           />
-          {opt.label}</label
-        >{/each}</RadioGroup
-    ></Field
-  >
+          {opt.label}
+        </label>{/each}
+    </RadioGroup>
+  </Field>
   {#if c.advanceDirectives === 'yes'}
-    <Field label="Please provide details" inputId="directiveDetails"
-      ><TextAreaInput
+    <Field label="Please provide details" inputId="directiveDetails">
+      <TextAreaInput
         id="directiveDetails"
         label="Please provide details"
         bind:value={c.advanceDirectiveDetails}
-      /></Field
-    >
+      />
+    </Field>
   {/if}
 </Fieldset>

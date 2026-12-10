@@ -48,15 +48,16 @@
 
   <Field label="Other findings">
     <CheckboxGroup label="Other findings">
-      <label><CheckboxInput label="Known murmur" bind:checked={d.knownMurmur} /> Known murmur</label
-      >
-      <label
-        ><CheckboxInput
+      <label>
+        <CheckboxInput label="Known murmur" bind:checked={d.knownMurmur} /> Known murmur
+      </label>
+      <label>
+        <CheckboxInput
           label="On cardiotoxic chemotherapy"
           bind:checked={d.onCardiotoxicChemotherapy}
         />
-        On cardiotoxic chemotherapy</label
-      >
+        On cardiotoxic chemotherapy
+      </label>
     </CheckboxGroup>
   </Field>
 </Fieldset>

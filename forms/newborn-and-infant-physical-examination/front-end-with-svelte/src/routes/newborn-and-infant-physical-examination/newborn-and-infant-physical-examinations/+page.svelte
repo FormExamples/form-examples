@@ -90,8 +90,10 @@
     <a
       href="/newborn-and-infant-physical-examination/newborn-and-infant-physical-examinations/new"
       class="button"
-      data-variant="primary">New examination</a
+      data-variant="primary"
     >
+      New examination
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

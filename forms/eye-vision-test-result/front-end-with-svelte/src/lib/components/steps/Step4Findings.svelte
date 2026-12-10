@@ -30,34 +30,33 @@
 
   <Field label="Structured findings">
     <CheckboxGroup label="Structured findings">
-      <label
-        ><CheckboxInput label="Reduced visual acuity" bind:checked={d.reducedVisualAcuity} /> Reduced
-        visual acuity</label
-      >
-      <label
-        ><CheckboxInput label="Visual-field defect" bind:checked={d.visualFieldDefect} /> Visual-field
-        defect</label
-      >
-      <label
-        ><CheckboxInput
+      <label>
+        <CheckboxInput label="Reduced visual acuity" bind:checked={d.reducedVisualAcuity} /> Reduced visual
+        acuity
+      </label>
+      <label>
+        <CheckboxInput label="Visual-field defect" bind:checked={d.visualFieldDefect} /> Visual-field
+        defect
+      </label>
+      <label>
+        <CheckboxInput
           label="Raised intraocular pressure"
           bind:checked={d.raisedIntraocularPressure}
-        /> Raised intraocular pressure</label
-      >
-      <label
-        ><CheckboxInput label="Diabetic retinopathy" bind:checked={d.diabeticRetinopathy} /> Diabetic
-        retinopathy</label
-      >
-      <label
-        ><CheckboxInput label="Optic-disc abnormality" bind:checked={d.opticDiscAbnormality} /> Optic-disc
-        abnormality</label
-      >
-      <label
-        ><CheckboxInput label="Macular abnormality" bind:checked={d.macularAbnormality} /> Macular abnormality</label
-      >
-      <label
-        ><CheckboxInput label="Normal examination" bind:checked={d.normalExamination} /> Normal examination</label
-      >
+        /> Raised intraocular pressure
+      </label>
+      <label>
+        <CheckboxInput label="Diabetic retinopathy" bind:checked={d.diabeticRetinopathy} /> Diabetic retinopathy
+      </label>
+      <label>
+        <CheckboxInput label="Optic-disc abnormality" bind:checked={d.opticDiscAbnormality} /> Optic-disc
+        abnormality
+      </label>
+      <label>
+        <CheckboxInput label="Macular abnormality" bind:checked={d.macularAbnormality} /> Macular abnormality
+      </label>
+      <label>
+        <CheckboxInput label="Normal examination" bind:checked={d.normalExamination} /> Normal examination
+      </label>
     </CheckboxGroup>
   </Field>
 

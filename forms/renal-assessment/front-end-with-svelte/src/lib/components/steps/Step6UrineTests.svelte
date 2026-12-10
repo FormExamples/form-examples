@@ -42,33 +42,33 @@
   <Field label="Protein" inputId="dipstickProtein">
     <Select id="dipstickProtein" label="Protein" bind:value={u.dipstickProtein}>
       <option value="">— Select —</option>
-      {#each dipstick as v (v)}<option value={v}
-          >{v === 'negative' ? 'Negative' : v === 'trace' ? 'Trace' : v}</option
-        >{/each}
+      {#each dipstick as v (v)}<option value={v}>
+          {v === 'negative' ? 'Negative' : v === 'trace' ? 'Trace' : v}
+        </option>{/each}
     </Select>
   </Field>
   <Field label="Blood" inputId="dipstickBlood">
     <Select id="dipstickBlood" label="Blood" bind:value={u.dipstickBlood}>
       <option value="">— Select —</option>
-      {#each dipstick as v (v)}<option value={v}
-          >{v === 'negative' ? 'Negative' : v === 'trace' ? 'Trace' : v}</option
-        >{/each}
+      {#each dipstick as v (v)}<option value={v}>
+          {v === 'negative' ? 'Negative' : v === 'trace' ? 'Trace' : v}
+        </option>{/each}
     </Select>
   </Field>
   <Field label="Glucose" inputId="dipstickGlucose">
     <Select id="dipstickGlucose" label="Glucose" bind:value={u.dipstickGlucose}>
       <option value="">— Select —</option>
-      {#each dipstick as v (v)}<option value={v}
-          >{v === 'negative' ? 'Negative' : v === 'trace' ? 'Trace' : v}</option
-        >{/each}
+      {#each dipstick as v (v)}<option value={v}>
+          {v === 'negative' ? 'Negative' : v === 'trace' ? 'Trace' : v}
+        </option>{/each}
     </Select>
   </Field>
   <Field label="Leukocytes" inputId="dipstickLeukocytes">
     <Select id="dipstickLeukocytes" label="Leukocytes" bind:value={u.dipstickLeukocytes}>
       <option value="">— Select —</option>
-      {#each dipstick as v (v)}<option value={v}
-          >{v === 'negative' ? 'Negative' : v === 'trace' ? 'Trace' : v}</option
-        >{/each}
+      {#each dipstick as v (v)}<option value={v}>
+          {v === 'negative' ? 'Negative' : v === 'trace' ? 'Trace' : v}
+        </option>{/each}
     </Select>
   </Field>
   <Field label="Nitrites" inputId="dipstickNitrites">
@@ -82,16 +82,16 @@
   <Field label="Microscopy: urinary casts present?">
     <RadioGroup label="Microscopy: urinary casts present?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="casts"
             value={opt.value}
             bind:group={u.microscopyCasts}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

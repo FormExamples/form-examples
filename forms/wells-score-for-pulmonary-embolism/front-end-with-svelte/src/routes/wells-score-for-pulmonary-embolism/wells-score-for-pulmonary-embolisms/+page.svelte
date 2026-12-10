@@ -92,8 +92,10 @@
     <a
       href="/wells-score-for-pulmonary-embolism/wells-score-for-pulmonary-embolisms/new"
       class="button"
-      data-variant="primary">New assessment</a
+      data-variant="primary"
     >
+      New assessment
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

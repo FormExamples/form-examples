@@ -87,8 +87,9 @@
           data-variant="secondary"
           onclick={() =>
             goto(`/united-kingdom-driver-and-vehicle-licensing-agency-m1-form/${plural}/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -99,9 +100,9 @@
       <div class="text-3xl font-bold">{result.complete ? 'Complete' : 'Incomplete'}</div>
       <div class="mt-2 flex justify-center gap-6 text-sm">
         <span>{result.stoppedAtQ1 ? 'Q1 = No (form stopped)' : 'Q1 = Yes (full form)'}</span>
-        <span
-          >{result.conditionCount} condition{result.conditionCount === 1 ? '' : 's'} reported</span
-        >
+        <span>
+          {result.conditionCount} condition{result.conditionCount === 1 ? '' : 's'} reported
+        </span>
       </div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}

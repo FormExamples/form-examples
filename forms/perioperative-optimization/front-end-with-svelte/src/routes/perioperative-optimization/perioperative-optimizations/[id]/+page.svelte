@@ -205,8 +205,9 @@
       <div id="step-16"><Step16SummaryAndSignOff /></div>
 
       <div class="button-group mt-6 flex gap-2">
-        <Button data-variant="primary" type="button" onclick={submit}>Submit and view report</Button
-        >
+        <Button data-variant="primary" type="button" onclick={submit}>
+          Submit and view report
+        </Button>
         <Button data-variant="secondary" type="button" onclick={startOver}>Start over</Button>
       </div>
     </Form>

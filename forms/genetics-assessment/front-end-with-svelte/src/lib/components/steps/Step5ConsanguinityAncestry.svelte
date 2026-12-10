@@ -19,16 +19,16 @@
   >
     <RadioGroup label="Consanguinity?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="consanguinity"
             value={opt.value}
             bind:group={d.consanguinity}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -58,16 +58,16 @@
   >
     <RadioGroup label="Ashkenazi Jewish ancestry?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="ashkenaziJewish"
             value={opt.value}
             bind:group={d.ashkenaziJewish}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -75,16 +75,16 @@
   <Field label="Sephardic Jewish ancestry?">
     <RadioGroup label="Sephardic Jewish ancestry?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="sephardicJewish"
             value={opt.value}
             bind:group={d.sephardicJewish}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -94,16 +94,16 @@
   >
     <RadioGroup label="Founding-population ancestry?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="foundingPopulation"
             value={opt.value}
             bind:group={d.foundingPopulation}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

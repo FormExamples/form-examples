@@ -35,9 +35,10 @@
   <h3 class="step-subhead">Risk factors</h3>
   <div class="field-grid field-grid-3">
     {#each riskItems as [key, label] (key)}
-      <label class="checkbox-label"
-        ><input type="checkbox" class="checkbox-input" bind:checked={r[key]} /> {label}</label
-      >
+      <label class="checkbox-label">
+        <input type="checkbox" class="checkbox-input" bind:checked={r[key]} />
+        {label}
+      </label>
     {/each}
   </div>
   {#if r.others}
@@ -57,15 +58,15 @@
 
   <h3 class="step-subhead">Plan of anaesthesia</h3>
   <div class="field-grid field-grid-3">
-    <label class="checkbox-label"
-      ><input type="checkbox" class="checkbox-input" bind:checked={p.planTiva} /> TIVA</label
-    >
-    <label class="checkbox-label"
-      ><input type="checkbox" class="checkbox-input" bind:checked={p.planRa} /> RA</label
-    >
-    <label class="checkbox-label"
-      ><input type="checkbox" class="checkbox-input" bind:checked={p.planOther} /> Other</label
-    >
+    <label class="checkbox-label">
+      <input type="checkbox" class="checkbox-input" bind:checked={p.planTiva} /> TIVA
+    </label>
+    <label class="checkbox-label">
+      <input type="checkbox" class="checkbox-input" bind:checked={p.planRa} /> RA
+    </label>
+    <label class="checkbox-label">
+      <input type="checkbox" class="checkbox-input" bind:checked={p.planOther} /> Other
+    </label>
   </div>
   {#if p.planOther}
     <Field label="Please provide details" inputId="planOtherDetails">
@@ -94,24 +95,24 @@
     <TextInput id="nilOrallyAfter" label="Nil orally after" bind:value={p.nilOrallyAfter} />
   </Field>
   <div class="field-grid field-grid-3">
-    <label class="checkbox-label"
-      ><input type="checkbox" class="checkbox-input" bind:checked={p.informedWrittenConsent} /> Informed
-      written consent</label
-    >
-    <label class="checkbox-label"
-      ><input
+    <label class="checkbox-label">
+      <input type="checkbox" class="checkbox-input" bind:checked={p.informedWrittenConsent} /> Informed
+      written consent
+    </label>
+    <label class="checkbox-label">
+      <input
         type="checkbox"
         class="checkbox-input"
         bind:checked={p.risksBenefitsAlternativesDiscussed}
-      /> Risks, benefits, alternatives discussed</label
-    >
-    <label class="checkbox-label"
-      ><input type="checkbox" class="checkbox-input" bind:checked={p.arrangePostOpIcu} /> Arrange post-op
-      ICU</label
-    >
-    <label class="checkbox-label"
-      ><input type="checkbox" class="checkbox-input" bind:checked={p.backup} /> Backup</label
-    >
+      /> Risks, benefits, alternatives discussed
+    </label>
+    <label class="checkbox-label">
+      <input type="checkbox" class="checkbox-input" bind:checked={p.arrangePostOpIcu} /> Arrange post-op
+      ICU
+    </label>
+    <label class="checkbox-label">
+      <input type="checkbox" class="checkbox-input" bind:checked={p.backup} /> Backup
+    </label>
   </div>
   <Field label="Arrange units of blood" inputId="arrangeUnitsOfBlood">
     <TextInput
@@ -131,13 +132,13 @@
 
   <h3 class="step-subhead">To be reviewed with reports</h3>
   <div class="field-grid field-grid-3">
-    <label class="checkbox-label"
-      ><input type="checkbox" class="checkbox-input" bind:checked={p.reviewedHighRiskAnaesthesia} /> High
-      risk anaesthesia</label
-    >
-    <label class="checkbox-label"
-      ><input type="checkbox" class="checkbox-input" bind:checked={p.reviewedConsent} /> Consent</label
-    >
+    <label class="checkbox-label">
+      <input type="checkbox" class="checkbox-input" bind:checked={p.reviewedHighRiskAnaesthesia} /> High
+      risk anaesthesia
+    </label>
+    <label class="checkbox-label">
+      <input type="checkbox" class="checkbox-input" bind:checked={p.reviewedConsent} /> Consent
+    </label>
   </div>
 
   <h3 class="step-subhead">Signature</h3>

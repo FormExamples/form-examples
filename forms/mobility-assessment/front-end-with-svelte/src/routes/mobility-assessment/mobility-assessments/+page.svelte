@@ -73,9 +73,9 @@
         computed by the shared engine. Select a row to open the assessment.
       </p>
     </div>
-    <a href="/mobility-assessment/mobility-assessments/new" class="button" data-variant="primary"
-      >New assessment</a
-    >
+    <a href="/mobility-assessment/mobility-assessments/new" class="button" data-variant="primary">
+      New assessment
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

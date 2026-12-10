@@ -34,27 +34,27 @@
 
   <Field label="Structured findings">
     <CheckboxGroup label="Structured findings">
-      <label
-        ><CheckboxInput label="Epileptiform discharges" bind:checked={d.epileptiformDischarges} /> Epileptiform
-        discharges</label
-      >
-      <label
-        ><CheckboxInput label="Focal slowing" bind:checked={d.focalSlowing} /> Focal slowing</label
-      >
-      <label
-        ><CheckboxInput label="Generalised slowing" bind:checked={d.generalisedSlowing} /> Generalised
-        slowing</label
-      >
-      <label
-        ><CheckboxInput label="Seizure recorded" bind:checked={d.seizureRecorded} /> Seizure recorded</label
-      >
-      <label
-        ><CheckboxInput label="Status epilepticus" bind:checked={d.statusEpilepticus} /> Status epilepticus</label
-      >
-      <label
-        ><CheckboxInput label="Photoparoxysmal response" bind:checked={d.photoparoxysmalResponse} /> Photoparoxysmal
-        response</label
-      >
+      <label>
+        <CheckboxInput label="Epileptiform discharges" bind:checked={d.epileptiformDischarges} /> Epileptiform
+        discharges
+      </label>
+      <label>
+        <CheckboxInput label="Focal slowing" bind:checked={d.focalSlowing} /> Focal slowing
+      </label>
+      <label>
+        <CheckboxInput label="Generalised slowing" bind:checked={d.generalisedSlowing} /> Generalised
+        slowing
+      </label>
+      <label>
+        <CheckboxInput label="Seizure recorded" bind:checked={d.seizureRecorded} /> Seizure recorded
+      </label>
+      <label>
+        <CheckboxInput label="Status epilepticus" bind:checked={d.statusEpilepticus} /> Status epilepticus
+      </label>
+      <label>
+        <CheckboxInput label="Photoparoxysmal response" bind:checked={d.photoparoxysmalResponse} /> Photoparoxysmal
+        response
+      </label>
       <label><CheckboxInput label="Normal EEG" bind:checked={d.normalEeg} /> Normal EEG</label>
     </CheckboxGroup>
   </Field>

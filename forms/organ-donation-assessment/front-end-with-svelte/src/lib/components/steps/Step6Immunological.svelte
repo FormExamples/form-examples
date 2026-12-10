@@ -48,24 +48,24 @@
   <h3 class="sub-header">HLA antigens</h3>
   <p class="hint">Record typed alleles where known.</p>
   <div class="field-grid field-grid-3">
-    <Field label="HLA-A" inputId="hlaA"
-      ><TextInput id="hlaA" label="HLA-A" bind:value={d.hlaA} /></Field
-    >
-    <Field label="HLA-B" inputId="hlaB"
-      ><TextInput id="hlaB" label="HLA-B" bind:value={d.hlaB} /></Field
-    >
-    <Field label="HLA-C" inputId="hlaC"
-      ><TextInput id="hlaC" label="HLA-C" bind:value={d.hlaC} /></Field
-    >
-    <Field label="HLA-DR" inputId="hlaDr"
-      ><TextInput id="hlaDr" label="HLA-DR" bind:value={d.hlaDr} /></Field
-    >
-    <Field label="HLA-DQ" inputId="hlaDq"
-      ><TextInput id="hlaDq" label="HLA-DQ" bind:value={d.hlaDq} /></Field
-    >
-    <Field label="HLA-DP" inputId="hlaDp"
-      ><TextInput id="hlaDp" label="HLA-DP" bind:value={d.hlaDp} /></Field
-    >
+    <Field label="HLA-A" inputId="hlaA">
+      <TextInput id="hlaA" label="HLA-A" bind:value={d.hlaA} />
+    </Field>
+    <Field label="HLA-B" inputId="hlaB">
+      <TextInput id="hlaB" label="HLA-B" bind:value={d.hlaB} />
+    </Field>
+    <Field label="HLA-C" inputId="hlaC">
+      <TextInput id="hlaC" label="HLA-C" bind:value={d.hlaC} />
+    </Field>
+    <Field label="HLA-DR" inputId="hlaDr">
+      <TextInput id="hlaDr" label="HLA-DR" bind:value={d.hlaDr} />
+    </Field>
+    <Field label="HLA-DQ" inputId="hlaDq">
+      <TextInput id="hlaDq" label="HLA-DQ" bind:value={d.hlaDq} />
+    </Field>
+    <Field label="HLA-DP" inputId="hlaDp">
+      <TextInput id="hlaDp" label="HLA-DP" bind:value={d.hlaDp} />
+    </Field>
   </div>
 
   <Field label="HLA match level" inputId="hlaMatchLevel">
@@ -97,16 +97,16 @@
   <Field label="Donor-specific antibodies present?">
     <RadioGroup label="Donor-specific antibodies present?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="donorSpecificAntibodies"
             value={opt.value}
             bind:group={d.donorSpecificAntibodies}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

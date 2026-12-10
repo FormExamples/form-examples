@@ -95,8 +95,10 @@
     <a
       href="/history-and-physical-examination/history-and-physical-examinations/new"
       class="button"
-      data-variant="primary">New clerking</a
+      data-variant="primary"
     >
+      New clerking
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

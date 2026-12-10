@@ -71,8 +71,9 @@
         <Button
           data-variant="secondary"
           onclick={() => goto(`/histopathology-test-request/histopathology-test-requests/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>

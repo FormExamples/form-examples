@@ -18,16 +18,16 @@
   <Field label="Personal cancer history?">
     <RadioGroup label="Personal cancer history?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="personalCancerHistory"
             value={opt.value}
             bind:group={d.personalCancerHistory}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -38,16 +38,16 @@
     <Field label="Has the proband had multiple primary cancers?">
       <RadioGroup label="Multiple primary cancers?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="multiplePrimaryCancers"
               value={opt.value}
               bind:group={d.multiplePrimaryCancers}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -56,16 +56,16 @@
   <Field label="Congenital anomalies / birth defects?">
     <RadioGroup label="Congenital anomalies?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="congenitalAnomalies"
             value={opt.value}
             bind:group={d.congenitalAnomalies}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -83,16 +83,16 @@
   <Field label="Developmental delay or intellectual disability?">
     <RadioGroup label="Developmental delay?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="developmentalDelay"
             value={opt.value}
             bind:group={d.developmentalDelay}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -100,16 +100,16 @@
   <Field label="Prior therapeutic radiation exposure?">
     <RadioGroup label="Prior radiation?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="priorRadiation"
             value={opt.value}
             bind:group={d.priorRadiation}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

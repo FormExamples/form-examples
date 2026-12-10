@@ -1,6 +1,6 @@
 # SQL migrations — Medical Information Form for Air Travel
 
-PostgreSQL 18 Liquibase-format migrations for the MEDIF schema.
+PostgreSQL 19 Liquibase-format migrations for the MEDIF schema.
 
 See [`AGENTS.md`](./AGENTS.md) for the full file inventory and conventions.
 

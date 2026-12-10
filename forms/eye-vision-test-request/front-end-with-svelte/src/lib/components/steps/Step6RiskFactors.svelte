@@ -12,13 +12,13 @@
 
   <Field label="Risk factors">
     <CheckboxGroup label="Risk factors">
-      <label
-        ><CheckboxInput label="Diabetes (retinopathy risk)" bind:checked={d.diabetes} /> Diabetes (retinopathy
-        risk)</label
-      >
-      <label
-        ><CheckboxInput label="Known glaucoma" bind:checked={d.knownGlaucoma} /> Known glaucoma</label
-      >
+      <label>
+        <CheckboxInput label="Diabetes (retinopathy risk)" bind:checked={d.diabetes} /> Diabetes (retinopathy
+        risk)
+      </label>
+      <label>
+        <CheckboxInput label="Known glaucoma" bind:checked={d.knownGlaucoma} /> Known glaucoma
+      </label>
     </CheckboxGroup>
   </Field>
 </Fieldset>

@@ -114,9 +114,9 @@
               {#if section.required}
                 <span class="rounded bg-error/10 px-1.5 py-0.5 text-xs text-error">Required</span>
               {:else}
-                <span class="rounded bg-base-300 px-1.5 py-0.5 text-xs text-base-content/70"
-                  >Optional</span
-                >
+                <span class="rounded bg-base-300 px-1.5 py-0.5 text-xs text-base-content/70">
+                  Optional
+                </span>
               {/if}
               <span class="text-base-content/80">{section.section}: {section.description}</span>
             </div>
@@ -158,8 +158,9 @@
         <h2 class="mb-4 text-lg font-bold text-base-content">Values &amp; beliefs</h2>
         {#if data.valuesBeliefs.qualityOfLifePriorities}
           <div class="mb-3">
-            <span class="text-sm font-medium text-base-content/70">Quality of life priorities:</span
-            >
+            <span class="text-sm font-medium text-base-content/70">
+              Quality of life priorities:
+            </span>
             <p class="mt-1 text-sm text-base-content/80">
               {data.valuesBeliefs.qualityOfLifePriorities}
             </p>
@@ -167,8 +168,9 @@
         {/if}
         {#if data.valuesBeliefs.whatMakesLifeMeaningful}
           <div class="mb-3">
-            <span class="text-sm font-medium text-base-content/70">What makes life meaningful:</span
-            >
+            <span class="text-sm font-medium text-base-content/70">
+              What makes life meaningful:
+            </span>
             <p class="mt-1 text-sm text-base-content/80">
               {data.valuesBeliefs.whatMakesLifeMeaningful}
             </p>

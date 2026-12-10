@@ -17,16 +17,16 @@
   <Field label="Do allergens trigger your asthma? (dust mites, pollen, mould, pet dander)">
     <RadioGroup label="Allergens">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="allergens"
             value={opt.value}
             bind:group={t.allergens}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -39,16 +39,16 @@
   <Field label="Does exercise trigger your asthma?">
     <RadioGroup label="Exercise">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="exercise"
             value={opt.value}
             bind:group={t.exercise}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -56,16 +56,16 @@
   <Field label="Does weather or temperature change trigger your asthma?">
     <RadioGroup label="Weather">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="weather"
             value={opt.value}
             bind:group={t.weather}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -78,16 +78,16 @@
   <Field label="Do you have occupational triggers?">
     <RadioGroup label="Occupational">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="occupational"
             value={opt.value}
             bind:group={t.occupational}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -104,16 +104,16 @@
   <Field label="Do respiratory infections worsen your asthma?">
     <RadioGroup label="Infections">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="infections"
             value={opt.value}
             bind:group={t.infections}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -121,16 +121,16 @@
   <Field label="Does smoke exposure trigger your asthma?">
     <RadioGroup label="Smoke">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="smoke"
             value={opt.value}
             bind:group={t.smoke}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -138,16 +138,16 @@
   <Field label="Does stress or strong emotions trigger your asthma?">
     <RadioGroup label="Stress">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="stress"
             value={opt.value}
             bind:group={t.stress}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -155,16 +155,16 @@
   <Field label="Do any medications trigger your asthma? (e.g., aspirin, beta-blockers)">
     <RadioGroup label="Medications">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="trigMedications"
             value={opt.value}
             bind:group={t.medications}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

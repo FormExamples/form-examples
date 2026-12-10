@@ -40,9 +40,9 @@
         {bandLabel(grade.burdenBand)}
       </span>
       {#if missing > 0}
-        <span class="text-sm text-base-content/60"
-          >({missing} active item{missing === 1 ? '' : 's'} still unanswered)</span
-        >
+        <span class="text-sm text-base-content/60">
+          ({missing} active item{missing === 1 ? '' : 's'} still unanswered)
+        </span>
       {/if}
     </span>
   </Field>

@@ -33,10 +33,10 @@
   {/if}
   <RadioGroup {label}>
     {#each options as opt (opt.value)}
-      <label
-        ><input type="radio" class="radio-input" {name} value={opt.value} bind:group={value} />
-        {opt.label}</label
-      >
+      <label>
+        <input type="radio" class="radio-input" {name} value={opt.value} bind:group={value} />
+        {opt.label}
+      </label>
     {/each}
   </RadioGroup>
 </Field>

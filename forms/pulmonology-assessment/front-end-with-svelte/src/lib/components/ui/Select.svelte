@@ -24,5 +24,7 @@
   bind:value
   {required}
   {disabled}
-  {...restProps}>{@render children?.()}</select
+  {...restProps}
 >
+  {@render children?.()}
+</select>

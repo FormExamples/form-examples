@@ -18,16 +18,16 @@
   <Field label="Taking antihistamines?">
     <RadioGroup label="Antihistamines">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="antihistamines"
             value={opt.value}
             bind:group={m.antihistamines}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -44,16 +44,16 @@
   <Field label="Using nasal steroids?">
     <RadioGroup label="Nasal steroids">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="nasalSteroids"
             value={opt.value}
             bind:group={m.nasalSteroids}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -61,16 +61,16 @@
   <Field label="Carry adrenaline auto-injector?">
     <RadioGroup label="Auto-injector">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="autoInjectorMgmt"
             value={opt.value}
             bind:group={m.adrenalineAutoInjector}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -78,16 +78,16 @@
   <Field label="Receiving immunotherapy?">
     <RadioGroup label="Immunotherapy">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="immunotherapy"
             value={opt.value}
             bind:group={m.immunotherapy}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -104,16 +104,16 @@
   <Field label="On biologic therapy?">
     <RadioGroup label="Biologics">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="biologics"
             value={opt.value}
             bind:group={m.biologics}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

@@ -56,8 +56,10 @@
           onclick={() =>
             goto(
               `/medical-information-form-for-air-travel/medical-information-forms-for-air-travel/${id}`
-            )}>Edit</Button
+            )}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>

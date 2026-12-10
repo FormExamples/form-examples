@@ -16,26 +16,26 @@
 
   <Field label="Symptoms present">
     <CheckboxGroup label="Symptoms present">
-      <label
-        ><CheckboxInput label="Haematuria" bind:checked={s.symptomHaematuria} /> Haematuria (any)</label
-      >
+      <label>
+        <CheckboxInput label="Haematuria" bind:checked={s.symptomHaematuria} /> Haematuria (any)
+      </label>
       <label><CheckboxInput label="Dysuria" bind:checked={s.symptomDysuria} /> Dysuria</label>
       <label><CheckboxInput label="Frequency" bind:checked={s.symptomFrequency} /> Frequency</label>
-      <label
-        ><CheckboxInput label="Retention" bind:checked={s.symptomRetention} /> Urinary retention</label
-      >
+      <label>
+        <CheckboxInput label="Retention" bind:checked={s.symptomRetention} /> Urinary retention
+      </label>
     </CheckboxGroup>
   </Field>
 
   <Field label="Red flags">
     <CheckboxGroup label="Red flags">
-      <label
-        ><CheckboxInput label="Visible haematuria" bind:checked={s.visibleHaematuria} /> Visible (macroscopic)
-        haematuria</label
-      >
-      <label
-        ><CheckboxInput label="Current UTI" bind:checked={s.currentUti} /> Active urinary tract infection</label
-      >
+      <label>
+        <CheckboxInput label="Visible haematuria" bind:checked={s.visibleHaematuria} /> Visible (macroscopic)
+        haematuria
+      </label>
+      <label>
+        <CheckboxInput label="Current UTI" bind:checked={s.currentUti} /> Active urinary tract infection
+      </label>
     </CheckboxGroup>
   </Field>
 

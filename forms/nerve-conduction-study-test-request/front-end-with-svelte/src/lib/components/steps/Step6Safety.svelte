@@ -15,12 +15,12 @@
   <Field label="Safety factors">
     <CheckboxGroup label="Safety factors">
       <label><CheckboxInput label="Diabetes" bind:checked={s.diabetes} /> Diabetes</label>
-      <label
-        ><CheckboxInput label="Taking anticoagulant" bind:checked={s.takingAnticoagulant} /> Taking anticoagulant</label
-      >
-      <label
-        ><CheckboxInput label="Pacemaker or ICD" bind:checked={s.pacemakerOrIcd} /> Pacemaker or ICD</label
-      >
+      <label>
+        <CheckboxInput label="Taking anticoagulant" bind:checked={s.takingAnticoagulant} /> Taking anticoagulant
+      </label>
+      <label>
+        <CheckboxInput label="Pacemaker or ICD" bind:checked={s.pacemakerOrIcd} /> Pacemaker or ICD
+      </label>
     </CheckboxGroup>
   </Field>
 </Fieldset>

@@ -18,16 +18,16 @@
   <Field label="Sudden cardiac death in a relative under 50?">
     <RadioGroup label="Sudden cardiac death in a relative under 50?">
       {#each yesNoUnknown as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="scd"
             value={opt.value}
             bind:group={f.suddenCardiacDeathUnder50}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -45,16 +45,16 @@
   <Field label="Hypertrophic cardiomyopathy?">
     <RadioGroup label="Hypertrophic cardiomyopathy?">
       {#each yesNoUnknown as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="hcm"
             value={opt.value}
             bind:group={f.hypertrophicCardiomyopathy}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -62,16 +62,16 @@
   <Field label="Marfan syndrome?">
     <RadioGroup label="Marfan syndrome?">
       {#each yesNoUnknown as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="marfan"
             value={opt.value}
             bind:group={f.marfanSyndrome}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -79,16 +79,16 @@
   <Field label="Long-QT syndrome?">
     <RadioGroup label="Long-QT syndrome?">
       {#each yesNoUnknown as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="lqts"
             value={opt.value}
             bind:group={f.longQTSyndrome}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -96,16 +96,16 @@
   <Field label="Arrhythmia or pacemaker?">
     <RadioGroup label="Arrhythmia or pacemaker?">
       {#each yesNoUnknown as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="arrhythmia"
             value={opt.value}
             bind:group={f.arrhythmiaOrPacemaker}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -113,16 +113,16 @@
   <Field label="Unexplained seizure or fainting?">
     <RadioGroup label="Unexplained seizure or fainting?">
       {#each yesNoUnknown as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="seizureFaint"
             value={opt.value}
             bind:group={f.unexplainedSeizureOrFainting}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

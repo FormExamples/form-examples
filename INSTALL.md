@@ -20,7 +20,7 @@ You only need the tools for the stacks you actually intend to run.
 | --- | --- |
 | HTML front-end | any static file server — Python 3 is enough |
 | SvelteKit front-end | Node 26+ and [pnpm](https://pnpm.io/) |
-| Rust back-end | Rust stable via [rustup](https://rustup.rs/), and PostgreSQL 18 (server + client) |
+| Rust back-end | Rust stable via [rustup](https://rustup.rs/), and PostgreSQL 19 (server + client) |
 | The generators and gates | Python 3.12+, plus `xmllint` for XML validation |
 
 ## Clone
@@ -131,8 +131,8 @@ Protocol Buffers, and OpenAPI representations are all derived from it by the
 generators in `bin/`. Copy the directory, keep `sql/` as your starting schema,
 and regenerate the representations if you change it.
 
-Note the licence before you do: you may choose **CC BY-NC-SA 4.0**, which is
-non-commercial and share-alike, or **OGL-UK-3.0**, the UK Open Government
+Note the licence before you do: you may choose **CC BY-SA 4.0**, which allows
+commercial use and is share-alike, or **OGL-UK-3.0**, the UK Open Government
 Licence v3.0, which permits commercial reuse with attribution. See
 [`LICENSE.md`](LICENSE.md), and ask if your use fits neither.
 
@@ -145,7 +145,9 @@ above is a one-command experience. They are not deployment settings.
   production without it, and its development fallbacks must never ship.
 - Put the API behind your own authentication and authorization. The crates have
   none: they demonstrate the data shape and the routes, not an access-control design.
-- Terminate TLS in front of it, and set your own CORS policy.
+- Terminate TLS in front of it, and set your own CORS policy. Prefer the hybrid
+  `X25519MLKEM768` key exchange there and on PostgreSQL (`ssl_groups`); see
+  [`docs/post-quantum-cryptography.md`](docs/post-quantum-cryptography.md).
 - Delete the seed fixtures and personas; they are synthetic sample data.
 - Re-run `cargo deny --all-features check` on your fork, on your schedule.
 

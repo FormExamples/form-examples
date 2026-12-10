@@ -39,16 +39,16 @@
   <Field label="Was there previous self-certification (SC2) on record?">
     <RadioGroup label="Was there previous self-certification (SC2) on record?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="previousSelfCertification"
             value={opt.value}
             bind:group={a.previousSelfCertification}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

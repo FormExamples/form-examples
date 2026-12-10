@@ -19,16 +19,16 @@
   <Field label="Currently trying to conceive?">
     <RadioGroup label="Currently trying to conceive?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="tryingToConceive"
             value={opt.value}
             bind:group={f.tryingToConceive}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -84,16 +84,16 @@
   <Field label="Previous fertility treatment?">
     <RadioGroup label="Previous fertility treatment?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="previousFertilityTreatment"
             value={opt.value}
             bind:group={f.previousFertilityTreatment}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -135,16 +135,16 @@
   <Field label="Future fertility concerns?">
     <RadioGroup label="Future fertility concerns?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="futureFertilityConcerns"
             value={opt.value}
             bind:group={f.futureFertilityConcerns}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

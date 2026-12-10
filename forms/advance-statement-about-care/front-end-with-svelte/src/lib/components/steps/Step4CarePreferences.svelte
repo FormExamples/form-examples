@@ -18,10 +18,10 @@
 
 <Fieldset legend="Care Preferences">
   <p class="hint">Where and how you would like to be cared for</p>
-  <Field label="Preferred place of care" required
-    ><RadioGroup label="Preferred place of care"
-      >{#each placeOptions as opt (opt.value)}<label
-          ><input
+  <Field label="Preferred place of care" required>
+    <RadioGroup label="Preferred place of care">
+      {#each placeOptions as opt (opt.value)}<label>
+          <input
             type="radio"
             class="radio-input"
             name="preferredPlaceOfCare"
@@ -29,83 +29,83 @@
             bind:group={c.preferredPlaceOfCare}
             required
           />
-          {opt.label}</label
-        >{/each}</RadioGroup
-    ></Field
-  >
+          {opt.label}
+        </label>{/each}
+    </RadioGroup>
+  </Field>
 
-  <Field label="Preferred place of death"
-    ><RadioGroup label="Preferred place of death"
-      >{#each placeOptions as opt (opt.value)}<label
-          ><input
+  <Field label="Preferred place of death">
+    <RadioGroup label="Preferred place of death">
+      {#each placeOptions as opt (opt.value)}<label>
+          <input
             type="radio"
             class="radio-input"
             name="preferredPlaceOfDeath"
             value={opt.value}
             bind:group={c.preferredPlaceOfDeath}
           />
-          {opt.label}</label
-        >{/each}</RadioGroup
-    ></Field
-  >
+          {opt.label}
+        </label>{/each}
+    </RadioGroup>
+  </Field>
 
-  <Field label="Personal comfort preferences" inputId="personalComfortPreferences"
-    ><TextAreaInput
+  <Field label="Personal comfort preferences" inputId="personalComfortPreferences">
+    <TextAreaInput
       id="personalComfortPreferences"
       label="Personal comfort preferences"
       rows={4}
       placeholder="e.g. I like to have music playing, a particular blanket, scented candles..."
       bind:value={c.personalComfortPreferences}
-    /></Field
-  >
+    />
+  </Field>
 
-  <Field label="Daily routine preferences" inputId="dailyRoutinePreferences"
-    ><TextAreaInput
+  <Field label="Daily routine preferences" inputId="dailyRoutinePreferences">
+    <TextAreaInput
       id="dailyRoutinePreferences"
       label="Daily routine preferences"
       rows={4}
       placeholder="e.g. I like to wake early, have tea at certain times, watch particular TV programmes..."
       bind:value={c.dailyRoutinePreferences}
-    /></Field
-  >
+    />
+  </Field>
 
-  <Field label="Dietary requirements and preferences" inputId="dietaryRequirements"
-    ><TextAreaInput
+  <Field label="Dietary requirements and preferences" inputId="dietaryRequirements">
+    <TextAreaInput
       id="dietaryRequirements"
       label="Dietary requirements and preferences"
       rows={3}
       placeholder="Any dietary requirements, favourite foods, or things you dislike..."
       bind:value={c.dietaryRequirements}
-    /></Field
-  >
+    />
+  </Field>
 
-  <Field label="Clothing preferences" inputId="clothingPreferences"
-    ><TextAreaInput
+  <Field label="Clothing preferences" inputId="clothingPreferences">
+    <TextAreaInput
       id="clothingPreferences"
       label="Clothing preferences"
       rows={3}
       placeholder="What you prefer to wear, items that are important to you..."
       bind:value={c.clothingPreferences}
-    /></Field
-  >
+    />
+  </Field>
 
-  <Field label="Hygiene and personal care preferences" inputId="hygienePreferences"
-    ><TextAreaInput
+  <Field label="Hygiene and personal care preferences" inputId="hygienePreferences">
+    <TextAreaInput
       id="hygienePreferences"
       label="Hygiene and personal care preferences"
       rows={3}
       placeholder="e.g. Bath vs shower preference, products you use, hair care..."
       bind:value={c.hygienePreferences}
-    /></Field
-  >
+    />
+  </Field>
 
-  <Field label="Environment preferences" inputId="environmentPreferences"
-    ><TextAreaInput
+  <Field label="Environment preferences" inputId="environmentPreferences">
+    <TextAreaInput
       id="environmentPreferences"
       label="Environment preferences"
       rows={3}
       placeholder="e.g. Temperature, lighting, noise level, having a window open..."
       bind:value={c.environmentPreferences}
-    /></Field
-  >
+    />
+  </Field>
 </Fieldset>

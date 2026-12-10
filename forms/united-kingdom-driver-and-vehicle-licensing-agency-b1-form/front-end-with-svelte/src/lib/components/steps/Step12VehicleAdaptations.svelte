@@ -16,26 +16,26 @@
     required
   >
     <RadioGroup label="Needs adaptations?">
-      <label
-        ><input
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="needsAdaptations"
           value="yes"
           bind:group={v.needsAdaptations}
           required
-        /> Yes</label
-      >
-      <label
-        ><input
+        /> Yes
+      </label>
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="needsAdaptations"
           value="no"
           bind:group={v.needsAdaptations}
           required
-        /> No</label
-      >
+        /> No
+      </label>
     </RadioGroup>
   </Field>
 
@@ -45,26 +45,26 @@
       required
     >
       <RadioGroup label="Previously declared?">
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="previouslyDeclared"
             value="yes"
             bind:group={v.previouslyDeclared}
             required
-          /> Yes</label
-        >
-        <label
-          ><input
+          /> Yes
+        </label>
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="previouslyDeclared"
             value="no"
             bind:group={v.previouslyDeclared}
             required
-          /> No</label
-        >
+          /> No
+        </label>
       </RadioGroup>
     </Field>
 
@@ -74,26 +74,26 @@
         required
       >
         <RadioGroup label="Additional controls fitted?">
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="additionalControlsFitted"
               value="yes"
               bind:group={v.additionalControlsFitted}
               required
-            /> Yes</label
-          >
-          <label
-            ><input
+            /> Yes
+          </label>
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="additionalControlsFitted"
               value="no"
               bind:group={v.additionalControlsFitted}
               required
-            /> No</label
-          >
+            /> No
+          </label>
         </RadioGroup>
       </Field>
     {/if}

@@ -28,10 +28,10 @@
 
   <Field label="Red flags">
     <CheckboxGroup label="Red flags">
-      <label
-        ><CheckboxInput label="Recent stroke / TIA" bind:checked={k.recentStrokeTia} /> Recent stroke
-        / TIA</label
-      >
+      <label>
+        <CheckboxInput label="Recent stroke / TIA" bind:checked={k.recentStrokeTia} /> Recent stroke /
+        TIA
+      </label>
     </CheckboxGroup>
   </Field>
 

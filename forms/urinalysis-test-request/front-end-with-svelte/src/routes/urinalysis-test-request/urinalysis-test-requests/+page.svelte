@@ -96,8 +96,10 @@
     <a
       href="/urinalysis-test-request/urinalysis-test-requests/new"
       class="button"
-      data-variant="primary">New request</a
+      data-variant="primary"
     >
+      New request
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

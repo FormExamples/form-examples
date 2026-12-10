@@ -27,15 +27,15 @@
   <Field label="Cardiovascular Risk">
     <RadioGroup label="Cardiovascular risk">
       {#each yesNoOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="cardiovascularRisk"
             value={opt.value}
             bind:group={d.cardiovascularRisk}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -53,15 +53,15 @@
   <Field label="Osteoporosis">
     <RadioGroup label="Osteoporosis">
       {#each yesNoOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="osteoporosis"
             value={opt.value}
             bind:group={d.osteoporosis}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -69,15 +69,15 @@
     <Field label="On Osteoporosis Treatment">
       <RadioGroup label="On treatment">
         {#each yesNoOptions as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="osteoporosisOnTreatment"
               value={opt.value}
               bind:group={d.osteoporosisOnTreatment}
-            />{opt.label}</label
-          >
+            />{opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -86,15 +86,15 @@
   <Field label="Recent Infections">
     <RadioGroup label="Recent infections">
       {#each yesNoOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="recentInfections"
             value={opt.value}
             bind:group={d.recentInfections}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -113,15 +113,15 @@
   <Field label="TB Screening Performed">
     <RadioGroup label="TB screening">
       {#each yesNoOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="tuberculosisScreening"
             value={opt.value}
             bind:group={d.tuberculosisScreening}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -129,15 +129,15 @@
   <Field label="Vaccinations Up To Date">
     <RadioGroup label="Vaccinations">
       {#each yesNoOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="vaccinationStatusUpToDate"
             value={opt.value}
             bind:group={d.vaccinationStatusUpToDate}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -156,15 +156,15 @@
   <Field label="Smoking Status">
     <RadioGroup label="Smoking status">
       {#each smokingOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="smoking"
             value={opt.value}
             bind:group={d.smoking}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

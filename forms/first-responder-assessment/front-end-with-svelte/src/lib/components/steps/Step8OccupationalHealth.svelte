@@ -28,16 +28,16 @@
     <Field label="Vision corrected?">
       <RadioGroup label="Vision corrected?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="visionCorrected"
               value={opt.value}
               bind:group={o.visionCorrected}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -55,16 +55,16 @@
     <Field label="Hearing aid required?">
       <RadioGroup label="Hearing aid required?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="hearingAidRequired"
               value={opt.value}
               bind:group={o.hearingAidRequired}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -82,16 +82,16 @@
     <Field label="Hepatitis B immune?">
       <RadioGroup label="Hepatitis B immune?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="hepatitisBImmune"
               value={opt.value}
               bind:group={o.hepatitisBImmune}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -134,32 +134,32 @@
     <Field label="Musculoskeletal issues?">
       <RadioGroup label="Musculoskeletal issues?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="musculoskeletalIssues"
               value={opt.value}
               bind:group={o.musculoskeletalIssues}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
     <Field label="Respiratory issues?">
       <RadioGroup label="Respiratory issues?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="respiratoryIssues"
               value={opt.value}
               bind:group={o.respiratoryIssues}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -190,16 +190,16 @@
   <Field label="Skin conditions?">
     <RadioGroup label="Skin conditions?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="skinConditions"
             value={opt.value}
             bind:group={o.skinConditions}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

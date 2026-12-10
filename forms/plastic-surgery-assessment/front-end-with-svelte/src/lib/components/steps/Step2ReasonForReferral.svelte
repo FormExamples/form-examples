@@ -39,33 +39,33 @@
 
   <Field label="Urgency">
     <RadioGroup label="Urgency">
-      <label
-        ><input
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="urgency"
           value="elective"
           bind:group={d.urgency}
-        /> Elective</label
-      >
-      <label
-        ><input
+        /> Elective
+      </label>
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="urgency"
           value="urgent"
           bind:group={d.urgency}
-        /> Urgent</label
-      >
-      <label
-        ><input
+        /> Urgent
+      </label>
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="urgency"
           value="emergency"
           bind:group={d.urgency}
-        /> Emergency</label
-      >
+        /> Emergency
+      </label>
     </RadioGroup>
   </Field>
 
@@ -133,16 +133,16 @@
   <Field label="Previous consultations for this condition?">
     <RadioGroup label="Previous consultations for this condition?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="previousConsultations"
             value={opt.value}
             bind:group={d.previousConsultations}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

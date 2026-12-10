@@ -23,16 +23,16 @@
   <Field label="Has the patient fallen in the past 12 months?">
     <RadioGroup label="Has the patient fallen in the past 12 months?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="hasFallenInPastYear"
             value={opt.value}
             bind:group={f.hasFallenInPastYear}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -53,16 +53,16 @@
     <Field label="Was the most recent fall injurious?">
       <RadioGroup label="Was the most recent fall injurious?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="mostRecentFallInjurious"
               value={opt.value}
               bind:group={f.mostRecentFallInjurious}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -81,16 +81,16 @@
   <Field label="Has the patient had recurrent falls with injury?">
     <RadioGroup label="Has the patient had recurrent falls with injury?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="recurrentFallsWithInjury"
             value={opt.value}
             bind:group={f.recurrentFallsWithInjury}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -98,16 +98,16 @@
   <Field label="Does the patient report fear of falling?">
     <RadioGroup label="Does the patient report fear of falling?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="fearOfFalling"
             value={opt.value}
             bind:group={f.fearOfFalling}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

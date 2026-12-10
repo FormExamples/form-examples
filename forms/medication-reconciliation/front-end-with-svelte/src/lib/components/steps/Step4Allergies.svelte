@@ -44,9 +44,9 @@
   >
     {#snippet row(item: Allergy)}
       <label class="list-cell block sm:col-span-2">
-        <span class="mb-1 block text-sm font-medium text-base-content/80"
-          >Substance (drug or class)</span
-        >
+        <span class="mb-1 block text-sm font-medium text-base-content/80">
+          Substance (drug or class)
+        </span>
         <TextInput label="Substance" placeholder="e.g. Penicillin" bind:value={item.substance} />
       </label>
       <label class="list-cell block">

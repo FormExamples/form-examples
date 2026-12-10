@@ -18,80 +18,68 @@
     Cognitive function assessment including MMSE/MoCA, orientation, memory, and delirium risk.
   </p>
 
-  <Field label="MMSE Score" inputId="mmseScore"
-    ><NumberInput
-      id="mmseScore"
-      label="MMSE Score"
-      min={0}
-      max={30}
-      bind:value={c.mmseScore}
-    /></Field
-  >
-  <Field label="MoCA Score" inputId="mocaScore"
-    ><NumberInput
-      id="mocaScore"
-      label="MoCA Score"
-      min={0}
-      max={30}
-      bind:value={c.mocaScore}
-    /></Field
-  >
+  <Field label="MMSE Score" inputId="mmseScore">
+    <NumberInput id="mmseScore" label="MMSE Score" min={0} max={30} bind:value={c.mmseScore} />
+  </Field>
+  <Field label="MoCA Score" inputId="mocaScore">
+    <NumberInput id="mocaScore" label="MoCA Score" min={0} max={30} bind:value={c.mocaScore} />
+  </Field>
 
   <Field label="Is orientation intact (person, place, time)?">
-    <RadioGroup label="Orientation intact"
-      >{#each yesNo as opt (opt.value)}<label
-          ><input
+    <RadioGroup label="Orientation intact">
+      {#each yesNo as opt (opt.value)}<label>
+          <input
             type="radio"
             class="radio-input"
             name="orientation"
             value={opt.value}
             bind:group={c.orientationIntact}
           />
-          {opt.label}</label
-        >{/each}</RadioGroup
-    >
+          {opt.label}
+        </label>{/each}
+    </RadioGroup>
   </Field>
   <Field label="Is there any memory impairment?">
-    <RadioGroup label="Memory impairment"
-      >{#each yesNo as opt (opt.value)}<label
-          ><input
+    <RadioGroup label="Memory impairment">
+      {#each yesNo as opt (opt.value)}<label>
+          <input
             type="radio"
             class="radio-input"
             name="memoryImpairment"
             value={opt.value}
             bind:group={c.memoryImpairment}
           />
-          {opt.label}</label
-        >{/each}</RadioGroup
-    >
+          {opt.label}
+        </label>{/each}
+    </RadioGroup>
   </Field>
   <Field label="Is there any executive function impairment?">
-    <RadioGroup label="Executive function impairment"
-      >{#each yesNo as opt (opt.value)}<label
-          ><input
+    <RadioGroup label="Executive function impairment">
+      {#each yesNo as opt (opt.value)}<label>
+          <input
             type="radio"
             class="radio-input"
             name="execFunction"
             value={opt.value}
             bind:group={c.executiveFunctionImpairment}
           />
-          {opt.label}</label
-        >{/each}</RadioGroup
-    >
+          {opt.label}
+        </label>{/each}
+    </RadioGroup>
   </Field>
   <Field label="Is there a risk of delirium?">
-    <RadioGroup label="Delirium risk"
-      >{#each yesNo as opt (opt.value)}<label
-          ><input
+    <RadioGroup label="Delirium risk">
+      {#each yesNo as opt (opt.value)}<label>
+          <input
             type="radio"
             class="radio-input"
             name="deliriumRisk"
             value={opt.value}
             bind:group={c.deliriumRisk}
           />
-          {opt.label}</label
-        >{/each}</RadioGroup
-    >
+          {opt.label}
+        </label>{/each}
+    </RadioGroup>
   </Field>
 
   <Field label="Overall Cognitive Status" required inputId="cognitiveStatus">

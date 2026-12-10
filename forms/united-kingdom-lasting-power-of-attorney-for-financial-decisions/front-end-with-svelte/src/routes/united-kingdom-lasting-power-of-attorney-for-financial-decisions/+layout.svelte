@@ -36,21 +36,29 @@
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
       <a
         href="/united-kingdom-lasting-power-of-attorney-for-financial-decisions/"
-        class="text-lg font-bold text-base-content">UK LPA — Financial (LP1F)</a
+        class="text-lg font-bold text-base-content"
       >
+        UK LPA — Financial (LP1F)
+      </a>
       <div class="flex items-center gap-1">
         <a
           href="/united-kingdom-lasting-power-of-attorney-for-financial-decisions/"
-          class={navClass('/')}>Welcome</a
+          class={navClass('/')}
         >
+          Welcome
+        </a>
         <a
           href="/united-kingdom-lasting-power-of-attorney-for-financial-decisions/{plural}/new"
-          class={navClass(`/${plural}/new`)}>New LPA</a
+          class={navClass(`/${plural}/new`)}
         >
+          New LPA
+        </a>
         <a
           href="/united-kingdom-lasting-power-of-attorney-for-financial-decisions/{plural}"
-          class={navClass(`/${plural}`)}>Dashboard</a
+          class={navClass(`/${plural}`)}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

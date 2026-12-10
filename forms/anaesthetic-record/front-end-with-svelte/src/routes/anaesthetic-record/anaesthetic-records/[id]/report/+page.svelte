@@ -75,8 +75,10 @@
         <Button data-variant="secondary" onclick={() => window.print()}>Print</Button>
         <Button
           data-variant="secondary"
-          onclick={() => goto(`/anaesthetic-record/anaesthetic-records/${id}`)}>Edit</Button
+          onclick={() => goto(`/anaesthetic-record/anaesthetic-records/${id}`)}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -100,26 +102,26 @@
         <tbody>
           <tr class="border-b border-base-200">
             <th class="py-2 pr-4 text-left font-medium text-base-content/70">Completeness</th>
-            <td class="py-2"
-              >{result.completenessPercent}% ({satisfied} of {result.firedRules.length} items)</td
-            >
+            <td class="py-2">
+              {result.completenessPercent}% ({satisfied} of {result.firedRules.length} items)
+            </td>
           </tr>
           <tr class="border-b border-base-200">
-            <th class="py-2 pr-4 text-left font-medium text-base-content/70"
-              >Critical items missing</th
-            >
+            <th class="py-2 pr-4 text-left font-medium text-base-content/70">
+              Critical items missing
+            </th>
             <td class="py-2">{result.criticalMissing}</td>
           </tr>
           <tr class="border-b border-base-200">
-            <th class="py-2 pr-4 text-left font-medium text-base-content/70"
-              >Non-critical items missing</th
-            >
+            <th class="py-2 pr-4 text-left font-medium text-base-content/70">
+              Non-critical items missing
+            </th>
             <td class="py-2">{result.noncriticalMissing}</td>
           </tr>
           <tr class="border-b border-base-200">
-            <th class="py-2 pr-4 text-left font-medium text-base-content/70"
-              >Monitoring modalities</th
-            >
+            <th class="py-2 pr-4 text-left font-medium text-base-content/70">
+              Monitoring modalities
+            </th>
             <td class="py-2">{monitoringText}</td>
           </tr>
         </tbody>
@@ -174,9 +176,9 @@
               <tr class="border-b border-base-200">
                 <td class="py-2 pr-4">{drug.drugName || `Drug ${i + 1}`}</td>
                 <td class="py-2 pr-4">{drugCategoryLabel(drug.category) || '—'}</td>
-                <td class="py-2 pr-4"
-                  >{drug.dose === null ? '—' : `${drug.dose} ${doseUnitLabel(drug.doseUnit)}`}</td
-                >
+                <td class="py-2 pr-4">
+                  {drug.dose === null ? '—' : `${drug.dose} ${doseUnitLabel(drug.doseUnit)}`}
+                </td>
                 <td class="py-2">{routeLabel(drug.route) || '—'}</td>
               </tr>
             {/each}
@@ -206,9 +208,9 @@
             {#each data.observations as obs, i (i)}
               <tr class="border-b border-base-200">
                 <td class="py-2 pr-4">{obs.observedAt || `Set ${i + 1}`}</td>
-                <td class="py-2 pr-4"
-                  >{obs.systolicBloodPressure ?? '—'}/{obs.diastolicBloodPressure ?? '—'}</td
-                >
+                <td class="py-2 pr-4">
+                  {obs.systolicBloodPressure ?? '—'}/{obs.diastolicBloodPressure ?? '—'}
+                </td>
                 <td class="py-2 pr-4">{obs.heartRate ?? '—'}</td>
                 <td class="py-2">{obs.spo2 ?? '—'}</td>
               </tr>
@@ -227,8 +229,9 @@
         <div class="space-y-2 text-sm">
           {#each data.events as event, i (i)}
             <div class="rounded-lg border border-base-200 p-3">
-              <span class="font-medium">{eventTypeLabel(event.eventType) || `Event ${i + 1}`}:</span
-              >
+              <span class="font-medium">
+                {eventTypeLabel(event.eventType) || `Event ${i + 1}`}:
+              </span>
               {event.management || '—'}
             </div>
           {/each}

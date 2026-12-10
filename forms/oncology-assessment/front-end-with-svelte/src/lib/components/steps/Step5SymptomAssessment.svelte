@@ -29,16 +29,18 @@
   <Field label="Fatigue" inputId="fatigue">
     <Select id="fatigue" label="Fatigue" bind:value={s.fatigue}>
       <option value="">-- Select --</option>
-      {#each severityOptions as opt (opt.value)}<option value={opt.value}>{opt.label}</option
-        >{/each}
+      {#each severityOptions as opt (opt.value)}<option value={opt.value}>
+          {opt.label}
+        </option>{/each}
     </Select>
   </Field>
 
   <Field label="Nausea" inputId="nausea">
     <Select id="nausea" label="Nausea" bind:value={s.nausea}>
       <option value="">-- Select --</option>
-      {#each severityOptions as opt (opt.value)}<option value={opt.value}>{opt.label}</option
-        >{/each}
+      {#each severityOptions as opt (opt.value)}<option value={opt.value}>
+          {opt.label}
+        </option>{/each}
     </Select>
   </Field>
 

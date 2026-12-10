@@ -66,8 +66,9 @@
           data-variant="secondary"
           onclick={() =>
             goto(`/framingham-risk-score-for-hard-coronary-heart-disease/${plural}/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>

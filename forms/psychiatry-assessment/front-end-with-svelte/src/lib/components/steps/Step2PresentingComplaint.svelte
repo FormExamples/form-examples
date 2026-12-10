@@ -38,16 +38,16 @@
   <Field label="Severity">
     <RadioGroup label="Severity">
       {#each severityOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="severity"
             value={opt.value}
             bind:group={p.severity}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

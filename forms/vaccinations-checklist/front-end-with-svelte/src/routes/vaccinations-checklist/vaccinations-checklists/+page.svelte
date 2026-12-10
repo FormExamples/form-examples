@@ -103,8 +103,10 @@
     <a
       href="/vaccinations-checklist/vaccinations-checklists/new"
       class="button"
-      data-variant="primary">New checklist</a
+      data-variant="primary"
     >
+      New checklist
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

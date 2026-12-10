@@ -44,7 +44,9 @@ schema changes. See `spec.md` §10 for the spec-driven workflow.
 - `bin/mutation-test-axum [--list] <slug>…` — `cargo mutants` over an Axum crate with the shared `etc/cargo-mutants.toml`; needs the scratch Postgres; slow, maintainer-run
 - `bin/benchmark-engines [--budget MS] [--tsv] [--max-us N] [--all|<slug>…]` — microbenchmark every scoring engine's grader over its persona states (µs per grade)
 - `bin/benchmark-gates [--runs N] [--markdown] [--max-total SECONDS]` — time the cheap fleet-wide drift gates; the numbers behind `BENCHMARKS.md`
-- `bin/make-test-minimum-supported-rust-version [<slug>…]` — check and test the Axum crates on the MSRV (N-2) and N-1 (`make test-minimum-supported-rust-version`); slow across all 360, so name slugs for a subset
+- `bin/make-ci-minimum-supported-rust-version [<slug>…]` — check and test the Axum crates on the MSRV (N-2) and N-1 (`make ci-minimum-supported-rust-version`); slow across all 383, so name slugs for a subset
+- `bin/test-benchmarks [<slug>…]` — `make test-benchmarks`: `bin/benchmark-engines` plus `cargo bench` (criterion) in every crate with `benches/`
+- `bin/test-coverage [<slug>…]` — `make test-coverage`: `cargo llvm-cov` per crate via `etc/llvm-cov.sh`, on the Postgres in PGHOST/PGPORT
 - `bin/test-tutorials` — fast doc-rot check for `docs/tutorials/`: extracts every fenced ` ```sh ` block, scans it for `bin/...` and `forms/...` path tokens, and asserts each still exists. Static reference check only — starts no servers, runs no tutorial commands
 - `bin/create-form <slug>` — scaffold a new form directory
 - `bin/update` — run the `update / upgrade / fix / harmonize / audit / test` Claude Code prompt against the repo
@@ -282,7 +284,9 @@ bin/axum-axa-0-13 --check --all    # axa 0.13 or later, and axa-test 0.4, in Car
 bin/axum-axa-0-14 --check --all    # axa 0.14 or later, and axa-test 0.5, in Cargo.toml and Cargo.lock
 # bin/axum-axa-0-16 --check --all   # one-shot, superseded by axum-axa-0-19 — expects axa 0.16; do not run as a CI gate
 # bin/axum-axa-0-19 --check --all   # one-shot, superseded by axum-axa-0-20 — expects axa 0.19; do not run as a CI gate
-bin/axum-axa-0-20 --check --all    # axa 0.20 and axa-test 0.11, in Cargo.toml and Cargo.lock
+# bin/axum-axa-0-20 --check --all   # one-shot, superseded by axum-axa-0-26 — expects axa 0.20; do not run as a CI gate
+bin/axum-axa-0-26 --check --all    # axa 0.26 (post-quantum-cryptography), axa-test 0.17, sqlx tls-rustls-aws-lc-rs: no ring, per spec/post-quantum-cryptography/
+bin/test-crypto-inventory          # every crypto crate in an Axum Cargo.lock is in docs/post-quantum-cryptography.md's inventory
 bin/axum-chrono-to-jiff --check --all # no chrono in any crate; jiff + jiff-sqlx in Cargo.toml, the prelude aliases and Cargo.lock
 bin/axum-cursor-pagination --check --all # every list pages by signed cursor, with no total
 bin/axum-check-constraints --check --all # sql/ CHECK constraints migrated into every crate, plus build.rs
@@ -292,6 +296,7 @@ bin/axum-fixture-checks --check --all    # fixtures and test rows satisfy those 
 bin/axum-entity-routes --check --all # every SQL table reachable over HTTP
 bin/axum-sql-columns --check --all   # every sql/ column in its crate, under its sql/ name
 bin/axum-soft-delete --check --all # DELETE marks and cascades; reads and updates skip deleted rows
+bin/axum-tests-main --check --all    # one integration-test binary per crate: tests/main.rs, autotests = false
 bin/axum-msrv-set --msrv 1.98 --check --all # Rust MSRV (rust-version) drift detector, per spec/rust-msrv-n-minus-2/
 bin/axum-mutants-profile --check --all # every crate has the [profile.mutants] cargo-mutants builds with, and the lighter [profile.dev]
 bin/generate-forms-tsv.py --check     # forms.tsv drift detector

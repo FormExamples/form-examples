@@ -78,8 +78,9 @@
           data-variant="secondary"
           onclick={() =>
             goto(`/united-kingdom-driver-and-vehicle-licensing-agency-v1-form/${plural}/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>

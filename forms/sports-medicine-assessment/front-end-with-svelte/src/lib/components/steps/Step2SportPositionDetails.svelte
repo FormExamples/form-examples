@@ -75,16 +75,16 @@
   <Field label="Any previous clearance issue?">
     <RadioGroup label="Any previous clearance issue?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="previousClearanceIssue"
             value={opt.value}
             bind:group={s.previousClearanceIssue}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

@@ -32,15 +32,15 @@
   >
     <RadioGroup label="Eating disorder history">
       {#each yesNoOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="eatingDisorderHistory"
             value={opt.value}
             bind:group={mh.eatingDisorderHistory}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -62,15 +62,15 @@
   <Field label="Do you have a history of depression?">
     <RadioGroup label="Depression history">
       {#each yesNoOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="depressionHistory"
             value={opt.value}
             bind:group={mh.depressionHistory}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -78,15 +78,15 @@
   <Field label="Are you currently experiencing thoughts of self-harm or suicide?">
     <RadioGroup label="Suicidal ideation">
       {#each yesNoOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="suicidalIdeation"
             value={opt.value}
             bind:group={mh.suicidalIdeation}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -105,15 +105,15 @@
   >
     <RadioGroup label="Body dysmorphia">
       {#each yesNoOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="bodyDysmorphia"
             value={opt.value}
             bind:group={mh.bodyDysmorphia}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -121,15 +121,15 @@
   <Field label="Do you have a history of binge drinking or alcohol misuse?">
     <RadioGroup label="Binge drinking history">
       {#each yesNoOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="bingeDrinkingHistory"
             value={opt.value}
             bind:group={mh.bingeDrinkingHistory}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

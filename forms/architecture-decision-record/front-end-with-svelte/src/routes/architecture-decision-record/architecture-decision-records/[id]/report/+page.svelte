@@ -79,8 +79,9 @@
         <Button
           data-variant="secondary"
           onclick={() => goto(`/architecture-decision-record/architecture-decision-records/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -95,9 +96,9 @@
     <div class="mb-6 rounded-xl border-2 p-6 text-center {completenessColor(result.completeness)}">
       <div class="text-3xl font-bold">{result.completeness}% complete</div>
       <div class="mt-2 flex flex-wrap justify-center gap-3 text-sm">
-        <span class="rounded-full border px-3 py-0.5 {statusColor(result.status)}"
-          >{statusLabel(result.status)}</span
-        >
+        <span class="rounded-full border px-3 py-0.5 {statusColor(result.status)}">
+          {statusLabel(result.status)}
+        </span>
         <span>{groupLabel(data.adr.decisionGroup)}</span>
         <span>{result.filledSections}/{result.totalSections} sections</span>
         {#if result.chosenPosition}<span>Chosen: {result.chosenPosition}</span>{/if}

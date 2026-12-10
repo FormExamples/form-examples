@@ -43,16 +43,16 @@
     <Field label="Reassessment required?">
       <RadioGroup label="Reassessment required?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="reassessmentRequired"
               value={opt.value}
               bind:group={f.reassessmentRequired}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>

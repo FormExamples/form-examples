@@ -77,9 +77,9 @@
         open the assessment.
       </p>
     </div>
-    <a href="/paediatric-early-warning-score/{plural}/new" class="button" data-variant="primary"
-      >New assessment</a
-    >
+    <a href="/paediatric-early-warning-score/{plural}/new" class="button" data-variant="primary">
+      New assessment
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

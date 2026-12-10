@@ -66,8 +66,10 @@
           onclick={() =>
             goto(
               `/edinburgh-postnatal-depression-scale/edinburgh-postnatal-depression-scales/${id}`
-            )}>Edit</Button
+            )}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -99,17 +101,17 @@
       <h2 class="mb-2 text-lg font-bold text-base-content">Recommended action</h2>
       {#if result.band === 'likely'}
         <p class="text-sm text-base-content/80">
-          The total is at or above the specific threshold (&ge; 13) — <strong
-            >likely depression</strong
-          >. Arrange assessment by an appropriately qualified clinician and refer per the local
-          perinatal mental-health pathway. This is a screen, not a diagnosis.
+          The total is at or above the specific threshold (&ge; 13) — <strong>
+            likely depression
+          </strong>. Arrange assessment by an appropriately qualified clinician and refer per the
+          local perinatal mental-health pathway. This is a screen, not a diagnosis.
         </p>
       {:else if result.band === 'possible'}
         <p class="text-sm text-base-content/80">
-          The total is at or above the sensitive threshold (&ge; 10) — <strong
-            >possible depression</strong
-          >. Arrange further assessment / clinical review and repeat the EPDS in 2-4 weeks, or refer
-          per the local pathway.
+          The total is at or above the sensitive threshold (&ge; 10) — <strong>
+            possible depression
+          </strong>. Arrange further assessment / clinical review and repeat the EPDS in 2-4 weeks,
+          or refer per the local pathway.
         </p>
       {:else}
         <p class="text-sm text-base-content/80">
@@ -139,8 +141,10 @@
                 <span
                   class="rounded-full border px-2 py-0.5 text-xs font-bold {itemScoreColor(
                     result.itemScores[i]
-                  )}">{result.itemScores[i]} / 3</span
+                  )}"
                 >
+                  {result.itemScores[i]} / 3
+                </span>
               </td>
             </tr>
           {/each}

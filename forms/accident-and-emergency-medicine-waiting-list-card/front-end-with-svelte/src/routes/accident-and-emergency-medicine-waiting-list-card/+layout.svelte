@@ -36,21 +36,26 @@
       <a
         href="/accident-and-emergency-medicine-waiting-list-card/"
         class="text-lg font-bold text-base-content"
-        >Accident and Emergency Medicine Waiting List Card</a
       >
+        Accident and Emergency Medicine Waiting List Card
+      </a>
       <div class="flex items-center gap-1">
-        <a href="/accident-and-emergency-medicine-waiting-list-card/" class={navClass('/')}
-          >Welcome</a
-        >
+        <a href="/accident-and-emergency-medicine-waiting-list-card/" class={navClass('/')}>
+          Welcome
+        </a>
 
         <a
           href="/accident-and-emergency-medicine-waiting-list-card/accident-and-emergency-medicine-waiting-list-cards/new"
-          class={navClass('/accident-and-emergency-medicine-waiting-list-cards/new')}>New card</a
+          class={navClass('/accident-and-emergency-medicine-waiting-list-cards/new')}
         >
+          New card
+        </a>
         <a
           href="/accident-and-emergency-medicine-waiting-list-card/accident-and-emergency-medicine-waiting-list-cards"
-          class={navClass('/accident-and-emergency-medicine-waiting-list-cards')}>Dashboard</a
+          class={navClass('/accident-and-emergency-medicine-waiting-list-cards')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

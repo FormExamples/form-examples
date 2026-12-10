@@ -16,18 +16,18 @@
 
   <Field label="Bleeding-risk factors">
     <CheckboxGroup label="Bleeding-risk factors">
-      <label
-        ><CheckboxInput label="Taking anticoagulant" bind:checked={b.takingAnticoagulant} /> Taking an
-        anticoagulant</label
-      >
-      <label
-        ><CheckboxInput label="Taking antiplatelet" bind:checked={b.takingAntiplatelet} /> Taking an antiplatelet
-        agent</label
-      >
-      <label
-        ><CheckboxInput label="Previous bladder cancer" bind:checked={b.previousBladderCancer} /> Previous
-        bladder cancer</label
-      >
+      <label>
+        <CheckboxInput label="Taking anticoagulant" bind:checked={b.takingAnticoagulant} /> Taking an
+        anticoagulant
+      </label>
+      <label>
+        <CheckboxInput label="Taking antiplatelet" bind:checked={b.takingAntiplatelet} /> Taking an antiplatelet
+        agent
+      </label>
+      <label>
+        <CheckboxInput label="Previous bladder cancer" bind:checked={b.previousBladderCancer} /> Previous
+        bladder cancer
+      </label>
     </CheckboxGroup>
   </Field>
 

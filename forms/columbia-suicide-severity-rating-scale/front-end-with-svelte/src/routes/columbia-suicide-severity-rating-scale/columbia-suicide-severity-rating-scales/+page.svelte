@@ -98,8 +98,10 @@
     <a
       href="/columbia-suicide-severity-rating-scale/columbia-suicide-severity-rating-scales/new"
       class="button"
-      data-variant="primary">New assessment</a
+      data-variant="primary"
     >
+      New assessment
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

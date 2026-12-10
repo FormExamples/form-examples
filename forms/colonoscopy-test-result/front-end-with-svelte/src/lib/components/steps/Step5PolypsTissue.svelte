@@ -45,12 +45,13 @@
 
   <Field label="Tissue handling">
     <CheckboxGroup label="Tissue handling">
-      <label><CheckboxInput label="Biopsy taken" bind:checked={d.biopsyTaken} /> Biopsy taken</label
-      >
-      <label
-        ><CheckboxInput label="Polypectomy performed" bind:checked={d.polypectomyPerformed} /> Polypectomy
-        performed</label
-      >
+      <label>
+        <CheckboxInput label="Biopsy taken" bind:checked={d.biopsyTaken} /> Biopsy taken
+      </label>
+      <label>
+        <CheckboxInput label="Polypectomy performed" bind:checked={d.polypectomyPerformed} /> Polypectomy
+        performed
+      </label>
     </CheckboxGroup>
   </Field>
 

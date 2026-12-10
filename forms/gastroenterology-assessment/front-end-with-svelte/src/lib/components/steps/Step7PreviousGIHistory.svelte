@@ -20,16 +20,16 @@
   <Field label="Have you had an endoscopy (camera down the throat)?">
     <RadioGroup label="Endoscopy">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="endoscopy"
             value={opt.value}
             bind:group={h.previousEndoscopy}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -47,16 +47,16 @@
   <Field label="Have you had a colonoscopy?">
     <RadioGroup label="Colonoscopy">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="colonoscopy"
             value={opt.value}
             bind:group={h.previousColonoscopy}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -74,16 +74,16 @@
   <Field label="Have you had any previous GI surgery?">
     <RadioGroup label="Previous GI surgery">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="giSurgery"
             value={opt.value}
             bind:group={h.previousGISurgery}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -101,16 +101,10 @@
   <Field label="Have you been diagnosed with inflammatory bowel disease (IBD)?">
     <RadioGroup label="IBD">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
-            type="radio"
-            class="radio-input"
-            name="ibd"
-            value={opt.value}
-            bind:group={h.ibd}
-          />
-          {opt.label}</label
-        >
+        <label>
+          <input type="radio" class="radio-input" name="ibd" value={opt.value} bind:group={h.ibd} />
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -127,16 +121,10 @@
   <Field label="Have you been diagnosed with irritable bowel syndrome (IBS)?">
     <RadioGroup label="IBS">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
-            type="radio"
-            class="radio-input"
-            name="ibs"
-            value={opt.value}
-            bind:group={h.ibs}
-          />
-          {opt.label}</label
-        >
+        <label>
+          <input type="radio" class="radio-input" name="ibs" value={opt.value} bind:group={h.ibs} />
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -144,16 +132,16 @@
   <Field label="Have you been diagnosed with coeliac disease?">
     <RadioGroup label="Coeliac disease">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="celiac"
             value={opt.value}
             bind:group={h.celiacDisease}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -161,16 +149,16 @@
   <Field label="Have you ever had polyps found?">
     <RadioGroup label="Polyps">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="polyps"
             value={opt.value}
             bind:group={h.polyps}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -183,16 +171,16 @@
   <Field label="Have you ever been diagnosed with a GI cancer?">
     <RadioGroup label="GI cancer">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="giCancer"
             value={opt.value}
             bind:group={h.giCancer}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

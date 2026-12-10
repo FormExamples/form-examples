@@ -70,7 +70,7 @@ jobs:
         ports:
           - "6379:6379"
       postgres:
-        image: postgres
+        image: postgres:19
         env:
           POSTGRES_DB: postgres_test
           POSTGRES_USER: postgres

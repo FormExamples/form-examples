@@ -70,9 +70,9 @@
         shared engine. Select a row to open the acknowledgment.
       </p>
     </div>
-    <a href="/care-privacy-notice/care-privacy-notices/new" class="button" data-variant="primary"
-      >New notice</a
-    >
+    <a href="/care-privacy-notice/care-privacy-notices/new" class="button" data-variant="primary">
+      New notice
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

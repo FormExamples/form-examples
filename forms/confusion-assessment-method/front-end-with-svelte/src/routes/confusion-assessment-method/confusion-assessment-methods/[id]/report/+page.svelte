@@ -101,8 +101,9 @@
         <Button
           data-variant="secondary"
           onclick={() => goto(`/confusion-assessment-method/confusion-assessment-methods/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -172,8 +173,10 @@
                 <span
                   class="rounded-full border px-2 py-0.5 text-xs font-bold {featureStateColor(
                     row.positive
-                  )}">{featureStatusLabel(row.positive)}</span
+                  )}"
                 >
+                  {featureStatusLabel(row.positive)}
+                </span>
               </td>
             </tr>
           {/each}

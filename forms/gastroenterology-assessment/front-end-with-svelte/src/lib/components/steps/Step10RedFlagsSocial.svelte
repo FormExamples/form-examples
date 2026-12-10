@@ -27,16 +27,16 @@
   <Field label="Have you experienced unexplained weight loss?">
     <RadioGroup label="Unexplained weight loss">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="weightLoss"
             value={opt.value}
             bind:group={r.unexplainedWeightLoss}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -54,16 +54,16 @@
   <Field label="Has your appetite changed?">
     <RadioGroup label="Appetite change">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="appetiteChange"
             value={opt.value}
             bind:group={r.appetiteChange}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -81,16 +81,16 @@
   <Field label="Does anyone in your family have a history of GI cancer?">
     <RadioGroup label="Family GI cancer">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="familyCancer"
             value={opt.value}
             bind:group={r.familyGICancer}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -111,16 +111,16 @@
   <Field label="Do you smoke?">
     <RadioGroup label="Smoking">
       {#each smokingOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="smoking"
             value={opt.value}
             bind:group={r.smoking}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

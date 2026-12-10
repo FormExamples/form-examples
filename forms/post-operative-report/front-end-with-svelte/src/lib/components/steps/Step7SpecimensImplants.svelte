@@ -30,16 +30,16 @@
   <Field label="Was a prosthesis used?">
     <RadioGroup label="Was a prosthesis used?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="prosthesisUsed"
             value={opt.value}
             bind:group={d.prosthesisUsed}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

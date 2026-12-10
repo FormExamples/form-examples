@@ -60,8 +60,9 @@
         <Button
           data-variant="secondary"
           onclick={() => goto(`/provider-transfer-request/provider-transfer-requests/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -124,9 +125,9 @@
               <th scope="row" class="py-2 pr-4 text-left font-medium">{sectionLabel(s.section)}</th>
               <td class="py-2 pr-4">
                 {s.satisfied} / {s.required}<br />
-                <span class="text-base-content/60"
-                  >{s.mandatorySatisfied}/{s.mandatoryRequired} mandatory</span
-                >
+                <span class="text-base-content/60">
+                  {s.mandatorySatisfied}/{s.mandatoryRequired} mandatory
+                </span>
               </td>
               <td class="py-2">
                 {#if s.missing.length === 0}

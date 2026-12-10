@@ -41,16 +41,16 @@
     <Field label={item.label}>
       <RadioGroup label={item.label}>
         {#each supportLevels as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name={item.field}
               value={opt.value}
               bind:group={a[item.field]}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -62,16 +62,16 @@
     <Field label={item.label}>
       <RadioGroup label={item.label}>
         {#each supportLevels as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name={item.field}
               value={opt.value}
               bind:group={a[item.field]}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -83,16 +83,16 @@
     <Field label={item.label}>
       <RadioGroup label={item.label}>
         {#each supportLevels as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name={item.field}
               value={opt.value}
               bind:group={a[item.field]}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>

@@ -1,17 +1,18 @@
 #!/usr/bin/env bash
-# bin/make-test-minimum-supported-rust-version — check and test every Axum crate on
+# bin/make-ci-minimum-supported-rust-version — check and test every Axum crate on
 # the minimum supported Rust version (MSRV, N-2) and on the version after it (N-1),
-# per spec/rust-msrv-n-minus-2/. Delegate of `make test-minimum-supported-rust-version`.
+# per spec/rust-msrv-n-minus-2/. Delegate of `make ci-minimum-supported-rust-version`
+# (and its older name, `make test-minimum-supported-rust-version`).
 #
 # Each form's back-end-with-axum/ is its own workspace, so this runs
 # `cargo check --all-targets` and `cargo test` in each one, once per toolchain.
 # The MSRV is read from the first crate's `rust-version`; N-1 is that minor plus
 # one. A toolchain that is not installed stops the run with the rustup command.
-# Across all 360 crates this takes hours: name slugs to run a subset.
+# Across all 383 crates this takes hours: name slugs to run a subset.
 #
 # Usage:
-#   bin/make-test-minimum-supported-rust-version           # every form
-#   bin/make-test-minimum-supported-rust-version <slug>…   # named forms
+#   bin/make-ci-minimum-supported-rust-version           # every form
+#   bin/make-ci-minimum-supported-rust-version <slug>…   # named forms
 set -euo pipefail
 
 cd "$(dirname "$0")/.."

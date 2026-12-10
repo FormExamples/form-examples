@@ -49,8 +49,9 @@
         data-variant="secondary"
         onclick={() =>
           goto(`/patient-reported-outcome-measures/patient-reported-outcome-measure-visits/${id}`)}
-        >Edit</Button
       >
+        Edit
+      </Button>
     </div>
   </div>
 </header>
@@ -88,44 +89,42 @@
         </tr>
       </thead>
       <tbody>
-        <tr class="border-b border-base-200"
-          ><td class="py-1.5 pr-4">Physical Functioning (PF)</td><td class="py-1.5"
-            >{fmt(result.sf36.pf)}</td
-          ></tr
-        >
-        <tr class="border-b border-base-200"
-          ><td class="py-1.5 pr-4">Role-Physical (RP)</td><td class="py-1.5"
-            >{fmt(result.sf36.rp)}</td
-          ></tr
-        >
-        <tr class="border-b border-base-200"
-          ><td class="py-1.5 pr-4">Bodily Pain (BP)</td><td class="py-1.5">{fmt(result.sf36.bp)}</td
-          ></tr
-        >
-        <tr class="border-b border-base-200"
-          ><td class="py-1.5 pr-4">General Health (GH)</td><td class="py-1.5"
-            >{fmt(result.sf36.gh)}</td
-          ></tr
-        >
-        <tr class="border-b border-base-200"
-          ><td class="py-1.5 pr-4">Vitality (VT)</td><td class="py-1.5">{fmt(result.sf36.vt)}</td
-          ></tr
-        >
-        <tr class="border-b border-base-200"
-          ><td class="py-1.5 pr-4">Social Functioning (SF)</td><td class="py-1.5"
-            >{fmt(result.sf36.sf)}</td
-          ></tr
-        >
-        <tr class="border-b border-base-200"
-          ><td class="py-1.5 pr-4">Role-Emotional (RE)</td><td class="py-1.5"
-            >{fmt(result.sf36.re)}</td
-          ></tr
-        >
-        <tr class="border-b border-base-200"
-          ><td class="py-1.5 pr-4">Mental Health (MH)</td><td class="py-1.5"
-            >{fmt(result.sf36.mh)}</td
-          ></tr
-        >
+        <tr class="border-b border-base-200">
+          <td class="py-1.5 pr-4">Physical Functioning (PF)</td><td class="py-1.5">
+            {fmt(result.sf36.pf)}
+          </td>
+        </tr>
+        <tr class="border-b border-base-200">
+          <td class="py-1.5 pr-4">Role-Physical (RP)</td><td class="py-1.5">
+            {fmt(result.sf36.rp)}
+          </td>
+        </tr>
+        <tr class="border-b border-base-200">
+          <td class="py-1.5 pr-4">Bodily Pain (BP)</td><td class="py-1.5">{fmt(result.sf36.bp)}</td>
+        </tr>
+        <tr class="border-b border-base-200">
+          <td class="py-1.5 pr-4">General Health (GH)</td><td class="py-1.5">
+            {fmt(result.sf36.gh)}
+          </td>
+        </tr>
+        <tr class="border-b border-base-200">
+          <td class="py-1.5 pr-4">Vitality (VT)</td><td class="py-1.5">{fmt(result.sf36.vt)}</td>
+        </tr>
+        <tr class="border-b border-base-200">
+          <td class="py-1.5 pr-4">Social Functioning (SF)</td><td class="py-1.5">
+            {fmt(result.sf36.sf)}
+          </td>
+        </tr>
+        <tr class="border-b border-base-200">
+          <td class="py-1.5 pr-4">Role-Emotional (RE)</td><td class="py-1.5">
+            {fmt(result.sf36.re)}
+          </td>
+        </tr>
+        <tr class="border-b border-base-200">
+          <td class="py-1.5 pr-4">Mental Health (MH)</td><td class="py-1.5">
+            {fmt(result.sf36.mh)}
+          </td>
+        </tr>
       </tbody>
     </table>
     <p class="mt-4 text-sm">
@@ -146,13 +145,13 @@
     <p class="text-sm">
       {result.ndi.percentageScore === null ? '—' : `${fmt(result.ndi.percentageScore)}%`}
       {#if result.ndi.band}
-        <span class="ml-2 inline-block rounded-full border px-2 py-0.5 text-xs font-bold"
-          >{result.ndi.band}</span
-        >
+        <span class="ml-2 inline-block rounded-full border px-2 py-0.5 text-xs font-bold">
+          {result.ndi.band}
+        </span>
       {/if}
-      <span class="ml-2 text-base-content/60"
-        >({result.ndi.rawScore} raw / {result.ndi.answeredSections} sections answered)</span
-      >
+      <span class="ml-2 text-base-content/60">
+        ({result.ndi.rawScore} raw / {result.ndi.answeredSections} sections answered)
+      </span>
     </p>
   </div>
 
@@ -162,9 +161,9 @@
     <p class="text-sm">
       {result.mjoa.totalScore === null ? '—' : `${result.mjoa.totalScore} of 17`}
       {#if result.mjoa.band}
-        <span class="ml-2 inline-block rounded-full border px-2 py-0.5 text-xs font-bold"
-          >{result.mjoa.band}</span
-        >
+        <span class="ml-2 inline-block rounded-full border px-2 py-0.5 text-xs font-bold">
+          {result.mjoa.band}
+        </span>
       {/if}
     </p>
   </div>

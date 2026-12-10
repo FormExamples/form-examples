@@ -59,16 +59,16 @@
   <Field label="Are requirements increased above baseline?">
     <RadioGroup label="Increased requirements">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="increasedRequirements"
             value={opt.value}
             bind:group={r.increasedRequirements}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

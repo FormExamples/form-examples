@@ -19,16 +19,16 @@
   <Field label="Are you taking proton pump inhibitors (PPIs) such as omeprazole, lansoprazole?">
     <RadioGroup label="PPIs">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="ppis"
             value={opt.value}
             bind:group={m.ppis}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -41,16 +41,16 @@
   <Field label="Are you taking antacids (e.g. Gaviscon, Rennie)?">
     <RadioGroup label="Antacids">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="antacids"
             value={opt.value}
             bind:group={m.antacids}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -58,16 +58,16 @@
   <Field label="Are you taking laxatives?">
     <RadioGroup label="Laxatives">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="laxatives"
             value={opt.value}
             bind:group={m.laxatives}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -80,16 +80,16 @@
   <Field label="Are you taking anti-diarrhoeal medication (e.g. loperamide)?">
     <RadioGroup label="Anti-diarrhoeals">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="antiDiarrhoeals"
             value={opt.value}
             bind:group={m.antiDiarrhoeals}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -97,16 +97,16 @@
   <Field label="Are you on biologic therapy (e.g. infliximab, adalimumab)?">
     <RadioGroup label="Biologics">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="biologics"
             value={opt.value}
             bind:group={m.biologics}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -119,16 +119,16 @@
   <Field label="Are you taking steroids (e.g. prednisolone, budesonide)?">
     <RadioGroup label="Steroids">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="steroids"
             value={opt.value}
             bind:group={m.steroids}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -141,16 +141,16 @@
   <Field label="Are you taking NSAIDs (e.g. ibuprofen, naproxen, aspirin)?">
     <RadioGroup label="NSAIDs">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="nsaids"
             value={opt.value}
             bind:group={m.nsaids}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

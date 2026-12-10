@@ -44,18 +44,20 @@
   <h3 class="step-subhead">Previous anaesthesia history</h3>
   <div class="field-grid field-grid-3">
     {#each previousAnaesthesiaItems as [key, label] (key)}
-      <label class="checkbox-label"
-        ><input type="checkbox" class="checkbox-input" bind:checked={pa[key]} /> {label}</label
-      >
+      <label class="checkbox-label">
+        <input type="checkbox" class="checkbox-input" bind:checked={pa[key]} />
+        {label}
+      </label>
     {/each}
   </div>
 
   <h3 class="step-subhead">Addiction / substance abuse</h3>
   <div class="field-grid field-grid-3">
     {#each addictionItems as [key, label] (key)}
-      <label class="checkbox-label"
-        ><input type="checkbox" class="checkbox-input" bind:checked={ad[key]} /> {label}</label
-      >
+      <label class="checkbox-label">
+        <input type="checkbox" class="checkbox-input" bind:checked={ad[key]} />
+        {label}
+      </label>
     {/each}
   </div>
   {#if ad.other}

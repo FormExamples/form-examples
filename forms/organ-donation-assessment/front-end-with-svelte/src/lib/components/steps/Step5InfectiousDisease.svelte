@@ -54,16 +54,16 @@
   <Field label="Recent travel to areas with endemic infections?">
     <RadioGroup label="Recent travel to areas with endemic infections?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="recentTravel"
             value={opt.value}
             bind:group={d.recentTravel}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -82,16 +82,16 @@
   <Field label="Any recent infection (last 3 months)?">
     <RadioGroup label="Any recent infection (last 3 months)?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="recentInfection"
             value={opt.value}
             bind:group={d.recentInfection}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

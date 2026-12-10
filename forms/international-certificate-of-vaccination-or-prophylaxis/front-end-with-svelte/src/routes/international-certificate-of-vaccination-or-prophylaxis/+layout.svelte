@@ -37,20 +37,26 @@
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
       <a
         href="/international-certificate-of-vaccination-or-prophylaxis/"
-        class="text-lg font-bold text-base-content">ICVP</a
+        class="text-lg font-bold text-base-content"
       >
+        ICVP
+      </a>
       <div class="flex items-center gap-1">
-        <a href="/international-certificate-of-vaccination-or-prophylaxis/" class={navClass('/')}
-          >Welcome</a
-        >
+        <a href="/international-certificate-of-vaccination-or-prophylaxis/" class={navClass('/')}>
+          Welcome
+        </a>
         <a
           href="/international-certificate-of-vaccination-or-prophylaxis/{plural}/new"
-          class={navClass(`/${plural}/new`)}>New certificate</a
+          class={navClass(`/${plural}/new`)}
         >
+          New certificate
+        </a>
         <a
           href="/international-certificate-of-vaccination-or-prophylaxis/{plural}"
-          class={navClass(`/${plural}`)}>Dashboard</a
+          class={navClass(`/${plural}`)}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

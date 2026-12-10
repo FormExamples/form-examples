@@ -21,16 +21,16 @@
   <Field label="Override the computed fitness statement?">
     <RadioGroup label="Override the computed fitness statement?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="clinicianOverride"
             value={opt.value}
             bind:group={so.clinicianOverride}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

@@ -78,8 +78,10 @@
     <a
       href="/provider-transfer-request/provider-transfer-requests/new"
       class="button"
-      data-variant="primary">New transfer</a
+      data-variant="primary"
     >
+      New transfer
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

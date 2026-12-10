@@ -35,9 +35,9 @@
     <span class="inline-flex flex-wrap items-center gap-3">
       <strong class="text-lg text-base-content">{formatGap(grade.anionGap)}</strong>
       {#if grade.correctedAnionGap !== null}
-        <span class="text-sm text-base-content/70"
-          >corrected {formatGap(grade.correctedAnionGap)}</span
-        >
+        <span class="text-sm text-base-content/70">
+          corrected {formatGap(grade.correctedAnionGap)}
+        </span>
       {/if}
       <span
         class="inline-block rounded-full border px-3 py-1 text-sm font-bold {classificationColor(

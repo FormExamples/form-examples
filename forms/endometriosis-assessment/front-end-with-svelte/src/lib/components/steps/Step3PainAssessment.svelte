@@ -19,16 +19,16 @@
   <Field label="Do you have pelvic pain?">
     <RadioGroup label="Do you have pelvic pain?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="hasPelvicPain"
             value={opt.value}
             bind:group={p.hasPelvicPain}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -106,16 +106,16 @@
   <Field label="Dyschezia (painful defecation)?">
     <RadioGroup label="Dyschezia?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="dyschezia"
             value={opt.value}
             bind:group={p.dyschezia}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -124,16 +124,16 @@
     <Field label="Is the dyschezia cyclical (worse during periods)?">
       <RadioGroup label="Cyclical dyschezia?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="dyscheziaCyclical"
               value={opt.value}
               bind:group={p.dyscheziaCyclical}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -142,16 +142,16 @@
   <Field label="Back pain?">
     <RadioGroup label="Back pain?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="backPain"
             value={opt.value}
             bind:group={p.backPain}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -159,16 +159,16 @@
   <Field label="Leg pain?">
     <RadioGroup label="Leg pain?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="legPain"
             value={opt.value}
             bind:group={p.legPain}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -176,16 +176,16 @@
   <Field label="Pain worse with activity?">
     <RadioGroup label="Pain worse with activity?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="painWorseWithActivity"
             value={opt.value}
             bind:group={p.painWorseWithActivity}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

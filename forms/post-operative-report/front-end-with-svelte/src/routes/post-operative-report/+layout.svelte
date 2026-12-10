@@ -33,19 +33,23 @@
 <div class="min-h-screen bg-base-200 text-base-content">
   <nav class="border-b border-base-300 bg-base-100 shadow-sm no-print">
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
-      <a href="/post-operative-report/" class="text-lg font-bold text-base-content"
-        >Post-Operative Report</a
-      >
+      <a href="/post-operative-report/" class="text-lg font-bold text-base-content">
+        Post-Operative Report
+      </a>
       <div class="flex items-center gap-1">
         <a href="/post-operative-report/" class={navClass('/')}>Welcome</a>
         <a
           href="/post-operative-report/post-operative-reports/new"
-          class={navClass('/post-operative-reports/new')}>New report</a
+          class={navClass('/post-operative-reports/new')}
         >
+          New report
+        </a>
         <a
           href="/post-operative-report/post-operative-reports"
-          class={navClass('/post-operative-reports')}>Dashboard</a
+          class={navClass('/post-operative-reports')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

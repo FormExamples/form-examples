@@ -36,7 +36,7 @@ project with one maintainer.
 
 Everyone taking part is covered by the
 [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md). Contributions are accepted under the
-repository's licence, [`LICENSE.md`](LICENSE.md) (CC BY-NC-SA 4.0 or OGL-UK-3.0). If you use
+repository's licence, [`LICENSE.md`](LICENSE.md) (CC BY-SA 4.0 or OGL-UK-3.0). If you use
 AI tooling on a contribution, disclose it in the pull-request description —
 which tool, and what it did — and carry a `Co-Authored-By:` trailer naming
 the tool on any commit it touched (see Commit conventions below); the rule
@@ -54,18 +54,18 @@ doc under [`AGENTS/`](AGENTS) and [`forms/`](forms) before changing code.
 ## Environment
 
 - **Python 3.12+** — the generators (`bin/*.py`).
-- **PostgreSQL 18** — the SQL apply gate and Axum back-end tests.
+- **PostgreSQL 19** — the SQL apply gate and Axum back-end tests.
 - **Node 26+** and **pnpm** — the SvelteKit front-ends and the E2E harness.
 - **Rust (stable; most crates are edition 2021, a few 2024)** with the
   `x86_64-unknown-linux-musl` target and `clippy` — the Axum back-ends.
 - **xmllint** (`libxml2-utils`) — XML/DTD validation.
 - **Java 21** — the HL7 FHIR validator (CI only).
 
-### Rust build performance (356 crates)
+### Rust build performance (383 crates)
 
 Each `forms/<slug>/back-end-with-axum/` is its own self-contained workspace
 (there is no repo-root `Cargo.toml` uniting them), so a plain `cargo build`
-gives every one of the 356 crates its own `target/` directory — tens of GB
+gives every one of the 383 crates its own `target/` directory — tens of GB
 in aggregate, with the same dependency versions (axa, sqlx, tokio, …)
 compiled from scratch 356 times over. Two independent fixes, both safe to
 set globally in `~/.cargo/config.toml`:

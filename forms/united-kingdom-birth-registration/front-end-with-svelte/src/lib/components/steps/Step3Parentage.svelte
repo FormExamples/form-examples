@@ -22,9 +22,9 @@
       bind:value={p.parentsRelationship}
     >
       <option value="">— Select —</option>
-      <option value="married-or-civil-partners"
-        >Married or civil partners (at the birth or conception)</option
-      >
+      <option value="married-or-civil-partners">
+        Married or civil partners (at the birth or conception)
+      </option>
       <option value="unmarried">Not married or civil partners (mother and father)</option>
       <option value="female-couple-married">Female couple, married or civil partners</option>
       <option value="female-couple-unmarried">Female couple, not married or civil partners</option>
@@ -99,9 +99,9 @@
       <option value="married-or-civil-partners">Parents married or civil partners</option>
       <option value="joint-registration">Both parents register together</option>
       <option value="statutory-declaration">Signed statutory declaration of parentage</option>
-      <option value="court-order-parental-responsibility"
-        >Court document giving parental responsibility</option
-      >
+      <option value="court-order-parental-responsibility">
+        Court document giving parental responsibility
+      </option>
       <option value="parental-order">Parental order from the court</option>
       <option value="none">None</option>
     </Select>

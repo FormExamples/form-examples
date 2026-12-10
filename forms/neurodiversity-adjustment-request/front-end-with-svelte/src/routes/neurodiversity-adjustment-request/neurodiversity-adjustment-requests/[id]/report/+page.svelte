@@ -135,9 +135,9 @@
           <span class="text-sm text-error">{pdfError}</span>
         {/if}
         {#if canHandoff}
-          <Button data-variant="secondary" onclick={draftResponse}
-            >Draft the employer response →</Button
-          >
+          <Button data-variant="secondary" onclick={draftResponse}>
+            Draft the employer response →
+          </Button>
         {/if}
         <Button data-variant="primary" onclick={downloadPDF}>Download PDF</Button>
         <Button data-variant="secondary" onclick={() => window.print()}>Print</Button>
@@ -145,8 +145,9 @@
           data-variant="secondary"
           onclick={() =>
             goto(`/neurodiversity-adjustment-request/neurodiversity-adjustment-requests/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>

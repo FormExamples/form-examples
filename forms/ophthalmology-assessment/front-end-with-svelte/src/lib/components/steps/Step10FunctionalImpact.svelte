@@ -48,15 +48,15 @@
   <Field label="Any limitations in activities of daily living (ADL) due to vision?">
     <RadioGroup label="ADL limitations">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="adl"
             value={opt.value}
             bind:group={f.adlLimitations}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -74,15 +74,15 @@
   <Field label="Have you had falls or near-falls related to your vision?">
     <RadioGroup label="Falls risk">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="falls"
             value={opt.value}
             bind:group={f.fallsRisk}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -95,15 +95,15 @@
   <Field label="Do you need additional support services for your vision?">
     <RadioGroup label="Support needs">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="support"
             value={opt.value}
             bind:group={f.supportNeeds}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

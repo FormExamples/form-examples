@@ -62,8 +62,9 @@
           data-variant="secondary"
           onclick={() =>
             goto(`/screening-program-privacy-notice/screening-program-privacy-notices/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>

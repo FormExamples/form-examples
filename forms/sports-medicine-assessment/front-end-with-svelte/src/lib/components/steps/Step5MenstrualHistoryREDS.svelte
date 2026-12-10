@@ -35,16 +35,16 @@
     <Field label="Regular periods?">
       <RadioGroup label="Regular periods?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="regularPeriods"
               value={opt.value}
               bind:group={r.regularPeriods}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -52,16 +52,16 @@
     <Field label="Amenorrhoea for more than 6 months?">
       <RadioGroup label="Amenorrhoea for more than 6 months?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="amenorrhoea"
               value={opt.value}
               bind:group={r.amenorrhoeaSixMonths}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -79,16 +79,16 @@
     <Field label="Restrictive eating pattern?">
       <RadioGroup label="Restrictive eating pattern?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="restrictiveEating"
               value={opt.value}
               bind:group={r.restrictiveEatingPattern}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -96,16 +96,16 @@
     <Field label="History of stress fracture?">
       <RadioGroup label="History of stress fracture?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="stressFracture"
               value={opt.value}
               bind:group={r.stressFractureHistory}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -113,16 +113,16 @@
     <Field label="Concern about low energy availability?">
       <RadioGroup label="Concern about low energy availability?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="lowEnergy"
               value={opt.value}
               bind:group={r.lowEnergyAvailabilityConcern}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>

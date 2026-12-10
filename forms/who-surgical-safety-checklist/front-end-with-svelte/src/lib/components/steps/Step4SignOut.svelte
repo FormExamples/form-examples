@@ -23,38 +23,38 @@
 
   <Field label="1. Nurse verbally confirms: name of the procedure recorded">
     <RadioGroup label="Name of the procedure recorded">
-      <label
-        ><input
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="soProcedure"
           value="yes"
           bind:group={c.signOutProcedureNameConfirmed}
-        /> Confirmed</label
-      >
+        /> Confirmed
+      </label>
     </RadioGroup>
   </Field>
 
   <Field label="2. Nurse verbally confirms: instrument, sponge, and needle counts">
     <RadioGroup label="Instrument, sponge, and needle counts">
-      <label
-        ><input
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="soCounts"
           value="yes"
           bind:group={c.signOutCountsConfirmed}
-        /> Yes</label
-      >
-      <label
-        ><input
+        /> Yes
+      </label>
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="soCounts"
           value="no"
           bind:group={c.signOutCountsConfirmed}
-        /> No</label
-      >
+        /> No
+      </label>
     </RadioGroup>
   </Field>
 
@@ -62,33 +62,33 @@
     label="3. Nurse verbally confirms: specimen labelling (read aloud, including patient name)"
   >
     <RadioGroup label="Specimen labelling confirmed">
-      <label
-        ><input
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="soSpecimens"
           value="yes"
           bind:group={c.signOutSpecimensLabelled}
-        /> Yes</label
-      >
-      <label
-        ><input
+        /> Yes
+      </label>
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="soSpecimens"
           value="no"
           bind:group={c.signOutSpecimensLabelled}
-        /> No</label
-      >
-      <label
-        ><input
+        /> No
+      </label>
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="soSpecimens"
           value="not-applicable"
           bind:group={c.signOutSpecimensLabelled}
-        /> N/A</label
-      >
+        /> N/A
+      </label>
     </RadioGroup>
   </Field>
 
@@ -135,12 +135,13 @@
   </Field>
 
   <div class="mt-3 flex items-center gap-3">
-    <Button data-variant="primary" onclick={signOff}
-      >Sign Sign-Out now (records wheels-out time)</Button
-    >
+    <Button data-variant="primary" onclick={signOff}>
+      Sign Sign-Out now (records wheels-out time)
+    </Button>
     {#if c.signOutCompletedAt}
-      <span class="text-sm text-base-content/70">Signed at <code>{c.signOutCompletedAt}</code></span
-      >
+      <span class="text-sm text-base-content/70">
+        Signed at <code>{c.signOutCompletedAt}</code>
+      </span>
       <Button data-variant="secondary" onclick={clearSignOff}>Clear</Button>
     {/if}
   </div>

@@ -18,16 +18,16 @@
   <Field label="Do you have any drug allergies?">
     <RadioGroup label="Do you have any drug allergies?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="hasDrugAllergies"
             value={opt.value}
             bind:group={d.hasDrugAllergies}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

@@ -35,19 +35,25 @@
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
       <a
         href="/clinical-neurophysiology-waiting-list-card/"
-        class="text-lg font-bold text-base-content">Clinical Neurophysiology Waiting List Card</a
+        class="text-lg font-bold text-base-content"
       >
+        Clinical Neurophysiology Waiting List Card
+      </a>
       <div class="flex items-center gap-1">
         <a href="/clinical-neurophysiology-waiting-list-card/" class={navClass('/')}>Welcome</a>
 
         <a
           href="/clinical-neurophysiology-waiting-list-card/clinical-neurophysiology-waiting-list-cards/new"
-          class={navClass('/clinical-neurophysiology-waiting-list-cards/new')}>New card</a
+          class={navClass('/clinical-neurophysiology-waiting-list-cards/new')}
         >
+          New card
+        </a>
         <a
           href="/clinical-neurophysiology-waiting-list-card/clinical-neurophysiology-waiting-list-cards"
-          class={navClass('/clinical-neurophysiology-waiting-list-cards')}>Dashboard</a
+          class={navClass('/clinical-neurophysiology-waiting-list-cards')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

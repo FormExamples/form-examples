@@ -2,10 +2,12 @@
 use neurodiversity_adjustment_request_axum_crate::app::App;
 use axa_test::prelude::*;
 use serde_json::Value;
+use serial_test::serial;
 
 /// A fresh database has no rows, so a page is empty and links nowhere; the limits
 /// `openapi.yaml` publishes are refused, never clamped, outside their range.
 #[tokio::test]
+#[serial]
 async fn lists_come_in_cursor_pages() {
     request::<App, _, _>(|request, _ctx| async move {
         let page = request.get("/api/neurodiversity-adjustment-request/neurodiversity-adjustment-requests?limit=1").await;

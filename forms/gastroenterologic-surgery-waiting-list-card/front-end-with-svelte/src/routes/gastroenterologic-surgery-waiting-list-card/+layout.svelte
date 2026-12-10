@@ -35,18 +35,24 @@
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
       <a
         href="/gastroenterologic-surgery-waiting-list-card/"
-        class="text-lg font-bold text-base-content">Gastroenterologic Surgery Waiting List Card</a
+        class="text-lg font-bold text-base-content"
       >
+        Gastroenterologic Surgery Waiting List Card
+      </a>
       <div class="flex items-center gap-1">
         <a href="/gastroenterologic-surgery-waiting-list-card/" class={navClass('/')}>Welcome</a>
         <a
           href="/gastroenterologic-surgery-waiting-list-card/gastroenterologic-surgery-waiting-list-cards/new"
-          class={navClass('/gastroenterologic-surgery-waiting-list-cards/new')}>New card</a
+          class={navClass('/gastroenterologic-surgery-waiting-list-cards/new')}
         >
+          New card
+        </a>
         <a
           href="/gastroenterologic-surgery-waiting-list-card/gastroenterologic-surgery-waiting-list-cards"
-          class={navClass('/gastroenterologic-surgery-waiting-list-cards')}>Dashboard</a
+          class={navClass('/gastroenterologic-surgery-waiting-list-cards')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

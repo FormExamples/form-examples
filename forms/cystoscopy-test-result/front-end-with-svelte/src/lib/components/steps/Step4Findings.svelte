@@ -23,30 +23,30 @@
 
   <Field label="Structured findings">
     <CheckboxGroup label="Structured findings">
-      <label
-        ><CheckboxInput label="Bladder tumour / suspicious lesion" bind:checked={d.bladderTumour} /> Bladder
-        tumour / suspicious lesion</label
-      >
-      <label
-        ><CheckboxInput label="Inflammation / cystitis" bind:checked={d.inflammationCystitis} /> Inflammation
-        / cystitis</label
-      >
-      <label
-        ><CheckboxInput label="Bladder stones" bind:checked={d.bladderStones} /> Bladder stones</label
-      >
-      <label
-        ><CheckboxInput label="Urethral stricture" bind:checked={d.urethralStricture} /> Urethral stricture</label
-      >
-      <label
-        ><CheckboxInput label="Trabeculation" bind:checked={d.trabeculation} /> Trabeculation</label
-      >
-      <label
-        ><CheckboxInput label="Prostatic enlargement" bind:checked={d.prostaticEnlargement} /> Prostatic
-        enlargement</label
-      >
-      <label
-        ><CheckboxInput label="Normal examination" bind:checked={d.normalExamination} /> Normal examination</label
-      >
+      <label>
+        <CheckboxInput label="Bladder tumour / suspicious lesion" bind:checked={d.bladderTumour} /> Bladder
+        tumour / suspicious lesion
+      </label>
+      <label>
+        <CheckboxInput label="Inflammation / cystitis" bind:checked={d.inflammationCystitis} /> Inflammation
+        / cystitis
+      </label>
+      <label>
+        <CheckboxInput label="Bladder stones" bind:checked={d.bladderStones} /> Bladder stones
+      </label>
+      <label>
+        <CheckboxInput label="Urethral stricture" bind:checked={d.urethralStricture} /> Urethral stricture
+      </label>
+      <label>
+        <CheckboxInput label="Trabeculation" bind:checked={d.trabeculation} /> Trabeculation
+      </label>
+      <label>
+        <CheckboxInput label="Prostatic enlargement" bind:checked={d.prostaticEnlargement} /> Prostatic
+        enlargement
+      </label>
+      <label>
+        <CheckboxInput label="Normal examination" bind:checked={d.normalExamination} /> Normal examination
+      </label>
     </CheckboxGroup>
   </Field>
 

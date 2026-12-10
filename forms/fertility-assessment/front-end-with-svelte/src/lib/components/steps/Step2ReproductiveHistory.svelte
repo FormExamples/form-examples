@@ -82,16 +82,16 @@
   <Field label="Have you had any prior fertility treatment?">
     <RadioGroup label="Have you had any prior fertility treatment?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="priorFertilityTreatment"
             value={opt.value}
             bind:group={r.priorFertilityTreatment}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -113,16 +113,16 @@
   <Field label="Have you stopped contraception?">
     <RadioGroup label="Have you stopped contraception?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="contraceptionStopped"
             value={opt.value}
             bind:group={r.contraceptionStopped}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

@@ -35,16 +35,16 @@
   <Field label="Mania screen positive?">
     <RadioGroup label="Mania">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="mania"
             value={opt.value}
             bind:group={m.maniaScreen}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -57,16 +57,16 @@
   <Field label="Psychotic symptoms present?">
     <RadioGroup label="Psychotic symptoms">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="psychotic"
             value={opt.value}
             bind:group={m.psychoticSymptoms}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

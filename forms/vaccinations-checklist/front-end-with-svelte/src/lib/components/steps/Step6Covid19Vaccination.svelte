@@ -24,16 +24,16 @@
   <Field label="COVID-19 primary course complete?">
     <RadioGroup label="COVID-19 primary course complete?">
       {#each yesNoUnknown as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="covidPrimary"
             value={opt.value}
             bind:group={c.covidPrimaryCourse}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -62,16 +62,16 @@
     <Field label="First booster received?">
       <RadioGroup label="First booster received?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="covidBoost1"
               value={opt.value}
               bind:group={c.covidBooster1}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -88,16 +88,16 @@
     <Field label="Autumn/seasonal booster received?">
       <RadioGroup label="Autumn/seasonal booster received?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="covidAutumn"
               value={opt.value}
               bind:group={c.covidAutumnBooster}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -116,16 +116,16 @@
   <Field label="Adverse reaction to a COVID-19 vaccine?">
     <RadioGroup label="Adverse reaction to a COVID-19 vaccine?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="covidAdverse"
             value={opt.value}
             bind:group={c.covidAdverseReaction}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

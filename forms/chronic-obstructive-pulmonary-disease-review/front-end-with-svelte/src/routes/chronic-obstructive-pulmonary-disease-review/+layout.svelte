@@ -37,18 +37,24 @@
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
       <a
         href="/chronic-obstructive-pulmonary-disease-review/"
-        class="text-lg font-bold text-base-content">COPD Review</a
+        class="text-lg font-bold text-base-content"
       >
+        COPD Review
+      </a>
       <div class="flex items-center gap-1">
         <a href="/chronic-obstructive-pulmonary-disease-review/" class={navClass('/')}>Welcome</a>
         <a
           href="/chronic-obstructive-pulmonary-disease-review/{plural}/new"
-          class={navClass(`/${plural}/new`)}>New review</a
+          class={navClass(`/${plural}/new`)}
         >
+          New review
+        </a>
         <a
           href="/chronic-obstructive-pulmonary-disease-review/{plural}"
-          class={navClass(`/${plural}`)}>Dashboard</a
+          class={navClass(`/${plural}`)}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

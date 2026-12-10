@@ -16,17 +16,17 @@
 
   <Field label="Acute red flags">
     <CheckboxGroup label="Acute red flags">
-      <label
-        ><CheckboxInput label="Suspected acute coronary syndrome" bind:checked={d.suspectedAcs} /> Suspected
-        acute coronary syndrome</label
-      >
-      <label
-        ><CheckboxInput label="Exertional syncope" bind:checked={d.exertionalSyncope} /> Exertional syncope</label
-      >
-      <label
-        ><CheckboxInput label="New-onset heart failure" bind:checked={d.newOnsetHeartFailure} /> New-onset
-        heart failure</label
-      >
+      <label>
+        <CheckboxInput label="Suspected acute coronary syndrome" bind:checked={d.suspectedAcs} /> Suspected
+        acute coronary syndrome
+      </label>
+      <label>
+        <CheckboxInput label="Exertional syncope" bind:checked={d.exertionalSyncope} /> Exertional syncope
+      </label>
+      <label>
+        <CheckboxInput label="New-onset heart failure" bind:checked={d.newOnsetHeartFailure} /> New-onset
+        heart failure
+      </label>
     </CheckboxGroup>
   </Field>
 
@@ -45,9 +45,9 @@
 
   <Field label="Resting ECG">
     <CheckboxGroup label="Resting ECG">
-      <label
-        ><CheckboxInput label="Resting ECG performed" bind:checked={d.ecgDone} /> Resting ECG performed</label
-      >
+      <label>
+        <CheckboxInput label="Resting ECG performed" bind:checked={d.ecgDone} /> Resting ECG performed
+      </label>
     </CheckboxGroup>
   </Field>
 

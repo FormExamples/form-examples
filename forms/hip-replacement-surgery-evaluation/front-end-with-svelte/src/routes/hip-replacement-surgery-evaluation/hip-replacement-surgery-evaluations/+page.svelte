@@ -162,8 +162,9 @@
                 : undefined}
             >
               {#if column.key}
-                <button type="button" onclick={() => toggleSort(column.key!)}>{column.label}</button
-                >
+                <button type="button" onclick={() => toggleSort(column.key!)}>
+                  {column.label}
+                </button>
               {:else}
                 {column.label}
               {/if}
@@ -180,12 +181,12 @@
             <td class="data-table-td">{row.bmi === null ? '—' : row.bmi}</td>
             <td class="data-table-td">{row.ohsTotal} / 48</td>
             <td class="data-table-td">{titleCase(row.ohsCategory)}</td>
-            <td class="data-table-td"
-              >{row.kellgrenLawrenceGrade === null ? '—' : row.kellgrenLawrenceGrade}</td
-            >
-            <td class="data-table-td"
-              >{CANDIDACY_LABELS[row.candidacy] ?? titleCase(row.candidacy)}</td
-            >
+            <td class="data-table-td">
+              {row.kellgrenLawrenceGrade === null ? '—' : row.kellgrenLawrenceGrade}
+            </td>
+            <td class="data-table-td">
+              {CANDIDACY_LABELS[row.candidacy] ?? titleCase(row.candidacy)}
+            </td>
             <td class="data-table-td">
               {row.flags.length === 0 ? '—' : row.flags.map((f) => titleCase(f)).join(', ')}
             </td>

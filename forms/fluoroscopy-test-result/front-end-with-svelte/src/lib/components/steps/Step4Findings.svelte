@@ -26,20 +26,21 @@
       <label><CheckboxInput label="Stricture" bind:checked={d.stricture} /> Stricture</label>
       <label><CheckboxInput label="Reflux" bind:checked={d.reflux} /> Reflux</label>
       <label><CheckboxInput label="Obstruction" bind:checked={d.obstruction} /> Obstruction</label>
-      <label
-        ><CheckboxInput label="Perforation or leak" bind:checked={d.perforationOrLeak} /> Perforation
-        or leak</label
-      >
+      <label>
+        <CheckboxInput label="Perforation or leak" bind:checked={d.perforationOrLeak} /> Perforation or
+        leak
+      </label>
       <label><CheckboxInput label="Fistula" bind:checked={d.fistula} /> Fistula</label>
-      <label
-        ><CheckboxInput label="Filling defect" bind:checked={d.fillingDefect} /> Filling defect</label
-      >
+      <label>
+        <CheckboxInput label="Filling defect" bind:checked={d.fillingDefect} /> Filling defect
+      </label>
       <label><CheckboxInput label="Dysmotility" bind:checked={d.dysmotility} /> Dysmotility</label>
-      <label><CheckboxInput label="Normal study" bind:checked={d.normalStudy} /> Normal study</label
-      >
-      <label
-        ><CheckboxInput label="Incidental finding" bind:checked={d.incidentalFinding} /> Incidental finding</label
-      >
+      <label>
+        <CheckboxInput label="Normal study" bind:checked={d.normalStudy} /> Normal study
+      </label>
+      <label>
+        <CheckboxInput label="Incidental finding" bind:checked={d.incidentalFinding} /> Incidental finding
+      </label>
     </CheckboxGroup>
   </Field>
 

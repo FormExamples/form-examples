@@ -34,9 +34,9 @@
       bind:value={e.typeApproval}
     >
       <option value="">— Select —</option>
-      <option value="ecwvta"
-        >European Community Whole Vehicle Type Approval (certificate of conformity)</option
-      >
+      <option value="ecwvta">
+        European Community Whole Vehicle Type Approval (certificate of conformity)
+      </option>
       <option value="gb-type-approval">Great Britain type approval certificate</option>
       <option value="ni-type-approval">Northern Ireland type approval certificate</option>
       <option value="iva">Individual Vehicle Approval (IVA) certificate</option>

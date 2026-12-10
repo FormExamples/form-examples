@@ -36,21 +36,25 @@
       <a
         href="/medical-language-speaking-assessment-for-english/"
         class="text-lg font-bold text-base-content"
-        >Medical Language Speaking Assessment for English</a
       >
+        Medical Language Speaking Assessment for English
+      </a>
       <div class="flex items-center gap-1">
-        <a href="/medical-language-speaking-assessment-for-english/" class={navClass('/')}
-          >Welcome</a
-        >
+        <a href="/medical-language-speaking-assessment-for-english/" class={navClass('/')}>
+          Welcome
+        </a>
         <a
           href="/medical-language-speaking-assessment-for-english/medical-language-speaking-assessments-for-english/new"
           class={navClass('/medical-language-speaking-assessments-for-english/new')}
-          >New assessment</a
         >
+          New assessment
+        </a>
         <a
           href="/medical-language-speaking-assessment-for-english/medical-language-speaking-assessments-for-english"
-          class={navClass('/medical-language-speaking-assessments-for-english')}>Dashboard</a
+          class={navClass('/medical-language-speaking-assessments-for-english')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

@@ -24,16 +24,16 @@
   <Field label="Liver disease?">
     <RadioGroup label="Liver disease?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="liverDisease"
             value={opt.value}
             bind:group={p.liverDisease}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -75,16 +75,16 @@
   <Field label="Cardiovascular issues?">
     <RadioGroup label="Cardiovascular issues?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="cardiovascularIssues"
             value={opt.value}
             bind:group={p.cardiovascularIssues}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -101,16 +101,16 @@
   <Field label="Respiratory issues?">
     <RadioGroup label="Respiratory issues?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="respiratoryIssues"
             value={opt.value}
             bind:group={p.respiratoryIssues}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -127,16 +127,16 @@
   <Field label="Gastrointestinal issues?">
     <RadioGroup label="Gastrointestinal issues?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="gastrointestinalIssues"
             value={opt.value}
             bind:group={p.gastrointestinalIssues}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -153,16 +153,16 @@
   <Field label="Neurological issues?">
     <RadioGroup label="Neurological issues?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="neurologicalIssues"
             value={opt.value}
             bind:group={p.neurologicalIssues}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -179,16 +179,16 @@
   <Field label="Nutritional deficiency?">
     <RadioGroup label="Nutritional deficiency?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="nutritionalDeficiency"
             value={opt.value}
             bind:group={p.nutritionalDeficiency}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -196,16 +196,16 @@
   <Field label="Chronic pain?">
     <RadioGroup label="Chronic pain?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="chronicPain"
             value={opt.value}
             bind:group={p.chronicPain}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -222,16 +222,16 @@
   <Field label="Overdose history?">
     <RadioGroup label="Overdose history?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="overdoseHistory"
             value={opt.value}
             bind:group={p.overdoseHistory}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

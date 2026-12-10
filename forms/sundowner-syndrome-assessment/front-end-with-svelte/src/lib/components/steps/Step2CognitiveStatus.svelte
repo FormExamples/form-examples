@@ -52,16 +52,16 @@
   <Field label="Prior delirium history?">
     <RadioGroup label="Prior delirium history?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="priorDeliriumHistory"
             value={opt.value}
             bind:group={c.priorDeliriumHistory}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

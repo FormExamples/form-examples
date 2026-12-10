@@ -18,16 +18,16 @@
   <Field label="Is a vaccination record available?">
     <RadioGroup label="Is a vaccination record available?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="hasRecord"
             value={opt.value}
             bind:group={v.hasVaccinationRecord}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -57,16 +57,16 @@
   <Field label="Previous adverse reaction to a vaccine?">
     <RadioGroup label="Previous adverse reaction to a vaccine?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="prevReaction"
             value={opt.value}
             bind:group={v.previousAdverseReaction}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -104,16 +104,16 @@
   <Field label="Immunocompromised?">
     <RadioGroup label="Immunocompromised?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="immuno"
             value={opt.value}
             bind:group={v.immunocompromised}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

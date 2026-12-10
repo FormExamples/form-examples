@@ -33,32 +33,33 @@
 
   <Field label="Structured findings">
     <CheckboxGroup label="Structured findings">
-      <label
-        ><CheckboxInput label="Carpal tunnel syndrome" bind:checked={d.carpalTunnelSyndrome} /> Carpal
-        tunnel syndrome</label
-      >
-      <label
-        ><CheckboxInput label="Peripheral neuropathy" bind:checked={d.peripheralNeuropathy} /> Peripheral
-        neuropathy</label
-      >
-      <label
-        ><CheckboxInput label="Radiculopathy" bind:checked={d.radiculopathy} /> Radiculopathy</label
-      >
-      <label
-        ><CheckboxInput
+      <label>
+        <CheckboxInput label="Carpal tunnel syndrome" bind:checked={d.carpalTunnelSyndrome} /> Carpal
+        tunnel syndrome
+      </label>
+      <label>
+        <CheckboxInput label="Peripheral neuropathy" bind:checked={d.peripheralNeuropathy} /> Peripheral
+        neuropathy
+      </label>
+      <label>
+        <CheckboxInput label="Radiculopathy" bind:checked={d.radiculopathy} /> Radiculopathy
+      </label>
+      <label>
+        <CheckboxInput
           label="Motor neurone disease features"
           bind:checked={d.motorNeuroneDiseaseFeatures}
-        /> Motor neurone disease features</label
-      >
+        /> Motor neurone disease features
+      </label>
       <label><CheckboxInput label="Myopathy" bind:checked={d.myopathy} /> Myopathy</label>
-      <label
-        ><CheckboxInput
+      <label>
+        <CheckboxInput
           label="Neuromuscular junction disorder"
           bind:checked={d.neuromuscularJunctionDisorder}
-        /> Neuromuscular junction disorder</label
-      >
-      <label><CheckboxInput label="Normal study" bind:checked={d.normalStudy} /> Normal study</label
-      >
+        /> Neuromuscular junction disorder
+      </label>
+      <label>
+        <CheckboxInput label="Normal study" bind:checked={d.normalStudy} /> Normal study
+      </label>
     </CheckboxGroup>
   </Field>
 

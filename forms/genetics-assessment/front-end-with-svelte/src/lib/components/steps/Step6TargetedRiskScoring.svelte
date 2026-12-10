@@ -161,48 +161,48 @@
   <Field label="1. Colorectal cancer diagnosed in proband under age 50?">
     <RadioGroup label="CRC under 50?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="b-crc"
             value={opt.value}
             bind:group={b.crcUnder50}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
   <Field label="2. Synchronous or metachronous colorectal or other Lynch-spectrum tumour?">
     <RadioGroup label="Synchronous/metachronous?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="b-syn"
             value={opt.value}
             bind:group={b.synchronousMetachronous}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
   <Field label="3. CRC under 60 with high microsatellite instability (MSI-H) histology?">
     <RadioGroup label="MSI-H histology?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="b-msi"
             value={opt.value}
             bind:group={b.msiHistology}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -211,16 +211,16 @@
   >
     <RadioGroup label="First-degree Lynch tumour?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="b-fdr"
             value={opt.value}
             bind:group={b.firstDegreeLynchTumour}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -229,16 +229,16 @@
   >
     <RadioGroup label="Multiple relatives Lynch?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="b-mult"
             value={opt.value}
             bind:group={b.multipleRelativesLynch}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -264,16 +264,16 @@
     <Field label="Parous?">
       <RadioGroup label="Parous?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="tc-parous"
               value={opt.value}
               bind:group={tc.parous}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -291,16 +291,16 @@
     <Field label="Menopausal?">
       <RadioGroup label="Menopausal?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="tc-meno"
               value={opt.value}
               bind:group={tc.menopausal}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -325,80 +325,80 @@
   <Field label="Currently on HRT?">
     <RadioGroup label="HRT current?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="tc-hrt"
             value={opt.value}
             bind:group={tc.hrtCurrent}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
   <Field label="Prior benign breast disease?">
     <RadioGroup label="Prior benign breast disease?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="tc-bbd"
             value={opt.value}
             bind:group={tc.priorBenignBreastDisease}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
   <Field label="Atypical hyperplasia?">
     <RadioGroup label="Atypical hyperplasia?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="tc-ah"
             value={opt.value}
             bind:group={tc.atypicalHyperplasia}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
   <Field label="LCIS (lobular carcinoma in situ)?">
     <RadioGroup label="LCIS?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="tc-lcis"
             value={opt.value}
             bind:group={tc.lcis}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
   <Field label="Mammographically dense breast tissue?">
     <RadioGroup label="Dense breast tissue?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="tc-dense"
             value={opt.value}
             bind:group={tc.dense}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -429,32 +429,32 @@
   <Field label="Proband has had colorectal cancer?">
     <RadioGroup label="Proband colorectal?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="pm-crc"
             value={opt.value}
             bind:group={pm.probandColorectal}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
   <Field label="Proband has had endometrial cancer?">
     <RadioGroup label="Proband endometrial?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="pm-endo"
             value={opt.value}
             bind:group={pm.probandEndometrial}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -463,16 +463,16 @@
   >
     <RadioGroup label="Proband other Lynch tumour?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="pm-other"
             value={opt.value}
             bind:group={pm.probandOtherLynchTumour}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

@@ -19,6 +19,9 @@ the repo.
   the sync/refactor/status tooling.
 - [Back end](back-end.md) — the Rust + axum + axa + sqlx JSON API, one crate per form.
 - [Verification](verification.md) — every gate and what it proves.
+- [Post-quantum cryptography](post-quantum-cryptography.md) — the crates'
+  cryptographic inventory, the hybrid TLS key exchange to PostgreSQL, and what a
+  deployer must configure.
 - [Internationalization](i18n.md) — the message-extraction pattern and the
   English/Welsh pilot.
 - [Tools reference](tools.md) — generated reference for every `bin/` tool.

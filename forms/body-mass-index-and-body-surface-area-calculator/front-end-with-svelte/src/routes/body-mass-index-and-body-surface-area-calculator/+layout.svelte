@@ -35,21 +35,26 @@
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
       <a
         href="/body-mass-index-and-body-surface-area-calculator/"
-        class="text-lg font-bold text-base-content">BMI and BSA</a
+        class="text-lg font-bold text-base-content"
       >
+        BMI and BSA
+      </a>
       <div class="flex items-center gap-1">
-        <a href="/body-mass-index-and-body-surface-area-calculator/" class={navClass('/')}
-          >Welcome</a
-        >
+        <a href="/body-mass-index-and-body-surface-area-calculator/" class={navClass('/')}>
+          Welcome
+        </a>
         <a
           href="/body-mass-index-and-body-surface-area-calculator/body-mass-index-and-body-surface-area-calculators/new"
           class={navClass('/body-mass-index-and-body-surface-area-calculators/new')}
-          >New calculation</a
         >
+          New calculation
+        </a>
         <a
           href="/body-mass-index-and-body-surface-area-calculator/body-mass-index-and-body-surface-area-calculators"
-          class={navClass('/body-mass-index-and-body-surface-area-calculators')}>Dashboard</a
+          class={navClass('/body-mass-index-and-body-surface-area-calculators')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

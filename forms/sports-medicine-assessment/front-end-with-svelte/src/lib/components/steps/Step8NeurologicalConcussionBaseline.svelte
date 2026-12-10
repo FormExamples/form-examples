@@ -28,16 +28,16 @@
   <Field label="Concussion in the last 6 months?">
     <RadioGroup label="Concussion in the last 6 months?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="concussion6m"
             value={opt.value}
             bind:group={n.concussionLastSixMonths}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -55,16 +55,16 @@
   <Field label="Ongoing post-concussive symptoms?">
     <RadioGroup label="Ongoing post-concussive symptoms?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="postConcussive"
             value={opt.value}
             bind:group={n.ongoingPostConcussiveSymptoms}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -72,16 +72,16 @@
   <Field label="History of seizures?">
     <RadioGroup label="History of seizures?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="seizures"
             value={opt.value}
             bind:group={n.historyOfSeizures}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -89,16 +89,16 @@
   <Field label="Stinger or burner episode?">
     <RadioGroup label="Stinger or burner episode?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="stinger"
             value={opt.value}
             bind:group={n.stinger}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -106,16 +106,16 @@
   <Field label="History of head or neck surgery?">
     <RadioGroup label="History of head or neck surgery?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="headNeckSurgery"
             value={opt.value}
             bind:group={n.historyOfHeadOrNeckSurgery}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -123,16 +123,16 @@
   <Field label="Baseline headaches or migraine?">
     <RadioGroup label="Baseline headaches or migraine?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="headaches"
             value={opt.value}
             bind:group={n.baselineHeadachesOrMigraine}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

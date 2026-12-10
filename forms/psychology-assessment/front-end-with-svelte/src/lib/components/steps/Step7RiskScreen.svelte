@@ -30,16 +30,16 @@
   >
     <RadioGroup label="Suicidal ideation">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="suicidalIdeation"
             value={opt.value}
             bind:group={r.suicidalIdeation}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -63,16 +63,16 @@
   >
     <RadioGroup label="Self-harm">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="selfHarm"
             value={opt.value}
             bind:group={r.selfHarm}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -80,16 +80,16 @@
   <Field label="In the past two weeks, have you had thoughts of harming someone else?">
     <RadioGroup label="Harm to others">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="harmToOthers"
             value={opt.value}
             bind:group={r.harmToOthers}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -99,16 +99,16 @@
   >
     <RadioGroup label="Psychiatric emergency history">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="psychiatricEmergencyHistory"
             value={opt.value}
             bind:group={r.psychiatricEmergencyHistory}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -116,16 +116,16 @@
   <Field label="Do you currently have a written or agreed safety plan?">
     <RadioGroup label="Safety plan">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="hasSafetyPlan"
             value={opt.value}
             bind:group={r.hasSafetyPlan}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

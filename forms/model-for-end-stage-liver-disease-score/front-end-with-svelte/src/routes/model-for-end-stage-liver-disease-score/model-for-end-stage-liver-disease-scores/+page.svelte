@@ -97,8 +97,10 @@
     <a
       href="/model-for-end-stage-liver-disease-score/model-for-end-stage-liver-disease-scores/new"
       class="button"
-      data-variant="primary">New calculation</a
+      data-variant="primary"
     >
+      New calculation
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">
