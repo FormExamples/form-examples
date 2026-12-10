@@ -8,14 +8,14 @@ Guidance for any typical coding project, in any typical programming language. Re
 2. **For most projects the first step is an upgrade, not code.** Use TLS 1.3 with the hybrid group `X25519MLKEM768`. Current releases of Go, Node.js, Java, OpenSSL and `rustls` prefer it by default, and so do current browsers [CF].
 3. **The upgrade fails quietly.** An old runtime, an old linked OpenSSL, a pinned curve list, a different TLS provider or a proxy removes the hybrid, and the connection still succeeds. Check what is negotiated.
 4. **What is stored and hashed is mostly symmetric**, which NIST and the UK's cyber security centre say can stay [IR8547] [NCSC24].
-5. **No source read for this page requires post-quantum cryptography of every software project.** The dates are guidance, or bind particular organisations. Planning by 2028 is still the sensible reading.
+5. **No source read for this page requires post-quantum cryptography of every software project.** The dates are guidance, or bind particular organizations. Planning by 2028 is still the sensible reading.
 
 ## Common claims, checked
 
 | Claim often made | Found | Verdict |
 |---|---|---|
 | The UK sets 2028 (inventories and plans) and 2035 (full transition) | Yes, and **2031** between them: the highest-priority migration done and the plan refined [NCSC25] | Right, incomplete |
-| These are "strict deadlines" and "mandates" | The UK page is guidance, calls the dates "indicative", and says organisations "should work towards these key dates". It is aimed mainly at large organisations, critical national infrastructure and bespoke IT [NCSC25] | Overstated for the UK |
+| These are "strict deadlines" and "mandates" | The UK page is guidance, calls the dates "indicative", and says organizations "should work towards these key dates". It is aimed mainly at large organizations, critical national infrastructure and bespoke IT [NCSC25] | Overstated for the UK |
 | The UK recommends ML-KEM-768 | Yes, and ML-DSA-65, "for most use cases" [NCSC24] | Right |
 | SLH-DSA, LMS or XMSS for software and firmware signing | Yes, "not suitable for general purpose use"; LMS and XMSS only where state can be managed in a trusted manner [NCSC24] | Right, with a condition left out |
 | Only AES-256 is quantum-safe | No. The UK says symmetric algorithms with at least 128-bit keys can continue, and NIST puts approved symmetric primitives of at least 128 bits in category 1 or above [NCSC24] [IR8547] | Narrower than the rule |
@@ -31,7 +31,7 @@ Guidance for any typical coding project, in any typical programming language. Re
 
 | Place | Who it binds | Dates | For a project |
 |---|---|---|---|
-| United Kingdom, NCSC [NCSC25] | Nobody by law; guidance to large organisations, critical infrastructure and those with bespoke software | 2028, 2031, 2035 | Customers in those groups may plan on it, and need an update or replacement of custom or specialised software on the same timetable |
+| United Kingdom, NCSC [NCSC25] | Nobody by law; guidance to large organizations, critical infrastructure and those with bespoke software | 2028, 2031, 2035 | Customers in those groups may plan on it, and need an update or replacement of custom or specialized software on the same timetable |
 | United States, EO 14412 and IR 8547 [EO14412] [IR8547] | Federal agencies; covered contractors if the rule is made | 2030, 2031, 2035; TLS 1.3 for agencies by 2 January 2030 | If a federal agency uses it, directly or through a contractor |
 | European Union, roadmap [EU] | Member States, as recommendations | end 2026, end 2030, (2035) | A country's own plan decides. "High-risk use cases" are not defined on the pages read |
 | European Union, DORA [DORA] | Financial entities | In force; no post-quantum date | If a customer is one |
@@ -375,7 +375,7 @@ grep -rnE 'CurvePreferences|tlsmlkem|tlssecpmlkem' --include='*.go' --include=go
 
 In a safety-critical or regulated project, put each in the hazard log or risk register.
 
-## What a deploying organisation has to do
+## What a deploying organization has to do
 
 A project's code usually cannot do these: certificates and their authority; the proxy; disks, backups and how their keys are wrapped; the identity provider; the network devices between; the other end of each integration; other suppliers; the risk register, the privacy assessment and the date.
 
