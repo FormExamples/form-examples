@@ -9,6 +9,18 @@ per-form record, each `forms/<slug>/CHANGELOG.md`.
 
 ## Latest
 
+### 2026-12-10 — v2.0.0: post-quantum key exchange, PostgreSQL 19, CC BY-SA 4.0
+
+- Every Axum crate's TLS connection to PostgreSQL now offers the hybrid
+  post-quantum key exchange `X25519MLKEM768` first (axa 0.26 on aws-lc-rs; no
+  `ring`), with a cryptographic inventory in
+  [`docs/post-quantum-cryptography.md`](docs/post-quantum-cryptography.md) that a
+  CI gate keeps current.
+- PostgreSQL 19: every form's migrations apply on 19.0, and CI runs on it.
+- The licence is now CC BY-SA 4.0 or OGL-UK-3.0: commercial use is allowed.
+- Two audits were triaged into `tasks.md`; the first two items are clinical-output
+  defects (QRISK3 recommendations, a FHIR export that reads a missing value as zero).
+
 ### 2026-11-05 — Back-ends move from Loco and SeaORM to Axum, axa, and sqlx
 
 Every form's back-end now runs directly on Axum with the `axa` library and
@@ -86,19 +98,19 @@ representations, both front-ends, and a back-end crate.
 ## Project fact sheet
 
 Figures below are measured from the repository, not estimated. They are current
-as of 2026-08-26 and will drift; `bin/forms-as-kebab-case | wc -l` is the
+as of 2026-12-10 and will drift; `bin/forms-as-kebab-case | wc -l` is the
 authoritative count of forms at any commit.
 
 | | |
 | --- | --- |
-| Forms | 355 |
+| Forms | 383 |
 | Per form | 1 SQL schema, 4 generated representations, 2 front-ends, 1 back-end crate |
-| SQL migrations | 3,428 files |
-| Generated representations | 2,493 XML + DTD pairs, 2,313 FHIR R5 resources, 2,313 Protocol Buffers schemas, and an OpenAPI 3.1 specification per entity |
-| Front-ends | 355 HTML, 355 SvelteKit |
-| Back-end crates | 355 (Rust, axum + Loco, JSON API) |
-| Toolchain | 69 tools under `bin/`, most with a `--check` drift gate |
-| Tracked files | ~146,000 |
+| SQL migrations | 3,304 files |
+| Generated representations | 2,537 XML + DTD pairs, 2,487 FHIR R5 resources, 2,487 Protocol Buffers schemas, and an OpenAPI 3.1 specification per entity |
+| Front-ends | 383 HTML, 383 SvelteKit |
+| Back-end crates | 383 (Rust, axum + axa + sqlx, JSON API) |
+| Toolchain | 124 tools under `bin/`, most with a `--check` drift gate |
+| Tracked files | ~158,000 |
 | Started | 2026-03-13 |
 | Licence | CC BY-SA 4.0 or OGL-UK-3.0, at your choice — see [`LICENSE.md`](LICENSE.md) |
 
