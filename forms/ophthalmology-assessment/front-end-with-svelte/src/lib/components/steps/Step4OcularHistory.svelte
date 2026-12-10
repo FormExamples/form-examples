@@ -22,15 +22,15 @@
   <Field label="Any previous eye conditions?">
     <RadioGroup label="Previous eye conditions">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="prevConditions"
             value={opt.value}
             bind:group={h.previousEyeConditions}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -48,15 +48,15 @@
   <Field label="Any previous eye surgery?">
     <RadioGroup label="Previous eye surgery">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="prevSurgery"
             value={opt.value}
             bind:group={h.previousEyeSurgery}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -74,15 +74,15 @@
   <Field label="Any previous laser treatment?">
     <RadioGroup label="Laser treatment">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="laserTx"
             value={opt.value}
             bind:group={h.laserTreatment}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -100,15 +100,15 @@
   <Field label="Any history of eye trauma?">
     <RadioGroup label="Ocular trauma">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="trauma"
             value={opt.value}
             bind:group={h.ocularTrauma}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -126,15 +126,15 @@
   <Field label="Do you have amblyopia (lazy eye)?">
     <RadioGroup label="Amblyopia">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="amblyopia"
             value={opt.value}
             bind:group={h.amblyopia}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -142,15 +142,15 @@
     <Field label="Which eye?">
       <RadioGroup label="Amblyopia eye">
         {#each eyeOptions as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="amblyopiaEye"
               value={opt.value}
               bind:group={h.amblyopiaEye}
-            />{opt.label}</label
-          >
+            />{opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>

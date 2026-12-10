@@ -25,8 +25,8 @@
   <Field label="How strongly do you adhere to routines and rituals?" required>
     <RadioGroup label="Routine adherence">
       {#each frequencyOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="routineAdherence"
@@ -34,8 +34,8 @@
             bind:group={rb.routineAdherence}
             required
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -52,8 +52,8 @@
   <Field label="Do you engage in repetitive movements?" required>
     <RadioGroup label="Repetitive movements">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="repetitiveMovements"
@@ -61,8 +61,8 @@
             bind:group={rb.repetitiveMovements}
             required
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -81,8 +81,8 @@
   <Field label="How much do you resist changes to routine or environment?" required>
     <RadioGroup label="Resistance to change">
       {#each frequencyOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="resistanceToChange"
@@ -90,8 +90,8 @@
             bind:group={rb.resistanceToChange}
             required
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

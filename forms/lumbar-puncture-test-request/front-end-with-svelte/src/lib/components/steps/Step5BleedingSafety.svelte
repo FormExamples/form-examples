@@ -19,26 +19,26 @@
 
   <Field label="Bleeding risk screen">
     <CheckboxGroup label="Bleeding risk screen">
-      <label
-        ><CheckboxInput label="Taking an anticoagulant" bind:checked={d.takingAnticoagulant} /> Taking
-        an anticoagulant</label
-      >
-      <label
-        ><CheckboxInput label="Taking an antiplatelet agent" bind:checked={d.takingAntiplatelet} /> Taking
-        an antiplatelet agent</label
-      >
-      <label
-        ><CheckboxInput
+      <label>
+        <CheckboxInput label="Taking an anticoagulant" bind:checked={d.takingAnticoagulant} /> Taking
+        an anticoagulant
+      </label>
+      <label>
+        <CheckboxInput label="Taking an antiplatelet agent" bind:checked={d.takingAntiplatelet} /> Taking
+        an antiplatelet agent
+      </label>
+      <label>
+        <CheckboxInput
           label="Known bleeding disorder / coagulopathy"
           bind:checked={d.bleedingDisorder}
-        /> Known bleeding disorder / coagulopathy</label
-      >
-      <label
-        ><CheckboxInput
+        /> Known bleeding disorder / coagulopathy
+      </label>
+      <label>
+        <CheckboxInput
           label="Local skin / soft-tissue infection at the puncture site"
           bind:checked={d.localSkinInfection}
-        /> Local skin / soft-tissue infection at the puncture site</label
-      >
+        /> Local skin / soft-tissue infection at the puncture site
+      </label>
     </CheckboxGroup>
   </Field>
 

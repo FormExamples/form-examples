@@ -35,18 +35,24 @@
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
       <a
         href="/obstetrics-and-gynaecology-waiting-list-card/"
-        class="text-lg font-bold text-base-content">Obstetrics and Gynaecology Waiting List Card</a
+        class="text-lg font-bold text-base-content"
       >
+        Obstetrics and Gynaecology Waiting List Card
+      </a>
       <div class="flex items-center gap-1">
         <a href="/obstetrics-and-gynaecology-waiting-list-card/" class={navClass('/')}>Welcome</a>
         <a
           href="/obstetrics-and-gynaecology-waiting-list-card/obstetrics-and-gynaecology-waiting-list-cards/new"
-          class={navClass('/obstetrics-and-gynaecology-waiting-list-cards/new')}>New card</a
+          class={navClass('/obstetrics-and-gynaecology-waiting-list-cards/new')}
         >
+          New card
+        </a>
         <a
           href="/obstetrics-and-gynaecology-waiting-list-card/obstetrics-and-gynaecology-waiting-list-cards"
-          class={navClass('/obstetrics-and-gynaecology-waiting-list-cards')}>Dashboard</a
+          class={navClass('/obstetrics-and-gynaecology-waiting-list-cards')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

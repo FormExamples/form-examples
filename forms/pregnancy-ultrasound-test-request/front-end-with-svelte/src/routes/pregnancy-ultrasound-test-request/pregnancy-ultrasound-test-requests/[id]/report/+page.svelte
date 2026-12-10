@@ -98,8 +98,9 @@
           data-variant="secondary"
           onclick={() =>
             goto(`/pregnancy-ultrasound-test-request/pregnancy-ultrasound-test-requests/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>

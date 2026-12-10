@@ -23,23 +23,23 @@
 
   <Field label="Structured findings">
     <CheckboxGroup label="Structured findings">
-      <label
-        ><CheckboxInput label="Acute finding" bind:checked={d.acuteFinding} /> Acute finding</label
-      >
-      <label
-        ><CheckboxInput label="Mass or lesion" bind:checked={d.massOrLesion} /> Mass or lesion</label
-      >
+      <label>
+        <CheckboxInput label="Acute finding" bind:checked={d.acuteFinding} /> Acute finding
+      </label>
+      <label>
+        <CheckboxInput label="Mass or lesion" bind:checked={d.massOrLesion} /> Mass or lesion
+      </label>
       <label><CheckboxInput label="Haemorrhage" bind:checked={d.haemorrhage} /> Haemorrhage</label>
       <label><CheckboxInput label="Infarct" bind:checked={d.infarct} /> Infarct</label>
       <label><CheckboxInput label="Fracture" bind:checked={d.fracture} /> Fracture</label>
-      <label
-        ><CheckboxInput label="Infection / inflammation" bind:checked={d.infectionInflammation} /> Infection
-        / inflammation</label
-      >
+      <label>
+        <CheckboxInput label="Infection / inflammation" bind:checked={d.infectionInflammation} /> Infection
+        / inflammation
+      </label>
       <label><CheckboxInput label="Obstruction" bind:checked={d.obstruction} /> Obstruction</label>
-      <label
-        ><CheckboxInput label="Incidental finding" bind:checked={d.incidentalFinding} /> Incidental finding</label
-      >
+      <label>
+        <CheckboxInput label="Incidental finding" bind:checked={d.incidentalFinding} /> Incidental finding
+      </label>
     </CheckboxGroup>
   </Field>
 

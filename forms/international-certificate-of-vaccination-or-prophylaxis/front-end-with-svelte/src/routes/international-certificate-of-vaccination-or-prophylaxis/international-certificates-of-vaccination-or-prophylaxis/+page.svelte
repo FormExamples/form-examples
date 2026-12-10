@@ -85,8 +85,10 @@
     <a
       href="/international-certificate-of-vaccination-or-prophylaxis/{plural}/new"
       class="button"
-      data-variant="primary">New certificate</a
+      data-variant="primary"
     >
+      New certificate
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

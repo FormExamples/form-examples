@@ -54,16 +54,16 @@
   <Field label="Level of dental anxiety">
     <RadioGroup label="Dental anxiety">
       {#each anxietyOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="dentalAnxietyLevel"
             value={opt.value}
             bind:group={d.dentalAnxietyLevel}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

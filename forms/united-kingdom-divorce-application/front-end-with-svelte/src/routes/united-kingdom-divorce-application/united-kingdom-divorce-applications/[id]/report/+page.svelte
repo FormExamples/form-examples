@@ -67,8 +67,9 @@
           data-variant="secondary"
           onclick={() =>
             goto(`/united-kingdom-divorce-application/united-kingdom-divorce-applications/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>

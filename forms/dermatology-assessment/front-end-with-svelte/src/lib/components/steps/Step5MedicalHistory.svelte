@@ -28,16 +28,16 @@
   <Field label="Do you have any autoimmune diseases?">
     <RadioGroup label="Do you have any autoimmune diseases?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="autoimmune"
             value={opt.value}
             bind:group={m.autoimmuneDiseases}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -55,16 +55,16 @@
   <Field label="Are you immunosuppressed or on immunosuppressive therapy?">
     <RadioGroup label="Immunosuppression">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="immunosuppression"
             value={opt.value}
             bind:group={m.immunosuppression}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -82,16 +82,16 @@
   <Field label="Do you have a history of cancer?">
     <RadioGroup label="Cancer history">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="cancerHistory"
             value={opt.value}
             bind:group={m.cancerHistory}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

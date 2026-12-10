@@ -78,15 +78,19 @@
     <Field label="T Stage (Tumour)" inputId="stageT">
       <Select id="stageT" label="T Stage" bind:value={c.stageT}>
         <option value="">-- Select --</option>
-        <option value="0">T0</option><option value="1">T1</option><option value="2">T2</option
-        ><option value="3">T3</option><option value="4">T4</option><option value="X">TX</option>
+        <option value="0">T0</option><option value="1">T1</option><option value="2">
+          T2
+        </option><option value="3">T3</option><option value="4">T4</option><option value="X">
+          TX
+        </option>
       </Select>
     </Field>
     <Field label="N Stage (Nodes)" inputId="stageN">
       <Select id="stageN" label="N Stage" bind:value={c.stageN}>
         <option value="">-- Select --</option>
-        <option value="0">N0</option><option value="1">N1</option><option value="2">N2</option
-        ><option value="3">N3</option><option value="X">NX</option>
+        <option value="0">N0</option><option value="1">N1</option><option value="2">
+          N2
+        </option><option value="3">N3</option><option value="X">NX</option>
       </Select>
     </Field>
     <Field label="M Stage (Metastasis)" inputId="stageM">
@@ -100,9 +104,9 @@
   <Field label="Overall Stage" required inputId="overallStage">
     <Select id="overallStage" label="Overall Stage" required bind:value={c.overallStage}>
       <option value="">-- Select --</option>
-      <option value="I">Stage I</option><option value="II">Stage II</option><option value="III"
-        >Stage III</option
-      ><option value="IV">Stage IV</option>
+      <option value="I">Stage I</option><option value="II">Stage II</option><option value="III">
+        Stage III
+      </option><option value="IV">Stage IV</option>
     </Select>
   </Field>
 

@@ -37,16 +37,16 @@
   <Field label="Family history of atopy (asthma, eczema, hay fever)?">
     <RadioGroup label="Family history of atopy">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="familyAtopy"
             value={opt.value}
             bind:group={h.familyHistoryOfAtopy}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -64,16 +64,16 @@
   <Field label="Family history of allergy?">
     <RadioGroup label="Family history of allergy">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="familyAllergy"
             value={opt.value}
             bind:group={h.familyHistoryOfAllergy}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

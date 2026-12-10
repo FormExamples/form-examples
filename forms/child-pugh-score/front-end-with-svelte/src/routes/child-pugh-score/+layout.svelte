@@ -36,12 +36,15 @@
       <a href="/child-pugh-score/" class="text-lg font-bold text-base-content">Child-Pugh score</a>
       <div class="flex items-center gap-1">
         <a href="/child-pugh-score/" class={navClass('/')}>Welcome</a>
-        <a href="/child-pugh-score/child-pugh-scores/new" class={navClass('/child-pugh-scores/new')}
-          >New assessment</a
+        <a
+          href="/child-pugh-score/child-pugh-scores/new"
+          class={navClass('/child-pugh-scores/new')}
         >
-        <a href="/child-pugh-score/child-pugh-scores" class={navClass('/child-pugh-scores')}
-          >Dashboard</a
-        >
+          New assessment
+        </a>
+        <a href="/child-pugh-score/child-pugh-scores" class={navClass('/child-pugh-scores')}>
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

@@ -70,16 +70,16 @@
   <Field label="Symptoms worse at dusk?">
     <RadioGroup label="Symptoms worse at dusk?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="worseAtDusk"
             value={opt.value}
             bind:group={t.worseAtDusk}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -87,16 +87,16 @@
   <Field label="Symptoms worse seasonally (e.g. winter)?">
     <RadioGroup label="Symptoms worse seasonally?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="worseSeasonally"
             value={opt.value}
             bind:group={t.worseSeasonally}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

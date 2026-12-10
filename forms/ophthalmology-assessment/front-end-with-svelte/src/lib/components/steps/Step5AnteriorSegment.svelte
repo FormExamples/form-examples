@@ -33,15 +33,15 @@
     <Field label={section.label}>
       <RadioGroup label={section.label}>
         {#each normalAbnormal as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name={section.key}
               value={opt.value}
               bind:group={a[section.key]}
-            />{opt.label}</label
-          >
+            />{opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -59,24 +59,12 @@
 
   <Fieldset legend="Intraocular Pressure (IOP)">
     <div class="field-grid">
-      <Field label="Right Eye IOP (mmHg)" inputId="iopRight"
-        ><NumberInput
-          id="iopRight"
-          label="Right Eye IOP"
-          min={0}
-          max={80}
-          bind:value={a.iopRight}
-        /></Field
-      >
-      <Field label="Left Eye IOP (mmHg)" inputId="iopLeft"
-        ><NumberInput
-          id="iopLeft"
-          label="Left Eye IOP"
-          min={0}
-          max={80}
-          bind:value={a.iopLeft}
-        /></Field
-      >
+      <Field label="Right Eye IOP (mmHg)" inputId="iopRight">
+        <NumberInput id="iopRight" label="Right Eye IOP" min={0} max={80} bind:value={a.iopRight} />
+      </Field>
+      <Field label="Left Eye IOP (mmHg)" inputId="iopLeft">
+        <NumberInput id="iopLeft" label="Left Eye IOP" min={0} max={80} bind:value={a.iopLeft} />
+      </Field>
     </div>
 
     <Field label="IOP Measurement Method" inputId="iopMethod">

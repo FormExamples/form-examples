@@ -24,16 +24,16 @@
   <Field label="Have you ever received mental health support before?">
     <RadioGroup label="Previous mental health care">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="previousMentalHealthCare"
             value={opt.value}
             bind:group={s.previousMentalHealthCare}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -55,16 +55,16 @@
   <Field label="Are you currently in any form of mental health treatment?">
     <RadioGroup label="Currently in treatment">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="currentlyInTreatment"
             value={opt.value}
             bind:group={s.currentlyInTreatment}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -95,16 +95,16 @@
   <Field label="Is there a history of mental health conditions in your family?">
     <RadioGroup label="Family mental health history">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="familyMentalHealthHistory"
             value={opt.value}
             bind:group={s.familyMentalHealthHistory}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -123,16 +123,16 @@
   <Field label="How would you describe your current social support?">
     <RadioGroup label="Social support">
       {#each supportOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="socialSupport"
             value={opt.value}
             bind:group={s.socialSupport}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -140,16 +140,16 @@
   <Field label="Are you concerned about your alcohol or drug use?">
     <RadioGroup label="Substance use concern">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="substanceUseConcern"
             value={opt.value}
             bind:group={s.substanceUseConcern}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

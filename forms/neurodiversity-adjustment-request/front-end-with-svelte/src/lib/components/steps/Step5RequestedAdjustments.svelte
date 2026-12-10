@@ -15,41 +15,41 @@
 
   <Field label="Adjustment categories">
     <CheckboxGroup label="Adjustment categories">
-      <label
-        ><CheckboxInput label="Working environment" bind:checked={d.adjustmentWorkingEnvironment} /> Working
-        environment (quiet space, lighting, desk location)</label
-      >
-      <label
-        ><CheckboxInput
+      <label>
+        <CheckboxInput label="Working environment" bind:checked={d.adjustmentWorkingEnvironment} /> Working
+        environment (quiet space, lighting, desk location)
+      </label>
+      <label>
+        <CheckboxInput
           label="Equipment / technology"
           bind:checked={d.adjustmentEquipmentTechnology}
-        /> Equipment / technology (noise-cancelling headphones, screen reader, speech-to-text)</label
-      >
-      <label
-        ><CheckboxInput
+        /> Equipment / technology (noise-cancelling headphones, screen reader, speech-to-text)
+      </label>
+      <label>
+        <CheckboxInput
           label="Working arrangements"
           bind:checked={d.adjustmentWorkingArrangements}
-        /> Working arrangements (flexible hours, remote / hybrid, phased return, breaks)</label
-      >
-      <label
-        ><CheckboxInput label="Communication" bind:checked={d.adjustmentCommunication} /> Communication
-        (written instructions, tasks in clear steps, regular check-ins)</label
-      >
-      <label
-        ><CheckboxInput label="Support / mentoring" bind:checked={d.adjustmentSupportMentoring} /> Support
-        / mentoring (mentor / buddy, coaching, extra training)</label
-      >
-      <label
-        ><CheckboxInput label="Recruitment process" bind:checked={d.adjustmentRecruitmentProcess} /> Recruitment
-        / assessment process</label
-      >
-      <label
-        ><CheckboxInput label="Policy / dress code" bind:checked={d.adjustmentPolicyDress} /> Policy /
-        dress code (softer-material uniform, absence-policy flexibility)</label
-      >
-      <label
-        ><CheckboxInput label="Other adjustment" bind:checked={d.adjustmentOther} /> Other adjustment</label
-      >
+        /> Working arrangements (flexible hours, remote / hybrid, phased return, breaks)
+      </label>
+      <label>
+        <CheckboxInput label="Communication" bind:checked={d.adjustmentCommunication} /> Communication
+        (written instructions, tasks in clear steps, regular check-ins)
+      </label>
+      <label>
+        <CheckboxInput label="Support / mentoring" bind:checked={d.adjustmentSupportMentoring} /> Support
+        / mentoring (mentor / buddy, coaching, extra training)
+      </label>
+      <label>
+        <CheckboxInput label="Recruitment process" bind:checked={d.adjustmentRecruitmentProcess} /> Recruitment
+        / assessment process
+      </label>
+      <label>
+        <CheckboxInput label="Policy / dress code" bind:checked={d.adjustmentPolicyDress} /> Policy /
+        dress code (softer-material uniform, absence-policy flexibility)
+      </label>
+      <label>
+        <CheckboxInput label="Other adjustment" bind:checked={d.adjustmentOther} /> Other adjustment
+      </label>
     </CheckboxGroup>
   </Field>
 

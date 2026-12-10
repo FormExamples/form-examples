@@ -119,16 +119,16 @@
   <Field label="Completes daily vehicle inspection?">
     <RadioGroup label="Completes daily vehicle inspection?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="vehicleDailyInspection"
             value={opt.value}
             bind:group={e.vehicleDailyInspection}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

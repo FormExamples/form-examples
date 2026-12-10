@@ -18,16 +18,16 @@
   <Field label="Light therapy?">
     <RadioGroup label="Plan light therapy">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="planLightTherapy"
             value={opt.value}
             bind:group={t.planLightTherapy}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -35,16 +35,16 @@
   <Field label="Antidepressant medication?">
     <RadioGroup label="Plan antidepressant">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="planAntidepressant"
             value={opt.value}
             bind:group={t.planAntidepressant}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -52,16 +52,16 @@
   <Field label="Psychotherapy?">
     <RadioGroup label="Plan psychotherapy">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="planPsychotherapy"
             value={opt.value}
             bind:group={t.planPsychotherapy}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -69,16 +69,16 @@
   <Field label="Lifestyle measures (exercise, daylight, sleep hygiene)?">
     <RadioGroup label="Plan lifestyle">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="planLifestyle"
             value={opt.value}
             bind:group={t.planLifestyle}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -86,16 +86,16 @@
   <Field label="Crisis / urgent mental-health referral?">
     <RadioGroup label="Plan crisis referral">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="planCrisisReferral"
             value={opt.value}
             bind:group={t.planCrisisReferral}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

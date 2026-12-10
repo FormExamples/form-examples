@@ -69,8 +69,9 @@
           data-variant="secondary"
           onclick={() =>
             goto(`/history-and-physical-examination/history-and-physical-examinations/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -146,8 +147,10 @@
                 <span
                   class="rounded-full border px-2 py-0.5 text-xs font-bold {satisfiedColor(
                     c.satisfied
-                  )}">{c.satisfied ? 'Documented' : 'Outstanding'}</span
+                  )}"
                 >
+                  {c.satisfied ? 'Documented' : 'Outstanding'}
+                </span>
               </td>
             </tr>
           {/each}

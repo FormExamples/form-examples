@@ -13,41 +13,37 @@
 
   <Field label="Structured findings">
     <CheckboxGroup label="Structured findings">
-      <label
-        ><CheckboxInput
+      <label>
+        <CheckboxInput
           label="Ischaemia or coronary artery disease"
           bind:checked={d.ischaemiaOrCad}
-        /> Ischaemia or coronary artery disease</label
-      >
-      <label
-        ><CheckboxInput label="Significant arrhythmia" bind:checked={d.significantArrhythmia} /> Significant
-        arrhythmia</label
-      >
-      <label
-        ><CheckboxInput
-          label="Reduced ejection fraction"
-          bind:checked={d.reducedEjectionFraction}
-        /> Reduced ejection fraction</label
-      >
-      <label
-        ><CheckboxInput
-          label="Significant valve disease"
-          bind:checked={d.significantValveDisease}
-        /> Significant valve disease</label
-      >
-      <label
-        ><CheckboxInput label="Structural abnormality" bind:checked={d.structuralAbnormality} /> Structural
-        abnormality</label
-      >
-      <label
-        ><CheckboxInput
+        /> Ischaemia or coronary artery disease
+      </label>
+      <label>
+        <CheckboxInput label="Significant arrhythmia" bind:checked={d.significantArrhythmia} /> Significant
+        arrhythmia
+      </label>
+      <label>
+        <CheckboxInput label="Reduced ejection fraction" bind:checked={d.reducedEjectionFraction} /> Reduced
+        ejection fraction
+      </label>
+      <label>
+        <CheckboxInput label="Significant valve disease" bind:checked={d.significantValveDisease} /> Significant
+        valve disease
+      </label>
+      <label>
+        <CheckboxInput label="Structural abnormality" bind:checked={d.structuralAbnormality} /> Structural
+        abnormality
+      </label>
+      <label>
+        <CheckboxInput
           label="Uncontrolled hypertension"
           bind:checked={d.uncontrolledHypertension}
-        /> Uncontrolled hypertension</label
-      >
-      <label
-        ><CheckboxInput label="Non-cardiac cause" bind:checked={d.nonCardiacCause} /> Non-cardiac cause</label
-      >
+        /> Uncontrolled hypertension
+      </label>
+      <label>
+        <CheckboxInput label="Non-cardiac cause" bind:checked={d.nonCardiacCause} /> Non-cardiac cause
+      </label>
     </CheckboxGroup>
   </Field>
 

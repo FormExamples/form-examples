@@ -90,16 +90,16 @@
     <Field label={q.label}>
       <RadioGroup label={q.label}>
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name={q.name}
               value={opt.value}
               bind:group={sf[q.key]}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -112,16 +112,16 @@
   <Field label="Do you experience excessive daytime somnolence?">
     <RadioGroup label="Daytime somnolence">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="somnolence"
             value={opt.value}
             bind:group={sf.daytimeSomnolence}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -140,8 +140,9 @@
   <Field label="Functional Status" inputId="functionalStatus">
     <Select id="functionalStatus" label="Functional status" bind:value={sf.functionalStatus}>
       <option value="">-- Select --</option>
-      {#each functionalOptions as opt (opt.value)}<option value={opt.value}>{opt.label}</option
-        >{/each}
+      {#each functionalOptions as opt (opt.value)}<option value={opt.value}>
+          {opt.label}
+        </option>{/each}
     </Select>
   </Field>
 </Fieldset>

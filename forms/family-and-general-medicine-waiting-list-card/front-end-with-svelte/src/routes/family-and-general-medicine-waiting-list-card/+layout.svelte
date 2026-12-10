@@ -35,19 +35,25 @@
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
       <a
         href="/family-and-general-medicine-waiting-list-card/"
-        class="text-lg font-bold text-base-content">Family and General Medicine Waiting List Card</a
+        class="text-lg font-bold text-base-content"
       >
+        Family and General Medicine Waiting List Card
+      </a>
       <div class="flex items-center gap-1">
         <a href="/family-and-general-medicine-waiting-list-card/" class={navClass('/')}>Welcome</a>
 
         <a
           href="/family-and-general-medicine-waiting-list-card/family-and-general-medicine-waiting-list-cards/new"
-          class={navClass('/family-and-general-medicine-waiting-list-cards/new')}>New card</a
+          class={navClass('/family-and-general-medicine-waiting-list-cards/new')}
         >
+          New card
+        </a>
         <a
           href="/family-and-general-medicine-waiting-list-card/family-and-general-medicine-waiting-list-cards"
-          class={navClass('/family-and-general-medicine-waiting-list-cards')}>Dashboard</a
+          class={navClass('/family-and-general-medicine-waiting-list-cards')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

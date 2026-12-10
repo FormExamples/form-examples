@@ -46,16 +46,16 @@
     <Field label="Care Plan Updated">
       <RadioGroup label="Care Plan Updated">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="carePlanUpdated"
               value={opt.value}
               bind:group={d.carePlanUpdated}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>

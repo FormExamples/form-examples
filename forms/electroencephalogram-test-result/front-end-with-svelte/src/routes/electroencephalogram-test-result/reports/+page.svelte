@@ -32,9 +32,9 @@
         Four-axis interpretation grades for completed EEG reports.
       </p>
     </div>
-    <a href="/electroencephalogram-test-result/report" class="button" data-variant="primary"
-      >New report</a
-    >
+    <a href="/electroencephalogram-test-result/report" class="button" data-variant="primary">
+      New report
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

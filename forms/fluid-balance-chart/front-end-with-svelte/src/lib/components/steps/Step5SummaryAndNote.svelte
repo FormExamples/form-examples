@@ -39,9 +39,9 @@
         {#if grade.urineOutputRateMlPerKgPerHour === null}
           <span class="text-base-content/60">not computable (weight or hours missing)</span>
         {:else}
-          <strong class="text-base-content"
-            >{grade.urineOutputRateMlPerKgPerHour.toFixed(2)} mL/kg/h</strong
-          >
+          <strong class="text-base-content">
+            {grade.urineOutputRateMlPerKgPerHour.toFixed(2)} mL/kg/h
+          </strong>
         {/if}
       </div>
       <div class="text-base-content/60">

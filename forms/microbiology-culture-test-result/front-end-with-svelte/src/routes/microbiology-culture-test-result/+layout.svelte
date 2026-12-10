@@ -33,13 +33,14 @@
 <div class="min-h-screen bg-base-200 text-base-content">
   <nav class="border-b border-base-300 bg-base-100 shadow-sm no-print">
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
-      <a href="/microbiology-culture-test-result/" class="text-lg font-bold text-base-content"
-        >Microbiology Culture Test Result</a
-      >
+      <a href="/microbiology-culture-test-result/" class="text-lg font-bold text-base-content">
+        Microbiology Culture Test Result
+      </a>
       <div class="flex items-center gap-1">
         <a href="/microbiology-culture-test-result/" class={navClass('/')}>Welcome</a>
-        <a href="/microbiology-culture-test-result/report" class={navClass('/report')}>New report</a
-        >
+        <a href="/microbiology-culture-test-result/report" class={navClass('/report')}>
+          New report
+        </a>
         <a href="/microbiology-culture-test-result/reports" class={navClass('/reports')}>Reports</a>
         <PickerBar
           class="ml-2"

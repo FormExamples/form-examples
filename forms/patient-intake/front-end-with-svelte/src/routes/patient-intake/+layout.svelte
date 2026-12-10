@@ -36,9 +36,9 @@
       <a href="/patient-intake/" class="text-lg font-bold text-base-content">Patient Intake</a>
       <div class="flex items-center gap-1">
         <a href="/patient-intake/" class={navClass('/')}>Welcome</a>
-        <a href="/patient-intake/patient-intakes/new" class={navClass('/patient-intakes/new')}
-          >New intake</a
-        >
+        <a href="/patient-intake/patient-intakes/new" class={navClass('/patient-intakes/new')}>
+          New intake
+        </a>
         <a href="/patient-intake/patient-intakes" class={navClass('/patient-intakes')}>Dashboard</a>
         <PickerBar
           class="ml-2"

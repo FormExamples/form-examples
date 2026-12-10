@@ -124,6 +124,18 @@ works. Both still need the fatal-setup fix in P1-06.
   classical group. Today no test sees the group; see
   `docs/post-quantum-cryptography.md` §Not done.
 
+### Lily picker upgrades (2026-12-10)
+
+- [ ] Dependabot #88 and #84 bump formexamples.github.io's
+  `@lilydesignsystem/svelte-picker-bar` 0.7 → 0.11 and `svelte-theme-picker`
+  0.4 → 0.6. The fleet's 383 Svelte front ends pin the same 0.7 / 0.4 through
+  `bin/svelte-lily-picker-bar-0-7` and `bin/svelte-lily-theme-picker-0-4`, so
+  move the site and the fleet together with a new rollout tool, not the site alone.
+- [ ] `bin/svelte-lily-theme-picker-0-4` reported "0 lock failures" but left the
+  36 `*-test-result` lockfiles without the override (fixed by hand
+  2026-12-10); its `--check` should also compare `pnpm-lock.yaml`'s
+  `overrides:`.
+
 Not taken: items already gated (its 2.1–2.14, 2.25, 2.30–2.44, 2.54–2.55),
 items without a defined outcome (press kit, bingo card, pitch deck, blog
 series, badges, Hacktoberfest guide), and `bin/test-all` (the Verify block in

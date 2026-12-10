@@ -78,8 +78,9 @@
   <Field label="Thought Process" inputId="thoughtProcess">
     <Select id="thoughtProcess" label="Thought process" bind:value={m.thoughtProcess}>
       <option value="">-- Select --</option>
-      {#each thoughtProcessOptions as opt (opt.value)}<option value={opt.value}>{opt.label}</option
-        >{/each}
+      {#each thoughtProcessOptions as opt (opt.value)}<option value={opt.value}>
+          {opt.label}
+        </option>{/each}
     </Select>
   </Field>
 
@@ -95,16 +96,16 @@
   <Field label="Perceptual disturbances (hallucinations, illusions)?">
     <RadioGroup label="Perceptual disturbances">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="perceptual"
             value={opt.value}
             bind:group={m.perceptualDisturbances}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -122,16 +123,16 @@
   <Field label="Is cognition intact?">
     <RadioGroup label="Cognition intact">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="cognition"
             value={opt.value}
             bind:group={m.cognitionIntact}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -156,8 +157,9 @@
   <Field label="Judgement" inputId="judgement">
     <Select id="judgement" label="Judgement" bind:value={m.judgement}>
       <option value="">-- Select --</option>
-      {#each judgementOptions as opt (opt.value)}<option value={opt.value}>{opt.label}</option
-        >{/each}
+      {#each judgementOptions as opt (opt.value)}<option value={opt.value}>
+          {opt.label}
+        </option>{/each}
     </Select>
   </Field>
 </Fieldset>

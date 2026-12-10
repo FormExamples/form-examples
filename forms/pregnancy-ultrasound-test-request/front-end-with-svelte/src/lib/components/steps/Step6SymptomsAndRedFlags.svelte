@@ -33,24 +33,24 @@
 
   <Field label="Red flags">
     <CheckboxGroup label="Red flags">
-      <label
-        ><CheckboxInput
+      <label>
+        <CheckboxInput
           label="Reduced fetal movements"
           bind:checked={d.symptoms.reducedFetalMovements}
-        /> Reduced fetal movements</label
-      >
-      <label
-        ><CheckboxInput
+        /> Reduced fetal movements
+      </label>
+      <label>
+        <CheckboxInput
           label="Suspected ectopic pregnancy"
           bind:checked={d.symptoms.suspectedEctopic}
-        /> Suspected ectopic pregnancy</label
-      >
-      <label
-        ><CheckboxInput
+        /> Suspected ectopic pregnancy
+      </label>
+      <label>
+        <CheckboxInput
           label="Haemodynamically unstable"
           bind:checked={d.symptoms.haemodynamicallyUnstable}
-        /> Haemodynamically unstable</label
-      >
+        /> Haemodynamically unstable
+      </label>
     </CheckboxGroup>
   </Field>
 </Fieldset>

@@ -13,74 +13,74 @@
 
   <h3 class="subhead">Pure Tone Average (PTA)</h3>
   <div class="field-grid">
-    <Field label="Left ear PTA (dB HL)" inputId="leftPTA"
-      ><NumberInput
+    <Field label="Left ear PTA (dB HL)" inputId="leftPTA">
+      <NumberInput
         id="leftPTA"
         label="Left PTA"
         min={-10}
         max={120}
         step={1}
         bind:value={a.leftPTA}
-      /></Field
-    >
-    <Field label="Right ear PTA (dB HL)" inputId="rightPTA"
-      ><NumberInput
+      />
+    </Field>
+    <Field label="Right ear PTA (dB HL)" inputId="rightPTA">
+      <NumberInput
         id="rightPTA"
         label="Right PTA"
         min={-10}
         max={120}
         step={1}
         bind:value={a.rightPTA}
-      /></Field
-    >
+      />
+    </Field>
   </div>
 
   <h3 class="subhead">Speech Reception Threshold (SRT)</h3>
   <div class="field-grid">
-    <Field label="Left ear SRT (dB HL)" inputId="leftSRT"
-      ><NumberInput
+    <Field label="Left ear SRT (dB HL)" inputId="leftSRT">
+      <NumberInput
         id="leftSRT"
         label="Left SRT"
         min={-10}
         max={120}
         step={1}
         bind:value={a.leftSRT}
-      /></Field
-    >
-    <Field label="Right ear SRT (dB HL)" inputId="rightSRT"
-      ><NumberInput
+      />
+    </Field>
+    <Field label="Right ear SRT (dB HL)" inputId="rightSRT">
+      <NumberInput
         id="rightSRT"
         label="Right SRT"
         min={-10}
         max={120}
         step={1}
         bind:value={a.rightSRT}
-      /></Field
-    >
+      />
+    </Field>
   </div>
 
   <h3 class="subhead">Word Recognition Score</h3>
   <div class="field-grid">
-    <Field label="Left ear word recognition (%)" inputId="leftWordRecognition"
-      ><NumberInput
+    <Field label="Left ear word recognition (%)" inputId="leftWordRecognition">
+      <NumberInput
         id="leftWordRecognition"
         label="Left word recognition"
         min={0}
         max={100}
         step={1}
         bind:value={a.leftWordRecognition}
-      /></Field
-    >
-    <Field label="Right ear word recognition (%)" inputId="rightWordRecognition"
-      ><NumberInput
+      />
+    </Field>
+    <Field label="Right ear word recognition (%)" inputId="rightWordRecognition">
+      <NumberInput
         id="rightWordRecognition"
         label="Right word recognition"
         min={0}
         max={100}
         step={1}
         bind:value={a.rightWordRecognition}
-      /></Field
-    >
+      />
+    </Field>
   </div>
 
   <Field label="Type of hearing loss" required inputId="hearingLossType">

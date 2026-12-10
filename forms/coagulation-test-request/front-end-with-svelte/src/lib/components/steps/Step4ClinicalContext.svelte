@@ -33,9 +33,9 @@
       <option value="pre-operative">Pre-operative</option>
       <option value="thrombophilia-investigation">Thrombophilia investigation</option>
       <option value="liver-disease">Liver disease</option>
-      <option value="disseminated-intravascular-coagulation"
-        >Disseminated intravascular coagulation</option
-      >
+      <option value="disseminated-intravascular-coagulation">
+        Disseminated intravascular coagulation
+      </option>
       <option value="abnormal-bleeding">Abnormal bleeding</option>
       <option value="other">Other</option>
     </Select>

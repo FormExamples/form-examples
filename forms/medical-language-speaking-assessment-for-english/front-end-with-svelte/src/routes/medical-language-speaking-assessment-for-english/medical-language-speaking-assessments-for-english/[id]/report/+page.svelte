@@ -93,8 +93,10 @@
           onclick={() =>
             goto(
               `/medical-language-speaking-assessment-for-english/medical-language-speaking-assessments-for-english/${id}`
-            )}>Edit</Button
+            )}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>

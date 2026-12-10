@@ -70,8 +70,10 @@
         <Button data-variant="secondary" onclick={() => window.print()}>Print</Button>
         <Button
           data-variant="secondary"
-          onclick={() => goto(`/epilepsy-review/epilepsy-reviews/${id}`)}>Edit</Button
+          onclick={() => goto(`/epilepsy-review/epilepsy-reviews/${id}`)}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -92,9 +94,9 @@
     </div>
 
     <div class="mb-6 flex flex-wrap items-center justify-center gap-3 text-sm">
-      <span class="text-base-content/60"
-        >Generated {new Date(result.timestamp).toLocaleString()}</span
-      >
+      <span class="text-base-content/60">
+        Generated {new Date(result.timestamp).toLocaleString()}
+      </span>
     </div>
 
     <!-- Interpretation -->
@@ -140,8 +142,10 @@
                 <span
                   class="rounded-full border px-2 py-0.5 text-xs font-bold {documentedColor(
                     c.documented
-                  )}">{c.documented ? 'Recorded' : 'Outstanding'}</span
+                  )}"
                 >
+                  {c.documented ? 'Recorded' : 'Outstanding'}
+                </span>
               </td>
             </tr>
           {/each}

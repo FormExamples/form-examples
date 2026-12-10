@@ -82,8 +82,10 @@
     <a
       href="/workplace-safety-assessment/workplace-safety-assessments/new"
       class="button"
-      data-variant="primary">New audit</a
+      data-variant="primary"
     >
+      New audit
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

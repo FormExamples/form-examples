@@ -16,69 +16,69 @@
   <p class="hint">
     Help us understand why you are making this advance statement and when it should apply
   </p>
-  <Field label="Why are you making this advance statement?" inputId="reasonForStatement"
-    ><TextAreaInput
+  <Field label="Why are you making this advance statement?" inputId="reasonForStatement">
+    <TextAreaInput
       id="reasonForStatement"
       label="Why are you making this advance statement?"
       rows={4}
       placeholder="e.g. I have been diagnosed with a progressive condition and wish to record my preferences while I have capacity..."
       bind:value={s.reasonForStatement}
-    /></Field
-  >
+    />
+  </Field>
 
-  <Field label="Current diagnosis or medical conditions" inputId="currentDiagnosis"
-    ><TextAreaInput
+  <Field label="Current diagnosis or medical conditions" inputId="currentDiagnosis">
+    <TextAreaInput
       id="currentDiagnosis"
       label="Current diagnosis or medical conditions"
       rows={3}
       placeholder="List any current medical conditions or diagnoses..."
       bind:value={s.currentDiagnosis}
-    /></Field
-  >
+    />
+  </Field>
 
-  <Field label="Your understanding of your condition" inputId="understandingOfCondition"
-    ><TextAreaInput
+  <Field label="Your understanding of your condition" inputId="understandingOfCondition">
+    <TextAreaInput
       id="understandingOfCondition"
       label="Your understanding of your condition"
       rows={4}
       placeholder="Describe what you understand about your condition and its likely progression..."
       bind:value={s.understandingOfCondition}
-    /></Field
-  >
+    />
+  </Field>
 
-  <Field label="When should this statement apply?" inputId="whenStatementShouldApply"
-    ><TextAreaInput
+  <Field label="When should this statement apply?" inputId="whenStatementShouldApply">
+    <TextAreaInput
       id="whenStatementShouldApply"
       label="When should this statement apply?"
       rows={4}
       placeholder="e.g. When I am no longer able to make decisions for myself, or when I can no longer communicate my wishes..."
       bind:value={s.whenStatementShouldApply}
-    /></Field
-  >
+    />
+  </Field>
 
-  <Field label="Have you made any previous advance statements?"
-    ><RadioGroup label="Have you made any previous advance statements?"
-      >{#each yesNo as opt (opt.value)}<label
-          ><input
+  <Field label="Have you made any previous advance statements?">
+    <RadioGroup label="Have you made any previous advance statements?">
+      {#each yesNo as opt (opt.value)}<label>
+          <input
             type="radio"
             class="radio-input"
             name="previousStatements"
             value={opt.value}
             bind:group={s.previousAdvanceStatements}
           />
-          {opt.label}</label
-        >{/each}</RadioGroup
-    ></Field
-  >
+          {opt.label}
+        </label>{/each}
+    </RadioGroup>
+  </Field>
   {#if s.previousAdvanceStatements === 'yes'}
-    <Field label="Details of previous advance statements" inputId="previousStatementDetails"
-      ><TextAreaInput
+    <Field label="Details of previous advance statements" inputId="previousStatementDetails">
+      <TextAreaInput
         id="previousStatementDetails"
         label="Details of previous advance statements"
         rows={3}
         placeholder="Where are they held? This statement supersedes any previous versions."
         bind:value={s.previousStatementDetails}
-      /></Field
-    >
+      />
+    </Field>
   {/if}
 </Fieldset>

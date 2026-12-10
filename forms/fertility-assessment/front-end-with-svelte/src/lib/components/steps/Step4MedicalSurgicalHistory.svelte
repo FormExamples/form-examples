@@ -27,16 +27,16 @@
     <Field label={cond.label}>
       <RadioGroup label={cond.label}>
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name={cond.field}
               value={opt.value}
               bind:group={h[cond.field]}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -45,16 +45,16 @@
   <Field label="History of cancer or cancer treatment?">
     <RadioGroup label="History of cancer or cancer treatment?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="cancerHistory"
             value={opt.value}
             bind:group={h.cancerHistory}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -75,16 +75,16 @@
   <Field label="Prior pelvic or abdominal surgery?">
     <RadioGroup label="Prior pelvic or abdominal surgery?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="pelvicSurgery"
             value={opt.value}
             bind:group={h.pelvicSurgery}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -105,16 +105,16 @@
   <Field label="History of sexually transmitted infections (STIs)?">
     <RadioGroup label="History of sexually transmitted infections (STIs)?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="sexuallyTransmittedInfections"
             value={opt.value}
             bind:group={h.sexuallyTransmittedInfections}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

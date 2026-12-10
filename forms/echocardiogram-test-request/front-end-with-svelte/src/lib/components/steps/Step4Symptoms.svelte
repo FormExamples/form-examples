@@ -16,19 +16,19 @@
 
   <Field label="Symptoms present">
     <CheckboxGroup label="Symptoms present">
-      <label
-        ><CheckboxInput label="Breathlessness" bind:checked={d.breathlessness} /> Breathlessness</label
-      >
+      <label>
+        <CheckboxInput label="Breathlessness" bind:checked={d.breathlessness} /> Breathlessness
+      </label>
       <label><CheckboxInput label="Chest pain" bind:checked={d.chestPain} /> Chest pain</label>
-      <label
-        ><CheckboxInput label="Palpitations" bind:checked={d.palpitations} /> Palpitations</label
-      >
-      <label
-        ><CheckboxInput label="Syncope / blackout" bind:checked={d.syncope} /> Syncope / blackout</label
-      >
-      <label
-        ><CheckboxInput label="Peripheral oedema" bind:checked={d.oedema} /> Peripheral oedema</label
-      >
+      <label>
+        <CheckboxInput label="Palpitations" bind:checked={d.palpitations} /> Palpitations
+      </label>
+      <label>
+        <CheckboxInput label="Syncope / blackout" bind:checked={d.syncope} /> Syncope / blackout
+      </label>
+      <label>
+        <CheckboxInput label="Peripheral oedema" bind:checked={d.oedema} /> Peripheral oedema
+      </label>
     </CheckboxGroup>
   </Field>
 

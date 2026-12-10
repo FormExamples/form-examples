@@ -89,8 +89,10 @@
     <a
       href="/radiation-oncology-waiting-list-card/radiation-oncology-waiting-list-cards/new"
       class="button"
-      data-variant="primary">New card</a
+      data-variant="primary"
     >
+      New card
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

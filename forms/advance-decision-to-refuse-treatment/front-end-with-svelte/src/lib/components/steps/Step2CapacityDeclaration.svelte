@@ -28,10 +28,10 @@
     </p>
   </div>
 
-  <Field label="I confirm that I have the mental capacity to make this advance decision" required
-    ><RadioGroup label="I confirm that I have the mental capacity to make this advance decision"
-      >{#each yesNo as opt (opt.value)}<label
-          ><input
+  <Field label="I confirm that I have the mental capacity to make this advance decision" required>
+    <RadioGroup label="I confirm that I have the mental capacity to make this advance decision">
+      {#each yesNo as opt (opt.value)}<label>
+          <input
             type="radio"
             class="radio-input"
             name="confirmsCapacity"
@@ -39,18 +39,20 @@
             bind:group={c.confirmsCapacity}
             required
           />
-          {opt.label}</label
-        >{/each}</RadioGroup
-    ></Field
-  >
+          {opt.label}
+        </label>{/each}
+    </RadioGroup>
+  </Field>
 
   <Field
     label="I understand the consequences of refusing the treatments specified in this document, including that I may die as a result"
     required
-    ><RadioGroup
+  >
+    <RadioGroup
       label="I understand the consequences of refusing the treatments specified in this document, including that I may die as a result"
-      >{#each yesNo as opt (opt.value)}<label
-          ><input
+    >
+      {#each yesNo as opt (opt.value)}<label>
+          <input
             type="radio"
             class="radio-input"
             name="understandsConsequences"
@@ -58,18 +60,20 @@
             bind:group={c.understandsConsequences}
             required
           />
-          {opt.label}</label
-        >{/each}</RadioGroup
-    ></Field
-  >
+          {opt.label}
+        </label>{/each}
+    </RadioGroup>
+  </Field>
 
   <Field
     label="I confirm that I am making this decision freely and without undue influence from any other person"
     required
-    ><RadioGroup
+  >
+    <RadioGroup
       label="I confirm that I am making this decision freely and without undue influence from any other person"
-      >{#each yesNo as opt (opt.value)}<label
-          ><input
+    >
+      {#each yesNo as opt (opt.value)}<label>
+          <input
             type="radio"
             class="radio-input"
             name="noUndueInfluence"
@@ -77,55 +81,47 @@
             bind:group={c.noUndueInfluence}
             required
           />
-          {opt.label}</label
-        >{/each}</RadioGroup
-    ></Field
-  >
+          {opt.label}
+        </label>{/each}
+    </RadioGroup>
+  </Field>
 
   <div class="mt-6 border-t border-base-300 pt-4">
     <h3 class="mb-3 text-sm font-semibold text-base-content/80">
       Professional Capacity Assessment (if available)
     </h3>
-    <Field label="Has a healthcare professional assessed your mental capacity?"
-      ><RadioGroup label="Has a healthcare professional assessed your mental capacity?"
-        >{#each yesNo as opt (opt.value)}<label
-            ><input
+    <Field label="Has a healthcare professional assessed your mental capacity?">
+      <RadioGroup label="Has a healthcare professional assessed your mental capacity?">
+        {#each yesNo as opt (opt.value)}<label>
+            <input
               type="radio"
               class="radio-input"
               name="professionalCapacityAssessment"
               value={opt.value}
               bind:group={c.professionalCapacityAssessment}
             />
-            {opt.label}</label
-          >{/each}</RadioGroup
-      ></Field
-    >
+            {opt.label}
+          </label>{/each}
+      </RadioGroup>
+    </Field>
     {#if c.professionalCapacityAssessment === 'yes'}
-      <Field label="Assessed by (name)" inputId="assessedByName"
-        ><TextInput
-          id="assessedByName"
-          label="Assessed by (name)"
-          bind:value={c.assessedByName}
-        /></Field
-      >
-      <Field label="Role/Title" inputId="assessedByRole"
-        ><TextInput id="assessedByRole" label="Role/Title" bind:value={c.assessedByRole} /></Field
-      >
-      <Field label="Assessment Date" inputId="assessmentDate"
-        ><DateInput
-          id="assessmentDate"
-          label="Assessment Date"
-          bind:value={c.assessmentDate}
-        /></Field
-      >
-      <Field label="Assessment Details" inputId="assessmentDetails"
-        ><TextAreaInput
+      <Field label="Assessed by (name)" inputId="assessedByName">
+        <TextInput id="assessedByName" label="Assessed by (name)" bind:value={c.assessedByName} />
+      </Field>
+      <Field label="Role/Title" inputId="assessedByRole">
+        <TextInput id="assessedByRole" label="Role/Title" bind:value={c.assessedByRole} />
+      </Field>
+      <Field label="Assessment Date" inputId="assessmentDate">
+        <DateInput id="assessmentDate" label="Assessment Date" bind:value={c.assessmentDate} />
+      </Field>
+      <Field label="Assessment Details" inputId="assessmentDetails">
+        <TextAreaInput
           id="assessmentDetails"
           label="Assessment Details"
           placeholder="Summary of the capacity assessment findings"
           bind:value={c.assessmentDetails}
-        /></Field
-      >
+        />
+      </Field>
     {/if}
   </div>
 </Fieldset>

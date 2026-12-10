@@ -110,9 +110,9 @@
         flags for reviewed patients, computed by the shared engine. Select a row to open the review.
       </p>
     </div>
-    <a href="/heart-failure-review/heart-failure-reviews/new" class="button" data-variant="primary"
-      >New review</a
-    >
+    <a href="/heart-failure-review/heart-failure-reviews/new" class="button" data-variant="primary">
+      New review
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

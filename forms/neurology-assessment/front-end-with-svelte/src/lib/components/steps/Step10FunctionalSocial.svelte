@@ -110,15 +110,15 @@
   <Field label="Is a care plan required?">
     <RadioGroup label="Care plan">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="carePlan"
             value={opt.value}
             bind:group={f.carePlanRequired}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

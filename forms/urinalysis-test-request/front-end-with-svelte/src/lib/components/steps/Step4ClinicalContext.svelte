@@ -48,13 +48,13 @@
   <Field label="Modifiers">
     <CheckboxGroup label="Modifiers">
       <label><CheckboxInput label="Pregnant" bind:checked={d.pregnant} /> Pregnant</label>
-      <label
-        ><CheckboxInput label="Catheterised" bind:checked={d.catheterised} /> Catheterised</label
-      >
-      <label
-        ><CheckboxInput label="Currently on antibiotics" bind:checked={d.currentAntibiotics} /> Currently
-        on antibiotics</label
-      >
+      <label>
+        <CheckboxInput label="Catheterised" bind:checked={d.catheterised} /> Catheterised
+      </label>
+      <label>
+        <CheckboxInput label="Currently on antibiotics" bind:checked={d.currentAntibiotics} /> Currently
+        on antibiotics
+      </label>
     </CheckboxGroup>
   </Field>
 </Fieldset>

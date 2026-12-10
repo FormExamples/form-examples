@@ -18,16 +18,16 @@
   <Field label="Do you have high blood pressure (hypertension)?">
     <RadioGroup label="Do you have high blood pressure (hypertension)?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="htn"
             value={opt.value}
             bind:group={r.hypertension}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -35,8 +35,8 @@
     <Field label="Is it well controlled with medication?" required>
       <RadioGroup label="Is it well controlled with medication?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="htnCtrl"
@@ -44,8 +44,8 @@
               bind:group={r.hypertensionControlled}
               required
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -54,16 +54,16 @@
   <Field label="Do you have diabetes?">
     <RadioGroup label="Do you have diabetes?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="diabetes"
             value={opt.value}
             bind:group={r.diabetes}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -80,16 +80,16 @@
   <Field label="Do you have high cholesterol (hyperlipidaemia)?">
     <RadioGroup label="Do you have high cholesterol (hyperlipidaemia)?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="lipid"
             value={opt.value}
             bind:group={r.hyperlipidaemia}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -97,16 +97,16 @@
   <Field label="Is there a family history of premature cardiovascular disease?">
     <RadioGroup label="Is there a family history of premature cardiovascular disease?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="famHx"
             value={opt.value}
             bind:group={r.familyHistory}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -124,16 +124,16 @@
   <Field label="Are you obese (BMI >= 30)?">
     <RadioGroup label="Are you obese (BMI >= 30)?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="obesity"
             value={opt.value}
             bind:group={r.obesity}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

@@ -24,43 +24,43 @@
   </p>
 
   <div class="space-y-2">
-    <label class="flex items-center gap-2"
-      ><CheckboxInput label="Altered hours" bind:checked={adj.alteredHours} /> Altered hours</label
-    >
-    <label class="flex items-center gap-2"
-      ><CheckboxInput label="Amended duties" bind:checked={adj.amendedDuties} /> Amended duties</label
-    >
-    <label class="flex items-center gap-2"
-      ><CheckboxInput label="Workplace adaptations" bind:checked={adj.workplaceAdaptations} /> Workplace
-      adaptations</label
-    >
-    <label class="flex items-center gap-2"
-      ><CheckboxInput label="No heavy lifting" bind:checked={adj.noHeavyLifting} /> No heavy lifting</label
-    >
-    <label class="flex items-center gap-2"
-      ><CheckboxInput label="No driving" bind:checked={adj.noDriving} /> No driving</label
-    >
-    <label class="flex items-center gap-2"
-      ><CheckboxInput label="No operating machinery" bind:checked={adj.noOperatingMachinery} /> No operating
-      machinery</label
-    >
-    <label class="flex items-center gap-2"
-      ><CheckboxInput label="No working at height" bind:checked={adj.noWorkingAtHeight} /> No working
-      at height</label
-    >
-    <label class="flex items-center gap-2"
-      ><CheckboxInput label="No lone working" bind:checked={adj.noLoneWorking} /> No lone working</label
-    >
-    <label class="flex items-center gap-2"
-      ><CheckboxInput label="No night shifts" bind:checked={adj.noNightShifts} /> No night shifts</label
-    >
-    <label class="flex items-center gap-2"
-      ><CheckboxInput label="No patient contact" bind:checked={adj.noPatientContact} /> No patient contact</label
-    >
-    <label class="flex items-center gap-2"
-      ><CheckboxInput label="Sedentary duties only" bind:checked={adj.sedentaryOnly} /> Sedentary duties
-      only</label
-    >
+    <label class="flex items-center gap-2">
+      <CheckboxInput label="Altered hours" bind:checked={adj.alteredHours} /> Altered hours
+    </label>
+    <label class="flex items-center gap-2">
+      <CheckboxInput label="Amended duties" bind:checked={adj.amendedDuties} /> Amended duties
+    </label>
+    <label class="flex items-center gap-2">
+      <CheckboxInput label="Workplace adaptations" bind:checked={adj.workplaceAdaptations} /> Workplace
+      adaptations
+    </label>
+    <label class="flex items-center gap-2">
+      <CheckboxInput label="No heavy lifting" bind:checked={adj.noHeavyLifting} /> No heavy lifting
+    </label>
+    <label class="flex items-center gap-2">
+      <CheckboxInput label="No driving" bind:checked={adj.noDriving} /> No driving
+    </label>
+    <label class="flex items-center gap-2">
+      <CheckboxInput label="No operating machinery" bind:checked={adj.noOperatingMachinery} /> No operating
+      machinery
+    </label>
+    <label class="flex items-center gap-2">
+      <CheckboxInput label="No working at height" bind:checked={adj.noWorkingAtHeight} /> No working at
+      height
+    </label>
+    <label class="flex items-center gap-2">
+      <CheckboxInput label="No lone working" bind:checked={adj.noLoneWorking} /> No lone working
+    </label>
+    <label class="flex items-center gap-2">
+      <CheckboxInput label="No night shifts" bind:checked={adj.noNightShifts} /> No night shifts
+    </label>
+    <label class="flex items-center gap-2">
+      <CheckboxInput label="No patient contact" bind:checked={adj.noPatientContact} /> No patient contact
+    </label>
+    <label class="flex items-center gap-2">
+      <CheckboxInput label="Sedentary duties only" bind:checked={adj.sedentaryOnly} /> Sedentary duties
+      only
+    </label>
   </div>
 
   {#if adj.noHeavyLifting}
@@ -91,16 +91,16 @@
   <Field label="Is a workstation / workplace review required?">
     <RadioGroup label="Is a workstation / workplace review required?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="workstationReviewRequired"
             value={opt.value}
             bind:group={adj.workstationReviewRequired}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

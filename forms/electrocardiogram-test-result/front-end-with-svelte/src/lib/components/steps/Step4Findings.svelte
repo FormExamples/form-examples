@@ -13,29 +13,29 @@
 
   <Field label="Structured findings">
     <CheckboxGroup label="Structured findings">
-      <label
-        ><CheckboxInput label="ST-segment elevation" bind:checked={d.stElevation} /> ST-segment elevation</label
-      >
-      <label
-        ><CheckboxInput label="ST-segment depression" bind:checked={d.stDepression} /> ST-segment depression</label
-      >
-      <label
-        ><CheckboxInput label="T-wave inversion" bind:checked={d.tWaveInversion} /> T-wave inversion</label
-      >
-      <label
-        ><CheckboxInput label="Pathological Q waves" bind:checked={d.pathologicalQWaves} /> Pathological
-        Q waves</label
-      >
-      <label
-        ><CheckboxInput
+      <label>
+        <CheckboxInput label="ST-segment elevation" bind:checked={d.stElevation} /> ST-segment elevation
+      </label>
+      <label>
+        <CheckboxInput label="ST-segment depression" bind:checked={d.stDepression} /> ST-segment depression
+      </label>
+      <label>
+        <CheckboxInput label="T-wave inversion" bind:checked={d.tWaveInversion} /> T-wave inversion
+      </label>
+      <label>
+        <CheckboxInput label="Pathological Q waves" bind:checked={d.pathologicalQWaves} /> Pathological
+        Q waves
+      </label>
+      <label>
+        <CheckboxInput
           label="Left ventricular hypertrophy"
           bind:checked={d.leftVentricularHypertrophy}
-        /> Left ventricular hypertrophy</label
-      >
-      <label
-        ><CheckboxInput label="Bundle branch block" bind:checked={d.bundleBranchBlock} /> Bundle branch
-        block</label
-      >
+        /> Left ventricular hypertrophy
+      </label>
+      <label>
+        <CheckboxInput label="Bundle branch block" bind:checked={d.bundleBranchBlock} /> Bundle branch
+        block
+      </label>
       <label><CheckboxInput label="Ischaemia" bind:checked={d.ischaemia} /> Ischaemia</label>
       <label><CheckboxInput label="Normal ECG" bind:checked={d.normalEcg} /> Normal ECG</label>
     </CheckboxGroup>

@@ -74,8 +74,9 @@
           data-variant="secondary"
           onclick={() =>
             goto(`/medical-records-release-permission/medical-records-release-permissions/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>

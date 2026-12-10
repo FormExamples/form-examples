@@ -17,26 +17,26 @@
     required
   >
     <RadioGroup label="VP shunt?">
-      <label
-        ><input
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="hadVpShunt"
           value="yes"
           bind:group={v.hadVpShuntOrDrain}
           required
-        /> Yes</label
-      >
-      <label
-        ><input
+        /> Yes
+      </label>
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="hadVpShunt"
           value="no"
           bind:group={v.hadVpShuntOrDrain}
           required
-        /> No</label
-      >
+        /> No
+      </label>
     </RadioGroup>
   </Field>
 

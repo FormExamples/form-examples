@@ -27,16 +27,16 @@
   <Field label="Primary Indication" required>
     <RadioGroup label="Primary indication">
       {#each indicationOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="primaryIndication"
             value={opt.value}
             bind:group={ig.primaryIndication}
             required
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -64,15 +64,15 @@
   <Field label="Motivation Level">
     <RadioGroup label="Motivation level">
       {#each motivationOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="motivationLevel"
             value={opt.value}
             bind:group={ig.motivationLevel}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

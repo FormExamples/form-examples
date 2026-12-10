@@ -42,16 +42,16 @@
   <Field label="Illicit drug use?">
     <RadioGroup label="Drug use">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="drugUse"
             value={opt.value}
             bind:group={s.drugUse}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -64,16 +64,16 @@
   <Field label="Tobacco use?">
     <RadioGroup label="Tobacco use">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="tobacco"
             value={opt.value}
             bind:group={s.tobaccoUse}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -91,16 +91,16 @@
   <Field label="Problem gambling?">
     <RadioGroup label="Problem gambling">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="gambling"
             value={opt.value}
             bind:group={s.gamblingProblem}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -108,16 +108,16 @@
   <Field label="Withdrawal risk?">
     <RadioGroup label="Withdrawal risk">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="withdrawal"
             value={opt.value}
             bind:group={s.withdrawalRisk}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

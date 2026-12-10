@@ -60,13 +60,13 @@
 
   <Field label="Risk factors">
     <CheckboxGroup label="Risk factors">
-      <label
-        ><CheckboxInput label="Known contrast-media allergy" bind:checked={d.contrastAllergy} /> Known
-        contrast-media allergy</label
-      >
-      <label
-        ><CheckboxInput label="Aspiration risk" bind:checked={d.aspirationRisk} /> Aspiration risk</label
-      >
+      <label>
+        <CheckboxInput label="Known contrast-media allergy" bind:checked={d.contrastAllergy} /> Known
+        contrast-media allergy
+      </label>
+      <label>
+        <CheckboxInput label="Aspiration risk" bind:checked={d.aspirationRisk} /> Aspiration risk
+      </label>
       <label><CheckboxInput label="Diabetes" bind:checked={d.diabetes} /> Diabetes</label>
     </CheckboxGroup>
   </Field>

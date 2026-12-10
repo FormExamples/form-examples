@@ -97,8 +97,10 @@
     <a
       href="/who-acute-referral-form/who-acute-referral-forms/new"
       class="button"
-      data-variant="primary">New referral</a
+      data-variant="primary"
     >
+      New referral
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

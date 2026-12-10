@@ -86,12 +86,12 @@
 
   <Field label="Safety">
     <CheckboxGroup label="Safety">
-      <label
-        ><CheckboxInput label="Breastfeeding" bind:checked={d.breastfeeding} /> Breastfeeding</label
-      >
-      <label
-        ><CheckboxInput label="Claustrophobia" bind:checked={d.claustrophobia} /> Claustrophobia</label
-      >
+      <label>
+        <CheckboxInput label="Breastfeeding" bind:checked={d.breastfeeding} /> Breastfeeding
+      </label>
+      <label>
+        <CheckboxInput label="Claustrophobia" bind:checked={d.claustrophobia} /> Claustrophobia
+      </label>
     </CheckboxGroup>
   </Field>
 </Fieldset>

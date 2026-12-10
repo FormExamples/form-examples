@@ -13,38 +13,39 @@
 
   <Field label="Structured findings">
     <CheckboxGroup label="Structured findings">
-      <label
-        ><CheckboxInput
+      <label>
+        <CheckboxInput
           label="Atrial fibrillation detected"
           bind:checked={d.atrialFibrillationDetected}
-        /> Atrial fibrillation detected</label
-      >
-      <label
-        ><CheckboxInput label="Significant pauses (> 3 s)" bind:checked={d.significantPauses} /> Significant
-        pauses (&gt; 3 s)</label
-      >
-      <label
-        ><CheckboxInput label="Ventricular tachycardia" bind:checked={d.ventricularTachycardia} /> Ventricular
-        tachycardia</label
-      >
-      <label
-        ><CheckboxInput
+        /> Atrial fibrillation detected
+      </label>
+      <label>
+        <CheckboxInput label="Significant pauses (> 3 s)" bind:checked={d.significantPauses} /> Significant
+        pauses (&gt; 3 s)
+      </label>
+      <label>
+        <CheckboxInput label="Ventricular tachycardia" bind:checked={d.ventricularTachycardia} /> Ventricular
+        tachycardia
+      </label>
+      <label>
+        <CheckboxInput
           label="Supraventricular tachycardia"
           bind:checked={d.supraventricularTachycardia}
-        /> Supraventricular tachycardia</label
-      >
-      <label
-        ><CheckboxInput label="High-grade AV block" bind:checked={d.highGradeAvBlock} /> High-grade AV
-        block</label
-      >
-      <label
-        ><CheckboxInput
+        /> Supraventricular tachycardia
+      </label>
+      <label>
+        <CheckboxInput label="High-grade AV block" bind:checked={d.highGradeAvBlock} /> High-grade AV
+        block
+      </label>
+      <label>
+        <CheckboxInput
           label="Symptom-rhythm correlation"
           bind:checked={d.symptomRhythmCorrelation}
-        /> Symptom-rhythm correlation</label
-      >
-      <label><CheckboxInput label="Normal study" bind:checked={d.normalStudy} /> Normal study</label
-      >
+        /> Symptom-rhythm correlation
+      </label>
+      <label>
+        <CheckboxInput label="Normal study" bind:checked={d.normalStudy} /> Normal study
+      </label>
     </CheckboxGroup>
   </Field>
 

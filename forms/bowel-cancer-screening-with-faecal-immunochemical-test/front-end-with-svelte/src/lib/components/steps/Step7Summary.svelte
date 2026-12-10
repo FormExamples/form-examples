@@ -25,9 +25,9 @@
       >
         {resultClassLabel(grade.resultClass)}
       </span>
-      <strong class="text-base text-base-content"
-        >{managementActionLabel(grade.managementAction)}</strong
-      >
+      <strong class="text-base text-base-content">
+        {managementActionLabel(grade.managementAction)}
+      </strong>
     </span>
     {#if grade.symptomaticPathway}
       <p class="mt-2 text-sm font-semibold text-error">

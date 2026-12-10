@@ -54,25 +54,26 @@
 
   <Field label="Structured interpretation">
     <CheckboxGroup label="Structured interpretation">
-      <label
-        ><CheckboxInput label="Hypertension confirmed" bind:checked={d.hypertensionConfirmed} /> Hypertension
-        confirmed</label
-      >
-      <label
-        ><CheckboxInput label="White-coat effect" bind:checked={d.whiteCoatEffect} /> White-coat effect</label
-      >
-      <label
-        ><CheckboxInput label="Masked hypertension" bind:checked={d.maskedHypertension} /> Masked hypertension</label
-      >
-      <label
-        ><CheckboxInput label="Severe hypertension" bind:checked={d.severeHypertension} /> Severe hypertension</label
-      >
-      <label
-        ><CheckboxInput label="Nocturnal hypertension" bind:checked={d.nocturnalHypertension} /> Nocturnal
-        hypertension</label
-      >
-      <label><CheckboxInput label="Normal study" bind:checked={d.normalStudy} /> Normal study</label
-      >
+      <label>
+        <CheckboxInput label="Hypertension confirmed" bind:checked={d.hypertensionConfirmed} /> Hypertension
+        confirmed
+      </label>
+      <label>
+        <CheckboxInput label="White-coat effect" bind:checked={d.whiteCoatEffect} /> White-coat effect
+      </label>
+      <label>
+        <CheckboxInput label="Masked hypertension" bind:checked={d.maskedHypertension} /> Masked hypertension
+      </label>
+      <label>
+        <CheckboxInput label="Severe hypertension" bind:checked={d.severeHypertension} /> Severe hypertension
+      </label>
+      <label>
+        <CheckboxInput label="Nocturnal hypertension" bind:checked={d.nocturnalHypertension} /> Nocturnal
+        hypertension
+      </label>
+      <label>
+        <CheckboxInput label="Normal study" bind:checked={d.normalStudy} /> Normal study
+      </label>
     </CheckboxGroup>
   </Field>
 

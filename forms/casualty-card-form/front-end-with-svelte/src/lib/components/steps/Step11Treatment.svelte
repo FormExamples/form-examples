@@ -78,8 +78,10 @@
           type="button"
           onclick={() => removeMedAdmin(i)}
           class="mt-1 text-error hover:text-error"
-          aria-label="Remove medication">&times;</button
+          aria-label="Remove medication"
         >
+          &times;
+        </button>
       </div>
     {/each}
     <button
@@ -127,8 +129,10 @@
           type="button"
           onclick={() => removeFluid(i)}
           class="mt-1 text-error hover:text-error"
-          aria-label="Remove fluid">&times;</button
+          aria-label="Remove fluid"
         >
+          &times;
+        </button>
       </div>
     {/each}
     <button
@@ -164,8 +168,10 @@
           type="button"
           onclick={() => removeProcedure(i)}
           class="mt-1 text-error hover:text-error"
-          aria-label="Remove procedure">&times;</button
+          aria-label="Remove procedure"
         >
+          &times;
+        </button>
       </div>
     {/each}
     <button

@@ -33,20 +33,24 @@
 <div class="min-h-screen bg-base-200 text-base-content">
   <nav class="border-b border-base-300 bg-base-100 shadow-sm no-print">
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
-      <a href="/parkland-formula-for-burns/" class="text-lg font-bold text-base-content"
-        >Parkland formula</a
-      >
+      <a href="/parkland-formula-for-burns/" class="text-lg font-bold text-base-content">
+        Parkland formula
+      </a>
       <div class="flex items-center gap-1">
         <a href="/parkland-formula-for-burns/" class={navClass('/')}>Welcome</a>
 
         <a
           href="/parkland-formula-for-burns/parkland-formula-for-burns-calculations/new"
-          class={navClass('/parkland-formula-for-burns-calculations/new')}>New calculation</a
+          class={navClass('/parkland-formula-for-burns-calculations/new')}
         >
+          New calculation
+        </a>
         <a
           href="/parkland-formula-for-burns/parkland-formula-for-burns-calculations"
-          class={navClass('/parkland-formula-for-burns-calculations')}>Dashboard</a
+          class={navClass('/parkland-formula-for-burns-calculations')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

@@ -47,16 +47,16 @@
   <Field label="Conversion to open procedure?">
     <RadioGroup label="Conversion to open procedure?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="conversionToOpen"
             value={opt.value}
             bind:group={d.conversionToOpen}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

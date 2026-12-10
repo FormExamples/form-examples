@@ -91,8 +91,9 @@
           data-variant="secondary"
           onclick={() =>
             goto(`/who-emergency-unit-trauma-form/who-emergency-unit-trauma-forms/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -103,11 +104,11 @@
       <div class="text-2xl font-bold">{statusHeadline}</div>
       <div class="mt-2 flex flex-wrap justify-center gap-6 text-sm">
         <span>Triage: {triageLabel(result.triage)}</span>
-        <span
-          >{result.complete
+        <span>
+          {result.complete
             ? 'All required fields complete'
-            : `${result.validation.missing.length} field(s) outstanding`}</span
-        >
+            : `${result.validation.missing.length} field(s) outstanding`}
+        </span>
         {#if result.flags.length > 0}
           <span>{result.flags.length} flag(s)</span>
         {/if}

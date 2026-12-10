@@ -85,16 +85,16 @@
   <Field label="Number of lesions">
     <RadioGroup label="Number of lesions">
       {#each numberOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="lesionNumber"
             value={opt.value}
             bind:group={l.number}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

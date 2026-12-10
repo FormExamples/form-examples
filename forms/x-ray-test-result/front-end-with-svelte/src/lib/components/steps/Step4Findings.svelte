@@ -24,29 +24,30 @@
   <Field label="Structured findings">
     <CheckboxGroup label="Structured findings">
       <label><CheckboxInput label="Fracture" bind:checked={d.fracture} /> Fracture</label>
-      <label
-        ><CheckboxInput label="Unstable fracture" bind:checked={d.unstableFracture} /> Unstable fracture</label
-      >
+      <label>
+        <CheckboxInput label="Unstable fracture" bind:checked={d.unstableFracture} /> Unstable fracture
+      </label>
       <label><CheckboxInput label="Dislocation" bind:checked={d.dislocation} /> Dislocation</label>
-      <label
-        ><CheckboxInput label="Consolidation" bind:checked={d.consolidation} /> Consolidation</label
-      >
-      <label
-        ><CheckboxInput label="Pneumothorax" bind:checked={d.pneumothorax} /> Pneumothorax</label
-      >
-      <label
-        ><CheckboxInput label="Pleural effusion" bind:checked={d.pleuralEffusion} /> Pleural effusion</label
-      >
-      <label><CheckboxInput label="Foreign body" bind:checked={d.foreignBody} /> Foreign body</label
-      >
-      <label
-        ><CheckboxInput label="Free intraperitoneal air" bind:checked={d.freeAir} /> Free intraperitoneal
-        air</label
-      >
+      <label>
+        <CheckboxInput label="Consolidation" bind:checked={d.consolidation} /> Consolidation
+      </label>
+      <label>
+        <CheckboxInput label="Pneumothorax" bind:checked={d.pneumothorax} /> Pneumothorax
+      </label>
+      <label>
+        <CheckboxInput label="Pleural effusion" bind:checked={d.pleuralEffusion} /> Pleural effusion
+      </label>
+      <label>
+        <CheckboxInput label="Foreign body" bind:checked={d.foreignBody} /> Foreign body
+      </label>
+      <label>
+        <CheckboxInput label="Free intraperitoneal air" bind:checked={d.freeAir} /> Free intraperitoneal
+        air
+      </label>
       <label><CheckboxInput label="Bony lesion" bind:checked={d.bonyLesion} /> Bony lesion</label>
-      <label
-        ><CheckboxInput label="Incidental finding" bind:checked={d.incidentalFinding} /> Incidental finding</label
-      >
+      <label>
+        <CheckboxInput label="Incidental finding" bind:checked={d.incidentalFinding} /> Incidental finding
+      </label>
     </CheckboxGroup>
   </Field>
 

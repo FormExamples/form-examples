@@ -13,20 +13,21 @@
 
   <Field label="Structured findings">
     <CheckboxGroup label="Structured findings">
-      <label
-        ><CheckboxInput label="Pericardial effusion" bind:checked={d.pericardialEffusion} /> Pericardial
-        effusion</label
-      >
-      <label
-        ><CheckboxInput label="Vegetation (suspected endocarditis)" bind:checked={d.vegetation} /> Vegetation
-        (suspected endocarditis)</label
-      >
-      <label
-        ><CheckboxInput label="Intracardiac thrombus" bind:checked={d.intracardiacThrombus} /> Intracardiac
-        thrombus</label
-      >
-      <label><CheckboxInput label="Normal study" bind:checked={d.normalStudy} /> Normal study</label
-      >
+      <label>
+        <CheckboxInput label="Pericardial effusion" bind:checked={d.pericardialEffusion} /> Pericardial
+        effusion
+      </label>
+      <label>
+        <CheckboxInput label="Vegetation (suspected endocarditis)" bind:checked={d.vegetation} /> Vegetation
+        (suspected endocarditis)
+      </label>
+      <label>
+        <CheckboxInput label="Intracardiac thrombus" bind:checked={d.intracardiacThrombus} /> Intracardiac
+        thrombus
+      </label>
+      <label>
+        <CheckboxInput label="Normal study" bind:checked={d.normalStudy} /> Normal study
+      </label>
     </CheckboxGroup>
   </Field>
 

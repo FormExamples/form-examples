@@ -62,8 +62,9 @@
           data-variant="secondary"
           onclick={() =>
             goto(`/international-certificate-of-vaccination-or-prophylaxis/${plural}/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>

@@ -23,28 +23,28 @@
 
   <Field label="Structured findings">
     <CheckboxGroup label="Structured findings">
-      <label
-        ><CheckboxInput label="Hearing loss present" bind:checked={d.hearingLossPresent} /> Hearing loss
-        present</label
-      >
-      <label
-        ><CheckboxInput label="Marked asymmetry between ears" bind:checked={d.asymmetricLoss} /> Marked
-        asymmetry between ears</label
-      >
-      <label
-        ><CheckboxInput
+      <label>
+        <CheckboxInput label="Hearing loss present" bind:checked={d.hearingLossPresent} /> Hearing loss
+        present
+      </label>
+      <label>
+        <CheckboxInput label="Marked asymmetry between ears" bind:checked={d.asymmetricLoss} /> Marked
+        asymmetry between ears
+      </label>
+      <label>
+        <CheckboxInput
           label="Sudden sensorineural hearing loss"
           bind:checked={d.suddenSensorineuralLoss}
-        /> Sudden sensorineural hearing loss</label
-      >
-      <label
-        ><CheckboxInput label="Conductive component" bind:checked={d.conductiveComponent} /> Conductive
-        component</label
-      >
-      <label
-        ><CheckboxInput label="Normal hearing bilaterally" bind:checked={d.normalHearing} /> Normal hearing
-        bilaterally</label
-      >
+        /> Sudden sensorineural hearing loss
+      </label>
+      <label>
+        <CheckboxInput label="Conductive component" bind:checked={d.conductiveComponent} /> Conductive
+        component
+      </label>
+      <label>
+        <CheckboxInput label="Normal hearing bilaterally" bind:checked={d.normalHearing} /> Normal hearing
+        bilaterally
+      </label>
     </CheckboxGroup>
   </Field>
 

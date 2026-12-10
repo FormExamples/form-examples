@@ -71,8 +71,9 @@
         <Button
           data-variant="secondary"
           onclick={() => goto(`/systematic-coronary-risk-evaluation-2-diabetes/${plural}/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>

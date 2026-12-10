@@ -23,16 +23,16 @@
   <Field label="Does the person have epilepsy?">
     <RadioGroup label="Does the person have epilepsy?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="hasEpilepsy"
             value={opt.value}
             bind:group={m.hasEpilepsy}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -61,16 +61,16 @@
   <Field label="Does the person have a mental health diagnosis?">
     <RadioGroup label="Does the person have a mental health diagnosis?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="hasMentalHealthDiagnosis"
             value={opt.value}
             bind:group={m.hasMentalHealthDiagnosis}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -88,16 +88,16 @@
   <Field label="Does the person take psychotropic medication?">
     <RadioGroup label="Does the person take psychotropic medication?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="takesPsychotropic"
             value={opt.value}
             bind:group={m.takesPsychotropic}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -106,16 +106,16 @@
     <Field label="Has a STOMP medication review been done in the last 12 months?">
       <RadioGroup label="Has a STOMP medication review been done in the last 12 months?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="stompReviewDone"
               value={opt.value}
               bind:group={m.stompReviewDone}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -134,16 +134,16 @@
   <Field label="Dysphagia (difficulty swallowing)?">
     <RadioGroup label="Dysphagia (difficulty swallowing)?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="hasDysphagia"
             value={opt.value}
             bind:group={m.hasDysphagia}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -151,16 +151,16 @@
   <Field label="Persistent constipation?">
     <RadioGroup label="Persistent constipation?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="hasConstipation"
             value={opt.value}
             bind:group={m.hasConstipation}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -168,16 +168,16 @@
   <Field label="Bladder or bowel incontinence?">
     <RadioGroup label="Bladder or bowel incontinence?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="hasIncontinence"
             value={opt.value}
             bind:group={m.hasIncontinence}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -185,16 +185,16 @@
   <Field label="Sleep problems?">
     <RadioGroup label="Sleep problems?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="hasSleepProblems"
             value={opt.value}
             bind:group={m.hasSleepProblems}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

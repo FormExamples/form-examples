@@ -5,6 +5,7 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
+  '@lilydesignsystem/svelte-theme-picker': ^0.4.0
   minimatch: ^11.0.8
 
 importers:

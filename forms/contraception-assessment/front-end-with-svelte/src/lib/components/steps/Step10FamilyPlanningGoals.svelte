@@ -27,16 +27,16 @@
   <Field label="Do you desire children in the future?">
     <RadioGroup label="Do you desire children in the future?">
       {#each desireOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="desireForChildren"
             value={opt.value}
             bind:group={f.desireForChildren}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -63,16 +63,16 @@
   <Field label="Partner involvement in contraceptive decision">
     <RadioGroup label="Partner involvement in contraceptive decision">
       {#each partnerOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="partnerInvolvement"
             value={opt.value}
             bind:group={f.partnerInvolvement}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

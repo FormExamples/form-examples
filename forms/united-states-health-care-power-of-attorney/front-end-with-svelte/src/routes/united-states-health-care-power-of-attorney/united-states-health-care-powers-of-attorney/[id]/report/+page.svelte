@@ -69,8 +69,10 @@
           onclick={() =>
             goto(
               `/united-states-health-care-power-of-attorney/united-states-health-care-powers-of-attorney/${id}`
-            )}>Edit</Button
+            )}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>

@@ -71,16 +71,18 @@
   <Field label="Skin moisture" inputId="moisture">
     <Select id="moisture" label="Skin moisture" bind:value={d.moisture}>
       <option value="">— Select —</option>
-      {#each moistureOptions as opt (opt.value)}<option value={opt.value}>{opt.label}</option
-        >{/each}
+      {#each moistureOptions as opt (opt.value)}<option value={opt.value}>
+          {opt.label}
+        </option>{/each}
     </Select>
   </Field>
 
   <Field label="Skin integrity" inputId="integrity">
     <Select id="integrity" label="Skin integrity" bind:value={d.integrity}>
       <option value="">— Select —</option>
-      {#each integrityOptions as opt (opt.value)}<option value={opt.value}>{opt.label}</option
-        >{/each}
+      {#each integrityOptions as opt (opt.value)}<option value={opt.value}>
+          {opt.label}
+        </option>{/each}
     </Select>
   </Field>
 
@@ -94,23 +96,24 @@
   <Field label="Skin temperature" inputId="temperature">
     <Select id="temperature" label="Skin temperature" bind:value={d.temperature}>
       <option value="">— Select —</option>
-      {#each temperatureOptions as opt (opt.value)}<option value={opt.value}>{opt.label}</option
-        >{/each}
+      {#each temperatureOptions as opt (opt.value)}<option value={opt.value}>
+          {opt.label}
+        </option>{/each}
     </Select>
   </Field>
 
   <Field label="Lesion types observed (tick all that apply)">
     <CheckboxGroup label="Lesion types observed" class="grid grid-cols-1 gap-1 sm:grid-cols-2">
       {#each lesionTypeOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="checkbox"
             class="checkbox-input"
             value={opt.value}
             bind:group={d.lesionTypes}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </CheckboxGroup>
   </Field>

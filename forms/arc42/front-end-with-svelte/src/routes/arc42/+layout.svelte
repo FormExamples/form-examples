@@ -36,9 +36,9 @@
       <a href="/arc42/" class="text-lg font-bold text-base-content">arc42</a>
       <div class="flex items-center gap-1">
         <a href="/arc42/" class={navClass('/')}>Welcome</a>
-        <a href="/arc42/arc42-documents/new" class={navClass('/arc42-documents/new')}
-          >New document</a
-        >
+        <a href="/arc42/arc42-documents/new" class={navClass('/arc42-documents/new')}>
+          New document
+        </a>
         <a href="/arc42/arc42-documents" class={navClass('/arc42-documents')}>Dashboard</a>
         <PickerBar
           class="ml-2"

@@ -19,16 +19,16 @@
     <Field label={item.label}>
       <RadioGroup label={item.label}>
         {#each item.options as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name={item.id}
               value={opt.value}
               bind:group={m.phq9[item.field]}
             />
-            {opt.value} — {opt.label}</label
-          >
+            {opt.value} — {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>

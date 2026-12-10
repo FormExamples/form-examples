@@ -49,9 +49,9 @@
   </Field>
 
   <Field label="Access needs">
-    <label
-      ><CheckboxInput label="Interpreter required" bind:checked={d.patient.interpreterRequired} /> Interpreter
-      required</label
-    >
+    <label>
+      <CheckboxInput label="Interpreter required" bind:checked={d.patient.interpreterRequired} /> Interpreter
+      required
+    </label>
   </Field>
 </Fieldset>

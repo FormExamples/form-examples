@@ -24,16 +24,16 @@
   <Field label="Previous laparoscopy?">
     <RadioGroup label="Previous laparoscopy?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="previousLaparoscopy"
             value={opt.value}
             bind:group={s.previousLaparoscopy}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -61,16 +61,16 @@
     <Field label="Endometriosis confirmed surgically?">
       <RadioGroup label="Endometriosis confirmed surgically?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="endometriosisConfirmedSurgically"
               value={opt.value}
               bind:group={s.endometriosisConfirmedSurgically}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -78,16 +78,16 @@
     <Field label="Histological confirmation?">
       <RadioGroup label="Histological confirmation?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="histologicalConfirmation"
               value={opt.value}
               bind:group={s.histologicalConfirmation}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -119,16 +119,16 @@
   <Field label="Excision performed?">
     <RadioGroup label="Excision performed?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="excisionPerformed"
             value={opt.value}
             bind:group={s.excisionPerformed}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -136,16 +136,16 @@
   <Field label="Ablation performed?">
     <RadioGroup label="Ablation performed?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="ablationPerformed"
             value={opt.value}
             bind:group={s.ablationPerformed}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -153,16 +153,16 @@
   <Field label="Adhesiolysis performed?">
     <RadioGroup label="Adhesiolysis performed?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="adhesiolysisPerformed"
             value={opt.value}
             bind:group={s.adhesiolysisPerformed}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -170,16 +170,16 @@
   <Field label="Endometrioma drained?">
     <RadioGroup label="Endometrioma drained?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="endometriomaDrained"
             value={opt.value}
             bind:group={s.endometriomaDrained}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -187,16 +187,16 @@
   <Field label="Bowel surgery for endometriosis?">
     <RadioGroup label="Bowel surgery?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="bowelSurgery"
             value={opt.value}
             bind:group={s.bowelSurgery}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -204,16 +204,16 @@
   <Field label="Bladder surgery for endometriosis?">
     <RadioGroup label="Bladder surgery?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="bladderSurgery"
             value={opt.value}
             bind:group={s.bladderSurgery}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

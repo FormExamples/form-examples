@@ -47,9 +47,9 @@
       <option value="digit-span">Digit span</option>
       <option value="months-backwards">Months of the year backwards</option>
       <option value="serial-sevens">Serial sevens</option>
-      <option value="attention-screening-examination"
-        >Attention Screening Examination (CAM-ICU)</option
-      >
+      <option value="attention-screening-examination">
+        Attention Screening Examination (CAM-ICU)
+      </option>
       <option value="not-completable">Not completable</option>
     </Select>
   </Field>

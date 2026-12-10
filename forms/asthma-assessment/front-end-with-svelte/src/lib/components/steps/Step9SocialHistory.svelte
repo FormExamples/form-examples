@@ -30,16 +30,16 @@
   <Field label="Do you smoke?">
     <RadioGroup label="Smoking">
       {#each smokingOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="smoking"
             value={opt.value}
             bind:group={s.smoking}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -58,16 +58,16 @@
   <Field label="Do you vape?">
     <RadioGroup label="Vaping">
       {#each vapingOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="vaping"
             value={opt.value}
             bind:group={s.vaping}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -75,16 +75,16 @@
   <Field label="Do you have occupational exposures (chemicals, fumes, dust)?">
     <RadioGroup label="Occupational exposures">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="occupationalExposures"
             value={opt.value}
             bind:group={s.occupationalExposures}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -110,16 +110,16 @@
   <Field label="Do you have pets?">
     <RadioGroup label="Pets">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="pets"
             value={opt.value}
             bind:group={s.pets}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -132,16 +132,16 @@
   <Field label="Do you have carpet in your bedroom?">
     <RadioGroup label="Carpet in bedroom">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="carpetInBedroom"
             value={opt.value}
             bind:group={s.carpetInBedroom}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -149,16 +149,16 @@
   <Field label="Is there mould in your home?">
     <RadioGroup label="Mould exposure">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="moldExposure"
             value={opt.value}
             bind:group={s.moldExposure}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

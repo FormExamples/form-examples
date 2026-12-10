@@ -61,16 +61,16 @@
     <Field label={item.label}>
       <RadioGroup label={item.label}>
         {#each tri as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name={item.name}
               value={opt.value}
               bind:group={d[item.name]}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
       {#if item.critical}

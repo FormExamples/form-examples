@@ -101,8 +101,10 @@
     <a
       href="/who-emergency-first-aid-form/who-emergency-first-aid-forms/new"
       class="button"
-      data-variant="primary">New encounter</a
+      data-variant="primary"
     >
+      New encounter
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

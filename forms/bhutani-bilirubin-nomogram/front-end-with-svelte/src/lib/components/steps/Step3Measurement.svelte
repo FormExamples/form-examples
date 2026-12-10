@@ -81,15 +81,19 @@
             Phototherapy threshold ({gestationBandLabel(grade.gestationBand)}):
             <strong>{grade.phototherapyThreshold} µmol/L</strong> — TSB
             {#if grade.abovePhototherapy}<strong class="text-error">at/above</strong>{:else}<span
-                class="text-success">below</span
-              >{/if}
+                class="text-success"
+              >
+                below
+              </span>{/if}
           </li>
           <li>
             Exchange threshold ({gestationBandLabel(grade.gestationBand)}):
             <strong>{grade.exchangeThreshold} µmol/L</strong> — TSB
             {#if grade.aboveExchange}<strong class="text-error">at/above</strong>{:else}<span
-                class="text-success">below</span
-              >{/if}
+                class="text-success"
+              >
+                below
+              </span>{/if}
           </li>
         </ul>
       </div>

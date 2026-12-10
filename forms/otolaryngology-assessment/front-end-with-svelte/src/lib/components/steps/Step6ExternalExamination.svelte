@@ -17,16 +17,16 @@
   <Field label="Facial asymmetry?">
     <RadioGroup label="Facial asymmetry?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="facialAsymmetry"
             value={opt.value}
             bind:group={e.facialAsymmetry}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -34,16 +34,16 @@
   <Field label="Facial swelling?">
     <RadioGroup label="Facial swelling?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="facialSwelling"
             value={opt.value}
             bind:group={e.facialSwelling}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -51,16 +51,16 @@
   <Field label="Skin lesions?">
     <RadioGroup label="Skin lesions?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="skinLesions"
             value={opt.value}
             bind:group={e.skinLesions}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

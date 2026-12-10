@@ -14,8 +14,10 @@
     <span
       class="rounded border px-2 py-0.5 text-sm font-semibold {approvalBadgeClass(
         store.result.approvalStatus
-      )}">{approvalLabel(store.result.approvalStatus)}</span
+      )}"
     >
+      {approvalLabel(store.result.approvalStatus)}
+    </span>
     · {store.result.firedRules.length} rule{store.result.firedRules.length === 1 ? '' : 's'} fired
   </p>
 </Fieldset>

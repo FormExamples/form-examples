@@ -35,16 +35,16 @@
   <Field label="Are you currently breastfeeding?">
     <RadioGroup label="Are you currently breastfeeding?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="breastfeeding"
             value={opt.value}
             bind:group={r.breastfeeding}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

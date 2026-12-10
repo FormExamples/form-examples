@@ -64,9 +64,9 @@
         {/if}
         <Button data-variant="primary" onclick={downloadPDF}>Download PDF</Button>
         <Button data-variant="secondary" onclick={() => window.print()}>Print</Button>
-        <Button data-variant="secondary" onclick={() => goto(`/apgar-score/apgar-scores/${id}`)}
-          >Edit</Button
-        >
+        <Button data-variant="secondary" onclick={() => goto(`/apgar-score/apgar-scores/${id}`)}>
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -132,9 +132,9 @@
           {:else}
             {#each scored as g (g.timepointMinutes)}
               <tr class="border-b border-base-200">
-                <td class="py-2 pr-4"
-                  >{g.timepointMinutes == null ? '—' : `${g.timepointMinutes} min`}</td
-                >
+                <td class="py-2 pr-4">
+                  {g.timepointMinutes == null ? '—' : `${g.timepointMinutes} min`}
+                </td>
                 <td class="py-2 pr-4">
                   <span
                     class="rounded-full border px-2 py-0.5 text-xs font-bold {bandColor(g.band)}"
@@ -143,9 +143,9 @@
                   </span>
                 </td>
                 <td class="py-2 pr-4">{bandLabel(g.band)}</td>
-                <td class="py-2"
-                  >{g.answeredCount === 5 ? 'All 5 signs' : `${g.answeredCount} of 5 signs`}</td
-                >
+                <td class="py-2">
+                  {g.answeredCount === 5 ? 'All 5 signs' : `${g.answeredCount} of 5 signs`}
+                </td>
               </tr>
             {/each}
           {/if}

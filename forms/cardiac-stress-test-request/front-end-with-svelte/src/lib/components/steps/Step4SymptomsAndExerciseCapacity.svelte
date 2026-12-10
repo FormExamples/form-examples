@@ -12,18 +12,18 @@
 
   <Field label="Symptoms present">
     <CheckboxGroup label="Symptoms present">
-      <label
-        ><CheckboxInput label="Chest pain" bind:checked={d.symptoms.symptomChestPain} /> Chest pain</label
-      >
-      <label
-        ><CheckboxInput
+      <label>
+        <CheckboxInput label="Chest pain" bind:checked={d.symptoms.symptomChestPain} /> Chest pain
+      </label>
+      <label>
+        <CheckboxInput
           label="Breathlessness (dyspnoea)"
           bind:checked={d.symptoms.symptomBreathlessness}
-        /> Breathlessness (dyspnoea)</label
-      >
-      <label
-        ><CheckboxInput label="Palpitations" bind:checked={d.symptoms.symptomPalpitations} /> Palpitations</label
-      >
+        /> Breathlessness (dyspnoea)
+      </label>
+      <label>
+        <CheckboxInput label="Palpitations" bind:checked={d.symptoms.symptomPalpitations} /> Palpitations
+      </label>
     </CheckboxGroup>
   </Field>
 
@@ -32,9 +32,9 @@
     description="Exercise tests (treadmill ECG, exercise stress echo) require the patient to be able to exercise."
   >
     <CheckboxGroup label="Exercise capacity">
-      <label
-        ><CheckboxInput label="Able to exercise" bind:checked={d.symptoms.ableToExercise} /> Able to exercise</label
-      >
+      <label>
+        <CheckboxInput label="Able to exercise" bind:checked={d.symptoms.ableToExercise} /> Able to exercise
+      </label>
     </CheckboxGroup>
   </Field>
 

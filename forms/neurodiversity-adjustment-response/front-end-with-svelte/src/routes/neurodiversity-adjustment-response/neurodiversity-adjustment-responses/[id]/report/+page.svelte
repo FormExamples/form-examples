@@ -81,8 +81,9 @@
           data-variant="secondary"
           onclick={() =>
             goto(`/neurodiversity-adjustment-response/neurodiversity-adjustment-responses/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>

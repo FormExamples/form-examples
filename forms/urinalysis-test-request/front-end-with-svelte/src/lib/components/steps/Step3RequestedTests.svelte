@@ -25,9 +25,9 @@
           <CheckboxInput label={t.label} bind:checked={d[t.field]} />
           {t.label}
           {#if t.tag}
-            <span class="rounded bg-primary/10 px-1.5 py-0.5 text-xs font-medium text-primary"
-              >{t.tag}</span
-            >
+            <span class="rounded bg-primary/10 px-1.5 py-0.5 text-xs font-medium text-primary">
+              {t.tag}
+            </span>
           {/if}
         </label>
       {/each}

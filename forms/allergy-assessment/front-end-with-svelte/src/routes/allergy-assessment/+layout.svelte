@@ -33,18 +33,20 @@
 <div class="min-h-screen bg-base-200 text-base-content">
   <nav class="border-b border-base-300 bg-base-100 shadow-sm no-print">
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
-      <a href="/allergy-assessment/" class="text-lg font-bold text-base-content"
-        >Allergy Assessment</a
-      >
+      <a href="/allergy-assessment/" class="text-lg font-bold text-base-content">
+        Allergy Assessment
+      </a>
       <div class="flex items-center gap-1">
         <a href="/allergy-assessment/" class={navClass('/')}>Welcome</a>
         <a
           href="/allergy-assessment/allergy-assessments/new"
-          class={navClass('/allergy-assessments/new')}>New assessment</a
+          class={navClass('/allergy-assessments/new')}
         >
-        <a href="/allergy-assessment/allergy-assessments" class={navClass('/allergy-assessments')}
-          >Dashboard</a
-        >
+          New assessment
+        </a>
+        <a href="/allergy-assessment/allergy-assessments" class={navClass('/allergy-assessments')}>
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

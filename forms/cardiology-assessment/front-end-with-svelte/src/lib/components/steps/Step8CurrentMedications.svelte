@@ -17,16 +17,16 @@
   <Field label="Are you taking antiplatelets (e.g. aspirin, clopidogrel)?">
     <RadioGroup label="Are you taking antiplatelets (e.g. aspirin, clopidogrel)?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="antiplatelets"
             value={opt.value}
             bind:group={m.antiplatelets}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -44,16 +44,16 @@
   <Field label="Are you taking anticoagulants (e.g. warfarin, apixaban)?">
     <RadioGroup label="Are you taking anticoagulants (e.g. warfarin, apixaban)?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="anticoagulants"
             value={opt.value}
             bind:group={m.anticoagulants}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -71,16 +71,16 @@
   <Field label="Are you taking beta-blockers?">
     <RadioGroup label="Are you taking beta-blockers?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="betaBlockers"
             value={opt.value}
             bind:group={m.betaBlockers}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -98,16 +98,16 @@
   <Field label="Are you taking ACE inhibitors or ARBs?">
     <RadioGroup label="Are you taking ACE inhibitors or ARBs?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="aceArbs"
             value={opt.value}
             bind:group={m.aceInhibitorsARBs}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -125,16 +125,16 @@
   <Field label="Are you taking statins?">
     <RadioGroup label="Are you taking statins?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="statins"
             value={opt.value}
             bind:group={m.statins}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -152,16 +152,16 @@
   <Field label="Are you taking diuretics?">
     <RadioGroup label="Are you taking diuretics?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="diuretics"
             value={opt.value}
             bind:group={m.diuretics}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

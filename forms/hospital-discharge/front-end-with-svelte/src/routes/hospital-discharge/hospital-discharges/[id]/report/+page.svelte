@@ -64,8 +64,10 @@
         <Button data-variant="secondary" onclick={() => window.print()}>Print</Button>
         <Button
           data-variant="secondary"
-          onclick={() => goto(`/hospital-discharge/hospital-discharges/${id}`)}>Edit</Button
+          onclick={() => goto(`/hospital-discharge/hospital-discharges/${id}`)}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -215,9 +217,9 @@
               {med.route}
               {med.frequency}{#if med.duration}
                 for {med.duration}{/if}
-              {#if med.status}<span class="ml-1 rounded bg-base-200 px-1.5 py-0.5 text-xs"
-                  >{med.status}</span
-                >{/if}
+              {#if med.status}<span class="ml-1 rounded bg-base-200 px-1.5 py-0.5 text-xs">
+                  {med.status}
+                </span>{/if}
             </li>
           {/each}
         </ul>

@@ -60,9 +60,9 @@
     </p>
     <p>
       You can also visit
-      <a href="https://www.nhs.uk/your-nhs-data-matters/" target="_blank" rel="noopener noreferrer"
-        >nhs.uk/your-nhs-data-matters</a
-      >
+      <a href="https://www.nhs.uk/your-nhs-data-matters/" target="_blank" rel="noopener noreferrer">
+        nhs.uk/your-nhs-data-matters
+      </a>
       if you wish to register a national data opt-out which prevents your confidential information being
       used for research and planning (subject to certain exclusions).
     </p>
@@ -102,9 +102,9 @@
     <p>
       You have the right to object to your confidential information being shared for national
       clinical audits. Please visit
-      <a href="https://www.nhs.uk/your-nhs-data-matters/" target="_blank" rel="noopener noreferrer"
-        >nhs.uk/your-nhs-data-matters</a
-      >
+      <a href="https://www.nhs.uk/your-nhs-data-matters/" target="_blank" rel="noopener noreferrer">
+        nhs.uk/your-nhs-data-matters
+      </a>
       if you wish to find out more or register a national data opt-out (NDOO). The NDOO prevents your
       confidential information being used for research and planning and can apply to some national clinical
       audits. However, there are certain circumstances when the NDOO will not apply to audits, for example,
@@ -174,9 +174,9 @@
       The National Data Opt-out (NDOO) allows you to choose if you do not want NHS England and other
       healthcare organisations to use your confidential information for reasons beyond your own
       individual care. Please visit
-      <a href="https://www.nhs.uk/your-nhs-data-matters/" target="_blank" rel="noopener noreferrer"
-        >nhs.uk/your-nhs-data-matters</a
-      > to find out more about your options.
+      <a href="https://www.nhs.uk/your-nhs-data-matters/" target="_blank" rel="noopener noreferrer">
+        nhs.uk/your-nhs-data-matters
+      </a> to find out more about your options.
     </p>
 
     <p><strong>Right of access and right to correct</strong></p>
@@ -201,8 +201,10 @@
       <a
         href="https://transform.england.nhs.uk/information-governance/guidance/records-management-code/"
         target="_blank"
-        rel="noopener noreferrer">Records Management Code</a
+        rel="noopener noreferrer"
       >
+        Records Management Code
+      </a>
       or speak to the practice.
     </p>
 
@@ -210,9 +212,9 @@
     <p>
       You have the right to complain to the Information Commissioner's Office. If you wish to
       complain, visit
-      <a href="https://ico.org.uk/global/contact-us/" target="_blank" rel="noopener noreferrer"
-        >ico.org.uk</a
-      >
+      <a href="https://ico.org.uk/global/contact-us/" target="_blank" rel="noopener noreferrer">
+        ico.org.uk
+      </a>
       or call the helpline 0303 123 1113.
     </p>
   </section>

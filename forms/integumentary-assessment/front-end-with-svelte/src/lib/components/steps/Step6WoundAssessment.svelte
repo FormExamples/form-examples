@@ -72,16 +72,16 @@
   <Field label="Is a wound present?">
     <RadioGroup label="Is a wound present?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="woundPresent"
             value={opt.value}
             bind:group={d.woundPresent}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -147,24 +147,25 @@
     <Field label="Tissue type (T)" inputId="tissueType">
       <Select id="tissueType" label="Tissue type" bind:value={d.tissueType}>
         <option value="">— Select —</option>
-        {#each tissueOptions as opt (opt.value)}<option value={opt.value}>{opt.label}</option
-          >{/each}
+        {#each tissueOptions as opt (opt.value)}<option value={opt.value}>
+            {opt.label}
+          </option>{/each}
       </Select>
     </Field>
 
     <Field label="Signs of infection (I)? (erythema, warmth, swelling, purulence, fever)">
       <RadioGroup label="Signs of infection?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="infectionSigns"
               value={opt.value}
               bind:group={d.infectionSigns}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -172,8 +173,9 @@
     <Field label="Moisture balance (M)" inputId="moistureBalance">
       <Select id="moistureBalance" label="Moisture balance" bind:value={d.moistureBalance}>
         <option value="">— Select —</option>
-        {#each moistureOptions as opt (opt.value)}<option value={opt.value}>{opt.label}</option
-          >{/each}
+        {#each moistureOptions as opt (opt.value)}<option value={opt.value}>
+            {opt.label}
+          </option>{/each}
       </Select>
     </Field>
 
@@ -187,16 +189,18 @@
     <Field label="Exudate amount" inputId="exudateAmount">
       <Select id="exudateAmount" label="Exudate amount" bind:value={d.exudateAmount}>
         <option value="">— Select —</option>
-        {#each exudateAmountOptions as opt (opt.value)}<option value={opt.value}>{opt.label}</option
-          >{/each}
+        {#each exudateAmountOptions as opt (opt.value)}<option value={opt.value}>
+            {opt.label}
+          </option>{/each}
       </Select>
     </Field>
 
     <Field label="Exudate type" inputId="exudateType">
       <Select id="exudateType" label="Exudate type" bind:value={d.exudateType}>
         <option value="">— Select —</option>
-        {#each exudateTypeOptions as opt (opt.value)}<option value={opt.value}>{opt.label}</option
-          >{/each}
+        {#each exudateTypeOptions as opt (opt.value)}<option value={opt.value}>
+            {opt.label}
+          </option>{/each}
       </Select>
     </Field>
 

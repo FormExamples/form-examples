@@ -59,23 +59,23 @@
 
   <Field label="Structured findings">
     <CheckboxGroup label="Structured findings">
-      <label
-        ><CheckboxInput label="Airflow obstruction" bind:checked={d.airflowObstruction} /> Airflow obstruction</label
-      >
+      <label>
+        <CheckboxInput label="Airflow obstruction" bind:checked={d.airflowObstruction} /> Airflow obstruction
+      </label>
       <label><CheckboxInput label="Restriction" bind:checked={d.restriction} /> Restriction</label>
-      <label
-        ><CheckboxInput label="Reduced gas transfer" bind:checked={d.reducedGasTransfer} /> Reduced gas
-        transfer</label
-      >
-      <label
-        ><CheckboxInput
+      <label>
+        <CheckboxInput label="Reduced gas transfer" bind:checked={d.reducedGasTransfer} /> Reduced gas
+        transfer
+      </label>
+      <label>
+        <CheckboxInput
           label="Significant reversibility"
           bind:checked={d.significantReversibility}
-        /> Significant reversibility</label
-      >
-      <label
-        ><CheckboxInput label="Normal spirometry" bind:checked={d.normalSpirometry} /> Normal spirometry</label
-      >
+        /> Significant reversibility
+      </label>
+      <label>
+        <CheckboxInput label="Normal spirometry" bind:checked={d.normalSpirometry} /> Normal spirometry
+      </label>
     </CheckboxGroup>
   </Field>
 

@@ -94,8 +94,10 @@
         <Button data-variant="secondary" onclick={() => window.print()}>Print</Button>
         <Button
           data-variant="secondary"
-          onclick={() => goto(`/who-prehospital-form/who-prehospital-forms/${id}`)}>Edit</Button
+          onclick={() => goto(`/who-prehospital-form/who-prehospital-forms/${id}`)}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -106,11 +108,11 @@
       <div class="text-2xl font-bold">{statusHeadline}</div>
       <div class="mt-2 flex flex-wrap justify-center gap-6 text-sm">
         <span>Triage: {triageLabel(result.triageCategory)}</span>
-        <span
-          >{result.complete
+        <span>
+          {result.complete
             ? 'All required fields complete'
-            : `${result.validation.missing.length} field(s) outstanding`}</span
-        >
+            : `${result.validation.missing.length} field(s) outstanding`}
+        </span>
         {#if result.flags.length > 0}
           <span>{result.flags.length} flag(s)</span>
         {/if}

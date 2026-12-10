@@ -33,19 +33,23 @@
 <div class="min-h-screen bg-base-200 text-base-content">
   <nav class="border-b border-base-300 bg-base-100 shadow-sm no-print">
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
-      <a href="/fluid-balance-chart/" class="text-lg font-bold text-base-content"
-        >Fluid Balance Chart</a
-      >
+      <a href="/fluid-balance-chart/" class="text-lg font-bold text-base-content">
+        Fluid Balance Chart
+      </a>
       <div class="flex items-center gap-1">
         <a href="/fluid-balance-chart/" class={navClass('/')}>Welcome</a>
         <a
           href="/fluid-balance-chart/fluid-balance-charts/new"
-          class={navClass('/fluid-balance-charts/new')}>New chart</a
+          class={navClass('/fluid-balance-charts/new')}
         >
+          New chart
+        </a>
         <a
           href="/fluid-balance-chart/fluid-balance-charts"
-          class={navClass('/fluid-balance-charts')}>Dashboard</a
+          class={navClass('/fluid-balance-charts')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

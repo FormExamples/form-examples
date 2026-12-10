@@ -35,20 +35,26 @@
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
       <a
         href="/estimated-glomerular-filtration-rate-calculator/"
-        class="text-lg font-bold text-base-content">eGFR calculator</a
+        class="text-lg font-bold text-base-content"
       >
+        eGFR calculator
+      </a>
       <div class="flex items-center gap-1">
-        <a href="/estimated-glomerular-filtration-rate-calculator/" class={navClass('/')}>Welcome</a
-        >
+        <a href="/estimated-glomerular-filtration-rate-calculator/" class={navClass('/')}>
+          Welcome
+        </a>
         <a
           href="/estimated-glomerular-filtration-rate-calculator/estimated-glomerular-filtration-rate-calculators/new"
           class={navClass('/estimated-glomerular-filtration-rate-calculators/new')}
-          >New calculation</a
         >
+          New calculation
+        </a>
         <a
           href="/estimated-glomerular-filtration-rate-calculator/estimated-glomerular-filtration-rate-calculators"
-          class={navClass('/estimated-glomerular-filtration-rate-calculators')}>Dashboard</a
+          class={navClass('/estimated-glomerular-filtration-rate-calculators')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

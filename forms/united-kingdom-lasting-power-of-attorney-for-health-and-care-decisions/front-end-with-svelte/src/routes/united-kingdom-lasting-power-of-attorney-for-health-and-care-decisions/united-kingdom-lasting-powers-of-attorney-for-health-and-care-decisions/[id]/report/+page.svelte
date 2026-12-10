@@ -52,8 +52,10 @@
         onclick={() =>
           goto(
             `/united-kingdom-lasting-power-of-attorney-for-health-and-care-decisions/${plural}/${id}`
-          )}>Edit</Button
+          )}
       >
+        Edit
+      </Button>
     </div>
   </div>
 </header>
@@ -196,9 +198,9 @@
       <ul class="list-disc pl-5 text-sm text-base-content">
         {#each app.preferences as p, i (i)}
           <li>
-            <span class="text-xs uppercase tracking-wide text-base-content/60"
-              >[{p.category || 'other'}]</span
-            >
+            <span class="text-xs uppercase tracking-wide text-base-content/60">
+              [{p.category || 'other'}]
+            </span>
             {p.statement}
           </li>
         {/each}
@@ -212,9 +214,9 @@
       <ul class="list-disc pl-5 text-sm text-base-content">
         {#each app.instructions as ins, i (i)}
           <li>
-            <span class="text-xs uppercase tracking-wide text-base-content/60"
-              >[{ins.category || 'other'}]</span
-            >
+            <span class="text-xs uppercase tracking-wide text-base-content/60">
+              [{ins.category || 'other'}]
+            </span>
             {ins.statement}
           </li>
         {/each}

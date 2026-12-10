@@ -101,8 +101,10 @@
     <a
       href="/agile-consulting-scorecard-for-hiring-help/{plural}/new"
       class="button"
-      data-variant="primary">New scorecard</a
+      data-variant="primary"
     >
+      New scorecard
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

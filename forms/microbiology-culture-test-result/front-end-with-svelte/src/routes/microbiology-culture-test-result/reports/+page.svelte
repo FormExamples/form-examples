@@ -32,9 +32,9 @@
         Four-axis interpretation grades for completed microbiology culture reports.
       </p>
     </div>
-    <a href="/microbiology-culture-test-result/report" class="button" data-variant="primary"
-      >New report</a
-    >
+    <a href="/microbiology-culture-test-result/report" class="button" data-variant="primary">
+      New report
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

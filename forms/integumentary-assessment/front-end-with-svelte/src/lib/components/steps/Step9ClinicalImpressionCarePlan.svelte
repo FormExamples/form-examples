@@ -53,16 +53,16 @@
   <Field label="Dressing required?">
     <RadioGroup label="Dressing required?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="dressingRequired"
             value={opt.value}
             bind:group={d.dressingRequired}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -80,16 +80,16 @@
   <Field label="Pressure-relief equipment required?">
     <RadioGroup label="Pressure-relief equipment required?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="pressureReliefRequired"
             value={opt.value}
             bind:group={d.pressureReliefRequired}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -97,16 +97,16 @@
   <Field label="Onward referral required?">
     <RadioGroup label="Onward referral required?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="referralRequired"
             value={opt.value}
             bind:group={d.referralRequired}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

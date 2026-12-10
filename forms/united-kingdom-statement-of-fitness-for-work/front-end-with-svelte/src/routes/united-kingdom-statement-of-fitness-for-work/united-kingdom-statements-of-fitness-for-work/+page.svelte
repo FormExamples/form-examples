@@ -104,8 +104,10 @@
     <a
       href="/united-kingdom-statement-of-fitness-for-work/{plural}/new"
       class="button"
-      data-variant="primary">New fit note</a
+      data-variant="primary"
     >
+      New fit note
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

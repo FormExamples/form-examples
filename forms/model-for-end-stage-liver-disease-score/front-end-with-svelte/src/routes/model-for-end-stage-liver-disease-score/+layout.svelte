@@ -35,19 +35,25 @@
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
       <a
         href="/model-for-end-stage-liver-disease-score/"
-        class="text-lg font-bold text-base-content">MELD score</a
+        class="text-lg font-bold text-base-content"
       >
+        MELD score
+      </a>
       <div class="flex items-center gap-1">
         <a href="/model-for-end-stage-liver-disease-score/" class={navClass('/')}>Welcome</a>
 
         <a
           href="/model-for-end-stage-liver-disease-score/model-for-end-stage-liver-disease-scores/new"
-          class={navClass('/model-for-end-stage-liver-disease-scores/new')}>New calculation</a
+          class={navClass('/model-for-end-stage-liver-disease-scores/new')}
         >
+          New calculation
+        </a>
         <a
           href="/model-for-end-stage-liver-disease-score/model-for-end-stage-liver-disease-scores"
-          class={navClass('/model-for-end-stage-liver-disease-scores')}>Dashboard</a
+          class={navClass('/model-for-end-stage-liver-disease-scores')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

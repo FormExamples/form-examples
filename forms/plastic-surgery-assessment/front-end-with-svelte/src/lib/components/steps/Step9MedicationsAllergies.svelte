@@ -18,16 +18,16 @@
   <Field label="On anticoagulants?">
     <RadioGroup label="On anticoagulants?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="onAnticoagulants"
             value={opt.value}
             bind:group={d.onAnticoagulants}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -44,16 +44,16 @@
   <Field label="On antiplatelets?">
     <RadioGroup label="On antiplatelets?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="onAntiplatelets"
             value={opt.value}
             bind:group={d.onAntiplatelets}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -70,16 +70,16 @@
   <Field label="On steroids?">
     <RadioGroup label="On steroids?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="onSteroids"
             value={opt.value}
             bind:group={d.onSteroids}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -92,16 +92,16 @@
   <Field label="On immunosuppressants?">
     <RadioGroup label="On immunosuppressants?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="onImmunosuppressants"
             value={opt.value}
             bind:group={d.onImmunosuppressants}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -118,16 +118,16 @@
   <Field label="On chemotherapy?">
     <RadioGroup label="On chemotherapy?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="onChemotherapy"
             value={opt.value}
             bind:group={d.onChemotherapy}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -144,16 +144,16 @@
   <Field label="On hormone therapy?">
     <RadioGroup label="On hormone therapy?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="onHormoneTherapy"
             value={opt.value}
             bind:group={d.onHormoneTherapy}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -179,16 +179,16 @@
   <Field label="Any drug allergies?">
     <RadioGroup label="Any drug allergies?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="hasDrugAllergies"
             value={opt.value}
             bind:group={d.hasDrugAllergies}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -201,16 +201,16 @@
   <Field label="Latex allergy?">
     <RadioGroup label="Latex allergy?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="latexAllergy"
             value={opt.value}
             bind:group={d.latexAllergy}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -218,16 +218,16 @@
   <Field label="Adhesive allergy?">
     <RadioGroup label="Adhesive allergy?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="adhesiveAllergy"
             value={opt.value}
             bind:group={d.adhesiveAllergy}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

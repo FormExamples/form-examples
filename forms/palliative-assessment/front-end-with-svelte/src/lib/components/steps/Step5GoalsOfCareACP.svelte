@@ -55,16 +55,16 @@
   <Field label="ReSPECT form completed?">
     <RadioGroup label="ReSPECT form completed?">
       {#each yesNoUnknown as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="respectFormCompleted"
             value={opt.value}
             bind:group={d.respectFormCompleted}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -77,16 +77,16 @@
   <Field label="ADRT (Advance Decision to Refuse Treatment) completed?">
     <RadioGroup label="ADRT completed?">
       {#each yesNoUnknown as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="adrtCompleted"
             value={opt.value}
             bind:group={d.adrtCompleted}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -99,16 +99,16 @@
   <Field label="LPA for Health and Welfare in place?">
     <RadioGroup label="LPA for Health and Welfare in place?">
       {#each yesNoUnknown as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="lpaHealthAndWelfare"
             value={opt.value}
             bind:group={d.lpaHealthAndWelfare}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -121,16 +121,16 @@
   <Field label="DNACPR documented?">
     <RadioGroup label="DNACPR documented?">
       {#each yesNoUnknown as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="dnacprDocumented"
             value={opt.value}
             bind:group={d.dnacprDocumented}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -143,16 +143,16 @@
   <Field label="Ceiling of treatment discussed?">
     <RadioGroup label="Ceiling of treatment discussed?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="ceilingOfTreatmentDiscussed"
             value={opt.value}
             bind:group={d.ceilingOfTreatmentDiscussed}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

@@ -64,8 +64,9 @@
           data-variant="secondary"
           onclick={() =>
             goto(`/emergency-medical-technician-psychomotor-examination/${plural}/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -138,9 +139,9 @@
               <tr class="border-b border-base-200">
                 <td class="py-2 pr-4 font-mono text-xs text-base-content/60">{rule.id}</td>
                 <td class="py-2 pr-4">
-                  {rule.category}{#if rule.critical}<span class="ml-1 text-xs font-bold text-error"
-                      >(critical)</span
-                    >{/if}
+                  {rule.category}{#if rule.critical}<span class="ml-1 text-xs font-bold text-error">
+                      (critical)
+                    </span>{/if}
                 </td>
                 <td class="py-2 pr-4">{rule.description}</td>
                 <td class="py-2 pr-4">{rule.pointsAwarded} / {rule.points}</td>

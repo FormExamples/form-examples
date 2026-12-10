@@ -69,8 +69,10 @@
         <Button data-variant="secondary" onclick={() => window.print()}>Print</Button>
         <Button
           data-variant="secondary"
-          onclick={() => goto(`/casualty-card-form/casualty-cards/${id}`)}>Edit</Button
+          onclick={() => goto(`/casualty-card-form/casualty-cards/${id}`)}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -104,9 +106,9 @@
               <td class="py-2 pr-4">{ps.parameter}</td>
               <td class="py-2 pr-4">{ps.value}</td>
               <td class="py-2">
-                <span class="rounded px-2 py-0.5 text-xs font-bold {scoreCell(ps.score)}"
-                  >{ps.score}</span
-                >
+                <span class="rounded px-2 py-0.5 text-xs font-bold {scoreCell(ps.score)}">
+                  {ps.score}
+                </span>
               </td>
             </tr>
           {/each}

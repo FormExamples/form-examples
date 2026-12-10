@@ -81,8 +81,10 @@
           onclick={() =>
             goto(
               `/newborn-and-infant-physical-examination/newborn-and-infant-physical-examinations/${id}`
-            )}>Edit</Button
+            )}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -140,8 +142,10 @@
                 <span
                   class="rounded-full border px-2 py-0.5 text-xs font-bold {componentResultColor(
                     row.result
-                  )}">{componentResultLabel(row.result)}</span
+                  )}"
                 >
+                  {componentResultLabel(row.result)}
+                </span>
               </td>
             </tr>
           {/each}

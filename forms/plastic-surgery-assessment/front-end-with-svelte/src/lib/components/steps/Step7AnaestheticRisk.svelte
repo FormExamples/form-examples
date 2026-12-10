@@ -30,16 +30,16 @@
   <Field label="Previous anaesthetic?">
     <RadioGroup label="Previous anaesthetic?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="previousAnaesthetic"
             value={opt.value}
             bind:group={d.previousAnaesthetic}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -47,16 +47,16 @@
   <Field label="Previous anaesthetic complications?">
     <RadioGroup label="Previous anaesthetic complications?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="anaestheticComplications"
             value={opt.value}
             bind:group={d.anaestheticComplications}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -73,16 +73,16 @@
   <Field label="Difficult airway?">
     <RadioGroup label="Difficult airway?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="difficultAirway"
             value={opt.value}
             bind:group={d.difficultAirway}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -99,16 +99,16 @@
   <Field label="Malignant hyperthermia risk?">
     <RadioGroup label="Malignant hyperthermia risk?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="malignantHyperthermiaRisk"
             value={opt.value}
             bind:group={d.malignantHyperthermiaRisk}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -116,16 +116,16 @@
   <Field label="Family history of anaesthetic problems?">
     <RadioGroup label="Family history of anaesthetic problems?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="familyAnaestheticProblems"
             value={opt.value}
             bind:group={d.familyAnaestheticProblems}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -165,16 +165,16 @@
   <Field label="Recreational drug use?">
     <RadioGroup label="Recreational drug use?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="recreationalDrugs"
             value={opt.value}
             bind:group={d.recreationalDrugs}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -191,16 +191,16 @@
   <Field label="Obstructive sleep apnoea?">
     <RadioGroup label="Obstructive sleep apnoea?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="obstructiveSleepApnoea"
             value={opt.value}
             bind:group={d.obstructiveSleepApnoea}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

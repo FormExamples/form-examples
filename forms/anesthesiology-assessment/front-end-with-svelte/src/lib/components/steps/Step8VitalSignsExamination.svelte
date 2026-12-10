@@ -147,22 +147,22 @@
 
   <Field label="Dentition">
     <div class="check-grid">
-      <label class="check-row"
-        ><CheckboxInput label="Intact" bind:checked={ex.dentitionIntact} /> Intact</label
-      >
-      <label class="check-row"
-        ><CheckboxInput label="Dentures" bind:checked={ex.dentitionDentures} /> Dentures</label
-      >
-      <label class="check-row"
-        ><CheckboxInput label="Loose teeth" bind:checked={ex.dentitionLooseTeeth} /> Loose teeth</label
-      >
-      <label class="check-row"
-        ><CheckboxInput label="Crowns" bind:checked={ex.dentitionCrowns} /> Crowns / bridges</label
-      >
-      <label class="check-row"
-        ><CheckboxInput label="Prominent incisors" bind:checked={ex.dentitionProminentIncisors} /> Prominent
-        incisors</label
-      >
+      <label class="check-row">
+        <CheckboxInput label="Intact" bind:checked={ex.dentitionIntact} /> Intact
+      </label>
+      <label class="check-row">
+        <CheckboxInput label="Dentures" bind:checked={ex.dentitionDentures} /> Dentures
+      </label>
+      <label class="check-row">
+        <CheckboxInput label="Loose teeth" bind:checked={ex.dentitionLooseTeeth} /> Loose teeth
+      </label>
+      <label class="check-row">
+        <CheckboxInput label="Crowns" bind:checked={ex.dentitionCrowns} /> Crowns / bridges
+      </label>
+      <label class="check-row">
+        <CheckboxInput label="Prominent incisors" bind:checked={ex.dentitionProminentIncisors} /> Prominent
+        incisors
+      </label>
     </div>
   </Field>
 

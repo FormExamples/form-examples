@@ -28,16 +28,16 @@
   <Field label="Clinician-assigned risk level">
     <RadioGroup label="Clinician-assigned risk level">
       {#each riskOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="clinicianAssignedRisk"
             value={opt.value}
             bind:group={d.clinicianAssignedRisk}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -46,64 +46,64 @@
   <Field label="Recommend BRCA1/2 testing?">
     <RadioGroup label="Recommend BRCA1/2 testing?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="recommendBRCATesting"
             value={opt.value}
             bind:group={d.recommendBRCATesting}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
   <Field label="Recommend Lynch syndrome germline panel?">
     <RadioGroup label="Recommend Lynch testing?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="recommendLynchTesting"
             value={opt.value}
             bind:group={d.recommendLynchTesting}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
   <Field label="Recommend MMR IHC / MSI on tumour tissue?">
     <RadioGroup label="Recommend MMR IHC?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="recommendMMRIHC"
             value={opt.value}
             bind:group={d.recommendMMRIHC}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
   <Field label="Recommend broad multigene panel?">
     <RadioGroup label="Recommend panel testing?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="recommendPanelTesting"
             value={opt.value}
             bind:group={d.recommendPanelTesting}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -120,64 +120,64 @@
   <Field label="Refer to clinical genetics?">
     <RadioGroup label="Refer to clinical genetics?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="referClinicalGenetics"
             value={opt.value}
             bind:group={d.referClinicalGenetics}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
   <Field label="Refer to high-risk breast surveillance?">
     <RadioGroup label="Refer to breast surveillance?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="referBreastSurveillance"
             value={opt.value}
             bind:group={d.referBreastSurveillance}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
   <Field label="Refer for surveillance colonoscopy?">
     <RadioGroup label="Refer for colonoscopy?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="referColonoscopy"
             value={opt.value}
             bind:group={d.referColonoscopy}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
   <Field label="Refer for psychological support?">
     <RadioGroup label="Refer for psychological support?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="referPsychologicalSupport"
             value={opt.value}
             bind:group={d.referPsychologicalSupport}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

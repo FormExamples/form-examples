@@ -17,12 +17,12 @@
 
   <Field label="Bowel-preparation fitness">
     <CheckboxGroup label="Bowel-preparation fitness">
-      <label
-        ><CheckboxInput
+      <label>
+        <CheckboxInput
           label="Assessed as fit for bowel preparation"
           bind:checked={d.fitness.fitForBowelPrep}
-        /> Assessed as fit for bowel preparation</label
-      >
+        /> Assessed as fit for bowel preparation
+      </label>
     </CheckboxGroup>
   </Field>
 
@@ -46,12 +46,12 @@
 
   <Field label="Renal function">
     <CheckboxGroup label="Renal function">
-      <label
-        ><CheckboxInput
+      <label>
+        <CheckboxInput
           label="Chronic kidney disease"
           bind:checked={d.fitness.chronicKidneyDisease}
-        /> Chronic kidney disease</label
-      >
+        /> Chronic kidney disease
+      </label>
     </CheckboxGroup>
   </Field>
 

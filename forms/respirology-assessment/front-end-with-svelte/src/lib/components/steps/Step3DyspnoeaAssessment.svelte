@@ -48,16 +48,16 @@
   <Field label="Do you experience orthopnoea (breathlessness lying flat)?">
     <RadioGroup label="Orthopnoea">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="orthopnoea"
             value={opt.value}
             bind:group={d.orthopnoea}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -70,16 +70,10 @@
   <Field label="Do you experience paroxysmal nocturnal dyspnoea (PND)?">
     <RadioGroup label="PND">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
-            type="radio"
-            class="radio-input"
-            name="pnd"
-            value={opt.value}
-            bind:group={d.pnd}
-          />
-          {opt.label}</label
-        >
+        <label>
+          <input type="radio" class="radio-input" name="pnd" value={opt.value} bind:group={d.pnd} />
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

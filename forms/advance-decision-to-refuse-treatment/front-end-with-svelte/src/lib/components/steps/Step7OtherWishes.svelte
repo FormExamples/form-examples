@@ -19,43 +19,43 @@
     </p>
   </div>
 
-  <Field label="Preferred Care Setting" inputId="preferredCareSetting"
-    ><TextAreaInput
+  <Field label="Preferred Care Setting" inputId="preferredCareSetting">
+    <TextAreaInput
       id="preferredCareSetting"
       label="Preferred Care Setting"
       rows={3}
       placeholder="e.g. 'I wish to remain at home if possible' or 'I would prefer to be in a hospice'"
       bind:value={w.preferredCareSetting}
-    /></Field
-  >
+    />
+  </Field>
 
-  <Field label="Comfort Measures" inputId="comfortMeasures"
-    ><TextAreaInput
+  <Field label="Comfort Measures" inputId="comfortMeasures">
+    <TextAreaInput
       id="comfortMeasures"
       label="Comfort Measures"
       rows={3}
       placeholder="e.g. 'Please ensure adequate pain relief' or 'I would like to listen to music'"
       bind:value={w.comfortMeasures}
-    /></Field
-  >
+    />
+  </Field>
 
-  <Field label="Spiritual or Religious Wishes" inputId="spiritualReligiousWishes"
-    ><TextAreaInput
+  <Field label="Spiritual or Religious Wishes" inputId="spiritualReligiousWishes">
+    <TextAreaInput
       id="spiritualReligiousWishes"
       label="Spiritual or Religious Wishes"
       rows={3}
       placeholder="Any spiritual, religious, or cultural preferences for your care"
       bind:value={w.spiritualReligiousWishes}
-    /></Field
-  >
+    />
+  </Field>
 
-  <Field label="Other Preferences" inputId="otherPreferences"
-    ><TextAreaInput
+  <Field label="Other Preferences" inputId="otherPreferences">
+    <TextAreaInput
       id="otherPreferences"
       label="Other Preferences"
       rows={3}
       placeholder="Any other wishes or preferences about your care"
       bind:value={w.otherPreferences}
-    /></Field
-  >
+    />
+  </Field>
 </Fieldset>

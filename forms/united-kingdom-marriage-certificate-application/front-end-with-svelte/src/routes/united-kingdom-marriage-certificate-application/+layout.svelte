@@ -35,21 +35,27 @@
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
       <a
         href="/united-kingdom-marriage-certificate-application/"
-        class="text-lg font-bold text-base-content">Marriage application</a
+        class="text-lg font-bold text-base-content"
       >
+        Marriage application
+      </a>
       <div class="flex items-center gap-1">
-        <a href="/united-kingdom-marriage-certificate-application/" class={navClass('/')}>Welcome</a
-        >
+        <a href="/united-kingdom-marriage-certificate-application/" class={navClass('/')}>
+          Welcome
+        </a>
 
         <a
           href="/united-kingdom-marriage-certificate-application/united-kingdom-marriage-certificate-applications/new"
           class={navClass('/united-kingdom-marriage-certificate-applications/new')}
-          >New application</a
         >
+          New application
+        </a>
         <a
           href="/united-kingdom-marriage-certificate-application/united-kingdom-marriage-certificate-applications"
-          class={navClass('/united-kingdom-marriage-certificate-applications')}>Dashboard</a
+          class={navClass('/united-kingdom-marriage-certificate-applications')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

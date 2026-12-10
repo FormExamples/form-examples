@@ -35,19 +35,25 @@
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
       <a
         href="/newborn-and-infant-physical-examination/"
-        class="text-lg font-bold text-base-content">NIPE</a
+        class="text-lg font-bold text-base-content"
       >
+        NIPE
+      </a>
       <div class="flex items-center gap-1">
         <a href="/newborn-and-infant-physical-examination/" class={navClass('/')}>Welcome</a>
 
         <a
           href="/newborn-and-infant-physical-examination/newborn-and-infant-physical-examinations/new"
-          class={navClass('/newborn-and-infant-physical-examinations/new')}>New examination</a
+          class={navClass('/newborn-and-infant-physical-examinations/new')}
         >
+          New examination
+        </a>
         <a
           href="/newborn-and-infant-physical-examination/newborn-and-infant-physical-examinations"
-          class={navClass('/newborn-and-infant-physical-examinations')}>Dashboard</a
+          class={navClass('/newborn-and-infant-physical-examinations')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

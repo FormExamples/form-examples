@@ -46,8 +46,9 @@
         data-variant="secondary"
         onclick={() =>
           goto(`/hospital-performance-indicators/hospital-performance-indicator-reports/${id}`)}
-        >Edit</Button
       >
+        Edit
+      </Button>
     </div>
   </div>
 </header>

@@ -54,12 +54,14 @@
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
       <a
         href="/medical-language-speaking-assessment-for-cymraeg/"
-        class="text-lg font-bold text-base-content">{t('brand')}</a
+        class="text-lg font-bold text-base-content"
       >
+        {t('brand')}
+      </a>
       <div class="flex items-center gap-1">
-        <a href="/medical-language-speaking-assessment-for-cymraeg/" class={navClass('/')}
-          >{t('navWelcome')}</a
-        >
+        <a href="/medical-language-speaking-assessment-for-cymraeg/" class={navClass('/')}>
+          {t('navWelcome')}
+        </a>
         <a href={`/${plural}/new`} class={navClass(`/${plural}/new`)}>{t('navNewAssessment')}</a>
         <a href={`/${plural}`} class={navClass(`/${plural}`)}>{t('navDashboard')}</a>
         <LocalePicker

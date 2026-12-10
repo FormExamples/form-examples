@@ -61,13 +61,13 @@
 
   <Field label="Other comorbidities">
     <CheckboxGroup label="Other comorbidities">
-      <label
-        ><CheckboxInput label="Pacemaker / ICD" bind:checked={d.pacemakerIcd} /> Pacemaker / ICD</label
-      >
-      <label
-        ><CheckboxInput label="Obstructive sleep apnoea" bind:checked={d.sleepApnoea} /> Obstructive sleep
-        apnoea</label
-      >
+      <label>
+        <CheckboxInput label="Pacemaker / ICD" bind:checked={d.pacemakerIcd} /> Pacemaker / ICD
+      </label>
+      <label>
+        <CheckboxInput label="Obstructive sleep apnoea" bind:checked={d.sleepApnoea} /> Obstructive sleep
+        apnoea
+      </label>
       <label><CheckboxInput label="Neutropenia" bind:checked={d.neutropenia} /> Neutropenia</label>
     </CheckboxGroup>
   </Field>

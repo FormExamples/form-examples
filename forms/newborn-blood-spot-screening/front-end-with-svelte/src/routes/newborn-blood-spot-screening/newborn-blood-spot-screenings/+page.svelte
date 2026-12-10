@@ -84,8 +84,10 @@
     <a
       href="/newborn-blood-spot-screening/newborn-blood-spot-screenings/new"
       class="button"
-      data-variant="primary">New screening</a
+      data-variant="primary"
     >
+      New screening
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

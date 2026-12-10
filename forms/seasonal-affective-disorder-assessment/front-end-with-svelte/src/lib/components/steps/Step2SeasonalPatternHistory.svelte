@@ -18,16 +18,16 @@
   <Field label="Do symptoms recur at the same time each year?">
     <RadioGroup label="Do symptoms recur at the same time each year?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="symptomsRecurAnnually"
             value={opt.value}
             bind:group={s.symptomsRecurAnnually}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -69,16 +69,16 @@
   <Field label="Family history of seasonal affective disorder?">
     <RadioGroup label="Family history of seasonal affective disorder?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="familyHistorySad"
             value={opt.value}
             bind:group={s.familyHistorySad}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

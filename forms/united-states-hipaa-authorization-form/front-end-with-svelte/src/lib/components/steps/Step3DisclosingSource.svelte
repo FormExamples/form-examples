@@ -27,16 +27,16 @@
       label="I authorize information to be released by"
     >
       {#each modes as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="disclosingSource-identificationMode"
             value={opt.value}
             bind:group={d.identificationMode}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -71,16 +71,16 @@
   <Field label="Are any of these records held by a US Department of Veterans Affairs facility?">
     <RadioGroup label="Are any of these records held by a VA facility?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="disclosingSource-isVaFacility"
             value={opt.value}
             bind:group={d.isVaFacility}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

@@ -42,8 +42,10 @@
       <Button
         data-variant="secondary"
         onclick={() => (dismissed = true)}
-        label="Dismiss this notice">Dismiss</Button
+        label="Dismiss this notice"
       >
+        Dismiss
+      </Button>
     </span>
   </Alert>
 {/if}

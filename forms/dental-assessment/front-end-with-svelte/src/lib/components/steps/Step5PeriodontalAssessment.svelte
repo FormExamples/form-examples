@@ -17,16 +17,16 @@
   <Field label="Do your gums bleed when brushing or flossing?">
     <RadioGroup label="Gum bleeding">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="gumBleeding"
             value={opt.value}
             bind:group={p.gumBleeding}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -34,16 +34,16 @@
   <Field label="Are any pocket depths above normal (>3mm)?">
     <RadioGroup label="Pocket depths above normal">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="pocketDepths"
             value={opt.value}
             bind:group={p.pocketDepthsAboveNormal}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -60,16 +60,16 @@
   <Field label="Is there gum recession?">
     <RadioGroup label="Gum recession">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="gumRecession"
             value={opt.value}
             bind:group={p.gumRecession}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -86,16 +86,16 @@
   <Field label="Is there any tooth mobility?">
     <RadioGroup label="Tooth mobility">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="toothMobility"
             value={opt.value}
             bind:group={p.toothMobility}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -108,16 +108,16 @@
   <Field label="Is there furcation involvement?">
     <RadioGroup label="Furcation involvement">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="furcation"
             value={opt.value}
             bind:group={p.furcationInvolvement}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

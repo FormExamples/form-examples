@@ -16,20 +16,21 @@
 
   <Field label="Symptoms present">
     <CheckboxGroup label="Symptoms present">
-      <label><CheckboxInput label="Hearing loss" bind:checked={d.hearingLoss} /> Hearing loss</label
-      >
+      <label>
+        <CheckboxInput label="Hearing loss" bind:checked={d.hearingLoss} /> Hearing loss
+      </label>
       <label><CheckboxInput label="Tinnitus" bind:checked={d.tinnitus} /> Tinnitus</label>
       <label><CheckboxInput label="Vertigo" bind:checked={d.vertigo} /> Vertigo</label>
-      <label
-        ><CheckboxInput label="Otalgia (ear pain)" bind:checked={d.otalgia} /> Otalgia (ear pain)</label
-      >
-      <label
-        ><CheckboxInput label="Ear discharge" bind:checked={d.earDischarge} /> Ear discharge (otorrhoea)</label
-      >
-      <label
-        ><CheckboxInput label="Ototoxic medication" bind:checked={d.ototoxicMedication} /> On ototoxic
-        medication</label
-      >
+      <label>
+        <CheckboxInput label="Otalgia (ear pain)" bind:checked={d.otalgia} /> Otalgia (ear pain)
+      </label>
+      <label>
+        <CheckboxInput label="Ear discharge" bind:checked={d.earDischarge} /> Ear discharge (otorrhoea)
+      </label>
+      <label>
+        <CheckboxInput label="Ototoxic medication" bind:checked={d.ototoxicMedication} /> On ototoxic
+        medication
+      </label>
     </CheckboxGroup>
   </Field>
 

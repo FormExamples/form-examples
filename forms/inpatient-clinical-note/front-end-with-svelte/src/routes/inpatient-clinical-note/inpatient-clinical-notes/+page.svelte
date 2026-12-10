@@ -101,8 +101,10 @@
     <a
       href="{resolve('')}/inpatient-clinical-note/inpatient-clinical-notes/new"
       class="button"
-      data-variant="primary">New note</a
+      data-variant="primary"
     >
+      New note
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

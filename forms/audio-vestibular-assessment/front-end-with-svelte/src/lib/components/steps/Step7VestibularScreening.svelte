@@ -75,8 +75,9 @@
   <Field label="Nystagmus" inputId="nystagmus">
     <Select id="nystagmus" label="Nystagmus" bind:value={v.nystagmus}>
       <option value="">-- Select --</option>
-      {#each nystagmusOptions as opt (opt.value)}<option value={opt.value}>{opt.label}</option
-        >{/each}
+      {#each nystagmusOptions as opt (opt.value)}<option value={opt.value}>
+          {opt.label}
+        </option>{/each}
     </Select>
   </Field>
 

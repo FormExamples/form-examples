@@ -34,9 +34,9 @@
         {screeningOutcomeLabel(grade.screeningOutcome)}
       </span>
       {#if eligibilityLabel(grade.eligibilityStatus)}
-        <span class="text-sm text-base-content/70"
-          >· {eligibilityLabel(grade.eligibilityStatus)}</span
-        >
+        <span class="text-sm text-base-content/70">
+          · {eligibilityLabel(grade.eligibilityStatus)}
+        </span>
       {/if}
     </span>
   </Field>

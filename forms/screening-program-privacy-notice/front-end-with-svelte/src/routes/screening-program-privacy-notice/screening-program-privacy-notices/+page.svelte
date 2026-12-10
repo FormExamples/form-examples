@@ -80,8 +80,10 @@
     <a
       href="/screening-program-privacy-notice/screening-program-privacy-notices/new"
       class="button"
-      data-variant="primary">New acknowledgment</a
+      data-variant="primary"
     >
+      New acknowledgment
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

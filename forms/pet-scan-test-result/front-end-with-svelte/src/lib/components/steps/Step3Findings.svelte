@@ -23,27 +23,26 @@
 
   <Field label="Structured findings">
     <CheckboxGroup label="Structured findings">
-      <label
-        ><CheckboxInput label="Hypermetabolic lesion" bind:checked={d.hypermetabolicLesion} /> Hypermetabolic
-        lesion</label
-      >
-      <label><CheckboxInput label="Nodal uptake" bind:checked={d.nodalUptake} /> Nodal uptake</label
-      >
-      <label
-        ><CheckboxInput label="Distant metastasis" bind:checked={d.distantMetastasis} /> Distant metastasis</label
-      >
-      <label
-        ><CheckboxInput label="No abnormal uptake" bind:checked={d.noAbnormalUptake} /> No abnormal uptake</label
-      >
-      <label
-        ><CheckboxInput
-          label="Physiological uptake only"
-          bind:checked={d.physiologicalUptakeOnly}
-        /> Physiological uptake only</label
-      >
-      <label
-        ><CheckboxInput label="Incidental finding" bind:checked={d.incidentalFinding} /> Incidental finding</label
-      >
+      <label>
+        <CheckboxInput label="Hypermetabolic lesion" bind:checked={d.hypermetabolicLesion} /> Hypermetabolic
+        lesion
+      </label>
+      <label>
+        <CheckboxInput label="Nodal uptake" bind:checked={d.nodalUptake} /> Nodal uptake
+      </label>
+      <label>
+        <CheckboxInput label="Distant metastasis" bind:checked={d.distantMetastasis} /> Distant metastasis
+      </label>
+      <label>
+        <CheckboxInput label="No abnormal uptake" bind:checked={d.noAbnormalUptake} /> No abnormal uptake
+      </label>
+      <label>
+        <CheckboxInput label="Physiological uptake only" bind:checked={d.physiologicalUptakeOnly} /> Physiological
+        uptake only
+      </label>
+      <label>
+        <CheckboxInput label="Incidental finding" bind:checked={d.incidentalFinding} /> Incidental finding
+      </label>
     </CheckboxGroup>
   </Field>
 

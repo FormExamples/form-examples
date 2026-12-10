@@ -33,20 +33,24 @@
 <div class="min-h-screen bg-base-200 text-base-content">
   <nav class="border-b border-base-300 bg-base-100 shadow-sm no-print">
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
-      <a href="/otorhinolaryngology-waiting-list-card/" class="text-lg font-bold text-base-content"
-        >Otorhinolaryngology Waiting List Card</a
-      >
+      <a href="/otorhinolaryngology-waiting-list-card/" class="text-lg font-bold text-base-content">
+        Otorhinolaryngology Waiting List Card
+      </a>
       <div class="flex items-center gap-1">
         <a href="/otorhinolaryngology-waiting-list-card/" class={navClass('/')}>Welcome</a>
 
         <a
           href="/otorhinolaryngology-waiting-list-card/otorhinolaryngology-waiting-list-cards/new"
-          class={navClass('/otorhinolaryngology-waiting-list-cards/new')}>New card</a
+          class={navClass('/otorhinolaryngology-waiting-list-cards/new')}
         >
+          New card
+        </a>
         <a
           href="/otorhinolaryngology-waiting-list-card/otorhinolaryngology-waiting-list-cards"
-          class={navClass('/otorhinolaryngology-waiting-list-cards')}>Dashboard</a
+          class={navClass('/otorhinolaryngology-waiting-list-cards')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

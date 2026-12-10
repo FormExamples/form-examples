@@ -37,9 +37,9 @@
         </div>
         <div class="grid grid-cols-1 gap-x-4 sm:grid-cols-2">
           <div class="mb-3">
-            <label for="personName-{i}" class="mb-1 block text-sm font-medium text-base-content/70"
-              >Name</label
-            >
+            <label for="personName-{i}" class="mb-1 block text-sm font-medium text-base-content/70">
+              Name
+            </label>
             <input
               id="personName-{i}"
               type="text"
@@ -51,8 +51,10 @@
           <div class="mb-3">
             <label
               for="personRelation-{i}"
-              class="mb-1 block text-sm font-medium text-base-content/70">Relationship</label
+              class="mb-1 block text-sm font-medium text-base-content/70"
             >
+              Relationship
+            </label>
             <input
               id="personRelation-{i}"
               type="text"
@@ -62,9 +64,9 @@
             />
           </div>
           <div class="mb-3">
-            <label for="personTel-{i}" class="mb-1 block text-sm font-medium text-base-content/70"
-              >Telephone</label
-            >
+            <label for="personTel-{i}" class="mb-1 block text-sm font-medium text-base-content/70">
+              Telephone
+            </label>
             <input
               id="personTel-{i}"
               type="text"
@@ -74,9 +76,12 @@
             />
           </div>
           <div class="mb-3">
-            <label for="personEmail-{i}" class="mb-1 block text-sm font-medium text-base-content/70"
-              >Email</label
+            <label
+              for="personEmail-{i}"
+              class="mb-1 block text-sm font-medium text-base-content/70"
             >
+              Email
+            </label>
             <input
               id="personEmail-{i}"
               type="text"
@@ -87,9 +92,9 @@
           </div>
         </div>
         <div class="mb-1">
-          <label for="personRole-{i}" class="mb-1 block text-sm font-medium text-base-content/70"
-            >Role in your care</label
-          >
+          <label for="personRole-{i}" class="mb-1 block text-sm font-medium text-base-content/70">
+            Role in your care
+          </label>
           <input
             id="personRole-{i}"
             type="text"
@@ -118,23 +123,23 @@
 
   <div class="mt-6 border-t border-base-300 pt-4">
     <h3 class="mb-3 text-sm font-semibold text-base-content/70">Pets</h3>
-    <Field label="Details of any pets" inputId="petsDetails"
-      ><TextAreaInput
+    <Field label="Details of any pets" inputId="petsDetails">
+      <TextAreaInput
         id="petsDetails"
         label="Details of any pets"
         rows={2}
         placeholder="e.g. Labrador called Rosie, 5 years old..."
         bind:value={p.petsDetails}
-      /></Field
-    >
-    <Field label="Pet care arrangements" inputId="petCareArrangements"
-      ><TextAreaInput
+      />
+    </Field>
+    <Field label="Pet care arrangements" inputId="petCareArrangements">
+      <TextAreaInput
         id="petCareArrangements"
         label="Pet care arrangements"
         rows={2}
         placeholder="Who will care for your pets if you are unable to?"
         bind:value={p.petCareArrangements}
-      /></Field
-    >
+      />
+    </Field>
   </div>
 </Fieldset>

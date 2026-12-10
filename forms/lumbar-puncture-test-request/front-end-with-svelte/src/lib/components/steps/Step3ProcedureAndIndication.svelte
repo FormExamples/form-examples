@@ -34,9 +34,9 @@
       <option value="suspected-subarachnoid-haemorrhage">Suspected subarachnoid haemorrhage</option>
       <option value="suspected-multiple-sclerosis">Suspected multiple sclerosis</option>
       <option value="suspected-guillain-barre">Suspected Guillain-Barré</option>
-      <option value="idiopathic-intracranial-hypertension"
-        >Idiopathic intracranial hypertension</option
-      >
+      <option value="idiopathic-intracranial-hypertension">
+        Idiopathic intracranial hypertension
+      </option>
       <option value="suspected-cns-malignancy">Suspected CNS malignancy</option>
       <option value="cns-infection">CNS infection</option>
       <option value="other">Other</option>

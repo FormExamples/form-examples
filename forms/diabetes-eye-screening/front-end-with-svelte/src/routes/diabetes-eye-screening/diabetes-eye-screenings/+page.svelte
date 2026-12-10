@@ -108,8 +108,10 @@
     <a
       href="/diabetes-eye-screening/diabetes-eye-screenings/new"
       class="button"
-      data-variant="primary">New screening</a
+      data-variant="primary"
     >
+      New screening
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

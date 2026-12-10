@@ -31,32 +31,32 @@
   <Field label="Do you have lactose intolerance?">
     <RadioGroup label="Lactose intolerance">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="lactoseIntolerance"
             value={opt.value}
             bind:group={f.lactoseIntolerance}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
   <Field label="Do you have gluten intolerance / coeliac disease?">
     <RadioGroup label="Gluten intolerance">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="glutenIntolerance"
             value={opt.value}
             bind:group={f.glutenIntolerance}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -64,16 +64,16 @@
   <Field label="Has formal food-allergy testing been done?">
     <RadioGroup label="Allergy testing done">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="allergyTestingDone"
             value={opt.value}
             bind:group={f.allergyTestingDone}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

@@ -50,16 +50,16 @@
   <Field label="Travel planned?">
     <RadioGroup label="Travel planned?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="travelPlanned"
             value={opt.value}
             bind:group={t.travelPlanned}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -82,16 +82,16 @@
         <Field label={vac.label}>
           <RadioGroup label={vac.label}>
             {#each yesNoUnknown as opt (opt.value)}
-              <label
-                ><input
+              <label>
+                <input
                   type="radio"
                   class="radio-input"
                   name={vac.key}
                   value={opt.value}
                   bind:group={generic[vac.key]}
                 />
-                {opt.label}</label
-              >
+                {opt.label}
+              </label>
             {/each}
           </RadioGroup>
         </Field>
@@ -111,16 +111,16 @@
       <Field label="Yellow fever certificate held?">
         <RadioGroup label="Yellow fever certificate held?">
           {#each yesNo as opt (opt.value)}
-            <label
-              ><input
+            <label>
+              <input
                 type="radio"
                 class="radio-input"
                 name="yfCert"
                 value={opt.value}
                 bind:group={t.yellowFeverCertificate}
               />
-              {opt.label}</label
-            >
+              {opt.label}
+            </label>
           {/each}
         </RadioGroup>
       </Field>

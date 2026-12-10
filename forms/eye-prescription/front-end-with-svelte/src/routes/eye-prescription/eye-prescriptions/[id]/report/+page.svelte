@@ -56,8 +56,10 @@
       <Button data-variant="secondary" onclick={() => window.print()}>Print</Button>
       <Button
         data-variant="secondary"
-        onclick={() => goto(`/eye-prescription/eye-prescriptions/${id}`)}>Edit</Button
+        onclick={() => goto(`/eye-prescription/eye-prescriptions/${id}`)}
       >
+        Edit
+      </Button>
     </div>
   </div>
 </header>
@@ -67,16 +69,12 @@
   <div class="mb-6 rounded-xl border-2 p-6 text-center {complexityColor(effective)}">
     <div class="text-3xl font-bold">{complexityLabel(effective)} prescription</div>
     <div class="mt-2 flex justify-center gap-6 text-sm">
-      <span
-        >Right: {classLabel(result.rightEyeSphereClass)} / {classLabel(
-          result.rightEyeCylinderClass
-        )}</span
-      >
-      <span
-        >Left: {classLabel(result.leftEyeSphereClass)} / {classLabel(
-          result.leftEyeCylinderClass
-        )}</span
-      >
+      <span>
+        Right: {classLabel(result.rightEyeSphereClass)} / {classLabel(result.rightEyeCylinderClass)}
+      </span>
+      <span>
+        Left: {classLabel(result.leftEyeSphereClass)} / {classLabel(result.leftEyeCylinderClass)}
+      </span>
     </div>
     {#if data.grade.overrideComplexity}
       <div class="mt-2 text-sm opacity-75">
@@ -106,11 +104,11 @@
           <td class="py-2 pr-4">{fmtDioptres(data.rightEye.cylinderDiopters)}</td>
           <td class="py-2 pr-4">{data.rightEye.axisDegrees ?? '—'}</td>
           <td class="py-2 pr-4">{fmtDioptres(data.rightEye.additionDiopters)}</td>
-          <td class="py-2"
-            >{data.rightEye.prismHorizontalDiopters || data.rightEye.prismVerticalDiopters
+          <td class="py-2">
+            {data.rightEye.prismHorizontalDiopters || data.rightEye.prismVerticalDiopters
               ? 'Yes'
-              : '—'}</td
-          >
+              : '—'}
+          </td>
         </tr>
         <tr>
           <td class="py-2 pr-4 font-medium">Left (OS)</td>
@@ -118,11 +116,11 @@
           <td class="py-2 pr-4">{fmtDioptres(data.leftEye.cylinderDiopters)}</td>
           <td class="py-2 pr-4">{data.leftEye.axisDegrees ?? '—'}</td>
           <td class="py-2 pr-4">{fmtDioptres(data.leftEye.additionDiopters)}</td>
-          <td class="py-2"
-            >{data.leftEye.prismHorizontalDiopters || data.leftEye.prismVerticalDiopters
+          <td class="py-2">
+            {data.leftEye.prismHorizontalDiopters || data.leftEye.prismVerticalDiopters
               ? 'Yes'
-              : '—'}</td
-          >
+              : '—'}
+          </td>
         </tr>
       </tbody>
     </table>

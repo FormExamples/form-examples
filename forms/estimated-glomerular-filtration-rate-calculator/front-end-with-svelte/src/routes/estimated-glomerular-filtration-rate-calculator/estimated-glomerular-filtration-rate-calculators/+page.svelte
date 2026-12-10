@@ -98,8 +98,10 @@
     <a
       href="/estimated-glomerular-filtration-rate-calculator/estimated-glomerular-filtration-rate-calculators/new"
       class="button"
-      data-variant="primary">New calculation</a
+      data-variant="primary"
     >
+      New calculation
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

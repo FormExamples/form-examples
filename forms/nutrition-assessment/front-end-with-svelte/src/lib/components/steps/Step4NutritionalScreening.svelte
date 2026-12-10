@@ -37,16 +37,16 @@
   <Field label="Step 1: Body Mass Index (BMI) category">
     <RadioGroup label="BMI category">
       {#each bmiOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="bmiCategory"
             value={opt.value}
             bind:group={s.bmiCategory}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -54,16 +54,16 @@
   <Field label="Step 2: Unplanned weight loss in the past 3-6 months">
     <RadioGroup label="Weight loss category">
       {#each weightLossOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="weightLossCategory"
             value={opt.value}
             bind:group={s.weightLossCategory}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -71,16 +71,16 @@
   <Field label="Step 3: Acute disease effect">
     <RadioGroup label="Acute disease effect">
       {#each acuteOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="acuteDisease"
             value={opt.value}
             bind:group={s.acuteDisease}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -88,16 +88,16 @@
   <Field label="Has there been any other unintentional weight loss not captured above?">
     <RadioGroup label="Other unintentional weight loss">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="unintentionalWeightLoss"
             value={opt.value}
             bind:group={s.unintentionalWeightLoss}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -105,16 +105,16 @@
   <Field label="Has appetite been reduced in the past 7 days?">
     <RadioGroup label="Reduced appetite (7 days)">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="reducedAppetite7Days"
             value={opt.value}
             bind:group={s.reducedAppetite7Days}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

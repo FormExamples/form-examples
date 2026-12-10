@@ -28,29 +28,33 @@
     <Field label="Upper limb - Left" inputId="strengthUL">
       <Select id="strengthUL" label="Upper limb left" bind:value={m.strengthUpperLeft}>
         <option value="">-- Select --</option>
-        {#each strengthOptions as opt (opt.value)}<option value={opt.value}>{opt.label}</option
-          >{/each}
+        {#each strengthOptions as opt (opt.value)}<option value={opt.value}>
+            {opt.label}
+          </option>{/each}
       </Select>
     </Field>
     <Field label="Upper limb - Right" inputId="strengthUR">
       <Select id="strengthUR" label="Upper limb right" bind:value={m.strengthUpperRight}>
         <option value="">-- Select --</option>
-        {#each strengthOptions as opt (opt.value)}<option value={opt.value}>{opt.label}</option
-          >{/each}
+        {#each strengthOptions as opt (opt.value)}<option value={opt.value}>
+            {opt.label}
+          </option>{/each}
       </Select>
     </Field>
     <Field label="Lower limb - Left" inputId="strengthLL">
       <Select id="strengthLL" label="Lower limb left" bind:value={m.strengthLowerLeft}>
         <option value="">-- Select --</option>
-        {#each strengthOptions as opt (opt.value)}<option value={opt.value}>{opt.label}</option
-          >{/each}
+        {#each strengthOptions as opt (opt.value)}<option value={opt.value}>
+            {opt.label}
+          </option>{/each}
       </Select>
     </Field>
     <Field label="Lower limb - Right" inputId="strengthLR">
       <Select id="strengthLR" label="Lower limb right" bind:value={m.strengthLowerRight}>
         <option value="">-- Select --</option>
-        {#each strengthOptions as opt (opt.value)}<option value={opt.value}>{opt.label}</option
-          >{/each}
+        {#each strengthOptions as opt (opt.value)}<option value={opt.value}>
+            {opt.label}
+          </option>{/each}
       </Select>
     </Field>
   </div>
@@ -116,15 +120,15 @@
   <Field label="Coordination normal?">
     <RadioGroup label="Coordination">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="coordination"
             value={opt.value}
             bind:group={m.coordination}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

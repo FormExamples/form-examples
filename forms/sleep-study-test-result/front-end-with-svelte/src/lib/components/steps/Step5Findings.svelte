@@ -33,30 +33,31 @@
 
   <Field label="Structured findings">
     <CheckboxGroup label="Structured findings">
-      <label
-        ><CheckboxInput label="Obstructive sleep apnoea" bind:checked={d.obstructiveSleepApnoea} /> Obstructive
-        sleep apnoea</label
-      >
-      <label
-        ><CheckboxInput label="Central sleep apnoea" bind:checked={d.centralSleepApnoea} /> Central sleep
-        apnoea</label
-      >
-      <label
-        ><CheckboxInput label="Periodic limb movements" bind:checked={d.periodicLimbMovements} /> Periodic
-        limb movements</label
-      >
-      <label
-        ><CheckboxInput
+      <label>
+        <CheckboxInput label="Obstructive sleep apnoea" bind:checked={d.obstructiveSleepApnoea} /> Obstructive
+        sleep apnoea
+      </label>
+      <label>
+        <CheckboxInput label="Central sleep apnoea" bind:checked={d.centralSleepApnoea} /> Central sleep
+        apnoea
+      </label>
+      <label>
+        <CheckboxInput label="Periodic limb movements" bind:checked={d.periodicLimbMovements} /> Periodic
+        limb movements
+      </label>
+      <label>
+        <CheckboxInput
           label="Nocturnal hypoventilation"
           bind:checked={d.nocturnalHypoventilation}
-        /> Nocturnal hypoventilation</label
-      >
-      <label
-        ><CheckboxInput label="Significant desaturation" bind:checked={d.significantDesaturation} /> Significant
-        desaturation</label
-      >
-      <label><CheckboxInput label="Normal study" bind:checked={d.normalStudy} /> Normal study</label
-      >
+        /> Nocturnal hypoventilation
+      </label>
+      <label>
+        <CheckboxInput label="Significant desaturation" bind:checked={d.significantDesaturation} /> Significant
+        desaturation
+      </label>
+      <label>
+        <CheckboxInput label="Normal study" bind:checked={d.normalStudy} /> Normal study
+      </label>
     </CheckboxGroup>
   </Field>
 

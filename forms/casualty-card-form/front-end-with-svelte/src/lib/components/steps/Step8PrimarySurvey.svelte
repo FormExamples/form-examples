@@ -158,9 +158,9 @@
       <span class="font-medium">GCS Total:</span>
       {gcsTotal}/15
       {#if gcsTotal <= 8}
-        <span class="ml-2 rounded bg-error/10 px-2 py-0.5 text-xs font-bold text-error"
-          >Unconscious — consider airway</span
-        >
+        <span class="ml-2 rounded bg-error/10 px-2 py-0.5 text-xs font-bold text-error">
+          Unconscious — consider airway
+        </span>
       {/if}
     </div>
   {/if}

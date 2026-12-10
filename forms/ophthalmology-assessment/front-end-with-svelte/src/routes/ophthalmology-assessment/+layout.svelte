@@ -33,19 +33,23 @@
 <div class="min-h-screen bg-base-200 text-base-content">
   <nav class="border-b border-base-300 bg-base-100 shadow-sm no-print">
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
-      <a href="/ophthalmology-assessment/" class="text-lg font-bold text-base-content"
-        >Ophthalmology Assessment</a
-      >
+      <a href="/ophthalmology-assessment/" class="text-lg font-bold text-base-content">
+        Ophthalmology Assessment
+      </a>
       <div class="flex items-center gap-1">
         <a href="/ophthalmology-assessment/" class={navClass('/')}>Welcome</a>
         <a
           href="/ophthalmology-assessment/ophthalmology-assessments/new"
-          class={navClass('/ophthalmology-assessments/new')}>New assessment</a
+          class={navClass('/ophthalmology-assessments/new')}
         >
+          New assessment
+        </a>
         <a
           href="/ophthalmology-assessment/ophthalmology-assessments"
-          class={navClass('/ophthalmology-assessments')}>Dashboard</a
+          class={navClass('/ophthalmology-assessments')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

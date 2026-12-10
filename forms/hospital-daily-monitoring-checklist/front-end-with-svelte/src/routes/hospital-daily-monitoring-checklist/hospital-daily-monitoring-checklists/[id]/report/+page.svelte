@@ -47,8 +47,9 @@
         data-variant="secondary"
         onclick={() =>
           goto(`/hospital-daily-monitoring-checklist/hospital-daily-monitoring-checklists/${id}`)}
-        >Edit</Button
       >
+        Edit
+      </Button>
     </div>
   </div>
 </header>
@@ -181,8 +182,10 @@
                 <span
                   class="rounded border px-2 py-0.5 text-xs font-semibold {statusColor(
                     response?.status ?? ''
-                  )}">{statusLabel(response?.status ?? '')}</span
+                  )}"
                 >
+                  {statusLabel(response?.status ?? '')}
+                </span>
               </td>
               <td class="py-1.5">{response?.remarks || '—'}</td>
             </tr>

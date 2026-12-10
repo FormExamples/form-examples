@@ -42,16 +42,16 @@
     <Field label={q.label}>
       <RadioGroup label={q.label}>
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name={q.name}
               value={opt.value}
               bind:group={l[q.key]}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -60,8 +60,9 @@
   <Field label="Exercise Level" inputId="exercise">
     <Select id="exercise" label="Exercise level" bind:value={l.exercise}>
       <option value="">-- Select --</option>
-      {#each exerciseOptions as opt (opt.value)}<option value={opt.value}>{opt.label}</option
-        >{/each}
+      {#each exerciseOptions as opt (opt.value)}<option value={opt.value}>
+          {opt.label}
+        </option>{/each}
     </Select>
   </Field>
 
@@ -79,16 +80,16 @@
   <Field label="Taking folic acid">
     <RadioGroup label="Folic acid">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="folicAcid"
             value={opt.value}
             bind:group={l.folicAcid}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

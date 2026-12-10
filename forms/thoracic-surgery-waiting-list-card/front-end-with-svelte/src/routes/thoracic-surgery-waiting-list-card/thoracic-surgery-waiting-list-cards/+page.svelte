@@ -89,8 +89,10 @@
     <a
       href="/thoracic-surgery-waiting-list-card/thoracic-surgery-waiting-list-cards/new"
       class="button"
-      data-variant="primary">New card</a
+      data-variant="primary"
     >
+      New card
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

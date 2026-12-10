@@ -76,8 +76,9 @@
         <Button
           data-variant="secondary"
           onclick={() => goto(`/rockall-score-for-upper-gastrointestinal-bleeding/${plural}/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -139,11 +140,11 @@
         <tbody>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">Age</td>
-            <td class="py-2 pr-4"
-              >{data.identification.ageYears === null
+            <td class="py-2 pr-4">
+              {data.identification.ageYears === null
                 ? 'Not recorded'
-                : `${data.identification.ageYears} years`}</td
-            >
+                : `${data.identification.ageYears} years`}
+            </td>
             <td class="py-2">{result.agePoints} pt</td>
           </tr>
           <tr class="border-b border-base-200">
@@ -153,9 +154,9 @@
           </tr>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">Comorbidity</td>
-            <td class="py-2 pr-4"
-              >{comorbidityLabel(data.comorbidityStep.comorbidity) || 'Not recorded'}</td
-            >
+            <td class="py-2 pr-4">
+              {comorbidityLabel(data.comorbidityStep.comorbidity) || 'Not recorded'}
+            </td>
             <td class="py-2">{result.comorbidityPoints} pt</td>
           </tr>
           <tr class="border-b border-base-200 font-semibold">
@@ -166,8 +167,9 @@
           {#if result.endoscopyDone}
             <tr class="border-b border-base-200">
               <td class="py-2 pr-4">Diagnosis</td>
-              <td class="py-2 pr-4">{diagnosisLabel(data.endoscopy.diagnosis) || 'Not recorded'}</td
-              >
+              <td class="py-2 pr-4">
+                {diagnosisLabel(data.endoscopy.diagnosis) || 'Not recorded'}
+              </td>
               <td class="py-2">{result.diagnosisPoints} pt</td>
             </tr>
             <tr class="border-b border-base-200">
@@ -183,10 +185,9 @@
           {:else}
             <tr class="border-b border-base-200">
               <td class="py-2 pr-4">Endoscopy</td>
-              <td class="py-2 pr-4"
-                >{endoscopyPerformedLabel(data.endoscopy.endoscopyPerformed) ||
-                  'Not yet performed'}</td
-              >
+              <td class="py-2 pr-4">
+                {endoscopyPerformedLabel(data.endoscopy.endoscopyPerformed) || 'Not yet performed'}
+              </td>
               <td class="py-2">—</td>
             </tr>
           {/if}

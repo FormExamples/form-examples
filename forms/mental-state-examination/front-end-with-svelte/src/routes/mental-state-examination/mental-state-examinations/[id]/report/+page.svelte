@@ -68,8 +68,9 @@
         <Button
           data-variant="secondary"
           onclick={() => goto(`/mental-state-examination/mental-state-examinations/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -137,8 +138,10 @@
                 <span
                   class="rounded-full border px-2 py-0.5 text-xs font-bold {documentedColor(
                     d.documented
-                  )}">{d.documented ? 'Documented' : 'Outstanding'}</span
+                  )}"
                 >
+                  {d.documented ? 'Documented' : 'Outstanding'}
+                </span>
               </td>
             </tr>
           {/each}

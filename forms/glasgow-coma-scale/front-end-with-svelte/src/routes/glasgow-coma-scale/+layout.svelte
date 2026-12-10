@@ -38,11 +38,13 @@
         <a href="/glasgow-coma-scale/" class={navClass('/')}>Welcome</a>
         <a
           href="/glasgow-coma-scale/glasgow-coma-scales/new"
-          class={navClass('/glasgow-coma-scales/new')}>New assessment</a
+          class={navClass('/glasgow-coma-scales/new')}
         >
-        <a href="/glasgow-coma-scale/glasgow-coma-scales" class={navClass('/glasgow-coma-scales')}
-          >Dashboard</a
-        >
+          New assessment
+        </a>
+        <a href="/glasgow-coma-scale/glasgow-coma-scales" class={navClass('/glasgow-coma-scales')}>
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

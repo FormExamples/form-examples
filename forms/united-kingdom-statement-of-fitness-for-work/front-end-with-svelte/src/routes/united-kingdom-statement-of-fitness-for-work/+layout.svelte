@@ -37,18 +37,24 @@
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
       <a
         href="/united-kingdom-statement-of-fitness-for-work/"
-        class="text-lg font-bold text-base-content">UK Statement of Fitness for Work</a
+        class="text-lg font-bold text-base-content"
       >
+        UK Statement of Fitness for Work
+      </a>
       <div class="flex items-center gap-1">
         <a href="/united-kingdom-statement-of-fitness-for-work/" class={navClass('/')}>Welcome</a>
         <a
           href="/united-kingdom-statement-of-fitness-for-work/{plural}/new"
-          class={navClass(`/${plural}/new`)}>New fit note</a
+          class={navClass(`/${plural}/new`)}
         >
+          New fit note
+        </a>
         <a
           href="/united-kingdom-statement-of-fitness-for-work/{plural}"
-          class={navClass(`/${plural}`)}>Dashboard</a
+          class={navClass(`/${plural}`)}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

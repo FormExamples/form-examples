@@ -24,16 +24,16 @@
   <Field label="Referral source">
     <RadioGroup label="Referral source">
       {#each reasonOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="reason"
             value={opt.value}
             bind:group={r.reason}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

@@ -33,20 +33,24 @@
 <div class="min-h-screen bg-base-200 text-base-content">
   <nav class="border-b border-base-300 bg-base-100 shadow-sm no-print">
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
-      <a href="/medication-reconciliation/" class="text-lg font-bold text-base-content"
-        >Medication Reconciliation</a
-      >
+      <a href="/medication-reconciliation/" class="text-lg font-bold text-base-content">
+        Medication Reconciliation
+      </a>
       <div class="flex items-center gap-1">
         <a href="/medication-reconciliation/" class={navClass('/')}>Welcome</a>
 
         <a
           href="/medication-reconciliation/medication-reconciliations/new"
-          class={navClass('/medication-reconciliations/new')}>New reconciliation</a
+          class={navClass('/medication-reconciliations/new')}
         >
+          New reconciliation
+        </a>
         <a
           href="/medication-reconciliation/medication-reconciliations"
-          class={navClass('/medication-reconciliations')}>Dashboard</a
+          class={navClass('/medication-reconciliations')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

@@ -80,8 +80,10 @@
     <a
       href="/united-kingdom-council-tax-discount-application/united-kingdom-council-tax-discount-applications/new"
       class="button"
-      data-variant="primary">New application</a
+      data-variant="primary"
     >
+      New application
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

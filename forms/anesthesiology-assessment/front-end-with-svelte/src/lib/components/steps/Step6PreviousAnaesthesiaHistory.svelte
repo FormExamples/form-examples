@@ -21,25 +21,25 @@
 
   <Field label="Previous anaesthetic complications">
     <div class="check-grid">
-      <label class="check-row"
-        ><CheckboxInput label="Difficult intubation" bind:checked={d.difficultIntubation} /> Difficult
-        intubation</label
-      >
-      <label class="check-row"
-        ><CheckboxInput label="PONV" bind:checked={d.ponv} /> Post-op nausea / vomiting</label
-      >
-      <label class="check-row"
-        ><CheckboxInput label="Awareness" bind:checked={d.awareness} /> Awareness under anaesthesia</label
-      >
-      <label class="check-row"
-        ><CheckboxInput label="Slow recovery" bind:checked={d.slowRecovery} /> Slow recovery</label
-      >
-      <label class="check-row"
-        ><CheckboxInput label="Allergic reaction" bind:checked={d.allergicReaction} /> Allergic reaction</label
-      >
-      <label class="check-row"
-        ><CheckboxInput label="Other complication" bind:checked={d.otherComplication} /> Other complication</label
-      >
+      <label class="check-row">
+        <CheckboxInput label="Difficult intubation" bind:checked={d.difficultIntubation} /> Difficult
+        intubation
+      </label>
+      <label class="check-row">
+        <CheckboxInput label="PONV" bind:checked={d.ponv} /> Post-op nausea / vomiting
+      </label>
+      <label class="check-row">
+        <CheckboxInput label="Awareness" bind:checked={d.awareness} /> Awareness under anaesthesia
+      </label>
+      <label class="check-row">
+        <CheckboxInput label="Slow recovery" bind:checked={d.slowRecovery} /> Slow recovery
+      </label>
+      <label class="check-row">
+        <CheckboxInput label="Allergic reaction" bind:checked={d.allergicReaction} /> Allergic reaction
+      </label>
+      <label class="check-row">
+        <CheckboxInput label="Other complication" bind:checked={d.otherComplication} /> Other complication
+      </label>
     </div>
   </Field>
 

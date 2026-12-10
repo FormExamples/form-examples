@@ -38,20 +38,25 @@
       <a
         href="/predicting-risk-of-cardiovascular-disease-events/"
         class="text-lg font-bold text-base-content"
-        >Predicting Risk of Cardiovascular Disease Events</a
       >
+        Predicting Risk of Cardiovascular Disease Events
+      </a>
       <div class="flex items-center gap-1">
-        <a href="/predicting-risk-of-cardiovascular-disease-events/" class={navClass('/')}
-          >Welcome</a
-        >
+        <a href="/predicting-risk-of-cardiovascular-disease-events/" class={navClass('/')}>
+          Welcome
+        </a>
         <a
           href="/predicting-risk-of-cardiovascular-disease-events/{plural}/new"
-          class={navClass(`/${plural}/new`)}>New assessment</a
+          class={navClass(`/${plural}/new`)}
         >
+          New assessment
+        </a>
         <a
           href="/predicting-risk-of-cardiovascular-disease-events/{plural}"
-          class={navClass(`/${plural}`)}>Dashboard</a
+          class={navClass(`/${plural}`)}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

@@ -45,16 +45,16 @@
   <Field label="Prior ENT surgery?">
     <RadioGroup label="Prior ENT surgery?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="priorEntSurgery"
             value={opt.value}
             bind:group={p.priorEntSurgery}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -74,16 +74,16 @@
     <Field label={cond.label}>
       <RadioGroup label={cond.label}>
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name={cond.name}
               value={opt.value}
               bind:group={p[cond.key]}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>

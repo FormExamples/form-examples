@@ -30,60 +30,60 @@
   <Field label="Rheumatoid Factor (RF)">
     <RadioGroup label="Rheumatoid factor">
       {#each posNegOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="rheumatoidFactor"
             value={opt.value}
             bind:group={d.rheumatoidFactor}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
   <Field label="Anti-CCP Antibodies">
     <RadioGroup label="Anti-CCP">
       {#each posNegOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="antiCCP"
             value={opt.value}
             bind:group={d.antiCCP}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
   <Field label="ANA">
     <RadioGroup label="ANA">
       {#each posNegOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="ana"
             value={opt.value}
             bind:group={d.ana}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
   <Field label="HLA-B27">
     <RadioGroup label="HLA-B27">
       {#each posNegOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="hlaB27"
             value={opt.value}
             bind:group={d.hlaB27}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

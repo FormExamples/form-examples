@@ -35,18 +35,24 @@
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
       <a
         href="/grace-score-for-acute-coronary-syndrome/"
-        class="text-lg font-bold text-base-content">GRACE ACS</a
+        class="text-lg font-bold text-base-content"
       >
+        GRACE ACS
+      </a>
       <div class="flex items-center gap-1">
         <a href="/grace-score-for-acute-coronary-syndrome/" class={navClass('/')}>Welcome</a>
         <a
           href="/grace-score-for-acute-coronary-syndrome/grace-scores-for-acute-coronary-syndrome/new"
-          class={navClass('/grace-scores-for-acute-coronary-syndrome/new')}>New assessment</a
+          class={navClass('/grace-scores-for-acute-coronary-syndrome/new')}
         >
+          New assessment
+        </a>
         <a
           href="/grace-score-for-acute-coronary-syndrome/grace-scores-for-acute-coronary-syndrome"
-          class={navClass('/grace-scores-for-acute-coronary-syndrome')}>Dashboard</a
+          class={navClass('/grace-scores-for-acute-coronary-syndrome')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

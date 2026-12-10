@@ -17,16 +17,16 @@
   <Field label="Self-injurious behaviour?">
     <RadioGroup label="Self-injurious behaviour?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="selfInjurious"
             value={opt.value}
             bind:group={b.selfInjurious}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -34,16 +34,16 @@
   <Field label="Aggression toward others?">
     <RadioGroup label="Aggression toward others?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="aggression"
             value={opt.value}
             bind:group={b.aggression}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -51,16 +51,16 @@
   <Field label="Property damage?">
     <RadioGroup label="Property damage?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="propertyDamage"
             value={opt.value}
             bind:group={b.propertyDamage}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -68,16 +68,16 @@
   <Field label="Absconding?">
     <RadioGroup label="Absconding?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="absconding"
             value={opt.value}
             bind:group={b.absconding}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -85,16 +85,16 @@
   <Field label="Inappropriate sexualised behaviour?">
     <RadioGroup label="Inappropriate sexualised behaviour?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="sexualisedBehaviour"
             value={opt.value}
             bind:group={b.sexualisedBehaviour}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -122,16 +122,16 @@
   <Field label="Is there a positive behaviour support plan?">
     <RadioGroup label="Is there a positive behaviour support plan?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="hasBehaviourSupportPlan"
             value={opt.value}
             bind:group={b.hasBehaviourSupportPlan}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -139,16 +139,16 @@
   <Field label="Does the person receive PRN (as-required) sedative or psychotropic medication?">
     <RadioGroup label="Does the person receive PRN medication?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="usesPrn"
             value={opt.value}
             bind:group={b.usesPrn}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

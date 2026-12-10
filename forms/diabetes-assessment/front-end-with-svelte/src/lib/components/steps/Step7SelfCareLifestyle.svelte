@@ -38,16 +38,16 @@
     <Field label="Carbohydrate Counting">
       <RadioGroup label="Carbohydrate Counting">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="carbCounting"
               value={opt.value}
               bind:group={d.carbCounting}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>

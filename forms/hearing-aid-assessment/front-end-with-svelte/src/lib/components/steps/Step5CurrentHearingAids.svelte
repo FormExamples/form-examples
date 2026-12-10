@@ -27,9 +27,9 @@
   <p class="hint">Information about any hearing aids you currently use.</p>
 
   <Field label="Do you currently wear hearing aids?" required>
-    <RadioGroup label="Currently wears hearing aids"
-      >{#each yesNo as opt (opt.value)}<label
-          ><input
+    <RadioGroup label="Currently wears hearing aids">
+      {#each yesNo as opt (opt.value)}<label>
+          <input
             type="radio"
             class="radio-input"
             name="hasHearingAids"
@@ -37,9 +37,9 @@
             bind:group={ha.hasHearingAids}
             required
           />
-          {opt.label}</label
-        >{/each}</RadioGroup
-    >
+          {opt.label}
+        </label>{/each}
+    </RadioGroup>
   </Field>
 
   {#if ha.hasHearingAids === 'yes'}
@@ -85,18 +85,18 @@
     </Field>
 
     <Field label="How satisfied are you with your current hearing aids?">
-      <RadioGroup label="Satisfaction"
-        >{#each satisfactionOptions as opt (opt.value)}<label
-            ><input
+      <RadioGroup label="Satisfaction">
+        {#each satisfactionOptions as opt (opt.value)}<label>
+            <input
               type="radio"
               class="radio-input"
               name="satisfaction"
               value={opt.value}
               bind:group={ha.satisfaction}
             />
-            {opt.label}</label
-          >{/each}</RadioGroup
-      >
+            {opt.label}
+          </label>{/each}
+      </RadioGroup>
     </Field>
 
     <Field label="Average daily use (hours)" inputId="dailyUseHours">

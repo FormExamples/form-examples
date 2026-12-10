@@ -30,16 +30,16 @@
   <Field label="Do you have any urinary symptoms?">
     <RadioGroup label="Do you have any urinary symptoms?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="hasUrinarySymptoms"
             value={opt.value}
             bind:group={u.hasUrinarySymptoms}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -48,16 +48,16 @@
     <Field label={f.label}>
       <RadioGroup label={f.label}>
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name={f.key}
               value={opt.value}
               bind:group={u[f.key]}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -67,16 +67,16 @@
     <Field label="Is the haematuria cyclical (worse during periods)?">
       <RadioGroup label="Cyclical haematuria?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="haematuriaCyclical"
               value={opt.value}
               bind:group={u.haematuriaCyclical}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>

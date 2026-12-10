@@ -37,18 +37,24 @@
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
       <a
         href="/united-kingdom-maternity-certificate-mat-b1/"
-        class="text-lg font-bold text-base-content">UK Maternity Certificate MAT B1</a
+        class="text-lg font-bold text-base-content"
       >
+        UK Maternity Certificate MAT B1
+      </a>
       <div class="flex items-center gap-1">
         <a href="/united-kingdom-maternity-certificate-mat-b1/" class={navClass('/')}>Welcome</a>
         <a
           href="/united-kingdom-maternity-certificate-mat-b1/{plural}/new"
-          class={navClass(`/${plural}/new`)}>New certificate</a
+          class={navClass(`/${plural}/new`)}
         >
+          New certificate
+        </a>
         <a
           href="/united-kingdom-maternity-certificate-mat-b1/{plural}"
-          class={navClass(`/${plural}`)}>Dashboard</a
+          class={navClass(`/${plural}`)}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

@@ -29,26 +29,26 @@
 
   <Field label="Lower-GI red flags (NICE NG12)">
     <CheckboxGroup label="Lower-GI red flags">
-      <label
-        ><CheckboxInput label="Unexplained weight loss" bind:checked={d.redFlags.weightLoss} /> Unexplained
-        weight loss</label
-      >
-      <label
-        ><CheckboxInput label="Iron-deficiency anaemia" bind:checked={d.redFlags.anaemia} /> Iron-deficiency
-        anaemia</label
-      >
-      <label
-        ><CheckboxInput
+      <label>
+        <CheckboxInput label="Unexplained weight loss" bind:checked={d.redFlags.weightLoss} /> Unexplained
+        weight loss
+      </label>
+      <label>
+        <CheckboxInput label="Iron-deficiency anaemia" bind:checked={d.redFlags.anaemia} /> Iron-deficiency
+        anaemia
+      </label>
+      <label>
+        <CheckboxInput
           label="Palpable abdominal / rectal mass"
           bind:checked={d.redFlags.abdominalMass}
-        /> Palpable abdominal / rectal mass</label
-      >
-      <label
-        ><CheckboxInput
+        /> Palpable abdominal / rectal mass
+      </label>
+      <label>
+        <CheckboxInput
           label="Unexplained rectal bleeding"
           bind:checked={d.redFlags.rectalBleeding}
-        /> Unexplained rectal bleeding</label
-      >
+        /> Unexplained rectal bleeding
+      </label>
     </CheckboxGroup>
   </Field>
 

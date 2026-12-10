@@ -68,8 +68,10 @@
           onclick={() =>
             goto(
               `/medical-haematopoietic-stem-cell-transplant-patients-donors-hla-typing-request/medical-haematopoietic-stem-cell-transplant-patients-donors-hla-typing-requests/${id}`
-            )}>Edit</Button
+            )}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -99,11 +101,11 @@
       <div class="rounded-xl border border-base-300 bg-base-100 p-5">
         <div class="text-sm font-medium text-base-content/70">A · Appropriateness</div>
         <div class="mt-2 flex items-center gap-3">
-          <span class="text-2xl font-bold text-base-content"
-            >{result.appropriatenessScore}<span class="text-base font-normal text-base-content/60">
-              / 9</span
-            ></span
-          >
+          <span class="text-2xl font-bold text-base-content">
+            {result.appropriatenessScore}<span class="text-base font-normal text-base-content/60">
+              / 9
+            </span>
+          </span>
           <span
             class="inline-block rounded-full border px-3 py-1 text-sm {appropriatenessBandColor(
               result.appropriatenessBand

@@ -66,8 +66,10 @@
       <Button data-variant="secondary" onclick={() => window.print()}>Print</Button>
       <Button
         data-variant="secondary"
-        onclick={() => goto(`/medical-operation-note/medical-operation-notes/${id}`)}>Edit</Button
+        onclick={() => goto(`/medical-operation-note/medical-operation-notes/${id}`)}
       >
+        Edit
+      </Button>
     </div>
   </div>
 </header>
@@ -214,8 +216,8 @@
   <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6 text-sm">
     <span class="font-medium text-base-content/70">Signed electronically:</span>
     {data.signOff.electronicSignatureName || '—'}
-    {#if data.signOff.dictationTimestamp}<span class="ml-2 text-base-content/60"
-        >({data.signOff.dictationTimestamp})</span
-      >{/if}
+    {#if data.signOff.dictationTimestamp}<span class="ml-2 text-base-content/60">
+        ({data.signOff.dictationTimestamp})
+      </span>{/if}
   </div>
 </main>

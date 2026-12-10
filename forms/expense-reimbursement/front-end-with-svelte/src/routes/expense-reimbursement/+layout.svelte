@@ -34,19 +34,23 @@
 <div class="min-h-screen bg-base-200 text-base-content">
   <nav class="border-b border-base-300 bg-base-100 shadow-sm no-print">
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
-      <a href="/expense-reimbursement/" class="text-lg font-bold text-base-content"
-        >Expense Reimbursement</a
-      >
+      <a href="/expense-reimbursement/" class="text-lg font-bold text-base-content">
+        Expense Reimbursement
+      </a>
       <div class="flex items-center gap-1">
         <a href="/expense-reimbursement/" class={navClass('/')}>Welcome</a>
         <a
           href="/expense-reimbursement/expense-reimbursements/new"
-          class={navClass('/expense-reimbursements/new')}>New claim</a
+          class={navClass('/expense-reimbursements/new')}
         >
+          New claim
+        </a>
         <a
           href="/expense-reimbursement/expense-reimbursements"
-          class={navClass('/expense-reimbursements')}>Claims dashboard</a
+          class={navClass('/expense-reimbursements')}
         >
+          Claims dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

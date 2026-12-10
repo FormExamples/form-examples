@@ -18,16 +18,16 @@
   <Field label="Previous plastic surgery?">
     <RadioGroup label="Previous plastic surgery?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="previousPlasticSurgery"
             value={opt.value}
             bind:group={d.previousPlasticSurgery}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -44,16 +44,16 @@
   <Field label="Previous general surgery?">
     <RadioGroup label="Previous general surgery?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="previousGeneralSurgery"
             value={opt.value}
             bind:group={d.previousGeneralSurgery}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -70,16 +70,16 @@
   <Field label="History of wound healing problems?">
     <RadioGroup label="History of wound healing problems?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="woundHealingProblems"
             value={opt.value}
             bind:group={d.woundHealingProblems}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -96,16 +96,16 @@
   <Field label="Keloid / hypertrophic scarring tendency?">
     <RadioGroup label="Keloid / hypertrophic scarring tendency?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="keloidScarring"
             value={opt.value}
             bind:group={d.keloidScarring}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -127,16 +127,16 @@
     <Field label="Is diabetes well controlled?">
       <RadioGroup label="Is diabetes well controlled?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="diabetesControlled"
               value={opt.value}
               bind:group={d.diabetesControlled}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -145,16 +145,16 @@
   <Field label="Hypertension?">
     <RadioGroup label="Hypertension?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="hypertension"
             value={opt.value}
             bind:group={d.hypertension}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -162,16 +162,16 @@
   <Field label="Cardiac disease?">
     <RadioGroup label="Cardiac disease?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="cardiacDisease"
             value={opt.value}
             bind:group={d.cardiacDisease}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -188,16 +188,16 @@
   <Field label="Respiratory disease?">
     <RadioGroup label="Respiratory disease?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="respiratoryDisease"
             value={opt.value}
             bind:group={d.respiratoryDisease}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -214,16 +214,16 @@
   <Field label="Autoimmune disease?">
     <RadioGroup label="Autoimmune disease?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="autoimmuneDisease"
             value={opt.value}
             bind:group={d.autoimmuneDisease}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -240,16 +240,16 @@
   <Field label="Bleeding disorder?">
     <RadioGroup label="Bleeding disorder?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="bleedingDisorder"
             value={opt.value}
             bind:group={d.bleedingDisorder}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -266,16 +266,16 @@
   <Field label="Immunosuppressed?">
     <RadioGroup label="Immunosuppressed?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="immunosuppressed"
             value={opt.value}
             bind:group={d.immunosuppressed}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -292,16 +292,16 @@
   <Field label="Cancer history?">
     <RadioGroup label="Cancer history?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="cancerHistory"
             value={opt.value}
             bind:group={d.cancerHistory}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

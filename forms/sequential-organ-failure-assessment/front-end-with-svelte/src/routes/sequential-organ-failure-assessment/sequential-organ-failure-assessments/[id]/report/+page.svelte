@@ -126,8 +126,9 @@
           data-variant="secondary"
           onclick={() =>
             goto(`/sequential-organ-failure-assessment/sequential-organ-failure-assessments/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -198,8 +199,10 @@
                 <span
                   class="rounded-full border px-2 py-0.5 text-xs font-bold {subScoreColor(
                     row.score
-                  )}">{row.score === null ? '—' : row.score}</span
+                  )}"
                 >
+                  {row.score === null ? '—' : row.score}
+                </span>
               </td>
             </tr>
           {/each}

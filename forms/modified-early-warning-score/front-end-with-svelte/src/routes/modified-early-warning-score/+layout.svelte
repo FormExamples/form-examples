@@ -38,11 +38,12 @@
       <a href="/modified-early-warning-score/" class="text-lg font-bold text-base-content">MEWS</a>
       <div class="flex items-center gap-1">
         <a href="/modified-early-warning-score/" class={navClass('/')}>Welcome</a>
-        <a href="/modified-early-warning-score/{plural}/new" class={navClass(`/${plural}/new`)}
-          >New assessment</a
-        >
-        <a href="/modified-early-warning-score/{plural}" class={navClass(`/${plural}`)}>Dashboard</a
-        >
+        <a href="/modified-early-warning-score/{plural}/new" class={navClass(`/${plural}/new`)}>
+          New assessment
+        </a>
+        <a href="/modified-early-warning-score/{plural}" class={navClass(`/${plural}`)}>
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

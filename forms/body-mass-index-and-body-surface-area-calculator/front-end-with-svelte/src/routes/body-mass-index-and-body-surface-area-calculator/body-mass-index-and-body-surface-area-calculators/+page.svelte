@@ -104,8 +104,10 @@
     <a
       href="/body-mass-index-and-body-surface-area-calculator/body-mass-index-and-body-surface-area-calculators/new"
       class="button"
-      data-variant="primary">New calculation</a
+      data-variant="primary"
     >
+      New calculation
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

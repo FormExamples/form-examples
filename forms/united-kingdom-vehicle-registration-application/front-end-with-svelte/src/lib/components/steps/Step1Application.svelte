@@ -22,9 +22,9 @@
       bind:value={a.applicationType}
     >
       <option value="">— Select —</option>
-      <option value="v62-replacement-v5c"
-        >V62: replacement V5C (lost, stolen, destroyed, damaged, or not received)</option
-      >
+      <option value="v62-replacement-v5c">
+        V62: replacement V5C (lost, stolen, destroyed, damaged, or not received)
+      </option>
       <option value="v62-acquired-without-v5c">V62: vehicle acquired without a V5C</option>
       <option value="v55-4-new-vehicle">V55/4: first registration of a new vehicle</option>
       <option value="v55-5-used-vehicle">V55/5: first registration of a used vehicle</option>

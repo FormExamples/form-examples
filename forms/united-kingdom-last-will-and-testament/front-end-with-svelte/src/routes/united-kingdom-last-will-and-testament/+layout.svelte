@@ -33,20 +33,27 @@
 <div class="min-h-screen bg-base-200 text-base-content">
   <nav class="border-b border-base-300 bg-base-100 shadow-sm no-print">
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
-      <a href="/united-kingdom-last-will-and-testament/" class="text-lg font-bold text-base-content"
-        >Will</a
+      <a
+        href="/united-kingdom-last-will-and-testament/"
+        class="text-lg font-bold text-base-content"
       >
+        Will
+      </a>
       <div class="flex items-center gap-1">
         <a href="/united-kingdom-last-will-and-testament/" class={navClass('/')}>Welcome</a>
 
         <a
           href="/united-kingdom-last-will-and-testament/united-kingdom-last-will-and-testaments/new"
-          class={navClass('/united-kingdom-last-will-and-testaments/new')}>New will</a
+          class={navClass('/united-kingdom-last-will-and-testaments/new')}
         >
+          New will
+        </a>
         <a
           href="/united-kingdom-last-will-and-testament/united-kingdom-last-will-and-testaments"
-          class={navClass('/united-kingdom-last-will-and-testaments')}>Dashboard</a
+          class={navClass('/united-kingdom-last-will-and-testaments')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

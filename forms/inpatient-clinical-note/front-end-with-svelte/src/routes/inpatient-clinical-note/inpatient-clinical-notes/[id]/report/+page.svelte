@@ -77,8 +77,9 @@
         <Button
           data-variant="secondary"
           onclick={() => goto(resolve(`inpatient-clinical-note/inpatient-clinical-notes/${id}`))}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -169,8 +170,10 @@
                 <span
                   class="rounded-full border px-2 py-0.5 text-xs font-bold {presentColor(
                     c.present
-                  )}">{c.present ? 'Documented' : 'Absent'}</span
+                  )}"
                 >
+                  {c.present ? 'Documented' : 'Absent'}
+                </span>
               </td>
             </tr>
           {/each}
@@ -198,8 +201,10 @@
               <span
                 class="mt-0.5 rounded border px-2 py-0.5 text-xs font-bold uppercase {acuityColor(
                   r.band || 'stable'
-                )}">{acuityLabel(r.band || 'stable')}</span
+                )}"
               >
+                {acuityLabel(r.band || 'stable')}
+              </span>
               <span>
                 <span class="font-medium">{r.id}:</span>
                 {r.description}

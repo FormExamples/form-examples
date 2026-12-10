@@ -29,74 +29,78 @@
     </p>
   </div>
 
-  <Field label="Do you have a Lasting Power of Attorney (LPA)?"
-    ><RadioGroup label="Do you have a Lasting Power of Attorney (LPA)?"
-      >{#each yesNo as opt (opt.value)}<label
-          ><input
+  <Field label="Do you have a Lasting Power of Attorney (LPA)?">
+    <RadioGroup label="Do you have a Lasting Power of Attorney (LPA)?">
+      {#each yesNo as opt (opt.value)}<label>
+          <input
             type="radio"
             class="radio-input"
             name="hasLPA"
             value={opt.value}
             bind:group={lpa.hasLPA}
           />
-          {opt.label}</label
-        >{/each}</RadioGroup
-    ></Field
-  >
+          {opt.label}
+        </label>{/each}
+    </RadioGroup>
+  </Field>
 
   {#if lpa.hasLPA === 'yes'}
-    <Field label="Type of LPA" required inputId="lpaType"
-      ><Select id="lpaType" label="Type of LPA" required bind:value={lpa.lpaType}
-        ><option value="">-- Select --</option
-        >{#each [{ value: 'health-and-welfare', label: 'Health and Welfare' }, { value: 'property-and-financial', label: 'Property and Financial Affairs' }, { value: 'both', label: 'Both' }] as opt (opt.value)}<option
-            value={opt.value}>{opt.label}</option
-          >{/each}</Select
-      ></Field
-    >
+    <Field label="Type of LPA" required inputId="lpaType">
+      <Select id="lpaType" label="Type of LPA" required bind:value={lpa.lpaType}>
+        <option value="">
+          -- Select --
+        </option>{#each [{ value: 'health-and-welfare', label: 'Health and Welfare' }, { value: 'property-and-financial', label: 'Property and Financial Affairs' }, { value: 'both', label: 'Both' }] as opt (opt.value)}<option
+            value={opt.value}
+          >
+            {opt.label}
+          </option>{/each}
+      </Select>
+    </Field>
 
-    <Field label="Is the LPA registered with the Office of the Public Guardian?"
-      ><RadioGroup label="Is the LPA registered with the Office of the Public Guardian?"
-        >{#each yesNo as opt (opt.value)}<label
-            ><input
+    <Field label="Is the LPA registered with the Office of the Public Guardian?">
+      <RadioGroup label="Is the LPA registered with the Office of the Public Guardian?">
+        {#each yesNo as opt (opt.value)}<label>
+            <input
               type="radio"
               class="radio-input"
               name="lpaRegistered"
               value={opt.value}
               bind:group={lpa.lpaRegistered}
             />
-            {opt.label}</label
-          >{/each}</RadioGroup
-      ></Field
-    >
+            {opt.label}
+          </label>{/each}
+      </RadioGroup>
+    </Field>
 
     {#if lpa.lpaRegistered === 'yes'}
-      <Field label="Registration Date" inputId="lpaRegistrationDate"
-        ><DateInput
+      <Field label="Registration Date" inputId="lpaRegistrationDate">
+        <DateInput
           id="lpaRegistrationDate"
           label="Registration Date"
           bind:value={lpa.lpaRegistrationDate}
-        /></Field
-      >
+        />
+      </Field>
     {/if}
 
-    <Field label="Name(s) of Attorney(s) / Donee(s)" inputId="doneeNames"
-      ><TextInput
+    <Field label="Name(s) of Attorney(s) / Donee(s)" inputId="doneeNames">
+      <TextInput
         id="doneeNames"
         label="Name(s) of Attorney(s) / Donee(s)"
         bind:value={lpa.doneeNames}
-      /></Field
-    >
+      />
+    </Field>
 
     <Field
       label="Relationship between this ADRT and the LPA"
       inputId="relationshipBetweenADRTAndLPA"
-      ><TextAreaInput
+    >
+      <TextAreaInput
         id="relationshipBetweenADRTAndLPA"
         label="Relationship between this ADRT and the LPA"
         rows={4}
         placeholder="Describe how the ADRT and LPA interact. For example: 'This ADRT takes precedence over the LPA for the specific treatments refused.'"
         bind:value={lpa.relationshipBetweenADRTAndLPA}
-      /></Field
-    >
+      />
+    </Field>
   {/if}
 </Fieldset>

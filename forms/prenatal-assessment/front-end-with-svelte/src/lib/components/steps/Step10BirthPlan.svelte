@@ -38,8 +38,9 @@
   <Field label="Delivery Preference" inputId="deliveryPreference">
     <Select id="deliveryPreference" label="Delivery preference" bind:value={b.deliveryPreference}>
       <option value="">-- Select --</option>
-      {#each deliveryOptions as opt (opt.value)}<option value={opt.value}>{opt.label}</option
-        >{/each}
+      {#each deliveryOptions as opt (opt.value)}<option value={opt.value}>
+          {opt.label}
+        </option>{/each}
     </Select>
   </Field>
 

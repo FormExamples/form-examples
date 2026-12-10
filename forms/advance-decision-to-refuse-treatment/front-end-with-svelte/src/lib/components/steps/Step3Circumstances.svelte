@@ -19,33 +19,33 @@
     </p>
   </div>
 
-  <Field label="Specific Circumstances" inputId="specificCircumstances"
-    ><TextAreaInput
+  <Field label="Specific Circumstances" inputId="specificCircumstances">
+    <TextAreaInput
       id="specificCircumstances"
       label="Specific Circumstances"
       rows={5}
       placeholder="e.g. 'In the event that I develop advanced dementia and can no longer recognise my family or communicate meaningfully...'"
       bind:value={c.specificCircumstances}
-    /></Field
-  >
+    />
+  </Field>
 
-  <Field label="Medical Conditions / Situations" inputId="medicalConditions"
-    ><TextAreaInput
+  <Field label="Medical Conditions / Situations" inputId="medicalConditions">
+    <TextAreaInput
       id="medicalConditions"
       label="Medical Conditions / Situations"
       rows={4}
       placeholder="Describe any existing or anticipated medical conditions relevant to this ADRT"
       bind:value={c.medicalConditions}
-    /></Field
-  >
+    />
+  </Field>
 
-  <Field label="Additional Situation Description" inputId="situationsDescription"
-    ><TextAreaInput
+  <Field label="Additional Situation Description" inputId="situationsDescription">
+    <TextAreaInput
       id="situationsDescription"
       label="Additional Situation Description"
       rows={4}
       placeholder="Any further details about the circumstances in which this ADRT should apply"
       bind:value={c.situationsDescription}
-    /></Field
-  >
+    />
+  </Field>
 </Fieldset>

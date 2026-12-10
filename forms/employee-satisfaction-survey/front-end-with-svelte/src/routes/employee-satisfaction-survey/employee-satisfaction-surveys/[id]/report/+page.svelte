@@ -71,8 +71,9 @@
         <Button
           data-variant="secondary"
           onclick={() => goto(`/employee-satisfaction-survey/employee-satisfaction-surveys/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -132,9 +133,9 @@
             <tr class="border-b border-base-200">
               <td class="py-2 pr-4">{domainLabel(key)}</td>
               <td class="py-2 pr-4 text-base-content/70">{ds.answeredCount}/{ds.totalCount}</td>
-              <td class="py-2 pr-4 font-medium"
-                >{ds.score ?? '—'}{ds.score !== null ? '/100' : ''}</td
-              >
+              <td class="py-2 pr-4 font-medium">
+                {ds.score ?? '—'}{ds.score !== null ? '/100' : ''}
+              </td>
               <td class="py-2">
                 {#if ds.category}
                   <span

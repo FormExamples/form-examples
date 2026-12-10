@@ -64,8 +64,9 @@
           data-variant="secondary"
           onclick={() =>
             goto(`/occupational-therapy-assessment/occupational-therapy-assessments/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -184,8 +185,10 @@
                 <span
                   class="ml-1 rounded px-2 py-0.5 text-xs {difficultyColor(
                     data.selfCareActivities.personalCare.difficulty
-                  )}">{difficultyLabel(data.selfCareActivities.personalCare.difficulty)}</span
+                  )}"
                 >
+                  {difficultyLabel(data.selfCareActivities.personalCare.difficulty)}
+                </span>
               {/if}
             </div>
             <div>
@@ -194,8 +197,10 @@
                 <span
                   class="ml-1 rounded px-2 py-0.5 text-xs {difficultyColor(
                     data.selfCareActivities.functionalMobility.difficulty
-                  )}">{difficultyLabel(data.selfCareActivities.functionalMobility.difficulty)}</span
+                  )}"
                 >
+                  {difficultyLabel(data.selfCareActivities.functionalMobility.difficulty)}
+                </span>
               {/if}
             </div>
             <div>
@@ -205,8 +210,9 @@
                   class="ml-1 rounded px-2 py-0.5 text-xs {difficultyColor(
                     data.selfCareActivities.communityManagement.difficulty
                   )}"
-                  >{difficultyLabel(data.selfCareActivities.communityManagement.difficulty)}</span
                 >
+                  {difficultyLabel(data.selfCareActivities.communityManagement.difficulty)}
+                </span>
               {/if}
             </div>
           </div>
@@ -220,8 +226,10 @@
                 <span
                   class="ml-1 rounded px-2 py-0.5 text-xs {difficultyColor(
                     data.productivityActivities.paidWork.difficulty
-                  )}">{difficultyLabel(data.productivityActivities.paidWork.difficulty)}</span
+                  )}"
                 >
+                  {difficultyLabel(data.productivityActivities.paidWork.difficulty)}
+                </span>
               {/if}
             </div>
             <div>
@@ -231,10 +239,9 @@
                   class="ml-1 rounded px-2 py-0.5 text-xs {difficultyColor(
                     data.productivityActivities.householdManagement.difficulty
                   )}"
-                  >{difficultyLabel(
-                    data.productivityActivities.householdManagement.difficulty
-                  )}</span
                 >
+                  {difficultyLabel(data.productivityActivities.householdManagement.difficulty)}
+                </span>
               {/if}
             </div>
             <div>
@@ -243,8 +250,10 @@
                 <span
                   class="ml-1 rounded px-2 py-0.5 text-xs {difficultyColor(
                     data.productivityActivities.education.difficulty
-                  )}">{difficultyLabel(data.productivityActivities.education.difficulty)}</span
+                  )}"
                 >
+                  {difficultyLabel(data.productivityActivities.education.difficulty)}
+                </span>
               {/if}
             </div>
           </div>
@@ -258,8 +267,10 @@
                 <span
                   class="ml-1 rounded px-2 py-0.5 text-xs {difficultyColor(
                     data.leisureActivities.quietRecreation.difficulty
-                  )}">{difficultyLabel(data.leisureActivities.quietRecreation.difficulty)}</span
+                  )}"
                 >
+                  {difficultyLabel(data.leisureActivities.quietRecreation.difficulty)}
+                </span>
               {/if}
             </div>
             <div>
@@ -268,8 +279,10 @@
                 <span
                   class="ml-1 rounded px-2 py-0.5 text-xs {difficultyColor(
                     data.leisureActivities.activeRecreation.difficulty
-                  )}">{difficultyLabel(data.leisureActivities.activeRecreation.difficulty)}</span
+                  )}"
                 >
+                  {difficultyLabel(data.leisureActivities.activeRecreation.difficulty)}
+                </span>
               {/if}
             </div>
             <div>
@@ -278,8 +291,10 @@
                 <span
                   class="ml-1 rounded px-2 py-0.5 text-xs {difficultyColor(
                     data.leisureActivities.socialParticipation.difficulty
-                  )}">{difficultyLabel(data.leisureActivities.socialParticipation.difficulty)}</span
+                  )}"
                 >
+                  {difficultyLabel(data.leisureActivities.socialParticipation.difficulty)}
+                </span>
               {/if}
             </div>
           </div>

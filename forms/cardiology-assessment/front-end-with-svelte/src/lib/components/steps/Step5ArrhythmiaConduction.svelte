@@ -18,16 +18,16 @@
   <Field label="Have you been diagnosed with atrial fibrillation?">
     <RadioGroup label="Have you been diagnosed with atrial fibrillation?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="af"
             value={opt.value}
             bind:group={a.atrialFibrillation}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -45,16 +45,16 @@
   <Field label="Do you have any other arrhythmia?">
     <RadioGroup label="Do you have any other arrhythmia?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="otherArrhythmia"
             value={opt.value}
             bind:group={a.otherArrhythmia}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -71,16 +71,16 @@
   <Field label="Do you have a pacemaker or ICD (implantable cardioverter-defibrillator)?">
     <RadioGroup label="Do you have a pacemaker or ICD (implantable cardioverter-defibrillator)?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="pacemaker"
             value={opt.value}
             bind:group={a.pacemaker}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -99,16 +99,16 @@
   <Field label="Have you experienced syncope (fainting/blackouts)?">
     <RadioGroup label="Have you experienced syncope (fainting/blackouts)?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="syncope"
             value={opt.value}
             bind:group={a.syncope}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -127,16 +127,16 @@
   <Field label="Do you experience palpitations?">
     <RadioGroup label="Do you experience palpitations?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="palpitations"
             value={opt.value}
             bind:group={a.palpitations}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

@@ -39,12 +39,16 @@
 
         <a
           href="/zarit-burden-interview/zarit-burden-interviews/new"
-          class={navClass('/zarit-burden-interviews/new')}>New assessment</a
+          class={navClass('/zarit-burden-interviews/new')}
         >
+          New assessment
+        </a>
         <a
           href="/zarit-burden-interview/zarit-burden-interviews"
-          class={navClass('/zarit-burden-interviews')}>Dashboard</a
+          class={navClass('/zarit-burden-interviews')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

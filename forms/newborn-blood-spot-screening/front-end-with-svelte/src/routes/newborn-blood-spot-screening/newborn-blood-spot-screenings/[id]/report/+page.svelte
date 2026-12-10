@@ -64,8 +64,9 @@
         <Button
           data-variant="secondary"
           onclick={() => goto(`/newborn-blood-spot-screening/newborn-blood-spot-screenings/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -135,8 +136,10 @@
                 <span
                   class="rounded-full border px-2 py-0.5 text-xs font-bold {resultClassColor(
                     row.result
-                  )}">{resultClassLabel(row.result)}</span
+                  )}"
                 >
+                  {resultClassLabel(row.result)}
+                </span>
               </td>
             </tr>
           {/each}

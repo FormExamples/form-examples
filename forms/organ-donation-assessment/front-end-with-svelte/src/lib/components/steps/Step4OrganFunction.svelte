@@ -170,16 +170,16 @@
   <Field label="Severe organ failure incompatible with donation?">
     <RadioGroup label="Severe organ failure incompatible with donation?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="severeOrganFailure"
             value={opt.value}
             bind:group={d.severeOrganFailure}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

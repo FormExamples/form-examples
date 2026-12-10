@@ -62,8 +62,10 @@
         <Button data-variant="secondary" onclick={() => window.print()}>Print</Button>
         <Button
           data-variant="secondary"
-          onclick={() => goto(`/prenatal-assessment/prenatal-assessments/${id}`)}>Edit</Button
+          onclick={() => goto(`/prenatal-assessment/prenatal-assessments/${id}`)}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -186,13 +188,13 @@
           {#if data.mentalHealthScreening.edinburghScore < 10}
             <span class="ml-2 rounded bg-success px-2 py-0.5 text-success-content">Low risk</span>
           {:else if data.mentalHealthScreening.edinburghScore < 13}
-            <span class="ml-2 rounded bg-warning px-2 py-0.5 text-warning-content"
-              >Possible depression</span
-            >
+            <span class="ml-2 rounded bg-warning px-2 py-0.5 text-warning-content">
+              Possible depression
+            </span>
           {:else}
-            <span class="ml-2 rounded bg-error px-2 py-0.5 text-error-content"
-              >Probable depression</span
-            >
+            <span class="ml-2 rounded bg-error px-2 py-0.5 text-error-content">
+              Probable depression
+            </span>
           {/if}
         </div>
       </div>

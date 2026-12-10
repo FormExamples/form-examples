@@ -74,9 +74,9 @@
         Select a row to open the consent form.
       </p>
     </div>
-    <a href="/consent-to-treatment/consents-to-treatment/new" class="button" data-variant="primary"
-      >New form</a
-    >
+    <a href="/consent-to-treatment/consents-to-treatment/new" class="button" data-variant="primary">
+      New form
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

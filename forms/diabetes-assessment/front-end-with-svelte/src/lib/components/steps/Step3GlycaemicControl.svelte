@@ -114,16 +114,16 @@
     <Field label="Severe Hypoglycaemia (requiring assistance)">
       <RadioGroup label="Severe Hypoglycaemia">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="severeHypoglycaemia"
               value={opt.value}
               bind:group={d.severeHypoglycaemia}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>

@@ -78,8 +78,9 @@
         <Button
           data-variant="secondary"
           onclick={() => goto(`/centor-score-for-streptococcal-pharyngitis/${plural}/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -137,8 +138,10 @@
               <span
                 class="rounded-full border px-2 py-0.5 text-xs font-bold {pointColor(
                   result.tonsillarExudatePoint
-                )}">{result.tonsillarExudatePoint}</span
+                )}"
               >
+                {result.tonsillarExudatePoint}
+              </span>
             </td>
           </tr>
           <tr class="border-b border-base-200">
@@ -148,8 +151,10 @@
               <span
                 class="rounded-full border px-2 py-0.5 text-xs font-bold {pointColor(
                   result.tenderNodesPoint
-                )}">{result.tenderNodesPoint}</span
+                )}"
               >
+                {result.tenderNodesPoint}
+              </span>
             </td>
           </tr>
           <tr class="border-b border-base-200">
@@ -159,8 +164,10 @@
               <span
                 class="rounded-full border px-2 py-0.5 text-xs font-bold {pointColor(
                   result.feverPoint
-                )}">{result.feverPoint}</span
+                )}"
               >
+                {result.feverPoint}
+              </span>
             </td>
           </tr>
           <tr class="border-b border-base-200">
@@ -170,8 +177,10 @@
               <span
                 class="rounded-full border px-2 py-0.5 text-xs font-bold {pointColor(
                   result.coughAbsentPoint
-                )}">{result.coughAbsentPoint}</span
+                )}"
               >
+                {result.coughAbsentPoint}
+              </span>
             </td>
           </tr>
         </tbody>

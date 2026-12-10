@@ -23,52 +23,52 @@
 
   <Field label="Q4. Have you ever had any form of seizures or epileptic attacks?" required>
     <RadioGroup label="Q4">
-      <label
-        ><input
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="hadSeizures"
           value="yes"
           bind:group={s.hadSeizures}
           required
-        /> Yes</label
-      >
-      <label
-        ><input
+        /> Yes
+      </label>
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="hadSeizures"
           value="no"
           bind:group={s.hadSeizures}
           required
-        /> No</label
-      >
+        /> No
+      </label>
     </RadioGroup>
   </Field>
 
   {#if s.hadSeizures === 'yes'}
     <Field label="If Yes, please indicate diagnosis" required>
       <RadioGroup label="Diagnosis">
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="seizureDiagnosis"
             value="first-ever"
             bind:group={s.diagnosis}
             required
-          /> First ever seizure</label
-        >
-        <label
-          ><input
+          /> First ever seizure
+        </label>
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="seizureDiagnosis"
             value="more-than-one-or-epilepsy"
             bind:group={s.diagnosis}
             required
-          /> More than one seizure ever, or epilepsy</label
-        >
+          /> More than one seizure ever, or epilepsy
+        </label>
       </RadioGroup>
     </Field>
   {/if}
@@ -98,26 +98,26 @@
 
     <Field label="a) Have you ever had two or more seizures within a 5 year period?" required>
       <RadioGroup label="Q6a">
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="twoOrMoreFiveYears"
             value="yes"
             bind:group={s.multiple.twoOrMoreWithinFiveYears}
             required
-          /> Yes</label
-        >
-        <label
-          ><input
+          /> Yes
+        </label>
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="twoOrMoreFiveYears"
             value="no"
             bind:group={s.multiple.twoOrMoreWithinFiveYears}
             required
-          /> No</label
-        >
+          /> No
+        </label>
       </RadioGroup>
     </Field>
 
@@ -182,26 +182,26 @@
 
     <Field label="g) Have your seizures ever affected your level of consciousness?" required>
       <RadioGroup label="Q6g">
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="affectedConsciousness"
             value="yes"
             bind:group={s.multiple.affectedConsciousness}
             required
-          /> Yes</label
-        >
-        <label
-          ><input
+          /> Yes
+        </label>
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="affectedConsciousness"
             value="no"
             bind:group={s.multiple.affectedConsciousness}
             required
-          /> No</label
-        >
+          /> No
+        </label>
       </RadioGroup>
     </Field>
 
@@ -211,26 +211,26 @@
         required
       >
         <RadioGroup label="Q6h">
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="affectedDriving"
               value="yes"
               bind:group={s.multiple.wouldHaveAffectedDriving}
               required
-            /> Yes</label
-          >
-          <label
-            ><input
+            /> Yes
+          </label>
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="affectedDriving"
               value="no"
               bind:group={s.multiple.wouldHaveAffectedDriving}
               required
-            /> No</label
-          >
+            /> No
+          </label>
         </RadioGroup>
       </Field>
     {/if}
@@ -249,26 +249,26 @@
       required
     >
       <RadioGroup label="Q6i">
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="resultOfMedicationAdvice"
             value="yes"
             bind:group={s.multiple.resultOfMedicationAdvice}
             required
-          /> Yes</label
-        >
-        <label
-          ><input
+          /> Yes
+        </label>
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="resultOfMedicationAdvice"
             value="no"
             bind:group={s.multiple.resultOfMedicationAdvice}
             required
-          /> No</label
-        >
+          /> No
+        </label>
       </RadioGroup>
     </Field>
 
@@ -282,24 +282,24 @@
       </Field>
       <Field label="j-ii) Has the previously effective medication been restarted?">
         <RadioGroup label="Q6j-ii">
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="medRestarted"
               value="yes"
               bind:group={s.multiple.previousMedicationRestarted}
-            /> Yes</label
-          >
-          <label
-            ><input
+            /> Yes
+          </label>
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="medRestarted"
               value="no"
               bind:group={s.multiple.previousMedicationRestarted}
-            /> No</label
-          >
+            /> No
+          </label>
         </RadioGroup>
       </Field>
       {#if s.multiple.previousMedicationRestarted === 'yes'}

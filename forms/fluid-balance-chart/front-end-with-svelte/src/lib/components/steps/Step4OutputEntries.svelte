@@ -101,9 +101,9 @@
       </span>
       <strong class="text-base-content">Output {grade.totalOutputMl} mL</strong>
       <span class="text-base-content/70">Intake {grade.totalIntakeMl} mL</span>
-      <span class="text-base-content/70"
-        >Net {formatSignedMl(grade.netBalanceMl)} over {grade.hoursObserved} h</span
-      >
+      <span class="text-base-content/70">
+        Net {formatSignedMl(grade.netBalanceMl)} over {grade.hoursObserved} h
+      </span>
     </span>
   </Field>
 </Fieldset>

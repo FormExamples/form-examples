@@ -31,13 +31,13 @@
 
   <Field label="Malignancy and invasion">
     <CheckboxGroup label="Malignancy and invasion">
-      <label
-        ><CheckboxInput label="Malignancy present" bind:checked={d.malignancyPresent} /> Malignancy present</label
-      >
-      <label
-        ><CheckboxInput label="Lymphovascular invasion" bind:checked={d.lymphovascularInvasion} /> Lymphovascular
-        invasion</label
-      >
+      <label>
+        <CheckboxInput label="Malignancy present" bind:checked={d.malignancyPresent} /> Malignancy present
+      </label>
+      <label>
+        <CheckboxInput label="Lymphovascular invasion" bind:checked={d.lymphovascularInvasion} /> Lymphovascular
+        invasion
+      </label>
     </CheckboxGroup>
   </Field>
 

@@ -18,15 +18,15 @@
   <Field label="Do you have diabetes?">
     <RadioGroup label="Diabetes">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="diabetes"
             value={opt.value}
             bind:group={s.diabetes}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -48,15 +48,15 @@
     <Field label="Has diabetic retinopathy been diagnosed?">
       <RadioGroup label="Diabetic retinopathy">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="dr"
               value={opt.value}
               bind:group={s.diabeticRetinopathy}
-            />{opt.label}</label
-          >
+            />{opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -76,15 +76,15 @@
   <Field label="Do you have high blood pressure (hypertension)?">
     <RadioGroup label="Hypertension">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="htn"
             value={opt.value}
             bind:group={s.hypertension}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -92,15 +92,15 @@
     <Field label="Is it well controlled?">
       <RadioGroup label="HTN controlled">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="htnCtrl"
               value={opt.value}
               bind:group={s.hypertensionControlled}
-            />{opt.label}</label
-          >
+            />{opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -109,15 +109,15 @@
   <Field label="Do you have any autoimmune conditions?">
     <RadioGroup label="Autoimmune">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="autoimmune"
             value={opt.value}
             bind:group={s.autoimmune}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -136,15 +136,15 @@
   <Field label="Do you have thyroid eye disease?">
     <RadioGroup label="Thyroid eye disease">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="ted"
             value={opt.value}
             bind:group={s.thyroidEyeDisease}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -162,15 +162,15 @@
   <Field label="Do you have any neurological conditions?">
     <RadioGroup label="Neurological">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="neuro"
             value={opt.value}
             bind:group={s.neurological}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

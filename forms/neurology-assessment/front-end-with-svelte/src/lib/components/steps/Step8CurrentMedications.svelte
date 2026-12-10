@@ -22,15 +22,15 @@
   <Field label="Taking anticonvulsants?">
     <RadioGroup label="Anticonvulsants">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="anticonvulsants"
             value={opt.value}
             bind:group={med.anticonvulsants}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -49,15 +49,15 @@
   <Field label="Taking migraine prophylaxis?">
     <RadioGroup label="Migraine prophylaxis">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="migraineProphylaxis"
             value={opt.value}
             bind:group={med.migraineProphylaxis}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -76,15 +76,15 @@
   <Field label="Taking neuropathic pain medication?">
     <RadioGroup label="Neuropathic pain meds">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="neuropathicPain"
             value={opt.value}
             bind:group={med.neuropathicPainMeds}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -103,15 +103,15 @@
   <Field label="Taking anticoagulants?">
     <RadioGroup label="Anticoagulants">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="anticoagulants"
             value={opt.value}
             bind:group={med.anticoagulants}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

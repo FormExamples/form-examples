@@ -39,12 +39,16 @@
 
         <a
           href="/cage-alcohol-questionnaire/cage-alcohol-questionnaires/new"
-          class={navClass('/cage-alcohol-questionnaires/new')}>New assessment</a
+          class={navClass('/cage-alcohol-questionnaires/new')}
         >
+          New assessment
+        </a>
         <a
           href="/cage-alcohol-questionnaire/cage-alcohol-questionnaires"
-          class={navClass('/cage-alcohol-questionnaires')}>Dashboard</a
+          class={navClass('/cage-alcohol-questionnaires')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

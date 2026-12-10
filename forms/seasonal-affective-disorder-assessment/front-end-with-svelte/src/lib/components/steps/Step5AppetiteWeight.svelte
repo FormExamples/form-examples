@@ -21,16 +21,16 @@
   <Field label="Appetite — how much does your appetite change with the seasons?">
     <RadioGroup label="Appetite seasonal change">
       {#each SPAQ_OPTIONS as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="spaqAppetite"
             value={opt.value}
             bind:group={a.spaq.appetite}
           />
-          {opt.value} — {opt.label}</label
-        >
+          {opt.value} — {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -38,16 +38,16 @@
   <Field label="Weight — how much does your weight change with the seasons?">
     <RadioGroup label="Weight seasonal change">
       {#each SPAQ_OPTIONS as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="spaqWeight"
             value={opt.value}
             bind:group={a.spaq.weight}
           />
-          {opt.value} — {opt.label}</label
-        >
+          {opt.value} — {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -55,16 +55,16 @@
   <Field label="Marked carbohydrate craving?">
     <RadioGroup label="Carbohydrate craving">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="carbohydrateCraving"
             value={opt.value}
             bind:group={a.carbohydrateCraving}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

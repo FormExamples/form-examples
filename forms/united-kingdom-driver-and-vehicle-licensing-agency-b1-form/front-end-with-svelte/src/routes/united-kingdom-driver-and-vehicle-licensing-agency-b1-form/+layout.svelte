@@ -37,20 +37,29 @@
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
       <a
         href="/united-kingdom-driver-and-vehicle-licensing-agency-b1-form/"
-        class="text-lg font-bold text-base-content">UK DVLA B1 Form</a
+        class="text-lg font-bold text-base-content"
       >
+        UK DVLA B1 Form
+      </a>
       <div class="flex items-center gap-1">
-        <a href="/united-kingdom-driver-and-vehicle-licensing-agency-b1-form/" class={navClass('/')}
-          >Welcome</a
+        <a
+          href="/united-kingdom-driver-and-vehicle-licensing-agency-b1-form/"
+          class={navClass('/')}
         >
+          Welcome
+        </a>
         <a
           href="/united-kingdom-driver-and-vehicle-licensing-agency-b1-form/{plural}/new"
-          class={navClass(`/${plural}/new`)}>New form</a
+          class={navClass(`/${plural}/new`)}
         >
+          New form
+        </a>
         <a
           href="/united-kingdom-driver-and-vehicle-licensing-agency-b1-form/{plural}"
-          class={navClass(`/${plural}`)}>Dashboard</a
+          class={navClass(`/${plural}`)}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

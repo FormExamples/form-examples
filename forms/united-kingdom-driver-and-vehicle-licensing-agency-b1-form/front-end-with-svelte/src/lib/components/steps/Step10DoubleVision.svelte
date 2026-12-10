@@ -12,98 +12,98 @@
 
   <Field label="Do you have double vision?" required>
     <RadioGroup label="Double vision?">
-      <label
-        ><input
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="hasDoubleVision"
           value="yes"
           bind:group={dv.hasDoubleVision}
           required
-        /> Yes</label
-      >
-      <label
-        ><input
+        /> Yes
+      </label>
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="hasDoubleVision"
           value="no"
           bind:group={dv.hasDoubleVision}
           required
-        /> No</label
-      >
+        /> No
+      </label>
     </RadioGroup>
   </Field>
 
   {#if dv.hasDoubleVision === 'yes'}
     <Field label="a) Is your double vision suppressed or controlled?" required>
       <RadioGroup label="Suppressed or controlled?">
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="suppressedOrControlled"
             value="yes"
             bind:group={dv.suppressedOrControlled}
             required
-          /> Yes</label
-        >
-        <label
-          ><input
+          /> Yes
+        </label>
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="suppressedOrControlled"
             value="no"
             bind:group={dv.suppressedOrControlled}
             required
-          /> No</label
-        >
+          /> No
+        </label>
       </RadioGroup>
     </Field>
 
     {#if dv.suppressedOrControlled === 'yes'}
       <Field label="b) If Yes, how is it controlled?" required>
         <RadioGroup label="Correction method">
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="correctionMethod"
               value="patch"
               bind:group={dv.correctionMethod}
               required
-            /> Patch</label
-          >
-          <label
-            ><input
+            /> Patch
+          </label>
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="correctionMethod"
               value="prism"
               bind:group={dv.correctionMethod}
               required
-            /> Prism</label
-          >
-          <label
-            ><input
+            /> Prism
+          </label>
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="correctionMethod"
               value="glasses-or-lenses"
               bind:group={dv.correctionMethod}
               required
-            /> Glasses or lenses</label
-          >
-          <label
-            ><input
+            /> Glasses or lenses
+          </label>
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="correctionMethod"
               value="other"
               bind:group={dv.correctionMethod}
               required
-            /> Other</label
-          >
+            /> Other
+          </label>
         </RadioGroup>
       </Field>
 

@@ -68,8 +68,10 @@
         <button
           type="button"
           class="text-xs text-error mt-2"
-          onclick={() => removeConstraintWhere('technical', i)}>Remove</button
+          onclick={() => removeConstraintWhere('technical', i)}
         >
+          Remove
+        </button>
       </div>
     {/each}
   </div>
@@ -105,8 +107,10 @@
         <button
           type="button"
           class="text-xs text-error mt-2"
-          onclick={() => removeConstraintWhere('organizational', i)}>Remove</button
+          onclick={() => removeConstraintWhere('organizational', i)}
         >
+          Remove
+        </button>
       </div>
     {/each}
   </div>
@@ -140,8 +144,10 @@
         <button
           type="button"
           class="text-xs text-error mt-2"
-          onclick={() => removeConstraintWhere('convention', i)}>Remove</button
+          onclick={() => removeConstraintWhere('convention', i)}
         >
+          Remove
+        </button>
       </div>
     {/each}
   </div>

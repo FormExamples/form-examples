@@ -114,8 +114,10 @@
     <a
       href="/electrocardiogram-test-request/electrocardiogram-test-requests/new"
       class="button"
-      data-variant="primary">New request</a
+      data-variant="primary"
     >
+      New request
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

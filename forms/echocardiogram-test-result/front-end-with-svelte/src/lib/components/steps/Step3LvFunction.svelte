@@ -54,16 +54,16 @@
 
   <Field label="LV structure">
     <CheckboxGroup label="LV structure">
-      <label
-        ><CheckboxInput label="Left-ventricular hypertrophy" bind:checked={d.lvHypertrophy} /> Left-ventricular
-        hypertrophy</label
-      >
-      <label
-        ><CheckboxInput
+      <label>
+        <CheckboxInput label="Left-ventricular hypertrophy" bind:checked={d.lvHypertrophy} /> Left-ventricular
+        hypertrophy
+      </label>
+      <label>
+        <CheckboxInput
           label="Regional wall-motion abnormality"
           bind:checked={d.regionalWallMotionAbnormality}
-        /> Regional wall-motion abnormality</label
-      >
+        /> Regional wall-motion abnormality
+      </label>
     </CheckboxGroup>
   </Field>
 </Fieldset>

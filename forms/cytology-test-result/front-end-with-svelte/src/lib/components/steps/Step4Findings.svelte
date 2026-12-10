@@ -40,13 +40,13 @@
 
   <Field label="Headline findings">
     <CheckboxGroup label="Headline findings">
-      <label
-        ><CheckboxInput label="Malignancy present" bind:checked={d.malignancyPresent} /> Malignancy present</label
-      >
-      <label
-        ><CheckboxInput label="Dysplasia / dyskaryosis present" bind:checked={d.dysplasiaPresent} /> Dysplasia
-        / dyskaryosis present</label
-      >
+      <label>
+        <CheckboxInput label="Malignancy present" bind:checked={d.malignancyPresent} /> Malignancy present
+      </label>
+      <label>
+        <CheckboxInput label="Dysplasia / dyskaryosis present" bind:checked={d.dysplasiaPresent} /> Dysplasia
+        / dyskaryosis present
+      </label>
     </CheckboxGroup>
   </Field>
 

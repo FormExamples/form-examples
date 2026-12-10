@@ -57,8 +57,10 @@
         <Button data-variant="secondary" onclick={() => window.print()}>Print</Button>
         <Button
           data-variant="secondary"
-          onclick={() => goto(`/genetics-assessment/genetics-assessments/${id}`)}>Edit</Button
+          onclick={() => goto(`/genetics-assessment/genetics-assessments/${id}`)}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -96,16 +98,16 @@
           </tr>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">PREMM5 (external)</td>
-            <td class="py-2 pr-4 font-bold"
-              >{result.premm5Score === null ? '—' : `${result.premm5Score}%`}</td
-            >
+            <td class="py-2 pr-4 font-bold">
+              {result.premm5Score === null ? '—' : `${result.premm5Score}%`}
+            </td>
             <td class="py-2 text-base-content/70">&ge;5% indicates Lynch testing</td>
           </tr>
           <tr>
             <td class="py-2 pr-4">Tyrer-Cuzick lifetime (external)</td>
-            <td class="py-2 pr-4 font-bold"
-              >{result.tyrerCuzickLifetime ? `${result.tyrerCuzickLifetime}%` : '—'}</td
-            >
+            <td class="py-2 pr-4 font-bold">
+              {result.tyrerCuzickLifetime ? `${result.tyrerCuzickLifetime}%` : '—'}
+            </td>
             <td class="py-2 text-base-content/70">&ge;17% moderate; &ge;30% high (NICE FH)</td>
           </tr>
         </tbody>

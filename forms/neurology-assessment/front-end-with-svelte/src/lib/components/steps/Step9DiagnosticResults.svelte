@@ -18,15 +18,15 @@
   <Field label="Has MRI/CT brain been performed?">
     <RadioGroup label="MRI/CT performed">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="mriCt"
             value={opt.value}
             bind:group={d.mriCtPerformed}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -57,15 +57,15 @@
   <Field label="Has EEG been performed?">
     <RadioGroup label="EEG performed">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="eeg"
             value={opt.value}
             bind:group={d.eegPerformed}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -88,15 +88,15 @@
   <Field label="Has EMG/nerve conduction study been performed?">
     <RadioGroup label="EMG/NCS performed">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="emgNcs"
             value={opt.value}
             bind:group={d.emgNcsPerformed}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -115,15 +115,15 @@
   <Field label="Has lumbar puncture been performed?">
     <RadioGroup label="LP performed">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="lp"
             value={opt.value}
             bind:group={d.lumbarPuncturePerformed}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

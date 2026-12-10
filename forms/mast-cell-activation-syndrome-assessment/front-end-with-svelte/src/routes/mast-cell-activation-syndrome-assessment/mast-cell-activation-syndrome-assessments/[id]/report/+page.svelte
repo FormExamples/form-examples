@@ -63,8 +63,10 @@
           onclick={() =>
             goto(
               `/mast-cell-activation-syndrome-assessment/mast-cell-activation-syndrome-assessments/${id}`
-            )}>Edit</Button
+            )}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>

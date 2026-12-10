@@ -12,14 +12,14 @@
 
   <Field label="Preparation flagged">
     <CheckboxGroup label="Preparation flagged">
-      <label
-        ><CheckboxInput label="Fasting required" bind:checked={d.prep.fastingRequired} /> Fasting required
-        (e.g. upper-abdominal / biliary)</label
-      >
-      <label
-        ><CheckboxInput label="Full bladder required" bind:checked={d.prep.fullBladderRequired} /> Full
-        bladder required (e.g. pelvic / lower urinary tract)</label
-      >
+      <label>
+        <CheckboxInput label="Fasting required" bind:checked={d.prep.fastingRequired} /> Fasting required
+        (e.g. upper-abdominal / biliary)
+      </label>
+      <label>
+        <CheckboxInput label="Full bladder required" bind:checked={d.prep.fullBladderRequired} /> Full
+        bladder required (e.g. pelvic / lower urinary tract)
+      </label>
     </CheckboxGroup>
   </Field>
 </Fieldset>

@@ -36,12 +36,12 @@
       <a href="/ward-round-note/" class="text-lg font-bold text-base-content">Ward Round Note</a>
       <div class="flex items-center gap-1">
         <a href="/ward-round-note/" class={navClass('/')}>Welcome</a>
-        <a href="/ward-round-note/ward-round-notes/new" class={navClass('/ward-round-notes/new')}
-          >New note</a
-        >
-        <a href="/ward-round-note/ward-round-notes" class={navClass('/ward-round-notes')}
-          >Dashboard</a
-        >
+        <a href="/ward-round-note/ward-round-notes/new" class={navClass('/ward-round-notes/new')}>
+          New note
+        </a>
+        <a href="/ward-round-note/ward-round-notes" class={navClass('/ward-round-notes')}>
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

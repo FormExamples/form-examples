@@ -124,8 +124,10 @@
     <a
       href="/medical-human-leukocyte-and-disease-association-request/medical-human-leukocyte-and-disease-association-requests/new"
       class="button"
-      data-variant="primary">New request</a
+      data-variant="primary"
     >
+      New request
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

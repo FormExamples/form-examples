@@ -28,52 +28,52 @@
 
   <Field label="1. All team members have introduced themselves by name and role">
     <RadioGroup label="All team members have introduced themselves by name and role">
-      <label
-        ><input
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="toIntro"
           value="yes"
           bind:group={c.timeOutTeamIntroductionsConfirmed}
-        /> Confirmed</label
-      >
+        /> Confirmed
+      </label>
     </RadioGroup>
   </Field>
 
   <Field label="2. Patient name, procedure, and incision site confirmed">
     <RadioGroup label="Patient name, procedure, and incision site confirmed">
-      <label
-        ><input
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="toPatient"
           value="yes"
           bind:group={c.timeOutPatientProcedureIncisionConfirmed}
-        /> Confirmed</label
-      >
+        /> Confirmed
+      </label>
     </RadioGroup>
   </Field>
 
   <Field label="3. Antibiotic prophylaxis given within the last 60 minutes?">
     <RadioGroup label="Antibiotic prophylaxis given within the last 60 minutes?">
-      <label
-        ><input
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="toAbx"
           value="yes"
           bind:group={c.timeOutAntibioticProphylaxisWithin60Min}
-        /> Yes</label
-      >
-      <label
-        ><input
+        /> Yes
+      </label>
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="toAbx"
           value="not-applicable"
           bind:group={c.timeOutAntibioticProphylaxisWithin60Min}
-        /> N/A</label
-      >
+        /> N/A
+      </label>
     </RadioGroup>
   </Field>
 
@@ -115,15 +115,15 @@
 
   <Field label="8. Nursing — sterility (including indicator results) confirmed">
     <RadioGroup label="Nursing sterility confirmed">
-      <label
-        ><input
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="toSterility"
           value="yes"
           bind:group={c.timeOutNursingSterilityConfirmed}
-        /> Confirmed</label
-      >
+        /> Confirmed
+      </label>
     </RadioGroup>
   </Field>
 
@@ -138,24 +138,24 @@
 
   <Field label="10. Is essential imaging displayed?">
     <RadioGroup label="Is essential imaging displayed?">
-      <label
-        ><input
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="toImaging"
           value="yes"
           bind:group={c.timeOutEssentialImagingDisplayed}
-        /> Yes</label
-      >
-      <label
-        ><input
+        /> Yes
+      </label>
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="toImaging"
           value="not-applicable"
           bind:group={c.timeOutEssentialImagingDisplayed}
-        /> N/A</label
-      >
+        /> N/A
+      </label>
     </RadioGroup>
   </Field>
 
@@ -181,24 +181,24 @@
       </Field>
       <Field label="Introduced?">
         <RadioGroup label="Introduced?">
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name={`tmIntro${i}`}
               value="yes"
               bind:group={c.teamMembers[i].introducedDuringTimeOut}
-            /> Yes</label
-          >
-          <label
-            ><input
+            /> Yes
+          </label>
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name={`tmIntro${i}`}
               value="no"
               bind:group={c.teamMembers[i].introducedDuringTimeOut}
-            /> No</label
-          >
+            /> No
+          </label>
         </RadioGroup>
       </Field>
       <Button data-variant="danger" onclick={() => removeMember(i)}>Remove</Button>
@@ -233,8 +233,9 @@
   <div class="mt-3 flex items-center gap-3">
     <Button data-variant="primary" onclick={signOff}>Sign Time-Out now</Button>
     {#if c.timeOutCompletedAt}
-      <span class="text-sm text-base-content/70">Signed at <code>{c.timeOutCompletedAt}</code></span
-      >
+      <span class="text-sm text-base-content/70">
+        Signed at <code>{c.timeOutCompletedAt}</code>
+      </span>
       <Button data-variant="secondary" onclick={clearSignOff}>Clear</Button>
     {/if}
   </div>

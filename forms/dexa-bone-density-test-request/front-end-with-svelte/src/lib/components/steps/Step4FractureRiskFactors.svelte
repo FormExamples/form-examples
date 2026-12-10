@@ -31,24 +31,24 @@
 
   <Field label="High-acuity factors">
     <CheckboxGroup label="High-acuity factors">
-      <label
-        ><CheckboxInput
+      <label>
+        <CheckboxInput
           label="Previous fragility fracture"
           bind:checked={d.riskFactors.previousFragilityFracture}
-        /> Previous fragility fracture</label
-      >
-      <label
-        ><CheckboxInput
+        /> Previous fragility fracture
+      </label>
+      <label>
+        <CheckboxInput
           label="Long-term high-dose steroids"
           bind:checked={d.riskFactors.longTermSteroids}
-        /> Long-term high-dose steroids</label
-      >
-      <label
-        ><CheckboxInput
+        /> Long-term high-dose steroids
+      </label>
+      <label>
+        <CheckboxInput
           label="Parental hip fracture"
           bind:checked={d.riskFactors.parentalHipFracture}
-        /> Parental hip fracture</label
-      >
+        /> Parental hip fracture
+      </label>
     </CheckboxGroup>
   </Field>
 

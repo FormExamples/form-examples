@@ -76,11 +76,11 @@
       name="otherCondition"
       bind:checked={c.otherCondition}
     />
-    <span
-      >c) Any other condition (e.g. subdural haematoma, brain abscess/cyst, encephalitis,
+    <span>
+      c) Any other condition (e.g. subdural haematoma, brain abscess/cyst, encephalitis,
       hydrocephalus, hypoxic brain damage, Lewy body dementia, transient global amnesia, VP shunt,
-      etc.)</span
-    >
+      etc.)
+    </span>
   </label>
   {#if c.otherCondition}
     <Field label="Date of other condition" inputId="otherConditionDate">

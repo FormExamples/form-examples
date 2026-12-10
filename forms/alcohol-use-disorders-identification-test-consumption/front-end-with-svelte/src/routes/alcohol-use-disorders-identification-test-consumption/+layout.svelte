@@ -37,20 +37,26 @@
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
       <a
         href="/alcohol-use-disorders-identification-test-consumption/"
-        class="text-lg font-bold text-base-content">AUDIT-C</a
+        class="text-lg font-bold text-base-content"
       >
+        AUDIT-C
+      </a>
       <div class="flex items-center gap-1">
-        <a href="/alcohol-use-disorders-identification-test-consumption/" class={navClass('/')}
-          >Welcome</a
-        >
+        <a href="/alcohol-use-disorders-identification-test-consumption/" class={navClass('/')}>
+          Welcome
+        </a>
         <a
           href="/alcohol-use-disorders-identification-test-consumption/{plural}/new"
-          class={navClass(`/${plural}/new`)}>New assessment</a
+          class={navClass(`/${plural}/new`)}
         >
+          New assessment
+        </a>
         <a
           href="/alcohol-use-disorders-identification-test-consumption/{plural}"
-          class={navClass(`/${plural}`)}>Dashboard</a
+          class={navClass(`/${plural}`)}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

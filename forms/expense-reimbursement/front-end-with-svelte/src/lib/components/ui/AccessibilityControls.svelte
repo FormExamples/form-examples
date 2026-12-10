@@ -87,8 +87,10 @@
     class:btn-active={comfortable}
     aria-pressed={comfortable}
     title="Increase spacing and use a dyslexia-friendly font"
-    onclick={() => (comfortable = !comfortable)}>Reading comfort</button
+    onclick={() => (comfortable = !comfortable)}
   >
+    Reading comfort
+  </button>
 
   <button
     type="button"

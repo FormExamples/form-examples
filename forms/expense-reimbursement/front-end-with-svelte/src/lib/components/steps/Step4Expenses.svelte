@@ -140,15 +140,15 @@
       </Field>
 
       <CheckboxGroup label="Receipt and approval">
-        <label
-          ><CheckboxInput label="Receipt attached" bind:checked={item.receiptAttached} /> Receipt attached</label
-        >
-        <label
-          ><CheckboxInput
+        <label>
+          <CheckboxInput label="Receipt attached" bind:checked={item.receiptAttached} /> Receipt attached
+        </label>
+        <label>
+          <CheckboxInput
             label="My manager approved this in advance"
             bind:checked={item.priorApprovalObtained}
-          /> My manager approved this in advance</label
-        >
+          /> My manager approved this in advance
+        </label>
       </CheckboxGroup>
     </div>
   {/each}

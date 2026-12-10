@@ -27,16 +27,16 @@
   <Field label="Is the patient compliant with medications?">
     <RadioGroup label="Compliance">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="compliance"
             value={opt.value}
             bind:group={c.compliance}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

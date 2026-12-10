@@ -92,16 +92,16 @@
     <Field label="Previous CVD Event">
       <RadioGroup label="Previous CVD Event">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="previousCvdEvent"
               value={opt.value}
               bind:group={d.previousCvdEvent}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>

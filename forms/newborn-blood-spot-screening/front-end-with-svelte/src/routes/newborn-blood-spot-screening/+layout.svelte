@@ -39,12 +39,16 @@
 
         <a
           href="/newborn-blood-spot-screening/newborn-blood-spot-screenings/new"
-          class={navClass('/newborn-blood-spot-screenings/new')}>New screening</a
+          class={navClass('/newborn-blood-spot-screenings/new')}
         >
+          New screening
+        </a>
         <a
           href="/newborn-blood-spot-screening/newborn-blood-spot-screenings"
-          class={navClass('/newborn-blood-spot-screenings')}>Dashboard</a
+          class={navClass('/newborn-blood-spot-screenings')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

@@ -27,16 +27,16 @@
     <Field label="HTA Act 2004 compliance confirmed?">
       <RadioGroup label="HTA Act 2004 compliance confirmed?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="htaAct2004Compliant"
               value={opt.value}
               bind:group={d.htaAct2004Compliant}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -44,16 +44,16 @@
     <Field label="Independent assessor review completed?">
       <RadioGroup label="Independent assessor review completed?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="independentAssessorReview"
               value={opt.value}
               bind:group={d.independentAssessorReview}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -79,16 +79,16 @@
     <Field label="Informed consent given?">
       <RadioGroup label="Informed consent given?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="informedConsentGiven"
               value={opt.value}
               bind:group={d.informedConsentGiven}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -96,16 +96,16 @@
     <Field label="Consent form signed?">
       <RadioGroup label="Consent form signed?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="consentFormSigned"
               value={opt.value}
               bind:group={d.consentFormSigned}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -126,16 +126,16 @@
     <Field label="Information leaflet provided?">
       <RadioGroup label="Information leaflet provided?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="informationLeafletProvided"
               value={opt.value}
               bind:group={d.informationLeafletProvided}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -143,56 +143,56 @@
     <Field label="All donor questions answered?">
       <RadioGroup label="All donor questions answered?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="questionsAnswered"
               value={opt.value}
               bind:group={d.questionsAnswered}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
 
     <Field label="Confirmed: no financial reward / inducement (HTA Act 2004 prohibition)?">
       <RadioGroup label="Confirmed: no financial reward / inducement?">
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="financialRewardCheck"
             value="yes"
             bind:group={d.financialRewardCheck}
-          /> Yes — confirmed no inducement</label
-        >
-        <label
-          ><input
+          /> Yes — confirmed no inducement
+        </label>
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="financialRewardCheck"
             value="no"
             bind:group={d.financialRewardCheck}
-          /> No — concerns identified</label
-        >
+          /> No — concerns identified
+        </label>
       </RadioGroup>
     </Field>
 
     <Field label="Ethics committee approval received?">
       <RadioGroup label="Ethics committee approval received?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="ethicsCommitteeApproval"
               value={opt.value}
               bind:group={d.ethicsCommitteeApproval}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>

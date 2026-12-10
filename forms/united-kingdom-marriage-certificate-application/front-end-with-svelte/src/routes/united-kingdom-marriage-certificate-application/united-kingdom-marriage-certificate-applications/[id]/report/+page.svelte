@@ -67,8 +67,10 @@
           onclick={() =>
             goto(
               `/united-kingdom-marriage-certificate-application/united-kingdom-marriage-certificate-applications/${id}`
-            )}>Edit</Button
+            )}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>

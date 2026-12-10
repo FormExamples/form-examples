@@ -30,16 +30,16 @@
   <Field label="Does your allergy impact school or work?">
     <RadioGroup label="School/work impact">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="schoolWorkImpact"
             value={opt.value}
             bind:group={p.schoolWorkImpact}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -70,16 +70,16 @@
   <Field label="Has training been provided on allergy management?">
     <RadioGroup label="Training provided">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="trainingProvided"
             value={opt.value}
             bind:group={p.trainingProvided}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

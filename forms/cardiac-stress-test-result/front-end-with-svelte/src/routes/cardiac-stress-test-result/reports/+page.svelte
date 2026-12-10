@@ -32,8 +32,9 @@
         Four-axis interpretation grades for completed cardiac stress test reports.
       </p>
     </div>
-    <a href="/cardiac-stress-test-result/report" class="button" data-variant="primary">New report</a
-    >
+    <a href="/cardiac-stress-test-result/report" class="button" data-variant="primary">
+      New report
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

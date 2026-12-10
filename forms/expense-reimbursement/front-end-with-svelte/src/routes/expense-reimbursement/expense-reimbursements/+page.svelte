@@ -118,8 +118,10 @@
     <a
       href="/expense-reimbursement/expense-reimbursements/new"
       class="button"
-      data-variant="primary">New claim</a
+      data-variant="primary"
     >
+      New claim
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

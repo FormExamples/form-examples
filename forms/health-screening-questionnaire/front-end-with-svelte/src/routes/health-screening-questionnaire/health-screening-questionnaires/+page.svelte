@@ -174,8 +174,9 @@
                 : undefined}
             >
               {#if column.key}
-                <button type="button" onclick={() => toggleSort(column.key!)}>{column.label}</button
-                >
+                <button type="button" onclick={() => toggleSort(column.key!)}>
+                  {column.label}
+                </button>
               {:else}
                 {column.label}
               {/if}
@@ -193,9 +194,9 @@
             <td class="data-table-td">
               {row.parqPlusClearance ? PARQ_CLEARANCE_LABELS[row.parqPlusClearance] : '—'}
             </td>
-            <td class="data-table-td"
-              >{row.auditCScore === null ? '—' : `${row.auditCScore} / 12`}</td
-            >
+            <td class="data-table-td">
+              {row.auditCScore === null ? '—' : `${row.auditCScore} / 12`}
+            </td>
             <td class="data-table-td">{row.auditCBand ? titleCase(row.auditCBand) : '—'}</td>
             <td class="data-table-td">{row.riskBand ? titleCase(row.riskBand) : 'Paediatric'}</td>
             <td class="data-table-td">

@@ -25,16 +25,16 @@
   <Field label="Combined test result">
     <RadioGroup label="Combined test result">
       {#each combinedTest as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="combinedTestResult"
             value={opt.value}
             bind:group={r.combinedTestResult}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -45,16 +45,16 @@
   <Field label="Anomaly scan completed?">
     <RadioGroup label="Anomaly scan completed?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="anomalyScanCompleted"
             value={opt.value}
             bind:group={r.anomalyScanCompleted}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -128,16 +128,16 @@
   <Field label="Red-cell antibody screen positive?">
     <RadioGroup label="Red-cell antibody screen positive?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="antibodyScreenPositive"
             value={opt.value}
             bind:group={r.antibodyScreenPositive}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -145,16 +145,16 @@
   <Field label="Infection screen abnormal (HIV/Hep B/syphilis)?">
     <RadioGroup label="Infection screen abnormal?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="infectionScreenAbnormal"
             value={opt.value}
             bind:group={r.infectionScreenAbnormal}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

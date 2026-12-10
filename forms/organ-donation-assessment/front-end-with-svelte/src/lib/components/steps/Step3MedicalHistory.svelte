@@ -36,16 +36,16 @@
   <Field label="Any history of malignancy (cancer)?">
     <RadioGroup label="Any history of malignancy (cancer)?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="hasMalignancy"
             value={opt.value}
             bind:group={d.hasMalignancy}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -62,16 +62,16 @@
     <Field label="Was the malignancy primary CNS (low metastatic risk)?">
       <RadioGroup label="Was the malignancy primary CNS (low metastatic risk)?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="hasCnsMalignancy"
               value={opt.value}
               bind:group={d.hasCnsMalignancy}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -81,16 +81,16 @@
     <Field label={`Do you have a history of ${cond.label}?`}>
       <RadioGroup label={`Do you have a history of ${cond.label}?`}>
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name={cond.yn}
               value={opt.value}
               bind:group={d[cond.yn]}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -110,16 +110,16 @@
   <Field label="Any active infection?">
     <RadioGroup label="Any active infection?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="hasActiveInfection"
             value={opt.value}
             bind:group={d.hasActiveInfection}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -138,16 +138,16 @@
   <Field label="Uncontrolled sepsis?">
     <RadioGroup label="Uncontrolled sepsis?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="hasUncontrolledSepsis"
             value={opt.value}
             bind:group={d.hasUncontrolledSepsis}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -155,16 +155,16 @@
   <Field label="Any CJD risk factors (family history, dura mater grafts, growth hormone)?">
     <RadioGroup label="Any CJD risk factors?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="hasCjdRisk"
             value={opt.value}
             bind:group={d.hasCjdRisk}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -183,16 +183,16 @@
   <Field label="History of intravenous drug use?">
     <RadioGroup label="History of intravenous drug use?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="ivDrugUseHistory"
             value={opt.value}
             bind:group={d.ivDrugUseHistory}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -210,16 +210,16 @@
   <Field label="Have you had previous surgery?">
     <RadioGroup label="Have you had previous surgery?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="previousSurgery"
             value={opt.value}
             bind:group={d.previousSurgery}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

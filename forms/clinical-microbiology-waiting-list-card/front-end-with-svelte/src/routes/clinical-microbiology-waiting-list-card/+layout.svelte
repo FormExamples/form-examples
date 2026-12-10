@@ -35,19 +35,25 @@
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
       <a
         href="/clinical-microbiology-waiting-list-card/"
-        class="text-lg font-bold text-base-content">Clinical Microbiology Waiting List Card</a
+        class="text-lg font-bold text-base-content"
       >
+        Clinical Microbiology Waiting List Card
+      </a>
       <div class="flex items-center gap-1">
         <a href="/clinical-microbiology-waiting-list-card/" class={navClass('/')}>Welcome</a>
 
         <a
           href="/clinical-microbiology-waiting-list-card/clinical-microbiology-waiting-list-cards/new"
-          class={navClass('/clinical-microbiology-waiting-list-cards/new')}>New card</a
+          class={navClass('/clinical-microbiology-waiting-list-cards/new')}
         >
+          New card
+        </a>
         <a
           href="/clinical-microbiology-waiting-list-card/clinical-microbiology-waiting-list-cards"
-          class={navClass('/clinical-microbiology-waiting-list-cards')}>Dashboard</a
+          class={navClass('/clinical-microbiology-waiting-list-cards')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

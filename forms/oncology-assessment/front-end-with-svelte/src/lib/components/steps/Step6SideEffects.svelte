@@ -73,15 +73,15 @@
   <Field label="Myelosuppression present?">
     <RadioGroup label="Myelosuppression">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="myelosuppression"
             value={opt.value}
             bind:group={se.myelosuppression}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -89,45 +89,45 @@
     <Field label="Neutropenia?">
       <RadioGroup label="Neutropenia">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="neutropenia"
               value={opt.value}
               bind:group={se.neutropenia}
-            />{opt.label}</label
-          >
+            />{opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
     <Field label="Thrombocytopenia?">
       <RadioGroup label="Thrombocytopenia">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="thrombocytopenia"
               value={opt.value}
               bind:group={se.thrombocytopenia}
-            />{opt.label}</label
-          >
+            />{opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
     <Field label="Anaemia?">
       <RadioGroup label="Anaemia">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="anaemia"
               value={opt.value}
               bind:group={se.anaemia}
-            />{opt.label}</label
-          >
+            />{opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>

@@ -68,16 +68,16 @@
   <Field label="Was this your first visit to this service?">
     <RadioGroup label="Was this your first visit to this service?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="isFirstVisit"
             value={opt.value}
             bind:group={d.isFirstVisit}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

@@ -78,8 +78,10 @@
     <a
       href="/general-practitioner-referral-letter/general-practitioner-referral-letters/new"
       class="button"
-      data-variant="primary">New referral</a
+      data-variant="primary"
     >
+      New referral
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

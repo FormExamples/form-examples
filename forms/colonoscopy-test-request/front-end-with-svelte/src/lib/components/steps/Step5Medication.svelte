@@ -16,12 +16,12 @@
 
   <Field label="Anticoagulant therapy">
     <CheckboxGroup label="Anticoagulant therapy">
-      <label
-        ><CheckboxInput
+      <label>
+        <CheckboxInput
           label="Taking an anticoagulant"
           bind:checked={d.medication.takingAnticoagulant}
-        /> Taking an anticoagulant (e.g. warfarin, DOAC)</label
-      >
+        /> Taking an anticoagulant (e.g. warfarin, DOAC)
+      </label>
     </CheckboxGroup>
   </Field>
 
@@ -44,12 +44,12 @@
 
   <Field label="Antiplatelet therapy">
     <CheckboxGroup label="Antiplatelet therapy">
-      <label
-        ><CheckboxInput
+      <label>
+        <CheckboxInput
           label="Taking an antiplatelet"
           bind:checked={d.medication.takingAntiplatelet}
-        /> Taking an antiplatelet (e.g. clopidogrel, aspirin)</label
-      >
+        /> Taking an antiplatelet (e.g. clopidogrel, aspirin)
+      </label>
     </CheckboxGroup>
   </Field>
 

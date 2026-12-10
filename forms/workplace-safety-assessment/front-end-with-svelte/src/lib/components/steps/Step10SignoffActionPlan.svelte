@@ -59,8 +59,10 @@
           <Button
             data-variant="danger"
             onclick={() => removeActionItem(index)}
-            label="Remove action item">Remove</Button
+            label="Remove action item"
           >
+            Remove
+          </Button>
         </div>
       </div>
     {/each}

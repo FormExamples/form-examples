@@ -18,16 +18,16 @@
   <Field label="Allow brand name substitution?">
     <RadioGroup label="Allow brand name substitution?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="allowBrand"
             value={opt.value}
             bind:group={s.allowBrandSubstitution}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -35,16 +35,16 @@
   <Field label="Allow generic substitution?">
     <RadioGroup label="Allow generic substitution?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="allowGeneric"
             value={opt.value}
             bind:group={s.allowGenericSubstitution}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -52,16 +52,16 @@
   <Field label="Allow dosage adjustment?">
     <RadioGroup label="Allow dosage adjustment?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="allowDosage"
             value={opt.value}
             bind:group={s.allowDosageAdjustment}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

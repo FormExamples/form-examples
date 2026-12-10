@@ -65,8 +65,9 @@
       <Button
         data-variant="secondary"
         onclick={() => goto(`/agile-consulting-scorecard-for-hiring-help/${plural}/${id}`)}
-        >Edit</Button
       >
+        Edit
+      </Button>
     </div>
   </div>
 </header>

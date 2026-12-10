@@ -65,16 +65,16 @@
     <Field label="Family History of Diabetes">
       <RadioGroup label="Family History of Diabetes">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="familyHistory"
               value={opt.value}
               bind:group={d.familyHistory}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>

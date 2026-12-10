@@ -35,20 +35,26 @@
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
       <a
         href="/recommended-summary-plan-for-emergency-care-and-treatment/"
-        class="text-lg font-bold text-base-content">ReSPECT</a
+        class="text-lg font-bold text-base-content"
       >
+        ReSPECT
+      </a>
       <div class="flex items-center gap-1">
-        <a href="/recommended-summary-plan-for-emergency-care-and-treatment/" class={navClass('/')}
-          >Welcome</a
-        >
+        <a href="/recommended-summary-plan-for-emergency-care-and-treatment/" class={navClass('/')}>
+          Welcome
+        </a>
         <a
           href="/recommended-summary-plan-for-emergency-care-and-treatment/plans/new"
-          class={navClass('/plans/new')}>New plan</a
+          class={navClass('/plans/new')}
         >
+          New plan
+        </a>
         <a
           href="/recommended-summary-plan-for-emergency-care-and-treatment/plans"
-          class={navClass('/plans')}>Dashboard</a
+          class={navClass('/plans')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

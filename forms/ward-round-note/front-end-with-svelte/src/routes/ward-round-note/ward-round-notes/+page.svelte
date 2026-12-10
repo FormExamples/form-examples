@@ -79,9 +79,9 @@
         computed by the shared engine. Select a row to open the note.
       </p>
     </div>
-    <a href="/ward-round-note/ward-round-notes/new" class="button" data-variant="primary"
-      >New note</a
-    >
+    <a href="/ward-round-note/ward-round-notes/new" class="button" data-variant="primary">
+      New note
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

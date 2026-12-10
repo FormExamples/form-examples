@@ -55,11 +55,11 @@
       <div>
         <dt class="font-semibold text-gray-900">Documentation</dt>
         <dd class="mt-1 text-gray-600">
-          Aligned with the Royal College of Pathologists (RCPath) <em
-            >Standards and datasets for reporting cancers</em
-          >, the TNM Classification of Malignant Tumours (8th edition, UICC), and the International
-          Collaboration on Cancer Reporting (ICCR) core-data recommendations. This is the
-          result/report counterpart to <code>biopsy-test-request</code>, mirroring the
+          Aligned with the Royal College of Pathologists (RCPath) <em>
+            Standards and datasets for reporting cancers
+          </em>, the TNM Classification of Malignant Tumours (8th edition, UICC), and the
+          International Collaboration on Cancer Reporting (ICCR) core-data recommendations. This is
+          the result/report counterpart to <code>biopsy-test-request</code>, mirroring the
           <code>ct-scan-test-result</code> gold template.
         </dd>
       </div>

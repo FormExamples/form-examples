@@ -45,9 +45,9 @@
                 />
               </label>
               <label class="list-cell block">
-                <span class="mb-1 block text-sm font-medium text-base-content/80"
-                  >Target / review date</span
-                >
+                <span class="mb-1 block text-sm font-medium text-base-content/80">
+                  Target / review date
+                </span>
                 <TextInput
                   label="Target / review date"
                   type="date"

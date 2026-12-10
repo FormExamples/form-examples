@@ -25,13 +25,15 @@
           {#if panel.critical}
             <span
               class="ml-1 rounded px-1.5 py-0.5 text-xs font-semibold bg-error text-error-content"
-              >critical</span
             >
+              critical
+            </span>
           {:else if panel.fasting}
             <span
               class="ml-1 rounded px-1.5 py-0.5 text-xs font-semibold bg-warning text-warning-content"
-              >fasting</span
             >
+              fasting
+            </span>
           {/if}
         </label>
       {/each}

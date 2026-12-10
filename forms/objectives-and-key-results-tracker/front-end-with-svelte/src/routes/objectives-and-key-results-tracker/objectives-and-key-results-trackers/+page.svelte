@@ -77,8 +77,10 @@
     <a
       href="/objectives-and-key-results-tracker/objectives-and-key-results-trackers/new"
       class="button"
-      data-variant="primary">New objective</a
+      data-variant="primary"
     >
+      New objective
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

@@ -35,19 +35,25 @@
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
       <a
         href="/united-states-health-care-power-of-attorney/"
-        class="text-lg font-bold text-base-content">Health Care POA</a
+        class="text-lg font-bold text-base-content"
       >
+        Health Care POA
+      </a>
       <div class="flex items-center gap-1">
         <a href="/united-states-health-care-power-of-attorney/" class={navClass('/')}>Welcome</a>
 
         <a
           href="/united-states-health-care-power-of-attorney/united-states-health-care-powers-of-attorney/new"
-          class={navClass('/united-states-health-care-powers-of-attorney/new')}>New directive</a
+          class={navClass('/united-states-health-care-powers-of-attorney/new')}
         >
+          New directive
+        </a>
         <a
           href="/united-states-health-care-power-of-attorney/united-states-health-care-powers-of-attorney"
-          class={navClass('/united-states-health-care-powers-of-attorney')}>Dashboard</a
+          class={navClass('/united-states-health-care-powers-of-attorney')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

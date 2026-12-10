@@ -23,15 +23,15 @@
   <Field label="Was a visual field test performed?">
     <RadioGroup label="VF test performed">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="vfPerformed"
             value={opt.value}
             bind:group={vf.visualFieldTestPerformed}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -98,15 +98,15 @@
   <Field label="Is a relative afferent pupillary defect (RAPD) present?">
     <RadioGroup label="RAPD">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="rapd"
             value={opt.value}
             bind:group={vf.rapdPresent}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -114,15 +114,15 @@
     <Field label="Which eye?">
       <RadioGroup label="RAPD eye">
         {#each eyeOptions as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="rapdEye"
               value={opt.value}
               bind:group={vf.rapdEye}
-            />{opt.label}</label
-          >
+            />{opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -131,15 +131,15 @@
   <Field label="Is colour vision normal?">
     <RadioGroup label="Colour vision">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="colourVision"
             value={opt.value}
             bind:group={vf.colourVisionNormal}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

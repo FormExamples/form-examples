@@ -52,8 +52,8 @@
     <Field label={r.label} required>
       <RadioGroup label={r.label}>
         {#each sensoryOptions as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name={r.key}
@@ -61,8 +61,8 @@
               bind:group={sp[r.key]}
               required
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>

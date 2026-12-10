@@ -56,9 +56,9 @@
         color={abnormalitySeverityColor(preview.abnormalitySeverity)}
       />
       {#if preview.reportingCategory}
-        <span class="ml-2 text-xs text-gray-500"
-          >{reportingCategoryLabel(preview.reportingCategory)}</span
-        >
+        <span class="ml-2 text-xs text-gray-500">
+          {reportingCategoryLabel(preview.reportingCategory)}
+        </span>
       {/if}
     </div>
     <div class="rounded-lg border border-gray-200 p-3">

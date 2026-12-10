@@ -44,16 +44,16 @@
   <Field label="Catch-up plan required?">
     <RadioGroup label="Catch-up plan required?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="catchUp"
             value={opt.value}
             bind:group={s.catchUpPlanRequired}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -112,16 +112,16 @@
   <Field label="Active exposure incident?">
     <RadioGroup label="Active exposure incident?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="activeExposure"
             value={opt.value}
             bind:group={s.activeExposureIncident}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -139,16 +139,16 @@
   <Field label="Consent for vaccination?">
     <RadioGroup label="Consent for vaccination?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="consent"
             value={opt.value}
             bind:group={s.consentForVaccination}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

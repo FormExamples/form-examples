@@ -55,16 +55,16 @@
   >
     <RadioGroup label="Activity limitation">
       {#each activityLimit as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="activityLimitation"
             value={opt.value}
             bind:group={s.activityLimitation}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -72,16 +72,16 @@
   <Field label="How often have you had shortness of breath?">
     <RadioGroup label="Shortness of breath">
       {#each daytime as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="daytimeSymptoms"
             value={opt.value}
             bind:group={s.daytimeSymptoms}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -91,16 +91,16 @@
   >
     <RadioGroup label="Night-time awakening">
       {#each nighttime as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="nighttimeAwakening"
             value={opt.value}
             bind:group={s.nighttimeAwakening}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -108,16 +108,16 @@
   <Field label="How often have you used your rescue inhaler or nebuliser medication?">
     <RadioGroup label="Rescue inhaler use">
       {#each rescue as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="rescueInhalerUse"
             value={opt.value}
             bind:group={s.rescueInhalerUse}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -125,16 +125,16 @@
   <Field label="How would you rate your asthma control during the past 4 weeks?">
     <RadioGroup label="Self-rated control">
       {#each control as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="selfRatedControl"
             value={opt.value}
             bind:group={s.selfRatedControl}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

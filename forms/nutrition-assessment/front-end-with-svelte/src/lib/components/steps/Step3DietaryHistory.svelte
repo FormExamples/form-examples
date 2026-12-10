@@ -70,16 +70,16 @@
   <Field label="Has your appetite decreased recently?">
     <RadioGroup label="Appetite decreased">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="appetiteDecreased"
             value={opt.value}
             bind:group={d.appetiteDecreased}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -98,16 +98,16 @@
   <Field label="Has your food intake been reduced?">
     <RadioGroup label="Food intake reduced">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="foodIntakeReduced"
             value={opt.value}
             bind:group={d.foodIntakeReduced}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -126,16 +126,16 @@
   <Field label="Do you feel your fluid intake is adequate?">
     <RadioGroup label="Fluid intake adequate">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="fluidIntakeAdequate"
             value={opt.value}
             bind:group={d.fluidIntakeAdequate}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -152,16 +152,16 @@
   <Field label="Do you drink alcohol?">
     <RadioGroup label="Alcohol use">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="alcoholUse"
             value={opt.value}
             bind:group={d.alcoholUse}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -180,16 +180,16 @@
   <Field label="Do you have any cultural or religious dietary restrictions?">
     <RadioGroup label="Cultural or religious restrictions">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="culturalReligiousRestrictions"
             value={opt.value}
             bind:group={d.culturalReligiousRestrictions}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

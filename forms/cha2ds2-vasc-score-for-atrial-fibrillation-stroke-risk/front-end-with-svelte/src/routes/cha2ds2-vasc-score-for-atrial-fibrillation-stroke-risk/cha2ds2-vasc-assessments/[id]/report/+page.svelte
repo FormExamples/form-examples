@@ -73,8 +73,10 @@
           onclick={() =>
             goto(
               `/cha2ds2-vasc-score-for-atrial-fibrillation-stroke-risk/cha2ds2-vasc-assessments/${id}`
-            )}>Edit</Button
+            )}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -136,8 +138,10 @@
               <span
                 class="rounded-full border px-2 py-0.5 text-xs font-bold {pointColor(
                   result.congestiveHeartFailurePoint
-                )}">{result.congestiveHeartFailurePoint}</span
+                )}"
               >
+                {result.congestiveHeartFailurePoint}
+              </span>
             </td>
           </tr>
           <tr class="border-b border-base-200">
@@ -147,8 +151,10 @@
               <span
                 class="rounded-full border px-2 py-0.5 text-xs font-bold {pointColor(
                   result.hypertensionPoint
-                )}">{result.hypertensionPoint}</span
+                )}"
               >
+                {result.hypertensionPoint}
+              </span>
             </td>
           </tr>
           <tr class="border-b border-base-200">
@@ -158,8 +164,10 @@
               <span
                 class="rounded-full border px-2 py-0.5 text-xs font-bold {pointColor(
                   result.agePoint
-                )}">{result.agePoint}</span
+                )}"
               >
+                {result.agePoint}
+              </span>
             </td>
           </tr>
           <tr class="border-b border-base-200">
@@ -169,8 +177,10 @@
               <span
                 class="rounded-full border px-2 py-0.5 text-xs font-bold {pointColor(
                   result.diabetesPoint
-                )}">{result.diabetesPoint}</span
+                )}"
               >
+                {result.diabetesPoint}
+              </span>
             </td>
           </tr>
           <tr class="border-b border-base-200">
@@ -180,8 +190,10 @@
               <span
                 class="rounded-full border px-2 py-0.5 text-xs font-bold {pointColor(
                   result.strokePoint
-                )}">{result.strokePoint}</span
+                )}"
               >
+                {result.strokePoint}
+              </span>
             </td>
           </tr>
           <tr class="border-b border-base-200">
@@ -191,8 +203,10 @@
               <span
                 class="rounded-full border px-2 py-0.5 text-xs font-bold {pointColor(
                   result.vascularDiseasePoint
-                )}">{result.vascularDiseasePoint}</span
+                )}"
               >
+                {result.vascularDiseasePoint}
+              </span>
             </td>
           </tr>
           <tr class="border-b border-base-200">
@@ -202,8 +216,10 @@
               <span
                 class="rounded-full border px-2 py-0.5 text-xs font-bold {pointColor(
                   result.sexPoint
-                )}">{result.sexPoint}</span
+                )}"
               >
+                {result.sexPoint}
+              </span>
             </td>
           </tr>
         </tbody>

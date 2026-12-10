@@ -36,12 +36,12 @@
       <a href="/agile-checklist/" class="text-lg font-bold text-base-content">Agile Checklist</a>
       <div class="flex items-center gap-1">
         <a href="/agile-checklist/" class={navClass('/')}>Welcome</a>
-        <a href="/agile-checklist/agile-checklists/new" class={navClass('/agile-checklists/new')}
-          >New checklist</a
-        >
-        <a href="/agile-checklist/agile-checklists" class={navClass('/agile-checklists')}
-          >Dashboard</a
-        >
+        <a href="/agile-checklist/agile-checklists/new" class={navClass('/agile-checklists/new')}>
+          New checklist
+        </a>
+        <a href="/agile-checklist/agile-checklists" class={navClass('/agile-checklists')}>
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

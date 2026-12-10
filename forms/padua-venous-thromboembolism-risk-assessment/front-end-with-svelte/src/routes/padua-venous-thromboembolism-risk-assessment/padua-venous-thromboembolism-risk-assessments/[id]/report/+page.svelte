@@ -113,8 +113,10 @@
           onclick={() =>
             goto(
               `/padua-venous-thromboembolism-risk-assessment/padua-venous-thromboembolism-risk-assessments/${id}`
-            )}>Edit</Button
+            )}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -176,8 +178,10 @@
                 <span
                   class="rounded-full border px-2 py-0.5 text-xs font-bold {pointColor(
                     result.factorPoints[key] ?? 0
-                  )}">{result.factorPoints[key] ?? 0}</span
+                  )}"
                 >
+                  {result.factorPoints[key] ?? 0}
+                </span>
               </td>
             </tr>
           {/each}

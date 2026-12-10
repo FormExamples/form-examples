@@ -36,26 +36,33 @@
       <a
         href="/medical-haematopoietic-stem-cell-transplant-patients-donors-hla-typing-request/"
         class="text-lg font-bold text-base-content"
-        >Haematopoietic Stem Cell Transplant Patients/Donors HLA Typing Request</a
       >
+        Haematopoietic Stem Cell Transplant Patients/Donors HLA Typing Request
+      </a>
       <div class="flex items-center gap-1">
         <a
           href="/medical-haematopoietic-stem-cell-transplant-patients-donors-hla-typing-request/"
-          class={navClass('/')}>Welcome</a
+          class={navClass('/')}
         >
+          Welcome
+        </a>
 
         <a
           href="/medical-haematopoietic-stem-cell-transplant-patients-donors-hla-typing-request/medical-haematopoietic-stem-cell-transplant-patients-donors-hla-typing-requests/new"
           class={navClass(
             '/medical-haematopoietic-stem-cell-transplant-patients-donors-hla-typing-requests/new'
-          )}>New request</a
+          )}
         >
+          New request
+        </a>
         <a
           href="/medical-haematopoietic-stem-cell-transplant-patients-donors-hla-typing-request/medical-haematopoietic-stem-cell-transplant-patients-donors-hla-typing-requests"
           class={navClass(
             '/medical-haematopoietic-stem-cell-transplant-patients-donors-hla-typing-requests'
-          )}>Dashboard</a
+          )}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

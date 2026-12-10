@@ -175,8 +175,9 @@
                 : undefined}
             >
               {#if column.key}
-                <button type="button" onclick={() => toggleSort(column.key!)}>{column.label}</button
-                >
+                <button type="button" onclick={() => toggleSort(column.key!)}>
+                  {column.label}
+                </button>
               {:else}
                 {column.label}
               {/if}
@@ -190,17 +191,18 @@
             <td class="data-table-td">{row.assessmentDate}</td>
             <td class="data-table-td">{row.patient}</td>
             <td class="data-table-td">{row.nhs}</td>
-            <td class="data-table-td"
-              >{LOCS_III_SEVERITY_LABELS[row.locsIIISeverityRight] ?? '—'}</td
-            >
-            <td class="data-table-td">{LOCS_III_SEVERITY_LABELS[row.locsIIISeverityLeft] ?? '—'}</td
-            >
-            <td class="data-table-td"
-              >{SURGICAL_CANDIDACY_LABELS[row.computedSurgicalCandidacy] ?? '—'}</td
-            >
-            <td class="data-table-td"
-              >{SURGICAL_CANDIDACY_LABELS[row.finalSurgicalCandidacy] ?? '—'}</td
-            >
+            <td class="data-table-td">
+              {LOCS_III_SEVERITY_LABELS[row.locsIIISeverityRight] ?? '—'}
+            </td>
+            <td class="data-table-td">
+              {LOCS_III_SEVERITY_LABELS[row.locsIIISeverityLeft] ?? '—'}
+            </td>
+            <td class="data-table-td">
+              {SURGICAL_CANDIDACY_LABELS[row.computedSurgicalCandidacy] ?? '—'}
+            </td>
+            <td class="data-table-td">
+              {SURGICAL_CANDIDACY_LABELS[row.finalSurgicalCandidacy] ?? '—'}
+            </td>
             <td class="data-table-td">
               {row.flags.length === 0 ? '—' : row.flags.map((f) => titleCase(f)).join(', ')}
             </td>

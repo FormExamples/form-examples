@@ -66,8 +66,9 @@
         <Button
           data-variant="secondary"
           onclick={() => goto(`/waterlow-pressure-ulcer-risk-assessment/${plural}/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -109,8 +110,10 @@
                   <span
                     class="rounded-full border px-2 py-0.5 text-xs font-bold {pointsColor(
                       c.points
-                    )}">{c.points}</span
+                    )}"
                   >
+                    {c.points}
+                  </span>
                 </td>
               </tr>
             {/each}

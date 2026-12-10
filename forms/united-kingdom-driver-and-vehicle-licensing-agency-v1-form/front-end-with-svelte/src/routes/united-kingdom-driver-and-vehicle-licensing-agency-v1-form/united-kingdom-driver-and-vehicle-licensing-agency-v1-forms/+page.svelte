@@ -96,8 +96,10 @@
     <a
       href="/united-kingdom-driver-and-vehicle-licensing-agency-v1-form/{plural}/new"
       class="button"
-      data-variant="primary">New form</a
+      data-variant="primary"
     >
+      New form
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

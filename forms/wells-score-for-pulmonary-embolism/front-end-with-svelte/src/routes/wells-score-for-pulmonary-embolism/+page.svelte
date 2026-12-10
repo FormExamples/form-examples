@@ -27,9 +27,9 @@
         Browse assessed patients with their computed Wells score and two-level band, and filter by
         care setting and band.
       </p>
-      <span class="mt-4 inline-block text-sm font-semibold text-primary"
-        >Open the dashboard &rarr;</span
-      >
+      <span class="mt-4 inline-block text-sm font-semibold text-primary">
+        Open the dashboard &rarr;
+      </span>
     </a>
   </div>
 

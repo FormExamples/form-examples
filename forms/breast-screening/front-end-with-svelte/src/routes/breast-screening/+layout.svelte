@@ -36,12 +36,15 @@
       <a href="/breast-screening/" class="text-lg font-bold text-base-content">Breast Screening</a>
       <div class="flex items-center gap-1">
         <a href="/breast-screening/" class={navClass('/')}>Welcome</a>
-        <a href="/breast-screening/breast-screenings/new" class={navClass('/breast-screenings/new')}
-          >New record</a
+        <a
+          href="/breast-screening/breast-screenings/new"
+          class={navClass('/breast-screenings/new')}
         >
-        <a href="/breast-screening/breast-screenings" class={navClass('/breast-screenings')}
-          >Dashboard</a
-        >
+          New record
+        </a>
+        <a href="/breast-screening/breast-screenings" class={navClass('/breast-screenings')}>
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

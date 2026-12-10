@@ -72,8 +72,10 @@
     <a
       href="/united-kingdom-vehicle-registration-application/vehicle-registration-applications/new"
       class="button"
-      data-variant="primary">New application</a
+      data-variant="primary"
     >
+      New application
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

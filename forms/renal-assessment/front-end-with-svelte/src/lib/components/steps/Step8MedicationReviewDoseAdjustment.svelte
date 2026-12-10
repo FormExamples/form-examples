@@ -37,16 +37,16 @@
     <Field label={item.label}>
       <RadioGroup label={item.label}>
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name={item.key}
               value={opt.value}
               bind:group={m[item.key]}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -55,16 +55,16 @@
   <Field label="Are dose adjustments needed for renal impairment?">
     <RadioGroup label="Are dose adjustments needed for renal impairment?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="doseAdj"
             value={opt.value}
             bind:group={m.doseAdjustmentsNeeded}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -83,16 +83,16 @@
   <Field label="Contrast-enhanced imaging planned?">
     <RadioGroup label="Contrast-enhanced imaging planned?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="contrast"
             value={opt.value}
             bind:group={m.contrastImagingPlanned}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

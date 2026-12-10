@@ -33,16 +33,16 @@
   <Field label="TMJ pain?">
     <RadioGroup label="TMJ pain">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="tmjPain"
             value={opt.value}
             bind:group={o.tmjPain}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -50,16 +50,16 @@
   <Field label="TMJ clicking or crepitus?">
     <RadioGroup label="TMJ clicking">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="tmjClicking"
             value={opt.value}
             bind:group={o.tmjClicking}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -67,16 +67,16 @@
   <Field label="Limited jaw opening?">
     <RadioGroup label="Limited jaw opening">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="tmjLimitedOpening"
             value={opt.value}
             bind:group={o.tmjLimitedOpening}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -93,16 +93,16 @@
   <Field label="Oral hygiene index">
     <RadioGroup label="Oral hygiene index">
       {#each hygieneOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="oralHygieneIndex"
             value={opt.value}
             bind:group={o.oralHygieneIndex}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

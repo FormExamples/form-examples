@@ -17,12 +17,12 @@
 
   <Field label="Epilepsy / seizure status">
     <CheckboxGroup label="Epilepsy / seizure status">
-      <label
-        ><CheckboxInput label="First seizure" bind:checked={d.firstSeizure} /> First seizure</label
-      >
-      <label
-        ><CheckboxInput label="Known epilepsy" bind:checked={d.knownEpilepsy} /> Known epilepsy</label
-      >
+      <label>
+        <CheckboxInput label="First seizure" bind:checked={d.firstSeizure} /> First seizure
+      </label>
+      <label>
+        <CheckboxInput label="Known epilepsy" bind:checked={d.knownEpilepsy} /> Known epilepsy
+      </label>
     </CheckboxGroup>
   </Field>
 

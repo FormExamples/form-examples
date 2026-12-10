@@ -37,18 +37,24 @@
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
       <a
         href="/timi-risk-score-for-acute-coronary-syndrome/"
-        class="text-lg font-bold text-base-content">TIMI UA/NSTEMI</a
+        class="text-lg font-bold text-base-content"
       >
+        TIMI UA/NSTEMI
+      </a>
       <div class="flex items-center gap-1">
         <a href="/timi-risk-score-for-acute-coronary-syndrome/" class={navClass('/')}>Welcome</a>
         <a
           href="/timi-risk-score-for-acute-coronary-syndrome/{plural}/new"
-          class={navClass(`/${plural}/new`)}>New assessment</a
+          class={navClass(`/${plural}/new`)}
         >
+          New assessment
+        </a>
         <a
           href="/timi-risk-score-for-acute-coronary-syndrome/{plural}"
-          class={navClass(`/${plural}`)}>Dashboard</a
+          class={navClass(`/${plural}`)}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

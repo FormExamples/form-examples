@@ -100,8 +100,10 @@
     <a
       href="/mental-state-examination/mental-state-examinations/new"
       class="button"
-      data-variant="primary">New examination</a
+      data-variant="primary"
     >
+      New examination
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

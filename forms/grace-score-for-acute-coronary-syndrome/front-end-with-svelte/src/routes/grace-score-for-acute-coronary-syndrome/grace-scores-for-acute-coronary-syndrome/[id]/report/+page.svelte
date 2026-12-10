@@ -81,8 +81,10 @@
           onclick={() =>
             goto(
               `/grace-score-for-acute-coronary-syndrome/grace-scores-for-acute-coronary-syndrome/${id}`
-            )}>Edit</Button
+            )}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -145,29 +147,29 @@
         <tbody>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">Age</td>
-            <td class="py-2 pr-4"
-              >{data.identification.ageYears === null
+            <td class="py-2 pr-4">
+              {data.identification.ageYears === null
                 ? 'Not recorded'
-                : `${data.identification.ageYears} years`}</td
-            >
+                : `${data.identification.ageYears} years`}
+            </td>
             <td class="py-2 font-bold">{result.agePoints}</td>
           </tr>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">Heart rate</td>
-            <td class="py-2 pr-4"
-              >{data.haemodynamics.heartRate === null
+            <td class="py-2 pr-4">
+              {data.haemodynamics.heartRate === null
                 ? 'Not recorded'
-                : `${data.haemodynamics.heartRate} beats/min`}</td
-            >
+                : `${data.haemodynamics.heartRate} beats/min`}
+            </td>
             <td class="py-2 font-bold">{result.heartRatePoints}</td>
           </tr>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">Systolic BP (inverse weight)</td>
-            <td class="py-2 pr-4"
-              >{data.haemodynamics.systolicBloodPressure === null
+            <td class="py-2 pr-4">
+              {data.haemodynamics.systolicBloodPressure === null
                 ? 'Not recorded'
-                : `${data.haemodynamics.systolicBloodPressure} mmHg`}</td
-            >
+                : `${data.haemodynamics.systolicBloodPressure} mmHg`}
+            </td>
             <td class="py-2 font-bold">{result.sbpPoints}</td>
           </tr>
           <tr class="border-b border-base-200">
@@ -177,9 +179,9 @@
           </tr>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">Killip class</td>
-            <td class="py-2 pr-4"
-              >{killipClassLabel(data.heartFailure.killipClass) || 'Not recorded'}</td
-            >
+            <td class="py-2 pr-4">
+              {killipClassLabel(data.heartFailure.killipClass) || 'Not recorded'}
+            </td>
             <td class="py-2 font-bold">{result.killipPoints}</td>
           </tr>
           <tr class="border-b border-base-200">

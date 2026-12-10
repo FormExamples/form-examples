@@ -36,12 +36,12 @@
       <a href="/epilepsy-review/" class="text-lg font-bold text-base-content">Epilepsy review</a>
       <div class="flex items-center gap-1">
         <a href="/epilepsy-review/" class={navClass('/')}>Welcome</a>
-        <a href="/epilepsy-review/epilepsy-reviews/new" class={navClass('/epilepsy-reviews/new')}
-          >New review</a
-        >
-        <a href="/epilepsy-review/epilepsy-reviews" class={navClass('/epilepsy-reviews')}
-          >Dashboard</a
-        >
+        <a href="/epilepsy-review/epilepsy-reviews/new" class={navClass('/epilepsy-reviews/new')}>
+          New review
+        </a>
+        <a href="/epilepsy-review/epilepsy-reviews" class={navClass('/epilepsy-reviews')}>
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

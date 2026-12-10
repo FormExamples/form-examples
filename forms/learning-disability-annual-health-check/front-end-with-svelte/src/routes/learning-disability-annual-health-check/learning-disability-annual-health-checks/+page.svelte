@@ -86,8 +86,10 @@
     <a
       href="/learning-disability-annual-health-check/learning-disability-annual-health-checks/new"
       class="button"
-      data-variant="primary">New check</a
+      data-variant="primary"
     >
+      New check
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

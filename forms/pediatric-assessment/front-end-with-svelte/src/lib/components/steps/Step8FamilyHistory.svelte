@@ -17,16 +17,16 @@
   <Field label="Are there any known genetic conditions in the family?">
     <RadioGroup label="Genetic conditions">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="genetic"
             value={opt.value}
             bind:group={fh.geneticConditions}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -44,16 +44,16 @@
   <Field label="Are there any chronic diseases in the family?">
     <RadioGroup label="Chronic family diseases">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="chronicFamily"
             value={opt.value}
             bind:group={fh.chronicDiseases}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -71,16 +71,16 @@
   <Field label="Are there any developmental disorders in the family?">
     <RadioGroup label="Developmental disorders">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="devDisorders"
             value={opt.value}
             bind:group={fh.developmentalDisorders}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -98,16 +98,16 @@
   <Field label="Is there consanguinity (parents are related)?">
     <RadioGroup label="Consanguinity">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="consanguinity"
             value={opt.value}
             bind:group={fh.consanguinity}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

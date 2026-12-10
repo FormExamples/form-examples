@@ -27,16 +27,16 @@
   <Field label="Are you taking oral nutritional supplements (e.g. Ensure, Fortisip)?">
     <RadioGroup label="Oral supplements">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="oralSupplements"
             value={opt.value}
             bind:group={c.oralSupplements}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -49,16 +49,16 @@
   <Field label="Are you receiving enteral (tube) feeding?">
     <RadioGroup label="Enteral feeding">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="enteralFeeding"
             value={opt.value}
             bind:group={c.enteralFeeding}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -87,16 +87,16 @@
   <Field label="Are you receiving parenteral nutrition (intravenous nutrition)?">
     <RadioGroup label="Parenteral nutrition">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="parenteralNutrition"
             value={opt.value}
             bind:group={c.parenteralNutrition}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -115,16 +115,16 @@
   <Field label="Are you taking vitamin or mineral supplements?">
     <RadioGroup label="Vitamin / mineral supplements">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="vitaminMineralSupplements"
             value={opt.value}
             bind:group={c.vitaminMineralSupplements}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -137,16 +137,16 @@
   <Field label="Are you currently under the care of a dietician?">
     <RadioGroup label="Dietician involvement">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="dieticianInvolvement"
             value={opt.value}
             bind:group={c.dieticianInvolvement}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

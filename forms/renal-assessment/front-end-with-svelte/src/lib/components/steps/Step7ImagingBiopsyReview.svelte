@@ -18,16 +18,16 @@
   <Field label="Renal ultrasound performed?">
     <RadioGroup label="Renal ultrasound performed?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="usDone"
             value={opt.value}
             bind:group={i.renalUltrasoundDone}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -55,48 +55,48 @@
     <Field label="Cysts seen?">
       <RadioGroup label="Cysts seen?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="cysts"
               value={opt.value}
               bind:group={i.cysts}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
     <Field label="Hydronephrosis?">
       <RadioGroup label="Hydronephrosis?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="hydro"
               value={opt.value}
               bind:group={i.hydronephrosis}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
     <Field label="Stones?">
       <RadioGroup label="Stones?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="imgStones"
               value={opt.value}
               bind:group={i.stones}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -114,16 +114,16 @@
   <Field label="CT or MRI performed?">
     <RadioGroup label="CT or MRI performed?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="ctMri"
             value={opt.value}
             bind:group={i.ctOrMri}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -141,16 +141,16 @@
   <Field label="Renal biopsy performed?">
     <RadioGroup label="Renal biopsy performed?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="biopsy"
             value={opt.value}
             bind:group={i.biopsyDone}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

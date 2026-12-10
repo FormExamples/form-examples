@@ -35,19 +35,25 @@
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
       <a
         href="/padua-venous-thromboembolism-risk-assessment/"
-        class="text-lg font-bold text-base-content">Padua VTE</a
+        class="text-lg font-bold text-base-content"
       >
+        Padua VTE
+      </a>
       <div class="flex items-center gap-1">
         <a href="/padua-venous-thromboembolism-risk-assessment/" class={navClass('/')}>Welcome</a>
 
         <a
           href="/padua-venous-thromboembolism-risk-assessment/padua-venous-thromboembolism-risk-assessments/new"
-          class={navClass('/padua-venous-thromboembolism-risk-assessments/new')}>New assessment</a
+          class={navClass('/padua-venous-thromboembolism-risk-assessments/new')}
         >
+          New assessment
+        </a>
         <a
           href="/padua-venous-thromboembolism-risk-assessment/padua-venous-thromboembolism-risk-assessments"
-          class={navClass('/padua-venous-thromboembolism-risk-assessments')}>Dashboard</a
+          class={navClass('/padua-venous-thromboembolism-risk-assessments')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

@@ -20,15 +20,15 @@
   <Field label="Do you suffer from headaches?">
     <RadioGroup label="Headache present">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="headachePresent"
             value={opt.value}
             bind:group={h.headachePresent}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -68,15 +68,15 @@
     <Field label="Do you experience aura?">
       <RadioGroup label="Aura">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="aura"
               value={opt.value}
               bind:group={h.aura}
-            />{opt.label}</label
-          >
+            />{opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -105,75 +105,75 @@
       <Field label="Sudden onset (thunderclap)?">
         <RadioGroup label="Red flag sudden onset">
           {#each yesNo as opt (opt.value)}
-            <label
-              ><input
+            <label>
+              <input
                 type="radio"
                 class="radio-input"
                 name="redFlagSudden"
                 value={opt.value}
                 bind:group={h.redFlagSuddenOnset}
-              />{opt.label}</label
-            >
+              />{opt.label}
+            </label>
           {/each}
         </RadioGroup>
       </Field>
       <Field label="Worst headache of your life?">
         <RadioGroup label="Red flag worst">
           {#each yesNo as opt (opt.value)}
-            <label
-              ><input
+            <label>
+              <input
                 type="radio"
                 class="radio-input"
                 name="redFlagWorst"
                 value={opt.value}
                 bind:group={h.redFlagWorstEver}
-              />{opt.label}</label
-            >
+              />{opt.label}
+            </label>
           {/each}
         </RadioGroup>
       </Field>
       <Field label="Associated fever?">
         <RadioGroup label="Red flag fever">
           {#each yesNo as opt (opt.value)}
-            <label
-              ><input
+            <label>
+              <input
                 type="radio"
                 class="radio-input"
                 name="redFlagFever"
                 value={opt.value}
                 bind:group={h.redFlagFever}
-              />{opt.label}</label
-            >
+              />{opt.label}
+            </label>
           {/each}
         </RadioGroup>
       </Field>
       <Field label="Neck stiffness?">
         <RadioGroup label="Red flag neck stiffness">
           {#each yesNo as opt (opt.value)}
-            <label
-              ><input
+            <label>
+              <input
                 type="radio"
                 class="radio-input"
                 name="redFlagNeck"
                 value={opt.value}
                 bind:group={h.redFlagNeckStiffness}
-              />{opt.label}</label
-            >
+              />{opt.label}
+            </label>
           {/each}
         </RadioGroup>
       </Field>
       <Field label="Focal neurological deficit?">
         <RadioGroup label="Red flag focal deficit">
           {#each yesNo as opt (opt.value)}
-            <label
-              ><input
+            <label>
+              <input
                 type="radio"
                 class="radio-input"
                 name="redFlagDeficit"
                 value={opt.value}
                 bind:group={h.redFlagNeurologicalDeficit}
-              />{opt.label}</label
-            >
+              />{opt.label}
+            </label>
           {/each}
         </RadioGroup>
       </Field>

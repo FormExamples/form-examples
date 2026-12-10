@@ -39,12 +39,16 @@
 
         <a
           href="/four-a-test-for-delirium/four-a-test-for-deliriums/new"
-          class={navClass('/four-a-test-for-deliriums/new')}>New assessment</a
+          class={navClass('/four-a-test-for-deliriums/new')}
         >
+          New assessment
+        </a>
         <a
           href="/four-a-test-for-delirium/four-a-test-for-deliriums"
-          class={navClass('/four-a-test-for-deliriums')}>Dashboard</a
+          class={navClass('/four-a-test-for-deliriums')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

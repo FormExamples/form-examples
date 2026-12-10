@@ -69,8 +69,9 @@
         <Button
           data-variant="secondary"
           onclick={() => goto(`/structured-medication-review/structured-medication-reviews/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -100,32 +101,33 @@
       <table class="w-full text-sm">
         <tbody>
           <tr class="border-b border-base-200">
-            <th scope="row" class="py-2 pr-4 text-left font-medium text-base-content/70"
-              >Medicines</th
-            >
-            <td class="py-2">{result.medicineCount} total, {result.regularMedicineCount} regular</td
-            >
+            <th scope="row" class="py-2 pr-4 text-left font-medium text-base-content/70">
+              Medicines
+            </th>
+            <td class="py-2">
+              {result.medicineCount} total, {result.regularMedicineCount} regular
+            </td>
           </tr>
           <tr class="border-b border-base-200">
-            <th scope="row" class="py-2 pr-4 text-left font-medium text-base-content/70"
-              >Polypharmacy</th
-            >
+            <th scope="row" class="py-2 pr-4 text-left font-medium text-base-content/70">
+              Polypharmacy
+            </th>
             <td class="py-2">{polypharmacyBandLabel(result.polypharmacyBand)}</td>
           </tr>
           <tr class="border-b border-base-200">
-            <th scope="row" class="py-2 pr-4 text-left font-medium text-base-content/70"
-              >Anticholinergic burden</th
-            >
-            <td class="py-2"
-              >{result.anticholinergicBurdenScore} — {anticholinergicBandLabel(
+            <th scope="row" class="py-2 pr-4 text-left font-medium text-base-content/70">
+              Anticholinergic burden
+            </th>
+            <td class="py-2">
+              {result.anticholinergicBurdenScore} — {anticholinergicBandLabel(
                 result.anticholinergicBand
-              )}</td
-            >
+              )}
+            </td>
           </tr>
           <tr>
-            <th scope="row" class="py-2 pr-4 text-left font-medium text-base-content/70"
-              >STOPP / START</th
-            >
+            <th scope="row" class="py-2 pr-4 text-left font-medium text-base-content/70">
+              STOPP / START
+            </th>
             <td class="py-2">{result.stopFlags.length} STOPP, {result.startFlags.length} START</td>
           </tr>
         </tbody>
@@ -151,17 +153,15 @@
           <tbody>
             {#each data.medicines as m, i (i)}
               <tr class="border-b border-base-200">
-                <th scope="row" class="py-2 pr-4 text-left font-medium"
-                  >{m.drugName || `Medicine ${i + 1}`}{m.formStrength
-                    ? ` — ${m.formStrength}`
-                    : ''}</th
-                >
+                <th scope="row" class="py-2 pr-4 text-left font-medium">
+                  {m.drugName || `Medicine ${i + 1}`}{m.formStrength ? ` — ${m.formStrength}` : ''}
+                </th>
                 <td class="py-2 pr-4">{m.indication || '—'}</td>
                 <td class="py-2 pr-4">{adherenceLabel(m.adherence) || '—'}</td>
                 <td class="py-2 pr-4">{m.anticholinergicBurdenPoints ?? '—'}</td>
-                <td class="py-2"
-                  >{m.isHighRisk === 'yes' ? highRiskClassLabel(m.highRiskClass) || 'Yes' : '—'}</td
-                >
+                <td class="py-2">
+                  {m.isHighRisk === 'yes' ? highRiskClassLabel(m.highRiskClass) || 'Yes' : '—'}
+                </td>
               </tr>
             {/each}
           </tbody>

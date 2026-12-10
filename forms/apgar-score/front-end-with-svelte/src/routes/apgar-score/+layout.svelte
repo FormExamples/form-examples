@@ -36,9 +36,9 @@
       <a href="/apgar-score/" class="text-lg font-bold text-base-content">Apgar Score</a>
       <div class="flex items-center gap-1">
         <a href="/apgar-score/" class={navClass('/')}>Welcome</a>
-        <a href="/apgar-score/apgar-scores/new" class={navClass('/apgar-scores/new')}
-          >New assessment</a
-        >
+        <a href="/apgar-score/apgar-scores/new" class={navClass('/apgar-scores/new')}>
+          New assessment
+        </a>
         <a href="/apgar-score/apgar-scores" class={navClass('/apgar-scores')}>Dashboard</a>
         <PickerBar
           class="ml-2"

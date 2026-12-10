@@ -33,20 +33,24 @@
 <div class="min-h-screen bg-base-200 text-base-content">
   <nav class="border-b border-base-300 bg-base-100 shadow-sm no-print">
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
-      <a href="/heart-failure-review/" class="text-lg font-bold text-base-content"
-        >Heart Failure Review</a
-      >
+      <a href="/heart-failure-review/" class="text-lg font-bold text-base-content">
+        Heart Failure Review
+      </a>
       <div class="flex items-center gap-1">
         <a href="/heart-failure-review/" class={navClass('/')}>Welcome</a>
 
         <a
           href="/heart-failure-review/heart-failure-reviews/new"
-          class={navClass('/heart-failure-reviews/new')}>New review</a
+          class={navClass('/heart-failure-reviews/new')}
         >
+          New review
+        </a>
         <a
           href="/heart-failure-review/heart-failure-reviews"
-          class={navClass('/heart-failure-reviews')}>Dashboard</a
+          class={navClass('/heart-failure-reviews')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

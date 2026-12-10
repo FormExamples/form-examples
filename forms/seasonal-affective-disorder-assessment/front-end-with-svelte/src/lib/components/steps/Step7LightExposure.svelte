@@ -28,16 +28,16 @@
   <Field label="Works predominantly indoors?">
     <RadioGroup label="Works indoors">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="workIndoors"
             value={opt.value}
             bind:group={l.workIndoors}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -45,16 +45,16 @@
   <Field label="Keeps curtains/blinds closed during daytime?">
     <RadioGroup label="Curtains closed in daytime">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="curtainsClosedDaytime"
             value={opt.value}
             bind:group={l.curtainsClosedDaytime}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -62,16 +62,16 @@
   <Field label="Regular morning sunrise / bright-light exposure?">
     <RadioGroup label="Sunrise exposure">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="sunriseExposure"
             value={opt.value}
             bind:group={l.sunriseExposure}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -79,16 +79,16 @@
   <Field label="Currently uses a light therapy box?">
     <RadioGroup label="Uses light therapy box">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="usesLightTherapyBox"
             value={opt.value}
             bind:group={l.usesLightTherapyBox}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -107,16 +107,16 @@
   <Field label="Has access to a light therapy box if needed?">
     <RadioGroup label="Light therapy access">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="lightTherapyAccess"
             value={opt.value}
             bind:group={l.lightTherapyAccess}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

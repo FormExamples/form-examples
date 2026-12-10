@@ -37,16 +37,16 @@
   <Field label="Do you experience tinnitus?">
     <RadioGroup label="Tinnitus presence">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="tinnitusPresence"
             value={opt.value}
             bind:group={t.presence}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -55,16 +55,16 @@
     <Field label="Which ear is affected?">
       <RadioGroup label="Affected ear">
         {#each earOptions as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="tinnitusEar"
               value={opt.value}
               bind:group={t.affectedEar}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -85,16 +85,16 @@
     <Field label="How severe is the tinnitus?">
       <RadioGroup label="Tinnitus severity">
         {#each severityOptions as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="tinnitusSeverity"
               value={opt.value}
               bind:group={t.severity}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -106,16 +106,16 @@
     <Field label="How much does tinnitus impact your daily life?">
       <RadioGroup label="Tinnitus impact">
         {#each impactOptions as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="tinnitusImpact"
               value={opt.value}
               bind:group={t.impactOnDailyLife}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>

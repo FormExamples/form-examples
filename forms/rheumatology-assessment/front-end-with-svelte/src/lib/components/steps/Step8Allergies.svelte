@@ -25,15 +25,15 @@
   <Field label="Latex Allergy">
     <RadioGroup label="Latex allergy">
       {#each yesNoOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="latexAllergy"
             value={opt.value}
             bind:group={d.latexAllergy}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

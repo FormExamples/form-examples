@@ -33,20 +33,24 @@
 <div class="min-h-screen bg-base-200 text-base-content">
   <nav class="border-b border-base-300 bg-base-100 shadow-sm no-print">
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
-      <a href="/united-kingdom-vehicle-bill-of-sale/" class="text-lg font-bold text-base-content"
-        >Vehicle bill of sale</a
-      >
+      <a href="/united-kingdom-vehicle-bill-of-sale/" class="text-lg font-bold text-base-content">
+        Vehicle bill of sale
+      </a>
       <div class="flex items-center gap-1">
         <a href="/united-kingdom-vehicle-bill-of-sale/" class={navClass('/')}>Welcome</a>
 
         <a
           href="/united-kingdom-vehicle-bill-of-sale/united-kingdom-vehicle-bills-of-sale/new"
-          class={navClass('/united-kingdom-vehicle-bills-of-sale/new')}>New bill of sale</a
+          class={navClass('/united-kingdom-vehicle-bills-of-sale/new')}
         >
+          New bill of sale
+        </a>
         <a
           href="/united-kingdom-vehicle-bill-of-sale/united-kingdom-vehicle-bills-of-sale"
-          class={navClass('/united-kingdom-vehicle-bills-of-sale')}>Dashboard</a
+          class={navClass('/united-kingdom-vehicle-bills-of-sale')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

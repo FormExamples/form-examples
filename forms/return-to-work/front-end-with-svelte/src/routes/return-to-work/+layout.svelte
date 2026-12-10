@@ -38,11 +38,16 @@
         <a href="/return-to-work/" class={navClass('/')}>Welcome</a>
         <a
           href="/return-to-work/return-to-work-records/new"
-          class={navClass('/return-to-work-records/new')}>New record</a
+          class={navClass('/return-to-work-records/new')}
         >
-        <a href="/return-to-work/return-to-work-records" class={navClass('/return-to-work-records')}
-          >Dashboard</a
+          New record
+        </a>
+        <a
+          href="/return-to-work/return-to-work-records"
+          class={navClass('/return-to-work-records')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

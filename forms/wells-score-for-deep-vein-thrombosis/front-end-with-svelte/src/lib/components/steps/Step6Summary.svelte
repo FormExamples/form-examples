@@ -42,9 +42,9 @@
   </Field>
 
   <Field label="Recommended first investigation">
-    <span class="text-base-content"
-      >{recommendedInvestigationLabel(grade.recommendedInvestigation)}</span
-    >
+    <span class="text-base-content">
+      {recommendedInvestigationLabel(grade.recommendedInvestigation)}
+    </span>
   </Field>
 
   <Field label="Clinical note" inputId="note-clinicalNotes">

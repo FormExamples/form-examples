@@ -23,16 +23,16 @@
   <Field label="Primary purpose" required>
     <RadioGroup id="purposeOfDisclosure-primaryPurpose" label="Primary purpose">
       {#each purposes as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="purposeOfDisclosure-primaryPurpose"
             value={opt.value}
             bind:group={d.primaryPurpose}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

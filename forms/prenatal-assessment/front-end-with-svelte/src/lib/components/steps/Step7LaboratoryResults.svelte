@@ -33,8 +33,8 @@
     <Field label="Rh Factor" required>
       <RadioGroup label="Rh factor">
         {#each rhOptions as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="rhFactor"
@@ -42,8 +42,8 @@
               bind:group={l.rhFactor}
               required
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -79,16 +79,10 @@
   <Field label="Group B Streptococcus (GBS)">
     <RadioGroup label="GBS">
       {#each gbsOptions as opt (opt.value)}
-        <label
-          ><input
-            type="radio"
-            class="radio-input"
-            name="gbs"
-            value={opt.value}
-            bind:group={l.gbs}
-          />
-          {opt.label}</label
-        >
+        <label>
+          <input type="radio" class="radio-input" name="gbs" value={opt.value} bind:group={l.gbs} />
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

@@ -36,12 +36,15 @@
       <a href="/renal-assessment/" class="text-lg font-bold text-base-content">Renal Assessment</a>
       <div class="flex items-center gap-1">
         <a href="/renal-assessment/" class={navClass('/')}>Welcome</a>
-        <a href="/renal-assessment/renal-assessments/new" class={navClass('/renal-assessments/new')}
-          >New assessment</a
+        <a
+          href="/renal-assessment/renal-assessments/new"
+          class={navClass('/renal-assessments/new')}
         >
-        <a href="/renal-assessment/renal-assessments" class={navClass('/renal-assessments')}
-          >Dashboard</a
-        >
+          New assessment
+        </a>
+        <a href="/renal-assessment/renal-assessments" class={navClass('/renal-assessments')}>
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

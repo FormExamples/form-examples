@@ -53,16 +53,16 @@
       <Field label="Tympanic membrane mobile?">
         <RadioGroup label="Tympanic membrane mobile?">
           {#each yesNo as opt (opt.value)}
-            <label
-              ><input
+            <label>
+              <input
                 type="radio"
                 class="radio-input"
                 name={`${side.key}-mobility`}
                 value={opt.value}
                 bind:group={o[side.key].mobility}
               />
-              {opt.label}</label
-            >
+              {opt.label}
+            </label>
           {/each}
         </RadioGroup>
       </Field>

@@ -66,9 +66,9 @@
         {/if}
         <Button data-variant="primary" onclick={downloadPDF}>Download PDF</Button>
         <Button data-variant="secondary" onclick={() => window.print()}>Print</Button>
-        <Button data-variant="secondary" onclick={() => goto(`/partogram/partograms/${id}`)}
-          >Edit</Button
-        >
+        <Button data-variant="secondary" onclick={() => goto(`/partogram/partograms/${id}`)}>
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -109,8 +109,9 @@
             <td class="py-2">{fmtCm(result.alertLineExpectedCm)}</td>
           </tr>
           <tr class="border-b border-base-200">
-            <th class="py-2 pr-4 text-left font-medium text-base-content/70">Action line expects</th
-            >
+            <th class="py-2 pr-4 text-left font-medium text-base-content/70">
+              Action line expects
+            </th>
             <td class="py-2">{fmtCm(result.actionLineExpectedCm)}</td>
           </tr>
         </tbody>
@@ -144,9 +145,9 @@
                 <tr class="border-b border-base-200">
                   <td class="py-2 pr-4">{obs.observedAt || `Set ${i + 1}`}</td>
                   <td class="py-2 pr-4">{obs.cervicalDilatationCm ?? '—'}</td>
-                  <td class="py-2 pr-4"
-                    >{obs.descentFifths === null ? '—' : `${obs.descentFifths}/5`}</td
-                  >
+                  <td class="py-2 pr-4">
+                    {obs.descentFifths === null ? '—' : `${obs.descentFifths}/5`}
+                  </td>
                   <td class="py-2 pr-4">
                     {obs.contractionsPer10Min ?? '—'}
                     {#if obs.contractionDurationBand || obs.contractionStrength}
@@ -162,9 +163,9 @@
                   <td class="py-2 pr-4">{obs.fetalHeartRate ?? '—'}</td>
                   <td class="py-2 pr-4">{liquorStateLabel(obs.liquorState) || '—'}</td>
                   <td class="py-2 pr-4">{mouldingLabel(obs.moulding) || '—'}</td>
-                  <td class="py-2"
-                    >{obs.systolicBloodPressure ?? '—'}/{obs.diastolicBloodPressure ?? '—'}</td
-                  >
+                  <td class="py-2">
+                    {obs.systolicBloodPressure ?? '—'}/{obs.diastolicBloodPressure ?? '—'}
+                  </td>
                 </tr>
               {/each}
             </tbody>

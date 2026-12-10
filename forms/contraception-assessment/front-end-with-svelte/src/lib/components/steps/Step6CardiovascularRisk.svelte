@@ -54,16 +54,16 @@
   <Field label="Family history of cardiovascular disease (before age 50)?">
     <RadioGroup label="Family history of cardiovascular disease (before age 50)?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="familyHistoryCVD"
             value={opt.value}
             bind:group={c.familyHistoryCVD}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -71,16 +71,16 @@
   <Field label="Do you have lipid disorders (high cholesterol/triglycerides)?">
     <RadioGroup label="Do you have lipid disorders (high cholesterol/triglycerides)?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="lipidDisorders"
             value={opt.value}
             bind:group={c.lipidDisorders}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

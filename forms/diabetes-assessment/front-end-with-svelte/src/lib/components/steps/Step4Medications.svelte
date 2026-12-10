@@ -30,16 +30,16 @@
     <Field label="Metformin">
       <RadioGroup label="Metformin">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="metformin"
               value={opt.value}
               bind:group={d.metformin}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -83,16 +83,16 @@
     <Field label="Insulin">
       <RadioGroup label="Insulin">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="insulin"
               value={opt.value}
               bind:group={d.insulin}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>

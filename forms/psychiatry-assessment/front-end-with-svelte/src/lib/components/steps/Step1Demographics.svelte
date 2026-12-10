@@ -37,8 +37,8 @@
   <Field label="Sex" required>
     <RadioGroup label="Sex">
       {#each sexOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="sex"
@@ -46,8 +46,8 @@
             bind:group={d.sex}
             required
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -74,8 +74,8 @@
   <Field label="Legal Status" required>
     <RadioGroup label="Legal status">
       {#each legalOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="legalStatus"
@@ -83,8 +83,8 @@
             bind:group={d.legalStatus}
             required
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

@@ -64,8 +64,10 @@
     <a
       href="/united-kingdom-marriage-certificate-application/united-kingdom-marriage-certificate-applications/new"
       class="button"
-      data-variant="primary">New application</a
+      data-variant="primary"
     >
+      New application
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

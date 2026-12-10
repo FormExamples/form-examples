@@ -76,16 +76,16 @@
   <Field label="How often does the pain occur?">
     <RadioGroup label="Pain frequency">
       {#each frequencyOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="painFrequency"
             value={opt.value}
             bind:group={a.painFrequency}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

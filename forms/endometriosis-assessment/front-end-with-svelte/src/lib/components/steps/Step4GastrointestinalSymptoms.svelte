@@ -30,16 +30,16 @@
   <Field label="Do you have any GI symptoms?">
     <RadioGroup label="Do you have any GI symptoms?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="hasGiSymptoms"
             value={opt.value}
             bind:group={g.hasGiSymptoms}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -48,16 +48,16 @@
     <Field label={f.label}>
       <RadioGroup label={f.label}>
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name={f.key}
               value={opt.value}
               bind:group={g[f.key]}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -67,16 +67,16 @@
     <Field label="Is the bloating cyclical (worse during periods)?">
       <RadioGroup label="Cyclical bloating?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="bloatingCyclical"
               value={opt.value}
               bind:group={g.bloatingCyclical}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -86,16 +86,16 @@
     <Field label="Is the rectal bleeding cyclical (worse during periods)?">
       <RadioGroup label="Cyclical rectal bleeding?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="rectalBleedingCyclical"
               value={opt.value}
               bind:group={g.rectalBleedingCyclical}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>

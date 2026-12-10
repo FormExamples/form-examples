@@ -92,8 +92,10 @@
     <a
       href="/four-a-test-for-delirium/four-a-test-for-deliriums/new"
       class="button"
-      data-variant="primary">New assessment</a
+      data-variant="primary"
     >
+      New assessment
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

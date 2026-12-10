@@ -54,16 +54,16 @@
   <Field label="Significant bronchodilator response?">
     <RadioGroup label="Bronchodilator response">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="bdr"
             value={opt.value}
             bind:group={s.bronchodilatorResponse}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

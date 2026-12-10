@@ -14,28 +14,28 @@
 
   <Field label="Requested tests">
     <CheckboxGroup label="Requested tests">
-      <label
-        ><CheckboxInput
+      <label>
+        <CheckboxInput
           label="Culture & sensitivity (MC&S)"
           bind:checked={d.cultureAndSensitivity}
-        /> Culture &amp; sensitivity (MC&amp;S)</label
-      >
-      <label
-        ><CheckboxInput label="Gram stain / microscopy" bind:checked={d.gramStain} /> Gram stain / microscopy</label
-      >
-      <label
-        ><CheckboxInput label="Acid-fast bacilli (AFB / TB)" bind:checked={d.acidFastBacilliTb} /> Acid-fast
-        bacilli (AFB / TB)</label
-      >
-      <label
-        ><CheckboxInput label="Fungal culture" bind:checked={d.fungalCulture} /> Fungal culture</label
-      >
-      <label
-        ><CheckboxInput label="PCR / molecular" bind:checked={d.pcrMolecular} /> PCR / molecular</label
-      >
-      <label
-        ><CheckboxInput label="C. difficile toxin" bind:checked={d.cDifficileToxin} /> C. difficile toxin</label
-      >
+        /> Culture &amp; sensitivity (MC&amp;S)
+      </label>
+      <label>
+        <CheckboxInput label="Gram stain / microscopy" bind:checked={d.gramStain} /> Gram stain / microscopy
+      </label>
+      <label>
+        <CheckboxInput label="Acid-fast bacilli (AFB / TB)" bind:checked={d.acidFastBacilliTb} /> Acid-fast
+        bacilli (AFB / TB)
+      </label>
+      <label>
+        <CheckboxInput label="Fungal culture" bind:checked={d.fungalCulture} /> Fungal culture
+      </label>
+      <label>
+        <CheckboxInput label="PCR / molecular" bind:checked={d.pcrMolecular} /> PCR / molecular
+      </label>
+      <label>
+        <CheckboxInput label="C. difficile toxin" bind:checked={d.cDifficileToxin} /> C. difficile toxin
+      </label>
       <label><CheckboxInput label="MRSA screen" bind:checked={d.mrsaScreen} /> MRSA screen</label>
     </CheckboxGroup>
   </Field>

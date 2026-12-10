@@ -17,16 +17,16 @@
   <Field label="Do any family members have ADHD (diagnosed or suspected)?">
     <RadioGroup label="Family history of ADHD">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="familyHistoryADHD"
             value={opt.value}
             bind:group={ss.familyHistoryADHD}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -65,16 +65,16 @@
   <Field label="Have you had any previous ADHD assessments?">
     <RadioGroup label="Previous assessments">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="previousAssessments"
             value={opt.value}
             bind:group={ss.previousAssessments}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -92,16 +92,16 @@
   <Field label="Have you received a previous ADHD diagnosis?">
     <RadioGroup label="Previous diagnosis">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="previousDiagnosis"
             value={opt.value}
             bind:group={ss.previousDiagnosis}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

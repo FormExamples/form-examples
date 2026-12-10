@@ -18,27 +18,27 @@
 
   <Field label="Structured interpretive findings">
     <CheckboxGroup label="Structured interpretive findings">
-      <label
-        ><CheckboxInput label="Raised protein" bind:checked={d.raisedProtein} /> Raised protein</label
-      >
+      <label>
+        <CheckboxInput label="Raised protein" bind:checked={d.raisedProtein} /> Raised protein
+      </label>
       <label><CheckboxInput label="Pleocytosis" bind:checked={d.pleocytosis} /> Pleocytosis</label>
       <label><CheckboxInput label="Low glucose" bind:checked={d.lowGlucose} /> Low glucose</label>
-      <label
-        ><CheckboxInput
+      <label>
+        <CheckboxInput
           label="Bacterial meningitis pattern"
           bind:checked={d.bacterialMeningitisPattern}
-        /> Bacterial meningitis pattern</label
-      >
-      <label
-        ><CheckboxInput label="Viral / aseptic pattern" bind:checked={d.viralPattern} /> Viral / aseptic
-        pattern</label
-      >
-      <label
-        ><CheckboxInput
+        /> Bacterial meningitis pattern
+      </label>
+      <label>
+        <CheckboxInput label="Viral / aseptic pattern" bind:checked={d.viralPattern} /> Viral / aseptic
+        pattern
+      </label>
+      <label>
+        <CheckboxInput
           label="Subarachnoid haemorrhage suggested"
           bind:checked={d.subarachnoidHaemorrhageSuggested}
-        /> Subarachnoid haemorrhage suggested</label
-      >
+        /> Subarachnoid haemorrhage suggested
+      </label>
       <label><CheckboxInput label="Normal CSF" bind:checked={d.normalCsf} /> Normal CSF</label>
     </CheckboxGroup>
   </Field>

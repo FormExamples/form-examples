@@ -30,44 +30,44 @@
 
 <Fieldset legend="Medical History">
   <p class="hint">Your past and current medical conditions</p>
-  <Field label="Do you have any of the following chronic conditions?"
-    ><CheckboxGroup label="Do you have any of the following chronic conditions?"
-      >{#each chronicConditionOptions as opt (opt.value)}<label
-          ><input
+  <Field label="Do you have any of the following chronic conditions?">
+    <CheckboxGroup label="Do you have any of the following chronic conditions?">
+      {#each chronicConditionOptions as opt (opt.value)}<label>
+          <input
             type="checkbox"
             class="checkbox-input"
             value={opt.value}
             bind:group={h.chronicConditions}
           />
-          {opt.label}</label
-        >{/each}</CheckboxGroup
-    ></Field
-  >
+          {opt.label}
+        </label>{/each}
+    </CheckboxGroup>
+  </Field>
 
-  <Field label="Previous Surgeries" inputId="surgeries"
-    ><TextAreaInput
+  <Field label="Previous Surgeries" inputId="surgeries">
+    <TextAreaInput
       id="surgeries"
       label="Previous Surgeries"
       placeholder="List any previous surgeries with approximate dates"
       bind:value={h.previousSurgeries}
-    /></Field
-  >
+    />
+  </Field>
 
-  <Field label="Previous Hospitalizations" inputId="hospitalizations"
-    ><TextAreaInput
+  <Field label="Previous Hospitalizations" inputId="hospitalizations">
+    <TextAreaInput
       id="hospitalizations"
       label="Previous Hospitalizations"
       placeholder="List any previous hospital stays with approximate dates and reasons"
       bind:value={h.previousHospitalizations}
-    /></Field
-  >
+    />
+  </Field>
 
-  <Field label="Ongoing Treatments" inputId="treatments"
-    ><TextAreaInput
+  <Field label="Ongoing Treatments" inputId="treatments">
+    <TextAreaInput
       id="treatments"
       label="Ongoing Treatments"
       placeholder="Describe any ongoing treatments or therapies"
       bind:value={h.ongoingTreatments}
-    /></Field
-  >
+    />
+  </Field>
 </Fieldset>

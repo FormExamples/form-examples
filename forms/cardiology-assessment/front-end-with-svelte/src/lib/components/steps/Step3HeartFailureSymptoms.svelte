@@ -18,16 +18,16 @@
   <Field label="Do you experience shortness of breath (dyspnoea)?">
     <RadioGroup label="Do you experience shortness of breath (dyspnoea)?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="dyspnoea"
             value={opt.value}
             bind:group={h.dyspnoea}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -36,16 +36,16 @@
     <Field label="Is the shortness of breath on exertion?">
       <RadioGroup label="Is the shortness of breath on exertion?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="dyspnoeaOnExertion"
               value={opt.value}
               bind:group={h.dyspnoeaOnExertion}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -54,16 +54,16 @@
   <Field label="Do you need to sit upright to breathe comfortably (orthopnoea)?">
     <RadioGroup label="Do you need to sit upright to breathe comfortably (orthopnoea)?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="orthopnoea"
             value={opt.value}
             bind:group={h.orthopnoea}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -71,16 +71,10 @@
   <Field label="Do you wake at night gasping for breath (PND)?">
     <RadioGroup label="Do you wake at night gasping for breath (PND)?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
-            type="radio"
-            class="radio-input"
-            name="pnd"
-            value={opt.value}
-            bind:group={h.pnd}
-          />
-          {opt.label}</label
-        >
+        <label>
+          <input type="radio" class="radio-input" name="pnd" value={opt.value} bind:group={h.pnd} />
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -88,16 +82,16 @@
   <Field label="Do you have swelling of the ankles or legs (peripheral oedema)?">
     <RadioGroup label="Do you have swelling of the ankles or legs (peripheral oedema)?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="oedema"
             value={opt.value}
             bind:group={h.peripheralOedema}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

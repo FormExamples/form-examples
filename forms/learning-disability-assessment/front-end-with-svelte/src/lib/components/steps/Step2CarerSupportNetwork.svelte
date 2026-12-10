@@ -39,16 +39,16 @@
   <Field label="Does the person live with their primary carer?">
     <RadioGroup label="Does the person live with their primary carer?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="livesWithCarer"
             value={opt.value}
             bind:group={c.livesWithCarer}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -65,16 +65,16 @@
   <Field label="Is there a documented support plan?">
     <RadioGroup label="Is there a documented support plan?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="hasSupportPlan"
             value={opt.value}
             bind:group={c.hasSupportPlan}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -82,16 +82,16 @@
   <Field label="Does the person have a social worker?">
     <RadioGroup label="Does the person have a social worker?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="hasSocialWorker"
             value={opt.value}
             bind:group={c.hasSocialWorker}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

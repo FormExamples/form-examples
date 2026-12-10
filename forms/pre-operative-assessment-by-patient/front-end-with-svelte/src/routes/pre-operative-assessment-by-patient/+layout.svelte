@@ -33,19 +33,23 @@
 <div class="min-h-screen bg-base-200 text-base-content">
   <nav class="border-b border-base-300 bg-base-100 shadow-sm no-print">
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
-      <a href="/pre-operative-assessment-by-patient/" class="text-lg font-bold text-base-content"
-        >Pre-Operative Assessment by Patient</a
-      >
+      <a href="/pre-operative-assessment-by-patient/" class="text-lg font-bold text-base-content">
+        Pre-Operative Assessment by Patient
+      </a>
       <div class="flex items-center gap-1">
         <a href="/pre-operative-assessment-by-patient/" class={navClass('/')}>Welcome</a>
         <a
           href="/pre-operative-assessment-by-patient/pre-operative-assessments-by-patient/new"
-          class={navClass('/pre-operative-assessments-by-patient/new')}>New assessment</a
+          class={navClass('/pre-operative-assessments-by-patient/new')}
         >
+          New assessment
+        </a>
         <a
           href="/pre-operative-assessment-by-patient/pre-operative-assessments-by-patient"
-          class={navClass('/pre-operative-assessments-by-patient')}>Dashboard</a
+          class={navClass('/pre-operative-assessments-by-patient')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

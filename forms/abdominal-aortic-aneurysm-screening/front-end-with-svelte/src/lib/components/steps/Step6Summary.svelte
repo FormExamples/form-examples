@@ -31,9 +31,9 @@
       >
         {categoryLabel(grade.category)}
       </span>
-      <span class="text-sm text-base-content/70"
-        >{surveillanceBandLabel(grade.surveillanceBand)}</span
-      >
+      <span class="text-sm text-base-content/70">
+        {surveillanceBandLabel(grade.surveillanceBand)}
+      </span>
     </span>
   </Field>
 

@@ -49,32 +49,32 @@
     <Field label="Mandatory training complete?">
       <RadioGroup label="Mandatory training complete?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="mandatoryTrainingComplete"
               value={opt.value}
               bind:group={t.mandatoryTrainingComplete}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
     <Field label="Major incident training?">
       <RadioGroup label="Major incident training?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="majorIncidentTraining"
               value={opt.value}
               bind:group={t.majorIncidentTraining}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -83,16 +83,16 @@
   <Field label="Clinical supervision attendance?">
     <RadioGroup label="Clinical supervision attendance?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="clinicalSupervisionAttendance"
             value={opt.value}
             bind:group={t.clinicalSupervisionAttendance}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

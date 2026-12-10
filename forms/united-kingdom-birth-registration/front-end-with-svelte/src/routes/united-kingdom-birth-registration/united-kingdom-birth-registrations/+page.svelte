@@ -64,8 +64,10 @@
     <a
       href="/united-kingdom-birth-registration/united-kingdom-birth-registrations/new"
       class="button"
-      data-variant="primary">New application</a
+      data-variant="primary"
     >
+      New application
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

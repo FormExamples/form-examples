@@ -23,22 +23,22 @@
 <Fieldset legend="Demographics">
   <p class="hint">Basic patient information</p>
   <div class="grid grid-cols-1 gap-x-4 sm:grid-cols-2">
-    <Field label="First Name" required inputId="firstName"
-      ><TextInput id="firstName" label="First Name" required bind:value={d.firstName} /></Field
-    >
-    <Field label="Last Name" required inputId="lastName"
-      ><TextInput id="lastName" label="Last Name" required bind:value={d.lastName} /></Field
-    >
+    <Field label="First Name" required inputId="firstName">
+      <TextInput id="firstName" label="First Name" required bind:value={d.firstName} />
+    </Field>
+    <Field label="Last Name" required inputId="lastName">
+      <TextInput id="lastName" label="Last Name" required bind:value={d.lastName} />
+    </Field>
   </div>
 
-  <Field label="Date of Birth" required inputId="dob"
-    ><DateInput id="dob" label="Date of Birth" required bind:value={d.dateOfBirth} /></Field
-  >
+  <Field label="Date of Birth" required inputId="dob">
+    <DateInput id="dob" label="Date of Birth" required bind:value={d.dateOfBirth} />
+  </Field>
 
-  <Field label="Sex" required
-    ><RadioGroup label="Sex"
-      >{#each [{ value: 'male', label: 'Male' }, { value: 'female', label: 'Female' }, { value: 'other', label: 'Other' }] as opt (opt.value)}<label
-          ><input
+  <Field label="Sex" required>
+    <RadioGroup label="Sex">
+      {#each [{ value: 'male', label: 'Male' }, { value: 'female', label: 'Female' }, { value: 'other', label: 'Other' }] as opt (opt.value)}<label>
+          <input
             type="radio"
             class="radio-input"
             name="sex"
@@ -46,10 +46,10 @@
             bind:group={d.sex}
             required
           />
-          {opt.label}</label
-        >{/each}</RadioGroup
-    ></Field
-  >
+          {opt.label}
+        </label>{/each}
+    </RadioGroup>
+  </Field>
 
   <div class="grid grid-cols-1 gap-x-4 sm:grid-cols-3">
     <NumberInput
@@ -85,75 +85,76 @@
     </div>
   </div>
 
-  <Field label="Planned Procedure" required inputId="procedure"
-    ><TextInput
-      id="procedure"
-      label="Planned Procedure"
-      required
-      bind:value={d.plannedProcedure}
-    /></Field
-  >
+  <Field label="Planned Procedure" required inputId="procedure">
+    <TextInput id="procedure" label="Planned Procedure" required bind:value={d.plannedProcedure} />
+  </Field>
 
-  <Field label="Procedure Urgency" required inputId="urgency"
-    ><Select id="urgency" label="Procedure Urgency" required bind:value={d.procedureUrgency}
-      ><option value="">-- Select --</option
-      >{#each [{ value: 'elective', label: 'Elective' }, { value: 'urgent', label: 'Urgent' }, { value: 'emergency', label: 'Emergency' }] as opt (opt.value)}<option
-          value={opt.value}>{opt.label}</option
-        >{/each}</Select
-    ></Field
-  >
+  <Field label="Procedure Urgency" required inputId="urgency">
+    <Select id="urgency" label="Procedure Urgency" required bind:value={d.procedureUrgency}>
+      <option value="">
+        -- Select --
+      </option>{#each [{ value: 'elective', label: 'Elective' }, { value: 'urgent', label: 'Urgent' }, { value: 'emergency', label: 'Emergency' }] as opt (opt.value)}<option
+          value={opt.value}
+        >
+          {opt.label}
+        </option>{/each}
+    </Select>
+  </Field>
 
   <p class="hint">Background health</p>
-  <Field label="Have you ever been diagnosed with cancer?"
-    ><RadioGroup label="Have you ever been diagnosed with cancer?"
-      >{#each yesNo as opt (opt.value)}<label
-          ><input
+  <Field label="Have you ever been diagnosed with cancer?">
+    <RadioGroup label="Have you ever been diagnosed with cancer?">
+      {#each yesNo as opt (opt.value)}<label>
+          <input
             type="radio"
             class="radio-input"
             name="cancer"
             value={opt.value}
             bind:group={d.cancerHistory}
           />
-          {opt.label}</label
-        >{/each}</RadioGroup
-    ></Field
-  >
+          {opt.label}
+        </label>{/each}
+    </RadioGroup>
+  </Field>
   {#if d.cancerHistory === 'yes'}
-    <Field label="Please give full details including dates and treatment" inputId="cancerDetails"
-      ><TextInput
+    <Field label="Please give full details including dates and treatment" inputId="cancerDetails">
+      <TextInput
         id="cancerDetails"
         label="Please give full details including dates and treatment"
         bind:value={d.cancerHistoryDetails}
-      /></Field
-    >
+      />
+    </Field>
   {/if}
-  <Field label="Do you have a history of MRSA or MSSA?"
-    ><RadioGroup label="Do you have a history of MRSA or MSSA?"
-      >{#each yesNo as opt (opt.value)}<label
-          ><input
+  <Field label="Do you have a history of MRSA or MSSA?">
+    <RadioGroup label="Do you have a history of MRSA or MSSA?">
+      {#each yesNo as opt (opt.value)}<label>
+          <input
             type="radio"
             class="radio-input"
             name="mrsa"
             value={opt.value}
             bind:group={d.mrsaHistory}
           />
-          {opt.label}</label
-        >{/each}</RadioGroup
-    ></Field
+          {opt.label}
+        </label>{/each}
+    </RadioGroup>
+  </Field>
+  <Field
+    label="Have you been admitted to hospital or a nursing/care home within the last 6 months?"
   >
-  <Field label="Have you been admitted to hospital or a nursing/care home within the last 6 months?"
-    ><RadioGroup
+    <RadioGroup
       label="Have you been admitted to hospital or a nursing/care home within the last 6 months?"
-      >{#each yesNo as opt (opt.value)}<label
-          ><input
+    >
+      {#each yesNo as opt (opt.value)}<label>
+          <input
             type="radio"
             class="radio-input"
             name="recentAdmission"
             value={opt.value}
             bind:group={d.recentHospitalOrCareHomeAdmission}
           />
-          {opt.label}</label
-        >{/each}</RadioGroup
-    ></Field
-  >
+          {opt.label}
+        </label>{/each}
+    </RadioGroup>
+  </Field>
 </Fieldset>

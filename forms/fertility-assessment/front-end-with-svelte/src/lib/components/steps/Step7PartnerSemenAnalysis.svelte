@@ -39,16 +39,16 @@
   <Field label="Partner smoking status">
     <RadioGroup label="Partner smoking status">
       {#each smokingOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="partnerSmoking"
             value={opt.value}
             bind:group={p.partnerSmoking}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -56,16 +56,16 @@
   <Field label="Partner alcohol intake">
     <RadioGroup label="Partner alcohol intake">
       {#each alcoholOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="partnerAlcohol"
             value={opt.value}
             bind:group={p.partnerAlcohol}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -96,16 +96,16 @@
   <Field label="Has the partner had a semen analysis?">
     <RadioGroup label="Has the partner had a semen analysis?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="semenAnalysisDone"
             value={opt.value}
             bind:group={p.semenAnalysisDone}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

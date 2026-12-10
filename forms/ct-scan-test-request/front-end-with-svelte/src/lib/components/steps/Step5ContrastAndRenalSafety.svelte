@@ -59,20 +59,20 @@
 
   <Field label="Safety factors">
     <CheckboxGroup label="Safety factors">
-      <label
-        ><CheckboxInput
+      <label>
+        <CheckboxInput
           label="Known iodinated-contrast allergy"
           bind:checked={d.iodineContrastAllergy}
-        /> Known iodinated-contrast allergy</label
-      >
-      <label
-        ><CheckboxInput label="Taking metformin" bind:checked={d.metformin} /> Taking metformin</label
-      >
+        /> Known iodinated-contrast allergy
+      </label>
+      <label>
+        <CheckboxInput label="Taking metformin" bind:checked={d.metformin} /> Taking metformin
+      </label>
       <label><CheckboxInput label="Diabetes" bind:checked={d.diabetes} /> Diabetes</label>
-      <label
-        ><CheckboxInput label="Known renal impairment" bind:checked={d.renalImpairment} /> Known renal
-        impairment</label
-      >
+      <label>
+        <CheckboxInput label="Known renal impairment" bind:checked={d.renalImpairment} /> Known renal
+        impairment
+      </label>
     </CheckboxGroup>
   </Field>
 </Fieldset>

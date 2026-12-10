@@ -28,26 +28,27 @@
 
   <Field label="Structured findings">
     <CheckboxGroup label="Structured findings">
-      <label
-        ><CheckboxInput label="Endobronchial lesion" bind:checked={d.endobronchialLesion} /> Endobronchial
-        lesion</label
-      >
-      <label
-        ><CheckboxInput label="Mucosal abnormality" bind:checked={d.mucosalAbnormality} /> Mucosal abnormality</label
-      >
-      <label
-        ><CheckboxInput label="Extrinsic compression" bind:checked={d.extrinsicCompression} /> Extrinsic
-        compression</label
-      >
+      <label>
+        <CheckboxInput label="Endobronchial lesion" bind:checked={d.endobronchialLesion} /> Endobronchial
+        lesion
+      </label>
+      <label>
+        <CheckboxInput label="Mucosal abnormality" bind:checked={d.mucosalAbnormality} /> Mucosal abnormality
+      </label>
+      <label>
+        <CheckboxInput label="Extrinsic compression" bind:checked={d.extrinsicCompression} /> Extrinsic
+        compression
+      </label>
       <label><CheckboxInput label="Bleeding" bind:checked={d.bleeding} /> Bleeding</label>
-      <label><CheckboxInput label="Foreign body" bind:checked={d.foreignBody} /> Foreign body</label
-      >
-      <label
-        ><CheckboxInput label="Purulent secretions" bind:checked={d.secretionsPurulent} /> Purulent secretions</label
-      >
-      <label
-        ><CheckboxInput label="Normal examination" bind:checked={d.normalExamination} /> Normal examination</label
-      >
+      <label>
+        <CheckboxInput label="Foreign body" bind:checked={d.foreignBody} /> Foreign body
+      </label>
+      <label>
+        <CheckboxInput label="Purulent secretions" bind:checked={d.secretionsPurulent} /> Purulent secretions
+      </label>
+      <label>
+        <CheckboxInput label="Normal examination" bind:checked={d.normalExamination} /> Normal examination
+      </label>
     </CheckboxGroup>
   </Field>
 

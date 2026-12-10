@@ -35,19 +35,25 @@
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
       <a
         href="/learning-disability-annual-health-check/"
-        class="text-lg font-bold text-base-content">LD Annual Health Check</a
+        class="text-lg font-bold text-base-content"
       >
+        LD Annual Health Check
+      </a>
       <div class="flex items-center gap-1">
         <a href="/learning-disability-annual-health-check/" class={navClass('/')}>Welcome</a>
 
         <a
           href="/learning-disability-annual-health-check/learning-disability-annual-health-checks/new"
-          class={navClass('/learning-disability-annual-health-checks/new')}>New check</a
+          class={navClass('/learning-disability-annual-health-checks/new')}
         >
+          New check
+        </a>
         <a
           href="/learning-disability-annual-health-check/learning-disability-annual-health-checks"
-          class={navClass('/learning-disability-annual-health-checks')}>Dashboard</a
+          class={navClass('/learning-disability-annual-health-checks')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

@@ -61,8 +61,10 @@
         <Button data-variant="secondary" onclick={() => window.print()}>Print</Button>
         <Button
           data-variant="secondary"
-          onclick={() => goto(`/ward-round-note/ward-round-notes/${id}`)}>Edit</Button
+          onclick={() => goto(`/ward-round-note/ward-round-notes/${id}`)}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -123,8 +125,10 @@
                 <span
                   class="rounded-full border px-2 py-0.5 text-xs font-bold {presentColor(
                     c.present
-                  )}">{c.present ? 'Documented' : 'Absent'}</span
+                  )}"
                 >
+                  {c.present ? 'Documented' : 'Absent'}
+                </span>
               </td>
             </tr>
           {/each}

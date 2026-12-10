@@ -47,9 +47,9 @@
           bind:value={med.frequency}
         />
       </label>
-      <Button data-variant="danger" label="Remove medication" onclick={() => removeMedication(i)}
-        >×</Button
-      >
+      <Button data-variant="danger" label="Remove medication" onclick={() => removeMedication(i)}>
+        ×
+      </Button>
     </div>
   {/each}
   <Button data-variant="secondary" onclick={addMedication}>+ Add medication</Button>
@@ -57,16 +57,16 @@
   <Field label="Taking pre-conception folic acid?" class="mt-4">
     <RadioGroup label="Taking pre-conception folic acid?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="folicAcid"
             value={opt.value}
             bind:group={s.folicAcid}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -85,16 +85,16 @@
   <Field label="Taking vitamin D supplement?">
     <RadioGroup label="Taking vitamin D supplement?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="vitaminD"
             value={opt.value}
             bind:group={s.vitaminD}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

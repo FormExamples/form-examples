@@ -35,20 +35,27 @@
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
       <a
         href="/united-kingdom-vehicle-registration-application/"
-        class="text-lg font-bold text-base-content">Vehicle registration</a
+        class="text-lg font-bold text-base-content"
       >
+        Vehicle registration
+      </a>
       <div class="flex items-center gap-1">
-        <a href="/united-kingdom-vehicle-registration-application/" class={navClass('/')}>Welcome</a
-        >
+        <a href="/united-kingdom-vehicle-registration-application/" class={navClass('/')}>
+          Welcome
+        </a>
 
         <a
           href="/united-kingdom-vehicle-registration-application/vehicle-registration-applications/new"
-          class={navClass('/vehicle-registration-applications/new')}>New application</a
+          class={navClass('/vehicle-registration-applications/new')}
         >
+          New application
+        </a>
         <a
           href="/united-kingdom-vehicle-registration-application/vehicle-registration-applications"
-          class={navClass('/vehicle-registration-applications')}>Dashboard</a
+          class={navClass('/vehicle-registration-applications')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

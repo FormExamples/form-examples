@@ -91,8 +91,10 @@
     <a
       href="/united-states-hipaa-authorization-form/{plural}/new"
       class="button"
-      data-variant="primary">New authorization</a
+      data-variant="primary"
     >
+      New authorization
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">
