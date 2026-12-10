@@ -16,6 +16,111 @@ bin/axum-sql-columns --check --all && bin/axum-check-constraints --check --all
 bin/axum-soft-delete --check --all && bin/axum-entity-routes --check --all
 ```
 
+## Phase 15 — Audit backlog (2026-12-10), priority order
+
+Triaged from two audits that were in `docs/audits/` and are now deleted
+(git history keeps them: `gpt-6-2-astra-high.md`, added in b207634444, and
+`mistral-medium-3-5-high/index.md`).
+
+**Assessment.** The gpt-6-2-astra-high audit is specific and reproducible:
+each finding names a file, a failing input and an acceptance test. Its two P0
+findings are real defects a passing gate does not catch, and they come first.
+The mistral-medium-3-5-high audit is a generic list: about two thirds of its 87
+items are already done and gated (CHANGELOG and spec presence, deny.toml,
+forbid-unsafe, request validation, soft delete, cursor paging, CHECK
+constraints, jiff, ES modules, Lily drift, UUID keys, timestamps, rate limit,
+security.txt), and several were written against an older fleet (axa 0.14,
+360 forms, "4 front-ends"). Only the items below survive from it.
+
+**Advice.** Do P0 as three small PRs (QRISK3 reporting, FHIR measurement
+fidelity, gate failure handling), as the audit recommends. Prove one connected
+workflow (P1-03 + P1-04) on a pilot form before any fleet rollout. Do not
+start the promotional items (press kit, bingo card, pitch deck, Hacktoberfest)
+until P0 and P1 are closed; they advertise clinical use the audit says is not
+yet safe.
+
+Checked while triaging: `bin/test-form <unknown-slug>` exits 1 in a writable
+checkout (the audit's false PASS needs an unwritable `mktemp`), and
+`bin/test-tutorials` checks 110 references, not zero, when its temp directory
+works. Both still need the fatal-setup fix in P1-06.
+
+### P0 — outputs that can mislead a clinical user
+
+- [ ] **P0-01 QRISK3 must not recommend treatment from illustrative
+  coefficients.** With the `raised` persona and `hasEstablishedCvd: 'yes'`
+  the engine returns `computable: true`, 14.7 %, and both
+  `F-STATIN-OFFER-001` and `F-NOT-ELIGIBLE-001`. Update
+  `forms/qrisk3-cardiovascular-disease-risk-score/spec/index.md` first; render
+  ineligible or incomplete results with no band and no threshold action; drop
+  patient-specific treatment wording from HTML, Svelte and PDF; add the modified
+  persona as a regression case. Fix the catalogue claim "applies a validated
+  scoring engine" (`formexamples.github.io/src/routes/+page.svelte:14`, and the
+  same phrase in `AGENTS.md`, `README.md`, `index.md`) to match
+  `AI_STATEMENT.md` (no clinical validation).
+- [ ] **P0-02 Persona FHIR Bundles must not turn a missing measurement into
+  zero.** `bin/generate-persona-fhir-bundles.py` (around line 149) misses the
+  persona key and falls back to `guess_fhir_value`, so `ca19_9: null` in
+  `tumor-marker-test-result` becomes `valueQuantity.value: 0.0`. Resolve
+  fields against the persona schema, emit no Observation value for null,
+  regenerate all 189 Bundles, and test unanswered / measured zero / measured
+  non-zero end to end. Widen the CI HL7-validator selector
+  (`.github/workflows/ci.yml`, `*bundle*.json`) so it covers
+  `examples/personas-fhir/*.json` (it matches 1 of 189 today).
+
+### P1 — make the data path dependable
+
+- [ ] **P1-06 Gates that can fail.** Make `mktemp` / setup failures fatal in
+  `bin/test-form` and `bin/test-tutorials` (`set -e` around setup, a
+  non-zero exit when zero references were checked). Add negative tests to
+  `bin/test-tools`. Make `bin/test-e2e --html` run every HTML suite (today
+  only `html-smoke` and `dashboard-export`; import/export and restore are
+  skipped), and give the Svelte smoke test one wizard-to-report path.
+- [ ] **P1-03 Dashboard API.** 44 HTML dashboards fetch
+  `/api/<slug>/dashboard/assessments`, which no crate serves or documents, and
+  silently show sample rows. Pilot on QRISK3: define the route in
+  `openapi/hand/routes.yaml`, serve it from the crate, show an error with retry
+  on failure and zero rows on an empty database; make sample data an explicit
+  demo mode. Then add a client-path-vs-OpenAPI check and roll out.
+- [ ] **P1-04 Create/update contracts and PATCH.** OpenAPI POST bodies require
+  `createdAt`/`updatedAt` the Rust types do not take; 2,473 controllers in
+  373 forms send PATCH and PUT through one full-row update, so PATCH can clear
+  omitted fields. Generate separate create, update and response schemas; give
+  PATCH merge semantics (omitted = keep, `null` = clear); add a
+  database-backed test that patches one field and reads the rest back.
+- [ ] **P1-05 Privacy and access.** Default the public demo's Svelte stores
+  to in-memory (no persistent browser storage of assessments) with a synthetic-
+  data notice; document how existing drafts are deleted. For any connected
+  pilot: authentication, record-level authorization, an audit trail, and logs
+  without clinical payloads (`SECURITY.md` §deployment already says the JSON
+  routes have no access control).
+- [ ] **P1-07 Reproducible publication.** Pick one publisher for
+  formexamples.github.io and pass it an immutable monorepo commit (today the
+  sibling's `deploy.yml` checks out the monorepo with no revision). Before
+  upload, compare advertised slugs with assembled apps; record the source
+  revision in the artefact.
+
+### P2 — kept from mistral-medium-3-5-high
+
+- [ ] Validate every emitted artefact with its real tool in CI: `xmllint`
+  over `xml/`, `protoc` over `protobuf/`, an OpenAPI 3.1 validator over
+  `openapi/` (its 2.56, 2.58, 2.59; FHIR is already validated).
+- [ ] Foreign keys: list `*_id` columns with no `REFERENCES` across
+  `forms/*/sql/` and decide per form (its 2.60).
+- [ ] Property-based tests for scoring engines, starting with the forms whose
+  mutation score is lowest in `etc/mutation-baseline.tsv` (its 2.15).
+- [ ] Remove the stray `migrate`, `package` and `sv` runtime dependencies
+  from the 37 `*-test-result` Svelte front ends (found 2026-12-10, not in either
+  audit).
+- [ ] A clinical glossary and an instrument catalogue with each instrument's
+  reuse terms (its 1.10, 1.22); the terms column feeds the per-form release
+  decision the gpt audit asks for.
+- [ ] Open Graph tags on formexamples.github.io (its 1.13).
+
+Not taken: items already gated (its 2.1–2.14, 2.25, 2.30–2.44, 2.54–2.55),
+items without a defined outcome (press kit, bingo card, pitch deck, blog
+series, badges, Hacktoberfest guide), and `bin/test-all` (the Verify block in
+`AGENTS.md` and CI already are that runner).
+
 ## Status summary (2026-08-26) — Round 2
 
 Round 2 (see [`plan.md`](plan.md) "Round 2") opened after a research pass:
