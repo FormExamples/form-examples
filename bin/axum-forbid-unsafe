@@ -14,9 +14,8 @@ its own. Every form's crate has exactly four:
     src/<form_snake_case>/lib.rs           the library
     src/<form_snake_case>/bin/main.rs      the `<form_snake_case>-cli` binary
     migration/src/lib.rs                   the `migration` library
-    tests/<name>.rs                        the integration-test target
-                                           (`mod.rs` in 350 crates,
-                                           `engine_tests.rs` in 5)
+    tests/main.rs                          the one integration-test target
+                                           (bin/axum-tests-main)
 
 Insertion point, per file: after any leading `//!` crate-doc block and any
 leading blank lines, and before everything else — so the attribute lands above
@@ -71,7 +70,8 @@ def crate_roots(back_end: pathlib.Path) -> list[pathlib.Path]:
 
     tests = back_end / "tests"
     if tests.is_dir():
-        roots.extend(sorted(tests.glob("*.rs")))
+        main = tests / "main.rs"
+        roots.extend([main] if main.is_file() else sorted(tests.glob("*.rs")))
 
     return roots
 

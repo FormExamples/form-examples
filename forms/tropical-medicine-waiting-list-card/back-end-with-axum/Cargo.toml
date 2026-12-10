@@ -9,6 +9,7 @@ version = "0.1.0"
 edition = "2021"
 rust-version.workspace = true
 publish = false
+autotests = false
 description = "Tropical Medicine Waiting List Card back-end JSON API"
 default-run = "tropical_medicine_waiting_list_card-cli"
 
@@ -46,6 +47,11 @@ required-features = []
 axa-test = "0.17"
 serial_test = { version = "4.0.1" }
 insta = { version = "1.49", features = ["redactions", "yaml", "filters"] }
+
+# One integration-test binary (bin/axum-tests-main): the files in tests/ are its modules.
+[[test]]
+name = "main"
+path = "tests/main.rs"
 
 [lib]
 path = "src/tropical_medicine_waiting_list_card/lib.rs"

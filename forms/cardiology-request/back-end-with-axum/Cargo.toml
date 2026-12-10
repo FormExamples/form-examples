@@ -9,8 +9,19 @@ version = "0.1.0"
 edition = "2024"
 rust-version.workspace = true
 publish = false
+autotests = false
 description = "Cardiology Request back-end JSON API"
 default-run = "cardiology-request-axum-crate-cli"
+
+# Criterion benchmarks (bin/test-benchmarks).
+[[bench]]
+name = "grader"
+harness = false
+
+# One integration-test binary (bin/axum-tests-main): the files in tests/ are its modules.
+[[test]]
+name = "main"
+path = "tests/main.rs"
 
 [lib]
 path = "src/cardiology_request/lib.rs"
@@ -46,6 +57,7 @@ required-features = []
 [dev-dependencies]
 axa-test = "0.17"
 serial_test = { version = "4.0.1" }
+criterion = "0.8"
 insta = { version = "1.49", features = ["redactions", "yaml", "filters"] }
 
 # cargo-mutants builds every mutant once in a throwaway copy of the tree: no debug information and no

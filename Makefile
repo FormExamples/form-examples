@@ -1,6 +1,6 @@
 # claude mcp add -t stdio -s project svelte -- pnpm dlx @sveltejs/mcp
 
-.PHONY: github-pages test-minimum-supported-rust-version
+.PHONY: github-pages ci-minimum-supported-rust-version test-minimum-supported-rust-version test-benchmarks test-coverage
 
 # Publish formexamples.github.io/ to the sibling, top-level, read-only
 # github.com/FormExamples/formexamples.github.io repo, per
@@ -13,9 +13,22 @@ github-pages:
 	bin/make-github-pages
 
 # Check and test every Axum crate on the minimum supported Rust version (N-2)
-# and the version after it (N-1). Delegates to
-# bin/make-test-minimum-supported-rust-version; pass slugs with
-#   bin/make-test-minimum-supported-rust-version <slug>…
+# and the version after it (N-1), per spec/rust-msrv-n-minus-2/. Delegates to
+# bin/make-ci-minimum-supported-rust-version; pass slugs with
+#   bin/make-ci-minimum-supported-rust-version <slug>…
 # to run a subset.
-test-minimum-supported-rust-version:
-	bin/make-test-minimum-supported-rust-version
+ci-minimum-supported-rust-version:
+	bin/make-ci-minimum-supported-rust-version
+
+# The older name of the target above.
+test-minimum-supported-rust-version: ci-minimum-supported-rust-version
+
+# Run the benchmarks: the HTML scoring engines (bin/benchmark-engines) and the
+# Rust engines' criterion benches. Delegates to bin/test-benchmarks.
+test-benchmarks:
+	bin/test-benchmarks
+
+# Measure Rust test coverage with cargo-llvm-cov in each Axum crate; needs a
+# Postgres (PGHOST, PGPORT, PGUSER). Delegates to bin/test-coverage.
+test-coverage:
+	bin/test-coverage

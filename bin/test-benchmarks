@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# bin/test-benchmarks — run every benchmark in the repository. Delegate of
+# `make test-benchmarks`.
+#
+# Two kinds:
+#   - the HTML scoring engines, timed over their personas by bin/benchmark-engines
+#     (µs per grade; fails past its --budget);
+#   - the Rust scoring engines, with criterion: `cargo bench` in every Axum crate
+#     that has a benches/ directory (the five crates with a Rust engine:
+#     cardiology-request, cardiology-response and the neurodiversity-adjustment
+#     trilogy). Criterion keeps its history in each crate's target/criterion/ and
+#     reports a change against the previous run.
+#
+# Usage:
+#   bin/test-benchmarks              # both kinds, every form
+#   bin/test-benchmarks <slug>…      # both kinds, named forms
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+if [ "$#" -gt 0 ]; then
+  slugs=("$@")
+  bin/benchmark-engines "$@"
+else
+  slugs=()
+  for crate in forms/*/back-end-with-axum; do
+    slug=${crate#forms/}
+    slugs+=("${slug%/back-end-with-axum}")
+  done
+  bin/benchmark-engines --all
+fi
+
+ran=0
+fail=0
+for slug in "${slugs[@]}"; do
+  crate="forms/$slug/back-end-with-axum"
+  [ -d "$crate/benches" ] || continue
+  echo "== criterion: $slug"
+  ( cd "$crate" && cargo bench --benches ) || { echo "error: cargo bench failed: $slug" >&2; fail=1; }
+  ran=$((ran + 1))
+done
+echo "criterion: $ran crate(s) benchmarked"
+exit $fail

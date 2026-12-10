@@ -187,6 +187,9 @@ jobs:
       - name: Every cryptographic crate in an Axum lock is inventoried
         run: bin/test-crypto-inventory
 
+      - name: Every Axum crate has one integration-test binary
+        run: bin/axum-tests-main --check --all
+
       - name: Every Axum crate is on axa 0.6 with RFC 9457 errors
         run: bin/axum-axa-upgrade --check --all
 

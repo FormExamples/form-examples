@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""bin/axum-tests-main — fold each Axum crate's integration tests into one binary, tests/main.rs.
+
+Cargo builds every `tests/*.rs` file as its own test binary, each linking the crate and
+its whole dependency graph again. One binary links once and runs every test in one
+process, which is much faster to build. This tool makes `tests/main.rs` that one
+binary:
+
+  tests/mod.rs           renamed to tests/main.rs (378 crates: it already declared every
+                         test module, so only the name changes)
+  tests/<name>.rs        in a crate with several top-level test files, each becomes
+                         `mod <name>;` in a new tests/main.rs; `engine_tests.rs`, whose
+                         only item was `mod engine;`, is replaced by `mod engine;`
+
+  Cargo.toml             `autotests = false` and one `[[test]]` named `main`, so Cargo does
+                         not also build each module file as a binary of its own
+
+Every module keeps its own `#![forbid(unsafe_code)]`, which is allowed at the top of a
+module; main.rs carries the crate root's. Idempotent.
+
+Usage:
+  bin/axum-tests-main <slug>...          # named forms
+  bin/axum-tests-main --all              # every form's Axum crate
+  bin/axum-tests-main --check --all      # CI drift check (non-zero on drift)
+"""
+
+from __future__ import annotations
+
+import argparse
+import glob
+import os
+import re
+import subprocess
+import sys
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HEADER = (
+    "//! Every integration test in one binary: Cargo links each `tests/*.rs` file as a\n"
+    "//! binary of its own, so one root that declares them all builds once and runs in one\n"
+    "//! process. bin/axum-tests-main keeps it so.\n\n"
+    "#![forbid(unsafe_code)]\n\n"
+)
+
+
+def top_level(tests: str) -> list[str]:
+    return sorted(os.path.basename(p)[:-3] for p in glob.glob(f"{tests}/*.rs"))
+
+
+TEST_TARGET = (
+    "# One integration-test binary (bin/axum-tests-main): the files in tests/ are its modules.\n"
+    "[[test]]\n"
+    'name = "main"\n'
+    'path = "tests/main.rs"\n\n'
+)
+
+
+def manifest_drift(crate: str) -> str | None:
+    manifest = open(f"{crate}/Cargo.toml").read()
+    if not re.search(r"^autotests = false$", manifest, re.M) or TEST_TARGET not in manifest:
+        return "Cargo.toml lacks autotests = false and the [[test]] main target"
+    return None
+
+
+def fix_manifest(crate: str) -> None:
+    path = f"{crate}/Cargo.toml"
+    manifest = open(path).read()
+    if not re.search(r"^autotests = false$", manifest, re.M):
+        manifest = re.sub(r"^(publish = false\n)", r"\1autotests = false\n", manifest, count=1, flags=re.M)
+    if TEST_TARGET not in manifest:
+        manifest = manifest.replace("\n[lib]\n", "\n" + TEST_TARGET + "[lib]\n", 1)
+    open(path, "w").write(manifest)
+
+
+def drift(crate: str) -> str | None:
+    tests = f"{crate}/tests"
+    if not os.path.isdir(tests):
+        return None
+    if os.path.exists(f"{tests}/mod.rs"):
+        return "tests/mod.rs is its own binary; rename it tests/main.rs"
+    if not os.path.exists(f"{tests}/main.rs"):
+        return "no tests/main.rs"
+    main = open(f"{tests}/main.rs").read()
+    loose = [name for name in top_level(tests)
+             if name != "main" and not re.search(rf"^\s*(pub )?mod {re.escape(name)};", main, re.M)]
+    if loose:
+        return f"tests/{', tests/'.join(n + '.rs' for n in loose)} not declared in tests/main.rs"
+    return manifest_drift(crate)
+
+
+def fold(crate: str) -> bool:
+    tests = f"{crate}/tests"
+    if drift(crate) is None:
+        return False
+    if os.path.exists(f"{tests}/mod.rs"):
+        subprocess.run(["git", "mv", "tests/mod.rs", "tests/main.rs"], cwd=crate, check=True)
+    fix_manifest(crate)
+    if drift(crate) is None:
+        return True
+    names = [n for n in top_level(tests) if n != "main"]
+    mods = []
+    for name in names:
+        path = f"{tests}/{name}.rs"
+        body = re.sub(r"//!.*\n|#!\[forbid\(unsafe_code\)\]\n|\s+", "", open(path).read())
+        sub = re.fullmatch(r"mod(\w+);", body)
+        if sub:  # a harness whose only item is `mod x;`: declare x directly
+            subprocess.run(["git", "rm", "-q", f"tests/{name}.rs"], cwd=crate, check=True)
+            mods.append(sub.group(1))
+        else:
+            mods.append(name)
+    existing = open(f"{tests}/main.rs").read() if os.path.exists(f"{tests}/main.rs") else HEADER
+    for name in sorted(set(mods)):
+        if not re.search(rf"^\s*(pub )?mod {re.escape(name)};", existing, re.M):
+            existing += f"mod {name};\n"
+    open(f"{tests}/main.rs", "w").write(existing)
+    return True
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("slugs", nargs="*")
+    parser.add_argument("--all", action="store_true")
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    if args.all:
+        crates = sorted(os.path.dirname(c) for c in glob.glob(f"{REPO}/forms/*/back-end-with-axum/Cargo.toml"))
+    elif args.slugs:
+        crates = [f"{REPO}/forms/{slug}/back-end-with-axum" for slug in args.slugs]
+    else:
+        parser.error("name forms, or pass --all")
+    if args.check:
+        bad = [(c, why) for c in crates if (why := drift(c))]
+        for crate, why in bad:
+            print(f"{crate.split('/')[-2]}: {why}")
+        print(f"{len(crates) - len(bad)}/{len(crates)} crates have one integration-test binary, tests/main.rs")
+        return 1 if bad else 0
+    moved = sum(fold(c) for c in crates)
+    print(f"{moved} folded, {len(crates) - moved} already on tests/main.rs")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

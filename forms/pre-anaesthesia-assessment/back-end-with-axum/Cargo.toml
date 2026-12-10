@@ -9,10 +9,16 @@ version = "0.1.0"
 edition = "2021"
 rust-version.workspace = true
 publish = false
+autotests = false
 description = "Pre Operative Assessment By Clinician back-end JSON API"
 default-run = "pre_anaesthesia_assessment-cli"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+# One integration-test binary (bin/axum-tests-main): the files in tests/ are its modules.
+[[test]]
+name = "main"
+path = "tests/main.rs"
 
 [lib]
 path = "src/pre_anaesthesia_assessment/lib.rs"
