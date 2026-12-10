@@ -116,6 +116,14 @@ works. Both still need the fatal-setup fix in P1-06.
   decision the gpt audit asks for.
 - [ ] Open Graph tags on formexamples.github.io (its 1.13).
 
+### Post-quantum cryptography follow-ups (2026-12-10)
+
+- [ ] Measure the negotiated group (spec rule 9): run one crate's tests in CI
+  against a TLS-enabled PostgreSQL 19 with `ssl_groups =
+  'X25519MLKEM768:X25519:prime256v1'`, and fail if the connection settles on a
+  classical group. Today no test sees the group; see
+  `docs/post-quantum-cryptography.md` §Not done.
+
 Not taken: items already gated (its 2.1–2.14, 2.25, 2.30–2.44, 2.54–2.55),
 items without a defined outcome (press kit, bingo card, pitch deck, blog
 series, badges, Hacktoberfest guide), and `bin/test-all` (the Verify block in

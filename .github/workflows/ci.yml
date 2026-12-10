@@ -181,8 +181,11 @@ jobs:
       - name: Every Axum crate uses jiff, not chrono
         run: bin/axum-chrono-to-jiff --check --all
 
-      - name: Every Axum crate is on axa 0.20
-        run: bin/axum-axa-0-20 --check --all
+      - name: Every Axum crate is on axa 0.26, on aws-lc-rs with no ring
+        run: bin/axum-axa-0-26 --check --all
+
+      - name: Every cryptographic crate in an Axum lock is inventoried
+        run: bin/test-crypto-inventory
 
       - name: Every Axum crate is on axa 0.6 with RFC 9457 errors
         run: bin/axum-axa-upgrade --check --all
@@ -319,7 +322,7 @@ jobs:
     if: github.event_name != 'schedule' || github.event.schedule != '17 5 * * 1'
     services:
       postgres:
-        image: postgres:18
+        image: postgres:19
         env:
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: postgres
@@ -400,7 +403,7 @@ jobs:
         shard: [0, 1, 2, 3, 4, 5, 6, 7]
     services:
       postgres:
-        image: postgres:18
+        image: postgres:19
         env:
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: postgres

@@ -81,7 +81,7 @@ Fill in one row for each use. "At risk" is risk from a quantum computer only. Re
 
 Three examples of what an inventory finds that a version check does not:
 
-- PostgreSQL 18 sets `ssl_groups` to `X25519:prime256v1` by default, so **the server does not offer the hybrid until it is set**, whatever OpenSSL it uses [PG]. With OpenSSL 3.5 or later, set `ssl_groups = 'X25519MLKEM768:X25519:prime256v1'` and test each client.
+- PostgreSQL 18 sets `ssl_groups` to `X25519:prime256v1` by default, and PostgreSQL 19.0 keeps that default (checked with `postgres --describe-config` on 2026-12-10), so **the server does not offer the hybrid until it is set**, whatever OpenSSL it uses [PG]. With OpenSSL 3.5 or later, set `ssl_groups = 'X25519MLKEM768:X25519:prime256v1'` and test each client.
 - A proxy or content delivery network may offer the hybrid to browsers and not to the origin behind it. Each hop is a separate connection.
 - Two libraries in one program may use two different TLS implementations.
 

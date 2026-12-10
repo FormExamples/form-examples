@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """bin/generate-axum-deny-config.py — Write forms/<slug>/back-end-with-axum/deny.toml.
 
-Every Axum crate shares the same `axa` 0.16 dependency pin and
+Every Axum crate shares the same `axa` 0.26 dependency pin and
 therefore (near enough) the same dependency graph, so one canonical
 cargo-deny policy — advisories/licenses/bans/sources — applies to all of
 them verbatim. This script writes that byte-identical policy into every
@@ -76,6 +76,13 @@ ignore = true
 [bans]
 multiple-versions = "warn"
 wildcards = "allow"
+# spec/post-quantum-cryptography/: rustls's ring provider has no post-quantum
+# key exchange, so a dependency that selects it removes the hybrid
+# X25519MLKEM768 from every connection with no error. axa 0.25+ and sqlx's
+# tls-rustls-aws-lc-rs use aws-lc-rs; bin/axum-axa-0-26 keeps the crate there.
+deny = [
+    { crate = "ring", reason = "no post-quantum key exchange; use aws-lc-rs (spec/post-quantum-cryptography/)" },
+]
 
 [sources]
 unknown-registry = "warn"

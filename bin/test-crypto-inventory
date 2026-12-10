@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""bin/test-crypto-inventory — fail when an Axum crate's Cargo.lock names a cryptographic
+crate that docs/post-quantum-cryptography.md's inventory does not list.
+
+spec/post-quantum-cryptography/ rule 11: "an inventory that cannot go stale". The
+inventory is the `crypto-inventory` fenced block in docs/post-quantum-cryptography.md;
+this tool reads it, and the `[[package]]` names of each crate's Cargo.lock, and reports
+any crate on the watch list below that is locked but not inventoried. A new
+cryptographic dependency therefore needs a row in the inventory, in the same commit.
+
+The watch list names crates whose only purpose is cryptography (primitives, TLS,
+certificates, tokens, password hashing). It is deliberately wider than what is locked
+today.
+
+Usage:
+  bin/test-crypto-inventory [--verbose] [--all|<slug>...]
+"""
+
+from __future__ import annotations
+
+import argparse
+import glob
+import os
+import re
+import sys
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DOC = f"{REPO}/docs/post-quantum-cryptography.md"
+WATCH = {
+    "aes", "aes-gcm", "aes-gcm-siv", "argon2", "aws-lc-rs", "aws-lc-sys", "bcrypt", "blake2",
+    "blake3", "boring", "boring-sys", "chacha20", "chacha20poly1305", "crypto-bigint",
+    "crypto-common", "curve25519-dalek", "der", "digest", "dilithium", "ecdsa", "ed25519",
+    "ed25519-dalek", "elliptic-curve", "hkdf", "hmac", "jsonwebtoken", "kyber", "libcrux-ml-dsa",
+    "libcrux-ml-kem", "md-5", "md5", "ml-dsa", "ml-kem", "native-tls", "oqs", "oqs-sys",
+    "openssl", "openssl-sys", "p256", "p384", "p521", "pasetors", "pbkdf2", "pkcs1", "pkcs8",
+    "ring", "rsa", "rustls", "rustls-native-certs", "rustls-platform-verifier",
+    "rustls-post-quantum", "rustls-webpki", "rusty_paseto", "scrypt", "sha1", "sha2", "sha3",
+    "signature", "spki", "subtle", "webpki", "webpki-root-certs", "webpki-roots",
+    "x25519-dalek", "x509-cert", "x509-parser", "zeroize",
+}
+
+
+def inventory() -> set[str]:
+    text = open(DOC).read()
+    match = re.search(r"```crypto-inventory\n(.*?)```", text, re.S)
+    if not match:
+        sys.exit(f"error: no crypto-inventory block in {DOC}")
+    return {line.strip() for line in match.group(1).splitlines() if line.strip()}
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("slugs", nargs="*")
+    parser.add_argument("--all", action="store_true")
+    parser.add_argument("--verbose", action="store_true")
+    args = parser.parse_args()
+    if args.slugs:
+        locks = [f"{REPO}/forms/{slug}/back-end-with-axum/Cargo.lock" for slug in args.slugs]
+    else:
+        locks = sorted(glob.glob(f"{REPO}/forms/*/back-end-with-axum/Cargo.lock"))
+    if not locks:
+        print("error: no Cargo.lock found", file=sys.stderr)
+        return 1
+    known = inventory()
+    bad = 0
+    for lock in locks:
+        names = set(re.findall(r'^name = "([^"]+)"$', open(lock).read(), re.M))
+        extra = sorted((names & WATCH) - known)
+        slug = lock.split("/")[-3]
+        if extra:
+            bad += 1
+            print(f"{slug}: not in the inventory: {', '.join(extra)}")
+        elif args.verbose:
+            print(f"{slug}: ok")
+    print(f"crypto inventory: {len(locks) - bad}/{len(locks)} crates match docs/post-quantum-cryptography.md")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

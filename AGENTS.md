@@ -282,7 +282,9 @@ bin/axum-axa-0-13 --check --all    # axa 0.13 or later, and axa-test 0.4, in Car
 bin/axum-axa-0-14 --check --all    # axa 0.14 or later, and axa-test 0.5, in Cargo.toml and Cargo.lock
 # bin/axum-axa-0-16 --check --all   # one-shot, superseded by axum-axa-0-19 — expects axa 0.16; do not run as a CI gate
 # bin/axum-axa-0-19 --check --all   # one-shot, superseded by axum-axa-0-20 — expects axa 0.19; do not run as a CI gate
-bin/axum-axa-0-20 --check --all    # axa 0.20 and axa-test 0.11, in Cargo.toml and Cargo.lock
+# bin/axum-axa-0-20 --check --all   # one-shot, superseded by axum-axa-0-26 — expects axa 0.20; do not run as a CI gate
+bin/axum-axa-0-26 --check --all    # axa 0.26 (post-quantum-cryptography), axa-test 0.17, sqlx tls-rustls-aws-lc-rs: no ring, per spec/post-quantum-cryptography/
+bin/test-crypto-inventory          # every crypto crate in an Axum Cargo.lock is in docs/post-quantum-cryptography.md's inventory
 bin/axum-chrono-to-jiff --check --all # no chrono in any crate; jiff + jiff-sqlx in Cargo.toml, the prelude aliases and Cargo.lock
 bin/axum-cursor-pagination --check --all # every list pages by signed cursor, with no total
 bin/axum-check-constraints --check --all # sql/ CHECK constraints migrated into every crate, plus build.rs

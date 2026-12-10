@@ -2,7 +2,7 @@
 
 Auto-generated from each tool's source header by `bin/generate-tools-doc.py` — do not hand-edit. Run the generator after adding or re-documenting a tool.
 
-127 tools.
+128 tools.
 
 - [`bin/axum-api-namespace`](#axum-api-namespace)
 - [`bin/axum-axa-0-10`](#axum-axa-0-10)
@@ -13,6 +13,7 @@ Auto-generated from each tool's source header by `bin/generate-tools-doc.py` —
 - [`bin/axum-axa-0-16`](#axum-axa-0-16)
 - [`bin/axum-axa-0-19`](#axum-axa-0-19)
 - [`bin/axum-axa-0-20`](#axum-axa-0-20)
+- [`bin/axum-axa-0-26`](#axum-axa-0-26)
 - [`bin/axum-axa-0-7`](#axum-axa-0-7)
 - [`bin/axum-axa-0-8`](#axum-axa-0-8)
 - [`bin/axum-axa-0-9`](#axum-axa-0-9)
@@ -423,6 +424,41 @@ Usage:
   bin/axum-axa-0-20 --all --no-lock    # leave Cargo.lock to `cargo update`
   bin/axum-axa-0-20 --root DIR <slug>  # a copy of forms/ at DIR
   bin/axum-axa-0-20 --check --all      # CI drift check (non-zero on drift)
+```
+
+<h2 id="axum-axa-0-26"><code>bin/axum-axa-0-26</code></h2>
+
+```text
+bin/axum-axa-0-26 — move each form's `back-end-with-axum/` from axa 0.20 to 0.26, off ring.
+
+What it changes in a crate:
+
+  Cargo.toml    axa 0.26 with the `post-quantum-cryptography` feature, axa-test 0.17, and
+                sqlx's `tls-rustls-aws-lc-rs` in place of `tls-rustls-ring-webpki`
+  Cargo.lock    `cargo update -p axa -p axa-test`, so only axa's crates and what they
+                need move; unless --no-lock
+
+Why: spec/post-quantum-cryptography/ — a TLS 1.3 connection should prefer the hybrid
+`X25519MLKEM768`, and rustls's `ring` provider has no post-quantum group, so a
+dependency that selects ring removes the hybrid with no error. axa 0.25 moved every
+connection, sqlx included, to aws-lc-rs; the crate's own sqlx line must name
+`tls-rustls-aws-lc-rs` too, or sqlx goes back to ring. With these features no ring is
+built at all, and deny.toml (bin/generate-axum-deny-config.py) bans it, so
+`cargo deny check` fails if a dependency brings it back.
+
+The 0.21-0.26 upgrade guides need only the versions for these crates: none uses job-queue
+schedules, `RetryAfter`, `Defaults { .. }`, the outbox or Toasty. aws-lc-rs builds AWS-LC,
+so the build machine needs a C compiler (and CMake on some platforms).
+
+The lock step sets CARGO_RESOLVER_INCOMPATIBLE_PUBLISH_AGE=allow for that `cargo update`
+only, as axa 0.26 was two days old when the fleet moved.
+
+Usage:
+  bin/axum-axa-0-26 <slug>...          # named forms
+  bin/axum-axa-0-26 --all              # every form's Axum crate
+  bin/axum-axa-0-26 --all --no-lock    # leave Cargo.lock to `cargo update`
+  bin/axum-axa-0-26 --root DIR <slug>  # a copy of forms/ at DIR
+  bin/axum-axa-0-26 --check --all      # CI drift check (non-zero on drift)
 ```
 
 <h2 id="axum-axa-0-7"><code>bin/axum-axa-0-7</code></h2>
@@ -1289,7 +1325,7 @@ database named after its `defaults()` database plus `_transcript`.
 ```text
 bin/generate-axum-deny-config.py — Write forms/<slug>/back-end-with-axum/deny.toml.
 
-Every Axum crate shares the same `axa` 0.16 dependency pin and
+Every Axum crate shares the same `axa` 0.26 dependency pin and
 therefore (near enough) the same dependency graph, so one canonical
 cargo-deny policy — advisories/licenses/bans/sources — applies to all of
 them verbatim. This script writes that byte-identical policy into every
