@@ -50,7 +50,7 @@ The Axum backend needs a Postgres instance. Either:
 
   1. Start one (e.g. via Docker):
        docker run -d --name pg -p 5432:5432 \\
-         -e POSTGRES_PASSWORD=postgres postgres:18
+         -e POSTGRES_PASSWORD=postgres postgres:19
 
   2. Or point this script at an existing instance via the
      DB_HOST / DB_PORT / DB_USER / DB_PASS env vars.

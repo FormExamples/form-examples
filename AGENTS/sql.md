@@ -1,6 +1,6 @@
 # SQL migrations
 
-PostgreSQL 18 with Liquibase SQL format for version-controlled database
+PostgreSQL 19 with Liquibase SQL format for version-controlled database
 migrations. Each form owns its own schema under `forms/<slug>/sql/`.
 
 The SQL migrations are the **source of truth for data shape**. XML, FHIR R5,

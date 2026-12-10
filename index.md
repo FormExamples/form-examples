@@ -156,7 +156,7 @@ forms/<slug>/
 
 - Axum framework with axum routing (default port 5150).
 - Rust scoring engine mirrors TypeScript types with `serde(rename_all = "camelCase")`.
-- sqlx entities against PostgreSQL 18.
+- sqlx entities against PostgreSQL 19.
 - JSON API only — no HTML rendering, no Tera templates, no HTMX, no Alpine.js, no static assets.
 - Canonical resource at `/api/assessments` (list, create, read, update, submit, result).
 

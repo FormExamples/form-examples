@@ -16,7 +16,7 @@
 | **Lily Design System** | A **headless** design system (HTML and Svelte flavours) consumed as a *class-vocabulary + ARIA/keyboard contract*, not a runtime library. Both flavours emit the same class names so one stylesheet serves both stacks. |
 | **Lily pin** | The pinned upstream Lily commit hash (`forms/lily-version.md`, `forms/lily-svelte-version.md`) with snapshot directories `forms/lily-spec/` and `forms/lily-svelte-spec/`. |
 | **Axum** | The Rails-like Rust web framework (on axum) used for every form's back-end JSON API crate. |
-| **sqlx** | The Rust ORM Axum crates use to map entities to PostgreSQL 18. |
+| **sqlx** | The Rust ORM Axum crates use to map entities to PostgreSQL 19. |
 | **FHIR R5** | HL7 FHIR Release 5 — the health-interoperability standard the JSON resources are generated to (one per SQL entity), plus a sample FHIR R5 Bundle per form. |
 | **OpenAPI 3.1** | The API-description standard generated per SQL entity (`openapi/*.yaml`). |
 | **Protocol Buffers** | Google's wire schema language; `.proto` files generated per SQL entity. |

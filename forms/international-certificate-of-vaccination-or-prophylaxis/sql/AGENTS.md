@@ -1,6 +1,6 @@
 # SQL migrations — agent instructions
 
-Numbered Liquibase-format PostgreSQL 18 migrations. Apply in lexicographic
+Numbered Liquibase-format PostgreSQL 19 migrations. Apply in lexicographic
 order; never renumber or rewrite a published migration.
 
 Conventions documented in [`AGENTS/sql.md`](../../../AGENTS/sql.md):

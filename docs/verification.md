@@ -37,7 +37,7 @@ page lists each gate, what it proves, and how it runs in CI
 - **structure** — `bin/test`.
 - **drift** — regenerates all artefacts, runs every `--check`, validates XML,
   and fails on any uncommitted diff.
-- **sql-apply** — `bin/test-sql-apply` against a `postgres:18` service.
+- **sql-apply** — `bin/test-sql-apply` against a `postgres:19` service.
 - **fhir** — the HL7 validator over generated resources + example Bundles.
 - **rust** — an 8-way sharded matrix (`bin/forms-shard`), each shard with its
   own Postgres-backed per-crate database.

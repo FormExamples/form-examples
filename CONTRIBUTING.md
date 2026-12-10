@@ -54,7 +54,7 @@ doc under [`AGENTS/`](AGENTS) and [`forms/`](forms) before changing code.
 ## Environment
 
 - **Python 3.12+** — the generators (`bin/*.py`).
-- **PostgreSQL 18** — the SQL apply gate and Axum back-end tests.
+- **PostgreSQL 19** — the SQL apply gate and Axum back-end tests.
 - **Node 26+** and **pnpm** — the SvelteKit front-ends and the E2E harness.
 - **Rust (stable; most crates are edition 2021, a few 2024)** with the
   `x86_64-unknown-linux-musl` target and `clippy` — the Axum back-ends.

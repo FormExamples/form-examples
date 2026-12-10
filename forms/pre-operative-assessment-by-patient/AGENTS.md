@@ -51,7 +51,7 @@ Put all the documentation files in ./doc directory.
 
 ## Database schema using PostgreSQL in ./sql
 
-- PostgreSQL 18 database schema
+- PostgreSQL 19 database schema
 - UUIDv4 primary key (gen_random_uuid() via pgcrypto)
 - One file per database table, numbered 00-22
 - CHECK constraints on TEXT columns instead of ENUM types
@@ -108,7 +108,7 @@ Dashboard application:
 - Rust edition 2024
 - Axum web framework via Axum
 - sqlx for database access
-- PostgreSQL 18, relational per-table schema (one table per entity)
+- PostgreSQL 19, relational per-table schema (one table per entity)
 - REST API for assessment CRUD
 - ASA grading engine (42 rules, ported from frontend)
 - Safety flag detection
