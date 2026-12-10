@@ -1492,10 +1492,10 @@ personas. Once the oracle exists, persona scaffolding + fill is mechanical
 - [ ] **Maintainer decision — Zenodo DOI** for `CITATION.cff` (link the
       GitHub repo to Zenodo before the first release so the release mints
       the DOI; then add the DOI to CITATION.cff and NEWS.md).
-- [ ] **Maintainer decision — licence fit** of CC BY-NC-SA for a code
-      corpus (COMPARISONS.md names it a weakness). Decide and record in
-      the spec; if it ever changes, LICENSE.md, CITATION.cff, and
-      AI_STATEMENT.md §8 move together.
+- [x] **Maintainer decision — licence fit** of CC BY-NC-SA for a code
+      corpus. Decided 2026-12-10: CC-BY-SA-4.0 OR OGL-UK-3.0 (the
+      non-commercial condition is dropped); recorded in `spec/licenses/`,
+      with LICENSE.md, CITATION.cff and the docs in the same commit.
 
 ## Phase 11 — R3 functionality carry-overs (from Phases 3/6)
 
