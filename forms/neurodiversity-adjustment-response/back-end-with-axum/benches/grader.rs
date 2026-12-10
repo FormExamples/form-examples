@@ -7,7 +7,7 @@
 use std::hint::black_box;
 
 use criterion::{criterion_group, criterion_main, Criterion};
-use neurodiversity_adjustment_response_axum_crate::engine::calculate_grade;
+use neurodiversity_adjustment_response_axum_crate::engine::grader::calculate_grade;
 use neurodiversity_adjustment_response_axum_crate::engine::types::NeurodiversityAdjustmentResponse;
 
 fn grade_blank_record(c: &mut Criterion) {
