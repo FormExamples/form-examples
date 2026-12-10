@@ -124,6 +124,21 @@ works. Both still need the fatal-setup fix in P1-06.
   classical group. Today no test sees the group; see
   `docs/post-quantum-cryptography.md` §Not done.
 
+### Update 2026-12-10 — work in progress
+
+- [x] PR #100 (branch `update-2026-12-10`): post-quantum TLS (axa 0.26, no ring),
+  PostgreSQL 19, CC-BY-SA-4.0 licence, tests/main.rs, criterion benches, make
+  targets, v2.0.0 release notes. CI fully green on 312e3563c6.
+- [ ] Maintainer: merge PR #100 (AI_STATEMENT.md §6: no AI merges).
+- [ ] Codeberg push refused the SSH key (`Permission denied (publickey)`) for
+  3642c5b0bf (lock criterion in four crates); fix the key, then `git push`.
+- [ ] After merge: tag `v2.0.0` on main (`git tag -a v2.0.0`), push the tag,
+  create the GitHub release, `make github-pages`.
+- [ ] CI builds crates without `--locked`, so a dev-dependency added without
+  updating Cargo.lock passed; consider `--locked` in the Rust shards.
+- [ ] Not run locally this round: `bin/generate-export-samples --check`,
+  `bin/verify-personas`.
+
 ### Lily picker upgrades (2026-12-10)
 
 - [ ] Dependabot #88 and #84 bump formexamples.github.io's
