@@ -9,7 +9,7 @@ per-form record, each `forms/<slug>/CHANGELOG.md`.
 
 ## Latest
 
-### 2026-12-10 — v2.0.0: post-quantum key exchange, PostgreSQL 19, CC BY-SA 4.0
+### 2026-12-17 — v2.0.0: post-quantum key exchange, PostgreSQL 19, CC BY-SA 4.0
 
 - Every Axum crate's TLS connection to PostgreSQL now offers the hybrid
   post-quantum key exchange `X25519MLKEM768` first (axa 0.26 on aws-lc-rs; no
@@ -18,6 +18,9 @@ per-form record, each `forms/<slug>/CHANGELOG.md`.
   CI gate keeps current.
 - PostgreSQL 19: every form's migrations apply on 19.0, and CI runs on it.
 - The licence is now CC BY-SA 4.0 or OGL-UK-3.0: commercial use is allowed.
+- Every dependency is at its latest version, and the Svelte front ends use the Lily
+  Design System's own form field, which reads a field's hint to a screen reader with
+  the field. Four themes are new, two of them high-contrast (WCAG 2.2 AAA).
 - Two audits were triaged into `tasks.md`; the first two items are clinical-output
   defects (QRISK3 recommendations, a FHIR export that reads a missing value as zero).
 
@@ -98,7 +101,7 @@ representations, both front-ends, and a back-end crate.
 ## Project fact sheet
 
 Figures below are measured from the repository, not estimated. They are current
-as of 2026-12-10 and will drift; `bin/forms-as-kebab-case | wc -l` is the
+as of 2026-12-17 and will drift; `bin/forms-as-kebab-case | wc -l` is the
 authoritative count of forms at any commit.
 
 | | |
@@ -109,8 +112,8 @@ authoritative count of forms at any commit.
 | Generated representations | 2,537 XML + DTD pairs, 2,487 FHIR R5 resources, 2,487 Protocol Buffers schemas, and an OpenAPI 3.1 specification per entity |
 | Front-ends | 383 HTML, 383 SvelteKit |
 | Back-end crates | 383 (Rust, axum + axa + sqlx, JSON API) |
-| Toolchain | 124 tools under `bin/`, most with a `--check` drift gate |
-| Tracked files | ~158,000 |
+| Toolchain | 126 tools under `bin/`, most with a `--check` drift gate |
+| Tracked files | ~161,000 |
 | Started | 2026-03-13 |
 | Licence | CC BY-SA 4.0 or OGL-UK-3.0, at your choice — see [`LICENSE.md`](LICENSE.md) |
 

@@ -16,7 +16,7 @@ for them.
 
 ## [Unreleased]
 
-## [2.0.0] - 2026-12-10
+## [2.0.0] - 2026-12-17
 
 The first release since 1.0.0. Major, because the HTTP surface of every Axum crate
 moved (routes under `/api/<slug>/`, cursor paging, RFC 9457 problems) and the
@@ -24,6 +24,16 @@ licence changed.
 
 ### Added
 
+- **Lily's own `Field` in every Svelte front end.** svelte-headless 0.19's `Field`
+  has class hooks of its own (`field-label`, `field-description`, `field-error`), so
+  the local `src/lib/components/ui/Field.svelte` in each of the 383 front ends is gone
+  and every form imports `@lilydesignsystem/svelte-headless/Field`, the per-component
+  subpath export. 795 fields with a hint now give their control `aria-describedby`,
+  so a screen reader reads the hint with the field. `bin/svelte-lily-headless-0-19`
+  made the move; its `--check` keeps it.
+- **Four more themes.** Light and Dark High-Contrast (WCAG 2.2 AAA) and NHS Wales
+  DHCW Light and Dark, in every front end and on the site: 67 in all. Lily is pinned
+  at `0947fc5871`.
 - **Every SQL table now has an HTTP route.** 182 tables, including the grades of 23
   forms, could not be reached over HTTP, and most existed only in `sql/`. Each gained
   what it lacked of a migration, a model, and routes, and
@@ -49,6 +59,15 @@ licence changed.
 
 ### Changed
 
+- **Every dependency at its latest version (2026-12-17).** Axum crates: axa 0.27,
+  axa-test 0.18, jiff 1.1 and jiff-sqlx 1.0 (jiff 1 renames `to_zoned` to
+  `to_zoned_datetime`), serde-saphyr 3. Svelte front ends: Lily svelte-headless 0.19,
+  picker-bar 0.12, theme-picker 0.6.1, the locale and text-size pickers 0.4,
+  adapter-auto 10. TypeScript stays on 6: typescript-eslint 8.76 supports below 6.1.
+  The version gates `axum-axa-0-26`, `svelte-lily-headless-0-11` and
+  `svelte-lily-theme-picker-0-4` accept a later version.
+- **A field's error no longer interrupts a screen reader as it appears.** Lily's
+  `Field` renders it without `role="alert"`; the error summary announces on submit.
 - **Licence: CC-BY-SA-4.0 OR OGL-UK-3.0**, was CC-BY-NC-SA-4.0 OR OGL-UK-3.0. The non-commercial condition is dropped; `spec/licenses/`, `LICENSE.md`, `LICENSES/cc-by-sa-4.0/`, `CITATION.cff` and the docs changed together.
 - **Post-quantum key exchange to PostgreSQL.** Every Axum crate is on axa 0.26 with its `post-quantum-cryptography` feature and sqlx `tls-rustls-aws-lc-rs`, so TLS to the database offers the hybrid `X25519MLKEM768` first; `ring` is no longer built and `deny.toml` bans it. `bin/axum-axa-0-26` made the move; `bin/test-crypto-inventory` fails on a cryptographic crate missing from `docs/post-quantum-cryptography.md`, which also says what a deployer must set (`ssl_groups`). Per `spec/post-quantum-cryptography/`.
 - **PostgreSQL 19.** CI services, the per-crate CI templates and the docs move from PostgreSQL 18 to 19. Every form's migrations apply on 19.0.
@@ -152,6 +171,12 @@ licence changed.
 
 ### Fixed
 
+- **Theme names in the Svelte picker.** Each front end passed a title-cased label for
+  every theme, which replaced Lily's own: "IBM Carbon" showed as "Ibm Carbon". Now
+  only this repo's "UK · …" and "US · …" names are passed
+  (`bin/svelte-lily-picker-bar-0-12`).
+- **Four hints in the financial-decisions lasting power of attorney never showed.**
+  They were passed as `hint=`, which the local `Field` dropped; they are `description=`.
 - **Every `sql/` column is in its crate, under its `sql/` name.** The scaffold left 27
   columns out of 4 crates, so the API dropped what the forms collected:
   outpatient-outcome's 24 EQ-5D-5L and PROMIS answers and scores, the NEWS2 and
