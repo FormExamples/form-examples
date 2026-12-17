@@ -16,11 +16,11 @@ default-run = "cardiology_waiting_list_card-cli"
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [workspace.dependencies]
-axa = { version = "0.26", features = ["cursor-pagination", "post-quantum-cryptography", "postgres-sqlx", "queue", "ratelimit"] }
+axa = { version = "0.27", features = ["cursor-pagination", "post-quantum-cryptography", "postgres-sqlx", "queue", "ratelimit"] }
 
 [dependencies]
 axa = { workspace = true }
-serde-saphyr = "2"
+serde-saphyr = "3"
 sqlx = { version = "0.9", default-features = false, features = ["derive", "json", "macros", "migrate", "postgres", "runtime-tokio", "tls-rustls-aws-lc-rs", "uuid"] }
 thiserror = "2"
 serde = { version = "1", features = ["derive"] }
@@ -33,8 +33,8 @@ tokio = { version = "1.54", default-features = false, features = [
 async-trait = { version = "0.1" }
 axum = { version = "0.8" }
 tracing = { version = "0.1" }
-jiff = { version = "0.2", features = ["serde"] }
-jiff-sqlx = { version = "0.2.2", features = ["postgres", "serde"] }
+jiff = { version = "1.1", features = ["serde"] }
+jiff-sqlx = { version = "1.0.0", features = ["postgres", "serde"] }
 validator = { version = "0.21", features = ["derive"] }
 uuid = { version = "1.29", features = ["serde", "v4"] }
 
@@ -44,7 +44,7 @@ path = "src/cardiology_waiting_list_card/bin/main.rs"
 required-features = []
 
 [dev-dependencies]
-axa-test = "0.17"
+axa-test = "0.18"
 serial_test = { version = "4.0.1" }
 insta = { version = "1.49", features = ["redactions", "yaml", "filters"] }
 

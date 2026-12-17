@@ -39,7 +39,7 @@
       <TextInput
         id="records-medicalHealthInitials"
         label="Medical / health initials"
-        maxlength="8"
+        maxlength={8}
         bind:value={d.medicalHealthInitials}
       />
     </Field>
@@ -70,7 +70,7 @@
       <TextInput
         id="records-mentalHealthInitials"
         label="Mental-health initials"
-        maxlength="8"
+        maxlength={8}
         bind:value={d.mentalHealthInitials}
       />
     </Field>
@@ -98,7 +98,7 @@
       <TextInput
         id="records-substanceUseInitials"
         label="Substance-use initials"
-        maxlength="8"
+        maxlength={8}
         bind:value={d.substanceUseInitials}
       />
     </Field>
@@ -142,7 +142,7 @@
       <TextInput
         id="records-hivAidsInitials"
         label="HIV / AIDS initials"
-        maxlength="8"
+        maxlength={8}
         bind:value={d.hivAidsInitials}
       />
     </Field>

@@ -48,6 +48,11 @@ OLD_TEST = 'axa-test = "0.11"\n'
 NEW_TEST = 'axa-test = "0.17"\n'
 OLD_TLS = '"tls-rustls-ring-webpki"'
 NEW_TLS = '"tls-rustls-aws-lc-rs"'
+# A crate on a later axa and axa-test has moved past this step; it still needs aws-lc-rs.
+LATER = (
+    re.compile(r'^axa = \{ version = "0\.(?:2[7-9]|[3-9]\d)", features = \["cursor-pagination", "post-quantum-cryptography", ', re.M),
+    re.compile(r'^axa-test = "0\.(?:1[8-9]|[2-9]\d)"\n', re.M),
+)
 LOCKED = (
     re.compile(r'^name = "axa"\nversion = "0\.26\.', re.M),
     re.compile(r'^name = "axa-test"\nversion = "0\.17\.', re.M),
@@ -68,6 +73,12 @@ def locked(crate: str) -> bool:
 def drift(crate: str) -> str | None:
     """Why a crate is not on axa 0.26 without ring, if it is not."""
     manifest = open(f"{crate}/Cargo.toml").read()
+    if all(pattern.search(manifest) for pattern in LATER):
+        if OLD_TLS in manifest or NEW_TLS not in manifest:
+            return "Cargo.toml's sqlx does not use tls-rustls-aws-lc-rs"
+        if not re.search(r'^name = "aws-lc-rs"\n', open(f"{crate}/Cargo.lock").read(), re.M):
+            return "Cargo.lock has no aws-lc-rs"
+        return None
     if NEW_AXA not in manifest or NEW_TEST not in manifest:
         return "Cargo.toml is not on axa 0.26 (post-quantum-cryptography) and axa-test 0.17"
     if OLD_TLS in manifest or NEW_TLS not in manifest:
@@ -95,7 +106,7 @@ def main() -> int:
         bad = [(crate, why) for crate in crates if (why := drift(crate))]
         for crate, why in bad:
             print(f"{crate.split('/')[-2]}: {why}")
-        print(f"{len(crates) - len(bad)}/{len(crates)} crates on axa 0.26 with aws-lc-rs")
+        print(f"{len(crates) - len(bad)}/{len(crates)} crates on axa 0.26 or later with aws-lc-rs")
         return 1 if bad else 0
     # Check every crate first, so one odd crate leaves the fleet as it was.
     manifests = {crate: open(f"{crate}/Cargo.toml").read() for crate in crates}

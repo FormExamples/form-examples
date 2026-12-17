@@ -62,7 +62,7 @@ async fn ensure_patient(ctx: &AppContext, id: Option<Uuid>) -> Result<Uuid> {
     .bind(now)
     .bind(now)
     .bind(String::new())
-    .bind(jiff_sqlx::Date::from(now.to_jiff().to_zoned(jiff::tz::TimeZone::UTC).date()))
+    .bind(jiff_sqlx::Date::from(now.to_jiff().to_zoned_datetime(jiff::tz::TimeZone::UTC).date()))
     .fetch_one(&db(ctx))
     .await?
     .id)

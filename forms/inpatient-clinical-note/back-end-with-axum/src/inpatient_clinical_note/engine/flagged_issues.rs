@@ -33,7 +33,7 @@ pub fn length_of_stay_days(note: &InpatientClinicalNote) -> Option<i64> {
     }
     let parse = |s: &str| {
         s.parse::<jiff::Timestamp>()
-            .map(|t| t.to_zoned(jiff::tz::TimeZone::UTC).datetime())
+            .map(|t| t.to_zoned_datetime(jiff::tz::TimeZone::UTC).datetime())
             .or_else(|_| s.parse::<jiff::civil::DateTime>())
             .ok()
     };

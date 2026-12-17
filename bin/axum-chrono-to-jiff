@@ -5,7 +5,7 @@ sqlx 0.9 has no jiff feature, so rows decode through `jiff-sqlx`, BurntSushi's w
 types with sqlx Postgres codecs and serde. In each `back-end-with-axum/`:
 
   Cargo.toml     drop the sqlx `chrono` feature and the chrono dependency; add
-                 jiff 0.2 (serde) and jiff-sqlx 0.2.2 (postgres, serde)
+                 jiff 1.1 (serde) and jiff-sqlx 1.0.0 (postgres, serde)
   src/*/support/prelude.rs
                  Date, Time and DateTimeWithTimeZone become jiff_sqlx::Date, ::Time and
                  ::Timestamp; the chrono re-export goes
@@ -36,7 +36,7 @@ import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHRONO_DEP = 'chrono = { version = "0.4", features = ["serde"] }\n'
-JIFF_DEPS = 'jiff = { version = "0.2", features = ["serde"] }\njiff-sqlx = { version = "0.2.2", features = ["postgres", "serde"] }\n'
+JIFF_DEPS = 'jiff = { version = "1.1", features = ["serde"] }\njiff-sqlx = { version = "1.0.0", features = ["postgres", "serde"] }\n'
 PRELUDE_USE = "pub use chrono::{DateTime as ChronoDateTime, FixedOffset, NaiveDate, NaiveTime};\n"
 PRELUDE_TYPES = (
     "/// A date.\npub type Date = NaiveDate;\n"
@@ -71,7 +71,7 @@ REWRITES = [
                 r'            \.or_else\(\|_\| chrono::NaiveDateTime::parse_from_str\(s, "%Y-%m-%dT%H:%M:%S"\)\)\n'
                 r"            \.ok\(\)"),
      "        s.parse::<jiff::Timestamp>()\n"
-     "            .map(|t| t.to_zoned(jiff::tz::TimeZone::UTC).datetime())\n"
+     "            .map(|t| t.to_zoned_datetime(jiff::tz::TimeZone::UTC).datetime())\n"
      "            .or_else(|_| s.parse::<jiff::civil::DateTime>())\n"
      "            .ok()"),
     (re.compile(r"Some\(\(n - a\)\.num_days\(\)\)"), "Some(i64::from(a.until(n).ok()?.get_days()))"),
@@ -83,7 +83,7 @@ REWRITES = [
     (re.compile(r"\.to_rfc3339\(\)"), ".to_jiff().to_string()"),
     (re.compile(r"\bbirth_date\.to_string\(\)"), "birth_date.to_jiff().to_string()"),
     (re.compile(r"\bnow\.date_naive\(\)"),
-     "jiff_sqlx::Date::from(now.to_jiff().to_zoned(jiff::tz::TimeZone::UTC).date())"),
+     "jiff_sqlx::Date::from(now.to_jiff().to_zoned_datetime(jiff::tz::TimeZone::UTC).date())"),
     (re.compile(r'writeln!\(md, "- \*\*Date:\*\* \{d\}"\)'), 'writeln!(md, "- **Date:** {}", d.to_jiff())'),
 ]
 

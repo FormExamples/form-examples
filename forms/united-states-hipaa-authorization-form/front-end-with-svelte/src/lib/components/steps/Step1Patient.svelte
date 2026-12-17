@@ -44,7 +44,7 @@
   </Field>
 
   <Field label="State" required inputId="patient-state">
-    <TextInput id="patient-state" label="State" maxlength="2" required bind:value={d.state} />
+    <TextInput id="patient-state" label="State" maxlength={2} required bind:value={d.state} />
   </Field>
 
   <Field label="ZIP" required inputId="patient-zipCode">
