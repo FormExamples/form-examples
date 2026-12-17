@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -17,7 +17,14 @@
     inputId="ccSummary"
     description="One sentence, max 500 characters."
   >
-    <TextInput id="ccSummary" label="Summary" maxlength={500} required bind:value={c.ccSummary} />
+    <TextInput
+      id="ccSummary"
+      aria-describedby="ccSummary-desc"
+      label="Summary"
+      maxlength={500}
+      required
+      bind:value={c.ccSummary}
+    />
   </Field>
 
   <Field label="Full description" inputId="ccLongDescription">

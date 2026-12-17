@@ -131,7 +131,7 @@ Inside a `GanttTableTr`, place one `GanttTableTD` per time-period column. Set `a
 
 - `GanttTable` - parent grid.
 - `GanttTableTr` - row wrapper (`<tr>`).
-- `GanttTableHead` / `GanttTableBody` / `GanttTableTfoot` - sections.
+- `GanttTableThead` / `GanttTableTbody` / `GanttTableTfoot` - sections.
 - `GanttTableTH` - column definition (`<col>`).
 - `DataTableTD`, `CalendarTableTD`, `KanbanTableTD`, `TableTD` - data-cell variants in other table families.
 

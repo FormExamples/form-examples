@@ -66,8 +66,9 @@
           data-variant="secondary"
           onclick={() =>
             goto(`/recommended-summary-plan-for-emergency-care-and-treatment/plans/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>

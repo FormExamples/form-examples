@@ -32,8 +32,9 @@
         Four-axis interpretation grades for completed ambulatory ECG (Holter) reports.
       </p>
     </div>
-    <a href="/holter-monitor-test-result/report" class="button" data-variant="primary">New report</a
-    >
+    <a href="/holter-monitor-test-result/report" class="button" data-variant="primary">
+      New report
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

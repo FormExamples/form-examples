@@ -4,7 +4,7 @@
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import { store } from '#lib/stores/assessment.svelte.js';
   import { CRITERIA, SECTIONS } from '#lib/engine/criteria.js';
-  import Field from './Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from './Fieldset.svelte';
 
   let { section, step }: { section: string; step: number } = $props();

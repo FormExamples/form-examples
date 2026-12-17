@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -56,7 +56,12 @@
     description="Imminent risk classifies the assessment as an emergency."
     inputId="risk-riskImminence"
   >
-    <Select id="risk-riskImminence" label="Imminence of risk" bind:value={r.riskImminence}>
+    <Select
+      id="risk-riskImminence"
+      aria-describedby="risk-riskImminence-desc"
+      label="Imminence of risk"
+      bind:value={r.riskImminence}
+    >
       <option value="">— Select —</option>
       <option value="none">None</option>
       <option value="low">Low</option>

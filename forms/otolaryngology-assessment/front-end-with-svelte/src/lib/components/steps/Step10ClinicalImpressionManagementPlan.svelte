@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const p = assessment.data.clinicalImpressionPlan;
@@ -35,16 +35,16 @@
   <Field label="Investigations required?">
     <RadioGroup label="Investigations required?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="investigationsRequired"
             value={opt.value}
             bind:group={p.investigationsRequired}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -62,16 +62,16 @@
   <Field label="Medication prescribed?">
     <RadioGroup label="Medication prescribed?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="medicationPrescribed"
             value={opt.value}
             bind:group={p.medicationPrescribed}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -89,16 +89,16 @@
   <Field label="Referral required?">
     <RadioGroup label="Referral required?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="referralRequired"
             value={opt.value}
             bind:group={p.referralRequired}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -116,16 +116,16 @@
   <Field label="Surgery considered?">
     <RadioGroup label="Surgery considered?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="surgeryConsidered"
             value={opt.value}
             bind:group={p.surgeryConsidered}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

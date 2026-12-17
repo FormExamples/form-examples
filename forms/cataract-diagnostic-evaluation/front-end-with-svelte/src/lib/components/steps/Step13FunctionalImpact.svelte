@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -55,6 +55,7 @@
   >
     <input
       id="functional-functionalImpactScore"
+      aria-describedby="functional-functionalImpactScore-desc"
       class="text-input"
       type="text"
       readonly

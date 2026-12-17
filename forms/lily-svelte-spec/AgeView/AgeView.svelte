@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // AgeView component
     //
     // A headless read-only display of a person's age (spec/healthcare-ui item 6). The consumer writes the words, usually
@@ -24,13 +25,12 @@
         label?: string;
         value: string;
         duration?: string;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["span"], "label" | "value" | "duration"> = $props();
 </script>
 
 <!-- AgeView.svelte -->
 <span
-    class={`age-view ${className}`}
+    class={["age-view", className]}
     data-duration={duration}
     {...restProps}
     >{#if label}<span class="screen-reader-span">{`${label} `}</span>{/if}{value}</span

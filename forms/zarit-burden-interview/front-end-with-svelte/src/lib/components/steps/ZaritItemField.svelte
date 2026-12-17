@@ -54,8 +54,10 @@
       <span
         class="ml-1 inline-block rounded-full border px-2 py-0.5 text-xs font-bold {itemRatingColor(
           raw
-        )}">{raw} of 4</span
+        )}"
       >
+        {raw} of 4
+      </span>
     {/if}
   </p>
 </fieldset>

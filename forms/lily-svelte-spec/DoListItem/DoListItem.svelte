@@ -55,6 +55,7 @@
     //   - MDN li element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/li
     //   - Material Design Do/Don't guidelines: https://m3.material.io/foundations/content-design/style-guide/overview
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -64,13 +65,12 @@
     }: {
         /** The recommendation content. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["li"], "children"> = $props();
 </script>
 
 <!-- DoListItem.svelte -->
 <li
-    class={`do-list-item ${className}`}
+    class={["do-list-item", className]}
     data-recommendation="do"
     {...restProps}
 >

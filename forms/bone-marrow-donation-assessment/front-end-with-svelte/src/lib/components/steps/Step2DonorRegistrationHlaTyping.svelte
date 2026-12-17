@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -46,24 +46,24 @@
   </Field>
 
   <div class="grid grid-3">
-    <Field label="HLA-A" inputId="hlaA"
-      ><TextInput id="hlaA" label="HLA-A" bind:value={d.hlaA} /></Field
-    >
-    <Field label="HLA-B" inputId="hlaB"
-      ><TextInput id="hlaB" label="HLA-B" bind:value={d.hlaB} /></Field
-    >
-    <Field label="HLA-C" inputId="hlaC"
-      ><TextInput id="hlaC" label="HLA-C" bind:value={d.hlaC} /></Field
-    >
-    <Field label="HLA-DRB1" inputId="hlaDrb1"
-      ><TextInput id="hlaDrb1" label="HLA-DRB1" bind:value={d.hlaDrb1} /></Field
-    >
-    <Field label="HLA-DQB1" inputId="hlaDqb1"
-      ><TextInput id="hlaDqb1" label="HLA-DQB1" bind:value={d.hlaDqb1} /></Field
-    >
-    <Field label="HLA-DPB1" inputId="hlaDpb1"
-      ><TextInput id="hlaDpb1" label="HLA-DPB1" bind:value={d.hlaDpb1} /></Field
-    >
+    <Field label="HLA-A" inputId="hlaA">
+      <TextInput id="hlaA" label="HLA-A" bind:value={d.hlaA} />
+    </Field>
+    <Field label="HLA-B" inputId="hlaB">
+      <TextInput id="hlaB" label="HLA-B" bind:value={d.hlaB} />
+    </Field>
+    <Field label="HLA-C" inputId="hlaC">
+      <TextInput id="hlaC" label="HLA-C" bind:value={d.hlaC} />
+    </Field>
+    <Field label="HLA-DRB1" inputId="hlaDrb1">
+      <TextInput id="hlaDrb1" label="HLA-DRB1" bind:value={d.hlaDrb1} />
+    </Field>
+    <Field label="HLA-DQB1" inputId="hlaDqb1">
+      <TextInput id="hlaDqb1" label="HLA-DQB1" bind:value={d.hlaDqb1} />
+    </Field>
+    <Field label="HLA-DPB1" inputId="hlaDpb1">
+      <TextInput id="hlaDpb1" label="HLA-DPB1" bind:value={d.hlaDpb1} />
+    </Field>
   </div>
 
   <div class="grid">

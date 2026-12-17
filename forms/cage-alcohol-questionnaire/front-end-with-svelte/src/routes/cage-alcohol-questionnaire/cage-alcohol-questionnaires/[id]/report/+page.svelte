@@ -67,8 +67,9 @@
         <Button
           data-variant="secondary"
           onclick={() => goto(`/cage-alcohol-questionnaire/cage-alcohol-questionnaires/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -126,8 +127,10 @@
               <span
                 class="rounded-full border px-2 py-0.5 text-xs font-bold {pointColor(
                   result.cutDownPoint
-                )}">{result.cutDownPoint}</span
+                )}"
               >
+                {result.cutDownPoint}
+              </span>
             </td>
           </tr>
           <tr class="border-b border-base-200">
@@ -137,8 +140,10 @@
               <span
                 class="rounded-full border px-2 py-0.5 text-xs font-bold {pointColor(
                   result.annoyedPoint
-                )}">{result.annoyedPoint}</span
+                )}"
               >
+                {result.annoyedPoint}
+              </span>
             </td>
           </tr>
           <tr class="border-b border-base-200">
@@ -148,8 +153,10 @@
               <span
                 class="rounded-full border px-2 py-0.5 text-xs font-bold {pointColor(
                   result.guiltyPoint
-                )}">{result.guiltyPoint}</span
+                )}"
               >
+                {result.guiltyPoint}
+              </span>
             </td>
           </tr>
           <tr class="border-b border-base-200">
@@ -159,8 +166,10 @@
               <span
                 class="rounded-full border px-2 py-0.5 text-xs font-bold {pointColor(
                   result.eyeOpenerPoint
-                )}">{result.eyeOpenerPoint}</span
+                )}"
               >
+                {result.eyeOpenerPoint}
+              </span>
             </td>
           </tr>
         </tbody>

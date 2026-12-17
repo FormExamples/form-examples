@@ -70,8 +70,10 @@
           onclick={() =>
             goto(
               `/pre-operative-assessment-by-clinician/pre-operative-assessments-by-clinician/${id}`
-            )}>Edit</Button
+            )}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>

@@ -3,7 +3,7 @@
   import { coagulationPoints } from '#lib/engine/child-pugh-rules.js';
   import { formatPoint } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
 
   const cg = assessment.data.coagulation;
@@ -22,7 +22,15 @@
     description="Preferred measure. Leave blank to fall back to prothrombin-time prolongation."
     inputId="coagulation-inr"
   >
-    <NumberInput id="coagulation-inr" label="INR" min={0} max={20} step={0.1} bind:value={cg.inr} />
+    <NumberInput
+      id="coagulation-inr"
+      aria-describedby="coagulation-inr-desc"
+      label="INR"
+      min={0}
+      max={20}
+      step={0.1}
+      bind:value={cg.inr}
+    />
   </Field>
 
   <Field
@@ -32,6 +40,7 @@
   >
     <NumberInput
       id="coagulation-prothrombinTimeProlongation"
+      aria-describedby="coagulation-prothrombinTimeProlongation-desc"
       label="Prothrombin-time prolongation"
       min={0}
       max={60}

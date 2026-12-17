@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
   import DateInput from '#lib/components/ui/DateInput.svelte';
@@ -46,9 +46,9 @@
     >
       <option value="">— Select —</option>
       <option value="british-or-irish">British or Irish citizen</option>
-      <option value="eu-settlement-scheme"
-        >EU Settlement Scheme (settled or pre-settled status)</option
-      >
+      <option value="eu-settlement-scheme">
+        EU Settlement Scheme (settled or pre-settled status)
+      </option>
       <option value="other">Other (from outside the UK and Ireland)</option>
     </Select>
   </Field>
@@ -65,9 +65,9 @@
       <option value="widowed">Widowed</option>
       <option value="dissolved-civil-partnership">Civil partnership dissolved</option>
       <option value="annulled">Marriage or civil partnership annulled</option>
-      <option value="currently-married-or-civil-partnered"
-        >Currently married or in a civil partnership</option
-      >
+      <option value="currently-married-or-civil-partnered">
+        Currently married or in a civil partnership
+      </option>
     </Select>
   </Field>
 

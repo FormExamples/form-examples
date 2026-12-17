@@ -2,7 +2,7 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { criterionStatusColor, criterionStatusLabel } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
 
   const v = assessment.data.vitals;
@@ -26,6 +26,7 @@
   >
     <NumberInput
       id="vitals-heartRate"
+      aria-describedby="vitals-heartRate-desc"
       label="Heart rate (beats/min)"
       min={0}
       max={300}
@@ -52,6 +53,7 @@
   >
     <NumberInput
       id="vitals-oxygenSaturation"
+      aria-describedby="vitals-oxygenSaturation-desc"
       label="Oxygen saturation (SpO2 %)"
       min={0}
       max={100}

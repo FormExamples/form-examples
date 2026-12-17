@@ -82,8 +82,10 @@
     <a
       href="/advance-statement-about-care/advance-statements-about-care/new"
       class="button"
-      data-variant="primary">New statement</a
+      data-variant="primary"
     >
+      New statement
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

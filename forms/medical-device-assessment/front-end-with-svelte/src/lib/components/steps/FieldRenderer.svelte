@@ -11,7 +11,7 @@
     TextAreaInput,
     TextInput
   } from '@lilydesignsystem/svelte-headless';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
   import { YN } from '#lib/config/steps.js';
   import { fieldId, getPath, setPath } from '#lib/engine/paths.js';

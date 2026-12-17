@@ -42,6 +42,7 @@
     //   - Reuters Graphics ScrollerVideo (the inspiration): https://github.com/reuters-graphics/graphics-components
     //   - MDN <video>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
     import ScrollerBase from "../ScrollerBase/ScrollerBase.svelte";
@@ -64,8 +65,10 @@
         onIndexChange?: (index: number) => void;
         onProgressChange?: (progress: number) => void;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        "src" | "label" | "alt" | "offset" | "onIndexChange" | "onProgressChange" | "children"
+    > = $props();
 
     $effect(() =>
         warnMissingName(
@@ -86,16 +89,14 @@
     }
 
     $effect(() => {
-        if (videoEl) {
-            videoEl.muted = true;
-            (videoEl as any).playsInline = true;
-        }
+        videoEl!.muted = true;
+        (videoEl as any).playsInline = true;
     });
 </script>
 
 <!-- ScrollerVideo.svelte -->
 <div
-    class={`scroller-video ${className}`}
+    class={["scroller-video", className]}
     role={label ? "group" : undefined}
     aria-label={label}
     {...restProps}

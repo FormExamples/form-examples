@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // PasswordInput component
     //
     // A headless password field using the native HTML <input type="password">
@@ -8,7 +9,7 @@
     //
     // Props:
     //   className — string, optional. CSS class name.
-    //   label — string, required. Accessible name via aria-label.
+    //   label — string, optional when a visible <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). Accessible name via aria-label.
     //   value — string, default "". Bindable password value; supports bind:value.
     //   autocomplete — string, default "current-password". Autocomplete hint.
     //   required — boolean, default false. Whether the field is required.
@@ -57,8 +58,8 @@
         disabled = false,
         ...restProps
     }: {
-        /** Accessible label. */
-        label: string;
+        /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
+        label?: string;
         /** Current value. Bindable. */
         value?: string;
         /** Autocomplete hint. */
@@ -67,15 +68,17 @@
         required?: boolean;
         /** Whether disabled. */
         disabled?: boolean;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["input"],
+        "label" | "value" | "autocomplete" | "required" | "disabled"
+    > = $props();
 </script>
 
 <!-- PasswordInput.svelte -->
 <input
-    class={`password-input ${className}`}
+    class={["password-input", className]}
     type="password"
-    aria-label={label}
+    aria-label={label || undefined}
     bind:value
     {autocomplete}
     {required}

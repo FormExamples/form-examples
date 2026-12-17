@@ -42,6 +42,7 @@
     // References:
     //   - MDN <article>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/article
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -66,13 +67,15 @@
         label?: string;
         /** Additional content (description, actions) */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["article"],
+        "name" | "price" | "imageUrl" | "imageAlt" | "label" | "children"
+    > = $props();
 </script>
 
 <!-- ProductCard.svelte -->
 <article
-    class={`product-card ${className}`}
+    class={["product-card", className]}
     aria-label={label || name}
     {...restProps}
 >
@@ -88,6 +91,6 @@
         <p class="product-card-price">{price}</p>
     </header>
     {#if children}
-        {@render children?.()}
+        {@render children()}
     {/if}
 </article>

@@ -2,7 +2,7 @@
   import { store } from '#lib/stores/fitnote.svelte.js';
   import { DIAGNOSIS_CATEGORIES } from '#lib/engine/types.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
   import YesNo from '#lib/components/ui/YesNo.svelte';
@@ -53,6 +53,7 @@
     >
       <DateInput
         id="condition-first-recorded"
+        aria-describedby="condition-first-recorded-desc"
         label="Condition first recorded date"
         bind:value={d.conditionFirstRecordedDate}
       />

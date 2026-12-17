@@ -85,8 +85,10 @@
     <a
       href="/medical-information-form-for-air-travel/medical-information-forms-for-air-travel/new"
       class="button"
-      data-variant="primary">New MEDIF</a
+      data-variant="primary"
     >
+      New MEDIF
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

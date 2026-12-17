@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -46,16 +46,16 @@
   <Field label="Surgery considered?">
     <RadioGroup label="Surgery considered?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="surgeryConsidered"
             value={opt.value}
             bind:group={t.surgeryConsidered}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -80,16 +80,16 @@
   <Field label="Fertility preservation needed?">
     <RadioGroup label="Fertility preservation needed?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="fertilityPreservationNeeded"
             value={opt.value}
             bind:group={t.fertilityPreservationNeeded}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -98,16 +98,16 @@
     <Field label={r.label}>
       <RadioGroup label={r.label}>
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name={r.key}
               value={opt.value}
               bind:group={t[r.key]}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>

@@ -163,11 +163,11 @@ an advertisement:
 - **No deployment story.** No hosting, no multi-tenancy, no user management, no
   audit log, no packaged release. [`INSTALL.md`](INSTALL.md) runs one form
   locally; everything past that is yours.
-- **An unusual licence for a code corpus.** CC BY-NC-SA 4.0 is
-  non-commercial and share-alike, which rules out uses that a permissively
-  licensed alternative would allow. The UK Open Government Licence v3.0
-  (`OGL-UK-3.0`) is offered as an alternative that permits commercial reuse
-  with attribution, but it is written for information rather than software, and
-  it is not one of the common software licences. See [`LICENSE.md`](LICENSE.md).
+- **An unusual licence for a code corpus.** CC BY-SA 4.0 allows commercial
+  use but is share-alike and written for content rather than software, so it
+  is not one of the common software licences; adaptations must carry the same
+  licence. The UK Open Government Licence v3.0 (`OGL-UK-3.0`) is offered as an
+  alternative without share-alike, but it too is written for information
+  rather than software. See [`LICENSE.md`](LICENSE.md).
 - **A bus factor of one.** [`MAINTAINERS.md`](MAINTAINERS.md) is explicit about
   what that means for anyone considering a dependency.

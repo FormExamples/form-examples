@@ -28,6 +28,7 @@
     // References:
     //   - HTML thead element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/thead
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -37,13 +38,12 @@
     }: {
         /** CalendarTableRow elements with day-of-week header cells. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["thead"], "children"> = $props();
 </script>
 
 <!-- CalendarTableHead.svelte -->
 <thead
-    class={`calendar-table-head ${className}`}
+    class={["calendar-table-head", className]}
     {...restProps}
 >
     {@render children?.()}

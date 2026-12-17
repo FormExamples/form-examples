@@ -8,7 +8,7 @@
     screeningOutcomeLabel
   } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const n = assessment.data.note;
@@ -34,9 +34,9 @@
         {screeningOutcomeLabel(grade.screeningOutcome)}
       </span>
       {#if eligibilityLabel(grade.eligibilityStatus)}
-        <span class="text-sm text-base-content/70"
-          >· {eligibilityLabel(grade.eligibilityStatus)}</span
-        >
+        <span class="text-sm text-base-content/70">
+          · {eligibilityLabel(grade.eligibilityStatus)}
+        </span>
       {/if}
     </span>
   </Field>

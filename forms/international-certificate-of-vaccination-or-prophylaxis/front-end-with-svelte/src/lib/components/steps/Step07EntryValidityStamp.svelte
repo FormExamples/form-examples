@@ -17,9 +17,9 @@
     <input id="validityEnd" type="date" class="date-input" bind:value={e.validityEndsOn} />
   </div>
   <div class="field">
-    <label class="label" for="lifetime"
-      >Validity is lifetime (yellow fever per 2016 IHR amendment)</label
-    >
+    <label class="label" for="lifetime">
+      Validity is lifetime (yellow fever per 2016 IHR amendment)
+    </label>
     <select id="lifetime" class="select" bind:value={e.validityIsLifetime}>
       <option value="">No</option><option value="yes">Yes</option>
     </select>

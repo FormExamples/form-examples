@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // SectionHeading component
     //
     // A styled heading introducing a major content section, with optional
@@ -46,13 +47,15 @@
         subtitle?: string;
         /** Heading level */
         level?: 2 | 3 | 4 | 5 | 6;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["header"],
+        "class" | "heading" | "eyebrow" | "subtitle" | "level"
+    > = $props();
 </script>
 
 <!-- SectionHeading.svelte -->
 <header
-    class={`section-heading ${className}`}
+    class={["section-heading", className]}
     {...restProps}
 >
     {#if eyebrow}

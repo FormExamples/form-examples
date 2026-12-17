@@ -65,8 +65,10 @@
         <Button data-variant="secondary" onclick={() => window.print()}>Print</Button>
         <Button
           data-variant="secondary"
-          onclick={() => goto(`/obstetrics-assessment/obstetrics-assessments/${id}`)}>Edit</Button
+          onclick={() => goto(`/obstetrics-assessment/obstetrics-assessments/${id}`)}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -76,9 +78,9 @@
     <div class="mb-6 rounded-xl border-2 p-6 text-center {riskLevelColor(result.riskLevel)}">
       <div class="text-3xl font-bold">{riskLevelLabel(result.riskLevel)}</div>
       <div class="mt-2 text-sm">
-        Recommended care pathway: <span class="font-semibold"
-          >{carePathwayLabel(result.riskLevel)}</span
-        >
+        Recommended care pathway: <span class="font-semibold">
+          {carePathwayLabel(result.riskLevel)}
+        </span>
       </div>
       <div class="mt-2 text-sm opacity-75">
         {result.answeredCount} fields answered · Generated {new Date(

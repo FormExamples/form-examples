@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
 
   const s = assessment.data.titleHistory;
@@ -45,7 +45,12 @@
     inputId="titleHistory-titleBrand"
     description="A brand follows the vehicle to every state and must be carried onto the new title."
   >
-    <Select id="titleHistory-titleBrand" label="Title brand" bind:value={s.titleBrand}>
+    <Select
+      id="titleHistory-titleBrand"
+      aria-describedby="titleHistory-titleBrand-desc"
+      label="Title brand"
+      bind:value={s.titleBrand}
+    >
       <option value="">— Select —</option>
       <option value="none">No brand</option>
       <option value="salvage">Salvage</option>
@@ -81,6 +86,7 @@
   >
     <Select
       id="titleHistory-nmvtisCheck"
+      aria-describedby="titleHistory-nmvtisCheck-desc"
       label="NMVTIS vehicle-history check"
       bind:value={s.nmvtisCheck}
     >

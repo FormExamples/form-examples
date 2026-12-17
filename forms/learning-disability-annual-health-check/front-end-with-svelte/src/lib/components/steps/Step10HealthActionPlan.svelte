@@ -3,7 +3,7 @@
   import { calculateHealthCheckGrade } from '#lib/engine/ld-health-check-grader.js';
   import { statusLabel, statusColor, healthActionPlanColor } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
   import Badge from '#lib/components/ui/Badge.svelte';
@@ -25,9 +25,9 @@
     <div class="flex flex-wrap items-center gap-3">
       <span class="text-sm font-semibold text-base-content/70">Live completeness</span>
       <span class="text-lg font-bold text-base-content">{grade.completenessPercent}%</span>
-      <span class="text-sm text-base-content/60"
-        >({completedCount} of {grade.componentStatuses.length} components)</span
-      >
+      <span class="text-sm text-base-content/60">
+        ({completedCount} of {grade.componentStatuses.length} components)
+      </span>
       <Badge label={statusLabel(grade.status)} colorClass={statusColor(grade.status)} />
     </div>
     <div class="mt-2 flex items-center gap-2 text-sm">

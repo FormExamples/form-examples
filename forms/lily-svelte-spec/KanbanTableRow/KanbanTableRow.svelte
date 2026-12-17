@@ -37,6 +37,7 @@
     // References:
     //   - WAI-ARIA Grid Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/grid/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -46,13 +47,12 @@
     }: {
         /** KanbanTableTD cells and header cells for this row. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["tr"], "children"> = $props();
 </script>
 
 <!-- KanbanTableRow.svelte -->
 <tr
-    class={`kanban-table-row ${className}`}
+    class={["kanban-table-row", className]}
     {...restProps}
 >
     {@render children?.()}

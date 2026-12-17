@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -18,16 +18,16 @@
   <Field label="Is a vaccination record available?">
     <RadioGroup label="Is a vaccination record available?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="hasRecord"
             value={opt.value}
             bind:group={v.hasVaccinationRecord}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -57,16 +57,16 @@
   <Field label="Previous adverse reaction to a vaccine?">
     <RadioGroup label="Previous adverse reaction to a vaccine?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="prevReaction"
             value={opt.value}
             bind:group={v.previousAdverseReaction}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -104,16 +104,16 @@
   <Field label="Immunocompromised?">
     <RadioGroup label="Immunocompromised?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="immuno"
             value={opt.value}
             bind:group={v.immunocompromised}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

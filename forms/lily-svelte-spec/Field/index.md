@@ -29,129 +29,133 @@ A form field wrapper that pairs a visible label with a form control, optional de
 
 ## How to use it
 
-Place an input inside `Field`. Supply the input's `id` so the `<label for>` binding works; `Field` auto-generates an ID if you omit `inputId`.
+Render the control in Field's `children` snippet and spread what Field gives it: the id its label points at, the ids
+that describe it, and whether it is invalid. Field generates the id, so do not give the control one of your own (or pass
+`inputId` to choose it). A native control works best; a Lily input component that renders its own label (`TextInput`)
+would label the control twice.
 
 ```svelte
 <script lang="ts">
   import Field from "./Field.svelte";
-  import TextInput from "../TextInput/TextInput.svelte";
   let name = $state("");
 </script>
 
 <Field
   label="Name"
   description="Enter your full name"
-  inputId="name"
 >
-  <TextInput
-    id="name"
-    label="Name"
-    bind:value={name}
-  />
+  {#snippet children(f)}
+    <input
+      id={f.id}
+      name="name"
+      autocomplete="name"
+      aria-describedby={f.describedBy}
+      bind:value={name}
+    />
+  {/snippet}
 </Field>
 ```
+
+The examples in `Field.svelte`'s header comment are rendered by `browser-tests/field-examples.browser.ts`, which checks
+that each label is the control's label (`label.control`), that a click on it focuses the control, and the accessible
+name and description.
 
 ## Props
 
-| Prop          | Type      | Default     | Description                                      |
-| ------------- | --------- | ----------- | ------------------------------------------------ |
-| `class`       | `string`  | `""`        | CSS class appended to the base class.            |
-| `label`       | `string`  | required    | Visible label text.                              |
-| `description` | `string`  | `undefined` | Helper text below the label.                     |
-| `error`       | `string`  | `undefined` | Inline error message below the input.            |
-| `required`    | `boolean` | `false`     | Adds a visual `*` (hidden from AT).              |
-| `inputId`     | `string`  | `undefined` | ID of the inner input; auto-generated if absent. |
-| `children`    | `Snippet` | required    | Form control markup.                             |
-| `...rest`     | `unknown` | —           | Additional HTML attributes on the wrapper.       |
+| Prop            | Type                                      | Default     | Description                                                                      |
+| --------------- | ----------------------------------------- | ----------- | -------------------------------------------------------------------------------- |
+| `class`         | `ClassValue`                              | `""`        | CSS class appended to the base class.                                            |
+| `label`         | `string`                                  | required    | Visible label text.                                                              |
+| `description`   | `string`                                  | `undefined` | Helper text below the label.                                                     |
+| `error`         | `string`                                  | `undefined` | Error message, after the control (or before it, with `errorPosition="before"`).  |
+| `errorPrefix`   | `string`                                  | `undefined` | Words read before the error ("Error:"), in `field-error-prefix` for CSS to hide. |
+| `errorPosition` | `"before" \| "after"`                     | `"after"`   | Where the error sits.                                                            |
+| `describedBy`   | `string`                                  | `undefined` | More ids that describe the control, such as a character counter's.               |
+| `required`      | `boolean`                                 | `false`     | Sets `data-required`; put native `required` on the control yourself.             |
+| `requiredText`  | `string`                                  | `undefined` | Your words after a required field's label, such as "(required)"; no asterisk.    |
+| `optionalText`  | `string`                                  | `undefined` | Your words after an optional field's label, such as "(optional)".                |
+| `as`            | `"div" \| "fieldset"`                     | `"div"`     | `"fieldset"` for a group of controls: the label becomes the `<legend>`.          |
+| `inputId`       | `string`                                  | `undefined` | The control's id; generated when absent.                                         |
+| `children`      | `Snippet<[{ id, describedBy, invalid }]>` | required    | The control, given its id, description ids and invalid state.                    |
+| `...rest`       | HTML attributes                           | —           | Passed to the root element.                                                      |
 
 ## Usage
 
-### 1. Wrapping a TextInput
-
-```svelte
-<Field
-  label="Name"
-  inputId="name"
->
-  <TextInput
-    id="name"
-    label="Name"
-    bind:value={name}
-  />
-</Field>
-```
-
-### 2. Required with description
+### 1. Required, with an error
 
 ```svelte
 <Field
   label="Email"
-  description="We'll send your confirmation here"
   required
-  inputId="email"
+  requiredText="(required)"
+  errorPrefix="Error:"
+  error="Enter an email address"
 >
-  <EmailInput
-    id="email"
-    label="Email"
-    bind:value={email}
-    required
-  />
+  {#snippet children(f)}
+    <input
+      id={f.id}
+      type="email"
+      name="email"
+      required
+      aria-describedby={f.describedBy}
+      aria-invalid={f.invalid || undefined}
+    />
+  {/snippet}
 </Field>
 ```
 
-### 3. With an error message
+### 2. A select
 
 ```svelte
-<Field
-  label="Password"
-  required
-  error={errors.password}
-  inputId="password"
->
-  <PasswordInput
-    id="password"
-    label="Password"
-    bind:value={password}
-  />
+<Field label="Country">
+  {#snippet children(f)}
+    <select
+      id={f.id}
+      name="country"
+      aria-describedby={f.describedBy}
+      bind:value={country}
+    >
+      <option value="gb">United Kingdom</option>
+      <option value="es">Spain</option>
+    </select>
+  {/snippet}
 </Field>
 ```
 
-### 4. With a Select
+### 3. A group of radios
 
 ```svelte
 <Field
-  label="Country"
-  inputId="country"
+  as="fieldset"
+  label="Contact by"
+  description="Choose one"
 >
-  <Select
-    id="country"
-    label="Country"
-    bind:value={country}
+  <label
+    ><input
+      type="radio"
+      name="contact"
+      value="email"
+    /> Email</label
   >
-    <option value="us">United States</option>
-    <option value="es">Spain</option>
-  </Select>
+  <label
+    ><input
+      type="radio"
+      name="contact"
+      value="phone"
+    /> Phone</label
+  >
 </Field>
-```
-
-### 5. Auto-generated ID
-
-```svelte
-<Field label="Notes">
-  <TextAreaInput
-    label="Notes"
-    bind:value={notes}
-  />
-</Field>
-<!-- Field auto-generates fieldId and sets <label for>; the text-area-input is focused via <label> click. -->
 ```
 
 ## Accessibility
 
-- `<label for={fieldId}>` links the label to the input.
-- The required asterisk is wrapped in `<span aria-hidden="true">` so screen readers don't say "star".
-- The error paragraph uses `role="alert"` for immediate announcement.
-- `data-required` exposes the required state for consumer CSS.
+- `<label for={id}>` names the control, and the same id reaches the control through the snippet, so a click on the label
+  focuses it. With `as="fieldset"` the label is the `<legend>` and names the group.
+- The description and the error describe the control through `aria-describedby` (the fieldset, for a group).
+- The error is static text, not `role="alert"`: several fields failing at once would each interrupt. On submit, move focus
+  to the `ErrorSummary`.
+- No asterisk: `requiredText` is read with the label, so "required" is never a symbol or colour alone.
+- `data-required` and `data-invalid` expose the state for consumer CSS.
 
 ## Related components
 

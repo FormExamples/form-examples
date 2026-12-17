@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { DateInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
@@ -70,7 +70,12 @@
   </Field>
 
   <Field label="Request made by" inputId="requestedBy" description="Who is raising this request.">
-    <Select id="requestedBy" label="Request made by" bind:value={d.requestedBy}>
+    <Select
+      id="requestedBy"
+      aria-describedby="requestedBy-desc"
+      label="Request made by"
+      bind:value={d.requestedBy}
+    >
       <option value="worker">Worker</option>
       <option value="manager">Manager</option>
       <option value="occupational-health">Occupational health</option>
@@ -101,6 +106,7 @@
   >
     <DateInput
       id="requestedStartDate"
+      aria-describedby="requestedStartDate-desc"
       label="Requested start date"
       bind:value={d.requestedStartDate}
     />

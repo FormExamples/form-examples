@@ -49,31 +49,41 @@
     //   - WAI-ARIA Status Role: https://www.w3.org/TR/wai-aria-1.2/#status
     //   - WAI-ARIA Live Regions: https://www.w3.org/TR/wai-aria-1.2/#aria-live
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
         class: className = "",
+        live = undefined,
+        atomic = undefined,
         label = undefined,
         urgent = false,
         children,
         ...restProps
     }: {
+        /** aria-live override: "polite", "assertive" or "off"; without it, urgent decides. */
+        live?: "assertive" | "polite" | "off" | null;
+        /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
+        atomic?: boolean;
         /** Optional accessible label. */
         label?: string;
         /** Whether to use alert role instead of status. */
         urgent?: boolean;
         /** Toast content. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        "live" | "atomic" | "label" | "urgent" | "children"
+    > = $props();
 </script>
 
 <!-- Toast.svelte -->
 <div
-    class={`toast ${className}`}
+    class={["toast", className]}
     role={urgent ? "alert" : "status"}
     aria-label={label}
-    aria-live={urgent ? "assertive" : "polite"}
+    aria-live={live === null ? undefined : (live ?? (urgent ? "assertive" : "polite"))}
+    aria-atomic={atomic === undefined ? undefined : atomic ? "true" : "false"}
     {...restProps}
 >
     {@render children?.()}

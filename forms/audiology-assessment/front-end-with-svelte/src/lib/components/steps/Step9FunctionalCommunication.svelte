@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import Select from '#lib/components/ui/Select.svelte';
@@ -19,16 +19,16 @@
   <Field label="Do you have communication difficulties?">
     <RadioGroup label="Communication difficulties">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="commDifficulties"
             value={opt.value}
             bind:group={f.communicationDifficulties}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -46,16 +46,16 @@
   <Field label="Are you a candidate for hearing aids?">
     <RadioGroup label="Hearing aid candidacy">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="hearingAidCandidacy"
             value={opt.value}
             bind:group={f.hearingAidCandidacy}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -63,16 +63,16 @@
   <Field label="Do you need assistive listening devices?">
     <RadioGroup label="Assistive device needs">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="assistiveNeeds"
             value={opt.value}
             bind:group={f.assistiveDeviceNeeds}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -109,6 +109,13 @@
     inputId="hhieScore"
     description="0–100"
   >
-    <NumberInput id="hhieScore" label="HHIE Score" min={0} max={100} bind:value={f.hhieScore} />
+    <NumberInput
+      id="hhieScore"
+      aria-describedby="hhieScore-desc"
+      label="HHIE Score"
+      min={0}
+      max={100}
+      bind:value={f.hhieScore}
+    />
   </Field>
 </Fieldset>

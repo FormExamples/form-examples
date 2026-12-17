@@ -126,4 +126,16 @@ describe("ProductCard", () => {
         expect(root.className).toContain("product-card");
         expect(root.className).toContain("extra");
     });
+
+    test("uses empty alt attribute when imageUrl is provided without imageAlt", () => {
+        const { container } = render(Subject, {
+            props: {
+                name: "Item",
+                price: "$5",
+                imageUrl: "/image.jpg",
+            },
+        });
+        const img = container.querySelector("img.product-card-image") as HTMLImageElement;
+        expect(img.getAttribute("alt")).toBe("");
+    });
 });

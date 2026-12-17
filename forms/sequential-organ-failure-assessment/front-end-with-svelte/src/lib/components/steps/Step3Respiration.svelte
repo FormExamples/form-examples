@@ -3,7 +3,7 @@
   import { scoreRespiration } from '#lib/engine/sofa-rules.js';
   import { subScoreColor } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -24,6 +24,7 @@
   >
     <NumberInput
       id="respiration-pao2Fio2Ratio"
+      aria-describedby="respiration-pao2Fio2Ratio-desc"
       label="PaO2/FiO2 ratio (mmHg)"
       min={0}
       max={700}
@@ -39,6 +40,7 @@
   >
     <NumberInput
       id="respiration-pao2"
+      aria-describedby="respiration-pao2-desc"
       label="PaO2 (mmHg)"
       min={0}
       max={700}
@@ -54,6 +56,7 @@
   >
     <NumberInput
       id="respiration-fio2"
+      aria-describedby="respiration-fio2-desc"
       label="FiO2 (fraction, 0.21-1.0)"
       min={0.21}
       max={1}

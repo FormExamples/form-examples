@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -217,6 +217,7 @@
   >
     <TextAreaInput
       id="behavioural-patientGoalInOwnWords"
+      aria-describedby="behavioural-patientGoalInOwnWords-desc"
       label="The patient's goal, in their own words"
       rows={2}
       bind:value={d.behavioural.patientGoalInOwnWords}

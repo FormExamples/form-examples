@@ -41,6 +41,7 @@ describe("TimerButton", () => {
     test("disabled neither counts down nor activates", async () => {
         const onclick = vi.fn();
         render(TimerButton, { props: { label: "Continue", duration: 1, disabled: true, onclick } });
+        await fireEvent.click(button());
         await vi.advanceTimersByTimeAsync(3000);
         expect(onclick).not.toHaveBeenCalled();
     });

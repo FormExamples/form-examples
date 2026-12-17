@@ -54,8 +54,9 @@
           data-variant="secondary"
           onclick={() =>
             goto(`/objectives-and-key-results-tracker/objectives-and-key-results-trackers/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>

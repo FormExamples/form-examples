@@ -9,7 +9,7 @@
     //
     // Props:
     //   className — string, optional. CSS class name.
-    //   label — string, required. Accessible name applied via aria-label.
+    //   label — string, optional when a visible <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). Accessible name applied via aria-label.
     //   value — string, default "". Bindable datetime string (format: YYYY-MM-DDThh:mm).
     //   min — string, default undefined. Minimum allowed datetime.
     //   max — string, default undefined. Maximum allowed datetime.
@@ -45,6 +45,7 @@
     // References:
     //   - MDN datetime-local input: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/datetime-local
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
 
     let {
@@ -57,8 +58,8 @@
         disabled = false,
         ...restProps
     }: {
-        /** Accessible label for the input. */
-        label: string;
+        /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
+        label?: string;
         /** Current datetime value. Bindable. */
         value?: string;
         /** Minimum datetime. */
@@ -69,8 +70,13 @@
         required?: boolean;
         /** Whether the input is disabled. */
         disabled?: boolean;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["input"],
+        "label" | "value" | "min" | "max" | "required" | "disabled"
+    > = $props();
+
+    // A <label for> or a wrapping <label> names it too: element.labels finds both (tasks.md P85-T24).
+    let element: HTMLInputElement | undefined = $state();
 
     $effect(() =>
         warnMissingName(
@@ -78,15 +84,17 @@
             label,
             restProps["aria-label"],
             restProps["aria-labelledby"],
+            element?.labels?.length,
         ),
     );
 </script>
 
 <!-- DateTimeLocalInput.svelte -->
 <input
-    class={`date-time-local-input ${className}`}
+    class={["date-time-local-input", className]}
+    bind:this={element}
     type="datetime-local"
-    aria-label={label}
+    aria-label={label || undefined}
     bind:value
     {min}
     {max}

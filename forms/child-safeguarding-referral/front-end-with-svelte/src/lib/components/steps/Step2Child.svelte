@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import Select from '#lib/components/ui/Select.svelte';
@@ -27,7 +27,12 @@
     description="Provide a date of birth OR an age below."
     inputId="child-childDateOfBirth"
   >
-    <DateInput id="child-childDateOfBirth" label="Date of birth" bind:value={c.childDateOfBirth} />
+    <DateInput
+      id="child-childDateOfBirth"
+      aria-describedby="child-childDateOfBirth-desc"
+      label="Date of birth"
+      bind:value={c.childDateOfBirth}
+    />
   </Field>
 
   <Field
@@ -37,6 +42,7 @@
   >
     <NumberInput
       id="child-childAge"
+      aria-describedby="child-childAge-desc"
       label="Age (years)"
       min={0}
       max={17}
@@ -99,6 +105,7 @@
   >
     <TextInput
       id="child-childFirstLanguage"
+      aria-describedby="child-childFirstLanguage-desc"
       label="First language"
       placeholder="e.g. English"
       bind:value={c.childFirstLanguage}

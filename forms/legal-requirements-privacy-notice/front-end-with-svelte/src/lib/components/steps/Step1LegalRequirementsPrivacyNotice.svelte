@@ -46,9 +46,9 @@
       Because these disclosures are required by law, the right to object does not apply. You retain
       the right of access to your information, the right to have inaccurate information corrected,
       and the right to complain to the Information Commissioner's Office at
-      <a class="text-primary underline" href="https://ico.org.uk/" target="_blank" rel="noopener"
-        >ico.org.uk</a
-      >.
+      <a class="text-primary underline" href="https://ico.org.uk/" target="_blank" rel="noopener">
+        ico.org.uk
+      </a>.
     </p>
 
     <p class="mt-6 text-sm text-base-content/60">

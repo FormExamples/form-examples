@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { CheckboxGroup, CheckboxInput } from '@lilydesignsystem/svelte-headless';
@@ -29,26 +29,26 @@
 
   <Field label="Lower-GI red flags (NICE NG12)">
     <CheckboxGroup label="Lower-GI red flags">
-      <label
-        ><CheckboxInput label="Unexplained weight loss" bind:checked={d.redFlags.weightLoss} /> Unexplained
-        weight loss</label
-      >
-      <label
-        ><CheckboxInput label="Iron-deficiency anaemia" bind:checked={d.redFlags.anaemia} /> Iron-deficiency
-        anaemia</label
-      >
-      <label
-        ><CheckboxInput
+      <label>
+        <CheckboxInput label="Unexplained weight loss" bind:checked={d.redFlags.weightLoss} /> Unexplained
+        weight loss
+      </label>
+      <label>
+        <CheckboxInput label="Iron-deficiency anaemia" bind:checked={d.redFlags.anaemia} /> Iron-deficiency
+        anaemia
+      </label>
+      <label>
+        <CheckboxInput
           label="Palpable abdominal / rectal mass"
           bind:checked={d.redFlags.abdominalMass}
-        /> Palpable abdominal / rectal mass</label
-      >
-      <label
-        ><CheckboxInput
+        /> Palpable abdominal / rectal mass
+      </label>
+      <label>
+        <CheckboxInput
           label="Unexplained rectal bleeding"
           bind:checked={d.redFlags.rectalBleeding}
-        /> Unexplained rectal bleeding</label
-      >
+        /> Unexplained rectal bleeding
+      </label>
     </CheckboxGroup>
   </Field>
 
@@ -68,6 +68,7 @@
   >
     <NumberInput
       id="fitResultUgG"
+      aria-describedby="fitResultUgG-desc"
       label="FIT result"
       min={0}
       step={0.1}
@@ -87,6 +88,7 @@
   <Field label="Haemoglobin" inputId="haemoglobinGL" description="g/L">
     <NumberInput
       id="haemoglobinGL"
+      aria-describedby="haemoglobinGL-desc"
       label="Haemoglobin"
       min={0}
       step={0.1}

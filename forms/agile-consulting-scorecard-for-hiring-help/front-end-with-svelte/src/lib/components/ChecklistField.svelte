@@ -1,7 +1,7 @@
 <script lang="ts">
   // A single yes/no/unanswered checklist item built from Lily primitives:
   // Field wraps a RadioGroup of RadioInputs plus an evidence TextAreaInput.
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, RadioInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import type { ChecklistItem as ChecklistItemType } from '#lib/engine/types.js';
 

@@ -27,8 +27,9 @@
     //   </TabBar>
     //
     // Keyboard:
-    //   - ArrowRight: move focus to next tab, wrapping from last to first
-    //   - ArrowLeft: move focus to previous tab, wrapping from first to last
+    //   - ArrowRight: move focus to next tab, wrapping from last to first (ArrowLeft in right-to-left)
+    //   - ArrowLeft: move focus to previous tab, wrapping from first to last (ArrowRight in right-to-left)
+    //   - ArrowDown / ArrowUp instead, when aria-orientation is vertical; a disabled tab is passed over
     //   - Home: move focus to the first tab
     //   - End: move focus to the last tab
     //
@@ -51,7 +52,9 @@
     // References:
     //   - WAI-ARIA Tabs Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/tabs/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
+    import { attachTabs } from "../widget-keys";
     import type { Snippet } from "svelte";
 
     let {
@@ -64,8 +67,7 @@
         label: string;
         /** TabBarButton elements. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "label" | "children"> = $props();
 
     $effect(() =>
         warnMissingName("TabBar", label, restProps["aria-label"], restProps["aria-labelledby"]),
@@ -73,45 +75,17 @@
 
     let barRef: HTMLElement | undefined = $state(undefined);
 
-    function onkeydown(event: KeyboardEvent) {
-        if (!barRef) return;
-        const items = Array.from(barRef.querySelectorAll<HTMLElement>("[role='tab']"));
-        const current = document.activeElement as HTMLElement;
-        const index = items.indexOf(current);
-        switch (event.key) {
-            case "ArrowRight": {
-                event.preventDefault();
-                const next = index < items.length - 1 ? index + 1 : 0;
-                items[next]?.focus();
-                break;
-            }
-            case "ArrowLeft": {
-                event.preventDefault();
-                const prev = index > 0 ? index - 1 : items.length - 1;
-                items[prev]?.focus();
-                break;
-            }
-            case "Home": {
-                event.preventDefault();
-                items[0]?.focus();
-                break;
-            }
-            case "End": {
-                event.preventDefault();
-                items[items.length - 1]?.focus();
-                break;
-            }
-        }
-    }
+    // The keys are shared (tasks.md P50-T25): arrows swapped in right-to-left, Up and Down when aria-orientation is
+    // vertical, a disabled tab passed over. TabBarButton keeps tabindex on the selected tab.
+    $effect(() => attachTabs(barRef!));
 </script>
 
 <!-- TabBar.svelte -->
 <div
-    class={`tab-bar ${className}`}
+    class={["tab-bar", className]}
     role="tablist"
     aria-label={label}
     bind:this={barRef}
-    {onkeydown}
     {...restProps}
 >
     {@render children?.()}

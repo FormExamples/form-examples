@@ -35,9 +35,9 @@
         Four-axis interpretation grades for completed DEXA bone-density reports.
       </p>
     </div>
-    <a href="/dexa-bone-density-test-result/report" class="button" data-variant="primary"
-      >New report</a
-    >
+    <a href="/dexa-bone-density-test-result/report" class="button" data-variant="primary">
+      New report
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

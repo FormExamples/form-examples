@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -22,7 +22,12 @@
 
   <div class="field-grid">
     <Field label="Trainee ID" inputId="traineeId" description="e.g. FAW-2026-0017">
-      <TextInput id="traineeId" label="Trainee ID" bind:value={d.traineeId} />
+      <TextInput
+        id="traineeId"
+        aria-describedby="traineeId-desc"
+        label="Trainee ID"
+        bind:value={d.traineeId}
+      />
     </Field>
     <Field label="Workplace role" inputId="role">
       <Select id="role" label="Workplace role" bind:value={d.role}>
@@ -50,6 +55,7 @@
     >
       <DateInput
         id="priorCertificationExpiry"
+        aria-describedby="priorCertificationExpiry-desc"
         label="Prior certification expiry"
         bind:value={d.priorCertificationExpiry}
       />

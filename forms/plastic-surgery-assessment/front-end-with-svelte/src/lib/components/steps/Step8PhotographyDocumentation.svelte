@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
   import { RadioGroup, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -19,16 +19,16 @@
   <Field label="Clinical photos taken?">
     <RadioGroup label="Clinical photos taken?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="clinicalPhotosTaken"
             value={opt.value}
             bind:group={d.clinicalPhotosTaken}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -36,16 +36,16 @@
     <Field label="Photo consent obtained?">
       <RadioGroup label="Photo consent obtained?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="photoConsentObtained"
               value={opt.value}
               bind:group={d.photoConsentObtained}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -63,16 +63,16 @@
     <Field label="Standardised views used?">
       <RadioGroup label="Standardised views used?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="standardisedViews"
               value={opt.value}
               bind:group={d.standardisedViews}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -81,16 +81,16 @@
   <Field label="Measurements recorded?">
     <RadioGroup label="Measurements recorded?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="measurementsRecorded"
             value={opt.value}
             bind:group={d.measurementsRecorded}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -107,16 +107,16 @@
   <Field label="Diagrams drawn?">
     <RadioGroup label="Diagrams drawn?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="diagramsDrawn"
             value={opt.value}
             bind:group={d.diagramsDrawn}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -129,16 +129,16 @@
   <Field label="Previous imaging?">
     <RadioGroup label="Previous imaging?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="previousImaging"
             value={opt.value}
             bind:group={d.previousImaging}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

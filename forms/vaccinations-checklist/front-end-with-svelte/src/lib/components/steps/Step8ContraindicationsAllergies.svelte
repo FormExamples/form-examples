@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -28,16 +28,16 @@
   <Field label="Egg allergy?">
     <RadioGroup label="Egg allergy?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="eggAllergy"
             value={opt.value}
             bind:group={a.eggAllergy}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -57,16 +57,16 @@
     <Field label={al.label}>
       <RadioGroup label={al.label}>
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name={al.key}
               value={opt.value}
               bind:group={generic[al.key]}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -83,16 +83,16 @@
   <Field label="History of Guillain-Barré Syndrome (GBS)?">
     <RadioGroup label="History of Guillain-Barré Syndrome?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="gbs"
             value={opt.value}
             bind:group={a.historyOfGBS}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -105,16 +105,16 @@
   <Field label="On immunosuppressants?">
     <RadioGroup label="On immunosuppressants?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="immunosupp"
             value={opt.value}
             bind:group={a.onImmunosuppressants}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -132,16 +132,16 @@
   <Field label="Recent blood products?">
     <RadioGroup label="Recent blood products?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="bloodProducts"
             value={opt.value}
             bind:group={a.onBloodProductsRecent}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -159,16 +159,16 @@
   <Field label="Live vaccines contraindicated?">
     <RadioGroup label="Live vaccines contraindicated?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="liveContra"
             value={opt.value}
             bind:group={a.liveVaccineContraindicated}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

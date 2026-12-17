@@ -22,6 +22,7 @@
     //
     // Claude rules:
     //   - Headless: no CSS, no inline styles, no animation, no hardcoded strings
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -59,8 +60,22 @@
         onSend?: (value: string) => void;
         onStop?: () => void;
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["form"],
+        | "label"
+        | "sendLabel"
+        | "stopLabel"
+        | "value"
+        | "placeholder"
+        | "name"
+        | "minRows"
+        | "maxRows"
+        | "busy"
+        | "disabled"
+        | "onSend"
+        | "onStop"
+        | "children"
+    > = $props();
 
     const empty = $derived(value.trim() === "");
     const rows = $derived(Math.min(maxRows, Math.max(minRows, value.split("\n").length)));
@@ -87,7 +102,7 @@
 
 <!-- ChatComposer.svelte -->
 <form
-    class={`chat-composer ${className}`}
+    class={["chat-composer", className]}
     onsubmit={onSubmit}
     {...restProps}
 >

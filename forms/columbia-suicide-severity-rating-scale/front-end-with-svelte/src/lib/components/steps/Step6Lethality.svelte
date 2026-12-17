@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
 
   const l = assessment.data.lethality;
@@ -21,6 +21,7 @@
   >
     <NumberInput
       id="lethality-actualLethality"
+      aria-describedby="lethality-actualLethality-desc"
       label="Actual lethality / medical damage"
       min={0}
       max={5}
@@ -36,6 +37,7 @@
   >
     <NumberInput
       id="lethality-potentialLethality"
+      aria-describedby="lethality-potentialLethality-desc"
       label="Potential lethality"
       min={0}
       max={2}

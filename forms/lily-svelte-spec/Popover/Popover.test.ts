@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/svelte";
 import { describe, expect, test } from "vitest";
 import Subject from "./Popover.svelte";
+import { popoverState } from "./popover";
 function textSnippet(text: string) {
     return (($$anchor: Comment) => {
         const node = document.createTextNode(text);
@@ -44,5 +45,13 @@ describe("Popover", () => {
             props: { label: "I", open: true, "data-testid": "po", children: textSnippet("C") },
         });
         expect(screen.getByTestId("po")).toBeTruthy();
+    });
+
+    test("popoverState update with unchanged boolean is a no-op", () => {
+        const node = document.createElement("div");
+        const action = popoverState(node, true);
+        expect(node.hasAttribute("hidden")).toBe(false);
+        action.update(true);
+        expect(node.hasAttribute("hidden")).toBe(false);
     });
 });

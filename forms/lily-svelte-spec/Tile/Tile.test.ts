@@ -16,4 +16,9 @@ describe("Tile", () => {
         expect(root.getAttribute("role")).toBe("group");
         expect(root.getAttribute("aria-label")).toBe("Story");
     });
+
+    test("omits role when label is not provided", () => {
+        const { container } = render(Tile, { props: {} as any });
+        expect(container.querySelector(".tile")?.hasAttribute("role")).toBe(false);
+    });
 });

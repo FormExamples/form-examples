@@ -32,6 +32,7 @@
     // References:
     //   - WAI-ARIA alert role: https://www.w3.org/TR/wai-aria-1.2/#alert
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -41,13 +42,12 @@
     }: {
         /** The content. */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "children"> = $props();
 </script>
 
 <!-- ToolCallError.svelte -->
 <div
-    class={`tool-call-error ${className}`}
+    class={["tool-call-error", className]}
     role="alert"
     {...restProps}
 >

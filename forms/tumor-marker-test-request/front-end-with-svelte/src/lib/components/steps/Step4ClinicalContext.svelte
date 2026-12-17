@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import {
     CheckboxInput,
@@ -74,6 +74,7 @@
   >
     <NumberInput
       id="previousMarkerValue"
+      aria-describedby="previousMarkerValue-desc"
       label="Previous marker value"
       min={0}
       step={0.01}

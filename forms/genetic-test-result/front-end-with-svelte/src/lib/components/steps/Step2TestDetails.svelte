@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -45,6 +45,7 @@
   >
     <TextAreaInput
       id="genesTested"
+      aria-describedby="genesTested-desc"
       label="Genes tested"
       rows={3}
       placeholder="e.g. Hereditary cancer panel (BRCA1, BRCA2, PALB2, TP53)…"

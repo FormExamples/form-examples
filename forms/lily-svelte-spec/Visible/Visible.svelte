@@ -39,6 +39,7 @@
     //   - MDN IntersectionObserver: https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API
     //   - Reuters Graphics Visible (the inspiration): https://github.com/reuters-graphics/graphics-components
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -53,8 +54,10 @@
         threshold?: number;
         rootMargin?: string;
         children: Snippet<[boolean]>;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        "once" | "threshold" | "rootMargin" | "children"
+    > = $props();
 
     let visible = $state(false);
     let visibleEl: HTMLDivElement | undefined = $state(undefined);
@@ -83,7 +86,7 @@
 <!-- Visible.svelte -->
 <div
     bind:this={visibleEl}
-    class={`visible ${className}`}
+    class={["visible", className]}
     data-visible={visible}
     {...restProps}
 >

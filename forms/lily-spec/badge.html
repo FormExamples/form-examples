@@ -5,9 +5,10 @@
   HTML tag: <span>
   CSS class: badge
   Keyboard: None (passive element)
-  Accessibility: role="status", aria-label for accessible name
+  Accessibility: no role for a static badge. A badge whose content changes is a live region: add
+    role="status". A static badge named by aria-label (a bare count) takes role="img" (tasks.md P85-T5).
   Usage:
-    <span class="badge" aria-label="Example">
+    <span class="badge" data-type="default">
       ...
     </span>
 -->
@@ -15,8 +16,6 @@
 <span
   class="badge"
   data-type="default"
-  role="status"
-  aria-label=""
 >
   <!-- Consumer provides text content -->
 </span>

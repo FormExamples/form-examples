@@ -34,6 +34,7 @@
     // References:
     //   - CSS Container Queries: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -46,13 +47,12 @@
         maxWidth?: string;
         /** Container content */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "maxWidth" | "children"> = $props();
 </script>
 
 <!-- ContainerWithFixedWidth.svelte -->
 <div
-    class={`container-with-fixed-width ${className}`}
+    class={["container-with-fixed-width", className]}
     data-max-width={maxWidth}
     style={`max-width: ${maxWidth}; margin-inline: auto;`}
     {...restProps}

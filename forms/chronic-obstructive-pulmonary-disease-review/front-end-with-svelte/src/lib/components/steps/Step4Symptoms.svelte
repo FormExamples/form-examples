@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
 
   const s = assessment.data.symptoms;
@@ -19,6 +19,7 @@
   >
     <NumberInput
       id="symptoms-mrcGrade"
+      aria-describedby="symptoms-mrcGrade-desc"
       label="MRC dyspnoea grade"
       min={1}
       max={5}
@@ -34,6 +35,7 @@
   >
     <NumberInput
       id="symptoms-mmrcGrade"
+      aria-describedby="symptoms-mmrcGrade-desc"
       label="mMRC dyspnoea grade"
       min={0}
       max={4}
@@ -49,6 +51,7 @@
   >
     <NumberInput
       id="symptoms-catScore"
+      aria-describedby="symptoms-catScore-desc"
       label="COPD Assessment Test (CAT) total"
       min={0}
       max={40}

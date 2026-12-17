@@ -31,6 +31,7 @@
     // References:
     //   - MDN <div>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/div
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -40,13 +41,12 @@
     }: {
         /** The content. */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "children"> = $props();
 </script>
 
 <!-- ConvertFromUnitDiv.svelte -->
 <div
-    class={`convert-from-unit-div ${className}`}
+    class={["convert-from-unit-div", className]}
     {...restProps}
 >
     {@render children?.()}

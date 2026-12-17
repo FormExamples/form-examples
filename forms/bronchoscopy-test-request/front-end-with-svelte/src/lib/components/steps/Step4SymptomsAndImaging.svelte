@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import { CheckboxGroup, CheckboxInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -37,6 +37,7 @@
     >
       <Select
         id="haemoptysisSeverity"
+        aria-describedby="haemoptysisSeverity-desc"
         label="Haemoptysis severity"
         bind:value={d.haemoptysisSeverity}
       >
@@ -64,6 +65,7 @@
   >
     <TextAreaInput
       id="imagingFindings"
+      aria-describedby="imagingFindings-desc"
       label="Imaging findings"
       rows={3}
       placeholder="e.g. CT chest: 3.5 cm right hilar mass; subcarinal nodes…"

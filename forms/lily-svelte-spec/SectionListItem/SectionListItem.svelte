@@ -32,6 +32,7 @@
     // References:
     //   - MDN <li>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/li
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -42,13 +43,12 @@
     }: {
         current?: boolean;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["li"], "current" | "children"> = $props();
 </script>
 
 <!-- SectionListItem.svelte -->
 <li
-    class={`section-list-item ${className}`}
+    class={["section-list-item", className]}
     data-current={current ? "" : undefined}
     {...restProps}
 >

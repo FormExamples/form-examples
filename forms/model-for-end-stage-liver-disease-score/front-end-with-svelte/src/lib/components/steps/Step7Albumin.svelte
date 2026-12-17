@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
 
   const a = assessment.data.albumin;
@@ -19,6 +19,7 @@
   >
     <NumberInput
       id="albumin-albumin"
+      aria-describedby="albumin-albumin-desc"
       label="Serum albumin"
       min={0}
       max={10}

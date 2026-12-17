@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import {
     CheckboxGroup,
@@ -56,9 +56,9 @@
         color={abnormalitySeverityColor(preview.abnormalitySeverity)}
       />
       {#if preview.reportingCategory}
-        <span class="ml-2 text-xs text-gray-500"
-          >{reportingCategoryLabel(preview.reportingCategory)}</span
-        >
+        <span class="ml-2 text-xs text-gray-500">
+          {reportingCategoryLabel(preview.reportingCategory)}
+        </span>
       {/if}
     </div>
     <div class="rounded-lg border border-gray-200 p-3">

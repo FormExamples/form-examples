@@ -71,8 +71,10 @@
           onclick={() =>
             goto(
               `/advance-decision-to-refuse-treatment/advance-decisions-to-refuse-treatment/${id}`
-            )}>Edit</Button
+            )}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>

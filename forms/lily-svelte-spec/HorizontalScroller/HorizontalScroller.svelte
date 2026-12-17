@@ -41,6 +41,7 @@
     //   - axe scrollable-region-focusable: https://dequeuniversity.com/rules/axe/4.10/scrollable-region-focusable
     //   - WCAG 1.4.10 Reflow: https://www.w3.org/WAI/WCAG22/Understanding/reflow.html
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
 
@@ -54,8 +55,7 @@
         label: string;
         step?: number;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "label" | "step" | "children"> = $props();
 
     $effect(() =>
         warnMissingName(
@@ -69,23 +69,22 @@
     let scrollerEl: HTMLDivElement | undefined = $state(undefined);
 
     function onkeydown(event: KeyboardEvent) {
-        if (!scrollerEl) return;
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        const el = scrollerEl!;
         if (event.key === "ArrowRight") {
             event.preventDefault();
-            scrollerEl.scrollBy({ left: step, behavior: "smooth" });
+            el.scrollBy({ left: step, behavior: "smooth" });
         } else if (event.key === "ArrowLeft") {
             event.preventDefault();
-            scrollerEl.scrollBy({ left: -step, behavior: "smooth" });
+            el.scrollBy({ left: -step, behavior: "smooth" });
         } else if (event.key === "Home") {
             event.preventDefault();
-            scrollerEl.scrollTo({ left: 0, behavior: "smooth" });
+            el.scrollTo({ left: 0, behavior: "smooth" });
         } else if (event.key === "End") {
             event.preventDefault();
-            scrollerEl.scrollTo({
-                left:
-                    getComputedStyle(scrollerEl).direction === "rtl"
-                        ? -scrollerEl.scrollWidth
-                        : scrollerEl.scrollWidth,
+            el.scrollTo({
+                left: getComputedStyle(el).direction === "rtl" ? -el.scrollWidth : el.scrollWidth,
                 behavior: "smooth",
             });
         }
@@ -96,7 +95,7 @@
 <!-- svelte-ignore a11y_no_noninteractive_tabindex (a scrollable region must be keyboard-focusable (axe scrollable-region-focusable)) -->
 <div
     bind:this={scrollerEl}
-    class={`horizontal-scroller ${className}`}
+    class={["horizontal-scroller", className]}
     role="region"
     aria-label={label}
     tabindex="0"

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import { CheckboxGroup, CheckboxInput } from '@lilydesignsystem/svelte-headless';
@@ -16,18 +16,18 @@
 
   <Field label="Symptoms present">
     <CheckboxGroup label="Symptoms present">
-      <label
-        ><CheckboxInput label="Chest pain" bind:checked={d.symptomChestPain} /> Chest pain</label
-      >
-      <label
-        ><CheckboxInput label="Palpitations" bind:checked={d.symptomPalpitations} /> Palpitations</label
-      >
-      <label
-        ><CheckboxInput label="Syncope / blackout" bind:checked={d.symptomSyncope} /> Syncope / blackout</label
-      >
-      <label
-        ><CheckboxInput label="Breathlessness" bind:checked={d.symptomBreathlessness} /> Breathlessness</label
-      >
+      <label>
+        <CheckboxInput label="Chest pain" bind:checked={d.symptomChestPain} /> Chest pain
+      </label>
+      <label>
+        <CheckboxInput label="Palpitations" bind:checked={d.symptomPalpitations} /> Palpitations
+      </label>
+      <label>
+        <CheckboxInput label="Syncope / blackout" bind:checked={d.symptomSyncope} /> Syncope / blackout
+      </label>
+      <label>
+        <CheckboxInput label="Breathlessness" bind:checked={d.symptomBreathlessness} /> Breathlessness
+      </label>
       <label><CheckboxInput label="Dizziness" bind:checked={d.symptomDizziness} /> Dizziness</label>
     </CheckboxGroup>
   </Field>
@@ -52,6 +52,7 @@
   >
     <Select
       id="knownArrhythmia"
+      aria-describedby="knownArrhythmia-desc"
       label="Known / suspected arrhythmia"
       bind:value={d.knownArrhythmia}
     >

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -23,22 +23,32 @@
     description="0 = no pain, 10 = worst pain imaginable"
     inputId="painNRS"
   >
-    <NumberInput id="painNRS" label="Pain NRS" min={0} max={10} step={1} bind:value={s.painNRS} />
+    <NumberInput
+      id="painNRS"
+      aria-describedby="painNRS-desc"
+      label="Pain NRS"
+      min={0}
+      max={10}
+      step={1}
+      bind:value={s.painNRS}
+    />
   </Field>
 
   <Field label="Fatigue" inputId="fatigue">
     <Select id="fatigue" label="Fatigue" bind:value={s.fatigue}>
       <option value="">-- Select --</option>
-      {#each severityOptions as opt (opt.value)}<option value={opt.value}>{opt.label}</option
-        >{/each}
+      {#each severityOptions as opt (opt.value)}<option value={opt.value}>
+          {opt.label}
+        </option>{/each}
     </Select>
   </Field>
 
   <Field label="Nausea" inputId="nausea">
     <Select id="nausea" label="Nausea" bind:value={s.nausea}>
       <option value="">-- Select --</option>
-      {#each severityOptions as opt (opt.value)}<option value={opt.value}>{opt.label}</option
-        >{/each}
+      {#each severityOptions as opt (opt.value)}<option value={opt.value}>
+          {opt.label}
+        </option>{/each}
     </Select>
   </Field>
 
@@ -67,6 +77,13 @@
     description="Edmonton Symptom Assessment System (0-100)"
     inputId="esasScore"
   >
-    <NumberInput id="esasScore" label="ESAS" min={0} max={100} bind:value={s.esasScore} />
+    <NumberInput
+      id="esasScore"
+      aria-describedby="esasScore-desc"
+      label="ESAS"
+      min={0}
+      max={100}
+      bind:value={s.esasScore}
+    />
   </Field>
 </Fieldset>

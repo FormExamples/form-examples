@@ -89,8 +89,9 @@
           data-variant="secondary"
           onclick={() =>
             goto(`/nerve-conduction-study-test-request/nerve-conduction-study-test-requests/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>

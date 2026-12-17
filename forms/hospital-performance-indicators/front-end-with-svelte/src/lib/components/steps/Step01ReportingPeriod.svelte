@@ -1,7 +1,7 @@
 <script lang="ts">
   import { store } from '#lib/stores/indicators.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
 </script>
@@ -30,6 +30,7 @@
     <Field label="Period month" inputId="periodMonth" description="1-12">
       <NumberInput
         id="periodMonth"
+        aria-describedby="periodMonth-desc"
         label="Period month"
         min={1}
         max={12}

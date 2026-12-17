@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -29,6 +29,7 @@
   >
     <NumberInput
       id="distress"
+      aria-describedby="distress-desc"
       label="Distress"
       min={0}
       max={10}
@@ -40,16 +41,18 @@
   <Field label="Anxiety" inputId="anxiety">
     <Select id="anxiety" label="Anxiety" bind:value={p.anxiety}>
       <option value="">-- Select --</option>
-      {#each severityOptions as opt (opt.value)}<option value={opt.value}>{opt.label}</option
-        >{/each}
+      {#each severityOptions as opt (opt.value)}<option value={opt.value}>
+          {opt.label}
+        </option>{/each}
     </Select>
   </Field>
 
   <Field label="Depression" inputId="depression">
     <Select id="depression" label="Depression" bind:value={p.depression}>
       <option value="">-- Select --</option>
-      {#each severityOptions as opt (opt.value)}<option value={opt.value}>{opt.label}</option
-        >{/each}
+      {#each severityOptions as opt (opt.value)}<option value={opt.value}>
+          {opt.label}
+        </option>{/each}
     </Select>
   </Field>
 
@@ -75,15 +78,15 @@
   <Field label="Advance care planning documented?">
     <RadioGroup label="Advance care planning">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="advanceCare"
             value={opt.value}
             bind:group={p.advanceCarePlanning}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

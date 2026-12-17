@@ -26,7 +26,7 @@ flowchart TD
   subgraph service[Application host]
     axum[back-end-with-axum/ — axum + axa + sqlx service, default port 5150]
   end
-  pg[(PostgreSQL 18)]
+  pg[(PostgreSQL 19)]
 
   html -->|fetch /api| axum
   svelte -->|fetch /api| axum
@@ -38,7 +38,7 @@ flowchart TD
 | **HTML front-end** | none (no build step) | Static files served over HTTP or `file://`; self-contained; talks to the API via `fetch /api/<slug>/...` with a sample-data fallback. |
 | **Svelte front-end** | SvelteKit adapter build (`pnpm build`) | Adapter output (static or Node) served under `/<slug>/`; client-only SVAR grid on the dashboard route. |
 | **Axum back-end** | `cargo build --release` | axum service (default port 5150); one crate per form; JSON API only. |
-| **Database** | sqlx migrations (`cargo run -- db migrate`) | PostgreSQL 18; per-form databases `<slug_snake>_{development,test,production}`; production URL from `DB_URL`. |
+| **Database** | sqlx migrations (`cargo run -- db migrate`) | PostgreSQL 19; per-form databases `<slug_snake>_{development,test,production}`; production URL from `DB_URL`. |
 | **Observability** | built into each crate | Structured logs, and `/_health/live`, `/_health/ready` (which names a failed database or queue) and `/_health/startup`. No metrics or trace export. |
 
 ## 7.3 Configuration

@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/svelte";
+import { fireEvent, render, screen } from "@testing-library/svelte";
 import { userEvent, type UserEvent } from "@testing-library/user-event";
 import { describe, expect, test } from "vitest";
 
@@ -153,5 +153,85 @@ describe("AlertDialog", () => {
 
         const dialog: HTMLElement = screen.getByTestId("custom-dialog");
         expect(dialog).toBeTruthy();
+    });
+
+    test("native close event closes the dialog", async () => {
+        render(Subject, {
+            props: {
+                open: true,
+                title: "Confirm",
+                children: textSnippet("Actions"),
+            },
+        });
+
+        const dialog: HTMLElement = screen.getByRole("alertdialog");
+        await fireEvent(dialog, new Event("close"));
+        expect(screen.queryByRole("alertdialog")).toBeNull();
+    });
+
+    test("names its parts with stable classes (tasks.md P85-T26)", () => {
+        const { container } = render(Subject, {
+            props: {
+                open: true,
+                title: "Delete record?",
+                description: "This cannot be undone.",
+                children: textSnippet("Actions"),
+            },
+        });
+        const dialog = container.querySelector(".alert-dialog")!;
+        const content = dialog.querySelector(":scope > .alert-dialog-content")!;
+        expect(content).not.toBeNull();
+        const title = content.querySelector(".alert-dialog-title")!;
+        const description = content.querySelector(".alert-dialog-description")!;
+        expect(title.textContent?.trim()).toBe("Delete record?");
+        expect(description.textContent?.trim()).toBe("This cannot be undone.");
+        expect(dialog.getAttribute("aria-labelledby")).toBe(title.id);
+        expect(dialog.getAttribute("aria-describedby")).toBe(description.id);
+    });
+});
+
+describe("AlertDialog options (the Roadmaps audit, 2026-12-16)", () => {
+    test("headingLevel renders the title as that heading, with the same class and id", () => {
+        render(Subject, {
+            props: {
+                open: true,
+                title: "Delete record?",
+                headingLevel: 2,
+                children: textSnippet("x"),
+            },
+        });
+        const heading = screen.getByRole("heading", { level: 2, name: "Delete record?" });
+        expect(heading.classList.contains("alert-dialog-title")).toBe(true);
+        expect(screen.getByRole("alertdialog").getAttribute("aria-labelledby")).toBe(heading.id);
+    });
+
+    test("without headingLevel the title is a paragraph, as before", () => {
+        render(Subject, {
+            props: { open: true, title: "Delete record?", children: textSnippet("x") },
+        });
+        expect(screen.queryByRole("heading")).toBeNull();
+    });
+
+    test("dismissible false: Escape and cancel leave it open", async () => {
+        render(Subject, {
+            props: {
+                open: true,
+                title: "Delete record?",
+                dismissible: false,
+                children: textSnippet("x"),
+            },
+        });
+        const dialog = screen.getByRole("alertdialog");
+        await fireEvent.keyDown(dialog, { key: "Escape" });
+        await fireEvent(dialog, new Event("cancel", { cancelable: true }));
+        expect(screen.queryByRole("alertdialog")).not.toBeNull();
+    });
+
+    test("Escape closes it by default", async () => {
+        render(Subject, {
+            props: { open: true, title: "Delete record?", children: textSnippet("x") },
+        });
+        await fireEvent.keyDown(screen.getByRole("alertdialog"), { key: "Escape" });
+        expect(screen.queryByRole("alertdialog")).toBeNull();
     });
 });

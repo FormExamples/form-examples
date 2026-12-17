@@ -3,7 +3,7 @@
   import { calculateSafeguardingGrade } from '#lib/engine/child-safeguarding-grader.js';
   import { statusLabel, statusColor, urgencyLabel, urgencyColor } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Badge from '#lib/components/ui/Badge.svelte';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 

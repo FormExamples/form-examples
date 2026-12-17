@@ -43,9 +43,9 @@
     </p>
     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
       <div>
-        <label for="beforeMobility" class="mb-1 block text-xs font-medium text-base-content/70"
-          >Before (start of episode)</label
-        >
+        <label for="beforeMobility" class="mb-1 block text-xs font-medium text-base-content/70">
+          Before (start of episode)
+        </label>
         <select
           id="beforeMobility"
           class="w-full rounded-lg border border-base-300 px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
@@ -58,9 +58,9 @@
         </select>
       </div>
       <div>
-        <label for="afterMobility" class="mb-1 block text-xs font-medium text-base-content/70"
-          >Now (after treatment)</label
-        >
+        <label for="afterMobility" class="mb-1 block text-xs font-medium text-base-content/70">
+          Now (after treatment)
+        </label>
         <select
           id="afterMobility"
           class="w-full rounded-lg border border-base-300 px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
@@ -83,9 +83,9 @@
     </p>
     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
       <div>
-        <label for="beforeSelfCare" class="mb-1 block text-xs font-medium text-base-content/70"
-          >Before</label
-        >
+        <label for="beforeSelfCare" class="mb-1 block text-xs font-medium text-base-content/70">
+          Before
+        </label>
         <select
           id="beforeSelfCare"
           class="w-full rounded-lg border border-base-300 px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
@@ -98,9 +98,9 @@
         </select>
       </div>
       <div>
-        <label for="afterSelfCare" class="mb-1 block text-xs font-medium text-base-content/70"
-          >Now</label
-        >
+        <label for="afterSelfCare" class="mb-1 block text-xs font-medium text-base-content/70">
+          Now
+        </label>
         <select
           id="afterSelfCare"
           class="w-full rounded-lg border border-base-300 px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
@@ -126,8 +126,10 @@
       <div>
         <label
           for="beforeUsualActivities"
-          class="mb-1 block text-xs font-medium text-base-content/70">Before</label
+          class="mb-1 block text-xs font-medium text-base-content/70"
         >
+          Before
+        </label>
         <select
           id="beforeUsualActivities"
           class="w-full rounded-lg border border-base-300 px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
@@ -142,8 +144,10 @@
       <div>
         <label
           for="afterUsualActivities"
-          class="mb-1 block text-xs font-medium text-base-content/70">Now</label
+          class="mb-1 block text-xs font-medium text-base-content/70"
         >
+          Now
+        </label>
         <select
           id="afterUsualActivities"
           class="w-full rounded-lg border border-base-300 px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
@@ -168,8 +172,10 @@
       <div>
         <label
           for="beforePainDiscomfort"
-          class="mb-1 block text-xs font-medium text-base-content/70">Before</label
+          class="mb-1 block text-xs font-medium text-base-content/70"
         >
+          Before
+        </label>
         <select
           id="beforePainDiscomfort"
           class="w-full rounded-lg border border-base-300 px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
@@ -182,9 +188,12 @@
         </select>
       </div>
       <div>
-        <label for="afterPainDiscomfort" class="mb-1 block text-xs font-medium text-base-content/70"
-          >Now</label
+        <label
+          for="afterPainDiscomfort"
+          class="mb-1 block text-xs font-medium text-base-content/70"
         >
+          Now
+        </label>
         <select
           id="afterPainDiscomfort"
           class="w-full rounded-lg border border-base-300 px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
@@ -209,8 +218,10 @@
       <div>
         <label
           for="beforeAnxietyDepression"
-          class="mb-1 block text-xs font-medium text-base-content/70">Before</label
+          class="mb-1 block text-xs font-medium text-base-content/70"
         >
+          Before
+        </label>
         <select
           id="beforeAnxietyDepression"
           class="w-full rounded-lg border border-base-300 px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
@@ -225,8 +236,10 @@
       <div>
         <label
           for="afterAnxietyDepression"
-          class="mb-1 block text-xs font-medium text-base-content/70">Now</label
+          class="mb-1 block text-xs font-medium text-base-content/70"
         >
+          Now
+        </label>
         <select
           id="afterAnxietyDepression"
           class="w-full rounded-lg border border-base-300 px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"

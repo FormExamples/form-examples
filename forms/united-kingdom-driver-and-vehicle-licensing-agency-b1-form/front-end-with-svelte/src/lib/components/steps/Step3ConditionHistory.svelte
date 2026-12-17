@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const c = assessment.data.conditionHistory;
@@ -76,11 +76,11 @@
       name="otherCondition"
       bind:checked={c.otherCondition}
     />
-    <span
-      >c) Any other condition (e.g. subdural haematoma, brain abscess/cyst, encephalitis,
+    <span>
+      c) Any other condition (e.g. subdural haematoma, brain abscess/cyst, encephalitis,
       hydrocephalus, hypoxic brain damage, Lewy body dementia, transient global amnesia, VP shunt,
-      etc.)</span
-    >
+      etc.)
+    </span>
   </label>
   {#if c.otherCondition}
     <Field label="Date of other condition" inputId="otherConditionDate">

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import Alert from '#lib/components/ui/Alert.svelte';
@@ -20,6 +20,7 @@
   >
     <NumberInput
       id="recordingDurationHours"
+      aria-describedby="recordingDurationHours-desc"
       label="Recording duration (hours)"
       min={0}
       max={10000}
@@ -35,6 +36,7 @@
   >
     <NumberInput
       id="analysedPercent"
+      aria-describedby="analysedPercent-desc"
       label="Analysed (%)"
       min={0}
       max={100}

@@ -57,9 +57,9 @@
         {/if}
         <Button data-variant="primary" onclick={downloadPDF}>Download PDF</Button>
         <Button data-variant="secondary" onclick={() => window.print()}>Print</Button>
-        <Button data-variant="secondary" onclick={() => goto(`/issue-tracker/issues/${id}`)}
-          >Edit</Button
-        >
+        <Button data-variant="secondary" onclick={() => goto(`/issue-tracker/issues/${id}`)}>
+          Edit
+        </Button>
       </div>
     </div>
   </header>

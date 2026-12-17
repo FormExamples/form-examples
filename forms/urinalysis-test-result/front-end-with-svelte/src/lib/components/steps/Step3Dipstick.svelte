@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -86,7 +86,15 @@
   </Field>
 
   <Field label="pH" inputId="ph" description="Urine pH (approximately 4.0–9.0).">
-    <NumberInput id="ph" label="pH" min={4} max={9} step={0.1} bind:value={d.ph} />
+    <NumberInput
+      id="ph"
+      aria-describedby="ph-desc"
+      label="pH"
+      min={4}
+      max={9}
+      step={0.1}
+      bind:value={d.ph}
+    />
   </Field>
 
   <Field
@@ -96,6 +104,7 @@
   >
     <NumberInput
       id="specificGravity"
+      aria-describedby="specificGravity-desc"
       label="Specific gravity"
       min={1}
       max={1.06}

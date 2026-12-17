@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import { resultStore } from '#lib/stores/result.svelte.js';
@@ -28,7 +28,12 @@
     inputId="testReliability"
     description="Reliability / validity of the test result (e.g. patient cooperation, masking, conditions)."
   >
-    <Select id="testReliability" label="Test reliability" bind:value={d.testReliability}>
+    <Select
+      id="testReliability"
+      aria-describedby="testReliability-desc"
+      label="Test reliability"
+      bind:value={d.testReliability}
+    >
       <option value="">Select…</option>
       <option value="good">Good</option>
       <option value="fair">Fair</option>

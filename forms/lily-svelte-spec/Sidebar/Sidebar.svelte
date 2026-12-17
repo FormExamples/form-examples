@@ -51,6 +51,7 @@
     //   - WAI-ARIA Landmark Regions: https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/
     //   - HTML <aside> element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/aside
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -63,13 +64,12 @@
         label: string;
         /** Sidebar content. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["aside"], "label" | "children"> = $props();
 </script>
 
 <!-- Sidebar.svelte -->
 <aside
-    class={`sidebar ${className}`}
+    class={["sidebar", className]}
     aria-label={label}
     {...restProps}
 >

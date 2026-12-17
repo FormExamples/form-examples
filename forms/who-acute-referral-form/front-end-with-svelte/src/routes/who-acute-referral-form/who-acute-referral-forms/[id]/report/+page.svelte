@@ -65,8 +65,9 @@
         <Button
           data-variant="secondary"
           onclick={() => goto(`/who-acute-referral-form/who-acute-referral-forms/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>

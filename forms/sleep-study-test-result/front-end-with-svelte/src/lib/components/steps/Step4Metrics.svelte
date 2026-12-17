@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { resultStore } from '#lib/stores/result.svelte.js';
@@ -17,6 +17,7 @@
   >
     <NumberInput
       id="totalRecordingTimeHours"
+      aria-describedby="totalRecordingTimeHours-desc"
       label="Total recording time (hours)"
       min={0}
       max={24}
@@ -32,6 +33,7 @@
   >
     <NumberInput
       id="totalSleepTimeHours"
+      aria-describedby="totalSleepTimeHours-desc"
       label="Total sleep time (hours)"
       min={0}
       max={24}
@@ -47,6 +49,7 @@
   >
     <NumberInput
       id="apnoeaHypopnoeaIndex"
+      aria-describedby="apnoeaHypopnoeaIndex-desc"
       label="Apnoea-Hypopnoea Index — AHI (events/hour)"
       min={0}
       max={200}
@@ -62,6 +65,7 @@
   >
     <NumberInput
       id="oxygenDesaturationIndex"
+      aria-describedby="oxygenDesaturationIndex-desc"
       label="Oxygen Desaturation Index — ODI (events/hour)"
       min={0}
       max={200}
@@ -77,6 +81,7 @@
   >
     <NumberInput
       id="minimumSpo2Percent"
+      aria-describedby="minimumSpo2Percent-desc"
       label="Minimum SpO2 (%)"
       min={0}
       max={100}
@@ -92,6 +97,7 @@
   >
     <NumberInput
       id="timeBelow90PercentSpo2"
+      aria-describedby="timeBelow90PercentSpo2-desc"
       label="Time below 90% SpO2 — T90 (%)"
       min={0}
       max={100}
@@ -107,6 +113,7 @@
   >
     <NumberInput
       id="meanHeartRateBpm"
+      aria-describedby="meanHeartRateBpm-desc"
       label="Mean heart rate (bpm)"
       min={0}
       max={300}

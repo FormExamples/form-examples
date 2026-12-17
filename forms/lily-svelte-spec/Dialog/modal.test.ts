@@ -107,6 +107,40 @@ describe("Dialog", () => {
         expect(screen.getByRole("dialog").getAttribute("aria-modal")).toBeNull();
     });
 
+    test("a non-modal Dialog takes focus when it opens, so Escape works at once (P50-T30)", async () => {
+        render(Dialog, { props: { label: "D", open: true, modal: false, children: body() } });
+        // The first focusable element inside, as the other catalogs do.
+        expect(document.activeElement?.textContent).toBe("OK");
+        await fireEvent.keyDown(document.activeElement as Element, { key: "Escape" });
+        expect(screen.queryByRole("dialog")).toBeNull();
+    });
+
+    test("a non-modal Dialog with nothing focusable takes focus itself", () => {
+        const text = createRawSnippet(() => ({ render: () => `<p>Saved</p>` }));
+        render(Dialog, { props: { label: "D", open: true, modal: false, children: text } });
+        expect(document.activeElement).toBe(screen.getByRole("dialog"));
+    });
+
+    test("an element marked autofocus wins over the first focusable one", () => {
+        const withAuto = createRawSnippet(() => ({
+            render: () => `<div><button>First</button><button autofocus>Go</button></div>`,
+        }));
+        render(Dialog, { props: { label: "A", open: true, modal: false, children: withAuto } });
+        expect(document.activeElement?.textContent).toBe("Go");
+    });
+
+    test("focus already inside the dialog is left where it is", () => {
+        const node = document.createElement("dialog");
+        node.innerHTML = "<button>One</button><button>Two</button>";
+        document.body.appendChild(node);
+        node.setAttribute("open", "");
+        const two = node.querySelectorAll("button")[1];
+        two.focus();
+        modalDialog(node, false);
+        expect(document.activeElement).toBe(two);
+        node.remove();
+    });
+
     test("the browser's cancel (Escape) closes it: the dialog is removed", async () => {
         render(Dialog, { props: { label: "D", open: true, children: body() } });
         await fireEvent(screen.getByRole("dialog"), new Event("cancel", { cancelable: true }));

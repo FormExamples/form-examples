@@ -64,8 +64,10 @@
       <Button data-variant="secondary" onclick={() => window.print()}>Print</Button>
       <Button
         data-variant="secondary"
-        onclick={() => goto(`/agile-checklist/agile-checklists/${id}`)}>Edit</Button
+        onclick={() => goto(`/agile-checklist/agile-checklists/${id}`)}
       >
+        Edit
+      </Button>
     </div>
   </div>
 </header>

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { authorization } from '#lib/stores/authorization.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
 
   const d = authorization.data.signer;
@@ -20,16 +20,16 @@
   <Field label="I am signing as" required>
     <RadioGroup id="signer-relationship" label="I am signing as">
       {#each relationships as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="signer-relationship"
             value={opt.value}
             bind:group={d.relationship}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import RadioGroup from '#lib/components/ui/RadioGroup.svelte';
   import TextAreaInput from '#lib/components/ui/TextAreaInput.svelte';
 
@@ -27,16 +27,16 @@
   <Field label="Previous psychiatric hospitalizations?">
     <RadioGroup label="Previous hospitalizations">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="prevHosp"
             value={opt.value}
             bind:group={h.previousHospitalizations}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -54,16 +54,16 @@
   <Field label="Previous suicide attempts?">
     <RadioGroup label="Previous suicide attempts">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="prevSuicide"
             value={opt.value}
             bind:group={h.previousSuicideAttempts}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -81,16 +81,16 @@
   <Field label="History of self-harm?">
     <RadioGroup label="Self-harm history">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="selfHarmHx"
             value={opt.value}
             bind:group={h.selfHarmHistory}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

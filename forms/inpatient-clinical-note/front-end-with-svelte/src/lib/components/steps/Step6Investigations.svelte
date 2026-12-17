@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { Button, DateInput, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
   import RowCard from '#lib/components/ui/RowCard.svelte';
@@ -33,6 +33,7 @@
   >
     <Select
       id="investigations-noInvestigationsReviewed"
+      aria-describedby="investigations-noInvestigationsReviewed-desc"
       label="No investigations reviewed?"
       bind:value={s.noInvestigationsReviewed}
     >

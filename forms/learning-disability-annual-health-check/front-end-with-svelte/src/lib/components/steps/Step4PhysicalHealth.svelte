@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
@@ -31,6 +31,7 @@
   >
     <NumberInput
       id="physical-bmi"
+      aria-describedby="physical-bmi-desc"
       label="BMI (kg/m²)"
       min={8}
       max={80}
@@ -78,6 +79,7 @@
   >
     <Select
       id="physical-dysphagiaStatus"
+      aria-describedby="physical-dysphagiaStatus-desc"
       label="Dysphagia (swallowing)"
       bind:value={p.dysphagiaStatus}
     >
@@ -162,6 +164,7 @@
   >
     <TextAreaInput
       id="physical-physicalHealthActions"
+      aria-describedby="physical-physicalHealthActions-desc"
       label="Physical-health actions"
       rows={3}
       placeholder="e.g. Refer to podiatry for foot ulcer; recheck BP in 2 weeks."

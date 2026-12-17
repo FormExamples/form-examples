@@ -30,6 +30,7 @@
     // References:
     //   - MDN <dl>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dl
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -38,13 +39,12 @@
         ...restProps
     }: {
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "children"> = $props();
 </script>
 
 <!-- DescriptionListItem.svelte -->
 <div
-    class={`description-list-item ${className}`}
+    class={["description-list-item", className]}
     {...restProps}
 >
     {@render children?.()}

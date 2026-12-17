@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { CheckboxGroup, CheckboxInput, DateInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -38,6 +38,7 @@
     >
       <NumberInput
         id="trialPeriodWeeks"
+        aria-describedby="trialPeriodWeeks-desc"
         label="Trial length (weeks)"
         min={0}
         max={104}
@@ -69,7 +70,12 @@
     inputId="effectiveDate"
     description="Date the agreed adjustments take effect."
   >
-    <DateInput id="effectiveDate" label="Effective date" bind:value={d.effectiveDate} />
+    <DateInput
+      id="effectiveDate"
+      aria-describedby="effectiveDate-desc"
+      label="Effective date"
+      bind:value={d.effectiveDate}
+    />
   </Field>
 
   {#if noTrialLength}

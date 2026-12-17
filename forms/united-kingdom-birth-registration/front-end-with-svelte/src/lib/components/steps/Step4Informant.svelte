@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
   import DateInput from '#lib/components/ui/DateInput.svelte';
@@ -88,9 +88,9 @@
       <option value="uk-birth-or-adoption-certificate">UK birth or adoption certificate</option>
       <option value="biometric-immigration-document">UK biometric immigration document</option>
       <option value="uk-travel-document">UK travel document (leave to enter or remain)</option>
-      <option value="refugee-or-stateless-travel-document"
-        >Refugee or stateless person travel document</option
-      >
+      <option value="refugee-or-stateless-travel-document">
+        Refugee or stateless person travel document
+      </option>
       <option value="eu-identity-card">EU Member State identity card</option>
       <option value="proof-of-age-card">National Proof of Age Standards Scheme card</option>
       <option value="none">None of these</option>

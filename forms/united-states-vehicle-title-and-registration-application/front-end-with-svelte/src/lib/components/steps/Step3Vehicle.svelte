@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -20,7 +20,12 @@
     inputId="vehicle-vin"
     description="17 characters for a model year 1981 or later; the letters I, O, and Q are never used."
   >
-    <TextInput id="vehicle-vin" label="Vehicle identification number (VIN)" bind:value={s.vin} />
+    <TextInput
+      id="vehicle-vin"
+      aria-describedby="vehicle-vin-desc"
+      label="Vehicle identification number (VIN)"
+      bind:value={s.vin}
+    />
   </Field>
 
   <Field label="Model year" inputId="vehicle-modelYear">

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -61,7 +61,12 @@
     description="This calculator computes CKD-EPI 2021 creatinine (race-free); other options are recorded for context only."
     inputId="context-equation"
   >
-    <Select id="context-equation" label="Estimating equation" bind:value={c.equation}>
+    <Select
+      id="context-equation"
+      aria-describedby="context-equation-desc"
+      label="Estimating equation"
+      bind:value={c.equation}
+    >
       <option value="ckd-epi-2021-creatinine">CKD-EPI 2021 creatinine (race-free)</option>
       <option value="ckd-epi-2021-cystatin-c">CKD-EPI 2021 cystatin C</option>
       <option value="mdrd">MDRD (4-variable)</option>

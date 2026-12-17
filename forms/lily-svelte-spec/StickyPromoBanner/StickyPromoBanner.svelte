@@ -36,6 +36,7 @@
     //   - label and dismissLabel are REQUIRED — TypeScript reflects this
     //   - Dismiss button rendered only when ondismiss is provided
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -62,8 +63,10 @@
         ondismiss?: (event: MouseEvent) => void;
         /** Banner content */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["aside"],
+        "class" | "label" | "open" | "position" | "dismissLabel" | "ondismiss" | "children"
+    > = $props();
 
     let edgeStyle = $derived(position === "top" ? "top: 0;" : "bottom: 0;");
     let stickyStyle = $derived(`position: fixed; left: 0; right: 0; ${edgeStyle}`);
@@ -72,7 +75,7 @@
 <!-- StickyPromoBanner.svelte -->
 <!-- svelte-ignore a11y_no_redundant_roles (explicit role keeps the landmark on wrapper hosts) -->
 <aside
-    class={`sticky-promo-banner ${className}`}
+    class={["sticky-promo-banner", className]}
     role="complementary"
     aria-label={label}
     data-position={position}
@@ -81,7 +84,7 @@
     {...restProps}
 >
     <div class="sticky-promo-banner-content">
-        {#if children}{@render children?.()}{/if}
+        {#if children}{@render children()}{/if}
     </div>
     {#if ondismiss}
         <button

@@ -26,9 +26,9 @@
   >
     {#snippet row(item: Problem)}
       <label class="list-cell block sm:col-span-2">
-        <span class="mb-1 block text-sm font-medium text-base-content/80"
-          >Problem / need statement</span
-        >
+        <span class="mb-1 block text-sm font-medium text-base-content/80">
+          Problem / need statement
+        </span>
         <TextInput
           label="Problem / need statement"
           placeholder="e.g. Risk of falls due to unsteady gait"
@@ -36,9 +36,9 @@
         />
       </label>
       <label class="list-cell block">
-        <span class="mb-1 block text-sm font-medium text-base-content/80"
-          >Activity of living (RLT)</span
-        >
+        <span class="mb-1 block text-sm font-medium text-base-content/80">
+          Activity of living (RLT)
+        </span>
         <Select label="Activity of living" bind:value={item.adlCategory}>
           <option value="">— Select —</option>
           {#each ADL_CATEGORIES as opt (opt.value)}
@@ -55,9 +55,9 @@
         </Select>
       </label>
       <label class="list-cell block">
-        <span class="mb-1 block text-sm font-medium text-base-content/80"
-          >Linked risk assessment</span
-        >
+        <span class="mb-1 block text-sm font-medium text-base-content/80">
+          Linked risk assessment
+        </span>
         <Select label="Linked risk assessment" bind:value={item.linkedRisk}>
           <option value="">— Select —</option>
           <option value="none">None</option>

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { CheckboxGroup, CheckboxInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -17,12 +17,12 @@
 
   <Field label="Bowel-preparation fitness">
     <CheckboxGroup label="Bowel-preparation fitness">
-      <label
-        ><CheckboxInput
+      <label>
+        <CheckboxInput
           label="Assessed as fit for bowel preparation"
           bind:checked={d.fitness.fitForBowelPrep}
-        /> Assessed as fit for bowel preparation</label
-      >
+        /> Assessed as fit for bowel preparation
+      </label>
     </CheckboxGroup>
   </Field>
 
@@ -46,12 +46,12 @@
 
   <Field label="Renal function">
     <CheckboxGroup label="Renal function">
-      <label
-        ><CheckboxInput
+      <label>
+        <CheckboxInput
           label="Chronic kidney disease"
           bind:checked={d.fitness.chronicKidneyDisease}
-        /> Chronic kidney disease</label
-      >
+        /> Chronic kidney disease
+      </label>
     </CheckboxGroup>
   </Field>
 
@@ -60,7 +60,14 @@
     inputId="egfrMlMin"
     description="mL/min — reduced eGFR affects bowel-prep choice."
   >
-    <NumberInput id="egfrMlMin" label="eGFR" min={0} step={0.1} bind:value={d.fitness.egfrMlMin} />
+    <NumberInput
+      id="egfrMlMin"
+      aria-describedby="egfrMlMin-desc"
+      label="eGFR"
+      min={0}
+      step={0.1}
+      bind:value={d.fitness.egfrMlMin}
+    />
   </Field>
 
   <Field label="ASA physical-status grade" inputId="asaGrade">

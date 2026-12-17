@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const d = assessment.data.advanceDirectives;
@@ -17,16 +17,16 @@
   <Field label="Is a DNR (Do Not Resuscitate) order in place?">
     <RadioGroup label="Is a DNR (Do Not Resuscitate) order in place?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="dnrInPlace"
             value={opt.value}
             bind:group={d.dnrInPlace}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -34,16 +34,16 @@
   <Field label="Is a living will / advance decision in place?">
     <RadioGroup label="Is a living will / advance decision in place?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="livingWillInPlace"
             value={opt.value}
             bind:group={d.livingWillInPlace}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -53,16 +53,16 @@
       label="Has the patient consented to share this IPS for cross-border / EU-wide care?"
     >
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="consentToShareEu"
             value={opt.value}
             bind:group={d.consentToShareEu}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

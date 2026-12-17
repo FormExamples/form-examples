@@ -43,6 +43,7 @@
     // References:
     //   - WAI-ARIA img role: https://www.w3.org/TR/wai-aria-1.2/#img
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -52,13 +53,12 @@
     }: {
         /** Initials or short text. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["span"], "children"> = $props();
 </script>
 
 <!-- AvatarText.svelte -->
 <span
-    class={`avatar-text ${className}`}
+    class={["avatar-text", className]}
     aria-hidden="true"
     {...restProps}
 >

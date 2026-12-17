@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import AllergyEntry from '#lib/components/ui/AllergyEntry.svelte';
   import TextAreaInput from '#lib/components/ui/TextAreaInput.svelte';
 
@@ -31,6 +31,7 @@
   >
     <TextAreaInput
       id="envAllergens"
+      aria-describedby="envAllergens-desc"
       label="Environmental allergens"
       rows={3}
       bind:value={envAllergenText}

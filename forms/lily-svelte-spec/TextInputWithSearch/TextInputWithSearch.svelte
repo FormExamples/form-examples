@@ -41,6 +41,7 @@
     // References:
     //   - WAI-ARIA search role: https://www.w3.org/TR/wai-aria-1.2/#search
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
 
     let {
@@ -63,8 +64,17 @@
         onsearch?: (value: string) => void;
         required?: boolean;
         disabled?: boolean;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        | "label"
+        | "inputLabel"
+        | "searchLabel"
+        | "value"
+        | "placeholder"
+        | "onsearch"
+        | "required"
+        | "disabled"
+    > = $props();
 
     $effect(() =>
         warnMissingName(
@@ -89,7 +99,7 @@
 
 <!-- TextInputWithSearch.svelte -->
 <div
-    class={`text-input-with-search ${className}`}
+    class={["text-input-with-search", className]}
     role="search"
     aria-label={label}
     {...restProps}

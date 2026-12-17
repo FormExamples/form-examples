@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import Select from '#lib/components/ui/Select.svelte';
@@ -20,6 +20,7 @@
   >
     <NumberInput
       id="polypCount"
+      aria-describedby="polypCount-desc"
       label="Polyp count"
       min={0}
       max={200}
@@ -35,6 +36,7 @@
   >
     <NumberInput
       id="largestPolypMm"
+      aria-describedby="largestPolypMm-desc"
       label="Largest polyp (mm)"
       min={0}
       max={200}
@@ -45,12 +47,13 @@
 
   <Field label="Tissue handling">
     <CheckboxGroup label="Tissue handling">
-      <label><CheckboxInput label="Biopsy taken" bind:checked={d.biopsyTaken} /> Biopsy taken</label
-      >
-      <label
-        ><CheckboxInput label="Polypectomy performed" bind:checked={d.polypectomyPerformed} /> Polypectomy
-        performed</label
-      >
+      <label>
+        <CheckboxInput label="Biopsy taken" bind:checked={d.biopsyTaken} /> Biopsy taken
+      </label>
+      <label>
+        <CheckboxInput label="Polypectomy performed" bind:checked={d.polypectomyPerformed} /> Polypectomy
+        performed
+      </label>
     </CheckboxGroup>
   </Field>
 

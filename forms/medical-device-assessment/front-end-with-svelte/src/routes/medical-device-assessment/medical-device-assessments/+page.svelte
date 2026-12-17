@@ -135,8 +135,10 @@
     <a
       href="/medical-device-assessment/medical-device-assessments/new"
       class="button"
-      data-variant="primary">New assessment</a
+      data-variant="primary"
     >
+      New assessment
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

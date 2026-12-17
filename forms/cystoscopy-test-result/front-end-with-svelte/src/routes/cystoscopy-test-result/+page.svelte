@@ -55,10 +55,10 @@
       <div>
         <dt class="font-semibold text-gray-900">Documentation</dt>
         <dd class="mt-1 text-gray-600">
-          Aligned with BAUS / BAUN flexible-cystoscopy guidance and NICE NG2 <em
-            >Bladder cancer: diagnosis and management</em
-          >, including its risk-stratified surveillance intervals for non-muscle-invasive bladder
-          cancer.
+          Aligned with BAUS / BAUN flexible-cystoscopy guidance and NICE NG2 <em>
+            Bladder cancer: diagnosis and management
+          </em>, including its risk-stratified surveillance intervals for non-muscle-invasive
+          bladder cancer.
         </dd>
       </div>
     </dl>

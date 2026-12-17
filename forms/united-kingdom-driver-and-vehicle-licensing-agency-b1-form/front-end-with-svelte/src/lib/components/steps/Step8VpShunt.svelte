@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, RadioGroup } from '@lilydesignsystem/svelte-headless';
 
   const v = assessment.data.vpShunt;
@@ -17,26 +17,26 @@
     required
   >
     <RadioGroup label="VP shunt?">
-      <label
-        ><input
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="hadVpShunt"
           value="yes"
           bind:group={v.hadVpShuntOrDrain}
           required
-        /> Yes</label
-      >
-      <label
-        ><input
+        /> Yes
+      </label>
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="hadVpShunt"
           value="no"
           bind:group={v.hadVpShuntOrDrain}
           required
-        /> No</label
-      >
+        /> No
+      </label>
     </RadioGroup>
   </Field>
 

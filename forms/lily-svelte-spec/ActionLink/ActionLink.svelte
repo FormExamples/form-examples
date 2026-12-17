@@ -54,6 +54,7 @@
     //   - NHS England action link pattern
     //   - WAI-ARIA link role: https://www.w3.org/TR/wai-aria-1.2/#link
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -69,13 +70,12 @@
         label?: string;
         /** The link content (text, icons, etc.) */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["a"], "href" | "label" | "children"> = $props();
 </script>
 
 <!-- ActionLink.svelte -->
 <a
-    class={`action-link ${className}`}
+    class={["action-link", className]}
     {href}
     aria-label={label}
     {...restProps}

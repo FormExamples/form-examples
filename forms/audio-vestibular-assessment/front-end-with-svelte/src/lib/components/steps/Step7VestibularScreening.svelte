@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -75,8 +75,9 @@
   <Field label="Nystagmus" inputId="nystagmus">
     <Select id="nystagmus" label="Nystagmus" bind:value={v.nystagmus}>
       <option value="">-- Select --</option>
-      {#each nystagmusOptions as opt (opt.value)}<option value={opt.value}>{opt.label}</option
-        >{/each}
+      {#each nystagmusOptions as opt (opt.value)}<option value={opt.value}>
+          {opt.label}
+        </option>{/each}
     </Select>
   </Field>
 

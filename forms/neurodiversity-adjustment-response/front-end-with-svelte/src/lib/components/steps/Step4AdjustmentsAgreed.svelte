@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { CheckboxGroup, CheckboxInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import { resultStore } from '#lib/stores/result.svelte.js';
@@ -15,39 +15,39 @@
 
   <Field label="Adjustment categories agreed">
     <CheckboxGroup label="Adjustment categories agreed">
-      <label
-        ><CheckboxInput label="Working environment" bind:checked={d.agreedWorkingEnvironment} /> Working
-        environment</label
-      >
-      <label
-        ><CheckboxInput
+      <label>
+        <CheckboxInput label="Working environment" bind:checked={d.agreedWorkingEnvironment} /> Working
+        environment
+      </label>
+      <label>
+        <CheckboxInput
           label="Equipment or assistive technology"
           bind:checked={d.agreedEquipmentTechnology}
-        /> Equipment or assistive technology</label
-      >
-      <label
-        ><CheckboxInput label="Working arrangements" bind:checked={d.agreedWorkingArrangements} /> Working
-        arrangements</label
-      >
-      <label
-        ><CheckboxInput label="Communication" bind:checked={d.agreedCommunication} /> Communication</label
-      >
-      <label
-        ><CheckboxInput label="Support or mentoring" bind:checked={d.agreedSupportMentoring} /> Support
-        or mentoring</label
-      >
-      <label
-        ><CheckboxInput
+        /> Equipment or assistive technology
+      </label>
+      <label>
+        <CheckboxInput label="Working arrangements" bind:checked={d.agreedWorkingArrangements} /> Working
+        arrangements
+      </label>
+      <label>
+        <CheckboxInput label="Communication" bind:checked={d.agreedCommunication} /> Communication
+      </label>
+      <label>
+        <CheckboxInput label="Support or mentoring" bind:checked={d.agreedSupportMentoring} /> Support
+        or mentoring
+      </label>
+      <label>
+        <CheckboxInput
           label="Recruitment / assessment process"
           bind:checked={d.agreedRecruitmentProcess}
-        /> Recruitment / assessment process</label
-      >
-      <label
-        ><CheckboxInput
+        /> Recruitment / assessment process
+      </label>
+      <label>
+        <CheckboxInput
           label="Policy (dress code / uniform, absence)"
           bind:checked={d.agreedPolicyDress}
-        /> Policy (dress code / uniform, absence)</label
-      >
+        /> Policy (dress code / uniform, absence)
+      </label>
       <label><CheckboxInput label="Other" bind:checked={d.agreedOther} /> Other</label>
     </CheckboxGroup>
   </Field>
@@ -59,6 +59,7 @@
   >
     <TextAreaInput
       id="agreedAdjustmentsDetail"
+      aria-describedby="agreedAdjustmentsDetail-desc"
       label="Agreed-adjustments detail"
       rows={4}
       placeholder="e.g. Noise-cancelling headphones, a quiet desk, written agendas in advance…"
@@ -73,6 +74,7 @@
   >
     <TextAreaInput
       id="alternativeAdjustmentsDetail"
+      aria-describedby="alternativeAdjustmentsDetail-desc"
       label="Alternative adjustments offered"
       rows={3}
       placeholder="e.g. An approved equivalent tool in place of the requested software…"

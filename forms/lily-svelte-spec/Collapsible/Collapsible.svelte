@@ -43,6 +43,7 @@
     // References:
     //   - WAI-ARIA Disclosure Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -52,22 +53,24 @@
         children,
         ...restProps
     }: {
-        /** The clickable summary text */
-        summary: string;
+        /** The clickable summary: text, or a snippet for a heading, chevron and state badge (tasks.md P85-T7). Put actions
+            beside it outside the <details>, never in the summary, so pressing them never toggles it. */
+        summary: string | Snippet;
         /** Whether the content is expanded */
         open?: boolean;
         /** The collapsible content */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["details"], "summary" | "open" | "children"> = $props();
 </script>
 
 <!-- Collapsible.svelte -->
 <details
-    class={`collapsible ${className}`}
+    class={["collapsible", className]}
     bind:open
     {...restProps}
 >
-    <summary>{summary}</summary>
+    <summary
+        >{#if typeof summary === "function"}{@render summary()}{:else}{summary}{/if}</summary
+    >
     {@render children?.()}
 </details>

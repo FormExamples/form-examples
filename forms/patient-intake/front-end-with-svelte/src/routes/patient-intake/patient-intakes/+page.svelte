@@ -88,9 +88,9 @@
         engine. Select a row to open the intake.
       </p>
     </div>
-    <a href="/patient-intake/patient-intakes/new" class="button" data-variant="primary"
-      >New intake</a
-    >
+    <a href="/patient-intake/patient-intakes/new" class="button" data-variant="primary">
+      New intake
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

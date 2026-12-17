@@ -9,7 +9,7 @@ REST API documentation for the Pre-Operative Assessment backend, built with Rust
 | Framework | Axum (Axum-based) | Opinionated Rust web framework |
 | ORM | sqlx | Async ORM for PostgreSQL |
 | Language | Rust (edition 2024) | Memory-safe systems language |
-| Database | PostgreSQL 18 | Primary data store |
+| Database | PostgreSQL 19 | Primary data store |
 | Serialization | serde + serde_json | JSON request/response handling |
 | UUID | uuid v4 | Primary key generation |
 

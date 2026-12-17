@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { resultStore } from '#lib/stores/result.svelte.js';
@@ -19,6 +19,7 @@
   >
     <NumberInput
       id="csfWhiteCellCount"
+      aria-describedby="csfWhiteCellCount-desc"
       label="White cell count (/µL)"
       min={0}
       max={1000000}
@@ -34,6 +35,7 @@
   >
     <NumberInput
       id="csfRedCellCount"
+      aria-describedby="csfRedCellCount-desc"
       label="Red cell count (/µL)"
       min={0}
       max={100000000}
@@ -49,6 +51,7 @@
   >
     <NumberInput
       id="csfProteinGL"
+      aria-describedby="csfProteinGL-desc"
       label="Protein (g/L)"
       min={0}
       max={100}
@@ -64,6 +67,7 @@
   >
     <NumberInput
       id="csfGlucoseMmolL"
+      aria-describedby="csfGlucoseMmolL-desc"
       label="Glucose (mmol/L)"
       min={0}
       max={50}
@@ -79,6 +83,7 @@
   >
     <NumberInput
       id="csfSerumGlucoseRatio"
+      aria-describedby="csfSerumGlucoseRatio-desc"
       label="CSF:serum glucose ratio"
       min={0}
       max={2}
@@ -94,6 +99,7 @@
   >
     <NumberInput
       id="csfLactateMmolL"
+      aria-describedby="csfLactateMmolL-desc"
       label="Lactate (mmol/L)"
       min={0}
       max={50}

@@ -1,6 +1,6 @@
 # ColorRadioInput
 
-A headless bare `<input type="radio">` without a wrapping label, for custom color-radio-group layouts where labels are positioned separately or provided by the container.
+A headless bare `<input type="radio">` for one choice of a colour swatch, without a wrapping label. It carries the colour as `data-color` and the `--color-radio-input-color` custom property for consumer CSS, and its `label` names the colour in words.
 
 ## What it is
 
@@ -12,7 +12,8 @@ A headless bare `<input type="radio">` without a wrapping label, for custom colo
 ## What it does
 
 - Renders a native radio input.
-- Applies `aria-label` as the accessible name.
+- Applies `aria-label` as the accessible name: the colour's name in words, so the choice never rests on colour alone (WCAG 1.4.1).
+- Sets `data-color` and `--color-radio-input-color` from `color`, which is also the default `value`.
 - Supports `name`, `value`, `checked`, and `disabled` via native attributes.
 - Forwards any other attributes (e.g. `bind:group`, event handlers) onto the `<input>`.
 
@@ -38,9 +39,10 @@ import ColorRadioInput from './ColorRadioInput.svelte';
 ## Props
 
 - `class` (`className`): string, default `""`. CSS class appended to `color-radio-input`.
+- `color`: string, required. The CSS colour, exposed as `data-color` and `--color-radio-input-color`.
 - `label`: string, required. Accessible name via `aria-label`.
 - `name`: string, optional. Radio group name for mutual exclusion.
-- `value`: string, optional. The value representing this option.
+- `value`: string, optional, default the colour. The value representing this option.
 - `checked`: boolean, default `false`. Whether this radio is selected.
 - `disabled`: boolean, default `false`. Whether this radio is disabled.
 - `...restProps`: spread onto the `<input>`.
@@ -55,9 +57,10 @@ import ColorRadioInput from './ColorRadioInput.svelte';
 </script>
 
 <ColorRadioInput
-  label="Option A"
-  name="choice"
-  value="a"
+  label="Blue"
+  color="#005eb8"
+  name="colour"
+  value="blue"
 />
 ```
 
@@ -69,22 +72,25 @@ import ColorRadioInput from './ColorRadioInput.svelte';
   import ColorRadioInput from "./ColorRadioInput.svelte";
 </script>
 
-<ColorRadioGroup label="Size">
+<ColorRadioGroup label="Colour">
   <ColorRadioInput
-    label="Small"
-    name="size"
-    value="small"
+    label="Blue"
+    color="#005eb8"
+    name="colour"
+    value="blue"
     checked
   />
   <ColorRadioInput
-    label="Medium"
-    name="size"
-    value="medium"
+    label="Green"
+    color="#007f3b"
+    name="colour"
+    value="green"
   />
   <ColorRadioInput
-    label="Large"
-    name="size"
-    value="large"
+    label="Red"
+    color="#d5281b"
+    name="colour"
+    value="red"
   />
 </ColorRadioGroup>
 ```
@@ -96,70 +102,32 @@ import ColorRadioInput from './ColorRadioInput.svelte';
   import ColorRadioGroup from "../ColorRadioGroup/ColorRadioGroup.svelte";
   import ColorRadioInput from "./ColorRadioInput.svelte";
 
-  let shipping = $state<"standard" | "express" | "overnight">("standard");
+  let colour = $state("blue");
 </script>
 
-<ColorRadioGroup label="Shipping">
+<ColorRadioGroup label="Colour">
   <ColorRadioInput
-    label="Standard"
-    name="shipping"
-    value="standard"
-    bind:group={shipping}
+    label="Blue"
+    color="#005eb8"
+    name="colour"
+    value="blue"
+    bind:group={colour}
   />
   <ColorRadioInput
-    label="Express"
-    name="shipping"
-    value="express"
-    bind:group={shipping}
+    label="Green"
+    color="#007f3b"
+    name="colour"
+    value="green"
+    bind:group={colour}
   />
   <ColorRadioInput
-    label="Overnight"
-    name="shipping"
-    value="overnight"
-    bind:group={shipping}
+    label="Red"
+    color="#d5281b"
+    name="colour"
+    value="red"
+    bind:group={colour}
   />
 </ColorRadioGroup>
-```
-
-### Card-style custom layout
-
-```svelte
-<script lang="ts">
-  import ColorRadioGroup from "../ColorRadioGroup/ColorRadioGroup.svelte";
-  import ColorRadioInput from "./ColorRadioInput.svelte";
-</script>
-
-<ColorRadioGroup label="Plan">
-  <div class="card">
-    <ColorRadioInput
-      label="Free"
-      name="plan"
-      value="free"
-    />
-    <h3>Free</h3>
-    <p>Basic features</p>
-  </div>
-  <div class="card">
-    <ColorRadioInput
-      label="Pro"
-      name="plan"
-      value="pro"
-    />
-    <h3>Pro</h3>
-    <p>All features</p>
-  </div>
-</ColorRadioGroup>
-```
-
-### Disabled option
-
-```svelte
-<ColorRadioInput
-  label="Region EU"
-  name="region"
-  value="eu"
-  disabled
-/>
 ```
 
 ## Accessibility

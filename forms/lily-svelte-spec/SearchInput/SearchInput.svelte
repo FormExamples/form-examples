@@ -8,7 +8,7 @@
     //
     // Props:
     //   className — string, optional. CSS class name.
-    //   label — string, required. Accessible name via aria-label.
+    //   label — string, optional when a visible <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). Accessible name via aria-label.
     //   value — string, default "". Current search text; bindable with bind:value.
     //   required — boolean, default false. Whether the field must be filled before form submission.
     //   disabled — boolean, default false. Whether the input is disabled.
@@ -25,7 +25,9 @@
     //   <SearchInput label="Search articles" bind:value placeholder="Type to search..." name="q" />
     //
     // Keyboard:
-    //   - Escape: clears the search field (browser-native behavior for search inputs)
+    //   - Escape: clears text that is there, in every browser (Firefox does not natively), firing `input`, and stops there so a
+    //     parent dialog or popup stays open; Escape on an empty field passes through, so a second Escape closes the dialog
+    //     (the Roadmaps tracker, 2026-12-16). Not when disabled or read-only, or when the consumer's onkeydown prevented it.
     //   - Enter: submits the containing form (standard input behavior)
     //
     // Accessibility:
@@ -45,6 +47,7 @@
     //   - MDN input type="search": https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/search
     //   - WAI-ARIA Search Role: https://www.w3.org/WAI/ARIA/apg/patterns/search/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
 
     let {
@@ -53,18 +56,34 @@
         value = $bindable(""),
         required = false,
         disabled = false,
+        onkeydown,
         ...restProps
     }: {
-        /** Accessible label. */
-        label: string;
+        /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
+        label?: string;
         /** Current value. Bindable. */
         value?: string;
         /** Whether required. */
         required?: boolean;
         /** Whether disabled. */
         disabled?: boolean;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["input"], "label" | "value" | "required" | "disabled"> = $props();
+
+    function handleKeydown(
+        event: KeyboardEvent & { currentTarget: EventTarget & HTMLInputElement },
+    ) {
+        onkeydown?.(event);
+        const input = event.currentTarget;
+        if (event.key !== "Escape" || event.defaultPrevented || event.isComposing) return;
+        if (input.value === "" || input.disabled || input.readOnly) return;
+        event.preventDefault();
+        event.stopPropagation();
+        input.value = "";
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+
+    // A <label for> or a wrapping <label> names it too: element.labels finds both (tasks.md P85-T24).
+    let element: HTMLInputElement | undefined = $state();
 
     $effect(() =>
         warnMissingName(
@@ -72,17 +91,20 @@
             label,
             restProps["aria-label"],
             restProps["aria-labelledby"],
+            element?.labels?.length,
         ),
     );
 </script>
 
 <!-- SearchInput.svelte -->
 <input
-    class={`search-input ${className}`}
+    class={["search-input", className]}
+    bind:this={element}
     type="search"
-    aria-label={label}
+    aria-label={label || undefined}
     bind:value
     {required}
     {disabled}
+    onkeydown={handleKeydown}
     {...restProps}
 />

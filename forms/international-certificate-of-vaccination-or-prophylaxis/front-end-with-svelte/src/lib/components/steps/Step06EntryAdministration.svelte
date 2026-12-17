@@ -17,8 +17,9 @@
     <input id="vaccinationTime" type="time" class="time-input" bind:value={e.vaccinationTime} />
   </div>
   <div class="field">
-    <label class="label" for="adminSignature">Administering clinician signature (typed/drawn)</label
-    >
+    <label class="label" for="adminSignature">
+      Administering clinician signature (typed/drawn)
+    </label>
     <input
       id="adminSignature"
       class="text-input"

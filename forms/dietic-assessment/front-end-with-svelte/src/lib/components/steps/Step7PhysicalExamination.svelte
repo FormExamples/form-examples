@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -184,6 +184,7 @@
   >
     <NumberInput
       id="physicalExam-handGripStrengthKg"
+      aria-describedby="physicalExam-handGripStrengthKg-desc"
       label="Hand-grip strength (kg)"
       min={0}
       max={100}

@@ -3,7 +3,7 @@
   import { computeSubscores } from '#lib/engine/pews-grader.js';
   import { subscoreColor } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -33,6 +33,7 @@
   >
     <NumberInput
       id="cardiovascular-heartRate"
+      aria-describedby="cardiovascular-heartRate-desc"
       label="Heart rate"
       min={0}
       max={260}
@@ -58,6 +59,7 @@
   >
     <Select
       id="cardiovascular-capillaryRefill"
+      aria-describedby="cardiovascular-capillaryRefill-desc"
       label="Capillary refill / colour"
       bind:value={cv.capillaryRefill}
     >

@@ -1,3 +1,4 @@
+import { createRawSnippet } from "svelte";
 import { fireEvent, render, screen } from "@testing-library/svelte";
 import { describe, expect, test } from "vitest";
 import TreeMenu from "./TreeMenu.svelte";
@@ -51,5 +52,49 @@ describe("TreeMenu", () => {
         expect(document.activeElement).toBe(items[2]);
         await fireEvent.keyDown(items[2], { key: "Home" });
         expect(document.activeElement).toBe(items[0]);
+    });
+
+    test("keys other than the four movement keys are left alone", () => {
+        render(TreeMenu, { props: { label: "Site", children: itemsSnippet() } });
+        const items = screen.getAllByRole("treeitem");
+        items[1].focus();
+        const event = new KeyboardEvent("keydown", { key: "a", bubbles: true, cancelable: true });
+        items[1].dispatchEvent(event);
+        expect(event.defaultPrevented).toBe(false);
+        expect(document.activeElement).toBe(items[1]);
+    });
+
+    test("ArrowDown on an empty tree does nothing", async () => {
+        render(TreeMenu, { props: { label: "Empty" } as any });
+        const tree = screen.getByRole("tree", { name: "Empty" });
+        await fireEvent.keyDown(tree, { key: "ArrowDown" });
+        expect(tree).toBeTruthy();
+    });
+});
+
+describe("TreeMenu and modifier keys", () => {
+    // With Alt, Ctrl or Meta held the key is the browser's (tasks.md P69-T2); the plain key shows the setup bites.
+    test("leaves Alt, Ctrl and Meta to the browser", () => {
+        const { container } = render(TreeMenu, {
+            props: {
+                label: "L",
+                children: createRawSnippet(() => ({ render: () => "<span></span>" })),
+            },
+        });
+        const el = container.querySelector<HTMLElement>('[role="tree"]')!;
+        el.insertAdjacentHTML("beforeend", '<li role="treeitem" tabindex="0">A</li>');
+        const press = (key: string, init: KeyboardEventInit = {}) => {
+            const event = new KeyboardEvent("keydown", {
+                key,
+                bubbles: true,
+                cancelable: true,
+                ...init,
+            });
+            el.dispatchEvent(event);
+            return event.defaultPrevented;
+        };
+        for (const modifier of ["altKey", "ctrlKey", "metaKey"])
+            expect(press("ArrowDown", { [modifier]: true })).toBe(false);
+        expect(press("ArrowDown")).toBe(true);
     });
 });

@@ -4,7 +4,7 @@
   Description: a menu that opens below a trigger button
   HTML tag: <div>
   CSS class: dropdown-menu
-  Keyboard: Enter/Space/click on the button toggles the menu and focuses the first item; in the menu ArrowDown/ArrowUp move (wrapping), Home/End jump, Escape closes and returns focus to the button
+  Keyboard: Enter/Space/ArrowDown on the button open the menu on its checked item or its first, ArrowUp on its last, and a click focuses the menu itself (tasks.md P85-T8, APG menu button); in the menu ArrowDown/ArrowUp move (wrapping), Home/End jump, Enter/Space activate the focused item, Escape or choosing an item closes and returns focus to the button
   Accessibility: button: aria-haspopup="true", aria-expanded, aria-controls, aria-label; panel: role="menu", aria-label; items are role="menuitem" tabindex="-1"
   Subject: when the menu acts on a record, name it first with a non-interactive part,
     <div class="dropdown-menu-subject" id="…-subject" role="none">Ada Lovelace, blood pressure 3 Nov</div>,
@@ -31,6 +31,7 @@
 <div class="dropdown-menu">
   <button
     type="button"
+    class="dropdown-menu-trigger"
     aria-haspopup="true"
     aria-expanded="false"
     aria-label=""
@@ -39,12 +40,14 @@
     commandfor="dropdown-menu-1"
     popovertarget="dropdown-menu-1"
   >
-    <!-- Consumer provides button content -->
+    <!-- Consumer provides button content: text, an icon, or an endonym with its own lang -->
   </button>
   <div
     id="dropdown-menu-1"
+    class="dropdown-menu-popup"
     role="menu"
     aria-label=""
+    tabindex="-1"
     popover="auto"
   >
     <!-- Consumer provides role="menuitem" items -->
@@ -60,16 +63,50 @@
       var button = root.querySelector("button");
       var menu = root.querySelector('[role="menu"]');
       if (!button || !menu) return;
+      var ITEMS = "[role='menuitem'], [role='menuitemcheckbox'], [role='menuitemradio']";
+      // Where focus goes when the menu opens (tasks.md P85-T8): "first" is the checked item, or else the first.
+      var openFocus = "first";
       function items() {
-        return Array.from(menu.querySelectorAll("[role='menuitem']"));
+        return Array.from(menu.querySelectorAll(ITEMS));
       }
       function opened(open) {
         button.setAttribute("aria-expanded", String(open));
         if (open) {
-          var first = items()[0];
-          if (first) first.focus();
+          var list = items();
+          var target =
+            openFocus === "menu"
+              ? menu
+              : openFocus === "last"
+                ? list[list.length - 1]
+                : list.filter(function (item) {
+                    return item.getAttribute("aria-checked") === "true";
+                  })[0] || list[0];
+          if (target) target.focus();
+          openFocus = "first";
         }
       }
+      // A click from a pointer has a detail of 1 or more; Enter and Space give 0. Capture runs before the menu opens.
+      button.addEventListener(
+        "click",
+        function (e) {
+          if (e.detail > 0) openFocus = "menu";
+        },
+        true,
+      );
+      button.addEventListener("keydown", function (e) {
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
+        if (e.key === "Enter" || e.key === " ") openFocus = "first";
+        else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+          e.preventDefault();
+          openFocus = e.key === "ArrowDown" ? "first" : "last";
+          if (native) {
+            if (!menu.matches(":popover-open")) menu.showPopover();
+          } else if (menu.hidden) {
+            menu.hidden = false;
+            opened(true);
+          }
+        }
+      });
       if (native) {
         // The browser opens, closes and light-dismisses the menu; follow it.
         menu.addEventListener("toggle", function (e) {
@@ -95,6 +132,8 @@
         });
       }
       menu.addEventListener("keydown", function (e) {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
         var list = items();
         var index = list.indexOf(document.activeElement);
         if (e.key === "ArrowDown") {
@@ -109,7 +148,29 @@
         } else if (e.key === "End") {
           e.preventDefault();
           if (list.length) list[list.length - 1].focus();
+        } else if ((e.key === "Enter" || e.key === " ") && index !== -1) {
+          // APG menu button: Enter and Space activate the focused item, a role="menuitem" element that is not a button
+          // (tasks.md P75-T2a); the click closes the menu.
+          e.preventDefault();
+          list[index].click();
         }
+      });
+      // A chosen item closes the menu and focus goes back to the button (tasks.md P75-T2a); WebKit does not hand focus
+      // back when script hides a popover.
+      menu.addEventListener("click", function (e) {
+        var item = e.target.closest(ITEMS);
+        if (!item || item.getAttribute("aria-disabled") === "true") return;
+        if (native) {
+          try {
+            menu.hidePopover();
+          } catch (error) {
+            // Already closed.
+          }
+        } else {
+          menu.hidden = true;
+          opened(false);
+        }
+        button.focus();
       });
     });
   })();

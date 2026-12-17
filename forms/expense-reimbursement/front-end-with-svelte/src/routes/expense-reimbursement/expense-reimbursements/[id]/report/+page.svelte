@@ -41,8 +41,9 @@
       <Button
         data-variant="secondary"
         onclick={() => goto(`/expense-reimbursement/expense-reimbursements/${id}`)}
-        >Back to the form</Button
       >
+        Back to the form
+      </Button>
     </div>
   </div>
 

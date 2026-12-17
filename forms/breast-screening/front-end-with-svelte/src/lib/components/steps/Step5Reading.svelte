@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
 
   const r = assessment.data.reading;
@@ -45,6 +45,7 @@
   >
     <Select
       id="reading-arbitrationOutcome"
+      aria-describedby="reading-arbitrationOutcome-desc"
       label="Arbitration outcome"
       bind:value={r.arbitrationOutcome}
     >

@@ -13,18 +13,18 @@ A Svelte 5 structural wrapper that renders `<tfoot class="gantt-table-tfoot ..."
 
 ## When to use it
 
-- Summary rows under a `GanttTableBody` - totals, averages, aggregates.
+- Summary rows under a `GanttTableTbody` - totals, averages, aggregates.
 - Notes or legends that belong inside the table structure.
 
 ## When not to use it
 
-- For body rows. Use `GanttTableBody`.
-- For header rows. Use `GanttTableHead`.
+- For body rows. Use `GanttTableTbody`.
+- For header rows. Use `GanttTableThead`.
 - For footer content outside the table. Use `Footer`.
 
 ## How to use it
 
-Place inside a `GanttTable` after `GanttTableBody` and populate with `GanttTableTr` elements.
+Place inside a `GanttTable` after `GanttTableTbody` and populate with `GanttTableTr` elements.
 
 ## Props
 
@@ -54,24 +54,24 @@ Place inside a `GanttTable` after `GanttTableBody` and populate with `GanttTable
 ```svelte
 <script lang="ts">
   import GanttTable from "../GanttTable/GanttTable.svelte";
-  import GanttTableHead from "../GanttTableHead/GanttTableHead.svelte";
-  import GanttTableBody from "../GanttTableBody/GanttTableBody.svelte";
+  import GanttTableThead from "../GanttTableThead/GanttTableThead.svelte";
+  import GanttTableTbody from "../GanttTableTbody/GanttTableTbody.svelte";
   import GanttTableTfoot from "./GanttTableTfoot.svelte";
   import GanttTableTr from "../GanttTableTr/GanttTableTr.svelte";
   import GanttTableTD from "../GanttTableTD/GanttTableTD.svelte";
 </script>
 
 <GanttTable label="Sprint">
-  <GanttTableHead>
+  <GanttTableThead>
     <GanttTableTr><th>Task</th><th>W1</th><th>W2</th></GanttTableTr>
-  </GanttTableHead>
-  <GanttTableBody>
+  </GanttTableThead>
+  <GanttTableTbody>
     <GanttTableTr>
       <th>Implement</th>
       <GanttTableTD active />
       <GanttTableTD />
     </GanttTableTr>
-  </GanttTableBody>
+  </GanttTableTbody>
   <GanttTableTfoot>
     <GanttTableTr>
       <GanttTableTD colspan="3">1 task in sprint</GanttTableTD>
@@ -145,8 +145,8 @@ Place inside a `GanttTable` after `GanttTableBody` and populate with `GanttTable
 ## Related components
 
 - `GanttTable` - parent grid.
-- `GanttTableHead` - header section.
-- `GanttTableBody` - body section.
+- `GanttTableThead` - header section.
+- `GanttTableTbody` - body section.
 - `GanttTableTr` - row wrapper.
 - `GanttTableTD` - data cell primitive.
 - `GanttTableTH` - column definition.

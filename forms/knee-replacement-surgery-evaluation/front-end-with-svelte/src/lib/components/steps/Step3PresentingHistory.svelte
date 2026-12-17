@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { DateInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -21,7 +21,13 @@
     required
     description="Bilateral raises the bilateral-symptomatic safety flag."
   >
-    <Select id="history-kneeSide" label="Knee side" bind:value={d.history.kneeSide} required>
+    <Select
+      id="history-kneeSide"
+      aria-describedby="history-kneeSide-desc"
+      label="Knee side"
+      bind:value={d.history.kneeSide}
+      required
+    >
       <option value="">— Select —</option>
       {#each OPTIONS.kneeSide as option (option.value)}
         <option value={option.value}>{option.label}</option>

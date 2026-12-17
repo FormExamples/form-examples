@@ -90,9 +90,9 @@
         shared engine. Select a row to open the assessment.
       </p>
     </div>
-    <a href="/glasgow-coma-scale/glasgow-coma-scales/new" class="button" data-variant="primary"
-      >New assessment</a
-    >
+    <a href="/glasgow-coma-scale/glasgow-coma-scales/new" class="button" data-variant="primary">
+      New assessment
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

@@ -3,7 +3,7 @@
     //
     // A button that counts down `duration` seconds and then activates itself; a click (or Enter or Space,
     // natively) activates it at once. It activates once only. The countdown is exposed as data-remaining-
-    // seconds for the consumer's display, and aria-live="polite" announces the consumer's text as it
+    // seconds for the consumer's display, and aria-live={live} announces the consumer's text as it
     // changes.
     //
     // Props:
@@ -27,7 +27,7 @@
     //
     // Accessibility:
     //   - aria-label comes from `label`; keep it containing the visible text (WCAG 2.5.3)
-    //   - aria-live="polite" announces changes to the children; avoid updating them every second, which floods a screen reader
+    //   - aria-live={live} announces changes to the children; avoid updating them every second, which floods a screen reader
     //   - An automatic action should be cancellable or extendable (WCAG 2.2.1 Timing Adjustable)
     //
     // Internationalization:
@@ -42,10 +42,13 @@
     //   - WCAG 2.2.1 Timing Adjustable: https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html
     //   - MDN <button>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import { onMount, type Snippet } from "svelte";
     let {
         class: className = "",
+        live = "polite",
+        atomic = undefined,
         label,
         duration,
         disabled = false,
@@ -53,6 +56,10 @@
         children = undefined,
         ...restProps
     }: {
+        /** aria-live politeness: "polite" (default), or "assertive" or "off". */
+        live?: "assertive" | "polite" | "off";
+        /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
+        atomic?: boolean;
         /** Accessible label describing the action. */
         label: string;
         /** Countdown duration in seconds. */
@@ -61,8 +68,10 @@
         /** Called once, when the countdown ends or the button is pressed. */
         onclick?: () => void;
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["button"],
+        "live" | "atomic" | "label" | "duration" | "disabled" | "onclick" | "children"
+    > = $props();
 
     $effect(() =>
         warnMissingName(
@@ -104,9 +113,10 @@
 <!-- TimerButton.svelte -->
 <button
     type="button"
-    class={`timer-button ${className}`}
+    class={["timer-button", className]}
     aria-label={label}
-    aria-live="polite"
+    aria-live={live}
+    aria-atomic={atomic === undefined ? undefined : atomic ? "true" : "false"}
     data-remaining-seconds={remaining}
     {disabled}
     onclick={handleClick}

@@ -64,8 +64,9 @@
           data-variant="secondary"
           onclick={() =>
             goto(`/bowel-cancer-screening-with-faecal-immunochemical-test/fit-screenings/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -146,11 +147,11 @@
           </tr>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">Programme threshold applied</td>
-            <td class="py-2"
-              >{data.result.thresholdApplied === null
+            <td class="py-2">
+              {data.result.thresholdApplied === null
                 ? 'Not recorded'
-                : `${data.result.thresholdApplied} µg Hb/g`}</td
-            >
+                : `${data.result.thresholdApplied} µg Hb/g`}
+            </td>
           </tr>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">Assay / analyser</td>

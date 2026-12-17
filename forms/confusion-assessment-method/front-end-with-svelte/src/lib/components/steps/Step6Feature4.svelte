@@ -2,7 +2,7 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { featureStateLabel } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { RadioGroup } from '@lilydesignsystem/svelte-headless';
@@ -67,6 +67,7 @@
     >
       <NumberInput
         id="feature4-rassScore"
+        aria-describedby="feature4-rassScore-desc"
         label="RASS score"
         min={-5}
         max={4}

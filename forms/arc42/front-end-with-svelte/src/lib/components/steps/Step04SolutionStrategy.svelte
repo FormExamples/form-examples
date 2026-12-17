@@ -93,8 +93,10 @@
         <button
           type="button"
           class="text-xs text-error mt-1"
-          onclick={() => removeQualityStrategy(i)}>Remove</button
+          onclick={() => removeQualityStrategy(i)}
         >
+          Remove
+        </button>
       </div>
     {/each}
   </div>

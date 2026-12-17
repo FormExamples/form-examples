@@ -77,8 +77,10 @@
           onclick={() =>
             goto(
               `/has-bled-score-for-major-bleeding-risk/has-bled-score-for-major-bleeding-risks/${id}`
-            )}>Edit</Button
+            )}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -136,8 +138,10 @@
               <span
                 class="rounded-full border px-2 py-0.5 text-xs font-bold {pointColor(
                   result.hypertensionPoint
-                )}">{result.hypertensionPoint}</span
+                )}"
               >
+                {result.hypertensionPoint}
+              </span>
             </td>
           </tr>
           <tr class="border-b border-base-200">
@@ -147,8 +151,10 @@
               <span
                 class="rounded-full border px-2 py-0.5 text-xs font-bold {pointColor(
                   result.renalPoint
-                )}">{result.renalPoint}</span
+                )}"
               >
+                {result.renalPoint}
+              </span>
             </td>
           </tr>
           <tr class="border-b border-base-200">
@@ -158,8 +164,10 @@
               <span
                 class="rounded-full border px-2 py-0.5 text-xs font-bold {pointColor(
                   result.liverPoint
-                )}">{result.liverPoint}</span
+                )}"
               >
+                {result.liverPoint}
+              </span>
             </td>
           </tr>
           <tr class="border-b border-base-200">
@@ -169,8 +177,10 @@
               <span
                 class="rounded-full border px-2 py-0.5 text-xs font-bold {pointColor(
                   result.strokePoint
-                )}">{result.strokePoint}</span
+                )}"
               >
+                {result.strokePoint}
+              </span>
             </td>
           </tr>
           <tr class="border-b border-base-200">
@@ -180,8 +190,10 @@
               <span
                 class="rounded-full border px-2 py-0.5 text-xs font-bold {pointColor(
                   result.bleedingPoint
-                )}">{result.bleedingPoint}</span
+                )}"
               >
+                {result.bleedingPoint}
+              </span>
             </td>
           </tr>
           <tr class="border-b border-base-200">
@@ -191,8 +203,10 @@
               <span
                 class="rounded-full border px-2 py-0.5 text-xs font-bold {pointColor(
                   result.labileInrPoint
-                )}">{result.labileInrPoint}</span
+                )}"
               >
+                {result.labileInrPoint}
+              </span>
             </td>
           </tr>
           <tr class="border-b border-base-200">
@@ -202,8 +216,10 @@
               <span
                 class="rounded-full border px-2 py-0.5 text-xs font-bold {pointColor(
                   result.elderlyPoint
-                )}">{result.elderlyPoint}</span
+                )}"
               >
+                {result.elderlyPoint}
+              </span>
             </td>
           </tr>
           <tr class="border-b border-base-200">
@@ -213,8 +229,10 @@
               <span
                 class="rounded-full border px-2 py-0.5 text-xs font-bold {pointColor(
                   result.drugsPoint
-                )}">{result.drugsPoint}</span
+                )}"
               >
+                {result.drugsPoint}
+              </span>
             </td>
           </tr>
           <tr class="border-b border-base-200">
@@ -224,8 +242,10 @@
               <span
                 class="rounded-full border px-2 py-0.5 text-xs font-bold {pointColor(
                   result.alcoholPoint
-                )}">{result.alcoholPoint}</span
+                )}"
               >
+                {result.alcoholPoint}
+              </span>
             </td>
           </tr>
         </tbody>

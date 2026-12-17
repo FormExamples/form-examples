@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -68,16 +68,16 @@
     <Field label="PTSD screening performed?">
       <RadioGroup label="PTSD screening performed?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="ptsdScreening"
               value={opt.value}
               bind:group={ps.ptsdScreening}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -101,32 +101,32 @@
     <Field label="Critical incident exposure?">
       <RadioGroup label="Critical incident exposure?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="criticalIncidentExposure"
               value={opt.value}
               bind:group={ps.criticalIncidentExposure}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
     <Field label="Critical incident debriefed?">
       <RadioGroup label="Critical incident debriefed?">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="criticalIncidentDebriefed"
               value={opt.value}
               bind:group={ps.criticalIncidentDebriefed}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>

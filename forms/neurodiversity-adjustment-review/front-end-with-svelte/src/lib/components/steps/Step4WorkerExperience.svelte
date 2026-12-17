@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -24,6 +24,7 @@
   >
     <TextAreaInput
       id="workerFeedback"
+      aria-describedby="workerFeedback-desc"
       label="Worker feedback"
       rows={5}
       placeholder="e.g. The quiet desk and headphones make a real difference; I can focus far better now…"
@@ -59,6 +60,7 @@
   >
     <TextAreaInput
       id="barriersDetail"
+      aria-describedby="barriersDetail-desc"
       label="Remaining barriers"
       rows={3}
       placeholder="e.g. The promised desk move never happened and the open-plan noise is still difficult…"

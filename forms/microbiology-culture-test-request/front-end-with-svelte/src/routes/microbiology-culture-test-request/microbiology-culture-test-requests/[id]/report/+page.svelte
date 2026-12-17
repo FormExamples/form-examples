@@ -91,8 +91,9 @@
           data-variant="secondary"
           onclick={() =>
             goto(`/microbiology-culture-test-request/microbiology-culture-test-requests/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>

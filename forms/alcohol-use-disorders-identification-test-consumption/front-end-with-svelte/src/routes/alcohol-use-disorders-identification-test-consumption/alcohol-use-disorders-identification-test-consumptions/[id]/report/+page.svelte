@@ -70,8 +70,9 @@
           data-variant="secondary"
           onclick={() =>
             goto(`/alcohol-use-disorders-identification-test-consumption/${plural}/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -120,15 +121,17 @@
         <tbody>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">Q1 — Frequency of drinking</td>
-            <td class="py-2 pr-4"
-              >{optionLabel(FREQUENCY_OPTIONS, data.items.frequencyOfDrinking)}</td
-            >
+            <td class="py-2 pr-4">
+              {optionLabel(FREQUENCY_OPTIONS, data.items.frequencyOfDrinking)}
+            </td>
             <td class="py-2">
               <span
                 class="rounded-full border px-2 py-0.5 text-xs font-bold {pointColor(
                   result.frequencyOfDrinkingPoint
-                )}">{result.frequencyOfDrinkingPoint}</span
+                )}"
               >
+                {result.frequencyOfDrinkingPoint}
+              </span>
             </td>
           </tr>
           <tr class="border-b border-base-200">
@@ -138,21 +141,25 @@
               <span
                 class="rounded-full border px-2 py-0.5 text-xs font-bold {pointColor(
                   result.typicalQuantityPoint
-                )}">{result.typicalQuantityPoint}</span
+                )}"
               >
+                {result.typicalQuantityPoint}
+              </span>
             </td>
           </tr>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">Q3 — Heavy episodic drinking</td>
-            <td class="py-2 pr-4"
-              >{optionLabel(HEAVY_EPISODE_OPTIONS, data.items.heavyEpisodeFrequency)}</td
-            >
+            <td class="py-2 pr-4">
+              {optionLabel(HEAVY_EPISODE_OPTIONS, data.items.heavyEpisodeFrequency)}
+            </td>
             <td class="py-2">
               <span
                 class="rounded-full border px-2 py-0.5 text-xs font-bold {pointColor(
                   result.heavyEpisodeFrequencyPoint
-                )}">{result.heavyEpisodeFrequencyPoint}</span
+                )}"
               >
+                {result.heavyEpisodeFrequencyPoint}
+              </span>
             </td>
           </tr>
           <tr>

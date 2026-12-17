@@ -60,8 +60,9 @@
           data-variant="secondary"
           onclick={() =>
             goto(`/employee-offboarding-checklist/employee-offboarding-checklists/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>

@@ -3,7 +3,7 @@
   import { gradeBloodspot } from '#lib/engine/bloodspot-grader.js';
   import { outcomeColor, outcomeLabel, referralStatusLabel } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const m = assessment.data.summary;

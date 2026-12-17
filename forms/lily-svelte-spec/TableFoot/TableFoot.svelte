@@ -26,6 +26,7 @@
     // References:
     //   - HTML tfoot element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/tfoot
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -35,13 +36,12 @@
     }: {
         /** TableRow elements with footer/summary cells. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["tfoot"], "children"> = $props();
 </script>
 
 <!-- TableFoot.svelte -->
 <tfoot
-    class={`table-foot ${className}`}
+    class={["table-foot", className]}
     {...restProps}
 >
     {@render children?.()}

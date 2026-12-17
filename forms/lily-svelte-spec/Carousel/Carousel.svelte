@@ -49,6 +49,7 @@
     //   - WAI-ARIA Carousel Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/carousel/
     //   - WAI-ARIA Authoring Practices Carousel: https://www.w3.org/WAI/tutorials/carousels/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -61,13 +62,12 @@
         label: string;
         /** Slide elements. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "label" | "children"> = $props();
 </script>
 
 <!-- Carousel.svelte -->
 <div
-    class={`carousel ${className}`}
+    class={["carousel", className]}
     role="region"
     aria-label={label}
     aria-roledescription="carousel"

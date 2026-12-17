@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { resultStore } from '#lib/stores/result.svelte.js';
@@ -17,6 +17,7 @@
   >
     <NumberInput
       id="largestLesionSizeMm"
+      aria-describedby="largestLesionSizeMm-desc"
       label="Largest lesion size (mm)"
       min={0}
       max={2000}

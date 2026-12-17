@@ -84,4 +84,11 @@ describe("Blockquote", () => {
         const root = container.querySelector("blockquote") as HTMLElement;
         expect(root.getAttribute("aria-label")).toBe("Inspirational quote");
     });
+
+    test("renders cleanly when children snippet is omitted", () => {
+        const { container } = render(Subject, { props: { citationText: "— Source" } });
+        const root = container.querySelector("blockquote.blockquote") as HTMLElement;
+        expect(root).toBeTruthy();
+        expect(root.querySelector("footer.blockquote-citation")?.textContent).toContain("Source");
+    });
 });

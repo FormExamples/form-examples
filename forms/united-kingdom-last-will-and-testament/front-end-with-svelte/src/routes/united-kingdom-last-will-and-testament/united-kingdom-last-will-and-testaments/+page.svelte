@@ -62,8 +62,10 @@
     <a
       href="/united-kingdom-last-will-and-testament/united-kingdom-last-will-and-testaments/new"
       class="button"
-      data-variant="primary">New will</a
+      data-variant="primary"
     >
+      New will
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

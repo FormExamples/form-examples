@@ -192,6 +192,38 @@ describe("WheelPicker", () => {
         form.remove();
     });
 
+    it("a cancelled form reset leaves the picker where it is", async () => {
+        const form = document.body.appendChild(document.createElement("form"));
+        const onChange = vi.fn();
+        render(WheelPicker, {
+            target: form,
+            props: { label: "Month", options: months, value: "2", name: "month", onChange },
+        });
+        await fireEvent.keyDown(list(), { key: "ArrowDown" });
+        onChange.mockClear();
+        form.addEventListener("reset", (event) => event.preventDefault());
+        form.reset();
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        expect(selected()).toBe("March");
+        expect(onChange).not.toHaveBeenCalled();
+        form.remove();
+    });
+
+    it("a form reset when nothing has changed reports nothing", async () => {
+        const form = document.body.appendChild(document.createElement("form"));
+        const onChange = vi.fn();
+        render(WheelPicker, {
+            target: form,
+            props: { label: "Month", options: months, value: "2", name: "month", onChange },
+        });
+        onChange.mockClear();
+        form.reset();
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        expect(selected()).toBe("February");
+        expect(onChange).not.toHaveBeenCalled();
+        form.remove();
+    });
+
     it("horizontal: aria-orientation, ArrowRight and ArrowLeft move, ArrowDown does not", async () => {
         make({ orientation: "horizontal" });
         expect(list().getAttribute("aria-orientation")).toBe("horizontal");
@@ -271,5 +303,42 @@ describe("WheelPicker", () => {
         const root = container.querySelector("div.wheel-picker")!;
         expect(root.getAttribute("data-testid")).toBe("wp");
         expect(root.id).toBe("x");
+    });
+
+    it("unmatched type-ahead keeps the current selection unchanged", async () => {
+        const onChange = vi.fn();
+        make({ value: "2", onChange });
+        await fireEvent.keyDown(list(), { key: "z" });
+        expect(selected()).toBe("February");
+        expect(onChange).not.toHaveBeenCalled();
+    });
+});
+
+describe("WheelPicker and modifier keys", () => {
+    // With Alt, Ctrl or Meta held the key is the browser's (tasks.md P69-T2); the plain key shows the setup bites.
+    it("leaves Alt, Ctrl and Meta to the browser", () => {
+        const { container } = render(WheelPicker, {
+            props: {
+                label: "L",
+                options: [
+                    { value: "a", label: "A" },
+                    { value: "b", label: "B" },
+                ],
+            },
+        });
+        const el = container.querySelector<HTMLElement>('[role="listbox"]')!;
+        const press = (key: string, init: KeyboardEventInit = {}) => {
+            const event = new KeyboardEvent("keydown", {
+                key,
+                bubbles: true,
+                cancelable: true,
+                ...init,
+            });
+            el.dispatchEvent(event);
+            return event.defaultPrevented;
+        };
+        for (const modifier of ["altKey", "ctrlKey", "metaKey"])
+            expect(press("ArrowDown", { [modifier]: true })).toBe(false);
+        expect(press("ArrowDown")).toBe(true);
     });
 });

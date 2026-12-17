@@ -2,7 +2,7 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { featureStateLabel } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
   import { RadioGroup } from '@lilydesignsystem/svelte-headless';
 
@@ -47,9 +47,9 @@
       <option value="digit-span">Digit span</option>
       <option value="months-backwards">Months of the year backwards</option>
       <option value="serial-sevens">Serial sevens</option>
-      <option value="attention-screening-examination"
-        >Attention Screening Examination (CAM-ICU)</option
-      >
+      <option value="attention-screening-examination">
+        Attention Screening Examination (CAM-ICU)
+      </option>
       <option value="not-completable">Not completable</option>
     </Select>
   </Field>

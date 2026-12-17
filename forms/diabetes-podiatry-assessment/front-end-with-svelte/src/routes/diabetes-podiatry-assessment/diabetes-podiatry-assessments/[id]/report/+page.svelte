@@ -83,8 +83,9 @@
         <Button
           data-variant="secondary"
           onclick={() => goto(`/diabetes-podiatry-assessment/diabetes-podiatry-assessments/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -108,22 +109,23 @@
       <h2 class="mb-2 text-lg font-bold text-base-content">Interpretation</h2>
       {#if result.reviewPathway === 'urgent-mdt-referral'}
         <p class="text-sm text-base-content/80">
-          An active ulcer or suspected Charcot foot on at least one foot — <strong
-            >urgent referral to the multidisciplinary foot team (same or next working day)</strong
-          >. This is a risk classification, not a diagnosis; act on the referral immediately.
+          An active ulcer or suspected Charcot foot on at least one foot — <strong>
+            urgent referral to the multidisciplinary foot team (same or next working day)
+          </strong>. This is a risk classification, not a diagnosis; act on the referral
+          immediately.
         </p>
       {:else if result.reviewPathway === 'high-risk-review'}
         <p class="text-sm text-base-content/80">
           High risk from previous ulceration/amputation history, renal replacement therapy, or two
-          or more combined risk factors on one foot — <strong
-            >review by the multidisciplinary foot team</strong
-          >.
+          or more combined risk factors on one foot — <strong>
+            review by the multidisciplinary foot team
+          </strong>.
         </p>
       {:else if result.reviewPathway === 'moderate-risk-review'}
         <p class="text-sm text-base-content/80">
-          One risk factor on the worse foot — <strong
-            >6-monthly review by the foot protection service</strong
-          >.
+          One risk factor on the worse foot — <strong>
+            6-monthly review by the foot protection service
+          </strong>.
         </p>
       {:else if result.status === 'incomplete'}
         <p class="text-sm text-base-content/80">
@@ -160,41 +162,42 @@
         <tbody>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4 font-medium">Right</td>
-            <td class="py-2 pr-4"
-              >{neuropathyStatusLabel(data.rightFoot.neuropathyStatus) || '—'}</td
-            >
+            <td class="py-2 pr-4">
+              {neuropathyStatusLabel(data.rightFoot.neuropathyStatus) || '—'}
+            </td>
             <td class="py-2 pr-4">{pulsesStatusLabel(data.rightFoot.pulsesStatus) || '—'}</td>
             <td class="py-2 pr-4">{yesNoLabel(data.rightFoot.deformity) || '—'}</td>
             <td class="py-2 pr-4">{yesNoLabel(data.rightFoot.callus) || '—'}</td>
             <td class="py-2 pr-4">{yesNoLabel(data.rightFoot.skinBreakdown) || '—'}</td>
-            <td class="py-2 pr-4"
-              >{data.rightFoot.activeUlcer === 'yes'
+            <td class="py-2 pr-4">
+              {data.rightFoot.activeUlcer === 'yes'
                 ? `Yes (${ulcerSeverityLabel(data.rightFoot.ulcerSeverity) || 'severity unset'})`
-                : 'No'}</td
-            >
+                : 'No'}
+            </td>
             <td class="py-2 pr-4">{yesNoLabel(data.rightFoot.previousUlcer) || '—'}</td>
-            <td class="py-2 pr-4"
-              >{previousAmputationLabel(data.rightFoot.previousAmputation) || '—'}</td
-            >
+            <td class="py-2 pr-4">
+              {previousAmputationLabel(data.rightFoot.previousAmputation) || '—'}
+            </td>
             <td class="py-2">{yesNoLabel(data.rightFoot.suspectedCharcot) || '—'}</td>
           </tr>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4 font-medium">Left</td>
-            <td class="py-2 pr-4">{neuropathyStatusLabel(data.leftFoot.neuropathyStatus) || '—'}</td
-            >
+            <td class="py-2 pr-4">
+              {neuropathyStatusLabel(data.leftFoot.neuropathyStatus) || '—'}
+            </td>
             <td class="py-2 pr-4">{pulsesStatusLabel(data.leftFoot.pulsesStatus) || '—'}</td>
             <td class="py-2 pr-4">{yesNoLabel(data.leftFoot.deformity) || '—'}</td>
             <td class="py-2 pr-4">{yesNoLabel(data.leftFoot.callus) || '—'}</td>
             <td class="py-2 pr-4">{yesNoLabel(data.leftFoot.skinBreakdown) || '—'}</td>
-            <td class="py-2 pr-4"
-              >{data.leftFoot.activeUlcer === 'yes'
+            <td class="py-2 pr-4">
+              {data.leftFoot.activeUlcer === 'yes'
                 ? `Yes (${ulcerSeverityLabel(data.leftFoot.ulcerSeverity) || 'severity unset'})`
-                : 'No'}</td
-            >
+                : 'No'}
+            </td>
             <td class="py-2 pr-4">{yesNoLabel(data.leftFoot.previousUlcer) || '—'}</td>
-            <td class="py-2 pr-4"
-              >{previousAmputationLabel(data.leftFoot.previousAmputation) || '—'}</td
-            >
+            <td class="py-2 pr-4">
+              {previousAmputationLabel(data.leftFoot.previousAmputation) || '—'}
+            </td>
             <td class="py-2">{yesNoLabel(data.leftFoot.suspectedCharcot) || '—'}</td>
           </tr>
         </tbody>

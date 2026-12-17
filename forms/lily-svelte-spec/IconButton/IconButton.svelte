@@ -49,6 +49,7 @@
     // References:
     //   - WAI-ARIA Button Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/button/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     import { warnMissingName } from "../dev-warning";
@@ -81,15 +82,17 @@
         ref?: HTMLButtonElement;
         /** Icon content */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["button"],
+        "baseClass" | "label" | "type" | "disabled" | "pressed" | "onclick" | "ref" | "children"
+    > = $props();
 
     $effect(() => warnMissingName("IconButton", label, restProps["aria-labelledby"]));
 </script>
 
 <!-- IconButton.svelte -->
 <button
-    class={`${baseClass} ${className}`}
+    class={[baseClass, className]}
     {type}
     {disabled}
     aria-label={label}

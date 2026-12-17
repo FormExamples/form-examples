@@ -30,8 +30,10 @@
             <span
               class="font-medium uppercase text-xs rounded px-1.5 py-0.5 {priorityColor(
                 f.priority
-              )}">{f.priority}</span
+              )}"
             >
+              {f.priority}
+            </span>
             {f.description} — <span class="text-base-content/60">{f.suggestedAction}</span>
           </li>
         {/each}
@@ -41,9 +43,9 @@
 
   {#if r.firedRules.length > 0}
     <details class="mb-4">
-      <summary class="cursor-pointer text-sm font-medium text-base-content"
-        >Fired rules ({r.firedRules.length})</summary
-      >
+      <summary class="cursor-pointer text-sm font-medium text-base-content">
+        Fired rules ({r.firedRules.length})
+      </summary>
       <ul class="list-disc list-inside text-sm mt-2 space-y-1 text-base-content/80">
         {#each r.firedRules as fr (fr.ruleId)}
           <li><code>{fr.ruleId}</code> [{fr.category}] {fr.band} — {fr.description}</li>
@@ -78,8 +80,9 @@
       bind:value={store.data.signoff.validUntilDate}
     />
     <label class="block md:col-span-2">
-      <span class="text-sm text-base-content/70">Additional notes for the airline medical desk</span
-      >
+      <span class="text-sm text-base-content/70">
+        Additional notes for the airline medical desk
+      </span>
       <textarea rows="3" class="text-area w-full" bind:value={store.data.signoff.additionalNotes}
       ></textarea>
     </label>

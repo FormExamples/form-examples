@@ -64,8 +64,9 @@
         <Button
           data-variant="secondary"
           onclick={() => goto(`/bhutani-bilirubin-nomogram/bhutani-bilirubin-nomograms/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -129,9 +130,9 @@
         <tbody>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">Age at measurement</td>
-            <td class="py-2"
-              >{result.ageHours === null ? 'Not recorded' : `${result.ageHours} h`}</td
-            >
+            <td class="py-2">
+              {result.ageHours === null ? 'Not recorded' : `${result.ageHours} h`}
+            </td>
           </tr>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">Total serum bilirubin (TSB)</td>
@@ -139,27 +140,25 @@
           </tr>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">Percentile tracks (p40 / p75 / p95)</td>
-            <td class="py-2"
-              >{result.p40 === null
-                ? 'N/A'
-                : `${result.p40} / ${result.p75} / ${result.p95} µmol/L`}</td
-            >
+            <td class="py-2">
+              {result.p40 === null ? 'N/A' : `${result.p40} / ${result.p75} / ${result.p95} µmol/L`}
+            </td>
           </tr>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">Phototherapy threshold</td>
-            <td class="py-2"
-              >{result.phototherapyThreshold === null
+            <td class="py-2">
+              {result.phototherapyThreshold === null
                 ? 'N/A'
                 : `${result.phototherapyThreshold} µmol/L`} — TSB
-              {result.abovePhototherapy ? 'at/above' : 'below'}</td
-            >
+              {result.abovePhototherapy ? 'at/above' : 'below'}
+            </td>
           </tr>
           <tr class="border-b border-base-200 font-semibold">
             <td class="py-2 pr-4">Exchange-transfusion threshold</td>
-            <td class="py-2"
-              >{result.exchangeThreshold === null ? 'N/A' : `${result.exchangeThreshold} µmol/L`} — TSB
-              {result.aboveExchange ? 'at/above' : 'below'}</td
-            >
+            <td class="py-2">
+              {result.exchangeThreshold === null ? 'N/A' : `${result.exchangeThreshold} µmol/L`} — TSB
+              {result.aboveExchange ? 'at/above' : 'below'}
+            </td>
           </tr>
         </tbody>
       </table>

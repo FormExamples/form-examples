@@ -24,6 +24,8 @@
     //
     // Accessibility:
     //   - role="group" with aria-label on container.
+    //   - Mark each move button data-transfer-to="target" or "source": focus stays on it while it still has work, and follows
+    //     the items into that list when the move leaves it disabled (P75-T6).
     //   - Each list is a <section> with aria-label.
     //
     // Internationalization:
@@ -37,6 +39,7 @@
     //   - Ant Design Transfer: https://ant.design/components/transfer
     //   - WAI-ARIA Listbox Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/listbox/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -63,13 +66,44 @@
         target: Snippet;
         /** Action buttons between the two lists */
         actions?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        "class" | "label" | "sourceLabel" | "targetLabel" | "source" | "target" | "actions"
+    > = $props();
+
+    // Focus after a move (tasks.md P75-T6). A consumer's move button marked data-transfer-to="target" or "source" keeps focus
+    // while it still has work. When the move leaves it disabled, aria-disabled or gone, focus would fall to the page, so it
+    // follows the items into that list: its listbox, else its first focusable element.
+    function followMove(root: HTMLElement, event: Event): void {
+        const button = (event.target as Element).closest<HTMLElement>("[data-transfer-to]");
+        if (!button) return;
+        const side = button.getAttribute("data-transfer-to") === "source" ? "source" : "target";
+        setTimeout(() => {
+            const done =
+                !button.isConnected ||
+                (button as HTMLButtonElement).disabled ||
+                button.getAttribute("aria-disabled") === "true";
+            if (!done) return;
+            // Focus the consumer has moved elsewhere in the group is left alone.
+            const active = document.activeElement;
+            if (active !== button && root.contains(active)) return;
+            root.querySelector<HTMLElement>(
+                `.transfer-list-${side} :is([role="listbox"], [tabindex="0"], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href])`,
+            )?.focus();
+        }, 0);
+    }
+
+    function followMoves(root: HTMLElement) {
+        const onClick = (event: Event) => followMove(root, event);
+        root.addEventListener("click", onClick);
+        return () => root.removeEventListener("click", onClick);
+    }
 </script>
 
 <!-- TransferList.svelte -->
 <div
-    class={`transfer-list ${className}`}
+    {@attach followMoves}
+    class={["transfer-list", className]}
     role="group"
     aria-label={label}
     {...restProps}

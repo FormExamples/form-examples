@@ -3,7 +3,7 @@
   import { page } from '$app/state';
   import PickerBar from '@lilydesignsystem/svelte-picker-bar';
   import { SHARE_TARGETS } from '#lib/config/share-targets.js';
-  import { THEME_OPTIONS, THEME_STORAGE_KEY } from '#lib/config/themes.js';
+  import { THEME_LABELS, THEME_OPTIONS, THEME_STORAGE_KEY } from '#lib/config/themes.js';
   import { LOCALE_OPTIONS, LOCALE_STORAGE_KEY, DEFAULT_LOCALE } from '#lib/config/locales.js';
   import {
     TEXT_SIZE_OPTIONS,
@@ -19,7 +19,7 @@
 
   // ThemePicker/LocalePicker manage <link>/data-theme/lang/dir + localStorage themselves.
   const themeValues = THEME_OPTIONS.map((o) => o.value);
-  const themeLabels = Object.fromEntries(THEME_OPTIONS.map((o) => [o.value, o.label]));
+  const themeLabels = THEME_LABELS;
   const localeValues = LOCALE_OPTIONS.map((o) => o.value);
   const localeLabels = Object.fromEntries(LOCALE_OPTIONS.map((o) => [o.value, o.label]));
   const textSizeValues = TEXT_SIZE_OPTIONS.map((o) => o.value);
@@ -36,9 +36,9 @@
       <a href="/arc42/" class="text-lg font-bold text-base-content">arc42</a>
       <div class="flex items-center gap-1">
         <a href="/arc42/" class={navClass('/')}>Welcome</a>
-        <a href="/arc42/arc42-documents/new" class={navClass('/arc42-documents/new')}
-          >New document</a
-        >
+        <a href="/arc42/arc42-documents/new" class={navClass('/arc42-documents/new')}>
+          New document
+        </a>
         <a href="/arc42/arc42-documents" class={navClass('/arc42-documents')}>Dashboard</a>
         <PickerBar
           class="ml-2"

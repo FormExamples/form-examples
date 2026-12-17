@@ -45,6 +45,7 @@
     // References:
     //   - WAI-ARIA Breadcrumb Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -54,13 +55,12 @@
     }: {
         /** BreadcrumbListItem elements. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["ol"], "children"> = $props();
 </script>
 
 <!-- BreadcrumbList.svelte -->
 <ol
-    class={`breadcrumb-list ${className}`}
+    class={["breadcrumb-list", className]}
     {...restProps}
 >
     {@render children?.()}

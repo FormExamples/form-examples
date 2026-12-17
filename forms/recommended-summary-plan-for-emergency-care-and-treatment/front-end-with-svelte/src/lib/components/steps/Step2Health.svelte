@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const h = assessment.data.health;
@@ -18,6 +18,7 @@
   >
     <TextAreaInput
       id="health-healthSummary"
+      aria-describedby="health-healthSummary-desc"
       label="Clinical summary"
       rows={3}
       placeholder="e.g. Advanced heart failure, recurrent admissions, frailty."
@@ -43,6 +44,7 @@
   >
     <TextAreaInput
       id="health-existingDocuments"
+      aria-describedby="health-existingDocuments-desc"
       label="Existing documents"
       rows={3}
       placeholder="e.g. ADRT held; welfare LPA registered."

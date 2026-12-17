@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import { RadioGroup } from '@lilydesignsystem/svelte-headless';
@@ -54,16 +54,16 @@
   <Field label="Family history of cardiovascular disease (before age 50)?">
     <RadioGroup label="Family history of cardiovascular disease (before age 50)?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="familyHistoryCVD"
             value={opt.value}
             bind:group={c.familyHistoryCVD}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -71,16 +71,16 @@
   <Field label="Do you have lipid disorders (high cholesterol/triglycerides)?">
     <RadioGroup label="Do you have lipid disorders (high cholesterol/triglycerides)?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="lipidDisorders"
             value={opt.value}
             bind:group={c.lipidDisorders}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

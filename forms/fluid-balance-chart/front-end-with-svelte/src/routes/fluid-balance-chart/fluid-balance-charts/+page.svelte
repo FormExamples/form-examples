@@ -103,9 +103,9 @@
         computed by the shared engine. Select a row to open the chart.
       </p>
     </div>
-    <a href="/fluid-balance-chart/fluid-balance-charts/new" class="button" data-variant="primary"
-      >New chart</a
-    >
+    <a href="/fluid-balance-chart/fluid-balance-charts/new" class="button" data-variant="primary">
+      New chart
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

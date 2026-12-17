@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -50,7 +50,12 @@
     description="Asian ancestry lowers the cardiometabolic action points to 23 and 27.5 kg/m² (flags only; the WHO category is unchanged)."
     inputId="identification-ancestry"
   >
-    <Select id="identification-ancestry" label="Ancestry" bind:value={p.ancestry}>
+    <Select
+      id="identification-ancestry"
+      aria-describedby="identification-ancestry-desc"
+      label="Ancestry"
+      bind:value={p.ancestry}
+    >
       <option value="">— Select —</option>
       <option value="asian">Asian ancestry</option>
       <option value="other">Other ancestry</option>

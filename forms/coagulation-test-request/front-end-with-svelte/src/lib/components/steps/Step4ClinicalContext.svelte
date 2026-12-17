@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import {
@@ -33,9 +33,9 @@
       <option value="pre-operative">Pre-operative</option>
       <option value="thrombophilia-investigation">Thrombophilia investigation</option>
       <option value="liver-disease">Liver disease</option>
-      <option value="disseminated-intravascular-coagulation"
-        >Disseminated intravascular coagulation</option
-      >
+      <option value="disseminated-intravascular-coagulation">
+        Disseminated intravascular coagulation
+      </option>
       <option value="abnormal-bleeding">Abnormal bleeding</option>
       <option value="other">Other</option>
     </Select>

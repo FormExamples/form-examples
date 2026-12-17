@@ -102,9 +102,9 @@
         shared engine. Select a row to open the report.
       </p>
     </div>
-    <a href="/outpatient-outcome/outpatient-outcomes/new" class="button" data-variant="primary"
-      >New report</a
-    >
+    <a href="/outpatient-outcome/outpatient-outcomes/new" class="button" data-variant="primary">
+      New report
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

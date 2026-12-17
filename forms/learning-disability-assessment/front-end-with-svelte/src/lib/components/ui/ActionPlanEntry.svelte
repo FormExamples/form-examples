@@ -40,9 +40,9 @@
           <DateInput label="Due date" bind:value={item.dueDate} />
         </label>
       </div>
-      <Button data-variant="danger" onclick={() => removeAction(i)} label="Remove action"
-        >Remove</Button
-      >
+      <Button data-variant="danger" onclick={() => removeAction(i)} label="Remove action">
+        Remove
+      </Button>
     </div>
   {/each}
 

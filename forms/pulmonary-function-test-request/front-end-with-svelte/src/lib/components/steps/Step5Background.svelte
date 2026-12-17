@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -27,6 +27,7 @@
   >
     <TextAreaInput
       id="currentInhalers"
+      aria-describedby="currentInhalers-desc"
       label="Current inhalers / respiratory medication"
       rows={2}
       bind:value={d.currentInhalers}

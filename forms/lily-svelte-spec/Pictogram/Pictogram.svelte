@@ -35,6 +35,7 @@
     // References:
     //   - HTML <figure>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/figure
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -61,13 +62,15 @@
         label?: string;
         /** Additional content (overrides description if provided) */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["figure"],
+        "class" | "layout" | "heading" | "description" | "icon" | "label" | "children"
+    > = $props();
 </script>
 
 <!-- Pictogram.svelte -->
 <figure
-    class={`pictogram ${className}`}
+    class={["pictogram", className]}
     data-layout={layout}
     aria-label={label}
     {...restProps}
@@ -83,7 +86,7 @@
             <h3 class="pictogram-heading">{heading}</h3>
         {/if}
         {#if children}
-            {@render children?.()}
+            {@render children()}
         {:else if description}
             <p class="pictogram-description">{description}</p>
         {/if}

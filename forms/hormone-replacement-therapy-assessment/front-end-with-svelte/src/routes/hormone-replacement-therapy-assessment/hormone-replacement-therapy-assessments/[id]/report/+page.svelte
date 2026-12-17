@@ -68,8 +68,10 @@
           onclick={() =>
             goto(
               `/hormone-replacement-therapy-assessment/hormone-replacement-therapy-assessments/${id}`
-            )}>Edit</Button
+            )}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>

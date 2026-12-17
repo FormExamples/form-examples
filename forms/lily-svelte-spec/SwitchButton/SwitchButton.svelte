@@ -43,6 +43,7 @@
     //   - WAI-ARIA Switch Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/switch/
     //   - WAI-ARIA Switch Role: https://www.w3.org/TR/wai-aria-1.2/#switch
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
 
     let {
@@ -58,8 +59,7 @@
         checked?: boolean;
         /** Whether disabled. */
         disabled?: boolean;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["button"], "label" | "checked" | "disabled"> = $props();
 
     $effect(() =>
         warnMissingName(
@@ -80,7 +80,7 @@
 
 <!-- SwitchButton.svelte -->
 <button
-    class={`switch-button ${className}`}
+    class={["switch-button", className]}
     type="button"
     role="switch"
     aria-checked={checked}

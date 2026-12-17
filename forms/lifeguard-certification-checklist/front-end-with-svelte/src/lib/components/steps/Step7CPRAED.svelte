@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import TriStateField from '#lib/components/ui/TriStateField.svelte';
 
@@ -20,6 +20,7 @@
   >
     <NumberInput
       id="compressionRate"
+      aria-describedby="compressionRate-desc"
       label="Compression rate per minute"
       min={0}
       step="1"
@@ -29,6 +30,7 @@
   <Field label="Compression depth (cm)" description="Target 5-6 cm." inputId="compressionDepth">
     <NumberInput
       id="compressionDepth"
+      aria-describedby="compressionDepth-desc"
       label="Compression depth in centimetres"
       min={0}
       step="0.1"
@@ -54,6 +56,7 @@
   >
     <NumberInput
       id="timeToFirstShockSeconds"
+      aria-describedby="timeToFirstShockSeconds-desc"
       label="Time to first AED shock in seconds"
       min={0}
       step="1"

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import TextInput from '#lib/components/ui/TextInput.svelte';
   import DateInput from '#lib/components/ui/DateInput.svelte';
   import RadioGroup from '#lib/components/ui/RadioGroup.svelte';
@@ -35,8 +35,8 @@
   <Field label="Sex" required>
     <RadioGroup label="Sex">
       {#each sexOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="sex"
@@ -44,8 +44,8 @@
             bind:group={d.sex}
             required
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

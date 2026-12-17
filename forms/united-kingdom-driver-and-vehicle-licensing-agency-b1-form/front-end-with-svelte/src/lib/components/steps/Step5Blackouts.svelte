@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, RadioGroup } from '@lilydesignsystem/svelte-headless';
 
   const b = assessment.data.blackouts;
@@ -12,26 +12,26 @@
 
   <Field label="Have you ever had a blackout(s) or altered level of consciousness?" required>
     <RadioGroup label="Had blackouts?">
-      <label
-        ><input
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="hadBlackouts"
           value="yes"
           bind:group={b.hadBlackouts}
           required
-        /> Yes</label
-      >
-      <label
-        ><input
+        /> Yes
+      </label>
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="hadBlackouts"
           value="no"
           bind:group={b.hadBlackouts}
           required
-        /> No</label
-      >
+        /> No
+      </label>
     </RadioGroup>
   </Field>
 

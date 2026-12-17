@@ -45,8 +45,9 @@
       <Button
         data-variant="secondary"
         onclick={() => goto(`/hospital-dashboard-metrics/hospital-dashboard-metrics-reports/${id}`)}
-        >Edit</Button
       >
+        Edit
+      </Button>
     </div>
   </div>
 </header>

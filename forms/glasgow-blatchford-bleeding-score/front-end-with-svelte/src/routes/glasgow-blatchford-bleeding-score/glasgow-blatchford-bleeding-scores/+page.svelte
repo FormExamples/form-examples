@@ -91,8 +91,10 @@
     <a
       href="/glasgow-blatchford-bleeding-score/glasgow-blatchford-bleeding-scores/new"
       class="button"
-      data-variant="primary">New assessment</a
+      data-variant="primary"
     >
+      New assessment
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

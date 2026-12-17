@@ -28,6 +28,7 @@
     // References:
     //   - MDN <code>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/code
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     let {
         class: className = "",
@@ -35,13 +36,12 @@
         ...restProps
     }: {
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["code"], "children"> = $props();
 </script>
 
 <!-- Code.svelte -->
 <code
-    class={`code ${className}`}
+    class={["code", className]}
     {...restProps}
 >
     {@render children?.()}

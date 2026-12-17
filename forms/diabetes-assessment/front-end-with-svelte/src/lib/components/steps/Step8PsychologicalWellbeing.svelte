@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import LikertGroup from '#lib/components/ui/LikertGroup.svelte';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import RadioGroup from '#lib/components/ui/RadioGroup.svelte';
@@ -75,16 +75,16 @@
   <Field label="Eating Disorder Concerns">
     <RadioGroup label="Eating Disorder Concerns">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="eatingDisorder"
             value={opt.value}
             bind:group={d.eatingDisorder}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -110,16 +110,16 @@
   <Field label="Needs Psychological Support">
     <RadioGroup label="Needs Psychological Support">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="needsSupport"
             value={opt.value}
             bind:group={d.needsSupport}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

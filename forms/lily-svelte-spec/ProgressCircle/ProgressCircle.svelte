@@ -51,6 +51,7 @@
     //   - WAI-ARIA Meter Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/meter/
     //   - MDN role="progressbar": https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/progressbar_role
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -72,13 +73,12 @@
         max?: number;
         /** Optional content rendered inside. */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "label" | "value" | "min" | "max" | "children"> = $props();
 </script>
 
 <!-- ProgressCircle.svelte -->
 <div
-    class={`progress-circle ${className}`}
+    class={["progress-circle", className]}
     role="progressbar"
     aria-label={label}
     aria-valuenow={value}

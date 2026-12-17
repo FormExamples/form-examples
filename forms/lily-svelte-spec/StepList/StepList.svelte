@@ -32,6 +32,7 @@
     // References:
     //   - Ant Design Steps: https://ant.design/components/steps
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -49,13 +50,12 @@
         current?: number;
         /** StepListItem children */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["ol"], "class" | "label" | "current" | "children"> = $props();
 </script>
 
 <!-- StepList.svelte -->
 <ol
-    class={`step-list ${className}`}
+    class={["step-list", className]}
     aria-label={label}
     data-current={current}
     {...restProps}

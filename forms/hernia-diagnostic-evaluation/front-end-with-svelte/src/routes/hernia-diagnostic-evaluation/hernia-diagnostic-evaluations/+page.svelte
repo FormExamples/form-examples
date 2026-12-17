@@ -5,7 +5,7 @@
   // than alphabetically.
   import Alert from '#lib/components/ui/Alert.svelte';
   import { Button, TextInput } from '@lilydesignsystem/svelte-headless';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
   import { sampleEvaluations } from '#lib/data/sample-reports.js';
   import { RECOMMENDATION_LABELS, URGENCY_LABELS } from '#lib/engine/grader.js';
@@ -179,8 +179,9 @@
                 : undefined}
             >
               {#if column.key}
-                <button type="button" onclick={() => toggleSort(column.key!)}>{column.label}</button
-                >
+                <button type="button" onclick={() => toggleSort(column.key!)}>
+                  {column.label}
+                </button>
               {:else}
                 {column.label}
               {/if}
@@ -193,9 +194,9 @@
           <tr class="data-table-row">
             <td class="data-table-td">{row.assessmentDate}</td>
             <td class="data-table-td">
-              <a href="/hernia-diagnostic-evaluation/hernia-diagnostic-evaluations/{row.id}"
-                >{row.patient}</a
-              >
+              <a href="/hernia-diagnostic-evaluation/hernia-diagnostic-evaluations/{row.id}">
+                {row.patient}
+              </a>
             </td>
             <td class="data-table-td">{row.nhs}</td>
             <td class="data-table-td">{titleCase(row.herniaType)}</td>

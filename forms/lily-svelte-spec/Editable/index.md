@@ -22,8 +22,8 @@ An inline-editable text control: a `<div class="editable">` holding a native `<b
 
 ## When not to use it
 
-- When the edit must go through a form with validation and a Save button. Use `EditableForm` or a plain `Form`.
-- For multi-line text. Wrap a `TextAreaInput` inside an `EditableForm` instead.
+- When the edit must go through a form with validation and a Save button. Use `InlineEditForm` or a plain `Form`.
+- For multi-line text. Wrap a `TextAreaInput` inside an `InlineEditForm` instead.
 - For selection values. Use `Select`, `Combobox`, or `RadioGroup`.
 
 ## How to use it
@@ -135,7 +135,7 @@ Bind `value` and provide an accessible `label`.
 
 ## Related components
 
-- `EditableForm` — form-wrapped inline editing with Save/Cancel semantics.
+- `InlineEditForm` — form-wrapped inline editing with Save/Cancel semantics.
 - `TextInput`, `TextAreaInput` — plain text inputs for explicit forms.
 - `Field` — label + input + error pattern.
 

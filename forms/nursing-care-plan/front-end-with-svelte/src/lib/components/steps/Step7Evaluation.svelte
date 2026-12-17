@@ -27,9 +27,9 @@
           </h3>
           <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <label class="block sm:col-span-2">
-              <span class="mb-1 block text-sm font-medium text-base-content/80"
-                >Evaluation note</span
-              >
+              <span class="mb-1 block text-sm font-medium text-base-content/80">
+                Evaluation note
+              </span>
               <TextAreaInput
                 label="Evaluation note"
                 rows={2}
@@ -38,9 +38,9 @@
               />
             </label>
             <label class="block">
-              <span class="mb-1 block text-sm font-medium text-base-content/80"
-                >Overall goal-met status</span
-              >
+              <span class="mb-1 block text-sm font-medium text-base-content/80">
+                Overall goal-met status
+              </span>
               <Select label="Overall goal-met status" bind:value={problem.goalMet}>
                 <option value="">— Select —</option>
                 <option value="met">Met</option>
@@ -50,9 +50,9 @@
               </Select>
             </label>
             <label class="block">
-              <span class="mb-1 block text-sm font-medium text-base-content/80"
-                >Next review date</span
-              >
+              <span class="mb-1 block text-sm font-medium text-base-content/80">
+                Next review date
+              </span>
               <TextInput
                 label="Next review date"
                 type="date"

@@ -45,6 +45,7 @@
     // References:
     //   - WAI-ARIA Disclosure Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     import { popoverState } from "../Popover/popover.js";
@@ -62,13 +63,12 @@
         label: string;
         /** Panel content. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "open" | "label" | "children"> = $props();
 </script>
 
 <!-- FloatingPanel.svelte -->
 <div
-    class={`floating-panel ${className}`}
+    class={["floating-panel", className]}
     role="region"
     popover="manual"
     use:popoverState={open}

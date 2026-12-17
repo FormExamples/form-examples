@@ -3,7 +3,7 @@
   import { calculateMseGrade } from '#lib/engine/mse-grader.js';
   import { statusLabel, statusColor, riskLevelLabel, riskLevelColor } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const s = assessment.data.summary;

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const c = assessment.data.presentingComplaint;
@@ -17,16 +17,16 @@
   <Field label="Ear symptoms?">
     <RadioGroup label="Ear symptoms?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="earSymptoms"
             value={opt.value}
             bind:group={c.earSymptoms}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -34,16 +34,16 @@
   <Field label="Nose symptoms?">
     <RadioGroup label="Nose symptoms?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="noseSymptoms"
             value={opt.value}
             bind:group={c.noseSymptoms}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -51,16 +51,16 @@
   <Field label="Throat symptoms?">
     <RadioGroup label="Throat symptoms?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="throatSymptoms"
             value={opt.value}
             bind:group={c.throatSymptoms}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -68,16 +68,16 @@
   <Field label="Neck symptoms?">
     <RadioGroup label="Neck symptoms?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="neckSymptoms"
             value={opt.value}
             bind:group={c.neckSymptoms}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

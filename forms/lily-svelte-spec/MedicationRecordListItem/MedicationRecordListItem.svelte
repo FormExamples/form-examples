@@ -16,6 +16,7 @@
     //
     // References:
     //   - FHIR MedicationStatement: https://hl7.org/fhir/R4/medicationstatement.html
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import { warnMissingProp } from "../dev-warning";
 
@@ -44,8 +45,10 @@
         effective?: string;
         effectiveLabel?: string;
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["li"],
+        "subjectLabel" | "status" | "statusLabel" | "effective" | "effectiveLabel" | "children"
+    > = $props();
 
     $effect(() => {
         if (status)
@@ -60,7 +63,7 @@
 
 <!-- MedicationRecordListItem.svelte -->
 <li
-    class={`medication-record-list-item ${className}`}
+    class={["medication-record-list-item", className]}
     data-status={status}
     {...restProps}
 >

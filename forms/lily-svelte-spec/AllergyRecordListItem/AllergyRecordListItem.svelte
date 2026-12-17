@@ -26,6 +26,7 @@
     //
     // References:
     //   - FHIR AllergyIntolerance: https://hl7.org/fhir/allergyintolerance.html
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import { warnMissingProp } from "../dev-warning";
 
@@ -67,8 +68,25 @@
         updated?: string;
         updatedLabel?: string;
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["li"],
+        | "subjectLabel"
+        | "substance"
+        | "reaction"
+        | "severity"
+        | "severityLabel"
+        | "criticality"
+        | "criticalityLabel"
+        | "clinicalStatus"
+        | "clinicalStatusLabel"
+        | "verificationStatus"
+        | "verificationStatusLabel"
+        | "typeLabel"
+        | "categoryLabel"
+        | "updated"
+        | "updatedLabel"
+        | "children"
+    > = $props();
 
     $effect(() => {
         if (severity)
@@ -104,7 +122,7 @@
 
 <!-- AllergyRecordListItem.svelte -->
 <li
-    class={`allergy-record-list-item ${className}`}
+    class={["allergy-record-list-item", className]}
     data-severity={severity}
     data-criticality={criticality}
     data-clinical-status={clinicalStatus}

@@ -79,8 +79,10 @@
           type="button"
           class="mt-1 text-error"
           onclick={() => remove(i)}
-          aria-label="Remove resource">&times;</button
+          aria-label="Remove resource"
         >
+          &times;
+        </button>
       </div>
     {/each}
 

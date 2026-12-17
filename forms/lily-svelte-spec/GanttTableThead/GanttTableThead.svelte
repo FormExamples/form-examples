@@ -1,5 +1,5 @@
 <script lang="ts">
-    // GanttTableHead component
+    // GanttTableThead component
     //
     // The header section of a GanttTable, rendered as a <thead> element.
     // Contains GanttTableTr elements with column headers for task names,
@@ -11,9 +11,9 @@
     //   ...restProps — additional HTML attributes spread onto the <thead>.
     //
     // Syntax:
-    //   <GanttTableHead>
+    //   <GanttTableThead>
     //     <GanttTableTr><th>Task</th><th>Start</th><th>End</th></GanttTableTr>
-    //   </GanttTableHead>
+    //   </GanttTableThead>
     //
     // Keyboard:
     //   None built-in — keyboard navigation handled at the GanttTable grid level.
@@ -29,6 +29,7 @@
     // References:
     //   - HTML thead element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/thead
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -38,13 +39,12 @@
     }: {
         /** GanttTableTr elements with header cells. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["thead"], "children"> = $props();
 </script>
 
-<!-- GanttTableHead.svelte -->
+<!-- GanttTableThead.svelte -->
 <thead
-    class={`gantt-table-thead ${className}`}
+    class={["gantt-table-thead", className]}
     {...restProps}
 >
     {@render children?.()}

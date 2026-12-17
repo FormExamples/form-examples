@@ -12,16 +12,17 @@ function textSnippet(text: string) {
 }
 
 describe("Badge", () => {
-    test("renders with status role", () => {
+    test("is a plain span, not a live region, by default (P85-T5)", () => {
         render(Subject, {
             props: {
                 children: textSnippet("New"),
             },
         });
 
-        const badge: HTMLElement = screen.getByRole("status");
+        const badge: HTMLElement = document.querySelector(".badge") as HTMLElement;
         expect(badge).toBeTruthy();
         expect(badge.textContent).toContain("New");
+        expect(badge.getAttribute("role")).toBeNull();
     });
 
     test("defaults to type default", () => {
@@ -31,7 +32,7 @@ describe("Badge", () => {
             },
         });
 
-        const badge: HTMLElement = screen.getByRole("status");
+        const badge: HTMLElement = document.querySelector(".badge") as HTMLElement;
         expect(badge.getAttribute("data-type")).toBe("default");
     });
 
@@ -43,7 +44,7 @@ describe("Badge", () => {
             },
         });
 
-        const badge: HTMLElement = screen.getByRole("status");
+        const badge: HTMLElement = document.querySelector(".badge") as HTMLElement;
         expect(badge.getAttribute("data-type")).toBe("error");
     });
 
@@ -55,8 +56,9 @@ describe("Badge", () => {
             },
         });
 
-        const badge: HTMLElement = screen.getByRole("status");
+        const badge: HTMLElement = document.querySelector(".badge") as HTMLElement;
         expect(badge.getAttribute("aria-label")).toBe("3 unread messages");
+        expect(badge.getAttribute("role")).toBe("img");
     });
 
     test("does not set aria-label when label prop is not provided", () => {
@@ -66,7 +68,7 @@ describe("Badge", () => {
             },
         });
 
-        const badge: HTMLElement = screen.getByRole("status");
+        const badge: HTMLElement = document.querySelector(".badge") as HTMLElement;
         expect(badge.getAttribute("aria-label")).toBeNull();
     });
 
@@ -81,5 +83,22 @@ describe("Badge", () => {
 
         const badge: HTMLElement = screen.getByTestId("my-badge");
         expect(badge.getAttribute("id")).toBe("badge-1");
+    });
+
+    test("live: a polite live region, role=status (P85-T5)", () => {
+        render(Subject, { props: { live: true, children: textSnippet("4") } });
+
+        const badge: HTMLElement = screen.getByRole("status");
+        expect(badge.textContent).toContain("4");
+        expect(badge.getAttribute("aria-label")).toBeNull();
+    });
+
+    test("live with a label: role=status named by the label (P85-T5)", () => {
+        render(Subject, {
+            props: { live: true, label: "4 unread messages", children: textSnippet("4") },
+        });
+
+        const badge: HTMLElement = screen.getByRole("status");
+        expect(badge.getAttribute("aria-label")).toBe("4 unread messages");
     });
 });

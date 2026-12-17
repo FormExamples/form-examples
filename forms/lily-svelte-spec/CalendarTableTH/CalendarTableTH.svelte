@@ -35,6 +35,7 @@
     // References:
     //   - HTML th element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/th
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -53,13 +54,12 @@
         scope?: "col" | "row" | "colgroup" | "rowgroup";
         /** Header cell content. */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["th"], "colspan" | "rowspan" | "scope" | "children"> = $props();
 </script>
 
 <!-- CalendarTableTD.svelte -->
 <th
-    class={`calendar-table-th ${className}`}
+    class={["calendar-table-th", className]}
     {scope}
     colspan={colspan || undefined}
     rowspan={rowspan || undefined}

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -29,6 +29,7 @@
   >
     <NumberInput
       id="fluid-weightChangeKg"
+      aria-describedby="fluid-weightChangeKg-desc"
       label="Weight change since last review (kg)"
       min={-50}
       max={50}

@@ -80,16 +80,19 @@
           type="button"
           class="mt-1 text-error"
           onclick={() => removeAction(i)}
-          aria-label="Remove action item">&times;</button
+          aria-label="Remove action item"
         >
+          &times;
+        </button>
       </div>
     {/each}
     <button
       type="button"
       onclick={addAction}
       class="rounded-lg border-2 border-dashed border-base-300 px-4 py-2 text-sm text-base-content/70 transition-colors hover:border-primary hover:text-primary"
-      >+ Add action item</button
     >
+      + Add action item
+    </button>
   </div>
 </Fieldset>
 
@@ -137,16 +140,19 @@
           type="button"
           class="mt-1 text-error"
           onclick={() => removeOutput(i)}
-          aria-label="Remove output">&times;</button
+          aria-label="Remove output"
         >
+          &times;
+        </button>
       </div>
     {/each}
     <button
       type="button"
       onclick={addOutput}
       class="rounded-lg border-2 border-dashed border-base-300 px-4 py-2 text-sm text-base-content/70 transition-colors hover:border-primary hover:text-primary"
-      >+ Add output</button
     >
+      + Add output
+    </button>
   </div>
 </Fieldset>
 
@@ -196,15 +202,18 @@
           type="button"
           class="mt-1 text-error"
           onclick={() => removeOutcome(i)}
-          aria-label="Remove outcome">&times;</button
+          aria-label="Remove outcome"
         >
+          &times;
+        </button>
       </div>
     {/each}
     <button
       type="button"
       onclick={addOutcome}
       class="rounded-lg border-2 border-dashed border-base-300 px-4 py-2 text-sm text-base-content/70 transition-colors hover:border-primary hover:text-primary"
-      >+ Add outcome</button
     >
+      + Add outcome
+    </button>
   </div>
 </Fieldset>

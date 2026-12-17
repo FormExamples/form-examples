@@ -59,8 +59,10 @@
         <Button data-variant="secondary" onclick={() => window.print()}>Print</Button>
         <Button
           data-variant="secondary"
-          onclick={() => goto(`/palliative-assessment/palliative-assessments/${id}`)}>Edit</Button
+          onclick={() => goto(`/palliative-assessment/palliative-assessments/${id}`)}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -187,9 +189,9 @@
         <h2 class="mb-2 text-lg font-bold text-base-content">Other symptom</h2>
         <p class="text-sm text-base-content/80">
           <strong>{data.esasrSymptoms.otherLabel}</strong> — ESAS-r {data.esasrSymptoms.other}/10
-          <span class="ml-1 text-base-content/60"
-            >({classifyIndividualSymptom(data.esasrSymptoms.other)})</span
-          >
+          <span class="ml-1 text-base-content/60">
+            ({classifyIndividualSymptom(data.esasrSymptoms.other)})
+          </span>
         </p>
       </div>
     {/if}

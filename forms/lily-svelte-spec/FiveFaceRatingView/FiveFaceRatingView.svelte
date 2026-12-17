@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // FiveFaceRatingView component
     //
     // A read-only five-face rating display that shows a text label corresponding to a
@@ -56,15 +57,14 @@
         label: string;
         /** Labels for each face. */
         labels?: string[];
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["span"], "value" | "label" | "labels"> = $props();
 
     let faceLabel = $derived(labels[value - 1] ?? "");
 </script>
 
 <!-- FiveFaceRatingView.svelte -->
 <span
-    class={`five-face-rating-view ${className}`}
+    class={["five-face-rating-view", className]}
     role="img"
     aria-label={label}
     data-value={value}

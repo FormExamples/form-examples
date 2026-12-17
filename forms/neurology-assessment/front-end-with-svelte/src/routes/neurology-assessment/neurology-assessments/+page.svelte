@@ -80,9 +80,9 @@
         row to open the assessment.
       </p>
     </div>
-    <a href="/neurology-assessment/neurology-assessments/new" class="button" data-variant="primary"
-      >New assessment</a
-    >
+    <a href="/neurology-assessment/neurology-assessments/new" class="button" data-variant="primary">
+      New assessment
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

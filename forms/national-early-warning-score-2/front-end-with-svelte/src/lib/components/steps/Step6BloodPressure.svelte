@@ -3,7 +3,7 @@
   import { computeSubscores } from '#lib/engine/news2-grader.js';
   import { subscoreColor } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
 
   const b = assessment.data.bloodPressure;
@@ -33,6 +33,7 @@
   >
     <NumberInput
       id="bloodPressure-diastolicBloodPressure"
+      aria-describedby="bloodPressure-diastolicBloodPressure-desc"
       label="Diastolic blood pressure"
       min={20}
       max={200}

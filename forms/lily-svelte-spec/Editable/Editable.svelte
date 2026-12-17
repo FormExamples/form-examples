@@ -47,6 +47,7 @@
     // References:
     //   - WAI-ARIA Button Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/button/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { tick } from "svelte";
     import { warnMissingName } from "../dev-warning";
 
@@ -66,8 +67,7 @@
         editing?: boolean;
         /** Whether editing is disabled. */
         disabled?: boolean;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "value" | "label" | "editing" | "disabled"> = $props();
 
     $effect(() =>
         warnMissingName("Editable", label, restProps["aria-label"], restProps["aria-labelledby"]),
@@ -115,7 +115,7 @@
 
 <!-- Editable.svelte -->
 <div
-    class={`editable ${className}`}
+    class={["editable", className]}
     {...restProps}
 >
     {#if editing}

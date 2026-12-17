@@ -59,9 +59,9 @@
         {/if}
         <Button data-variant="primary" onclick={downloadPDF}>Download PDF</Button>
         <Button data-variant="secondary" onclick={() => window.print()}>Print</Button>
-        <Button data-variant="secondary" onclick={() => goto(`/meeting/meetings/${id}`)}
-          >Edit</Button
-        >
+        <Button data-variant="secondary" onclick={() => goto(`/meeting/meetings/${id}`)}>
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -84,44 +84,44 @@
       <h2 class="mb-4 text-lg font-bold text-base-content">Meeting at a glance</h2>
       <div class="grid grid-cols-2 gap-4 text-sm sm:grid-cols-4">
         <div>
-          <span class="block text-base-content/60">Duration</span><span class="font-semibold"
-            >{result.durationMinutes == null ? '—' : `${result.durationMinutes} min`}</span
-          >
+          <span class="block text-base-content/60">Duration</span><span class="font-semibold">
+            {result.durationMinutes == null ? '—' : `${result.durationMinutes} min`}
+          </span>
         </div>
         <div>
-          <span class="block text-base-content/60">Participants</span><span class="font-semibold"
-            >{result.participantCount}</span
-          >
+          <span class="block text-base-content/60">Participants</span><span class="font-semibold">
+            {result.participantCount}
+          </span>
         </div>
         <div>
-          <span class="block text-base-content/60">Accepted</span><span class="font-semibold"
-            >{result.acceptedCount}</span
-          >
+          <span class="block text-base-content/60">Accepted</span><span class="font-semibold">
+            {result.acceptedCount}
+          </span>
         </div>
         <div>
-          <span class="block text-base-content/60">Attended</span><span class="font-semibold"
-            >{result.attendedCount}</span
-          >
+          <span class="block text-base-content/60">Attended</span><span class="font-semibold">
+            {result.attendedCount}
+          </span>
         </div>
         <div>
-          <span class="block text-base-content/60">Agenda items</span><span class="font-semibold"
-            >{result.agendaItemCount}</span
-          >
+          <span class="block text-base-content/60">Agenda items</span><span class="font-semibold">
+            {result.agendaItemCount}
+          </span>
         </div>
         <div>
-          <span class="block text-base-content/60">Action items</span><span class="font-semibold"
-            >{result.actionItemCount} ({result.openActionCount} open)</span
-          >
+          <span class="block text-base-content/60">Action items</span><span class="font-semibold">
+            {result.actionItemCount} ({result.openActionCount} open)
+          </span>
         </div>
         <div>
-          <span class="block text-base-content/60">Outputs</span><span class="font-semibold"
-            >{result.outputCount}</span
-          >
+          <span class="block text-base-content/60">Outputs</span><span class="font-semibold">
+            {result.outputCount}
+          </span>
         </div>
         <div>
-          <span class="block text-base-content/60">Outcomes</span><span class="font-semibold"
-            >{result.outcomeCount}</span
-          >
+          <span class="block text-base-content/60">Outcomes</span><span class="font-semibold">
+            {result.outcomeCount}
+          </span>
         </div>
       </div>
     </div>
@@ -176,8 +176,10 @@
                   <span
                     class="inline-block rounded-full border px-3 py-1 text-xs font-bold uppercase {gradeColor(
                       rule.grade
-                    )}">{rule.grade}</span
+                    )}"
                   >
+                    {rule.grade}
+                  </span>
                 </td>
               </tr>
             {/each}

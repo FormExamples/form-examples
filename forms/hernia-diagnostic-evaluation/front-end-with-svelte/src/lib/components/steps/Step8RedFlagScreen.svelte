@@ -6,7 +6,7 @@
   // panel because a single positive answer here overrides every other
   // finding in the evaluation.
   import Alert from '#lib/components/ui/Alert.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';

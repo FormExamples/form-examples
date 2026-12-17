@@ -1,7 +1,7 @@
 <script lang="ts">
   import { authorization } from '#lib/stores/authorization.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const d = authorization.data.purposeOfDisclosure;
@@ -23,16 +23,16 @@
   <Field label="Primary purpose" required>
     <RadioGroup id="purposeOfDisclosure-primaryPurpose" label="Primary purpose">
       {#each purposes as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="purposeOfDisclosure-primaryPurpose"
             value={opt.value}
             bind:group={d.primaryPurpose}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

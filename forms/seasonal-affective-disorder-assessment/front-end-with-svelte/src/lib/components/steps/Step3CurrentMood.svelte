@@ -2,7 +2,7 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { phq9Items } from '#lib/engine/sad-rules.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -19,16 +19,16 @@
     <Field label={item.label}>
       <RadioGroup label={item.label}>
         {#each item.options as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name={item.id}
               value={opt.value}
               bind:group={m.phq9[item.field]}
             />
-            {opt.value} — {opt.label}</label
-          >
+            {opt.value} — {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>

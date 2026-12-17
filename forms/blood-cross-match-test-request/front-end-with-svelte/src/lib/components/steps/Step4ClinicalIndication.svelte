@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { CheckboxInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -53,6 +53,7 @@
     <Field label="Current haemoglobin" description="g/L" inputId="indication-currentHaemoglobin">
       <NumberInput
         id="indication-currentHaemoglobin"
+        aria-describedby="indication-currentHaemoglobin-desc"
         label="Current haemoglobin"
         min={10}
         max={250}
@@ -66,6 +67,7 @@
     >
       <NumberInput
         id="indication-currentPlatelets"
+        aria-describedby="indication-currentPlatelets-desc"
         label="Current platelet count"
         min={0}
         max={1000}

@@ -28,6 +28,7 @@
     //   - Headless: no CSS, no inline styles; no drawing.
     //   - No hardcoded user-facing strings.
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -43,13 +44,12 @@
         children: Snippet;
         /** Optional accessible data table alternative. */
         dataTable?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["figure"], "label" | "children" | "dataTable"> = $props();
 </script>
 
 <!-- BarChart.svelte -->
 <figure
-    class={`bar-chart ${className}`}
+    class={["bar-chart", className]}
     {...restProps}
 >
     <div

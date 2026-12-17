@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
 
@@ -36,6 +36,7 @@
   >
     <NumberInput
       id="identification-ageYears"
+      aria-describedby="identification-ageYears-desc"
       label="Age in years"
       min={0}
       max={120}
@@ -52,6 +53,7 @@
   >
     <TextInput
       id="identification-lastScreenedDate"
+      aria-describedby="identification-lastScreenedDate-desc"
       label="Date last screened"
       type="date"
       class="date-input"

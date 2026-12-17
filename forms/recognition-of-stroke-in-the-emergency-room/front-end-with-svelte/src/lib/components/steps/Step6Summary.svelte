@@ -3,7 +3,7 @@
   import { calculateRosierGrade } from '#lib/engine/rosier-grader.js';
   import { bandLabel, bandColor, signed } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const n = assessment.data.note;
@@ -17,8 +17,9 @@
 
   <Field label="Live ROSIER score">
     <span class="inline-flex items-center gap-3">
-      <strong class="text-lg text-base-content">{signed(grade.rosierScore)} (range -2 to +5)</strong
-      >
+      <strong class="text-lg text-base-content">
+        {signed(grade.rosierScore)} (range -2 to +5)
+      </strong>
       <span
         class="inline-block rounded-full border px-3 py-1 text-sm font-bold {bandColor(grade.band)}"
       >

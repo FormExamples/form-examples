@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -14,7 +14,12 @@
     description="Select the ESC cardiovascular risk region for the patient's country of origin"
     inputId="step-10-riskRegion"
   >
-    <Select id="step-10-riskRegion" label="Risk region" bind:value={d.riskRegion}>
+    <Select
+      id="step-10-riskRegion"
+      aria-describedby="step-10-riskRegion-desc"
+      label="Risk region"
+      bind:value={d.riskRegion}
+    >
       <option value="">\u2014 Select \u2014</option>
       <option value="low">Low risk (e.g. France, Spain, Greece)</option>
       <option value="moderate">Moderate risk (e.g. Germany, UK, Netherlands)</option>
@@ -30,6 +35,7 @@
   >
     <TextAreaInput
       id="step-10-additionalRiskFactors"
+      aria-describedby="step-10-additionalRiskFactors-desc"
       label="Additional risk factors"
       rows={3}
       bind:value={d.additionalRiskFactors}
@@ -52,6 +58,7 @@
   >
     <TextAreaInput
       id="step-10-agreedTreatmentTargets"
+      aria-describedby="step-10-agreedTreatmentTargets-desc"
       label="Agreed treatment targets"
       rows={3}
       bind:value={d.agreedTreatmentTargets}

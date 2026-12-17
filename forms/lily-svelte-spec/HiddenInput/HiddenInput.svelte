@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // HiddenInput component
     //
     // A hidden form input that renders a native <input type="hidden"> element for passing
@@ -47,13 +48,12 @@
     }: {
         name: string;
         value?: string;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["input"], "name" | "value"> = $props();
 </script>
 
 <!-- HiddenInput.svelte -->
 <input
-    class={`hidden-input ${className}`}
+    class={["hidden-input", className]}
     type="hidden"
     {name}
     {value}

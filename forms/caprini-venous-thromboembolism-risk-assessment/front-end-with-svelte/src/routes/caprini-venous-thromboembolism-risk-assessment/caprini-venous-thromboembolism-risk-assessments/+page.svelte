@@ -98,8 +98,10 @@
     <a
       href="/caprini-venous-thromboembolism-risk-assessment/{plural}/new"
       class="button"
-      data-variant="primary">New assessment</a
+      data-variant="primary"
     >
+      New assessment
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

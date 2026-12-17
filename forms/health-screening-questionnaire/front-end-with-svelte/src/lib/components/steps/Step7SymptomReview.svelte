@@ -1,6 +1,6 @@
 <script lang="ts">
   import Alert from '#lib/components/ui/Alert.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import { YES_NO } from '#lib/config/options.js';
@@ -72,6 +72,7 @@
   >
     <Select
       id="symptoms-symptomUnexplainedWeightLoss"
+      aria-describedby="symptoms-symptomUnexplainedWeightLoss-desc"
       label="Unexplained weight loss"
       bind:value={d.symptoms.symptomUnexplainedWeightLoss}
     >

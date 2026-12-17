@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -17,7 +17,12 @@
     inputId="cardiacNyhaClass"
     description="New York Heart Association functional class."
   >
-    <Select id="cardiacNyhaClass" label="NYHA cardiac class" bind:value={d.cardiacNyhaClass}>
+    <Select
+      id="cardiacNyhaClass"
+      aria-describedby="cardiacNyhaClass-desc"
+      label="NYHA cardiac class"
+      bind:value={d.cardiacNyhaClass}
+    >
       <option value="">Select…</option>
       <option value="I">Class I — no limitation</option>
       <option value="II">Class II — slight limitation</option>
@@ -27,7 +32,12 @@
   </Field>
 
   <Field label="ASA grade" inputId="asaGrade" description="ASA physical-status classification.">
-    <Select id="asaGrade" label="ASA grade" bind:value={d.asaGrade}>
+    <Select
+      id="asaGrade"
+      aria-describedby="asaGrade-desc"
+      label="ASA grade"
+      bind:value={d.asaGrade}
+    >
       <option value="">Select…</option>
       <option value="I">ASA I — healthy</option>
       <option value="II">ASA II — mild systemic disease</option>
@@ -50,6 +60,7 @@
     <Field label="eGFR" inputId="egfrMlMin" description="mL/min/1.73m².">
       <NumberInput
         id="egfrMlMin"
+        aria-describedby="egfrMlMin-desc"
         label="eGFR"
         min={0}
         max={150}
@@ -61,13 +72,13 @@
 
   <Field label="Other comorbidities">
     <CheckboxGroup label="Other comorbidities">
-      <label
-        ><CheckboxInput label="Pacemaker / ICD" bind:checked={d.pacemakerIcd} /> Pacemaker / ICD</label
-      >
-      <label
-        ><CheckboxInput label="Obstructive sleep apnoea" bind:checked={d.sleepApnoea} /> Obstructive sleep
-        apnoea</label
-      >
+      <label>
+        <CheckboxInput label="Pacemaker / ICD" bind:checked={d.pacemakerIcd} /> Pacemaker / ICD
+      </label>
+      <label>
+        <CheckboxInput label="Obstructive sleep apnoea" bind:checked={d.sleepApnoea} /> Obstructive sleep
+        apnoea
+      </label>
       <label><CheckboxInput label="Neutropenia" bind:checked={d.neutropenia} /> Neutropenia</label>
     </CheckboxGroup>
   </Field>

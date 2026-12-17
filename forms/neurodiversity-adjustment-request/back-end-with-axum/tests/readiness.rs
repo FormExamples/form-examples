@@ -4,9 +4,11 @@
 
 use axa_test::prelude::*;
 use neurodiversity_adjustment_request_axum_crate::{app::App, support::db};
+use serial_test::serial;
 
 /// `/_health/ready` asks `ctx.db`, so it must fail with the database gone.
 #[tokio::test]
+#[serial]
 async fn readiness_fails_when_the_database_stops_answering() {
     request::<App, _, _>(|request, ctx| async move {
         db(&ctx).close().await;

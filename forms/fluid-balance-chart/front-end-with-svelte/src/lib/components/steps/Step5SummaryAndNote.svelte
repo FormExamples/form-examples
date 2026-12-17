@@ -3,7 +3,7 @@
   import { calculateGrade } from '#lib/engine/fluid-balance-grader.js';
   import { fluidStatusLabel, fluidStatusColor, formatSignedMl } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const d = assessment.data;
@@ -39,9 +39,9 @@
         {#if grade.urineOutputRateMlPerKgPerHour === null}
           <span class="text-base-content/60">not computable (weight or hours missing)</span>
         {:else}
-          <strong class="text-base-content"
-            >{grade.urineOutputRateMlPerKgPerHour.toFixed(2)} mL/kg/h</strong
-          >
+          <strong class="text-base-content">
+            {grade.urineOutputRateMlPerKgPerHour.toFixed(2)} mL/kg/h
+          </strong>
         {/if}
       </div>
       <div class="text-base-content/60">

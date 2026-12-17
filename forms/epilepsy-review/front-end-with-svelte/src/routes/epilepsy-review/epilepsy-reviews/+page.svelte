@@ -90,9 +90,9 @@
         the shared engine. Select a row to open the review.
       </p>
     </div>
-    <a href="/epilepsy-review/epilepsy-reviews/new" class="button" data-variant="primary"
-      >New review</a
-    >
+    <a href="/epilepsy-review/epilepsy-reviews/new" class="button" data-variant="primary">
+      New review
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

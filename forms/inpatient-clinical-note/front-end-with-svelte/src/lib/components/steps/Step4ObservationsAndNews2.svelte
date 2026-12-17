@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import Select from '#lib/components/ui/Select.svelte';
@@ -63,7 +63,12 @@
     description="Scale 2 only for a prescribed target of 88–92% in confirmed hypercapnic respiratory failure."
     inputId="observations-spo2Scale"
   >
-    <Select id="observations-spo2Scale" label="SpO2 scale" bind:value={s.spo2Scale}>
+    <Select
+      id="observations-spo2Scale"
+      aria-describedby="observations-spo2Scale-desc"
+      label="SpO2 scale"
+      bind:value={s.spo2Scale}
+    >
       {#each options.spo2Scale as o (o.value)}
         <option value={o.value}>{o.label}</option>
       {/each}
@@ -108,6 +113,7 @@
   >
     <NumberInput
       id="observations-diastolicBloodPressure"
+      aria-describedby="observations-diastolicBloodPressure-desc"
       label="Diastolic blood pressure (mmHg)"
       min={0}
       max={200}
@@ -154,6 +160,7 @@
   >
     <NumberInput
       id="observations-news2Total"
+      aria-describedby="observations-news2Total-desc"
       label="NEWS2 total from the chart"
       min={0}
       max={20}
@@ -194,7 +201,12 @@
     description="A worsening trend raises the acuity band to at least Watch."
     inputId="observations-news2Trend"
   >
-    <Select id="observations-news2Trend" label="NEWS2 trend" bind:value={s.news2Trend}>
+    <Select
+      id="observations-news2Trend"
+      aria-describedby="observations-news2Trend-desc"
+      label="NEWS2 trend"
+      bind:value={s.news2Trend}
+    >
       <option value="">— Select —</option>
       {#each options.news2Trend as o (o.value)}
         <option value={o.value}>{o.label}</option>
@@ -209,6 +221,7 @@
   >
     <Select
       id="observations-news2Applicable"
+      aria-describedby="observations-news2Applicable-desc"
       label="Does NEWS2 apply to this patient?"
       bind:value={s.news2Applicable}
     >

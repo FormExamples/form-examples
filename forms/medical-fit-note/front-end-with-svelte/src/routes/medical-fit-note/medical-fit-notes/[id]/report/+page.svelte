@@ -64,8 +64,10 @@
         <Button data-variant="secondary" onclick={() => window.print()}>Print</Button>
         <Button
           data-variant="secondary"
-          onclick={() => goto(`/medical-fit-note/medical-fit-notes/${id}`)}>Edit</Button
+          onclick={() => goto(`/medical-fit-note/medical-fit-notes/${id}`)}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -79,8 +81,10 @@
             ? 'error'
             : 'info'}
         role="status"
-        data-testid="save-status">{store.saveMessage}</Alert
+        data-testid="save-status"
       >
+        {store.saveMessage}
+      </Alert>
     {/if}
 
     <Panel label="Fit note report" class="report-panel">
@@ -88,9 +92,9 @@
       <p class="subtle">Employee: {d.employeeName || '—'}</p>
 
       <p data-testid="approval-status">
-        <span class="rounded border px-3 py-1 font-semibold {approvalBadgeClass(r.approvalStatus)}"
-          >{approvalLabel(r.approvalStatus)}</span
-        >
+        <span class="rounded border px-3 py-1 font-semibold {approvalBadgeClass(r.approvalStatus)}">
+          {approvalLabel(r.approvalStatus)}
+        </span>
       </p>
       <p class="subtle">
         Advice: {adviceLabel(r.outcome) || 'not chosen'} · Period: {r.durationDays == null

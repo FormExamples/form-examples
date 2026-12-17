@@ -3,7 +3,7 @@
   import { calculatePtaFromThresholds } from '#lib/engine/rules.js';
   import type { EarThresholds } from '#lib/engine/types.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 

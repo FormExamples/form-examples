@@ -3,7 +3,7 @@
   import { calculateGrade } from '#lib/engine/anaesthetic-record-grader.js';
   import { statusLabel, statusColor } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextInput } from '@lilydesignsystem/svelte-headless';
   import Badge from '#lib/components/ui/Badge.svelte';
 
@@ -41,6 +41,7 @@
   >
     <TextInput
       id="signoff-anaesthetistSignature"
+      aria-describedby="signoff-anaesthetistSignature-desc"
       label="Anaesthetist signature"
       placeholder="Type full name to sign"
       required

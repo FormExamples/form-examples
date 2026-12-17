@@ -10,19 +10,23 @@
     //   status: "known" | "none-known" | "not-recorded" | "unavailable" | "omitted" | "not-applicable" (required) — rendered as data-status
     //   statusLabel: string (required) — the status in words; names the list, and is its one item unless status is known
     //   label: string (optional) — the accessible name, when it should differ from statusLabel
+    //   conflictLabel: string (optional) — shown instead of statusLabel when the status is "none-known" and the list holds an entry (HC-C17)
     //   children: slot (optional) — device-record-list-item items
     //   ...restProps — additional HTML attributes spread onto the <ul>.
     //
     // References:
     //   - FHIR DeviceUseStatement: https://hl7.org/fhir/R4/deviceusestatement.html
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import { warnMissingProp } from "../dev-warning";
+    import { recordListState, watchEntries } from "../record-list-state";
 
     let {
         class: className = "",
         status,
         statusLabel,
         label,
+        conflictLabel = undefined,
         children,
         ...restProps
     }: {
@@ -30,9 +34,34 @@
             "known" | "none-known" | "not-recorded" | "unavailable" | "omitted" | "not-applicable";
         statusLabel: string;
         label?: string;
+        /** Your words for a list that says none are known and holds an entry, shown instead of `statusLabel`; it never says both. */
+        conflictLabel?: string;
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["ul"],
+        "status" | "statusLabel" | "label" | "conflictLabel" | "children"
+    > = $props();
+
+    // "None known" beside an entry is never said (HC-C17): the entries are read from the page, and watched.
+    let list: HTMLUListElement;
+    let entries = $state(false);
+    $effect(() => {
+        if (status !== "none-known") {
+            entries = false;
+            return;
+        }
+        return watchEntries(list, "device-record-list", (found) => (entries = found));
+    });
+    const shown = $derived(recordListState({ status, statusLabel, conflictLabel, label }, entries));
+    $effect(() => {
+        if (shown.conflict)
+            warnMissingProp(
+                "DeviceRecordList",
+                "conflictLabel",
+                conflictLabel,
+                "It says none are known and holds an entry: only the entry is shown until you say so in words.",
+            );
+    });
 
     $effect(() => {
         warnMissingProp(
@@ -52,11 +81,12 @@
 
 <!-- DeviceRecordList.svelte -->
 <ul
-    class={`device-record-list ${className}`}
-    data-status={status}
-    aria-label={label ?? statusLabel}
+    bind:this={list}
+    class={["device-record-list", className]}
+    data-status={shown.status}
+    aria-label={shown.name}
     {...restProps}
 >
-    {#if status !== "known"}<li class="device-record-list-status">{statusLabel}</li>{/if}
+    {#if shown.showItem}<li class="device-record-list-status">{shown.words}</li>{/if}
     {@render children?.()}
 </ul>

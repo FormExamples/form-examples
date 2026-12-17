@@ -49,6 +49,7 @@
     //   - WAI-ARIA tooltip role: https://www.w3.org/TR/wai-aria-1.2/#tooltip
     //   - WAI-ARIA Tooltip Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     import { popoverState } from "../Popover/popover.js";
@@ -63,13 +64,12 @@
         label: string;
         open?: boolean;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "label" | "open" | "children"> = $props();
 </script>
 
 <!-- HoverCard.svelte -->
 <div
-    class={`hover-card ${className}`}
+    class={["hover-card", className]}
     role="tooltip"
     popover="manual"
     use:popoverState={open}

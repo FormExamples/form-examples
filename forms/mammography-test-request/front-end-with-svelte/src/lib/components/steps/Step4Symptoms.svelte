@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { CheckboxGroup, CheckboxInput } from '@lilydesignsystem/svelte-headless';
   import Alert from '#lib/components/ui/Alert.svelte';
@@ -17,20 +17,20 @@
     <CheckboxGroup label="Breast symptoms">
       <label><CheckboxInput label="Breast lump" bind:checked={d.symptomLump} /> Breast lump</label>
       <label><CheckboxInput label="Breast pain" bind:checked={d.symptomPain} /> Breast pain</label>
-      <label
-        ><CheckboxInput label="Nipple discharge" bind:checked={d.symptomNippleDischarge} /> Nipple discharge</label
-      >
-      <label
-        ><CheckboxInput label="Skin change" bind:checked={d.symptomSkinChange} /> Skin change (dimpling,
-        peau d’orange, erythema)</label
-      >
-      <label
-        ><CheckboxInput
+      <label>
+        <CheckboxInput label="Nipple discharge" bind:checked={d.symptomNippleDischarge} /> Nipple discharge
+      </label>
+      <label>
+        <CheckboxInput label="Skin change" bind:checked={d.symptomSkinChange} /> Skin change (dimpling,
+        peau d’orange, erythema)
+      </label>
+      <label>
+        <CheckboxInput
           label="New nipple inversion / retraction"
           bind:checked={d.symptomNippleInversion}
         />
-        New nipple inversion / retraction</label
-      >
+        New nipple inversion / retraction
+      </label>
     </CheckboxGroup>
   </Field>
 

@@ -58,9 +58,10 @@
     // References:
     //   - WAI-ARIA Dialog (Modal) Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
-    import { modalDialog } from "../Dialog/modal.js";
+    import { modalDialog, popupTakesEscape } from "../Dialog/modal.js";
 
     let {
         class: className = "",
@@ -78,15 +79,18 @@
         side?: "left" | "right" | "top" | "bottom";
         /** Sheet content. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["dialog"], "label" | "open" | "side" | "children"> = $props();
 
     $effect(() =>
         warnMissingName("Sheet", label, restProps["aria-label"], restProps["aria-labelledby"]),
     );
 
     function onkeydown(event: KeyboardEvent) {
-        if (event.key === "Escape" && !event.defaultPrevented) {
+        if (
+            event.key === "Escape" &&
+            !event.defaultPrevented &&
+            !popupTakesEscape(event.currentTarget as Element)
+        ) {
             event.preventDefault();
             open = false;
         }
@@ -95,7 +99,9 @@
         event.preventDefault();
         open = false;
     }
-    function onclose() {
+    // A dialog already taken out of the page closes late: its close event must not reach the binding (P85-T19).
+    function onclose(event: Event) {
+        if (!(event.currentTarget as Element).isConnected) return;
         open = false;
     }
     // Open as a real modal, then make sure focus is inside: showModal() already moves it in a browser, the
@@ -110,7 +116,7 @@
 <!-- Sheet.svelte -->
 {#if open}
     <dialog
-        class={`sheet ${className}`}
+        class={["sheet", className]}
         aria-label={label}
         aria-modal="true"
         tabindex="-1"

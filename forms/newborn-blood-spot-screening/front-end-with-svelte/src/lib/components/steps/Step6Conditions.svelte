@@ -9,7 +9,7 @@
     resultClassLabel
   } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
 
   const conditions = assessment.data.conditions;
@@ -68,8 +68,10 @@
       <span
         class="ml-2 inline-block rounded-full border px-2 py-0.5 text-xs font-bold {resultClassColor(
           'suspected'
-        )}">{resultClassLabel('suspected')}</span
+        )}"
       >
+        {resultClassLabel('suspected')}
+      </span>
     </p>
   {/if}
 </Fieldset>

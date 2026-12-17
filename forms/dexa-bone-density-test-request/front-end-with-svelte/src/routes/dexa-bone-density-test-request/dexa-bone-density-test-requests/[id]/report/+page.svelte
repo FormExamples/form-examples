@@ -90,8 +90,9 @@
           data-variant="secondary"
           onclick={() =>
             goto(`/dexa-bone-density-test-request/dexa-bone-density-test-requests/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>

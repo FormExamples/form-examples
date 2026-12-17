@@ -106,8 +106,10 @@
     <a
       href="/dexa-bone-density-test-request/dexa-bone-density-test-requests/new"
       class="button"
-      data-variant="primary">New request</a
+      data-variant="primary"
     >
+      New request
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

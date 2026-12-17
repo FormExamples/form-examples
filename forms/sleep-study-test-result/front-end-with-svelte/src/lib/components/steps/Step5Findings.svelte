@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import { CheckboxGroup, CheckboxInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -22,7 +22,12 @@
     inputId="osaSeverity"
     description="AASM band derived from AHI: none <5, mild 5 to <15, moderate 15 to <30, severe >=30."
   >
-    <Select id="osaSeverity" label="OSA severity" bind:value={d.osaSeverity}>
+    <Select
+      id="osaSeverity"
+      aria-describedby="osaSeverity-desc"
+      label="OSA severity"
+      bind:value={d.osaSeverity}
+    >
       <option value="">Select…</option>
       <option value="none">None</option>
       <option value="mild">Mild</option>
@@ -33,30 +38,31 @@
 
   <Field label="Structured findings">
     <CheckboxGroup label="Structured findings">
-      <label
-        ><CheckboxInput label="Obstructive sleep apnoea" bind:checked={d.obstructiveSleepApnoea} /> Obstructive
-        sleep apnoea</label
-      >
-      <label
-        ><CheckboxInput label="Central sleep apnoea" bind:checked={d.centralSleepApnoea} /> Central sleep
-        apnoea</label
-      >
-      <label
-        ><CheckboxInput label="Periodic limb movements" bind:checked={d.periodicLimbMovements} /> Periodic
-        limb movements</label
-      >
-      <label
-        ><CheckboxInput
+      <label>
+        <CheckboxInput label="Obstructive sleep apnoea" bind:checked={d.obstructiveSleepApnoea} /> Obstructive
+        sleep apnoea
+      </label>
+      <label>
+        <CheckboxInput label="Central sleep apnoea" bind:checked={d.centralSleepApnoea} /> Central sleep
+        apnoea
+      </label>
+      <label>
+        <CheckboxInput label="Periodic limb movements" bind:checked={d.periodicLimbMovements} /> Periodic
+        limb movements
+      </label>
+      <label>
+        <CheckboxInput
           label="Nocturnal hypoventilation"
           bind:checked={d.nocturnalHypoventilation}
-        /> Nocturnal hypoventilation</label
-      >
-      <label
-        ><CheckboxInput label="Significant desaturation" bind:checked={d.significantDesaturation} /> Significant
-        desaturation</label
-      >
-      <label><CheckboxInput label="Normal study" bind:checked={d.normalStudy} /> Normal study</label
-      >
+        /> Nocturnal hypoventilation
+      </label>
+      <label>
+        <CheckboxInput label="Significant desaturation" bind:checked={d.significantDesaturation} /> Significant
+        desaturation
+      </label>
+      <label>
+        <CheckboxInput label="Normal study" bind:checked={d.normalStudy} /> Normal study
+      </label>
     </CheckboxGroup>
   </Field>
 

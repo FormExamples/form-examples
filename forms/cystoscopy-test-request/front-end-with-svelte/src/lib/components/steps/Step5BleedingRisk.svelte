@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { CheckboxGroup, CheckboxInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import Alert from '#lib/components/ui/Alert.svelte';
@@ -16,18 +16,18 @@
 
   <Field label="Bleeding-risk factors">
     <CheckboxGroup label="Bleeding-risk factors">
-      <label
-        ><CheckboxInput label="Taking anticoagulant" bind:checked={b.takingAnticoagulant} /> Taking an
-        anticoagulant</label
-      >
-      <label
-        ><CheckboxInput label="Taking antiplatelet" bind:checked={b.takingAntiplatelet} /> Taking an antiplatelet
-        agent</label
-      >
-      <label
-        ><CheckboxInput label="Previous bladder cancer" bind:checked={b.previousBladderCancer} /> Previous
-        bladder cancer</label
-      >
+      <label>
+        <CheckboxInput label="Taking anticoagulant" bind:checked={b.takingAnticoagulant} /> Taking an
+        anticoagulant
+      </label>
+      <label>
+        <CheckboxInput label="Taking antiplatelet" bind:checked={b.takingAntiplatelet} /> Taking an antiplatelet
+        agent
+      </label>
+      <label>
+        <CheckboxInput label="Previous bladder cancer" bind:checked={b.previousBladderCancer} /> Previous
+        bladder cancer
+      </label>
     </CheckboxGroup>
   </Field>
 

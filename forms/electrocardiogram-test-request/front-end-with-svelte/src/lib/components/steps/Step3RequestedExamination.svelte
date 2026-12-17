@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -19,7 +19,13 @@
     required
     description="The recommended type depends on the indication (AHA/ACC ECG-use guidance)."
   >
-    <Select id="ecgType" label="ECG type" bind:value={d.ecgType} required>
+    <Select
+      id="ecgType"
+      aria-describedby="ecgType-desc"
+      label="ECG type"
+      bind:value={d.ecgType}
+      required
+    >
       <option value="">Select…</option>
       <option value="resting-12-lead">Resting 12-lead</option>
       <option value="exercise-stress">Exercise stress</option>
@@ -61,6 +67,7 @@
   >
     <TextAreaInput
       id="clinicalQuestion"
+      aria-describedby="clinicalQuestion-desc"
       label="Specific clinical question"
       rows={3}
       placeholder="e.g. Is there evidence of ischaemia? Please risk-stratify."

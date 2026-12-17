@@ -88,8 +88,10 @@
     <a
       href="/employee-satisfaction-survey/employee-satisfaction-surveys/new"
       class="button"
-      data-variant="primary">New survey</a
+      data-variant="primary"
     >
+      New survey
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

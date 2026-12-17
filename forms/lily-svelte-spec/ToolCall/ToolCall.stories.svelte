@@ -14,7 +14,7 @@
     name="Default"
     tags={["autodocs", "!dev"]}
 >
-    <ToolCall label="ToolCall example">
+    <ToolCall>
         <span>ToolCall example</span>
     </ToolCall>
 </Story>

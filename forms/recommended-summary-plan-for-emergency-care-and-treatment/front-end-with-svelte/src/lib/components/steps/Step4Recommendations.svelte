@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -19,6 +19,7 @@
   >
     <Select
       id="recommendations-priorityBalance"
+      aria-describedby="recommendations-priorityBalance-desc"
       label="Balance of priorities"
       required
       bind:value={r.priorityBalance}

@@ -36,9 +36,9 @@
           >
             {#snippet row(intervention: Intervention)}
               <label class="list-cell block sm:col-span-2">
-                <span class="mb-1 block text-sm font-medium text-base-content/80"
-                  >Planned intervention</span
-                >
+                <span class="mb-1 block text-sm font-medium text-base-content/80">
+                  Planned intervention
+                </span>
                 <TextAreaInput
                   label="Planned intervention"
                   rows={2}
@@ -47,8 +47,9 @@
                 />
               </label>
               <label class="list-cell block">
-                <span class="mb-1 block text-sm font-medium text-base-content/80">Carried out?</span
-                >
+                <span class="mb-1 block text-sm font-medium text-base-content/80">
+                  Carried out?
+                </span>
                 <Select label="Carried out" bind:value={intervention.carriedOut}>
                   <option value="">— Select —</option>
                   <option value="yes">Carried out</option>

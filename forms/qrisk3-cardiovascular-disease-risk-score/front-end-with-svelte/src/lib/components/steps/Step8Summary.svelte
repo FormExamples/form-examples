@@ -3,7 +3,7 @@
   import { calculateQrisk3Grade } from '#lib/engine/qrisk3-grader.js';
   import { riskBandLabel, riskBandColor } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Badge from '#lib/components/ui/Badge.svelte';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 

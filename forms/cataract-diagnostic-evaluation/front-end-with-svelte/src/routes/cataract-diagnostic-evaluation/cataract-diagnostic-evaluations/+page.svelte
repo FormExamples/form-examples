@@ -5,7 +5,7 @@
   // severity rather than alphabetically.
   import Alert from '#lib/components/ui/Alert.svelte';
   import { Button, TextInput } from '@lilydesignsystem/svelte-headless';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
   import { sampleEvaluations } from '#lib/data/sample-reports.js';
   import { LOCS_III_SEVERITY_LABELS, SURGICAL_CANDIDACY_LABELS } from '#lib/engine/grader.js';
@@ -175,8 +175,9 @@
                 : undefined}
             >
               {#if column.key}
-                <button type="button" onclick={() => toggleSort(column.key!)}>{column.label}</button
-                >
+                <button type="button" onclick={() => toggleSort(column.key!)}>
+                  {column.label}
+                </button>
               {:else}
                 {column.label}
               {/if}
@@ -190,17 +191,18 @@
             <td class="data-table-td">{row.assessmentDate}</td>
             <td class="data-table-td">{row.patient}</td>
             <td class="data-table-td">{row.nhs}</td>
-            <td class="data-table-td"
-              >{LOCS_III_SEVERITY_LABELS[row.locsIIISeverityRight] ?? '—'}</td
-            >
-            <td class="data-table-td">{LOCS_III_SEVERITY_LABELS[row.locsIIISeverityLeft] ?? '—'}</td
-            >
-            <td class="data-table-td"
-              >{SURGICAL_CANDIDACY_LABELS[row.computedSurgicalCandidacy] ?? '—'}</td
-            >
-            <td class="data-table-td"
-              >{SURGICAL_CANDIDACY_LABELS[row.finalSurgicalCandidacy] ?? '—'}</td
-            >
+            <td class="data-table-td">
+              {LOCS_III_SEVERITY_LABELS[row.locsIIISeverityRight] ?? '—'}
+            </td>
+            <td class="data-table-td">
+              {LOCS_III_SEVERITY_LABELS[row.locsIIISeverityLeft] ?? '—'}
+            </td>
+            <td class="data-table-td">
+              {SURGICAL_CANDIDACY_LABELS[row.computedSurgicalCandidacy] ?? '—'}
+            </td>
+            <td class="data-table-td">
+              {SURGICAL_CANDIDACY_LABELS[row.finalSurgicalCandidacy] ?? '—'}
+            </td>
             <td class="data-table-td">
               {row.flags.length === 0 ? '—' : row.flags.map((f) => titleCase(f)).join(', ')}
             </td>

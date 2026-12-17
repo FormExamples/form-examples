@@ -74,8 +74,10 @@
           onclick={() =>
             goto(
               `/quick-sequential-organ-failure-assessment/quick-sequential-organ-failure-assessments/${id}`
-            )}>Edit</Button
+            )}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -122,17 +124,19 @@
         <tbody>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">Respiratory rate &ge; 22/min</td>
-            <td class="py-2 pr-4"
-              >{data.respiratory.respiratoryRate === null
+            <td class="py-2 pr-4">
+              {data.respiratory.respiratoryRate === null
                 ? 'Not recorded'
-                : `${data.respiratory.respiratoryRate} breaths/min`}</td
-            >
+                : `${data.respiratory.respiratoryRate} breaths/min`}
+            </td>
             <td class="py-2">
               <span
                 class="rounded-full border px-2 py-0.5 text-xs font-bold {pointColor(
                   result.respiratoryRatePoint
-                )}">{result.respiratoryRatePoint}</span
+                )}"
               >
+                {result.respiratoryRatePoint}
+              </span>
             </td>
           </tr>
           <tr class="border-b border-base-200">
@@ -142,23 +146,27 @@
               <span
                 class="rounded-full border px-2 py-0.5 text-xs font-bold {pointColor(
                   result.mentationPoint
-                )}">{result.mentationPoint}</span
+                )}"
               >
+                {result.mentationPoint}
+              </span>
             </td>
           </tr>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">Systolic BP &le; 100 mmHg</td>
-            <td class="py-2 pr-4"
-              >{data.circulation.systolicBloodPressure === null
+            <td class="py-2 pr-4">
+              {data.circulation.systolicBloodPressure === null
                 ? 'Not recorded'
-                : `${data.circulation.systolicBloodPressure} mmHg`}</td
-            >
+                : `${data.circulation.systolicBloodPressure} mmHg`}
+            </td>
             <td class="py-2">
               <span
                 class="rounded-full border px-2 py-0.5 text-xs font-bold {pointColor(
                   result.systolicBloodPressurePoint
-                )}">{result.systolicBloodPressurePoint}</span
+                )}"
               >
+                {result.systolicBloodPressurePoint}
+              </span>
             </td>
           </tr>
         </tbody>

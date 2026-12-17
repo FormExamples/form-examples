@@ -62,8 +62,9 @@
         data-variant="secondary"
         onclick={() =>
           goto(`/united-kingdom-lasting-power-of-attorney-for-financial-decisions/${plural}/${id}`)}
-        >Edit</Button
       >
+        Edit
+      </Button>
     </div>
   </div>
 </header>
@@ -179,17 +180,17 @@
       <ul class="list-disc space-y-1 pl-5 text-sm text-base-content/80">
         {#each data.attorneys as a (a.person.id)}
           <li>
-            <strong
-              >{[a.person.title, a.person.firstNames, a.person.lastName]
-                .filter(Boolean)
-                .join(' ')}</strong
-            >
+            <strong>
+              {[a.person.title, a.person.firstNames, a.person.lastName].filter(Boolean).join(' ')}
+            </strong>
             {#if a.person.isTrustCorporation}<span
-                class="ml-1 rounded bg-base-300 px-1.5 py-0.5 text-xs">trust corporation</span
-              >{/if}
+                class="ml-1 rounded bg-base-300 px-1.5 py-0.5 text-xs"
+              >
+                trust corporation
+              </span>{/if}
             {#if a.person.dateOfBirth}<span class="opacity-70">
-                — born {a.person.dateOfBirth}</span
-              >{/if}
+                — born {a.person.dateOfBirth}
+              </span>{/if}
           </li>
         {/each}
       </ul>

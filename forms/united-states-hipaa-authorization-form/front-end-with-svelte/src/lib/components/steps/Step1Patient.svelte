@@ -1,7 +1,7 @@
 <script lang="ts">
   import { authorization } from '#lib/stores/authorization.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextInput } from '@lilydesignsystem/svelte-headless';
   import DateInput from '#lib/components/ui/DateInput.svelte';
 
@@ -44,7 +44,7 @@
   </Field>
 
   <Field label="State" required inputId="patient-state">
-    <TextInput id="patient-state" label="State" maxlength="2" required bind:value={d.state} />
+    <TextInput id="patient-state" label="State" maxlength={2} required bind:value={d.state} />
   </Field>
 
   <Field label="ZIP" required inputId="patient-zipCode">

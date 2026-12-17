@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
@@ -38,6 +38,7 @@
   >
     <TextInput
       id="signoff-overrideReason"
+      aria-describedby="signoff-overrideReason-desc"
       label="Override reason"
       bind:value={d.signoff.overrideReason}
     />
@@ -71,6 +72,7 @@
   >
     <TextInput
       id="signoff-signedByName"
+      aria-describedby="signoff-signedByName-desc"
       label="Signed by"
       bind:value={d.signoff.signedByName}
       required

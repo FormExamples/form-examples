@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { CheckboxGroup, CheckboxInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import Alert from '#lib/components/ui/Alert.svelte';
@@ -23,28 +23,28 @@
 
   <Field label="Structured findings">
     <CheckboxGroup label="Structured findings">
-      <label
-        ><CheckboxInput label="Mass or lesion" bind:checked={d.massOrLesion} /> Mass or lesion</label
-      >
+      <label>
+        <CheckboxInput label="Mass or lesion" bind:checked={d.massOrLesion} /> Mass or lesion
+      </label>
       <label><CheckboxInput label="Haemorrhage" bind:checked={d.haemorrhage} /> Haemorrhage</label>
       <label><CheckboxInput label="Infarct" bind:checked={d.infarct} /> Infarct</label>
-      <label
-        ><CheckboxInput label="Demyelination" bind:checked={d.demyelination} /> Demyelination</label
-      >
-      <label
-        ><CheckboxInput label="Disc herniation" bind:checked={d.discHerniation} /> Disc herniation</label
-      >
-      <label
-        ><CheckboxInput label="Cord / cauda-equina compression" bind:checked={d.cordCompression} /> Cord
-        / cauda-equina compression</label
-      >
-      <label
-        ><CheckboxInput label="Infection / inflammation" bind:checked={d.infectionInflammation} /> Infection
-        / inflammation</label
-      >
-      <label
-        ><CheckboxInput label="Incidental finding" bind:checked={d.incidentalFinding} /> Incidental finding</label
-      >
+      <label>
+        <CheckboxInput label="Demyelination" bind:checked={d.demyelination} /> Demyelination
+      </label>
+      <label>
+        <CheckboxInput label="Disc herniation" bind:checked={d.discHerniation} /> Disc herniation
+      </label>
+      <label>
+        <CheckboxInput label="Cord / cauda-equina compression" bind:checked={d.cordCompression} /> Cord
+        / cauda-equina compression
+      </label>
+      <label>
+        <CheckboxInput label="Infection / inflammation" bind:checked={d.infectionInflammation} /> Infection
+        / inflammation
+      </label>
+      <label>
+        <CheckboxInput label="Incidental finding" bind:checked={d.incidentalFinding} /> Incidental finding
+      </label>
     </CheckboxGroup>
   </Field>
 

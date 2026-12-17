@@ -67,8 +67,10 @@
           onclick={() =>
             goto(
               `/united-kingdom-last-will-and-testament/united-kingdom-last-will-and-testaments/${id}`
-            )}>Edit</Button
+            )}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>

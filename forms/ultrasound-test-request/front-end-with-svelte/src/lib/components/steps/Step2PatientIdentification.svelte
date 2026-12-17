@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { CheckboxInput, DateInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -40,6 +40,7 @@
   >
     <NumberInput
       id="bodyMassIndex"
+      aria-describedby="bodyMassIndex-desc"
       label="Body mass index"
       min={10}
       max={80}
@@ -49,9 +50,9 @@
   </Field>
 
   <Field label="Access needs">
-    <label
-      ><CheckboxInput label="Interpreter required" bind:checked={d.patient.interpreterRequired} /> Interpreter
-      required</label
-    >
+    <label>
+      <CheckboxInput label="Interpreter required" bind:checked={d.patient.interpreterRequired} /> Interpreter
+      required
+    </label>
   </Field>
 </Fieldset>

@@ -65,8 +65,10 @@
           onclick={() =>
             goto(
               `/united-kingdom-vehicle-registration-application/vehicle-registration-applications/${id}`
-            )}>Edit</Button
+            )}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -105,10 +107,10 @@
         </p>
       {:else if result.validityClass === 'needs-supporting-documents'}
         <p class="text-sm text-base-content/80">
-          All details are present, but the application <strong
-            >needs supporting documents or payment</strong
-          >. Enclose the evidence and fee listed below, then post it to the DVLA. The DVLA may
-          inspect the vehicle and decides every application.
+          All details are present, but the application <strong>
+            needs supporting documents or payment
+          </strong>. Enclose the evidence and fee listed below, then post it to the DVLA. The DVLA
+          may inspect the vehicle and decides every application.
         </p>
       {:else}
         <p class="text-sm text-base-content/80">

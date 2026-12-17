@@ -30,6 +30,7 @@
     // References:
     //   - HTML tr element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/tr
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -39,13 +40,12 @@
     }: {
         /** DataTableTD cells or header cells for this row. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["tr"], "children"> = $props();
 </script>
 
 <!-- DataTableRow.svelte -->
 <tr
-    class={`data-table-row ${className}`}
+    class={["data-table-row", className]}
     {...restProps}
 >
     {@render children?.()}

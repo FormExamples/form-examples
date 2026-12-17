@@ -100,9 +100,9 @@
         engine. Select a row to open the response.
       </p>
     </div>
-    <a href="/cardiology-response/cardiology-responses/new" class="button" data-variant="primary"
-      >New response</a
-    >
+    <a href="/cardiology-response/cardiology-responses/new" class="button" data-variant="primary">
+      New response
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

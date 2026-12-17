@@ -2,7 +2,7 @@
   // YesNoQuestion — Lily-shaped convenience that wraps Field + RadioGroup
   // emitting Lily class names (radio-group, radio-input).
   import type { YesNo } from '#lib/engine/types.js';
-  import Field from './Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup } from '@lilydesignsystem/svelte-headless';
 
   let {

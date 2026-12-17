@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -28,7 +28,12 @@
     description="Any value other than none raises a delusional-content flag."
     inputId="thought-delusions"
   >
-    <Select id="thought-delusions" label="Delusional content" bind:value={t.delusions}>
+    <Select
+      id="thought-delusions"
+      aria-describedby="thought-delusions-desc"
+      label="Delusional content"
+      bind:value={t.delusions}
+    >
       <option value="">— Select —</option>
       <option value="none">None</option>
       <option value="persecutory">Persecutory</option>
@@ -52,7 +57,12 @@
     description="Active ideation raises a high-priority flag; passive raises a moderate flag."
     inputId="thought-suicidalIdeation"
   >
-    <Select id="thought-suicidalIdeation" label="Suicidal ideation" bind:value={t.suicidalIdeation}>
+    <Select
+      id="thought-suicidalIdeation"
+      aria-describedby="thought-suicidalIdeation-desc"
+      label="Suicidal ideation"
+      bind:value={t.suicidalIdeation}
+    >
       <option value="">— Select —</option>
       <option value="none">None</option>
       <option value="passive">Passive</option>
@@ -68,6 +78,7 @@
   >
     <Select
       id="thought-homicidalIdeation"
+      aria-describedby="thought-homicidalIdeation-desc"
       label="Homicidal ideation"
       bind:value={t.homicidalIdeation}
     >
@@ -83,7 +94,12 @@
     description="Recent acts raise a high-priority flag; thoughts raise a moderate flag."
     inputId="thought-selfHarmThoughts"
   >
-    <Select id="thought-selfHarmThoughts" label="Self-harm" bind:value={t.selfHarmThoughts}>
+    <Select
+      id="thought-selfHarmThoughts"
+      aria-describedby="thought-selfHarmThoughts-desc"
+      label="Self-harm"
+      bind:value={t.selfHarmThoughts}
+    >
       <option value="">— Select —</option>
       <option value="none">None</option>
       <option value="thoughts">Thoughts of self-harm</option>

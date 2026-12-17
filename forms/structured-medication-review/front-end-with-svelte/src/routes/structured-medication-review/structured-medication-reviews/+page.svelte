@@ -104,8 +104,10 @@
     <a
       href="/structured-medication-review/structured-medication-reviews/new"
       class="button"
-      data-variant="primary">New review</a
+      data-variant="primary"
     >
+      New review
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

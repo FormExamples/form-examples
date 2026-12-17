@@ -50,13 +50,14 @@
     //
     // Claude rules:
     //   - Headless: no CSS, no styles — consumer provides all styling
-    //   - Generates a unique heading ID via Math.random() for aria-labelledby
+    //   - Generates a unique heading ID via $props.id() for aria-labelledby
     //   - Consumer should call element.focus() after form submission to direct attention
     //
     // References:
     //   - GOV.UK Error Summary: https://design-system.service.gov.uk/components/error-summary/
     //   - WAI-ARIA Alert Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/alert/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -69,15 +70,14 @@
         title: string;
         /** Error list content. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "title" | "children"> = $props();
 
     const uid = $props.id();
     const titleId = `error-summary-${uid}`;
 </script>
 
 <div
-    class={`error-summary ${className}`}
+    class={["error-summary", className]}
     role="alert"
     aria-labelledby={titleId}
     tabindex="-1"

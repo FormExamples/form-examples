@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, RadioGroup, TextInput } from '@lilydesignsystem/svelte-headless';
   import Alert from '#lib/components/ui/Alert.svelte';
 
@@ -45,76 +45,76 @@
   <h3 class="step-subhead">Correspondence</h3>
   <Field label="Do you consent to electronic correspondence (email)?" required>
     <RadioGroup label="Electronic correspondence?">
-      <label
-        ><input
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="electronicCorrespondenceConsent"
           value="yes"
           bind:group={a.electronicCorrespondenceConsent}
           required
-        /> Yes</label
-      >
-      <label
-        ><input
+        /> Yes
+      </label>
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="electronicCorrespondenceConsent"
           value="no"
           bind:group={a.electronicCorrespondenceConsent}
           required
-        /> No</label
-      >
+        /> No
+      </label>
     </RadioGroup>
   </Field>
 
   {#if a.electronicCorrespondenceConsent === 'yes'}
     <Field label="Contact preference from DVLA" required>
       <RadioGroup label="DVLA contact preference">
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="dvlaContactPreference"
             value="email"
             bind:group={a.dvlaContactPreference}
             required
-          /> Email</label
-        >
-        <label
-          ><input
+          /> Email
+        </label>
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="dvlaContactPreference"
             value="sms"
             bind:group={a.dvlaContactPreference}
             required
-          /> SMS (Text)</label
-        >
+          /> SMS (Text)
+        </label>
       </RadioGroup>
     </Field>
     <Field label="Contact preference from a healthcare professional on behalf of DVLA" required>
       <RadioGroup label="Healthcare contact preference">
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="healthcareContactPreference"
             value="email"
             bind:group={a.healthcareContactPreference}
             required
-          /> Email</label
-        >
-        <label
-          ><input
+          /> Email
+        </label>
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="healthcareContactPreference"
             value="sms"
             bind:group={a.healthcareContactPreference}
             required
-          /> SMS (Text)</label
-        >
+          /> SMS (Text)
+        </label>
       </RadioGroup>
     </Field>
   {/if}

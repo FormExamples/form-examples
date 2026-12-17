@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
 
   const v = assessment.data.vte;
@@ -15,7 +15,12 @@
     description="“Not done” raises a high-priority safety flag (NICE NG89)."
     inputId="vte-vteStatus"
   >
-    <Select id="vte-vteStatus" label="VTE assessment status" bind:value={v.vteStatus}>
+    <Select
+      id="vte-vteStatus"
+      aria-describedby="vte-vteStatus-desc"
+      label="VTE assessment status"
+      bind:value={v.vteStatus}
+    >
       <option value="">— Select —</option>
       <option value="assessed">Assessed</option>
       <option value="not-required">Not required</option>

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -19,16 +19,16 @@
   <Field label="Any previous treatment?">
     <RadioGroup label="Any previous treatment?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="previousTreatment"
             value={opt.value}
             bind:group={t.previousTreatment}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -47,16 +47,16 @@
   <Field label="Previous detox?">
     <RadioGroup label="Previous detox?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="previousDetox"
             value={opt.value}
             bind:group={t.previousDetox}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -74,16 +74,16 @@
   <Field label="Previous rehab?">
     <RadioGroup label="Previous rehab?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="previousRehab"
             value={opt.value}
             bind:group={t.previousRehab}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -101,16 +101,16 @@
   <Field label="Previous counselling?">
     <RadioGroup label="Previous counselling?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="previousCounselling"
             value={opt.value}
             bind:group={t.previousCounselling}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -130,16 +130,16 @@
   <Field label="Previous medication-assisted treatment?">
     <RadioGroup label="Previous medication-assisted treatment?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="previousMedicationAssisted"
             value={opt.value}
             bind:group={t.previousMedicationAssisted}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -160,16 +160,16 @@
   <Field label="Attended self-help groups?">
     <RadioGroup label="Attended self-help groups?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="selfHelpGroups"
             value={opt.value}
             bind:group={t.selfHelpGroups}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

@@ -35,8 +35,9 @@
           <span class="font-semibold">{item.num}.</span>
           <span
             class="mr-1 rounded bg-base-200 px-1.5 py-0.5 text-xs font-semibold text-base-content/70"
-            >{item.subscale}</span
           >
+            {item.subscale}
+          </span>
           {item.text}
         </legend>
         <div class="mt-2 flex flex-wrap gap-4">

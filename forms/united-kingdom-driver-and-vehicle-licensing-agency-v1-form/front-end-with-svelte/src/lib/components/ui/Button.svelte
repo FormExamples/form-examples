@@ -18,6 +18,6 @@
   } = $props();
 </script>
 
-<button class={`button ${className}`} {type} {disabled} aria-label={label} {onclick} {...restProps}
-  >{@render children?.()}</button
->
+<button class={`button ${className}`} {type} {disabled} aria-label={label} {onclick} {...restProps}>
+  {@render children?.()}
+</button>

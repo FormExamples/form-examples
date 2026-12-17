@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -21,6 +21,7 @@
   >
     <NumberInput
       id="fraxMajorFracturePercent"
+      aria-describedby="fraxMajorFracturePercent-desc"
       label="FRAX 10-year major-fracture probability (%)"
       min={0}
       max={100}
@@ -31,24 +32,24 @@
 
   <Field label="High-acuity factors">
     <CheckboxGroup label="High-acuity factors">
-      <label
-        ><CheckboxInput
+      <label>
+        <CheckboxInput
           label="Previous fragility fracture"
           bind:checked={d.riskFactors.previousFragilityFracture}
-        /> Previous fragility fracture</label
-      >
-      <label
-        ><CheckboxInput
+        /> Previous fragility fracture
+      </label>
+      <label>
+        <CheckboxInput
           label="Long-term high-dose steroids"
           bind:checked={d.riskFactors.longTermSteroids}
-        /> Long-term high-dose steroids</label
-      >
-      <label
-        ><CheckboxInput
+        /> Long-term high-dose steroids
+      </label>
+      <label>
+        <CheckboxInput
           label="Parental hip fracture"
           bind:checked={d.riskFactors.parentalHipFracture}
-        /> Parental hip fracture</label
-      >
+        /> Parental hip fracture
+      </label>
     </CheckboxGroup>
   </Field>
 
@@ -73,6 +74,7 @@
   >
     <NumberInput
       id="weightKg"
+      aria-describedby="weightKg-desc"
       label="Weight (kg)"
       min={0}
       max={400}

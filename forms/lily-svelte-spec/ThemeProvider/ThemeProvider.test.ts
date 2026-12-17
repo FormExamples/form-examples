@@ -75,4 +75,15 @@ describe("ThemeProvider", () => {
         });
         expect(container.textContent).toBe("hello");
     });
+
+    test("skips null and undefined token values when flattening", () => {
+        const { container } = render(Subject, {
+            theme: { primary: "#fff", empty: null, missing: undefined } as any,
+            children: snippet("x"),
+        });
+        const root = container.querySelector(".theme-provider") as HTMLElement;
+        expect(root.style.getPropertyValue("--theme-primary")).toBe("#fff");
+        expect(root.style.getPropertyValue("--theme-empty")).toBe("");
+        expect(root.style.getPropertyValue("--theme-missing")).toBe("");
+    });
 });

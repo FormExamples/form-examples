@@ -8,7 +8,7 @@
     formatDiameter
   } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const r = assessment.data.result;
@@ -31,9 +31,9 @@
       >
         {categoryLabel(grade.category)}
       </span>
-      <span class="text-sm text-base-content/70"
-        >{surveillanceBandLabel(grade.surveillanceBand)}</span
-      >
+      <span class="text-sm text-base-content/70">
+        {surveillanceBandLabel(grade.surveillanceBand)}
+      </span>
     </span>
   </Field>
 

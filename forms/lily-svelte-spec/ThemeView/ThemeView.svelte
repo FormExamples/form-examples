@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // ThemeView component
     //
     // A headless display component that shows the current theme name as inline
@@ -48,13 +49,12 @@
         label?: string;
         /** Theme value to display. */
         value: string;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["span"], "label" | "value"> = $props();
 </script>
 
 <!-- ThemeView.svelte -->
 <span
-    class={`theme-view ${className}`}
+    class={["theme-view", className]}
     {...restProps}
     >{#if label}<span class="screen-reader-span">{`${label} `}</span>{/if}{value}</span
 >

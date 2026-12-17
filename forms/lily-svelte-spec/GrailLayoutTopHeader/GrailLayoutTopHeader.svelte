@@ -19,6 +19,7 @@
     // Claude rules:
     //   - Headless: no CSS, no styles — consumer provides all styling
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -27,13 +28,12 @@
         ...restProps
     }: {
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["header"], "children"> = $props();
 </script>
 
 <!-- GrailLayoutTopHeader.svelte -->
 <header
-    class={`grail-layout-top-header ${className}`}
+    class={["grail-layout-top-header", className]}
     {...restProps}
 >
     {@render children?.()}

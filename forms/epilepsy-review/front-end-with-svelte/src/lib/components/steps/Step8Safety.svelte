@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
 
   const s = assessment.data.safety;
@@ -24,7 +24,12 @@
     description="Driving while not DVLA-eligible raises a driving-safety flag."
     inputId="safety-currentlyDriving"
   >
-    <Select id="safety-currentlyDriving" label="Currently driving" bind:value={s.currentlyDriving}>
+    <Select
+      id="safety-currentlyDriving"
+      aria-describedby="safety-currentlyDriving-desc"
+      label="Currently driving"
+      bind:value={s.currentlyDriving}
+    >
       <option value="">— Select —</option>
       <option value="yes">Yes</option>
       <option value="no">No</option>

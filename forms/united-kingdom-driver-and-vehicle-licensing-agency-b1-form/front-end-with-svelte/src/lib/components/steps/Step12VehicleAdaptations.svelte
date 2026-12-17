@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup } from '@lilydesignsystem/svelte-headless';
   import Alert from '#lib/components/ui/Alert.svelte';
 
@@ -16,26 +16,26 @@
     required
   >
     <RadioGroup label="Needs adaptations?">
-      <label
-        ><input
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="needsAdaptations"
           value="yes"
           bind:group={v.needsAdaptations}
           required
-        /> Yes</label
-      >
-      <label
-        ><input
+        /> Yes
+      </label>
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="needsAdaptations"
           value="no"
           bind:group={v.needsAdaptations}
           required
-        /> No</label
-      >
+        /> No
+      </label>
     </RadioGroup>
   </Field>
 
@@ -45,26 +45,26 @@
       required
     >
       <RadioGroup label="Previously declared?">
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="previouslyDeclared"
             value="yes"
             bind:group={v.previouslyDeclared}
             required
-          /> Yes</label
-        >
-        <label
-          ><input
+          /> Yes
+        </label>
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="previouslyDeclared"
             value="no"
             bind:group={v.previouslyDeclared}
             required
-          /> No</label
-        >
+          /> No
+        </label>
       </RadioGroup>
     </Field>
 
@@ -74,26 +74,26 @@
         required
       >
         <RadioGroup label="Additional controls fitted?">
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="additionalControlsFitted"
               value="yes"
               bind:group={v.additionalControlsFitted}
               required
-            /> Yes</label
-          >
-          <label
-            ><input
+            /> Yes
+          </label>
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="additionalControlsFitted"
               value="no"
               bind:group={v.additionalControlsFitted}
               required
-            /> No</label
-          >
+            /> No
+          </label>
         </RadioGroup>
       </Field>
     {/if}

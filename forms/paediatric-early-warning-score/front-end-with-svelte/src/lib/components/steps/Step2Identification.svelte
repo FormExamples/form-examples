@@ -2,7 +2,7 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { ageBandLabel } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -40,7 +40,13 @@
     description="Selected first — it sets the normal ranges for the respiratory rate and heart rate."
     inputId="identification-ageBand"
   >
-    <Select id="identification-ageBand" label="Age band" required bind:value={d.ageBand}>
+    <Select
+      id="identification-ageBand"
+      aria-describedby="identification-ageBand-desc"
+      label="Age band"
+      required
+      bind:value={d.ageBand}
+    >
       <option value="">— Select —</option>
       {#each ageBands as band (band.value)}
         <option value={band.value}>{band.label}</option>

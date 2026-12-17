@@ -74,8 +74,10 @@
         <Button data-variant="secondary" onclick={() => window.print()}>Print</Button>
         <Button
           data-variant="secondary"
-          onclick={() => goto(`/child-pugh-score/child-pugh-scores/${id}`)}>Edit</Button
+          onclick={() => goto(`/child-pugh-score/child-pugh-scores/${id}`)}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -103,9 +105,10 @@
       <h2 class="mb-2 text-lg font-bold text-base-content">Recommended action</h2>
       {#if !result.complete}
         <p class="text-sm text-base-content/80">
-          One or more parameters are missing, so the score and class are <strong>provisional</strong
-          >. Record the missing parameter(s) and re-score; a Child-Pugh total is only valid once all
-          five parameters are answered.
+          One or more parameters are missing, so the score and class are <strong>
+            provisional
+          </strong>. Record the missing parameter(s) and re-score; a Child-Pugh total is only valid
+          once all five parameters are answered.
         </p>
       {:else if result.childPughClass === 'C'}
         <p class="text-sm text-base-content/80">
@@ -140,20 +143,20 @@
         <tbody>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">Total bilirubin</td>
-            <td class="py-2 pr-4"
-              >{data.bilirubin.totalBilirubin === null
+            <td class="py-2 pr-4">
+              {data.bilirubin.totalBilirubin === null
                 ? 'Not recorded'
-                : `${data.bilirubin.totalBilirubin} µmol/L`}</td
-            >
+                : `${data.bilirubin.totalBilirubin} µmol/L`}
+            </td>
             <td class="py-2">{formatPoint(result.bilirubinPoint)}</td>
           </tr>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">Serum albumin</td>
-            <td class="py-2 pr-4"
-              >{data.albumin.serumAlbumin === null
+            <td class="py-2 pr-4">
+              {data.albumin.serumAlbumin === null
                 ? 'Not recorded'
-                : `${data.albumin.serumAlbumin} g/L`}</td
-            >
+                : `${data.albumin.serumAlbumin} g/L`}
+            </td>
             <td class="py-2">{formatPoint(result.albuminPoint)}</td>
           </tr>
           <tr class="border-b border-base-200">
@@ -168,9 +171,9 @@
           </tr>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">Hepatic encephalopathy</td>
-            <td class="py-2 pr-4"
-              >{encephalopathyLabel(data.encephalopathyStep.encephalopathy) || 'Not graded'}</td
-            >
+            <td class="py-2 pr-4">
+              {encephalopathyLabel(data.encephalopathyStep.encephalopathy) || 'Not graded'}
+            </td>
             <td class="py-2">{formatPoint(result.encephalopathyPoint)}</td>
           </tr>
           <tr class="border-b border-base-200 font-semibold">

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
 
@@ -34,9 +34,9 @@
       bind:value={e.typeApproval}
     >
       <option value="">— Select —</option>
-      <option value="ecwvta"
-        >European Community Whole Vehicle Type Approval (certificate of conformity)</option
-      >
+      <option value="ecwvta">
+        European Community Whole Vehicle Type Approval (certificate of conformity)
+      </option>
       <option value="gb-type-approval">Great Britain type approval certificate</option>
       <option value="ni-type-approval">Northern Ireland type approval certificate</option>
       <option value="iva">Individual Vehicle Approval (IVA) certificate</option>

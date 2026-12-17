@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, RadioGroup, TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -47,15 +47,15 @@
 
   <Field label="Sex">
     <RadioGroup label="Sex">
-      <label
-        ><input type="radio" class="radio-input" name="sex" value="male" bind:group={d.sex} /> Male</label
-      >
-      <label
-        ><input type="radio" class="radio-input" name="sex" value="female" bind:group={d.sex} /> Female</label
-      >
-      <label
-        ><input type="radio" class="radio-input" name="sex" value="other" bind:group={d.sex} /> Other</label
-      >
+      <label>
+        <input type="radio" class="radio-input" name="sex" value="male" bind:group={d.sex} /> Male
+      </label>
+      <label>
+        <input type="radio" class="radio-input" name="sex" value="female" bind:group={d.sex} /> Female
+      </label>
+      <label>
+        <input type="radio" class="radio-input" name="sex" value="other" bind:group={d.sex} /> Other
+      </label>
     </RadioGroup>
   </Field>
 
@@ -75,16 +75,16 @@
   <Field label="Did you require an interpreter?">
     <RadioGroup label="Did you require an interpreter?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="interpreterRequired"
             value={opt.value}
             bind:group={d.interpreterRequired}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

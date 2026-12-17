@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -20,12 +20,12 @@
       bind:value={w.lifeSustainingTreatment}
     >
       <option value="">— Select —</option>
-      <option value="refuse"
-        >Refuse life-sustaining treatment if terminal or permanently unconscious</option
-      >
-      <option value="time-limited-trial"
-        >Accept a time-limited trial, then stop if no improvement</option
-      >
+      <option value="refuse">
+        Refuse life-sustaining treatment if terminal or permanently unconscious
+      </option>
+      <option value="time-limited-trial">
+        Accept a time-limited trial, then stop if no improvement
+      </option>
       <option value="want-all">Want all available treatment</option>
       <option value="agent-decides">Leave it to my agent</option>
     </Select>

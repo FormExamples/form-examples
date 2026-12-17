@@ -45,18 +45,22 @@
     // References:
     //   - WAI-ARIA region role: https://www.w3.org/TR/wai-aria-1.2/#region
     //   - WAI-ARIA Landmark Regions: https://www.w3.org/WAI/ARIA/apd/practices/landmark-regions/
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     let {
         class: className = "",
         label,
         children,
         ...restProps
-    }: { label: string; children: Snippet; [key: string]: unknown } = $props();
+    }: { label: string; children: Snippet } & Omit<
+        SvelteHTMLElements["div"],
+        "label" | "children"
+    > = $props();
 </script>
 
 <!-- FileManager.svelte -->
 <div
-    class={`file-manager ${className}`}
+    class={["file-manager", className]}
     role="region"
     aria-label={label}
     {...restProps}

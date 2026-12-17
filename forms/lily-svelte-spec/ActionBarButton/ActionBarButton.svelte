@@ -29,6 +29,7 @@
     // References:
     //   - WAI-ARIA Button Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/button/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -51,13 +52,15 @@
         onclick?: (event: MouseEvent) => void;
         /** Button content */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["button"],
+        "class" | "label" | "type" | "disabled" | "onclick" | "children"
+    > = $props();
 </script>
 
 <!-- ActionBarButton.svelte -->
 <button
-    class={`action-bar-button ${className}`}
+    class={["action-bar-button", className]}
     {type}
     {disabled}
     aria-label={label}
@@ -65,6 +68,6 @@
     {...restProps}
 >
     {#if children}
-        {@render children?.()}
+        {@render children()}
     {/if}
 </button>

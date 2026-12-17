@@ -22,24 +22,24 @@
       point if all 10 angles are present and two shapes intersect.
     </p>
     <fieldset class="radio-group" aria-label="Copy intersecting pentagons">
-      <label
-        ><input
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="vis-copying"
           checked={vis.copying === 1}
           onchange={() => setScore(1)}
-        /> Correct (1)</label
-      >
-      <label
-        ><input
+        /> Correct (1)
+      </label>
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="vis-copying"
           checked={vis.copying === 0}
           onchange={() => setScore(0)}
-        /> Incorrect (0)</label
-      >
+        /> Incorrect (0)
+      </label>
     </fieldset>
   </div>
 </Fieldset>

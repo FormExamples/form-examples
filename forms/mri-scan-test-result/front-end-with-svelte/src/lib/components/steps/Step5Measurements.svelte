@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { TextInput } from '@lilydesignsystem/svelte-headless';
@@ -18,6 +18,7 @@
   >
     <NumberInput
       id="largestLesionSizeMm"
+      aria-describedby="largestLesionSizeMm-desc"
       label="Largest lesion size (mm)"
       min={0}
       max={2000}
@@ -33,6 +34,7 @@
   >
     <TextInput
       id="reportingCategory"
+      aria-describedby="reportingCategory-desc"
       label="Structured-reporting category"
       placeholder="e.g. PI-RADS 4, BI-RADS 4, or Likert 3"
       bind:value={d.reportingCategory}

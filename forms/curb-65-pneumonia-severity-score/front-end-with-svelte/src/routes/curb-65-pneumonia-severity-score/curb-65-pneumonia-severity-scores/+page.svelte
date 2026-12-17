@@ -97,8 +97,10 @@
     <a
       href="/curb-65-pneumonia-severity-score/curb-65-pneumonia-severity-scores/new"
       class="button"
-      data-variant="primary">New assessment</a
+      data-variant="primary"
     >
+      New assessment
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

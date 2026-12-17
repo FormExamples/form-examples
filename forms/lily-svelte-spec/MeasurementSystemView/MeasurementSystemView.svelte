@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // MeasurementSystemView component
     //
     // A headless display component that shows a measurement system name in a
@@ -51,13 +52,12 @@
         value: string;
         /** Optional accessible name */
         label?: string;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["span"], "value" | "label"> = $props();
 </script>
 
 <!-- MeasurementSystemView.svelte -->
 <span
-    class={`measurement-system-view ${className}`}
+    class={["measurement-system-view", className]}
     {...restProps}
     >{#if label}<span class="screen-reader-span">{`${label} `}</span>{/if}{value}</span
 >

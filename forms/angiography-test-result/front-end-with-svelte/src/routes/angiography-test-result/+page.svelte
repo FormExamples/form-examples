@@ -57,9 +57,9 @@
       <div>
         <dt class="font-semibold text-gray-900">Documentation</dt>
         <dd class="mt-1 text-gray-600">
-          Aligned with the Royal College of Radiologists (RCR) <em
-            >Standards for the interpretation and reporting of imaging investigations</em
-          >, the ACR Appropriateness Criteria, the NASCET / ECST arterial-stenosis grading
+          Aligned with the Royal College of Radiologists (RCR) <em>
+            Standards for the interpretation and reporting of imaging investigations
+          </em>, the ACR Appropriateness Criteria, the NASCET / ECST arterial-stenosis grading
           conventions, and the UK Ionising Radiation (Medical Exposure) Regulations 2017 (IR(ME)R).
         </dd>
       </div>

@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // ResetInput component
     //
     // A headless form reset button using the native HTML <input type="reset">
@@ -53,13 +54,12 @@
         value?: string;
         /** Whether disabled. */
         disabled?: boolean;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["input"], "value" | "disabled"> = $props();
 </script>
 
 <!-- ResetInput.svelte -->
 <input
-    class={`reset-input ${className}`}
+    class={["reset-input", className]}
     type="reset"
     {value}
     {disabled}

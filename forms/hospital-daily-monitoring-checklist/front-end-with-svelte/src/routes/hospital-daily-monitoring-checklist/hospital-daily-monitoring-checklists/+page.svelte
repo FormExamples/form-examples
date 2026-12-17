@@ -56,8 +56,10 @@
     <a
       href="/hospital-daily-monitoring-checklist/hospital-daily-monitoring-checklists/new"
       class="button"
-      data-variant="primary">New round</a
+      data-variant="primary"
     >
+      New round
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

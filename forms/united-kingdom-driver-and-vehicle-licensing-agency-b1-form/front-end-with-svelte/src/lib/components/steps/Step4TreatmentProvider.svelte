@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, RadioGroup } from '@lilydesignsystem/svelte-headless';
 
   const t = assessment.data.treatmentProvider;
@@ -12,26 +12,26 @@
 
   <Field label="Who did you last see for the treatment of this condition?" required>
     <RadioGroup label="Last seen">
-      <label
-        ><input
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="lastSeen"
           value="gp"
           bind:group={t.lastSeen}
           required
-        /> GP</label
-      >
-      <label
-        ><input
+        /> GP
+      </label>
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="lastSeen"
           value="consultant"
           bind:group={t.lastSeen}
           required
-        /> Consultant</label
-      >
+        /> Consultant
+      </label>
     </RadioGroup>
   </Field>
 

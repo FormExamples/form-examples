@@ -32,24 +32,31 @@
     // References:
     //   - WAI-ARIA alert role: https://www.w3.org/TR/wai-aria-1.2/#alert
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     let {
         class: className = "",
+        live = "assertive",
+        atomic = undefined,
         label = undefined,
         children,
         ...restProps
     }: {
+        /** aria-live politeness: "assertive" (default), or "polite" or "off". */
+        live?: "assertive" | "polite" | "off";
+        /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
+        atomic?: boolean;
         label?: string;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "live" | "atomic" | "label" | "children"> = $props();
 </script>
 
 <!-- SuperBanner.svelte -->
 <div
-    class={`super-banner ${className}`}
+    class={["super-banner", className]}
     role="alert"
-    aria-live="assertive"
+    aria-live={live}
+    aria-atomic={atomic === undefined ? undefined : atomic ? "true" : "false"}
     aria-label={label}
     {...restProps}
 >

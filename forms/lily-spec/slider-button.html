@@ -29,13 +29,19 @@
     "use strict";
     document.querySelectorAll(".slider-button").forEach(function (el) {
       el.addEventListener("keydown", function (e) {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
         if (el.disabled) return;
         var position = parseFloat(el.getAttribute("aria-valuenow")) || 0;
         var step = parseFloat(el.getAttribute("data-step"));
         if (isNaN(step)) step = 10;
         var next;
-        if (e.key === "ArrowRight") next = position + step;
-        else if (e.key === "ArrowLeft") next = position - step;
+        // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
+        var key = e.key;
+        if ((key === "ArrowLeft" || key === "ArrowRight") && getComputedStyle(el).direction === "rtl")
+            key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
+        if (key === "ArrowRight") next = position + step;
+        else if (key === "ArrowLeft") next = position - step;
         else if (e.key === "Home") next = 0;
         else if (e.key === "End" || e.key === "Enter" || e.key === " ") next = 100;
         else return;

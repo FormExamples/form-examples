@@ -96,9 +96,9 @@
         shared engine. Select a row to open the screening.
       </p>
     </div>
-    <a href="/cervical-screening/cervical-screenings/new" class="button" data-variant="primary"
-      >New screening</a
-    >
+    <a href="/cervical-screening/cervical-screenings/new" class="button" data-variant="primary">
+      New screening
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

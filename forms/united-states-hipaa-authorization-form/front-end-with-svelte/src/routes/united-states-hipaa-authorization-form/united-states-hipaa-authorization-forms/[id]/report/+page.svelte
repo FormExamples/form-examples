@@ -66,8 +66,10 @@
           onclick={() =>
             goto(
               `/united-states-hipaa-authorization-form/united-states-hipaa-authorization-forms/${id}`
-            )}>Edit</Button
+            )}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>

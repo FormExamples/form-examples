@@ -60,8 +60,9 @@
           data-variant="secondary"
           onclick={() =>
             goto(`/international-patient-summary/international-patient-summaries/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -126,8 +127,9 @@
                 {rule.category}
                 {#if !rule.mandatory}<span
                     class="ml-1 rounded bg-base-300 px-1.5 py-0.5 text-xs text-base-content"
-                    >Optional</span
-                  >{/if}
+                  >
+                    Optional
+                  </span>{/if}
               </td>
               <td class="py-2 pr-4">{rule.description}</td>
               <td class="py-2">
@@ -187,8 +189,9 @@
         <ul class="list-disc space-y-1 pl-5 text-sm text-base-content/80">
           {#each data.allergiesIntolerances as allergy, i (i)}
             <li>
-              <strong>{allergy.substance || '(substance not specified)'}</strong
-              >{#if allergy.reaction}
+              <strong>
+                {allergy.substance || '(substance not specified)'}
+              </strong>{#if allergy.reaction}
                 — {allergy.reaction}{/if}
               {#if allergy.severity}
                 <span

@@ -101,9 +101,9 @@
         plans, computed by the shared engine. Select a row to open the care plan.
       </p>
     </div>
-    <a href="/nursing-care-plan/nursing-care-plans/new" class="button" data-variant="primary"
-      >New care plan</a
-    >
+    <a href="/nursing-care-plan/nursing-care-plans/new" class="button" data-variant="primary">
+      New care plan
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

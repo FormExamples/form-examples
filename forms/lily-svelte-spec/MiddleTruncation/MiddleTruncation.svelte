@@ -33,6 +33,7 @@
     //   - Headless: no CSS, no inline styles.
     //   - No hardcoded user-facing strings: the ellipsis is a required prop.
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { onMount } from "svelte";
     import { truncateMiddle, type TruncationStrategy } from "./middle-truncation";
 
@@ -52,8 +53,7 @@
         strategy?: TruncationStrategy;
         /** Characters kept at the end for "fixed-end" and "min-end". */
         end?: number;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["span"], "text" | "ellipsis" | "strategy" | "end"> = $props();
 
     let root: HTMLSpanElement | undefined = $state();
     let shown: string | null = $state(null);
@@ -62,14 +62,14 @@
     let context: CanvasRenderingContext2D | null | undefined;
 
     function recalculate(): void {
-        if (!root) return;
-        const width = root.clientWidth;
+        const el = root!;
+        const width = el.clientWidth;
         if (context === undefined) context = document.createElement("canvas").getContext("2d");
         if (!context || width <= 0) {
             shown = null;
             return;
         }
-        const style = getComputedStyle(root);
+        const style = getComputedStyle(el);
         context.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
         const ctx = context;
         const result = truncateMiddle(text, {
@@ -107,7 +107,7 @@
 <!-- MiddleTruncation.svelte -->
 <span
     bind:this={root}
-    class={`middle-truncation ${className}`}
+    class={["middle-truncation", className]}
     data-strategy={strategy}
     data-truncated={shown === null ? undefined : ""}
     {...restProps}

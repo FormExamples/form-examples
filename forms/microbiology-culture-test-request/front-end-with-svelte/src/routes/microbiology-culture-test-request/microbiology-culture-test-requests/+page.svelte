@@ -106,8 +106,10 @@
     <a
       href="/microbiology-culture-test-request/microbiology-culture-test-requests/new"
       class="button"
-      data-variant="primary">New request</a
+      data-variant="primary"
     >
+      New request
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

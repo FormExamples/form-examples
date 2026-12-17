@@ -65,8 +65,9 @@
           data-variant="secondary"
           onclick={() =>
             goto(`/united-kingdom-vehicle-bill-of-sale/united-kingdom-vehicle-bills-of-sale/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>

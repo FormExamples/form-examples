@@ -40,6 +40,7 @@
     // References:
     //   - MDN CSS Grid: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -58,8 +59,10 @@
         gap?: string;
         /** Grid items */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        "columns" | "minColumnWidth" | "gap" | "children"
+    > = $props();
 
     const templateColumns = $derived(
         minColumnWidth
@@ -72,7 +75,7 @@
 
 <!-- Grid.svelte -->
 <div
-    class={`grid ${className}`}
+    class={["grid", className]}
     data-columns={String(columns)}
     data-min-column-width={minColumnWidth || undefined}
     style={`display: grid; grid-template-columns: ${templateColumns}; gap: ${gap};`}

@@ -71,8 +71,10 @@
           onclick={() =>
             goto(
               `/learning-disability-annual-health-check/learning-disability-annual-health-checks/${id}`
-            )}>Edit</Button
+            )}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -140,8 +142,10 @@
                 <span
                   class="rounded-full border px-2 py-0.5 text-xs font-bold {completedColor(
                     c.completed
-                  )}">{c.completed ? 'Completed' : 'Missing'}</span
+                  )}"
                 >
+                  {c.completed ? 'Completed' : 'Missing'}
+                </span>
               </td>
             </tr>
           {/each}

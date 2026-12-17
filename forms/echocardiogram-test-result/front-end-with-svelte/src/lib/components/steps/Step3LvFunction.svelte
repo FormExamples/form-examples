@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -19,6 +19,7 @@
   >
     <NumberInput
       id="lvEjectionFractionPercent"
+      aria-describedby="lvEjectionFractionPercent-desc"
       label="Ejection fraction — LVEF (%)"
       min={0}
       max={100}
@@ -44,6 +45,7 @@
   >
     <NumberInput
       id="lvInternalDiameterDiastoleMm"
+      aria-describedby="lvInternalDiameterDiastoleMm-desc"
       label="LV internal diameter — LVIDd (mm)"
       min={0}
       max={200}
@@ -54,16 +56,16 @@
 
   <Field label="LV structure">
     <CheckboxGroup label="LV structure">
-      <label
-        ><CheckboxInput label="Left-ventricular hypertrophy" bind:checked={d.lvHypertrophy} /> Left-ventricular
-        hypertrophy</label
-      >
-      <label
-        ><CheckboxInput
+      <label>
+        <CheckboxInput label="Left-ventricular hypertrophy" bind:checked={d.lvHypertrophy} /> Left-ventricular
+        hypertrophy
+      </label>
+      <label>
+        <CheckboxInput
           label="Regional wall-motion abnormality"
           bind:checked={d.regionalWallMotionAbnormality}
-        /> Regional wall-motion abnormality</label
-      >
+        /> Regional wall-motion abnormality
+      </label>
     </CheckboxGroup>
   </Field>
 </Fieldset>

@@ -24,4 +24,11 @@ describe("PhaseBanner", () => {
         expect(root.getAttribute("role")).toBe("group");
         expect(root.getAttribute("aria-label")).toBe("Story");
     });
+
+    it("omits role when label is not provided", () => {
+        const { container } = render(PhaseBanner, {
+            props: { children: textSnippet("content") } as any,
+        });
+        expect(container.querySelector(".phase-banner")?.hasAttribute("role")).toBe(false);
+    });
 });

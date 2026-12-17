@@ -187,6 +187,10 @@ The honest checklist, because a security policy that omits it is decorative:
   have none: every route, including patient records, is open to whoever can reach
   it.** They demonstrate the data shape and the routes, not an access-control design.
 - Terminate TLS in front of it, and set your own CORS policy.
+- Prefer the hybrid post-quantum key exchange `X25519MLKEM768` on that TLS and on
+  PostgreSQL, which does not offer it until `ssl_groups` is set. The crates' own
+  connection to PostgreSQL already offers it first. See
+  [`docs/post-quantum-cryptography.md`](docs/post-quantum-cryptography.md).
 - Re-run the supply-chain gate (`cargo deny --all-features check`) on your fork,
   on your schedule. This repository's dependency pins are current as of its last
   commit and no later.

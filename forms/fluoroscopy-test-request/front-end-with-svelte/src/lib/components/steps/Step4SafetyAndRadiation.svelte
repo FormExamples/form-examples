@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import { CheckboxGroup, CheckboxInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -60,13 +60,13 @@
 
   <Field label="Risk factors">
     <CheckboxGroup label="Risk factors">
-      <label
-        ><CheckboxInput label="Known contrast-media allergy" bind:checked={d.contrastAllergy} /> Known
-        contrast-media allergy</label
-      >
-      <label
-        ><CheckboxInput label="Aspiration risk" bind:checked={d.aspirationRisk} /> Aspiration risk</label
-      >
+      <label>
+        <CheckboxInput label="Known contrast-media allergy" bind:checked={d.contrastAllergy} /> Known
+        contrast-media allergy
+      </label>
+      <label>
+        <CheckboxInput label="Aspiration risk" bind:checked={d.aspirationRisk} /> Aspiration risk
+      </label>
       <label><CheckboxInput label="Diabetes" bind:checked={d.diabetes} /> Diabetes</label>
     </CheckboxGroup>
   </Field>
@@ -78,6 +78,7 @@
   >
     <TextAreaInput
       id="irMeRJustification"
+      aria-describedby="irMeRJustification-desc"
       label="IR(ME)R justification"
       rows={3}
       placeholder="e.g. Investigate progressive dysphagia; no recent equivalent imaging…"

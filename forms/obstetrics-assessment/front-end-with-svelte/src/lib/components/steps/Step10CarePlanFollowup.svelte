@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -32,16 +32,16 @@
   <Field label="Consultant obstetrician referral required?">
     <RadioGroup label="Consultant obstetrician referral required?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="consultantReferralRequired"
             value={opt.value}
             bind:group={c.consultantReferralRequired}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -49,16 +49,16 @@
   <Field label="Perinatal mental-health referral required?">
     <RadioGroup label="Perinatal mental-health referral required?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="mentalHealthReferralRequired"
             value={opt.value}
             bind:group={c.mentalHealthReferralRequired}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -66,16 +66,16 @@
   <Field label="Safeguarding referral required?">
     <RadioGroup label="Safeguarding referral required?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="safeguardingReferralRequired"
             value={opt.value}
             bind:group={c.safeguardingReferralRequired}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -83,16 +83,16 @@
   <Field label="Aspirin prophylaxis indicated (pre-eclampsia prevention)?">
     <RadioGroup label="Aspirin prophylaxis indicated?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="aspirinProphylaxisIndicated"
             value={opt.value}
             bind:group={c.aspirinProphylaxisIndicated}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -100,16 +100,16 @@
   <Field label="VTE prophylaxis indicated (LMWH)?">
     <RadioGroup label="VTE prophylaxis indicated?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="vteProphylaxisIndicated"
             value={opt.value}
             bind:group={c.vteProphylaxisIndicated}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

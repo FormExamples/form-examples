@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
 
   const d = assessment.data.commentsSuggestions;
@@ -38,16 +38,16 @@
   <Field label="Did you raise a formal complaint about this visit?">
     <RadioGroup label="Did you raise a formal complaint about this visit?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="complaintRaised"
             value={opt.value}
             bind:group={d.complaintRaised}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -75,16 +75,16 @@
   <Field label="Would you be willing to be contacted about this feedback?">
     <RadioGroup label="Would you be willing to be contacted about this feedback?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="consentToContact"
             value={opt.value}
             bind:group={d.consentToContact}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

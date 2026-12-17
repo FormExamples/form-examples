@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
   import * as options from '#lib/config/options.js';
@@ -23,6 +23,7 @@
   >
     <TextAreaInput
       id="assessment-clinicalImpression"
+      aria-describedby="assessment-clinicalImpression-desc"
       label="Clinical impression"
       rows={4}
       placeholder="What you think is going on."
@@ -59,6 +60,7 @@
   >
     <Select
       id="assessment-newOxygenRequirement"
+      aria-describedby="assessment-newOxygenRequirement-desc"
       label="New oxygen requirement?"
       bind:value={s.newOxygenRequirement}
     >
@@ -74,7 +76,12 @@
     description="With an ACVPU below Alert, raises the acuity band to Escalate."
     inputId="assessment-newConfusion"
   >
-    <Select id="assessment-newConfusion" label="New confusion?" bind:value={s.newConfusion}>
+    <Select
+      id="assessment-newConfusion"
+      aria-describedby="assessment-newConfusion-desc"
+      label="New confusion?"
+      bind:value={s.newConfusion}
+    >
       <option value="">— Select —</option>
       {#each options.yesNo as o (o.value)}
         <option value={o.value}>{o.label}</option>
@@ -87,7 +94,12 @@
     description="A positive screen raises the acuity band to Escalate (NICE NG51)."
     inputId="assessment-sepsisScreen"
   >
-    <Select id="assessment-sepsisScreen" label="Sepsis screen" bind:value={s.sepsisScreen}>
+    <Select
+      id="assessment-sepsisScreen"
+      aria-describedby="assessment-sepsisScreen-desc"
+      label="Sepsis screen"
+      bind:value={s.sepsisScreen}
+    >
       <option value="">— Select —</option>
       {#each options.sepsisScreen as o (o.value)}
         <option value={o.value}>{o.label}</option>
@@ -100,7 +112,12 @@
     description="Anything other than none raises the acuity band to Critical."
     inputId="assessment-arrestCall"
   >
-    <Select id="assessment-arrestCall" label="Arrest call" bind:value={s.arrestCall}>
+    <Select
+      id="assessment-arrestCall"
+      aria-describedby="assessment-arrestCall-desc"
+      label="Arrest call"
+      bind:value={s.arrestCall}
+    >
       <option value="">— Select —</option>
       {#each options.arrestCall as o (o.value)}
         <option value={o.value}>{o.label}</option>
@@ -115,6 +132,7 @@
   >
     <Select
       id="assessment-criticalCareReferral"
+      aria-describedby="assessment-criticalCareReferral-desc"
       label="Critical-care referral made?"
       bind:value={s.criticalCareReferral}
     >
@@ -132,6 +150,7 @@
   >
     <Select
       id="assessment-newOrganSupport"
+      aria-describedby="assessment-newOrganSupport-desc"
       label="New organ support"
       bind:value={s.newOrganSupport}
     >

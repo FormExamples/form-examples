@@ -1,3 +1,4 @@
+import { createRawSnippet } from "svelte";
 import { render, screen } from "@testing-library/svelte";
 import { userEvent } from "@testing-library/user-event";
 import { describe, expect, test } from "vitest";
@@ -71,5 +72,32 @@ describe("TreeList — skips items hidden in a collapsed branch", () => {
         (container.querySelector("#a") as HTMLElement).focus();
         await user.keyboard("{ArrowDown}");
         expect(document.activeElement).toBe(container.querySelector("#b"));
+    });
+});
+
+describe("TreeList and modifier keys", () => {
+    // With Alt, Ctrl or Meta held the key is the browser's (tasks.md P69-T2); the plain key shows the setup bites.
+    test("leaves Alt, Ctrl and Meta to the browser", () => {
+        const { container } = render(Subject, {
+            props: {
+                label: "L",
+                children: createRawSnippet(() => ({ render: () => "<span></span>" })),
+            },
+        });
+        const el = container.querySelector<HTMLElement>('[role="tree"]')!;
+        el.insertAdjacentHTML("beforeend", '<li role="treeitem" tabindex="0">A</li>');
+        const press = (key: string, init: KeyboardEventInit = {}) => {
+            const event = new KeyboardEvent("keydown", {
+                key,
+                bubbles: true,
+                cancelable: true,
+                ...init,
+            });
+            el.dispatchEvent(event);
+            return event.defaultPrevented;
+        };
+        for (const modifier of ["altKey", "ctrlKey", "metaKey"])
+            expect(press("ArrowDown", { [modifier]: true })).toBe(false);
+        expect(press("ArrowDown")).toBe(true);
     });
 });

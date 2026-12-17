@@ -3,7 +3,7 @@
   import { page } from '$app/state';
   import PickerBar from '@lilydesignsystem/svelte-picker-bar';
   import { SHARE_TARGETS } from '#lib/config/share-targets.js';
-  import { THEME_OPTIONS, THEME_STORAGE_KEY } from '#lib/config/themes.js';
+  import { THEME_LABELS, THEME_OPTIONS, THEME_STORAGE_KEY } from '#lib/config/themes.js';
   import { LOCALE_OPTIONS, LOCALE_STORAGE_KEY, DEFAULT_LOCALE } from '#lib/config/locales.js';
   import {
     TEXT_SIZE_OPTIONS,
@@ -20,7 +20,7 @@
 
   // ThemePicker/LocalePicker manage <link>/data-theme/lang/dir + localStorage themselves.
   const themeValues = THEME_OPTIONS.map((o) => o.value);
-  const themeLabels = Object.fromEntries(THEME_OPTIONS.map((o) => [o.value, o.label]));
+  const themeLabels = THEME_LABELS;
   const localeValues = LOCALE_OPTIONS.map((o) => o.value);
   const localeLabels = Object.fromEntries(LOCALE_OPTIONS.map((o) => [o.value, o.label]));
   const textSizeValues = TEXT_SIZE_OPTIONS.map((o) => o.value);
@@ -38,12 +38,15 @@
       <div class="flex items-center gap-1">
         <a href="/medical-fit-note/" class={navClass('')}>Welcome</a>
 
-        <a href="/medical-fit-note/medical-fit-notes/new" class={navClass('/medical-fit-notes/new')}
-          >New fit note</a
+        <a
+          href="/medical-fit-note/medical-fit-notes/new"
+          class={navClass('/medical-fit-notes/new')}
         >
-        <a href="/medical-fit-note/medical-fit-notes" class={navClass('/medical-fit-notes')}
-          >Dashboard</a
-        >
+          New fit note
+        </a>
+        <a href="/medical-fit-note/medical-fit-notes" class={navClass('/medical-fit-notes')}>
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

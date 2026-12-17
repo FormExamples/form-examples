@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import { CheckboxGroup, CheckboxInput } from '@lilydesignsystem/svelte-headless';
@@ -16,19 +16,19 @@
 
   <Field label="Symptoms present">
     <CheckboxGroup label="Symptoms present">
-      <label
-        ><CheckboxInput label="Breathlessness" bind:checked={d.breathlessness} /> Breathlessness</label
-      >
+      <label>
+        <CheckboxInput label="Breathlessness" bind:checked={d.breathlessness} /> Breathlessness
+      </label>
       <label><CheckboxInput label="Chest pain" bind:checked={d.chestPain} /> Chest pain</label>
-      <label
-        ><CheckboxInput label="Palpitations" bind:checked={d.palpitations} /> Palpitations</label
-      >
-      <label
-        ><CheckboxInput label="Syncope / blackout" bind:checked={d.syncope} /> Syncope / blackout</label
-      >
-      <label
-        ><CheckboxInput label="Peripheral oedema" bind:checked={d.oedema} /> Peripheral oedema</label
-      >
+      <label>
+        <CheckboxInput label="Palpitations" bind:checked={d.palpitations} /> Palpitations
+      </label>
+      <label>
+        <CheckboxInput label="Syncope / blackout" bind:checked={d.syncope} /> Syncope / blackout
+      </label>
+      <label>
+        <CheckboxInput label="Peripheral oedema" bind:checked={d.oedema} /> Peripheral oedema
+      </label>
     </CheckboxGroup>
   </Field>
 
@@ -37,7 +37,12 @@
     inputId="nyhaClass"
     description="New York Heart Association class for breathlessness."
   >
-    <Select id="nyhaClass" label="NYHA functional class" bind:value={d.nyhaClass}>
+    <Select
+      id="nyhaClass"
+      aria-describedby="nyhaClass-desc"
+      label="NYHA functional class"
+      bind:value={d.nyhaClass}
+    >
       <option value="">Select…</option>
       <option value="i">Class I — no limitation</option>
       <option value="ii">Class II — slight limitation</option>

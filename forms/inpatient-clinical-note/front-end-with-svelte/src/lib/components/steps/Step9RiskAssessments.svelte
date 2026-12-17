@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import Select from '#lib/components/ui/Select.svelte';
@@ -22,7 +22,12 @@
     description="NICE NG89. Not done raises a high-priority flag."
     inputId="risks-vteStatus"
   >
-    <Select id="risks-vteStatus" label="VTE risk assessment" bind:value={s.vteStatus}>
+    <Select
+      id="risks-vteStatus"
+      aria-describedby="risks-vteStatus-desc"
+      label="VTE risk assessment"
+      bind:value={s.vteStatus}
+    >
       <option value="">— Select —</option>
       {#each options.vteStatus as o (o.value)}
         <option value={o.value}>{o.label}</option>
@@ -127,6 +132,7 @@
   >
     <NumberInput
       id="risks-delirium4atScore"
+      aria-describedby="risks-delirium4atScore-desc"
       label="4AT score"
       min={0}
       max={12}
@@ -187,7 +193,12 @@
     description="Must travel with a transfer note."
     inputId="risks-isolationStatus"
   >
-    <Select id="risks-isolationStatus" label="Isolation status" bind:value={s.isolationStatus}>
+    <Select
+      id="risks-isolationStatus"
+      aria-describedby="risks-isolationStatus-desc"
+      label="Isolation status"
+      bind:value={s.isolationStatus}
+    >
       <option value="">— Select —</option>
       {#each options.isolationStatus as o (o.value)}
         <option value={o.value}>{o.label}</option>

@@ -58,6 +58,7 @@
     //   - HTML popover attribute: https://html.spec.whatwg.org/multipage/popover.html
     //   - MDN Popover API: https://developer.mozilla.org/en-US/docs/Web/API/Popover_API
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
     import { popoverState, toggleOpened } from "../Popover/popover.js";
@@ -75,8 +76,7 @@
         open?: boolean;
         /** Content rendered inside the popup. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "label" | "open" | "children"> = $props();
 
     $effect(() =>
         warnMissingName("Popup", label, restProps["aria-label"], restProps["aria-labelledby"]),
@@ -88,7 +88,7 @@
      `open` (or sets `hidden` where the Popover API is missing), and the toggle event writes the browser's changes
      back to `open`. -->
 <div
-    class={`popup ${className}`}
+    class={["popup", className]}
     role="dialog"
     aria-label={label}
     popover="auto"

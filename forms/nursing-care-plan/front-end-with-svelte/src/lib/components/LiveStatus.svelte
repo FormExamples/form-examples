@@ -32,9 +32,9 @@
     </li>
     <li>
       <strong>{problemCount}</strong> problem(s): {completeCount} complete, {partialCount} partial,
-      <strong class={incompleteCount > 0 ? 'text-warning' : 'text-success'}
-        >{incompleteCount}</strong
-      >
+      <strong class={incompleteCount > 0 ? 'text-warning' : 'text-success'}>
+        {incompleteCount}
+      </strong>
       incomplete
     </li>
     <li>

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { store } from '#lib/stores/lpa.svelte.js';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import TextareaInput from '#lib/components/ui/TextareaInput.svelte';
 </script>
 

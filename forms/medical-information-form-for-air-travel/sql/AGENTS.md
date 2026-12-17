@@ -1,6 +1,6 @@
 # SQL migrations — Medical Information Form for Air Travel
 
-PostgreSQL 18 schema for the MEDIF form. Each migration follows the monorepo
+PostgreSQL 19 schema for the MEDIF form. Each migration follows the monorepo
 SQL conventions (UUIDv4 primary keys, timestamps + soft-delete, `set_updated_at()`
 trigger, `COMMENT ON TABLE` and `COMMENT ON COLUMN` for every table and column).
 

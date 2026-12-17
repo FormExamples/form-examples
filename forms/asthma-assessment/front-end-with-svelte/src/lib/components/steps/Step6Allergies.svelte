@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import AllergyEntry from '#lib/components/ui/AllergyEntry.svelte';
 
@@ -43,29 +43,31 @@
             class="button"
             data-variant="danger"
             onclick={() => removeEnvironmentalAllergy(i)}
-            aria-label="Remove environmental allergy">×</button
+            aria-label="Remove environmental allergy"
           >
+            ×
+          </button>
         </div>
       {/each}
-      <button type="button" class="button" onclick={addEnvironmentalAllergy}
-        >+ Add Environmental Allergy</button
-      >
+      <button type="button" class="button" onclick={addEnvironmentalAllergy}>
+        + Add Environmental Allergy
+      </button>
     </div>
   </Field>
 
   <Field label="Has allergy testing been done?">
     <RadioGroup label="Allergy testing done">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="allergyTestingDone"
             value={opt.value}
             bind:group={a.allergyTestingDone}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

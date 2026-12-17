@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const t = assessment.data.triggerIdentification;
@@ -33,16 +33,16 @@
       <Field label={trig.label}>
         <RadioGroup label={trig.label}>
           {#each yesNo as opt (opt.value)}
-            <label
-              ><input
+            <label>
+              <input
                 type="radio"
                 class="radio-input"
                 name={trig.key}
                 value={opt.value}
                 bind:group={t[trig.key]}
               />
-              {opt.label}</label
-            >
+              {opt.label}
+            </label>
           {/each}
         </RadioGroup>
       </Field>

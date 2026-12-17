@@ -1,7 +1,7 @@
 <script lang="ts">
   import { store } from '#lib/stores/fitnote.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput } from '@lilydesignsystem/svelte-headless';
   import YesNo from '#lib/components/ui/YesNo.svelte';
 

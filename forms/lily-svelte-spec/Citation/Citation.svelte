@@ -30,6 +30,7 @@
     // References:
     //   - MDN <cite>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/cite
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     let {
         class: className = "",
@@ -39,13 +40,12 @@
     }: {
         label?: string;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["cite"], "label" | "children"> = $props();
 </script>
 
 <!-- Citation.svelte -->
 <cite
-    class={`citation ${className}`}
+    class={["citation", className]}
     {...restProps}
 >
     {#if label}<span class="screen-reader-span">{`${label} `}</span>{/if}{@render children?.()}

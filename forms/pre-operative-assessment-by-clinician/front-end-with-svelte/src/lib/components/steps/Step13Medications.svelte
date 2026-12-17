@@ -2,7 +2,7 @@
   import { store } from '#lib/stores/assessment.svelte.js';
   import type { Medication, Allergy } from '#lib/engine/types.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { Button, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -65,9 +65,9 @@
         placeholder="Notes"
         bind:value={med.perioperativeNotes}
       />
-      <Button data-variant="danger" onclick={() => store.data.medications.splice(i, 1)}
-        >Remove</Button
-      >
+      <Button data-variant="danger" onclick={() => store.data.medications.splice(i, 1)}>
+        Remove
+      </Button>
     </div>
   {/each}
 
@@ -100,8 +100,9 @@
         <option value="severe">Severe</option>
         <option value="life-threatening">Life-threatening</option>
       </Select>
-      <Button data-variant="danger" onclick={() => store.data.allergies.splice(i, 1)}>Remove</Button
-      >
+      <Button data-variant="danger" onclick={() => store.data.allergies.splice(i, 1)}>
+        Remove
+      </Button>
     </div>
   {/each}
 

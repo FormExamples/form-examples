@@ -51,9 +51,9 @@
   <h3 class="mb-3 font-semibold text-base-content">General Health Ratings</h3>
 
   <div class="mb-4">
-    <label for="item1" class="mb-1 block text-sm font-medium text-base-content/80"
-      >In general, how would you rate your health?</label
-    >
+    <label for="item1" class="mb-1 block text-sm font-medium text-base-content/80">
+      In general, how would you rate your health?
+    </label>
     <select
       id="item1"
       value={d.item1GeneralHealth ?? ''}
@@ -67,9 +67,9 @@
   </div>
 
   <div class="mb-4">
-    <label for="item2" class="mb-1 block text-sm font-medium text-base-content/80"
-      >In general, how would you rate your quality of life?</label
-    >
+    <label for="item2" class="mb-1 block text-sm font-medium text-base-content/80">
+      In general, how would you rate your quality of life?
+    </label>
     <select
       id="item2"
       value={d.item2QualityOfLife ?? ''}
@@ -83,9 +83,9 @@
   </div>
 
   <div class="mb-4">
-    <label for="item3" class="mb-1 block text-sm font-medium text-base-content/80"
-      >In general, how would you rate your physical health?</label
-    >
+    <label for="item3" class="mb-1 block text-sm font-medium text-base-content/80">
+      In general, how would you rate your physical health?
+    </label>
     <select
       id="item3"
       value={d.item3PhysicalHealth ?? ''}
@@ -99,9 +99,9 @@
   </div>
 
   <div class="mb-4">
-    <label for="item4" class="mb-1 block text-sm font-medium text-base-content/80"
-      >In general, how would you rate your mental health, including your mood and ability to think?</label
-    >
+    <label for="item4" class="mb-1 block text-sm font-medium text-base-content/80">
+      In general, how would you rate your mental health, including your mood and ability to think?
+    </label>
     <select
       id="item4"
       value={d.item4MentalHealth ?? ''}
@@ -115,10 +115,10 @@
   </div>
 
   <div class="mb-4">
-    <label for="item5" class="mb-1 block text-sm font-medium text-base-content/80"
-      >In general, how would you rate your satisfaction with your social activities and
-      relationships?</label
-    >
+    <label for="item5" class="mb-1 block text-sm font-medium text-base-content/80">
+      In general, how would you rate your satisfaction with your social activities and
+      relationships?
+    </label>
     <select
       id="item5"
       value={d.item5Satisfaction ?? ''}
@@ -134,9 +134,9 @@
   <h3 class="mb-3 mt-6 font-semibold text-base-content">Frequency Questions (past 7 days)</h3>
 
   <div class="mb-4">
-    <label for="item6" class="mb-1 block text-sm font-medium text-base-content/80"
-      >In general, how often did you feel tired?</label
-    >
+    <label for="item6" class="mb-1 block text-sm font-medium text-base-content/80">
+      In general, how often did you feel tired?
+    </label>
     <select
       id="item6"
       value={d.item6FatigueFrequency ?? ''}
@@ -150,9 +150,9 @@
   </div>
 
   <div class="mb-4">
-    <label for="item7" class="mb-1 block text-sm font-medium text-base-content/80"
-      >In general, how often did you have emotional problems such as feeling anxious or depressed?</label
-    >
+    <label for="item7" class="mb-1 block text-sm font-medium text-base-content/80">
+      In general, how often did you have emotional problems such as feeling anxious or depressed?
+    </label>
     <select
       id="item7"
       value={d.item7EmotionalProblems ?? ''}
@@ -166,9 +166,9 @@
   </div>
 
   <div class="mb-4">
-    <label for="item8" class="mb-1 block text-sm font-medium text-base-content/80"
-      >How often were you able to carry out your social activities and roles?</label
-    >
+    <label for="item8" class="mb-1 block text-sm font-medium text-base-content/80">
+      How often were you able to carry out your social activities and roles?
+    </label>
     <select
       id="item8"
       value={d.item8SocialActivities ?? ''}
@@ -184,9 +184,9 @@
   <div class="mb-4">
     <label for="item9" class="mb-1 block text-sm font-medium text-base-content/80">
       How would you rate your pain on average?
-      <span class="text-xs text-base-content/50 ml-1"
-        >(0 = No pain, 10 = Worst pain imaginable)</span
-      >
+      <span class="text-xs text-base-content/50 ml-1">
+        (0 = No pain, 10 = Worst pain imaginable)
+      </span>
     </label>
     <input
       id="item9"
@@ -204,10 +204,10 @@
   </div>
 
   <div class="mb-4">
-    <label for="item10" class="mb-1 block text-sm font-medium text-base-content/80"
-      >How often were you able to carry out your everyday physical activities such as walking,
-      climbing stairs, carrying groceries?</label
-    >
+    <label for="item10" class="mb-1 block text-sm font-medium text-base-content/80">
+      How often were you able to carry out your everyday physical activities such as walking,
+      climbing stairs, carrying groceries?
+    </label>
     <select
       id="item10"
       value={d.item10EverydayActivities ?? ''}

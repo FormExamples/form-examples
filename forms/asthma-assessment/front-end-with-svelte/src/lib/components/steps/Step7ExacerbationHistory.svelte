@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { DateInput, RadioGroup } from '@lilydesignsystem/svelte-headless';
 
@@ -51,16 +51,16 @@
   <Field label="Have you ever been admitted to ICU for asthma?">
     <RadioGroup label="ICU admissions">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="icuAdmissions"
             value={opt.value}
             bind:group={e.icuAdmissions}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -79,16 +79,16 @@
   <Field label="Have you ever been intubated (put on a ventilator) for asthma?">
     <RadioGroup label="Intubation history">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="intubationHistory"
             value={opt.value}
             bind:group={e.intubationHistory}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

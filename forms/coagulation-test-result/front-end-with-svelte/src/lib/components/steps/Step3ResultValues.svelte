@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -18,6 +18,7 @@
   >
     <NumberInput
       id="prothrombinTimeSeconds"
+      aria-describedby="prothrombinTimeSeconds-desc"
       label="Prothrombin time — PT (s)"
       min={0}
       max={300}
@@ -31,7 +32,15 @@
     inputId="inr"
     description="Standardised PT for warfarin monitoring; > 8 is a critical value."
   >
-    <NumberInput id="inr" label="INR" min={0} max={50} step={0.1} bind:value={d.inr} />
+    <NumberInput
+      id="inr"
+      aria-describedby="inr-desc"
+      label="INR"
+      min={0}
+      max={50}
+      step={0.1}
+      bind:value={d.inr}
+    />
   </Field>
 
   <Field
@@ -41,6 +50,7 @@
   >
     <NumberInput
       id="activatedPartialThromboplastinTimeSeconds"
+      aria-describedby="activatedPartialThromboplastinTimeSeconds-desc"
       label="APTT (s)"
       min={0}
       max={300}
@@ -56,6 +66,7 @@
   >
     <NumberInput
       id="apttRatio"
+      aria-describedby="apttRatio-desc"
       label="APTT ratio"
       min={0}
       max={50}
@@ -71,6 +82,7 @@
   >
     <NumberInput
       id="fibrinogenGL"
+      aria-describedby="fibrinogenGL-desc"
       label="Fibrinogen (g/L)"
       min={0}
       max={50}
@@ -86,6 +98,7 @@
   >
     <NumberInput
       id="dDimer"
+      aria-describedby="dDimer-desc"
       label="D-dimer"
       min={0}
       max={1000000}
@@ -101,6 +114,7 @@
   >
     <NumberInput
       id="thrombinTimeSeconds"
+      aria-describedby="thrombinTimeSeconds-desc"
       label="Thrombin time — TT (s)"
       min={0}
       max={300}

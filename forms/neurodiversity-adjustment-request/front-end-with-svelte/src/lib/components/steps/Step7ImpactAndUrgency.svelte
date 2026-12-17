@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import { CheckboxGroup, CheckboxInput } from '@lilydesignsystem/svelte-headless';
@@ -20,7 +20,12 @@
     inputId="currentImpact"
     description="The impact of the unadjusted difficulties on the worker's work and wellbeing."
   >
-    <Select id="currentImpact" label="Current impact" bind:value={d.currentImpact}>
+    <Select
+      id="currentImpact"
+      aria-describedby="currentImpact-desc"
+      label="Current impact"
+      bind:value={d.currentImpact}
+    >
       <option value="">Select…</option>
       <option value="low">Low</option>
       <option value="moderate">Moderate</option>
@@ -52,7 +57,12 @@
     inputId="urgency"
     description="The engine may escalate this on wellbeing grounds, but will not lower it."
   >
-    <Select id="urgency" label="Requested urgency" bind:value={d.urgency}>
+    <Select
+      id="urgency"
+      aria-describedby="urgency-desc"
+      label="Requested urgency"
+      bind:value={d.urgency}
+    >
       <option value="routine">Routine</option>
       <option value="soon">Soon</option>
       <option value="urgent">Urgent</option>

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
   import RadioGroup from '#lib/components/ui/RadioGroup.svelte';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -33,8 +33,8 @@
     <Field label="Rh Factor" required>
       <RadioGroup label="Rh factor">
         {#each rhOptions as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="rhFactor"
@@ -42,8 +42,8 @@
               bind:group={l.rhFactor}
               required
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -79,16 +79,10 @@
   <Field label="Group B Streptococcus (GBS)">
     <RadioGroup label="GBS">
       {#each gbsOptions as opt (opt.value)}
-        <label
-          ><input
-            type="radio"
-            class="radio-input"
-            name="gbs"
-            value={opt.value}
-            bind:group={l.gbs}
-          />
-          {opt.label}</label
-        >
+        <label>
+          <input type="radio" class="radio-input" name="gbs" value={opt.value} bind:group={l.gbs} />
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

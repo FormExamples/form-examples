@@ -58,9 +58,9 @@
         />
       </label>
       <label class="list-cell block">
-        <span class="mb-1 block text-sm font-medium text-base-content/80"
-          >Matched inpatient item</span
-        >
+        <span class="mb-1 block text-sm font-medium text-base-content/80">
+          Matched inpatient item
+        </span>
         <TextInput
           label="Matched inpatient item"
           placeholder="e.g. Warfarin (held)"
@@ -76,9 +76,9 @@
         />
       </label>
       <label class="list-cell block">
-        <span class="mb-1 block text-sm font-medium text-base-content/80"
-          >Intentional (documented decision)?</span
-        >
+        <span class="mb-1 block text-sm font-medium text-base-content/80">
+          Intentional (documented decision)?
+        </span>
         <Select label="Intentional" bind:value={item.intentional}>
           <option value="">— Select —</option>
           <option value="yes">Yes</option>

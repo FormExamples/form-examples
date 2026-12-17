@@ -167,4 +167,26 @@ describe("PopconfirmDialog", () => {
         expect(root.className).toContain("popconfirm-dialog");
         expect(root.className).toContain("extra");
     });
+
+    test("generates fallback ids when crypto.randomUUID is unavailable", () => {
+        vi.stubGlobal("crypto", {});
+        try {
+            const { container } = render(Subject, {
+                props: {
+                    open: true,
+                    title: "Delete?",
+                    description: "Irreversible.",
+                    confirmLabel: "Delete",
+                    cancelLabel: "Cancel",
+                },
+            });
+            const root = container.querySelector("div.popconfirm-dialog") as HTMLElement;
+            const titleId = root.getAttribute("aria-labelledby");
+            const descId = root.getAttribute("aria-describedby");
+            expect(titleId).toMatch(/^popconfirm-dialog-title-/);
+            expect(descId).toMatch(/^popconfirm-dialog-description-/);
+        } finally {
+            vi.unstubAllGlobals();
+        }
+    });
 });

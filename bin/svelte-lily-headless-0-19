@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+"""bin/svelte-lily-headless-0-19 — move each Svelte front-end onto Lily svelte-headless 0.19's Field.
+
+svelte-headless 0.19 closes the gap that kept a local `src/lib/components/ui/Field.svelte`
+in every form: its Field has class hooks of its own (`field-label`, `field-description`,
+`field-error`), which the Lily themes style as they style `.label`, `.hint` and
+`.error-message`. It also links the control to its description and error, and the error is
+no longer `role="alert"`, so several failing fields do not each interrupt a screen reader
+(the error summary announces on submit). What it changes in a `front-end-with-svelte/`:
+
+  src/**/*.svelte   `import Field from '#lib/components/ui/Field.svelte'` (or `'./Field.svelte'`)
+                    becomes `import Field from '@lilydesignsystem/svelte-headless/Field'`, the
+                    per-component subpath export added in 0.19
+  src/**/*.svelte   a Field with a static `description` and an `inputId` gives its control
+                    `aria-describedby="<inputId>-desc"`, the id Lily's Field puts on the
+                    description, so a screen reader reads the hint with the control
+  src/app.css       `.label`, `.label[data-required]::after`, `.hint` and `.error-message`
+                    also select `.field-label`, `.field[data-required] > .field-label::after`,
+                    `.field-description` and `.field-error`, so a field looks as it did
+                    (the required asterisk included)
+  src/lib/components/ui/Field.svelte
+                    deleted
+
+The version itself moved with `pnpm update --latest`. A front-end already moved is a
+no-op, so the tool can be rerun.
+
+Usage:
+  bin/svelte-lily-headless-0-19 --all|<slug>...
+  bin/svelte-lily-headless-0-19 --check --all|<slug>...   # CI drift check
+"""
+
+from __future__ import annotations
+
+import argparse
+import glob
+import os
+import re
+import sys
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CSS = [
+    (".label {\n", ".label,\n.field-label {\n"),
+    (".label[data-required]::after {\n", ".label[data-required]::after,\n.field[data-required] > .field-label::after {\n"),
+    (".hint {\n", ".hint,\n.field-description {\n"),
+    (".error-message {\n", ".error-message,\n.field-error {\n"),
+]
+IMPORT_RE = re.compile(r"import Field from '(?:#lib/components/ui/|\./)Field\.svelte';")
+NEW_IMPORT = "import Field from '@lilydesignsystem/svelte-headless/Field';"
+FIELD_OPEN = re.compile(r"<Field\b((?:[^>{]|\{[^}]*\})*)>", re.S)
+HEADLESS = re.compile(r'"@lilydesignsystem/svelte-headless": "\^0\.(?:19|[2-9]\d)\.')
+
+
+def sources(app: str) -> list[str]:
+    return sorted(glob.glob(f"{app}/src/**/*.svelte", recursive=True))
+
+
+def describe(text: str) -> str:
+    """Give each static-description Field's control aria-describedby on its description."""
+    out, pos = [], 0
+    for match in FIELD_OPEN.finditer(text):
+        attrs = match.group(1)
+        input_id = re.search(r'\binputId="([^"]+)"', attrs)
+        if 'description="' not in attrs or not input_id:
+            continue
+        end = text.find("</Field>", match.end())
+        if end < 0:
+            continue
+        body = text[match.end():end]
+        if "aria-describedby" in body:
+            continue
+        key = input_id.group(1)
+        new_body, n = re.subn(r'(\bid="%s")' % re.escape(key), r'\1 aria-describedby="%s-desc"' % key, body, count=1)
+        if n:
+            out.append(text[pos:match.end()])
+            out.append(new_body)
+            pos = end
+    out.append(text[pos:])
+    return "".join(out)
+
+
+def rewrite(app: str, write: bool) -> list[str]:
+    """Files that differ from the migrated form (written when write is true)."""
+    changed = []
+    css_path = f"{app}/src/app.css"
+    css = open(css_path).read()
+    new_css = css
+    for old, new in CSS:
+        if new not in new_css:
+            new_css = new_css.replace(old, new, 1)
+    if new_css != css:
+        changed.append(css_path)
+        if write:
+            open(css_path, "w").write(new_css)
+    for path in sources(app):
+        text = open(path).read()
+        new = describe(IMPORT_RE.sub(NEW_IMPORT, text))
+        if new != text:
+            changed.append(path)
+            if write:
+                open(path, "w").write(new)
+    local = f"{app}/src/lib/components/ui/Field.svelte"
+    if os.path.exists(local):
+        changed.append(local)
+        if write:
+            os.remove(local)
+    return changed
+
+
+def drift(app: str) -> str | None:
+    if not HEADLESS.search(open(f"{app}/package.json").read()):
+        return "package.json is not on svelte-headless ^0.19 or later"
+    css = open(f"{app}/src/app.css").read()
+    if any(new not in css for _, new in CSS):
+        return "src/app.css does not style Lily's .field-label, .field-description and .field-error"
+    changed = rewrite(app, write=False)
+    if changed:
+        return f"{os.path.relpath(changed[0], app)} still uses the local Field or lacks aria-describedby"
+    return None
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("slugs", nargs="*")
+    parser.add_argument("--all", action="store_true")
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    if args.all:
+        apps = sorted(os.path.dirname(p) for p in glob.glob(f"{REPO}/forms/*/front-end-with-svelte/package.json"))
+    elif args.slugs:
+        apps = [f"{REPO}/forms/{slug}/front-end-with-svelte" for slug in args.slugs]
+    else:
+        parser.error("name forms, or pass --all")
+    if args.check:
+        bad = [(app, why) for app in apps if (why := drift(app))]
+        for app, why in bad:
+            print(f"{app.split('/')[-2]}: {why}")
+        print(f"{len(apps) - len(bad)}/{len(apps)} front-ends on Lily's Field (svelte-headless 0.19)")
+        return 1 if bad else 0
+    # Check every stylesheet first, so one odd front-end leaves the fleet as it was.
+    odd = []
+    for app in apps:
+        css = open(f"{app}/src/app.css").read()
+        if any(new not in css and css.count(old) != 1 for old, new in CSS):
+            odd.append(app)
+    if odd:
+        for app in odd:
+            print(f"{app.split('/')[-2]}: src/app.css lacks one of the .label/.hint/.error-message rules", file=sys.stderr)
+        return 1
+    moved = sum(1 for app in apps if rewrite(app, write=True))
+    print(f"moved {moved}/{len(apps)} front-ends to Lily's Field")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

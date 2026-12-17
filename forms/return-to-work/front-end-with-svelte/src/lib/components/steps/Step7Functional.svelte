@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { RadioGroup } from '@lilydesignsystem/svelte-headless';
@@ -85,16 +85,16 @@
   <Field label="Driving capacity">
     <RadioGroup label="Driving capacity">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="drivingCapacity"
             value={opt.value}
             bind:group={f.drivingCapacity}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -102,16 +102,16 @@
   <Field label="Independent in activities of daily living (ADLs)?">
     <RadioGroup label="Independent in activities of daily living (ADLs)?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="adlIndependence"
             value={opt.value}
             bind:group={f.adlIndependence}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

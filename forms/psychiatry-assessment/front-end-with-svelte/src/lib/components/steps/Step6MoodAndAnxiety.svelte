@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import RadioGroup from '#lib/components/ui/RadioGroup.svelte';
   import TextAreaInput from '#lib/components/ui/TextAreaInput.svelte';
@@ -21,7 +21,14 @@
     inputId="phq9"
     description="0-4 minimal, 5-9 mild, 10-14 moderate, 15-19 moderately severe, 20-27 severe"
   >
-    <NumberInput id="phq9" label="PHQ-9 score" min={0} max={27} bind:value={m.phq9Score} />
+    <NumberInput
+      id="phq9"
+      aria-describedby="phq9-desc"
+      label="PHQ-9 score"
+      min={0}
+      max={27}
+      bind:value={m.phq9Score}
+    />
   </Field>
 
   <Field
@@ -29,22 +36,29 @@
     inputId="gad7"
     description="0-4 minimal, 5-9 mild, 10-14 moderate, 15-21 severe"
   >
-    <NumberInput id="gad7" label="GAD-7 score" min={0} max={21} bind:value={m.gad7Score} />
+    <NumberInput
+      id="gad7"
+      aria-describedby="gad7-desc"
+      label="GAD-7 score"
+      min={0}
+      max={21}
+      bind:value={m.gad7Score}
+    />
   </Field>
 
   <Field label="Mania screen positive?">
     <RadioGroup label="Mania">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="mania"
             value={opt.value}
             bind:group={m.maniaScreen}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -57,16 +71,16 @@
   <Field label="Psychotic symptoms present?">
     <RadioGroup label="Psychotic symptoms">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="psychotic"
             value={opt.value}
             bind:group={m.psychoticSymptoms}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

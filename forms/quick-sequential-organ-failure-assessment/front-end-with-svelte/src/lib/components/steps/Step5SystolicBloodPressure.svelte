@@ -3,7 +3,7 @@
   import { calculateQsofaGrade } from '#lib/engine/qsofa-grader.js';
   import { pointColor } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
 
   const c = assessment.data.circulation;
@@ -22,6 +22,7 @@
   >
     <NumberInput
       id="circulation-systolicBloodPressure"
+      aria-describedby="circulation-systolicBloodPressure-desc"
       label="Measured systolic blood pressure"
       min={0}
       max={300}

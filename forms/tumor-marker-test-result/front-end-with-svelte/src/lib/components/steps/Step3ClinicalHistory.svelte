@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import Alert from '#lib/components/ui/Alert.svelte';
@@ -17,7 +17,14 @@
   </p>
 
   <Field label="PSA (ng/mL)" inputId="psa" description="Prostate cancer; informed-choice testing.">
-    <NumberInput id="psa" label="PSA (ng/mL)" min={0} step={0.1} bind:value={d.psa} />
+    <NumberInput
+      id="psa"
+      aria-describedby="psa-desc"
+      label="PSA (ng/mL)"
+      min={0}
+      step={0.1}
+      bind:value={d.psa}
+    />
   </Field>
 
   <Field
@@ -25,7 +32,14 @@
     inputId="ca125"
     description="Suspected ovarian cancer (NICE CG122 ultrasound threshold 35 IU/mL)."
   >
-    <NumberInput id="ca125" label="CA125 (IU/mL)" min={0} step={0.1} bind:value={d.ca125} />
+    <NumberInput
+      id="ca125"
+      aria-describedby="ca125-desc"
+      label="CA125 (IU/mL)"
+      min={0}
+      step={0.1}
+      bind:value={d.ca125}
+    />
   </Field>
 
   <Field
@@ -33,7 +47,14 @@
     inputId="ca19_9"
     description="Pancreatic / hepatobiliary cancer (reference < 37 U/mL)."
   >
-    <NumberInput id="ca19_9" label="CA19-9 (U/mL)" min={0} step={0.1} bind:value={d.ca19_9} />
+    <NumberInput
+      id="ca19_9"
+      aria-describedby="ca19_9-desc"
+      label="CA19-9 (U/mL)"
+      min={0}
+      step={0.1}
+      bind:value={d.ca19_9}
+    />
   </Field>
 
   <Field
@@ -43,6 +64,7 @@
   >
     <NumberInput
       id="carcinoembryonicAntigenCea"
+      aria-describedby="carcinoembryonicAntigenCea-desc"
       label="CEA (ng/mL)"
       min={0}
       step={0.1}
@@ -57,6 +79,7 @@
   >
     <NumberInput
       id="alphaFetoproteinAfp"
+      aria-describedby="alphaFetoproteinAfp-desc"
       label="AFP (ng/mL)"
       min={0}
       step={0.1}
@@ -69,11 +92,25 @@
     inputId="betaHcg"
     description="Germ-cell / trophoblastic tumours; a very high value suggests a germ-cell tumour."
   >
-    <NumberInput id="betaHcg" label="beta-hCG (IU/L)" min={0} step={0.1} bind:value={d.betaHcg} />
+    <NumberInput
+      id="betaHcg"
+      aria-describedby="betaHcg-desc"
+      label="beta-hCG (IU/L)"
+      min={0}
+      step={0.1}
+      bind:value={d.betaHcg}
+    />
   </Field>
 
   <Field label="CA15-3 (U/mL)" inputId="ca15_3" description="Breast cancer monitoring.">
-    <NumberInput id="ca15_3" label="CA15-3 (U/mL)" min={0} step={0.1} bind:value={d.ca15_3} />
+    <NumberInput
+      id="ca15_3"
+      aria-describedby="ca15_3-desc"
+      label="CA15-3 (U/mL)"
+      min={0}
+      step={0.1}
+      bind:value={d.ca15_3}
+    />
   </Field>
 
   <Field
@@ -83,6 +120,7 @@
   >
     <NumberInput
       id="lactateDehydrogenaseLdh"
+      aria-describedby="lactateDehydrogenaseLdh-desc"
       label="LDH (U/L)"
       min={0}
       step={0.1}
@@ -93,6 +131,7 @@
   <Field label="Calcitonin (ng/L)" inputId="calcitonin" description="Medullary thyroid carcinoma.">
     <NumberInput
       id="calcitonin"
+      aria-describedby="calcitonin-desc"
       label="Calcitonin (ng/L)"
       min={0}
       step={0.1}
@@ -107,6 +146,7 @@
   >
     <NumberInput
       id="chromograninA"
+      aria-describedby="chromograninA-desc"
       label="Chromogranin A (nmol/L)"
       min={0}
       step={0.1}

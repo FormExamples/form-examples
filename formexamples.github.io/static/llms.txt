@@ -2,7 +2,7 @@
 
 > Medical forms monorepo for structured clinical assessments, patient intake,
 > cardiovascular risk calculators, administrative healthcare documents,
-> privacy notices, and staff training checklists. 360 form projects, each
+> privacy notices, and staff training checklists. 383 form projects, each
 > collecting data via a single-page, step-by-step questionnaire, applying a
 > validated scoring or grading engine, and generating a clinical report with
 > flagged issues. Every form carries a full stack: a PostgreSQL SQL schema
@@ -29,6 +29,7 @@ on this site — read them on GitHub.
 - [System spec](https://github.com/FormExamples/form-examples/blob/main/spec.md): the spec-driven-development contract — spec → code → regenerate → verify
 - [Contributing](https://github.com/FormExamples/form-examples/blob/main/CONTRIBUTING.md): ways to contribute, environment, workflow, verify gates
 - [Architecture and topic guides](https://github.com/FormExamples/form-examples/blob/main/docs/index.md): architecture, data model, generator pipeline, scoring engines, Lily Design System, back end, verification, i18n, tools reference
+- [Post-quantum cryptography](https://github.com/FormExamples/form-examples/blob/main/docs/post-quantum-cryptography.md): cryptographic inventory, hybrid TLS key exchange to PostgreSQL, what a deployer must configure
 - [Tutorials](https://github.com/FormExamples/form-examples/blob/main/docs/tutorials/01-quickstart.md): quickstart, building a new form, authoring a scoring engine, the generator pipeline, consuming the API, customizing Lily
 - [Full arc42 architecture document](https://github.com/FormExamples/form-examples/blob/main/arc42/index.md)
 - [Installation](https://github.com/FormExamples/form-examples/blob/main/INSTALL.md): prerequisites, running a form locally three ways, what to change before deploying
@@ -68,5 +69,5 @@ for the full alphabetical index in the repository.
 - [News](https://github.com/FormExamples/form-examples/blob/main/NEWS.md): project fact sheet and press contact
 - [Comparisons](https://github.com/FormExamples/form-examples/blob/main/COMPARISONS.md): related projects, and when one is the better choice
 - [Benchmarks](https://github.com/FormExamples/form-examples/blob/main/BENCHMARKS.md): measured gate timings and page weight
-- [License](https://github.com/FormExamples/form-examples/blob/main/LICENSE.md): CC BY-NC-SA 4.0 or OGL-UK-3.0, and third-party works included here
+- [License](https://github.com/FormExamples/form-examples/blob/main/LICENSE.md): CC BY-SA 4.0 or OGL-UK-3.0, and third-party works included here
 - [Citation](https://github.com/FormExamples/form-examples/blob/main/CITATION.cff): how to cite this work

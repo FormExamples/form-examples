@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import Select from '#lib/components/ui/Select.svelte';
@@ -31,6 +31,7 @@
   >
     <Select
       id="seizures-seizureFrequency"
+      aria-describedby="seizures-seizureFrequency-desc"
       label="Seizure frequency since last review"
       bind:value={s.seizureFrequency}
     >
@@ -70,6 +71,7 @@
   >
     <Select
       id="seizures-seizureTrend"
+      aria-describedby="seizures-seizureTrend-desc"
       label="Trend versus previous review"
       bind:value={s.seizureTrend}
     >

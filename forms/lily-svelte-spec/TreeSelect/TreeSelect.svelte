@@ -34,6 +34,7 @@
     //   - Ant Design TreeSelect: https://ant.design/components/tree-select
     //   - WAI-ARIA Combobox Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/combobox/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import { attachTreePopup, type TreeSelection } from "../widget-keys";
 
@@ -72,25 +73,34 @@
         onclick?: (event: MouseEvent) => void;
         /** Tree content */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        | "class"
+        | "label"
+        | "expanded"
+        | "onSelect"
+        | "disabled"
+        | "multiple"
+        | "placeholder"
+        | "value"
+        | "onclick"
+        | "children"
+    > = $props();
 
     let rootEl = $state<HTMLElement>();
 
     $effect(() =>
-        rootEl
-            ? attachTreePopup(rootEl, {
-                  onOpen: (open) => (expanded = open),
-                  onSelect: (selection) => onSelect?.(selection),
-              })
-            : undefined,
+        attachTreePopup(rootEl!, {
+            onOpen: (open) => (expanded = open),
+            onSelect: (selection) => onSelect?.(selection),
+        }),
     );
 </script>
 
 <!-- TreeSelect.svelte -->
 <div
     bind:this={rootEl}
-    class={`tree-select ${className}`}
+    class={["tree-select", className]}
     data-multiple={multiple || undefined}
     {...restProps}
 >
@@ -112,6 +122,6 @@
         popover="manual"
         use:popoverState={expanded}
     >
-        {#if children}{@render children?.()}{/if}
+        {#if children}{@render children()}{/if}
     </div>
 </div>

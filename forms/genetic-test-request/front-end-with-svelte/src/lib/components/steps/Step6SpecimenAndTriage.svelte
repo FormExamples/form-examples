@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -47,7 +47,12 @@
     inputId="urgency"
     description="Prenatal requests are auto-escalated to urgent and treated as time-critical."
   >
-    <Select id="urgency" label="Requested urgency" bind:value={d.triage.urgency}>
+    <Select
+      id="urgency"
+      aria-describedby="urgency-desc"
+      label="Requested urgency"
+      bind:value={d.triage.urgency}
+    >
       <option value="">Select…</option>
       <option value="routine">Routine</option>
       <option value="urgent">Urgent</option>

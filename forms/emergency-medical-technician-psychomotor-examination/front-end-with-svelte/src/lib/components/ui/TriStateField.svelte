@@ -1,7 +1,7 @@
 <script lang="ts">
   // TriStateField — a labelled yes / no / N-A checklist item for the
   // psychomotor examination, built from the Lily Field + RadioGroup contract.
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup } from '@lilydesignsystem/svelte-headless';
   import type { TriState } from '#lib/engine/types.js';
 
@@ -33,10 +33,10 @@
   {/if}
   <RadioGroup {label}>
     {#each options as opt (opt.value)}
-      <label
-        ><input type="radio" class="radio-input" {name} value={opt.value} bind:group={value} />
-        {opt.label}</label
-      >
+      <label>
+        <input type="radio" class="radio-input" {name} value={opt.value} bind:group={value} />
+        {opt.label}
+      </label>
     {/each}
   </RadioGroup>
 </Field>

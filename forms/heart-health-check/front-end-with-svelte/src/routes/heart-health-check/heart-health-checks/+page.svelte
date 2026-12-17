@@ -75,9 +75,9 @@
         the shared engine. Select a row to open the check.
       </p>
     </div>
-    <a href="/heart-health-check/heart-health-checks/new" class="button" data-variant="primary"
-      >New check</a
-    >
+    <a href="/heart-health-check/heart-health-checks/new" class="button" data-variant="primary">
+      New check
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

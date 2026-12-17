@@ -88,8 +88,9 @@
         <Button
           data-variant="secondary"
           onclick={() => goto(`/workplace-climate-assessment/workplace-climate-assessments/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -165,12 +166,12 @@
           {#each domainKeys as key (key)}
             {@const r = result.domainScores[key]}
             <tr class="border-b border-base-200">
-              <th scope="row" class="py-2 pr-4 text-left font-medium text-base-content/80"
-                >{domainLabel(key)}</th
-              >
-              <td class="py-2 pr-4"
-                >{r.score === null ? 'No answers' : `${r.score.toFixed(1)} / 100`}</td
-              >
+              <th scope="row" class="py-2 pr-4 text-left font-medium text-base-content/80">
+                {domainLabel(key)}
+              </th>
+              <td class="py-2 pr-4">
+                {r.score === null ? 'No answers' : `${r.score.toFixed(1)} / 100`}
+              </td>
               <td class="py-2 pr-4">{r.mean === null ? '—' : r.mean.toFixed(2)}</td>
               <td class="py-2 pr-4">{r.answeredCount} / {r.totalCount}</td>
               <td class="py-2">

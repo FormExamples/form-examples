@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import Select from '#lib/components/ui/Select.svelte';
@@ -47,7 +47,12 @@
     description="Diabetes tightens the blood-pressure target to 130/80."
     inputId="patient-diabetesStatus"
   >
-    <Select id="patient-diabetesStatus" label="Diabetes status" bind:value={p.diabetesStatus}>
+    <Select
+      id="patient-diabetesStatus"
+      aria-describedby="patient-diabetesStatus-desc"
+      label="Diabetes status"
+      bind:value={p.diabetesStatus}
+    >
       <option value="">— Select —</option>
       <option value="none">None</option>
       <option value="type1">Type 1 diabetes</option>

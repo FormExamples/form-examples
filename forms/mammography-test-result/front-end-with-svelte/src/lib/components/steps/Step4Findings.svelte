@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { CheckboxGroup, CheckboxInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import { resultStore } from '#lib/stores/result.svelte.js';
@@ -23,24 +23,24 @@
   <Field label="Structured findings">
     <CheckboxGroup label="Structured findings">
       <label><CheckboxInput label="Mass" bind:checked={d.mass} /> Mass</label>
-      <label
-        ><CheckboxInput label="Calcifications" bind:checked={d.calcifications} /> Calcifications</label
-      >
-      <label
-        ><CheckboxInput label="Architectural distortion" bind:checked={d.architecturalDistortion} /> Architectural
-        distortion</label
-      >
+      <label>
+        <CheckboxInput label="Calcifications" bind:checked={d.calcifications} /> Calcifications
+      </label>
+      <label>
+        <CheckboxInput label="Architectural distortion" bind:checked={d.architecturalDistortion} /> Architectural
+        distortion
+      </label>
       <label><CheckboxInput label="Asymmetry" bind:checked={d.asymmetry} /> Asymmetry</label>
-      <label
-        ><CheckboxInput label="Skin / nipple change" bind:checked={d.skinOrNippleChange} /> Skin / nipple
-        change</label
-      >
-      <label
-        ><CheckboxInput label="Lymphadenopathy" bind:checked={d.lymphadenopathy} /> Lymphadenopathy</label
-      >
-      <label
-        ><CheckboxInput label="Incidental finding" bind:checked={d.incidentalFinding} /> Incidental finding</label
-      >
+      <label>
+        <CheckboxInput label="Skin / nipple change" bind:checked={d.skinOrNippleChange} /> Skin / nipple
+        change
+      </label>
+      <label>
+        <CheckboxInput label="Lymphadenopathy" bind:checked={d.lymphadenopathy} /> Lymphadenopathy
+      </label>
+      <label>
+        <CheckboxInput label="Incidental finding" bind:checked={d.incidentalFinding} /> Incidental finding
+      </label>
     </CheckboxGroup>
   </Field>
 </Fieldset>

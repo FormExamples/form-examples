@@ -37,10 +37,14 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OLD = '"@lilydesignsystem/svelte-headless": "^0.10.0"'
 NEW = '"@lilydesignsystem/svelte-headless": "^0.11.0"'
 EXCLUDE = "'@lilydesignsystem/svelte-headless@0.11.0'"
+# A front-end on a later svelte-headless has moved past this step.
+LATER = re.compile(r'"@lilydesignsystem/svelte-headless": "\^0\.(?:1[2-9]|[2-9]\d)\.')
 LOCKED = re.compile(r"^ +'?@lilydesignsystem/svelte-headless'?:\n +specifier: \^0\.11\.0\n +version: 0\.11\.", re.M)
 
 
 def drift(app: str) -> str | None:
+    if LATER.search(open(f"{app}/package.json").read()):
+        return None
     if NEW not in open(f"{app}/package.json").read():
         return "package.json is not on svelte-headless ^0.11.0"
     if f"  - {EXCLUDE}" not in open(f"{app}/pnpm-workspace.yaml").read():
@@ -76,7 +80,7 @@ def main() -> int:
         bad = [(a, why) for a in apps if (why := drift(a))]
         for app, why in bad:
             print(f"{app.split('/')[-2]}: {why}")
-        print(f"{len(apps) - len(bad)}/{len(apps)} front-ends on svelte-headless 0.11")
+        print(f"{len(apps) - len(bad)}/{len(apps)} front-ends on svelte-headless 0.11 or later")
         return 1 if bad else 0
     texts = {a: open(f"{a}/package.json").read() for a in apps}
     odd = [a for a, t in texts.items() if NEW not in t and OLD not in t]

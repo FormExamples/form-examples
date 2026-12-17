@@ -5,7 +5,7 @@
   // safety flag — flags are never filtered by the override. See
   // doc/safety-case-notes.md.
   import Alert from '#lib/components/ui/Alert.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
@@ -76,6 +76,7 @@
   >
     <Select
       id="summary-overrideCandidacy"
+      aria-describedby="summary-overrideCandidacy-desc"
       label="Override candidacy"
       bind:value={d.summary.overrideCandidacy}
     >
@@ -117,6 +118,7 @@
   >
     <TextInput
       id="summary-signedByName"
+      aria-describedby="summary-signedByName-desc"
       label="Signed by"
       bind:value={d.summary.signedByName}
       required

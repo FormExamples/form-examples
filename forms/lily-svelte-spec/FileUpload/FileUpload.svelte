@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // FileUpload component
     //
     // A button-triggered file picker for uploading files. Combines a hidden
@@ -33,7 +34,7 @@
     //
     // Accessibility:
     //   - aria-label on the button provides the accessible name
-    //   - aria-live="polite" on the status span announces file count changes
+    //   - aria-live={live} on the status span announces file count changes
     //   - data-file-count attribute for consumer CSS or testing
     //   - Hidden file input is triggered via button click
     //
@@ -51,6 +52,8 @@
 
     let {
         class: className = "",
+        live = "polite",
+        atomic = undefined,
         label,
         accept = undefined,
         multiple = false,
@@ -60,6 +63,10 @@
         dropZone = false,
         ...restProps
     }: {
+        /** aria-live politeness: "polite" (default), or "assertive" or "off". */
+        live?: "assertive" | "polite" | "off";
+        /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
+        atomic?: boolean;
         /** Accessible label for the button. */
         label: string;
         /** Accepted file types. */
@@ -77,8 +84,18 @@
          * over it. Dragging is never the only way: the button still chooses files, and the drop zone adds no tab stop.
          */
         dropZone?: boolean;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        | "live"
+        | "atomic"
+        | "label"
+        | "accept"
+        | "multiple"
+        | "disabled"
+        | "onchange"
+        | "selectedLabel"
+        | "dropZone"
+    > = $props();
 
     let inputRef: HTMLInputElement | undefined = $state(undefined);
     let fileCount = $state(0);
@@ -123,7 +140,7 @@
 
 <!-- FileUpload.svelte -->
 <div
-    class={`file-upload ${className}`}
+    class={["file-upload", className]}
     data-drop-zone={dropZone ? "" : undefined}
     data-drag-over={dragOver ? "" : undefined}
     ondragover={handleDragOver}
@@ -148,7 +165,8 @@
         onchange={handleChange}
     />
     <span
-        aria-live="polite"
+        aria-live={live}
+        aria-atomic={atomic === undefined ? undefined : atomic ? "true" : "false"}
         data-file-count={fileCount}
     >
         {#if fileCount > 0 && selectedLabel}

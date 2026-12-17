@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -33,7 +33,12 @@
     inputId="laterality"
     description="Unilateral findings can be a red flag."
   >
-    <Select id="laterality" label="Laterality" bind:value={d.laterality}>
+    <Select
+      id="laterality"
+      aria-describedby="laterality-desc"
+      label="Laterality"
+      bind:value={d.laterality}
+    >
       <option value="">Select…</option>
       <option value="left">Left</option>
       <option value="right">Right</option>

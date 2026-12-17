@@ -66,8 +66,10 @@
           onclick={() =>
             goto(
               `/seasonal-affective-disorder-assessment/seasonal-affective-disorder-assessments/${id}`
-            )}>Edit</Button
+            )}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>

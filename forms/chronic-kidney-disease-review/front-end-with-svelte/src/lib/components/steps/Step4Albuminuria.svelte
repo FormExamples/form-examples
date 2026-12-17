@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { DateInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
@@ -21,6 +21,7 @@
   >
     <NumberInput
       id="albuminuria-acr"
+      aria-describedby="albuminuria-acr-desc"
       label="Urine ACR (mg/mmol)"
       min={0}
       max={3000}
@@ -45,6 +46,7 @@
   >
     <Select
       id="albuminuria-acrMeasured"
+      aria-describedby="albuminuria-acrMeasured-desc"
       label="ACR measured this review"
       bind:value={a.acrMeasured}
     >

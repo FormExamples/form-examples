@@ -4,7 +4,7 @@
   // recommendation, and safety flags. Filterable on each of those.
   import Alert from '#lib/components/ui/Alert.svelte';
   import { Button, TextInput } from '@lilydesignsystem/svelte-headless';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
   import { sampleQuestionnaires } from '#lib/data/sample-reports.js';
   import { PARQ_CLEARANCE_LABELS, RECOMMENDATION_LABELS } from '#lib/engine/grader.js';
@@ -174,8 +174,9 @@
                 : undefined}
             >
               {#if column.key}
-                <button type="button" onclick={() => toggleSort(column.key!)}>{column.label}</button
-                >
+                <button type="button" onclick={() => toggleSort(column.key!)}>
+                  {column.label}
+                </button>
               {:else}
                 {column.label}
               {/if}
@@ -193,9 +194,9 @@
             <td class="data-table-td">
               {row.parqPlusClearance ? PARQ_CLEARANCE_LABELS[row.parqPlusClearance] : '—'}
             </td>
-            <td class="data-table-td"
-              >{row.auditCScore === null ? '—' : `${row.auditCScore} / 12`}</td
-            >
+            <td class="data-table-td">
+              {row.auditCScore === null ? '—' : `${row.auditCScore} / 12`}
+            </td>
             <td class="data-table-td">{row.auditCBand ? titleCase(row.auditCBand) : '—'}</td>
             <td class="data-table-td">{row.riskBand ? titleCase(row.riskBand) : 'Paediatric'}</td>
             <td class="data-table-td">

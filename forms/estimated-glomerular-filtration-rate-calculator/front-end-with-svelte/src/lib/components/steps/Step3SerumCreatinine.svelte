@@ -3,7 +3,7 @@
   import { calculateEgfr } from '#lib/engine/egfr-grader.js';
   import { stageColor, stageLabel, formatEgfr } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { RadioGroup, TextInput } from '@lilydesignsystem/svelte-headless';
 
@@ -29,6 +29,7 @@
   >
     <NumberInput
       id="creatinine-serumCreatinine"
+      aria-describedby="creatinine-serumCreatinine-desc"
       label="Serum creatinine"
       min={0}
       max={2000}

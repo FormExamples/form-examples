@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import Select from '#lib/components/ui/Select.svelte';
@@ -65,6 +65,7 @@
   >
     <NumberInput
       id="context-gestationalAgeWeeks"
+      aria-describedby="context-gestationalAgeWeeks-desc"
       label="Gestational age at birth in weeks"
       min={20}
       max={45}

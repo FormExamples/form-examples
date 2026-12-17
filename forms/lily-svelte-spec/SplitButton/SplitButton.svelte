@@ -35,6 +35,7 @@
     //   - Tab: Focus moves between primary and trigger
     //   - Enter / Space: Activates focused button
     //   - Escape: Consumer should close the menu
+    //   - Choosing a role="menuitem" (click, or Enter / Space through the menu) closes the menu and focuses the trigger
     //
     // Accessibility:
     //   - role="group" with aria-label
@@ -51,6 +52,7 @@
     // References:
     //   - WAI-ARIA Menu Button: https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
     import { popoverState, popoverSupported, toggleOpened } from "../Popover/popover.js";
@@ -83,8 +85,17 @@
         onmenutoggle?: (event: MouseEvent) => void;
         /** The menu content */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        | "label"
+        | "primaryLabel"
+        | "menuLabel"
+        | "menuOpen"
+        | "disabled"
+        | "onprimaryclick"
+        | "onmenutoggle"
+        | "children"
+    > = $props();
 
     $effect(() =>
         warnMissingName(
@@ -98,6 +109,23 @@
     const uid = $props.id();
     const menuId = `split-button-menu-${uid}`;
     let menu: HTMLDivElement | undefined = $state();
+    let trigger: HTMLButtonElement | undefined = $state();
+
+    // A chosen item closes the menu and focus goes back to the trigger (tasks.md P75-T2b, the APG menu button). Enter
+    // and Space click the item through the consumer's menu. A submenu's parent (aria-controls) and a disabled item
+    // leave it open. WebKit does not hand focus back when script hides a popover, so it is moved here.
+    function onMenuClick(event: MouseEvent) {
+        const item = (event.target as Element).closest("[role='menuitem']");
+        if (
+            !item ||
+            item.getAttribute("aria-disabled") === "true" ||
+            item.hasAttribute("aria-controls")
+        )
+            return;
+        const hadFocus = (menu as HTMLDivElement).contains(document.activeElement);
+        menuOpen = false;
+        if (hadFocus) (trigger as HTMLButtonElement).focus();
+    }
 
     // With the Popover API the trigger's command="toggle-popover" opens and closes the menu and the toggle event
     // writes `menuOpen` back; without it, the click toggles `menuOpen` and popoverState sets `hidden`.
@@ -110,7 +138,7 @@
 
 <!-- SplitButton.svelte -->
 <div
-    class={`split-button ${className}`}
+    class={["split-button", className]}
     role="group"
     aria-label={label}
     {...restProps}
@@ -124,6 +152,7 @@
         {primaryLabel}
     </button>
     <button
+        bind:this={trigger}
         class="split-button-menu-trigger"
         type="button"
         {disabled}
@@ -136,6 +165,7 @@
         popovertarget={menuId}
         onclick={toggle}
     ></button>
+    <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions (a delegated listener: the items are the consumer's menu, whose keys click them) -->
     <div
         bind:this={menu}
         class="split-button-menu"
@@ -143,6 +173,7 @@
         popover="auto"
         use:popoverState={menuOpen}
         ontoggle={(event) => (menuOpen = toggleOpened(event))}
+        onclick={onMenuClick}
     >
         {@render children?.()}
     </div>

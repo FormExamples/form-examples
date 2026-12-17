@@ -13,6 +13,26 @@ function textSnippet(text: string) {
 }
 
 describe("Banner", () => {
+    test("label names the region, so it is a landmark", () => {
+        render(Subject, {
+            props: { label: "Service update", children: textSnippet("Planned work") },
+        });
+
+        expect(screen.getByRole("region", { name: "Service update" })).toBeTruthy();
+    });
+
+    test("live sets aria-live, polite by default", () => {
+        render(Subject, { props: { live: "assertive", children: textSnippet("Now") } });
+
+        expect(screen.getByRole("region").getAttribute("aria-live")).toBe("assertive");
+    });
+
+    test("without label, no aria-label is rendered", () => {
+        render(Subject, { props: { children: textSnippet("Planned work") } });
+
+        expect(document.querySelector(".banner")?.hasAttribute("aria-label")).toBe(false);
+    });
+
     test("renders with region role", () => {
         render(Subject, {
             props: {

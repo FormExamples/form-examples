@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
   import TextInput from '#lib/components/ui/TextInput.svelte';
   import TextAreaInput from '#lib/components/ui/TextAreaInput.svelte';
@@ -76,16 +76,16 @@
   <Field label="How often does the pain occur?">
     <RadioGroup label="Pain frequency">
       {#each frequencyOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="painFrequency"
             value={opt.value}
             bind:group={a.painFrequency}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

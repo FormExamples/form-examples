@@ -19,7 +19,7 @@
     }}
 >
     <div
-        role="img"
+        role="group"
         aria-label="Tile map placeholder"
     >
         [tile map goes here]

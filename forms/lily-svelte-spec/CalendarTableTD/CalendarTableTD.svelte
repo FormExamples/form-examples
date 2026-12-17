@@ -43,6 +43,7 @@
     // References:
     //   - WAI-ARIA Grid Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/grid/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -58,13 +59,12 @@
         today?: boolean;
         /** Day content. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["td"], "selected" | "today" | "children"> = $props();
 </script>
 
 <!-- CalendarTableTD.svelte -->
 <td
-    class={`calendar-table-td ${className}`}
+    class={["calendar-table-td", className]}
     role="gridcell"
     aria-selected={selected || undefined}
     aria-current={today ? "date" : undefined}

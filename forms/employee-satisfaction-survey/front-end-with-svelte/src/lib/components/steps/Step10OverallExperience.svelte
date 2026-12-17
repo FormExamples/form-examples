@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import LikertItem from '#lib/components/ui/LikertItem.svelte';
@@ -63,6 +63,7 @@
   >
     <TextAreaInput
       id="suggestionsForImprovement"
+      aria-describedby="suggestionsForImprovement-desc"
       label="Suggestions for improvement"
       rows={3}
       bind:value={d.suggestionsForImprovement}
@@ -76,6 +77,7 @@
   >
     <TextAreaInput
       id="otherComments"
+      aria-describedby="otherComments-desc"
       label="Other comments"
       rows={3}
       bind:value={d.otherComments}

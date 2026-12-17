@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import {
     DateInput,
     RadioGroup,
@@ -22,24 +22,24 @@
 
   <Field label="Issuer type" required>
     <RadioGroup label="Issuer type">
-      <label
-        ><input
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="issuerType"
           value="doctor"
           bind:group={issuer.issuerType}
-        /> Doctor</label
-      >
-      <label
-        ><input
+        /> Doctor
+      </label>
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="issuerType"
           value="midwife"
           bind:group={issuer.issuerType}
-        /> Registered midwife</label
-      >
+        /> Registered midwife
+      </label>
     </RadioGroup>
   </Field>
 
@@ -80,24 +80,24 @@
 
     <Field label="Has the official name-and-address stamp been applied?" required>
       <RadioGroup label="Stamp applied">
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="stampApplied"
             value="yes"
             bind:group={issuer.doctor.stampApplied}
-          /> Yes</label
-        >
-        <label
-          ><input
+          /> Yes
+        </label>
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="stampApplied"
             value="no"
             bind:group={issuer.doctor.stampApplied}
-          /> No</label
-        >
+          /> No
+        </label>
       </RadioGroup>
     </Field>
   {:else if issuer.issuerType === 'midwife'}
@@ -147,6 +147,7 @@
   >
     <TextInput
       id="certificateNumber"
+      aria-describedby="certificateNumber-desc"
       label="Pre-printed unique certificate number"
       required
       bind:value={issuer.certificateNumber}
@@ -159,72 +160,72 @@
 
   <Field label="Is this certificate a duplicate replacement?">
     <RadioGroup label="Duplicate?">
-      <label
-        ><input
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="isDuplicate"
           value="yes"
           bind:group={issuer.isDuplicate}
-        /> Yes</label
-      >
-      <label
-        ><input
+        /> Yes
+      </label>
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="isDuplicate"
           value="no"
           bind:group={issuer.isDuplicate}
-        /> No</label
-      >
+        /> No
+      </label>
     </RadioGroup>
   </Field>
 
   {#if issuer.isDuplicate === 'yes'}
     <Field label="Has the form been marked &quot;DUPLICATE&quot;?" required>
       <RadioGroup label="Duplicate marker applied?">
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="duplicateMarkerApplied"
             value="yes"
             bind:group={issuer.duplicateMarkerApplied}
-          /> Yes</label
-        >
-        <label
-          ><input
+          /> Yes
+        </label>
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="duplicateMarkerApplied"
             value="no"
             bind:group={issuer.duplicateMarkerApplied}
-          /> No</label
-        >
+          /> No
+        </label>
       </RadioGroup>
     </Field>
   {/if}
 
   <Field label="Has the certificate been completed in ink (not pencil)?" required>
     <RadioGroup label="Completed in ink?">
-      <label
-        ><input
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="completedInInk"
           value="yes"
           bind:group={issuer.completedInInk}
-        /> Yes</label
-      >
-      <label
-        ><input
+        /> Yes
+      </label>
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="completedInInk"
           value="no"
           bind:group={issuer.completedInInk}
-        /> No</label
-      >
+        /> No
+      </label>
     </RadioGroup>
   </Field>
 </Fieldset>

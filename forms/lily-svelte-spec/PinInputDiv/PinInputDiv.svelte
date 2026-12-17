@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import { untrack } from "svelte";
     // PinInputDiv component
@@ -81,8 +82,10 @@
         /** Whether all inputs are disabled */
         disabled?: boolean;
         /** Additional HTML attributes */
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        "label" | "length" | "digitLabel" | "value" | "disabled"
+    > = $props();
 
     $effect(() =>
         warnMissingName(
@@ -162,8 +165,17 @@
 
     // Handle keyboard navigation between digit inputs
     function handleKeydown(index: number, event: KeyboardEvent): void {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
         const target = event.target as HTMLInputElement;
 
+        // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
+        let key = event.key;
+        if (
+            (key === "ArrowLeft" || key === "ArrowRight") &&
+            getComputedStyle(event.target as Element).direction === "rtl"
+        )
+            key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
         if (event.key === "Backspace") {
             if (!target.value && index > 0) {
                 // If current input is empty, move focus to previous and clear it
@@ -173,10 +185,10 @@
                 // Clear current input
                 digits[index] = "";
             }
-        } else if (event.key === "ArrowLeft" && index > 0) {
+        } else if (key === "ArrowLeft" && index > 0) {
             // Navigate to previous input
             inputRefs[index - 1]?.focus();
-        } else if (event.key === "ArrowRight" && index < length - 1) {
+        } else if (key === "ArrowRight" && index < length - 1) {
             // Navigate to next input
             inputRefs[index + 1]?.focus();
         }
@@ -186,7 +198,7 @@
 <!-- PinInputDiv.svelte -->
 <div
     bind:this={root}
-    class={`pin-input-div ${className}`}
+    class={["pin-input-div", className]}
     role="group"
     aria-label={label}
     {...restProps}

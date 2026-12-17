@@ -384,6 +384,7 @@ def write(crate, wanted, resolved, migrated, missing):
             add_line(tests / "mod.rs", f"mod {name}_route;")
         else:
             (crate / "tests" / f"{name}_route.rs").write_text("#![forbid(unsafe_code)]\n\n" + request_test(name, library, slug))
+            add_line(crate / "tests" / "main.rs", f"mod {name}_route;")
 
 
 def main():

@@ -20,6 +20,7 @@
     // References:
     //   - HTML valid duration string: https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#durations
     //   - openEHR DV_DURATION: https://specifications.openehr.org/releases/RM/latest/data_types.html
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { htmlDuration } from "../clinical-format";
     import { warnMissingProp } from "../dev-warning";
 
@@ -36,8 +37,7 @@
         duration: string;
         /** Hidden text naming the value. */
         label?: string;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["time"], "value" | "duration" | "label"> = $props();
 
     const parsed = $derived(htmlDuration(duration));
 
@@ -59,7 +59,7 @@
 
 <!-- DurationView.svelte -->
 <time
-    class={`duration-view ${className}`}
+    class={["duration-view", className]}
     datetime={parsed?.datetime}
     data-negative={parsed?.negative ? "" : undefined}
     {...restProps}

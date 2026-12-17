@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import { CheckboxGroup, CheckboxInput, DateInput } from '@lilydesignsystem/svelte-headless';
@@ -55,23 +55,23 @@
 
   <Field label="Risk factors">
     <CheckboxGroup label="Risk factors">
-      <label
-        ><CheckboxInput
+      <label>
+        <CheckboxInput
           label="Family history of breast cancer"
           bind:checked={d.familyHistoryBreastCancer}
         />
-        Family history of breast cancer</label
-      >
-      <label
-        ><CheckboxInput label="Breast implants" bind:checked={d.breastImplants} /> Breast implants</label
-      >
-      <label
-        ><CheckboxInput
+        Family history of breast cancer
+      </label>
+      <label>
+        <CheckboxInput label="Breast implants" bind:checked={d.breastImplants} /> Breast implants
+      </label>
+      <label>
+        <CheckboxInput
           label="Hormone replacement therapy"
           bind:checked={d.hormoneReplacementTherapy}
         />
-        Hormone replacement therapy (HRT)</label
-      >
+        Hormone replacement therapy (HRT)
+      </label>
     </CheckboxGroup>
   </Field>
 </Fieldset>

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { resultStore } from '#lib/stores/result.svelte.js';
@@ -17,6 +17,7 @@
   >
     <NumberInput
       id="fev1Litres"
+      aria-describedby="fev1Litres-desc"
       label="FEV1 (litres)"
       min={0}
       max={12}
@@ -39,6 +40,7 @@
   <Field label="FVC (litres)" inputId="fvcLitres" description="Forced vital capacity.">
     <NumberInput
       id="fvcLitres"
+      aria-describedby="fvcLitres-desc"
       label="FVC (litres)"
       min={0}
       max={12}
@@ -65,6 +67,7 @@
   >
     <NumberInput
       id="fev1FvcRatio"
+      aria-describedby="fev1FvcRatio-desc"
       label="FEV1/FVC ratio"
       min={0}
       max={1}
@@ -91,6 +94,7 @@
   >
     <NumberInput
       id="dlcoPercentPredicted"
+      aria-describedby="dlcoPercentPredicted-desc"
       label="DLCO (% predicted)"
       min={0}
       max={250}

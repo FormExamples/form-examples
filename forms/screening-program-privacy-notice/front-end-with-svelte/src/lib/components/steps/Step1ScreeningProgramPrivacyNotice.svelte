@@ -52,9 +52,9 @@
     <p>
       You have rights to access, correct, and (in some cases) object to or erase your personal data.
       You can complain to the Information Commissioner's Office at
-      <a class="text-primary underline" href="https://ico.org.uk/" target="_blank" rel="noopener"
-        >ico.org.uk</a
-      >.
+      <a class="text-primary underline" href="https://ico.org.uk/" target="_blank" rel="noopener">
+        ico.org.uk
+      </a>.
     </p>
 
     <p class="mt-6 text-sm text-base-content/60">

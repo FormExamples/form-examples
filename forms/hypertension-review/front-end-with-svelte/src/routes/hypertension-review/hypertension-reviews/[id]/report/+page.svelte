@@ -71,8 +71,10 @@
         <Button data-variant="secondary" onclick={() => window.print()}>Print</Button>
         <Button
           data-variant="secondary"
-          onclick={() => goto(`/hypertension-review/hypertension-reviews/${id}`)}>Edit</Button
+          onclick={() => goto(`/hypertension-review/hypertension-reviews/${id}`)}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -108,11 +110,13 @@
       <span
         class="rounded-full border px-3 py-1 font-bold {hypertensionStageColor(
           result.controlStatus.hypertensionStage
-        )}">Stage: {hypertensionStageLabel(result.controlStatus.hypertensionStage)}</span
+        )}"
       >
-      <span class="text-base-content/60"
-        >Generated {new Date(result.timestamp).toLocaleString()}</span
-      >
+        Stage: {hypertensionStageLabel(result.controlStatus.hypertensionStage)}
+      </span>
+      <span class="text-base-content/60">
+        Generated {new Date(result.timestamp).toLocaleString()}
+      </span>
     </div>
 
     <!-- Blood-pressure target -->
@@ -120,15 +124,15 @@
       <h2 class="mb-2 text-lg font-bold text-base-content">Blood-pressure target</h2>
       <p class="text-sm text-base-content/80">
         Group: <strong>{result.controlStatus.bpTarget.group}</strong>. Clinic target
-        <strong
-          >{result.controlStatus.bpTarget.clinic.systolic}/{result.controlStatus.bpTarget.clinic
-            .diastolic}</strong
-        >
+        <strong>
+          {result.controlStatus.bpTarget.clinic.systolic}/{result.controlStatus.bpTarget.clinic
+            .diastolic}
+        </strong>
         mmHg; home/ambulatory target
-        <strong
-          >{result.controlStatus.bpTarget.home.systolic}/{result.controlStatus.bpTarget.home
-            .diastolic}</strong
-        >
+        <strong>
+          {result.controlStatus.bpTarget.home.systolic}/{result.controlStatus.bpTarget.home
+            .diastolic}
+        </strong>
         mmHg. Primary reading source:
         <strong>{primarySourceLabel(result.controlStatus.primarySource) || 'None'}</strong>.
       </p>
@@ -181,8 +185,10 @@
                 <span
                   class="rounded-full border px-2 py-0.5 text-xs font-bold {documentedColor(
                     c.documented
-                  )}">{c.documented ? 'Recorded' : 'Outstanding'}</span
+                  )}"
                 >
+                  {c.documented ? 'Recorded' : 'Outstanding'}
+                </span>
               </td>
             </tr>
           {/each}

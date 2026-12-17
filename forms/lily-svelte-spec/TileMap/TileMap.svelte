@@ -25,8 +25,8 @@
     //   - Tiles need tabindex (for example a <button>) to receive focus
     //
     // Accessibility:
-    //   - role="img" with aria-roledescription="tile map" and aria-label from `label`
-    //   - role="img" makes descendants presentational, which conflicts with focusable tiles inside it; give the data in an accessible table beside the map, as the chart pattern does (known issue)
+    //   - role="group" with aria-roledescription="tile map" and aria-label from `label`
+    //   - role="group", not "img": an img hides its descendants, and the tiles are real, focusable places. Name each tile with its place and value (text or aria-label), so the map reads without the drawing (tasks.md P80-T9)
     //   - Do not use colour alone to show a tile's value (WCAG 1.4.1)
     //
     // Internationalization:
@@ -38,8 +38,9 @@
     //
     // References:
     //   - Reuters Graphics TileMap (the inspiration): https://github.com/reuters-graphics/graphics-components
-    //   - WAI-ARIA img role: https://www.w3.org/TR/wai-aria-1.2/#img
+    //   - WAI-ARIA group role: https://www.w3.org/TR/wai-aria-1.2/#group
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
 
@@ -51,8 +52,7 @@
     }: {
         label: string;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "label" | "children"> = $props();
 
     $effect(() =>
         warnMissingName("TileMap", label, restProps["aria-label"], restProps["aria-labelledby"]),
@@ -61,12 +61,13 @@
     let tileMapEl: HTMLDivElement | undefined = $state(undefined);
 
     function onkeydown(event: KeyboardEvent) {
-        const root = tileMapEl;
-        if (!root) return;
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        const root = tileMapEl!;
         const tiles = Array.from(root.querySelectorAll<HTMLElement>("[data-tile]"));
         if (tiles.length === 0) return;
         const focused = document.activeElement as HTMLElement | null;
-        const idx = focused ? tiles.indexOf(focused) : -1;
+        const idx = tiles.indexOf(focused as HTMLElement);
 
         switch (event.key) {
             case "ArrowRight":
@@ -118,8 +119,8 @@
 <!-- TileMap.svelte -->
 <div
     bind:this={tileMapEl}
-    class={`tile-map ${className}`}
-    role="img"
+    class={["tile-map", className]}
+    role="group"
     aria-label={label}
     aria-roledescription="tile map"
     {onkeydown}

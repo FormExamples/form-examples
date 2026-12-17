@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -18,16 +18,16 @@
   <Field label="Do you have any cardiovascular disease?">
     <RadioGroup label="Cardiovascular">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="cardiovascular"
             value={opt.value}
             bind:group={m.cardiovascularDisease}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -44,16 +44,16 @@
   <Field label="Do you have diabetes?">
     <RadioGroup label="Diabetes">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="diabetes"
             value={opt.value}
             bind:group={m.diabetes}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -68,16 +68,16 @@
     <Field label="Is your diabetes well controlled?">
       <RadioGroup label="Diabetes controlled">
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name="diabetesControlled"
               value={opt.value}
               bind:group={m.diabetesControlled}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -86,16 +86,16 @@
   <Field label="Do you have a bleeding disorder?">
     <RadioGroup label="Bleeding disorder">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="bleedingDisorder"
             value={opt.value}
             bind:group={m.bleedingDisorder}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -108,16 +108,16 @@
   <Field label="Have you ever taken bisphosphonates?">
     <RadioGroup label="Bisphosphonate use">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="bisphosphonateUse"
             value={opt.value}
             bind:group={m.bisphosphonateUse}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -134,16 +134,16 @@
   <Field label="Have you had radiation therapy to the head or neck?">
     <RadioGroup label="Radiation therapy">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="radiationTherapy"
             value={opt.value}
             bind:group={m.radiationTherapyHeadNeck}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -156,16 +156,16 @@
   <Field label="Are you immunosuppressed?">
     <RadioGroup label="Immunosuppression">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="immunosuppression"
             value={opt.value}
             bind:group={m.immunosuppression}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

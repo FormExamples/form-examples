@@ -1,6 +1,7 @@
+import { createRawSnippet } from "svelte";
 import { render, screen } from "@testing-library/svelte";
 import { userEvent, type UserEvent } from "@testing-library/user-event";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
 import Subject from "./DropdownMenu.svelte";
 
@@ -86,6 +87,39 @@ describe("DropdownMenu", () => {
         expect(screen.queryByRole("menu")).toBeNull();
     });
 
+    test("ArrowDown wraps from the last item to the first, ArrowUp from the first to the last", async () => {
+        const user: UserEvent = userEvent.setup();
+        render(Subject, { props: { label: "Options", open: true, children: menuItemsSnippet() } });
+        const items = screen.getAllByRole("menuitem");
+        items[1].focus();
+        await user.keyboard("{ArrowDown}");
+        expect(document.activeElement).toBe(items[0]);
+        await user.keyboard("{ArrowUp}");
+        expect(document.activeElement).toBe(items[1]);
+    });
+
+    test("Home and End move to the first and last item", async () => {
+        const user: UserEvent = userEvent.setup();
+        render(Subject, { props: { label: "Options", open: true, children: menuItemsSnippet() } });
+        const items = screen.getAllByRole("menuitem");
+        items[0].focus();
+        await user.keyboard("{End}");
+        expect(document.activeElement).toBe(items[1]);
+        await user.keyboard("{Home}");
+        expect(document.activeElement).toBe(items[0]);
+    });
+
+    test("a light dismiss (the popover's toggle to closed) closes the menu and updates the button", async () => {
+        render(Subject, { props: { label: "Options", open: true, children: menuItemsSnippet() } });
+        const menu = screen.getByRole("menu");
+        const toggle = Object.assign(new Event("toggle"), { newState: "closed", oldState: "open" });
+        menu.dispatchEvent(toggle);
+        await Promise.resolve();
+        expect(screen.getByRole("button", { name: "Options" }).getAttribute("aria-expanded")).toBe(
+            "false",
+        );
+    });
+
     test("passes through attributes", () => {
         render(Subject, {
             props: { label: "Options", "data-testid": "dd", children: menuItemsSnippet() },
@@ -111,5 +145,99 @@ describe("DropdownMenu", () => {
             screen.getByRole("menu", { hidden: true, name: "Ada Lovelace, blood pressure 3 Nov" }),
         ).toBe(menu);
         expect(menu.hasAttribute("aria-label")).toBe(false);
+    });
+});
+
+describe("DropdownMenu and modifier keys", () => {
+    // With Alt, Ctrl or Meta held the key is the browser's (tasks.md P69-T2); the plain key shows the setup bites.
+    test("leaves Alt, Ctrl and Meta to the browser", () => {
+        const { container } = render(Subject, {
+            props: {
+                label: "L",
+                open: true,
+                children: createRawSnippet(() => ({ render: () => "<span></span>" })),
+            },
+        });
+        const el = container.querySelector<HTMLElement>('[role="menu"]')!;
+        el.insertAdjacentHTML(
+            "beforeend",
+            '<button role="menuitem">A</button><button role="menuitem">B</button>',
+        );
+        const press = (key: string, init: KeyboardEventInit = {}) => {
+            const event = new KeyboardEvent("keydown", {
+                key,
+                bubbles: true,
+                cancelable: true,
+                ...init,
+            });
+            el.dispatchEvent(event);
+            return event.defaultPrevented;
+        };
+        for (const modifier of ["altKey", "ctrlKey", "metaKey"])
+            expect(press("ArrowDown", { [modifier]: true })).toBe(false);
+        expect(press("ArrowDown")).toBe(true);
+    });
+
+    test("menuLabel names the menu apart from the button; subjectLabel still wins", () => {
+        render(Subject, {
+            props: {
+                label: "Language: English",
+                menuLabel: "Language",
+                children: menuItemsSnippet(),
+            },
+        });
+        expect(screen.getByRole("button", { name: "Language: English" })).toBeTruthy();
+        const menu = document.querySelector(".dropdown-menu-popup")!;
+        expect(menu.getAttribute("aria-label")).toBe("Language");
+    });
+
+    test("without menuLabel the menu takes the button's label", () => {
+        render(Subject, { props: { label: "Options", children: menuItemsSnippet() } });
+        expect(document.querySelector(".dropdown-menu-popup")!.getAttribute("aria-label")).toBe(
+            "Options",
+        );
+    });
+
+    test("Tab on an item closes the menu, hands focus to the trigger and is not prevented", async () => {
+        const user = userEvent.setup();
+        render(Subject, { props: { label: "Options", children: menuItemsSnippet() } });
+        const button = screen.getByRole("button", { name: "Options" });
+        button.focus();
+        await user.keyboard("{ArrowDown}");
+        const item = document.querySelector<HTMLElement>('[role="menuitem"]')!;
+        expect(document.activeElement).toBe(item);
+        const tab = new KeyboardEvent("keydown", { key: "Tab", bubbles: true, cancelable: true });
+        item.dispatchEvent(tab);
+        expect(tab.defaultPrevented).toBe(false);
+        expect(document.activeElement).toBe(button);
+        await Promise.resolve();
+        expect(button.getAttribute("aria-expanded")).toBe("false");
+    });
+});
+
+describe("DropdownMenu Tab where the browser has the Popover API", () => {
+    test("Tab hides the popover and hands focus to the trigger", async () => {
+        const proto = HTMLElement.prototype as unknown as Record<string, unknown>;
+        const hide = vi.fn();
+        Object.assign(proto, { showPopover: vi.fn(), hidePopover: hide, togglePopover: vi.fn() });
+        try {
+            const user = userEvent.setup();
+            render(Subject, { props: { label: "Options", children: menuItemsSnippet() } });
+            const button = screen.getByRole("button", { name: "Options" });
+            button.focus();
+            await user.keyboard("{ArrowDown}");
+            const item = document.querySelector<HTMLElement>('[role="menuitem"]')!;
+            item.focus();
+            hide.mockClear();
+            item.dispatchEvent(
+                new KeyboardEvent("keydown", { key: "Tab", bubbles: true, cancelable: true }),
+            );
+            expect(hide).toHaveBeenCalledTimes(1);
+            expect(document.activeElement).toBe(button);
+        } finally {
+            delete proto.showPopover;
+            delete proto.hidePopover;
+            delete proto.togglePopover;
+        }
     });
 });

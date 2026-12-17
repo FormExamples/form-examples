@@ -65,8 +65,10 @@
         <Button data-variant="secondary" onclick={() => window.print()}>Print</Button>
         <Button
           data-variant="secondary"
-          onclick={() => goto(`/dyslexia-assessment/dyslexia-assessments/${id}`)}>Edit</Button
+          onclick={() => goto(`/dyslexia-assessment/dyslexia-assessments/${id}`)}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -132,9 +134,9 @@
               <td class="py-2 pr-4">{s.category}</td>
               <td class="py-2 pr-4">{s.description}</td>
               <td class="py-2 pr-4">{s.score === null ? '—' : s.score}</td>
-              <td class="py-2 font-medium {severityCellColor[s.severity]}"
-                >{severityLabel(s.severity)}</td
-              >
+              <td class="py-2 font-medium {severityCellColor[s.severity]}">
+                {severityLabel(s.severity)}
+              </td>
             </tr>
           {/each}
         </tbody>

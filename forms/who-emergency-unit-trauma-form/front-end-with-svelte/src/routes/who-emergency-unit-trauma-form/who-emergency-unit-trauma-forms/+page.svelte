@@ -105,8 +105,10 @@
     <a
       href="/who-emergency-unit-trauma-form/who-emergency-unit-trauma-forms/new"
       class="button"
-      data-variant="primary">New encounter</a
+      data-variant="primary"
     >
+      New encounter
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

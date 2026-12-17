@@ -47,6 +47,7 @@
     // References:
     //   - HTML option element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/option
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -65,13 +66,15 @@
         disabled?: boolean;
         /** The option label content. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["option"],
+        "value" | "selected" | "disabled" | "children"
+    > = $props();
 </script>
 
 <!-- ThemeSelectOption.svelte -->
 <option
-    class={`theme-select-option ${className}`}
+    class={["theme-select-option", className]}
     {value}
     {selected}
     {disabled}

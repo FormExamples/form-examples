@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
 
   const b = assessment.data.bloods;
@@ -32,6 +32,7 @@
   >
     <NumberInput
       id="bloods-potassium"
+      aria-describedby="bloods-potassium-desc"
       label="Potassium (mmol/L)"
       min={1}
       max={10}
@@ -96,6 +97,7 @@
   >
     <NumberInput
       id="bloods-haemoglobin"
+      aria-describedby="bloods-haemoglobin-desc"
       label="Haemoglobin (g/L)"
       min={20}
       max={250}

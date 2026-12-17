@@ -31,6 +31,7 @@
     // References:
     //   - WAI-ARIA Tabs Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/tabs/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -50,13 +51,15 @@
         selected?: boolean;
         /** Panel content */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        "class" | "label" | "labelledBy" | "selected" | "children"
+    > = $props();
 </script>
 
 <!-- TabPanel.svelte -->
 <div
-    class={`tab-panel ${className}`}
+    class={["tab-panel", className]}
     role="tabpanel"
     aria-label={labelledBy ? undefined : label}
     aria-labelledby={labelledBy}
@@ -65,6 +68,6 @@
     {...restProps}
 >
     {#if children}
-        {@render children?.()}
+        {@render children()}
     {/if}
 </div>

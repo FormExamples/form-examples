@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -23,6 +23,7 @@
   >
     <NumberInput
       id="frailty-clinicalFrailtyScale"
+      aria-describedby="frailty-clinicalFrailtyScale-desc"
       label="Clinical Frailty Scale"
       min={1}
       max={9}
@@ -35,7 +36,12 @@
     inputId="frailty-friedWeakness"
     description="Fried Frailty Phenotype criterion."
   >
-    <Select id="frailty-friedWeakness" label="Weakness" bind:value={d.frailty.friedWeakness}>
+    <Select
+      id="frailty-friedWeakness"
+      aria-describedby="frailty-friedWeakness-desc"
+      label="Weakness"
+      bind:value={d.frailty.friedWeakness}
+    >
       <option value="">— Select —</option>
       {#each YES_NO_OPTS as option (option.value)}
         <option value={option.value}>{option.label}</option>
@@ -99,6 +105,7 @@
   >
     <Select
       id="frailty-miniCogPerformed"
+      aria-describedby="frailty-miniCogPerformed-desc"
       label="Mini-Cog performed"
       bind:value={d.frailty.miniCogPerformed}
     >

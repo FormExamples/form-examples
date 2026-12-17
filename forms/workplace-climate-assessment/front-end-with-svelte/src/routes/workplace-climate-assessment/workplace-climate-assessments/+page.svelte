@@ -85,8 +85,10 @@
     <a
       href="/workplace-climate-assessment/workplace-climate-assessments/new"
       class="button"
-      data-variant="primary">New response</a
+      data-variant="primary"
     >
+      New response
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

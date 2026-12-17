@@ -14,7 +14,20 @@
 <Story
     name="Default"
     tags={["autodocs", "!dev"]}
-    args={{ label: "Field" }}
+    args={{ label: "Name", description: "Enter your full name" }}
 >
-    <input type="text" />
+    {#snippet children()}
+        <Field
+            label="Name"
+            description="Enter your full name"
+        >
+            {#snippet children(f)}
+                <input
+                    id={f.id}
+                    aria-describedby={f.describedBy}
+                    aria-invalid={f.invalid || undefined}
+                />
+            {/snippet}
+        </Field>
+    {/snippet}
 </Story>

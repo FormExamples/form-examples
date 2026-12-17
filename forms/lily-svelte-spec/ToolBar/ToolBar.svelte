@@ -49,6 +49,7 @@
     // References:
     //   - WAI-ARIA Toolbar Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import { attachToolbar } from "../widget-keys";
     import type { Snippet } from "svelte";
@@ -63,8 +64,7 @@
         label: string;
         /** ToolBarButton elements. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "label" | "children"> = $props();
 
     $effect(() =>
         warnMissingName("ToolBar", label, restProps["aria-label"], restProps["aria-labelledby"]),
@@ -73,12 +73,12 @@
     let toolbarRef: HTMLElement | undefined = $state(undefined);
 
     // The shared toolbar keys: one tab stop, arrows that skip a disabled control and swap in right-to-left, Home, End.
-    $effect(() => (toolbarRef ? attachToolbar(toolbarRef) : undefined));
+    $effect(() => attachToolbar(toolbarRef!));
 </script>
 
 <!-- ToolBar.svelte -->
 <div
-    class={`tool-bar ${className}`}
+    class={["tool-bar", className]}
     role="toolbar"
     aria-label={label}
     bind:this={toolbarRef}

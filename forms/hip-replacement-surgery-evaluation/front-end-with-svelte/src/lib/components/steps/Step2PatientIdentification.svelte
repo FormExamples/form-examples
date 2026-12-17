@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { DateInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -64,6 +64,7 @@
   >
     <TextInput
       id="patient-bmi"
+      aria-describedby="patient-bmi-desc"
       label="Body mass index"
       value={result.bmi === null ? '—' : `${result.bmi} kg/m²`}
       readonly

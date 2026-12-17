@@ -73,9 +73,9 @@
         a row to open the casualty card.
       </p>
     </div>
-    <a href="/casualty-card-form/casualty-cards/new" class="button" data-variant="primary"
-      >New card</a
-    >
+    <a href="/casualty-card-form/casualty-cards/new" class="button" data-variant="primary">
+      New card
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

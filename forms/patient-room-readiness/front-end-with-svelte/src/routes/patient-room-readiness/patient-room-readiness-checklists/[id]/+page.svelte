@@ -152,9 +152,9 @@
 
         <h3>Checklist result</h3>
         <p class="subscale-chips">
-          <span class="subscale-chip"
-            ><strong>{result.checkedCount}</strong> / {result.totalCount} checkpoints confirmed</span
-          >
+          <span class="subscale-chip">
+            <strong>{result.checkedCount}</strong> / {result.totalCount} checkpoints confirmed
+          </span>
         </p>
 
         <h3>Unchecked checkpoints</h3>

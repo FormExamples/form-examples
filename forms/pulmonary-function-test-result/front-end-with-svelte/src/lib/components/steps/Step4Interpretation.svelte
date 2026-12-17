@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import { CheckboxGroup, CheckboxInput } from '@lilydesignsystem/svelte-headless';
@@ -34,7 +34,7 @@
     inputId="severity"
     description="ATS/ERS z-score or GOLD percent-predicted severity band."
   >
-    <Select id="severity" label="Severity" bind:value={d.severity}>
+    <Select id="severity" aria-describedby="severity-desc" label="Severity" bind:value={d.severity}>
       <option value="">Select…</option>
       <option value="none">None</option>
       <option value="mild">Mild</option>
@@ -59,23 +59,23 @@
 
   <Field label="Structured findings">
     <CheckboxGroup label="Structured findings">
-      <label
-        ><CheckboxInput label="Airflow obstruction" bind:checked={d.airflowObstruction} /> Airflow obstruction</label
-      >
+      <label>
+        <CheckboxInput label="Airflow obstruction" bind:checked={d.airflowObstruction} /> Airflow obstruction
+      </label>
       <label><CheckboxInput label="Restriction" bind:checked={d.restriction} /> Restriction</label>
-      <label
-        ><CheckboxInput label="Reduced gas transfer" bind:checked={d.reducedGasTransfer} /> Reduced gas
-        transfer</label
-      >
-      <label
-        ><CheckboxInput
+      <label>
+        <CheckboxInput label="Reduced gas transfer" bind:checked={d.reducedGasTransfer} /> Reduced gas
+        transfer
+      </label>
+      <label>
+        <CheckboxInput
           label="Significant reversibility"
           bind:checked={d.significantReversibility}
-        /> Significant reversibility</label
-      >
-      <label
-        ><CheckboxInput label="Normal spirometry" bind:checked={d.normalSpirometry} /> Normal spirometry</label
-      >
+        /> Significant reversibility
+      </label>
+      <label>
+        <CheckboxInput label="Normal spirometry" bind:checked={d.normalSpirometry} /> Normal spirometry
+      </label>
     </CheckboxGroup>
   </Field>
 

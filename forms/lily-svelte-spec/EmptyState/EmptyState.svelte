@@ -20,6 +20,7 @@
     //
     // Claude rules:
     //   - Headless: no CSS, no icon, no hardcoded strings
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -32,13 +33,12 @@
         label?: string;
         /** Heading, text and action supplied by the consumer. */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "label" | "children"> = $props();
 </script>
 
 <!-- EmptyState.svelte -->
 <div
-    class={`empty-state ${className}`}
+    class={["empty-state", className]}
     role={label ? "group" : undefined}
     aria-label={label}
     {...restProps}

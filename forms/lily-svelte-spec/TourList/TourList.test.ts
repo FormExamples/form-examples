@@ -112,4 +112,19 @@ describe("TourList", () => {
         });
         expect(screen.getByTestId("my-tour")).toBeTruthy();
     });
+
+    test("stays open on keys other than Escape", async () => {
+        const user = userEvent.setup();
+        render(Subject, {
+            props: {
+                label: "Tour",
+                active: true,
+                children: textSnippet("content"),
+            },
+        });
+        const list = screen.getByRole("list");
+        list.focus();
+        await user.keyboard("a");
+        expect(screen.getByRole("list")).toBeTruthy();
+    });
 });

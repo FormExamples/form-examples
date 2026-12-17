@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import {
     CheckboxGroup,
     RadioGroup,
@@ -109,7 +109,13 @@
     inputId="duration"
     description="e.g., 2 weeks, 3 months, 5 years"
   >
-    <TextInput id="duration" label="Duration" required bind:value={c.duration} />
+    <TextInput
+      id="duration"
+      aria-describedby="duration-desc"
+      label="Duration"
+      required
+      bind:value={c.duration}
+    />
   </Field>
 
   <Field label="Onset Type" required>

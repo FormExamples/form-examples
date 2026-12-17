@@ -283,20 +283,23 @@ body {
   margin-bottom: 0;
 }
 
-.label {
+.label,
+.field-label {
   display: block;
   font-weight: 500;
   margin-bottom: 0.375rem;
   color: var(--color-text);
   font-size: 0.9375rem;
 }
-.label[data-required]::after {
+.label[data-required]::after,
+.field[data-required] > .field-label::after {
   content: '*';
   color: var(--color-danger);
   margin-left: 0.125rem;
 }
 
-.hint {
+.hint,
+.field-description {
   display: block;
   font-size: 0.8125rem;
   color: var(--color-muted);
@@ -465,7 +468,8 @@ body {
   text-decoration: underline;
 }
 
-.error-message {
+.error-message,
+.field-error {
   display: block;
   margin-top: 0.25rem;
   font-size: 0.8125rem;

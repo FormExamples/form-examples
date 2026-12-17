@@ -14,6 +14,8 @@
     //   onadd — (value: string) => void, optional. Callback fired when Enter is pressed with non-empty trimmed value.
     //   disabled — boolean, default false. Whether the field is disabled.
     //   placeholder, name, required — set on the field.
+    //   inputAttributes — HTMLInputAttributes, optional. More attributes for the field; keydown and paste stay ours.
+    //   parse — (text) => string[], optional. Splits text into tags for Enter and for a paste of several.
     //   children — Snippet, optional. The tags so far.
     //   ...restProps — additional HTML attributes spread onto the root <div>.
     //
@@ -47,6 +49,7 @@
     // References:
     //   - WAI-ARIA textbox role: https://www.w3.org/TR/wai-aria-1.2/#textbox
 
+    import type { HTMLInputAttributes, SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
 
@@ -59,6 +62,8 @@
         placeholder = undefined,
         name = undefined,
         required = false,
+        inputAttributes = undefined,
+        parse = undefined,
         children = undefined,
         ...restProps
     }: {
@@ -76,10 +81,31 @@
         name?: string;
         /** Whether the field is required. */
         required?: boolean;
+        /**
+         * More attributes for the inner `<input>` (id, autocomplete, maxlength, aria-describedby, inputmode). Its keydown
+         * and paste handlers stay the component's (tasks.md P85-T9).
+         */
+        inputAttributes?: HTMLInputAttributes;
+        /**
+         * Splits text into tags, such as on commas and line breaks. With it, Enter adds every tag it returns, and a paste
+         * that splits into more than one adds them all instead of inserting the text; a paste of one stays a paste.
+         */
+        parse?: (text: string) => string[];
         /** The tags so far. */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        | "label"
+        | "value"
+        | "onadd"
+        | "disabled"
+        | "placeholder"
+        | "name"
+        | "required"
+        | "inputAttributes"
+        | "parse"
+        | "children"
+    > = $props();
 
     $effect(() =>
         warnMissingName(
@@ -90,18 +116,32 @@
         ),
     );
 
+    // The tags in some text: each item the consumer's parse returns, trimmed, blanks dropped; without parse, the text.
+    function tagsIn(text: string): string[] {
+        return (parse ? parse(text) : [text]).map((tag) => tag.trim()).filter(Boolean);
+    }
+
     function onkeydown(event: KeyboardEvent) {
-        if (event.key === "Enter" && !event.isComposing && value.trim()) {
-            event.preventDefault();
-            onadd?.(value.trim());
-            value = "";
-        }
+        if (event.key !== "Enter" || event.isComposing) return;
+        const tags = tagsIn(value);
+        if (tags.length === 0) return;
+        event.preventDefault();
+        for (const tag of tags) onadd?.(tag);
+        value = "";
+    }
+
+    function onpaste(event: ClipboardEvent) {
+        if (!parse) return;
+        const tags = tagsIn(event.clipboardData?.getData("text/plain") ?? "");
+        if (tags.length < 2) return;
+        event.preventDefault();
+        for (const tag of tags) onadd?.(tag);
     }
 </script>
 
 <!-- TagInputDiv.svelte -->
 <div
-    class={`tag-input-div ${className}`}
+    class={["tag-input-div", className]}
     role="group"
     aria-label={label}
     {...restProps}
@@ -112,10 +152,12 @@
         type="text"
         aria-label={label}
         bind:value
-        {onkeydown}
         {disabled}
         {placeholder}
         {name}
         {required}
+        {...inputAttributes}
+        {onkeydown}
+        {onpaste}
     />
 </div>

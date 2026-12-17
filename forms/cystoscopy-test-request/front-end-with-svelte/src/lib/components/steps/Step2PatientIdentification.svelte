@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { DateInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -43,6 +43,13 @@
     inputId="age"
     description="Used for NICE NG12 two-week-wait age thresholds."
   >
-    <NumberInput id="age" label="Age (years)" min={0} max={120} bind:value={p.age} />
+    <NumberInput
+      id="age"
+      aria-describedby="age-desc"
+      label="Age (years)"
+      min={0}
+      max={120}
+      bind:value={p.age}
+    />
   </Field>
 </Fieldset>

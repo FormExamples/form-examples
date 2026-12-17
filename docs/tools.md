@@ -2,7 +2,7 @@
 
 Auto-generated from each tool's source header by `bin/generate-tools-doc.py` — do not hand-edit. Run the generator after adding or re-documenting a tool.
 
-127 tools.
+134 tools.
 
 - [`bin/axum-api-namespace`](#axum-api-namespace)
 - [`bin/axum-axa-0-10`](#axum-axa-0-10)
@@ -13,6 +13,7 @@ Auto-generated from each tool's source header by `bin/generate-tools-doc.py` —
 - [`bin/axum-axa-0-16`](#axum-axa-0-16)
 - [`bin/axum-axa-0-19`](#axum-axa-0-19)
 - [`bin/axum-axa-0-20`](#axum-axa-0-20)
+- [`bin/axum-axa-0-26`](#axum-axa-0-26)
 - [`bin/axum-axa-0-7`](#axum-axa-0-7)
 - [`bin/axum-axa-0-8`](#axum-axa-0-8)
 - [`bin/axum-axa-0-9`](#axum-axa-0-9)
@@ -29,6 +30,7 @@ Auto-generated from each tool's source header by `bin/generate-tools-doc.py` —
 - [`bin/axum-request-validation`](#axum-request-validation)
 - [`bin/axum-soft-delete`](#axum-soft-delete)
 - [`bin/axum-sql-columns`](#axum-sql-columns)
+- [`bin/axum-tests-main`](#axum-tests-main)
 - [`bin/benchmark-engines`](#benchmark-engines)
 - [`bin/benchmark-gates`](#benchmark-gates)
 - [`bin/browser-color-scheme-refactor`](#browser-color-scheme-refactor)
@@ -70,6 +72,7 @@ Auto-generated from each tool's source header by `bin/generate-tools-doc.py` —
 - [`bin/lily-svelte-sync`](#lily-svelte-sync)
 - [`bin/lily-svelte-theme-locale-select-refactor`](#lily-svelte-theme-locale-select-refactor)
 - [`bin/lily-sync`](#lily-sync)
+- [`bin/make-ci-minimum-supported-rust-version`](#make-ci-minimum-supported-rust-version)
 - [`bin/make-github-pages`](#make-github-pages)
 - [`bin/migrate-sql-filenames.py`](#migrate-sql-filenamespy)
 - [`bin/mutation-test-axum`](#mutation-test-axum)
@@ -87,6 +90,8 @@ Auto-generated from each tool's source header by `bin/generate-tools-doc.py` —
 - [`bin/svelte-kit-3-theme-url-fix.py`](#svelte-kit-3-theme-url-fixpy)
 - [`bin/svelte-lily-data-grid`](#svelte-lily-data-grid)
 - [`bin/svelte-lily-headless-0-11`](#svelte-lily-headless-0-11)
+- [`bin/svelte-lily-headless-0-19`](#svelte-lily-headless-0-19)
+- [`bin/svelte-lily-picker-bar-0-12`](#svelte-lily-picker-bar-0-12)
 - [`bin/svelte-lily-picker-bar-0-6`](#svelte-lily-picker-bar-0-6)
 - [`bin/svelte-lily-picker-bar-0-7`](#svelte-lily-picker-bar-0-7)
 - [`bin/svelte-lily-picker-defaults`](#svelte-lily-picker-defaults)
@@ -107,12 +112,14 @@ Auto-generated from each tool's source header by `bin/generate-tools-doc.py` —
 - [`bin/test`](#test)
 - [`bin/test-axum-project`](#test-axum-project)
 - [`bin/test-axum-routes`](#test-axum-routes)
+- [`bin/test-benchmarks`](#test-benchmarks)
+- [`bin/test-coverage`](#test-coverage)
+- [`bin/test-crypto-inventory`](#test-crypto-inventory)
 - [`bin/test-e2e`](#test-e2e)
 - [`bin/test-engines`](#test-engines)
 - [`bin/test-examples-conformance`](#test-examples-conformance)
 - [`bin/test-form`](#test-form)
 - [`bin/test-form-namespacing`](#test-form-namespacing)
-- [`bin/test-minimum-supported-rust-version`](#test-minimum-supported-rust-version)
 - [`bin/test-personas`](#test-personas)
 - [`bin/test-security-policy`](#test-security-policy)
 - [`bin/test-sql-apply`](#test-sql-apply)
@@ -425,6 +432,41 @@ Usage:
   bin/axum-axa-0-20 --check --all      # CI drift check (non-zero on drift)
 ```
 
+<h2 id="axum-axa-0-26"><code>bin/axum-axa-0-26</code></h2>
+
+```text
+bin/axum-axa-0-26 — move each form's `back-end-with-axum/` from axa 0.20 to 0.26, off ring.
+
+What it changes in a crate:
+
+  Cargo.toml    axa 0.26 with the `post-quantum-cryptography` feature, axa-test 0.17, and
+                sqlx's `tls-rustls-aws-lc-rs` in place of `tls-rustls-ring-webpki`
+  Cargo.lock    `cargo update -p axa -p axa-test`, so only axa's crates and what they
+                need move; unless --no-lock
+
+Why: spec/post-quantum-cryptography/ — a TLS 1.3 connection should prefer the hybrid
+`X25519MLKEM768`, and rustls's `ring` provider has no post-quantum group, so a
+dependency that selects ring removes the hybrid with no error. axa 0.25 moved every
+connection, sqlx included, to aws-lc-rs; the crate's own sqlx line must name
+`tls-rustls-aws-lc-rs` too, or sqlx goes back to ring. With these features no ring is
+built at all, and deny.toml (bin/generate-axum-deny-config.py) bans it, so
+`cargo deny check` fails if a dependency brings it back.
+
+The 0.21-0.26 upgrade guides need only the versions for these crates: none uses job-queue
+schedules, `RetryAfter`, `Defaults { .. }`, the outbox or Toasty. aws-lc-rs builds AWS-LC,
+so the build machine needs a C compiler (and CMake on some platforms).
+
+The lock step sets CARGO_RESOLVER_INCOMPATIBLE_PUBLISH_AGE=allow for that `cargo update`
+only, as axa 0.26 was two days old when the fleet moved.
+
+Usage:
+  bin/axum-axa-0-26 <slug>...          # named forms
+  bin/axum-axa-0-26 --all              # every form's Axum crate
+  bin/axum-axa-0-26 --all --no-lock    # leave Cargo.lock to `cargo update`
+  bin/axum-axa-0-26 --root DIR <slug>  # a copy of forms/ at DIR
+  bin/axum-axa-0-26 --check --all      # CI drift check (non-zero on drift)
+```
+
 <h2 id="axum-axa-0-7"><code>bin/axum-axa-0-7</code></h2>
 
 ```text
@@ -633,7 +675,7 @@ sqlx 0.9 has no jiff feature, so rows decode through `jiff-sqlx`, BurntSushi's w
 types with sqlx Postgres codecs and serde. In each `back-end-with-axum/`:
 
   Cargo.toml     drop the sqlx `chrono` feature and the chrono dependency; add
-                 jiff 0.2 (serde) and jiff-sqlx 0.2.2 (postgres, serde)
+                 jiff 1.1 (serde) and jiff-sqlx 1.0.0 (postgres, serde)
   src/*/support/prelude.rs
                  Date, Time and DateTimeWithTimeZone become jiff_sqlx::Date, ::Time and
                  ::Timestamp; the chrono re-export goes
@@ -754,9 +796,8 @@ its own. Every form's crate has exactly four:
     src/<form_snake_case>/lib.rs           the library
     src/<form_snake_case>/bin/main.rs      the `<form_snake_case>-cli` binary
     migration/src/lib.rs                   the `migration` library
-    tests/<name>.rs                        the integration-test target
-                                           (`mod.rs` in 350 crates,
-                                           `engine_tests.rs` in 5)
+    tests/main.rs                          the one integration-test target
+                                           (bin/axum-tests-main)
 
 Insertion point, per file: after any leading `//!` crate-doc block and any
 leading blank lines, and before everything else — so the attribute lands above
@@ -938,6 +979,34 @@ reported for a person to decide.
 
 --check lists every `sql/` column a crate's table lacks, and exits 1 if there
 is one.
+```
+
+<h2 id="axum-tests-main"><code>bin/axum-tests-main</code></h2>
+
+```text
+bin/axum-tests-main — fold each Axum crate's integration tests into one binary, tests/main.rs.
+
+Cargo builds every `tests/*.rs` file as its own test binary, each linking the crate and
+its whole dependency graph again. One binary links once and runs every test in one
+process, which is much faster to build. This tool makes `tests/main.rs` that one
+binary:
+
+  tests/mod.rs           renamed to tests/main.rs (378 crates: it already declared every
+                         test module, so only the name changes)
+  tests/<name>.rs        in a crate with several top-level test files, each becomes
+                         `mod <name>;` in a new tests/main.rs; `engine_tests.rs`, whose
+                         only item was `mod engine;`, is replaced by `mod engine;`
+
+  Cargo.toml             `autotests = false` and one `[[test]]` named `main`, so Cargo does
+                         not also build each module file as a binary of its own
+
+Every module keeps its own `#![forbid(unsafe_code)]`, which is allowed at the top of a
+module; main.rs carries the crate root's. Idempotent.
+
+Usage:
+  bin/axum-tests-main <slug>...          # named forms
+  bin/axum-tests-main --all              # every form's Axum crate
+  bin/axum-tests-main --check --all      # CI drift check (non-zero on drift)
 ```
 
 <h2 id="benchmark-engines"><code>bin/benchmark-engines</code></h2>
@@ -1289,7 +1358,7 @@ database named after its `defaults()` database plus `_transcript`.
 ```text
 bin/generate-axum-deny-config.py — Write forms/<slug>/back-end-with-axum/deny.toml.
 
-Every Axum crate shares the same `axa` 0.16 dependency pin and
+Every Axum crate shares the same `axa` 0.26 dependency pin and
 therefore (near enough) the same dependency graph, so one canonical
 cargo-deny policy — advisories/licenses/bans/sources — applies to all of
 them verbatim. This script writes that byte-identical policy into every
@@ -2043,6 +2112,25 @@ Usage:
 The tool is idempotent: re-running with no upstream changes is a no-op.
 ```
 
+<h2 id="make-ci-minimum-supported-rust-version"><code>bin/make-ci-minimum-supported-rust-version</code></h2>
+
+```text
+bin/make-ci-minimum-supported-rust-version — check and test every Axum crate on
+ the minimum supported Rust version (MSRV, N-2) and on the version after it (N-1),
+ per spec/rust-msrv-n-minus-2/. Delegate of `make ci-minimum-supported-rust-version`
+ (and its older name, `make test-minimum-supported-rust-version`).
+
+ Each form's back-end-with-axum/ is its own workspace, so this runs
+ `cargo check --all-targets` and `cargo test` in each one, once per toolchain.
+ The MSRV is read from the first crate's `rust-version`; N-1 is that minor plus
+ one. A toolchain that is not installed stops the run with the rustup command.
+ Across all 383 crates this takes hours: name slugs to run a subset.
+
+ Usage:
+   bin/make-ci-minimum-supported-rust-version           # every form
+   bin/make-ci-minimum-supported-rust-version <slug>…   # named forms
+```
+
 <h2 id="make-github-pages"><code>bin/make-github-pages</code></h2>
 
 ```text
@@ -2668,6 +2756,68 @@ package.json lacks the expected line stops the run before anything is written.
 Usage:
   bin/svelte-lily-headless-0-11 [--no-lock] --all|<slug>...
   bin/svelte-lily-headless-0-11 --check --all|<slug>...   # CI drift check
+```
+
+<h2 id="svelte-lily-headless-0-19"><code>bin/svelte-lily-headless-0-19</code></h2>
+
+```text
+bin/svelte-lily-headless-0-19 — move each Svelte front-end onto Lily svelte-headless 0.19's Field.
+
+svelte-headless 0.19 closes the gap that kept a local `src/lib/components/ui/Field.svelte`
+in every form: its Field has class hooks of its own (`field-label`, `field-description`,
+`field-error`), which the Lily themes style as they style `.label`, `.hint` and
+`.error-message`. It also links the control to its description and error, and the error is
+no longer `role="alert"`, so several failing fields do not each interrupt a screen reader
+(the error summary announces on submit). What it changes in a `front-end-with-svelte/`:
+
+  src/**/*.svelte   `import Field from '#lib/components/ui/Field.svelte'` (or `'./Field.svelte'`)
+                    becomes `import Field from '@lilydesignsystem/svelte-headless/Field'`, the
+                    per-component subpath export added in 0.19
+  src/**/*.svelte   a Field with a static `description` and an `inputId` gives its control
+                    `aria-describedby="<inputId>-desc"`, the id Lily's Field puts on the
+                    description, so a screen reader reads the hint with the control
+  src/app.css       `.label`, `.label[data-required]::after`, `.hint` and `.error-message`
+                    also select `.field-label`, `.field[data-required] > .field-label::after`,
+                    `.field-description` and `.field-error`, so a field looks as it did
+                    (the required asterisk included)
+  src/lib/components/ui/Field.svelte
+                    deleted
+
+The version itself moved with `pnpm update --latest`. A front-end already moved is a
+no-op, so the tool can be rerun.
+
+Usage:
+  bin/svelte-lily-headless-0-19 --all|<slug>...
+  bin/svelte-lily-headless-0-19 --check --all|<slug>...   # CI drift check
+```
+
+<h2 id="svelte-lily-picker-bar-0-12"><code>bin/svelte-lily-picker-bar-0-12</code></h2>
+
+```text
+bin/svelte-lily-picker-bar-0-12 — let Lily picker-bar 0.12 name the themes it adds.
+
+Each Svelte front-end (and the public site, `formexamples.github.io/`) builds its theme
+list from picker-bar's `DEFAULT_THEMES` (67 themes in 0.12: the WCAG 2.2 AAA "Light
+High-Contrast" and "Dark High-Contrast", and "NHS Wales DHCW Light" and "Dark"). It used
+to pass PickerBar a label for every theme, title-cased from the slug, and PickerBar lets a
+passed label replace Lily's own `DEFAULT_THEME_LABELS` ("IBM Carbon" showed as "Ibm
+Carbon", and the DHCW theme as "United Kingdom National Health Service Wales Dhcw Design
+System"). What it changes:
+
+  src/lib/config/themes.ts   exports `THEME_LABELS`: only the names this repo sets itself
+                             (the "UK · …" and "US · …" public-sector themes), with the two
+                             NHS Wales DHCW themes added in that style; the header comment
+                             says how the list is sorted and labelled now
+  the layout (forms) or Header.svelte (the site)
+                             passes `THEME_LABELS` as `themeLabels`, so PickerBar names
+                             every other theme from Lily
+
+The theme stylesheets themselves come from bin/svelte-theme-css-sync. A front-end already
+moved is a no-op, so the tool can be rerun.
+
+Usage:
+  bin/svelte-lily-picker-bar-0-12 --all|<slug>...
+  bin/svelte-lily-picker-bar-0-12 --check --all|<slug>...   # CI drift check
 ```
 
 <h2 id="svelte-lily-picker-bar-0-6"><code>bin/svelte-lily-picker-bar-0-6</code></h2>
@@ -3321,6 +3471,65 @@ bin/test-axum-routes — assert every Axum crate exposes its domain HTTP API.
  Exit non-zero listing any crate that wires only auth.
 ```
 
+<h2 id="test-benchmarks"><code>bin/test-benchmarks</code></h2>
+
+```text
+bin/test-benchmarks — run every benchmark in the repository. Delegate of
+ `make test-benchmarks`.
+
+ Two kinds:
+   - the HTML scoring engines, timed over their personas by bin/benchmark-engines
+     (µs per grade; fails past its --budget);
+   - the Rust scoring engines, with criterion: `cargo bench` in every Axum crate
+     that has a benches/ directory (the five crates with a Rust engine:
+     cardiology-request, cardiology-response and the neurodiversity-adjustment
+     trilogy). Criterion keeps its history in each crate's target/criterion/ and
+     reports a change against the previous run.
+
+ Usage:
+   bin/test-benchmarks              # both kinds, every form
+   bin/test-benchmarks <slug>…      # both kinds, named forms
+```
+
+<h2 id="test-coverage"><code>bin/test-coverage</code></h2>
+
+```text
+bin/test-coverage — measure Rust test coverage with cargo-llvm-cov in each Axum crate.
+ Delegate of `make test-coverage`.
+
+ Each crate's tests need a database, so this creates `<form_snake_case>_test` on the
+ server named by PGHOST/PGPORT/PGUSER (defaults localhost:5432, postgres), points
+ DB_URL at it, and runs etc/llvm-cov.sh, the shared settings (tests/ and the CLI
+ binary are left out of the figures). Each crate's JSON report is in
+ target/llvm-cov/coverage.json; the summary line per crate is printed at the end.
+ Needs: cargo install cargo-llvm-cov, and rust-toolchain.toml's llvm-tools component.
+ Across all 383 crates this takes hours: name slugs to run a subset.
+
+ Usage:
+   bin/test-coverage              # every form
+   bin/test-coverage <slug>…      # named forms
+```
+
+<h2 id="test-crypto-inventory"><code>bin/test-crypto-inventory</code></h2>
+
+```text
+bin/test-crypto-inventory — fail when an Axum crate's Cargo.lock names a cryptographic
+crate that docs/post-quantum-cryptography.md's inventory does not list.
+
+spec/post-quantum-cryptography/ rule 11: "an inventory that cannot go stale". The
+inventory is the `crypto-inventory` fenced block in docs/post-quantum-cryptography.md;
+this tool reads it, and the `[[package]]` names of each crate's Cargo.lock, and reports
+any crate on the watch list below that is locked but not inventoried. A new
+cryptographic dependency therefore needs a row in the inventory, in the same commit.
+
+The watch list names crates whose only purpose is cryptography (primitives, TLS,
+certificates, tokens, password hashing). It is deliberately wider than what is locked
+today.
+
+Usage:
+  bin/test-crypto-inventory [--verbose] [--all|<slug>...]
+```
+
 <h2 id="test-e2e"><code>bin/test-e2e</code></h2>
 
 ```text
@@ -3413,24 +3622,6 @@ and the mechanical rewrites by `bin/sql-schema-namespace` and `bin/axum-api-name
 
 Usage:
   bin/test-form-namespacing [--verbose] [<slug>...]   # default: every form
-```
-
-<h2 id="test-minimum-supported-rust-version"><code>bin/test-minimum-supported-rust-version</code></h2>
-
-```text
-bin/make-test-minimum-supported-rust-version — check and test every Axum crate on
- the minimum supported Rust version (MSRV, N-2) and on the version after it (N-1),
- per spec/rust-msrv-n-minus-2/. Delegate of `make test-minimum-supported-rust-version`.
-
- Each form's back-end-with-axum/ is its own workspace, so this runs
- `cargo check --all-targets` and `cargo test` in each one, once per toolchain.
- The MSRV is read from the first crate's `rust-version`; N-1 is that minor plus
- one. A toolchain that is not installed stops the run with the rustup command.
- Across all 360 crates this takes hours: name slugs to run a subset.
-
- Usage:
-   bin/make-test-minimum-supported-rust-version           # every form
-   bin/make-test-minimum-supported-rust-version <slug>…   # named forms
 ```
 
 <h2 id="test-personas"><code>bin/test-personas</code></h2>

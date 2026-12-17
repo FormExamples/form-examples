@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import { request } from '#lib/stores/request.svelte.js';
@@ -36,6 +36,7 @@
   >
     <TextAreaInput
       id="recentChemoRadiotherapy"
+      aria-describedby="recentChemoRadiotherapy-desc"
       label="Recent chemotherapy / radiotherapy"
       rows={3}
       placeholder="Agent and dates…"

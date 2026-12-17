@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import AllergyEntry from '#lib/components/ui/AllergyEntry.svelte';
   import { RadioGroup } from '@lilydesignsystem/svelte-headless';
 
@@ -25,15 +25,15 @@
   <Field label="Latex Allergy">
     <RadioGroup label="Latex allergy">
       {#each yesNoOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="latexAllergy"
             value={opt.value}
             bind:group={d.latexAllergy}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

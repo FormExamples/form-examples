@@ -264,6 +264,20 @@ describe("active-descendant: typeahead", () => {
     });
 });
 
+describe("modified keys", () => {
+    test("Alt, Ctrl and Meta with arrows, Home or End are the browser's, in both models (P69-T2)", () => {
+        for (const config of [{}, AD])
+            for (const mods of [{ ctrlKey: true }, { altKey: true }, { metaKey: true }])
+                for (const k of ["ArrowDown", "ArrowUp", "Home", "End"])
+                    expect(listboxKeydown(at(1), key(k, mods), { labels: fruits }, config)).toEqual(
+                        {
+                            state: at(1),
+                            preventDefault: false,
+                        },
+                    );
+    });
+});
+
 describe("purity", () => {
     test("never mutates the state it is given", () => {
         const state = Object.freeze({

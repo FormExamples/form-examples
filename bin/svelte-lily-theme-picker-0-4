@@ -57,6 +57,9 @@ PROPS_NEW = (
 )
 IMPORT_OLD = "import { THEME_OPTIONS, THEME_STORAGE_KEY, DEFAULT_THEME } from"
 IMPORT_NEW = "import { THEME_OPTIONS, THEME_STORAGE_KEY } from"
+# A front-end on a later svelte-theme-picker has moved past the version step; its layouts
+# must still use systemLabel and cookieName: ''.
+LATER = re.compile(r'"@lilydesignsystem/svelte-theme-picker": "\^0\.(?:[5-9]|[1-9]\d)\.')
 LOCKED = re.compile(r"^ +'?@lilydesignsystem/svelte-theme-picker'?:\n +specifier: \^0\.4\.0\n +version: 0\.4\.", re.M)
 
 
@@ -79,16 +82,17 @@ def rewrite_workspace(text: str) -> str:
 
 
 def drift(app: str) -> str | None:
-    if PKG_NEW not in open(f"{app}/package.json").read():
+    later = LATER.search(open(f"{app}/package.json").read())
+    if not later and PKG_NEW not in open(f"{app}/package.json").read():
         return "package.json is not on svelte-theme-picker ^0.4.0"
     work = open(f"{app}/pnpm-workspace.yaml").read()
-    if rewrite_workspace(work) != work:
+    if not later and rewrite_workspace(work) != work:
         return "pnpm-workspace.yaml lacks the 0.4.0 override or release-age exclusion"
     for path in layouts(app):
         text = open(path).read()
         if rewrite_layout(text) != text or ("themeProps" in text and "systemLabel" not in text):
             return f"{os.path.relpath(path, app)} does not use systemLabel and cookieName: ''"
-    if not LOCKED.search(open(f"{app}/pnpm-lock.yaml").read()):
+    if not later and not LOCKED.search(open(f"{app}/pnpm-lock.yaml").read()):
         return "pnpm-lock.yaml is not on svelte-theme-picker 0.4"
     return None
 
@@ -110,7 +114,7 @@ def main() -> int:
         bad = [(a, why) for a in apps if (why := drift(a))]
         for app, why in bad:
             print(f"{app.split('/')[-2]}: {why}")
-        print(f"{len(apps) - len(bad)}/{len(apps)} front-ends on svelte-theme-picker 0.4")
+        print(f"{len(apps) - len(bad)}/{len(apps)} front-ends on svelte-theme-picker 0.4 or later")
         return 1 if bad else 0
     moved, failed = 0, []
     for app in apps:

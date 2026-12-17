@@ -58,8 +58,9 @@
         <Button
           data-variant="secondary"
           onclick={() => goto(`/gastroenterology-assessment/gastroenterology-assessments/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>

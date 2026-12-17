@@ -79,9 +79,9 @@
         the shared engine. Select a row to open the prescription.
       </p>
     </div>
-    <a href="/eye-prescription/eye-prescriptions/new" class="button" data-variant="primary"
-      >New prescription</a
-    >
+    <a href="/eye-prescription/eye-prescriptions/new" class="button" data-variant="primary">
+      New prescription
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { CheckboxGroup, CheckboxInput } from '@lilydesignsystem/svelte-headless';
   import { request } from '#lib/stores/request.svelte.js';
@@ -12,20 +12,20 @@
 
   <Field label="Safety-critical red flags">
     <CheckboxGroup label="Safety-critical red flags">
-      <label
-        ><CheckboxInput label="Suspected DVT" bind:checked={d.redFlags.suspectedDvt} /> Suspected DVT
-        (deep vein thrombosis)</label
-      >
-      <label
-        ><CheckboxInput
+      <label>
+        <CheckboxInput label="Suspected DVT" bind:checked={d.redFlags.suspectedDvt} /> Suspected DVT (deep
+        vein thrombosis)
+      </label>
+      <label>
+        <CheckboxInput
           label="Suspected testicular torsion"
           bind:checked={d.redFlags.suspectedTesticularTorsion}
-        /> Suspected testicular torsion</label
-      >
-      <label
-        ><CheckboxInput label="Suspected AAA" bind:checked={d.redFlags.suspectedAaa} /> Suspected AAA
-        (abdominal aortic aneurysm)</label
-      >
+        /> Suspected testicular torsion
+      </label>
+      <label>
+        <CheckboxInput label="Suspected AAA" bind:checked={d.redFlags.suspectedAaa} /> Suspected AAA (abdominal
+        aortic aneurysm)
+      </label>
     </CheckboxGroup>
   </Field>
 </Fieldset>

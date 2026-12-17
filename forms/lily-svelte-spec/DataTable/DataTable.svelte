@@ -50,6 +50,7 @@
     // References:
     //   - WAI-ARIA Grid Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/grid/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import { warnMissingName } from "../dev-warning";
     import { attachGrid } from "../widget-keys";
@@ -67,19 +68,18 @@
         caption?: string;
         /** Table content (DataTableHead, DataTableBody, etc.). */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["table"], "label" | "caption" | "children"> = $props();
 
     $effect(() => warnMissingName("DataTable", label, restProps["aria-labelledby"]));
 
     let rootEl = $state<HTMLElement>();
-    $effect(() => (rootEl ? attachGrid(rootEl) : undefined));
+    $effect(() => attachGrid(rootEl!));
 </script>
 
 <!-- DataTable.svelte -->
 <table
     bind:this={rootEl}
-    class={`data-table ${className}`}
+    class={["data-table", className]}
     role="grid"
     aria-label={label}
     {...restProps}

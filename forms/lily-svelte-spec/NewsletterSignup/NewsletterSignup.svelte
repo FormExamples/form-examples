@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // NewsletterSignup component
     //
     // An email subscription form composition with idle, submitting, success,
@@ -33,7 +34,7 @@
     //
     // Accessibility:
     //   - Form has aria-label
-    //   - Success message uses role="status" + aria-live="polite"
+    //   - Success message uses role="status" + aria-live={live}
     //   - Error message uses role="alert"
     //   - Both status messages are conditionally hidden based on state
     //
@@ -46,6 +47,8 @@
 
     let {
         class: className = "",
+        live = "polite",
+        atomic = undefined,
         label,
         heading = undefined,
         description = undefined,
@@ -58,6 +61,10 @@
         onsubmit = undefined,
         ...restProps
     }: {
+        /** aria-live politeness: "polite" (default), or "assertive" or "off". */
+        live?: "assertive" | "polite" | "off";
+        /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
+        atomic?: boolean;
         /** Consumer CSS class appended to base class */
         class?: string;
         /** aria-label for the form (REQUIRED) */
@@ -80,8 +87,22 @@
         errorMessage?: string;
         /** Submit handler */
         onsubmit?: (event: SubmitEvent) => void;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["form"],
+        | "live"
+        | "atomic"
+        | "class"
+        | "label"
+        | "heading"
+        | "description"
+        | "emailLabel"
+        | "emailPlaceholder"
+        | "submitLabel"
+        | "state"
+        | "successMessage"
+        | "errorMessage"
+        | "onsubmit"
+    > = $props();
 
     let isSubmitting = $derived(state === "submitting");
     let isSuccess = $derived(state === "success");
@@ -90,7 +111,7 @@
 
 <!-- NewsletterSignup.svelte -->
 <form
-    class={`newsletter-signup ${className}`}
+    class={["newsletter-signup", className]}
     aria-label={label}
     data-state={state}
     {onsubmit}
@@ -125,7 +146,8 @@
     <p
         class="newsletter-signup-success"
         role="status"
-        aria-live="polite"
+        aria-live={live}
+        aria-atomic={atomic === undefined ? undefined : atomic ? "true" : "false"}
         hidden={!isSuccess}
     >
         {successMessage ?? ""}

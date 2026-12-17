@@ -77,8 +77,10 @@
           onclick={() =>
             goto(
               `/body-mass-index-and-body-surface-area-calculator/body-mass-index-and-body-surface-area-calculators/${id}`
-            )}>Edit</Button
+            )}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -138,15 +140,15 @@
         <tbody>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">Measured height</td>
-            <td class="py-2"
-              >{data.height.heightCm === null ? 'Not recorded' : `${data.height.heightCm} cm`}</td
-            >
+            <td class="py-2">
+              {data.height.heightCm === null ? 'Not recorded' : `${data.height.heightCm} cm`}
+            </td>
           </tr>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">Measured weight</td>
-            <td class="py-2"
-              >{data.weight.weightKg === null ? 'Not recorded' : `${data.weight.weightKg} kg`}</td
-            >
+            <td class="py-2">
+              {data.weight.weightKg === null ? 'Not recorded' : `${data.weight.weightKg} kg`}
+            </td>
           </tr>
           <tr class="border-b border-base-200 font-semibold">
             <td class="py-2 pr-4">Body Mass Index (BMI)</td>

@@ -3,7 +3,7 @@
   import { calculateWellsGrade } from '#lib/engine/wells-pe-grader.js';
   import { pointColor } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
 
   const o = assessment.data.observations;

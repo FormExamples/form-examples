@@ -118,8 +118,10 @@
         <Button data-variant="secondary" onclick={() => window.print()}>Print</Button>
         <Button
           data-variant="secondary"
-          onclick={() => goto(`/paediatric-early-warning-score/${plural}/${id}`)}>Edit</Button
+          onclick={() => goto(`/paediatric-early-warning-score/${plural}/${id}`)}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>

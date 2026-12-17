@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import RadioGroup from '#lib/components/ui/RadioGroup.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -48,18 +48,18 @@
   {/if}
 
   <Field label="Any faecal incontinence?">
-    <RadioGroup label="Faecal incontinence"
-      >{#each yesNo as opt (opt.value)}<label
-          ><input
+    <RadioGroup label="Faecal incontinence">
+      {#each yesNo as opt (opt.value)}<label>
+          <input
             type="radio"
             class="radio-input"
             name="faecalIncontinence"
             value={opt.value}
             bind:group={c.faecalIncontinence}
           />
-          {opt.label}</label
-        >{/each}</RadioGroup
-    >
+          {opt.label}
+        </label>{/each}
+    </RadioGroup>
   </Field>
   {#if c.faecalIncontinence === 'yes'}
     <Field label="Faecal Incontinence Frequency" required inputId="faecalIncontinenceFrequency">
@@ -77,29 +77,29 @@
     </Field>
   {/if}
 
-  <Field label="Braden Scale Score (pressure injury risk)" inputId="bradenScale"
-    ><NumberInput
+  <Field label="Braden Scale Score (pressure injury risk)" inputId="bradenScale">
+    <NumberInput
       id="bradenScale"
       label="Braden Scale"
       min={6}
       max={23}
       bind:value={c.bradenScale}
-    /></Field
-  >
+    />
+  </Field>
 
   <Field label="Are there any pressure injuries present?">
-    <RadioGroup label="Pressure injury"
-      >{#each yesNo as opt (opt.value)}<label
-          ><input
+    <RadioGroup label="Pressure injury">
+      {#each yesNo as opt (opt.value)}<label>
+          <input
             type="radio"
             class="radio-input"
             name="pressureInjuryPresent"
             value={opt.value}
             bind:group={c.pressureInjuryPresent}
           />
-          {opt.label}</label
-        >{/each}</RadioGroup
-    >
+          {opt.label}
+        </label>{/each}
+    </RadioGroup>
   </Field>
   {#if c.pressureInjuryPresent === 'yes'}
     <Field label="Pressure Injury Stage" required inputId="pressureInjuryStage">

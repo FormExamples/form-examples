@@ -100,9 +100,9 @@
         Select a row to open the request.
       </p>
     </div>
-    <a href="/blood-test-request/blood-test-requests/new" class="button" data-variant="primary"
-      >New request</a
-    >
+    <a href="/blood-test-request/blood-test-requests/new" class="button" data-variant="primary">
+      New request
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

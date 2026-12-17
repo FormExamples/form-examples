@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { CheckboxGroup, CheckboxInput } from '@lilydesignsystem/svelte-headless';
@@ -19,6 +19,7 @@
   >
     <NumberInput
       id="validReadingsPercent"
+      aria-describedby="validReadingsPercent-desc"
       label="Valid readings (%)"
       min={0}
       max={100}

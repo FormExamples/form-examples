@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import { DateInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -41,7 +41,12 @@
     inputId="requestedByDate"
     description="Date the result is needed by, if any."
   >
-    <DateInput id="requestedByDate" label="Requested-by date" bind:value={t.requestedByDate} />
+    <DateInput
+      id="requestedByDate"
+      aria-describedby="requestedByDate-desc"
+      label="Requested-by date"
+      bind:value={t.requestedByDate}
+    />
   </Field>
 
   <Field label="Setting" inputId="setting">

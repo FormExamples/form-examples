@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import RadioGroup from '#lib/components/ui/RadioGroup.svelte';
@@ -29,7 +29,14 @@
     inputId="audit"
     description="0-7 low risk, 8-15 hazardous, 16-19 harmful, 20-40 possible dependence"
   >
-    <NumberInput id="audit" label="AUDIT score" min={0} max={40} bind:value={s.alcoholAuditScore} />
+    <NumberInput
+      id="audit"
+      aria-describedby="audit-desc"
+      label="AUDIT score"
+      min={0}
+      max={40}
+      bind:value={s.alcoholAuditScore}
+    />
   </Field>
 
   <Field label="Alcohol Frequency" inputId="alcoholFreq">
@@ -42,16 +49,16 @@
   <Field label="Illicit drug use?">
     <RadioGroup label="Drug use">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="drugUse"
             value={opt.value}
             bind:group={s.drugUse}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -64,16 +71,16 @@
   <Field label="Tobacco use?">
     <RadioGroup label="Tobacco use">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="tobacco"
             value={opt.value}
             bind:group={s.tobaccoUse}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -91,16 +98,16 @@
   <Field label="Problem gambling?">
     <RadioGroup label="Problem gambling">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="gambling"
             value={opt.value}
             bind:group={s.gamblingProblem}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -108,16 +115,16 @@
   <Field label="Withdrawal risk?">
     <RadioGroup label="Withdrawal risk">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="withdrawal"
             value={opt.value}
             bind:group={s.withdrawalRisk}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

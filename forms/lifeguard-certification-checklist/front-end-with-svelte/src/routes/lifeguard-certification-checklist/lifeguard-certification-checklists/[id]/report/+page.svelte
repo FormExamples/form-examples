@@ -61,8 +61,9 @@
           data-variant="secondary"
           onclick={() =>
             goto(`/lifeguard-certification-checklist/lifeguard-certification-checklists/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -72,16 +73,14 @@
     <div class="mb-6 rounded-xl border-2 p-6 text-center {outcomeColor(result.outcome)}">
       <div class="text-3xl font-bold">{outcomeLabel(result.outcome)}</div>
       <div class="mt-2 flex flex-wrap justify-center gap-6 text-sm">
-        <span
-          >{result.criticalFailures.length} critical failure{result.criticalFailures.length === 1
+        <span>
+          {result.criticalFailures.length} critical failure{result.criticalFailures.length === 1
             ? ''
-            : 's'}</span
-        >
-        <span
-          >{result.deficiencies.length} deficiency{result.deficiencies.length === 1
-            ? ''
-            : 'ies'}</span
-        >
+            : 's'}
+        </span>
+        <span>
+          {result.deficiencies.length} deficiency{result.deficiencies.length === 1 ? '' : 'ies'}
+        </span>
         <span>{result.answeredCount}/{result.totalRules} competencies assessed</span>
       </div>
       <div class="mt-2 text-sm opacity-75">

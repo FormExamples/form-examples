@@ -65,8 +65,10 @@
         <Button data-variant="secondary" onclick={() => window.print()}>Print</Button>
         <Button
           data-variant="secondary"
-          onclick={() => goto(`/glasgow-coma-scale/glasgow-coma-scales/${id}`)}>Edit</Button
+          onclick={() => goto(`/glasgow-coma-scale/glasgow-coma-scales/${id}`)}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -132,16 +134,16 @@
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">Verbal response (V)</td>
             <td class="py-2 pr-4">{data.verbal.verbalResponse || 'Not recorded'}</td>
-            <td class="py-2 font-bold"
-              >{componentScore(result.verbalScore, data.verbal.verbalResponse)}</td
-            >
+            <td class="py-2 font-bold">
+              {componentScore(result.verbalScore, data.verbal.verbalResponse)}
+            </td>
           </tr>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">Motor response (M)</td>
             <td class="py-2 pr-4">{data.motor.motorResponse || 'Not recorded'}</td>
-            <td class="py-2 font-bold"
-              >{componentScore(result.motorScore, data.motor.motorResponse)}</td
-            >
+            <td class="py-2 font-bold">
+              {componentScore(result.motorScore, data.motor.motorResponse)}
+            </td>
           </tr>
         </tbody>
       </table>

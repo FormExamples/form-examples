@@ -3,7 +3,7 @@
   import { calculateGbsGrade } from '#lib/engine/gbs-grader.js';
   import { riskBandColor, riskBandLabel, formatScore } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const n = assessment.data.note;
@@ -18,9 +18,9 @@
 
   <Field label="Live Glasgow-Blatchford score">
     <span class="inline-flex flex-wrap items-center gap-3">
-      <strong class="text-lg text-base-content"
-        >{formatScore(grade.gbsScore, grade.complete)}</strong
-      >
+      <strong class="text-lg text-base-content">
+        {formatScore(grade.gbsScore, grade.complete)}
+      </strong>
       <span
         class="inline-block rounded-full border px-3 py-1 text-sm font-bold {riskBandColor(
           grade.riskBand

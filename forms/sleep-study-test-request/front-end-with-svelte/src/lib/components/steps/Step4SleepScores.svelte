@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { request } from '#lib/stores/request.svelte.js';
@@ -19,6 +19,7 @@
   >
     <NumberInput
       id="epworthScore"
+      aria-describedby="epworthScore-desc"
       label="Epworth Sleepiness Scale"
       min={0}
       max={24}
@@ -33,6 +34,7 @@
   >
     <NumberInput
       id="stopBangScore"
+      aria-describedby="stopBangScore-desc"
       label="STOP-BANG score"
       min={0}
       max={8}
@@ -43,6 +45,7 @@
   <Field label="Neck circumference" inputId="neckCircumferenceCm" description="cm">
     <NumberInput
       id="neckCircumferenceCm"
+      aria-describedby="neckCircumferenceCm-desc"
       label="Neck circumference"
       min={20}
       max={70}

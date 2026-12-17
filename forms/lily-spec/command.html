@@ -69,7 +69,7 @@ function highlight(input             , list             , option                
 /** Wire the keys and typing. Returns the cleanup. */
 function attachCommand(input                  , list             )             {
     function onKeydown(event               )       {
-        if (event.isComposing) return;
+        if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
         const options = usable(list);
         const id = input.getAttribute("aria-activedescendant");
         const index = id ? options.findIndex((o) => o.id === id) : -1;

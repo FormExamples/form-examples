@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+# bin/test-coverage — measure Rust test coverage with cargo-llvm-cov in each Axum crate.
+# Delegate of `make test-coverage`.
+#
+# Each crate's tests need a database, so this creates `<form_snake_case>_test` on the
+# server named by PGHOST/PGPORT/PGUSER (defaults localhost:5432, postgres), points
+# DB_URL at it, and runs etc/llvm-cov.sh, the shared settings (tests/ and the CLI
+# binary are left out of the figures). Each crate's JSON report is in
+# target/llvm-cov/coverage.json; the summary line per crate is printed at the end.
+# Needs: cargo install cargo-llvm-cov, and rust-toolchain.toml's llvm-tools component.
+# Across all 383 crates this takes hours: name slugs to run a subset.
+#
+# Usage:
+#   bin/test-coverage              # every form
+#   bin/test-coverage <slug>…      # named forms
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+PGHOST="${PGHOST:-localhost}"
+PGPORT="${PGPORT:-5432}"
+PGUSER="${PGUSER:-postgres}"
+export PGHOST PGPORT PGUSER
+
+if ! command -v cargo-llvm-cov >/dev/null 2>&1; then
+  echo "error: cargo-llvm-cov is not installed; run: cargo install cargo-llvm-cov" >&2
+  exit 1
+fi
+
+if [ "$#" -gt 0 ]; then
+  slugs=("$@")
+else
+  slugs=()
+  for crate in forms/*/back-end-with-axum; do
+    slug=${crate#forms/}
+    slugs+=("${slug%/back-end-with-axum}")
+  done
+fi
+
+root=$(pwd)
+summary=()
+fail=0
+for slug in "${slugs[@]}"; do
+  crate="forms/$slug/back-end-with-axum"
+  if [ ! -f "$crate/Cargo.toml" ]; then
+    echo "error: no Axum crate: $crate" >&2
+    fail=1
+    continue
+  fi
+  db="$(printf '%s' "$slug" | tr '-' '_')_test"
+  createdb "$db" 2>/dev/null || true
+  password="${PGPASSWORD:+:$PGPASSWORD}"
+  echo "== coverage: $slug"
+  if out=$(cd "$crate" && DB_URL="postgres://$PGUSER$password@$PGHOST:$PGPORT/$db" "$root/etc/llvm-cov.sh" 2>&1); then
+    summary+=("$slug $(printf '%s\n' "$out" | grep '^TOTAL' | tail -n 1)")
+  else
+    printf '%s\n' "$out" | tail -n 20 >&2
+    echo "error: coverage failed: $slug" >&2
+    fail=1
+  fi
+done
+
+echo
+echo "slug, then TOTAL: regions missed cover functions missed executed lines missed cover"
+printf '%s\n' "${summary[@]}"
+exit $fail

@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // Image component
     //
     // An image component that displays visual content with proper accessibility through
@@ -51,13 +52,12 @@
         src: string;
         alt: string;
         loading?: "lazy" | "eager";
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["img"], "src" | "alt" | "loading"> = $props();
 </script>
 
 <!-- Image.svelte -->
 <img
-    class={`image ${className}`}
+    class={["image", className]}
     {src}
     {alt}
     {loading}

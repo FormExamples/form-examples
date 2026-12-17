@@ -33,9 +33,9 @@
     </li>
     <li>
       Anticholinergic burden
-      <strong class={g.anticholinergicBand === 'significant' ? 'text-error' : 'text-success'}
-        >{g.anticholinergicBurdenScore}</strong
-      >
+      <strong class={g.anticholinergicBand === 'significant' ? 'text-error' : 'text-success'}>
+        {g.anticholinergicBurdenScore}
+      </strong>
       — {anticholinergicBandLabel(g.anticholinergicBand)}
     </li>
     <li>

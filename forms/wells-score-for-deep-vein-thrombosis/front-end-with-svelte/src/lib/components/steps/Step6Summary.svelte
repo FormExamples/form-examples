@@ -9,7 +9,7 @@
     recommendedInvestigationLabel
   } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const n = assessment.data.note;
@@ -42,9 +42,9 @@
   </Field>
 
   <Field label="Recommended first investigation">
-    <span class="text-base-content"
-      >{recommendedInvestigationLabel(grade.recommendedInvestigation)}</span
-    >
+    <span class="text-base-content">
+      {recommendedInvestigationLabel(grade.recommendedInvestigation)}
+    </span>
   </Field>
 
   <Field label="Clinical note" inputId="note-clinicalNotes">

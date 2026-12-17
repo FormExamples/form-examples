@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import Alert from '#lib/components/ui/Alert.svelte';
@@ -22,7 +22,7 @@
     inputId="severity"
     description="AANEM severity descriptor for the predominant abnormality."
   >
-    <Select id="severity" label="Severity" bind:value={d.severity}>
+    <Select id="severity" aria-describedby="severity-desc" label="Severity" bind:value={d.severity}>
       <option value="">Select…</option>
       <option value="mild">Mild</option>
       <option value="moderate">Moderate</option>
@@ -36,7 +36,7 @@
     inputId="pattern"
     description="Predominant pathophysiological pattern (axonal vs demyelinating)."
   >
-    <Select id="pattern" label="Pattern" bind:value={d.pattern}>
+    <Select id="pattern" aria-describedby="pattern-desc" label="Pattern" bind:value={d.pattern}>
       <option value="">Select…</option>
       <option value="demyelinating">Demyelinating</option>
       <option value="axonal">Axonal</option>

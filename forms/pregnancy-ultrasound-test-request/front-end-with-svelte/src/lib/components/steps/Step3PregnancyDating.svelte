@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { DateInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -58,6 +58,7 @@
   <Field label="Gestational age (weeks)" inputId="gestationalAgeWeeks" description="weeks">
     <NumberInput
       id="gestationalAgeWeeks"
+      aria-describedby="gestationalAgeWeeks-desc"
       label="Gestational age (weeks)"
       min={0}
       max={45}
@@ -68,6 +69,7 @@
   <Field label="Gestational age (days)" inputId="gestationalAgeDays" description="days">
     <NumberInput
       id="gestationalAgeDays"
+      aria-describedby="gestationalAgeDays-desc"
       label="Gestational age (days)"
       min={0}
       max={6}

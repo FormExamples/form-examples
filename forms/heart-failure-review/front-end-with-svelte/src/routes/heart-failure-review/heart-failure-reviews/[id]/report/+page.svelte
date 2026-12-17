@@ -123,9 +123,9 @@
     <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
       <h2 class="mb-2 text-lg font-bold text-base-content">Interpretation</h2>
       <p class="text-sm text-base-content/80">
-        The NYHA functional status is <strong
-          >{functionalStatusLabel(result.functionalStatus)}</strong
-        >, derived from the recorded NYHA class. Medication optimisation is
+        The NYHA functional status is <strong>
+          {functionalStatusLabel(result.functionalStatus)}
+        </strong>, derived from the recorded NYHA class. Medication optimisation is
         <strong>{optimisationStatusLabel(result.medicationOptimisation.status)}</strong>
         ({optimisationDetail}).
         {#if result.reviewStatus === 'complete'}
@@ -180,8 +180,10 @@
                 <span
                   class="rounded-full border px-2 py-0.5 text-xs font-bold {documentedColor(
                     d.documented
-                  )}">{d.documented ? 'Documented' : 'Outstanding'}</span
+                  )}"
                 >
+                  {d.documented ? 'Documented' : 'Outstanding'}
+                </span>
               </td>
             </tr>
           {/each}

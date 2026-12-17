@@ -32,6 +32,7 @@
     // References:
     //   - Ant Design Watermark: https://ant.design/components/watermark
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -55,13 +56,15 @@
         rotate?: number;
         /** Content beneath the watermark */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        "class" | "text" | "imageUrl" | "gap" | "rotate" | "children"
+    > = $props();
 </script>
 
 <!-- Watermark.svelte -->
 <div
-    class={`watermark ${className}`}
+    class={["watermark", className]}
     data-rotate={rotate}
     data-gap={gap}
     {...restProps}
@@ -72,5 +75,5 @@
         data-text={text}
         data-image-url={imageUrl}
     ></div>
-    {#if children}{@render children?.()}{/if}
+    {#if children}{@render children()}{/if}
 </div>

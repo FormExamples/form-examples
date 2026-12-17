@@ -104,8 +104,10 @@
     <a
       href="/allergy-skin-test-request/allergy-skin-test-requests/new"
       class="button"
-      data-variant="primary">New request</a
+      data-variant="primary"
     >
+      New request
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

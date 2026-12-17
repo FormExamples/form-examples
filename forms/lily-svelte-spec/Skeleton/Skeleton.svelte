@@ -44,6 +44,7 @@
     //   - WAI-ARIA aria-busy: https://www.w3.org/WAI/ARIA/apd/states/aria-busy/
     //   - MDN aria-hidden: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-hidden
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -53,13 +54,12 @@
     }: {
         /** Optional placeholder content. */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "children"> = $props();
 </script>
 
 <!-- Skeleton.svelte -->
 <div
-    class={`skeleton ${className}`}
+    class={["skeleton", className]}
     aria-hidden="true"
     aria-busy="true"
     {...restProps}

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -23,16 +23,16 @@
   <Field label="Current season flu vaccine received?">
     <RadioGroup label="Current season flu vaccine received?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="fluCurrent"
             value={opt.value}
             bind:group={f.fluVaccineCurrentSeason}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -71,16 +71,16 @@
   <Field label="Annual flu vaccine recipient?">
     <RadioGroup label="Annual flu vaccine recipient?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="fluAnnual"
             value={opt.value}
             bind:group={f.fluVaccineAnnualRecipient}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -88,16 +88,16 @@
   <Field label="In a flu high-risk group?">
     <RadioGroup label="In a flu high-risk group?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="fluHighRisk"
             value={opt.value}
             bind:group={f.fluHighRiskGroup}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -123,16 +123,16 @@
   <Field label="Adverse reaction to a flu vaccine?">
     <RadioGroup label="Adverse reaction to a flu vaccine?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="fluAdverse"
             value={opt.value}
             bind:group={f.fluAdverseReaction}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

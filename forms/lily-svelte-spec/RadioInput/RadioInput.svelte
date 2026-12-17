@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // RadioInput component
     //
     // A headless bare <input type="radio"> element without a wrapping label, designed
@@ -59,8 +60,8 @@
         disabled = false,
         ...restProps
     }: {
-        /** Accessible label. */
-        label: string;
+        /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T6). */
+        label?: string;
         /** Radio group name. */
         name?: string;
         /** Value for this option. */
@@ -69,15 +70,17 @@
         checked?: boolean;
         /** Whether disabled. */
         disabled?: boolean;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["input"],
+        "label" | "name" | "value" | "checked" | "disabled"
+    > = $props();
 </script>
 
 <!-- RadioInput.svelte -->
 <input
-    class={`radio-input ${className}`}
+    class={["radio-input", className]}
     type="radio"
-    aria-label={label}
+    aria-label={label || undefined}
     {name}
     {value}
     {checked}

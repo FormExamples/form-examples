@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { CheckboxGroup, CheckboxInput } from '@lilydesignsystem/svelte-headless';
   import Alert from '#lib/components/ui/Alert.svelte';
@@ -13,15 +13,15 @@
 
   <Field label="Acute red flags">
     <CheckboxGroup label="Acute red flags">
-      <label
-        ><CheckboxInput
+      <label>
+        <CheckboxInput
           label="Suspected status epilepticus"
           bind:checked={d.suspectedStatusEpilepticus}
-        /> Suspected status epilepticus</label
-      >
-      <label
-        ><CheckboxInput label="Recent seizure" bind:checked={d.recentSeizure} /> Recent seizure</label
-      >
+        /> Suspected status epilepticus
+      </label>
+      <label>
+        <CheckboxInput label="Recent seizure" bind:checked={d.recentSeizure} /> Recent seizure
+      </label>
     </CheckboxGroup>
   </Field>
 

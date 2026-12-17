@@ -9,7 +9,7 @@ A headless Svelte 5 component outputting a `<div>` wrapping the message and an o
 ## What it does
 
 - Maintains internal `visible` state initialized to `true`.
-- Conditionally renders `<div class="banner {className}" role="region" aria-live="polite" data-type={type}>` while visible.
+- Conditionally renders `<div class="banner {className}" role="region" aria-live={live} aria-label={label} data-type={type}>` while visible.
 - Renders children as the main message.
 - If `dismissible` is true, renders a bare `<button type="button" aria-label={closeLabel}>` that flips `visible` to `false` and invokes `onclose()`.
 - Spreads additional HTML attributes onto the `<div>`.
@@ -35,6 +35,8 @@ Import `Banner` from `./Banner.svelte`. Provide children as the message. For dis
 ## Props
 
 - `class` — string, default `""`. CSS class appended to `banner`.
+- `live` — `"polite" | "assertive" | "off"`, default `"polite"`. Rendered as `aria-live`; `"assertive"` interrupts.
+- `label` — string, optional. Accessible name for the region, via `aria-label`; a region with no name is not a landmark.
 - `type` — `"info" | "success" | "warning" | "error"`, default `"info"`.
 - `dismissible` — boolean, default `false`.
 - `onclose` — `() => void`, optional. Fires after visibility is set to false.

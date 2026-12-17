@@ -131,4 +131,26 @@ describe("DateField", () => {
         await fireEvent.input(screen.getByLabelText("Year"), { target: { value: "2019" } });
         expect(screen.getByTestId("value").textContent).toBe("2019-03-04");
     });
+
+    test("precision year fills the year part from a year-only value", () => {
+        render(Subject, {
+            props: { label: "D", ...labels, precision: "year", value: "2019" },
+        });
+        expect((screen.getByLabelText("Year") as HTMLInputElement).value).toBe("2019");
+    });
+
+    test("falls back safely for unknown precision, unknown order, and empty value", () => {
+        const { container } = render(Subject, {
+            props: {
+                label: "D",
+                ...labels,
+                precision: "unknown" as any,
+                order: "unknown" as any,
+                value: null as any,
+            },
+        });
+        const classes = [...container.querySelectorAll("input")].map((input) => input.className);
+        expect(classes).toEqual(["date-field-year", "date-field-month", "date-field-day"]);
+        expect((screen.getByLabelText("Year") as HTMLInputElement).value).toBe("");
+    });
 });

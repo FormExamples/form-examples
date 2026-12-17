@@ -35,8 +35,9 @@
         />
         <select class="select" bind:value={allergy.severity}>
           <option value="">Severity</option>
-          {#each severityOptions as opt (opt.value)}<option value={opt.value}>{opt.label}</option
-            >{/each}
+          {#each severityOptions as opt (opt.value)}<option value={opt.value}>
+              {opt.label}
+            </option>{/each}
         </select>
       </div>
       <button
@@ -44,8 +45,10 @@
         type="button"
         data-variant="danger"
         onclick={() => removeAllergy(i)}
-        aria-label="Remove allergy">&times;</button
+        aria-label="Remove allergy"
       >
+        &times;
+      </button>
     </div>
   {/each}
   <button class="button" type="button" onclick={addAllergy}>+ Add Allergy</button>

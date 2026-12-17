@@ -66,8 +66,9 @@
         <Button
           data-variant="secondary"
           onclick={() => goto(`/toxicology-test-request/toxicology-test-requests/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -87,9 +88,9 @@
       <h2 class="mb-4 text-lg font-bold text-base-content">Vetting grade (four axes)</h2>
       <div class="grid grid-cols-1 gap-4 text-sm sm:grid-cols-2">
         <div class="flex items-center justify-between gap-2">
-          <span class="font-medium text-base-content/70"
-            >A. Appropriateness ({result.appropriatenessScore}/9)</span
-          >
+          <span class="font-medium text-base-content/70">
+            A. Appropriateness ({result.appropriatenessScore}/9)
+          </span>
           <Badge
             label={appropriatenessLabel(result.appropriatenessBand)}
             color={appropriatenessColor(result.appropriatenessBand)}

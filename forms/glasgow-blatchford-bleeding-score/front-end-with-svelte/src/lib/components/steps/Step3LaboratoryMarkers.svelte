@@ -3,7 +3,7 @@
   import { bloodUreaPoints, haemoglobinPoints } from '#lib/engine/gbs-rules.js';
   import { formatPoint } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
 
   const labs = assessment.data.labs;
@@ -23,6 +23,7 @@
   >
     <NumberInput
       id="labs-bloodUrea"
+      aria-describedby="labs-bloodUrea-desc"
       label="Blood urea"
       min={0}
       max={100}
@@ -42,6 +43,7 @@
   >
     <NumberInput
       id="labs-haemoglobin"
+      aria-describedby="labs-haemoglobin-desc"
       label="Haemoglobin"
       min={0}
       max={250}

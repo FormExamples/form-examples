@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // TelLink component
     //
     // A headless phone number link that renders a clickable tel: link, allowing
@@ -48,13 +49,12 @@
     }: {
         phone: string;
         label?: string;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["a"], "phone" | "label"> = $props();
 </script>
 
 <!-- TelLink.svelte -->
 <a
-    class={`tel-link ${className}`}
+    class={["tel-link", className]}
     href="tel:{phone}"
     aria-label={label}
     {...restProps}>{phone}</a

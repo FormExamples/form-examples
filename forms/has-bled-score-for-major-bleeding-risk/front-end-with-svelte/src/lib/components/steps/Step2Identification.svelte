@@ -3,7 +3,7 @@
   import { calculateHasBledGrade } from '#lib/engine/hasbled-grader.js';
   import { pointColor } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import Select from '#lib/components/ui/Select.svelte';
@@ -35,6 +35,7 @@
   >
     <NumberInput
       id="identification-ageYears"
+      aria-describedby="identification-ageYears-desc"
       label="Age in years"
       min={16}
       max={120}

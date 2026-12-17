@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import PhotoEntry from '#lib/components/ui/PhotoEntry.svelte';
 
@@ -19,16 +19,16 @@
   <Field label="Has the patient given consent for clinical photography?">
     <RadioGroup label="Consent for clinical photography?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="consentObtained"
             value={opt.value}
             bind:group={d.consentObtained}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -36,16 +36,16 @@
   <Field label="Were photographs taken at this assessment?">
     <RadioGroup label="Photographs taken?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="photosTaken"
             value={opt.value}
             bind:group={d.photosTaken}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

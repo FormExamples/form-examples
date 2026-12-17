@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -28,7 +28,12 @@
     description="Poor raises an adherence-concern flag."
     inputId="medication-adherence"
   >
-    <Select id="medication-adherence" label="Adherence" bind:value={m.adherence}>
+    <Select
+      id="medication-adherence"
+      aria-describedby="medication-adherence-desc"
+      label="Adherence"
+      bind:value={m.adherence}
+    >
       <option value="">— Select —</option>
       <option value="good">Good</option>
       <option value="partial">Partial</option>
@@ -41,7 +46,12 @@
     description="Yes raises an adherence-concern flag."
     inputId="medication-sideEffects"
   >
-    <Select id="medication-sideEffects" label="Troublesome side effects" bind:value={m.sideEffects}>
+    <Select
+      id="medication-sideEffects"
+      aria-describedby="medication-sideEffects-desc"
+      label="Troublesome side effects"
+      bind:value={m.sideEffects}
+    >
       <option value="">— Select —</option>
       <option value="yes">Yes</option>
       <option value="no">No</option>

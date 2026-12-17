@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import TextAreaInput from '#lib/components/ui/TextAreaInput.svelte';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -38,8 +38,9 @@
   <Field label="Delivery Preference" inputId="deliveryPreference">
     <Select id="deliveryPreference" label="Delivery preference" bind:value={b.deliveryPreference}>
       <option value="">-- Select --</option>
-      {#each deliveryOptions as opt (opt.value)}<option value={opt.value}>{opt.label}</option
-        >{/each}
+      {#each deliveryOptions as opt (opt.value)}<option value={opt.value}>
+          {opt.label}
+        </option>{/each}
     </Select>
   </Field>
 

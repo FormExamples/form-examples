@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
   import { RadioGroup } from '@lilydesignsystem/svelte-headless';
 
@@ -27,16 +27,16 @@
   <Field label="Do you desire children in the future?">
     <RadioGroup label="Do you desire children in the future?">
       {#each desireOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="desireForChildren"
             value={opt.value}
             bind:group={f.desireForChildren}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -63,16 +63,16 @@
   <Field label="Partner involvement in contraceptive decision">
     <RadioGroup label="Partner involvement in contraceptive decision">
       {#each partnerOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="partnerInvolvement"
             value={opt.value}
             bind:group={f.partnerInvolvement}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

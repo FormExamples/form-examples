@@ -18,6 +18,7 @@
     // Claude rules:
     //   - Headless: no CSS, no styles — consumer provides all styling
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -26,13 +27,12 @@
         ...restProps
     }: {
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["main"], "children"> = $props();
 </script>
 
 <!-- GrailLayoutCenterMain.svelte -->
 <main
-    class={`grail-layout-center-main ${className}`}
+    class={["grail-layout-center-main", className]}
     {...restProps}
 >
     {@render children?.()}

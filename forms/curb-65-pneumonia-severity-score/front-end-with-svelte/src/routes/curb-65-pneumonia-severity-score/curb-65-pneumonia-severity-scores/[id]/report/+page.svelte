@@ -86,8 +86,9 @@
           data-variant="secondary"
           onclick={() =>
             goto(`/curb-65-pneumonia-severity-score/curb-65-pneumonia-severity-scores/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -140,8 +141,10 @@
               <span
                 class="rounded-full border px-2 py-0.5 text-xs font-bold {pointColor(
                   result.confusionScore
-                )}">{result.confusionScore}</span
+                )}"
               >
+                {result.confusionScore}
+              </span>
             </td>
           </tr>
           <tr class="border-b border-base-200">
@@ -154,24 +157,28 @@
                 <span
                   class="rounded-full border px-2 py-0.5 text-xs font-bold {pointColor(
                     result.ureaScore
-                  )}">{result.ureaScore}</span
+                  )}"
                 >
+                  {result.ureaScore}
+                </span>
               {/if}
             </td>
           </tr>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">Respiratory rate &ge; 30/min</td>
-            <td class="py-2 pr-4"
-              >{data.respiratory.respiratoryRate === null
+            <td class="py-2 pr-4">
+              {data.respiratory.respiratoryRate === null
                 ? 'Not recorded'
-                : `${data.respiratory.respiratoryRate} breaths/min`}</td
-            >
+                : `${data.respiratory.respiratoryRate} breaths/min`}
+            </td>
             <td class="py-2">
               <span
                 class="rounded-full border px-2 py-0.5 text-xs font-bold {pointColor(
                   result.respiratoryRateScore
-                )}">{result.respiratoryRateScore}</span
+                )}"
               >
+                {result.respiratoryRateScore}
+              </span>
             </td>
           </tr>
           <tr class="border-b border-base-200">
@@ -181,21 +188,25 @@
               <span
                 class="rounded-full border px-2 py-0.5 text-xs font-bold {pointColor(
                   result.bloodPressureScore
-                )}">{result.bloodPressureScore}</span
+                )}"
               >
+                {result.bloodPressureScore}
+              </span>
             </td>
           </tr>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">Age &ge; 65 years</td>
-            <td class="py-2 pr-4"
-              >{data.age.ageYears === null ? 'Not recorded' : `${data.age.ageYears} years`}</td
-            >
+            <td class="py-2 pr-4">
+              {data.age.ageYears === null ? 'Not recorded' : `${data.age.ageYears} years`}
+            </td>
             <td class="py-2">
               <span
                 class="rounded-full border px-2 py-0.5 text-xs font-bold {pointColor(
                   result.ageScore
-                )}">{result.ageScore}</span
+                )}"
               >
+                {result.ageScore}
+              </span>
             </td>
           </tr>
         </tbody>

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { DateInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
@@ -38,7 +38,12 @@
     inputId="pregnancyStatus"
     description="Known or suspected pregnancy defers the scan and drives the radiation-safety axis."
   >
-    <Select id="pregnancyStatus" label="Pregnancy status" bind:value={d.patient.pregnancyStatus}>
+    <Select
+      id="pregnancyStatus"
+      aria-describedby="pregnancyStatus-desc"
+      label="Pregnancy status"
+      bind:value={d.patient.pregnancyStatus}
+    >
       <option value="">Select…</option>
       <option value="not-pregnant">Not pregnant</option>
       <option value="possible">Possible</option>

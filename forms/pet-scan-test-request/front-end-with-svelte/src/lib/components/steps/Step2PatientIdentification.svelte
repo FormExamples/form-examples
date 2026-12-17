@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import {
     CheckboxGroup,
@@ -67,10 +67,10 @@
 
   <Field label="Interpreter">
     <CheckboxGroup label="Interpreter">
-      <label
-        ><CheckboxInput label="Interpreter required" bind:checked={d.interpreterRequired} /> Interpreter
-        required</label
-      >
+      <label>
+        <CheckboxInput label="Interpreter required" bind:checked={d.interpreterRequired} /> Interpreter
+        required
+      </label>
     </CheckboxGroup>
   </Field>
 </Fieldset>

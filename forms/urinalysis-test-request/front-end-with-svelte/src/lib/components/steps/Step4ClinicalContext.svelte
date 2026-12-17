@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import { CheckboxGroup, CheckboxInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -48,13 +48,13 @@
   <Field label="Modifiers">
     <CheckboxGroup label="Modifiers">
       <label><CheckboxInput label="Pregnant" bind:checked={d.pregnant} /> Pregnant</label>
-      <label
-        ><CheckboxInput label="Catheterised" bind:checked={d.catheterised} /> Catheterised</label
-      >
-      <label
-        ><CheckboxInput label="Currently on antibiotics" bind:checked={d.currentAntibiotics} /> Currently
-        on antibiotics</label
-      >
+      <label>
+        <CheckboxInput label="Catheterised" bind:checked={d.catheterised} /> Catheterised
+      </label>
+      <label>
+        <CheckboxInput label="Currently on antibiotics" bind:checked={d.currentAntibiotics} /> Currently
+        on antibiotics
+      </label>
     </CheckboxGroup>
   </Field>
 </Fieldset>

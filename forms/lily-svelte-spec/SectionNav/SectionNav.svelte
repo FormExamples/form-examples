@@ -32,6 +32,7 @@
     // References:
     //   - MDN <nav>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/nav
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -42,13 +43,12 @@
     }: {
         label?: string;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["nav"], "label" | "children"> = $props();
 </script>
 
 <!-- SectionNav.svelte -->
 <nav
-    class={`section-nav ${className}`}
+    class={["section-nav", className]}
     aria-label={label}
     {...restProps}
 >

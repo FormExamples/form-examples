@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { RadioGroup } from '@lilydesignsystem/svelte-headless';
 
@@ -22,6 +22,7 @@
   >
     <NumberInput
       id="adjuncts-oxygenSaturation"
+      aria-describedby="adjuncts-oxygenSaturation-desc"
       label="Oxygen saturation (SpO2, %)"
       min={0}
       max={100}

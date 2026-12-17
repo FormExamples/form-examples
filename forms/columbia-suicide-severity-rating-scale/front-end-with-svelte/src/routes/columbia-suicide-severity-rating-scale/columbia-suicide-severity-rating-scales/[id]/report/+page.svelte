@@ -105,8 +105,10 @@
           onclick={() =>
             goto(
               `/columbia-suicide-severity-rating-scale/columbia-suicide-severity-rating-scales/${id}`
-            )}>Edit</Button
+            )}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -152,8 +154,9 @@
               <td class="py-2">
                 <span
                   class="rounded-full border px-2 py-0.5 text-xs font-bold {yesNoColor(row.value)}"
-                  >{yesNoLabel(row.value)}</span
                 >
+                  {yesNoLabel(row.value)}
+                </span>
               </td>
             </tr>
           {/each}
@@ -172,8 +175,9 @@
               <td class="py-2">
                 <span
                   class="rounded-full border px-2 py-0.5 text-xs font-bold {yesNoColor(row.value)}"
-                  >{yesNoLabel(row.value)}</span
                 >
+                  {yesNoLabel(row.value)}
+                </span>
               </td>
             </tr>
           {/each}

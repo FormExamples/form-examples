@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // TelInput component
     //
     // A headless telephone input using the native HTML <input type="tel"> element.
@@ -8,7 +9,7 @@
     //
     // Props:
     //   className — string, optional. CSS class name.
-    //   label — string, required. Accessible name for the input via aria-label.
+    //   label — string, optional when a visible <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). Accessible name for the input via aria-label.
     //   value — string, default "". Bindable telephone number value.
     //   required — boolean, default false. Whether the field is required for form submission.
     //   disabled — boolean, default false. Whether the field is disabled.
@@ -49,23 +50,22 @@
         disabled = false,
         ...restProps
     }: {
-        /** Accessible name for the telephone input */
-        label: string;
+        /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
+        label?: string;
         /** Bindable telephone number value */
         value?: string;
         /** Whether the input is required */
         required?: boolean;
         /** Whether the input is disabled */
         disabled?: boolean;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["input"], "label" | "value" | "required" | "disabled"> = $props();
 </script>
 
 <!-- TelInput.svelte -->
 <input
-    class={`tel-input ${className}`}
+    class={["tel-input", className]}
     type="tel"
-    aria-label={label}
+    aria-label={label || undefined}
     bind:value
     autocomplete="tel"
     {required}

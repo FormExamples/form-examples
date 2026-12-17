@@ -66,8 +66,9 @@
           data-variant="secondary"
           onclick={() =>
             goto(`/glasgow-blatchford-bleeding-score/glasgow-blatchford-bleeding-scores/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -125,43 +126,41 @@
         <tbody>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">Blood urea</td>
-            <td class="py-2 pr-4"
-              >{data.labs.bloodUrea === null ? 'Not recorded' : `${data.labs.bloodUrea} mmol/L`}</td
-            >
+            <td class="py-2 pr-4">
+              {data.labs.bloodUrea === null ? 'Not recorded' : `${data.labs.bloodUrea} mmol/L`}
+            </td>
             <td class="py-2">{formatPoint(result.bloodUreaPoints)}</td>
           </tr>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">Haemoglobin</td>
-            <td class="py-2 pr-4"
-              >{data.labs.haemoglobin === null
-                ? 'Not recorded'
-                : `${data.labs.haemoglobin} g/L`}</td
-            >
+            <td class="py-2 pr-4">
+              {data.labs.haemoglobin === null ? 'Not recorded' : `${data.labs.haemoglobin} g/L`}
+            </td>
             <td class="py-2">{formatPoint(result.haemoglobinPoints)}</td>
           </tr>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">Systolic blood pressure</td>
-            <td class="py-2 pr-4"
-              >{data.haemodynamics.systolicBloodPressure === null
+            <td class="py-2 pr-4">
+              {data.haemodynamics.systolicBloodPressure === null
                 ? 'Not recorded'
-                : `${data.haemodynamics.systolicBloodPressure} mmHg`}</td
-            >
+                : `${data.haemodynamics.systolicBloodPressure} mmHg`}
+            </td>
             <td class="py-2">{formatPoint(result.systolicBloodPressurePoints)}</td>
           </tr>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">Pulse</td>
-            <td class="py-2 pr-4"
-              >{data.haemodynamics.pulse === null
+            <td class="py-2 pr-4">
+              {data.haemodynamics.pulse === null
                 ? 'Not recorded'
-                : `${data.haemodynamics.pulse} beats/min`}</td
-            >
+                : `${data.haemodynamics.pulse} beats/min`}
+            </td>
             <td class="py-2">{formatPoint(result.pulsePoint)}</td>
           </tr>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">Melaena</td>
-            <td class="py-2 pr-4"
-              >{yesNoLabel(data.clinicalMarkers.melaenaPresent) || 'Not recorded'}</td
-            >
+            <td class="py-2 pr-4">
+              {yesNoLabel(data.clinicalMarkers.melaenaPresent) || 'Not recorded'}
+            </td>
             <td class="py-2">{formatPoint(result.melaenaPoint)}</td>
           </tr>
           <tr class="border-b border-base-200">
@@ -171,16 +170,16 @@
           </tr>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">Hepatic disease</td>
-            <td class="py-2 pr-4"
-              >{yesNoLabel(data.clinicalMarkers.hepaticDisease) || 'Not recorded'}</td
-            >
+            <td class="py-2 pr-4">
+              {yesNoLabel(data.clinicalMarkers.hepaticDisease) || 'Not recorded'}
+            </td>
             <td class="py-2">{formatPoint(result.hepaticDiseasePoint)}</td>
           </tr>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">Cardiac failure</td>
-            <td class="py-2 pr-4"
-              >{yesNoLabel(data.clinicalMarkers.cardiacFailure) || 'Not recorded'}</td
-            >
+            <td class="py-2 pr-4">
+              {yesNoLabel(data.clinicalMarkers.cardiacFailure) || 'Not recorded'}
+            </td>
             <td class="py-2">{formatPoint(result.cardiacFailurePoint)}</td>
           </tr>
           <tr class="border-b border-base-200 font-semibold">

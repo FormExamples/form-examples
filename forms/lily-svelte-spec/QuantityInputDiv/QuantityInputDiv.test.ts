@@ -57,6 +57,17 @@ describe("QuantityInputDiv", () => {
         );
     });
 
+    test("one unit without a name is shown as text and not submitted", () => {
+        const { container } = render(Subject, {
+            props: { label: "Weight", magnitudeLabel: "Amount", units: [units[0]] },
+        });
+        expect(container.querySelector("span.quantity-input-div-unit")?.textContent).toBe(
+            units[0].label,
+        );
+        expect(container.querySelector("select")).toBeNull();
+        expect(container.querySelector("input[type=hidden]")).toBeNull();
+    });
+
     test("names the fields from name", () => {
         const { container } = render(Subject, { props: { ...base, name: "weight" } });
         expect(
@@ -86,4 +97,37 @@ describe("QuantityInputDiv", () => {
             expect.stringContaining("QuantityInputDiv has no unitLabel"),
         );
     });
+
+    test("updating unit labels keeps existing option values intact", async () => {
+        const { rerender } = render(Subject, { props: base });
+        await rerender({
+            ...base,
+            units: [
+                { ...units[0], label: "kg" },
+                { ...units[1], label: "lb" },
+            ],
+        });
+        const opts = [...(screen.getByLabelText("Unit") as HTMLSelectElement).options];
+        expect(opts.map((o) => o.textContent)).toEqual(["kg", "lb"]);
+    });
+});
+
+test("P65-T7: a disabled quantity submits neither the number nor the unit", () => {
+    for (const [list, disabled] of [
+        [[units[0]], false],
+        [[units[0]], true],
+        [units, false],
+        [units, true],
+    ] as const) {
+        const form = document.body.appendChild(document.createElement("form"));
+        const view = render(Subject, {
+            target: form,
+            props: { ...base, units: [...list], name: "weight", disabled },
+        });
+        expect([...new FormData(form).keys()]).toEqual(
+            disabled ? [] : ["weight-magnitude", "weight-unit"],
+        );
+        view.unmount();
+        form.remove();
+    }
 });

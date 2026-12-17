@@ -3,7 +3,7 @@
   import { calculateEpdsGrade } from '#lib/engine/epds-grader.js';
   import { bandLabel, bandColor } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const n = assessment.data.note;
@@ -27,15 +27,16 @@
         {bandLabel(grade.band)}
       </span>
       {#if missing > 0}
-        <span class="text-sm text-base-content/60"
-          >({missing} item{missing === 1 ? '' : 's'} still unanswered)</span
-        >
+        <span class="text-sm text-base-content/60">
+          ({missing} item{missing === 1 ? '' : 's'} still unanswered)
+        </span>
       {/if}
       {#if grade.selfHarmFlag}
         <span
           class="inline-block rounded-full border px-3 py-1 text-sm font-bold bg-error text-error-content border-error"
-          >Self-harm flag raised</span
         >
+          Self-harm flag raised
+        </span>
       {/if}
     </span>
   </Field>

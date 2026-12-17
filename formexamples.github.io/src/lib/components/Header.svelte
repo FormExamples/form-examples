@@ -1,7 +1,7 @@
 <script lang="ts">
   import { page } from '$app/state';
   import { SITE_NAME, REPO_URL, pageTitle } from '#lib/site.js';
-  import { THEME_OPTIONS, THEME_STORAGE_KEY } from '#lib/config/themes.js';
+  import { THEME_LABELS, THEME_OPTIONS, THEME_STORAGE_KEY } from '#lib/config/themes.js';
   import { TEXT_SIZE_OPTIONS, DEFAULT_TEXT_SIZE, TEXT_SIZE_STORAGE_KEY } from '#lib/config/text-sizes.js';
   import { LOCALE_OPTIONS, DEFAULT_LOCALE, LOCALE_STORAGE_KEY } from '#lib/config/locales.js';
   import { SHARE_TARGETS } from '#lib/config/share-targets.js';
@@ -11,7 +11,7 @@
   let { onMenuToggle }: Props = $props();
 
   const themeValues = THEME_OPTIONS.map((t) => t.value);
-  const themeLabels = Object.fromEntries(THEME_OPTIONS.map((t) => [t.value, t.label]));
+  const themeLabels = THEME_LABELS;
   const textSizeValues = TEXT_SIZE_OPTIONS.map((t) => t.value);
   const textSizeLabels = Object.fromEntries(TEXT_SIZE_OPTIONS.map((t) => [t.value, t.label]));
   const localeValues = LOCALE_OPTIONS.map((l) => l.value);

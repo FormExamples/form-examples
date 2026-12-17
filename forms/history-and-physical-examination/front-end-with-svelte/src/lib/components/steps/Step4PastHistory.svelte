@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -39,7 +39,12 @@
     inputId="history-allergyStatus"
     description="Allergies must be explicitly documented. &quot;Not documented&quot; (or leaving this blank) raises a blocking flag."
   >
-    <Select id="history-allergyStatus" label="Allergy status" bind:value={h.allergyStatus}>
+    <Select
+      id="history-allergyStatus"
+      aria-describedby="history-allergyStatus-desc"
+      label="Allergy status"
+      bind:value={h.allergyStatus}
+    >
       <option value="">— Select —</option>
       <option value="none-known">No known drug allergies</option>
       <option value="has-allergies">Has documented allergies</option>

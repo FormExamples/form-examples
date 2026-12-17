@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
   import RadioGroup from '#lib/components/ui/RadioGroup.svelte';
   import TextAreaInput from '#lib/components/ui/TextAreaInput.svelte';
@@ -25,8 +25,9 @@
   <Field label="Decision-Making Capacity" inputId="capacity">
     <Select id="capacity" label="Capacity" bind:value={c.decisionMakingCapacity}>
       <option value="">-- Select --</option>
-      {#each capacityOptions as opt (opt.value)}<option value={opt.value}>{opt.label}</option
-        >{/each}
+      {#each capacityOptions as opt (opt.value)}<option value={opt.value}>
+          {opt.label}
+        </option>{/each}
     </Select>
   </Field>
   {#if c.decisionMakingCapacity === 'lacks-capacity' || c.decisionMakingCapacity === 'fluctuating'}
@@ -43,16 +44,16 @@
   <Field label="Advance directives in place?">
     <RadioGroup label="Advance directives">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="advanceDirectives"
             value={opt.value}
             bind:group={c.advanceDirectives}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -70,16 +71,16 @@
   <Field label="Power of attorney designated?">
     <RadioGroup label="Power of attorney">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="poa"
             value={opt.value}
             bind:group={c.powerOfAttorney}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

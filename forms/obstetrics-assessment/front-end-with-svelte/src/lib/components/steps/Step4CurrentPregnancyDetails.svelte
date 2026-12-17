@@ -2,7 +2,7 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateEdd } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, RadioGroup } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import Select from '#lib/components/ui/Select.svelte';
@@ -37,7 +37,12 @@
       inputId="estimatedDueDate"
       description="Auto-estimated from LMP"
     >
-      <DateInput id="estimatedDueDate" label="Estimated due date" bind:value={p.estimatedDueDate} />
+      <DateInput
+        id="estimatedDueDate"
+        aria-describedby="estimatedDueDate-desc"
+        label="Estimated due date"
+        bind:value={p.estimatedDueDate}
+      />
     </Field>
   </div>
 
@@ -69,16 +74,16 @@
   <Field label="Multiple pregnancy (twins, triplets)?">
     <RadioGroup label="Multiple pregnancy?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="multiplePregnancy"
             value={opt.value}
             bind:group={p.multiplePregnancy}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -97,16 +102,16 @@
   <Field label="Conceived via IVF / assisted reproduction?">
     <RadioGroup label="Conceived via IVF / assisted reproduction?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="ivfConception"
             value={opt.value}
             bind:group={p.ivfConception}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -114,16 +119,16 @@
   <Field label="Took folic acid pre-conception?">
     <RadioGroup label="Took folic acid pre-conception?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="folicAcidPreconception"
             value={opt.value}
             bind:group={p.folicAcidPreconception}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -131,16 +136,16 @@
   <Field label="Is this the first antenatal contact?">
     <RadioGroup label="Is this the first antenatal contact?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="firstAntenatalContact"
             value={opt.value}
             bind:group={p.firstAntenatalContact}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

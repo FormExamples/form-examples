@@ -1,7 +1,7 @@
 <script lang="ts">
   // A compact yes / no (optionally yes / no / unknown) radio field bound to a
   // single string value. Built on the Lily Field + RadioGroup contract.
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup } from '@lilydesignsystem/svelte-headless';
 
   let {

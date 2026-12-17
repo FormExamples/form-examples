@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { CheckboxGroup, CheckboxInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import { requestStore } from '#lib/stores/result.svelte.js';
@@ -15,48 +15,48 @@
 
   <Field label="Functional difficulties">
     <CheckboxGroup label="Functional difficulties">
-      <label
-        ><CheckboxInput label="Concentration / focus" bind:checked={d.difficultyConcentration} /> Concentration
-        / focus</label
-      >
-      <label
-        ><CheckboxInput
+      <label>
+        <CheckboxInput label="Concentration / focus" bind:checked={d.difficultyConcentration} /> Concentration
+        / focus
+      </label>
+      <label>
+        <CheckboxInput
           label="Reading / written communication"
           bind:checked={d.difficultyWrittenCommunication}
-        /> Reading / written communication</label
-      >
-      <label
-        ><CheckboxInput
+        /> Reading / written communication
+      </label>
+      <label>
+        <CheckboxInput
           label="Organisation / time management"
           bind:checked={d.difficultyOrganisationTime}
-        /> Organisation / time management</label
-      >
-      <label
-        ><CheckboxInput label="Sensory overload" bind:checked={d.difficultySensoryOverload} /> Sensory
-        overload</label
-      >
-      <label
-        ><CheckboxInput
+        /> Organisation / time management
+      </label>
+      <label>
+        <CheckboxInput label="Sensory overload" bind:checked={d.difficultySensoryOverload} /> Sensory
+        overload
+      </label>
+      <label>
+        <CheckboxInput
           label="Balance / coordination"
           bind:checked={d.difficultyBalanceCoordination}
-        /> Balance / coordination</label
-      >
-      <label
-        ><CheckboxInput
+        /> Balance / coordination
+      </label>
+      <label>
+        <CheckboxInput
           label="Social communication"
           bind:checked={d.difficultySocialCommunication}
-        /> Social communication</label
-      >
-      <label
-        ><CheckboxInput label="Working memory / recall" bind:checked={d.difficultyMemory} /> Working memory
-        / recall</label
-      >
-      <label
-        ><CheckboxInput
+        /> Social communication
+      </label>
+      <label>
+        <CheckboxInput label="Working memory / recall" bind:checked={d.difficultyMemory} /> Working memory
+        / recall
+      </label>
+      <label>
+        <CheckboxInput
           label="Fatigue / burnout / wellbeing"
           bind:checked={d.difficultyBurnoutWellbeing}
-        /> Fatigue / burnout / wellbeing</label
-      >
+        /> Fatigue / burnout / wellbeing
+      </label>
     </CheckboxGroup>
   </Field>
 
@@ -67,6 +67,7 @@
   >
     <TextAreaInput
       id="tasksSituationsAffected"
+      aria-describedby="tasksSituationsAffected-desc"
       label="Tasks and situations affected"
       rows={3}
       placeholder="e.g. Open-plan office is distracting during focused work; long written briefs are hard to process…"
@@ -81,6 +82,7 @@
   >
     <TextAreaInput
       id="workerStrengths"
+      aria-describedby="workerStrengths-desc"
       label="Worker strengths"
       rows={3}
       placeholder="e.g. Strong pattern recognition, creative problem solving, deep focus on detailed work…"

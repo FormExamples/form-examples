@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup } from '@lilydesignsystem/svelte-headless';
 
   const t = $state(assessment.data.testingResults);
@@ -45,16 +45,16 @@
     <Field label={r.label}>
       <RadioGroup label={r.label}>
         {#each yesNo as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name={r.name}
               value={opt.value}
               bind:group={t[r.key]}
             />
-            {opt.label}</label
-          >
+            {opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -92,8 +92,10 @@
             class="button"
             data-variant="danger"
             onclick={() => removeTestResult(i)}
-            aria-label="Remove test result">×</button
+            aria-label="Remove test result"
           >
+            ×
+          </button>
         </div>
       {/each}
 

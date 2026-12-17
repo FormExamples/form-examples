@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { EmailInput, TelInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import { claimStore } from '#lib/stores/result.svelte.js';

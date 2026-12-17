@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
 
   const p = assessment.data.posteriorSegment;
@@ -29,15 +29,15 @@
     <Field label={section.label}>
       <RadioGroup label={section.label}>
         {#each normalAbnormal as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name={section.key}
               value={opt.value}
               bind:group={p[section.key]}
-            />{opt.label}</label
-          >
+            />{opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>
@@ -54,37 +54,37 @@
   {/each}
 
   <div class="field-grid">
-    <Field label="Right Eye Cup-to-Disc Ratio" inputId="cdrRight"
-      ><TextInput
+    <Field label="Right Eye Cup-to-Disc Ratio" inputId="cdrRight">
+      <TextInput
         id="cdrRight"
         label="C/D Right"
         placeholder="e.g. 0.3"
         bind:value={p.cupToDiscRatioRight}
-      /></Field
-    >
-    <Field label="Left Eye Cup-to-Disc Ratio" inputId="cdrLeft"
-      ><TextInput
+      />
+    </Field>
+    <Field label="Left Eye Cup-to-Disc Ratio" inputId="cdrLeft">
+      <TextInput
         id="cdrLeft"
         label="C/D Left"
         placeholder="e.g. 0.3"
         bind:value={p.cupToDiscRatioLeft}
-      /></Field
-    >
+      />
+    </Field>
   </div>
 
   {#each lateSections as section (section.key)}
     <Field label={section.label}>
       <RadioGroup label={section.label}>
         {#each normalAbnormal as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name={section.key}
               value={opt.value}
               bind:group={p[section.key]}
-            />{opt.label}</label
-          >
+            />{opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>

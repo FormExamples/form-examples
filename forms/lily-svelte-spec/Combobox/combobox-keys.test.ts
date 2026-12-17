@@ -73,6 +73,12 @@ test("with no options the arrows leave the caret alone and do not open", () => {
     expect(state.open).toBe(false);
 });
 
+test("Alt+ArrowUp on a closed list does nothing: it closes an open list, it never opens one", () => {
+    const { press, state } = mount(THREE, false);
+    expect(press("ArrowUp", { altKey: true }).defaultPrevented).toBe(false);
+    expect(state.open).toBe(false);
+});
+
 test("Enter with nothing highlighted is left alone, so a form still submits", () => {
     const { press, state } = mount(THREE);
     expect(press("Enter").defaultPrevented).toBe(false);
@@ -126,4 +132,15 @@ test("the cleanup removes every listener", () => {
     press("ArrowDown");
     input.dispatchEvent(new Event("input", { bubbles: true }));
     expect(state.open).toBe(false);
+});
+
+test("Ctrl and Meta are the browser's, and Alt means something only with the up and down arrows (P69-T2)", () => {
+    const { press, input, state } = mount(THREE);
+    for (const key of ["ArrowDown", "ArrowUp", "Home", "End", "Enter", "Escape"])
+        for (const init of [{ ctrlKey: true }, { metaKey: true }])
+            expect(press(key, init).defaultPrevented).toBe(false);
+    for (const key of ["Home", "End", "Enter", "Escape"])
+        expect(press(key, { altKey: true }).defaultPrevented).toBe(false);
+    expect(input.hasAttribute("aria-activedescendant")).toBe(false);
+    expect(state.open).toBe(true);
 });

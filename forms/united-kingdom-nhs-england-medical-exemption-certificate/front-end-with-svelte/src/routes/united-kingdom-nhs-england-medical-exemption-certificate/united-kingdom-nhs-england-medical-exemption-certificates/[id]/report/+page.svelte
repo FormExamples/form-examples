@@ -79,8 +79,9 @@
           data-variant="secondary"
           onclick={() =>
             goto(`/united-kingdom-nhs-england-medical-exemption-certificate/${plural}/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>

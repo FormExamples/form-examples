@@ -1,6 +1,6 @@
 <script lang="ts">
   import Alert from '#lib/components/ui/Alert.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
@@ -64,6 +64,7 @@
   >
     <Select
       id="summary-overrideRiskBand"
+      aria-describedby="summary-overrideRiskBand-desc"
       label="Override risk band"
       bind:value={d.summary.overrideRiskBand}
     >
@@ -95,6 +96,7 @@
   >
     <TextInput
       id="summary-signedByName"
+      aria-describedby="summary-signedByName-desc"
       label="Signed by"
       bind:value={d.summary.signedByName}
       required

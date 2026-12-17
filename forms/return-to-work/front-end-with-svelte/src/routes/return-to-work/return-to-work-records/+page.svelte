@@ -83,9 +83,9 @@
         engine. Select a row to open the record.
       </p>
     </div>
-    <a href="/return-to-work/return-to-work-records/new" class="button" data-variant="primary"
-      >New record</a
-    >
+    <a href="/return-to-work/return-to-work-records/new" class="button" data-variant="primary">
+      New record
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
   import DateInput from '#lib/components/ui/DateInput.svelte';
 
@@ -18,7 +18,12 @@
     inputId="application-state"
     description="Nine states carry encoded rules; any other state uses the uniform default and a &quot;verify the state rule&quot; flag."
   >
-    <Select id="application-state" label="State that will issue the title" bind:value={s.state}>
+    <Select
+      id="application-state"
+      aria-describedby="application-state-desc"
+      label="State that will issue the title"
+      bind:value={s.state}
+    >
       <option value="">— Select —</option>
       <option value="AL">Alabama</option>
       <option value="AK">Alaska</option>
@@ -117,6 +122,7 @@
   >
     <DateInput
       id="application-acquisitionDate"
+      aria-describedby="application-acquisitionDate-desc"
       label="Acquisition date"
       bind:value={s.acquisitionDate}
     />
@@ -137,6 +143,7 @@
   >
     <Select
       id="application-outOfStateTransfer"
+      aria-describedby="application-outOfStateTransfer-desc"
       label="Was the vehicle last titled in another state?"
       bind:value={s.outOfStateTransfer}
     >

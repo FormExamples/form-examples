@@ -45,9 +45,9 @@
         <strong>NHS National Data Opt-Out</strong> — asks the NHS not to share your confidential
         patient information for research and planning across the wider NHS. You can set or change
         this at any time at
-        <a href="https://www.nhs.uk/your-nhs-data-matters/" target="_blank" rel="noopener"
-          >nhs.uk/your-nhs-data-matters</a
-        >.
+        <a href="https://www.nhs.uk/your-nhs-data-matters/" target="_blank" rel="noopener">
+          nhs.uk/your-nhs-data-matters
+        </a>.
       </li>
     </ul>
 

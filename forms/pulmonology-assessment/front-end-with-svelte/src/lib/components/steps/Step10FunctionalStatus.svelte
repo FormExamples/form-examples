@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import RadioGroup from '#lib/components/ui/RadioGroup.svelte';
@@ -27,8 +27,9 @@
   <Field label="Exercise tolerance" inputId="exerciseTolerance">
     <Select id="exerciseTolerance" label="Exercise tolerance" bind:value={f.exerciseTolerance}>
       <option value="">-- Select --</option>
-      {#each exerciseOptions as opt (opt.value)}<option value={opt.value}>{opt.label}</option
-        >{/each}
+      {#each exerciseOptions as opt (opt.value)}<option value={opt.value}>
+          {opt.label}
+        </option>{/each}
     </Select>
   </Field>
 
@@ -66,16 +67,16 @@
   <Field label="Do you have limitations in activities of daily living (ADLs)?">
     <RadioGroup label="ADL limitations">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="adl"
             value={opt.value}
             bind:group={f.adlLimitations}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

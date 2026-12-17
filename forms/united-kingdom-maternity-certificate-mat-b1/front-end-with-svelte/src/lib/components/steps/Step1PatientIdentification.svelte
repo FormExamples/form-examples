@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, TextInput } from '@lilydesignsystem/svelte-headless';
 
   const p = assessment.data.patientIdentification;
@@ -25,6 +25,11 @@
   </Field>
 
   <Field label="NHS number" inputId="nhsNumber" description="Optional, for record-keeping">
-    <TextInput id="nhsNumber" label="NHS number" bind:value={p.nhsNumber} />
+    <TextInput
+      id="nhsNumber"
+      aria-describedby="nhsNumber-desc"
+      label="NHS number"
+      bind:value={p.nhsNumber}
+    />
   </Field>
 </Fieldset>

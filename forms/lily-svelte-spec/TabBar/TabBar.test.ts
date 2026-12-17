@@ -46,4 +46,62 @@ describe("TabBar", () => {
         render(Subject, { props: { label: "S", "data-testid": "tbar", children: tabsSnippet() } });
         expect(screen.getByTestId("tbar")).toBeTruthy();
     });
+
+    // tasks.md P50-T25: the shared tabs keys.
+    function threeTabs(disabledMiddle = false) {
+        return (($anchor: Comment) => {
+            const tabs = ["One", "Two", "Three"].map((name, i) => {
+                const tab = document.createElement("button");
+                tab.setAttribute("role", "tab");
+                tab.setAttribute("tabindex", i === 0 ? "0" : "-1");
+                tab.textContent = name;
+                if (disabledMiddle && i === 1) tab.disabled = true;
+                return tab;
+            });
+            $anchor.before(...tabs);
+        }) as any;
+    }
+    const key = (el: Element, k: string) =>
+        el.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
+
+    test("arrows wrap, Home and End jump, and a disabled tab is passed over", () => {
+        render(Subject, { props: { label: "Settings", children: threeTabs(true) } });
+        const [one, , three] = screen.getAllByRole("tab");
+        one.focus();
+        key(one, "ArrowRight");
+        expect(document.activeElement).toBe(three);
+        key(three, "ArrowRight");
+        expect(document.activeElement).toBe(one);
+        key(one, "End");
+        expect(document.activeElement).toBe(three);
+        key(three, "Home");
+        expect(document.activeElement).toBe(one);
+        expect(one.getAttribute("tabindex")).toBe("0");
+    });
+
+    test("right-to-left swaps the arrows", () => {
+        render(Subject, {
+            props: { label: "Settings", children: threeTabs(), style: "direction: rtl" },
+        });
+        const [one, two] = screen.getAllByRole("tab");
+        one.focus();
+        key(one, "ArrowLeft");
+        expect(document.activeElement).toBe(two);
+        key(two, "ArrowRight");
+        expect(document.activeElement).toBe(one);
+    });
+
+    test("a vertical tab bar moves on Up and Down, not Left and Right", () => {
+        render(Subject, {
+            props: { label: "Settings", children: threeTabs(), "aria-orientation": "vertical" },
+        });
+        const [one, two] = screen.getAllByRole("tab");
+        one.focus();
+        key(one, "ArrowRight");
+        expect(document.activeElement).toBe(one);
+        key(one, "ArrowDown");
+        expect(document.activeElement).toBe(two);
+        key(two, "ArrowUp");
+        expect(document.activeElement).toBe(one);
+    });
 });

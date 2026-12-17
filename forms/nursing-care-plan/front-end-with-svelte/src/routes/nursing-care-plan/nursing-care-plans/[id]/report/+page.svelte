@@ -66,8 +66,10 @@
         <Button data-variant="secondary" onclick={() => window.print()}>Print</Button>
         <Button
           data-variant="secondary"
-          onclick={() => goto(`/nursing-care-plan/nursing-care-plans/${id}`)}>Edit</Button
+          onclick={() => goto(`/nursing-care-plan/nursing-care-plans/${id}`)}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -165,9 +167,9 @@
                   {/if}
                 </div>
                 <div>
-                  <span class="font-medium text-base-content/70"
-                    >Interventions ({p.interventions.length}):</span
-                  >
+                  <span class="font-medium text-base-content/70">
+                    Interventions ({p.interventions.length}):
+                  </span>
                   {#if p.interventions.length === 0}
                     <span class="text-base-content/60"> none</span>
                   {:else}

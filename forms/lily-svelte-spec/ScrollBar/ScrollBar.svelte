@@ -62,6 +62,7 @@
     // References:
     //   - WAI-ARIA scrollbar role: https://www.w3.org/TR/wai-aria-1.2/#scrollbar
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
 
@@ -96,8 +97,18 @@
         label: string;
         /** ScrollBar content. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        | "orientation"
+        | "value"
+        | "min"
+        | "max"
+        | "step"
+        | "pageStep"
+        | "controls"
+        | "label"
+        | "children"
+    > = $props();
 
     $effect(() =>
         warnMissingName("ScrollBar", label, restProps["aria-label"], restProps["aria-labelledby"]),
@@ -108,7 +119,17 @@
     }
 
     function onkeydown(event: KeyboardEvent) {
-        switch (event.key) {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
+        let key = event.key;
+        if (
+            orientation === "horizontal" &&
+            (key === "ArrowLeft" || key === "ArrowRight") &&
+            getComputedStyle(event.currentTarget as Element).direction === "rtl"
+        )
+            key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
+        switch (key) {
             case "ArrowUp":
             case "ArrowLeft":
                 value = clamp(value - step);
@@ -138,7 +159,7 @@
 
 <!-- ScrollBar.svelte -->
 <div
-    class={`scroll-bar ${className}`}
+    class={["scroll-bar", className]}
     role="scrollbar"
     aria-label={label}
     aria-orientation={orientation}

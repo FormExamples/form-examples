@@ -40,6 +40,7 @@
     // References:
     //   - WAI-ARIA Dialog Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -58,13 +59,12 @@
         onclick?: (event: MouseEvent) => void;
         /** Overlay content */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "open" | "label" | "onclick" | "children"> = $props();
 </script>
 
 <!-- OverlayContainer.svelte -->
 <div
-    class={`overlay-container ${className}`}
+    class={["overlay-container", className]}
     role="presentation"
     data-open={open}
     aria-hidden={!open}

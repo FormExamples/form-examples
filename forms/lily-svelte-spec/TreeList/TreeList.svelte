@@ -47,6 +47,7 @@
     //   - WAI-ARIA Tree View Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/TreeList/
     //   - WAI-ARIA tree role: https://www.w3.org/TR/wai-aria-1.2/#tree
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import { treeItemKey } from "../Menu/menu-keys";
 
@@ -60,16 +61,16 @@
         label: string;
         /** Tree item elements. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["ol"], "label" | "children"> = $props();
 
     let treeRef: HTMLElement | undefined = $state(undefined);
 
     function onkeydown(event: KeyboardEvent) {
-        if (!treeRef) return;
-        const items = Array.from(treeRef.querySelectorAll<HTMLElement>("[role='treeitem']")).filter(
-            (el) => !el.parentElement?.closest("[role='treeitem'][aria-expanded='false']"),
-        );
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        const items = Array.from(
+            treeRef!.querySelectorAll<HTMLElement>("[role='treeitem']"),
+        ).filter((el) => !el.parentElement?.closest("[role='treeitem'][aria-expanded='false']"));
         const current = document.activeElement as HTMLElement;
         const index = items.indexOf(current);
         switch (event.key) {
@@ -103,7 +104,7 @@
 
 <!-- TreeList.svelte -->
 <ol
-    class={`tree-list ${className}`}
+    class={["tree-list", className]}
     role="tree"
     aria-label={label}
     bind:this={treeRef}

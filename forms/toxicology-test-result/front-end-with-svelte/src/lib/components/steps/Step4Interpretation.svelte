@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import { CheckboxGroup, CheckboxInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -21,6 +21,7 @@
   >
     <Select
       id="paracetamolNomogram"
+      aria-describedby="paracetamolNomogram-desc"
       label="Paracetamol nomogram"
       bind:value={d.paracetamolNomogram}
     >

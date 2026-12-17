@@ -21,6 +21,7 @@
     //
     // Claude rules:
     //   - Headless: no CSS, no animation, no hardcoded strings
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
 
@@ -40,8 +41,7 @@
         streaming?: boolean;
         /** Reasoning content. */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["details"], "label" | "open" | "streaming" | "children"> = $props();
 
     $effect(() =>
         warnMissingName("Thinking", label, restProps["aria-label"], restProps["aria-labelledby"]),
@@ -50,7 +50,7 @@
 
 <!-- Thinking.svelte -->
 <details
-    class={`thinking ${className}`}
+    class={["thinking", className]}
     bind:open
     data-streaming={streaming ? "true" : undefined}
     aria-busy={streaming ? "true" : undefined}

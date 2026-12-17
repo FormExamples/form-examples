@@ -2,7 +2,7 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateBMI, bmiCategory } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { RadioGroup } from '@lilydesignsystem/svelte-headless';
 
@@ -65,16 +65,16 @@
   <Field label="Vision check up to date?">
     <RadioGroup label="Vision check up to date?">
       {#each yesNoUnknown as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="visionChecked"
             value={opt.value}
             bind:group={p.visionChecked}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -82,16 +82,16 @@
   <Field label="Hearing check up to date?">
     <RadioGroup label="Hearing check up to date?">
       {#each yesNoUnknown as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="hearingChecked"
             value={opt.value}
             bind:group={p.hearingChecked}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -99,16 +99,16 @@
   <Field label="Dental check up to date?">
     <RadioGroup label="Dental check up to date?">
       {#each yesNoUnknown as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="dentalChecked"
             value={opt.value}
             bind:group={p.dentalChecked}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -116,16 +116,16 @@
   <Field label="Vaccinations up to date?">
     <RadioGroup label="Vaccinations up to date?">
       {#each yesNoUnknown as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="vaccinationsUpToDate"
             value={opt.value}
             bind:group={p.vaccinationsUpToDate}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -133,16 +133,16 @@
   <Field label="Cervical screening up to date (if applicable)?">
     <RadioGroup label="Cervical screening up to date?">
       {#each yesNoUnknown as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="cervicalScreening"
             value={opt.value}
             bind:group={p.cervicalScreening}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -150,16 +150,16 @@
   <Field label="Breast screening up to date (if applicable)?">
     <RadioGroup label="Breast screening up to date?">
       {#each yesNoUnknown as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="breastScreening"
             value={opt.value}
             bind:group={p.breastScreening}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -167,16 +167,16 @@
   <Field label="Bowel cancer screening up to date (if applicable)?">
     <RadioGroup label="Bowel cancer screening up to date?">
       {#each yesNoUnknown as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="bowelScreening"
             value={opt.value}
             bind:group={p.bowelScreening}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

@@ -40,6 +40,7 @@
     //   - MDN IntersectionObserver: https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API
     //   - Reuters Graphics Scroller (the inspiration): https://github.com/reuters-graphics/graphics-components
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -56,8 +57,10 @@
         onIndexChange?: (index: number) => void;
         onProgressChange?: (progress: number) => void;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        "label" | "offset" | "onIndexChange" | "onProgressChange" | "children"
+    > = $props();
 
     let scrollerEl: HTMLDivElement | undefined = $state(undefined);
 
@@ -105,7 +108,7 @@
 <!-- ScrollerBase.svelte -->
 <div
     bind:this={scrollerEl}
-    class={`scroller-base ${className}`}
+    class={["scroller-base", className]}
     role={label ? "group" : undefined}
     aria-label={label}
     {...restProps}

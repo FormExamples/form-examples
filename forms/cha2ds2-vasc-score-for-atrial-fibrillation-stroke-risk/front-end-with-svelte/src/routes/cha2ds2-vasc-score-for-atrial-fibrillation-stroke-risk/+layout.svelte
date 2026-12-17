@@ -3,7 +3,7 @@
   import { page } from '$app/state';
   import PickerBar from '@lilydesignsystem/svelte-picker-bar';
   import { SHARE_TARGETS } from '#lib/config/share-targets.js';
-  import { THEME_OPTIONS, THEME_STORAGE_KEY } from '#lib/config/themes.js';
+  import { THEME_LABELS, THEME_OPTIONS, THEME_STORAGE_KEY } from '#lib/config/themes.js';
   import { LOCALE_OPTIONS, LOCALE_STORAGE_KEY, DEFAULT_LOCALE } from '#lib/config/locales.js';
   import {
     TEXT_SIZE_OPTIONS,
@@ -19,7 +19,7 @@
 
   // ThemePicker/LocalePicker manage <link>/data-theme/lang/dir + localStorage themselves.
   const themeValues = THEME_OPTIONS.map((o) => o.value);
-  const themeLabels = Object.fromEntries(THEME_OPTIONS.map((o) => [o.value, o.label]));
+  const themeLabels = THEME_LABELS;
   const localeValues = LOCALE_OPTIONS.map((o) => o.value);
   const localeLabels = Object.fromEntries(LOCALE_OPTIONS.map((o) => [o.value, o.label]));
   const textSizeValues = TEXT_SIZE_OPTIONS.map((o) => o.value);
@@ -35,21 +35,27 @@
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
       <a
         href="/cha2ds2-vasc-score-for-atrial-fibrillation-stroke-risk/"
-        class="text-lg font-bold text-base-content">CHA2DS2-VASc</a
+        class="text-lg font-bold text-base-content"
       >
+        CHA2DS2-VASc
+      </a>
       <div class="flex items-center gap-1">
-        <a href="/cha2ds2-vasc-score-for-atrial-fibrillation-stroke-risk/" class={navClass('/')}
-          >Welcome</a
-        >
+        <a href="/cha2ds2-vasc-score-for-atrial-fibrillation-stroke-risk/" class={navClass('/')}>
+          Welcome
+        </a>
 
         <a
           href="/cha2ds2-vasc-score-for-atrial-fibrillation-stroke-risk/cha2ds2-vasc-assessments/new"
-          class={navClass('/cha2ds2-vasc-assessments/new')}>New assessment</a
+          class={navClass('/cha2ds2-vasc-assessments/new')}
         >
+          New assessment
+        </a>
         <a
           href="/cha2ds2-vasc-score-for-atrial-fibrillation-stroke-risk/cha2ds2-vasc-assessments"
-          class={navClass('/cha2ds2-vasc-assessments')}>Dashboard</a
+          class={navClass('/cha2ds2-vasc-assessments')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

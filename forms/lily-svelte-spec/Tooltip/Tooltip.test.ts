@@ -1,7 +1,10 @@
 import { render, screen } from "@testing-library/svelte";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, test } from "vitest";
 
 import Subject from "./Tooltip.svelte";
+import TriggerHost from "./TooltipTriggerTestHost.svelte";
+import ElementTriggerHost from "./TooltipElementTriggerTestHost.svelte";
 
 describe("Tooltip", () => {
     test("hidden when not visible", () => {
@@ -27,5 +30,58 @@ describe("Tooltip", () => {
     test("passes through attributes", () => {
         render(Subject, { props: { label: "T", visible: true, "data-testid": "tt" } });
         expect(screen.getByTestId("tt")).toBeTruthy();
+    });
+});
+
+describe("Tooltip with triggerId", () => {
+    test("shows on the trigger's keyboard focus, hides on Escape and when focus leaves", async () => {
+        const user = userEvent.setup();
+        render(TriggerHost);
+        expect(screen.queryByRole("tooltip")).toBeNull();
+        await user.tab();
+        expect(screen.getByRole("tooltip").textContent).toBe("Save the draft");
+        await user.keyboard("{Escape}");
+        expect(screen.queryByRole("tooltip")).toBeNull();
+        await user.tab();
+        await user.tab({ shift: true });
+        expect(screen.getByRole("tooltip")).toBeTruthy();
+        await user.tab();
+        expect(screen.queryByRole("tooltip")).toBeNull();
+    });
+
+    test("shows on hover", async () => {
+        const user = userEvent.setup();
+        render(TriggerHost);
+        await user.hover(screen.getByRole("button", { name: "Save" }));
+        expect(screen.getByRole("tooltip")).toBeTruthy();
+    });
+
+    test("an id that names nothing leaves it hidden", async () => {
+        const user = userEvent.setup();
+        render(TriggerHost, { props: { triggerId: "missing" } });
+        await user.tab();
+        expect(screen.queryByRole("tooltip")).toBeNull();
+    });
+});
+
+describe("Tooltip with a trigger element (P85-T10)", () => {
+    test("a trigger with no id, bound with bind:this, shows it on keyboard focus and hover; Escape hides it", async () => {
+        const user = userEvent.setup();
+        render(ElementTriggerHost);
+        expect(screen.queryByRole("tooltip")).toBeNull();
+        await user.tab();
+        expect(screen.getByRole("tooltip").textContent).toBe("Publish to the public site");
+        await user.keyboard("{Escape}");
+        expect(screen.queryByRole("tooltip")).toBeNull();
+        await user.tab();
+        await user.hover(screen.getByRole("button", { name: "Publish" }));
+        expect(screen.getByRole("tooltip")).toBeTruthy();
+    });
+
+    test("the element wins over a triggerId that names nothing", async () => {
+        const user = userEvent.setup();
+        render(ElementTriggerHost, { props: { triggerId: "nothing-has-this-id" } });
+        await user.tab();
+        expect(screen.getByRole("tooltip")).toBeTruthy();
     });
 });

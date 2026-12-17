@@ -10,6 +10,9 @@
     //   className — string, optional. CSS class name.
     //   label — string, required. Accessible label for the splitter via aria-label.
     //   orientation — "horizontal" | "vertical", default "vertical". The split direction.
+    //   step — number, default 1. How far one arrow press moves it; Shift moves ten.
+    //   onCommit — (value) => void, optional. The settled value: once per key press that moves it, and once at the end
+    //     of a pointer drag (pointerup, pointercancel or lost capture). The place to save the layout (tasks.md P85-T9).
     //   ...restProps — additional HTML attributes spread onto the <div>.
     //
     // Syntax:
@@ -48,8 +51,9 @@
     //   - WAI-ARIA Window Splitter Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/
     //   - WAI-ARIA Separator Role: https://www.w3.org/TR/wai-aria-1.2/#separator
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
-    import { attachSplitter } from "../widget-keys";
+    import { attachSplitter, splitterPosition } from "../widget-keys";
 
     let {
         class: className = "",
@@ -58,7 +62,10 @@
         value = $bindable(50),
         min = 0,
         max = 100,
+        step = 1,
         onChange = undefined,
+        onCommit = undefined,
+        unitSize = undefined,
         ...restProps
     }: {
         /** Accessible label. */
@@ -71,10 +78,30 @@
         min?: number;
         /** Largest position. */
         max?: number;
+        /** How far one arrow press moves it; Shift moves ten. */
+        step?: number;
         /** Called with each new position. */
         onChange?: (value: number) => void;
-        [key: string]: unknown;
-    } = $props();
+        /** Called with the settled position: once per moving key press, once at the end of a drag. */
+        onCommit?: (value: number) => void;
+        /**
+         * Pixels per unit: with it a drag is relative to where it was pressed, so a press inside the hit area does not
+         * jump, and with 1 the value is in CSS pixels (a 208 to 400 px sidebar). Without it the value is the pointer's
+         * place across the parent, as a percentage (tasks.md P85-T9).
+         */
+        unitSize?: number;
+    } & Omit<
+        SvelteHTMLElements["div"],
+        | "label"
+        | "orientation"
+        | "value"
+        | "min"
+        | "max"
+        | "step"
+        | "onChange"
+        | "onCommit"
+        | "unitSize"
+    > = $props();
 
     $effect(() =>
         warnMissingName("Splitter", label, restProps["aria-label"], restProps["aria-labelledby"]),
@@ -82,15 +109,21 @@
 
     let separator = $state<HTMLElement>();
 
+    // A value set from outside (bind:value, a saved width) moves the separator too (the Roadmaps audit, 2026-12-16).
+    $effect(() => {
+        separator?.style.setProperty("--splitter-position", splitterPosition(value, unitSize));
+    });
+
     $effect(() =>
-        separator
-            ? attachSplitter(separator, {
-                  onChange(next) {
-                      value = next;
-                      onChange?.(next);
-                  },
-              })
-            : undefined,
+        attachSplitter(separator!, {
+            step,
+            unitSize,
+            onChange(next) {
+                value = next;
+                onChange?.(next);
+            },
+            onCommit: (next) => onCommit?.(next),
+        }),
     );
 </script>
 
@@ -98,7 +131,7 @@
 <!-- svelte-ignore a11y_no_noninteractive_tabindex (a focusable separator is the WAI-ARIA window splitter pattern) -->
 <div
     bind:this={separator}
-    class={`splitter ${className}`}
+    class={["splitter", className]}
     role="separator"
     aria-label={label}
     aria-orientation={orientation}

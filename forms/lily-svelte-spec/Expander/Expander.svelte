@@ -43,20 +43,25 @@
     //
     // Claude rules:
     //   - Headless: no CSS, no styles — consumer provides all styling
-    //   - Generates unique contentId via Math.random() for aria-controls/id link
+    //   - Generates unique contentId via $props.id() for aria-controls/id link
     //   - Content removed from DOM when collapsed (not just hidden)
     //   - Uses $bindable() on expanded for two-way state binding
     //
     // References:
     //   - WAI-ARIA Disclosure Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
-    import type { Snippet } from "svelte";
+    import { untrack, type Snippet } from "svelte";
 
     let {
         class: className = "",
         label,
         expanded = $bindable(false),
+        focusOnOpen = false,
+        trigger = undefined,
+        actions = undefined,
+        region = true,
         children,
         ...restProps
     }: {
@@ -64,10 +69,29 @@
         label: string;
         /** Whether the content is expanded. Bindable. */
         expanded?: boolean;
+        /** On opening, move focus to the first control in the region (tasks.md P85-T7). */
+        focusOnOpen?: boolean;
+        /**
+         * The button's content in place of `label`: a translated summary, a count, a decorative chevron. Phrasing
+         * content only, no controls; its text is the button's name (tasks.md P85-T7, the Roadmaps editing field).
+         */
+        trigger?: Snippet;
+        /**
+         * Controls beside the button, never inside it (a button cannot hold a control): `.expander-actions`, after the
+         * button and before the region (tasks.md P85-T7).
+         */
+        actions?: Snippet;
+        /**
+         * Whether the content is a labelled role="region" (default). Set false when the content names itself, such as a
+         * fieldset with a legend, so the same name is not announced twice (the Roadmaps audit, 2026-12-16).
+         */
+        region?: boolean;
         /** Expandable content. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        "label" | "expanded" | "focusOnOpen" | "trigger" | "actions" | "region" | "children"
+    > = $props();
 
     $effect(() =>
         warnMissingName("Expander", label, restProps["aria-label"], restProps["aria-labelledby"]),
@@ -75,25 +99,54 @@
 
     const uid = $props.id();
     const contentId = `expander-${uid}`;
+
+    // Focus (tasks.md P85-T7, finding 9). Closing unmounts the region, so focus inside it would fall to the body: it
+    // returns to the trigger instead. With focusOnOpen, opening moves focus to the region's first control. The first
+    // render never moves focus.
+    const FOCUSABLE =
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    let triggerButton: HTMLButtonElement | undefined = $state();
+    let regionElement: HTMLDivElement | undefined = $state();
+    let returnFocus = false;
+    let wasExpanded = untrack(() => expanded);
+    $effect.pre(() => {
+        if (!expanded && regionElement?.contains(document.activeElement)) returnFocus = true;
+    });
+    $effect(() => {
+        const opened = expanded && !wasExpanded;
+        wasExpanded = expanded;
+        if (opened && focusOnOpen) regionElement?.querySelector<HTMLElement>(FOCUSABLE)?.focus();
+        if (!expanded && returnFocus) {
+            returnFocus = false;
+            triggerButton?.focus();
+        }
+    });
 </script>
 
 <div
-    class={`expander ${className}`}
+    class={["expander", className]}
     {...restProps}
 >
     <button
         type="button"
+        class="expander-trigger"
         aria-expanded={expanded}
-        aria-controls={contentId}
+        aria-controls={expanded ? contentId : undefined}
+        bind:this={triggerButton}
         onclick={() => (expanded = !expanded)}
     >
-        {label}
+        {#if trigger}{@render trigger()}{:else}{label}{/if}
     </button>
+    {#if actions}
+        <div class="expander-actions">{@render actions()}</div>
+    {/if}
     {#if expanded}
         <div
             id={contentId}
-            role="region"
-            aria-label={label}
+            class="expander-content"
+            bind:this={regionElement}
+            role={region ? "region" : undefined}
+            aria-label={region ? label : undefined}
         >
             {@render children?.()}
         </div>

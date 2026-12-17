@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { DateInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -36,6 +36,7 @@
   <Field label="Body mass index" inputId="bodyMassIndex" description="kg/m², if known.">
     <NumberInput
       id="bodyMassIndex"
+      aria-describedby="bodyMassIndex-desc"
       label="Body mass index"
       min={10}
       max={80}

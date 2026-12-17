@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import RadioGroup from '#lib/components/ui/RadioGroup.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import TextInput from '#lib/components/ui/TextInput.svelte';
@@ -26,15 +26,15 @@
   <Field label="Selected Formulation">
     <RadioGroup label="Selected formulation">
       {#each formulationOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="selectedFormulation"
             value={opt.value}
             bind:group={tp.selectedFormulation}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -77,30 +77,30 @@
   <Field label="Dietary guidance provided?">
     <RadioGroup label="Dietary guidance">
       {#each yesNoOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="dietaryGuidance"
             value={opt.value}
             bind:group={tp.dietaryGuidance}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
   <Field label="Exercise plan discussed?">
     <RadioGroup label="Exercise plan">
       {#each yesNoOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="exercisePlan"
             value={opt.value}
             bind:group={tp.exercisePlan}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

@@ -3,7 +3,7 @@
   import { validateCertificate } from '#lib/engine/mccd-grader.js';
   import { validityClassLabel, validityClassColor } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -44,9 +44,9 @@
       <option value="suspicious">Suspicious circumstances</option>
       <option value="unknown-cause">Cause of death unknown</option>
       <option value="industrial-disease">Industrial disease or occupational exposure</option>
-      <option value="medical-procedure"
-        >Possibly due to a medical procedure, treatment, or neglect</option
-      >
+      <option value="medical-procedure">
+        Possibly due to a medical procedure, treatment, or neglect
+      </option>
       <option value="custody">Death in custody or state detention</option>
       <option value="no-attending-practitioner">No attending practitioner able to certify</option>
       <option value="neglect">Neglect or self-neglect</option>

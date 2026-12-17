@@ -2,7 +2,7 @@
   import { store } from '#lib/stores/fitnote.svelte.js';
   import { PRACTICE_SETTINGS, PROFESSIONS, REGISTRATION_BODIES } from '#lib/engine/types.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
   import YesNo from '#lib/components/ui/YesNo.svelte';
@@ -68,6 +68,7 @@
   >
     <TextAreaInput
       id="practice-address"
+      aria-describedby="practice-address-desc"
       label="Practice address"
       rows={3}
       required
@@ -89,7 +90,12 @@
       description="NHS Organisation Data Service code."
       inputId="practice-ods"
     >
-      <TextInput id="practice-ods" label="ODS code" bind:value={mp.odsCode} />
+      <TextInput
+        id="practice-ods"
+        aria-describedby="practice-ods-desc"
+        label="ODS code"
+        bind:value={mp.odsCode}
+      />
     </Field>
   </div>
 </Fieldset>

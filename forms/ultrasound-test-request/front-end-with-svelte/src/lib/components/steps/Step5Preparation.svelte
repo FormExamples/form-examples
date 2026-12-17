@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { CheckboxGroup, CheckboxInput } from '@lilydesignsystem/svelte-headless';
   import { request } from '#lib/stores/request.svelte.js';
@@ -12,14 +12,14 @@
 
   <Field label="Preparation flagged">
     <CheckboxGroup label="Preparation flagged">
-      <label
-        ><CheckboxInput label="Fasting required" bind:checked={d.prep.fastingRequired} /> Fasting required
-        (e.g. upper-abdominal / biliary)</label
-      >
-      <label
-        ><CheckboxInput label="Full bladder required" bind:checked={d.prep.fullBladderRequired} /> Full
-        bladder required (e.g. pelvic / lower urinary tract)</label
-      >
+      <label>
+        <CheckboxInput label="Fasting required" bind:checked={d.prep.fastingRequired} /> Fasting required
+        (e.g. upper-abdominal / biliary)
+      </label>
+      <label>
+        <CheckboxInput label="Full bladder required" bind:checked={d.prep.fullBladderRequired} /> Full
+        bladder required (e.g. pelvic / lower urinary tract)
+      </label>
     </CheckboxGroup>
   </Field>
 </Fieldset>

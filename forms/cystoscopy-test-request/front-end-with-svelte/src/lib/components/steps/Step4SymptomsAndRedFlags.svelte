@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { CheckboxGroup, CheckboxInput } from '@lilydesignsystem/svelte-headless';
   import Alert from '#lib/components/ui/Alert.svelte';
@@ -16,26 +16,26 @@
 
   <Field label="Symptoms present">
     <CheckboxGroup label="Symptoms present">
-      <label
-        ><CheckboxInput label="Haematuria" bind:checked={s.symptomHaematuria} /> Haematuria (any)</label
-      >
+      <label>
+        <CheckboxInput label="Haematuria" bind:checked={s.symptomHaematuria} /> Haematuria (any)
+      </label>
       <label><CheckboxInput label="Dysuria" bind:checked={s.symptomDysuria} /> Dysuria</label>
       <label><CheckboxInput label="Frequency" bind:checked={s.symptomFrequency} /> Frequency</label>
-      <label
-        ><CheckboxInput label="Retention" bind:checked={s.symptomRetention} /> Urinary retention</label
-      >
+      <label>
+        <CheckboxInput label="Retention" bind:checked={s.symptomRetention} /> Urinary retention
+      </label>
     </CheckboxGroup>
   </Field>
 
   <Field label="Red flags">
     <CheckboxGroup label="Red flags">
-      <label
-        ><CheckboxInput label="Visible haematuria" bind:checked={s.visibleHaematuria} /> Visible (macroscopic)
-        haematuria</label
-      >
-      <label
-        ><CheckboxInput label="Current UTI" bind:checked={s.currentUti} /> Active urinary tract infection</label
-      >
+      <label>
+        <CheckboxInput label="Visible haematuria" bind:checked={s.visibleHaematuria} /> Visible (macroscopic)
+        haematuria
+      </label>
+      <label>
+        <CheckboxInput label="Current UTI" bind:checked={s.currentUti} /> Active urinary tract infection
+      </label>
     </CheckboxGroup>
   </Field>
 

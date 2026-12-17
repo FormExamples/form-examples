@@ -68,8 +68,9 @@
         <Button
           data-variant="secondary"
           onclick={() => goto(`/medication-reconciliation/medication-reconciliations/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -90,40 +91,40 @@
       <table class="w-full text-sm">
         <tbody>
           <tr class="border-b border-base-200">
-            <th scope="row" class="py-2 pr-4 text-left font-medium text-base-content/70"
-              >Information sources</th
-            >
-            <td class="py-2"
-              >{result.sourceCount} ({result.verifiedSourceCount} verified) — minimum 2 required</td
-            >
+            <th scope="row" class="py-2 pr-4 text-left font-medium text-base-content/70">
+              Information sources
+            </th>
+            <td class="py-2">
+              {result.sourceCount} ({result.verifiedSourceCount} verified) — minimum 2 required
+            </td>
           </tr>
           <tr class="border-b border-base-200">
-            <th scope="row" class="py-2 pr-4 text-left font-medium text-base-content/70"
-              >Allergies recorded</th
-            >
+            <th scope="row" class="py-2 pr-4 text-left font-medium text-base-content/70">
+              Allergies recorded
+            </th>
             <td class="py-2">{result.allergyCount}</td>
           </tr>
           <tr class="border-b border-base-200">
-            <th scope="row" class="py-2 pr-4 text-left font-medium text-base-content/70"
-              >Line items</th
-            >
-            <td class="py-2"
-              >{result.lineItemCount} — {result.bpmhCount} BPMH, {result.inpatientCount} inpatient</td
-            >
+            <th scope="row" class="py-2 pr-4 text-left font-medium text-base-content/70">
+              Line items
+            </th>
+            <td class="py-2">
+              {result.lineItemCount} — {result.bpmhCount} BPMH, {result.inpatientCount} inpatient
+            </td>
           </tr>
           <tr class="border-b border-base-200">
-            <th scope="row" class="py-2 pr-4 text-left font-medium text-base-content/70"
-              >Discrepancies</th
-            >
-            <td class="py-2"
-              >{result.discrepancyCount} — {result.intentionalCount} intentional,
-              {result.unintentionalCount} unintentional</td
-            >
+            <th scope="row" class="py-2 pr-4 text-left font-medium text-base-content/70">
+              Discrepancies
+            </th>
+            <td class="py-2">
+              {result.discrepancyCount} — {result.intentionalCount} intentional,
+              {result.unintentionalCount} unintentional
+            </td>
           </tr>
           <tr>
-            <th scope="row" class="py-2 pr-4 text-left font-medium text-base-content/70"
-              >High-risk unintentional</th
-            >
+            <th scope="row" class="py-2 pr-4 text-left font-medium text-base-content/70">
+              High-risk unintentional
+            </th>
             <td class="py-2">{result.highRiskUnintentionalCount}</td>
           </tr>
         </tbody>
@@ -151,18 +152,19 @@
           <tbody>
             {#each data.lineItems as m, i (i)}
               <tr class="border-b border-base-200">
-                <th scope="row" class="py-2 pr-4 text-left font-medium"
-                  >{m.drugName || `Medicine ${i + 1}`}</th
-                >
+                <th scope="row" class="py-2 pr-4 text-left font-medium">
+                  {m.drugName || `Medicine ${i + 1}`}
+                </th>
                 <td class="py-2 pr-4">{listSourceLabel(m.listSource) || '—'}</td>
-                <td class="py-2 pr-4">{[m.dose, m.frequency].filter(Boolean).join(' · ') || '—'}</td
-                >
+                <td class="py-2 pr-4">
+                  {[m.dose, m.frequency].filter(Boolean).join(' · ') || '—'}
+                </td>
                 <td class="py-2 pr-4">{m.indication || '—'}</td>
-                <td class="py-2"
-                  >{m.highRiskClass && m.highRiskClass !== 'none'
+                <td class="py-2">
+                  {m.highRiskClass && m.highRiskClass !== 'none'
                     ? highRiskClassLabel(m.highRiskClass)
-                    : '—'}</td
-                >
+                    : '—'}
+                </td>
               </tr>
             {/each}
           </tbody>
@@ -190,17 +192,17 @@
           <tbody>
             {#each data.discrepancies as d, i (i)}
               <tr class="border-b border-base-200">
-                <th scope="row" class="py-2 pr-4 text-left font-medium"
-                  >{discrepancyTypeLabel(d.discrepancyType) || `Discrepancy ${i + 1}`}</th
-                >
-                <td class="py-2 pr-4"
-                  >{[d.bpmhItemRef, d.inpatientItemRef].filter(Boolean).join(' → ') || '—'}</td
-                >
-                <td class="py-2 pr-4"
-                  >{intendedActionLabel(d.intendedAction) || '—'}{d.rationale
+                <th scope="row" class="py-2 pr-4 text-left font-medium">
+                  {discrepancyTypeLabel(d.discrepancyType) || `Discrepancy ${i + 1}`}
+                </th>
+                <td class="py-2 pr-4">
+                  {[d.bpmhItemRef, d.inpatientItemRef].filter(Boolean).join(' → ') || '—'}
+                </td>
+                <td class="py-2 pr-4">
+                  {intendedActionLabel(d.intendedAction) || '—'}{d.rationale
                     ? ` — ${d.rationale}`
-                    : ''}</td
-                >
+                    : ''}
+                </td>
                 <td class="py-2">
                   {#if isIntentional(d)}
                     Intentional

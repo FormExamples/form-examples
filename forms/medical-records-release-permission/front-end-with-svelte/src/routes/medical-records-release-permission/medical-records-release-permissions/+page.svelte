@@ -84,8 +84,10 @@
     <a
       href="/medical-records-release-permission/medical-records-release-permissions/new"
       class="button"
-      data-variant="primary">New form</a
+      data-variant="primary"
     >
+      New form
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

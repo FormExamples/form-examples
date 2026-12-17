@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import { resultStore } from '#lib/stores/result.svelte.js';
@@ -29,6 +29,7 @@
   >
     <TextAreaInput
       id="whealSizes"
+      aria-describedby="whealSizes-desc"
       label="Weal sizes"
       rows={3}
       placeholder="e.g. peanut 8 mm; cat 0 mm; histamine 6 mm; saline 0 mm…"
@@ -43,6 +44,7 @@
   >
     <TextAreaInput
       id="specificIgeResults"
+      aria-describedby="specificIgeResults-desc"
       label="Specific-IgE results"
       rows={3}
       placeholder="e.g. peanut sIgE 14 kUA/L; Ara h 2 9 kUA/L…"

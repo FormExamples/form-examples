@@ -3,7 +3,7 @@
   import { emptyAllergy } from '#lib/engine/utils.js';
   import type { Allergy } from '#lib/engine/types.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
   import { TextInput } from '@lilydesignsystem/svelte-headless';
   import ListEditor from '#lib/components/ui/ListEditor.svelte';
@@ -24,6 +24,7 @@
   >
     <Select
       id="allergyReview-allergyStatus"
+      aria-describedby="allergyReview-allergyStatus-desc"
       label="Allergy status"
       required
       bind:value={data.allergyReview.allergyStatus}
@@ -44,9 +45,9 @@
   >
     {#snippet row(item: Allergy)}
       <label class="list-cell block sm:col-span-2">
-        <span class="mb-1 block text-sm font-medium text-base-content/80"
-          >Substance (drug or class)</span
-        >
+        <span class="mb-1 block text-sm font-medium text-base-content/80">
+          Substance (drug or class)
+        </span>
         <TextInput label="Substance" placeholder="e.g. Penicillin" bind:value={item.substance} />
       </label>
       <label class="list-cell block">

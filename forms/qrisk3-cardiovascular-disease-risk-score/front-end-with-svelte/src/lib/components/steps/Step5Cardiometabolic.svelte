@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import { RadioGroup } from '@lilydesignsystem/svelte-headless';
@@ -36,6 +36,7 @@
   >
     <NumberInput
       id="cardiometabolic-cholesterolHdlRatio"
+      aria-describedby="cardiometabolic-cholesterolHdlRatio-desc"
       label="Total-cholesterol : HDL ratio"
       min={1}
       max={12}
@@ -51,6 +52,7 @@
   >
     <NumberInput
       id="cardiometabolic-systolicBloodPressure"
+      aria-describedby="cardiometabolic-systolicBloodPressure-desc"
       label="Systolic blood pressure (mmHg)"
       min={70}
       max={250}
@@ -66,6 +68,7 @@
   >
     <NumberInput
       id="cardiometabolic-systolicBloodPressureSd"
+      aria-describedby="cardiometabolic-systolicBloodPressureSd-desc"
       label="Systolic BP variability standard deviation (mmHg)"
       min={0}
       max={40}

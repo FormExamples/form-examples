@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { TextInput } from '@lilydesignsystem/svelte-headless';
   import { resultStore } from '#lib/stores/result.svelte.js';
@@ -45,6 +45,7 @@
   >
     <TextInput
       id="employeeReference"
+      aria-describedby="employeeReference-desc"
       label="Employee reference"
       placeholder="e.g. EMP-88213"
       bind:value={d.employeeReference}

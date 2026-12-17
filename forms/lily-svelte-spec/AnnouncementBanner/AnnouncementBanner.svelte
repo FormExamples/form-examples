@@ -32,6 +32,7 @@
     // References:
     //   - WAI-ARIA region role: https://www.w3.org/TR/wai-aria-1.2/#region
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -42,13 +43,12 @@
     }: {
         label?: string;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "label" | "children"> = $props();
 </script>
 
 <!-- AnnouncementBanner.svelte -->
 <div
-    class={`announcement-banner ${className}`}
+    class={["announcement-banner", className]}
     role="region"
     aria-label={label}
     {...restProps}

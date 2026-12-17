@@ -27,5 +27,7 @@
   aria-pressed={pressed}
   aria-label={label}
   {onclick}
-  {...restProps}>{@render children?.()}</button
+  {...restProps}
 >
+  {@render children?.()}
+</button>

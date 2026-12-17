@@ -110,9 +110,9 @@
         Select a row to open the request.
       </p>
     </div>
-    <a href="/ct-scan-test-request/ct-scan-test-requests/new" class="button" data-variant="primary"
-      >New request</a
-    >
+    <a href="/ct-scan-test-request/ct-scan-test-requests/new" class="button" data-variant="primary">
+      New request
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

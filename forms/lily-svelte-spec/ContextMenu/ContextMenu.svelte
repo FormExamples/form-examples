@@ -51,9 +51,11 @@
     // References:
     //   - WAI-ARIA Menu Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/menu/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
     import { popoverState, toggleOpened } from "../Popover/popover.js";
+    import { keepOpenThroughOpeningRelease } from "./context-menu-release";
 
     let {
         class: className = "",
@@ -74,8 +76,7 @@
         open?: boolean;
         /** Menu item content rendered inside the menu list. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "label" | "subjectLabel" | "open" | "children"> = $props();
 
     $effect(() =>
         warnMissingName(
@@ -92,6 +93,12 @@
     // Reference to the menu element for focus management.
     let menuRef: HTMLElement | undefined = $state(undefined);
 
+    // A right-click's own release does not close the menu it opened (macOS fires contextmenu on the press; tasks.md
+    // P75-T1). Watched only while the menu is open.
+    $effect(() => {
+        if (open && menuRef) return keepOpenThroughOpeningRelease(menuRef);
+    });
+
     // When the menu opens, focus the first menuitem.
     $effect(() => {
         if (open && menuRef) {
@@ -101,9 +108,16 @@
     });
 
     // Keyboard navigation within the menu.
+    // A chosen item closes the menu, by pointer or key (tasks.md P75-T2a). The browser hands focus back to the opener.
+    function onclick(event: MouseEvent) {
+        const item = (event.target as Element).closest("[role='menuitem']");
+        if (item && item.getAttribute("aria-disabled") !== "true") open = false;
+    }
+
     function onkeydown(event: KeyboardEvent) {
-        if (!menuRef) return;
-        const items = Array.from(menuRef.querySelectorAll<HTMLElement>("[role='menuitem']"));
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        const items = Array.from(menuRef!.querySelectorAll<HTMLElement>("[role='menuitem']"));
         const current = document.activeElement as HTMLElement;
         const index = items.indexOf(current);
 
@@ -130,6 +144,16 @@
                 items[items.length - 1]?.focus();
                 break;
             }
+            case "Enter":
+            case " ": {
+                // APG menu button: Enter (and Space) activate the focused item and close the menu, and focus goes back to
+                // what opened it (tasks.md P75-T2a). The items are role="menuitem" elements, not buttons, so the key does
+                // nothing by itself.
+                if (index === -1) break;
+                event.preventDefault();
+                current.click();
+                break;
+            }
             case "Escape": {
                 event.preventDefault();
                 open = false;
@@ -143,7 +167,7 @@
      with showPopover() when `open` turns true, in the top layer; light dismiss and Escape come from the browser and the
      toggle event writes `open` back. Positioning at the pointer stays the consumer's CSS. -->
 <div
-    class={`context-menu ${className}`}
+    class={["context-menu", className]}
     role="menu"
     aria-label={subjectLabel ? undefined : label}
     aria-labelledby={subjectLabel ? subjectId : undefined}
@@ -152,6 +176,7 @@
     use:popoverState={open}
     ontoggle={(event) => (open = toggleOpened(event))}
     {onkeydown}
+    {onclick}
     {...restProps}
 >
     {#if subjectLabel}<div

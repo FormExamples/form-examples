@@ -14,6 +14,8 @@
     //   imageUrl — string, optional. Thumbnail src.
     //   imageAlt — string, optional. Thumbnail alt text.
     //   href — string, optional. When set, heading is wrapped in <a>.
+    //   wholeItemLink — boolean, default false. With href, marks the heading link data-lily-item-link, so the themes'
+    //     shared "Whole-item link" section makes the whole item its target (AGENTS/components.md).
     //   label — string, optional. aria-label override on the <li>.
     //   children — Snippet, optional. Additional body content.
     //   ...restProps — additional HTML attributes spread onto the <li>.
@@ -34,6 +36,7 @@
     //   - heading is REQUIRED
     //   - href makes the heading a link
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -44,6 +47,7 @@
         imageUrl = undefined,
         imageAlt = "",
         href = undefined,
+        wholeItemLink = false,
         label = undefined,
         children = undefined,
         ...restProps
@@ -62,17 +66,30 @@
         imageAlt?: string;
         /** Optional href: wraps heading in <a> when provided */
         href?: string;
+        /** With href, the heading link carries data-lily-item-link, so the whole item is its target */
+        wholeItemLink?: boolean;
         /** Optional aria-label override */
         label?: string;
         /** Optional additional body content */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["li"],
+        | "class"
+        | "heading"
+        | "meta"
+        | "description"
+        | "imageUrl"
+        | "imageAlt"
+        | "href"
+        | "wholeItemLink"
+        | "label"
+        | "children"
+    > = $props();
 </script>
 
 <!-- CollectionListItem.svelte -->
 <li
-    class={`collection-list-item ${className}`}
+    class={["collection-list-item", className]}
     aria-label={label}
     {...restProps}
 >
@@ -85,7 +102,10 @@
     {/if}
     <h3 class="collection-list-item-heading">
         {#if href}
-            <a {href}>{heading}</a>
+            <a
+                {href}
+                data-lily-item-link={wholeItemLink ? "" : undefined}>{heading}</a
+            >
         {:else}
             {heading}
         {/if}
@@ -97,6 +117,6 @@
         <p class="collection-list-item-description">{description}</p>
     {/if}
     {#if children}
-        {@render children?.()}
+        {@render children()}
     {/if}
 </li>

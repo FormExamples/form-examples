@@ -17,4 +17,12 @@ describe("SectionListItem", () => {
         const el = container.querySelector(".section-list-item");
         expect(el).toBeTruthy();
     });
+
+    it("sets data-current when current is true", () => {
+        const { container } = render(SectionListItem, {
+            props: { current: true, children: textSnippet("content") },
+        });
+        const el = container.querySelector(".section-list-item");
+        expect(el?.hasAttribute("data-current")).toBe(true);
+    });
 });

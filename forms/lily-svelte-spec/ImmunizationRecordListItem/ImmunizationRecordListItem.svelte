@@ -19,6 +19,7 @@
     //
     // References:
     //   - FHIR Immunization: https://hl7.org/fhir/R4/immunization.html
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import { warnMissingProp } from "../dev-warning";
 
@@ -45,8 +46,18 @@
         statusLabel?: string;
         lotNumber?: string;
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["li"],
+        | "subjectLabel"
+        | "vaccine"
+        | "occurrence"
+        | "occurrenceLabel"
+        | "doseNumberLabel"
+        | "status"
+        | "statusLabel"
+        | "lotNumber"
+        | "children"
+    > = $props();
 
     $effect(() => {
         if (status)
@@ -61,7 +72,7 @@
 
 <!-- ImmunizationRecordListItem.svelte -->
 <li
-    class={`immunization-record-list-item ${className}`}
+    class={["immunization-record-list-item", className]}
     data-status={status}
     {...restProps}
 >

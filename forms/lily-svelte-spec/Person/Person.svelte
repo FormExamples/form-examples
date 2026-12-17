@@ -33,6 +33,7 @@
     //   - MDN <article>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/article
     //   - schema.org Person: https://schema.org/Person
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     let {
         class: className = "",
@@ -42,13 +43,12 @@
     }: {
         label?: string;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["article"], "label" | "children"> = $props();
 </script>
 
 <!-- Person.svelte -->
 <article
-    class={`person ${className}`}
+    class={["person", className]}
     aria-label={label}
     {...restProps}
 >

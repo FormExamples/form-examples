@@ -16,6 +16,12 @@ for them.
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-10
+
+The first release since 1.0.0. Major, because the HTTP surface of every Axum crate
+moved (routes under `/api/<slug>/`, cursor paging, RFC 9457 problems) and the
+licence changed.
+
 ### Added
 
 - **Every SQL table now has an HTTP route.** 182 tables, including the grades of 23
@@ -42,6 +48,12 @@ for them.
   describes `GET /api/openapi.yaml` and `PUT`.
 
 ### Changed
+
+- **Licence: CC-BY-SA-4.0 OR OGL-UK-3.0**, was CC-BY-NC-SA-4.0 OR OGL-UK-3.0. The non-commercial condition is dropped; `spec/licenses/`, `LICENSE.md`, `LICENSES/cc-by-sa-4.0/`, `CITATION.cff` and the docs changed together.
+- **Post-quantum key exchange to PostgreSQL.** Every Axum crate is on axa 0.26 with its `post-quantum-cryptography` feature and sqlx `tls-rustls-aws-lc-rs`, so TLS to the database offers the hybrid `X25519MLKEM768` first; `ring` is no longer built and `deny.toml` bans it. `bin/axum-axa-0-26` made the move; `bin/test-crypto-inventory` fails on a cryptographic crate missing from `docs/post-quantum-cryptography.md`, which also says what a deployer must set (`ssl_groups`). Per `spec/post-quantum-cryptography/`.
+- **PostgreSQL 19.** CI services, the per-crate CI templates and the docs move from PostgreSQL 18 to 19. Every form's migrations apply on 19.0.
+- **One integration-test binary per Axum crate.** `tests/main.rs` declares every test module and `Cargo.toml` sets `autotests = false`, so each crate links its tests once; `bin/axum-tests-main --check` keeps it so. Five crates whose tests had run as separate binaries gained `#[serial]` where they share the database.
+- **`make ci-minimum-supported-rust-version`, `make test-benchmarks`, `make test-coverage`.** The MSRV script is `bin/make-ci-minimum-supported-rust-version` (the Makefile named a file that did not exist); `bin/test-benchmarks` adds criterion benches of the five Rust scoring engines to `bin/benchmark-engines`; `bin/test-coverage` runs cargo-llvm-cov per crate. `rust-toolchain.toml` pins 1.100.1 with clippy, llvm-tools and rustfmt.
 
 - **MSRV raised to 1.98** (current stable 1.100 minus two) in all 360 Axum crates, the CI `msrv` job, and the docs, with `bin/axum-msrv-set --msrv 1.98 --all`. The Rust toolchain is pinned to 1.100.0 in `rust-toolchain.toml`. `bin/axum-mutants-profile` now also gives every crate a lighter `[profile.dev]` (line-table debug information, none for dependencies), and `make test-minimum-supported-rust-version` checks and tests on 1.98 and 1.99 (not run end to end: it takes hours). Only one crate (`glasgow-coma-scale`) was checked with `cargo +1.98 check --all-targets`; the CI `msrv` job checks the rest.
 

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { TextInput } from '@lilydesignsystem/svelte-headless';
@@ -22,6 +22,7 @@
   >
     <Select
       id="measurement-aortaVisualised"
+      aria-describedby="measurement-aortaVisualised-desc"
       label="Aorta adequately visualised"
       bind:value={m.aortaVisualised}
     >
@@ -38,6 +39,7 @@
   >
     <NumberInput
       id="measurement-maxAorticDiameterCm"
+      aria-describedby="measurement-maxAorticDiameterCm-desc"
       label="Maximum aortic diameter"
       min={0}
       max={15}
@@ -53,6 +55,7 @@
   >
     <NumberInput
       id="measurement-priorMaxDiameterCm"
+      aria-describedby="measurement-priorMaxDiameterCm-desc"
       label="Prior maximum diameter"
       min={0}
       max={15}

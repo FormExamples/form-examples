@@ -34,6 +34,7 @@
     //   - Ant Design FloatButton: https://ant.design/components/float-button
     //   - WAI-ARIA Button Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/button/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     type Position = "top-left" | "top-right" | "bottom-left" | "bottom-right";
@@ -62,8 +63,10 @@
         onclick?: (event: MouseEvent) => void;
         /** Icon content */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["button"],
+        "class" | "label" | "position" | "disabled" | "type" | "onclick" | "children"
+    > = $props();
 
     const positionStyle = $derived.by(() => {
         switch (position) {
@@ -82,7 +85,7 @@
 
 <!-- FloatButton.svelte -->
 <button
-    class={`float-button ${className}`}
+    class={["float-button", className]}
     {type}
     {disabled}
     aria-label={label}

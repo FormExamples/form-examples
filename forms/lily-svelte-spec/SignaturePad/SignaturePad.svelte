@@ -13,6 +13,7 @@
     //
     // Internationalization: every string is the consumer's; no default text.
     // Headless: no CSS; no drawing logic, no hashing (the consumer's).
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import { warnMissingName, warnMissingProp } from "../dev-warning";
 
@@ -44,8 +45,17 @@
         name?: string;
         /** The drawing surface (canvas, SVG) or nothing; the consumer's. */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        | "label"
+        | "attestation"
+        | "outcome"
+        | "outcomeLabel"
+        | "typedNameLabel"
+        | "typedName"
+        | "name"
+        | "children"
+    > = $props();
 
     const uid = $props.id();
     const attestationId = `signature-pad-attestation-${uid}`;
@@ -73,7 +83,7 @@
 
 <!-- SignaturePad.svelte -->
 <div
-    class={`signature-pad ${className}`}
+    class={["signature-pad", className]}
     role="group"
     aria-label={label}
     aria-describedby={attestation ? attestationId : undefined}

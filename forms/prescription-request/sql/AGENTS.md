@@ -1,6 +1,6 @@
 # SQL Migrations for Prescription Request
 
-PostgreSQL 18 with Liquibase SQL format.
+PostgreSQL 19 with Liquibase SQL format.
 
 ## Tables
 

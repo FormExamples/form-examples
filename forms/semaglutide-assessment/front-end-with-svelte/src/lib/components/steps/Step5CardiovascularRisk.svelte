@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import RadioGroup from '#lib/components/ui/RadioGroup.svelte';
 
@@ -45,60 +45,60 @@
   <Field label="Previous myocardial infarction (heart attack)">
     <RadioGroup label="Previous MI">
       {#each yesNoOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="previousMI"
             value={opt.value}
             bind:group={cv.previousMI}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
   <Field label="Heart failure">
     <RadioGroup label="Heart failure">
       {#each yesNoOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="heartFailure"
             value={opt.value}
             bind:group={cv.heartFailure}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
   <Field label="Peripheral vascular disease">
     <RadioGroup label="PVD">
       {#each yesNoOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="peripheralVascularDisease"
             value={opt.value}
             bind:group={cv.peripheralVascularDisease}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
   <Field label="Cerebrovascular disease (stroke/TIA)">
     <RadioGroup label="Cerebrovascular disease">
       {#each yesNoOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="cerebrovascularDisease"
             value={opt.value}
             bind:group={cv.cerebrovascularDisease}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

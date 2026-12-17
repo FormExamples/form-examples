@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { CheckboxInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import OperationEntry from '#lib/components/ui/OperationEntry.svelte';
   import YesNoField from '#lib/components/ui/YesNoField.svelte';
@@ -21,25 +21,25 @@
 
   <Field label="Previous anaesthetic complications">
     <div class="check-grid">
-      <label class="check-row"
-        ><CheckboxInput label="Difficult intubation" bind:checked={d.difficultIntubation} /> Difficult
-        intubation</label
-      >
-      <label class="check-row"
-        ><CheckboxInput label="PONV" bind:checked={d.ponv} /> Post-op nausea / vomiting</label
-      >
-      <label class="check-row"
-        ><CheckboxInput label="Awareness" bind:checked={d.awareness} /> Awareness under anaesthesia</label
-      >
-      <label class="check-row"
-        ><CheckboxInput label="Slow recovery" bind:checked={d.slowRecovery} /> Slow recovery</label
-      >
-      <label class="check-row"
-        ><CheckboxInput label="Allergic reaction" bind:checked={d.allergicReaction} /> Allergic reaction</label
-      >
-      <label class="check-row"
-        ><CheckboxInput label="Other complication" bind:checked={d.otherComplication} /> Other complication</label
-      >
+      <label class="check-row">
+        <CheckboxInput label="Difficult intubation" bind:checked={d.difficultIntubation} /> Difficult
+        intubation
+      </label>
+      <label class="check-row">
+        <CheckboxInput label="PONV" bind:checked={d.ponv} /> Post-op nausea / vomiting
+      </label>
+      <label class="check-row">
+        <CheckboxInput label="Awareness" bind:checked={d.awareness} /> Awareness under anaesthesia
+      </label>
+      <label class="check-row">
+        <CheckboxInput label="Slow recovery" bind:checked={d.slowRecovery} /> Slow recovery
+      </label>
+      <label class="check-row">
+        <CheckboxInput label="Allergic reaction" bind:checked={d.allergicReaction} /> Allergic reaction
+      </label>
+      <label class="check-row">
+        <CheckboxInput label="Other complication" bind:checked={d.otherComplication} /> Other complication
+      </label>
     </div>
   </Field>
 

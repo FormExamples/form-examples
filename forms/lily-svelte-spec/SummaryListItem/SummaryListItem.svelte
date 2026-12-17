@@ -46,6 +46,7 @@
     //   - MDN dd element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dd
     //   - HTML spec div in dl: https://html.spec.whatwg.org/multipage/grouping-content.html#the-dl-element
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -58,13 +59,12 @@
         term: string;
         /** The value/description content for this summary row. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "term" | "children"> = $props();
 </script>
 
 <!-- SummaryListItem: a term-description pair within a description list -->
 <div
-    class={`summary-list-item ${className}`}
+    class={["summary-list-item", className]}
     {...restProps}
 >
     <dt>{term}</dt>

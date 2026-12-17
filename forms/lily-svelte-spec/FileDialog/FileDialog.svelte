@@ -46,9 +46,10 @@
     // References:
     //   - WAI-ARIA Dialog Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
     //   - MDN dialog element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
-    import { modalDialog } from "../Dialog/modal.js";
+    import { modalDialog, popupTakesEscape } from "../Dialog/modal.js";
     let {
         class: className = "",
         label,
@@ -59,14 +60,17 @@
         label: string;
         open?: boolean;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["dialog"], "label" | "open" | "children"> = $props();
 
     $effect(() =>
         warnMissingName("FileDialog", label, restProps["aria-label"], restProps["aria-labelledby"]),
     );
     function onkeydown(event: KeyboardEvent) {
-        if (event.key === "Escape" && !event.defaultPrevented) {
+        if (
+            event.key === "Escape" &&
+            !event.defaultPrevented &&
+            !popupTakesEscape(event.currentTarget as Element)
+        ) {
             event.preventDefault();
             open = false;
         }
@@ -76,13 +80,16 @@
 <!-- FileDialog.svelte -->
 {#if open}
     <dialog
-        class={`file-dialog ${className}`}
+        class={["file-dialog", className]}
         use:modalDialog={true}
         oncancel={(event) => {
             event.preventDefault();
             open = false;
         }}
-        onclose={() => (open = false)}
+        onclose={(event) => {
+            // A dialog already taken out of the page closes late; ignore it (P85-T19).
+            if (event.currentTarget.isConnected) open = false;
+        }}
         tabindex="-1"
         aria-label={label}
         aria-modal="true"

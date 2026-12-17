@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { CheckboxGroup, CheckboxInput } from '@lilydesignsystem/svelte-headless';
   import Alert from '#lib/components/ui/Alert.svelte';
@@ -25,13 +25,15 @@
           {#if panel.critical}
             <span
               class="ml-1 rounded px-1.5 py-0.5 text-xs font-semibold bg-error text-error-content"
-              >critical</span
             >
+              critical
+            </span>
           {:else if panel.fasting}
             <span
               class="ml-1 rounded px-1.5 py-0.5 text-xs font-semibold bg-warning text-warning-content"
-              >fasting</span
             >
+              fasting
+            </span>
           {/if}
         </label>
       {/each}

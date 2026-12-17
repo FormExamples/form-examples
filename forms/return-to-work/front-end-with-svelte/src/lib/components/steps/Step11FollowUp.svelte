@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
   import { DateInput, RadioGroup } from '@lilydesignsystem/svelte-headless';
 
@@ -32,16 +32,16 @@
   <Field label="Occupational-health referral made?">
     <RadioGroup label="Occupational-health referral made?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="ohReferralMade"
             value={opt.value}
             bind:group={fu.ohReferralMade}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -49,16 +49,16 @@
   <Field label="DVLA notification required?">
     <RadioGroup label="DVLA notification required?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="dvlaNotificationRequired"
             value={opt.value}
             bind:group={fu.dvlaNotificationRequired}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -66,16 +66,16 @@
   <Field label="Employer occupational-health team notified?">
     <RadioGroup label="Employer occupational-health team notified?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="employerOhNotified"
             value={opt.value}
             bind:group={fu.employerOhNotified}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -46,7 +46,12 @@
     description="PERC is intended for emergency and acute ambulatory settings."
     inputId="context-careSetting"
   >
-    <Select id="context-careSetting" label="Care setting" bind:value={c.careSetting}>
+    <Select
+      id="context-careSetting"
+      aria-describedby="context-careSetting-desc"
+      label="Care setting"
+      bind:value={c.careSetting}
+    >
       <option value="">— Select —</option>
       <option value="emergency-department">Emergency department</option>
       <option value="acute-ambulatory">Acute ambulatory care</option>

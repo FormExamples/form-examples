@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -24,40 +24,45 @@
   <Field label="Transfers (bed, chair, toilet)" inputId="transfers">
     <Select id="transfers" label="Transfers" bind:value={fi.transfers}>
       <option value="">-- Select --</option>
-      {#each independenceLevels as opt (opt.value)}<option value={opt.value}>{opt.label}</option
-        >{/each}
+      {#each independenceLevels as opt (opt.value)}<option value={opt.value}>
+          {opt.label}
+        </option>{/each}
     </Select>
   </Field>
 
   <Field label="Ambulation" inputId="ambulation">
     <Select id="ambulation" label="Ambulation" bind:value={fi.ambulation}>
       <option value="">-- Select --</option>
-      {#each independenceLevels as opt (opt.value)}<option value={opt.value}>{opt.label}</option
-        >{/each}
+      {#each independenceLevels as opt (opt.value)}<option value={opt.value}>
+          {opt.label}
+        </option>{/each}
     </Select>
   </Field>
 
   <Field label="Stairs" inputId="stairs">
     <Select id="stairs" label="Stairs" bind:value={fi.stairs}>
       <option value="">-- Select --</option>
-      {#each independenceLevels as opt (opt.value)}<option value={opt.value}>{opt.label}</option
-        >{/each}
+      {#each independenceLevels as opt (opt.value)}<option value={opt.value}>
+          {opt.label}
+        </option>{/each}
     </Select>
   </Field>
 
   <Field label="Bathing" inputId="bathing">
     <Select id="bathing" label="Bathing" bind:value={fi.bathing}>
       <option value="">-- Select --</option>
-      {#each independenceLevels as opt (opt.value)}<option value={opt.value}>{opt.label}</option
-        >{/each}
+      {#each independenceLevels as opt (opt.value)}<option value={opt.value}>
+          {opt.label}
+        </option>{/each}
     </Select>
   </Field>
 
   <Field label="Dressing (lower body)" inputId="dressing">
     <Select id="dressing" label="Dressing" bind:value={fi.dressing}>
       <option value="">-- Select --</option>
-      {#each independenceLevels as opt (opt.value)}<option value={opt.value}>{opt.label}</option
-        >{/each}
+      {#each independenceLevels as opt (opt.value)}<option value={opt.value}>
+          {opt.label}
+        </option>{/each}
     </Select>
   </Field>
 

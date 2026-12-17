@@ -47,9 +47,9 @@
       <div>
         <dt class="font-semibold text-base-content">What makes it different</dt>
         <dd class="mt-1 text-base-content/70">
-          It does not compute an ASA grade — three sibling forms already do. ASA answers <em
-            >how risky is this patient?</em
-          >, a question whose answer the team cannot change. This form answers
+          It does not compute an ASA grade — three sibling forms already do. ASA answers <em>
+            how risky is this patient?
+          </em>, a question whose answer the team cannot change. This form answers
           <em>what is still fixable, and is there time to fix it?</em> A patient can be ASA III and fully
           optimized, or ASA II with an untreated iron deficiency that four weeks of intravenous iron would
           resolve.

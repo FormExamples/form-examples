@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -32,16 +32,16 @@
   <Field label="Does the carer live with the patient?">
     <RadioGroup label="Does the carer live with the patient?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="carerLivesWithPatient"
             value={opt.value}
             bind:group={d.carerLivesWithPatient}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -49,16 +49,16 @@
   <Field label="Carer strain reported?">
     <RadioGroup label="Carer strain reported?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="carerStrainReported"
             value={opt.value}
             bind:group={d.carerStrainReported}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -85,16 +85,16 @@
   <Field label="Respite required?">
     <RadioGroup label="Respite required?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="respiteRequired"
             value={opt.value}
             bind:group={d.respiteRequired}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -107,16 +107,16 @@
   <Field label="Children in the household?">
     <RadioGroup label="Children in the household?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="childrenInHousehold"
             value={opt.value}
             bind:group={d.childrenInHousehold}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -134,16 +134,16 @@
   <Field label="Bereavement risk identified?">
     <RadioGroup label="Bereavement risk identified?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="bereavementRiskIdentified"
             value={opt.value}
             bind:group={d.bereavementRiskIdentified}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

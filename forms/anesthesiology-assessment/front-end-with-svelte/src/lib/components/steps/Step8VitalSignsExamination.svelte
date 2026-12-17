@@ -2,7 +2,7 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateBMI, bmiCategory } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import { CheckboxInput } from '@lilydesignsystem/svelte-headless';
@@ -147,22 +147,22 @@
 
   <Field label="Dentition">
     <div class="check-grid">
-      <label class="check-row"
-        ><CheckboxInput label="Intact" bind:checked={ex.dentitionIntact} /> Intact</label
-      >
-      <label class="check-row"
-        ><CheckboxInput label="Dentures" bind:checked={ex.dentitionDentures} /> Dentures</label
-      >
-      <label class="check-row"
-        ><CheckboxInput label="Loose teeth" bind:checked={ex.dentitionLooseTeeth} /> Loose teeth</label
-      >
-      <label class="check-row"
-        ><CheckboxInput label="Crowns" bind:checked={ex.dentitionCrowns} /> Crowns / bridges</label
-      >
-      <label class="check-row"
-        ><CheckboxInput label="Prominent incisors" bind:checked={ex.dentitionProminentIncisors} /> Prominent
-        incisors</label
-      >
+      <label class="check-row">
+        <CheckboxInput label="Intact" bind:checked={ex.dentitionIntact} /> Intact
+      </label>
+      <label class="check-row">
+        <CheckboxInput label="Dentures" bind:checked={ex.dentitionDentures} /> Dentures
+      </label>
+      <label class="check-row">
+        <CheckboxInput label="Loose teeth" bind:checked={ex.dentitionLooseTeeth} /> Loose teeth
+      </label>
+      <label class="check-row">
+        <CheckboxInput label="Crowns" bind:checked={ex.dentitionCrowns} /> Crowns / bridges
+      </label>
+      <label class="check-row">
+        <CheckboxInput label="Prominent incisors" bind:checked={ex.dentitionProminentIncisors} /> Prominent
+        incisors
+      </label>
     </div>
   </Field>
 

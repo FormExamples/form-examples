@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/svelte";
+import { fireEvent, render, screen } from "@testing-library/svelte";
 import { userEvent, type UserEvent } from "@testing-library/user-event";
 import { describe, expect, test } from "vitest";
 
@@ -45,5 +45,19 @@ describe("SwitchButton", () => {
     test("passes through attributes", () => {
         render(Subject, { props: { label: "T", "data-testid": "sw" } });
         expect(screen.getByTestId("sw")).toBeTruthy();
+    });
+
+    test("ignores click and Space when disabled, and ignores unrelated keys", async () => {
+        const { unmount } = render(Subject, { props: { label: "Toggle", disabled: true } });
+        const sw = screen.getByRole("switch");
+        await fireEvent.click(sw);
+        await fireEvent.keyDown(sw, { key: " " });
+        expect(sw.getAttribute("aria-checked")).toBe("false");
+        unmount();
+
+        render(Subject, { props: { label: "Toggle" } });
+        const enabledSw = screen.getByRole("switch");
+        await fireEvent.keyDown(enabledSw, { key: "a" });
+        expect(enabledSw.getAttribute("aria-checked")).toBe("false");
     });
 });

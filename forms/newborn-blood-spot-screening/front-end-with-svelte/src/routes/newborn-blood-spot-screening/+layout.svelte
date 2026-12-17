@@ -3,7 +3,7 @@
   import { page } from '$app/state';
   import PickerBar from '@lilydesignsystem/svelte-picker-bar';
   import { SHARE_TARGETS } from '#lib/config/share-targets.js';
-  import { THEME_OPTIONS, THEME_STORAGE_KEY } from '#lib/config/themes.js';
+  import { THEME_LABELS, THEME_OPTIONS, THEME_STORAGE_KEY } from '#lib/config/themes.js';
   import { LOCALE_OPTIONS, LOCALE_STORAGE_KEY, DEFAULT_LOCALE } from '#lib/config/locales.js';
   import {
     TEXT_SIZE_OPTIONS,
@@ -19,7 +19,7 @@
 
   // ThemePicker/LocalePicker manage <link>/data-theme/lang/dir + localStorage themselves.
   const themeValues = THEME_OPTIONS.map((o) => o.value);
-  const themeLabels = Object.fromEntries(THEME_OPTIONS.map((o) => [o.value, o.label]));
+  const themeLabels = THEME_LABELS;
   const localeValues = LOCALE_OPTIONS.map((o) => o.value);
   const localeLabels = Object.fromEntries(LOCALE_OPTIONS.map((o) => [o.value, o.label]));
   const textSizeValues = TEXT_SIZE_OPTIONS.map((o) => o.value);
@@ -39,12 +39,16 @@
 
         <a
           href="/newborn-blood-spot-screening/newborn-blood-spot-screenings/new"
-          class={navClass('/newborn-blood-spot-screenings/new')}>New screening</a
+          class={navClass('/newborn-blood-spot-screenings/new')}
         >
+          New screening
+        </a>
         <a
           href="/newborn-blood-spot-screening/newborn-blood-spot-screenings"
-          class={navClass('/newborn-blood-spot-screenings')}>Dashboard</a
+          class={navClass('/newborn-blood-spot-screenings')}
         >
+          Dashboard
+        </a>
         <PickerBar
           class="ml-2"
           labels={{

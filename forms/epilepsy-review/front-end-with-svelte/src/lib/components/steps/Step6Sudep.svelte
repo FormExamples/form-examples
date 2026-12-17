@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
 
   const s = assessment.data.sudep;
@@ -17,6 +17,7 @@
   >
     <Select
       id="sudep-sudepDiscussed"
+      aria-describedby="sudep-sudepDiscussed-desc"
       label="SUDEP discussed and documented"
       bind:value={s.sudepDiscussed}
     >

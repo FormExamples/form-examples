@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { CheckboxGroup, CheckboxInput } from '@lilydesignsystem/svelte-headless';
   import { requestStore } from '#lib/stores/request.svelte.js';
@@ -25,9 +25,9 @@
           <CheckboxInput label={t.label} bind:checked={d[t.field]} />
           {t.label}
           {#if t.tag}
-            <span class="rounded bg-primary/10 px-1.5 py-0.5 text-xs font-medium text-primary"
-              >{t.tag}</span
-            >
+            <span class="rounded bg-primary/10 px-1.5 py-0.5 text-xs font-medium text-primary">
+              {t.tag}
+            </span>
           {/if}
         </label>
       {/each}

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
   import MedicationEntry from '#lib/components/ui/MedicationEntry.svelte';
@@ -37,16 +37,16 @@
   <Field label="Are you currently taking oral corticosteroids?">
     <RadioGroup label="Oral steroids">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="oralSteroids"
             value={opt.value}
             bind:group={m.oralSteroids}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -63,16 +63,16 @@
   <Field label="Has your inhaler technique been reviewed recently?">
     <RadioGroup label="Inhaler technique reviewed">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="inhalerTechniqueReviewed"
             value={opt.value}
             bind:group={m.inhalerTechniqueReviewed}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

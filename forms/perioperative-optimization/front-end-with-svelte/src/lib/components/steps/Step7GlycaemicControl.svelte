@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { DateInput, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -40,6 +40,7 @@
   >
     <NumberInput
       id="glycaemic-hba1cMmolPerMol"
+      aria-describedby="glycaemic-hba1cMmolPerMol-desc"
       label="HbA1c (mmol/mol)"
       step="0.1"
       bind:value={d.glycaemic.hba1cMmolPerMol}

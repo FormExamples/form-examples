@@ -79,8 +79,10 @@
         <Button data-variant="secondary" onclick={() => window.print()}>Print</Button>
         <Button
           data-variant="secondary"
-          onclick={() => goto(`/cervical-screening/cervical-screenings/${id}`)}>Edit</Button
+          onclick={() => goto(`/cervical-screening/cervical-screenings/${id}`)}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -108,9 +110,9 @@
         </p>
       {:else if result.resultClass === 'hpv-positive-cytology-abnormal-low'}
         <p class="text-sm text-base-content/80">
-          hrHPV positive with borderline or low-grade dyskaryosis — <strong
-            >routine colposcopy referral</strong
-          >. Refer per the local pathway.
+          hrHPV positive with borderline or low-grade dyskaryosis — <strong>
+            routine colposcopy referral
+          </strong>. Refer per the local pathway.
         </p>
       {:else if result.resultClass === 'hpv-negative'}
         <p class="text-sm text-base-content/80">

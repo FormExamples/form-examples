@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -17,6 +17,7 @@
   <Field label="Temperature (°C)" description="Normal 36.1-38.0 °C." inputId="vitals-temperature">
     <NumberInput
       id="vitals-temperature"
+      aria-describedby="vitals-temperature-desc"
       label="Temperature in degrees Celsius"
       min={25}
       max={45}
@@ -28,6 +29,7 @@
   <Field label="Heart rate (bpm)" description="Normal 51-90 bpm." inputId="vitals-heartRate">
     <NumberInput
       id="vitals-heartRate"
+      aria-describedby="vitals-heartRate-desc"
       label="Heart rate in beats per minute"
       min={0}
       max={300}
@@ -43,6 +45,7 @@
   >
     <NumberInput
       id="vitals-respiratoryRate"
+      aria-describedby="vitals-respiratoryRate-desc"
       label="Respiratory rate per minute"
       min={0}
       max={80}
@@ -58,6 +61,7 @@
   >
     <NumberInput
       id="vitals-systolicBloodPressure"
+      aria-describedby="vitals-systolicBloodPressure-desc"
       label="Systolic blood pressure in mmHg"
       min={0}
       max={300}
@@ -73,6 +77,7 @@
   >
     <NumberInput
       id="vitals-oxygenSaturation"
+      aria-describedby="vitals-oxygenSaturation-desc"
       label="Oxygen saturation percentage"
       min={0}
       max={100}
@@ -88,6 +93,7 @@
   >
     <Select
       id="vitals-consciousnessLevel"
+      aria-describedby="vitals-consciousnessLevel-desc"
       label="Consciousness level (AVPU)"
       bind:value={v.consciousnessLevel}
     >

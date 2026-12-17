@@ -6,7 +6,7 @@
     //
     // Props:
     //   className — string, optional. CSS class name.
-    //   label — string, required. Accessible name via aria-label.
+    //   label — string, optional when a visible <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). Accessible name via aria-label.
     //   value — string[], default []. Bindable selected option values.
     //   size — number, optional. Number of visible rows.
     //   required, disabled — boolean, default false.
@@ -27,6 +27,7 @@
     //
     // Claude rules:
     //   - Headless: no CSS; native keyboard only; uses $bindable() on value
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
 
@@ -40,8 +41,8 @@
         children,
         ...restProps
     }: {
-        /** Accessible label. */
-        label: string;
+        /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
+        label?: string;
         /** Selected option values. Bindable. */
         value?: string[];
         /** Number of visible rows. */
@@ -52,8 +53,13 @@
         disabled?: boolean;
         /** Option elements to render inside. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["select"],
+        "label" | "value" | "size" | "required" | "disabled" | "children"
+    > = $props();
+
+    // A <label for> or a wrapping <label> names it too: element.labels finds both (tasks.md P85-T24).
+    let element: HTMLSelectElement | undefined = $state();
 
     $effect(() =>
         warnMissingName(
@@ -61,15 +67,17 @@
             label,
             restProps["aria-label"],
             restProps["aria-labelledby"],
+            element?.labels?.length,
         ),
     );
 </script>
 
 <!-- MultiSelect.svelte -->
 <select
-    class={`multi-select ${className}`}
+    class={["multi-select", className]}
+    bind:this={element}
     multiple
-    aria-label={label}
+    aria-label={label || undefined}
     {size}
     bind:value
     {required}

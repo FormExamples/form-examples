@@ -63,8 +63,10 @@
           onclick={() =>
             goto(
               `/research-and-planning-privacy-notice/research-and-planning-privacy-notices/${id}`
-            )}>Edit</Button
+            )}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>

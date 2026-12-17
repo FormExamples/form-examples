@@ -73,8 +73,9 @@
         <Button
           data-variant="secondary"
           onclick={() => goto(`/allergy-skin-test-request/allergy-skin-test-requests/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -88,11 +89,11 @@
       <div class="mt-2 flex flex-wrap justify-center gap-6 text-sm">
         <span>{testTypeLabel(data.test.testType) || '—'}</span>
         {#if panels}<span>Panels: {panels}</span>{/if}
-        <span
-          >{triageTierLabel(result.triageTier)}{result.targetTimeframe
+        <span>
+          {triageTierLabel(result.triageTier)}{result.targetTimeframe
             ? ` · ${result.targetTimeframe}`
-            : ''}</span
-        >
+            : ''}
+        </span>
       </div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
@@ -104,11 +105,11 @@
       <div class="rounded-xl border border-base-300 bg-base-100 p-5">
         <div class="text-sm font-medium text-base-content/70">A · Appropriateness</div>
         <div class="mt-2 flex items-center gap-3">
-          <span class="text-2xl font-bold text-base-content"
-            >{result.appropriatenessScore}<span class="text-base font-normal text-base-content/60">
-              / 9</span
-            ></span
-          >
+          <span class="text-2xl font-bold text-base-content">
+            {result.appropriatenessScore}<span class="text-base font-normal text-base-content/60">
+              / 9
+            </span>
+          </span>
           <span
             class="rounded-full border px-3 py-1 text-xs font-bold {appropriatenessBandColor(
               result.appropriatenessBand

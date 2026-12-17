@@ -91,8 +91,9 @@
         <Button
           data-variant="secondary"
           onclick={() => goto(`/who-emergency-first-aid-form/who-emergency-first-aid-forms/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -102,11 +103,11 @@
     <div class="mb-6 rounded-xl border-2 p-6 text-center {bannerClass}">
       <div class="text-2xl font-bold">{statusHeadline}</div>
       <div class="mt-2 flex flex-wrap justify-center gap-6 text-sm">
-        <span
-          >{result.complete
+        <span>
+          {result.complete
             ? 'All required fields complete'
-            : `${result.validation.missing.length} field(s) outstanding`}</span
-        >
+            : `${result.validation.missing.length} field(s) outstanding`}
+        </span>
         {#if result.flags.length > 0}
           <span>{result.flags.length} flag(s)</span>
         {/if}
@@ -207,9 +208,9 @@
         <div class="space-y-2 text-sm text-base-content/80">
           {#if data.background.pastMedicalAndSurgicalHistory}
             <p>
-              <span class="font-medium text-base-content/70"
-                >Past medical &amp; surgical history:</span
-              >
+              <span class="font-medium text-base-content/70">
+                Past medical &amp; surgical history:
+              </span>
               {data.background.pastMedicalAndSurgicalHistory}
             </p>
           {/if}

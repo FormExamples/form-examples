@@ -46,6 +46,7 @@
     // References:
     //   - WAI-ARIA Radio Group Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/radio/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -64,13 +65,15 @@
         disabled?: boolean;
         /** Label content for the segment. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["button"],
+        "checked" | "value" | "disabled" | "children"
+    > = $props();
 </script>
 
 <!-- SegmentGroupItem.svelte -->
 <button
-    class={`segment-group-item ${className}`}
+    class={["segment-group-item", className]}
     role="radio"
     aria-checked={checked}
     data-value={value}

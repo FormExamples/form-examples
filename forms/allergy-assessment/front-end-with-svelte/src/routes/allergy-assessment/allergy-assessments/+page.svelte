@@ -75,9 +75,9 @@
         shared engine. Select a row to open the assessment.
       </p>
     </div>
-    <a href="/allergy-assessment/allergy-assessments/new" class="button" data-variant="primary"
-      >New assessment</a
-    >
+    <a href="/allergy-assessment/allergy-assessments/new" class="button" data-variant="primary">
+      New assessment
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

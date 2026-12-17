@@ -73,8 +73,9 @@
         <Button
           data-variant="secondary"
           onclick={() => goto(`/mental-health-act-assessment/mental-health-act-assessments/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -148,8 +149,10 @@
                   <span
                     class="rounded-full border px-2 py-0.5 text-xs font-bold {criterionColor(
                       s.present
-                    )}">{s.present ? 'Yes' : 'No'}</span
+                    )}"
                   >
+                    {s.present ? 'Yes' : 'No'}
+                  </span>
                 </td>
               </tr>
             {/each}
@@ -182,8 +185,10 @@
                   <span
                     class="rounded-full border px-2 py-0.5 text-xs font-bold {criterionColor(
                       c.status === 'met' ? true : c.status === '' ? null : false
-                    )}">{criterionLabel(c.status)}</span
+                    )}"
                   >
+                    {criterionLabel(c.status)}
+                  </span>
                 </td>
                 <td class="py-2">{c.evidencePresent ? 'Recorded' : 'Missing'}</td>
               </tr>

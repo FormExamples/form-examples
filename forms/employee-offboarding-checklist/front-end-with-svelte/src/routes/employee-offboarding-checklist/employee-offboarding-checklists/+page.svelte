@@ -88,8 +88,10 @@
     <a
       href="/employee-offboarding-checklist/employee-offboarding-checklists/new"
       class="button"
-      data-variant="primary">New checklist</a
+      data-variant="primary"
     >
+      New checklist
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

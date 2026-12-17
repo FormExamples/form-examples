@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -37,6 +37,7 @@
   >
     <TextAreaInput
       id="decisionRationale"
+      aria-describedby="decisionRationale-desc"
       label="Decision rationale"
       rows={5}
       placeholder="Why this decision was reached, and the reasonableness justification for anything not agreed…"
@@ -51,6 +52,7 @@
   >
     <Select
       id="declineReasonCategory"
+      aria-describedby="declineReasonCategory-desc"
       label="Decline-reason category"
       bind:value={d.declineReasonCategory}
     >

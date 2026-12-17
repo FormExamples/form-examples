@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -34,9 +34,9 @@
       <option value="suspected-subarachnoid-haemorrhage">Suspected subarachnoid haemorrhage</option>
       <option value="suspected-multiple-sclerosis">Suspected multiple sclerosis</option>
       <option value="suspected-guillain-barre">Suspected Guillain-Barré</option>
-      <option value="idiopathic-intracranial-hypertension"
-        >Idiopathic intracranial hypertension</option
-      >
+      <option value="idiopathic-intracranial-hypertension">
+        Idiopathic intracranial hypertension
+      </option>
       <option value="suspected-cns-malignancy">Suspected CNS malignancy</option>
       <option value="cns-infection">CNS infection</option>
       <option value="other">Other</option>

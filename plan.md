@@ -114,8 +114,8 @@ drawing notes from `CHANGELOG.md` `[Unreleased]`), document branch-protection
 / required-checks settings in GOVERNANCE.md, set GitHub repo
 description/topics from `NEWS.md`'s fact sheet, and decide (maintainer call,
 recorded in the spec) on: Zenodo DOI for `CITATION.cff`, and whether the
-CC BY-NC-SA licence remains right for a code corpus (`COMPARISONS.md` names
-it as a weakness — a decision item, not a recommendation).
+CC BY-NC-SA licence remains right for a code corpus (decided 2026-12-10:
+CC-BY-SA-4.0 OR OGL-UK-3.0; see `spec/licenses/`).
 
 **R3 — Functionality carry-overs (from Round 1 Phases 3/6, still open).**
 Form export/import (JSON/XML/CSV/TSV — the Conventions section promises it);

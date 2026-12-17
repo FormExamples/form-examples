@@ -38,6 +38,7 @@
     // References:
     //   - MDN line-clamp: https://developer.mozilla.org/en-US/docs/Web/CSS/line-clamp
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -53,13 +54,12 @@
         label?: string;
         /** Text content */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "lines" | "label" | "children"> = $props();
 </script>
 
 <!-- ClampText.svelte -->
 <div
-    class={`clamp-text ${className}`}
+    class={["clamp-text", className]}
     data-lines={lines}
     style={`--clamp-text-lines: ${lines};`}
     role={label ? "group" : undefined}

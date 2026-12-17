@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextInput } from '@lilydesignsystem/svelte-headless';
   import AllergyEntry from '#lib/components/ui/AllergyEntry.svelte';
 
@@ -18,16 +18,16 @@
   <Field label="Do you have any drug allergies?">
     <RadioGroup label="Do you have any drug allergies?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="drugAllergies"
             value={opt.value}
             bind:group={a.drugAllergies}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -41,16 +41,16 @@
   <Field label="Do you have a contrast dye allergy?">
     <RadioGroup label="Do you have a contrast dye allergy?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="contrastAllergy"
             value={opt.value}
             bind:group={a.contrastAllergy}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

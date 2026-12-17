@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
 
@@ -17,7 +17,13 @@
     inputId="romJoint"
     description="e.g., Right shoulder, Left knee"
   >
-    <TextInput id="romJoint" label="Joint" required bind:value={rom.joint} />
+    <TextInput
+      id="romJoint"
+      aria-describedby="romJoint-desc"
+      label="Joint"
+      required
+      bind:value={rom.joint}
+    />
   </Field>
 
   <div class="field-grid">

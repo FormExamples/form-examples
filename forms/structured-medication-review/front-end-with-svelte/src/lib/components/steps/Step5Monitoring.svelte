@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
 
@@ -19,6 +19,7 @@
   >
     <TextAreaInput
       id="monitoring-monitoringDue"
+      aria-describedby="monitoring-monitoringDue-desc"
       label="Monitoring due / outstanding"
       rows={3}
       placeholder="e.g. U&amp;Es for ACE inhibitor, INR for warfarin, annual lithium level"
@@ -33,6 +34,7 @@
   >
     <NumberInput
       id="monitoring-overdueMonitoringCount"
+      aria-describedby="monitoring-overdueMonitoringCount-desc"
       label="Number of overdue monitoring items"
       min={0}
       max={50}

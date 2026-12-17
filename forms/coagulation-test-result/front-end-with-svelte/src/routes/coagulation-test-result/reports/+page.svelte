@@ -79,9 +79,9 @@
           <tr class="border-b border-gray-100 last:border-0 hover:bg-gray-50">
             <td class="px-4 py-3 font-mono text-xs text-gray-500">{r.id}</td>
             <td class="px-4 py-3 font-medium text-gray-900">{r.patientName}</td>
-            <td class="px-4 py-3 text-gray-700"
-              >{overallResultStatusLabel(r.overallResultStatus)}</td
-            >
+            <td class="px-4 py-3 text-gray-700">
+              {overallResultStatusLabel(r.overallResultStatus)}
+            </td>
             <td class="px-4 py-3 text-gray-700">{reportStatusLabel(r.reportStatus)}</td>
             <td class="px-4 py-3 text-gray-700">{r.reportedDate}</td>
             <td class="px-4 py-3">

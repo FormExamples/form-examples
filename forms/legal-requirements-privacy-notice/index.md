@@ -29,7 +29,7 @@ the notice.
 
 ## Technology stacks
 
-- SQL migrations: PostgreSQL 18 with Liquibase-format migrations
+- SQL migrations: PostgreSQL 19 with Liquibase-format migrations
 - XML representations: XML and DTD per SQL table entity
 - FHIR R5: FHIR HL7 R5 JSON per SQL table entity
 - Front-end patient form with HTML: single-page HTML/CSS/JS

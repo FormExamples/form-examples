@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { TextInput } from '@lilydesignsystem/svelte-headless';
@@ -20,6 +20,7 @@
   >
     <NumberInput
       id="maximumHeartRateBpm"
+      aria-describedby="maximumHeartRateBpm-desc"
       label="Maximum heart rate (bpm)"
       min={0}
       max={300}
@@ -35,6 +36,7 @@
   >
     <NumberInput
       id="percentPredictedHeartRate"
+      aria-describedby="percentPredictedHeartRate-desc"
       label="Percent-predicted heart rate (%)"
       min={0}
       max={200}
@@ -61,6 +63,7 @@
   >
     <NumberInput
       id="metsAchieved"
+      aria-describedby="metsAchieved-desc"
       label="METs achieved"
       min={0}
       max={30}

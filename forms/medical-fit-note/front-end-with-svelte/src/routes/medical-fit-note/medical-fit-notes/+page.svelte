@@ -107,9 +107,9 @@
         shared engine. Select a row to open the fit note.
       </p>
     </div>
-    <a href="/medical-fit-note/medical-fit-notes/new" class="button" data-variant="primary"
-      >New fit note</a
-    >
+    <a href="/medical-fit-note/medical-fit-notes/new" class="button" data-variant="primary">
+      New fit note
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

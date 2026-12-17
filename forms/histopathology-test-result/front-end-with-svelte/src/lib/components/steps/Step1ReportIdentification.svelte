@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { DateInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
@@ -28,6 +28,7 @@
   >
     <TextInput
       id="originatingRequestReference"
+      aria-describedby="originatingRequestReference-desc"
       label="Originating request reference"
       placeholder="e.g. REQ-2001"
       bind:value={d.originatingRequestReference}

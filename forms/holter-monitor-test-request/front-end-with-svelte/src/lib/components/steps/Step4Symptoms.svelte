@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import { CheckboxGroup, CheckboxInput } from '@lilydesignsystem/svelte-headless';
@@ -15,19 +15,18 @@
 
   <Field label="Symptoms present">
     <CheckboxGroup label="Symptoms present">
-      <label
-        ><CheckboxInput label="Palpitations" bind:checked={s.palpitations} /> Palpitations</label
-      >
-      <label
-        ><CheckboxInput label="Syncope / blackout" bind:checked={s.syncope} /> Syncope / blackout</label
-      >
-      <label
-        ><CheckboxInput label="Presyncope / near-syncope" bind:checked={s.presyncope} /> Presyncope /
-        near-syncope</label
-      >
-      <label
-        ><CheckboxInput label="Breathlessness" bind:checked={s.breathlessness} /> Breathlessness</label
-      >
+      <label>
+        <CheckboxInput label="Palpitations" bind:checked={s.palpitations} /> Palpitations
+      </label>
+      <label>
+        <CheckboxInput label="Syncope / blackout" bind:checked={s.syncope} /> Syncope / blackout
+      </label>
+      <label>
+        <CheckboxInput label="Presyncope / near-syncope" bind:checked={s.presyncope} /> Presyncope / near-syncope
+      </label>
+      <label>
+        <CheckboxInput label="Breathlessness" bind:checked={s.breathlessness} /> Breathlessness
+      </label>
     </CheckboxGroup>
   </Field>
 
@@ -36,7 +35,12 @@
     inputId="symptomFrequency"
     description="How often symptoms occur — determines the recommended monitor duration."
   >
-    <Select id="symptomFrequency" label="Symptom frequency" bind:value={s.symptomFrequency}>
+    <Select
+      id="symptomFrequency"
+      aria-describedby="symptomFrequency-desc"
+      label="Symptom frequency"
+      bind:value={s.symptomFrequency}
+    >
       <option value="">Select…</option>
       <option value="daily">Daily / near-daily</option>
       <option value="weekly">Weekly</option>

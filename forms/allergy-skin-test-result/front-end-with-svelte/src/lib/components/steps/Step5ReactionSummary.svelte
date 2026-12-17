@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { CheckboxGroup, CheckboxInput } from '@lilydesignsystem/svelte-headless';
   import Alert from '#lib/components/ui/Alert.svelte';
@@ -16,26 +16,26 @@
 
   <Field label="Structured reaction summary">
     <CheckboxGroup label="Structured reaction summary">
-      <label
-        ><CheckboxInput label="Positive reactions" bind:checked={d.positiveReactions} /> Positive reactions</label
-      >
-      <label
-        ><CheckboxInput
+      <label>
+        <CheckboxInput label="Positive reactions" bind:checked={d.positiveReactions} /> Positive reactions
+      </label>
+      <label>
+        <CheckboxInput
           label="Clinically relevant sensitisation confirmed"
           bind:checked={d.sensitisationConfirmed}
-        /> Clinically relevant sensitisation confirmed</label
-      >
-      <label
-        ><CheckboxInput label="Anaphylaxis during test" bind:checked={d.anaphylaxisDuringTest} /> Anaphylaxis
-        during test</label
-      >
-      <label
-        ><CheckboxInput label="All allergens negative" bind:checked={d.allNegative} /> All allergens negative</label
-      >
-      <label
-        ><CheckboxInput label="Test invalid / non-interpretable" bind:checked={d.testInvalid} /> Test
-        invalid / non-interpretable</label
-      >
+        /> Clinically relevant sensitisation confirmed
+      </label>
+      <label>
+        <CheckboxInput label="Anaphylaxis during test" bind:checked={d.anaphylaxisDuringTest} /> Anaphylaxis
+        during test
+      </label>
+      <label>
+        <CheckboxInput label="All allergens negative" bind:checked={d.allNegative} /> All allergens negative
+      </label>
+      <label>
+        <CheckboxInput label="Test invalid / non-interpretable" bind:checked={d.testInvalid} /> Test invalid
+        / non-interpretable
+      </label>
     </CheckboxGroup>
   </Field>
 

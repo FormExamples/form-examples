@@ -91,8 +91,10 @@
     <a
       href="/patient-reported-outcome-measures/patient-reported-outcome-measure-visits/new"
       class="button"
-      data-variant="primary">New visit</a
+      data-variant="primary"
     >
+      New visit
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

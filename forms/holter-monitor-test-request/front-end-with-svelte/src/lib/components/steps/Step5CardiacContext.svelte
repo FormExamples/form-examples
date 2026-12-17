@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import { CheckboxGroup, CheckboxInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -16,7 +16,12 @@
     inputId="knownArrhythmia"
     description="Any documented or suspected arrhythmia."
   >
-    <Select id="knownArrhythmia" label="Known arrhythmia" bind:value={k.knownArrhythmia}>
+    <Select
+      id="knownArrhythmia"
+      aria-describedby="knownArrhythmia-desc"
+      label="Known arrhythmia"
+      bind:value={k.knownArrhythmia}
+    >
       <option value="">None recorded</option>
       <option value="atrial-fibrillation">Atrial fibrillation</option>
       <option value="svt">Supraventricular tachycardia</option>
@@ -28,10 +33,10 @@
 
   <Field label="Red flags">
     <CheckboxGroup label="Red flags">
-      <label
-        ><CheckboxInput label="Recent stroke / TIA" bind:checked={k.recentStrokeTia} /> Recent stroke
-        / TIA</label
-      >
+      <label>
+        <CheckboxInput label="Recent stroke / TIA" bind:checked={k.recentStrokeTia} /> Recent stroke /
+        TIA
+      </label>
     </CheckboxGroup>
   </Field>
 

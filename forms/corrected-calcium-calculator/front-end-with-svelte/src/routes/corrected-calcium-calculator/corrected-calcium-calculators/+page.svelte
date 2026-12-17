@@ -97,8 +97,10 @@
     <a
       href="/corrected-calcium-calculator/corrected-calcium-calculators/new"
       class="button"
-      data-variant="primary">New calculation</a
+      data-variant="primary"
     >
+      New calculation
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

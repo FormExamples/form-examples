@@ -9,7 +9,7 @@
     //
     // Props:
     //   className — string, optional. CSS class name.
-    //   label — string, required. Accessible label for the radio group via aria-label.
+    //   label — string, optional when a <legend> inside or aria-labelledby names the group (P85-T24). Accessible label for the radio group via aria-label.
     //   children — Snippet, required. Radio button elements to render inside the fieldset.
     //   ...restProps — additional HTML attributes spread onto the <fieldset>.
     //
@@ -47,6 +47,7 @@
     //   - WAI-ARIA Radio Group Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/radiobutton/
     //   - WAI-ARIA Authoring Practices - Radio Group: https://www.w3.org/WAI/ARIA/apg/patterns/radio/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
 
@@ -56,12 +57,14 @@
         children,
         ...restProps
     }: {
-        /** Accessible label for the group. */
-        label: string;
+        /** Accessible label for the group. Optional when a <legend> inside or aria-labelledby names the group; an empty label renders no aria-label (tasks.md P85-T24). */
+        label?: string;
         /** Radio button elements. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["fieldset"], "label" | "children"> = $props();
+
+    // A <legend> written inside names the fieldset too (tasks.md P85-T24).
+    let element: HTMLFieldSetElement | undefined = $state();
 
     $effect(() =>
         warnMissingName(
@@ -69,15 +72,17 @@
             label,
             restProps["aria-label"],
             restProps["aria-labelledby"],
+            element?.querySelector(":scope > legend")?.textContent?.trim(),
         ),
     );
 </script>
 
 <!-- RedAmberGreenRadioGroup.svelte -->
 <fieldset
-    class={`red-amber-green-radio-group ${className}`}
+    bind:this={element}
+    class={["red-amber-green-radio-group", className]}
     role="radiogroup"
-    aria-label={label}
+    aria-label={label || undefined}
     {...restProps}
 >
     {@render children?.()}

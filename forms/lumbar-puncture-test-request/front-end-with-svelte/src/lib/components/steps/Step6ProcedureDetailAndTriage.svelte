@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import {
@@ -18,12 +18,12 @@
 
   <Field label="Opening pressure (manometry)">
     <CheckboxGroup label="Opening pressure (manometry)">
-      <label
-        ><CheckboxInput
+      <label>
+        <CheckboxInput
           label="Opening-pressure measurement required"
           bind:checked={d.openingPressureRequired}
-        /> Opening-pressure measurement required</label
-      >
+        /> Opening-pressure measurement required
+      </label>
     </CheckboxGroup>
   </Field>
 

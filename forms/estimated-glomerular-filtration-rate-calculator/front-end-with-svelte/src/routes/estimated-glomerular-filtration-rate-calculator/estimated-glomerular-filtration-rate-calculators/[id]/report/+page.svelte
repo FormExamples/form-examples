@@ -73,8 +73,10 @@
           onclick={() =>
             goto(
               `/estimated-glomerular-filtration-rate-calculator/estimated-glomerular-filtration-rate-calculators/${id}`
-            )}>Edit</Button
+            )}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -130,19 +132,19 @@
         <tbody>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">Serum creatinine</td>
-            <td class="py-2"
-              >{data.creatinine.serumCreatinine === null
+            <td class="py-2">
+              {data.creatinine.serumCreatinine === null
                 ? 'Not recorded'
-                : `${data.creatinine.serumCreatinine} µmol/L`}</td
-            >
+                : `${data.creatinine.serumCreatinine} µmol/L`}
+            </td>
           </tr>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">Serum creatinine (converted)</td>
-            <td class="py-2"
-              >{result.serumCreatinineMgDl === null
+            <td class="py-2">
+              {result.serumCreatinineMgDl === null
                 ? 'Not computed'
-                : `${result.serumCreatinineMgDl} mg/dL`}</td
-            >
+                : `${result.serumCreatinineMgDl} mg/dL`}
+            </td>
           </tr>
           <tr class="border-b border-base-200 font-semibold">
             <td class="py-2 pr-4">eGFR (CKD-EPI 2021 creatinine)</td>

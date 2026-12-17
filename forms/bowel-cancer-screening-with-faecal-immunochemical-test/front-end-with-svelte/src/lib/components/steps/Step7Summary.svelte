@@ -3,7 +3,7 @@
   import { gradeFit } from '#lib/engine/bowel-fit-grader.js';
   import { resultClassColor, resultClassLabel, managementActionLabel } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const n = assessment.data.note;
@@ -25,9 +25,9 @@
       >
         {resultClassLabel(grade.resultClass)}
       </span>
-      <strong class="text-base text-base-content"
-        >{managementActionLabel(grade.managementAction)}</strong
-      >
+      <strong class="text-base text-base-content">
+        {managementActionLabel(grade.managementAction)}
+      </strong>
     </span>
     {#if grade.symptomaticPathway}
       <p class="mt-2 text-sm font-semibold text-error">

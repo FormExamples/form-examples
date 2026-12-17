@@ -70,8 +70,9 @@
         <Button
           data-variant="secondary"
           onclick={() => goto(`/united-kingdom-maternity-certificate-mat-b1/${plural}/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>

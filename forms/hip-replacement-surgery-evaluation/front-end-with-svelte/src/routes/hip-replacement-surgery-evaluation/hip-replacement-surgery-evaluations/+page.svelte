@@ -5,7 +5,7 @@
   // sortable by clinical severity rather than alphabetically.
   import Alert from '#lib/components/ui/Alert.svelte';
   import { Button, TextInput } from '@lilydesignsystem/svelte-headless';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
   import { sampleEvaluations } from '#lib/data/sample-reports.js';
   import { CANDIDACY_LABELS } from '#lib/engine/grader.js';
@@ -162,8 +162,9 @@
                 : undefined}
             >
               {#if column.key}
-                <button type="button" onclick={() => toggleSort(column.key!)}>{column.label}</button
-                >
+                <button type="button" onclick={() => toggleSort(column.key!)}>
+                  {column.label}
+                </button>
               {:else}
                 {column.label}
               {/if}
@@ -180,12 +181,12 @@
             <td class="data-table-td">{row.bmi === null ? '—' : row.bmi}</td>
             <td class="data-table-td">{row.ohsTotal} / 48</td>
             <td class="data-table-td">{titleCase(row.ohsCategory)}</td>
-            <td class="data-table-td"
-              >{row.kellgrenLawrenceGrade === null ? '—' : row.kellgrenLawrenceGrade}</td
-            >
-            <td class="data-table-td"
-              >{CANDIDACY_LABELS[row.candidacy] ?? titleCase(row.candidacy)}</td
-            >
+            <td class="data-table-td">
+              {row.kellgrenLawrenceGrade === null ? '—' : row.kellgrenLawrenceGrade}
+            </td>
+            <td class="data-table-td">
+              {CANDIDACY_LABELS[row.candidacy] ?? titleCase(row.candidacy)}
+            </td>
             <td class="data-table-td">
               {row.flags.length === 0 ? '—' : row.flags.map((f) => titleCase(f)).join(', ')}
             </td>

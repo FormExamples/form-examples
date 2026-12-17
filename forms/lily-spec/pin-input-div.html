@@ -51,9 +51,15 @@
         publish();
       });
       root.addEventListener('keydown', function(e) {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
         var all = inputs();
         var index = all.indexOf(e.target);
         if (index < 0) return;
+        // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
+        var key = e.key;
+        if ((key === "ArrowLeft" || key === "ArrowRight") && getComputedStyle(e.target).direction === "rtl")
+            key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
         if (e.key === 'Backspace') {
           if (!e.target.value && index > 0) {
             all[index - 1].focus();
@@ -62,9 +68,9 @@
             e.target.value = '';
           }
           publish();
-        } else if (e.key === 'ArrowLeft' && index > 0) {
+        } else if (key === 'ArrowLeft' && index > 0) {
           all[index - 1].focus();
-        } else if (e.key === 'ArrowRight' && index < all.length - 1) {
+        } else if (key === 'ArrowRight' && index < all.length - 1) {
           all[index + 1].focus();
         }
       });

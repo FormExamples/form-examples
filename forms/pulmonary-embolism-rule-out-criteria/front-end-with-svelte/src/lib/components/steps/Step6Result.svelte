@@ -3,7 +3,7 @@
   import { calculatePercGrade } from '#lib/engine/perc-grader.js';
   import { classificationLabel, classificationColor } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const r = assessment.data.result;

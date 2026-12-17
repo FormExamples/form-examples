@@ -25,9 +25,9 @@
     </li>
     <li>
       <strong>{g.discrepancyCount}</strong> discrepancy(ies): {g.intentionalCount} intentional,
-      <strong class={g.unintentionalCount > 0 ? 'text-error' : 'text-success'}
-        >{g.unintentionalCount}</strong
-      > unintentional
+      <strong class={g.unintentionalCount > 0 ? 'text-error' : 'text-success'}>
+        {g.unintentionalCount}
+      </strong> unintentional
     </li>
   </ul>
 </div>

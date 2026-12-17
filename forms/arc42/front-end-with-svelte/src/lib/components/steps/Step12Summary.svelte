@@ -59,8 +59,10 @@
               ? 'text-success'
               : c === 'partial'
                 ? 'text-warning'
-                : 'text-error'}">{c}</span
+                : 'text-error'}"
           >
+            {c}
+          </span>
         </li>
       {/each}
     </ul>

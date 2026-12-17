@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { CheckboxGroup, CheckboxInput } from '@lilydesignsystem/svelte-headless';
   import { request } from '#lib/stores/request.svelte.js';
@@ -12,13 +12,13 @@
 
   <Field label="Risk factors">
     <CheckboxGroup label="Risk factors">
-      <label
-        ><CheckboxInput label="Diabetes (retinopathy risk)" bind:checked={d.diabetes} /> Diabetes (retinopathy
-        risk)</label
-      >
-      <label
-        ><CheckboxInput label="Known glaucoma" bind:checked={d.knownGlaucoma} /> Known glaucoma</label
-      >
+      <label>
+        <CheckboxInput label="Diabetes (retinopathy risk)" bind:checked={d.diabetes} /> Diabetes (retinopathy
+        risk)
+      </label>
+      <label>
+        <CheckboxInput label="Known glaucoma" bind:checked={d.knownGlaucoma} /> Known glaucoma
+      </label>
     </CheckboxGroup>
   </Field>
 </Fieldset>

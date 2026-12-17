@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // PostalCodeView component
     //
     // A headless display component that renders a postal or ZIP code as read-only
@@ -49,12 +50,11 @@
     }: {
         /** The postal code text to display. */
         text?: string;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["span"], "text"> = $props();
 </script>
 
 <!-- PostalCodeView.svelte -->
 <span
-    class={`postal-code-view ${className}`}
+    class={["postal-code-view", className]}
     {...restProps}>{text}</span
 >

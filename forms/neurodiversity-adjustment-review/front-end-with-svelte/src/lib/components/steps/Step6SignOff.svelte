@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { CheckboxGroup, CheckboxInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import Alert from '#lib/components/ui/Alert.svelte';
@@ -47,6 +47,7 @@
   <Field label="Notes" inputId="notes" description="Free-text notes accompanying the review.">
     <TextAreaInput
       id="notes"
+      aria-describedby="notes-desc"
       label="Notes"
       rows={3}
       placeholder="Any other notes about the review…"

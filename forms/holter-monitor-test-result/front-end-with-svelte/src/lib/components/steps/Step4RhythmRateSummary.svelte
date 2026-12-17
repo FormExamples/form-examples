@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -63,6 +63,7 @@
   >
     <NumberInput
       id="longestPauseSeconds"
+      aria-describedby="longestPauseSeconds-desc"
       label="Longest pause (seconds)"
       min={0}
       max={600}
@@ -78,6 +79,7 @@
   >
     <NumberInput
       id="ventricularEctopicPercent"
+      aria-describedby="ventricularEctopicPercent-desc"
       label="Ventricular ectopic burden (%)"
       min={0}
       max={100}
@@ -93,6 +95,7 @@
   >
     <NumberInput
       id="supraventricularEctopicPercent"
+      aria-describedby="supraventricularEctopicPercent-desc"
       label="Supraventricular ectopic burden (%)"
       min={0}
       max={100}

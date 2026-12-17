@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import Select from '#lib/components/ui/Select.svelte';
@@ -22,6 +22,7 @@
   >
     <NumberInput
       id="ventricularRateBpm"
+      aria-describedby="ventricularRateBpm-desc"
       label="Ventricular rate (bpm)"
       min={0}
       max={400}
@@ -51,6 +52,7 @@
   >
     <NumberInput
       id="prIntervalMs"
+      aria-describedby="prIntervalMs-desc"
       label="PR interval (ms)"
       min={0}
       max={1000}
@@ -66,6 +68,7 @@
   >
     <NumberInput
       id="qrsDurationMs"
+      aria-describedby="qrsDurationMs-desc"
       label="QRS duration (ms)"
       min={0}
       max={1000}

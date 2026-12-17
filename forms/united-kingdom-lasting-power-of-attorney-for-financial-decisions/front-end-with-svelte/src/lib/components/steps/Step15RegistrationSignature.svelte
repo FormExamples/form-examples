@@ -1,6 +1,6 @@
 <script lang="ts">
   import { store } from '#lib/stores/lpa.svelte.js';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import DateInput from '#lib/components/ui/DateInput.svelte';
   import SignaturePad from '#lib/components/ui/SignaturePad.svelte';
 

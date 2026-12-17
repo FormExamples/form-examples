@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -29,7 +29,13 @@
     required
     inputId="identification-ageBand"
   >
-    <Select id="identification-ageBand" label="Age band" required bind:value={p.ageBand}>
+    <Select
+      id="identification-ageBand"
+      aria-describedby="identification-ageBand-desc"
+      label="Age band"
+      required
+      bind:value={p.ageBand}
+    >
       <option value="">— Select —</option>
       <option value="14-49">14-49 (1 point)</option>
       <option value="50-64">50-64 (2 points)</option>
@@ -45,7 +51,13 @@
     required
     inputId="identification-sex"
   >
-    <Select id="identification-sex" label="Sex" required bind:value={p.sex}>
+    <Select
+      id="identification-sex"
+      aria-describedby="identification-sex-desc"
+      label="Sex"
+      required
+      bind:value={p.sex}
+    >
       <option value="">— Select —</option>
       <option value="male">Male (1 point)</option>
       <option value="female">Female (2 points)</option>

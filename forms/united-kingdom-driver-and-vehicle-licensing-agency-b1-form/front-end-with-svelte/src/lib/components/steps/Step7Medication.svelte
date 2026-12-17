@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, RadioGroup, TextInput } from '@lilydesignsystem/svelte-headless';
 
   const m = assessment.data.medication;
@@ -48,26 +48,26 @@
 
     <Field label="a) Does your medication make you drowsy or confused when driving?" required>
       <RadioGroup label="Drowsy?">
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="medMakesDrowsy"
             value="yes"
             bind:group={m.makesDrowsyOrConfused}
             required
-          /> Yes</label
-        >
-        <label
-          ><input
+          /> Yes
+        </label>
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="medMakesDrowsy"
             value="no"
             bind:group={m.makesDrowsyOrConfused}
             required
-          /> No</label
-        >
+          /> No
+        </label>
       </RadioGroup>
     </Field>
   {/if}

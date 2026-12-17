@@ -43,6 +43,7 @@
     // References:
     //   - Ant Design Statistic: https://ant.design/components/statistic
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -78,15 +79,26 @@
         asOf?: string;
         /** When the value was measured, in words ("Data as of 1 December 2024"); the as-of line renders only with it */
         asOfLabel?: string;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        | "class"
+        | "title"
+        | "value"
+        | "label"
+        | "prefix"
+        | "suffix"
+        | "change"
+        | "trend"
+        | "asOf"
+        | "asOfLabel"
+    > = $props();
 
     const ariaLabel = $derived(label ?? `${title}: ${value}`);
 </script>
 
 <!-- Statistic.svelte -->
 <div
-    class={`statistic ${className}`}
+    class={["statistic", className]}
     role="group"
     aria-label={ariaLabel}
     {...restProps}

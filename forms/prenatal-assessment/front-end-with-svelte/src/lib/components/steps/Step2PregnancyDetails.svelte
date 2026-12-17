@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import DateInput from '#lib/components/ui/DateInput.svelte';
   import Select from '#lib/components/ui/Select.svelte';
@@ -63,16 +63,17 @@
       bind:value={p.conceptionMethod}
     >
       <option value="">-- Select --</option>
-      {#each conceptionOptions as opt (opt.value)}<option value={opt.value}>{opt.label}</option
-        >{/each}
+      {#each conceptionOptions as opt (opt.value)}<option value={opt.value}>
+          {opt.label}
+        </option>{/each}
     </Select>
   </Field>
 
   <Field label="Multiple Gestation (twins, triplets, etc.)" required>
     <RadioGroup label="Multiple gestation">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="multipleGestation"
@@ -80,8 +81,8 @@
             bind:group={p.multipleGestation}
             required
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -89,8 +90,9 @@
   <Field label="Placenta Location" inputId="placentaLocation">
     <Select id="placentaLocation" label="Placenta location" bind:value={p.placentaLocation}>
       <option value="">-- Select --</option>
-      {#each placentaOptions as opt (opt.value)}<option value={opt.value}>{opt.label}</option
-        >{/each}
+      {#each placentaOptions as opt (opt.value)}<option value={opt.value}>
+          {opt.label}
+        </option>{/each}
     </Select>
   </Field>
 </Fieldset>

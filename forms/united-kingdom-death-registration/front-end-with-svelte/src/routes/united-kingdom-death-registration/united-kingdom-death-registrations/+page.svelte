@@ -67,8 +67,10 @@
     <a
       href="/united-kingdom-death-registration/united-kingdom-death-registrations/new"
       class="button"
-      data-variant="primary">New registration</a
+      data-variant="primary"
     >
+      New registration
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

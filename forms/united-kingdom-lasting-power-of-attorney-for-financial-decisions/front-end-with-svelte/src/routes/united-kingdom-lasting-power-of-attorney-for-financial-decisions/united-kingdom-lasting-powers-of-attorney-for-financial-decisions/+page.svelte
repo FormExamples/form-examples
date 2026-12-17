@@ -111,8 +111,10 @@
     <a
       href="/united-kingdom-lasting-power-of-attorney-for-financial-decisions/{plural}/new"
       class="button"
-      data-variant="primary">New LPA</a
+      data-variant="primary"
     >
+      New LPA
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

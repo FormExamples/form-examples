@@ -61,6 +61,7 @@
     //   - WAI-ARIA Disclosure Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/
     //   - WAI-ARIA Navigation Landmark: https://www.w3.org/WAI/ARIA/apd/practices/landmark-regions/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import { warnMissingName } from "../dev-warning";
 
@@ -74,8 +75,7 @@
         label: string;
         open?: boolean;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "label" | "open" | "children"> = $props();
 
     $effect(() => warnMissingName("HamburgerMenu", label, restProps["aria-labelledby"]));
 
@@ -85,7 +85,7 @@
 
 <!-- HamburgerMenu.svelte -->
 <div
-    class={`hamburger-menu ${className}`}
+    class={["hamburger-menu", className]}
     {...restProps}
 >
     <button

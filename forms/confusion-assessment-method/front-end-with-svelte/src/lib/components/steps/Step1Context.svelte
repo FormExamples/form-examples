@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -60,7 +60,13 @@
     required
     inputId="context-camVariant"
   >
-    <Select id="context-camVariant" label="Assessment variant" required bind:value={c.camVariant}>
+    <Select
+      id="context-camVariant"
+      aria-describedby="context-camVariant-desc"
+      label="Assessment variant"
+      required
+      bind:value={c.camVariant}
+    >
       <option value="">— Select —</option>
       <option value="cam">CAM (standard bedside)</option>
       <option value="cam-icu">CAM-ICU (ventilated / non-verbal)</option>

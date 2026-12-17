@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -62,7 +62,13 @@
     required
     inputId="context-meldVariant"
   >
-    <Select id="context-meldVariant" label="MELD instrument" required bind:value={c.meldVariant}>
+    <Select
+      id="context-meldVariant"
+      aria-describedby="context-meldVariant-desc"
+      label="MELD instrument"
+      required
+      bind:value={c.meldVariant}
+    >
       <option value="">— Select —</option>
       <option value="meld">MELD (original)</option>
       <option value="meld-na">MELD-Na (sodium-corrected)</option>

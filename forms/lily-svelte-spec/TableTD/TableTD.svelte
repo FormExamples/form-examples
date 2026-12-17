@@ -18,6 +18,7 @@
     // References:
     //   - HTML td element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/td
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -33,13 +34,12 @@
         rowSpan?: number;
         /** Cell content. */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["td"], "colSpan" | "rowSpan" | "children"> = $props();
 </script>
 
 <!-- TableTD.svelte -->
 <td
-    class={`table-td ${className}`}
+    class={["table-td", className]}
     colspan={colSpan || undefined}
     rowspan={rowSpan || undefined}
     {...restProps}

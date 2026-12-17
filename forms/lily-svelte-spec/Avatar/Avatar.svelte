@@ -51,6 +51,7 @@
     // References:
     //   - WAI-ARIA img role: https://www.w3.org/TR/wai-aria-1.2/#img
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -63,13 +64,12 @@
         alt: string;
         /** AvatarImage and/or AvatarText elements. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["span"], "alt" | "children"> = $props();
 </script>
 
 <!-- Avatar.svelte -->
 <span
-    class={`avatar ${className}`}
+    class={["avatar", className]}
     role="img"
     aria-label={alt}
     {...restProps}

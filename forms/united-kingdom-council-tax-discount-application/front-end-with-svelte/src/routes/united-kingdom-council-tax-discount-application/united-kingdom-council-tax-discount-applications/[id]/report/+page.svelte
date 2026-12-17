@@ -65,8 +65,10 @@
           onclick={() =>
             goto(
               `/united-kingdom-council-tax-discount-application/united-kingdom-council-tax-discount-applications/${id}`
-            )}>Edit</Button
+            )}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -144,9 +146,9 @@
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">Applicant</td>
             <td class="py-2 pr-4">{data.applicant.name || '—'}</td>
-            <td class="py-2 pr-4"
-              >{occupantStatusLabel(data.applicant.status || 'counted-adult')}</td
-            >
+            <td class="py-2 pr-4">
+              {occupantStatusLabel(data.applicant.status || 'counted-adult')}
+            </td>
             <td class="py-2">—</td>
           </tr>
           {#if data.household.othersLive !== 'no'}

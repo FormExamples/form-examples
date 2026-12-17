@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -16,7 +16,12 @@
     inputId="testQuality"
     description="Acceptability and repeatability of the manoeuvres."
   >
-    <Select id="testQuality" label="Test quality" bind:value={d.testQuality}>
+    <Select
+      id="testQuality"
+      aria-describedby="testQuality-desc"
+      label="Test quality"
+      bind:value={d.testQuality}
+    >
       <option value="">Select…</option>
       <option value="acceptable">Acceptable</option>
       <option value="sub-optimal">Sub-optimal</option>

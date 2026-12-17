@@ -27,9 +27,9 @@
         Browse screening episodes with their computed result class and management action, and filter
         by hub and result.
       </p>
-      <span class="mt-4 inline-block text-sm font-semibold text-primary"
-        >Open the dashboard &rarr;</span
-      >
+      <span class="mt-4 inline-block text-sm font-semibold text-primary">
+        Open the dashboard &rarr;
+      </span>
     </a>
   </div>
 

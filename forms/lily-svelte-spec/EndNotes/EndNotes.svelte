@@ -30,6 +30,7 @@
     // References:
     //   - MDN <section>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/section
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     let {
         class: className = "",
@@ -39,13 +40,12 @@
     }: {
         label: string;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["section"], "label" | "children"> = $props();
 </script>
 
 <!-- EndNotes.svelte -->
 <section
-    class={`end-notes ${className}`}
+    class={["end-notes", className]}
     aria-label={label}
     {...restProps}
 >

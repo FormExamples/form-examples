@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import Select from '#lib/components/ui/Select.svelte';
@@ -19,6 +19,7 @@
   >
     <NumberInput
       id="tumourSizeMm"
+      aria-describedby="tumourSizeMm-desc"
       label="Tumour size (mm)"
       min={0}
       max={500}

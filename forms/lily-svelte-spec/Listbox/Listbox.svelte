@@ -104,6 +104,7 @@
     // References:
     //   - WAI-ARIA Listbox Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/listbox/
 
+    import type { HTMLAttributes } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
     import { initialListboxState, listboxKeydown } from "./listbox-machine";
@@ -152,8 +153,22 @@
         onEscape?: () => void;
         /** Tab pressed, called before the key is processed (active-descendant mode). */
         onTabOut?: (event: KeyboardEvent) => void;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        HTMLAttributes<HTMLElement>,
+        | "baseClass"
+        | "as"
+        | "label"
+        | "children"
+        | "navigation"
+        | "ref"
+        | "activeIndex"
+        | "clamp"
+        | "typeahead"
+        | "pageSize"
+        | "onActivate"
+        | "onEscape"
+        | "onTabOut"
+    > = $props();
 
     $effect(() =>
         warnMissingName("Listbox", label, restProps["aria-label"], restProps["aria-labelledby"]),
@@ -173,7 +188,7 @@
             { activeIndex, typeahead: typeaheadState },
             event,
             {
-                labels: opts.map((option) => (option.textContent ?? "").trim()),
+                labels: opts.map((option) => option.textContent!.trim()),
                 focusedIndex: opts.indexOf(document.activeElement as HTMLElement),
                 now: Date.now(),
             },
@@ -197,7 +212,7 @@
 <!-- Listbox.svelte -->
 <svelte:element
     this={as}
-    class={`${baseClass} ${className}`}
+    class={[baseClass, className]}
     role="listbox"
     aria-label={label}
     tabindex={navigation === "active-descendant" ? -1 : undefined}

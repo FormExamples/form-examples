@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const t = assessment.data.treatmentHistory;
@@ -17,15 +17,15 @@
   <Field label="Previous surgery for this cancer?">
     <RadioGroup label="Previous surgery">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="prevSurgery"
             value={opt.value}
             bind:group={t.previousSurgery}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -44,15 +44,15 @@
   <Field label="Previous chemotherapy?">
     <RadioGroup label="Previous chemotherapy">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="prevChemo"
             value={opt.value}
             bind:group={t.previousChemotherapy}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -71,15 +71,15 @@
   <Field label="Previous radiation therapy?">
     <RadioGroup label="Previous radiation">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="prevRadiation"
             value={opt.value}
             bind:group={t.previousRadiation}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -98,15 +98,15 @@
   <Field label="Previous immunotherapy?">
     <RadioGroup label="Previous immunotherapy">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="prevImmuno"
             value={opt.value}
             bind:group={t.previousImmunotherapy}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -125,15 +125,15 @@
   <Field label="Previous targeted therapy?">
     <RadioGroup label="Previous targeted therapy">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="prevTargeted"
             value={opt.value}
             bind:group={t.previousTargetedTherapy}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -152,15 +152,15 @@
   <Field label="Clinical trial participation?">
     <RadioGroup label="Clinical trial">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="clinicalTrial"
             value={opt.value}
             bind:group={t.clinicalTrialParticipation}
-          />{opt.label}</label
-        >
+          />{opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

@@ -120,8 +120,10 @@
     <a
       href="/medical-renal-living-donor-request/medical-renal-living-donor-requests/new"
       class="button"
-      data-variant="primary">New request</a
+      data-variant="primary"
     >
+      New request
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

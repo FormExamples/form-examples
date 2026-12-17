@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import { DateInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -19,7 +19,13 @@
     required
     description="The genomic technology requested."
   >
-    <Select id="testType" label="Requested test type" bind:value={d.request.testType} required>
+    <Select
+      id="testType"
+      aria-describedby="testType-desc"
+      label="Requested test type"
+      bind:value={d.request.testType}
+      required
+    >
       <option value="">Select…</option>
       <option value="diagnostic-single-gene">Diagnostic single gene</option>
       <option value="gene-panel">Gene panel</option>
@@ -43,6 +49,7 @@
   >
     <Select
       id="primaryIndication"
+      aria-describedby="primaryIndication-desc"
       label="Primary indication"
       bind:value={d.request.primaryIndication}
       required
@@ -79,6 +86,7 @@
   >
     <DateInput
       id="requestedByDate"
+      aria-describedby="requestedByDate-desc"
       label="Requested-by date"
       bind:value={d.request.requestedByDate}
     />

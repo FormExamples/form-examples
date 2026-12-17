@@ -32,6 +32,7 @@
     // References:
     //   - MDN <section>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/section
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     let {
         class: className = "",
@@ -41,13 +42,12 @@
     }: {
         label?: string;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["section"], "label" | "children"> = $props();
 </script>
 
 <!-- Hero.svelte -->
 <section
-    class={`hero ${className}`}
+    class={["hero", className]}
     aria-label={label}
     {...restProps}
 >

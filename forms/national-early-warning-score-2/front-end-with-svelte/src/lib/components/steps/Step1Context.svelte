@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -59,7 +59,13 @@
     description="Scale 2 is only for a prescribed 88-92% target (e.g. hypercapnic respiratory failure) and must be endorsed by a competent clinician."
     inputId="context-spo2Scale"
   >
-    <Select id="context-spo2Scale" label="SpO2 scale in use" required bind:value={c.spo2Scale}>
+    <Select
+      id="context-spo2Scale"
+      aria-describedby="context-spo2Scale-desc"
+      label="SpO2 scale in use"
+      required
+      bind:value={c.spo2Scale}
+    >
       <option value="">— Select —</option>
       <option value="scale-1">Scale 1 — default target (&ge; 96%)</option>
       <option value="scale-2">Scale 2 — target 88-92%</option>

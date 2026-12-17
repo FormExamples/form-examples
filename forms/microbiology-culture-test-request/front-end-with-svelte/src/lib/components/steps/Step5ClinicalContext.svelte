@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import {
@@ -53,16 +53,16 @@
   <Field label="Clinical factors">
     <CheckboxGroup label="Clinical factors">
       <label><CheckboxInput label="Fever" bind:checked={d.fever} /> Fever</label>
-      <label
-        ><CheckboxInput label="Currently on antibiotics" bind:checked={d.currentAntibiotics} /> Currently
-        on antibiotics</label
-      >
-      <label
-        ><CheckboxInput label="Recent travel" bind:checked={d.recentTravel} /> Recent travel</label
-      >
-      <label
-        ><CheckboxInput label="Immunocompromised" bind:checked={d.immunocompromised} /> Immunocompromised</label
-      >
+      <label>
+        <CheckboxInput label="Currently on antibiotics" bind:checked={d.currentAntibiotics} /> Currently
+        on antibiotics
+      </label>
+      <label>
+        <CheckboxInput label="Recent travel" bind:checked={d.recentTravel} /> Recent travel
+      </label>
+      <label>
+        <CheckboxInput label="Immunocompromised" bind:checked={d.immunocompromised} /> Immunocompromised
+      </label>
     </CheckboxGroup>
   </Field>
 
@@ -74,6 +74,7 @@
     >
       <TextInput
         id="antibioticName"
+        aria-describedby="antibioticName-desc"
         label="Antibiotic name"
         placeholder="e.g. co-amoxiclav"
         bind:value={d.antibioticName}

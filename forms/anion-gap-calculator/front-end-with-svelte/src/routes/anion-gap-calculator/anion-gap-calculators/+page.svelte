@@ -100,9 +100,9 @@
         row to open the assessment.
       </p>
     </div>
-    <a href="/anion-gap-calculator/anion-gap-calculators/new" class="button" data-variant="primary"
-      >New calculation</a
-    >
+    <a href="/anion-gap-calculator/anion-gap-calculators/new" class="button" data-variant="primary">
+      New calculation
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

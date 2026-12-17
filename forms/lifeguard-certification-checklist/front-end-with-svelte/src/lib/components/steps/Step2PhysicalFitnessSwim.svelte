@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import TriStateField from '#lib/components/ui/TriStateField.svelte';
 
@@ -18,6 +18,7 @@
   >
     <NumberInput
       id="swim50mTimeSeconds"
+      aria-describedby="swim50mTimeSeconds-desc"
       label="50 m swim time in seconds"
       min={0}
       step="0.1"
@@ -38,6 +39,7 @@
   >
     <NumberInput
       id="surfaceDiveDepthMetres"
+      aria-describedby="surfaceDiveDepthMetres-desc"
       label="Surface dive depth in metres"
       min={0}
       step="0.1"
@@ -57,6 +59,7 @@
   >
     <NumberInput
       id="swim200mTimeSeconds"
+      aria-describedby="swim200mTimeSeconds-desc"
       label="200 m swim time in seconds"
       min={0}
       step="1"

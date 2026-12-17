@@ -77,8 +77,10 @@
     <a
       href="/recommended-summary-plan-for-emergency-care-and-treatment/plans/new"
       class="button"
-      data-variant="primary">New plan</a
+      data-variant="primary"
     >
+      New plan
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

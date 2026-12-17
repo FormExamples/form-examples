@@ -41,6 +41,7 @@
     //   - Headless: no CSS, no inline styles; no animation (the selected option is centred instantly).
     //   - No hardcoded user-facing strings.
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { untrack } from "svelte";
     import { warnMissingName } from "../dev-warning";
     import {
@@ -90,8 +91,19 @@
         form?: string;
         /** Called once when the selection changes. */
         onChange?: (value: string) => void;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        | "label"
+        | "options"
+        | "value"
+        | "loop"
+        | "pageSize"
+        | "disabled"
+        | "orientation"
+        | "name"
+        | "form"
+        | "onChange"
+    > = $props();
 
     $effect(() =>
         warnMissingName(
@@ -121,7 +133,9 @@
 
     function onkeydown(event: KeyboardEvent): void {
         if (disabled) return;
-        const move = wheelMoveKey(event.key, orientation, list ? isWheelRtl(list) : false);
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        const move = wheelMoveKey(event.key, orientation, isWheelRtl(list!));
         if (move) {
             event.preventDefault();
             select(nextWheelIndex(options, selectedIndex, move, { loop, pageSize }));
@@ -145,16 +159,16 @@
     // Keep the selected option centred in the list. Only the list scrolls (never the page), and instantly: no animation.
     function centre(): void {
         const index = selectedIndex;
-        if (!list || index < 0) return;
-        const option = list.querySelector<HTMLElement>(`[data-index="${index}"]`);
-        if (!option) return;
+        if (index < 0) return;
+        const el = list!;
+        const option = el.querySelector<HTMLElement>(`[data-index="${index}"]`)!;
         // Scroll the list directly rather than call `scrollIntoView`, which can also scroll the page. Moving by the distance between
         // the two middles works on either axis and in right-to-left, where `scrollLeft` counts from the right.
-        const box = list.getBoundingClientRect();
+        const box = el.getBoundingClientRect();
         const row = option.getBoundingClientRect();
         if (orientation === "horizontal")
-            list.scrollLeft += row.left + row.width / 2 - (box.left + box.width / 2);
-        else list.scrollTop += row.top + row.height / 2 - (box.top + box.height / 2);
+            el.scrollLeft += row.left + row.width / 2 - (box.left + box.width / 2);
+        else el.scrollTop += row.top + row.height / 2 - (box.top + box.height / 2);
     }
     $effect(() => {
         void [list, selectedIndex, orientation];
@@ -163,8 +177,7 @@
 
     // Scrolling chooses: when the user turns the wheel and it settles, the option in the middle becomes the value.
     $effect(() => {
-        if (!list) return;
-        return watchWheelScroll(list, {
+        return watchWheelScroll(list!, {
             options: () => options,
             selected: () => selectedIndex,
             orientation: () => orientation,
@@ -201,7 +214,7 @@
 
 <!-- WheelPicker.svelte -->
 <div
-    class={`wheel-picker ${className}`}
+    class={["wheel-picker", className]}
     {...restProps}
 >
     <div

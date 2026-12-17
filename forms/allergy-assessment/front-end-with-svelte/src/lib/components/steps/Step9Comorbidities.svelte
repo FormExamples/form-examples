@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -20,16 +20,16 @@
   <Field label="Do you have asthma?">
     <RadioGroup label="Asthma">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="asthma"
             value={opt.value}
             bind:group={c.asthma}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -47,16 +47,16 @@
   <Field label="Do you have eczema (atopic dermatitis)?">
     <RadioGroup label="Eczema">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="eczema"
             value={opt.value}
             bind:group={c.eczema}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -74,16 +74,16 @@
   <Field label="Do you have rhinitis (allergic or non-allergic)?">
     <RadioGroup label="Rhinitis">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="rhinitis"
             value={opt.value}
             bind:group={c.rhinitis}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -106,16 +106,16 @@
   <Field label="Do you have eosinophilic oesophagitis?">
     <RadioGroup label="Eosinophilic oesophagitis">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="eoe"
             value={opt.value}
             bind:group={c.eosinophilicOesophagitis}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -123,16 +123,16 @@
   <Field label="Do you have a mast cell disorder?">
     <RadioGroup label="Mast cell disorder">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="mastCell"
             value={opt.value}
             bind:group={c.mastCellDisorders}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -150,16 +150,16 @@
   <Field label="Has your allergy affected your mental health?">
     <RadioGroup label="Mental health impact">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="mentalHealth"
             value={opt.value}
             bind:group={c.mentalHealthImpact}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

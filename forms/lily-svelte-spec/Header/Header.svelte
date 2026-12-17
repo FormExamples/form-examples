@@ -51,6 +51,7 @@
     //   - MDN header element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/header
     //   - WAI-ARIA Banner Landmark: https://www.w3.org/WAI/ARIA/apd/practices/landmark-regions/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -61,13 +62,12 @@
     }: {
         label?: string;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["header"], "label" | "children"> = $props();
 </script>
 
 <!-- Header.svelte -->
 <header
-    class={`header ${className}`}
+    class={["header", className]}
     aria-label={label}
     {...restProps}
 >

@@ -8,7 +8,7 @@
     ratingValue
   } from '#lib/engine/zarit-rules.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const n = assessment.data.note;
@@ -40,9 +40,9 @@
         {bandLabel(grade.burdenBand)}
       </span>
       {#if missing > 0}
-        <span class="text-sm text-base-content/60"
-          >({missing} active item{missing === 1 ? '' : 's'} still unanswered)</span
-        >
+        <span class="text-sm text-base-content/60">
+          ({missing} active item{missing === 1 ? '' : 's'} still unanswered)
+        </span>
       {/if}
     </span>
   </Field>

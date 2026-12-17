@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // Progress component
     //
     // A headless progress indicator using the native HTML <progress> element with
@@ -62,13 +63,12 @@
         value?: number;
         /** Maximum value. */
         max?: number;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["progress"], "label" | "value" | "max"> = $props();
 </script>
 
 <!-- Progress.svelte -->
 <progress
-    class={`progress ${className}`}
+    class={["progress", className]}
     aria-label={label}
     {value}
     {max}

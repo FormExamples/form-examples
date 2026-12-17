@@ -65,8 +65,10 @@
           onclick={() =>
             goto(
               `/medical-certificate-of-cause-of-death/medical-certificates-of-cause-of-death/${id}`
-            )}>Edit</Button
+            )}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>

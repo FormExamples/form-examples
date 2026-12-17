@@ -13,8 +13,8 @@ A Svelte 5 structural wrapper that renders `<tr class="gantt-table-tr ...">{chil
 
 ## When to use it
 
-- Inside `GanttTableHead` for header rows containing `<th>` column labels.
-- Inside `GanttTableBody` for task rows that mix `<th>` task labels with `GanttTableTD` time-period cells.
+- Inside `GanttTableThead` for header rows containing `<th>` column labels.
+- Inside `GanttTableTbody` for task rows that mix `<th>` task labels with `GanttTableTD` time-period cells.
 - Inside `GanttTableTfoot` for summary rows.
 
 ## When not to use it
@@ -24,7 +24,7 @@ A Svelte 5 structural wrapper that renders `<tr class="gantt-table-tr ...">{chil
 
 ## How to use it
 
-Place inside `GanttTableHead`, `GanttTableBody`, or `GanttTableTfoot`. Add cells as children.
+Place inside `GanttTableThead`, `GanttTableTbody`, or `GanttTableTfoot`. Add cells as children.
 
 ## Props
 
@@ -117,7 +117,7 @@ Place inside `GanttTableHead`, `GanttTableBody`, or `GanttTableTfoot`. Add cells
 ## Related components
 
 - `GanttTable` - parent grid.
-- `GanttTableHead` / `GanttTableBody` / `GanttTableTfoot` - structural sections.
+- `GanttTableThead` / `GanttTableTbody` / `GanttTableTfoot` - structural sections.
 - `GanttTableTD` - time-period data cell with active/selected state.
 - `GanttTableTH` - column definition element.
 - `DataTableRow`, `CalendarTableRow`, `KanbanTableRow`, `TableRow` - row variants in other table families.

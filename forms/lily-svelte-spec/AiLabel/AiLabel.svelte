@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // AiLabel component
     //
     // A headless inline indicator that communicates the presence of AI-generated
@@ -47,13 +48,12 @@
         label?: string;
         /** Visible text displayed. */
         text: string;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["span"], "label" | "text"> = $props();
 </script>
 
 <!-- AiLabel.svelte -->
 <span
-    class={`ai-label ${className}`}
+    class={["ai-label", className]}
     role="img"
     aria-label={label}
     {...restProps}>{text}</span

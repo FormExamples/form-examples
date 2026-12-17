@@ -1,7 +1,7 @@
 <script lang="ts">
   import { store } from '#lib/stores/fitnote.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
 
   const p = store.data.patient;
@@ -22,7 +22,12 @@
       description="Ten-digit identifier, optionally formatted with spaces."
       inputId="patient-nhs"
     >
-      <TextInput id="patient-nhs" label="NHS number" bind:value={p.unitedKingdomNhsNumber} />
+      <TextInput
+        id="patient-nhs"
+        aria-describedby="patient-nhs-desc"
+        label="NHS number"
+        bind:value={p.unitedKingdomNhsNumber}
+      />
     </Field>
     <Field label="Postcode" inputId="patient-postcode">
       <TextInput id="patient-postcode" label="Postcode" bind:value={p.postcode} />

@@ -83,8 +83,10 @@
     <a
       href="/medical-certificate-of-cause-of-death/medical-certificates-of-cause-of-death/new"
       class="button"
-      data-variant="primary">New certificate</a
+      data-variant="primary"
     >
+      New certificate
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

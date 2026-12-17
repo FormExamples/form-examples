@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import RadioGroup from '#lib/components/ui/RadioGroup.svelte';
@@ -34,6 +34,7 @@
   >
     <NumberInput
       id="edinburghScore"
+      aria-describedby="edinburghScore-desc"
       label="EPDS score"
       min={0}
       max={30}
@@ -52,16 +53,16 @@
   <Field label="Do you have a support system (partner, family, friends)?">
     <RadioGroup label="Support system">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="supportSystem"
             value={opt.value}
             bind:group={m.supportSystem}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -69,16 +70,16 @@
   <Field label="Domestic violence screening: Do you feel safe at home?">
     <RadioGroup label="Safety at home">
       {#each safetyOptions as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="domesticViolenceScreen"
             value={opt.value}
             bind:group={m.domesticViolenceScreen}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
   import DateInput from '#lib/components/ui/DateInput.svelte';
@@ -20,12 +20,12 @@
     <Select id="ceremony-ceremonyType" label="Type of ceremony" bind:value={v.ceremonyType}>
       <option value="">— Select —</option>
       <option value="civil-register-office">Civil ceremony at a register office</option>
-      <option value="civil-approved-premises"
-        >Civil ceremony at approved premises (hotel, stately home, etc.)</option
-      >
-      <option value="religious-registered-building"
-        >Religious ceremony in a registered building</option
-      >
+      <option value="civil-approved-premises">
+        Civil ceremony at approved premises (hotel, stately home, etc.)
+      </option>
+      <option value="religious-registered-building">
+        Religious ceremony in a registered building
+      </option>
       <option value="anglican">Church of England or Church in Wales ceremony</option>
     </Select>
   </Field>

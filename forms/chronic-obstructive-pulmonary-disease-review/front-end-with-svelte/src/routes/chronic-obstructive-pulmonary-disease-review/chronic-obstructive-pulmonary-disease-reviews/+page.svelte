@@ -107,8 +107,10 @@
     <a
       href="/chronic-obstructive-pulmonary-disease-review/{plural}/new"
       class="button"
-      data-variant="primary">New review</a
+      data-variant="primary"
     >
+      New review
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

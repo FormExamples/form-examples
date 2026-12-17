@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
   import MedicationEntry from '#lib/components/ui/MedicationEntry.svelte';
@@ -30,16 +30,16 @@
   <Field label="Syringe driver in use?">
     <RadioGroup label="Syringe driver in use?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="syringeDriverInUse"
             value={opt.value}
             bind:group={d.syringeDriverInUse}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -58,16 +58,16 @@
   <Field label="Anticipatory medications prescribed?">
     <RadioGroup label="Anticipatory medications prescribed?">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="anticipatoryMedsPrescribed"
             value={opt.value}
             bind:group={d.anticipatoryMedsPrescribed}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>

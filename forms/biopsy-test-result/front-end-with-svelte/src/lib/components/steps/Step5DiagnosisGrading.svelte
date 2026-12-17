@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import {
@@ -31,13 +31,13 @@
 
   <Field label="Malignancy and invasion">
     <CheckboxGroup label="Malignancy and invasion">
-      <label
-        ><CheckboxInput label="Malignancy present" bind:checked={d.malignancyPresent} /> Malignancy present</label
-      >
-      <label
-        ><CheckboxInput label="Lymphovascular invasion" bind:checked={d.lymphovascularInvasion} /> Lymphovascular
-        invasion</label
-      >
+      <label>
+        <CheckboxInput label="Malignancy present" bind:checked={d.malignancyPresent} /> Malignancy present
+      </label>
+      <label>
+        <CheckboxInput label="Lymphovascular invasion" bind:checked={d.lymphovascularInvasion} /> Lymphovascular
+        invasion
+      </label>
     </CheckboxGroup>
   </Field>
 

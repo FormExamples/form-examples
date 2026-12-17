@@ -64,8 +64,9 @@
         <Button
           data-variant="secondary"
           onclick={() => goto(`/four-a-test-for-delirium/four-a-test-for-deliriums/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -129,8 +130,10 @@
               <span
                 class="rounded-full border px-2 py-0.5 text-xs font-bold {pointColor(
                   result.item1Score
-                )}">{result.item1Score} / 4</span
+                )}"
               >
+                {result.item1Score} / 4
+              </span>
             </td>
           </tr>
           <tr class="border-b border-base-200">
@@ -140,20 +143,25 @@
               <span
                 class="rounded-full border px-2 py-0.5 text-xs font-bold {pointColor(
                   result.item2Score
-                )}">{result.item2Score} / 2</span
+                )}"
               >
+                {result.item2Score} / 2
+              </span>
             </td>
           </tr>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">3. Attention (months backwards)</td>
-            <td class="py-2 pr-4">{attentionLabel(data.item3.attentionMonths) || 'Not recorded'}</td
-            >
+            <td class="py-2 pr-4">
+              {attentionLabel(data.item3.attentionMonths) || 'Not recorded'}
+            </td>
             <td class="py-2">
               <span
                 class="rounded-full border px-2 py-0.5 text-xs font-bold {pointColor(
                   result.item3Score
-                )}">{result.item3Score} / 2</span
+                )}"
               >
+                {result.item3Score} / 2
+              </span>
             </td>
           </tr>
           <tr class="border-b border-base-200">
@@ -163,8 +171,10 @@
               <span
                 class="rounded-full border px-2 py-0.5 text-xs font-bold {pointColor(
                   result.item4Score
-                )}">{result.item4Score} / 4</span
+                )}"
               >
+                {result.item4Score} / 4
+              </span>
             </td>
           </tr>
         </tbody>

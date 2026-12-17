@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -12,9 +12,9 @@
 
 <Fieldset legend="9. Diagnostic Imaging">
   <p class="hint">
-    Weight-bearing X-ray with the Kellgren-Lawrence grade per compartment (Kellgren &amp; Lawrence, <em
-      >Ann Rheum Dis</em
-    > 1957), plus MRI and CT where performed.
+    Weight-bearing X-ray with the Kellgren-Lawrence grade per compartment (Kellgren &amp; Lawrence, <em>
+      Ann Rheum Dis
+    </em> 1957), plus MRI and CT where performed.
   </p>
 
   <Field label="Weight-bearing X-ray performed" inputId="imaging-weightBearingXrayPerformed">

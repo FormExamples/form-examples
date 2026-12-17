@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import Select from '#lib/components/ui/Select.svelte';
@@ -37,10 +37,20 @@
   <h3 class="step-subhead">Air Conduction Thresholds</h3>
   <div class="field-grid">
     <Field label="Air Conduction Right" inputId="airCondRight" description="frequency:dB pairs">
-      <TextInput id="airCondRight" label="Air Conduction Right" bind:value={a.airConductionRight} />
+      <TextInput
+        id="airCondRight"
+        aria-describedby="airCondRight-desc"
+        label="Air Conduction Right"
+        bind:value={a.airConductionRight}
+      />
     </Field>
     <Field label="Air Conduction Left" inputId="airCondLeft" description="frequency:dB pairs">
-      <TextInput id="airCondLeft" label="Air Conduction Left" bind:value={a.airConductionLeft} />
+      <TextInput
+        id="airCondLeft"
+        aria-describedby="airCondLeft-desc"
+        label="Air Conduction Left"
+        bind:value={a.airConductionLeft}
+      />
     </Field>
   </div>
 

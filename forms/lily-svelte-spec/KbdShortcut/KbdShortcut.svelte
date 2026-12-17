@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // KbdShortcut component
     //
     // A headless keyboard shortcut: an outer <kbd> holding one inner <kbd> per key,
@@ -37,13 +38,12 @@
         separator?: string;
         /** Spoken form, read instead of the visible keys. */
         label?: string;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["kbd"], "keys" | "separator" | "label"> = $props();
 </script>
 
 <!-- KbdShortcut.svelte -->
 <kbd
-    class={`kbd-shortcut ${className}`}
+    class={["kbd-shortcut", className]}
     {...restProps}
 >
     {#if label}<span class="screen-reader-span">{`${label} `}</span>{/if}{#each keys as key, i (i)}

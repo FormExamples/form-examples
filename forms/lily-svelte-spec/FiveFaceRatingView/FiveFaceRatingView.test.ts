@@ -30,4 +30,9 @@ describe("FiveFaceRatingView", () => {
         render(Subject, { props: { value: 1, label: "R", "data-testid": "fv" } });
         expect(screen.getByTestId("fv")).toBeTruthy();
     });
+
+    test("renders empty text when value is outside labels range", () => {
+        render(Subject, { props: { value: 0, label: "Unrated" } });
+        expect(screen.getByRole("img", { name: "Unrated" }).textContent?.trim()).toBe("");
+    });
 });

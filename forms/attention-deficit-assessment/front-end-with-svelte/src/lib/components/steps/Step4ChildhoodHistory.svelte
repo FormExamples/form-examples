@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -21,8 +21,8 @@
   >
     <RadioGroup label="Childhood symptoms">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="childhoodSymptoms"
@@ -30,8 +30,8 @@
             bind:group={ch.childhoodSymptoms}
             required
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -63,16 +63,16 @@
   <Field label="Were there any behavioural reports from teachers or school?">
     <RadioGroup label="Behavioural reports">
       {#each yesNo as opt (opt.value)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             class="radio-input"
             name="behaviouralReports"
             value={opt.value}
             bind:group={ch.behaviouralReports}
           />
-          {opt.label}</label
-        >
+          {opt.label}
+        </label>
       {/each}
     </RadioGroup>
   </Field>
@@ -90,26 +90,26 @@
 
   <Field label="Did these symptoms begin before age 12?" required>
     <RadioGroup label="Onset before age 12">
-      <label
-        ><input
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="onsetBeforeAge12"
           value="yes"
           bind:group={ch.onsetBeforeAge12}
           required
-        /> Yes</label
-      >
-      <label
-        ><input
+        /> Yes
+      </label>
+      <label>
+        <input
           type="radio"
           class="radio-input"
           name="onsetBeforeAge12"
           value="no"
           bind:group={ch.onsetBeforeAge12}
           required
-        /> No / Unsure</label
-      >
+        /> No / Unsure
+      </label>
     </RadioGroup>
   </Field>
 </Fieldset>

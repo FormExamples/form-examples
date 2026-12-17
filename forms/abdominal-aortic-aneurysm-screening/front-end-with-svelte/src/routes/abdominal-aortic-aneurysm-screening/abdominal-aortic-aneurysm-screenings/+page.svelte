@@ -81,8 +81,10 @@
     <a
       href="/abdominal-aortic-aneurysm-screening/abdominal-aortic-aneurysm-screenings/new"
       class="button"
-      data-variant="primary">New scan</a
+      data-variant="primary"
     >
+      New scan
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

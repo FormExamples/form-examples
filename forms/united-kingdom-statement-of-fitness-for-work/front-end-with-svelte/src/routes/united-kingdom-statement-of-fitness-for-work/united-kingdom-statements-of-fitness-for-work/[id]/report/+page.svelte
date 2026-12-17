@@ -63,8 +63,9 @@
         <Button
           data-variant="secondary"
           onclick={() => goto(`/united-kingdom-statement-of-fitness-for-work/${plural}/${id}`)}
-          >Edit</Button
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>

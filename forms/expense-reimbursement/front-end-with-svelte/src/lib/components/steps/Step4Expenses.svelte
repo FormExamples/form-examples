@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import { createDefaultItem, EXPENSE_CATEGORIES } from '#lib/engine/defaults.js';
@@ -140,15 +140,15 @@
       </Field>
 
       <CheckboxGroup label="Receipt and approval">
-        <label
-          ><CheckboxInput label="Receipt attached" bind:checked={item.receiptAttached} /> Receipt attached</label
-        >
-        <label
-          ><CheckboxInput
+        <label>
+          <CheckboxInput label="Receipt attached" bind:checked={item.receiptAttached} /> Receipt attached
+        </label>
+        <label>
+          <CheckboxInput
             label="My manager approved this in advance"
             bind:checked={item.priorApprovalObtained}
-          /> My manager approved this in advance</label
-        >
+          /> My manager approved this in advance
+        </label>
       </CheckboxGroup>
     </div>
   {/each}

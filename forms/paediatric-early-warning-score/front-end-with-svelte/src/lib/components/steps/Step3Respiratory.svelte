@@ -3,7 +3,7 @@
   import { computeSubscores } from '#lib/engine/pews-grader.js';
   import { subscoreColor } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -33,6 +33,7 @@
   >
     <NumberInput
       id="respiratory-respiratoryRate"
+      aria-describedby="respiratory-respiratoryRate-desc"
       label="Respiratory rate"
       min={0}
       max={120}
@@ -58,6 +59,7 @@
   >
     <Select
       id="respiratory-respiratoryEffort"
+      aria-describedby="respiratory-respiratoryEffort-desc"
       label="Respiratory effort / recession"
       bind:value={r.respiratoryEffort}
     >
@@ -76,6 +78,7 @@
   >
     <NumberInput
       id="respiratory-oxygenSaturation"
+      aria-describedby="respiratory-oxygenSaturation-desc"
       label="Oxygen saturation"
       min={50}
       max={100}
@@ -101,6 +104,7 @@
   >
     <Select
       id="respiratory-supplementalOxygen"
+      aria-describedby="respiratory-supplementalOxygen-desc"
       label="Supplemental oxygen"
       bind:value={r.supplementalOxygen}
     >

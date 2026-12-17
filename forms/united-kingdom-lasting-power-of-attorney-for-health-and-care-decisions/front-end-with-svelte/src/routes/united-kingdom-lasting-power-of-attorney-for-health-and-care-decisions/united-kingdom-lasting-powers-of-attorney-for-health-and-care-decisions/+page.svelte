@@ -99,8 +99,10 @@
     <a
       href="/united-kingdom-lasting-power-of-attorney-for-health-and-care-decisions/{plural}/new"
       class="button"
-      data-variant="primary">New application</a
+      data-variant="primary"
     >
+      New application
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

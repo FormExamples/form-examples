@@ -64,9 +64,9 @@
         {/if}
         <Button data-variant="primary" onclick={downloadPDF}>Download PDF</Button>
         <Button data-variant="secondary" onclick={() => window.print()}>Print</Button>
-        <Button data-variant="secondary" onclick={() => goto(`/soap-note/soap-notes/${id}`)}
-          >Edit</Button
-        >
+        <Button data-variant="secondary" onclick={() => goto(`/soap-note/soap-notes/${id}`)}>
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -123,8 +123,10 @@
                 <span
                   class="rounded-full border px-2 py-0.5 text-xs font-bold {presentColor(
                     s.present
-                  )}">{s.present ? 'Present' : 'Absent'}</span
+                  )}"
                 >
+                  {s.present ? 'Present' : 'Absent'}
+                </span>
               </td>
             </tr>
           {/each}

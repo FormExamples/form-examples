@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const p = assessment.data.productivityActivities;
@@ -39,16 +39,16 @@
     <Field label={area.label} description={area.desc} required>
       <RadioGroup label={`${area.label} difficulty`}>
         {#each difficultyOptions as opt (opt.value)}
-          <label
-            ><input
+          <label>
+            <input
               type="radio"
               class="radio-input"
               name={`${area.key}Difficulty`}
               value={opt.value}
               bind:group={p[area.key].difficulty}
               required
-            />{opt.label}</label
-          >
+            />{opt.label}
+          </label>
         {/each}
       </RadioGroup>
     </Field>

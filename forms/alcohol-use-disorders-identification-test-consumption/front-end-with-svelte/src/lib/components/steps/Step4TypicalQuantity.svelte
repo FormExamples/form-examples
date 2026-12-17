@@ -3,7 +3,7 @@
   import { calculateAuditcGrade } from '#lib/engine/auditc-grader.js';
   import { pointColor, QUANTITY_OPTIONS } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup } from '@lilydesignsystem/svelte-headless';
 
   const items = assessment.data.items;

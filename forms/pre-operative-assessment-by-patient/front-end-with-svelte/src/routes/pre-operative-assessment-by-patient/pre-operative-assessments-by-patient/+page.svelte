@@ -97,8 +97,10 @@
     <a
       href="/pre-operative-assessment-by-patient/pre-operative-assessments-by-patient/new"
       class="button"
-      data-variant="primary">New assessment</a
+      data-variant="primary"
     >
+      New assessment
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

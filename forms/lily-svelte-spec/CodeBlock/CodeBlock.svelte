@@ -28,10 +28,13 @@
     //
     // Claude rules:
     //   - Headless: no CSS, no styles -- consumer provides all styling
+    //   - Nothing between the <pre> tags and the children: a <pre> keeps whitespace, so the template's own newline and
+    //     indent showed in the code (reported 2026-12-15 against 0.13.1)
     //
     // References:
     //   - MDN <pre>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/pre
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     let {
         class: className = "",
@@ -41,15 +44,12 @@
     }: {
         label?: string;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["pre"], "label" | "children"> = $props();
 </script>
 
 <!-- CodeBlock.svelte -->
 <pre
-    class={`code-block ${className}`}
+    class={["code-block", className]}
     role={label ? "region" : undefined}
     aria-label={label}
-    {...restProps}>
-    {@render children?.()}
-</pre>
+    {...restProps}>{@render children?.()}</pre>

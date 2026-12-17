@@ -68,8 +68,10 @@
         <Button data-variant="secondary" onclick={() => window.print()}>Print</Button>
         <Button
           data-variant="secondary"
-          onclick={() => goto(`/ct-scan-test-request/ct-scan-test-requests/${id}`)}>Edit</Button
+          onclick={() => goto(`/ct-scan-test-request/ct-scan-test-requests/${id}`)}
         >
+          Edit
+        </Button>
       </div>
     </div>
   </header>
@@ -104,9 +106,9 @@
           A · Appropriateness
         </div>
         <div class="mb-1 text-2xl font-bold text-base-content">
-          {result.appropriatenessScore}<span class="text-sm font-normal text-base-content/60"
-            >/9</span
-          >
+          {result.appropriatenessScore}<span class="text-sm font-normal text-base-content/60">
+            /9
+          </span>
         </div>
         <Badge
           label={appropriatenessLabel(result.appropriatenessBand)}

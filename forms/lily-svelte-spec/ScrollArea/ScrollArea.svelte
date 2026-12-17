@@ -52,6 +52,7 @@
     //   - WAI-ARIA Region Role: https://www.w3.org/TR/wai-aria-1.2/#region
     //   - WCAG 2.1 Reflow: https://www.w3.org/WAI/WCAG21/Understanding/reflow.html
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
 
@@ -65,8 +66,7 @@
         label: string;
         /** Scrollable content. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "label" | "children"> = $props();
 
     $effect(() =>
         warnMissingName("ScrollArea", label, restProps["aria-label"], restProps["aria-labelledby"]),
@@ -76,7 +76,7 @@
 <!-- ScrollArea.svelte -->
 <!-- svelte-ignore a11y_no_noninteractive_tabindex (a scrollable region must be keyboard-focusable (axe scrollable-region-focusable)) -->
 <div
-    class={`scroll-area ${className}`}
+    class={["scroll-area", className]}
     role="region"
     aria-label={label}
     tabindex="0"

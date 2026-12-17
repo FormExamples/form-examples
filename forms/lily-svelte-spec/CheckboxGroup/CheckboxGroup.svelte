@@ -9,7 +9,7 @@
     //
     // Props:
     //   className — string, optional. CSS class name.
-    //   label — string, required. Accessible label for the checkbox group via aria-label.
+    //   label — string, optional when a <legend> inside or aria-labelledby names the group (P85-T24). Accessible label for the checkbox group via aria-label.
     //   disabled — boolean, default false. Disables the entire group via fieldset disabled.
     //   children — Snippet, required. Checkbox elements to render inside the fieldset.
     //   ...restProps — additional HTML attributes spread onto the <fieldset>.
@@ -52,6 +52,7 @@
     //   - WAI-ARIA Checkbox Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/
     //   - WAI-ARIA Group Role: https://www.w3.org/TR/wai-aria-1.2/#group
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
 
@@ -62,14 +63,16 @@
         children,
         ...restProps
     }: {
-        /** Accessible label for the group. */
-        label: string;
+        /** Accessible label for the group. Optional when a <legend> inside or aria-labelledby names the group; an empty label renders no aria-label (tasks.md P85-T24). */
+        label?: string;
         /** Disables the entire group. */
         disabled?: boolean;
         /** Checkbox elements. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["fieldset"], "label" | "disabled" | "children"> = $props();
+
+    // A <legend> written inside names the fieldset too (tasks.md P85-T24).
+    let element: HTMLFieldSetElement | undefined = $state();
 
     $effect(() =>
         warnMissingName(
@@ -77,6 +80,7 @@
             label,
             restProps["aria-label"],
             restProps["aria-labelledby"],
+            element?.querySelector(":scope > legend")?.textContent?.trim(),
         ),
     );
 </script>
@@ -84,9 +88,10 @@
 <!-- CheckboxGroup.svelte -->
 <!-- svelte-ignore a11y_no_redundant_roles (explicit role=group is part of the documented contract) -->
 <fieldset
-    class={`checkbox-group ${className}`}
+    bind:this={element}
+    class={["checkbox-group", className]}
     role="group"
-    aria-label={label}
+    aria-label={label || undefined}
     {disabled}
     {...restProps}
 >

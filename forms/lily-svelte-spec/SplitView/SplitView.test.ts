@@ -140,4 +140,14 @@ describe("SplitView", () => {
         expect(root?.getAttribute("role")).toBe("group");
         expect(root?.getAttribute("aria-label")).toBe("Story");
     });
+
+    test("omits role when label is not provided", () => {
+        const { container } = render(Subject, {
+            props: {
+                primary: textSnippet("P"),
+                secondary: textSnippet("S"),
+            } as any,
+        });
+        expect(container.querySelector(".split-view")?.hasAttribute("role")).toBe(false);
+    });
 });

@@ -94,8 +94,10 @@
     <a
       href="/post-operative-report/post-operative-reports/new"
       class="button"
-      data-variant="primary">New report</a
+      data-variant="primary"
     >
+      New report
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

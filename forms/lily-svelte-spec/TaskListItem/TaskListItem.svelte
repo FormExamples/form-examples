@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // TaskListItem component
     //
     // A single task item within a task list, rendering a semantic <li> element
@@ -66,13 +67,12 @@
         checked?: boolean;
         /** Whether the checkbox is disabled. */
         disabled?: boolean;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["li"], "label" | "checked" | "disabled"> = $props();
 </script>
 
 <!-- TaskListItem.svelte -->
 <li
-    class={`task-list-item ${className}`}
+    class={["task-list-item", className]}
     data-checked={checked}
     data-disabled={disabled || undefined}
     {...restProps}

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -39,7 +39,15 @@
     inputId="egfr"
     description="ESUR: caution below 45, high CIN risk below 30."
   >
-    <NumberInput id="egfr" label="eGFR" min={0} max={200} step={0.1} bind:value={d.egfr} />
+    <NumberInput
+      id="egfr"
+      aria-describedby="egfr-desc"
+      label="eGFR"
+      min={0}
+      max={200}
+      step={0.1}
+      bind:value={d.egfr}
+    />
   </Field>
 
   <Field label="Previous contrast reaction" inputId="previousContrastReaction">
@@ -59,20 +67,20 @@
 
   <Field label="Safety factors">
     <CheckboxGroup label="Safety factors">
-      <label
-        ><CheckboxInput
+      <label>
+        <CheckboxInput
           label="Known iodinated-contrast allergy"
           bind:checked={d.iodineContrastAllergy}
-        /> Known iodinated-contrast allergy</label
-      >
-      <label
-        ><CheckboxInput label="Taking metformin" bind:checked={d.metformin} /> Taking metformin</label
-      >
+        /> Known iodinated-contrast allergy
+      </label>
+      <label>
+        <CheckboxInput label="Taking metformin" bind:checked={d.metformin} /> Taking metformin
+      </label>
       <label><CheckboxInput label="Diabetes" bind:checked={d.diabetes} /> Diabetes</label>
-      <label
-        ><CheckboxInput label="Known renal impairment" bind:checked={d.renalImpairment} /> Known renal
-        impairment</label
-      >
+      <label>
+        <CheckboxInput label="Known renal impairment" bind:checked={d.renalImpairment} /> Known renal
+        impairment
+      </label>
     </CheckboxGroup>
   </Field>
 </Fieldset>

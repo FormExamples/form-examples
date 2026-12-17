@@ -158,7 +158,7 @@ describe("IconButton", () => {
         });
 
         const root = container.querySelector("button") as HTMLElement;
-        expect(root.className).toBe("motion-picker-button ");
+        expect(root.className).toBe("motion-picker-button");
     });
 
     test("bind:ref exposes the rendered button", () => {

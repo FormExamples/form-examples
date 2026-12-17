@@ -2,7 +2,7 @@
   // TriStateField — a competency line item recorded as Demonstrated / Not yet /
   // Not assessed. Wraps the Lily Field + RadioGroup contract so each lifeguard
   // rule maps to a single, accessible tri-state control.
-  import Field from './Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup } from '@lilydesignsystem/svelte-headless';
   import type { TriState } from '#lib/engine/types.js';
 

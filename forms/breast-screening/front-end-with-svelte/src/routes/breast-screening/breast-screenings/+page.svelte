@@ -87,9 +87,9 @@
         counts for screened women, computed by the shared engine. Select a row to open the record.
       </p>
     </div>
-    <a href="/breast-screening/breast-screenings/new" class="button" data-variant="primary"
-      >New record</a
-    >
+    <a href="/breast-screening/breast-screenings/new" class="button" data-variant="primary">
+      New record
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

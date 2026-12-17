@@ -68,8 +68,10 @@
     <a
       href="/united-kingdom-divorce-application/united-kingdom-divorce-applications/new"
       class="button"
-      data-variant="primary">New check</a
+      data-variant="primary"
     >
+      New check
+    </a>
   </div>
 
   <div class="mb-4 flex flex-wrap gap-4">

@@ -62,6 +62,7 @@
     //   - HTML <select> element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select
     //   - WAI-ARIA Listbox Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/listbox/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
 
@@ -90,8 +91,10 @@
         before?: Snippet;
         /** Content after the select. */
         after?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        "label" | "value" | "required" | "disabled" | "children" | "before" | "after"
+    > = $props();
 
     $effect(() =>
         warnMissingName(
@@ -105,7 +108,7 @@
 
 <!-- SelectWithExtras.svelte -->
 <div
-    class={`select-with-extras ${className}`}
+    class={["select-with-extras", className]}
     {...restProps}
 >
     {#if before}
