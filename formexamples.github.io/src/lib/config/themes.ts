@@ -4,10 +4,10 @@
 // are designed to be the sole theme stylesheet, so they cannot be combined).
 //
 // The theme set itself comes from `@lilydesignsystem/svelte-picker-bar`'s own
-// `DEFAULT_THEMES` -- all Lily default themes, alphabetical except the UK and
-// US public-sector themes, which sort last as one group -- rather than a
-// hand-maintained local list, so it can never drift from upstream's own
-// canonical order.
+// `DEFAULT_THEMES` -- every Lily default theme -- rather than a hand-maintained
+// local list, so it can never drift from upstream. The theme picker sorts them
+// by the name shown, and PickerBar names them from Lily's own
+// `DEFAULT_THEME_LABELS` except where `THEME_LABELS` below names one itself.
 
 import { DEFAULT_THEMES } from '@lilydesignsystem/svelte-picker-bar';
 
@@ -32,6 +32,9 @@ const LABEL_OVERRIDES: Record<string, string> = {
 	'united-kingdom-national-health-service-wales-for-patients': 'UK · NHS Wales — Patients',
 	'united-kingdom-national-health-service-wales-for-practitioners':
 		'UK · NHS Wales — Practitioners',
+	'united-kingdom-national-health-service-wales-dhcw-design-system': 'UK · NHS Wales DHCW — Light',
+	'united-kingdom-national-health-service-wales-dhcw-design-system-dark':
+		'UK · NHS Wales DHCW — Dark',
 	'united-states-web-design-system': 'US · Web Design System'
 };
 
@@ -42,6 +45,13 @@ function titleCase(value: string): string {
 		.map((w) => w.charAt(0).toUpperCase() + w.slice(1))
 		.join(' ');
 }
+
+/**
+ * The theme names this repo sets itself, for PickerBar's `themeProps.themeLabels`. A label
+ * passed for a theme replaces Lily's own, so only these go; PickerBar names the rest from
+ * `DEFAULT_THEME_LABELS` ("IBM Carbon", "Light High-Contrast", …).
+ */
+export const THEME_LABELS: Record<string, string> = LABEL_OVERRIDES;
 
 /** Every Lily default theme, in catalogue order. */
 export const THEME_OPTIONS: ThemeOption[] = DEFAULT_THEMES.map((value) => ({

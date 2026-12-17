@@ -247,8 +247,10 @@ bin/svelte-lily-picker-defaults --check --all # Svelte Lily default theme-order/
 # bin/svelte-lily-picker-bar-0-7 --check --all # one-shot, superseded by svelte-lily-headless-0-11 — expects headless ^0.10.0; do not run as a CI gate (picker-bar ^0.7.0 is still current)
 bin/svelte-lily-data-grid --check --all # every Svelte dashboard on the Lily DataGrid, not SVAR
 bin/svelte-site-static --check --all  # every Svelte front-end builds statically for formexamples.github.io (/<slug>/, browser-built PDF)
-bin/svelte-lily-headless-0-11 --check --all # Svelte Lily svelte-headless ^0.11.0: package.json, release-age exclusion, pnpm-lock.yaml
-bin/svelte-lily-theme-picker-0-4 --check --all # Svelte Lily theme-picker ^0.4.0: override, release-age exclusion, "Follow this device" option, no cookie
+bin/svelte-lily-headless-0-11 --check --all # Svelte Lily svelte-headless ^0.11.0 or later: package.json, release-age exclusion, pnpm-lock.yaml
+bin/svelte-lily-theme-picker-0-4 --check --all # Svelte Lily theme-picker ^0.4.0 or later: override, release-age exclusion, "Follow this device" option, no cookie
+bin/svelte-lily-headless-0-19 --check --all # Svelte forms use Lily's Field (headless 0.19): no local ui/Field.svelte, aria-describedby on described controls, field-* classes styled
+bin/svelte-lily-picker-bar-0-12 --check --all # Svelte theme labels: only THEME_LABELS overrides, so picker-bar 0.12 names its themes
 bin/browser-color-scheme-refactor --check --all # HTML + Svelte theme follows the browser's light/dark setting when none is saved (spec.md §5)
 bin/html-helpers-picker-rename --check        # HTML text-size-chooser/share-chooser -> *-picker rename drift detector (supersedes html-helpers-chooser-rename / html-text-size-select-refactor / html-share-button-refactor, below)
 # bin/svelte-helpers-picker-rename --check     # one-shot, superseded by svelte-lily-pnpm-migrate — the vendored copies it renamed are gone fleet-wide; always reports "nothing to do"; do not run as a CI gate

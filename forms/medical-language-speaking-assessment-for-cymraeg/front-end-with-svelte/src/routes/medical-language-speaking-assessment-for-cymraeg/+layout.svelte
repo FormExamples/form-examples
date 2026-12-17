@@ -5,7 +5,12 @@
   import LocalePicker from '@lilydesignsystem/svelte-locale-picker';
   import TextSizePicker from '@lilydesignsystem/svelte-text-size-picker';
   import SharePicker from '@lilydesignsystem/svelte-share-picker';
-  import { THEME_OPTIONS, THEME_STORAGE_KEY, DEFAULT_THEME } from '#lib/config/themes.js';
+  import {
+    THEME_LABELS,
+    THEME_OPTIONS,
+    THEME_STORAGE_KEY,
+    DEFAULT_THEME
+  } from '#lib/config/themes.js';
   import {
     TEXT_SIZE_OPTIONS,
     TEXT_SIZE_STORAGE_KEY,
@@ -38,7 +43,7 @@
 
   // ThemePicker manages <link>/data-theme/localStorage itself.
   const themeValues = THEME_OPTIONS.map((o) => o.value);
-  const themeLabels = Object.fromEntries(THEME_OPTIONS.map((o) => [o.value, o.label]));
+  const themeLabels = THEME_LABELS;
   const localeValues = LOCALE_OPTIONS.map((opt) => opt.value);
   const localeLabels = Object.fromEntries(LOCALE_OPTIONS.map((opt) => [opt.value, opt.label]));
   const textSizeValues = TEXT_SIZE_OPTIONS.map((o) => o.value);

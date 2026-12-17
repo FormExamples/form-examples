@@ -232,8 +232,8 @@ uses are imported directly from it:
 - **`src/lib/components/ui/<Name>.svelte` only still exists locally when it
   genuinely diverges from the published package** — a deliberate behavioural
   or styling difference this repo needs (`Form.svelte`'s `novalidate`,
-  `NumberInput.svelte`'s `null` default, `Field.svelte`/`Fieldset.svelte`'s
-  extra class hooks — see [`lily-svelte-version.md`](lily-svelte-version.md)
+  `NumberInput.svelte`'s `null` default, `Fieldset.svelte`'s
+  extra class hook — see [`lily-svelte-version.md`](lily-svelte-version.md)
   for the full list and why). Everywhere else, code imports the component
   by name: `import { Button, TextInput } from
   "@lilydesignsystem/svelte-headless";` — no local file, no per-form copy.
@@ -268,7 +268,7 @@ catalogue — every form picks the components it needs):
 | ----------------- | --------------------- | --------------------------------------------------------------------------------------------- |
 | Form root         | `Form.svelte`         | `<form class="form">`                                                                         |
 | Grouped fields    | `Fieldset.svelte`     | `<fieldset class="fieldset"><legend class="fieldset-legend">…</legend>…</fieldset>`           |
-| Single field      | `Field.svelte`        | `<div class="field"><label class="label">…</label><slot/><span class="error-message"/></div>` |
+| Single field      | Lily `Field` (`@lilydesignsystem/svelte-headless/Field`) | `<div class="field"><label class="field-label">…</label><p class="field-description">…</p><slot/><p class="field-error"/></div>` |
 | Hint              | `Hint.svelte`         | `<span class="hint">`                                                                         |
 | Page-level errors | `ErrorSummary.svelte` | `<div class="error-summary" role="alert">`                                                    |
 

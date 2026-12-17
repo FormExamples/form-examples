@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""bin/svelte-lily-picker-bar-0-12 — let Lily picker-bar 0.12 name the themes it adds.
+
+Each Svelte front-end (and the public site, `formexamples.github.io/`) builds its theme
+list from picker-bar's `DEFAULT_THEMES` (67 themes in 0.12: the WCAG 2.2 AAA "Light
+High-Contrast" and "Dark High-Contrast", and "NHS Wales DHCW Light" and "Dark"). It used
+to pass PickerBar a label for every theme, title-cased from the slug, and PickerBar lets a
+passed label replace Lily's own `DEFAULT_THEME_LABELS` ("IBM Carbon" showed as "Ibm
+Carbon", and the DHCW theme as "United Kingdom National Health Service Wales Dhcw Design
+System"). What it changes:
+
+  src/lib/config/themes.ts   exports `THEME_LABELS`: only the names this repo sets itself
+                             (the "UK · …" and "US · …" public-sector themes), with the two
+                             NHS Wales DHCW themes added in that style; the header comment
+                             says how the list is sorted and labelled now
+  the layout (forms) or Header.svelte (the site)
+                             passes `THEME_LABELS` as `themeLabels`, so PickerBar names
+                             every other theme from Lily
+
+The theme stylesheets themselves come from bin/svelte-theme-css-sync. A front-end already
+moved is a no-op, so the tool can be rerun.
+
+Usage:
+  bin/svelte-lily-picker-bar-0-12 --all|<slug>...
+  bin/svelte-lily-picker-bar-0-12 --check --all|<slug>...   # CI drift check
+"""
+
+from __future__ import annotations
+
+import argparse
+import glob
+import os
+import re
+import sys
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE = f"{REPO}/formexamples.github.io"
+OLD_COMMENT = (
+    "// `DEFAULT_THEMES` -- all Lily default themes, alphabetical except the UK and\n"
+    "// US public-sector themes, which sort last as one group -- rather than a\n"
+    "// hand-maintained local list, so it can never drift from upstream's own\n"
+    "// canonical order.\n"
+)
+NEW_COMMENT = (
+    "// `DEFAULT_THEMES` -- every Lily default theme -- rather than a hand-maintained\n"
+    "// local list, so it can never drift from upstream. The theme picker sorts them\n"
+    "// by the name shown, and PickerBar names them from Lily's own\n"
+    "// `DEFAULT_THEME_LABELS` except where `THEME_LABELS` below names one itself.\n"
+)
+WALES = (
+    "  'united-kingdom-national-health-service-wales-for-practitioners':\n"
+    "    'UK · NHS Wales — Practitioners',\n"
+)
+DHCW = (
+    "  'united-kingdom-national-health-service-wales-dhcw-design-system': 'UK · NHS Wales DHCW — Light',\n"
+    "  'united-kingdom-national-health-service-wales-dhcw-design-system-dark':\n"
+    "    'UK · NHS Wales DHCW — Dark',\n"
+)
+DHCW_KEY = "'united-kingdom-national-health-service-wales-dhcw-design-system-dark'"
+OPTIONS_ANCHOR = "/** Every Lily default theme, in catalogue order. */\n"
+LABELS = (
+    "/**\n"
+    " * The theme names this repo sets itself, for PickerBar's `themeProps.themeLabels`. A label\n"
+    " * passed for a theme replaces Lily's own, so only these go; PickerBar names the rest from\n"
+    " * `DEFAULT_THEME_LABELS` (\"IBM Carbon\", \"Light High-Contrast\", …).\n"
+    " */\n"
+    "export const THEME_LABELS: Record<string, string> = LABEL_OVERRIDES;\n"
+    "\n"
+)
+LAYOUT_LABELS = re.compile(r"const themeLabels = Object\.fromEntries\(THEME_OPTIONS\.map\(\((\w)\) => \[\1\.value, \1\.label\]\)\);")
+LAYOUT_IMPORT_HEAD = "import { THEME_OPTIONS,"
+PICKER_BAR = re.compile(r'"@lilydesignsystem/svelte-picker-bar": "\^0\.(?:1[2-9]|[2-9]\d)\.')
+
+
+def rewrite_themes(text: str) -> str:
+    text = text.replace(OLD_COMMENT, NEW_COMMENT)
+    if DHCW_KEY not in text:
+        text = text.replace(WALES, WALES + DHCW, 1)
+    if "export const THEME_LABELS" not in text:
+        text = text.replace(OPTIONS_ANCHOR, LABELS + OPTIONS_ANCHOR, 1)
+    return text
+
+
+def rewrite_layout(text: str) -> str:
+    if not LAYOUT_LABELS.search(text):
+        return text
+    text = LAYOUT_LABELS.sub("const themeLabels = THEME_LABELS;", text)
+    if "THEME_LABELS," not in text:
+        text = text.replace(LAYOUT_IMPORT_HEAD, "import { THEME_LABELS, THEME_OPTIONS,", 1)
+    return text
+
+
+def files(app: str) -> tuple[str, list[str]]:
+    layouts = glob.glob(f"{app}/src/routes/*/+layout.svelte") + glob.glob(f"{app}/src/lib/components/Header.svelte")
+    return f"{app}/src/lib/config/themes.ts", layouts
+
+
+def pending(app: str) -> list[tuple[str, str]]:
+    """(path, new text) for each file not yet moved."""
+    themes, layouts = files(app)
+    out = []
+    if os.path.exists(themes):
+        text = open(themes).read()
+        if (new := rewrite_themes(text)) != text:
+            out.append((themes, new))
+    for path in layouts:
+        text = open(path).read()
+        if (new := rewrite_layout(text)) != text:
+            out.append((path, new))
+    return out
+
+
+def drift(app: str) -> str | None:
+    if not PICKER_BAR.search(open(f"{app}/package.json").read()):
+        return "package.json is not on svelte-picker-bar ^0.12 or later"
+    themes, layouts = files(app)
+    if os.path.exists(themes):
+        text = open(themes).read()
+        if "export const THEME_LABELS" not in text or DHCW_KEY not in text:
+            return "src/lib/config/themes.ts lacks THEME_LABELS or the NHS Wales DHCW names"
+    for path in layouts:
+        text = open(path).read()
+        if "Object.fromEntries(THEME_OPTIONS" in text or ("THEME_LABELS;" in text and "THEME_LABELS," not in text):
+            return f"{os.path.relpath(path, app)} passes a label for every theme, or does not import THEME_LABELS"
+    return None
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("slugs", nargs="*")
+    parser.add_argument("--all", action="store_true")
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    if args.all:
+        apps = sorted(os.path.dirname(p) for p in glob.glob(f"{REPO}/forms/*/front-end-with-svelte/package.json")) + [SITE]
+    elif args.slugs:
+        apps = [f"{REPO}/forms/{slug}/front-end-with-svelte" for slug in args.slugs]
+    else:
+        parser.error("name forms, or pass --all")
+    if args.check:
+        bad = [(app, why) for app in apps if (why := drift(app))]
+        for app, why in bad:
+            print(f"{os.path.relpath(app, REPO)}: {why}")
+        print(f"{len(apps) - len(bad)}/{len(apps)} front-ends let picker-bar 0.12 name its themes")
+        return 1 if bad else 0
+    moved = 0
+    for app in apps:
+        changes = pending(app)
+        for path, text in changes:
+            open(path, "w").write(text)
+        moved += bool(changes)
+    print(f"moved {moved}/{len(apps)} front-ends")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

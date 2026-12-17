@@ -2,7 +2,7 @@
 
 Auto-generated from each tool's source header by `bin/generate-tools-doc.py` — do not hand-edit. Run the generator after adding or re-documenting a tool.
 
-132 tools.
+134 tools.
 
 - [`bin/axum-api-namespace`](#axum-api-namespace)
 - [`bin/axum-axa-0-10`](#axum-axa-0-10)
@@ -90,6 +90,8 @@ Auto-generated from each tool's source header by `bin/generate-tools-doc.py` —
 - [`bin/svelte-kit-3-theme-url-fix.py`](#svelte-kit-3-theme-url-fixpy)
 - [`bin/svelte-lily-data-grid`](#svelte-lily-data-grid)
 - [`bin/svelte-lily-headless-0-11`](#svelte-lily-headless-0-11)
+- [`bin/svelte-lily-headless-0-19`](#svelte-lily-headless-0-19)
+- [`bin/svelte-lily-picker-bar-0-12`](#svelte-lily-picker-bar-0-12)
 - [`bin/svelte-lily-picker-bar-0-6`](#svelte-lily-picker-bar-0-6)
 - [`bin/svelte-lily-picker-bar-0-7`](#svelte-lily-picker-bar-0-7)
 - [`bin/svelte-lily-picker-defaults`](#svelte-lily-picker-defaults)
@@ -673,7 +675,7 @@ sqlx 0.9 has no jiff feature, so rows decode through `jiff-sqlx`, BurntSushi's w
 types with sqlx Postgres codecs and serde. In each `back-end-with-axum/`:
 
   Cargo.toml     drop the sqlx `chrono` feature and the chrono dependency; add
-                 jiff 0.2 (serde) and jiff-sqlx 0.2.2 (postgres, serde)
+                 jiff 1.1 (serde) and jiff-sqlx 1.0.0 (postgres, serde)
   src/*/support/prelude.rs
                  Date, Time and DateTimeWithTimeZone become jiff_sqlx::Date, ::Time and
                  ::Timestamp; the chrono re-export goes
@@ -2754,6 +2756,68 @@ package.json lacks the expected line stops the run before anything is written.
 Usage:
   bin/svelte-lily-headless-0-11 [--no-lock] --all|<slug>...
   bin/svelte-lily-headless-0-11 --check --all|<slug>...   # CI drift check
+```
+
+<h2 id="svelte-lily-headless-0-19"><code>bin/svelte-lily-headless-0-19</code></h2>
+
+```text
+bin/svelte-lily-headless-0-19 — move each Svelte front-end onto Lily svelte-headless 0.19's Field.
+
+svelte-headless 0.19 closes the gap that kept a local `src/lib/components/ui/Field.svelte`
+in every form: its Field has class hooks of its own (`field-label`, `field-description`,
+`field-error`), which the Lily themes style as they style `.label`, `.hint` and
+`.error-message`. It also links the control to its description and error, and the error is
+no longer `role="alert"`, so several failing fields do not each interrupt a screen reader
+(the error summary announces on submit). What it changes in a `front-end-with-svelte/`:
+
+  src/**/*.svelte   `import Field from '#lib/components/ui/Field.svelte'` (or `'./Field.svelte'`)
+                    becomes `import Field from '@lilydesignsystem/svelte-headless/Field'`, the
+                    per-component subpath export added in 0.19
+  src/**/*.svelte   a Field with a static `description` and an `inputId` gives its control
+                    `aria-describedby="<inputId>-desc"`, the id Lily's Field puts on the
+                    description, so a screen reader reads the hint with the control
+  src/app.css       `.label`, `.label[data-required]::after`, `.hint` and `.error-message`
+                    also select `.field-label`, `.field[data-required] > .field-label::after`,
+                    `.field-description` and `.field-error`, so a field looks as it did
+                    (the required asterisk included)
+  src/lib/components/ui/Field.svelte
+                    deleted
+
+The version itself moved with `pnpm update --latest`. A front-end already moved is a
+no-op, so the tool can be rerun.
+
+Usage:
+  bin/svelte-lily-headless-0-19 --all|<slug>...
+  bin/svelte-lily-headless-0-19 --check --all|<slug>...   # CI drift check
+```
+
+<h2 id="svelte-lily-picker-bar-0-12"><code>bin/svelte-lily-picker-bar-0-12</code></h2>
+
+```text
+bin/svelte-lily-picker-bar-0-12 — let Lily picker-bar 0.12 name the themes it adds.
+
+Each Svelte front-end (and the public site, `formexamples.github.io/`) builds its theme
+list from picker-bar's `DEFAULT_THEMES` (67 themes in 0.12: the WCAG 2.2 AAA "Light
+High-Contrast" and "Dark High-Contrast", and "NHS Wales DHCW Light" and "Dark"). It used
+to pass PickerBar a label for every theme, title-cased from the slug, and PickerBar lets a
+passed label replace Lily's own `DEFAULT_THEME_LABELS` ("IBM Carbon" showed as "Ibm
+Carbon", and the DHCW theme as "United Kingdom National Health Service Wales Dhcw Design
+System"). What it changes:
+
+  src/lib/config/themes.ts   exports `THEME_LABELS`: only the names this repo sets itself
+                             (the "UK · …" and "US · …" public-sector themes), with the two
+                             NHS Wales DHCW themes added in that style; the header comment
+                             says how the list is sorted and labelled now
+  the layout (forms) or Header.svelte (the site)
+                             passes `THEME_LABELS` as `themeLabels`, so PickerBar names
+                             every other theme from Lily
+
+The theme stylesheets themselves come from bin/svelte-theme-css-sync. A front-end already
+moved is a no-op, so the tool can be rerun.
+
+Usage:
+  bin/svelte-lily-picker-bar-0-12 --all|<slug>...
+  bin/svelte-lily-picker-bar-0-12 --check --all|<slug>...   # CI drift check
 ```
 
 <h2 id="svelte-lily-picker-bar-0-6"><code>bin/svelte-lily-picker-bar-0-6</code></h2>
