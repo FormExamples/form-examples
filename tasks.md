@@ -130,7 +130,7 @@ works. Both still need the fatal-setup fix in P1-06.
   PostgreSQL 19, CC-BY-SA-4.0 licence, tests/main.rs, criterion benches, make
   targets, v2.0.0 release notes. CI fully green on 312e3563c6.
 - [x] Maintainer: merge PR #100 (AI_STATEMENT.md §6: no AI merges). Merged 2026-12-17 (23d2d2feeb), with the 2026-12-17 dependency update and the Lily Field and theme changes.
-- [ ] Maintainer: merge the release-notes PR (branch `release-v2.0.0`); then tag `v2.0.0` on that merge.
+- [x] Maintainer: merge the release-notes PR (branch `release-v2.0.0`); then tag `v2.0.0` on that merge. Merged as #107 (bdbedbdf0d); `v2.0.0` tagged and released 2026-12-17.
 - [ ] Codeberg push refused the SSH key (`Permission denied (publickey)`) for
   3642c5b0bf (lock criterion in four crates); fix the key, then `git push`.
 - [ ] After merge: tag `v2.0.0` on main (`git tag -a v2.0.0`), push the tag,
