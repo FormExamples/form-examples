@@ -33,6 +33,7 @@
     //
     // References:
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -45,13 +46,12 @@
         label?: string;
         type?: "default" | "info" | "success" | "warning" | "error";
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["span"], "label" | "type" | "children"> = $props();
 </script>
 
 <!-- StatusTag.svelte -->
 <span
-    class={`status-tag ${className}`}
+    class={["status-tag", className]}
     data-type={type}
     {...restProps}
 >

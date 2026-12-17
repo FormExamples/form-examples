@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // IbanView component
     //
     // A headless display component for showing an International Bank Account Number (IBAN) in a read-only format.
@@ -27,13 +28,12 @@
     }: {
         label?: string;
         value?: string;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["span"], "label" | "value"> = $props();
 </script>
 
 <!-- IbanView.svelte -->
 <span
-    class={`iban-view ${className}`}
+    class={["iban-view", className]}
     {...restProps}
     >{#if label}<span class="screen-reader-span">{`${label} `}</span>{/if}{value}</span
 >

@@ -28,6 +28,7 @@
     //   - Adobe Spectrum MenuGroup: https://spectrum.adobe.com/page/menu/
     //   - WAI-ARIA Menu Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/menu/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -41,13 +42,12 @@
         label: string;
         /** Menu items */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "class" | "label" | "children"> = $props();
 </script>
 
 <!-- MenuGroup.svelte -->
 <div
-    class={`menu-group ${className}`}
+    class={["menu-group", className]}
     role="group"
     aria-label={label}
     {...restProps}
@@ -59,6 +59,6 @@
         {label}
     </div>
     {#if children}
-        {@render children?.()}
+        {@render children()}
     {/if}
 </div>

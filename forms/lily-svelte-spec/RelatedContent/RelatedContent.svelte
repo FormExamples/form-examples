@@ -31,6 +31,7 @@
     // References:
     //   - MDN <aside>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/aside
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -41,13 +42,12 @@
     }: {
         label?: string;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["aside"], "label" | "children"> = $props();
 </script>
 
 <!-- RelatedContent.svelte -->
 <aside
-    class={`related-content ${className}`}
+    class={["related-content", className]}
     aria-label={label}
     {...restProps}
 >

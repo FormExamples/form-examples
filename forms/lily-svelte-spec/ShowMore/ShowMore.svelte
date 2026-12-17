@@ -22,6 +22,7 @@
     //
     // Claude rules:
     //   - Headless: no inline style; the clamp is consumer CSS on [data-expanded="false"]
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -40,8 +41,10 @@
         expanded?: boolean;
         /** The content. */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        "moreLabel" | "lessLabel" | "expanded" | "children"
+    > = $props();
 
     const uid = $props.id();
     const contentId = `show-more-${uid}`;
@@ -49,7 +52,7 @@
 
 <!-- ShowMore.svelte -->
 <div
-    class={`show-more ${className}`}
+    class={["show-more", className]}
     {...restProps}
 >
     <div

@@ -51,6 +51,7 @@
     //   - WAI-ARIA Listbox Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/listbox/
     //   - WAI-ARIA Combobox Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/combobox/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
     import { attachCommand } from "./command-keys";
@@ -70,8 +71,7 @@
         placeholder?: string;
         value?: string;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "label" | "placeholder" | "value" | "children"> = $props();
 
     $effect(() =>
         warnMissingName("Command", label, restProps["aria-label"], restProps["aria-labelledby"]),
@@ -80,12 +80,12 @@
     let input = $state<HTMLInputElement>();
     let list = $state<HTMLElement>();
 
-    $effect(() => (input && list ? attachCommand(input, list) : undefined));
+    $effect(() => attachCommand(input!, list!));
 </script>
 
 <!-- Command.svelte -->
 <div
-    class={`command ${className}`}
+    class={["command", className]}
     role="search"
     aria-label={label}
     {...restProps}

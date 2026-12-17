@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/svelte";
+import { fireEvent, render, screen } from "@testing-library/svelte";
 import { userEvent, type UserEvent } from "@testing-library/user-event";
 import { describe, expect, test } from "vitest";
 
@@ -77,7 +77,9 @@ describe("Editable", () => {
     test("disabled prevents editing", async () => {
         const user: UserEvent = userEvent.setup();
         render(Subject, { props: { label: "Name", value: "Alice", disabled: true } });
-        await user.click(screen.getByRole("button"));
+        const btn = screen.getByRole("button");
+        await user.click(btn);
+        await fireEvent.click(btn);
         // Should still be in display mode.
         expect(screen.getByRole("button")).toBeTruthy();
         expect(screen.queryByRole("textbox")).toBeNull();

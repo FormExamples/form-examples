@@ -136,4 +136,13 @@ describe("RangeFieldset", () => {
         expect(onchange).toHaveBeenLastCalledWith(20, 30);
         form.remove();
     });
+
+    test("does not fire onchange when input resolves to the current minimum or maximum", async () => {
+        const onchange = vi.fn();
+        render(RangeFieldset, { props: { ...base, minimum: 20, maximum: 60, onchange } });
+        const { lower, upper } = thumbs();
+        await fireEvent.input(lower, { target: { value: "20" } });
+        await fireEvent.input(upper, { target: { value: "60" } });
+        expect(onchange).not.toHaveBeenCalled();
+    });
 });

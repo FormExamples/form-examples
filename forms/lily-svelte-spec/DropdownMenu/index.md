@@ -12,6 +12,8 @@ A menu-button component that toggles a list of actions below a trigger. Implemen
 - Conditionally renders a `<div role="menu">` with consumer-provided menu items.
 - Auto-focuses the first `[role="menuitem"]` when the menu opens.
 - Arrow Down/Up cycle through items (wrapping); Home/End jump to ends; Escape closes.
+- Tab and Shift+Tab close the menu and move on from the button, to the control after it or before it (APG menu button).
+- `menuLabel` names the menu when it should differ from the button: a trigger that shows the current value keeps it in `label` ("Language: English", WCAG 2.5.3) while the menu is named "Language". `subjectLabel` wins over both.
 - Menu items are discovered dynamically via `querySelectorAll("[role='menuitem']")`.
 
 ## When to use it

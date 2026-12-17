@@ -37,6 +37,7 @@
     //   - Ant Design Cascader: https://ant.design/components/cascader
     //   - WAI-ARIA Combobox Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/combobox/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import { attachTreePopup, type TreeSelection } from "../widget-keys";
 
@@ -72,26 +73,34 @@
         onclick?: (event: MouseEvent) => void;
         /** Panel content */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        | "class"
+        | "label"
+        | "expanded"
+        | "onSelect"
+        | "disabled"
+        | "placeholder"
+        | "value"
+        | "onclick"
+        | "children"
+    > = $props();
 
     let rootEl = $state<HTMLElement>();
 
     $effect(() =>
-        rootEl
-            ? attachTreePopup(rootEl, {
-                  exclusive: true,
-                  onOpen: (open) => (expanded = open),
-                  onSelect: (selection) => onSelect?.(selection),
-              })
-            : undefined,
+        attachTreePopup(rootEl!, {
+            exclusive: true,
+            onOpen: (open) => (expanded = open),
+            onSelect: (selection) => onSelect?.(selection),
+        }),
     );
 </script>
 
 <!-- Cascader.svelte -->
 <div
     bind:this={rootEl}
-    class={`cascader ${className}`}
+    class={["cascader", className]}
     {...restProps}
 >
     <!-- svelte-ignore a11y_role_has_required_aria_props (attachTreePopup sets aria-controls on mount: it gives the panel its id) -->
@@ -112,6 +121,6 @@
         popover="manual"
         use:popoverState={expanded}
     >
-        {#if children}{@render children?.()}{/if}
+        {#if children}{@render children()}{/if}
     </div>
 </div>

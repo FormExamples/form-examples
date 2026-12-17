@@ -26,6 +26,7 @@
     //   - Headless: no styles
     //   - children is REQUIRED
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -40,13 +41,12 @@
         icon?: Snippet;
         /** Item text content */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["li"], "class" | "icon" | "children"> = $props();
 </script>
 
 <!-- IconListItem.svelte -->
 <li
-    class={`icon-list-item ${className}`}
+    class={["icon-list-item", className]}
     {...restProps}
 >
     {#if icon}

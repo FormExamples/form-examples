@@ -30,6 +30,7 @@
     //   - ArrowRight/ArrowUp: increase value by one step
     //   - ArrowLeft/ArrowDown: decrease value by one step
     //   - Shift+Arrow: increase/decrease value by 10 steps
+    //   - Right-to-left: ArrowLeft and ArrowRight swap; ArrowUp and ArrowDown do not
     //   - Home: set value to minimum
     //   - End: set value to maximum
     //
@@ -52,6 +53,7 @@
     //   - WAI-ARIA Slider Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/slider/
     //   - WAI-ARIA slider role: https://www.w3.org/TR/wai-aria-1.2/#slider
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
 
     let {
@@ -76,8 +78,10 @@
         label: string;
         /** Whether the dial is disabled. */
         disabled?: boolean;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        "value" | "min" | "max" | "step" | "label" | "disabled"
+    > = $props();
 
     $effect(() =>
         warnMissingName("Dial", label, restProps["aria-label"], restProps["aria-labelledby"]),
@@ -88,9 +92,18 @@
     }
 
     function onkeydown(event: KeyboardEvent) {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
         if (disabled) return;
         const multiplier = event.shiftKey ? 10 : 1;
-        switch (event.key) {
+        // Right-to-left swaps the horizontal arrows, as the other components do (tasks.md P68-T2).
+        let key = event.key;
+        if (
+            (key === "ArrowLeft" || key === "ArrowRight") &&
+            getComputedStyle(event.currentTarget as Element).direction === "rtl"
+        )
+            key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
+        switch (key) {
             case "ArrowRight":
             case "ArrowUp":
                 value = clamp(value + step * multiplier);
@@ -115,7 +128,7 @@
 
 <!-- Dial.svelte -->
 <div
-    class={`dial ${className}`}
+    class={["dial", className]}
     role="slider"
     tabindex={disabled ? -1 : 0}
     aria-label={label}

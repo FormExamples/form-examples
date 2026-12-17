@@ -45,6 +45,7 @@
     //   - WAI-ARIA Multi-Thumb Slider: https://www.w3.org/WAI/ARIA/apg/patterns/slider-multithumb/
     //   - MDN input type="range": https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/range
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName, warnMissingProp } from "../dev-warning";
 
     let {
@@ -87,8 +88,21 @@
         disabled?: boolean;
         /** Called when either value changes. */
         onchange?: (minimum: number, maximum: number) => void;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["fieldset"],
+        | "legend"
+        | "minimumLabel"
+        | "maximumLabel"
+        | "min"
+        | "max"
+        | "minimum"
+        | "maximum"
+        | "step"
+        | "minimumName"
+        | "maximumName"
+        | "disabled"
+        | "onchange"
+    > = $props();
 
     // The values a form reset returns to.
     // svelte-ignore state_referenced_locally
@@ -147,7 +161,7 @@
 
 <!-- RangeFieldset.svelte -->
 <fieldset
-    class={`range-fieldset ${className}`}
+    class={["range-fieldset", className]}
     {disabled}
     {...restProps}
 >

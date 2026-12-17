@@ -17,6 +17,7 @@
     //
     // References:
     //   - FHIR Procedure: https://hl7.org/fhir/R4/procedure.html
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import { warnMissingProp } from "../dev-warning";
 
@@ -47,8 +48,16 @@
         performed?: string;
         performedLabel?: string;
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["li"],
+        | "subjectLabel"
+        | "procedure"
+        | "status"
+        | "statusLabel"
+        | "performed"
+        | "performedLabel"
+        | "children"
+    > = $props();
 
     $effect(() => {
         if (status)
@@ -63,7 +72,7 @@
 
 <!-- ProcedureRecordListItem.svelte -->
 <li
-    class={`procedure-record-list-item ${className}`}
+    class={["procedure-record-list-item", className]}
     data-status={status}
     {...restProps}
 >

@@ -28,6 +28,7 @@
     //
     // Claude rules:
     //   - Headless: no CSS; state is aria-expanded only; no events beyond native click
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
 
@@ -41,8 +42,7 @@
         label: string;
         /** Tree item elements. */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["ul"], "label" | "children"> = $props();
 
     $effect(() =>
         warnMissingName("FileTree", label, restProps["aria-label"], restProps["aria-labelledby"]),
@@ -55,9 +55,7 @@
 
     // Every treeitem in document order, including those inside closed folders (the DOM keeps them; only consumer CSS hides them).
     function allItems(): HTMLElement[] {
-        return treeRef
-            ? Array.from(treeRef.querySelectorAll<HTMLElement>("[role='treeitem']"))
-            : [];
+        return Array.from(treeRef!.querySelectorAll<HTMLElement>("[role='treeitem']"));
     }
 
     function parentItem(item: HTMLElement): HTMLElement | null {
@@ -87,7 +85,7 @@
                 (n as HTMLElement).getAttribute("role") === "group"
             )
                 return;
-            text += n.textContent ?? "";
+            text += n.textContent!;
         });
         return text.trim().toLowerCase();
     }
@@ -113,11 +111,10 @@
     }
 
     $effect(() => {
-        if (!treeRef) return;
         normalise();
         // Folders open and close by attribute, and the consumer adds and removes items, so the tab stop is re-checked on either.
         const observer = new MutationObserver(normalise);
-        observer.observe(treeRef, {
+        observer.observe(treeRef!, {
             subtree: true,
             childList: true,
             attributes: true,
@@ -149,7 +146,14 @@
         const index = visible.indexOf(item);
         const expanded = item.getAttribute("aria-expanded");
 
-        switch (event.key) {
+        // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
+        let key = event.key;
+        if (
+            (key === "ArrowLeft" || key === "ArrowRight") &&
+            getComputedStyle(item).direction === "rtl"
+        )
+            key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
+        switch (key) {
             case "ArrowDown":
                 event.preventDefault();
                 focusItem(visible[Math.min(index + 1, visible.length - 1)]);
@@ -197,7 +201,7 @@
             // Opens the closed folders at this level only; folders inside them stay as they are.
             case "*":
                 event.preventDefault();
-                for (const sibling of Array.from(item.parentElement?.children ?? [])) {
+                for (const sibling of Array.from(item.parentElement!.children)) {
                     if (
                         sibling.getAttribute("role") === "treeitem" &&
                         sibling.getAttribute("aria-expanded") === "false"
@@ -228,7 +232,7 @@
 
 <!-- FileTree.svelte -->
 <ul
-    class={`file-tree ${className}`}
+    class={["file-tree", className]}
     role="tree"
     aria-label={label}
     bind:this={treeRef}

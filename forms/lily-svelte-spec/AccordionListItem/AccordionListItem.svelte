@@ -53,6 +53,7 @@
     // References:
     //   - HTML details element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -65,13 +66,12 @@
         open?: boolean;
         /** A <summary> and content elements. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["li"], "open" | "children"> = $props();
 </script>
 
 <!-- AccordionListItem.svelte -->
 <li
-    class={`accordion-list-item ${className}`}
+    class={["accordion-list-item", className]}
     {...restProps}
 >
     <details bind:open>

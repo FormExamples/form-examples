@@ -33,6 +33,7 @@
     //
     // References:
     //   - MDN <a>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
 
     import type { Snippet } from "svelte";
@@ -47,8 +48,7 @@
         label: string;
         href?: string;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["a"], "label" | "href" | "children"> = $props();
 
     $effect(() =>
         warnMissingName("GoToTop", label, restProps["aria-label"], restProps["aria-labelledby"]),
@@ -57,7 +57,7 @@
 
 <!-- GoToTop.svelte -->
 <a
-    class={`go-to-top ${className}`}
+    class={["go-to-top", className]}
     {href}
     aria-label={label}
     {...restProps}

@@ -1,3 +1,4 @@
+import { createRawSnippet } from "svelte";
 import { render, screen } from "@testing-library/svelte";
 import { userEvent } from "@testing-library/user-event";
 import { describe, expect, test } from "vitest";
@@ -23,7 +24,7 @@ describe("TreeListItem", () => {
 
     test("a consumer tabindex overrides the default (roving tabindex: the active item is 0)", () => {
         const { container } = render(TreeListItem, {
-            props: { label: "Test", tabindex: "0", children: (() => {}) as any },
+            props: { label: "Test", tabindex: 0, children: (() => {}) as any },
         });
         expect(container.querySelector(".tree-list-item")?.getAttribute("tabindex")).toBe("0");
     });
@@ -141,5 +142,46 @@ describe("TreeListItem — expand, collapse and move between levels", () => {
         await user.keyboard("{ArrowLeft}");
         expect(t.parent.getAttribute("aria-expanded")).toBe("true");
         t.cleanup();
+    });
+
+    test("ArrowRight on an open item with no child item, and keys it does not use, are left alone", () => {
+        const { container } = render(TreeListItem, {
+            props: { label: "Empty folder", expanded: true, children: (() => {}) as any },
+        });
+        const item = container.querySelector(".tree-list-item") as HTMLElement;
+        item.focus();
+        for (const key of ["ArrowRight", "a"]) {
+            const event = new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true });
+            item.dispatchEvent(event);
+            expect(event.defaultPrevented).toBe(false);
+        }
+        expect(item.getAttribute("aria-expanded")).toBe("true");
+        expect(document.activeElement).toBe(item);
+    });
+});
+
+describe("TreeListItem and modifier keys", () => {
+    // With Alt, Ctrl or Meta held the key is the browser's (tasks.md P69-T2); the plain key shows the setup bites.
+    test("leaves Alt, Ctrl and Meta to the browser", () => {
+        const { container } = render(TreeListItem, {
+            props: {
+                expanded: false,
+                children: createRawSnippet(() => ({ render: () => "<span></span>" })),
+            },
+        });
+        const el = container.querySelector<HTMLElement>('[role="treeitem"]')!;
+        const press = (key: string, init: KeyboardEventInit = {}) => {
+            const event = new KeyboardEvent("keydown", {
+                key,
+                bubbles: true,
+                cancelable: true,
+                ...init,
+            });
+            el.dispatchEvent(event);
+            return event.defaultPrevented;
+        };
+        for (const modifier of ["altKey", "ctrlKey", "metaKey"])
+            expect(press("ArrowRight", { [modifier]: true })).toBe(false);
+        expect(press("ArrowRight")).toBe(true);
     });
 });

@@ -38,6 +38,7 @@
     //   - WAI-ARIA img role: https://www.w3.org/TR/wai-aria-1.2/#img
     //   - Reuters Graphics GraphicBlock (the inspiration): https://github.com/reuters-graphics/graphics-components
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -54,8 +55,10 @@
         description?: string;
         notes?: string;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["figure"],
+        "label" | "title" | "description" | "notes" | "children"
+    > = $props();
 
     let hasCaption = $derived(
         title !== undefined || description !== undefined || notes !== undefined,
@@ -64,7 +67,7 @@
 
 <!-- GraphicBlock.svelte -->
 <figure
-    class={`graphic-block ${className}`}
+    class={["graphic-block", className]}
     role="img"
     aria-label={label}
     {...restProps}

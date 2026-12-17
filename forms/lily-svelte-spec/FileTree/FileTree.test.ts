@@ -1,6 +1,7 @@
+import { fireEvent } from "@testing-library/svelte";
 import { render, screen } from "@testing-library/svelte";
 import { userEvent, type UserEvent } from "@testing-library/user-event";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
 import Subject from "./FileTree.svelte";
 
@@ -224,5 +225,95 @@ describe("FileTree", () => {
         const stops = container.querySelectorAll("[role=treeitem][tabindex='0']");
         expect(stops).toHaveLength(1);
         expect(stops[0]).not.toBe(item("index"));
+    });
+
+    function press(target: HTMLElement, key: string, init: KeyboardEventInit = {}) {
+        const event = new KeyboardEvent("keydown", {
+            key,
+            bubbles: true,
+            cancelable: true,
+            ...init,
+        });
+        target.dispatchEvent(event);
+        return event;
+    }
+
+    test("browser and system shortcuts (Ctrl, Cmd or Alt held) are left alone", () => {
+        const { item } = setup();
+        item("src").focus();
+        for (const init of [{ ctrlKey: true }, { metaKey: true }, { altKey: true }])
+            expect(press(item("src"), "ArrowDown", init).defaultPrevented).toBe(false);
+        expect(document.activeElement).toBe(item("src"));
+    });
+
+    test("a control inside an item keeps its own Right, Left, Enter and Space", () => {
+        const { item } =
+            setup(`<li role="treeitem" aria-expanded="false" data-id="f">f <button data-id="rename">Rename</button>
+          <ul role="group"><li role="treeitem" data-id="c">c</li></ul></li>`);
+        const button = item("rename");
+        button.focus();
+        for (const key of ["ArrowRight", "ArrowLeft", "Enter", " "])
+            expect(press(button, key).defaultPrevented).toBe(false);
+        expect(item("f").getAttribute("aria-expanded")).toBe("false");
+    });
+
+    test("a key that is not a character, such as F2, is left alone", () => {
+        const { item } = setup();
+        item("src").focus();
+        expect(press(item("src"), "F2").defaultPrevented).toBe(false);
+        expect(document.activeElement).toBe(item("src"));
+    });
+
+    test("ArrowLeft on a closed top-level item stays there", async () => {
+        const { user, item } = setup();
+        item("docs").focus();
+        await user.keyboard("{ArrowLeft}");
+        expect(document.activeElement).toBe(item("docs"));
+    });
+
+    test("focusin and keydown on the tree container outside any treeitem are ignored", () => {
+        const { container, item } = setup();
+        const tree = container.querySelector<HTMLElement>("[role='tree']")!;
+        tree.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
+        expect(press(tree, "ArrowDown").defaultPrevented).toBe(false);
+        expect(item("src").getAttribute("tabindex")).toBe("0");
+    });
+
+    test("ArrowRight on an expanded empty folder leaves focus unchanged", async () => {
+        const { user, item } = setup(
+            `<li role="treeitem" aria-expanded="true" data-id="empty">empty<ul role="group"></ul></li>`,
+        );
+        item("empty").focus();
+        await user.keyboard("{ArrowRight}");
+        expect(document.activeElement).toBe(item("empty"));
+    });
+
+    test("typeahead buffer resets after the idle timeout", () => {
+        vi.useFakeTimers();
+        try {
+            const { item } = setup();
+            item("src").focus();
+            press(item("src"), "a");
+            expect(document.activeElement).toBe(item("app"));
+            vi.advanceTimersByTime(600);
+            press(item("app"), "r");
+            expect(document.activeElement).toBe(item("readme"));
+        } finally {
+            vi.useRealTimers();
+        }
+    });
+});
+
+describe("FileTree in right-to-left", () => {
+    // The horizontal arrows swap where the computed direction is rtl (tasks.md P68-T1).
+    test("swaps the left and right arrows", async () => {
+        const { item } = setup();
+        const docs = item("docs");
+        docs.style.direction = "rtl";
+        docs.focus();
+        await fireEvent.keyDown(docs, { key: "ArrowLeft" });
+        expect(docs.getAttribute("aria-expanded")).toBe("true");
+        await fireEvent.keyDown(docs, { key: "ArrowRight" });
+        expect(docs.getAttribute("aria-expanded")).toBe("false");
     });
 });

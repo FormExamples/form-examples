@@ -132,7 +132,7 @@ Debounced filter:
 
 - `aria-label` provides the accessible name because there is no visible `<label>`.
 - Native `<input type="search">` has implicit search semantics.
-- Escape clears the value in browsers that implement it.
+- Escape clears text that is there, in every browser (Firefox does not natively), and fires `input`; it stops there, so a parent dialog or popup stays open. Escape on an empty field passes through, so a second Escape closes the dialog. Not when the field is disabled or read-only, or when your `onkeydown` called `preventDefault()`.
 - Enter submits the containing form.
 
 References:

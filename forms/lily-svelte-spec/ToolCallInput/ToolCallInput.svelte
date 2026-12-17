@@ -33,6 +33,7 @@
     // References:
     //   - MDN <div>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/div
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -45,13 +46,12 @@
         label?: string;
         /** The content. */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "label" | "children"> = $props();
 </script>
 
 <!-- ToolCallInput.svelte -->
 <div
-    class={`tool-call-input ${className}`}
+    class={["tool-call-input", className]}
     role={label ? "group" : undefined}
     aria-label={label}
     {...restProps}

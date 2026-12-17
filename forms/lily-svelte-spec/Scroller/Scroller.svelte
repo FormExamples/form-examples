@@ -26,7 +26,7 @@
     //   - None of its own; the page scrolls with the usual keys (arrows, Page Up/Down, Space)
     //
     // Accessibility:
-    //   - The background layer is aria-live="polite", so changes to it are announced; keep its text short or move it out of the live region
+    //   - The background layer is aria-live={live}, so changes to it are announced; keep its text short or move it out of the live region
     //   - Content must be reachable without scrolling effects: every step is a normal block in the document
     //   - With a label the root is role="group", because a plain <div> cannot be named
     //
@@ -41,11 +41,14 @@
     // References:
     //   - Reuters Graphics Scroller (the inspiration): https://github.com/reuters-graphics/graphics-components
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import ScrollerBase from "../ScrollerBase/ScrollerBase.svelte";
 
     let {
         class: className = "",
+        live = "polite",
+        atomic = undefined,
         label = undefined,
         offset = 0.5,
         onIndexChange = undefined,
@@ -54,26 +57,40 @@
         background,
         ...restProps
     }: {
+        /** aria-live politeness: "polite" (default), or "assertive" or "off". */
+        live?: "assertive" | "polite" | "off";
+        /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
+        atomic?: boolean;
         label?: string;
         offset?: number;
         onIndexChange?: (index: number) => void;
         onProgressChange?: (progress: number) => void;
         children: Snippet;
         background: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        | "live"
+        | "atomic"
+        | "label"
+        | "offset"
+        | "onIndexChange"
+        | "onProgressChange"
+        | "children"
+        | "background"
+    > = $props();
 </script>
 
 <!-- Scroller.svelte -->
 <div
-    class={`scroller ${className}`}
+    class={["scroller", className]}
     role={label ? "group" : undefined}
     aria-label={label}
     {...restProps}
 >
     <div
         class="scroller-background"
-        aria-live="polite"
+        aria-live={live}
+        aria-atomic={atomic === undefined ? undefined : atomic ? "true" : "false"}
     >
         {@render background?.()}
     </div>

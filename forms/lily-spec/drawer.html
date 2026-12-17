@@ -62,8 +62,20 @@
       }
       new MutationObserver(sync).observe(el, { attributes: true, attributeFilter: ['data-open'] });
       sync();
+      // A popover="auto" open inside takes this Escape: the browser closes it, and the dialog stays open (tasks.md P76-T4a).
+      function popupTakesEscape() {
+        var popups = el.querySelectorAll('[popover]');
+        for (var i = 0; i < popups.length; i++) {
+          try {
+            if (popups[i].matches(':popover-open')) return true;
+          } catch (err) {
+            return false;
+          }
+        }
+        return false;
+      }
       el.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape' && !e.defaultPrevented && el.getAttribute('data-open') === 'true') {
+        if (e.key === 'Escape' && !e.defaultPrevented && !popupTakesEscape() && el.getAttribute('data-open') === 'true') {
           e.preventDefault();
           dismiss();
         }

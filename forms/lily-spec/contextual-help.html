@@ -118,6 +118,8 @@
       });
       panel.addEventListener("keydown", function (event) {
         if (event.key === "Escape" && !panel.hasAttribute("hidden")) {
+          // Handled here, so a dialog or drawer around it stays open (tasks.md P76-T4).
+          event.preventDefault();
           show(false);
           if (triggers[0]) triggers[0].focus();
         }

@@ -5,7 +5,8 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 import Subject from "./Visible.svelte";
 
 function visibleSnippet(label: string) {
-    return (($anchor: Comment, _visible: boolean) => {
+    return (($anchor: Comment, visible: () => boolean) => {
+        void visible();
         $anchor.before(document.createTextNode(label));
     }) as any;
 }
@@ -55,6 +56,13 @@ describe("Visible", () => {
     test("renders children content", () => {
         const { container } = render(Subject, { children: visibleSnippet("hello") });
         expect(container.textContent).toBe("hello");
+    });
+
+    test("renders cleanly when children snippet is omitted", () => {
+        const { container } = render(Subject, {});
+        const root = container.querySelector(".visible");
+        expect(root?.getAttribute("data-visible")).toBe("false");
+        expect(root?.textContent).toBe("");
     });
 });
 

@@ -97,6 +97,26 @@
       var menu = group.querySelector('.split-button-menu');
       if (!trigger || !menu) return;
 
+      // A chosen item closes the menu and focus goes back to the trigger (tasks.md P75-T2b, the APG menu button).
+      // Enter and Space click the item through the consumer's menu. A disabled item and a submenu's parent
+      // (aria-controls) leave it open. WebKit does not hand focus back when script hides a popover.
+      menu.addEventListener('click', function (event) {
+        var item = event.target.closest("[role='menuitem']");
+        if (!item || item.getAttribute('aria-disabled') === 'true' || item.hasAttribute('aria-controls')) return;
+        var hadFocus = menu.contains(document.activeElement);
+        if (native) {
+          try {
+            menu.hidePopover();
+          } catch (error) {
+            // Already closed.
+          }
+        } else {
+          trigger.setAttribute('aria-expanded', 'false');
+          menu.setAttribute('hidden', '');
+        }
+        if (hadFocus) trigger.focus();
+      });
+
       if (native) {
         menu.addEventListener('toggle', function (event) {
           trigger.setAttribute('aria-expanded', event.newState === 'open' ? 'true' : 'false');

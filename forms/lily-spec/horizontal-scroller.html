@@ -33,6 +33,8 @@
     'use strict';
     document.querySelectorAll('.horizontal-scroller').forEach(function(el) {
       el.addEventListener('keydown', function(e) {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
         var step = parseFloat(el.getAttribute('data-step'));
         if (isNaN(step)) step = 100;
         if (e.key === 'ArrowRight') {

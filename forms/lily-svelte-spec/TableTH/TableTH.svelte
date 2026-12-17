@@ -24,6 +24,7 @@
     // References:
     //   - HTML th element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/th
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -42,13 +43,12 @@
         scope?: "col" | "row" | "colgroup" | "rowgroup";
         /** Header cell content. */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["th"], "colSpan" | "rowSpan" | "scope" | "children"> = $props();
 </script>
 
 <!-- TableTH.svelte -->
 <th
-    class={`table-th ${className}`}
+    class={["table-th", className]}
     {scope}
     colspan={colSpan || undefined}
     rowspan={rowSpan || undefined}

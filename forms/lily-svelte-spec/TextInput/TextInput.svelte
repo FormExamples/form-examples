@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // TextInput component
     //
     // A headless single-line text input that wraps the native HTML <input type="text">
@@ -50,23 +51,22 @@
         disabled = false,
         ...restProps
     }: {
-        /** Accessible label. */
-        label: string;
+        /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T6). */
+        label?: string;
         /** Current value. Bindable. */
         value?: string;
         /** Whether required. */
         required?: boolean;
         /** Whether disabled. */
         disabled?: boolean;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["input"], "label" | "value" | "required" | "disabled"> = $props();
 </script>
 
 <!-- TextInput.svelte -->
 <input
-    class={`text-input ${className}`}
+    class={["text-input", className]}
     type="text"
-    aria-label={label}
+    aria-label={label || undefined}
     bind:value
     {required}
     {disabled}

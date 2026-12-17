@@ -89,4 +89,10 @@ describe("ActionBarButton", () => {
         expect(root.className).toContain("action-bar-button");
         expect(root.className).toContain("extra");
     });
+
+    test("renders without children when label provides the accessible name", () => {
+        render(Subject, { props: { label: "Delete" } });
+        const button = screen.getByRole("button", { name: "Delete" });
+        expect(button.textContent?.trim()).toBe("");
+    });
 });

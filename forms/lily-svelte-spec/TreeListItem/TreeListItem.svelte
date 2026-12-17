@@ -40,6 +40,7 @@
     // References:
     //   - WAI-ARIA tree pattern: https://www.w3.org/WAI/ARIA/apg/patterns/treeview/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     let {
         class: className = "",
@@ -52,12 +53,13 @@
         /** Expanded state, bindable. Leave undefined for a leaf (no aria-expanded). */
         expanded?: boolean;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["li"], "label" | "expanded" | "children"> = $props();
 
     // ArrowRight/ArrowLeft (WAI-ARIA tree pattern). Only for the focused item itself, not a
     // nested one the event bubbled up from. Swapped in right-to-left layouts.
     function onkeydown(event: KeyboardEvent) {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
         const item = event.currentTarget as HTMLElement;
         if (event.target !== item) return;
         const rtl = getComputedStyle(item).direction === "rtl";
@@ -91,7 +93,7 @@
 
 <!-- TreeListItem.svelte -->
 <li
-    class={`tree-list-item ${className}`}
+    class={["tree-list-item", className]}
     role="treeitem"
     tabindex="-1"
     aria-label={label}

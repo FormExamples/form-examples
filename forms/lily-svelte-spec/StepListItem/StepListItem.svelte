@@ -30,6 +30,7 @@
     // References:
     //   - Ant Design Steps: https://ant.design/components/steps
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     type Status = "waiting" | "in-progress" | "finished" | "error";
@@ -52,13 +53,15 @@
         label?: string;
         /** Step content */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["li"],
+        "class" | "status" | "current" | "label" | "children"
+    > = $props();
 </script>
 
 <!-- StepListItem.svelte -->
 <li
-    class={`step-list-item ${className}`}
+    class={["step-list-item", className]}
     data-status={status}
     data-current={current ? "" : undefined}
     aria-label={label}

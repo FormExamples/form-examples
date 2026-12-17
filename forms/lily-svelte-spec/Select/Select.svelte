@@ -8,7 +8,7 @@
     //
     // Props:
     //   className — string, optional. CSS class name.
-    //   label — string, required. Accessible name via aria-label.
+    //   label — string, optional when a visible <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). Accessible name via aria-label.
     //   value — string, default "". Currently selected value; bindable with bind:value.
     //   required — boolean, default false. Whether the select is required for form submission.
     //   disabled — boolean, default false. Whether the select is disabled.
@@ -58,6 +58,7 @@
     // References:
     //   - MDN select element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
 
@@ -70,8 +71,8 @@
         children,
         ...restProps
     }: {
-        /** Accessible label. */
-        label: string;
+        /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
+        label?: string;
         /** Current selected value. Bindable. */
         value?: string;
         /** Whether required. */
@@ -80,18 +81,30 @@
         disabled?: boolean;
         /** Option elements to render inside. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["select"],
+        "label" | "value" | "required" | "disabled" | "children"
+    > = $props();
+
+    // A <label for> or a wrapping <label> names it too: element.labels finds both (tasks.md P85-T24).
+    let element: HTMLSelectElement | undefined = $state();
 
     $effect(() =>
-        warnMissingName("Select", label, restProps["aria-label"], restProps["aria-labelledby"]),
+        warnMissingName(
+            "Select",
+            label,
+            restProps["aria-label"],
+            restProps["aria-labelledby"],
+            element?.labels?.length,
+        ),
     );
 </script>
 
 <!-- Select.svelte -->
 <select
-    class={`select ${className}`}
-    aria-label={label}
+    class={["select", className]}
+    bind:this={element}
+    aria-label={label || undefined}
     bind:value
     {required}
     {disabled}

@@ -10,6 +10,7 @@
     //   - Home / End: first / last tree item
     //
     // No CSS, no default text: the label and the items are the consumer's.
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
     let {
@@ -20,12 +21,13 @@
     }: {
         label: string;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["ul"], "label" | "children"> = $props();
 
     let root: HTMLUListElement | undefined = $state();
 
     function onkeydown(event: KeyboardEvent) {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
         if (!root || !["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
         const items = Array.from(root.querySelectorAll<HTMLElement>('[role="treeitem"]'));
         if (items.length === 0) return;
@@ -57,7 +59,7 @@
 <!-- TreeMenu.svelte -->
 <ul
     bind:this={root}
-    class={`tree-menu ${className}`}
+    class={["tree-menu", className]}
     role="tree"
     aria-label={label}
     tabindex="-1"

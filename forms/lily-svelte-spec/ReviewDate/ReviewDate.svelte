@@ -46,6 +46,7 @@
     //   - HTML <time> element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/time
     //   - ISO 8601 Date Format: https://en.wikipedia.org/wiki/ISO_8601
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -61,13 +62,12 @@
         datetime: string;
         /** Human-readable display text for the date */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["time"], "label" | "datetime" | "children"> = $props();
 </script>
 
 <!-- ReviewDate.svelte -->
 <time
-    class={`review-date ${className}`}
+    class={["review-date", className]}
     {datetime}
     {...restProps}
 >

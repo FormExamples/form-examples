@@ -33,4 +33,10 @@ describe("FileDialog", () => {
         await fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
         expect(screen.queryByRole("dialog")).toBeNull();
     });
+
+    test("native close event closes the dialog", async () => {
+        render(Subject, { props: { label: "Open", open: true, children: textSnippet("files") } });
+        await fireEvent(screen.getByRole("dialog"), new Event("close"));
+        expect(screen.queryByRole("dialog")).toBeNull();
+    });
 });

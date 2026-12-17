@@ -61,10 +61,14 @@
     // References:
     //   - WAI-ARIA region role: https://www.w3.org/TR/wai-aria-1.2/#region
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
         class: className = "",
+        label = undefined,
+        live = "polite",
+        atomic = undefined,
         type = "info",
         dismissible = false,
         onclose = undefined,
@@ -72,6 +76,12 @@
         children,
         ...restProps
     }: {
+        /** Accessible name for the region, via aria-label; a region with no name is not a landmark. */
+        label?: string;
+        /** aria-live politeness: "polite" (default) waits for a pause, "assertive" interrupts, "off" is silent. */
+        live?: "assertive" | "polite" | "off";
+        /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
+        atomic?: boolean;
         /** Banner variant for semantic meaning */
         type?: "info" | "success" | "warning" | "error";
         /** Whether the banner can be dismissed */
@@ -82,8 +92,10 @@
         closeLabel?: string;
         /** The banner content */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        "label" | "live" | "atomic" | "type" | "dismissible" | "onclose" | "closeLabel" | "children"
+    > = $props();
 
     let visible = $state(true);
 
@@ -96,9 +108,11 @@
 <!-- Banner.svelte -->
 {#if visible}
     <div
-        class={`banner ${className}`}
+        class={["banner", className]}
         role="region"
-        aria-live="polite"
+        aria-live={live}
+        aria-atomic={atomic === undefined ? undefined : atomic ? "true" : "false"}
+        aria-label={label}
         data-type={type}
         {...restProps}
     >

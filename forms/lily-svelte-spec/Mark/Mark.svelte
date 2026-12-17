@@ -31,6 +31,7 @@
     // References:
     //   - MDN <mark>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/mark
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -40,13 +41,12 @@
     }: {
         /** The content. */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["mark"], "children"> = $props();
 </script>
 
 <!-- Mark.svelte -->
 <mark
-    class={`mark ${className}`}
+    class={["mark", className]}
     {...restProps}
 >
     {@render children?.()}

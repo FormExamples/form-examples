@@ -17,6 +17,7 @@
     //
     // References:
     //   - FHIR DeviceUseStatement: https://hl7.org/fhir/R4/deviceusestatement.html
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import { warnMissingProp } from "../dev-warning";
 
@@ -39,8 +40,10 @@
         timing?: string;
         timingLabel?: string;
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["li"],
+        "subjectLabel" | "device" | "status" | "statusLabel" | "timing" | "timingLabel" | "children"
+    > = $props();
 
     $effect(() => {
         if (status)
@@ -55,7 +58,7 @@
 
 <!-- DeviceRecordListItem.svelte -->
 <li
-    class={`device-record-list-item ${className}`}
+    class={["device-record-list-item", className]}
     data-status={status}
     {...restProps}
 >

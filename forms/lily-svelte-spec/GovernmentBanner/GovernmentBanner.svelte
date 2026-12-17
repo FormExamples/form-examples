@@ -14,7 +14,7 @@
     //   expandLabel — string, REQUIRED. Toggle button text.
     //   expanded — boolean, default false. Whether the panel is open.
     //   ontoggle — (next: boolean) => void, optional. Toggle handler.
-    //   panelId — string, optional. Stable id for the panel; auto-generated otherwise.
+    //   panelId — string, optional. Stable id for the panel; from `$props.id()` otherwise, so the server and the browser agree.
     //   children — Snippet, optional. Details panel content.
     //   ...restProps — additional HTML attributes spread onto the <aside>.
     //
@@ -38,30 +38,18 @@
     //   - label, headerText, expandLabel are REQUIRED
     //   - Stable panel id is generated when not supplied
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
-    function makePanelId(): string {
-        try {
-            // Prefer crypto.randomUUID when available
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            const cryptoLocal = (globalThis as any).crypto;
-            if (cryptoLocal?.randomUUID) {
-                return `government-banner-panel-${cryptoLocal.randomUUID()}`;
-            }
-        } catch {
-            // ignore and fall through
-        }
-        return `government-banner-panel-${Math.random().toString(36).slice(2, 10)}`;
-    }
-
+    const uid = $props.id();
     let {
         class: className = "",
         label,
         headerText,
         expandLabel,
-        expanded = false,
+        expanded = $bindable(false),
         ontoggle = undefined,
-        panelId = makePanelId(),
+        panelId = `government-banner-panel-${uid}`,
         children = undefined,
         ...restProps
     }: {
@@ -73,7 +61,7 @@
         headerText: string;
         /** Toggle button text (REQUIRED) */
         expandLabel: string;
-        /** Whether the panel is expanded */
+        /** Whether the panel is expanded; bindable, and toggled by the button */
         expanded?: boolean;
         /** Toggle handler invoked with the next expanded state */
         ontoggle?: (next: boolean) => void;
@@ -81,18 +69,28 @@
         panelId?: string;
         /** Optional details panel content */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["aside"],
+        | "class"
+        | "label"
+        | "headerText"
+        | "expandLabel"
+        | "expanded"
+        | "ontoggle"
+        | "panelId"
+        | "children"
+    > = $props();
 
+    // The banner opens itself, like a native disclosure (tasks.md P54-T1); bind:expanded or ontoggle to follow it.
     function handleToggle() {
-        const next = !expanded;
-        ontoggle?.(next);
+        expanded = !expanded;
+        ontoggle?.(expanded);
     }
 </script>
 
 <!-- GovernmentBanner.svelte -->
 <aside
-    class={`government-banner ${className}`}
+    class={["government-banner", className]}
     aria-label={label}
     {...restProps}
 >
@@ -114,7 +112,7 @@
         hidden={!expanded}
     >
         {#if children}
-            {@render children?.()}
+            {@render children()}
         {/if}
     </div>
 </aside>

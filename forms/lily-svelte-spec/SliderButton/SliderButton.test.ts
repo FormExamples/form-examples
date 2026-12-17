@@ -67,3 +67,37 @@ describe("SliderButton", () => {
         expect(slider().getAttribute("aria-valuenow")).toBe("0");
     });
 });
+
+describe("SliderButton in right-to-left", () => {
+    // The horizontal arrows swap where the computed direction is rtl (tasks.md P68-T1).
+    test("swaps the left and right arrows", async () => {
+        render(SliderButton, { props: { label: "Confirm" } });
+        const slider = screen.getByRole("slider");
+        slider.style.direction = "rtl";
+        await fireEvent.keyDown(slider, { key: "ArrowLeft" });
+        expect(slider.getAttribute("aria-valuenow")).toBe("10");
+        await fireEvent.keyDown(slider, { key: "ArrowRight" });
+        expect(slider.getAttribute("aria-valuenow")).toBe("0");
+    });
+});
+
+describe("SliderButton and modifier keys", () => {
+    test("leaves Alt, Ctrl and Meta to the browser", async () => {
+        render(SliderButton, { props: { label: "L" } });
+        // With Alt, Ctrl or Meta held the key is the browser's (tasks.md P69-T2).
+        const el = document.querySelector<HTMLElement>(".slider-button")!;
+        const before = el.getAttribute("aria-valuenow");
+        for (const modifier of ["altKey", "ctrlKey", "metaKey"]) {
+            const event = new KeyboardEvent("keydown", {
+                key: "ArrowRight",
+                bubbles: true,
+                cancelable: true,
+                [modifier]: true,
+            });
+            el.dispatchEvent(event);
+            expect(event.defaultPrevented).toBe(false);
+        }
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        expect(el.getAttribute("aria-valuenow")).toBe(before);
+    });
+});

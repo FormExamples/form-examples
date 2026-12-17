@@ -1,4 +1,4 @@
-# GanttTableBody
+# GanttTableTbody
 
 The body section of a `GanttTable`, rendered as a native `<tbody>` element. It contains `GanttTableTr` elements with task data cells.
 
@@ -17,7 +17,7 @@ A Svelte 5 structural wrapper that renders `<tbody class="gantt-table-tbody ..."
 
 ## When not to use it
 
-- For header rows. Use `GanttTableHead`.
+- For header rows. Use `GanttTableThead`.
 - For footer/summary rows. Use `GanttTableTfoot`.
 - For non-Gantt table bodies. Use `DataTableBody`, `CalendarTableBody`, `KanbanTableBody`, or `TableBody`.
 
@@ -36,48 +36,48 @@ Place inside a `GanttTable` and fill with `GanttTableTr` elements.
 ```svelte
 <script lang="ts">
   import GanttTable from "../GanttTable/GanttTable.svelte";
-  import GanttTableBody from "./GanttTableBody.svelte";
+  import GanttTableTbody from "./GanttTableTbody.svelte";
   import GanttTableTr from "../GanttTableTr/GanttTableTr.svelte";
   import GanttTableTD from "../GanttTableTD/GanttTableTD.svelte";
 </script>
 
 <GanttTable label="Project timeline">
-  <GanttTableBody>
+  <GanttTableTbody>
     <GanttTableTr>
       <th>Design</th>
       <GanttTableTD active>---</GanttTableTD>
       <GanttTableTD />
     </GanttTableTr>
-  </GanttTableBody>
+  </GanttTableTbody>
 </GanttTable>
 ```
 
 ```svelte
 <script lang="ts">
   import GanttTable from "../GanttTable/GanttTable.svelte";
-  import GanttTableHead from "../GanttTableHead/GanttTableHead.svelte";
-  import GanttTableBody from "./GanttTableBody.svelte";
+  import GanttTableThead from "../GanttTableThead/GanttTableThead.svelte";
+  import GanttTableTbody from "./GanttTableTbody.svelte";
   import GanttTableTr from "../GanttTableTr/GanttTableTr.svelte";
   import GanttTableTD from "../GanttTableTD/GanttTableTD.svelte";
 </script>
 
 <GanttTable label="Release plan">
-  <GanttTableHead>
+  <GanttTableThead>
     <GanttTableTr><th>Task</th><th>W1</th></GanttTableTr>
-  </GanttTableHead>
-  <GanttTableBody>
+  </GanttTableThead>
+  <GanttTableTbody>
     <GanttTableTr>
       <th>Ship v1</th>
       <GanttTableTD active>---</GanttTableTD>
     </GanttTableTr>
-  </GanttTableBody>
+  </GanttTableTbody>
 </GanttTable>
 ```
 
 ```svelte
 <script lang="ts">
   import GanttTable from "../GanttTable/GanttTable.svelte";
-  import GanttTableBody from "./GanttTableBody.svelte";
+  import GanttTableTbody from "./GanttTableTbody.svelte";
   import GanttTableTr from "../GanttTableTr/GanttTableTr.svelte";
   import GanttTableTD from "../GanttTableTD/GanttTableTD.svelte";
   const tasks = [
@@ -87,7 +87,7 @@ Place inside a `GanttTable` and fill with `GanttTableTr` elements.
 </script>
 
 <GanttTable label="Tasks">
-  <GanttTableBody>
+  <GanttTableTbody>
     {#each tasks as t}
       <GanttTableTr>
         <th>{t.name}</th>
@@ -96,43 +96,43 @@ Place inside a `GanttTable` and fill with `GanttTableTr` elements.
         {/each}
       </GanttTableTr>
     {/each}
-  </GanttTableBody>
+  </GanttTableTbody>
 </GanttTable>
 ```
 
 ```svelte
 <script lang="ts">
   import GanttTable from "../GanttTable/GanttTable.svelte";
-  import GanttTableBody from "./GanttTableBody.svelte";
+  import GanttTableTbody from "./GanttTableTbody.svelte";
   import GanttTableTr from "../GanttTableTr/GanttTableTr.svelte";
   import GanttTableTD from "../GanttTableTD/GanttTableTD.svelte";
 </script>
 
 <GanttTable label="Custom styling demo">
-  <GanttTableBody
+  <GanttTableTbody
     class="striped"
     data-testid="gantt-body"
   >
     <GanttTableTr><th>Row</th><GanttTableTD /></GanttTableTr>
-  </GanttTableBody>
+  </GanttTableTbody>
 </GanttTable>
 ```
 
 ```svelte
 <script lang="ts">
   import GanttTable from "../GanttTable/GanttTable.svelte";
-  import GanttTableBody from "./GanttTableBody.svelte";
+  import GanttTableTbody from "./GanttTableTbody.svelte";
   import GanttTableTr from "../GanttTableTr/GanttTableTr.svelte";
   import GanttTableTD from "../GanttTableTD/GanttTableTD.svelte";
 </script>
 
 <GanttTable label="Grouped body">
-  <GanttTableBody>
+  <GanttTableTbody>
     <GanttTableTr><th>Group A</th><GanttTableTD active /></GanttTableTr>
-  </GanttTableBody>
-  <GanttTableBody>
+  </GanttTableTbody>
+  <GanttTableTbody>
     <GanttTableTr><th>Group B</th><GanttTableTD /></GanttTableTr>
-  </GanttTableBody>
+  </GanttTableTbody>
 </GanttTable>
 ```
 
@@ -145,7 +145,7 @@ Place inside a `GanttTable` and fill with `GanttTableTr` elements.
 ## Related components
 
 - `GanttTable` - the parent grid.
-- `GanttTableHead` - header section.
+- `GanttTableThead` - header section.
 - `GanttTableTfoot` - footer section.
 - `GanttTableTr` - row wrapper.
 - `GanttTableTD` - cell primitive with `role="gridcell"` and `active` state.

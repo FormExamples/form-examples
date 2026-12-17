@@ -47,4 +47,10 @@ describe("HeroHeadline", () => {
         expect(root?.getAttribute("role")).toBe("group");
         expect(root?.getAttribute("aria-label")).toBe("Story");
     });
+
+    test("omits role when label is not provided", () => {
+        const { container } = render(Subject, { children: snippet("content") } as any);
+        const root = container.querySelector(".hero-headline");
+        expect(root?.hasAttribute("role")).toBe(false);
+    });
 });

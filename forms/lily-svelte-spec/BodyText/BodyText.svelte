@@ -32,6 +32,7 @@
     // References:
     //   - Reuters Graphics BodyText (the inspiration): https://github.com/reuters-graphics/graphics-components
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     let {
         class: className = "",
@@ -39,13 +40,12 @@
         ...restProps
     }: {
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "children"> = $props();
 </script>
 
 <!-- BodyText.svelte -->
 <div
-    class={`body-text ${className}`}
+    class={["body-text", className]}
     {...restProps}
 >
     {@render children?.()}

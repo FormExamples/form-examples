@@ -47,6 +47,7 @@
     // References:
     //   - WAI-ARIA Radio Group Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/radio/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
     import { attachRadioGroup } from "../widget-keys";
@@ -61,8 +62,7 @@
         label: string;
         /** Segment elements. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "label" | "children"> = $props();
 
     $effect(() =>
         warnMissingName(
@@ -75,13 +75,13 @@
 
     let rootEl = $state<HTMLElement>();
 
-    $effect(() => (rootEl ? attachRadioGroup(rootEl) : undefined));
+    $effect(() => attachRadioGroup(rootEl!));
 </script>
 
 <!-- SegmentGroup.svelte -->
 <div
     bind:this={rootEl}
-    class={`segment-group ${className}`}
+    class={["segment-group", className]}
     role="radiogroup"
     aria-label={label}
     {...restProps}

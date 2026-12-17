@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // ImageInput component
     //
     // A headless image submit button using the native HTML <input type="image">
@@ -65,13 +66,15 @@
         height?: number;
         /** Whether disabled. */
         disabled?: boolean;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["input"],
+        "src" | "alt" | "width" | "height" | "disabled"
+    > = $props();
 </script>
 
 <!-- ImageInput.svelte -->
 <input
-    class={`image-input ${className}`}
+    class={["image-input", className]}
     type="image"
     {src}
     {alt}

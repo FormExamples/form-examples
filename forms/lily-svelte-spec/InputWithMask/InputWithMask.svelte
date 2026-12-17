@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // InputWithMask component
     //
     // A headless `<div>` wrapping a text input together with a decorative
@@ -55,13 +56,15 @@
         disabled?: boolean;
         /** Native input handler */
         oninput?: (event: Event) => void;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        "class" | "label" | "mask" | "value" | "placeholder" | "disabled" | "oninput"
+    > = $props();
 </script>
 
 <!-- InputWithMask.svelte -->
 <div
-    class={`input-with-mask ${className}`}
+    class={["input-with-mask", className]}
     data-mask={mask}
     {...restProps}
 >

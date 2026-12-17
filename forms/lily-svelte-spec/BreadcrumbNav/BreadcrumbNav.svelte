@@ -47,6 +47,7 @@
     //   - WAI-ARIA Breadcrumb Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/
     //   - HTML nav element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/nav
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
 
@@ -60,8 +61,7 @@
         label: string;
         /** BreadcrumbList element. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["nav"], "label" | "children"> = $props();
 
     $effect(() =>
         warnMissingName(
@@ -75,7 +75,7 @@
 
 <!-- BreadcrumbNav.svelte -->
 <nav
-    class={`breadcrumb-nav ${className}`}
+    class={["breadcrumb-nav", className]}
     aria-label={label}
     {...restProps}
 >

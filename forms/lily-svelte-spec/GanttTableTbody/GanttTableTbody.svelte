@@ -1,5 +1,5 @@
 <script lang="ts">
-    // GanttTableBody component
+    // GanttTableTbody component
     //
     // The body section of a GanttTable, rendered as a <tbody> element.
     // Contains GanttTableTr elements with task data cells.
@@ -10,12 +10,12 @@
     //   ...restProps — additional HTML attributes spread onto the <tbody>.
     //
     // Syntax:
-    //   <GanttTableBody>
+    //   <GanttTableTbody>
     //     <GanttTableTr>
     //       <GanttTableTD>Design</GanttTableTD>
     //       <GanttTableTD>Jan 1</GanttTableTD>
     //     </GanttTableTr>
-    //   </GanttTableBody>
+    //   </GanttTableTbody>
     //
     // Keyboard:
     //   None built-in — keyboard navigation handled at the GanttTable grid level.
@@ -31,6 +31,7 @@
     // References:
     //   - HTML tbody element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/tbody
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -40,13 +41,12 @@
     }: {
         /** GanttTableTr elements with task data cells. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["tbody"], "children"> = $props();
 </script>
 
-<!-- GanttTableBody.svelte -->
+<!-- GanttTableTbody.svelte -->
 <tbody
-    class={`gantt-table-tbody ${className}`}
+    class={["gantt-table-tbody", className]}
     {...restProps}
 >
     {@render children?.()}

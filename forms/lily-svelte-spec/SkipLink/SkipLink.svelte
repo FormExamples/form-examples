@@ -44,6 +44,7 @@
     //   - WCAG 2.1 Bypass Blocks: https://www.w3.org/WAI/WCAG21/Understanding/bypass-blocks.html
     //   - WebAIM Skip Navigation Links: https://webaim.org/techniques/skipnav/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
 
     let {
@@ -56,15 +57,14 @@
         href?: string;
         /** Link text. */
         label: string;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["a"], "href" | "label"> = $props();
 
     $effect(() => warnMissingName("SkipLink", label, restProps["aria-labelledby"]));
 </script>
 
 <!-- SkipLink.svelte -->
 <a
-    class={`skip-link ${className}`}
+    class={["skip-link", className]}
     {href}
     {...restProps}>{label}</a
 >

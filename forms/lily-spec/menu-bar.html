@@ -47,9 +47,13 @@
 const ITEM = '[role="menuitem"],[role="menuitemcheckbox"],[role="menuitemradio"]';
 const MENU = '[role="menu"],[role="menubar"]';
 
+// A hidden or inert item cannot take focus, so an arrow that went to it would stall (the Roadmaps audit, 2026-12-16).
 const usable = (el             )          =>
-    !(el                     ).disabled && el.getAttribute("aria-disabled") !== "true";
+    !(el                     ).disabled &&
+    el.getAttribute("aria-disabled") !== "true" &&
+    !el.closest("[hidden],[inert]");
 
+/** A menu's own usable items: not a nested submenu's, not disabled, hidden or inert. */
 const ownItems = (container         )                =>
     [...container.querySelectorAll             (ITEM)].filter(
         (el) => el.closest(MENU) === container && usable(el),
@@ -113,7 +117,8 @@ function setSubmenu(item             , open         )       {
 
 /** One key press on a menu or menubar, or anywhere in its submenus. */
 function menuKeydown(event               , orientation                 )       {
-    if (event.isComposing) return;
+    // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T1).
+    if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
     const target = event.target           ;
     // The key may be sent to the container while an item has focus.
     const focused = target.ownerDocument.activeElement;

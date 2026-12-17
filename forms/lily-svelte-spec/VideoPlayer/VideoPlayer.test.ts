@@ -135,4 +135,11 @@ describe("VideoPlayer autoplay", () => {
         await tick();
         expect(StubObserver.last).toBeUndefined();
     });
+
+    test("autoplay skips observation when IntersectionObserver is unavailable", async () => {
+        vi.stubGlobal("IntersectionObserver", undefined);
+        const { container } = render(Subject, { src: "/v.mp4", label: "Demo", autoplay: true });
+        await tick();
+        expect(container.querySelector("video")).toBeTruthy();
+    });
 });

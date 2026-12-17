@@ -136,4 +136,23 @@ describe("ScrollerBase with an IntersectionObserver", () => {
         window.dispatchEvent(new Event("scroll"));
         expect(onProgressChange).not.toHaveBeenCalled();
     });
+
+    test("handles a zero innerHeight without dividing by zero", async () => {
+        vi.stubGlobal("IntersectionObserver", StubObserver);
+        const origHeight = window.innerHeight;
+        Object.defineProperty(window, "innerHeight", { value: 0, configurable: true });
+        try {
+            const onProgressChange = vi.fn();
+            render(Subject, {
+                onProgressChange,
+                children: snippet("<div>1</div>"),
+            });
+            await tick();
+            window.dispatchEvent(new Event("scroll"));
+            expect(onProgressChange).toHaveBeenCalled();
+            expect(Number.isFinite(onProgressChange.mock.calls.at(-1)![0])).toBe(true);
+        } finally {
+            Object.defineProperty(window, "innerHeight", { value: origHeight, configurable: true });
+        }
+    });
 });

@@ -83,7 +83,9 @@
         sync();
       });
       input.addEventListener("keydown", function (e) {
-        if (e.isComposing) return; // The key belongs to the IME.
+        if (e.isComposing || e.ctrlKey || e.metaKey) return; // The key is the IME's or the browser's.
+        // Alt means something only with ArrowDown and ArrowUp (APG; tasks.md P69-T2).
+        if (e.altKey && e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
         var opts = options();
         var count = opts.length;
         var open = !list.hidden;

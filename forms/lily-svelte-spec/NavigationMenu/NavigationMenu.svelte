@@ -65,6 +65,7 @@
     //   - WAI-ARIA Navigation Landmark: https://www.w3.org/TR/wai-aria-1.2/#navigation
     //   - WAI-ARIA Landmarks: https://www.w3.org/WAI/ARIA/apd/practices/landmark-regions/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import { setupOverflowNavigation } from "./overflow-navigation";
 
@@ -84,8 +85,7 @@
         moreLabel?: string;
         /** Navigation content. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["nav"], "label" | "overflow" | "moreLabel" | "children"> = $props();
 
     let root: HTMLElement | undefined = $state();
 
@@ -99,7 +99,7 @@
 <!-- NavigationMenu.svelte -->
 <nav
     bind:this={root}
-    class={`navigation-menu ${className}`}
+    class={["navigation-menu", className]}
     aria-label={label}
     data-overflow={overflow ? "true" : undefined}
     {...restProps}

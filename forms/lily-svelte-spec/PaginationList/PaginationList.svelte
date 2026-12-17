@@ -49,6 +49,7 @@
     //
     // References:
     //   - HTML ol element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/ol
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
 
     import type { Snippet } from "svelte";
@@ -63,8 +64,7 @@
         label: string;
         /** PaginationListItem elements. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["ol"], "label" | "children"> = $props();
 
     $effect(() =>
         warnMissingName(
@@ -78,7 +78,7 @@
 
 <!-- PaginationList.svelte -->
 <ol
-    class={`pagination-list ${className}`}
+    class={["pagination-list", className]}
     aria-label={label}
     {...restProps}
 >

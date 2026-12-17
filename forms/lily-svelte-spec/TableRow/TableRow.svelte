@@ -26,6 +26,7 @@
     // References:
     //   - HTML tr element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/tr
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -35,13 +36,12 @@
     }: {
         /** TableTH or TableTD cells. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["tr"], "children"> = $props();
 </script>
 
 <!-- TableRow.svelte -->
 <tr
-    class={`table-row ${className}`}
+    class={["table-row", className]}
     {...restProps}
 >
     {@render children?.()}

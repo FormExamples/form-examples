@@ -23,7 +23,7 @@ A Svelte 5 component that renders a `<form>` element with `aria-label`, attaches
 
 - Server-rendered forms where native full-page submit is required. Use a raw `<form>` and handle submission server-side.
 - Forms that should not prevent default. The internal handler always calls `preventDefault()`.
-- Inline editing without a full form submit. Use `EditableForm` or direct input components.
+- Inline editing without a full form submit. Use `InlineEditForm` or direct input components.
 - Filtering without a submit lifecycle. Use `DataFilterForm`.
 
 ## How to use it
@@ -196,7 +196,7 @@ Import the component, pass a required `label` describing the form's purpose, and
 - `ErrorSummary` - summary of all validation errors.
 - `ErrorMessage` - per-field error message.
 - `DataFilterForm` - a form specialised for data filtering.
-- `EditableForm` - form wrapper for inline editing.
+- `InlineEditForm` - form wrapper for inline editing.
 
 ---
 

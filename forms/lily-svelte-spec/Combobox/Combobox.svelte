@@ -56,6 +56,7 @@
     // References:
     //   - WAI-ARIA Combobox Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/combobox/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
 
@@ -96,8 +97,18 @@
         statusDelay?: number;
         /** Dropdown option elements. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        | "label"
+        | "value"
+        | "open"
+        | "onSelect"
+        | "resultCount"
+        | "resultsLabel"
+        | "noResultsLabel"
+        | "statusDelay"
+        | "children"
+    > = $props();
 
     $effect(() =>
         warnMissingName("Combobox", label, restProps["aria-label"], restProps["aria-labelledby"]),
@@ -107,8 +118,7 @@
     let list = $state<HTMLElement>();
 
     $effect(() => {
-        if (!input || !list) return;
-        return attachCombobox(input, list, {
+        return attachCombobox(input!, list!, {
             open: () => open,
             setOpen: (next) => (open = next),
             choose: (chosen) => {
@@ -131,7 +141,12 @@
                   : (resultsLabel?.(count) ?? "");
         const isOpen = open;
         void value;
-        const timer = setTimeout(() => (status = isOpen ? words : ""), statusDelay);
+        // Closed is free: the status is cleared at once and no timer waits (spec/headless, unused means free).
+        if (!isOpen) {
+            status = "";
+            return;
+        }
+        const timer = setTimeout(() => (status = words), statusDelay);
         return () => clearTimeout(timer);
     });
 
@@ -143,7 +158,7 @@
 
 <!-- Combobox.svelte -->
 <div
-    class={`combobox ${className}`}
+    class={["combobox", className]}
     {...restProps}
 >
     <input

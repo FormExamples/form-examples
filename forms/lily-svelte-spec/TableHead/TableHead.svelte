@@ -26,6 +26,7 @@
     // References:
     //   - HTML thead element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/thead
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -35,13 +36,12 @@
     }: {
         /** TableRow elements with header cells. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["thead"], "children"> = $props();
 </script>
 
 <!-- TableHead.svelte -->
 <thead
-    class={`table-head ${className}`}
+    class={["table-head", className]}
     {...restProps}
 >
     {@render children?.()}

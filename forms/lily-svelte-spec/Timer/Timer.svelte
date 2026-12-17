@@ -48,6 +48,7 @@
     //   - HTML <time> element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/time
     //   - ISO 8601 Duration format: https://en.wikipedia.org/wiki/ISO_8601#Durations
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -60,13 +61,12 @@
         label: string;
         /** Timer display content (formatted time string) */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["time"], "label" | "children"> = $props();
 </script>
 
 <!-- Timer.svelte -->
 <time
-    class={`timer ${className}`}
+    class={["timer", className]}
     role="timer"
     aria-label={label}
     {...restProps}

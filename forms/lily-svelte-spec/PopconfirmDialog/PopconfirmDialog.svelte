@@ -38,12 +38,13 @@
     // Claude rules:
     //   - Headless: no styles.
     //   - title, confirmLabel, cancelLabel are REQUIRED.
-    //   - id values are generated via crypto.randomUUID for stability.
+    //   - ids come from `$props.id()`, so the server and the browser agree (P87-T8).
     //
     // References:
     //   - Ant Design Popconfirm: https://ant.design/components/popconfirm
     //   - WAI-ARIA Alert and Message Dialogs Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { popoverState } from "../Popover/popover.js";
 
     let {
@@ -73,26 +74,29 @@
         onconfirm?: (event: MouseEvent) => void;
         /** Cancel handler */
         oncancel?: (event: MouseEvent) => void;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        | "class"
+        | "open"
+        | "title"
+        | "description"
+        | "confirmLabel"
+        | "cancelLabel"
+        | "onconfirm"
+        | "oncancel"
+    > = $props();
 
-    // Generate stable ids for aria-labelledby and aria-describedby. Using
-    // crypto.randomUUID once at component initialization keeps the ids stable
-    // for the lifetime of this component instance.
-    function makeId(prefix: string): string {
-        if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
-            return `${prefix}-${crypto.randomUUID()}`;
-        }
-        return `${prefix}-${Math.random().toString(36).slice(2, 11)}`;
-    }
+    // Ids for aria-labelledby and aria-describedby from `$props.id()`: stable for the instance's lifetime and the same in the
+    // server render and the browser, so hydration keeps the references (random ids differed, tasks.md P87-T8).
 
-    const titleId = makeId("popconfirm-dialog-title");
-    const descId = makeId("popconfirm-dialog-description");
+    const uid = $props.id();
+    const titleId = `popconfirm-dialog-title-${uid}`;
+    const descId = `popconfirm-dialog-description-${uid}`;
 </script>
 
 <!-- PopconfirmDialog.svelte -->
 <div
-    class={`popconfirm-dialog ${className}`}
+    class={["popconfirm-dialog", className]}
     role="alertdialog"
     aria-modal="false"
     aria-labelledby={titleId}

@@ -9,4 +9,9 @@ describe("Citation", () => {
         expect(el).toBeTruthy();
         expect(el.getAttribute("class")).toContain("citation");
     });
+
+    test("omits screen-reader span when label is omitted", () => {
+        const { container } = render(Citation, { props: {} as any });
+        expect(container.querySelector(".screen-reader-span")).toBeNull();
+    });
 });

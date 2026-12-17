@@ -28,6 +28,7 @@
     // References:
     //   - IPS IG: https://hl7.org/fhir/uv/ips/
     //   - ISO 27269:2025 International Patient Summary
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import { warnMissingName, warnMissingProp } from "../dev-warning";
     import { ipsContents } from "../ips-sections";
@@ -58,8 +59,19 @@
         banner?: Snippet;
         details?: Snippet;
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["article"],
+        | "label"
+        | "sections"
+        | "requiredHeadings"
+        | "omittedLabel"
+        | "contentsLabel"
+        | "headingLevel"
+        | "idPrefix"
+        | "banner"
+        | "details"
+        | "children"
+    > = $props();
 
     const contents = $derived(ipsContents(sections, requiredHeadings ?? {}, idPrefix));
     const added = $derived(contents.filter((c) => c.added));
@@ -88,7 +100,7 @@
 
 <!-- InternationalPatientSummary.svelte -->
 <article
-    class={`international-patient-summary ${className}`}
+    class={["international-patient-summary", className]}
     aria-label={label}
     {...restProps}
 >

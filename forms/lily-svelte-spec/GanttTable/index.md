@@ -4,13 +4,13 @@ An interactive Gantt table that displays project tasks and their timelines as a 
 
 ## What it is
 
-A Svelte 5 component that renders `<table role="grid">`, writing an optional `<caption>` when provided. The actual rows/cells are supplied by the composed sub-components `GanttTableHead`, `GanttTableBody`, `GanttTableTfoot`, `GanttTableTr`, and `GanttTableTD`.
+A Svelte 5 component that renders `<table role="grid">`, writing an optional `<caption>` when provided. The actual rows/cells are supplied by the composed sub-components `GanttTableThead`, `GanttTableTbody`, `GanttTableTfoot`, `GanttTableTr`, and `GanttTableTD`.
 
 ## What it does
 
 - Renders `<table class="gantt-table ..." role="grid" aria-label={label}>`.
 - When `caption` is provided, emits `<caption>{caption}</caption>` as the first child of the table.
-- Renders the `children` snippet (expected to be `GanttTableHead` / `GanttTableBody` / `GanttTableTfoot`) inside the table.
+- Renders the `children` snippet (expected to be `GanttTableThead` / `GanttTableTbody` / `GanttTableTfoot`) inside the table.
 - Spreads extra attributes onto the `<table>` element.
 
 ## When to use it
@@ -35,7 +35,7 @@ Import `GanttTable` along with the sub-components and compose head/body/foot row
 - `class` (string, optional) - CSS class appended after the base `gantt-table` class.
 - `label` (string, required) - Accessible name via `aria-label`.
 - `caption` (string, optional) - Visible `<caption>` text.
-- `children` (Snippet, required) - `GanttTableHead` / `GanttTableBody` / `GanttTableTfoot` elements.
+- `children` (Snippet, required) - `GanttTableThead` / `GanttTableTbody` / `GanttTableTfoot` elements.
 - `...restProps` - Additional HTML attributes spread onto the `<table>` element.
 
 ## Usage
@@ -43,8 +43,8 @@ Import `GanttTable` along with the sub-components and compose head/body/foot row
 ```svelte
 <script lang="ts">
   import GanttTable from "./GanttTable.svelte";
-  import GanttTableHead from "../GanttTableHead/GanttTableHead.svelte";
-  import GanttTableBody from "../GanttTableBody/GanttTableBody.svelte";
+  import GanttTableThead from "../GanttTableThead/GanttTableThead.svelte";
+  import GanttTableTbody from "../GanttTableTbody/GanttTableTbody.svelte";
   import GanttTableTr from "../GanttTableTr/GanttTableTr.svelte";
   import GanttTableTD from "../GanttTableTD/GanttTableTD.svelte";
 </script>
@@ -53,15 +53,15 @@ Import `GanttTable` along with the sub-components and compose head/body/foot row
   label="Project timeline"
   caption="Q2 plan"
 >
-  <GanttTableHead>
+  <GanttTableThead>
     <GanttTableTr>
       <th>Task</th>
       <th>Week 1</th>
       <th>Week 2</th>
       <th>Week 3</th>
     </GanttTableTr>
-  </GanttTableHead>
-  <GanttTableBody>
+  </GanttTableThead>
+  <GanttTableTbody>
     <GanttTableTr>
       <th>Design</th>
       <GanttTableTD active>---</GanttTableTD>
@@ -74,34 +74,34 @@ Import `GanttTable` along with the sub-components and compose head/body/foot row
       <GanttTableTD active>---</GanttTableTD>
       <GanttTableTD active>---</GanttTableTD>
     </GanttTableTr>
-  </GanttTableBody>
+  </GanttTableTbody>
 </GanttTable>
 ```
 
 ```svelte
 <script lang="ts">
   import GanttTable from "./GanttTable.svelte";
-  import GanttTableHead from "../GanttTableHead/GanttTableHead.svelte";
-  import GanttTableBody from "../GanttTableBody/GanttTableBody.svelte";
+  import GanttTableThead from "../GanttTableThead/GanttTableThead.svelte";
+  import GanttTableTbody from "../GanttTableTbody/GanttTableTbody.svelte";
   import GanttTableTfoot from "../GanttTableTfoot/GanttTableTfoot.svelte";
   import GanttTableTr from "../GanttTableTr/GanttTableTr.svelte";
   import GanttTableTD from "../GanttTableTD/GanttTableTD.svelte";
 </script>
 
 <GanttTable label="Release plan">
-  <GanttTableHead>
+  <GanttTableThead>
     <GanttTableTr>
       <th>Feature</th><th>Jan</th><th>Feb</th><th>Mar</th>
     </GanttTableTr>
-  </GanttTableHead>
-  <GanttTableBody>
+  </GanttTableThead>
+  <GanttTableTbody>
     <GanttTableTr>
       <th>Auth</th>
       <GanttTableTD active />
       <GanttTableTD active />
       <GanttTableTD />
     </GanttTableTr>
-  </GanttTableBody>
+  </GanttTableTbody>
   <GanttTableTfoot>
     <GanttTableTr>
       <GanttTableTD>Total: 1 feature</GanttTableTD>
@@ -113,8 +113,8 @@ Import `GanttTable` along with the sub-components and compose head/body/foot row
 ```svelte
 <script lang="ts">
   import GanttTable from "./GanttTable.svelte";
-  import GanttTableHead from "../GanttTableHead/GanttTableHead.svelte";
-  import GanttTableBody from "../GanttTableBody/GanttTableBody.svelte";
+  import GanttTableThead from "../GanttTableThead/GanttTableThead.svelte";
+  import GanttTableTbody from "../GanttTableTbody/GanttTableTbody.svelte";
   import GanttTableTr from "../GanttTableTr/GanttTableTr.svelte";
   import GanttTableTD from "../GanttTableTD/GanttTableTD.svelte";
   import GanttTableTH from "../GanttTableTH/GanttTableTH.svelte";
@@ -125,27 +125,27 @@ Import `GanttTable` along with the sub-components and compose head/body/foot row
     <GanttTableTH />
     <GanttTableTH span={3} />
   </colgroup>
-  <GanttTableHead>
+  <GanttTableThead>
     <GanttTableTr>
       <th>Task</th><th>W1</th><th>W2</th><th>W3</th>
     </GanttTableTr>
-  </GanttTableHead>
-  <GanttTableBody>
+  </GanttTableThead>
+  <GanttTableTbody>
     <GanttTableTr>
       <th>Research</th>
       <GanttTableTD active />
       <GanttTableTD />
       <GanttTableTD />
     </GanttTableTr>
-  </GanttTableBody>
+  </GanttTableTbody>
 </GanttTable>
 ```
 
 ```svelte
 <script lang="ts">
   import GanttTable from "./GanttTable.svelte";
-  import GanttTableHead from "../GanttTableHead/GanttTableHead.svelte";
-  import GanttTableBody from "../GanttTableBody/GanttTableBody.svelte";
+  import GanttTableThead from "../GanttTableThead/GanttTableThead.svelte";
+  import GanttTableTbody from "../GanttTableTbody/GanttTableTbody.svelte";
   import GanttTableTr from "../GanttTableTr/GanttTableTr.svelte";
   import GanttTableTD from "../GanttTableTD/GanttTableTD.svelte";
   const weeks = ["W1", "W2", "W3", "W4"];
@@ -156,13 +156,13 @@ Import `GanttTable` along with the sub-components and compose head/body/foot row
 </script>
 
 <GanttTable label="Four week plan">
-  <GanttTableHead>
+  <GanttTableThead>
     <GanttTableTr>
       <th>Task</th>
       {#each weeks as w}<th>{w}</th>{/each}
     </GanttTableTr>
-  </GanttTableHead>
-  <GanttTableBody>
+  </GanttTableThead>
+  <GanttTableTbody>
     {#each tasks as t}
       <GanttTableTr>
         <th>{t.name}</th>
@@ -171,14 +171,14 @@ Import `GanttTable` along with the sub-components and compose head/body/foot row
         {/each}
       </GanttTableTr>
     {/each}
-  </GanttTableBody>
+  </GanttTableTbody>
 </GanttTable>
 ```
 
 ```svelte
 <script lang="ts">
   import GanttTable from "./GanttTable.svelte";
-  import GanttTableBody from "../GanttTableBody/GanttTableBody.svelte";
+  import GanttTableTbody from "../GanttTableTbody/GanttTableTbody.svelte";
   import GanttTableTr from "../GanttTableTr/GanttTableTr.svelte";
   import GanttTableTD from "../GanttTableTD/GanttTableTD.svelte";
 </script>
@@ -188,12 +188,12 @@ Import `GanttTable` along with the sub-components and compose head/body/foot row
   class="sprint-gantt"
   data-testid="sprint-gantt"
 >
-  <GanttTableBody>
+  <GanttTableTbody>
     <GanttTableTr>
       <th>Ticket 1</th>
       <GanttTableTD active>▮</GanttTableTD>
     </GanttTableTr>
-  </GanttTableBody>
+  </GanttTableTbody>
 </GanttTable>
 ```
 
@@ -206,7 +206,7 @@ Import `GanttTable` along with the sub-components and compose head/body/foot row
 
 ## Related components
 
-- `GanttTableHead`, `GanttTableBody`, `GanttTableTfoot` - structural sections.
+- `GanttTableThead`, `GanttTableTbody`, `GanttTableTfoot` - structural sections.
 - `GanttTableTr`, `GanttTableTD`, `GanttTableTH` - row, cell, and column primitives.
 - `DataTable` - non-time-based tabular data.
 - `CalendarTable` - calendar-by-date grid.

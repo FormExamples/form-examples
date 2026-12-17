@@ -117,7 +117,9 @@
       }
 
       input.addEventListener("keydown", function (e) {
-        if (e.isComposing) return;
+        if (e.isComposing || e.ctrlKey || e.metaKey) return;
+        // Alt means something only with ArrowDown and ArrowUp (APG; tasks.md P69-T2).
+        if (e.altKey && e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
         var open = isOpen();
         var options = usable();
         var active = input.getAttribute("aria-activedescendant");

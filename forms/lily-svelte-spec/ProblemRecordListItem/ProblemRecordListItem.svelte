@@ -22,6 +22,7 @@
     //
     // References:
     //   - FHIR Condition: https://hl7.org/fhir/R4/condition.html
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import { warnMissingProp } from "../dev-warning";
 
@@ -61,8 +62,21 @@
         abatement?: string;
         abatementLabel?: string;
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["li"],
+        | "subjectLabel"
+        | "condition"
+        | "clinicalStatus"
+        | "clinicalStatusLabel"
+        | "verificationStatus"
+        | "verificationStatusLabel"
+        | "severityLabel"
+        | "onset"
+        | "onsetLabel"
+        | "abatement"
+        | "abatementLabel"
+        | "children"
+    > = $props();
 
     $effect(() => {
         if (clinicalStatus)
@@ -84,7 +98,7 @@
 
 <!-- ProblemRecordListItem.svelte -->
 <li
-    class={`problem-record-list-item ${className}`}
+    class={["problem-record-list-item", className]}
     data-clinical-status={clinicalStatus}
     data-verification-status={verificationStatus}
     {...restProps}

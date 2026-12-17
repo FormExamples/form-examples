@@ -50,14 +50,20 @@
         return isNaN(n) ? fallback : n;
       }
       el.addEventListener("keydown", function (e) {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
         var min = num("aria-valuemin", 0);
         var max = num("aria-valuemax", 100);
         var step = num("data-step", 1);
         var pageStep = num("data-page-step", 10);
         var value = num("aria-valuenow", min);
         var next;
-        if (e.key === "ArrowUp" || e.key === "ArrowLeft") next = value - step;
-        else if (e.key === "ArrowDown" || e.key === "ArrowRight") next = value + step;
+        // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
+        var key = e.key;
+        if (el.getAttribute("aria-orientation") === "horizontal" && (key === "ArrowLeft" || key === "ArrowRight") && getComputedStyle(el).direction === "rtl")
+            key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
+        if (e.key === "ArrowUp" || key === "ArrowLeft") next = value - step;
+        else if (e.key === "ArrowDown" || key === "ArrowRight") next = value + step;
         else if (e.key === "PageUp") next = value - pageStep;
         else if (e.key === "PageDown") next = value + pageStep;
         else if (e.key === "Home") next = min;

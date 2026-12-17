@@ -19,7 +19,11 @@
       - <section class="transfer-list-source"  aria-label="…"> — REQUIRED
       - <div     class="transfer-list-actions"             > — optional
       - <section class="transfer-list-target"  aria-label="…"> — REQUIRED
-    Purely passive: no script.
+    Focus after a move (tasks.md P75-T6): mark each move button
+    data-transfer-to="target" or "source". Focus stays on it while it still
+    has work; when the move leaves it disabled, aria-disabled or gone, the
+    script moves focus to that list's listbox, else its first focusable
+    element, instead of letting it fall to the page.
 
   Usage:
     <div class="transfer-list" role="group" aria-label="Choose features">
@@ -55,3 +59,27 @@
     <!-- Consumer provides the target list (typically a listbox) -->
   </section>
 </div>
+
+<script>
+  // TransferList behavior: focus after a move (tasks.md P75-T6)
+  (function() {
+    'use strict';
+    var FOCUSABLE = '[role="listbox"], [tabindex="0"], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href]';
+    document.querySelectorAll('.transfer-list').forEach(function(root) {
+      root.addEventListener('click', function(e) {
+        var button = e.target && e.target.closest ? e.target.closest('[data-transfer-to]') : null;
+        if (!button || !root.contains(button)) return;
+        var side = button.getAttribute('data-transfer-to') === 'source' ? 'source' : 'target';
+        setTimeout(function() {
+          var done = !button.isConnected || button.disabled || button.getAttribute('aria-disabled') === 'true';
+          if (!done) return;
+          var active = document.activeElement;
+          if (active && active !== document.body && active !== button && root.contains(active)) return;
+          var list = root.querySelector('.transfer-list-' + side);
+          var next = list ? list.querySelector(FOCUSABLE) : null;
+          if (next) next.focus();
+        }, 0);
+      });
+    });
+  })();
+</script>

@@ -30,6 +30,8 @@
     // Accessibility:
     //   - role="note" identifies the content as supplementary information
     //   - Screen readers announce it with appropriate context as a note
+    //   - role={undefined} removes the role: a note is announced as one, which is noise for a static aside some screen
+    //     readers already read as plain text (tasks.md P85-T26, the Roadmaps integration item 62)
     //
     // Internationalization:
     //   - All content comes through the children snippet; no hardcoded user-facing strings
@@ -44,6 +46,7 @@
     //   - GOV.UK Inset Text: https://design-system.service.gov.uk/components/inset-text/
     //   - NHS England Inset Text: https://service-manual.nhs.uk/design-system/components/inset-text
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -52,13 +55,12 @@
         ...restProps
     }: {
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "children"> = $props();
 </script>
 
 <!-- InsetText.svelte -->
 <div
-    class={`inset-text ${className}`}
+    class={["inset-text", className]}
     role="note"
     {...restProps}
 >

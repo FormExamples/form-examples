@@ -37,6 +37,7 @@
     //   - MDN custom properties: https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties
     //   - Reuters Graphics ThemeProvider (the inspiration): https://github.com/reuters-graphics/graphics-components
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -49,8 +50,7 @@
         theme: Record<string, unknown>;
         base?: "light" | "dark";
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "theme" | "base" | "children"> = $props();
 
     function flatten(obj: Record<string, unknown>, prefix = "--theme"): Record<string, string> {
         const out: Record<string, string> = {};
@@ -75,7 +75,7 @@
 
 <!-- ThemeProvider.svelte -->
 <div
-    class={`theme-provider ${className}`}
+    class={["theme-provider", className]}
     data-theme={base}
     style={styleString}
     {...restProps}

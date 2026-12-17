@@ -40,6 +40,7 @@
     // References:
     //   - WAI-ARIA Toolbar Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import { attachToolbar } from "../widget-keys";
 
@@ -66,8 +67,16 @@
         onClearSelection?: () => void;
         /** Action button children */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        | "class"
+        | "label"
+        | "selectedCount"
+        | "selectedCountLabel"
+        | "clearSelectionLabel"
+        | "onClearSelection"
+        | "children"
+    > = $props();
 
     const showClear = $derived(
         Boolean(clearSelectionLabel) && typeof onClearSelection === "function",
@@ -75,13 +84,13 @@
 
     let rootEl = $state<HTMLElement>();
 
-    $effect(() => (rootEl ? attachToolbar(rootEl, { dismiss: ".action-bar-clear" }) : undefined));
+    $effect(() => attachToolbar(rootEl!, { dismiss: ".action-bar-clear" }));
 </script>
 
 <!-- ActionBar.svelte -->
 <div
     bind:this={rootEl}
-    class={`action-bar ${className}`}
+    class={["action-bar", className]}
     role="toolbar"
     aria-label={label}
     data-selected-count={selectedCount}
@@ -89,7 +98,7 @@
 >
     <span class="action-bar-count">{selectedCountLabel}</span>
     {#if children}
-        {@render children?.()}
+        {@render children()}
     {/if}
     {#if showClear}
         <button

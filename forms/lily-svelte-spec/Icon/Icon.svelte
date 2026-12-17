@@ -47,6 +47,7 @@
     //   - WAI-ARIA img role: https://www.w3.org/TR/wai-aria-1.2/#img
     //   - WAI-ARIA Images Tutorial: https://www.w3.org/WAI/tutorials/images/decorative/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -59,13 +60,12 @@
         label?: string;
         decorative?: boolean;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["span"], "label" | "decorative" | "children"> = $props();
 </script>
 
 <!-- Icon.svelte -->
 <span
-    class={`icon ${className}`}
+    class={["icon", className]}
     role={decorative ? undefined : "img"}
     aria-label={label}
     aria-hidden={decorative || undefined}

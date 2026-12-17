@@ -8,18 +8,21 @@
     // Props:
     //   className — string, optional. CSS class name.
     //   label — string, optional. Accessible name, rendered as aria-label on the root.
-    //   open — boolean, default false. Opens the modal when true and closes it when false.
+    //   open — boolean, default false; bindable. Opens the modal when true and closes it when false. Whenever the dialog
+    //     closes itself (Escape, a <form method="dialog">, close()), open is written back to false, so the next warning
+    //     opens it again (P0, 2026-12-15).
+    //   onclose — function, optional. Called after open is set back to false.
     //   children — Snippet, required. The content.
     //   ...restProps — additional HTML attributes spread onto the root <dialog>.
     //
     // Syntax:
-    //   <TimeoutDialog label="…" {open}>…</TimeoutDialog>
+    //   <TimeoutDialog label="…" bind:open>…</TimeoutDialog>
     //
     // Examples:
-    //   <TimeoutDialog label="Session about to expire" open={warning}><p>You will be signed out in 2 minutes.</p><button onclick={stay}>Stay signed in</button></TimeoutDialog>
+    //   <TimeoutDialog label="Session about to expire" bind:open={warning}><p>You will be signed out in 2 minutes.</p><button onclick={stay}>Stay signed in</button></TimeoutDialog>
     //
     // Keyboard:
-    //   - Escape: closes the modal (native <dialog> behaviour); the `open` prop is not written back, so update it from a close handler
+    //   - Escape: closes the modal (native <dialog> behaviour) and sets `open` back to false
     //   - Tab: stays inside the dialog while it is modal
     //
     // Accessibility:
@@ -38,41 +41,84 @@
     //   - WAI-ARIA alertdialog pattern: https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/
     //   - MDN <dialog>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
+    import { warnMissingName } from "../dev-warning";
+    import { modalDialog, popupTakesEscape } from "../Dialog/modal.js";
 
     let {
         class: className = "",
         label = undefined,
-        open = false,
+        open = $bindable(false),
+        onclose = undefined,
+        dismissible = true,
         children,
         ...restProps
     }: {
         label?: string;
         open?: boolean;
+        onclose?: (event: Event) => void;
+        /**
+         * When false, Escape does not close it: the person answers with one of its buttons, so the session is extended
+         * or ended on purpose (the Roadmaps audit, 2026-12-16). Default true.
+         */
+        dismissible?: boolean;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["dialog"],
+        "label" | "open" | "onclose" | "dismissible" | "children"
+    > = $props();
 
-    // Always rendered, shown while `open`: as a real modal where the browser has one (see Dialog/modal.ts).
+    $effect(() =>
+        warnMissingName(
+            "TimeoutDialog",
+            label,
+            restProps["aria-label"],
+            restProps["aria-labelledby"],
+        ),
+    );
+
+    // An open popup inside takes the first Escape (tasks.md P76-T4); without dismissible, Escape does nothing.
+    function handleCancel(event: Event) {
+        if (!dismissible || popupTakesEscape(event.currentTarget as Element))
+            event.preventDefault();
+    }
+
+    // Always rendered, shown while `open` through the shared modal engine (Dialog/modal.ts; tasks.md P87-T14): a real
+    // modal where the browser has showModal, focus moved in by script where it does not, focus back to what was focused
+    // when it opened, and counted by isTopModal, so a form loading beneath the warning leaves focus in it.
     let el: HTMLDialogElement | undefined = $state(undefined);
+    let shown: ReturnType<typeof modalDialog> | undefined;
     $effect(() => {
-        if (!el) return;
-        if (open && !el.open) {
-            if (typeof el.showModal === "function") el.showModal();
-            else el.setAttribute("open", "");
-        } else if (!open && el.open) {
-            if (typeof el.close === "function") el.close();
-            else el.removeAttribute("open");
+        if (open && !shown) shown = modalDialog(el!, true);
+        else if (!open && shown) {
+            shown.destroy();
+            shown = undefined;
         }
     });
+    $effect(() => () => {
+        shown?.destroy();
+        shown = undefined;
+    });
+
+    // Before, Escape closed the native dialog and left `open` true, so a later warning, which sets it true again, never
+    // reopened it. A detached dialog's late close event is ignored, as in Dialog.
+    function handleClose(event: Event) {
+        if (!(event.currentTarget as Element).isConnected) return;
+        open = false;
+        onclose?.(event);
+    }
 </script>
 
 <!-- TimeoutDialog.svelte -->
 <dialog
-    class={`timeout-dialog ${className}`}
+    class={["timeout-dialog", className]}
     role="alertdialog"
-    aria-label={label}
+    aria-modal="true"
+    aria-label={label || undefined}
     bind:this={el}
+    onclose={handleClose}
+    oncancel={handleCancel}
     {...restProps}
 >
     {@render children?.()}

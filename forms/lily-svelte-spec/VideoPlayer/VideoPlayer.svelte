@@ -44,6 +44,7 @@
     //   - MDN <video>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video
     //   - WCAG 2.2.2 Pause, Stop, Hide: https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
 
@@ -69,8 +70,18 @@
         controls?: boolean;
         caption?: Snippet;
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["figure"],
+        | "src"
+        | "label"
+        | "poster"
+        | "autoplay"
+        | "muted"
+        | "loop"
+        | "controls"
+        | "caption"
+        | "children"
+    > = $props();
 
     $effect(() =>
         warnMissingName(
@@ -106,7 +117,7 @@
 
 <!-- VideoPlayer.svelte -->
 <figure
-    class={`video-player ${className}`}
+    class={["video-player", className]}
     aria-label={label}
     {...restProps}
 >

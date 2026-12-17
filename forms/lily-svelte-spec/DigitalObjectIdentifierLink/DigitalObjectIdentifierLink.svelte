@@ -37,6 +37,7 @@
     //   - DOI Handbook: https://www.doi.org/the-identifier/resources/handbook
     //   - MDN <a>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     let {
         class: className = "",
@@ -48,13 +49,12 @@
         doi: string;
         /** Link display text; the DOI when omitted. */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["a"], "doi" | "children"> = $props();
 </script>
 
 <!-- DigitalObjectIdentifierLink.svelte -->
 <a
-    class={`digital-object-identifier-link ${className}`}
+    class={["digital-object-identifier-link", className]}
     href={`https://doi.org/${doi}`}
     rel="noopener noreferrer"
     {...restProps}

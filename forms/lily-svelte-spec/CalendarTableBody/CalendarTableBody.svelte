@@ -31,6 +31,7 @@
     // References:
     //   - HTML tbody element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/tbody
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -40,13 +41,12 @@
     }: {
         /** CalendarTableRow elements with day data cells. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["tbody"], "children"> = $props();
 </script>
 
 <!-- CalendarTableBody.svelte -->
 <tbody
-    class={`calendar-table-body ${className}`}
+    class={["calendar-table-body", className]}
     {...restProps}
 >
     {@render children?.()}

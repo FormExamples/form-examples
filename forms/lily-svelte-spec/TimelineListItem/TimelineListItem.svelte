@@ -56,6 +56,7 @@
     //   - HTML <time> element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/time
     //   - WAI-ARIA listitem role: https://www.w3.org/TR/wai-aria-1.2/#listitem
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import { warnMissingProp } from "../dev-warning";
 
@@ -83,8 +84,10 @@
         /** Event description content. */
         children: Snippet;
         /** Additional HTML attributes spread onto the <li>. */
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["li"],
+        "datetime" | "heading" | "entryState" | "entryStateLabel" | "children"
+    > = $props();
 
     $effect(() => {
         if (entryState)
@@ -99,7 +102,7 @@
 
 <!-- TimelineListItem.svelte -->
 <li
-    class={`timeline-list-item ${className}`}
+    class={["timeline-list-item", className]}
     data-entry-state={entryState}
     {...restProps}
 >

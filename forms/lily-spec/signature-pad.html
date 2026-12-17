@@ -1,4 +1,15 @@
 <!-- signature-pad.html -->
+<!-- SignaturePad component -->
+<!--
+  Description: a drawing area for capturing a handwritten signature
+  HTML tag: <div>
+  CSS class: signature-pad
+  Keyboard: Tab moves to the typed-name field; the consumer's drawing surface handles its own keys
+  Accessibility: role="group" named by aria-label; the attestation is its aria-describedby; the typed-name field is a
+    native <input autocomplete="name"> with a <label for>, so drawing is never the only way to sign (WCAG 2.1.1)
+  Outcome: data-outcome (signed, declined, unable, verbal, on-paper, pending, revoked) with the outcome in the
+    consumer's words, as the second example shows
+-->
 
 <div
   class="signature-pad"

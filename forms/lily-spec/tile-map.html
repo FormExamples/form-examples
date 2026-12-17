@@ -5,11 +5,11 @@
   HTML tag: <div>
   CSS class: tile-map
   Keyboard: Arrow keys move between [data-tile] elements (Up/Down pick the nearest tile above/below), Enter/Space dispatch a bubbling tile-activate event from the focused tile, Escape blurs it
-  Accessibility: role="img", aria-label for accessible name, aria-roledescription (consumer supplies the localised text)
+  Accessibility: role="group", aria-label for accessible name, aria-roledescription (consumer supplies the localised text)
   Usage:
     <div
       class="tile-map"
-      role="img"
+      role="group"
       aria-label=""
       aria-roledescription=""
     >
@@ -18,7 +18,7 @@
 
 <div
   class="tile-map"
-  role="img"
+  role="group"
   aria-label=""
   aria-roledescription=""
 >
@@ -31,6 +31,8 @@
     'use strict';
     document.querySelectorAll('.tile-map').forEach(function(root) {
       root.addEventListener('keydown', function(e) {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
         var tiles = Array.from(root.querySelectorAll('[data-tile]'));
         if (tiles.length === 0) return;
         var focused = document.activeElement;

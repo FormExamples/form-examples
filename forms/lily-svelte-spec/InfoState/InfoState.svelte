@@ -43,6 +43,7 @@
     //   - MDN <section>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/section
     //   - WAI-ARIA role="status": https://www.w3.org/WAI/ARIA/apg/patterns/alert/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -70,20 +71,22 @@
         action?: Snippet;
         /** Custom default content (alternative to title/description/action) */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["section"],
+        "level" | "title" | "description" | "label" | "illustration" | "action" | "children"
+    > = $props();
 </script>
 
 <!-- InfoState.svelte -->
 <section
-    class={`info-state ${className}`}
+    class={["info-state", className]}
     role="status"
     data-level={level}
     aria-label={label || title}
     {...restProps}
 >
     {#if children}
-        {@render children?.()}
+        {@render children()}
     {:else}
         {#if illustration}
             <div class="info-state-illustration">{@render illustration()}</div>

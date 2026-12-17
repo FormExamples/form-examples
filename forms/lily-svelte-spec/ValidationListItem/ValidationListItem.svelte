@@ -28,6 +28,7 @@
     //   - Headless: no styles
     //   - children is REQUIRED
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -45,13 +46,12 @@
         label?: string;
         /** Rule text content */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["li"], "class" | "status" | "label" | "children"> = $props();
 </script>
 
 <!-- ValidationListItem.svelte -->
 <li
-    class={`validation-list-item ${className}`}
+    class={["validation-list-item", className]}
     data-status={status}
     aria-label={label}
     {...restProps}

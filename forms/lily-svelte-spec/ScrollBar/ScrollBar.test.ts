@@ -99,4 +99,57 @@ describe("ScrollBar", () => {
         await fireEvent.keyDown(bar, { key: "Home" });
         expect(bar.getAttribute("aria-valuenow")).toBe("10");
     });
+
+    test("keys it does not handle keep their native behaviour", () => {
+        render(Subject, { props: { label: "Scroll", children: textSnippet("thumb") } });
+        const bar = screen.getByRole("scrollbar");
+        for (const key of ["Tab", "a"]) {
+            const event = new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true });
+            bar.dispatchEvent(event);
+            expect(event.defaultPrevented).toBe(false);
+        }
+        const handled = new KeyboardEvent("keydown", {
+            key: "End",
+            bubbles: true,
+            cancelable: true,
+        });
+        bar.dispatchEvent(handled);
+        expect(handled.defaultPrevented).toBe(true);
+    });
+});
+
+describe("ScrollBar in right-to-left", () => {
+    // The horizontal arrows swap where the computed direction is rtl (tasks.md P68-T1).
+    test("swaps the left and right arrows", async () => {
+        render(Subject, {
+            props: { label: "Scroll", orientation: "horizontal", children: textSnippet("thumb") },
+        });
+        const bar = screen.getByRole("scrollbar");
+        bar.style.direction = "rtl";
+        await fireEvent.keyDown(bar, { key: "ArrowLeft" });
+        expect(bar.getAttribute("aria-valuenow")).toBe("1");
+        await fireEvent.keyDown(bar, { key: "ArrowRight" });
+        expect(bar.getAttribute("aria-valuenow")).toBe("0");
+    });
+});
+
+describe("ScrollBar and modifier keys", () => {
+    test("leaves Alt, Ctrl and Meta to the browser", async () => {
+        render(Subject, { props: { label: "L", children: textSnippet("thumb") } });
+        // With Alt, Ctrl or Meta held the key is the browser's (tasks.md P69-T2).
+        const el = document.querySelector<HTMLElement>(".scroll-bar")!;
+        const before = el.getAttribute("aria-valuenow");
+        for (const modifier of ["altKey", "ctrlKey", "metaKey"]) {
+            const event = new KeyboardEvent("keydown", {
+                key: "ArrowDown",
+                bubbles: true,
+                cancelable: true,
+                [modifier]: true,
+            });
+            el.dispatchEvent(event);
+            expect(event.defaultPrevented).toBe(false);
+        }
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        expect(el.getAttribute("aria-valuenow")).toBe(before);
+    });
 });

@@ -38,8 +38,20 @@
         if (typeof el.close === 'function') el.close();
         else el.removeAttribute('open');
       }
+      // A popover="auto" open inside takes this Escape: the browser closes it, and the dialog stays open (tasks.md P76-T4a).
+      function popupTakesEscape() {
+        var popups = el.querySelectorAll('[popover]');
+        for (var i = 0; i < popups.length; i++) {
+          try {
+            if (popups[i].matches(':popover-open')) return true;
+          } catch (err) {
+            return false;
+          }
+        }
+        return false;
+      }
       el.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape' && !e.defaultPrevented) {
+        if (e.key === 'Escape' && !e.defaultPrevented && !popupTakesEscape()) {
           e.preventDefault();
           close();
         }

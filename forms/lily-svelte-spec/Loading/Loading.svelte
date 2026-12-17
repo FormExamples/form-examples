@@ -32,24 +32,31 @@
     // References:
     //   - WAI-ARIA status role: https://www.w3.org/TR/wai-aria-1.2/#status
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     let {
         class: className = "",
+        live = "polite",
+        atomic = undefined,
         label = undefined,
         children,
         ...restProps
     }: {
+        /** aria-live politeness: "polite" (default), or "assertive" or "off". */
+        live?: "assertive" | "polite" | "off";
+        /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
+        atomic?: boolean;
         label?: string;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "live" | "atomic" | "label" | "children"> = $props();
 </script>
 
 <!-- Loading.svelte -->
 <div
-    class={`loading ${className}`}
+    class={["loading", className]}
     role="status"
-    aria-live="polite"
+    aria-live={live}
+    aria-atomic={atomic === undefined ? undefined : atomic ? "true" : "false"}
     aria-label={label}
     {...restProps}
 >

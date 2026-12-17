@@ -32,6 +32,7 @@
     // References:
     //   - Reuters Graphics ContentBlock (the inspiration): https://github.com/reuters-graphics/graphics-components
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     let {
         class: className = "",
@@ -41,13 +42,12 @@
     }: {
         width?: "narrower" | "narrow" | "normal" | "wide" | "wider" | "widest" | "fluid";
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "width" | "children"> = $props();
 </script>
 
 <!-- ContentBlock.svelte -->
 <div
-    class={`content-block ${className}`}
+    class={["content-block", className]}
     data-width={width}
     {...restProps}
 >

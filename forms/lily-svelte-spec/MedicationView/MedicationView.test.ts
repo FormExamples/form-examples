@@ -25,7 +25,7 @@ describe("MedicationView", () => {
         expect(part("frequency")?.textContent).toBe("three times daily");
     });
 
-    test("marks the consumer's tall man segments, and only those", () => {
+    test("HC-C6: marks the consumer's tall man segments, and only those", () => {
         render(Subject, {
             props: { nameSegments: [{ text: "hydr" }, { text: "ALAZINE", tallMan: true }] },
         });
@@ -35,7 +35,7 @@ describe("MedicationView", () => {
         expect(marked[0].textContent).toBe("ALAZINE");
     });
 
-    test("writes no tall man letters of its own", () => {
+    test("HC-C6: writes no tall man letters of its own", () => {
         render(Subject, { props: { name: "hydroxyzine HCl" } });
         expect(root().querySelector(".medication-view-tall-man")).toBeNull();
         expect(part("name")?.textContent).toBe("hydroxyzine HCl");
@@ -54,5 +54,14 @@ describe("MedicationView", () => {
         expect(document.querySelector(".medication-view-dosage")?.textContent).toBe(
             "Take one tablet twice a day with food",
         );
+    });
+});
+
+describe("MedicationView name", () => {
+    test("an empty list of segments falls back to the plain name, so the strength is never shown without a medicine (P55-T6)", () => {
+        render(Subject, {
+            props: { name: "Example medicine", nameSegments: [], strength: "10 mg" },
+        });
+        expect(part("name")?.textContent).toBe("Example medicine");
     });
 });

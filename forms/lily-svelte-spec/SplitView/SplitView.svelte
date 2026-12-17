@@ -30,6 +30,7 @@
     // References:
     //   - WAI-ARIA Window Splitter Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import { attachSplitView } from "../widget-keys";
 
@@ -59,27 +60,34 @@
         splitPercent?: number;
         /** Called with each new position */
         onSplitChange?: (value: number) => void;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        | "class"
+        | "label"
+        | "orientation"
+        | "primary"
+        | "secondary"
+        | "divider"
+        | "splitPercent"
+        | "onSplitChange"
+    > = $props();
 
     let rootEl = $state<HTMLElement>();
 
     $effect(() =>
-        rootEl
-            ? attachSplitView(rootEl, {
-                  onChange(next) {
-                      splitPercent = next;
-                      onSplitChange?.(next);
-                  },
-              })
-            : undefined,
+        attachSplitView(rootEl!, {
+            onChange(next) {
+                splitPercent = next;
+                onSplitChange?.(next);
+            },
+        }),
     );
 </script>
 
 <!-- SplitView.svelte -->
 <div
     bind:this={rootEl}
-    class={`split-view ${className}`}
+    class={["split-view", className]}
     role={label ? "group" : undefined}
     aria-label={label}
     data-orientation={orientation}

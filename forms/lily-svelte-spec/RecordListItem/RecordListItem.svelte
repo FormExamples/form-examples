@@ -16,6 +16,7 @@
     //
     // References:
     //   - IPS Composition section: https://hl7.org/fhir/uv/ips/StructureDefinition-Composition-uv-ips.html
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import { warnMissingProp } from "../dev-warning";
 
@@ -45,8 +46,17 @@
         updated?: string;
         updatedLabel?: string;
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["li"],
+        | "subjectLabel"
+        | "entryState"
+        | "entryStateLabel"
+        | "status"
+        | "statusLabel"
+        | "updated"
+        | "updatedLabel"
+        | "children"
+    > = $props();
 
     $effect(() => {
         if (status)
@@ -68,7 +78,7 @@
 
 <!-- RecordListItem.svelte -->
 <li
-    class={`record-list-item ${className}`}
+    class={["record-list-item", className]}
     data-status={status}
     data-entry-state={entryState}
     {...restProps}

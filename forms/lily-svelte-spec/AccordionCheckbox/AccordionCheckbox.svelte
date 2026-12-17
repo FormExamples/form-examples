@@ -57,6 +57,7 @@
     //   - MDN input type=checkbox: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/checkbox
     //   - MDN aria-controls: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-controls
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
 
@@ -76,8 +77,7 @@
         id?: string;
         /** Content shown when checked. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "label" | "checked" | "id" | "children"> = $props();
 
     $effect(() =>
         warnMissingName(
@@ -88,7 +88,8 @@
         ),
     );
 
-    const generatedId = `accordion-checkbox-${Math.random().toString(36).slice(2, 9)}`;
+    const uid = $props.id();
+    const generatedId = `accordion-checkbox-${uid}`;
     const baseId = $derived(id ?? generatedId);
     const checkboxId = $derived(`${baseId}-checkbox`);
     const panelId = $derived(`${baseId}-panel`);
@@ -96,7 +97,7 @@
 
 <!-- AccordionCheckbox.svelte -->
 <div
-    class={`accordion-checkbox ${className}`}
+    class={["accordion-checkbox", className]}
     {...restProps}
 >
     <input

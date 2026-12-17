@@ -38,6 +38,7 @@
     //   - Ant Design Mentions: https://ant.design/components/mentions
     //   - WAI-ARIA Combobox Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/combobox/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import { attachMentions } from "../widget-keys";
 
@@ -79,8 +80,20 @@
         oninput?: (event: Event) => void;
         /** Suggestions panel content */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        | "class"
+        | "label"
+        | "value"
+        | "triggerChar"
+        | "expanded"
+        | "onQuery"
+        | "onSelect"
+        | "placeholder"
+        | "disabled"
+        | "oninput"
+        | "children"
+    > = $props();
 
     const uid = $props.id();
     const suggestionsId = `${uid}-suggestions`;
@@ -88,20 +101,18 @@
     let rootEl = $state<HTMLElement>();
 
     $effect(() =>
-        rootEl
-            ? attachMentions(rootEl, {
-                  onOpen: (open) => (expanded = open),
-                  onQuery: (query) => onQuery?.(query),
-                  onSelect: (mention) => onSelect?.(mention),
-              })
-            : undefined,
+        attachMentions(rootEl!, {
+            onOpen: (open) => (expanded = open),
+            onQuery: (query) => onQuery?.(query),
+            onSelect: (mention) => onSelect?.(mention),
+        }),
     );
 </script>
 
 <!-- MentionsInput.svelte -->
 <div
     bind:this={rootEl}
-    class={`mentions-input ${className}`}
+    class={["mentions-input", className]}
     data-trigger-char={triggerChar}
     {...restProps}
 >
@@ -125,6 +136,6 @@
         popover="manual"
         use:popoverState={expanded}
     >
-        {#if children}{@render children?.()}{/if}
+        {#if children}{@render children()}{/if}
     </div>
 </div>

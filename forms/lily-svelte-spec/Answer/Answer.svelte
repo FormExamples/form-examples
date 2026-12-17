@@ -34,6 +34,7 @@
     // References:
     //   - MDN aria-label: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-label
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     let {
         class: className = "",
@@ -43,13 +44,12 @@
     }: {
         label?: string;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "label" | "children"> = $props();
 </script>
 
 <!-- Answer.svelte -->
 <div
-    class={`answer ${className}`}
+    class={["answer", className]}
     role={label ? "group" : undefined}
     aria-label={label}
     {...restProps}

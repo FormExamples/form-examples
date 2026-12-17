@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // BeachBall component
     //
     // A headless loading/waiting indicator inspired by the macOS spinning beach
@@ -27,7 +28,7 @@
     //
     // Accessibility:
     //   - role="status" identifies this as a status region for screen readers
-    //   - aria-live="polite" announces loading state changes without interrupting the user
+    //   - aria-live={live} announces loading state changes without interrupting the user
     //   - aria-busy reflects the active prop, signaling loading in progress
     //   - aria-label describes what is loading, set from the label prop
     //   - data-active attribute mirrors the active state for CSS selectors
@@ -46,25 +47,31 @@
 
     let {
         class: className = "",
+        live = "polite",
+        atomic = undefined,
         label,
         active = true,
         ...restProps
     }: {
+        /** aria-live politeness: "polite" (default), or "assertive" or "off". */
+        live?: "assertive" | "polite" | "off";
+        /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
+        atomic?: boolean;
         /** Accessible label describing what is loading */
         label: string;
         /** Whether the loading indicator is active */
         active?: boolean;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "live" | "atomic" | "label" | "active"> = $props();
 </script>
 
 <!-- BeachBall.svelte -->
 <div
-    class={`beach-ball ${className}`}
+    class={["beach-ball", className]}
     role="status"
     aria-label={label}
     aria-busy={active}
-    aria-live="polite"
+    aria-live={live}
+    aria-atomic={atomic === undefined ? undefined : atomic ? "true" : "false"}
     data-active={active}
     {...restProps}
 >

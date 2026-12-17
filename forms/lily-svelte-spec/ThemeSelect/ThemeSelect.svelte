@@ -9,7 +9,7 @@
     //
     // Props:
     //   className — string, optional. CSS class name.
-    //   label — string, required. Accessible name via aria-label.
+    //   label — string, optional when a visible <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). Accessible name via aria-label.
     //   value — string, default "". Bindable selected theme; supports bind:value.
     //   children — Snippet, required. ThemeSelectOption elements representing available themes.
     //   ...restProps — additional HTML attributes spread onto the <select>.
@@ -48,6 +48,7 @@
     //   - MDN select element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select
     //   - WCAG 1.4.12 Text Spacing: https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -57,20 +58,19 @@
         children,
         ...restProps
     }: {
-        /** Accessible label. */
-        label: string;
+        /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
+        label?: string;
         /** Selected theme. Bindable. */
         value?: string;
         /** ThemeSelectOption elements. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["select"], "label" | "value" | "children"> = $props();
 </script>
 
 <!-- ThemeSelect.svelte -->
 <select
-    class={`theme-select ${className}`}
-    aria-label={label}
+    class={["theme-select", className]}
+    aria-label={label || undefined}
     bind:value
     {...restProps}
 >

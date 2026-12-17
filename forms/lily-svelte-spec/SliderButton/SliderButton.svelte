@@ -43,6 +43,7 @@
     //   - WAI-ARIA slider pattern: https://www.w3.org/WAI/ARIA/apg/patterns/slider/
     //   - WCAG 2.5.1 Pointer Gestures: https://www.w3.org/WAI/WCAG22/Understanding/pointer-gestures.html
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
     let {
@@ -62,8 +63,10 @@
         /** Called when the slider reaches 100%. */
         onconfirm?: () => void;
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["button"],
+        "label" | "step" | "disabled" | "onconfirm" | "children"
+    > = $props();
 
     $effect(() =>
         warnMissingName(
@@ -86,8 +89,17 @@
     }
 
     function onkeydown(event: KeyboardEvent) {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
         if (disabled) return;
-        switch (event.key) {
+        // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
+        let key = event.key;
+        if (
+            (key === "ArrowLeft" || key === "ArrowRight") &&
+            getComputedStyle(event.currentTarget as Element).direction === "rtl"
+        )
+            key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
+        switch (key) {
             case "ArrowRight":
                 moveTo(position + step);
                 break;
@@ -113,7 +125,7 @@
 <button
     type="button"
     role="slider"
-    class={`slider-button ${className}`}
+    class={["slider-button", className]}
     aria-label={label}
     aria-valuenow={position}
     aria-valuemin={0}

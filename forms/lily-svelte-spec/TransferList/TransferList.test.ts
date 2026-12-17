@@ -113,3 +113,107 @@ describe("TransferList", () => {
         expect(root.className).toContain("extra");
     });
 });
+
+describe("TransferList — focus after a move (P75-T6)", () => {
+    function setup() {
+        const html = (s: string) =>
+            (($$anchor: Comment) => {
+                const tpl = document.createElement("template");
+                tpl.innerHTML = s;
+                for (const node of Array.from(tpl.content.childNodes)) $$anchor.before(node);
+            }) as any;
+        const { container } = render(Subject, {
+            props: {
+                label: "Roles",
+                sourceLabel: "Available",
+                targetLabel: "Selected",
+                source: html(
+                    '<ul role="listbox" tabindex="0" aria-label="Available"><li role="option">Admin</li></ul>',
+                ),
+                actions: html('<button type="button" data-transfer-to="target">Add</button>'),
+                target: html('<ul role="listbox" tabindex="0" aria-label="Selected"></ul>'),
+            },
+        });
+        document.body.appendChild(container);
+        return {
+            button: container.querySelector<HTMLButtonElement>("[data-transfer-to]")!,
+            target: container.querySelector<HTMLElement>('.transfer-list-target [role="listbox"]')!,
+        };
+    }
+    const later = () => new Promise((r) => setTimeout(r, 5));
+
+    test("focus stays on the move button while it still has work", async () => {
+        const { button } = setup();
+        button.focus();
+        button.click();
+        await later();
+        expect(document.activeElement).toBe(button);
+    });
+
+    test("a click on anything but a move button moves no focus", async () => {
+        const { button, target } = setup();
+        target.closest(".transfer-list")!.querySelector("li")!.click();
+        button.disabled = true;
+        await later();
+        expect(document.activeElement).not.toBe(target);
+    });
+
+    test("an aria-disabled source button sends focus to the source list", async () => {
+        const { button } = setup();
+        button.setAttribute("data-transfer-to", "source");
+        button.addEventListener("click", () => button.setAttribute("aria-disabled", "true"));
+        button.focus();
+        button.click();
+        await later();
+        expect(document.activeElement).toBe(
+            button
+                .closest(".transfer-list")!
+                .querySelector('.transfer-list-source [role="listbox"]'),
+        );
+    });
+
+    test("a removed button sends focus to its list", async () => {
+        const { button, target } = setup();
+        button.addEventListener("click", () => button.remove());
+        button.focus();
+        button.click();
+        await later();
+        expect(document.activeElement).toBe(target);
+    });
+
+    test("focus the consumer moved inside the group is left alone", async () => {
+        const { button } = setup();
+        const source = button
+            .closest(".transfer-list")!
+            .querySelector<HTMLElement>('.transfer-list-source [role="listbox"]')!;
+        button.addEventListener("click", () => {
+            button.disabled = true;
+            source.focus();
+        });
+        button.focus();
+        button.click();
+        await later();
+        expect(document.activeElement).toBe(source);
+    });
+
+    test("a list with nothing to focus leaves focus where it fell", async () => {
+        const { button, target } = setup();
+        target.remove();
+        button.addEventListener("click", () => (button.disabled = true));
+        button.focus();
+        button.click();
+        await later();
+        // The component moves focus nowhere. Where a disabled button's focus falls is the platform's: a browser drops it
+        // to the body, jsdom may keep it on the button, so either is accepted (the assertion was flaky on body alone).
+        expect([button, document.body]).toContain(document.activeElement);
+    });
+
+    test("focus follows the items when the move leaves the button disabled", async () => {
+        const { button, target } = setup();
+        button.addEventListener("click", () => (button.disabled = true));
+        button.focus();
+        button.click();
+        await later();
+        expect(document.activeElement).toBe(target);
+    });
+});

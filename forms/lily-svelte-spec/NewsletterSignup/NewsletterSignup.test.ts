@@ -122,4 +122,21 @@ describe("NewsletterSignup", () => {
         expect(root.className).toContain("newsletter-signup");
         expect(root.className).toContain("extra");
     });
+
+    test("renders header with heading only or description only", () => {
+        const first = render(Subject, { props: { ...baseProps, heading: "Only heading" } });
+        expect(first.container.querySelector("h3.newsletter-signup-heading")?.textContent).toBe(
+            "Only heading",
+        );
+        expect(first.container.querySelector("p.newsletter-signup-description")).toBeNull();
+        first.unmount();
+
+        const second = render(Subject, {
+            props: { ...baseProps, description: "Only description" },
+        });
+        expect(second.container.querySelector("h3.newsletter-signup-heading")).toBeNull();
+        expect(second.container.querySelector("p.newsletter-signup-description")?.textContent).toBe(
+            "Only description",
+        );
+    });
 });

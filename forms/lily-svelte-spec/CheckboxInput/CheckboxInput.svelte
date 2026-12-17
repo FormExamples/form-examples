@@ -49,6 +49,7 @@
     //   - MDN checkbox input: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/checkbox
     //   - WAI-ARIA Checkbox Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
 
     let {
@@ -63,31 +64,38 @@
         ...restProps
     }: {
         checked?: boolean;
-        label: string;
+        /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T6). */
+        label?: string;
         disabled?: boolean;
         required?: boolean;
         name?: string;
         id?: string;
         value?: string;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["input"],
+        "checked" | "label" | "disabled" | "required" | "name" | "id" | "value"
+    > = $props();
 
+    // A <label for> or a wrapping <label> names it too: input.labels finds both (tasks.md P85-T6).
+    let input: HTMLInputElement | undefined = $state();
     $effect(() =>
         warnMissingName(
             "CheckboxInput",
             label,
             restProps["aria-label"],
             restProps["aria-labelledby"],
+            input?.labels?.length,
         ),
     );
 </script>
 
 <!-- CheckboxInput.svelte -->
 <input
-    class={`checkbox-input ${className}`}
+    class={["checkbox-input", className]}
     type="checkbox"
+    bind:this={input}
     bind:checked
-    aria-label={label}
+    aria-label={label || undefined}
     {disabled}
     {required}
     {name}

@@ -31,6 +31,8 @@
     "use strict";
     document.querySelectorAll(".listbox").forEach(function (el) {
       el.addEventListener("keydown", function (e) {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
         var options = Array.prototype.slice.call(el.querySelectorAll('[role="option"]'));
         var count = options.length;
         var focused = options.indexOf(document.activeElement);

@@ -28,6 +28,7 @@
     // Claude rules:
     //   - Headless: no CSS, no styles — consumer provides all styling
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -38,13 +39,12 @@
     }: {
         label: string;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "label" | "children"> = $props();
 </script>
 
 <!-- MedicalBannerBoxForDanger.svelte -->
 <div
-    class={`medical-banner-box-for-danger ${className}`}
+    class={["medical-banner-box-for-danger", className]}
     role="region"
     aria-label={label}
     data-type="danger"

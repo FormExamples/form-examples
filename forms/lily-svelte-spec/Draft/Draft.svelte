@@ -34,6 +34,7 @@
     // References:
     //   - MDN <div>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/div
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     let {
         class: className = "",
@@ -45,13 +46,12 @@
         label?: string;
         status?: string;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "label" | "status" | "children"> = $props();
 </script>
 
 <!-- Draft.svelte -->
 <div
-    class={`draft ${className}`}
+    class={["draft", className]}
     role={label ? "group" : undefined}
     aria-label={label}
     data-status={status}

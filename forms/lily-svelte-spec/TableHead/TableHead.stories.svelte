@@ -14,7 +14,7 @@
     name="Default"
     tags={["autodocs", "!dev"]}
 >
-    <TableHead label="TableHead example">
+    <TableHead>
         <span>TableHead example</span>
     </TableHead>
 </Story>

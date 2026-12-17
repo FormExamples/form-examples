@@ -32,6 +32,7 @@
     // References:
     //   - Adobe Spectrum ActionGroup: https://spectrum.adobe.com/page/action-group/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import { attachToolbar } from "../widget-keys";
     import { popoverState, popoverSupported, toggleOpened } from "../Popover/popover.js";
@@ -59,8 +60,16 @@
         children?: Snippet;
         /** Overflow menu content */
         overflow?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        | "class"
+        | "label"
+        | "overflowOpen"
+        | "overflowLabel"
+        | "onOverflowToggle"
+        | "children"
+        | "overflow"
+    > = $props();
 
     const uid = $props.id();
     const menuId = `action-group-overflow-menu-${uid}`;
@@ -76,19 +85,19 @@
 
     let rootEl = $state<HTMLElement>();
 
-    $effect(() => (rootEl ? attachToolbar(rootEl) : undefined));
+    $effect(() => attachToolbar(rootEl!));
 </script>
 
 <!-- ActionGroup.svelte -->
 <div
     bind:this={rootEl}
-    class={`action-group ${className}`}
+    class={["action-group", className]}
     role="group"
     aria-label={label}
     {...restProps}
 >
     {#if children}
-        {@render children?.()}
+        {@render children()}
     {/if}
     {#if overflow}
         <button

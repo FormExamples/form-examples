@@ -9,7 +9,7 @@
     //
     // Props:
     //   className — string, optional. CSS class name.
-    //   label — string, required. Accessible name via aria-label.
+    //   label — string, optional when a visible <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). Accessible name via aria-label.
     //   value — string, default "". Bindable week value in YYYY-Www format; supports bind:value.
     //   required — boolean, default false. Whether the field is required.
     //   disabled — boolean, default false. Whether the field is disabled.
@@ -42,6 +42,7 @@
     // References:
     //   - MDN input type="week": https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/week
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
 
     let {
@@ -52,27 +53,36 @@
         disabled = false,
         ...restProps
     }: {
-        /** Accessible label. */
-        label: string;
+        /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
+        label?: string;
         /** Current value. Bindable. */
         value?: string;
         /** Whether required. */
         required?: boolean;
         /** Whether disabled. */
         disabled?: boolean;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["input"], "label" | "value" | "required" | "disabled"> = $props();
+
+    // A <label for> or a wrapping <label> names it too: element.labels finds both (tasks.md P85-T24).
+    let element: HTMLInputElement | undefined = $state();
 
     $effect(() =>
-        warnMissingName("WeekInput", label, restProps["aria-label"], restProps["aria-labelledby"]),
+        warnMissingName(
+            "WeekInput",
+            label,
+            restProps["aria-label"],
+            restProps["aria-labelledby"],
+            element?.labels?.length,
+        ),
     );
 </script>
 
 <!-- WeekInput.svelte -->
 <input
-    class={`week-input ${className}`}
+    class={["week-input", className]}
+    bind:this={element}
     type="week"
-    aria-label={label}
+    aria-label={label || undefined}
     bind:value
     {required}
     {disabled}

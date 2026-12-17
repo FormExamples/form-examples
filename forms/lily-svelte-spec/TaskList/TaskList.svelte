@@ -51,6 +51,7 @@
     // References:
     //   - WAI-ARIA list role: https://www.w3.org/TR/wai-aria-1.2/#list
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -64,13 +65,12 @@
         /** Task items (should be <li> elements) */
         children: Snippet;
         /** Additional HTML attributes */
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["ol"], "label" | "children"> = $props();
 </script>
 
 <!-- TaskList: an ordered list of task list items -->
 <ol
-    class={`task-list ${className}`}
+    class={["task-list", className]}
     role="list"
     aria-label={label}
     {...restProps}

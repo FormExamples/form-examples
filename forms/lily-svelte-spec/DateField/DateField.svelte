@@ -45,6 +45,7 @@
     //   - WAI Forms Tutorial, grouping controls: https://www.w3.org/WAI/tutorials/forms/grouping/
     //   - ISO 8601 calendar dates (YYYY-MM-DD)
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { untrack } from "svelte";
     import { warnMissingName, warnMissingProp } from "../dev-warning";
 
@@ -96,8 +97,23 @@
         disabled?: boolean;
         /** Base id for the parts; auto-generated if omitted. */
         id?: string;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["fieldset"],
+        | "label"
+        | "dayLabel"
+        | "monthLabel"
+        | "yearLabel"
+        | "order"
+        | "precision"
+        | "value"
+        | "name"
+        | "autocomplete"
+        | "description"
+        | "error"
+        | "required"
+        | "disabled"
+        | "id"
+    > = $props();
 
     $effect(() =>
         warnMissingName("DateField", label, restProps["aria-label"], restProps["aria-labelledby"]),
@@ -169,7 +185,7 @@
 
 <!-- DateField.svelte -->
 <fieldset
-    class={`date-field ${className}`}
+    class={["date-field", className]}
     data-precision={precision === "day" ? undefined : precision}
     aria-describedby={describedBy}
     {disabled}

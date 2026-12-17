@@ -45,6 +45,7 @@
     //   - WAI-ARIA Dialog Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
     //   - HTML command and commandfor: https://html.spec.whatwg.org/multipage/form-elements.html#attr-button-command
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import { popoverState, popoverSupported, toggleOpened } from "../Popover/popover.js";
 
@@ -68,8 +69,10 @@
         onclick?: (event: MouseEvent) => void;
         /** Popover content */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        "class" | "label" | "triggerLabel" | "expanded" | "onclick" | "children"
+    > = $props();
 
     // Hydration-stable: the server and the client agree on it, so commandfor still names the panel.
     const uid = $props.id();
@@ -87,7 +90,7 @@
 
 <!-- ContextualHelp.svelte -->
 <div
-    class={`contextual-help ${className}`}
+    class={["contextual-help", className]}
     {...restProps}
 >
     <button
@@ -113,7 +116,7 @@
         ontoggle={(event) => (expanded = toggleOpened(event))}
     >
         {#if children}
-            {@render children?.()}
+            {@render children()}
         {/if}
     </div>
 </div>

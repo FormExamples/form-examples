@@ -35,6 +35,7 @@
     // References:
     //   - MDN <span>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/span
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -47,13 +48,12 @@
         status?: string;
         /** The content. */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["span"], "status" | "children"> = $props();
 </script>
 
 <!-- ToolCallStatus.svelte -->
 <span
-    class={`tool-call-status ${className}`}
+    class={["tool-call-status", className]}
     data-status={status}
     {...restProps}
 >

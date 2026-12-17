@@ -42,6 +42,7 @@
     // References:
     //   - WAI Forms Tutorial - Instructions: https://www.w3.org/WAI/tutorials/forms/instructions/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -52,13 +53,12 @@
     }: {
         id?: string;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["p"], "id" | "children"> = $props();
 </script>
 
 <!-- Hint.svelte -->
 <p
-    class={`hint ${className}`}
+    class={["hint", className]}
     {id}
     {...restProps}
 >

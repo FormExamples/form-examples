@@ -52,6 +52,7 @@
     // References:
     //   - WAI-ARIA Dialog Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -67,8 +68,7 @@
         active?: boolean;
         /** TourListItem elements. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["ol"], "label" | "active" | "children"> = $props();
 
     function onkeydown(event: KeyboardEvent) {
         if (event.key === "Escape") {
@@ -80,7 +80,7 @@
 <!-- TourList.svelte -->
 {#if active}
     <ol
-        class={`tour-list ${className}`}
+        class={["tour-list", className]}
         aria-label={label}
         tabindex="-1"
         {onkeydown}

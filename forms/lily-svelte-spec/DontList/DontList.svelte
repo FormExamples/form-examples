@@ -47,6 +47,7 @@
     //   - MDN ul element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/ul
     //   - WAI list role: https://www.w3.org/WAI/ARIA/apd/roles/list/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -59,13 +60,12 @@
         label: string;
         /** List items. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["ul"], "label" | "children"> = $props();
 </script>
 
 <!-- DontList.svelte -->
 <ul
-    class={`dont-list ${className}`}
+    class={["dont-list", className]}
     role="list"
     aria-label={label}
     {...restProps}

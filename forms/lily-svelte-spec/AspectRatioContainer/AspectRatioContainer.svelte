@@ -51,6 +51,7 @@
     // References:
     //   - CSS aspect-ratio-container: https://developer.mozilla.org/en-US/docs/Web/CSS/aspect-ratio-container
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -63,13 +64,12 @@
         ratio?: number;
         /** The content to display within the aspect ratio container */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "ratio" | "children"> = $props();
 </script>
 
 <!-- AspectRatioContainer.svelte -->
 <div
-    class={`aspect-ratio-container ${className}`}
+    class={["aspect-ratio-container", className]}
     style:aspect-ratio={ratio}
     data-aspect-ratio-container={ratio}
     {...restProps}

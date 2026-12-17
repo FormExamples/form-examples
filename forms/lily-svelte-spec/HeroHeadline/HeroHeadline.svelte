@@ -36,6 +36,7 @@
     // References:
     //   - MDN <div>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/div
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     let {
         class: className = "",
@@ -47,13 +48,12 @@
         label: string;
         media: Snippet;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "label" | "media" | "children"> = $props();
 </script>
 
 <!-- HeroHeadline.svelte -->
 <div
-    class={`hero-headline ${className}`}
+    class={["hero-headline", className]}
     role={label ? "group" : undefined}
     aria-label={label}
     {...restProps}

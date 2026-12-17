@@ -36,6 +36,7 @@
     // References:
     //   - WAI-ARIA Grid Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/grid/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import { warnMissingName } from "../dev-warning";
     import { attachGrid } from "../widget-keys";
@@ -53,19 +54,18 @@
         caption?: string;
         /** CalendarTableHead, CalendarTableBody, CalendarTableFoot elements. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["table"], "label" | "caption" | "children"> = $props();
 
     $effect(() => warnMissingName("CalendarDayTable", label, restProps["aria-labelledby"]));
 
     let rootEl = $state<HTMLElement>();
-    $effect(() => (rootEl ? attachGrid(rootEl) : undefined));
+    $effect(() => attachGrid(rootEl!));
 </script>
 
 <!-- CalendarDayTable.svelte -->
 <table
     bind:this={rootEl}
-    class={`calendar-day-table ${className}`}
+    class={["calendar-day-table", className]}
     role="grid"
     aria-label={label}
     data-view="day"

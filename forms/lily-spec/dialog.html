@@ -5,7 +5,10 @@
   HTML tag: <dialog>
   CSS class: dialog
   Keyboard: Escape closes (also the native cancel event); Tab is trapped by showModal()
-  Accessibility: role="dialog", aria-label for accessible name, aria-modal, tabindex="-1"
+  Accessibility: role="dialog", aria-label for accessible name (or aria-labelledby a visible heading, with no
+    aria-label), aria-modal, tabindex="-1"
+  Mandatory dialog: data-dismissible="false" keeps it open on Escape and the native cancel request; the page
+    closes it with el.close() (tasks.md P85-T20)
   Usage:
     <dialog
       class="dialog"
@@ -36,15 +39,30 @@
         if (typeof el.close === 'function') el.close();
         else el.removeAttribute('open');
       }
+      // A popover="auto" open inside takes this Escape: the browser closes it, and the dialog stays open (tasks.md P76-T4a).
+      function popupTakesEscape() {
+        var popups = el.querySelectorAll('[popover]');
+        for (var i = 0; i < popups.length; i++) {
+          try {
+            if (popups[i].matches(':popover-open')) return true;
+          } catch (err) {
+            return false;
+          }
+        }
+        return false;
+      }
+      function dismissible() {
+        return el.getAttribute('data-dismissible') !== 'false';
+      }
       el.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape' && !e.defaultPrevented) {
+        if (e.key === 'Escape' && !e.defaultPrevented && !popupTakesEscape()) {
           e.preventDefault();
-          close();
+          if (dismissible()) close();
         }
       });
       el.addEventListener('cancel', function(e) {
         e.preventDefault();
-        close();
+        if (dismissible()) close();
       });
     });
   })();

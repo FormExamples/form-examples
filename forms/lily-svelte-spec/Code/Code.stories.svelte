@@ -14,7 +14,7 @@
     name="Default"
     tags={["autodocs", "!dev"]}
 >
-    <Code label="Code example">
+    <Code>
         <span>Code example</span>
     </Code>
 </Story>

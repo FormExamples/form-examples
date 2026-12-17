@@ -43,6 +43,7 @@
     // References:
     //   - WAI-ARIA Menu Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/menu/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -53,13 +54,12 @@
         /** List item content (typically a link or text) */
         children: Snippet;
         /** Additional HTML attributes */
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["li"], "children"> = $props();
 </script>
 
 <!-- ContentsListItem.svelte -->
 <li
-    class={`contents-list-item ${className}`}
+    class={["contents-list-item", className]}
     {...restProps}
 >
     {@render children?.()}

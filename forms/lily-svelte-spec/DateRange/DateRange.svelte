@@ -49,6 +49,7 @@
     //   - MDN input type="date": https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/date
     //   - MDN fieldset element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/fieldset
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
 
     let {
@@ -70,8 +71,10 @@
         start?: string;
         /** End date value. Bindable. */
         end?: string;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["fieldset"],
+        "label" | "startLabel" | "endLabel" | "start" | "end"
+    > = $props();
 
     $effect(() =>
         warnMissingName("DateRange", label, restProps["aria-label"], restProps["aria-labelledby"]),
@@ -80,7 +83,7 @@
 
 <!-- DateRange.svelte -->
 <fieldset
-    class={`date-range ${className}`}
+    class={["date-range", className]}
     aria-label={label}
     {...restProps}
 >

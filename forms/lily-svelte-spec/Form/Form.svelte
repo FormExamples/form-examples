@@ -50,6 +50,7 @@
     //   - MDN form element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form
     //   - WAI Forms Tutorial: https://www.w3.org/WAI/tutorials/forms/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -61,15 +62,15 @@
         ...restProps
     }: {
         /** Accessible name. */
-        label: string;
+        /** Accessible name (optional when aria-labelledby names it from a visible heading; tasks.md P85-T6). */
+        label?: string;
         /** Submit callback. */
         onsubmit?: (event: SubmitEvent) => void;
         /** Reset callback. */
         onreset?: (event: Event) => void;
         /** Form content. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["form"], "label" | "onsubmit" | "onreset" | "children"> = $props();
 
     function handleSubmit(event: SubmitEvent) {
         event.preventDefault();
@@ -79,8 +80,8 @@
 
 <!-- Form.svelte -->
 <form
-    class={`form ${className}`}
-    aria-label={label}
+    class={["form", className]}
+    aria-label={label || undefined}
     onsubmit={handleSubmit}
     {onreset}
     {...restProps}

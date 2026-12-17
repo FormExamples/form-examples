@@ -1,6 +1,6 @@
 # GanttTableTH
 
-A column header cell within a `GanttTable`. Renders a `<th scope="col">` element, intended to live inside a `GanttTableTr` within `GanttTableHead`, where it labels a time-period column.
+A column header cell within a `GanttTable`. Renders a `<th scope="col">` element, intended to live inside a `GanttTableTr` within `GanttTableThead`, where it labels a time-period column.
 
 ## What it is
 
@@ -27,7 +27,7 @@ A Svelte 5 component that renders `<th class="gantt-table-th ..." scope="col">` 
 
 ## How to use it
 
-Place `GanttTableTH` elements inside a `GanttTableTr` within `GanttTableHead`, one per time-period column.
+Place `GanttTableTH` elements inside a `GanttTableTr` within `GanttTableThead`, one per time-period column.
 
 ## Props
 
@@ -45,15 +45,15 @@ Place `GanttTableTH` elements inside a `GanttTableTr` within `GanttTableHead`, o
 ```svelte
 <script lang="ts">
   import GanttTable from "../GanttTable/GanttTable.svelte";
-  import GanttTableHead from "../GanttTableHead/GanttTableHead.svelte";
-  import GanttTableBody from "../GanttTableBody/GanttTableBody.svelte";
+  import GanttTableThead from "../GanttTableThead/GanttTableThead.svelte";
+  import GanttTableTbody from "../GanttTableTbody/GanttTableTbody.svelte";
   import GanttTableTr from "../GanttTableTr/GanttTableTr.svelte";
   import GanttTableTH from "./GanttTableTH.svelte";
   import GanttTableTD from "../GanttTableTD/GanttTableTD.svelte";
 </script>
 
 <GanttTable label="Project schedule">
-  <GanttTableHead>
+  <GanttTableThead>
     <GanttTableTr>
       <GanttTableTH>Task</GanttTableTH>
       <GanttTableTH>W1</GanttTableTH>
@@ -61,8 +61,8 @@ Place `GanttTableTH` elements inside a `GanttTableTr` within `GanttTableHead`, o
       <GanttTableTH>W3</GanttTableTH>
       <GanttTableTH>W4</GanttTableTH>
     </GanttTableTr>
-  </GanttTableHead>
-  <GanttTableBody>
+  </GanttTableThead>
+  <GanttTableTbody>
     <GanttTableTr>
       <th scope="row">Design</th>
       <GanttTableTD />
@@ -70,14 +70,14 @@ Place `GanttTableTH` elements inside a `GanttTableTr` within `GanttTableHead`, o
       <GanttTableTD />
       <GanttTableTD />
     </GanttTableTr>
-  </GanttTableBody>
+  </GanttTableTbody>
 </GanttTable>
 ```
 
 ### Grouped quarter and month headers
 
 ```svelte
-<GanttTableHead>
+<GanttTableThead>
   <GanttTableTr>
     <GanttTableTH rowspan={2}>Task</GanttTableTH>
     <GanttTableTH
@@ -97,7 +97,7 @@ Place `GanttTableTH` elements inside a `GanttTableTr` within `GanttTableHead`, o
     <GanttTableTH>May</GanttTableTH>
     <GanttTableTH>Jun</GanttTableTH>
   </GanttTableTr>
-</GanttTableHead>
+</GanttTableThead>
 ```
 
 ### Dynamic column headers
@@ -107,12 +107,12 @@ Place `GanttTableTH` elements inside a `GanttTableTr` within `GanttTableHead`, o
   const weeks = [1, 2, 3, 4];
 </script>
 
-<GanttTableHead>
+<GanttTableThead>
   <GanttTableTr>
     <GanttTableTH>Task</GanttTableTH>
     {#each weeks as w}<GanttTableTH>W{w}</GanttTableTH>{/each}
   </GanttTableTr>
-</GanttTableHead>
+</GanttTableThead>
 ```
 
 ## Accessibility
@@ -123,7 +123,7 @@ Place `GanttTableTH` elements inside a `GanttTableTr` within `GanttTableHead`, o
 ## Related components
 
 - `GanttTable` - parent grid.
-- `GanttTableHead` / `GanttTableBody` / `GanttTableTfoot` - sections.
+- `GanttTableThead` / `GanttTableTbody` / `GanttTableTfoot` - sections.
 - `GanttTableTr` - row wrapper.
 - `GanttTableTD` - data cell primitive.
 - `DataTableTD`, `CalendarTableTD`, `KanbanTableTD`, `TableTD` - sibling header-cell components in other tables.

@@ -15,6 +15,10 @@
     //   statusLabel — string. The status in words; required for any status but "known".
     //   code — string, optional. The LOINC code; default the IPS code for the key; data-code.
     //   required — boolean, optional. Default whether the IPS requires the section; data-required.
+    //   level — "required" | "recommended" | "optional", optional. Default the section's level in the IPS; data-level.
+    //   meta — Snippet, optional. What a viewer shows beside the heading (the level in words, the document's own title, a
+    //     revealable code), after the heading and status and before the entries. Nothing is rendered without it.
+    //   warning — Snippet, optional. A notice about the entries, such as "entries not found", after meta. Nothing is rendered without it.
     //   id — string, optional. Default {idPrefix}-{section}, which the contents links use.
     //   idPrefix — string, default "international-patient-summary"; the same as its summary's.
     //   narrative — Snippet, optional. The author's narrative (sanitised by the consumer), in a <details>.
@@ -25,9 +29,16 @@
     //
     // References:
     //   - IPS Composition sections: https://hl7.org/fhir/uv/ips/Structure-of-the-International-Patient-Summary.html
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import { warnMissingProp } from "../dev-warning";
-    import { ipsSectionCode, ipsSectionId, ipsSectionIsRequired } from "../ips-sections";
+    import { watchConflict } from "../record-list-state";
+    import {
+        ipsSectionCode,
+        ipsSectionId,
+        ipsSectionIsRequired,
+        ipsSectionLevel,
+    } from "../ips-sections";
     import type { IpsSectionStatus } from "../ips-sections";
 
     let {
@@ -37,8 +48,12 @@
         headingLevel = 2,
         status = "known",
         statusLabel = undefined,
+        statusPlacement = "heading",
         code = undefined,
         required = undefined,
+        level = undefined,
+        meta = undefined,
+        warning = undefined,
         id = undefined,
         idPrefix = undefined,
         narrative = undefined,
@@ -52,20 +67,47 @@
         headingLevel?: 2 | 3 | 4 | 5 | 6;
         status?: IpsSectionStatus;
         statusLabel?: string;
+        /** Where a status other than "known" is said in words: "heading" (default) prints `statusLabel` under the heading; "list" leaves the words to the record list inside, whose own status item says them, so they are not shown twice. */
+        statusPlacement?: "heading" | "list";
         code?: string;
         required?: boolean;
+        /** The section's level in the IPS: "required", "recommended" or "optional". Default the registry's level for the key; data-level. */
+        level?: "required" | "recommended" | "optional";
+        /** What a viewer shows beside the heading, after the heading and status and before the entries. */
+        meta?: Snippet;
+        /** A notice about the entries, after `meta` and before them. */
+        warning?: Snippet;
         id?: string;
         idPrefix?: string;
         narrative?: Snippet;
         narrativeLabel?: string;
         narrativeOpen?: boolean;
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["section"],
+        | "section"
+        | "heading"
+        | "headingLevel"
+        | "status"
+        | "statusLabel"
+        | "statusPlacement"
+        | "code"
+        | "required"
+        | "level"
+        | "meta"
+        | "warning"
+        | "id"
+        | "idPrefix"
+        | "narrative"
+        | "narrativeLabel"
+        | "narrativeOpen"
+        | "children"
+    > = $props();
 
     const sectionId = $derived(ipsSectionId(section, id, idPrefix));
     const headingId = $derived(`${sectionId}-heading`);
     const sectionCode = $derived(code ?? ipsSectionCode(section));
+    const sectionLevel = $derived(level ?? ipsSectionLevel(section));
     const isRequired = $derived(required ?? ipsSectionIsRequired(section));
 
     $effect(() => {
@@ -75,7 +117,7 @@
             heading,
             "A section needs a heading.",
         );
-        if (status !== "known")
+        if (status !== "known" && statusPlacement !== "list")
             warnMissingProp(
                 "InternationalPatientSummarySection",
                 "statusLabel",
@@ -90,17 +132,31 @@
                 "The narrative's disclosure needs a summary.",
             );
     });
+
+    // "None known" is never printed above a record list that holds an entry (HC-C17, tasks.md P50-T29): the list says the
+    // conflict in the app's words, so the section's own line steps aside while one inside is in conflict.
+    let root: HTMLElement;
+    let listInConflict = $state(false);
+    $effect(() => {
+        if (status !== "none-known") {
+            listInConflict = false;
+            return;
+        }
+        return watchConflict(root, (found) => (listInConflict = found));
+    });
 </script>
 
 <!-- InternationalPatientSummarySection.svelte -->
 <section
-    class={`international-patient-summary-section ${className}`}
+    bind:this={root}
+    class={["international-patient-summary-section", className]}
     id={sectionId}
     aria-labelledby={headingId}
     data-section={section}
     data-code={sectionCode}
     data-status={status}
     data-required={isRequired ? "true" : undefined}
+    data-level={sectionLevel}
     {...restProps}
 >
     <svelte:element
@@ -108,8 +164,14 @@
         id={headingId}
         class="international-patient-summary-section-heading">{heading}</svelte:element
     >
-    {#if status !== "known" && statusLabel}
+    {#if status !== "known" && statusLabel && statusPlacement !== "list" && !listInConflict}
         <p class="international-patient-summary-section-status">{statusLabel}</p>
+    {/if}
+    {#if meta}
+        <div class="international-patient-summary-section-meta">{@render meta()}</div>
+    {/if}
+    {#if warning}
+        <div class="international-patient-summary-section-warning">{@render warning()}</div>
     {/if}
     {@render children?.()}
     {#if narrative}

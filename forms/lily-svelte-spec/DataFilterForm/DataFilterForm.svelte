@@ -47,6 +47,7 @@
     //   - WAI-ARIA Landmark Roles: https://www.w3.org/WAI/ARIA/apd/practices/landmark-regions/
     //   - ARIA search role: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/search_role
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -65,8 +66,7 @@
         onreset?: (event: Event) => void;
         /** Filter controls rendered inside the form. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["form"], "label" | "onsubmit" | "onreset" | "children"> = $props();
 
     function handleSubmit(event: SubmitEvent) {
         event.preventDefault();
@@ -76,7 +76,7 @@
 
 <!-- DataFilterForm.svelte -->
 <form
-    class={`data-filter-form ${className}`}
+    class={["data-filter-form", className]}
     role="search"
     aria-label={label}
     onsubmit={handleSubmit}

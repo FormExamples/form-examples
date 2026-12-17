@@ -46,4 +46,28 @@ describe("GraphicBlock", () => {
         expect(container.querySelector(".graphic-block-description")?.textContent).toBe("D");
         expect(container.querySelector(".graphic-block-notes")?.textContent).toBe("N");
     });
+
+    test("renders figcaption without title when only description or notes are provided", () => {
+        const first = render(Subject, {
+            label: "x",
+            description: "Only description",
+            children: snippet("c"),
+        });
+        expect(first.container.querySelector(".graphic-block-title")).toBeNull();
+        expect(first.container.querySelector(".graphic-block-description")?.textContent).toBe(
+            "Only description",
+        );
+        first.unmount();
+
+        const second = render(Subject, {
+            label: "x",
+            notes: "Only notes",
+            children: snippet("c"),
+        });
+        expect(second.container.querySelector(".graphic-block-title")).toBeNull();
+        expect(second.container.querySelector(".graphic-block-description")).toBeNull();
+        expect(second.container.querySelector(".graphic-block-notes")?.textContent).toBe(
+            "Only notes",
+        );
+    });
 });

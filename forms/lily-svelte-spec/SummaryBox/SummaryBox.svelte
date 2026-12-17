@@ -28,6 +28,7 @@
     //   - Headless: no styles
     //   - heading is REQUIRED
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -45,20 +46,19 @@
         label?: string;
         /** Optional body content */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["aside"], "class" | "heading" | "label" | "children"> = $props();
 </script>
 
 <!-- SummaryBox.svelte -->
 <aside
-    class={`summary-box ${className}`}
+    class={["summary-box", className]}
     aria-label={label ?? heading}
     {...restProps}
 >
     <h3 class="summary-box-heading">{heading}</h3>
     <div class="summary-box-body">
         {#if children}
-            {@render children?.()}
+            {@render children()}
         {/if}
     </div>
 </aside>

@@ -62,9 +62,10 @@
     //   - WAI-ARIA Dialog (Modal) Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
     //   - WAI-ARIA dialog role: https://www.w3.org/TR/wai-aria-1.2/#dialog
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
-    import { modalDialog } from "../Dialog/modal.js";
+    import { modalDialog, popupTakesEscape } from "../Dialog/modal.js";
 
     let {
         class: className = "",
@@ -79,8 +80,7 @@
         open?: boolean;
         /** The drawer content */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["dialog"], "label" | "open" | "children"> = $props();
 
     $effect(() =>
         warnMissingName(
@@ -94,7 +94,11 @@
     // Handle keyboard events on the drawer.
     // Escape key closes the drawer, matching standard dialog behavior.
     function handleKeydown(event: KeyboardEvent) {
-        if (event.key === "Escape" && !event.defaultPrevented) {
+        if (
+            event.key === "Escape" &&
+            !event.defaultPrevented &&
+            !popupTakesEscape(event.currentTarget as Element)
+        ) {
             event.preventDefault();
             open = false;
         }
@@ -103,7 +107,9 @@
         event.preventDefault();
         open = false;
     }
-    function onclose() {
+    // A dialog already taken out of the page closes late: its close event must not reach the binding (P85-T19).
+    function onclose(event: Event) {
+        if (!(event.currentTarget as Element).isConnected) return;
         open = false;
     }
     // Open as a real modal, then make sure focus is inside: showModal() already moves it in a browser, the
@@ -118,7 +124,7 @@
 <!-- SlideOutDrawer: a modal <dialog>, conditionally rendered and opened with showModal() -->
 {#if open}
     <dialog
-        class={`slide-out-drawer ${className}`}
+        class={["slide-out-drawer", className]}
         aria-label={label}
         aria-modal="true"
         tabindex="-1"

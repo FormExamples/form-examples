@@ -45,6 +45,7 @@
     //   - MDN dl element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dl
     //   - WAI-ARIA landmark regions: https://www.w3.org/WAI/ARIA/apd/practices/landmark-regions/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -57,13 +58,12 @@
         label: string;
         /** The list content, typically dt/dd element pairs */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["dl"], "label" | "children"> = $props();
 </script>
 
 <!-- SummaryList: a description list for key-value pair presentation -->
 <dl
-    class={`summary-list ${className}`}
+    class={["summary-list", className]}
     aria-label={label}
     {...restProps}
 >

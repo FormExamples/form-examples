@@ -7,7 +7,7 @@
     //
     // Props:
     //   className — string, optional. CSS class name.
-    //   label — string, required. Accessible name via aria-label.
+    //   label — string, optional when a visible <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). Accessible name via aria-label.
     //   length — number, required. Number of characters in the code (maxlength). No default.
     //   value — string, default "". Bindable.
     //   inputMode — string, default "numeric". Use "text" for alphanumeric codes.
@@ -33,6 +33,7 @@
     //   - Headless: no CSS, no styles
     //   - Never validates or submits; the consumer owns verification
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
 
     let {
@@ -47,8 +48,8 @@
         disabled = false,
         ...restProps
     }: {
-        /** Accessible label. */
-        label: string;
+        /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
+        label?: string;
         /** Number of characters in the code. */
         length: number;
         /** Current value. Bindable. */
@@ -63,8 +64,13 @@
         required?: boolean;
         /** Whether disabled. */
         disabled?: boolean;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["input"],
+        "label" | "length" | "value" | "inputMode" | "pattern" | "name" | "required" | "disabled"
+    > = $props();
+
+    // A <label for> or a wrapping <label> names it too: element.labels finds both (tasks.md P85-T24).
+    let element: HTMLInputElement | undefined = $state();
 
     $effect(() =>
         warnMissingName(
@@ -72,13 +78,15 @@
             label,
             restProps["aria-label"],
             restProps["aria-labelledby"],
+            element?.labels?.length,
         ),
     );
 </script>
 
 <!-- OneTimePasswordInput.svelte -->
 <input
-    class={`one-time-password-input ${className}`}
+    class={["one-time-password-input", className]}
+    bind:this={element}
     type="text"
     inputmode={inputMode as any}
     autocomplete="one-time-code"
@@ -86,7 +94,7 @@
     {pattern}
     spellcheck={false}
     autocapitalize="off"
-    aria-label={label}
+    aria-label={label || undefined}
     data-length={length}
     {name}
     bind:value

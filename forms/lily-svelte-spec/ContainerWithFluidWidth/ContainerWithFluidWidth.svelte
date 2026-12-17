@@ -34,6 +34,7 @@
     // References:
     //   - MDN padding-inline: https://developer.mozilla.org/en-US/docs/Web/CSS/padding-inline
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -46,13 +47,12 @@
         paddingInline?: string;
         /** Container content */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "paddingInline" | "children"> = $props();
 </script>
 
 <!-- ContainerWithFluidWidth.svelte -->
 <div
-    class={`container-with-fluid-width ${className}`}
+    class={["container-with-fluid-width", className]}
     data-padding-inline={paddingInline}
     style={`width: 100%; padding-inline: ${paddingInline};`}
     {...restProps}

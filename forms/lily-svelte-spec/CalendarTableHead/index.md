@@ -138,7 +138,7 @@ Import `CalendarTableHead` from `./CalendarTableHead.svelte`. Place at the top o
 ## Related components
 
 - `CalendarTable`, `CalendarTableBody`, `CalendarTableFoot`, `CalendarTableRow`, `CalendarTableTD`, `CalendarTableTD`.
-- `DataTableHead`, `GanttTableHead`, `KanbanTableHead`, `TableHead`.
+- `DataTableHead`, `GanttTableThead`, `KanbanTableHead`, `TableHead`.
 
 ---
 

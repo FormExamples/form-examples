@@ -45,6 +45,7 @@
     // References:
     //   - WAI-ARIA Grid Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/grid/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -57,13 +58,12 @@
         active?: boolean;
         /** Cell content such as bar indicators or duration text. */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["td"], "active" | "children"> = $props();
 </script>
 
 <!-- GanttTableTD.svelte -->
 <td
-    class={`gantt-table-td ${className}`}
+    class={["gantt-table-td", className]}
     role="gridcell"
     tabindex={active ? 0 : -1}
     {...restProps}

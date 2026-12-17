@@ -1,7 +1,9 @@
-import { render, screen } from "@testing-library/svelte";
-import { describe, expect, test } from "vitest";
+import { render, screen, fireEvent } from "@testing-library/svelte";
+import { describe, expect, test, vi } from "vitest";
 
+import { tick } from "svelte";
 import Subject from "./Splitter.svelte";
+import ValueHost from "./SplitterValueTestHost.svelte";
 
 describe("Splitter", () => {
     test("renders a separator", () => {
@@ -32,5 +34,88 @@ describe("Splitter", () => {
     test("passes through attributes", () => {
         render(Subject, { props: { label: "R", "data-testid": "sp" } });
         expect(screen.getByTestId("sp")).toBeTruthy();
+    });
+
+    test("unitSize: a pixel drag relative to the press, committed once (tasks.md P85-T9)", () => {
+        const onChange = vi.fn();
+        const onCommit = vi.fn();
+        render(Subject, {
+            props: {
+                label: "Navigation width",
+                value: 256,
+                min: 208,
+                max: 400,
+                unitSize: 1,
+                onChange,
+                onCommit,
+            },
+        });
+        const separator = screen.getByRole("separator");
+        const fire = (type: string, clientX: number) => {
+            const event = new MouseEvent(type, {
+                bubbles: true,
+                cancelable: true,
+                button: 0,
+                clientX,
+            });
+            Object.defineProperty(event, "pointerId", { value: 1 });
+            separator.dispatchEvent(event);
+        };
+        fire("pointerdown", 260);
+        fire("pointermove", 284);
+        fire("pointerup", 284);
+        expect(separator.getAttribute("aria-valuenow")).toBe("280");
+        expect(onChange).toHaveBeenLastCalledWith(280);
+        expect(onCommit.mock.calls).toEqual([[280]]);
+    });
+
+    test("--splitter-position is set on mount and follows a value set from outside (pixels with unitSize)", async () => {
+        const { rerender } = render(Subject, {
+            props: { label: "Width", value: 256, min: 208, max: 400, unitSize: 1 },
+        });
+        const separator = screen.getByRole("separator");
+        expect(separator.style.getPropertyValue("--splitter-position")).toBe("256px");
+        await rerender({ label: "Width", value: 300, min: 208, max: 400, unitSize: 1 });
+        expect(separator.style.getPropertyValue("--splitter-position")).toBe("300px");
+        expect(separator.getAttribute("style")).not.toContain("%");
+    });
+
+    test("a drag survives its own value changes: several moves, one drag", () => {
+        const onCommit = vi.fn();
+        render(Subject, {
+            props: { label: "Width", value: 256, min: 208, max: 400, unitSize: 1, onCommit },
+        });
+        const separator = screen.getByRole("separator");
+        const fire = (type: string, clientX: number) => {
+            const event = new MouseEvent(type, {
+                bubbles: true,
+                cancelable: true,
+                button: 0,
+                clientX,
+            });
+            Object.defineProperty(event, "pointerId", { value: 1 });
+            separator.dispatchEvent(event);
+        };
+        fire("pointerdown", 100);
+        fire("pointermove", 110);
+        fire("pointermove", 120);
+        fire("pointermove", 130);
+        fire("pointerup", 130);
+        expect(separator.getAttribute("aria-valuenow")).toBe("286");
+        expect(separator.style.getPropertyValue("--splitter-position")).toBe("286px");
+        expect(onCommit.mock.calls).toEqual([[286]]);
+    });
+
+    test("a value changed by the parent moves --splitter-position without re-attaching", async () => {
+        render(ValueHost);
+        const separator = screen.getByRole("separator");
+        expect(separator.style.getPropertyValue("--splitter-position")).toBe("256px");
+        separator.focus();
+        await fireEvent.keyDown(separator, { key: "End" });
+        expect(separator.getAttribute("aria-valuenow")).toBe("400");
+        screen.getByRole("button", { name: "Restore" }).click();
+        await tick();
+        expect(separator.getAttribute("aria-valuenow")).toBe("300");
+        expect(separator.style.getPropertyValue("--splitter-position")).toBe("300px");
     });
 });

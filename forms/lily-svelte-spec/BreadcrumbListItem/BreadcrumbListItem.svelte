@@ -39,6 +39,7 @@
     // References:
     //   - WAI-ARIA Breadcrumb Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -51,13 +52,12 @@
         current?: boolean;
         /** Breadcrumb content. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["li"], "current" | "children"> = $props();
 </script>
 
 <!-- BreadcrumbListItem.svelte -->
 <li
-    class={`breadcrumb-list-item ${className}`}
+    class={["breadcrumb-list-item", className]}
     data-current={current ? "" : undefined}
     {...restProps}
 >

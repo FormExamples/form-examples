@@ -34,6 +34,7 @@
     //   - Ant Design Affix: https://ant.design/components/affix
     //   - MDN position: sticky: https://developer.mozilla.org/en-US/docs/Web/CSS/position#sticky_positioning
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -51,8 +52,10 @@
         offsetBottom?: number;
         /** Pinned content */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        "class" | "offsetTop" | "offsetBottom" | "children"
+    > = $props();
 
     const stickyStyle = $derived.by(() => {
         if (offsetBottom !== undefined) {
@@ -65,7 +68,7 @@
 
 <!-- Affix.svelte -->
 <div
-    class={`affix ${className}`}
+    class={["affix", className]}
     style={stickyStyle}
     data-offset-top={offsetTop}
     data-offset-bottom={offsetBottom}

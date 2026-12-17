@@ -43,6 +43,7 @@
     // References:
     //   - MDN text-area-input: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/text-area-input
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { untrack } from "svelte";
     import { warnMissingName } from "../dev-warning";
 
@@ -69,8 +70,18 @@
         placeholder?: string;
         required?: boolean;
         disabled?: boolean;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        | "label"
+        | "value"
+        | "maxLength"
+        | "counterTemplate"
+        | "announceDelay"
+        | "rows"
+        | "placeholder"
+        | "required"
+        | "disabled"
+    > = $props();
 
     $effect(() =>
         warnMissingName(
@@ -101,7 +112,7 @@
 
 <!-- TextAreaInputWithCharacterCounter.svelte -->
 <div
-    class={`text-area-input-with-character-counter ${className}`}
+    class={["text-area-input-with-character-counter", className]}
     {...restProps}
 >
     <textarea

@@ -25,8 +25,18 @@
         );
     }
 
+    // A fragment as an id. A malformed escape ("#100%", "#%E0%A4%A") makes decodeURIComponent throw a URIError, which
+    // would stop the component; such a fragment is used as written instead (the Roadmaps audit, 2026-12-16).
+    function decodeFragment(fragment: string): string {
+        try {
+            return decodeURIComponent(fragment);
+        } catch {
+            return fragment;
+        }
+    }
+
     export function contentsLinkId(link: Element): string {
-        return decodeURIComponent((link.getAttribute("href") ?? "").slice(1));
+        return decodeFragment((link.getAttribute("href") ?? "").slice(1));
     }
 
     export function contentsTarget(link: Element, doc: Document): HTMLElement | null {
@@ -96,6 +106,7 @@
     //   - WAI-ARIA Navigation Landmark: https://www.w3.org/WAI/ARIA/apd/practices/landmark-regions/
     //   - MDN nav element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/nav
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -118,8 +129,10 @@
         current?: string;
         active?: string;
         onActiveChange?: (id: string) => void;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["nav"],
+        "label" | "children" | "spy" | "offset" | "root" | "current" | "active" | "onActiveChange"
+    > = $props();
 
     let navEl: HTMLElement | undefined = $state();
 
@@ -166,7 +179,7 @@
         function update(): void {
             if (locked) return;
             if (hashPending) {
-                const id = decodeURIComponent(window.location.hash.slice(1));
+                const id = decodeFragment(window.location.hash.slice(1));
                 const hashed = id
                     ? contentsLinks(nav!).find((a) => contentsLinkId(a) === id)
                     : undefined;
@@ -226,7 +239,7 @@
         }
 
         function onHashChange(): void {
-            const id = decodeURIComponent(window.location.hash.slice(1));
+            const id = decodeFragment(window.location.hash.slice(1));
             const link = contentsLinks(nav!).find((a) => contentsLinkId(a) === id);
             if (link) mark(link);
         }
@@ -247,7 +260,7 @@
         });
 
         // The URL hash wins on load; otherwise the position decides.
-        const initial = decodeURIComponent(window.location.hash.slice(1));
+        const initial = decodeFragment(window.location.hash.slice(1));
         hashPending = initial !== "";
         const hashLink = initial
             ? contentsLinks(nav).find((a) => contentsLinkId(a) === initial)
@@ -271,7 +284,7 @@
 <!-- ContentsNav.svelte -->
 <nav
     bind:this={navEl}
-    class={`contents-nav ${className}`}
+    class={["contents-nav", className]}
     aria-label={label}
     {...restProps}
 >

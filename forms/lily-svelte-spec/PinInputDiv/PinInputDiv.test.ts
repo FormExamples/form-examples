@@ -134,6 +134,30 @@ describe("initial value and form reset", () => {
         await afterReset();
         expect([...inputs].map((input) => input.value)).toEqual(["1", ""]);
     });
+
+    test("a cancelled form reset leaves the entered digits intact", async () => {
+        const form = inForm({ label: "PIN", length: 2, value: "1" });
+        const inputs = form.querySelectorAll<HTMLInputElement>("input");
+        inputs[1].value = "7";
+        await fireEvent.input(inputs[1]);
+        form.addEventListener("reset", (event) => event.preventDefault());
+        form.dispatchEvent(new Event("reset", { cancelable: true }));
+        await afterReset();
+        expect(inputs[1].value).toBe("7");
+    });
+
+    test("a form reset handles unmount before the queued reset callback runs", async () => {
+        const form = document.createElement("form");
+        document.body.appendChild(form);
+        const { rerender } = render(Subject, {
+            target: form,
+            props: { label: "PIN", length: 2, value: "12" },
+        });
+        form.dispatchEvent(new Event("reset", { cancelable: true }));
+        await rerender({ label: "PIN", length: 1, value: "1" });
+        await afterReset();
+        expect(form.querySelectorAll("input")).toHaveLength(1);
+    });
 });
 
 describe("no English default", () => {
@@ -166,5 +190,55 @@ describe("no English default", () => {
         await user.keyboard("{Backspace}");
         expect(document.activeElement).toBe(inputs[0]);
         expect(inputs[0].value).toBe("");
+    });
+
+    test("Backspace in a filled input clears that digit without moving focus", async () => {
+        const user: UserEvent = userEvent.setup();
+        render(Subject, { props: { label: "PIN", value: "12" } });
+        const inputs = screen.getAllByRole("textbox") as HTMLInputElement[];
+        inputs[1].focus();
+        await user.keyboard("{Backspace}");
+        expect(document.activeElement).toBe(inputs[1]);
+        expect(inputs[1].value).toBe("");
+        expect(inputs[0].value).toBe("1");
+    });
+
+    test("a character that is not a digit is refused and the input keeps its digit", async () => {
+        const user: UserEvent = userEvent.setup();
+        render(Subject, { props: { label: "PIN" } });
+        const inputs = screen.getAllByRole("textbox") as HTMLInputElement[];
+        inputs[0].focus();
+        await user.keyboard("a");
+        expect(inputs[0].value).toBe("");
+        expect(document.activeElement).toBe(inputs[0]);
+    });
+});
+
+describe("PinInputDiv in right-to-left", () => {
+    // The horizontal arrows swap where the computed direction is rtl (tasks.md P68-T1).
+    test("swaps the left and right arrows", async () => {
+        render(Subject, { props: { label: "PIN" } });
+        const inputs = [...document.querySelectorAll<HTMLInputElement>(".pin-input-div input")];
+        for (const input of inputs) input.style.direction = "rtl";
+        inputs[0].focus();
+        await fireEvent.keyDown(inputs[0], { key: "ArrowLeft" });
+        expect(document.activeElement).toBe(inputs[1]);
+        await fireEvent.keyDown(inputs[1], { key: "ArrowRight" });
+        expect(document.activeElement).toBe(inputs[0]);
+    });
+});
+
+describe("PinInputDiv and modifier keys", () => {
+    // With Alt, Ctrl or Meta held the key is the browser's (tasks.md P69-T2); the plain key shows the setup bites.
+    test("leaves Alt, Ctrl and Meta to the browser", () => {
+        const { container } = render(Subject, { props: { label: "L" } });
+        const [first, second] = container.querySelectorAll("input");
+        first.focus();
+        for (const modifier of ["altKey", "ctrlKey", "metaKey"]) {
+            fireEvent.keyDown(first, { key: "ArrowRight", [modifier]: true });
+            expect(document.activeElement).toBe(first);
+        }
+        fireEvent.keyDown(first, { key: "ArrowRight" });
+        expect(document.activeElement).toBe(second);
     });
 });

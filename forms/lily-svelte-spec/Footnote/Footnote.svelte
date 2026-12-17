@@ -45,6 +45,7 @@
     //   - WAI-ARIA note role: https://www.w3.org/TR/wai-aria-1.2/#note
     //   - MDN note role: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/note_role
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -57,13 +58,12 @@
         id: string;
         /** Footnote content. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["span"], "id" | "children"> = $props();
 </script>
 
 <!-- Footnote.svelte -->
 <span
-    class={`footnote ${className}`}
+    class={["footnote", className]}
     {id}
     role="note"
     {...restProps}

@@ -31,6 +31,7 @@
     // References:
     //   - MDN <ol>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/ol
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     let {
         class: className = "",
@@ -40,13 +41,12 @@
     }: {
         label?: string;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["ol"], "label" | "children"> = $props();
 </script>
 
 <!-- ChatList.svelte -->
 <ol
-    class={`chat-list ${className}`}
+    class={["chat-list", className]}
     aria-label={label}
     {...restProps}
 >

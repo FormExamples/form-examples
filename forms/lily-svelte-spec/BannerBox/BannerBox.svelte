@@ -40,6 +40,7 @@
     // References:
     //   - CSS Flexbox: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -50,13 +51,12 @@
     }: {
         label?: string;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "label" | "children"> = $props();
 </script>
 
 <!-- BannerBox.svelte -->
 <div
-    class={`banner-box ${className}`}
+    class={["banner-box", className]}
     role={label ? "group" : undefined}
     aria-label={label}
     {...restProps}

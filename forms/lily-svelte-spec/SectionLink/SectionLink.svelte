@@ -34,6 +34,7 @@
     // References:
     //   - MDN <a>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -46,13 +47,12 @@
         label?: string;
         href?: string;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["a"], "label" | "href" | "children"> = $props();
 </script>
 
 <!-- SectionLink.svelte -->
 <a
-    class={`section-link ${className}`}
+    class={["section-link", className]}
     {href}
     {...restProps}
 >

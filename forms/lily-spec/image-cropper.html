@@ -35,6 +35,11 @@
 // vertical; Home and End jump; one tab stop that follows focus. An input keeps its own arrows, and what sits in a
 // popover is left alone. With `dismiss`, Escape clicks that button.
 //
+// attachTabs: the APG tabs keys, on a role="tablist" of role="tab" items (tasks.md P50-T25). Arrows move focus and wrap,
+// swapped in right-to-left, Up and Down when aria-orientation is vertical; Home and End jump; a disabled tab is passed
+// over. It writes no tabindex and selects nothing: the framework keeps the one tab stop on the selected tab, and a tab is
+// chosen with Enter, Space or a click, as with manual activation in the APG.
+//
 // attachRadioGroup: the APG radio group. Arrows move, check and wrap; Space and Enter check a segment that is not
 // natively a button; one tab stop, on the checked item. aria-checked is written here so the group stays right whether
 // or not a framework holds the state, and each change clicks the item, which is how the consumer hears of it.
@@ -42,7 +47,8 @@
 // attachSplitter: the APG window splitter, on a focusable role="separator" whose aria-valuenow, aria-valuemin and
 // aria-valuemax it reads and writes. A vertical separator moves on ArrowLeft and ArrowRight, swapped in right-to-left,
 // and a horizontal one on ArrowUp and ArrowDown. Shift moves ten steps, Home and End jump to the bounds, and Enter
-// collapses to the minimum and restores. Each change sets --splitter-position, reports to onChange, and dispatches a
+// collapses to the minimum and restores. A drag follows the pointer across the parent as a percentage, or, with
+// unitSize, moves relative to where it was pressed in units of that many pixels. Each change sets --splitter-position, reports to onChange, and dispatches a
 // bubbling "splitter-change" with detail.value. attachSplitView finds the separator and keeps data-split-percent.
 //
 // attachTreePopup: a trigger button opening a role="tree" the consumer supplies (cascader, tree-select). ArrowDown or a
@@ -93,13 +99,39 @@ function toolbarItems(root             )                {
     );
 }
 
+function attachTabs(root             )             {
+    function onKeydown(event               )       {
+        if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
+        const target = event.target               ;
+        if (target.getAttribute("role") !== "tab") return;
+        const items = [...root.querySelectorAll             ('[role="tab"]')].filter(enabled);
+        if (items.length === 0) return;
+        const vertical = root.getAttribute("aria-orientation") === "vertical";
+        const rtl = isRtl(root);
+        const next = vertical ? "ArrowDown" : rtl ? "ArrowLeft" : "ArrowRight";
+        const prev = vertical ? "ArrowUp" : rtl ? "ArrowRight" : "ArrowLeft";
+        const index = items.indexOf(target);
+        let to                         ;
+        if (event.key === next) to = items[(index + 1) % items.length];
+        else if (event.key === prev) to = items[index > 0 ? index - 1 : items.length - 1];
+        else if (event.key === "Home") to = items[0];
+        else if (event.key === "End") to = items[items.length - 1];
+        if (!to) return;
+        event.preventDefault();
+        to.focus();
+    }
+    root.addEventListener("keydown", onKeydown);
+    return () => root.removeEventListener("keydown", onKeydown);
+}
+
 function attachToolbar(root             , options                 = {})             {
     const tabStop = (item             )       => {
         for (const el of toolbarItems(root)) el.tabIndex = el === item ? 0 : -1;
     };
 
     function onKeydown(event               )       {
-        if (event.isComposing) return;
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T1).
+        if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
         const target = event.target               ;
         if (target.closest(OVERLAY)) return;
         if (event.key === "Escape") {
@@ -158,7 +190,7 @@ function attachRadioGroup(root             )             {
         radios().find((el) => el.getAttribute("aria-checked") === "true");
 
     function onKeydown(event               )       {
-        if (event.isComposing) return;
+        if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
         const items = radios().filter(enabled);
         const active = root.ownerDocument.activeElement               ;
         const index = items.indexOf(active);
@@ -191,6 +223,14 @@ function attachRadioGroup(root             )             {
     };
 }
 
+/**
+ * The --splitter-position a value stands for: a percentage of the parent, or with unitSize that many pixels a unit (the
+ * Roadmaps audit, 2026-12-16: 280 units of 1px was written as 280%).
+ */
+function splitterPosition(value        , unitSize         )         {
+    return unitSize && unitSize > 0 ? `${value * unitSize}px` : `${value}%`;
+}
+
 function attachSplitter(separator             , options                  = {})             {
     const number = (name        , fallback        )         => {
         const read = Number(separator.getAttribute(name));
@@ -199,21 +239,102 @@ function attachSplitter(separator             , options                  = {})  
     const step = options.step ?? 1;
     let restore                = null;
 
-    function set(value        )       {
+    /** Moves the separator; true when the value changed. */
+    function set(value        )          {
         const next = Math.min(
             number("aria-valuemax", 100),
             Math.max(number("aria-valuemin", 0), value),
         );
-        if (next === number("aria-valuenow", 50)) return;
+        if (next === number("aria-valuenow", 50)) return false;
         separator.setAttribute("aria-valuenow", String(next));
-        separator.style.setProperty("--splitter-position", `${next}%`);
+        separator.style.setProperty(
+            "--splitter-position",
+            splitterPosition(next, options.unitSize),
+        );
         options.onChange?.(next);
         separator.dispatchEvent(
             new CustomEvent("splitter-change", { bubbles: true, detail: { value: next } }),
         );
+        return true;
+    }
+
+    function commit()       {
+        const value = number("aria-valuenow", 50);
+        options.onCommit?.(value);
+        separator.dispatchEvent(
+            new CustomEvent("splitter-commit", { bubbles: true, detail: { value } }),
+        );
+    }
+
+    // Dragging (tasks.md P85-T9): the position is the pointer's place across the separator's parent, as a percentage,
+    // from the inline start (right in right-to-left) for a vertical separator and from the top for a horizontal one.
+    // The move, up, cancel and lost-capture listeners exist only while a drag is under way (unused means free).
+    let dragging                                                                             = null;
+    function position(event              )                {
+        const unit = options.unitSize;
+        if (unit && unit > 0 && dragging) {
+            const vertical = separator.getAttribute("aria-orientation") !== "horizontal";
+            const moved = vertical
+                ? (event.clientX - dragging.x) * (isRtl(separator) ? -1 : 1)
+                : event.clientY - dragging.y;
+            return dragging.value + Math.round(moved / unit);
+        }
+        const box = separator.parentElement?.getBoundingClientRect();
+        if (!box) return null;
+        const vertical = separator.getAttribute("aria-orientation") !== "horizontal";
+        const size = vertical ? box.width : box.height;
+        if (!(size > 0)) return null;
+        const offset = vertical
+            ? isRtl(separator)
+                ? box.right - event.clientX
+                : event.clientX - box.left
+            : event.clientY - box.top;
+        return Math.round((offset / size) * 100);
+    }
+    function onPointermove(event              )       {
+        if (!dragging || event.pointerId !== dragging.id) return;
+        const value = position(event);
+        if (value !== null && set(value)) dragging.moved = true;
+    }
+    function endDrag(event              )       {
+        if (!dragging || event.pointerId !== dragging.id) return;
+        const moved = dragging.moved;
+        dragging = null;
+        separator.removeEventListener("pointermove", onPointermove);
+        separator.removeEventListener("pointerup", endDrag);
+        separator.removeEventListener("pointercancel", endDrag);
+        separator.removeEventListener("lostpointercapture", endDrag);
+        if (separator.hasPointerCapture?.(event.pointerId))
+            separator.releasePointerCapture(event.pointerId);
+        if (moved) commit();
+    }
+    function onPointerdown(event              )       {
+        if (dragging || event.button !== 0) return;
+        event.preventDefault();
+        separator.focus();
+        // Capture first: when the pointer has already gone, setPointerCapture throws, and a drag marked active before
+        // it would stay stuck with no end listeners. Abandon that drag; the next pointerdown starts afresh (Roadmaps
+        // tracker, Splitter in 0.19.0).
+        try {
+            separator.setPointerCapture?.(event.pointerId);
+        } catch {
+            return;
+        }
+        dragging = {
+            id: event.pointerId,
+            moved: false,
+            value: number("aria-valuenow", 50),
+            x: event.clientX,
+            y: event.clientY,
+        };
+        separator.addEventListener("pointermove", onPointermove);
+        separator.addEventListener("pointerup", endDrag);
+        separator.addEventListener("pointercancel", endDrag);
+        separator.addEventListener("lostpointercapture", endDrag);
     }
 
     function onKeydown(event               )       {
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
         const vertical = separator.getAttribute("aria-orientation") !== "horizontal";
         const rtl = vertical && isRtl(separator);
         const up = vertical ? (rtl ? "ArrowLeft" : "ArrowRight") : "ArrowDown";
@@ -221,21 +342,37 @@ function attachSplitter(separator             , options                  = {})  
         const now = number("aria-valuenow", 50);
         const min = number("aria-valuemin", 0);
         const stride = step * (event.shiftKey ? 10 : 1);
-        if (event.key === up) set(now + stride);
-        else if (event.key === down) set(now - stride);
-        else if (event.key === "Home") set(min);
-        else if (event.key === "End") set(number("aria-valuemax", 100));
+        let moved         ;
+        if (event.key === up) moved = set(now + stride);
+        else if (event.key === down) moved = set(now - stride);
+        else if (event.key === "Home") moved = set(min);
+        else if (event.key === "End") moved = set(number("aria-valuemax", 100));
         else if (event.key === "Enter") {
             if (now > min) {
                 restore = now;
-                set(min);
-            } else set(restore ?? number("aria-valuemax", 100));
+                moved = set(min);
+            } else moved = set(restore ?? number("aria-valuemax", 100));
         } else return;
         event.preventDefault();
+        if (moved) commit();
     }
 
+    // Through the CSSOM, never a style attribute, so a strict style-src policy allows it; set at once, not on the first move.
+    separator.style.setProperty(
+        "--splitter-position",
+        splitterPosition(number("aria-valuenow", 50), options.unitSize),
+    );
     separator.addEventListener("keydown", onKeydown);
-    return () => separator.removeEventListener("keydown", onKeydown);
+    separator.addEventListener("pointerdown", onPointerdown);
+    return () => {
+        separator.removeEventListener("keydown", onKeydown);
+        separator.removeEventListener("pointerdown", onPointerdown);
+        separator.removeEventListener("pointermove", onPointermove);
+        separator.removeEventListener("pointerup", endDrag);
+        separator.removeEventListener("pointercancel", endDrag);
+        separator.removeEventListener("lostpointercapture", endDrag);
+        dragging = null;
+    };
 }
 
 function attachSplitView(root             , options                  = {})             {
@@ -270,8 +407,8 @@ function typeahead(
     name                             ,
 ) {
     const key = event.key.normalize("NFC");
-    if (!/^[^\p{Cc}\p{Cf}\p{Cs} ]$/u.test(key) || event.isComposing) return undefined;
-    if (event.ctrlKey || event.metaKey || event.altKey) return undefined;
+    // A composing or modified key never gets here: the caller has returned.
+    if (!/^[^\p{Cc}\p{Cf}\p{Cs} ]$/u.test(key)) return undefined;
     const letter = key.toLocaleLowerCase();
     return [...items.slice(from + 1), ...items.slice(0, from + 1)].find((el) =>
         name(el).normalize("NFC").toLocaleLowerCase().startsWith(letter),
@@ -331,7 +468,6 @@ function attachTreePopup(root             , options                   = {})     
         item.focus();
     }
     function setOpen(open         )       {
-        if (open === isOpen()) return;
         (trigger               ).setAttribute("aria-expanded", String(open));
         showPanel(panel               , open);
         options.onOpen?.(open);
@@ -379,6 +515,8 @@ function attachTreePopup(root             , options                   = {})     
         else open();
     }
     function onTriggerKeydown(event               )       {
+        // Alt+ArrowDown opens too; Ctrl and Meta are the browser's (tasks.md P69-T2).
+        if (event.ctrlKey || event.metaKey) return;
         if (event.key === "ArrowDown" && !isOpen() && !(trigger                     ).disabled) {
             event.preventDefault();
             open();
@@ -392,7 +530,7 @@ function attachTreePopup(root             , options                   = {})     
         }
     }
     function onPanelKeydown(event               )       {
-        if (event.isComposing) return;
+        if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
         const item = (event.target           ).closest             (TREE_ITEM);
         if (!item) return;
         const shown = visible();
@@ -528,7 +666,8 @@ function attachMentions(root             , options                  = {})       
         if (found) options.onQuery?.(found.query);
     }
     function onKeydown(event               )       {
-        if (event.isComposing || !isOpen()) return;
+        if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey || !isOpen())
+            return;
         const options_ = shown();
         const id = input .getAttribute("aria-activedescendant");
         const index = id ? options_.findIndex((o) => o.id === id) : -1;
@@ -610,7 +749,7 @@ function attachCropper(root             , options                 = {})         
     }
     function onKeydown(event               )       {
         // A control inside it keeps its keys.
-        if (event.target !== root) return;
+        if (event.target !== root || event.ctrlKey || event.metaKey) return;
         const by = event.shiftKey ? 10 : 1;
         const delta                                   = {
             ArrowLeft: [-by, 0],
@@ -670,6 +809,7 @@ function attachGrid(root             , options              = {})             {
 
     function onKeydown(event               )       {
         if (event.isComposing || event.altKey || event.shiftKey) return;
+        if ((event.ctrlKey || event.metaKey) && event.key !== "Home" && event.key !== "End") return;
         const target = event.target               ;
         const cell = target.closest             (GRID_CELL);
         if (!cell || !root.contains(cell)) return;
@@ -734,6 +874,7 @@ function attachGrid(root             , options              = {})             {
 
 const ATTACH                                                                   = {
     toolbar: attachToolbar         ,
+    tabs: attachTabs         ,
     grid: attachGrid         ,
     "radio-group": attachRadioGroup         ,
     splitter: attachSplitter         ,
@@ -756,7 +897,11 @@ function attach(
     const host = {
         onChange: (value         ) =>
             typeof value === "number" ? call("OnKeyedChange", value) : call("OnKeyedCrop", value),
+        // The settled value of a splitter (tasks.md P85-T9): once per moving key press, once at the end of a drag.
+        onCommit: (value        ) => call("OnKeyedCommit", value),
         onOpen: (open         ) => call("OnKeyedOpen", open),
+        // The text after a mention trigger (tasks.md P49-T15): MentionsInput's OnQuery, so the consumer can filter.
+        onQuery: (query        ) => call("OnKeyedQuery", query),
         onSelect: (selection                        ) =>
             typeof selection === "string"
                 ? call("OnKeyedSelect", selection, [selection], [selection])

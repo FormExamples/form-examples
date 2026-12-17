@@ -1,3 +1,4 @@
+import { createRawSnippet } from "svelte";
 import { render, screen } from "@testing-library/svelte";
 import { userEvent, type UserEvent } from "@testing-library/user-event";
 import { describe, expect, test } from "vitest";
@@ -115,6 +116,14 @@ describe("ContextMenu", () => {
         expect(document.activeElement).toBe(items[2]);
     });
 
+    test("Escape closes the menu", async () => {
+        const user = userEvent.setup();
+        render(Subject, { props: { label: "Actions", open: true, children: menuItemsSnippet() } });
+        screen.getAllByRole("menuitem")[0].focus();
+        await user.keyboard("{Escape}");
+        expect(screen.queryByRole("menu")).toBeNull();
+    });
+
     test("subjectLabel is a non-interactive first part that names the menu", () => {
         const { container } = render(Subject, {
             props: {
@@ -133,5 +142,57 @@ describe("ContextMenu", () => {
             screen.getByRole("menu", { hidden: true, name: "Ada Lovelace, blood pressure 3 Nov" }),
         ).toBe(menu);
         expect(menu.hasAttribute("aria-label")).toBe(false);
+    });
+
+    test("ArrowUp wraps from first item to last item", async () => {
+        const user: UserEvent = userEvent.setup();
+        render(Subject, { props: { label: "Actions", open: true, children: menuItemsSnippet() } });
+        const items = screen.getAllByRole("menuitem");
+        items[0].focus();
+        await user.keyboard("{ArrowUp}");
+        expect(document.activeElement).toBe(items[2]);
+    });
+
+    test("subjectLabel alone names the menu without requiring label", () => {
+        const { container } = render(Subject, {
+            props: {
+                open: true,
+                subjectLabel: "Record actions",
+                children: menuItemsSnippet(),
+            } as any,
+        });
+        const menu = container.querySelector("[role='menu']") as HTMLElement;
+        expect(screen.getByRole("menu", { hidden: true, name: "Record actions" })).toBe(menu);
+    });
+});
+
+describe("ContextMenu and modifier keys", () => {
+    // With Alt, Ctrl or Meta held the key is the browser's (tasks.md P69-T2); the plain key shows the setup bites.
+    test("leaves Alt, Ctrl and Meta to the browser", () => {
+        const { container } = render(Subject, {
+            props: {
+                label: "L",
+                open: true,
+                children: createRawSnippet(() => ({ render: () => "<span></span>" })),
+            },
+        });
+        const el = container.querySelector<HTMLElement>('[role="menu"]')!;
+        el.insertAdjacentHTML(
+            "beforeend",
+            '<button role="menuitem">A</button><button role="menuitem">B</button>',
+        );
+        const press = (key: string, init: KeyboardEventInit = {}) => {
+            const event = new KeyboardEvent("keydown", {
+                key,
+                bubbles: true,
+                cancelable: true,
+                ...init,
+            });
+            el.dispatchEvent(event);
+            return event.defaultPrevented;
+        };
+        for (const modifier of ["altKey", "ctrlKey", "metaKey"])
+            expect(press("ArrowDown", { [modifier]: true })).toBe(false);
+        expect(press("ArrowDown")).toBe(true);
     });
 });

@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // SubmitInput component
     //
     // A headless form submission button using the native HTML <input type="submit">
@@ -52,13 +53,12 @@
         value?: string;
         /** Whether disabled. */
         disabled?: boolean;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["input"], "value" | "disabled"> = $props();
 </script>
 
 <!-- SubmitInput.svelte -->
 <input
-    class={`submit-input ${className}`}
+    class={["submit-input", className]}
     type="submit"
     {value}
     {disabled}

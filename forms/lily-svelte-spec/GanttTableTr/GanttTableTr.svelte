@@ -3,7 +3,7 @@
     //
     // A single row within a GanttTable grid. Renders as a <tr> containing
     // GanttTableTD cells for each time period and task header cells.
-    // Used inside GanttTableHead, GanttTableBody, or GanttTableTfoot.
+    // Used inside GanttTableThead, GanttTableTbody, or GanttTableTfoot.
     //
     // Props:
     //   className — string, optional. CSS class name.
@@ -48,6 +48,7 @@
     // References:
     //   - WAI-ARIA Grid Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/grid/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -57,13 +58,12 @@
     }: {
         /** GanttTableTD cells and header cells for this row. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["tr"], "children"> = $props();
 </script>
 
 <!-- GanttTableTr.svelte -->
 <tr
-    class={`gantt-table-tr ${className}`}
+    class={["gantt-table-tr", className]}
     {...restProps}
 >
     {@render children?.()}

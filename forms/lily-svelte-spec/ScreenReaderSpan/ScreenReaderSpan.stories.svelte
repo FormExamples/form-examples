@@ -14,7 +14,7 @@
     name="Default"
     tags={["autodocs", "!dev"]}
 >
-    <ScreenReaderSpan label="ScreenReaderSpan example">
+    <ScreenReaderSpan>
         <span>ScreenReaderSpan example</span>
     </ScreenReaderSpan>
 </Story>

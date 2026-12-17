@@ -52,6 +52,7 @@
     //   - HTML password input: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/password
     //   - WAI-ARIA Button Pattern (toggle): https://www.w3.org/WAI/ARIA/apg/patterns/button/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
 
     let {
@@ -70,8 +71,10 @@
         toggleLabel: string;
         required?: boolean;
         disabled?: boolean;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        "label" | "value" | "showToggle" | "toggleLabel" | "required" | "disabled"
+    > = $props();
 
     $effect(() =>
         warnMissingName(
@@ -87,7 +90,7 @@
 
 <!-- PasswordInputOrTextInputDiv.svelte -->
 <div
-    class={`password-input-or-text-input-div ${className}`}
+    class={["password-input-or-text-input-div", className]}
     {...restProps}
 >
     <input

@@ -2,7 +2,7 @@
     // GanttTableTH component
     //
     // A column header cell within a GanttTable, rendered as a <th> element.
-    // Used inside a <GanttTableTr> within <GanttTableHead> to label the time
+    // Used inside a <GanttTableTr> within <GanttTableThead> to label the time
     // period columns of the Gantt grid (days, weeks, milestones, etc.).
     //
     // Props:
@@ -14,12 +14,12 @@
     //   ...restProps — additional HTML attributes spread onto the <th>.
     //
     // Syntax:
-    //   <GanttTableHead>
+    //   <GanttTableThead>
     //     <GanttTableTr>
     //       <GanttTableTH>Week 1</GanttTableTH>
     //       <GanttTableTH>Week 2</GanttTableTH>
     //     </GanttTableTr>
-    //   </GanttTableHead>
+    //   </GanttTableThead>
     //
     // Keyboard:
     //   None — <th> is not interactive.
@@ -35,6 +35,7 @@
     // References:
     //   - HTML th element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/th
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -53,13 +54,12 @@
         scope?: "col" | "row" | "colgroup" | "rowgroup";
         /** Header cell content. */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["th"], "colspan" | "rowspan" | "scope" | "children"> = $props();
 </script>
 
 <!-- GanttTableTH.svelte -->
 <th
-    class={`gantt-table-th ${className}`}
+    class={["gantt-table-th", className]}
     {scope}
     colspan={colspan || undefined}
     rowspan={rowspan || undefined}

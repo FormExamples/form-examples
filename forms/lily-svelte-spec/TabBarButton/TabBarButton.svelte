@@ -51,6 +51,7 @@
     //   - WAI-ARIA Tabs Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/tabs/
     //   - WAI-ARIA Tab Role: https://www.w3.org/TR/wai-aria-1.2/#tab
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -67,13 +68,12 @@
         /** Tab label content */
         children: Snippet;
         /** Additional HTML attributes */
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["button"], "selected" | "controls" | "children"> = $props();
 </script>
 
 <!-- TabBarButton.svelte -->
 <button
-    class={`tab-bar-button ${className}`}
+    class={["tab-bar-button", className]}
     role="tab"
     aria-selected={selected}
     aria-controls={controls}

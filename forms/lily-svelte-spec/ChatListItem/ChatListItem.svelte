@@ -33,6 +33,7 @@
     // References:
     //   - MDN aria-current: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-current
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     let {
         class: className = "",
@@ -45,13 +46,12 @@
         /** Marks the currently selected conversation (aria-current="true"). */
         current?: boolean;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["li"], "label" | "current" | "children"> = $props();
 </script>
 
 <!-- ChatListItem.svelte -->
 <li
-    class={`chat-list-item ${className}`}
+    class={["chat-list-item", className]}
     aria-label={label}
     aria-current={current ? "true" : undefined}
     {...restProps}

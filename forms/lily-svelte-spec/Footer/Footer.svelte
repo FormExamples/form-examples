@@ -48,6 +48,7 @@
     // References:
     //   - MDN footer element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/footer
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -60,13 +61,12 @@
         label?: string;
         /** Footer content. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["footer"], "label" | "children"> = $props();
 </script>
 
 <!-- Footer.svelte -->
 <footer
-    class={`footer ${className}`}
+    class={["footer", className]}
     aria-label={label}
     {...restProps}
 >

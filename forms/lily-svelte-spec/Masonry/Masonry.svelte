@@ -39,6 +39,7 @@
     // References:
     //   - MDN CSS Multi-column: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_multicol_layout
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -54,13 +55,12 @@
         gap?: string;
         /** Masonry items */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "columns" | "gap" | "children"> = $props();
 </script>
 
 <!-- Masonry.svelte -->
 <div
-    class={`masonry ${className}`}
+    class={["masonry", className]}
     data-columns={columns}
     style={`column-count: ${columns}; column-gap: ${gap};`}
     {...restProps}

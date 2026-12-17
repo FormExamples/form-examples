@@ -146,4 +146,15 @@ describe("FeatureCard", () => {
         expect(root.className).toContain("feature-card");
         expect(root.className).toContain("extra");
     });
+
+    test("uses empty alt attribute when imageUrl is provided without imageAlt", () => {
+        const { container } = render(Subject, {
+            props: {
+                heading: "Privacy first",
+                imageUrl: "/img.png",
+            },
+        });
+        const img = container.querySelector("img.feature-card-image") as HTMLImageElement;
+        expect(img.getAttribute("alt")).toBe("");
+    });
 });

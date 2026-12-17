@@ -58,6 +58,7 @@
     //   - MDN date input: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/date
     //   - MDN time input: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/time
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
 
     let {
@@ -80,8 +81,17 @@
         timeValue?: string;
         required?: boolean;
         disabled?: boolean;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        | "label"
+        | "dateLabel"
+        | "timeLabel"
+        | "nowLabel"
+        | "dateValue"
+        | "timeValue"
+        | "required"
+        | "disabled"
+    > = $props();
 
     $effect(() =>
         warnMissingName(
@@ -106,7 +116,7 @@
 
 <!-- DateTimeNowInput.svelte -->
 <div
-    class={`date-time-now-input ${className}`}
+    class={["date-time-now-input", className]}
     role="group"
     aria-label={label}
     {...restProps}

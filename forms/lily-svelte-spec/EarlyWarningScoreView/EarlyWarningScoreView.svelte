@@ -17,6 +17,7 @@
     //
     // Syntax:
     //   <EarlyWarningScoreView system="NEWS2" score={7} band="high" bandLabel="High" escalation="Urgent response" />
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingProp } from "../dev-warning";
 
     let {
@@ -35,8 +36,10 @@
         band?: string;
         bandLabel?: string;
         escalation?: string;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["span"],
+        "label" | "score" | "system" | "band" | "bandLabel" | "escalation"
+    > = $props();
 
     $effect(() => {
         if (band)
@@ -51,7 +54,7 @@
 
 <!-- EarlyWarningScoreView.svelte -->
 <span
-    class={`early-warning-score-view ${className}`}
+    class={["early-warning-score-view", className]}
     data-band={band}
     {...restProps}
     >{#if label}<span class="screen-reader-span">{`${label} `}</span>{/if}{#if system}<span

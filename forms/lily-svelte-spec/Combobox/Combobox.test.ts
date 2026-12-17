@@ -77,4 +77,28 @@ describe("Combobox", () => {
         });
         expect(screen.queryByRole("status")).toBeNull();
     });
+
+    test("clears status when closed or when zero results have no noResultsLabel", async () => {
+        const { rerender } = render(Subject, {
+            props: {
+                label: "Medicine",
+                open: true,
+                resultCount: 2,
+                resultsLabel: (n: number) => `${n} matches`,
+                statusDelay: 0,
+                children: optionsSnippet(),
+            },
+        });
+        const status = screen.getByRole("status");
+        await waitFor(() => expect(status.textContent?.trim()).toBe("2 matches"));
+
+        await rerender({ resultCount: 0 });
+        await waitFor(() => expect(status.textContent?.trim()).toBe(""));
+
+        await rerender({ resultCount: 2 });
+        await waitFor(() => expect(status.textContent?.trim()).toBe("2 matches"));
+
+        await rerender({ open: false });
+        await waitFor(() => expect(status.textContent?.trim()).toBe(""));
+    });
 });

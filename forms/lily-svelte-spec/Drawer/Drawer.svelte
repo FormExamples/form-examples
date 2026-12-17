@@ -14,6 +14,7 @@
     //   open — boolean, default false. Whether the drawer is visible; bindable.
     //   label — string, required. Accessible name for the drawer.
     //   side — "left" | "right" | "top" | "bottom", default "left". Edge the drawer enters from.
+    //   closeOnBackdrop — boolean, default false. A click on the backdrop closes the drawer.
     //   children — Snippet, required. Drawer content.
     //   ...restProps — additional HTML attributes spread onto the <dialog>.
     //
@@ -57,15 +58,17 @@
     // References:
     //   - WAI-ARIA Dialog Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
-    import { modalDialog } from "../Dialog/modal.js";
+    import { backdropDismiss, modalDialog, popupTakesEscape } from "../Dialog/modal.js";
 
     let {
         class: className = "",
         open = $bindable(false),
         label,
         side = "left",
+        closeOnBackdrop = false,
         children,
         ...restProps
     }: {
@@ -75,17 +78,25 @@
         label: string;
         /** Edge the drawer enters from. */
         side?: "left" | "right" | "top" | "bottom";
+        /** When true, a click on the backdrop closes the drawer, as Escape does. Off by default (tasks.md P85-T16). */
+        closeOnBackdrop?: boolean;
         /** Drawer content. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["dialog"],
+        "open" | "label" | "side" | "closeOnBackdrop" | "children"
+    > = $props();
 
     $effect(() =>
         warnMissingName("Drawer", label, restProps["aria-label"], restProps["aria-labelledby"]),
     );
 
     function onkeydown(event: KeyboardEvent) {
-        if (event.key === "Escape" && !event.defaultPrevented) {
+        if (
+            event.key === "Escape" &&
+            !event.defaultPrevented &&
+            !popupTakesEscape(event.currentTarget as Element)
+        ) {
             event.preventDefault();
             open = false;
         }
@@ -94,7 +105,9 @@
         event.preventDefault();
         open = false;
     }
-    function onclose() {
+    // A dialog already taken out of the page closes late: its close event must not reach the binding (P85-T19).
+    function onclose(event: Event) {
+        if (!(event.currentTarget as Element).isConnected) return;
         open = false;
     }
     // Open as a real modal, then make sure focus is inside: showModal() already moves it in a browser, the
@@ -109,12 +122,13 @@
 {#if open}
     <!-- Drawer.svelte -->
     <dialog
-        class={`drawer ${className}`}
+        class={["drawer", className]}
         tabindex="-1"
         aria-label={label}
         aria-modal="true"
         data-side={side}
         use:modal
+        use:backdropDismiss={{ enabled: closeOnBackdrop, close: () => (open = false) }}
         {onkeydown}
         {oncancel}
         {onclose}

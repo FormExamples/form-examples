@@ -44,6 +44,7 @@
     // References:
     //   - WAI-ARIA group: https://www.w3.org/TR/wai-aria-1.2/#group
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -62,13 +63,12 @@
         suffix?: Snippet;
         /** The input element */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "label" | "prefix" | "suffix" | "children"> = $props();
 </script>
 
 <!-- InputGroup.svelte -->
 <div
-    class={`input-group ${className}`}
+    class={["input-group", className]}
     role="group"
     aria-label={label}
     {...restProps}

@@ -44,6 +44,7 @@
     // References:
     //   - WAI-ARIA APG combobox pattern: https://www.w3.org/WAI/ARIA/apg/patterns/combobox/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import { untrack } from "svelte";
 
@@ -76,8 +77,10 @@
         placeholder?: string;
         /** Form field name. */
         name?: string;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        "label" | "value" | "suggestions" | "onInput" | "onSelect" | "placeholder" | "name"
+    > = $props();
 
     $effect(() =>
         warnMissingName(
@@ -115,7 +118,9 @@
     }
 
     function onkeydown(event: KeyboardEvent) {
-        if (event.isComposing) return; // The key belongs to the IME.
+        if (event.isComposing || event.ctrlKey || event.metaKey) return; // The key is the IME's or the browser's.
+        // Alt means something only with ArrowDown and ArrowUp (APG; tasks.md P69-T2).
+        if (event.altKey && event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
         const count = suggestions.length;
         switch (event.key) {
             case "ArrowDown":
@@ -176,7 +181,7 @@
 
 <!-- Autosuggest.svelte -->
 <div
-    class={`autosuggest ${className}`}
+    class={["autosuggest", className]}
     {...restProps}
 >
     <input

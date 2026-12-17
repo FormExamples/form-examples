@@ -30,6 +30,7 @@
     // References:
     //   - openEHR AUDIT_DETAILS, ATTESTATION, FEEDER_AUDIT: https://specifications.openehr.org/releases/RM/latest/common.html
     //   - FHIR Provenance: https://hl7.org/fhir/provenance.html
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingProp } from "../dev-warning";
 
     let {
@@ -62,8 +63,22 @@
         recorded?: string;
         recordedLabel?: string;
         versionLabel?: string;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["span"],
+        | "label"
+        | "attestation"
+        | "attestationLabel"
+        | "sync"
+        | "syncLabel"
+        | "source"
+        | "sourceLabel"
+        | "authorLabel"
+        | "observed"
+        | "observedLabel"
+        | "recorded"
+        | "recordedLabel"
+        | "versionLabel"
+    > = $props();
 
     $effect(() => {
         if (attestation)
@@ -85,7 +100,7 @@
 
 <!-- RecordProvenanceView.svelte -->
 <span
-    class={`record-provenance-view ${className}`}
+    class={["record-provenance-view", className]}
     data-attestation={attestation}
     data-sync={sync}
     data-source={source}

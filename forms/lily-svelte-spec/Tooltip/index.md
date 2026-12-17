@@ -36,9 +36,34 @@ Import, bind `visible`, set an `id` and `aria-describedby` on the trigger that m
 - `label` — string, required. The tooltip text content.
 - `visible` — boolean, default `false`, bindable via `bind:visible`. Whether the tooltip is shown.
 - `id` — string, optional. Used with `aria-describedby` on the trigger to link the tooltip.
+- `triggerId` — string, optional. The trigger's id. The tooltip then shows on the trigger's hover and keyboard focus, stays while the pointer is on it, and Escape dismisses it (WCAG 1.4.13); a touch does not show it.
+- `trigger` — HTMLElement, optional. The trigger element itself, for one with no id, in a portal or a shadow root; bind it with `bind:this`. It wins over `triggerId` and behaves the same.
 - `...restProps` — any additional HTML attributes spread onto the `<div>`.
 
 ## Usage
+
+The tooltip wires itself to a trigger element:
+
+```svelte
+<script lang="ts">
+  import Tooltip from "./Tooltip.svelte";
+
+  let button: HTMLButtonElement | undefined = $state();
+</script>
+
+<button
+  type="button"
+  bind:this={button}
+  aria-describedby="publish-tip">Publish</button
+>
+<Tooltip
+  id="publish-tip"
+  label="Publish to the public site"
+  trigger={button}
+/>
+```
+
+Or you manage it yourself:
 
 ```svelte
 <script lang="ts">
