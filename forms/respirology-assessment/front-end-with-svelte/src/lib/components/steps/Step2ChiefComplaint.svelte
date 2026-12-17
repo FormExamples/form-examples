@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import TextInput from '#lib/components/ui/TextInput.svelte';
   import TextAreaInput from '#lib/components/ui/TextAreaInput.svelte';
   import DateInput from '#lib/components/ui/DateInput.svelte';
@@ -27,7 +27,12 @@
   </Field>
 
   <Field label="Duration" inputId="duration" description="e.g. 3 months, 2 years, acute onset">
-    <TextInput id="duration" label="Duration" bind:value={c.duration} />
+    <TextInput
+      id="duration"
+      aria-describedby="duration-desc"
+      label="Duration"
+      bind:value={c.duration}
+    />
   </Field>
 
   <Field label="Severity Rating (1-10)" inputId="severityRating">

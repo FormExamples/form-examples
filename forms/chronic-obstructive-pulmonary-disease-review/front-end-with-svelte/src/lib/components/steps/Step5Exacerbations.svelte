@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { TextInput } from '@lilydesignsystem/svelte-headless';
 
@@ -18,6 +18,7 @@
   >
     <NumberInput
       id="exacerbations-exacerbationsLast12m"
+      aria-describedby="exacerbations-exacerbationsLast12m-desc"
       label="Moderate exacerbations in past 12 months"
       min={0}
       max={30}
@@ -33,6 +34,7 @@
   >
     <NumberInput
       id="exacerbations-hospitalisationsLast12m"
+      aria-describedby="exacerbations-hospitalisationsLast12m-desc"
       label="Exacerbations needing hospital admission"
       min={0}
       max={30}

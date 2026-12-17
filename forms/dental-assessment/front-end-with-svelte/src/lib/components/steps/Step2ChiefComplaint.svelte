@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
 
@@ -27,6 +27,7 @@
   <Field label="Pain severity" inputId="painSeverity" description="0–10 scale">
     <NumberInput
       id="painSeverity"
+      aria-describedby="painSeverity-desc"
       label="Pain severity"
       min={0}
       max={10}

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import {
@@ -74,6 +74,7 @@
     >
       <TextInput
         id="antibioticName"
+        aria-describedby="antibioticName-desc"
         label="Antibiotic name"
         placeholder="e.g. co-amoxiclav"
         bind:value={d.antibioticName}

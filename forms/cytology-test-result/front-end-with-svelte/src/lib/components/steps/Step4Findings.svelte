@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import { CheckboxGroup, CheckboxInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -21,6 +21,7 @@
   >
     <TextAreaInput
       id="cytologyResultCategory"
+      aria-describedby="cytologyResultCategory-desc"
       label="Cytology result category"
       rows={2}
       placeholder="e.g. high-grade dyskaryosis (severe), Thy5, C5…"

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { meeting } from '#lib/stores/meeting.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
   import { TextInput } from '@lilydesignsystem/svelte-headless';
 
@@ -73,6 +73,7 @@
     >
       <input
         id="recSeriesCount"
+        aria-describedby="recSeriesCount-desc"
         class="number-input"
         type="number"
         min="1"
@@ -83,6 +84,7 @@
     <Field label="Series until" inputId="recSeriesUntil" description="Or end on this date.">
       <input
         id="recSeriesUntil"
+        aria-describedby="recSeriesUntil-desc"
         class="date-input"
         type="date"
         aria-label="Series until"

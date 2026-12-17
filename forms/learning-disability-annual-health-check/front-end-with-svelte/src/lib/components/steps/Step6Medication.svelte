@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -23,6 +23,7 @@
   >
     <Select
       id="medication-medicationReconciled"
+      aria-describedby="medication-medicationReconciled-desc"
       label="Medication list reconciled at the check?"
       bind:value={m.medicationReconciled}
     >
@@ -65,6 +66,7 @@
     >
       <DateInput
         id="medication-psychotropicLastReviewed"
+        aria-describedby="medication-psychotropicLastReviewed-desc"
         label="Psychotropic last reviewed"
         bind:value={m.psychotropicLastReviewed}
       />

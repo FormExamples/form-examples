@@ -1,6 +1,6 @@
 <script lang="ts">
   import { store } from '#lib/stores/lpa.svelte.js';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import TextInput from '#lib/components/ui/TextInput.svelte';
   import RadioGroup from '#lib/components/ui/RadioGroup.svelte';
   import CheckboxField from '#lib/components/ui/CheckboxField.svelte';
@@ -26,7 +26,7 @@
     <div class="mt-3">
       <Field
         label="Phone number for card payment"
-        hint="The OPG will call this number to take card details."
+        description="The OPG will call this number to take card details."
       >
         <TextInput type="tel" bind:value={app.cardPaymentPhone} />
       </Field>

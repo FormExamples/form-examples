@@ -3,7 +3,7 @@
   import { pulsePoint, systolicBloodPressurePoints } from '#lib/engine/gbs-rules.js';
   import { formatPoint } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
 
   const h = assessment.data.haemodynamics;
@@ -21,6 +21,7 @@
   >
     <NumberInput
       id="haemodynamics-systolicBloodPressure"
+      aria-describedby="haemodynamics-systolicBloodPressure-desc"
       label="Systolic blood pressure"
       min={0}
       max={300}
@@ -40,6 +41,7 @@
   >
     <NumberInput
       id="haemodynamics-pulse"
+      aria-describedby="haemodynamics-pulse-desc"
       label="Pulse"
       min={0}
       max={300}

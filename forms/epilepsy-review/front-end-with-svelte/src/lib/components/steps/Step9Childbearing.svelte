@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
 
   const cb = assessment.data.childbearing;
@@ -20,6 +20,7 @@
   >
     <Select
       id="childbearing-womanOfChildbearingPotential"
+      aria-describedby="childbearing-womanOfChildbearingPotential-desc"
       label="Woman of childbearing potential"
       bind:value={cb.womanOfChildbearingPotential}
     >
@@ -35,7 +36,12 @@
     description="Valproate without a documented PPP raises a high-priority flag."
     inputId="childbearing-onValproate"
   >
-    <Select id="childbearing-onValproate" label="On sodium valproate" bind:value={cb.onValproate}>
+    <Select
+      id="childbearing-onValproate"
+      aria-describedby="childbearing-onValproate-desc"
+      label="On sodium valproate"
+      bind:value={cb.onValproate}
+    >
       <option value="">— Select —</option>
       <option value="yes">Yes</option>
       <option value="no">No</option>
@@ -63,7 +69,12 @@
     description="No (when applicable) raises a folic-acid-missing flag."
     inputId="childbearing-folicAcid"
   >
-    <Select id="childbearing-folicAcid" label="Folic acid" bind:value={cb.folicAcid}>
+    <Select
+      id="childbearing-folicAcid"
+      aria-describedby="childbearing-folicAcid-desc"
+      label="Folic acid"
+      bind:value={cb.folicAcid}
+    >
       <option value="">— Select —</option>
       <option value="yes">Yes</option>
       <option value="no">No</option>

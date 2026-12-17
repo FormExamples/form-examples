@@ -2,7 +2,7 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { SPAQ_OPTIONS } from '#lib/engine/sad-rules.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
 
@@ -76,6 +76,7 @@
   >
     <NumberInput
       id="winterWeightChangeKg"
+      aria-describedby="winterWeightChangeKg-desc"
       label="Winter weight change in kg"
       step="0.1"
       bind:value={a.winterWeightChangeKg}

@@ -2,7 +2,7 @@
   import { store } from '#lib/stores/lpa.svelte.js';
   import { createEmptyPerson } from '#lib/factory.js';
   import type { Signature, SignatureRole } from '#lib/types.js';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import TextInput from '#lib/components/ui/TextInput.svelte';
   import DateInput from '#lib/components/ui/DateInput.svelte';
   import SignaturePad from '#lib/components/ui/SignaturePad.svelte';

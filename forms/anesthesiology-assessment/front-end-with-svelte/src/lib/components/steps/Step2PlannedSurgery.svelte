@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -35,7 +35,12 @@
       description="Higher grades count toward the RCRI cardiac index."
       inputId="surgeryGrade"
     >
-      <Select id="surgeryGrade" label="Surgery grade" bind:value={d.surgeryGrade}>
+      <Select
+        id="surgeryGrade"
+        aria-describedby="surgeryGrade-desc"
+        label="Surgery grade"
+        bind:value={d.surgeryGrade}
+      >
         <option value="">Select…</option>
         <option value="minor">Minor</option>
         <option value="intermediate">Intermediate</option>

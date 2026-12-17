@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import {
     CheckboxGroup,
@@ -58,15 +58,33 @@
     inputId="tnmPt"
     description="UICC/AJCC TNM 8th edition, e.g. pT1c."
   >
-    <TextInput id="tnmPt" label="Pathological pT" placeholder="e.g. pT1c" bind:value={d.tnmPt} />
+    <TextInput
+      id="tnmPt"
+      aria-describedby="tnmPt-desc"
+      label="Pathological pT"
+      placeholder="e.g. pT1c"
+      bind:value={d.tnmPt}
+    />
   </Field>
 
   <Field label="Pathological pN" inputId="tnmPn" description="e.g. pN0.">
-    <TextInput id="tnmPn" label="Pathological pN" placeholder="e.g. pN0" bind:value={d.tnmPn} />
+    <TextInput
+      id="tnmPn"
+      aria-describedby="tnmPn-desc"
+      label="Pathological pN"
+      placeholder="e.g. pN0"
+      bind:value={d.tnmPn}
+    />
   </Field>
 
   <Field label="Pathological pM" inputId="tnmPm" description="e.g. pM0 / pM1.">
-    <TextInput id="tnmPm" label="Pathological pM" placeholder="e.g. pM0" bind:value={d.tnmPm} />
+    <TextInput
+      id="tnmPm"
+      aria-describedby="tnmPm-desc"
+      label="Pathological pM"
+      placeholder="e.g. pM0"
+      bind:value={d.tnmPm}
+    />
   </Field>
 
   <Field label="Resection margins" inputId="resectionMargins">

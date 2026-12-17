@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { DateInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -21,7 +21,12 @@
     inputId="patient-birthDate"
     description="Used for the paediatric safety flag: the Oxford Knee Score is not validated below 16 years."
   >
-    <DateInput id="patient-birthDate" label="Date of birth" bind:value={d.patient.birthDate} />
+    <DateInput
+      id="patient-birthDate"
+      aria-describedby="patient-birthDate-desc"
+      label="Date of birth"
+      bind:value={d.patient.birthDate}
+    />
   </Field>
   <Field label="Sex" inputId="patient-sex">
     <Select id="patient-sex" label="Sex" bind:value={d.patient.sex}>
@@ -52,6 +57,7 @@
   >
     <NumberInput
       id="patient-heightAsCm"
+      aria-describedby="patient-heightAsCm-desc"
       label="Height (cm)"
       min={50}
       max={250}

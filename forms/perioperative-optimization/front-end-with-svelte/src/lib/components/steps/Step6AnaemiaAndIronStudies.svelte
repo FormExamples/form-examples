@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { DateInput, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -30,6 +30,7 @@
   >
     <NumberInput
       id="anaemia-haemoglobinGPerL"
+      aria-describedby="anaemia-haemoglobinGPerL-desc"
       label="Haemoglobin (g/L)"
       step="0.1"
       bind:value={d.anaemia.haemoglobinGPerL}
@@ -50,6 +51,7 @@
   >
     <NumberInput
       id="anaemia-ferritinUgPerL"
+      aria-describedby="anaemia-ferritinUgPerL-desc"
       label="Ferritin (µg/L)"
       step="0.1"
       bind:value={d.anaemia.ferritinUgPerL}
@@ -62,6 +64,7 @@
   >
     <NumberInput
       id="anaemia-transferrinSaturationPercent"
+      aria-describedby="anaemia-transferrinSaturationPercent-desc"
       label="Transferrin saturation (%)"
       step="0.1"
       bind:value={d.anaemia.transferrinSaturationPercent}
@@ -133,6 +136,7 @@
   >
     <Select
       id="anaemia-anaemiaTreatmentRoute"
+      aria-describedby="anaemia-anaemiaTreatmentRoute-desc"
       label="Route"
       bind:value={d.anaemia.anaemiaTreatmentRoute}
     >

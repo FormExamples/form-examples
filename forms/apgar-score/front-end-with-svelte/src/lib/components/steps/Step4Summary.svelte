@@ -3,7 +3,7 @@
   import { calculateApgarGrade } from '#lib/engine/apgar-grader.js';
   import { bandColor, bandLabel, trendLabel } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const s = assessment.data.summary;
@@ -24,6 +24,7 @@
   >
     <TextAreaInput
       id="summary-resuscitationMeasures"
+      aria-describedby="summary-resuscitationMeasures-desc"
       label="Resuscitation measures given"
       rows={3}
       placeholder="Describe the measures given, if any."

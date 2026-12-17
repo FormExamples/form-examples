@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
@@ -56,6 +56,7 @@
   >
     <TextInput
       id="colonyCount"
+      aria-describedby="colonyCount-desc"
       label="Colony count"
       placeholder="e.g. >100,000 CFU/mL"
       bind:value={d.colonyCount}

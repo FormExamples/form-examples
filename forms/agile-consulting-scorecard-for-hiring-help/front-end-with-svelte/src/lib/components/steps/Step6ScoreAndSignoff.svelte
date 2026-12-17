@@ -1,6 +1,6 @@
 <script lang="ts">
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { Panel, TextInput } from '@lilydesignsystem/svelte-headless';
   import Badge from '#lib/components/ui/Badge.svelte';
   import Alert from '#lib/components/ui/Alert.svelte';
@@ -56,7 +56,13 @@
     inputId="signedBy"
     description="Enter your name to sign off this scorecard."
   >
-    <TextInput id="signedBy" label="Signed by" placeholder="Your name" bind:value={signedBy} />
+    <TextInput
+      id="signedBy"
+      aria-describedby="signedBy-desc"
+      label="Signed by"
+      placeholder="Your name"
+      bind:value={signedBy}
+    />
   </Field>
 </Fieldset>
 

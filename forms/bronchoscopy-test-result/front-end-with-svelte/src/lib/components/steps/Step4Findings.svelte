@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import {
     CheckboxGroup,
@@ -59,6 +59,7 @@
   >
     <TextInput
       id="lesionLocation"
+      aria-describedby="lesionLocation-desc"
       label="Lesion location"
       placeholder="e.g. right upper lobe bronchus"
       bind:value={d.lesionLocation}

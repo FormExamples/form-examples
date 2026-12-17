@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { DateInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -34,6 +34,7 @@
   >
     <Select
       id="fitness-climbsFlightOfStairs"
+      aria-describedby="fitness-climbsFlightOfStairs-desc"
       label="Can climb a flight of stairs without stopping"
       bind:value={d.fitness.climbsFlightOfStairs}
     >
@@ -50,6 +51,7 @@
   >
     <NumberInput
       id="fitness-metabolicEquivalents"
+      aria-describedby="fitness-metabolicEquivalents-desc"
       label="Estimated METs"
       min={0}
       max={25}
@@ -64,6 +66,7 @@
   >
     <NumberInput
       id="fitness-dukeActivityStatusIndex"
+      aria-describedby="fitness-dukeActivityStatusIndex-desc"
       label="Duke Activity Status Index"
       min={0}
       max={60}
@@ -125,6 +128,7 @@
   >
     <Select
       id="fitness-prehabilitationEnrolled"
+      aria-describedby="fitness-prehabilitationEnrolled-desc"
       label="Prehabilitation enrolled"
       bind:value={d.fitness.prehabilitationEnrolled}
     >
@@ -157,6 +161,7 @@
   >
     <Select
       id="fitness-proteinSupplementationRecommended"
+      aria-describedby="fitness-proteinSupplementationRecommended-desc"
       label="Protein supplementation recommended"
       bind:value={d.fitness.proteinSupplementationRecommended}
     >

@@ -3,7 +3,7 @@
   import { calculateWellsGrade } from '#lib/engine/wells-dvt-grader.js';
   import { pointColor } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup } from '@lilydesignsystem/svelte-headless';
 
   const e = assessment.data.examination;

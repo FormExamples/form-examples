@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { CheckboxGroup, CheckboxInput } from '@lilydesignsystem/svelte-headless';
@@ -68,6 +68,7 @@
   >
     <NumberInput
       id="fitResultUgG"
+      aria-describedby="fitResultUgG-desc"
       label="FIT result"
       min={0}
       step={0.1}
@@ -87,6 +88,7 @@
   <Field label="Haemoglobin" inputId="haemoglobinGL" description="g/L">
     <NumberInput
       id="haemoglobinGL"
+      aria-describedby="haemoglobinGL-desc"
       label="Haemoglobin"
       min={0}
       step={0.1}

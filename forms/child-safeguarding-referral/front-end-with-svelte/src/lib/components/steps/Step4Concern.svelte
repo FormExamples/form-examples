@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const c = assessment.data.concern;
@@ -22,6 +22,7 @@
   >
     <TextAreaInput
       id="concern-concernDescription"
+      aria-describedby="concern-concernDescription-desc"
       label="Description of the concern or allegation"
       rows={4}
       placeholder="e.g. Repeated unexplained bruising; child fearful of going home."

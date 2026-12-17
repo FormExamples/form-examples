@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import TextInput from '#lib/components/ui/TextInput.svelte';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -30,6 +30,7 @@
   >
     <TextInput
       id="symptomDuration"
+      aria-describedby="symptomDuration-desc"
       label="Symptom duration"
       required
       bind:value={c.symptomDuration}

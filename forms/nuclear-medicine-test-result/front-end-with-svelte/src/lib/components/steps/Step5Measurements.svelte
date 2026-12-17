@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { resultStore } from '#lib/stores/result.svelte.js';
@@ -17,6 +17,7 @@
   >
     <NumberInput
       id="ejectionFractionPercent"
+      aria-describedby="ejectionFractionPercent-desc"
       label="Ejection fraction (%)"
       min={0}
       max={100}
@@ -32,6 +33,7 @@
   >
     <NumberInput
       id="splitFunctionLeftPercent"
+      aria-describedby="splitFunctionLeftPercent-desc"
       label="Split function — left kidney (%)"
       min={0}
       max={100}
@@ -47,6 +49,7 @@
   >
     <NumberInput
       id="splitFunctionRightPercent"
+      aria-describedby="splitFunctionRightPercent-desc"
       label="Split function — right kidney (%)"
       min={0}
       max={100}

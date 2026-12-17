@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import {
     CheckboxGroup,
@@ -40,6 +40,7 @@
   <Field label="Body mass index" inputId="bodyMassIndex" description="kg/m²">
     <NumberInput
       id="bodyMassIndex"
+      aria-describedby="bodyMassIndex-desc"
       label="Body mass index"
       min={10}
       max={80}

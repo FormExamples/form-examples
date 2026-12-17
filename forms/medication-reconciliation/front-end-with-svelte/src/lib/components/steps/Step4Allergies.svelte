@@ -3,7 +3,7 @@
   import { emptyAllergy } from '#lib/engine/utils.js';
   import type { Allergy } from '#lib/engine/types.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
   import { TextInput } from '@lilydesignsystem/svelte-headless';
   import ListEditor from '#lib/components/ui/ListEditor.svelte';
@@ -24,6 +24,7 @@
   >
     <Select
       id="allergyReview-allergyStatus"
+      aria-describedby="allergyReview-allergyStatus-desc"
       label="Allergy status"
       required
       bind:value={data.allergyReview.allergyStatus}

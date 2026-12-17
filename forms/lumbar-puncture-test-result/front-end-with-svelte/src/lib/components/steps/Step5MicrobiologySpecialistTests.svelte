@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
@@ -30,6 +30,7 @@
   >
     <TextAreaInput
       id="cultureResult"
+      aria-describedby="cultureResult-desc"
       label="Culture result"
       rows={2}
       placeholder="Organisms grown, or “No growth”…"
@@ -62,7 +63,12 @@
     inputId="oligoclonalBands"
     description="CSF-specific bands support demyelination / multiple sclerosis."
   >
-    <Select id="oligoclonalBands" label="Oligoclonal bands" bind:value={d.oligoclonalBands}>
+    <Select
+      id="oligoclonalBands"
+      aria-describedby="oligoclonalBands-desc"
+      label="Oligoclonal bands"
+      bind:value={d.oligoclonalBands}
+    >
       <option value="">Select…</option>
       <option value="positive">Positive</option>
       <option value="negative">Negative</option>
@@ -77,6 +83,7 @@
   >
     <Select
       id="xanthochromia"
+      aria-describedby="xanthochromia-desc"
       label="Xanthochromia (spectrophotometry)"
       bind:value={d.xanthochromia}
     >

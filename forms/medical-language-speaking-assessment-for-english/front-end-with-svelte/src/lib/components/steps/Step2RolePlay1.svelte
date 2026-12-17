@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
 
   const d = assessment.data.rolePlay1;
@@ -18,7 +18,12 @@
     inputId="rp1Setting"
     description="e.g. General practice surgery, hospital ward"
   >
-    <TextInput id="rp1Setting" label="Clinical setting" bind:value={d.setting} />
+    <TextInput
+      id="rp1Setting"
+      aria-describedby="rp1Setting-desc"
+      label="Clinical setting"
+      bind:value={d.setting}
+    />
   </Field>
 
   <Field
@@ -26,7 +31,12 @@
     inputId="rp1PatientRole"
     description="The role played by the interlocutor"
   >
-    <TextInput id="rp1PatientRole" label="Patient role" bind:value={d.patientRole} />
+    <TextInput
+      id="rp1PatientRole"
+      aria-describedby="rp1PatientRole-desc"
+      label="Patient role"
+      bind:value={d.patientRole}
+    />
   </Field>
 
   <Field label="Candidate task" inputId="rp1CandidateTask">

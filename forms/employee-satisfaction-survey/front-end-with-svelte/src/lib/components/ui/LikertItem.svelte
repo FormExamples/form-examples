@@ -1,7 +1,7 @@
 <script lang="ts">
   // A single 1-5 Likert agreement item rendered as a Field + RadioGroup.
   // Positively worded: 1 = Strongly disagree, 5 = Strongly agree.
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup } from '@lilydesignsystem/svelte-headless';
   import { LIKERT_AGREEMENT } from '#lib/engine/rules.js';
   import type { LikertValue } from '#lib/engine/types.js';

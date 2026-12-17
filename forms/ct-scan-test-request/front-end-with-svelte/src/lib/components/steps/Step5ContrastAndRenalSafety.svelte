@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -39,7 +39,15 @@
     inputId="egfr"
     description="ESUR: caution below 45, high CIN risk below 30."
   >
-    <NumberInput id="egfr" label="eGFR" min={0} max={200} step={0.1} bind:value={d.egfr} />
+    <NumberInput
+      id="egfr"
+      aria-describedby="egfr-desc"
+      label="eGFR"
+      min={0}
+      max={200}
+      step={0.1}
+      bind:value={d.egfr}
+    />
   </Field>
 
   <Field label="Previous contrast reaction" inputId="previousContrastReaction">

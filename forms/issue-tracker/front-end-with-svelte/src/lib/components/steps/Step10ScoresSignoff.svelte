@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -22,6 +22,7 @@
     >
       <NumberInput
         id="scoreByPriorityRank"
+        aria-describedby="scoreByPriorityRank-desc"
         label="Priority rank"
         min={1}
         max={999}
@@ -55,6 +56,7 @@
     >
       <NumberInput
         id="scoreByMagnitudeOfDamage"
+        aria-describedby="scoreByMagnitudeOfDamage-desc"
         label="Magnitude of damage"
         min={1}
         max={10}
@@ -64,6 +66,7 @@
     <Field label="Harm grade (0-4)" inputId="scoreByHarmGrade" description="NHS LFPSE harm grade.">
       <Select
         id="scoreByHarmGrade"
+        aria-describedby="scoreByHarmGrade-desc"
         label="Harm grade"
         bind:value={
           () => (s.scoreByHarmGrade === null ? '' : String(s.scoreByHarmGrade)),
@@ -88,6 +91,7 @@
     >
       <Select
         id="scoreByFailureCondition"
+        aria-describedby="scoreByFailureCondition-desc"
         label="Failure condition"
         bind:value={s.scoreByFailureCondition}
       >
@@ -124,6 +128,7 @@
   >
     <NumberInput
       id="scoreByFrequencyPercent"
+      aria-describedby="scoreByFrequencyPercent-desc"
       label="Frequency of occurrence"
       min={0}
       max={100}

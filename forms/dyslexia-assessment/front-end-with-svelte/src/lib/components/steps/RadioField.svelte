@@ -3,7 +3,7 @@
   // RadioGroup of options bound to a single value. Keeps the long dyslexia
   // questionnaire's many yes/no/unsure questions concise while still emitting
   // the canonical Lily class contract (`field`, `radio-group`, `radio-input`).
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup } from '@lilydesignsystem/svelte-headless';
 
   let {

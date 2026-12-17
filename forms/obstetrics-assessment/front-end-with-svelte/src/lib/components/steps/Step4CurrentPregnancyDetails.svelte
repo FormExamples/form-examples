@@ -2,7 +2,7 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateEdd } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, RadioGroup } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import Select from '#lib/components/ui/Select.svelte';
@@ -37,7 +37,12 @@
       inputId="estimatedDueDate"
       description="Auto-estimated from LMP"
     >
-      <DateInput id="estimatedDueDate" label="Estimated due date" bind:value={p.estimatedDueDate} />
+      <DateInput
+        id="estimatedDueDate"
+        aria-describedby="estimatedDueDate-desc"
+        label="Estimated due date"
+        bind:value={p.estimatedDueDate}
+      />
     </Field>
   </div>
 

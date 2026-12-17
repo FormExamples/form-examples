@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { CheckboxGroup, CheckboxInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import Alert from '#lib/components/ui/Alert.svelte';
@@ -36,6 +36,7 @@
     >
       <TextAreaInput
         id="changesDetail"
+        aria-describedby="changesDetail-desc"
         label="Changes detail"
         rows={4}
         placeholder="e.g. Bring forward the agreed desk move; add a weekly check-in with the mentor…"
@@ -51,6 +52,7 @@
   >
     <TextAreaInput
       id="updatedAdjustmentsDetail"
+      aria-describedby="updatedAdjustmentsDetail-desc"
       label="Updated / newly agreed adjustments"
       rows={3}
       placeholder="e.g. Added a second screen and a written-agenda routine for team meetings…"

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { DateInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import { requestStore } from '#lib/stores/result.svelte.js';
@@ -54,6 +54,7 @@
   >
     <TextInput
       id="supervisingConsultant"
+      aria-describedby="supervisingConsultant-desc"
       label="Supervising consultant"
       bind:value={d.supervisingConsultant}
     />
@@ -62,6 +63,7 @@
   <Field label="Referrer contact" inputId="requesterContact" description="For any vetting queries.">
     <TextInput
       id="requesterContact"
+      aria-describedby="requesterContact-desc"
       label="Referrer contact"
       placeholder="e.g. email or bleep"
       bind:value={d.requesterContact}

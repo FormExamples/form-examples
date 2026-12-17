@@ -5,7 +5,7 @@
   // rather than alphabetically.
   import Alert from '#lib/components/ui/Alert.svelte';
   import { Button, TextInput } from '@lilydesignsystem/svelte-headless';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
   import { RECOMMENDATION_LABELS } from '#lib/engine/grader.js';

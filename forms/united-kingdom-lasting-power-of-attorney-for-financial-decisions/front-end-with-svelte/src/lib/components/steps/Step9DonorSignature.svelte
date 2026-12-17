@@ -1,7 +1,7 @@
 <script lang="ts">
   import { store } from '#lib/stores/lpa.svelte.js';
   import { createEmptyPerson } from '#lib/factory.js';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import TextInput from '#lib/components/ui/TextInput.svelte';
   import DateInput from '#lib/components/ui/DateInput.svelte';
   import SignaturePad from '#lib/components/ui/SignaturePad.svelte';
@@ -54,7 +54,7 @@
     </Field>
     <Field
       label="Signed on behalf (full name, optional)"
-      hint="Only complete if the donor cannot sign and another adult signs at the donor's direction; requires LPC sheet 3."
+      description="Only complete if the donor cannot sign and another adult signs at the donor's direction; requires LPC sheet 3."
     >
       <TextInput bind:value={donorSig.signedOnBehalfFullName} />
     </Field>

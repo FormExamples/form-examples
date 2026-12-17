@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import { TextInput } from '@lilydesignsystem/svelte-headless';
@@ -46,6 +46,7 @@
   >
     <NumberInput
       id="injectedActivityMbq"
+      aria-describedby="injectedActivityMbq-desc"
       label="Injected activity (MBq)"
       min={0}
       max={100000}

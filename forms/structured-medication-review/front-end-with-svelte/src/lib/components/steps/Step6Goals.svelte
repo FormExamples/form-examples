@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const g = assessment.data.goals;
@@ -18,6 +18,7 @@
   >
     <TextAreaInput
       id="goals-sharedDecisions"
+      aria-describedby="goals-sharedDecisions-desc"
       label="Shared decisions agreed with the patient"
       rows={4}
       placeholder="e.g. Agreed to trial stopping amitriptyline and review pain in 4 weeks"

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { authorization } from '#lib/stores/authorization.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const d = authorization.data.disclosingSource;

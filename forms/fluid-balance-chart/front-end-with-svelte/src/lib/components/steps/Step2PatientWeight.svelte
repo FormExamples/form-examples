@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
 
   const p = assessment.data.patient;
@@ -20,6 +20,7 @@
   >
     <NumberInput
       id="patient-weightKg"
+      aria-describedby="patient-weightKg-desc"
       label="Weight (kg)"
       min={0}
       max={400}

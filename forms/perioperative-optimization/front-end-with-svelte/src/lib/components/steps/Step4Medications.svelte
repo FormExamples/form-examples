@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
@@ -82,6 +82,7 @@
   >
     <Select
       id="medication-takesSglt2Inhibitor"
+      aria-describedby="medication-takesSglt2Inhibitor-desc"
       label="SGLT2 inhibitor"
       bind:value={d.medication.takesSglt2Inhibitor}
     >
@@ -98,6 +99,7 @@
   >
     <Select
       id="medication-takesGlp1Agonist"
+      aria-describedby="medication-takesGlp1Agonist-desc"
       label="GLP-1 receptor agonist"
       bind:value={d.medication.takesGlp1Agonist}
     >
@@ -125,6 +127,7 @@
   >
     <Select
       id="medication-glp1HeldPerGuideline"
+      aria-describedby="medication-glp1HeldPerGuideline-desc"
       label="Held per guideline"
       bind:value={d.medication.glp1HeldPerGuideline}
     >
@@ -141,6 +144,7 @@
   >
     <Select
       id="medication-glp1ExtendedClearFluidsConfirmed"
+      aria-describedby="medication-glp1ExtendedClearFluidsConfirmed-desc"
       label="Extended clear-fluid fast confirmed"
       bind:value={d.medication.glp1ExtendedClearFluidsConfirmed}
     >
@@ -157,6 +161,7 @@
   >
     <Select
       id="medication-glp1GiSymptoms"
+      aria-describedby="medication-glp1GiSymptoms-desc"
       label="Active GI symptoms"
       bind:value={d.medication.glp1GiSymptoms}
     >
@@ -252,6 +257,7 @@
   >
     <Select
       id="medication-medicationHoldPlanAgreed"
+      aria-describedby="medication-medicationHoldPlanAgreed-desc"
       label="Hold-and-restart plan agreed"
       bind:value={d.medication.medicationHoldPlanAgreed}
     >

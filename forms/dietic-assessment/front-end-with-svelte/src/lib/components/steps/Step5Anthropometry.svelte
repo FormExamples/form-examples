@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -62,6 +62,7 @@
   >
     <TextInput
       id="anthropometry-bmi"
+      aria-describedby="anthropometry-bmi-desc"
       label="Body mass index"
       value={result.bmi === null ? '—' : `${result.bmi} kg/m²`}
       readonly
@@ -74,6 +75,7 @@
   >
     <TextInput
       id="anthropometry-weightLoss"
+      aria-describedby="anthropometry-weightLoss-desc"
       label="Unplanned weight loss"
       value={result.weightLossPercent === null ? '—' : `${result.weightLossPercent}%`}
       readonly
@@ -86,6 +88,7 @@
   >
     <NumberInput
       id="anthropometry-midUpperArmCircumferenceAsCm"
+      aria-describedby="anthropometry-midUpperArmCircumferenceAsCm-desc"
       label="Mid-upper-arm circumference (cm)"
       min={8}
       max={70}
@@ -162,6 +165,7 @@
   >
     <Select
       id="anthropometry-weightLossIsIntentional"
+      aria-describedby="anthropometry-weightLossIsIntentional-desc"
       label="Was the weight loss intentional"
       bind:value={d.anthropometry.weightLossIsIntentional}
     >
@@ -178,6 +182,7 @@
   >
     <Select
       id="anthropometry-clothesOrJewelleryLooser"
+      aria-describedby="anthropometry-clothesOrJewelleryLooser-desc"
       label="Clothes or jewellery looser"
       bind:value={d.anthropometry.clothesOrJewelleryLooser}
     >

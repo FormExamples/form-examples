@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
 
   const e = assessment.data.electrolytes;
@@ -21,6 +21,7 @@
   >
     <NumberInput
       id="electrolytes-sodium"
+      aria-describedby="electrolytes-sodium-desc"
       label="Serum sodium"
       min={0}
       max={250}
@@ -36,6 +37,7 @@
   >
     <NumberInput
       id="electrolytes-potassium"
+      aria-describedby="electrolytes-potassium-desc"
       label="Serum potassium"
       min={0}
       max={15}
@@ -51,6 +53,7 @@
   >
     <NumberInput
       id="electrolytes-chloride"
+      aria-describedby="electrolytes-chloride-desc"
       label="Serum chloride"
       min={0}
       max={200}
@@ -66,6 +69,7 @@
   >
     <NumberInput
       id="electrolytes-bicarbonate"
+      aria-describedby="electrolytes-bicarbonate-desc"
       label="Serum bicarbonate"
       min={0}
       max={100}

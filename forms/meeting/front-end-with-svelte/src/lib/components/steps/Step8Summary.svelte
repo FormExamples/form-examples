@@ -1,7 +1,7 @@
 <script lang="ts">
   import { meeting } from '#lib/stores/meeting.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const s = meeting.data.summary;
@@ -31,6 +31,7 @@
   >
     <input
       id="actualStartAt"
+      aria-describedby="actualStartAt-desc"
       class="text-input"
       type="datetime-local"
       aria-label="Actual start"

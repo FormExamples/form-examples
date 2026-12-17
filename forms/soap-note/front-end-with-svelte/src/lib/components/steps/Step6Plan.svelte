@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -61,6 +61,7 @@
   >
     <TextAreaInput
       id="plan-safetyNetting"
+      aria-describedby="plan-safetyNetting-desc"
       label="Safety-netting advice"
       rows={2}
       placeholder="What to look out for, and when and how to seek further help."
@@ -75,6 +76,7 @@
   >
     <Select
       id="plan-managedAtHome"
+      aria-describedby="plan-managedAtHome-desc"
       label="Patient managed at home / discharged?"
       bind:value={p.managedAtHome}
     >

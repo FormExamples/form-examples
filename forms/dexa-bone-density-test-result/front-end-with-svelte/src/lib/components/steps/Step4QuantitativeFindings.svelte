@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import Select from '#lib/components/ui/Select.svelte';
@@ -28,6 +28,7 @@
   >
     <NumberInput
       id="lumbarSpineTScore"
+      aria-describedby="lumbarSpineTScore-desc"
       label="Lumbar-spine T-score"
       min={-10}
       max={10}
@@ -43,6 +44,7 @@
   >
     <NumberInput
       id="lumbarSpineZScore"
+      aria-describedby="lumbarSpineZScore-desc"
       label="Lumbar-spine Z-score"
       min={-10}
       max={10}
@@ -91,6 +93,7 @@
   >
     <NumberInput
       id="lowestTScore"
+      aria-describedby="lowestTScore-desc"
       label="Lowest T-score"
       min={-10}
       max={10}
@@ -106,6 +109,7 @@
   >
     <NumberInput
       id="boneMineralDensityGCm2"
+      aria-describedby="boneMineralDensityGCm2-desc"
       label="Bone mineral density (g/cm²)"
       min={0}
       max={5}
@@ -119,7 +123,12 @@
     inputId="whoClassification"
     description="Derived from the lowest T-score; override only when clinically appropriate."
   >
-    <Select id="whoClassification" label="WHO classification" bind:value={d.whoClassification}>
+    <Select
+      id="whoClassification"
+      aria-describedby="whoClassification-desc"
+      label="WHO classification"
+      bind:value={d.whoClassification}
+    >
       <option value="">Select…</option>
       <option value="normal">Normal</option>
       <option value="osteopenia">Osteopenia</option>

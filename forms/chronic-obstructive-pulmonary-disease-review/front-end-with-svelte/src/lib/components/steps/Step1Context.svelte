@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -67,7 +67,13 @@
     inputId="context-ageBand"
     description="COPD review is for adults (16 years and over)."
   >
-    <Select id="context-ageBand" label="Age band" required bind:value={c.ageBand}>
+    <Select
+      id="context-ageBand"
+      aria-describedby="context-ageBand-desc"
+      label="Age band"
+      required
+      bind:value={c.ageBand}
+    >
       <option value="">— Select —</option>
       <option value="18-39">18-39</option>
       <option value="40-59">40-59</option>

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
   import Badge from '#lib/components/ui/Badge.svelte';
@@ -72,6 +72,7 @@
   >
     <Select
       id="signOff-capacityAssessed"
+      aria-describedby="signOff-capacityAssessed-desc"
       label="Capacity assessed?"
       bind:value={s.capacityAssessed}
     >
@@ -124,6 +125,7 @@
   >
     <Select
       id="signOff-authorOverrideAcuity"
+      aria-describedby="signOff-authorOverrideAcuity-desc"
       label="Override the computed acuity band"
       bind:value={s.authorOverrideAcuity}
     >
@@ -141,6 +143,7 @@
   >
     <TextAreaInput
       id="signOff-authorOverrideReason"
+      aria-describedby="signOff-authorOverrideReason-desc"
       label="Reason for the override"
       rows={2}
       bind:value={s.authorOverrideReason}

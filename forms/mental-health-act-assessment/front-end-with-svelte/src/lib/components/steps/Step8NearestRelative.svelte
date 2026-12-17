@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -30,6 +30,7 @@
   >
     <Select
       id="nearestRelative-nearestRelativeConsulted"
+      aria-describedby="nearestRelative-nearestRelativeConsulted-desc"
       label="Nearest relative consulted?"
       bind:value={n.nearestRelativeConsulted}
     >

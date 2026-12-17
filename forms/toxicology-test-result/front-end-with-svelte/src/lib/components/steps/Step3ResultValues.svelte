@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -42,6 +42,7 @@
   >
     <NumberInput
       id="ethanolLevel"
+      aria-describedby="ethanolLevel-desc"
       label="Ethanol level"
       min={0}
       max={100000}
@@ -64,6 +65,7 @@
   <Field label="Digoxin level" inputId="digoxinLevel" description="Laboratory units (e.g. ng/mL).">
     <NumberInput
       id="digoxinLevel"
+      aria-describedby="digoxinLevel-desc"
       label="Digoxin level"
       min={0}
       max={100}

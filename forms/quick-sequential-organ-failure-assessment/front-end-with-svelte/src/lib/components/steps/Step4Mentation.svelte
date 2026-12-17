@@ -3,7 +3,7 @@
   import { calculateQsofaGrade } from '#lib/engine/qsofa-grader.js';
   import { pointColor } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { RadioGroup } from '@lilydesignsystem/svelte-headless';
 
@@ -28,6 +28,7 @@
   >
     <NumberInput
       id="mentation-glasgowComaScale"
+      aria-describedby="mentation-glasgowComaScale-desc"
       label="Glasgow Coma Scale total"
       min={3}
       max={15}

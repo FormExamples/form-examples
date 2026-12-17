@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import { CheckboxGroup, CheckboxInput } from '@lilydesignsystem/svelte-headless';
@@ -35,7 +35,12 @@
     inputId="symptomFrequency"
     description="How often symptoms occur — determines the recommended monitor duration."
   >
-    <Select id="symptomFrequency" label="Symptom frequency" bind:value={s.symptomFrequency}>
+    <Select
+      id="symptomFrequency"
+      aria-describedby="symptomFrequency-desc"
+      label="Symptom frequency"
+      bind:value={s.symptomFrequency}
+    >
       <option value="">Select…</option>
       <option value="daily">Daily / near-daily</option>
       <option value="weekly">Weekly</option>

@@ -3,7 +3,7 @@
   import { shockPoints } from '#lib/engine/rockall-rules.js';
   import { shockLabel } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
 
   const s = assessment.data.shock;
@@ -23,6 +23,7 @@
   >
     <NumberInput
       id="shock-heartRate"
+      aria-describedby="shock-heartRate-desc"
       label="Heart rate"
       min={0}
       max={300}
@@ -38,6 +39,7 @@
   >
     <NumberInput
       id="shock-systolicBloodPressure"
+      aria-describedby="shock-systolicBloodPressure-desc"
       label="Systolic blood pressure"
       min={0}
       max={300}

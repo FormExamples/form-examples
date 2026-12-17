@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Person } from '#lib/types.js';
-  import Field from './Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import TextInput from './TextInput.svelte';
   import DateInput from './DateInput.svelte';
   import CheckboxField from './CheckboxField.svelte';

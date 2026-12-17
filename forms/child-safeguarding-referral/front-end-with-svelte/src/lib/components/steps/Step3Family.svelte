@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const f = assessment.data.family;
@@ -39,6 +39,7 @@
   >
     <TextAreaInput
       id="family-otherChildren"
+      aria-describedby="family-otherChildren-desc"
       label="Siblings / other children in the household"
       rows={3}
       placeholder="Names and ages of other children"

@@ -7,7 +7,7 @@
   // legacy `label` + `id` + optional `hint` shape used during the
   // pre-Lily Svelte phase.
   import type { Snippet } from 'svelte';
-  import Field from './Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
 
   let {
     label,

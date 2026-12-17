@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { DateInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
@@ -53,6 +53,7 @@
   >
     <DateInput
       id="context-assessmentDate"
+      aria-describedby="context-assessmentDate-desc"
       label="Assessment date"
       bind:value={d.context.assessmentDate}
       required

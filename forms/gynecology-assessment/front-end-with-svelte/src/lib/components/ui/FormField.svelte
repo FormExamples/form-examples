@@ -1,7 +1,7 @@
 <script lang="ts">
   // FormField — thin backwards-compatibility wrapper over Field.svelte.
   import type { Snippet } from 'svelte';
-  import Field from './Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
 
   let {
     label,

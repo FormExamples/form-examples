@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import { CheckboxGroup, CheckboxInput } from '@lilydesignsystem/svelte-headless';
@@ -50,7 +50,12 @@
     inputId="ctHeadStatus"
     description="Required when raised ICP is suspected."
   >
-    <Select id="ctHeadStatus" label="CT head status" bind:value={d.ctHeadStatus}>
+    <Select
+      id="ctHeadStatus"
+      aria-describedby="ctHeadStatus-desc"
+      label="CT head status"
+      bind:value={d.ctHeadStatus}
+    >
       <option value="">Select…</option>
       <option value="not-required">Not required</option>
       <option value="awaited">Awaited</option>

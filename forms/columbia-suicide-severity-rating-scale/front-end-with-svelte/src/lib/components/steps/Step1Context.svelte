@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -60,7 +60,13 @@
     required
     inputId="context-scaleVersion"
   >
-    <Select id="context-scaleVersion" label="C-SSRS version" required bind:value={c.scaleVersion}>
+    <Select
+      id="context-scaleVersion"
+      aria-describedby="context-scaleVersion-desc"
+      label="C-SSRS version"
+      required
+      bind:value={c.scaleVersion}
+    >
       <option value="">— Select —</option>
       <option value="screener">Screener (triage)</option>
       <option value="full">Full version</option>

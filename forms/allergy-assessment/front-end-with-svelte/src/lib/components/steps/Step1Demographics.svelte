@@ -2,7 +2,7 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateBMI, bmiCategory } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, RadioGroup, TextInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
 
@@ -37,7 +37,12 @@
   </Field>
 
   <Field label="NHS Number" inputId="nhsNumber" description="Format: 000 000 0000">
-    <TextInput id="nhsNumber" label="NHS Number" bind:value={d.nhsNumber} />
+    <TextInput
+      id="nhsNumber"
+      aria-describedby="nhsNumber-desc"
+      label="NHS Number"
+      bind:value={d.nhsNumber}
+    />
   </Field>
 
   <Field label="Sex" required>

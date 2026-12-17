@@ -5,7 +5,7 @@
     TextAreaInput,
     TextInput
   } from '@lilydesignsystem/svelte-headless';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
 
   import { assessment } from '#lib/stores/assessment.svelte.js';

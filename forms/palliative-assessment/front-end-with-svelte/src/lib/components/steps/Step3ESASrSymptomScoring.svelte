@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import { ESAS_ITEMS, classifyESASTotal, severityBandLabel } from '#lib/engine/utils.js';
@@ -46,7 +46,12 @@
     description="Name the 'Other' symptom, e.g. constipation, sleep, itch"
     inputId="otherLabel"
   >
-    <TextInput id="otherLabel" label="Other symptom label" bind:value={s.otherLabel} />
+    <TextInput
+      id="otherLabel"
+      aria-describedby="otherLabel-desc"
+      label="Other symptom label"
+      bind:value={s.otherLabel}
+    />
   </Field>
 
   <Field label="Symptom notes" inputId="symptomNotes">

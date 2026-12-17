@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import {
     CheckboxGroup,
@@ -70,6 +70,7 @@
   >
     <TextInput
       id="reportingCategory"
+      aria-describedby="reportingCategory-desc"
       label="Reporting category"
       placeholder="e.g. bacterial-pattern"
       bind:value={d.reportingCategory}

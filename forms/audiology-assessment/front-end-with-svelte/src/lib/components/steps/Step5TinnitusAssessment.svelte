@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import Select from '#lib/components/ui/Select.svelte';
@@ -123,6 +123,7 @@
     <Field label="Tinnitus Handicap Inventory (THI) Score" inputId="thiScore" description="0–100">
       <NumberInput
         id="thiScore"
+        aria-describedby="thiScore-desc"
         label="THI Score"
         min={0}
         max={100}

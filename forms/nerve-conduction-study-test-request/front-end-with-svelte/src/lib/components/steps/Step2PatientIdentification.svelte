@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import {
     CheckboxGroup,
@@ -30,6 +30,7 @@
   <Field label="NHS number" inputId="nhsNumber" description="In the NNN NNN NNNN display form.">
     <TextInput
       id="nhsNumber"
+      aria-describedby="nhsNumber-desc"
       label="NHS number"
       placeholder="NNN NNN NNNN"
       bind:value={p.nhsNumber}

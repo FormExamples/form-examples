@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import { CheckboxGroup, CheckboxInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -22,7 +22,12 @@
     inputId="osaSeverity"
     description="AASM band derived from AHI: none <5, mild 5 to <15, moderate 15 to <30, severe >=30."
   >
-    <Select id="osaSeverity" label="OSA severity" bind:value={d.osaSeverity}>
+    <Select
+      id="osaSeverity"
+      aria-describedby="osaSeverity-desc"
+      label="OSA severity"
+      bind:value={d.osaSeverity}
+    >
       <option value="">Select…</option>
       <option value="none">None</option>
       <option value="mild">Mild</option>

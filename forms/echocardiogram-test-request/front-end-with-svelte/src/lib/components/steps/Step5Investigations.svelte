@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { CheckboxGroup, CheckboxInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -32,6 +32,7 @@
   >
     <NumberInput
       id="bnpOrNtProbnp"
+      aria-describedby="bnpOrNtProbnp-desc"
       label="BNP / NT-proBNP (ng/L)"
       min={0}
       bind:value={d.bnpOrNtProbnp}

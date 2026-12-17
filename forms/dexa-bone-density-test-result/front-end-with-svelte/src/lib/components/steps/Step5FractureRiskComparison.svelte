@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { CheckboxGroup, CheckboxInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -21,6 +21,7 @@
   >
     <NumberInput
       id="fraxMajorFracturePercent"
+      aria-describedby="fraxMajorFracturePercent-desc"
       label="FRAX 10-year major fracture (%)"
       min={0}
       max={100}
@@ -36,6 +37,7 @@
   >
     <NumberInput
       id="fraxHipFracturePercent"
+      aria-describedby="fraxHipFracturePercent-desc"
       label="FRAX 10-year hip fracture (%)"
       min={0}
       max={100}
@@ -81,6 +83,7 @@
   >
     <NumberInput
       id="percentChangeSincePrevious"
+      aria-describedby="percentChangeSincePrevious-desc"
       label="BMD change since previous (%)"
       min={-100}
       max={100}

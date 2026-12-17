@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import Select from '#lib/components/ui/Select.svelte';
@@ -109,6 +109,13 @@
     inputId="hhieScore"
     description="0–100"
   >
-    <NumberInput id="hhieScore" label="HHIE Score" min={0} max={100} bind:value={f.hhieScore} />
+    <NumberInput
+      id="hhieScore"
+      aria-describedby="hhieScore-desc"
+      label="HHIE Score"
+      min={0}
+      max={100}
+      bind:value={f.hhieScore}
+    />
   </Field>
 </Fieldset>

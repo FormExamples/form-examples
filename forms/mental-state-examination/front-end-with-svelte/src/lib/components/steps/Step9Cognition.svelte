@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -16,7 +16,12 @@
     description="Global disorientation raises a cognitive-impairment flag."
     inputId="cognition-orientation"
   >
-    <Select id="cognition-orientation" label="Orientation" bind:value={c.orientation}>
+    <Select
+      id="cognition-orientation"
+      aria-describedby="cognition-orientation-desc"
+      label="Orientation"
+      bind:value={c.orientation}
+    >
       <option value="">— Select —</option>
       <option value="orientated">Orientated</option>
       <option value="disorientated-time">Disorientated to time</option>
@@ -51,6 +56,7 @@
   >
     <Select
       id="cognition-cognitiveImpression"
+      aria-describedby="cognition-cognitiveImpression-desc"
       label="Gross cognitive impression"
       bind:value={c.cognitiveImpression}
     >

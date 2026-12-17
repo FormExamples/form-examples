@@ -3,7 +3,7 @@
   import { calculateGrade } from '#lib/engine/fluid-balance-grader.js';
   import { fluidStatusLabel, fluidStatusColor, formatSignedMl } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const d = assessment.data;

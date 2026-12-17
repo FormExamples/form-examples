@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { TextInput } from '@lilydesignsystem/svelte-headless';
 
@@ -31,6 +31,7 @@
   >
     <NumberInput
       id="spirometry-fev1PercentPredicted"
+      aria-describedby="spirometry-fev1PercentPredicted-desc"
       label="FEV₁ % predicted"
       min={0}
       max={150}
@@ -57,6 +58,7 @@
   >
     <NumberInput
       id="spirometry-fev1FvcRatio"
+      aria-describedby="spirometry-fev1FvcRatio-desc"
       label="FEV₁/FVC ratio"
       min={0}
       max={1}

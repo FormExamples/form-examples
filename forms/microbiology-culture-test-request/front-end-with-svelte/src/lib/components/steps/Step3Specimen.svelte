@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import { TextInput } from '@lilydesignsystem/svelte-headless';
@@ -52,6 +52,7 @@
   >
     <TextInput
       id="collectionDatetime"
+      aria-describedby="collectionDatetime-desc"
       label="Collection date / time"
       type="datetime-local"
       bind:value={d.collectionDatetime}

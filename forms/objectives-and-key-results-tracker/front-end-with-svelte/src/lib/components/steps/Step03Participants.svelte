@@ -1,6 +1,6 @@
 <script lang="ts">
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextInput } from '@lilydesignsystem/svelte-headless';
   import { formState } from '$stores/formState.svelte';
 
@@ -9,7 +9,7 @@
 
 <Fieldset legend="3. Participants" data-step="3">
   <Field label="DRI" inputId="dri" description="Directly responsible individual.">
-    <TextInput id="dri" label="DRI" bind:value={d.participants.dri} />
+    <TextInput id="dri" aria-describedby="dri-desc" label="DRI" bind:value={d.participants.dri} />
   </Field>
 
   <Field label="Contributors" inputId="contributors">

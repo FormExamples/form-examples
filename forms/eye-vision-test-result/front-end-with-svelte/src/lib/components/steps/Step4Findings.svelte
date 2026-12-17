@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { CheckboxGroup, CheckboxInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
@@ -67,6 +67,7 @@
   >
     <Select
       id="retinopathyGrade"
+      aria-describedby="retinopathyGrade-desc"
       label="Diabetic-retinopathy grade"
       bind:value={d.retinopathyGrade}
     >

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { DateInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import { resultStore } from '#lib/stores/result.svelte.js';
@@ -27,6 +27,7 @@
   >
     <TextInput
       id="patientNhsNumber"
+      aria-describedby="patientNhsNumber-desc"
       label="NHS number"
       placeholder="e.g. 943 476 5919"
       bind:value={d.patientNhsNumber}

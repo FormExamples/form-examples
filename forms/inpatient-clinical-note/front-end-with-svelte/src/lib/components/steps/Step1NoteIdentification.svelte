@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
   import * as options from '#lib/config/options.js';
@@ -22,7 +22,13 @@
     required
     inputId="header-noteType"
   >
-    <Select id="header-noteType" label="Note type" required bind:value={h.noteType}>
+    <Select
+      id="header-noteType"
+      aria-describedby="header-noteType-desc"
+      label="Note type"
+      required
+      bind:value={h.noteType}
+    >
       <option value="">— Select —</option>
       {#each options.noteType as o (o.value)}
         <option value={o.value}>{o.label}</option>
@@ -38,6 +44,7 @@
   >
     <TextInput
       id="header-noteAt"
+      aria-describedby="header-noteAt-desc"
       label="Date and time of the note"
       type="datetime-local"
       class="date-input"
@@ -145,6 +152,7 @@
     >
       <TextInput
         id="header-procedurePerformed"
+        aria-describedby="header-procedurePerformed-desc"
         label="Procedure performed"
         placeholder="e.g. Ascitic drain insertion"
         bind:value={h.procedurePerformed}

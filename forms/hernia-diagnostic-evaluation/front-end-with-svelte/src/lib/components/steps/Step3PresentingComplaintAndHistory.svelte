@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -121,6 +121,7 @@
   >
     <TextInput
       id="history-priorHerniaRepairSite"
+      aria-describedby="history-priorHerniaRepairSite-desc"
       label="Prior hernia repair site"
       bind:value={d.history.priorHerniaRepairSite}
     />

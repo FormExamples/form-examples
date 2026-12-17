@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
@@ -35,7 +35,12 @@
     inputId="specimenAdequacy"
     description="An inadequate specimen classifies the result as inconclusive."
   >
-    <Select id="specimenAdequacy" label="Specimen adequacy" bind:value={d.specimenAdequacy}>
+    <Select
+      id="specimenAdequacy"
+      aria-describedby="specimenAdequacy-desc"
+      label="Specimen adequacy"
+      bind:value={d.specimenAdequacy}
+    >
       <option value="">Select…</option>
       <option value="adequate">Adequate</option>
       <option value="suboptimal">Suboptimal</option>

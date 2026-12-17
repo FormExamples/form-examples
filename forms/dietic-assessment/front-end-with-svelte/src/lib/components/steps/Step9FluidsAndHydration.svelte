@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -48,6 +48,7 @@
   >
     <NumberInput
       id="hydration-alcoholUnitsPerWeek"
+      aria-describedby="hydration-alcoholUnitsPerWeek-desc"
       label="Alcohol (units/week)"
       min={0}
       max={300}

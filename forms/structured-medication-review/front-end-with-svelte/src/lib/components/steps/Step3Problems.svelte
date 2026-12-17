@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const p = assessment.data.problems;
@@ -20,6 +20,7 @@
   >
     <TextAreaInput
       id="problems-presentingProblems"
+      aria-describedby="problems-presentingProblems-desc"
       label="Presenting problems"
       rows={3}
       placeholder="e.g. Problematic polypharmacy, recent fall, dizziness"
@@ -48,6 +49,7 @@
   >
     <TextAreaInput
       id="problems-whatMattersToPatient"
+      aria-describedby="problems-whatMattersToPatient-desc"
       label="What matters to the patient"
       rows={3}
       placeholder="e.g. Wants to reduce the number of tablets and stay independent"

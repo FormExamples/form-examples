@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import { CheckboxGroup, CheckboxInput } from '@lilydesignsystem/svelte-headless';
@@ -41,7 +41,12 @@
   {/if}
 
   <Field label="ASA grade" inputId="asaGrade" description="ASA physical-status classification.">
-    <Select id="asaGrade" label="ASA grade" bind:value={d.asaGrade}>
+    <Select
+      id="asaGrade"
+      aria-describedby="asaGrade-desc"
+      label="ASA grade"
+      bind:value={d.asaGrade}
+    >
       <option value="">Select…</option>
       <option value="I">I — healthy</option>
       <option value="II">II — mild systemic disease</option>

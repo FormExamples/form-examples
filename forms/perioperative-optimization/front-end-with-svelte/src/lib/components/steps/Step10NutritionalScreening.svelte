@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -54,6 +54,7 @@
   >
     <TextInput
       id="nutrition-bmi"
+      aria-describedby="nutrition-bmi-desc"
       label="Body mass index"
       value={result.bmi === null ? '—' : `${result.bmi} kg/m²`}
       readonly
@@ -66,6 +67,7 @@
   >
     <TextInput
       id="nutrition-weightLossPercent"
+      aria-describedby="nutrition-weightLossPercent-desc"
       label="Unintentional weight loss"
       value={result.weightLossPercent === null ? '—' : `${result.weightLossPercent}%`}
       readonly
@@ -78,6 +80,7 @@
   >
     <Select
       id="nutrition-weightLossIsIntentional"
+      aria-describedby="nutrition-weightLossIsIntentional-desc"
       label="Was the weight loss intentional"
       bind:value={d.nutrition.weightLossIsIntentional}
     >

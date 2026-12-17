@@ -1,7 +1,7 @@
 <script lang="ts">
   import { store } from '#lib/stores/lpa.svelte.js';
   import PersonCard from '#lib/components/ui/PersonCard.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import TextareaInput from '#lib/components/ui/TextareaInput.svelte';
 </script>
 
@@ -29,7 +29,7 @@
         <PersonCard bind:person={store.data.replacementAttorneys[i].person} showBankruptcyFlags />
         <Field
           label="Step-in condition (optional)"
-          hint="When and how this replacement takes over."
+          description="When and how this replacement takes over."
         >
           <TextareaInput
             bind:value={store.data.replacementAttorneys[i].replacementStepInCondition}

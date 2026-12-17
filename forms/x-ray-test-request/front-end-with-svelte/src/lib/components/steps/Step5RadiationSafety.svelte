@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import { CheckboxGroup, CheckboxInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -16,7 +16,12 @@
     inputId="pregnancyStatus"
     description="IR(ME)R 2017 pregnancy procedure."
   >
-    <Select id="pregnancyStatus" label="Pregnancy status" bind:value={d.pregnancyStatus}>
+    <Select
+      id="pregnancyStatus"
+      aria-describedby="pregnancyStatus-desc"
+      label="Pregnancy status"
+      bind:value={d.pregnancyStatus}
+    >
       <option value="">Select…</option>
       <option value="not-applicable">Not applicable</option>
       <option value="not-pregnant">Not pregnant</option>
@@ -42,6 +47,7 @@
   >
     <TextAreaInput
       id="irMeRJustification"
+      aria-describedby="irMeRJustification-desc"
       label="IR(ME)R justification"
       rows={3}
       placeholder="Why the clinical benefit outweighs the radiation detriment…"

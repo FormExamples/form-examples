@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -79,6 +79,7 @@
   >
     <TextInput
       id="professionals-doctor2Name"
+      aria-describedby="professionals-doctor2Name-desc"
       label="Doctor 2 — name"
       placeholder="Second medical practitioner"
       bind:value={p.doctor2Name}
@@ -113,6 +114,7 @@
   >
     <TextInput
       id="professionals-doctor2ExaminedAt"
+      aria-describedby="professionals-doctor2ExaminedAt-desc"
       label="Doctor 2 — examined at"
       type="datetime-local"
       class="date-input"
@@ -127,6 +129,7 @@
   >
     <Select
       id="professionals-priorAcquaintance"
+      aria-describedby="professionals-priorAcquaintance-desc"
       label="Prior acquaintance with the patient?"
       bind:value={p.priorAcquaintance}
     >

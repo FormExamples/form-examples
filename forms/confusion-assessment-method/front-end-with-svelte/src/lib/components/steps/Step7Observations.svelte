@@ -3,7 +3,7 @@
   import { calculateCamGrade } from '#lib/engine/cam-grader.js';
   import { classificationLabel, classificationColor } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
   import { CheckboxInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -24,6 +24,7 @@
   >
     <Select
       id="observations-motoricSubtype"
+      aria-describedby="observations-motoricSubtype-desc"
       label="Psychomotor (motoric) subtype"
       bind:value={o.motoricSubtype}
     >

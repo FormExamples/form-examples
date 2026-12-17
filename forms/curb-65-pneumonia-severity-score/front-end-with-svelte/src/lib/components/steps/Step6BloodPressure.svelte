@@ -3,7 +3,7 @@
   import { calculateCurb65Grade } from '#lib/engine/curb65-grader.js';
   import { pointColor } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
 
   const b = assessment.data.bloodPressure;
@@ -23,6 +23,7 @@
   >
     <NumberInput
       id="bloodPressure-systolicBp"
+      aria-describedby="bloodPressure-systolicBp-desc"
       label="Systolic blood pressure"
       min={0}
       max={300}
@@ -38,6 +39,7 @@
   >
     <NumberInput
       id="bloodPressure-diastolicBp"
+      aria-describedby="bloodPressure-diastolicBp-desc"
       label="Diastolic blood pressure"
       min={0}
       max={200}

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -40,7 +40,12 @@
     description="A valid referral needs consent given, or a lawful basis to share without it."
     inputId="consent-consentStatus"
   >
-    <Select id="consent-consentStatus" label="Consent status" bind:value={c.consentStatus}>
+    <Select
+      id="consent-consentStatus"
+      aria-describedby="consent-consentStatus-desc"
+      label="Consent status"
+      bind:value={c.consentStatus}
+    >
       <option value="">— Select —</option>
       <option value="given">Consent given</option>
       <option value="refused">Consent refused</option>

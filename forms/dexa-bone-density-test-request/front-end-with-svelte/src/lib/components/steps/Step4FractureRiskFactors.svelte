@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -21,6 +21,7 @@
   >
     <NumberInput
       id="fraxMajorFracturePercent"
+      aria-describedby="fraxMajorFracturePercent-desc"
       label="FRAX 10-year major-fracture probability (%)"
       min={0}
       max={100}
@@ -73,6 +74,7 @@
   >
     <NumberInput
       id="weightKg"
+      aria-describedby="weightKg-desc"
       label="Weight (kg)"
       min={0}
       max={400}

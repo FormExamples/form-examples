@@ -2,7 +2,7 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateGraceGrade } from '#lib/engine/grace-grader.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
 
   const h = assessment.data.haemodynamics;
@@ -22,6 +22,7 @@
   >
     <NumberInput
       id="haemodynamics-heartRate"
+      aria-describedby="haemodynamics-heartRate-desc"
       label="Heart rate (beats/min)"
       min={0}
       max={300}
@@ -45,6 +46,7 @@
   >
     <NumberInput
       id="haemodynamics-systolicBloodPressure"
+      aria-describedby="haemodynamics-systolicBloodPressure-desc"
       label="Systolic blood pressure (mmHg)"
       min={0}
       max={300}

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import Select from '#lib/components/ui/Select.svelte';
@@ -28,6 +28,7 @@
   >
     <NumberInput
       id="rangeOfMotion-extensionDeficitDegrees"
+      aria-describedby="rangeOfMotion-extensionDeficitDegrees-desc"
       label="Extension deficit (degrees)"
       min={0}
       max={90}
@@ -56,6 +57,7 @@
   >
     <NumberInput
       id="rangeOfMotion-fixedFlexionDeformityDegrees"
+      aria-describedby="rangeOfMotion-fixedFlexionDeformityDegrees-desc"
       label="Fixed flexion deformity (degrees)"
       min={0}
       max={90}

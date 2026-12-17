@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { CheckboxGroup, CheckboxInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import { requestStore } from '#lib/stores/result.svelte.js';
@@ -67,6 +67,7 @@
   >
     <TextAreaInput
       id="tasksSituationsAffected"
+      aria-describedby="tasksSituationsAffected-desc"
       label="Tasks and situations affected"
       rows={3}
       placeholder="e.g. Open-plan office is distracting during focused work; long written briefs are hard to process…"
@@ -81,6 +82,7 @@
   >
     <TextAreaInput
       id="workerStrengths"
+      aria-describedby="workerStrengths-desc"
       label="Worker strengths"
       rows={3}
       placeholder="e.g. Strong pattern recognition, creative problem solving, deep focus on detailed work…"

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import Select from '#lib/components/ui/Select.svelte';
@@ -18,7 +18,15 @@
     inputId="suvMax"
     description="Maximum standardised uptake value of the most-avid reference lesion."
   >
-    <NumberInput id="suvMax" label="SUVmax" min={0} max={1000} step={0.1} bind:value={d.suvMax} />
+    <NumberInput
+      id="suvMax"
+      aria-describedby="suvMax-desc"
+      label="SUVmax"
+      min={0}
+      max={1000}
+      step={0.1}
+      bind:value={d.suvMax}
+    />
   </Field>
 
   <Field
@@ -28,6 +36,7 @@
   >
     <NumberInput
       id="largestLesionSizeMm"
+      aria-describedby="largestLesionSizeMm-desc"
       label="Largest lesion size (mm)"
       min={0}
       max={2000}
@@ -51,7 +60,12 @@
     inputId="treatmentResponse"
     description="Metabolic response category (maps onto PERCIST)."
   >
-    <Select id="treatmentResponse" label="Treatment response" bind:value={d.treatmentResponse}>
+    <Select
+      id="treatmentResponse"
+      aria-describedby="treatmentResponse-desc"
+      label="Treatment response"
+      bind:value={d.treatmentResponse}
+    >
       <option value="">Select…</option>
       <option value="complete">Complete metabolic response</option>
       <option value="partial">Partial metabolic response</option>

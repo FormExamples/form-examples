@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
 
   const l = assessment.data.laboratoryResults;
@@ -17,6 +17,7 @@
   >
     <NumberInput
       id="serumTryptase"
+      aria-describedby="serumTryptase-desc"
       label="Serum Tryptase"
       min={0}
       max={200}
@@ -32,6 +33,7 @@
   >
     <NumberInput
       id="histamine"
+      aria-describedby="histamine-desc"
       label="Plasma Histamine"
       min={0}
       max={50}
@@ -47,6 +49,7 @@
   >
     <NumberInput
       id="prostaglandinD2"
+      aria-describedby="prostaglandinD2-desc"
       label="Prostaglandin D2"
       min={0}
       max={50}
@@ -62,6 +65,7 @@
   >
     <NumberInput
       id="chromograninA"
+      aria-describedby="chromograninA-desc"
       label="Chromogranin A"
       min={0}
       max={500}

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import Select from '#lib/components/ui/Select.svelte';
@@ -58,6 +58,7 @@
   >
     <NumberInput
       id="identification-weightKg"
+      aria-describedby="identification-weightKg-desc"
       label="Weight (kg)"
       min={0}
       step="any"
@@ -149,6 +150,7 @@
   >
     <Select
       id="identification-anaestheticTechnique"
+      aria-describedby="identification-anaestheticTechnique-desc"
       label="Anaesthetic technique"
       required
       bind:value={c.anaestheticTechnique}

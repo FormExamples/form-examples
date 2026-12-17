@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const pr = assessment.data.preferences;
@@ -17,6 +17,7 @@
   >
     <TextAreaInput
       id="preferences-whatMatters"
+      aria-describedby="preferences-whatMatters-desc"
       label="What matters to the person"
       rows={3}
       placeholder="e.g. Wishes to remain at home; fears breathlessness."

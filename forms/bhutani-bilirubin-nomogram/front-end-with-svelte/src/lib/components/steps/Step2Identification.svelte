@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -42,6 +42,7 @@
   >
     <TextInput
       id="identification-bornAt"
+      aria-describedby="identification-bornAt-desc"
       label="Date and time of birth"
       type="datetime-local"
       class="date-input"
@@ -57,6 +58,7 @@
   >
     <NumberInput
       id="identification-gestationalAgeWeeks"
+      aria-describedby="identification-gestationalAgeWeeks-desc"
       label="Gestational age at birth"
       min={22}
       max={44}

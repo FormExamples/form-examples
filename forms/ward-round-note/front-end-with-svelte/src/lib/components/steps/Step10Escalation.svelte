@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -21,6 +21,7 @@
   >
     <Select
       id="escalation-escalationStatus"
+      aria-describedby="escalation-escalationStatus-desc"
       label="Escalation / ceiling-of-care status"
       bind:value={e.escalationStatus}
     >
@@ -64,6 +65,7 @@
   >
     <Select
       id="escalation-dischargeNotEstimable"
+      aria-describedby="escalation-dischargeNotEstimable-desc"
       label="Discharge date not yet estimable?"
       bind:value={e.dischargeNotEstimable}
     >

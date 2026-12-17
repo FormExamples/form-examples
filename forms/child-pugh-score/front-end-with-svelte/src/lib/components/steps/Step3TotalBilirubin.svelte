@@ -3,7 +3,7 @@
   import { bilirubinPoints } from '#lib/engine/child-pugh-rules.js';
   import { formatPoint } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
 
   const b = assessment.data.bilirubin;
@@ -23,6 +23,7 @@
   >
     <NumberInput
       id="bilirubin-totalBilirubin"
+      aria-describedby="bilirubin-totalBilirubin-desc"
       label="Measured total bilirubin"
       min={0}
       max={1000}

@@ -3,7 +3,7 @@
   import { calculateCorrectedCalcium } from '#lib/engine/calcium-calculator.js';
   import { classificationColor, classificationLabel, formatCalcium } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
 
   const a = assessment.data.albumin;
@@ -23,6 +23,7 @@
   >
     <NumberInput
       id="albumin-albumin"
+      aria-describedby="albumin-albumin-desc"
       label="Measured serum albumin"
       min={0}
       max={100}

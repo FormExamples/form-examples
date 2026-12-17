@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import MedicationEntry from '#lib/components/ui/MedicationEntry.svelte';
   import AllergyEntry from '#lib/components/ui/AllergyEntry.svelte';
@@ -109,6 +109,7 @@
   >
     <TextAreaInput
       id="otherTreatments"
+      aria-describedby="otherTreatments-desc"
       label="Other Treatments"
       rows={3}
       bind:value={tx.otherTreatments}

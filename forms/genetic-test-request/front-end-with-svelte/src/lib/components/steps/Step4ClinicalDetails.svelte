@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import {
     CheckboxGroup,
@@ -25,6 +25,7 @@
   >
     <TextAreaInput
       id="clinicalDetails"
+      aria-describedby="clinicalDetails-desc"
       label="Clinical details / phenotype"
       rows={3}
       placeholder="Clinical details and phenotype…"
@@ -48,6 +49,7 @@
   >
     <TextAreaInput
       id="familyHistory"
+      aria-describedby="familyHistory-desc"
       label="Family history"
       rows={3}
       placeholder="Relevant family history / pedigree summary…"

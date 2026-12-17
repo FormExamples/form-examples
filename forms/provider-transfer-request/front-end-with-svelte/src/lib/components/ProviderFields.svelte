@@ -3,7 +3,7 @@
   // (receiving). The `provider` object is a live `$state` proxy reference from
   // the store, so binding its fields mutates the store directly.
   import type { ProviderDetails } from '#lib/engine/types.js';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
 

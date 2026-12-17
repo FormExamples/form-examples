@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -52,6 +52,7 @@
   >
     <TextInput
       id="context-activePhaseStartAt"
+      aria-describedby="context-activePhaseStartAt-desc"
       label="Active phase started at"
       type="datetime-local"
       class="date-input"

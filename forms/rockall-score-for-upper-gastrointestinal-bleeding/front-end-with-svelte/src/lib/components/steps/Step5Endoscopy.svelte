@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -46,7 +46,12 @@
       description="Mallory-Weiss / no lesion &rarr; 0, all other &rarr; 1, upper GI malignancy &rarr; 2."
       inputId="endoscopy-diagnosis"
     >
-      <Select id="endoscopy-diagnosis" label="Endoscopic diagnosis" bind:value={e.diagnosis}>
+      <Select
+        id="endoscopy-diagnosis"
+        aria-describedby="endoscopy-diagnosis-desc"
+        label="Endoscopic diagnosis"
+        bind:value={e.diagnosis}
+      >
         <option value="">— Select —</option>
         <option value="mallory-weiss-or-none">Mallory-Weiss tear or no lesion / no stigmata</option>
         <option value="all-other">All other diagnoses</option>
@@ -61,6 +66,7 @@
     >
       <Select
         id="endoscopy-stigmata"
+        aria-describedby="endoscopy-stigmata-desc"
         label="Stigmata of recent haemorrhage"
         bind:value={e.stigmata}
       >

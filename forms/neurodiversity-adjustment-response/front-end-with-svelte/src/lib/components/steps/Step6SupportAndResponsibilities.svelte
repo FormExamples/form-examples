@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import {
     CheckboxGroup,
@@ -42,6 +42,7 @@
   >
     <TextAreaInput
       id="supportResourcesDetail"
+      aria-describedby="supportResourcesDetail-desc"
       label="Support resources"
       rows={3}
       placeholder="e.g. Equipment ordered via facilities; £300 budget approved…"
@@ -56,6 +57,7 @@
   >
     <TextAreaInput
       id="responsibilitiesDetail"
+      aria-describedby="responsibilitiesDetail-desc"
       label="Responsibilities"
       rows={3}
       placeholder="e.g. Line manager to arrange the desk move; IT to supply the headphones…"
@@ -70,6 +72,7 @@
   >
     <TextInput
       id="pointOfContact"
+      aria-describedby="pointOfContact-desc"
       label="Point of contact"
       placeholder="e.g. Priya Shah (line manager)"
       bind:value={d.pointOfContact}

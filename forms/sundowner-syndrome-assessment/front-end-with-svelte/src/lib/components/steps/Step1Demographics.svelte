@@ -2,7 +2,7 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateAge } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, RadioGroup, TextInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
 
@@ -36,7 +36,14 @@
       <DateInput id="dob" label="Date of birth" required bind:value={d.dateOfBirth} />
     </Field>
     <Field label="Age (years)" description="Auto-calculated, or override" inputId="ageYears">
-      <NumberInput id="ageYears" label="Age" min={0} max={130} bind:value={d.ageYears} />
+      <NumberInput
+        id="ageYears"
+        aria-describedby="ageYears-desc"
+        label="Age"
+        min={0}
+        max={130}
+        bind:value={d.ageYears}
+      />
     </Field>
     <Field label="Sex" required>
       <RadioGroup label="Sex">
@@ -62,7 +69,12 @@
     description="e.g. Alzheimer's disease, vascular dementia"
     inputId="primaryDiagnosis"
   >
-    <TextInput id="primaryDiagnosis" label="Primary diagnosis" bind:value={d.primaryDiagnosis} />
+    <TextInput
+      id="primaryDiagnosis"
+      aria-describedby="primaryDiagnosis-desc"
+      label="Primary diagnosis"
+      bind:value={d.primaryDiagnosis}
+    />
   </Field>
 
   <Field
@@ -70,7 +82,12 @@
     description="e.g. home, residential care, hospital ward"
     inputId="careSetting"
   >
-    <TextInput id="careSetting" label="Care setting" bind:value={d.careSetting} />
+    <TextInput
+      id="careSetting"
+      aria-describedby="careSetting-desc"
+      label="Care setting"
+      bind:value={d.careSetting}
+    />
   </Field>
 </Fieldset>
 

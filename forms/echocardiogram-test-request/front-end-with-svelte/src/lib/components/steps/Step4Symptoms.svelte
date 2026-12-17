@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import { CheckboxGroup, CheckboxInput } from '@lilydesignsystem/svelte-headless';
@@ -37,7 +37,12 @@
     inputId="nyhaClass"
     description="New York Heart Association class for breathlessness."
   >
-    <Select id="nyhaClass" label="NYHA functional class" bind:value={d.nyhaClass}>
+    <Select
+      id="nyhaClass"
+      aria-describedby="nyhaClass-desc"
+      label="NYHA functional class"
+      bind:value={d.nyhaClass}
+    >
       <option value="">Select…</option>
       <option value="i">Class I — no limitation</option>
       <option value="ii">Class II — slight limitation</option>

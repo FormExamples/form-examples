@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -16,7 +16,12 @@
     description="No insight alongside another risk flag raises a lack-of-insight flag."
     inputId="insight-insightLevel"
   >
-    <Select id="insight-insightLevel" label="Insight into illness" bind:value={i.insightLevel}>
+    <Select
+      id="insight-insightLevel"
+      aria-describedby="insight-insightLevel-desc"
+      label="Insight into illness"
+      bind:value={i.insightLevel}
+    >
       <option value="">— Select —</option>
       <option value="full">Full</option>
       <option value="partial">Partial</option>

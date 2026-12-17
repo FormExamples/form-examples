@@ -3,7 +3,7 @@
   import { calculateCurb65Grade } from '#lib/engine/curb65-grader.js';
   import { riskBandLabel, riskBandColor, scoreVariantLabel } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
@@ -40,6 +40,7 @@
   >
     <Select
       id="disposition-clinicianOverrideBand"
+      aria-describedby="disposition-clinicianOverrideBand-desc"
       label="Clinician override — final risk band"
       bind:value={d.clinicianOverrideBand}
     >

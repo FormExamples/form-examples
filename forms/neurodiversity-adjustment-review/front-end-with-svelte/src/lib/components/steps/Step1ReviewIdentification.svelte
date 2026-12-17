@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { DateInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
@@ -86,7 +86,12 @@
   </Field>
 
   <Field label="Review date" inputId="reviewDate" description="Date the review took place.">
-    <DateInput id="reviewDate" label="Review date" bind:value={d.reviewDate} />
+    <DateInput
+      id="reviewDate"
+      aria-describedby="reviewDate-desc"
+      label="Review date"
+      bind:value={d.reviewDate}
+    />
   </Field>
 
   <Field
@@ -94,6 +99,11 @@
     inputId="nextReviewDate"
     description="ACAS advises reviewing adjustments regularly — set the next review date."
   >
-    <DateInput id="nextReviewDate" label="Next review date" bind:value={d.nextReviewDate} />
+    <DateInput
+      id="nextReviewDate"
+      aria-describedby="nextReviewDate-desc"
+      label="Next review date"
+      bind:value={d.nextReviewDate}
+    />
   </Field>
 </Fieldset>

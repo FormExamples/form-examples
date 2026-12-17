@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import { DateInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -61,6 +61,7 @@
   >
     <TextAreaInput
       id="clinicalQuestion"
+      aria-describedby="clinicalQuestion-desc"
       label="Specific clinical question"
       rows={3}
       placeholder="e.g. Assess LV function in suspected heart failure…"
@@ -94,7 +95,12 @@
     inputId="previousEcho"
     description="Has the patient had a previous echocardiogram?"
   >
-    <Select id="previousEcho" label="Previous echo" bind:value={d.previousEcho}>
+    <Select
+      id="previousEcho"
+      aria-describedby="previousEcho-desc"
+      label="Previous echo"
+      bind:value={d.previousEcho}
+    >
       <option value="">Select…</option>
       <option value="none">No previous echo</option>
       <option value="yes">Yes — previous echo performed</option>
@@ -114,6 +120,7 @@
   >
     <NumberInput
       id="ejectionFractionKnown"
+      aria-describedby="ejectionFractionKnown-desc"
       label="Known ejection fraction (%)"
       min={0}
       max={100}

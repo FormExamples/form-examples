@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup, TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const i = assessment.data.informed;
@@ -50,6 +50,7 @@
   >
     <TextAreaInput
       id="informed-previousSafeguardingHistory"
+      aria-describedby="informed-previousSafeguardingHistory-desc"
       label="Previous safeguarding history"
       rows={3}
       placeholder="Any known prior safeguarding involvement."

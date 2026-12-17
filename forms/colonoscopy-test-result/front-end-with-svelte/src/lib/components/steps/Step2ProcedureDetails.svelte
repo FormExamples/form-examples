@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import { CheckboxGroup, CheckboxInput } from '@lilydesignsystem/svelte-headless';
@@ -26,7 +26,12 @@
     inputId="extentReached"
     description="Caecal / terminal-ileal intubation is the completeness key performance indicator."
   >
-    <Select id="extentReached" label="Extent reached" bind:value={d.extentReached}>
+    <Select
+      id="extentReached"
+      aria-describedby="extentReached-desc"
+      label="Extent reached"
+      bind:value={d.extentReached}
+    >
       <option value="">Select…</option>
       <option value="caecum">Caecum</option>
       <option value="terminal-ileum">Terminal ileum</option>

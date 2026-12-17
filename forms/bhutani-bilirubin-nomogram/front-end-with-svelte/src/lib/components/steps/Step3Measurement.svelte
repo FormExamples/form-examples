@@ -3,7 +3,7 @@
   import { gradeBhutani } from '#lib/engine/bhutani-grader.js';
   import { riskZoneColor, riskZoneLabel, gestationBandLabel } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
 
@@ -25,6 +25,7 @@
   >
     <NumberInput
       id="measurement-ageHours"
+      aria-describedby="measurement-ageHours-desc"
       label="Age at measurement"
       min={0}
       max={168}
@@ -42,6 +43,7 @@
   >
     <NumberInput
       id="measurement-totalSerumBilirubinUmolL"
+      aria-describedby="measurement-totalSerumBilirubinUmolL-desc"
       label="Total serum bilirubin"
       min={0}
       max={800}

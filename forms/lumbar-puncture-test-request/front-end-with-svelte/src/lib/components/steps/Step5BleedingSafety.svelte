@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { CheckboxGroup, CheckboxInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -65,7 +65,14 @@
   {/if}
 
   <Field label="INR" inputId="inr" description="LP generally avoided / delayed if INR > 1.5.">
-    <NumberInput id="inr" label="INR" min={0} step="0.1" bind:value={d.inr} />
+    <NumberInput
+      id="inr"
+      aria-describedby="inr-desc"
+      label="INR"
+      min={0}
+      step="0.1"
+      bind:value={d.inr}
+    />
   </Field>
 
   <Field
@@ -75,6 +82,7 @@
   >
     <NumberInput
       id="plateletCount"
+      aria-describedby="plateletCount-desc"
       label="Platelet count"
       min={0}
       step="1"

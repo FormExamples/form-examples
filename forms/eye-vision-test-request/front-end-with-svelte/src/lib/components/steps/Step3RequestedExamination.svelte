@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -30,7 +30,13 @@
   </Field>
 
   <Field label="Laterality" inputId="laterality" required description="Which eye(s) to examine.">
-    <Select id="laterality" label="Laterality" bind:value={d.laterality} required>
+    <Select
+      id="laterality"
+      aria-describedby="laterality-desc"
+      label="Laterality"
+      bind:value={d.laterality}
+      required
+    >
       <option value="">Select…</option>
       <option value="right">Right eye</option>
       <option value="left">Left eye</option>

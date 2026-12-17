@@ -1,7 +1,7 @@
 <script lang="ts">
   // LikertField — a 5-point satisfaction rating built from the Lily RadioGroup
   // + radio-input contract. Binds a `number | null` value (null = unrated).
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup } from '@lilydesignsystem/svelte-headless';
 
   let {

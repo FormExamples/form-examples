@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import Select from '#lib/components/ui/Select.svelte';
@@ -21,6 +21,7 @@
   >
     <NumberInput
       id="pureToneAverageRightDb"
+      aria-describedby="pureToneAverageRightDb-desc"
       label="Pure-tone average — right ear (dB HL)"
       min={-10}
       max={130}
@@ -36,6 +37,7 @@
   >
     <NumberInput
       id="pureToneAverageLeftDb"
+      aria-describedby="pureToneAverageLeftDb-desc"
       label="Pure-tone average — left ear (dB HL)"
       min={-10}
       max={130}

@@ -3,7 +3,7 @@
   import { calculateGcsGrade } from '#lib/engine/gcs-grader.js';
   import { severityBandLabel, severityBandColor } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const n = assessment.data.note;

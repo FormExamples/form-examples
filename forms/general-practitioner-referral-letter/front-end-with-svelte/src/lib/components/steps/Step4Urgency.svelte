@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
 
@@ -25,7 +25,13 @@
     required
     inputId="urgencyInfo-urgency"
   >
-    <Select id="urgencyInfo-urgency" label="Urgency" required bind:value={u.urgency}>
+    <Select
+      id="urgencyInfo-urgency"
+      aria-describedby="urgencyInfo-urgency-desc"
+      label="Urgency"
+      required
+      bind:value={u.urgency}
+    >
       <option value="">— Select —</option>
       <option value="routine">Routine</option>
       <option value="urgent">Urgent</option>
@@ -42,6 +48,7 @@
     >
       <TextAreaInput
         id="urgencyInfo-urgencyReason"
+        aria-describedby="urgencyInfo-urgencyReason-desc"
         label="Reason for urgency"
         rows={2}
         placeholder="Why this referral is urgent."

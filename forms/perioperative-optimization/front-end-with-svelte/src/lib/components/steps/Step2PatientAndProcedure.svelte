@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { DateInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -35,7 +35,12 @@
     inputId="patient-sex"
     description="Sets the sex-specific haemoglobin and AUDIT-C thresholds."
   >
-    <Select id="patient-sex" label="Sex" bind:value={d.patient.sex}>
+    <Select
+      id="patient-sex"
+      aria-describedby="patient-sex-desc"
+      label="Sex"
+      bind:value={d.patient.sex}
+    >
       <option value="">— Select —</option>
       {#each OPTIONS.sex as option (option.value)}
         <option value={option.value}>{option.label}</option>
@@ -85,6 +90,7 @@
   >
     <DateInput
       id="procedure-plannedSurgeryDate"
+      aria-describedby="procedure-plannedSurgeryDate-desc"
       label="Planned surgery date"
       bind:value={d.procedure.plannedSurgeryDate}
     />

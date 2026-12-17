@@ -1,6 +1,6 @@
 <script lang="ts">
   import { store } from '#lib/stores/lpa.svelte.js';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import RadioGroup from '#lib/components/ui/RadioGroup.svelte';
   import TextareaInput from '#lib/components/ui/TextareaInput.svelte';
 
@@ -32,7 +32,7 @@
     <div class="mt-3">
       <Field
         label="Which decisions are joint?"
-        hint="Brief summary; long lists continue on LPC sheet 2."
+        description="Brief summary; long lists continue on LPC sheet 2."
       >
         <TextareaInput bind:value={store.data.decisionModeMixedText} rows={4} maxlength={2000} />
       </Field>

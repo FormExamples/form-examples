@@ -3,7 +3,7 @@
   import { calculateFourATGrade } from '#lib/engine/fourat-grader.js';
   import { pointColor } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -46,6 +46,7 @@
   >
     <Select
       id="item4-acuteChangeSource"
+      aria-describedby="item4-acuteChangeSource-desc"
       label="Information source"
       bind:value={i.acuteChangeSource}
     >

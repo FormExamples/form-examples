@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { Button, DateInput, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
   import RowCard from '#lib/components/ui/RowCard.svelte';
@@ -33,6 +33,7 @@
   >
     <TextAreaInput
       id="planning-plan"
+      aria-describedby="planning-plan-desc"
       label="Management plan"
       rows={4}
       placeholder="e.g. Continue IV co-amoxiclav, day 3 of 5. Repeat bloods in the morning."
@@ -126,6 +127,7 @@
   >
     <TextAreaInput
       id="planning-escalationAction"
+      aria-describedby="planning-escalationAction-desc"
       label="Escalation action taken"
       rows={2}
       placeholder="e.g. Discussed with the medical registrar at 14:20."
@@ -138,7 +140,12 @@
     description="Required alongside the escalation status to document this component."
     inputId="planning-ceilingOfCare"
   >
-    <Select id="planning-ceilingOfCare" label="Ceiling of care" bind:value={s.ceilingOfCare}>
+    <Select
+      id="planning-ceilingOfCare"
+      aria-describedby="planning-ceilingOfCare-desc"
+      label="Ceiling of care"
+      bind:value={s.ceilingOfCare}
+    >
       <option value="">— Select —</option>
       {#each options.ceilingOfCare as o (o.value)}
         <option value={o.value}>{o.label}</option>

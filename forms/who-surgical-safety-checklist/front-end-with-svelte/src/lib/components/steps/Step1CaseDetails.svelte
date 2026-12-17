@@ -1,7 +1,7 @@
 <script lang="ts">
   import { store } from '#lib/stores/checklist.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -73,7 +73,12 @@
     description="Drives the 7 ml/kg blood-loss threshold."
     inputId="isPaediatric"
   >
-    <Select id="isPaediatric" label="Paediatric patient?" bind:value={c.isPaediatric}>
+    <Select
+      id="isPaediatric"
+      aria-describedby="isPaediatric-desc"
+      label="Paediatric patient?"
+      bind:value={c.isPaediatric}
+    >
       <option value="">-- Select --</option>
       <option value="yes">Yes</option>
       <option value="no">No</option>
@@ -99,6 +104,7 @@
   >
     <TextAreaInput
       id="abandonedReason"
+      aria-describedby="abandonedReason-desc"
       label="Abandoned reason"
       rows={2}
       bind:value={c.abandonedReason}

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
 
   const s = assessment.data.sodium;
@@ -20,6 +20,7 @@
   >
     <NumberInput
       id="sodium-sodium"
+      aria-describedby="sodium-sodium-desc"
       label="Serum sodium"
       min={100}
       max={170}

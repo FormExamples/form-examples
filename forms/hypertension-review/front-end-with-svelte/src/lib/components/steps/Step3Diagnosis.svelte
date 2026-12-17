@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -24,7 +24,12 @@
     description="Holds the clinic target at 140/90."
     inputId="diagnosis-type2Diabetes"
   >
-    <Select id="diagnosis-type2Diabetes" label="Type 2 diabetes" bind:value={d.type2Diabetes}>
+    <Select
+      id="diagnosis-type2Diabetes"
+      aria-describedby="diagnosis-type2Diabetes-desc"
+      label="Type 2 diabetes"
+      bind:value={d.type2Diabetes}
+    >
       <option value="">— Select —</option>
       <option value="yes">Yes</option>
       <option value="no">No</option>
@@ -38,6 +43,7 @@
   >
     <Select
       id="diagnosis-chronicKidneyDisease"
+      aria-describedby="diagnosis-chronicKidneyDisease-desc"
       label="Chronic kidney disease (CKD)"
       bind:value={d.chronicKidneyDisease}
     >

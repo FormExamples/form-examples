@@ -3,7 +3,7 @@
   import { calculateParkland } from '#lib/engine/parkland-grader.js';
   import { formatVolume } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -24,6 +24,7 @@
   >
     <NumberInput
       id="burn-tbsaPercent"
+      aria-describedby="burn-tbsaPercent-desc"
       label="%TBSA burned"
       min={0}
       max={100}

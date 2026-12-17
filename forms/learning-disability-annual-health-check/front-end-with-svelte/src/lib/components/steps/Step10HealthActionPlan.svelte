@@ -3,7 +3,7 @@
   import { calculateHealthCheckGrade } from '#lib/engine/ld-health-check-grader.js';
   import { statusLabel, statusColor, healthActionPlanColor } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
   import Badge from '#lib/components/ui/Badge.svelte';

@@ -2,7 +2,7 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import type { Eq5dResponse } from '#lib/engine/types.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import ScaleItemField from './ScaleItemField.svelte';
 
@@ -89,6 +89,7 @@
   >
     <NumberInput
       id="eq5d-vasScore"
+      aria-describedby="eq5d-vasScore-desc"
       label="EQ VAS — your own health state today"
       min={0}
       max={100}

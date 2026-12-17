@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -18,6 +18,7 @@
   >
     <NumberInput
       id="clinicBp-clinicSystolic"
+      aria-describedby="clinicBp-clinicSystolic-desc"
       label="Clinic systolic (mmHg)"
       min={50}
       max={300}
@@ -34,6 +35,7 @@
   >
     <NumberInput
       id="clinicBp-clinicDiastolic"
+      aria-describedby="clinicBp-clinicDiastolic-desc"
       label="Clinic diastolic (mmHg)"
       min={30}
       max={200}
@@ -50,6 +52,7 @@
   >
     <Select
       id="clinicBp-posturalDrop"
+      aria-describedby="clinicBp-posturalDrop-desc"
       label="Symptomatic postural drop (20 mmHg systolic or more)"
       bind:value={c.posturalDrop}
     >

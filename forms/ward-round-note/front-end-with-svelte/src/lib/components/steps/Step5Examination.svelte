@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import Select from '#lib/components/ui/Select.svelte';
@@ -32,6 +32,7 @@
   >
     <NumberInput
       id="examination-news2Total"
+      aria-describedby="examination-news2Total-desc"
       label="Latest NEWS2 total"
       min={0}
       max={25}
@@ -48,6 +49,7 @@
   >
     <Select
       id="examination-news2SingleParamThree"
+      aria-describedby="examination-news2SingleParamThree-desc"
       label="Any single NEWS2 parameter scoring 3?"
       bind:value={e.news2SingleParamThree}
     >
@@ -64,6 +66,7 @@
   >
     <Select
       id="examination-observationTrend"
+      aria-describedby="examination-observationTrend-desc"
       label="Observation trend"
       bind:value={e.observationTrend}
     >

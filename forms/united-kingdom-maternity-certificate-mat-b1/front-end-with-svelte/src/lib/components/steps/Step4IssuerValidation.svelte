@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import {
     DateInput,
     RadioGroup,
@@ -147,6 +147,7 @@
   >
     <TextInput
       id="certificateNumber"
+      aria-describedby="certificateNumber-desc"
       label="Pre-printed unique certificate number"
       required
       bind:value={issuer.certificateNumber}

@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Address } from '#lib/types.js';
-  import Field from './Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import TextInput from './TextInput.svelte';
 
   let { address = $bindable() }: { address: Address } = $props();

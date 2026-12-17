@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { Button, DateInput, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
   import RowCard from '#lib/components/ui/RowCard.svelte';
@@ -33,6 +33,7 @@
   >
     <Select
       id="medications-noMedicationChanges"
+      aria-describedby="medications-noMedicationChanges-desc"
       label="No medication changes?"
       bind:value={s.noMedicationChanges}
     >
@@ -50,6 +51,7 @@
   >
     <Select
       id="medications-allergyChecked"
+      aria-describedby="medications-allergyChecked-desc"
       label="Allergy status checked?"
       bind:value={s.allergyChecked}
     >
@@ -80,6 +82,7 @@
   >
     <Select
       id="medications-antimicrobialReviewStatus"
+      aria-describedby="medications-antimicrobialReviewStatus-desc"
       label="Antimicrobial review"
       bind:value={s.antimicrobialReviewStatus}
     >

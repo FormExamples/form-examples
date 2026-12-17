@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -30,6 +30,7 @@
   >
     <Select
       id="screening-noNutritionalIntakeOver5Days"
+      aria-describedby="screening-noNutritionalIntakeOver5Days-desc"
       label="No nutritional intake, or unlikely intake, for more than 5 days"
       bind:value={d.screening.noNutritionalIntakeOver5Days}
     >
@@ -46,6 +47,7 @@
   >
     <NumberInput
       id="screening-daysOfNegligibleIntake"
+      aria-describedby="screening-daysOfNegligibleIntake-desc"
       label="Days of negligible intake"
       min={0}
       max={365}
@@ -59,6 +61,7 @@
   >
     <NumberInput
       id="screening-nrs2002Score"
+      aria-describedby="screening-nrs2002Score-desc"
       label="NRS-2002 score (0–7)"
       min={0}
       max={7}
@@ -99,6 +102,7 @@
   >
     <Select
       id="screening-requirementEquation"
+      aria-describedby="screening-requirementEquation-desc"
       label="Equation used"
       bind:value={d.screening.requirementEquation}
     >

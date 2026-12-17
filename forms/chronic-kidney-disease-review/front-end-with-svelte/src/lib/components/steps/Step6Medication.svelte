@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
 
   const m = assessment.data.medication;
@@ -56,6 +56,7 @@
   >
     <Select
       id="medication-nephrotoxicDrugPresent"
+      aria-describedby="medication-nephrotoxicDrugPresent-desc"
       label="Nephrotoxic drug present"
       bind:value={m.nephrotoxicDrugPresent}
     >
@@ -72,6 +73,7 @@
   >
     <Select
       id="medication-nephrotoxicDoseAdjusted"
+      aria-describedby="medication-nephrotoxicDoseAdjusted-desc"
       label="Nephrotoxic drug dose-adjusted or held"
       bind:value={m.nephrotoxicDoseAdjusted}
     >

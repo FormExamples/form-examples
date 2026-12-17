@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { DateInput } from '@lilydesignsystem/svelte-headless';
 
@@ -42,6 +42,7 @@
   >
     <NumberInput
       id="investigations-potassium"
+      aria-describedby="investigations-potassium-desc"
       label="Potassium (mmol/L)"
       min={1}
       max={9}
@@ -79,6 +80,7 @@
   >
     <NumberInput
       id="investigations-egfr"
+      aria-describedby="investigations-egfr-desc"
       label="eGFR (mL/min/1.73m²)"
       min={0}
       max={200}

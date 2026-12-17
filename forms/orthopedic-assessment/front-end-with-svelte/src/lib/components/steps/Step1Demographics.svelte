@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, RadioGroup, TextInput } from '@lilydesignsystem/svelte-headless';
 
   const d = assessment.data.demographics;
@@ -58,7 +58,12 @@
     inputId="occupation"
     description="e.g., Construction worker, Office clerk, Retired"
   >
-    <TextInput id="occupation" label="Occupation" bind:value={d.occupation} />
+    <TextInput
+      id="occupation"
+      aria-describedby="occupation-desc"
+      label="Occupation"
+      bind:value={d.occupation}
+    />
   </Field>
 
   <Field label="Dominant Hand" required>

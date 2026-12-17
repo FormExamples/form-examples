@@ -2,7 +2,7 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateAge } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, RadioGroup, TextInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
 
@@ -48,7 +48,13 @@
 
   <div class="field-grid field-grid-3">
     <Field label="Latitude" description="e.g. 54.5N" inputId="latitude">
-      <TextInput id="latitude" label="Latitude" placeholder="e.g. 54.5N" bind:value={d.latitude} />
+      <TextInput
+        id="latitude"
+        aria-describedby="latitude-desc"
+        label="Latitude"
+        placeholder="e.g. 54.5N"
+        bind:value={d.latitude}
+      />
     </Field>
     <Field label="Country" inputId="country">
       <TextInput id="country" label="Country" bind:value={d.country} />

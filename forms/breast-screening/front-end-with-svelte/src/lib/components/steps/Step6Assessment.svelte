@@ -2,7 +2,7 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import type { ImagingClassification } from '#lib/engine/types.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { CheckboxGroup, RadioGroup } from '@lilydesignsystem/svelte-headless';
 
   const a = assessment.data.assessment;
@@ -72,6 +72,7 @@
     >
       <select
         id="assessment-imagingClassification"
+        aria-describedby="assessment-imagingClassification-desc"
         class="select"
         aria-label="Breast imaging classification"
         value={a.imagingClassification === null ? '' : String(a.imagingClassification)}

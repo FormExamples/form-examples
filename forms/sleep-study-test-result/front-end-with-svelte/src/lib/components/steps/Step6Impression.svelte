@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import { resultStore } from '#lib/stores/result.svelte.js';
@@ -27,6 +27,7 @@
   >
     <TextInput
       id="reportingCategory"
+      aria-describedby="reportingCategory-desc"
       label="Reporting category"
       placeholder="e.g. Moderate OSA (AHI 15 to <30)"
       bind:value={d.reportingCategory}

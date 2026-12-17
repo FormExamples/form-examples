@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import Select from '#lib/components/ui/Select.svelte';
@@ -66,6 +66,7 @@
   >
     <input
       id="slitLamp-severityRight"
+      aria-describedby="slitLamp-severityRight-desc"
       class="text-input"
       type="text"
       readonly
@@ -121,6 +122,7 @@
   >
     <input
       id="slitLamp-severityLeft"
+      aria-describedby="slitLamp-severityLeft-desc"
       class="text-input"
       type="text"
       readonly

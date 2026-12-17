@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import Select from '#lib/components/ui/Select.svelte';
@@ -27,7 +27,12 @@
     description="Poor raises a poor-adherence flag."
     inputId="medication-asmAdherence"
   >
-    <Select id="medication-asmAdherence" label="Adherence" bind:value={m.asmAdherence}>
+    <Select
+      id="medication-asmAdherence"
+      aria-describedby="medication-asmAdherence-desc"
+      label="Adherence"
+      bind:value={m.asmAdherence}
+    >
       <option value="">— Select —</option>
       <option value="good">Good</option>
       <option value="partial">Partial</option>
@@ -40,7 +45,12 @@
     description="Significant raises an ASM-side-effects flag."
     inputId="medication-asmSideEffects"
   >
-    <Select id="medication-asmSideEffects" label="Side effects" bind:value={m.asmSideEffects}>
+    <Select
+      id="medication-asmSideEffects"
+      aria-describedby="medication-asmSideEffects-desc"
+      label="Side effects"
+      bind:value={m.asmSideEffects}
+    >
       <option value="">— Select —</option>
       <option value="none">None</option>
       <option value="mild">Mild</option>

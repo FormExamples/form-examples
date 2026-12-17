@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
 
   const c = assessment.data.clinical;
@@ -58,6 +58,7 @@
   >
     <TextAreaInput
       id="clinical-redFlagSymptoms"
+      aria-describedby="clinical-redFlagSymptoms-desc"
       label="Red-flag symptoms"
       rows={2}
       placeholder="e.g. Rectal bleeding; unintentional weight loss."

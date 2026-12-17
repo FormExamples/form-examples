@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -58,6 +58,7 @@
   >
     <Select
       id="preInduction-consentConfirmed"
+      aria-describedby="preInduction-consentConfirmed-desc"
       label="Consent confirmed?"
       bind:value={p.consentConfirmed}
     >
@@ -107,6 +108,7 @@
   >
     <TextAreaInput
       id="preInduction-documentedAllergies"
+      aria-describedby="preInduction-documentedAllergies-desc"
       label="Documented allergies"
       rows={3}
       placeholder="e.g. Penicillin, morphine"

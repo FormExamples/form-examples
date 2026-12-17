@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { DateInput, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -130,6 +130,7 @@
   >
     <TextInput
       id="plan-overrideReason"
+      aria-describedby="plan-overrideReason-desc"
       label="Override reason"
       bind:value={d.plan.overrideReason}
     />
@@ -150,6 +151,7 @@
   >
     <TextInput
       id="plan-signedByName"
+      aria-describedby="plan-signedByName-desc"
       label="Signed by (registered dietitian)"
       bind:value={d.plan.signedByName}
       required

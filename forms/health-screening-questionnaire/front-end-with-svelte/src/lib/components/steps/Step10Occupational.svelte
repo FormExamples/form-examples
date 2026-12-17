@@ -3,7 +3,7 @@
   // context.screeningPurpose === 'occupational-pre-placement' — see
   // AGENTS.md "conditionally rendered" and perioperative-optimization's
   // CPET-conditional pattern.
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -43,6 +43,7 @@
   >
     <NumberInput
       id="unitsCrossmatched"
+      aria-describedby="unitsCrossmatched-desc"
       label="Units crossmatched"
       min={0}
       max={50}
@@ -58,6 +59,7 @@
   >
     <NumberInput
       id="unitsAvailable"
+      aria-describedby="unitsAvailable-desc"
       label="Units available"
       min={0}
       max={50}
@@ -73,6 +75,7 @@
   >
     <TextAreaInput
       id="specialRequirements"
+      aria-describedby="specialRequirements-desc"
       label="Special requirements"
       rows={2}
       placeholder="e.g. irradiated, CMV-negative, K-negative…"

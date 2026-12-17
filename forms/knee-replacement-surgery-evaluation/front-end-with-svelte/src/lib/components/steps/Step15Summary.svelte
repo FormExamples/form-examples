@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { Panel, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
@@ -78,6 +78,7 @@
   >
     <TextInput
       id="summary-overrideReason"
+      aria-describedby="summary-overrideReason-desc"
       label="Override reason"
       bind:value={d.summary.overrideReason}
     />
@@ -98,6 +99,7 @@
   >
     <TextInput
       id="summary-signedByName"
+      aria-describedby="summary-signedByName-desc"
       label="Signed by"
       bind:value={d.summary.signedByName}
       required

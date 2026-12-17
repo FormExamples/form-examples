@@ -2,7 +2,7 @@
   // YesNoNA — a Yes / No / N/A checklist item built from the Lily headless
   // Field + RadioGroup contract. The bound value uses '' for unanswered,
   // 'yes' | 'no' | 'na' otherwise. `id` is the stable input name/anchor id.
-  import Field from './Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup } from '@lilydesignsystem/svelte-headless';
   import type { YesNoNA } from '#lib/engine/types.js';
 

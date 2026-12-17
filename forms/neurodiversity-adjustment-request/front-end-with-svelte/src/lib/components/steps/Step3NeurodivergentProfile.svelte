@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import { CheckboxGroup, CheckboxInput, TextInput } from '@lilydesignsystem/svelte-headless';
@@ -62,6 +62,7 @@
   >
     <Select
       id="considersDisability"
+      aria-describedby="considersDisability-desc"
       label="Considers a disability"
       bind:value={d.considersDisability}
     >

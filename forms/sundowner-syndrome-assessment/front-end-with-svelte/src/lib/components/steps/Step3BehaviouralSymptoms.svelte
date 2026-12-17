@@ -8,7 +8,7 @@
     npiSeverityOptions
   } from '#lib/engine/cmai-rules.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
 
   const b = assessment.data.behaviouralSymptoms;

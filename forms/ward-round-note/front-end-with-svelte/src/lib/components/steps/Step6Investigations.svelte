@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
 
@@ -33,6 +33,7 @@
   >
     <Select
       id="investigations-noInvestigationsOutstanding"
+      aria-describedby="investigations-noInvestigationsOutstanding-desc"
       label="No investigations outstanding?"
       bind:value={inv.noInvestigationsOutstanding}
     >
@@ -49,6 +50,7 @@
   >
     <Select
       id="investigations-abnormalResultFlagged"
+      aria-describedby="investigations-abnormalResultFlagged-desc"
       label="Abnormal / critical result present?"
       bind:value={inv.abnormalResultFlagged}
     >

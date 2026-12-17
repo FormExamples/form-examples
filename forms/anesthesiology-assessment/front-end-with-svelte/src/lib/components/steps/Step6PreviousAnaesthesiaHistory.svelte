@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { CheckboxInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import OperationEntry from '#lib/components/ui/OperationEntry.svelte';
   import YesNoField from '#lib/components/ui/YesNoField.svelte';

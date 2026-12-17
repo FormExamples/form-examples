@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import { DateInput, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
@@ -17,7 +17,13 @@
     required
     description="The engine may escalate this if a red flag is present, but will not lower it."
   >
-    <Select id="urgency" label="Requested urgency" bind:value={d.urgency} required>
+    <Select
+      id="urgency"
+      aria-describedby="urgency-desc"
+      label="Requested urgency"
+      bind:value={d.urgency}
+      required
+    >
       <option value="">Select…</option>
       <option value="routine">Routine</option>
       <option value="urgent">Urgent</option>
@@ -30,7 +36,12 @@
     inputId="requestedByDate"
     description="Date by which the ECG should be performed."
   >
-    <DateInput id="requestedByDate" label="Requested-by date" bind:value={d.requestedByDate} />
+    <DateInput
+      id="requestedByDate"
+      aria-describedby="requestedByDate-desc"
+      label="Requested-by date"
+      bind:value={d.requestedByDate}
+    />
   </Field>
 
   <Field label="Care setting" inputId="setting">

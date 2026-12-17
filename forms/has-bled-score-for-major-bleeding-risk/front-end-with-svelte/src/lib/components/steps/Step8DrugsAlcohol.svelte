@@ -3,7 +3,7 @@
   import { calculateHasBledGrade } from '#lib/engine/hasbled-grader.js';
   import { pointColor } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { RadioGroup } from '@lilydesignsystem/svelte-headless';
 
@@ -55,6 +55,7 @@
   >
     <NumberInput
       id="drugsAlcohol-alcoholUnitsPerWeek"
+      aria-describedby="drugsAlcohol-alcoholUnitsPerWeek-desc"
       label="Alcohol units per week"
       min={0}
       max={200}

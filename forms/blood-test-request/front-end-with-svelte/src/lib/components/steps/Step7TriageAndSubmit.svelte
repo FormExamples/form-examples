@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -20,7 +20,13 @@
     required
     description="The engine may escalate this if a critical test is selected, but will not lower it."
   >
-    <Select id="urgency" label="Requested urgency" bind:value={d.urgency} required>
+    <Select
+      id="urgency"
+      aria-describedby="urgency-desc"
+      label="Requested urgency"
+      bind:value={d.urgency}
+      required
+    >
       <option value="">Select…</option>
       <option value="routine">Routine</option>
       <option value="urgent">Urgent</option>

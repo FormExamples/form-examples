@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import Select from '#lib/components/ui/Select.svelte';
@@ -34,6 +34,7 @@
   >
     <Select
       id="interval-noIntervalEvents"
+      aria-describedby="interval-noIntervalEvents-desc"
       label="No events since the last entry?"
       bind:value={s.noIntervalEvents}
     >
@@ -76,6 +77,7 @@
   <Field label="Pain score" description="0–10." inputId="interval-painScore">
     <NumberInput
       id="interval-painScore"
+      aria-describedby="interval-painScore-desc"
       label="Pain score"
       min={0}
       max={10}

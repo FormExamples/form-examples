@@ -1,7 +1,7 @@
 <script lang="ts">
   import { store } from '#lib/stores/indicators.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import { DateInput, TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import { summariseIndicators } from '#lib/engine/summary.js';
   import { TOTAL_INDICATORS } from '#lib/config/indicators.js';

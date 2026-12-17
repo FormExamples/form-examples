@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import { DateInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
@@ -28,7 +28,12 @@
     inputId="patient-birthDate"
     description="Patients under 16 raise a paediatric safety flag."
   >
-    <DateInput id="patient-birthDate" label="Date of birth" bind:value={d.patient.birthDate} />
+    <DateInput
+      id="patient-birthDate"
+      aria-describedby="patient-birthDate-desc"
+      label="Date of birth"
+      bind:value={d.patient.birthDate}
+    />
   </Field>
   <Field label="Sex" inputId="patient-sex">
     <Select id="patient-sex" label="Sex" bind:value={d.patient.sex}>

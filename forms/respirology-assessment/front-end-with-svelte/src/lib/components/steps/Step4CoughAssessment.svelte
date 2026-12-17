@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
-  import Field from '#lib/components/ui/Field.svelte';
+  import Field from '@lilydesignsystem/svelte-headless/Field';
   import RadioGroup from '#lib/components/ui/RadioGroup.svelte';
   import Select from '#lib/components/ui/Select.svelte';
   import TextInput from '#lib/components/ui/TextInput.svelte';
@@ -39,7 +39,12 @@
     inputId="coughDuration"
     description="e.g. 2 weeks, 6 months, chronic"
   >
-    <TextInput id="coughDuration" label="Cough duration" bind:value={c.duration} />
+    <TextInput
+      id="coughDuration"
+      aria-describedby="coughDuration-desc"
+      label="Cough duration"
+      bind:value={c.duration}
+    />
   </Field>
 
   <Field label="Cough Character">
