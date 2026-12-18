@@ -166,7 +166,8 @@ def main() -> int:
             print(f"{slug}: {killed}/{total} killed ({pct:.0f}%)")
             if args.check_baseline and slug in baseline:
                 bk, bt = baseline[slug]
-                if pct < 100.0 * bk / bt - 1.0:
+                # A form recorded with no mutants (0/0) has no score to fall from.
+                if bt and pct < 100.0 * bk / bt - 1.0:
                     regressed.append(f"{slug}: {pct:.0f}% < recorded {100.0 * bk / bt:.0f}%")
             if args.survivors:
                 for s in detail:
