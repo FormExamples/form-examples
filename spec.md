@@ -14,7 +14,7 @@ that the implementation must satisfy.
 A monorepo of single-page, step-by-step medical questionnaires. Each form:
 
 - collects structured clinical or administrative data,
-- applies a validated scoring or grading engine,
+- applies a deterministic scoring or grading engine,
 - emits a report (HTML preview, PDF download, FHIR R5 Bundle, XML),
 - generates safety-critical flags from rule-firing,
 - carries compliance attestations for medical-device classification.
@@ -29,7 +29,7 @@ In scope:
 
 - Per-form schema (SQL migrations as the source of truth for data shape).
 - Generated representations (XML, FHIR R5 JSON, Protocol Buffers, OpenAPI).
-- Four front-ends per form (form + dashboard, each in HTML and SvelteKit).
+- Two front-end stacks per form (questionnaire + dashboard, each in HTML and SvelteKit).
 - One Rust back-end JSON API implementation per form (axum + axa + sqlx).
 - Cross-cutting documentation, agent instructions, and verification.
 

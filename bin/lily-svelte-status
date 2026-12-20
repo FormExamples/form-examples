@@ -78,9 +78,30 @@ def classify(slug: str) -> tuple[str, str]:
     ui_dir = src_lib / "components" / "ui"
     canonical_present = []
     legacy_present = []
+    pkg_json = form_dir / "package.json"
+    uses_lily_pkg = False
+    if pkg_json.is_file():
+        uses_lily_pkg = "@lilydesignsystem/svelte-headless" in pkg_json.read_text(errors="ignore")
+    svelte_src = ""
+    if uses_lily_pkg:
+        svelte_src = "\n".join(
+            p.read_text(errors="ignore")
+            for p in (form_dir / "src").rglob("*.svelte")
+        )
     if ui_dir.is_dir():
         names = {p.name for p in ui_dir.glob("*.svelte")}
-        canonical_present = [n for n in CANONICAL_UI if n in names]
+        for n in CANONICAL_UI:
+            stem = n[:-len(".svelte")]
+            if n in names:
+                canonical_present.append(n)
+            elif uses_lily_pkg and (
+                f"@lilydesignsystem/svelte-headless/{stem}" in svelte_src
+                or (
+                    "@lilydesignsystem/svelte-headless" in svelte_src
+                    and stem in svelte_src
+                )
+            ):
+                canonical_present.append(n)
         legacy_present = [n for n in LEGACY_UI if n in names]
     else:
         return "TODO", f"{step_count} steps, no ui/ dir"

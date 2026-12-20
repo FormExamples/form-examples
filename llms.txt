@@ -4,7 +4,7 @@
 > cardiovascular risk calculators, administrative healthcare documents,
 > privacy notices, and staff training checklists. 383 form projects under
 > `forms/<slug>/`, each collecting data via a single-page, step-by-step
-> questionnaire, applying a validated scoring or grading engine, and
+> questionnaire, applying a deterministic scoring or grading engine, and
 > generating a clinical report with flagged issues. Every form carries a full
 > stack: a PostgreSQL SQL schema (source of truth), generated representations
 > (XML+DTD, FHIR HL7 R5, Protocol Buffers, OpenAPI 3.1), two front-ends (HTML

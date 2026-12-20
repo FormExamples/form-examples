@@ -3,18 +3,18 @@
 Medical forms monorepo for structured clinical assessments, patient intake,
 cardiovascular risk calculators, administrative healthcare documents, privacy
 notices, and staff training checklists. Each project collects data via a
-single-page, step-by-step questionnaire, applies a validated scoring or grading
+single-page, step-by-step questionnaire, applies a deterministic scoring or grading
 engine, and generates a clinical report with flagged issues.
 
 ## Contents
 
-- **360** form project directories under `forms/<slug>/`.
+- **383** form project directories under `forms/<slug>/`.
 - PostgreSQL SQL migrations in Liquibase SQL format (source of truth for data shape).
 - XML + DTD representations per SQL entity (generated).
 - FHIR HL7 R5 JSON resources per SQL entity (generated).
 - Protocol Buffers `.proto` schemas per SQL entity (generated).
 - OpenAPI 3.1 `.yaml` specifications per SQL entity (generated).
-- Four front-end implementations per form (form + dashboard, each in HTML and SvelteKit).
+- Two front-end stacks per form (questionnaire + dashboard, each in HTML and SvelteKit).
 - One Rust back-end JSON API implementation per form (axum + axa + sqlx).
 - Lily Design System HTML headless contract for every HTML front-end.
 - Lily Design System Svelte headless contract for every SvelteKit front-end.
@@ -117,7 +117,6 @@ forms/<slug>/
   index.md                                         # Form description + scoring system
   README.md -> index.md                            # Symlink for GitHub rendering
   AGENTS.md                                        # Agent instructions for this form
-  CLAUDE.md                                        # Claude Code project instructions
   spec/                                             # Living domain spec directory (index.md + README symlink)
   plan.md                                          # Implementation plan and status
   tasks.md                                         # Task tracking

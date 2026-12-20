@@ -1,12 +1,12 @@
 # Front-end with SvelteKit Tailwind SVAR (Lily Svelte headless)
 
-> **Legacy layout note.** This document describes the older *split* layout
-> (`front-end-form-with-svelte/` + `front-end-dashboard-with-svelte/`),
-> which survives only in unconsolidated forms. The gold standard is the
-> single consolidated `front-end-with-svelte/` app documented in
-> [`../forms/AGENTS-front-end-svelte.md`](../forms/AGENTS-front-end-svelte.md);
-> the technology stack below (SvelteKit + Tailwind 4 + SVAR + pure Svelte 5
-> engine) applies to both layouts.
+> **Historical note.** The SVAR DataGrid described below was replaced
+> fleet-wide by `@lilydesignsystem/svelte-data-grid` (via
+> `bin/svelte-lily-data-grid`), and the older *split* layout
+> (`front-end-form-with-svelte/` + `front-end-dashboard-with-svelte/`) is
+> consolidated into `front-end-with-svelte/` across all 383 forms. See
+> [`../forms/AGENTS-front-end-svelte.md`](../forms/AGENTS-front-end-svelte.md)
+> for the current contract.
 
 SvelteKit single-page form and SVAR-based dashboard, styled with Tailwind
 CSS 4 and powered by a pure Svelte 5 reactive scoring engine. The

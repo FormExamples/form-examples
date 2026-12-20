@@ -83,7 +83,8 @@ truth) or the generated [`docs/tools.md`](../docs/tools.md). Categories:
   moving every crate off `ring` per `spec/post-quantum-cryptography/`), and
   `axum-tests-main` (one integration-test binary, `tests/main.rs`, per crate).
   `bin/test-crypto-inventory` fails on a cryptographic crate missing from
-  `docs/post-quantum-cryptography.md`.
+  `docs/post-quantum-cryptography.md`. Six crates with a `musl` global
+  allocator use `tikv-jemalloc-ctl` + `tikv-jemallocator` (not `mimalloc`).
   Most have a `--check` mode that is the CI drift detector for that
   convention; several are one-shot migrations already applied fleet-wide
   (their header comment says so — do not re-run them as a gate).

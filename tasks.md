@@ -19,8 +19,9 @@ bin/axum-soft-delete --check --all && bin/axum-entity-routes --check --all
 ## Phase 15 — Audit backlog (2026-12-10), priority order
 
 Triaged from two audits that were in `docs/audits/` and are now deleted
-(git history keeps them: `gpt-6-2-astra-high.md`, added in b207634444, and
-`mistral-medium-3-5-high/index.md`).
+(git history keeps them: `gpt-6-2-astra-high.md`, added in b207634444,
+re-introduced by the #83/#100 merge, re-verified against Phase 15 and deleted
+2026-12-20; and `mistral-medium-3-5-high/index.md`).
 
 **Assessment.** The gpt-6-2-astra-high audit is specific and reproducible:
 each finding names a file, a failing input and an acceptance test. Its two P0
@@ -98,6 +99,13 @@ works. Both still need the fatal-setup fix in P1-06.
   sibling's `deploy.yml` checks out the monorepo with no revision). Before
   upload, compare advertised slugs with assembled apps; record the source
   revision in the artefact.
+- [ ] **P1-08 Per-form clinical promotion & release-sequence checklist.**
+  From `docs/audits/gpt-6-2-astra-high.md` §"Release sequence" point 3: before
+  any form is promoted for use with real patients, record a per-form release
+  decision covering intended use, instrument version, implementation status,
+  independent reference cases kept outside `--update`, clinical reviewer,
+  instrument reuse terms, release commit, named incident owner, and evidence of
+  backup restoration.
 
 ### P2 — kept from mistral-medium-3-5-high
 
@@ -131,18 +139,29 @@ works. Both still need the fatal-setup fix in P1-06.
   targets, v2.0.0 release notes. CI fully green on 312e3563c6.
 - [x] Maintainer: merge PR #100 (AI_STATEMENT.md §6: no AI merges). Merged 2026-12-17 (23d2d2feeb), with the 2026-12-17 dependency update and the Lily Field and theme changes.
 - [x] Maintainer: merge the release-notes PR (branch `release-v2.0.0`); then tag `v2.0.0` on that merge. Merged as #107 (bdbedbdf0d); `v2.0.0` tagged and released 2026-12-17.
-- [ ] Codeberg push refused the SSH key (`Permission denied (publickey)`) for
-  3642c5b0bf (lock criterion in four crates); fix the key, then `git push`.
-- [ ] After merge: tag `v2.0.0` on main (`git tag -a v2.0.0`), push the tag,
-  create the GitHub release, `make github-pages`.
+- [ ] Codeberg push fails: "Forgejo: Cannot find repository:
+  formexamples/form-examples" (2026-12-17; on 2026-12-10 it was the SSH key).
+  Create the repository there or fix `origin`'s Codeberg push URL, then push
+  `main` and the tag `v2.0.0`. GitHub and GitLab have the tag.
+- [x] After merge: tag `v2.0.0` on main (`git tag -a v2.0.0`), push the tag,
+  create the GitHub release, `make github-pages`. Done 2026-12-17; the site deploy
+  succeeded (e2d2fa094f).
+- [x] Confirm the scheduled CI run of 2026-12-18 on 8c2e1d705e is green: the first
+  with the mutation-ratchet fix (#108) and the updated dependencies. Verified
+  green on 2026-12-20 via `gh run list` (scheduled runs `50267...` and `50469...`).
 - [ ] CI builds crates without `--locked`, so a dev-dependency added without
   updating Cargo.lock passed; consider `--locked` in the Rust shards.
-- [ ] Not run locally this round: `bin/generate-export-samples --check`,
+- [ ] Not run locally on 2026-12-10 or 2026-12-17: `bin/generate-export-samples --check`,
   `bin/verify-personas`.
 
 ### Lily picker upgrades (2026-12-10)
 
-- [ ] Dependabot #88 and #84 bump formexamples.github.io's
+- [x] Done 2026-12-17 in #100: site and fleet are on picker-bar 0.12 and
+  theme-picker 0.6.1.
+- [x] Maintainer: close Dependabot #88 and #84, which #100 superseded. Closed
+  #84, #88, #101, #102, #103, #104, #105, and #106 on 2026-12-20 after
+  verifying equal or newer versions on `main`.
+- [x] Dependabot #88 and #84 bump formexamples.github.io's
   `@lilydesignsystem/svelte-picker-bar` 0.7 → 0.11 and `svelte-theme-picker`
   0.4 → 0.6. The fleet's 383 Svelte front ends pin the same 0.7 / 0.4 through
   `bin/svelte-lily-picker-bar-0-7` and `bin/svelte-lily-theme-picker-0-4`, so

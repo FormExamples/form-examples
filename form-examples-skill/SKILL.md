@@ -9,7 +9,7 @@ description: Explains concepts, terminology, and worked examples from the form-e
 intake forms, cardiovascular risk calculators, administrative healthcare
 documents, privacy notices, and staff training checklists — one directory per
 form under `forms/<slug>/`. Each form is a single-page, step-by-step
-questionnaire that applies a validated scoring or grading engine and produces
+questionnaire that applies a deterministic scoring or grading engine and produces
 a clinical report with flagged issues. This skill is the end-user-facing
 guide to the concepts and terminology; for repository implementation work,
 use `form-examples-maintainer-skill` instead.

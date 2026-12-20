@@ -1,6 +1,6 @@
 # Contributing
 
-This is a spec-driven monorepo of 360 medical / administrative forms. Each form
+This is a spec-driven monorepo of 383 medical / administrative forms. Each form
 carries a full stack — SQL schema, generated representations (XML, FHIR R5,
 Protocol Buffers, OpenAPI), two front-ends (HTML and SvelteKit), and a Rust
 back-end (axum + axa + sqlx). The uniformity is the point: one shared design proven
@@ -67,7 +67,7 @@ Each `forms/<slug>/back-end-with-axum/` is its own self-contained workspace
 (there is no repo-root `Cargo.toml` uniting them), so a plain `cargo build`
 gives every one of the 383 crates its own `target/` directory — tens of GB
 in aggregate, with the same dependency versions (axa, sqlx, tokio, …)
-compiled from scratch 356 times over. Two independent fixes, both safe to
+compiled from scratch 383 times over. Two independent fixes, both safe to
 set globally in `~/.cargo/config.toml`:
 
 - **A shared `CARGO_TARGET_DIR`** — point every crate's build output at one
