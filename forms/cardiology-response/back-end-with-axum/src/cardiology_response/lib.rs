@@ -54,8 +54,11 @@
 
 // When we build for MUSL static, use faster memory allocator.
 #[cfg(target_env = "musl")]
+use tikv_jemalloc_ctl as _;
+
+#[cfg(target_env = "musl")]
 #[global_allocator]
-static GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;
+static GLOBAL: tikv_jemallocator::Jemalloc = tikv_jemallocator::Jemalloc;
 
 pub mod app;
 pub mod controllers;

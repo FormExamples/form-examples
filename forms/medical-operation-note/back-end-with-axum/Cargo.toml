@@ -43,6 +43,10 @@ unic-langid = { version = "0.9" }
 # /view engine
 axum-extra = { version = "0.12", features = ["form"] }
 
+[target.'cfg(target_env = "musl")'.dependencies]
+tikv-jemalloc-ctl = "0.8"
+tikv-jemallocator = "0.8"
+
 [[bin]]
 name = "medical_operation_note-cli"
 path = "src/medical_operation_note/bin/main.rs"

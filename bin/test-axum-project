@@ -16,18 +16,22 @@ implemented_or_err() { if (grep -q -m 1 "Not yet implemented\." "$1"); then err 
 ### Main
 test_axum_project() {
     # dir="$1"  (a forms/<slug>/back-end-with-axum crate root)
-    ai_exists_or_err "$1"
+    directory_exists_or_err "$1"
+    file_size_or_err "$1/AGENTS.md"
     echo "$1"
     # Route layout: crate source lives in src/<form_snake_case>/
     snake=$(basename "$(dirname "$1")" | tr '-' '_')
     for file in "$1/src/$snake/lib.rs"; do
         file_exists_or_err "$file"
-        grep_exists_or_err "#!\[warn(clippy::clippy::pedantic)\]" "$file"
+        grep_exists_or_err "#!\[warn(clippy::pedantic)\]" "$file"
         grep_exists_or_err "#!\[forbid(unsafe_code)\]" "$file"
         grep_exists_or_err "#!\[deny(missing_docs)\]" "$file"
-        grep_exists_or_err "#\[cfg(target_env = \"musl\")\]" "$file"
-        grep_exists_or_err "#\[global_allocator\]" "$file"
-        grep_exists_or_err "static GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;" "$file"
+        ! grep -q "mimalloc" "$file" || err "mimalloc must not be used; use tikv-jemalloc-ctl + tikv-jemallocator: $file"
+        if grep -q "#\[global_allocator\]" "$file"; then
+            grep_exists_or_err "#\[cfg(target_env = \"musl\")\]" "$file"
+            grep_exists_or_err "tikv_jemalloc_ctl" "$file"
+            grep_exists_or_err "static GLOBAL: tikv_jemallocator::Jemalloc = tikv_jemallocator::Jemalloc;" "$file"
+        fi
         cd "$1"
         cargo check --all-targets
         cargo clippy

@@ -36,6 +36,10 @@ axum = { version = "0.8" }
 validator = { version = "0.21", features = ["derive"] }
 tracing = { version = "0.1" }
 
+[target.'cfg(target_env = "musl")'.dependencies]
+tikv-jemalloc-ctl = "0.8"
+tikv-jemallocator = "0.8"
+
 [[bin]]
 name = "neurodiversity-adjustment-response-axum-crate-cli"
 path = "src/neurodiversity_adjustment_response/bin/main.rs"
