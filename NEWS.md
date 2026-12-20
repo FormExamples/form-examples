@@ -9,6 +9,24 @@ per-form record, each `forms/<slug>/CHANGELOG.md`.
 
 ## Latest
 
+### 2026-12-20 — v2.1.0: site search, Schema.org JSON-LD, Lily 74-theme sync, and `tikv-jemalloc-ctl`
+
+- `formexamples.github.io` gained a per-locale static search index
+  (`static/search/index.en.json` + `manifest.json`) and `/search/` route wired
+  to Lily's `PickerBar`, plus Schema.org JSON-LD entity (`Organization`,
+  `WebSite`/`SearchAction`, `SoftwareSourceCode`) and `FAQPage` markup.
+- Re-pinned the Lily Design System snapshots and themes to `91880e7f9f` (74
+  themes, 7 new) and upgraded all 383 Svelte front ends to
+  `@lilydesignsystem/svelte-headless` `0.23.0` and
+  `@lilydesignsystem/svelte-data-grid` `0.12.0` (`labels=` → `messages=` across
+  all 339 dashboards), plus refreshed all 383 Axum `Cargo.lock` files.
+- Replaced the six remaining `mimalloc` references on `musl` builds with
+  `tikv-jemalloc-ctl` + `tikv-jemallocator` `0.8` and updated
+  `bin/test-axum-project`.
+- Harmonized top-level docs, `AGENTS.md` (34.9 KB), skills, and `llms.txt` /
+  `llms.json` to `383` forms and deterministic (not clinically validated)
+  scoring wording; fixed `bin/lily-svelte-status` (`PASS 383/383`).
+
 ### 2026-12-17 — v2.0.0: post-quantum key exchange, PostgreSQL 19, CC BY-SA 4.0
 
 - Every Axum crate's TLS connection to PostgreSQL now offers the hybrid
@@ -101,19 +119,19 @@ representations, both front-ends, and a back-end crate.
 ## Project fact sheet
 
 Figures below are measured from the repository, not estimated. They are current
-as of 2026-12-17 and will drift; `bin/forms-as-kebab-case | wc -l` is the
+as of 2026-12-20 and will drift; `bin/forms-as-kebab-case | wc -l` is the
 authoritative count of forms at any commit.
 
 | | |
 | --- | --- |
 | Forms | 383 |
 | Per form | 1 SQL schema, 4 generated representations, 2 front-ends, 1 back-end crate |
-| SQL migrations | 3,304 files |
+| SQL migrations | 3,687 files |
 | Generated representations | 2,537 XML + DTD pairs, 2,487 FHIR R5 resources, 2,487 Protocol Buffers schemas, and an OpenAPI 3.1 specification per entity |
 | Front-ends | 383 HTML, 383 SvelteKit |
 | Back-end crates | 383 (Rust, axum + axa + sqlx, JSON API) |
-| Toolchain | 126 tools under `bin/`, most with a `--check` drift gate |
-| Tracked files | ~161,000 |
+| Toolchain | 134 executable tools under `bin/`, most with a `--check` drift gate |
+| Tracked files | ~166,000 |
 | Started | 2026-03-13 |
 | Licence | CC BY-SA 4.0 or OGL-UK-3.0, at your choice — see [`LICENSE.md`](LICENSE.md) |
 

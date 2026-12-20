@@ -16,6 +16,66 @@ for them.
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-20
+
+Minor release adding site search, Schema.org JSON-LD markup, seven new Lily
+reference themes, fleet-wide dependency updates, and the `tikv-jemalloc-ctl`
+allocator switch.
+
+### Added
+
+- **Per-locale static search index and `/search/` route on
+  `formexamples.github.io`.** `scripts/generate-search-index.ts` emits
+  `static/search/index.<locale>.json` plus `static/search/manifest.json`
+  during `prebuild`/`predev`/`precheck` (402 entries for `en`), wired to
+  Lily's `PickerBar` search control in `Header.svelte` and listed in
+  `sitemap.xml`. The `/search/` page accepts both `?q=` and Lily
+  `SearchPicker`'s bare `?query` format.
+- **Schema.org JSON-LD entity and FAQ markup.** `src/lib/seo/jsonld.ts`
+  emits an `@graph` (`Organization`, `WebSite` with `SearchAction`,
+  `SoftwareSourceCode`) on every page and a `FAQPage` verifying official
+  project facts on the homepage.
+- **Seven new Lily reference themes.** `argentina-poncho`,
+  `australia-health-design-system`, `australia-new-south-wales-design-system`,
+  `australia-queensland-government-design-system`, `italy-designers-italia`,
+  `united-arab-emirates-aegov-design-system`, and `united-nations` (74 total
+  across every HTML front end, every Svelte front end, and the site).
+- **Per-form clinical promotion checklist (`P1-08`)** in `tasks.md`,
+  re-verified against `docs/audits/gpt-6-2-astra-high.md` before deleting
+  the re-introduced audit file.
+
+### Changed
+
+- **Re-pinned Lily Design System to `91880e7f9f`** (`forms/lily-spec/`,
+  `forms/lily-svelte-spec/`, `forms/lily-version.md`,
+  `forms/lily-svelte-version.md`) and re-synced all 74 theme stylesheets.
+- **Fleet-wide dependency updates (2026-12-20).** Svelte front ends (383),
+  root, `e2e`, and `formexamples.github.io`: `@lilydesignsystem/svelte-headless`
+  `0.23.0`, `@lilydesignsystem/svelte-data-grid` `0.12.0` (migrating all 339
+  `<DataGrid` dashboard pages from `labels=` to `messages=` via updated
+  `bin/svelte-lily-data-grid`), `@lilydesignsystem/themes` `0.16.0`, `sv`
+  `1.11.0`, `syncpack` `15.6.0`, `@playwright/test` `1.66.1` (TypeScript held
+  at `6.x` for `typescript-eslint`). Axum crates (383): `Cargo.lock` refreshed
+  with `cargo update`.
+- **`tikv-jemalloc-ctl` + `tikv-jemallocator` `0.8` for `musl` builds.**
+  Replaced the six remaining Loco-era `mimalloc::MiMalloc` references (which
+  lacked a `Cargo.toml` dependency) with target-scoped
+  `[target.'cfg(target_env = "musl")'.dependencies]`.
+- **Harmonized top-level docs, LLMs, and skills.** Trimmed `AGENTS.md` to
+  34.9 KB (`< 40 KB`), removed retired per-form `CLAUDE.md` tree lines,
+  updated stale counts to `383`, redirected root `lily-*-version.md` files
+  to `forms/`, and replaced misleading `"validated scoring or grading engine"`
+  wording with `"deterministic scoring or grading engine"` across top-level
+  docs, site copy, `llms.txt`/`llms.json`, and `form-examples-skill/SKILL.md`.
+
+### Fixed
+
+- **`bin/lily-svelte-status`** now recognizes `@lilydesignsystem/svelte-headless`
+  imports (`PASS 383`, `PARTIAL 0`, `TODO 0`, `EMPTY 0`).
+- **`bin/test-axum-project`** fixed its `clippy::pedantic` grep and undefined
+  helper call, bans `mimalloc`, and checks `tikv_jemalloc_ctl` /
+  `tikv_jemallocator::Jemalloc` when `#[global_allocator]` is present.
+
 ## [2.0.0] - 2026-12-17
 
 The first release since 1.0.0. Major, because the HTTP surface of every Axum crate
