@@ -20,7 +20,7 @@ describe("MeasurementInstanceView", () => {
             (document.querySelector(".measurement-instance-view") as HTMLElement).querySelector(
                 ".screen-reader-span",
             )?.textContent,
-        ).toBe(`${"Blood pressure"} `);
+        ).toBe(`${"Blood pressure"}\u00a0`);
     });
 
     test("passes through attributes", () => {

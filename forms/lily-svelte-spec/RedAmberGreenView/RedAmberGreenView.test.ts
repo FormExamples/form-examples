@@ -15,7 +15,7 @@ describe("RedAmberGreenView", () => {
         render(Subject, { props: { label: "Status" } });
 
         const el = document.querySelector(".red-amber-green-view") as HTMLElement;
-        expect(el.querySelector(".screen-reader-span")?.textContent).toBe(`${"Status"} `);
+        expect(el.querySelector(".screen-reader-span")?.textContent).toBe(`${"Status"}\u00a0`);
         expect(el.hasAttribute("aria-label")).toBe(false);
     });
 

@@ -48,5 +48,5 @@
     class={["citation", className]}
     {...restProps}
 >
-    {#if label}<span class="screen-reader-span">{`${label} `}</span>{/if}{@render children?.()}
+    {#if label}<span class="screen-reader-span">{`${label}\u00a0`}</span>{/if}{@render children?.()}
 </cite>

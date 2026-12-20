@@ -20,7 +20,7 @@
     //   ...restProps — additional HTML attributes spread onto the wrapper <div>.
     //
     // Syntax:
-    //   <TextInputWithSearch label="Site search" onsearch={handleSearch} bind:value />
+    //   <TextInputWithSearch label="Site search" inputLabel="Query" searchLabel="Search" onsearch={handleSearch} bind:value />
     //
     // Keyboard:
     //   - Tab: Moves focus between input and search button
@@ -41,12 +41,14 @@
     // References:
     //   - WAI-ARIA search role: https://www.w3.org/TR/wai-aria-1.2/#search
 
+    import { untrack } from "svelte";
+    import { syncIsolatedReset } from "../Form/isolated-reset";
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
 
     let {
         class: className = "",
-        label,
+        label = undefined,
         inputLabel,
         searchLabel,
         value = $bindable(""),
@@ -56,7 +58,8 @@
         disabled = false,
         ...restProps
     }: {
-        label: string;
+        /** The group's name; optional when aria-labelledby names it, and an empty label renders no aria-label (tasks.md P85-T24). */
+        label?: string;
         inputLabel: string;
         searchLabel: string;
         value?: string;
@@ -85,15 +88,27 @@
         ),
     );
 
+    const initialValue = untrack(() => value);
+    let field: HTMLInputElement;
+
     function handleSearch() {
-        onsearch?.(value);
+        if (field.matches(":disabled") || !field.reportValidity()) return;
+        onsearch?.(field.value);
     }
 
-    function handleKeydown(e: KeyboardEvent) {
-        if (e.key === "Enter") {
-            e.preventDefault();
-            handleSearch();
-        }
+    function handleKeydown(event: KeyboardEvent) {
+        // Enter can confirm an input method candidate. Some browsers report
+        // key code 229 even after the composition has just ended.
+        if (
+            event.key !== "Enter" ||
+            event.defaultPrevented ||
+            event.isComposing ||
+            event.keyCode === 229 ||
+            disabled
+        )
+            return;
+        event.preventDefault();
+        handleSearch();
     }
 </script>
 
@@ -101,13 +116,16 @@
 <div
     class={["text-input-with-search", className]}
     role="search"
-    aria-label={label}
+    aria-label={label || undefined}
     {...restProps}
 >
     <input
+        bind:this={field}
         type="text"
         aria-label={inputLabel}
         bind:value
+        defaultValue={initialValue}
+        use:syncIsolatedReset={(input) => (value = input.value)}
         {placeholder}
         {required}
         {disabled}

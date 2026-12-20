@@ -2,8 +2,8 @@
     // StepListItem component
     //
     // One step in a step list with a status of waiting, in-progress, finished,
-    // or error. Renders a semantic <li> with data-status and aria-current
-    // when active.
+    // or error. Renders a semantic <li> with data-status, and data-current
+    // when active. Both are for CSS: say the state in the content yourself.
     //
     // Props:
     //   class — string, optional. CSS class appended to the base class.
@@ -15,10 +15,13 @@
     //   ...restProps — additional HTML attributes spread onto the <li>.
     //
     // Syntax:
-    //   <StepListItem status="finished">Cart</StepListItem>
+    //   <StepListItem status="in-progress" current>
+    //       <span aria-current="step">Shipping</span>
+    //   </StepListItem>
     //
     // Accessibility:
-    //   - data-current when current=true.
+    //   - data-current when current=true, a CSS hook a screen reader never hears: put aria-current="step" on the content,
+    //     and say finished or failed in words.
     //   - aria-label optional override.
     //
     // Internationalization:

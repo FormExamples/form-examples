@@ -38,6 +38,7 @@
     //   - GOV.UK Design System, add another (MOJ pattern): https://design-patterns.service.justice.gov.uk/components/add-another/
     import type { SvelteHTMLElements } from "svelte/elements";
     import { tick, type Snippet } from "svelte";
+    import { firstFocusable } from "../Dialog/focus";
     import { warnMissingProp } from "../dev-warning";
 
     let {
@@ -99,28 +100,42 @@
     const canAdd = $derived(max === undefined || items.length < max);
     const canRemove = $derived(items.length > min);
 
-    async function add() {
-        if (!canAdd) return;
+    // Preserve object rows across reordering. Primitive values such as two
+    // empty strings may repeat and cannot serve as unique Svelte keys.
+    function rowKey(entry: T, index: number) {
+        return entry !== null && typeof entry === "object" ? entry : index;
+    }
+
+    let revision = 0;
+    async function add(event: MouseEvent) {
+        if (event.defaultPrevented || !canAdd || addButton?.matches(":disabled")) return;
+        const action = ++revision;
         items = [...items, newItem()];
         const index = items.length - 1;
         status = addedLabel?.(index + 1) ?? "";
         onAdd?.(index);
         await tick();
-        const fieldsets = root?.querySelectorAll<HTMLFieldSetElement>(
+        if (action !== revision) return;
+        const row = root?.querySelectorAll<HTMLFieldSetElement>(
             ":scope > .repeatable-fieldset-item",
-        );
-        const first = fieldsets?.[index]?.querySelector<HTMLElement>(
-            "input, select, textarea, button, [tabindex]:not([tabindex='-1'])",
-        );
-        first?.focus();
+        )[index];
+        if (row) (firstFocusable(row, false) ?? row).focus();
     }
 
-    async function remove(index: number) {
+    async function remove(event: MouseEvent, entry: T, index: number) {
+        if (
+            event.defaultPrevented ||
+            !canRemove ||
+            !Object.is(items[index], entry) ||
+            (event.currentTarget as HTMLButtonElement).matches(":disabled")
+        )
+            return;
+        const action = ++revision;
         items = items.filter((_, i) => i !== index);
         status = removedLabel?.(index + 1) ?? "";
         onRemove?.(index);
         await tick();
-        addButton?.focus();
+        if (action === revision) addButton?.focus();
     }
 </script>
 
@@ -132,10 +147,11 @@
     {...restProps}
 >
     <legend>{legend}</legend>
-    {#each items as entry, index (entry)}
+    {#each items as entry, index (rowKey(entry, index))}
         <fieldset
             class="repeatable-fieldset-item"
             data-index={index}
+            tabindex="-1"
         >
             <legend class="repeatable-fieldset-item-legend">{itemLegend(index + 1)}</legend>
             {@render item(entry, index)}
@@ -143,7 +159,8 @@
                 <button
                     type="button"
                     class="repeatable-fieldset-remove"
-                    onclick={() => remove(index)}>{removeLabel(index + 1)}</button
+                    onclick={(event) => remove(event, entry, index)}
+                    >{removeLabel(index + 1)}</button
                 >
             {/if}
         </fieldset>

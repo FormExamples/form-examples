@@ -12,14 +12,14 @@ importers:
         specifier: ^0.18.0
         version: 0.18.0
       '@lilydesignsystem/svelte-headless':
-        specifier: ^0.19.0
-        version: 0.19.0(svelte@5.61.1)
+        specifier: ^0.23.0
+        version: 0.23.0(svelte@5.61.1)
       '@lilydesignsystem/themes':
-        specifier: ^0.13.0
-        version: 0.13.0
+        specifier: ^0.16.0
+        version: 0.16.0
       syncpack:
-        specifier: ^15.5.0
-        version: 15.5.0
+        specifier: ^15.6.0
+        version: 15.6.0
 
 packages:
 
@@ -43,14 +43,14 @@ packages:
     resolution: {integrity: sha512-oIMS/Vo/s9UCHjtbX+Y9L1kRv6n4PIPUatg1MFrjE1sqDMWKwgZHMRwwKbdhlhmYOegGRClxOsl9CFm5ghQK/g==}
     engines: {node: '>=26'}
 
-  '@lilydesignsystem/svelte-headless@0.19.0':
-    resolution: {integrity: sha512-t+zm29g+r4FLJ/MQFo9qCSUgaVnr0YWLgt/il8Jj6pzOcJqOYPBapo7ojC+ecmXxCDX4f0uNTiA4ehjkCtepEQ==}
+  '@lilydesignsystem/svelte-headless@0.23.0':
+    resolution: {integrity: sha512-QhrToAnC2/imt9Dmeluyw0k+5I5g8qcfF8bvnWuRGLmdZ17gxbKNv3442JoZR9QHGmzPMX4zxwotkR+zf2Yoeg==}
     engines: {node: '>=26'}
     peerDependencies:
       svelte: ^5.29.0
 
-  '@lilydesignsystem/themes@0.13.0':
-    resolution: {integrity: sha512-VyoA7wDo1WPURq4bbKcMhVzSEAg+1ljls33SxO30MO5MJqMT+ZDzgXVwdCqJOI9m96AoKFfH+r0DYLIS6QVoPg==}
+  '@lilydesignsystem/themes@0.16.0':
+    resolution: {integrity: sha512-QN32XThjMLxe2SUbkgknIwpgaziB6G1wcUd9KPoZ6yf0LPrgbF94mFm85lqX6ri178ZhtcYjXmX5Sg7CjZzepA==}
     engines: {node: '>=26'}
 
   '@sveltejs/acorn-typescript@1.0.13':
@@ -106,48 +106,48 @@ packages:
     resolution: {integrity: sha512-2YU/U7NOZETqZwyug2CM/tGF361yMEq6XwRvs1pArKGUixpLTbPKUN8oFuDi26Vtzj0QDuullT3NEAuRW4j0FQ==}
     engines: {node: '>=18'}
 
-  syncpack-darwin-arm64@15.5.0:
-    resolution: {integrity: sha512-HIOoruMM93lrCxQZaSrpGmWabdGaOzc85/FwzpRl9JgfWlYFiHFTguguJSsLijhyFW44vPOrRddO83TcS7mX8w==}
+  syncpack-darwin-arm64@15.6.0:
+    resolution: {integrity: sha512-tcIl2Ax/RkvmTeOalMPdxbwERtow1jPYoOeZekQzifSIoUrA0E2lWxnXU+pT4Eu2a5gjGlIzu4ks0lhH5czp7Q==}
     cpu: [arm64]
     os: [darwin]
 
-  syncpack-darwin-x64@15.5.0:
-    resolution: {integrity: sha512-YTfvhrmuCc0jZUVadr42cQ+qez/anYcLZJ5f8g46Tgb+2tsZN9bQG3pgh5yhUeCUTb6kdt8wbckszRI2PneIKQ==}
+  syncpack-darwin-x64@15.6.0:
+    resolution: {integrity: sha512-PRXl3zUF3+dSqonUG+fWfYwFUqu1p1LLeiv6BQw/YDjJma/6HRn/MjMSvpy9iLJFcKIW1zChsljh+R9FlNcVFw==}
     cpu: [x64]
     os: [darwin]
 
-  syncpack-linux-arm64-musl@15.5.0:
-    resolution: {integrity: sha512-0U5FXV1zpS7l6RgozKlwrQxU3atqzUSNYvjxAsm/qqPfQGRzc1YhwMub6Uf094v4Z67meEl1LXa+6I2k1EzDxA==}
+  syncpack-linux-arm64-musl@15.6.0:
+    resolution: {integrity: sha512-blN3hUQ6pmumjLD/8cgX0qBu1+PJe+MLnikExlmQNn1iPu+C+ZlNm2qe28U+sRen5+6mrJw1dRazGRgfnpg6VA==}
     cpu: [arm64]
     os: [linux]
 
-  syncpack-linux-arm64@15.5.0:
-    resolution: {integrity: sha512-QTPKIkWSJDhWEMz20qVOJBEB8+sYCa5FQKEH1G+fEr3E93cSiDcD+jUM02cwfj5X6mky7EXdV/UoNyRsl6m7MA==}
+  syncpack-linux-arm64@15.6.0:
+    resolution: {integrity: sha512-B6Bo0EsQjYqJWYMkvteacTNHRAQ6BXOZIhXZ9AF3T3jCiXe/b52uMHMOpgJGwCRaj3+euBEvtVPAdFuHl0D2nQ==}
     cpu: [arm64]
     os: [linux]
 
-  syncpack-linux-x64-musl@15.5.0:
-    resolution: {integrity: sha512-Y/RfutD8asb5muHNzHzkYtZopDgU9iRplPb0fItu+7Ut+MG2JZmgGb4I1+EOQ9ckziFlMwY7DTVObACt4nzOIg==}
+  syncpack-linux-x64-musl@15.6.0:
+    resolution: {integrity: sha512-coLy2rgVU2FNLdc0vS8e8JH0NN4RII3ElT2dlFGOO9D8Ymt6YdsEGB++1BBAd8DB1sNbyCZFRF4UYST1RnZbWA==}
     cpu: [x64]
     os: [linux]
 
-  syncpack-linux-x64@15.5.0:
-    resolution: {integrity: sha512-mAT6tTgebjJrOiakzBJgdRNHxTNGwgyopY4BidUzZqe04RXaGEZ9ByS4eWXqIG8+n0dLWYxnebonUbXovZSnkw==}
+  syncpack-linux-x64@15.6.0:
+    resolution: {integrity: sha512-GYPV1ewNBYrwzHIx63WAmaWJFDW0+liuzh1owDCCqEZyRS0Xvz78FDFlHyr+CkLJSf2I/wHCw7v/u71b5VTjKQ==}
     cpu: [x64]
     os: [linux]
 
-  syncpack-windows-arm64@15.5.0:
-    resolution: {integrity: sha512-HO6rhJJ47l2IoyF7QGsQxyfJciEGZ2pSRaKDp8VkwsTBF8Io+c4CkeUBTd4MaOuKee3dlWVtad4xjjZHQ6hkdw==}
+  syncpack-windows-arm64@15.6.0:
+    resolution: {integrity: sha512-vghR2ltUJaPB9yhssVFZUsfAeRcakZIIH/OZIKHZeqxh7ULJLRPWcsTglYFL8sYLuvZcSau9YkePgt1aU5/sgg==}
     cpu: [arm64]
     os: [win32]
 
-  syncpack-windows-x64@15.5.0:
-    resolution: {integrity: sha512-2nKy7ZSlz57YlgWCyMeQj1I7/gVRTog1np8Pc1YoRPYS7zl4JKdhdzRSXezqVpga0nY//s+5SUdVa8EwPmfcBg==}
+  syncpack-windows-x64@15.6.0:
+    resolution: {integrity: sha512-/rBOfCzuFJXr70oTA0W4WVja35471NwZMOZQOvDo2kmacBrrW3kQBWlPrbBISBUVPlblAjII01gxmRXXTwHTMA==}
     cpu: [x64]
     os: [win32]
 
-  syncpack@15.5.0:
-    resolution: {integrity: sha512-MY/C9igDaHaPTEgs7vwkSlNO/MwetMcGv7KaEnloxs58gMWTKEhJhtk7YQVS21CWqq/y5SSvwcSo1RDHrn1c3w==}
+  syncpack@15.6.0:
+    resolution: {integrity: sha512-s3Pf/v4P7j34j+qkBYFQFCrrfi3W6rBAUiFgTYYytOGmgWXgUx3rBnRPz2vP6VsGiiIuHh93vuCWNSKmyHWOHg==}
     engines: {node: '>=14.17.0'}
     hasBin: true
 
@@ -177,11 +177,11 @@ snapshots:
 
   '@lilydesignsystem/html-headless@0.18.0': {}
 
-  '@lilydesignsystem/svelte-headless@0.19.0(svelte@5.61.1)':
+  '@lilydesignsystem/svelte-headless@0.23.0(svelte@5.61.1)':
     dependencies:
       svelte: 5.61.1
 
-  '@lilydesignsystem/themes@0.13.0': {}
+  '@lilydesignsystem/themes@0.16.0': {}
 
   '@sveltejs/acorn-typescript@1.0.13(acorn@8.19.2)':
     dependencies:
@@ -235,39 +235,39 @@ snapshots:
     transitivePeerDependencies:
       - '@typescript-eslint/types'
 
-  syncpack-darwin-arm64@15.5.0:
+  syncpack-darwin-arm64@15.6.0:
     optional: true
 
-  syncpack-darwin-x64@15.5.0:
+  syncpack-darwin-x64@15.6.0:
     optional: true
 
-  syncpack-linux-arm64-musl@15.5.0:
+  syncpack-linux-arm64-musl@15.6.0:
     optional: true
 
-  syncpack-linux-arm64@15.5.0:
+  syncpack-linux-arm64@15.6.0:
     optional: true
 
-  syncpack-linux-x64-musl@15.5.0:
+  syncpack-linux-x64-musl@15.6.0:
     optional: true
 
-  syncpack-linux-x64@15.5.0:
+  syncpack-linux-x64@15.6.0:
     optional: true
 
-  syncpack-windows-arm64@15.5.0:
+  syncpack-windows-arm64@15.6.0:
     optional: true
 
-  syncpack-windows-x64@15.5.0:
+  syncpack-windows-x64@15.6.0:
     optional: true
 
-  syncpack@15.5.0:
+  syncpack@15.6.0:
     optionalDependencies:
-      syncpack-darwin-arm64: 15.5.0
-      syncpack-darwin-x64: 15.5.0
-      syncpack-linux-arm64: 15.5.0
-      syncpack-linux-arm64-musl: 15.5.0
-      syncpack-linux-x64: 15.5.0
-      syncpack-linux-x64-musl: 15.5.0
-      syncpack-windows-arm64: 15.5.0
-      syncpack-windows-x64: 15.5.0
+      syncpack-darwin-arm64: 15.6.0
+      syncpack-darwin-x64: 15.6.0
+      syncpack-linux-arm64: 15.6.0
+      syncpack-linux-arm64-musl: 15.6.0
+      syncpack-linux-x64: 15.6.0
+      syncpack-linux-x64-musl: 15.6.0
+      syncpack-windows-arm64: 15.6.0
+      syncpack-windows-x64: 15.6.0
 
   zimmerframe@1.1.5: {}

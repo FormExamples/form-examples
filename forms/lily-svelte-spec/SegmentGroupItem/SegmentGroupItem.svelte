@@ -27,7 +27,7 @@
     // Keyboard:
     //   - Tab: focus moves to the checked segment (roving tabindex)
     //   - Space/Enter: activates the focused segment (native button behavior)
-    //   - Arrow Left/Right: consumer should implement on the parent SegmentGroup
+    //   - Arrow keys: the parent SegmentGroup moves focus and clicks the next enabled option
     //
     // Accessibility:
     //   - role="radio" identifies this button as a radio-like option within a radiogroup
@@ -41,11 +41,12 @@
     // Claude rules:
     //   - Headless: no CSS, no styles — consumer provides all styling
     //   - Compound component: must be used inside a SegmentGroup
-    //   - Consumer manages selection state and click/keyboard handlers
+    //   - Use onclick to follow changes from both pointer and keyboard activation
     //
     // References:
     //   - WAI-ARIA Radio Group Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/radio/
 
+    import { buttonActivation } from "../Button/disabled-activation";
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
@@ -80,6 +81,8 @@
     tabindex={checked ? 0 : -1}
     {disabled}
     {...restProps}
+    {...buttonActivation(restProps, disabled)}
+    type={restProps.type ?? "button"}
 >
     {@render children?.()}
 </button>

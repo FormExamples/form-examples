@@ -4,9 +4,9 @@
   Description: an input for adding and removing tags
   HTML tag: <div>
   CSS class: tag-input-div
-  Keyboard: Enter with text adds it and clears the field; with no text it stays a normal Enter
+  Keyboard: Enter with text adds it and clears the field (unless the add event is cancelled); with no text it stays a normal Enter
   Accessibility: role="group" and aria-label name the tags and the field together; the field has its own aria-label
-  Events: tag-input-div-add, bubbling, with detail.value the trimmed text
+  Events: tag-input-div-add, bubbling and cancelable, with detail.value the trimmed text; preventDefault() rejects the tag and the field keeps the text (tasks.md P96-T16)
   Usage:
     <div class="tag-input-div" role="group" aria-label="Tags">
       <span class="tag">one</span>
@@ -40,8 +40,9 @@
         var text = field.value.trim();
         if (!text) return;
         event.preventDefault();
-        field.value = '';
-        root.dispatchEvent(new CustomEvent('tag-input-div-add', { bubbles: true, detail: { value: text } }));
+        // Cancelable: a listener that calls preventDefault() rejects the tag and the field keeps the text (tasks.md P96-T16).
+        var accepted = root.dispatchEvent(new CustomEvent('tag-input-div-add', { bubbles: true, cancelable: true, detail: { value: text } }));
+        if (accepted) field.value = '';
       });
     });
   })();

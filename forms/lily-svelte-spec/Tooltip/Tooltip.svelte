@@ -11,6 +11,8 @@
     //   className — string, optional. CSS class name.
     //   label — string, required. The tooltip text content.
     //   visible — boolean, default false. Bindable boolean controlling visibility.
+    //   trigger — optional element that controls visibility on hover and keyboard focus.
+    //   triggerId — optional id in the tooltip’s own DOM tree. An explicit trigger takes priority.
     //   id — string, default undefined. Optional id for aria-describedby linking to trigger element.
     //   ...restProps — additional HTML attributes spread onto the tooltip <div>.
     //
@@ -19,13 +21,11 @@
     //
     // Examples:
     //   <!-- Tooltip linked to a trigger button -->
-    //   <button aria-describedby="tip"
-    //     onmouseenter={() => showTip = true}
-    //     onmouseleave={() => showTip = false}>Hover me</button>
-    //   <Tooltip id="tip" label="Additional info" bind:visible={showTip} />
+    //   <button id="save" aria-describedby="tip">Save</button>
+    //   <Tooltip id="tip" triggerId="save" label="Save a draft" />
     //
     // Keyboard:
-    //   - Escape: consumer should hide the tooltip (not built into the component)
+    //   - Escape dismisses the tooltip when a trigger is supplied.
     //   - Tooltip itself does not receive focus; it describes another element
     //
     // Accessibility:
@@ -39,8 +39,7 @@
     //
     // Claude rules:
     //   - Headless: no CSS, no styles -- consumer provides all styling
-    //   - Native first: popover="manual" (top layer) opened and closed by the `open` state through ./Popover/popover.ts; where the Popover API is missing (jsdom, older browsers) it falls back to the `hidden` attribute. Placement is the theme's CSS (anchor positioning); light dismiss and Escape stay the consumer's.
-    //   - Consumer manages visibility (hover, focus, etc.)
+    //   - Without a trigger the consumer manages visibility, including Escape.
     //
     // References:
     //   - WAI-ARIA Tooltip Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/
@@ -85,7 +84,10 @@
     let node: HTMLDivElement;
     $effect(() => {
         if (!trigger && !triggerId) return;
-        const target = trigger ?? document.getElementById(triggerId!);
+        // Resolve IDs in the same tree as aria-describedby. A document and
+        // its shadow roots can each contain a trigger with the same id.
+        const root = node.getRootNode() as Document | ShadowRoot;
+        const target = trigger ?? (triggerId && root.getElementById?.(triggerId));
         if (!target) {
             warnMissingProp(
                 "Tooltip",
@@ -98,7 +100,11 @@
         const controller = tooltipTrigger(target, node, {
             onChange: (next) => (visible = next),
         });
-        return () => controller.destroy();
+        return () => {
+            controller.destroy();
+            // A trigger removed while it is hovered or focused sends no leaving event.
+            visible = false;
+        };
     });
 </script>
 

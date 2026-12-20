@@ -14,7 +14,8 @@ The component is fully headless: no styles, no icons, and no classes beyond the 
 - Renders a `<input type="date">` bound to `dateValue`.
 - Renders a `<input type="time">` bound to `timeValue`.
 - Renders a `<button type="button">` that sets both inputs to the current local date and time when clicked.
-- Propagates `required` and `disabled` to all child controls.
+- Applies `required` to the date and time inputs. Setting `disabled` also disables the Now button.
+- A form reset restores both initial values and updates both bindings. Cancelling the reset keeps the edits.
 
 ## When to use it
 

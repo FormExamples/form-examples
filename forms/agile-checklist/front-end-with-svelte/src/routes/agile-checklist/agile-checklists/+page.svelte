@@ -127,7 +127,7 @@
     bind:sort
     emptyValue="—"
     onRowActivate={open}
-    labels={{ sortAnnouncement: (header, direction) => `${header} sorted ${direction}` }}
+    messages={{ sortAnnouncement: (header, direction) => `${header} sorted ${direction}` }}
   />
 
   <p class="mt-4 text-sm text-base-content/60">{rows.length} teams</p>

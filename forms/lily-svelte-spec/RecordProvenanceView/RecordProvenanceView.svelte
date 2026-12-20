@@ -105,7 +105,7 @@
     data-sync={sync}
     data-source={source}
     {...restProps}
-    >{#if label}<span class="screen-reader-span">{`${label} `}</span
+    >{#if label}<span class="screen-reader-span">{`${label}\u00a0`}</span
         >{/if}{#if attestationLabel}<span class="record-provenance-view-attestation"
             >{attestationLabel}</span
         >{" "}{/if}{#if syncLabel}<span class="record-provenance-view-sync">{syncLabel}</span

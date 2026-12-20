@@ -14,7 +14,8 @@
     //   <ScreenReaderSpan label="…">…</ScreenReaderSpan>
     //
     // Examples:
-    //   <a href="/name">Change<ScreenReaderSpan> name</ScreenReaderSpan></a>
+    //   <a href="/name">Change<ScreenReaderSpan>{"\u00a0"}name</ScreenReaderSpan></a>
+    //   (a no-break space: a plain one, before or inside the span, is lost from the text Orca reads)
     //
     // Keyboard:
     //   - None -- not interactive; any interactive children handle their own keys

@@ -13,6 +13,8 @@
     //   headingLevel — 2 to 6, default 2.
     //   status — "known" | "none-known" | "not-recorded" | "unavailable" | "omitted", default "known"; data-status.
     //   statusLabel — string. The status in words; required for any status but "known".
+    //   entryCount — number, optional. How many entries you render (withdrawn ones not counted): with it, a section whose status is
+    //     "none-known" and that holds one leaves its status line out of server HTML too (P86-T8).
     //   code — string, optional. The LOINC code; default the IPS code for the key; data-code.
     //   required — boolean, optional. Default whether the IPS requires the section; data-required.
     //   level — "required" | "recommended" | "optional", optional. Default the section's level in the IPS; data-level.
@@ -49,6 +51,7 @@
         status = "known",
         statusLabel = undefined,
         statusPlacement = "heading",
+        entryCount = undefined,
         code = undefined,
         required = undefined,
         level = undefined,
@@ -69,6 +72,12 @@
         statusLabel?: string;
         /** Where a status other than "known" is said in words: "heading" (default) prints `statusLabel` under the heading; "list" leaves the words to the record list inside, whose own status item says them, so they are not shown twice. */
         statusPlacement?: "heading" | "list";
+        /**
+         * How many entries you render, withdrawn ones (refuted, entered in error) not counted. With it, a section that says
+         * none are known and holds an entry leaves its `statusLabel` line out of server HTML, a printed summary or a page whose
+         * script failed, so the record list inside says the conflict; give that list its `entryCount` too.
+         */
+        entryCount?: number;
         code?: string;
         required?: boolean;
         /** The section's level in the IPS: "required", "recommended" or "optional". Default the registry's level for the key; data-level. */
@@ -91,6 +100,7 @@
         | "status"
         | "statusLabel"
         | "statusPlacement"
+        | "entryCount"
         | "code"
         | "required"
         | "level"
@@ -136,13 +146,14 @@
     // "None known" is never printed above a record list that holds an entry (HC-C17, tasks.md P50-T29): the list says the
     // conflict in the app's words, so the section's own line steps aside while one inside is in conflict.
     let root: HTMLElement;
-    let listInConflict = $state(false);
+    let found = $state(false);
+    const listInConflict = $derived((status === "none-known" && (entryCount ?? 0) > 0) || found);
     $effect(() => {
         if (status !== "none-known") {
-            listInConflict = false;
+            found = false;
             return;
         }
-        return watchConflict(root, (found) => (listInConflict = found));
+        return watchConflict(root, (now) => (found = now));
     });
 </script>
 

@@ -8,7 +8,9 @@
     //
     // Props:
     //   className — string, optional. CSS class name.
-    //   label — string, required. Accessible name for the text-area-input via aria-label.
+    //   label — string, optional with a visible label. Accessible name for the text-area-input via aria-label.
+    //   inputId — string, optional. Put on the inner control, so a <label for> (Field's inputId) names it; label is then
+    //     optional, and an empty label renders no aria-label (tasks.md P85-T24).
     //   value — string, default "". Bindable text-area-input value.
     //   maxLength — number, required. Maximum number of characters allowed.
     //   counterTemplate — string, default "{count} / {max}": the numbers alone, no English. Counter text template.
@@ -44,12 +46,16 @@
     //   - MDN text-area-input: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/text-area-input
 
     import type { SvelteHTMLElements } from "svelte/elements";
+    import { syncIsolatedReset } from "../Form/isolated-reset";
     import { untrack } from "svelte";
+    import { compositeAria } from "../Field/composite-aria";
     import { warnMissingName } from "../dev-warning";
 
     let {
         class: className = "",
-        label,
+        label = undefined,
+        inputId = undefined,
+        labelledBy = undefined,
         value = $bindable(""),
         maxLength,
         counterTemplate = "{count} / {max}",
@@ -60,7 +66,11 @@
         disabled = false,
         ...restProps
     }: {
-        label: string;
+        label?: string;
+        /** The id of the inner control, for a <label for> such as Field's (its inputId); a visible label then names it, and label is optional (tasks.md P85-T24). */
+        inputId?: string;
+        /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby. Takes precedence over the forwarded name (tasks.md P85-T24). */
+        labelledBy?: string;
         value?: string;
         maxLength: number;
         counterTemplate?: string;
@@ -83,28 +93,41 @@
         | "disabled"
     > = $props();
 
+    const uid = $props.id();
+    const counterId = `counter-${uid}`;
+
+    const initialValue = untrack(() => value);
+
+    const aria = $derived(
+        compositeAria(restProps, { label, inputId, labelledBy, describedBy: counterId }),
+    );
+
     $effect(() =>
         warnMissingName(
             "TextAreaInputWithCharacterCounter",
             label,
+            inputId,
+            labelledBy,
             restProps["aria-label"],
             restProps["aria-labelledby"],
         ),
     );
 
-    const uid = $props.id();
-    const counterId = `counter-${uid}`;
-
     let counterText = $derived(
         counterTemplate
-            .replace("{count}", String(value.length))
-            .replace("{max}", String(maxLength)),
+            .replaceAll("{count}", String(value.length))
+            .replaceAll("{max}", String(maxLength)),
     );
 
     // The status takes the text only once typing has paused for announceDelay ms.
     let announced = $state(untrack(() => counterText));
     $effect(() => {
         const next = counterText;
+        if (next === announced) return;
+        if (announceDelay <= 0) {
+            announced = next;
+            return;
+        }
         const timer = setTimeout(() => (announced = next), announceDelay);
         return () => clearTimeout(timer);
     });
@@ -114,10 +137,13 @@
 <div
     class={["text-area-input-with-character-counter", className]}
     {...restProps}
+    {...aria.wrapper}
 >
     <textarea
-        aria-label={label}
-        aria-describedby={counterId}
+        id={inputId}
+        {...aria.control}
+        defaultValue={initialValue}
+        use:syncIsolatedReset={(field) => (value = field.value)}
         bind:value
         maxlength={maxLength}
         {rows}

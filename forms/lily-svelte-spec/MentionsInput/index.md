@@ -4,7 +4,7 @@ A text input with at-mention autocomplete suggestions. This headless Svelte comp
 
 ## What it is
 
-A headless Svelte 5 component inspired by [Ant Design Mentions](https://ant.design/components/mentions). Consumers manage `value`, `expanded`, and suggestions content. Category: form controls.
+A headless Svelte 5 component inspired by [Ant Design Mentions](https://ant.design/components/mentions). Type the trigger character to open suggestions. Provide the list and filter it with `onQuery`.
 
 ## What it does
 
@@ -26,16 +26,22 @@ A headless Svelte 5 component inspired by [Ant Design Mentions](https://ant.desi
 
 ## Props
 
+When `label`, `inputId` and `labelledBy` are absent, `aria-label` or `aria-labelledby` names the control.
+
 - `class` — string, default `""`. CSS class appended to `mentions-input`.
-- `label` — string, **required**. Accessible name via `aria-label`.
-- `value` — string, default `""`. Input value.
+- `label` — accessible name when a visible label is absent.
+- `inputId` — ID of the inner input for a visible `<label for>`.
+- `labelledBy` — ID of an element that names the inner input via `aria-labelledby`.
+- `value` — bindable string, default `""`. A form reset restores the initial text.
 - `triggerChar` — string, default `"@"`. Character that opens suggestions.
-- `expanded` — boolean, default `false`. Whether the suggestions panel is open.
+- `expanded` — bindable boolean, default `false`. Resetting the form, replacing a queried draft, or disabling the field closes suggestions.
+- `onQuery` — receives the query after the trigger.
+- `onSelect` — receives the selected option’s `data-value`, or its text if omitted. Supply the value without the trigger.
 - `placeholder` — string, optional.
 - `disabled` — boolean, default `false`.
 - `oninput` — `(event: Event) => void`, optional.
 - `children` — `Snippet`, optional. Suggestions panel content.
-- `...restProps` — additional HTML attributes spread onto the root `<div>`.
+- `aria-describedby`, `aria-invalid` and `aria-errormessage` apply to the control. Other HTML attributes go to the wrapper.
 
 ## Usage
 
@@ -45,19 +51,12 @@ A headless Svelte 5 component inspired by [Ant Design Mentions](https://ant.desi
 
   let value = $state("");
   let expanded = $state(false);
-
-  function handleInput(e: Event) {
-    const input = e.target as HTMLInputElement;
-    value = input.value;
-    expanded = input.value.endsWith("@");
-  }
 </script>
 
 <MentionsInput
   label="Comment"
-  {value}
-  {expanded}
-  oninput={handleInput}
+  bind:value
+  bind:expanded
   placeholder="Type @ to mention"
 >
   <ul
@@ -66,6 +65,7 @@ A headless Svelte 5 component inspired by [Ant Design Mentions](https://ant.desi
   >
     <li
       role="option"
+      data-value="alice"
       aria-selected="false"
     >
       @alice
@@ -77,7 +77,7 @@ A headless Svelte 5 component inspired by [Ant Design Mentions](https://ant.desi
 ## Accessibility
 
 - `<input role="combobox">` with `aria-haspopup="listbox"`, `aria-expanded`, and `aria-autocomplete="list"`.
-- Consumers should manage focus and active descendant via `aria-activedescendant` on the input as the user navigates suggestions.
+- Arrow keys move the highlight with `aria-activedescendant`. Focus stays on the input. Enter inserts a mention and Escape dismisses the suggestions.
 
 ## Related components
 

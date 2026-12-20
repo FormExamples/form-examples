@@ -58,12 +58,14 @@
     //   - MDN date input: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/date
     //   - MDN time input: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/time
 
+    import { untrack } from "svelte";
+    import { syncIsolatedReset } from "../Form/isolated-reset";
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
 
     let {
         class: className = "",
-        label,
+        label = undefined,
         dateLabel,
         timeLabel,
         nowLabel,
@@ -73,7 +75,8 @@
         disabled = false,
         ...restProps
     }: {
-        label: string;
+        /** The group's name; optional when aria-labelledby names it, and an empty label renders no aria-label (tasks.md P85-T24). */
+        label?: string;
         dateLabel: string;
         timeLabel: string;
         nowLabel: string;
@@ -92,6 +95,10 @@
         | "required"
         | "disabled"
     > = $props();
+
+    const initialDateValue = untrack(() => dateValue);
+
+    const initialTimeValue = untrack(() => timeValue);
 
     $effect(() =>
         warnMissingName(
@@ -118,13 +125,15 @@
 <div
     class={["date-time-now-input", className]}
     role="group"
-    aria-label={label}
+    aria-label={label || undefined}
     {...restProps}
 >
     <input
         type="date"
         aria-label={dateLabel}
         bind:value={dateValue}
+        defaultValue={initialDateValue}
+        use:syncIsolatedReset={(input) => (dateValue = input.value)}
         {required}
         {disabled}
     />
@@ -132,6 +141,8 @@
         type="time"
         aria-label={timeLabel}
         bind:value={timeValue}
+        defaultValue={initialTimeValue}
+        use:syncIsolatedReset={(input) => (timeValue = input.value)}
         {required}
         {disabled}
     />

@@ -16,7 +16,9 @@ A headless PIN input that renders a group of single-character numeric inputs for
 - Auto-advances focus to the next field on digit entry.
 - Backspace clears the current field or moves focus back and clears the previous field.
 - Left / Right arrows move focus between fields.
-- Maintains an internal `digits` array and exposes a combined string via `bind:value`.
+- Paste a string of digits into any box to fill consecutive boxes from there. Extra digits beyond the last box are ignored. A paste containing letters leaves the current entry alone.
+- `bind:value` combines entered digits in order. Clearing a middle box leaves later digits in their original positions. Assign a different code from the parent to replace the entry, or assign `""` to clear it.
+- A form reset restores the initial digits up to the current length. Cancelling the reset keeps the current entry.
 - Names each digit input with the consumer's `digitLabel(position, length)` (for example `"Digit 2 of 4"`); without it each input takes the group `label`.
 
 ## When to use it
@@ -30,7 +32,6 @@ A headless PIN input that renders a group of single-character numeric inputs for
 - For a single password field — use `PasswordInput` or `PasswordInputOrTextInputDiv`.
 - For a long alphanumeric token — use `TextInput`.
 - For a numeric quantity — use `NumberInput`.
-- When the expected length is variable at runtime — the `length` prop is captured at initialization.
 
 ## How to use it
 
@@ -43,8 +44,9 @@ import PinInputDiv from './PinInputDiv.svelte';
 ## Props
 
 - `class` (`className`): string, default `""`. CSS class appended to `pin-input-div`.
-- `label`: string, required. Accessible label for the group via `aria-label`.
-- `length`: number, default `4`. Number of digit inputs. Captured at initialization; do not change dynamically.
+- `label` names the group. You can also use `aria-labelledby` to reference a visible heading.
+- `digitLabel(position, length)` supplies a localized name for each box. Positions start at one.
+- `length`: number, default `4`. Number of boxes. Increasing it adds empty boxes. Decreasing it discards trailing digits.
 - `value`: string, default `""`. Combined digit string; bindable.
 - `disabled`: boolean, default `false`. Disables all inputs.
 - `...restProps`: spread onto the group `<div>`.
@@ -126,6 +128,7 @@ import PinInputDiv from './PinInputDiv.svelte';
 ```svelte
 <PinInputDiv
   label="Código de verificación"
+  digitLabel={(position, total) => `Dígito ${position} de ${total}`}
   length={6}
 />
 ```

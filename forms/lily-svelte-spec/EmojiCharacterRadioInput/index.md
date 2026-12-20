@@ -14,7 +14,7 @@ A headless bare `<input type="radio">` without a wrapping label, for custom emoj
 - Renders a native radio input.
 - Applies `aria-label` as the accessible name.
 - Supports `name`, `value`, `checked`, and `disabled` via native attributes.
-- Forwards any other attributes (e.g. `bind:group`, event handlers) onto the `<input>`.
+- Forwards native input attributes and events such as `onchange`.
 
 ## When to use it
 
@@ -23,22 +23,13 @@ A headless bare `<input type="radio">` without a wrapping label, for custom emoj
 
 ## When not to use it
 
-- For a labeled radio with a visible text label — wrap a native `<input type="radio">` inside a `<label>` element, or use a different component.
 - For multi-select — use a checkbox, `CheckboxInput`, or `CheckboxGroup`.
 - For a toggle — use `SwitchButton`.
-
-## How to use it
-
-Import and place inside a `EmojiCharacterRadioGroup`. Use the same `name` across radios to make them mutually exclusive.
-
-```svelte
-import EmojiCharacterRadioInput from './EmojiCharacterRadioInput.svelte';
-```
 
 ## Props
 
 - `class` (`className`): string, default `""`. CSS class appended to `emoji-character-radio-input`.
-- `label`: string, required. Accessible name via `aria-label`.
+- `label`: string, optional with a visible label. Accessible name via `aria-label`.
 - `name`: string, optional. Radio group name for mutual exclusion.
 - `value`: string, optional. The value representing this option.
 - `checked`: boolean, default `false`. Whether this radio is selected.
@@ -47,124 +38,43 @@ import EmojiCharacterRadioInput from './EmojiCharacterRadioInput.svelte';
 
 ## Usage
 
-### Single radio input
-
-```svelte
-<script lang="ts">
-  import EmojiCharacterRadioInput from "./EmojiCharacterRadioInput.svelte";
-</script>
-
-<EmojiCharacterRadioInput
-  label="Option A"
-  name="choice"
-  value="a"
-/>
-```
-
-### Group of radios inside a EmojiCharacterRadioGroup
+Give the options a shared `name` and distinct values. A native form reset restores the initial `checked` option. Set `defaultChecked` to override the reset choice. The browser submits the selected value with the form.
 
 ```svelte
 <script lang="ts">
   import EmojiCharacterRadioGroup from "../EmojiCharacterRadioGroup/EmojiCharacterRadioGroup.svelte";
   import EmojiCharacterRadioInput from "./EmojiCharacterRadioInput.svelte";
+  const options = [
+    { value: "👍", label: "Thumbs up" },
+    { value: "❤️", label: "Heart" },
+    { value: "🎉", label: "Celebration" },
+  ];
 </script>
 
-<EmojiCharacterRadioGroup label="Size">
-  <EmojiCharacterRadioInput
-    label="Small"
-    name="size"
-    value="small"
-    checked
-  />
-  <EmojiCharacterRadioInput
-    label="Medium"
-    name="size"
-    value="medium"
-  />
-  <EmojiCharacterRadioInput
-    label="Large"
-    name="size"
-    value="large"
-  />
-</EmojiCharacterRadioGroup>
+<form>
+  <EmojiCharacterRadioGroup>
+    <legend>Reaction</legend>
+    {#each options as option (option.value)}
+      <label>
+        <EmojiCharacterRadioInput
+          name="reaction"
+          value={option.value}
+          checked={option.value === "❤️"}
+        />
+        {option.value}
+        {option.label}
+      </label>
+    {/each}
+  </EmojiCharacterRadioGroup>
+  <button type="reset">Reset</button>
+</form>
 ```
 
-### Bind a group to state
-
-```svelte
-<script lang="ts">
-  import EmojiCharacterRadioGroup from "../EmojiCharacterRadioGroup/EmojiCharacterRadioGroup.svelte";
-  import EmojiCharacterRadioInput from "./EmojiCharacterRadioInput.svelte";
-
-  let shipping = $state<"standard" | "express" | "overnight">("standard");
-</script>
-
-<EmojiCharacterRadioGroup label="Shipping">
-  <EmojiCharacterRadioInput
-    label="Standard"
-    name="shipping"
-    value="standard"
-    bind:group={shipping}
-  />
-  <EmojiCharacterRadioInput
-    label="Express"
-    name="shipping"
-    value="express"
-    bind:group={shipping}
-  />
-  <EmojiCharacterRadioInput
-    label="Overnight"
-    name="shipping"
-    value="overnight"
-    bind:group={shipping}
-  />
-</EmojiCharacterRadioGroup>
-```
-
-### Card-style custom layout
-
-```svelte
-<script lang="ts">
-  import EmojiCharacterRadioGroup from "../EmojiCharacterRadioGroup/EmojiCharacterRadioGroup.svelte";
-  import EmojiCharacterRadioInput from "./EmojiCharacterRadioInput.svelte";
-</script>
-
-<EmojiCharacterRadioGroup label="Plan">
-  <div class="card">
-    <EmojiCharacterRadioInput
-      label="Free"
-      name="plan"
-      value="free"
-    />
-    <h3>Free</h3>
-    <p>Basic features</p>
-  </div>
-  <div class="card">
-    <EmojiCharacterRadioInput
-      label="Pro"
-      name="plan"
-      value="pro"
-    />
-    <h3>Pro</h3>
-    <p>All features</p>
-  </div>
-</EmojiCharacterRadioGroup>
-```
-
-### Disabled option
-
-```svelte
-<EmojiCharacterRadioInput
-  label="Region EU"
-  name="region"
-  value="eu"
-  disabled
-/>
-```
+To drive the selection from parent state, pass `checked={choice === option.value}` and `onchange={() => (choice = option.value)}`. If you keep a separate `choice`, synchronise it when the form resets. Native reset does not fire a change event.
 
 ## Accessibility
 
-- `aria-label` provides the accessible name since no visible `<label>` is rendered.
+- Give every option a visible label when possible. Use `label` to supply an accessible name when a visible label is unavailable.
 - Native `<input type="radio">` provides `role="radio"`, focus management, and Arrow-key selection when grouped by `name`.
 - WCAG 2.2 AAA: consumer CSS must provide a visible focus indicator.
 

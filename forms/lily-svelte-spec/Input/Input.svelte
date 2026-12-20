@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { inputReset } from "../Form/isolated-reset";
     import type { SvelteHTMLElements } from "svelte/elements";
     // Input component
     //
@@ -68,6 +69,13 @@
         SvelteHTMLElements["input"],
         "label" | "value" | "type" | "required" | "disabled"
     > = $props();
+
+    // Svelte binds numeric controls as numbers or null. Use that representation
+    // internally so editing a decimal doesn't rewrite the field on every key.
+    function readValue() {
+        if (type === "number" || type === "range") return value === "" ? null : Number(value);
+        return value;
+    }
 </script>
 
 <!-- Input.svelte -->
@@ -75,8 +83,9 @@
     class={["input", className]}
     {type}
     aria-label={label || undefined}
-    bind:value
+    bind:value={readValue, (next) => (value = next == null ? "" : String(next))}
     {required}
     {disabled}
     {...restProps}
+    {@attach inputReset(restProps.form, (input) => (value = input.value))}
 />

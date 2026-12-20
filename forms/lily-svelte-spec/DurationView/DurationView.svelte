@@ -63,5 +63,5 @@
     datetime={parsed?.datetime}
     data-negative={parsed?.negative ? "" : undefined}
     {...restProps}
-    >{#if label}<span class="screen-reader-span">{`${label} `}</span>{/if}{value}</time
+    >{#if label}<span class="screen-reader-span">{`${label}\u00a0`}</span>{/if}{value}</time
 >

@@ -1,4 +1,5 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/svelte";
+import { tick } from "svelte";
 import { describe, expect, test } from "vitest";
 
 import Subject from "./Combobox.svelte";
@@ -36,6 +37,30 @@ describe("Combobox", () => {
     test("has aria-expanded", () => {
         render(Subject, { props: { label: "Fruit", open: true, children: optionsSnippet() } });
         expect(screen.getByRole("combobox").getAttribute("aria-expanded")).toBe("true");
+    });
+
+    test("describedBy and invalid reach the input, not the wrapper (P96-T17)", () => {
+        const { container } = render(Subject, {
+            props: {
+                inputId: "person",
+                describedBy: "person-desc person-error",
+                invalid: true,
+                children: optionsSnippet(),
+            },
+        });
+        const input = screen.getByRole("combobox");
+        expect(input.getAttribute("aria-describedby")).toBe("person-desc person-error");
+        expect(input.getAttribute("aria-invalid")).toBe("true");
+        const wrapper = container.querySelector(".combobox")!;
+        expect(wrapper.hasAttribute("aria-describedby")).toBe(false);
+        expect(wrapper.hasAttribute("aria-invalid")).toBe(false);
+    });
+
+    test("no describedBy or invalid renders neither attribute", () => {
+        render(Subject, { props: { label: "Fruit", children: optionsSnippet() } });
+        const input = screen.getByRole("combobox");
+        expect(input.hasAttribute("aria-describedby")).toBe(false);
+        expect(input.hasAttribute("aria-invalid")).toBe(false);
     });
 
     test("passes through attributes", () => {
@@ -101,4 +126,106 @@ describe("Combobox", () => {
         await rerender({ open: false });
         await waitFor(() => expect(status.textContent?.trim()).toBe(""));
     });
+
+    // P96-T45: with a name, the chosen option's value goes with the form, not the words in the field.
+    describe("as a form field (P96-T45)", () => {
+        function valueOptions() {
+            return (($anchor: Comment) => {
+                const opt = document.createElement("div");
+                opt.setAttribute("role", "option");
+                opt.dataset["value"] = "amoxicillin";
+                opt.textContent = "Amoxicillin";
+                $anchor.before(opt);
+            }) as any;
+        }
+
+        test("sends the chosen option's data-value, clears it when the person types, and a reset restores it", async () => {
+            const form = document.createElement("form");
+            document.body.append(form);
+            render(Subject, {
+                target: form,
+                props: { label: "Medicine", name: "medicine", children: valueOptions() },
+            });
+            expect(new FormData(form).get("medicine")).toBe("");
+            const input = screen.getByRole("combobox") as HTMLInputElement;
+            await fireEvent.keyDown(input, { key: "ArrowDown" });
+            await fireEvent.keyDown(input, { key: "Enter" });
+            expect(new FormData(form).get("medicine")).toBe("amoxicillin");
+
+            await fireEvent.input(input, { target: { value: "amox" } });
+            expect(new FormData(form).get("medicine")).toBe("");
+
+            await fireEvent.keyDown(input, { key: "ArrowDown" });
+            await fireEvent.keyDown(input, { key: "Enter" });
+            expect(new FormData(form).get("medicine")).toBe("amoxicillin");
+            form.reset();
+            await new Promise((resolve) => setTimeout(resolve, 0));
+            await tick();
+            expect(new FormData(form).get("medicine")).toBe("");
+            expect(input.value).toBe("");
+            form.remove();
+        });
+
+        test("a selection given first is sent, and is what a reset returns to", async () => {
+            const form = document.createElement("form");
+            document.body.append(form);
+            render(Subject, {
+                target: form,
+                props: {
+                    label: "Medicine",
+                    name: "medicine",
+                    value: "Amoxicillin",
+                    selected: "amoxicillin",
+                    children: valueOptions(),
+                },
+            });
+            const input = screen.getByRole("combobox") as HTMLInputElement;
+            expect(new FormData(form).get("medicine")).toBe("amoxicillin");
+            await fireEvent.input(input, { target: { value: "x" } });
+            expect(new FormData(form).get("medicine")).toBe("");
+            form.reset();
+            await new Promise((resolve) => setTimeout(resolve, 0));
+            await tick();
+            expect(new FormData(form).get("medicine")).toBe("amoxicillin");
+            expect(input.value).toBe("Amoxicillin");
+            form.remove();
+        });
+
+        test("a cancelled reset leaves the text and the selection as the person left them", async () => {
+            const form = document.createElement("form");
+            form.addEventListener("reset", (event) => event.preventDefault());
+            document.body.append(form);
+            render(Subject, {
+                target: form,
+                props: { label: "Medicine", name: "medicine", children: valueOptions() },
+            });
+            const input = screen.getByRole("combobox") as HTMLInputElement;
+            await fireEvent.keyDown(input, { key: "ArrowDown" });
+            await fireEvent.keyDown(input, { key: "Enter" });
+            const chosen = input.value;
+            expect(new FormData(form).get("medicine")).toBe("amoxicillin");
+            form.reset();
+            await new Promise((resolve) => setTimeout(resolve, 0));
+            await tick();
+            expect(new FormData(form).get("medicine")).toBe("amoxicillin");
+            expect(input.value).toBe(chosen);
+            form.remove();
+        });
+
+        test("without a name there is no hidden input", () => {
+            const { container } = render(Subject, {
+                props: { label: "Medicine", children: valueOptions() },
+            });
+            expect(container.querySelector('input[type="hidden"]')).toBeNull();
+        });
+    });
+});
+
+test("labelledBy names the suggestion list as it names the field (tasks.md P85-T24)", () => {
+    const { container } = render(Subject, {
+        props: { labelledBy: "heading", children: optionsSnippet() },
+    });
+    const list = container.querySelector('[role="listbox"]')!;
+    expect(list.getAttribute("aria-labelledby")).toBe("heading");
+    expect(list.hasAttribute("aria-label")).toBe(false);
 });

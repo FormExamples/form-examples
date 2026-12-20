@@ -47,6 +47,7 @@
     //   - WAI-ARIA Button Pattern (toggle button): https://www.w3.org/WAI/ARIA/apg/patterns/button/
     //   - aria-pressed: https://www.w3.org/TR/wai-aria-1.2/#aria-pressed
 
+    import { toggleActivation } from "./activation";
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
@@ -71,20 +72,12 @@
         "label" | "pressed" | "disabled" | "children"
     > = $props();
 
-    function onclick() {
-        if (!disabled) {
+    const activation = toggleActivation(
+        () => restProps,
+        () => {
             pressed = !pressed;
-        }
-    }
-
-    function onkeydown(event: KeyboardEvent) {
-        if (event.key === " ") {
-            event.preventDefault();
-            if (!disabled) {
-                pressed = !pressed;
-            }
-        }
-    }
+        },
+    );
 </script>
 
 <!-- ToggleButton.svelte -->
@@ -94,9 +87,8 @@
     aria-pressed={pressed}
     aria-label={label}
     {disabled}
-    {onclick}
-    {onkeydown}
     {...restProps}
+    {...activation}
 >
     {#if children}
         {@render children?.()}

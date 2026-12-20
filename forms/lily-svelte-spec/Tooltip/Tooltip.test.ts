@@ -1,3 +1,4 @@
+import { tick } from "svelte";
 import { render, screen } from "@testing-library/svelte";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test } from "vitest";
@@ -83,5 +84,19 @@ describe("Tooltip with a trigger element (P85-T10)", () => {
         render(ElementTriggerHost, { props: { triggerId: "nothing-has-this-id" } });
         await user.tab();
         expect(screen.getByRole("tooltip")).toBeTruthy();
+    });
+
+    test("a trigger taken away while focused hides the tooltip (tasks.md P85-T10)", async () => {
+        const button = document.body.appendChild(document.createElement("button"));
+        const { rerender, container } = render(Subject, {
+            props: { label: "Save", trigger: button },
+        });
+        const tip = container.querySelector<HTMLElement>(".tooltip")!;
+        button.focus();
+        await tick();
+        expect(tip.hidden).toBe(false);
+        await rerender({ trigger: undefined });
+        expect(tip.hidden).toBe(true);
+        button.remove();
     });
 });

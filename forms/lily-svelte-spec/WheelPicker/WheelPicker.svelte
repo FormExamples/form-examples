@@ -8,7 +8,10 @@
     //
     // Props:
     //   class — string, optional. Consumer class appended after the base class.
-    //   label — string, required. Accessible name of the listbox.
+    //   label — string, optional. Accessible name of the listbox; an empty label renders no aria-label.
+    //   labelledBy — string, optional. The id of a visible label (a heading, a legend), as aria-labelledby on the listbox.
+    //     One of label and labelledBy names it. aria-label or aria-labelledby passed through restProps land on the root
+    //     <div>, not the listbox, so they do not name it (tasks.md P85-T24).
     //   options — { value: string; label: string; disabled?: boolean }[], required.
     //   value — string, bindable, default "". The selected option's value; "" or an unknown value selects nothing.
     //   loop — boolean, default false. Arrow keys wrap from the last enabled option to the first and back.
@@ -43,6 +46,8 @@
 
     import type { SvelteHTMLElements } from "svelte/elements";
     import { untrack } from "svelte";
+    import { resetEdits } from "../Form/isolated-reset";
+    import { formOwner } from "../after-form-reset";
     import { warnMissingName } from "../dev-warning";
     import {
         isWheelRtl,
@@ -59,7 +64,8 @@
 
     let {
         class: className = "",
-        label,
+        label = undefined,
+        labelledBy = undefined,
         options,
         value = $bindable(""),
         loop = false,
@@ -72,7 +78,9 @@
         ...restProps
     }: {
         /** Accessible name. */
-        label: string;
+        label?: string;
+        /** The id of a visible label, as aria-labelledby on the listbox (tasks.md P85-T24). */
+        labelledBy?: string;
         /** The choices. */
         options: WheelOption[];
         /** The selected option's value. Bindable. */
@@ -94,6 +102,7 @@
     } & Omit<
         SvelteHTMLElements["div"],
         | "label"
+        | "labelledBy"
         | "options"
         | "value"
         | "loop"
@@ -106,12 +115,8 @@
     > = $props();
 
     $effect(() =>
-        warnMissingName(
-            "WheelPicker",
-            label,
-            restProps["aria-label"],
-            restProps["aria-labelledby"],
-        ),
+        // Only what reaches the listbox names it: aria-label or aria-labelledby in restProps land on the root.
+        warnMissingName("WheelPicker", label, labelledBy),
     );
 
     const uid = $props.id();
@@ -122,10 +127,18 @@
     // -1 when `value` matches no option; every move then starts from "nothing selected".
     const selectedIndex = $derived(options.findIndex((o) => o.value === value));
 
+    const edits = resetEdits<"selection">();
+
+    function clearTypeahead() {
+        typeahead = { prefix: "", at: 0 };
+    }
+
     function select(index: number): void {
         // -1 means no option can be selected (no enabled option, or a typeahead with no match): nothing changes.
-        if (index < 0) return;
-        const next = options[index].value;
+        const option = options[index];
+        if (!option || option.disabled) return;
+        edits.record("selection");
+        const next = option.value;
         if (next === value) return; // applying the selection already held is a no-op
         value = next;
         onChange?.(next);
@@ -134,9 +147,11 @@
     function onkeydown(event: KeyboardEvent): void {
         if (disabled) return;
         // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.defaultPrevented || event.isComposing || event.keyCode === 229) return;
         if (event.altKey || event.ctrlKey || event.metaKey) return;
         const move = wheelMoveKey(event.key, orientation, isWheelRtl(list!));
         if (move) {
+            clearTypeahead();
             event.preventDefault();
             select(nextWheelIndex(options, selectedIndex, move, { loop, pageSize }));
         } else if (isWheelTypeaheadKey(event)) {
@@ -151,6 +166,7 @@
         // The click may land on something inside an option, so find the option; its `data-index` is its place in `options`.
         const target = (event.target as Element).closest<HTMLElement>('[role="option"]');
         if (!target || target.getAttribute("aria-disabled") === "true") return;
+        clearTypeahead();
         select(Number(target.getAttribute("data-index")));
         // Focus stays on the list, which owns the keys, not on the option clicked.
         list?.focus();
@@ -192,23 +208,15 @@
     // reset was cancelled. A change is reported as any other.
     const initialValue = untrack(() => value);
     $effect(() => {
-        // The form the hidden input belongs to: the one `form` names, else the one around the picker.
-        const owner = form ? document.getElementById(form) : list?.closest("form");
+        const owner = formOwner(list, form);
         if (!owner) return;
-        let timer: ReturnType<typeof setTimeout> | undefined;
-        const onReset = (event: Event) => {
-            clearTimeout(timer);
-            timer = setTimeout(() => {
-                if (event.defaultPrevented || value === initialValue) return;
-                value = initialValue;
-                onChange?.(initialValue);
-            }, 0);
-        };
-        owner.addEventListener("reset", onReset);
-        return () => {
-            clearTimeout(timer);
-            owner.removeEventListener("reset", onReset);
-        };
+        return edits.listen(owner, (changed) => {
+            if (changed.has("selection")) return;
+            clearTypeahead();
+            if (value === initialValue) return;
+            value = initialValue;
+            onChange?.(initialValue);
+        });
     });
 </script>
 
@@ -221,11 +229,13 @@
         bind:this={list}
         class="wheel-picker-list"
         role="listbox"
-        aria-label={label}
+        aria-label={label || undefined}
+        aria-labelledby={labelledBy}
         aria-orientation={orientation}
         aria-disabled={disabled ? "true" : undefined}
         aria-activedescendant={selectedIndex >= 0 ? `${uid}-option-${selectedIndex}` : undefined}
         tabindex={disabled ? -1 : 0}
+        onblur={clearTypeahead}
         {onkeydown}
         {onclick}
     >

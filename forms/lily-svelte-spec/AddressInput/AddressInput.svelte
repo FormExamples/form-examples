@@ -40,11 +40,12 @@
 
     let {
         class: className = "",
-        label,
+        label = undefined,
         children,
         ...restProps
     }: {
-        label: string;
+        /** The group's name; optional when aria-labelledby names it, and an empty label renders no aria-label (tasks.md P85-T24). */
+        label?: string;
         children: Snippet;
     } & Omit<SvelteHTMLElements["div"], "label" | "children"> = $props();
 
@@ -62,7 +63,7 @@
 <div
     class={["address-input", className]}
     role="group"
-    aria-label={label}
+    aria-label={label || undefined}
     {...restProps}
 >
     {@render children?.()}

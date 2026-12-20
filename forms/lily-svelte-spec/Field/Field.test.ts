@@ -1,8 +1,10 @@
 import { render, screen } from "@testing-library/svelte";
+import { tick } from "svelte";
 import { describe, expect, test } from "vitest";
 
 import Subject from "./Field.svelte";
 import FieldTestHost from "./FieldTestHost.svelte";
+import FieldAutoLinkHost from "./FieldAutoLinkHost.svelte";
 
 function textSnippet(text: string) {
     return (($$anchor: Comment) => {
@@ -246,5 +248,43 @@ describe("Field in a bilingual form", () => {
         expect(root.localName).toBe("div");
         expect(root.hasAttribute("aria-describedby")).toBe(false);
         expect(screen.getByLabelText("Name").getAttribute("aria-describedby")).toBeTruthy();
+    });
+});
+
+// P96-T46: the control takes only the id; Field links the description and the error itself, after none of the
+// consumer's own ids are lost, and marks it aria-invalid while an error is shown.
+describe("links its words to the control it wraps (P96-T46)", () => {
+    const names = (el: Element) =>
+        el
+            .getAttribute("aria-describedby")!
+            .split(" ")
+            .map((id) => document.getElementById(id)?.className || id);
+
+    test("a native input: description and error first, the consumer's own id kept", async () => {
+        const { rerender } = render(FieldAutoLinkHost, {
+            props: { description: "As on the label", error: "Choose a medicine" },
+        });
+        const input = screen.getByLabelText("Medicine");
+        expect(names(input)).toEqual(["field-description", "field-error", "counter"]);
+        expect(input.getAttribute("aria-invalid")).toBe("true");
+
+        await rerender({ description: "As on the label", error: undefined });
+        await tick();
+        expect(names(input)).toEqual(["field-description", "counter"]);
+        expect(input.hasAttribute("aria-invalid")).toBe(false);
+    });
+
+    test("Combobox's inner input, by its inputId", async () => {
+        const { container } = render(FieldAutoLinkHost, {
+            props: { control: "combobox", description: "Start typing", error: "Choose a medicine" },
+        });
+        const input = screen.getByRole("combobox");
+        expect(input.getAttribute("aria-describedby")).toBe(
+            [...container.querySelectorAll(".field-description, .field-error")]
+                .map((p) => p.id)
+                .join(" "),
+        );
+        expect(input.getAttribute("aria-invalid")).toBe("true");
+        expect(container.querySelector(".combobox")!.hasAttribute("aria-describedby")).toBe(false);
     });
 });

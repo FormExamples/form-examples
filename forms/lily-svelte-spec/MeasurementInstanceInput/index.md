@@ -9,10 +9,12 @@ A thin wrapper around `<input type="text">` that accepts free-form measurement s
 ## What it does
 
 - Renders an `<input type="text">` with `class="measurement-instance-input"` plus any consumer-provided CSS class.
-- Applies `aria-label` from the required `label` prop.
+- Supports a visible label, `aria-labelledby`, or a translated `label` prop.
 - Provides a bindable `value` via `$bindable("")` for two-way data binding.
 - Supports `required` and `disabled` HTML states.
 - Spreads `...restProps` onto the `<input>` for consumer customization.
+
+A form reset restores the initial `value` and updates `bind:value`. Supply `defaultValue` to choose a different reset value. Cancelling the reset preserves edits.
 
 ## When to use it
 
@@ -32,7 +34,7 @@ Import the component, pass a `label`, and bind the `value`. Validate the format 
 ## Props
 
 - `class` (string, optional) — consumer CSS class appended to the base class.
-- `label` (string, required) — accessible name applied via `aria-label`.
+- `label` (string, optional) — supplies the accessible name when no visible label or `aria-labelledby` names the input.
 - `value` (string, optional, default `""`) — bindable measurement instance string via `bind:value`.
 - `required` (boolean, optional, default `false`) — whether the input is required.
 - `disabled` (boolean, optional, default `false`) — whether the input is disabled.

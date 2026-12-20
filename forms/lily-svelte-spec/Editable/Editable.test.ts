@@ -95,3 +95,21 @@ describe("Editable", () => {
         expect(screen.getByTestId("ed").tagName).toBe("DIV");
     });
 });
+
+describe("Editable named by a visible label (tasks.md P85-T24)", () => {
+    const button = (props: Record<string, string>) =>
+        render(Subject, { props }).container.querySelector("button")!;
+
+    test("labelledBy is added to the value, with no aria-label", () => {
+        const view = button({ value: "Ward 4", labelledBy: "heading" });
+        expect(view.getAttribute("aria-labelledby")).toBe(`${view.id} heading`);
+        expect(view.hasAttribute("aria-label")).toBe(false);
+    });
+
+    test("inputId: the value names the button, and the label names an empty one", () => {
+        const filled = button({ value: "Ward 4", inputId: "ward" });
+        expect(filled.hasAttribute("aria-label")).toBe(false);
+        expect(filled.id).not.toBe("ward");
+        expect(button({ value: "", inputId: "ward" }).id).toBe("ward");
+    });
+});

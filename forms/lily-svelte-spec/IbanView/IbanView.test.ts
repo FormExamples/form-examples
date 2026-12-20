@@ -25,7 +25,7 @@ describe("IbanView", () => {
         render(Subject, { props: { label: "IBAN" } });
 
         const el = document.querySelector(".iban-view") as HTMLElement;
-        expect(el.querySelector(".screen-reader-span")?.textContent).toBe(`${"IBAN"} `);
+        expect(el.querySelector(".screen-reader-span")?.textContent).toBe(`${"IBAN"}\u00a0`);
         expect(el.hasAttribute("aria-label")).toBe(false);
     });
 });

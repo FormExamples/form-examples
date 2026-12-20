@@ -5,7 +5,7 @@
   HTML tag: <dialog>
   CSS class: sheet
   Keyboard: open it by setting data-open="true" (opened with showModal(): focus moves inside, Tab stays inside, the page behind is inert); Escape (keydown or the native cancel event) closes it: sets data-open="false", closes the dialog and returns focus to the opener
-  Accessibility: native <dialog> opened with showModal() (role="dialog" kept explicit as in dialog.html), aria-modal="true" (true: showModal() makes the rest of the page inert), tabindex="-1", aria-label for accessible name, data-side. Where showModal is missing it falls back to the open attribute. A closed <dialog> is not rendered, so no hidden attribute is needed.
+  Accessibility: native <dialog> opened with showModal() (role="dialog" kept explicit as in dialog.html), aria-modal="true" (true: showModal() makes the rest of the page inert), tabindex="-1", aria-label for accessible name, data-side. Where showModal is missing it falls back to the open attribute, and the page behind it is made inert and aria-hidden="true" until the last such modal closes; modals beneath the top one are inert (one modal stack shared with the other Lily catalogs through Symbol.for globals, tasks.md P96-T43). A closed <dialog> is not rendered, so no hidden attribute is needed.
   Usage:
     <dialog
       class="sheet"
@@ -36,17 +36,96 @@
   // with showModal() so the browser traps Tab, makes the page inert and puts it in the top layer.
   (function() {
     'use strict';
+    // One modal stack, shared with the other Lily catalogs on the page through the same globals (tasks.md P96-T43,
+    // P96-T31; the Svelte catalog's Dialog/modal.ts). Modals beneath the top one are inert, each keeping its own value
+    // to get back: WebKit lets Shift+Tab from a modal reach the modal opened before it. Without showModal() nothing
+    // makes the page behind a modal inert, so every element beside the path from <body> to an open modal gets inert
+    // and aria-hidden="true": each element's own values are recorded once and given back only after the last
+    // fallback modal closes, whatever order they close in.
+    var store = globalThis;
+    var openModals = store[Symbol.for('lily.openModals')] || (store[Symbol.for('lily.openModals')] = []);
+    var fallbackModals = store[Symbol.for('lily.openModals.fallback')] || (store[Symbol.for('lily.openModals.fallback')] = new Set());
+    var pageOwn = store[Symbol.for('lily.openModals.page')] || (store[Symbol.for('lily.openModals.page')] = new Map());
+    var ownInert = store[Symbol.for('lily.openModals.inert')] || (store[Symbol.for('lily.openModals.inert')] = new WeakMap());
+    var UNRENDERED = ['script', 'style', 'template', 'link', 'meta', 'noscript'];
+    function restoreInert(node) {
+      if (!ownInert.has(node)) return;
+      node.toggleAttribute('inert', ownInert.get(node));
+      ownInert.delete(node);
+    }
+    function syncInert() {
+      var live = openModals.filter(function(node) { return node.isConnected; });
+      var top = live[live.length - 1];
+      live.forEach(function(node) {
+        var below = node !== top && !(top && node.contains(top));
+        if (below && !ownInert.has(node)) {
+          ownInert.set(node, node.hasAttribute('inert'));
+          node.setAttribute('inert', '');
+        } else if (!below) restoreInert(node);
+      });
+    }
+    function pageBehind() {
+      var outside = new Set();
+      if (!Array.from(fallbackModals).some(function(node) { return node.isConnected; })) return outside;
+      var kept = new Set();
+      openModals.forEach(function(node) {
+        if (!node.isConnected) return;
+        for (var el = node; el && el !== document.body; el = el.parentElement) kept.add(el);
+      });
+      kept.forEach(function(el) {
+        var parent = el.parentElement;
+        if (!parent) return;
+        Array.from(parent.children).forEach(function(sibling) {
+          if (!kept.has(sibling) && UNRENDERED.indexOf(sibling.localName) < 0) outside.add(sibling);
+        });
+      });
+      return outside;
+    }
+    function syncPage() {
+      var outside = pageBehind();
+      pageOwn.forEach(function(own, el) {
+        if (outside.has(el)) return;
+        el.toggleAttribute('inert', own.inert);
+        if (own.ariaHidden === null) el.removeAttribute('aria-hidden');
+        else el.setAttribute('aria-hidden', own.ariaHidden);
+        pageOwn.delete(el);
+      });
+      outside.forEach(function(el) {
+        if (pageOwn.has(el)) return;
+        pageOwn.set(el, { inert: el.hasAttribute('inert'), ariaHidden: el.getAttribute('aria-hidden') });
+        el.setAttribute('inert', '');
+        el.setAttribute('aria-hidden', 'true');
+      });
+    }
+    function popModal(node) {
+      var at = openModals.indexOf(node);
+      if (at >= 0) openModals.splice(at, 1);
+      fallbackModals.delete(node);
+      restoreInert(node);
+      syncInert();
+      syncPage();
+    }
+    function pushModal(node, native) {
+      popModal(node);
+      openModals.push(node);
+      if (!native) fallbackModals.add(node);
+      syncInert();
+      syncPage();
+    }
     document.querySelectorAll('.sheet').forEach(function(el) {
       var opener = null;
       function sync() {
         if (el.getAttribute('data-open') === 'true') {
           if (!el.open) {
             opener = document.activeElement;
-            if (typeof el.showModal === 'function') el.showModal();
+            var native = typeof el.showModal === 'function';
+            if (native) el.showModal();
             else el.setAttribute('open', '');
+            pushModal(el, native);
           }
           if (!el.contains(document.activeElement)) el.focus();
         } else {
+          popModal(el);
           if (el.open) {
             if (typeof el.close === 'function') el.close();
             else el.removeAttribute('open');

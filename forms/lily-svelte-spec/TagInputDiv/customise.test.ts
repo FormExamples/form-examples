@@ -1,5 +1,6 @@
 // TagInputDiv inputAttributes and parse (the Roadmaps finding [10], tasks.md P85-T9).
 import { fireEvent, render, screen } from "@testing-library/svelte";
+import { tick } from "svelte";
 import { afterEach, expect, test, vi } from "vitest";
 import Subject from "./TagInputDiv.svelte";
 
@@ -51,6 +52,28 @@ test("a paste that parse splits into several adds each, trimmed, and inserts not
     const event = paste(screen.getByRole("textbox"), "penicillin, latex\n peanuts ,,");
     expect(event.defaultPrevented).toBe(true);
     expect(onadd.mock.calls.map(([tag]) => tag)).toEqual(["penicillin", "latex", "peanuts"]);
+});
+
+test("a paste keeps the rejected tags in the field, at the caret, and adds none twice on retry (P96-T64)", async () => {
+    const onadd = vi.fn((tag: string) => tag !== "latex");
+    render(Subject, { props: { label: "Tags", onadd, parse: commasAndLines, value: "[]" } });
+    const field = screen.getByRole("textbox") as HTMLInputElement;
+    field.setSelectionRange(1, 1);
+    const event = paste(field, "penicillin, latex, peanuts");
+    expect(event.defaultPrevented).toBe(true);
+    await tick();
+    expect(field.value).toBe("[latex]");
+    expect(field.selectionStart).toBe(6);
+    expect(onadd.mock.calls.map(([tag]) => tag)).toEqual(["penicillin", "latex", "peanuts"]);
+});
+
+test("a paste whose tags are all accepted leaves the field as it was", async () => {
+    const onadd = vi.fn();
+    render(Subject, { props: { label: "Tags", onadd, parse: commasAndLines, value: "draft" } });
+    const field = screen.getByRole("textbox") as HTMLInputElement;
+    paste(field, "a, b");
+    await tick();
+    expect(field.value).toBe("draft");
 });
 
 test("a paste of one tag stays an ordinary paste", () => {

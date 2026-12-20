@@ -15,6 +15,8 @@ A toggle button rendered as a native `<button type="button">` with `aria-pressed
 - Renders optional `children` content inside the button.
 - Spreads additional HTML attributes onto the `<button>`.
 
+Click, Enter and Space call the supplied `onclick` handler before changing the bound state. Call `event.preventDefault()` to veto the change. Holding Space or Enter activates the control once.
+
 ## When to use it
 
 - Dark mode / light mode toggles.

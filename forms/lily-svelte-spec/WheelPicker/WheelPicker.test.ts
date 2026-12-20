@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/svelte";
+import { resetDevWarnings } from "../dev-warning";
 import WheelPicker from "./WheelPicker.svelte";
 
 const months = [
@@ -259,6 +260,8 @@ describe("WheelPicker", () => {
         });
     }
 
+    const quiet = () => new Promise((resolve) => setTimeout(resolve, 200));
+
     it("scrolling chooses the option the wheel settles on, once", async () => {
         const onChange = vi.fn();
         make({ onChange });
@@ -266,9 +269,29 @@ describe("WheelPicker", () => {
         await fireEvent.wheel(list());
         await fireEvent.scroll(list());
         await fireEvent(list(), new Event("scrollend"));
+        // Not at scrollend itself, but once the wheel has been quiet (tasks.md P96-T56).
+        expect(selected()).toBe("February");
+        await quiet();
         expect(selected()).toBe("March");
         expect(onChange).toHaveBeenCalledTimes(1);
         expect(onChange).toHaveBeenCalledWith("3");
+    });
+
+    it("a scrollend between steps of one gesture (Firefox) chooses once, where the wheel stops", async () => {
+        const onChange = vi.fn();
+        make({ onChange });
+        layOut(0);
+        await fireEvent.wheel(list());
+        await fireEvent.scroll(list());
+        await fireEvent(list(), new Event("scrollend"));
+        layOut(80); // two notches on: May is at the middle
+        await fireEvent.wheel(list());
+        await fireEvent.scroll(list());
+        await fireEvent(list(), new Event("scrollend"));
+        await quiet();
+        expect(selected()).toBe("May");
+        expect(onChange).toHaveBeenCalledTimes(1);
+        expect(onChange).toHaveBeenCalledWith("5");
     });
 
     it("a scroll with no gesture before it chooses nothing", async () => {
@@ -277,6 +300,7 @@ describe("WheelPicker", () => {
         layOut(0);
         await fireEvent.scroll(list());
         await fireEvent(list(), new Event("scrollend"));
+        await quiet();
         expect(selected()).toBe("February");
         expect(onChange).not.toHaveBeenCalled();
     });
@@ -286,7 +310,7 @@ describe("WheelPicker", () => {
         layOut(30); // the middles are -10, 30, 70, 110, 150: April (disabled) is nearest, then March
         await fireEvent.wheel(list());
         await fireEvent.scroll(list());
-        await new Promise((resolve) => setTimeout(resolve, 200));
+        await quiet();
         expect(selected()).toBe("March");
     });
 
@@ -295,6 +319,7 @@ describe("WheelPicker", () => {
         layOut(0);
         await fireEvent.wheel(list());
         await fireEvent(list(), new Event("scrollend"));
+        await quiet();
         expect(selected()).toBe("February");
     });
 
@@ -340,5 +365,38 @@ describe("WheelPicker and modifier keys", () => {
         for (const modifier of ["altKey", "ctrlKey", "metaKey"])
             expect(press("ArrowDown", { [modifier]: true })).toBe(false);
         expect(press("ArrowDown")).toBe(true);
+    });
+});
+
+describe("WheelPicker names (tasks.md P85-T24)", () => {
+    it("labelledBy names the listbox by a visible label: no label, no aria-label, no warning", () => {
+        resetDevWarnings();
+        const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+        const page = document.createElement("div");
+        page.innerHTML = '<span id="hours-label">Hours</span>';
+        document.body.append(page);
+        render(WheelPicker, {
+            target: page,
+            props: { labelledBy: "hours-label", options: months },
+        });
+        const listbox = page.querySelector('[role="listbox"]')!;
+        expect(listbox.getAttribute("aria-labelledby")).toBe("hours-label");
+        expect(listbox.hasAttribute("aria-label")).toBe(false);
+        expect(warn.mock.calls.flat().join(" ")).not.toContain("has no accessible name");
+        warn.mockRestore();
+        page.remove();
+    });
+
+    it("an empty label renders no aria-label", () => {
+        make({ label: "", labelledBy: "elsewhere" });
+        expect(list().hasAttribute("aria-label")).toBe(false);
+    });
+
+    it("aria-labelledby in restProps lands on the root, so it does not count as the listbox's name", () => {
+        resetDevWarnings();
+        const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+        render(WheelPicker, { props: { "aria-labelledby": "x", options: months } });
+        expect(warn.mock.calls.flat().join(" ")).toContain("has no accessible name");
+        warn.mockRestore();
     });
 });

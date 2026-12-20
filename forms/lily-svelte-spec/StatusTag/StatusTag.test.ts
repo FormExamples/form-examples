@@ -25,7 +25,7 @@ describe("StatusTag", () => {
         const el = container.querySelector(".status-tag")!;
         expect(el.hasAttribute("role")).toBe(false);
         expect(el.hasAttribute("aria-label")).toBe(false);
-        expect(el.querySelector(".screen-reader-span")!.textContent).toBe("Status: ");
+        expect(el.querySelector(".screen-reader-span")!.textContent).toBe("Status:\u00a0");
     });
 
     it("renders type as data-type, default when unset", () => {

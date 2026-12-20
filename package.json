@@ -10,8 +10,8 @@
   },
   "devDependencies": {
     "@lilydesignsystem/html-headless": "^0.18.0",
-    "@lilydesignsystem/svelte-headless": "^0.19.0",
-    "@lilydesignsystem/themes": "^0.13.0",
-    "syncpack": "^15.5.0"
+    "@lilydesignsystem/svelte-headless": "^0.23.0",
+    "@lilydesignsystem/themes": "^0.16.0",
+    "syncpack": "^15.6.0"
   }
 }

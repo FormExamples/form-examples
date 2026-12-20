@@ -20,7 +20,7 @@ describe("MeasurementSystemView", () => {
             (document.querySelector(".measurement-system-view") as HTMLElement).querySelector(
                 ".screen-reader-span",
             )?.textContent,
-        ).toBe(`${"International System"} `);
+        ).toBe(`${"International System"}\u00a0`);
     });
 
     test("passes through attributes", () => {

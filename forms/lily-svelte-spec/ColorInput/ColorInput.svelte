@@ -1,4 +1,6 @@
 <script lang="ts">
+    import { untrack } from "svelte";
+    import { inputReset } from "../Form/isolated-reset";
     import type { SvelteHTMLElements } from "svelte/elements";
     // ColorInput component
     //
@@ -58,6 +60,8 @@
         SvelteHTMLElements["input"],
         "value" | "label" | "disabled" | "name" | "id"
     > = $props();
+
+    const initialValue = untrack(() => value);
 </script>
 
 <input
@@ -68,5 +72,7 @@
     {disabled}
     {name}
     {id}
+    defaultValue={initialValue}
     {...restProps}
+    {@attach inputReset(restProps.form, (field) => (value = field.value))}
 />

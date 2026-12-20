@@ -5,7 +5,7 @@
     // is aria-disabled, so it keeps focus, and does nothing. See components/sortable-list-item/AGENTS.md.
 
     import type { SvelteHTMLElements } from "svelte/elements";
-    import type { Snippet } from "svelte";
+    import { tick, type Snippet } from "svelte";
 
     let {
         class: className = "",
@@ -59,21 +59,18 @@
         | "children"
     > = $props();
 
-    // Keep focus on the pressed button once the consumer's list has re-rendered. A keyed update can move this item's
-    // <li>, and Chromium then drops focus to <body>. The microtask runs straight after the framework's own update, so a
-    // repeated key press never lands on <body>; the timer covers a render that is scheduled later.
-    function keepFocus(button: HTMLElement): void {
-        const restore = () => {
-            if (button.isConnected && document.activeElement !== button) button.focus();
-        };
-        queueMicrotask(restore);
-        setTimeout(restore, 0);
-    }
-
-    function move(event: MouseEvent, end: boolean, report: (() => void) | undefined): void {
-        if (end) return;
+    // Moving a keyed row can drop focus to the document body. Wait for the
+    // Svelte update and restore it once, without overriding a later Tab or click.
+    async function move(event: MouseEvent, end: boolean, report: (() => void) | undefined) {
+        if (end || event.defaultPrevented) return;
+        const button = event.currentTarget as HTMLButtonElement;
+        const root = button.getRootNode() as Document | ShadowRoot;
         report?.();
-        keepFocus(event.currentTarget as HTMLElement);
+        const previous = root.activeElement ?? button.ownerDocument.activeElement;
+        await tick();
+        if (!button.isConnected || root.activeElement === button) return;
+        const current = root.activeElement ?? button.ownerDocument.activeElement;
+        if (current === previous || current === button.ownerDocument.body) button.focus();
     }
 </script>
 

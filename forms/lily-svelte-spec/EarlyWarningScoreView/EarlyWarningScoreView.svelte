@@ -57,7 +57,7 @@
     class={["early-warning-score-view", className]}
     data-band={band}
     {...restProps}
-    >{#if label}<span class="screen-reader-span">{`${label} `}</span>{/if}{#if system}<span
+    >{#if label}<span class="screen-reader-span">{`${label}\u00a0`}</span>{/if}{#if system}<span
             class="early-warning-score-view-system">{system}</span
         >{" "}{/if}<span class="early-warning-score-view-score">{score}</span
     >{#if bandLabel}{" "}<span class="early-warning-score-view-band">{bandLabel}</span

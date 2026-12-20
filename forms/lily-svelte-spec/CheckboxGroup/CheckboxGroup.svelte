@@ -2,9 +2,8 @@
     // CheckboxGroup component
     //
     // A headless fieldset container that groups related checkboxes under the ARIA
-    // group role. It manages a collection of checkboxes with shared state, supporting
-    // a "Select all" checkbox with automatic indeterminate state, group-level disabled
-    // state, and two-way binding of selected values. Used when multiple related
+    // group role. It keeps no state: the checkboxes are native, and group-level disabled is the fieldset's own. A
+    // "Select all" checkbox is the consumer's few lines of script (recipes/checkbox-group/select-all.html). Used when multiple related
     // checkboxes need semantic grouping and accessible labelling.
     //
     // Props:

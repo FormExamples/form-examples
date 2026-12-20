@@ -158,9 +158,9 @@ Place `KanbanTableBody` inside a `KanbanTable` and nest `KanbanTableRow` childre
   import KanbanTableTD from "../KanbanTableTD/KanbanTableTD.svelte";
 </script>
 
-<KanbanTableBody data-density="compact">
+<KanbanTableBody data-density="high">
   <KanbanTableRow>
-    <KanbanTableTD>Compact row</KanbanTableTD>
+    <KanbanTableTD>Dense row</KanbanTableTD>
   </KanbanTableRow>
 </KanbanTableBody>
 ```

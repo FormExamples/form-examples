@@ -19,7 +19,7 @@
     //
     // Keyboard:
     //   - ArrowRight / ArrowLeft: next / previous tile in document order, clamped at the ends
-    //   - ArrowDown / ArrowUp: the nearest tile in the row below / above, by horizontal centre then vertical distance
+    //   - ArrowDown / ArrowUp: the nearest tile in the row below / above, by vertical distance then horizontal centre
     //   - Enter or Space: dispatches a bubbling `tile-activate` CustomEvent on the focused tile
     //   - Escape: removes focus from the tile
     //   - Tiles need tabindex (for example a <button>) to receive focus
@@ -58,59 +58,88 @@
         warnMissingName("TileMap", label, restProps["aria-label"], restProps["aria-labelledby"]),
     );
 
-    let tileMapEl: HTMLDivElement | undefined = $state(undefined);
+    const keys = ["ArrowRight", "ArrowLeft", "ArrowUp", "ArrowDown", "Enter", " ", "Escape"];
 
-    function onkeydown(event: KeyboardEvent) {
-        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
-        const root = tileMapEl!;
-        const tiles = Array.from(root.querySelectorAll<HTMLElement>("[data-tile]"));
-        if (tiles.length === 0) return;
-        const focused = document.activeElement as HTMLElement | null;
-        const idx = tiles.indexOf(focused as HTMLElement);
+    // Choose the adjacent row first, then the nearest horizontal centre.
+    // Measuring each candidate once avoids sorting the whole map on every key.
+    function verticalTile(tiles: HTMLElement[], current: HTMLElement, down: boolean) {
+        const rect = current.getBoundingClientRect();
+        const x = rect.left + rect.width / 2;
+        let nearest: HTMLElement | undefined;
+        let row = Infinity;
+        let distance = Infinity;
+        for (const tile of tiles) {
+            if (tile === current) continue;
+            const bounds = tile.getBoundingClientRect();
+            const dy = down ? bounds.top - rect.top : rect.top - bounds.top;
+            if (dy <= 0 || dy > row) continue;
+            const dx = Math.abs(bounds.left + bounds.width / 2 - x);
+            if (dy < row || dx < distance) {
+                nearest = tile;
+                row = dy;
+                distance = dx;
+            }
+        }
+        return nearest;
+    }
 
+    function onkeydown(event: KeyboardEvent & { currentTarget: HTMLDivElement }) {
+        restProps.onkeydown?.(event);
+        if (
+            event.defaultPrevented ||
+            event.altKey ||
+            event.ctrlKey ||
+            event.metaKey ||
+            event.isComposing ||
+            event.keyCode === 229 ||
+            !keys.includes(event.key)
+        )
+            return;
+
+        const root = event.currentTarget;
+        // A map may contain filters or even another map. Leave their keys alone.
+        const target = event.target as Element;
+        if (
+            target !== root &&
+            (!target.matches("[data-tile]") || target.closest(".tile-map") !== root)
+        )
+            return;
+        const tiles = Array.from(root.querySelectorAll<HTMLElement>("[data-tile]")).filter(
+            (tile) =>
+                tile.closest(".tile-map") === root &&
+                !tile.matches(':disabled, [aria-disabled="true"]') &&
+                !tile.closest('[hidden], [inert], [aria-hidden="true"]'),
+        );
+        if (!tiles.length) return;
+        const focused = (root.getRootNode() as Document | ShadowRoot).activeElement;
+        const idx = tiles.findIndex((tile) => tile === focused);
+        if (idx < 0) {
+            if (target === root && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
+                event.preventDefault();
+                tiles[0].focus();
+            }
+            return;
+        }
+        const current = tiles[idx];
+        event.preventDefault();
         switch (event.key) {
             case "ArrowRight":
-                event.preventDefault();
-                tiles[Math.min(tiles.length - 1, idx + 1)]?.focus();
+                tiles[idx + 1]?.focus();
                 break;
             case "ArrowLeft":
-                event.preventDefault();
-                tiles[Math.max(0, idx - 1)]?.focus();
+                tiles[idx - 1]?.focus();
                 break;
             case "ArrowDown":
-            case "ArrowUp": {
-                event.preventDefault();
-                if (idx === -1) return;
-                const current = tiles[idx];
-                const currentRect = current.getBoundingClientRect();
-                const targetX = currentRect.left + currentRect.width / 2;
-                const wantBelow = event.key === "ArrowDown";
-                const next = tiles
-                    .map((t, i) => ({ t, i }))
-                    .filter(({ i }) => i !== idx)
-                    .filter(({ t }) => {
-                        const r = t.getBoundingClientRect();
-                        return wantBelow ? r.top > currentRect.top : r.top < currentRect.top;
-                    })
-                    .map(({ t }) => {
-                        const r = t.getBoundingClientRect();
-                        const dx = Math.abs(r.left + r.width / 2 - targetX);
-                        const dy = Math.abs(r.top - currentRect.top);
-                        return { t, score: dx + dy };
-                    })
-                    .sort((a, b) => a.score - b.score)[0]?.t;
-                next?.focus();
+            case "ArrowUp":
+                verticalTile(tiles, current, event.key === "ArrowDown")?.focus();
                 break;
-            }
             case "Enter":
             case " ":
-                event.preventDefault();
-                focused?.dispatchEvent(new CustomEvent("tile-activate", { bubbles: true }));
+                if (!event.repeat)
+                    current.dispatchEvent(new CustomEvent("tile-activate", { bubbles: true }));
                 break;
             case "Escape":
-                event.preventDefault();
-                focused?.blur();
+                current.blur();
                 break;
         }
     }
@@ -118,13 +147,12 @@
 
 <!-- TileMap.svelte -->
 <div
-    bind:this={tileMapEl}
     class={["tile-map", className]}
     role="group"
     aria-label={label}
     aria-roledescription="tile map"
-    {onkeydown}
     {...restProps}
+    {onkeydown}
 >
     {@render children?.()}
 </div>

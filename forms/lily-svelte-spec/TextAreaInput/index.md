@@ -13,6 +13,8 @@ A multi-line text input rendered as a native `<textarea>` with `aria-label`, bin
 - Forwards `rows`, `required`, and `disabled` to the native element.
 - Spreads additional HTML attributes (e.g. `placeholder`, `maxlength`, `id`) onto the `<textarea>`.
 
+A form reset restores the initial text and updates `bind:value`. Supply `defaultValue` for a different reset value. Cancelling a reset preserves the edit. With `autoResize` enabled, changing `rows` or resetting the text refits the field.
+
 ## When to use it
 
 - Comment boxes, messages, descriptions, and feedback forms.
@@ -33,12 +35,12 @@ Import, bind `value`, pass a translated `label`, and optionally set `rows`. Add 
 ## Props
 
 - `class` — string, optional. Extra CSS class appended to `text-area-input`.
-- `label` — string, required. Accessible name via `aria-label`.
+- `label` — string, optional with a visible label or `aria-labelledby`. Accessible name via `aria-label`.
 - `value` — string, default `""`, bindable via `bind:value`. Text content.
 - `rows` — number, optional. Number of visible rows.
 - `required` — boolean, default `false`. Whether the text-area-input is required.
 - `disabled` — boolean, default `false`. Whether the text-area-input is disabled.
-- `autoResize` — boolean, default `false`. Grows and shrinks with the text: CSS `field-sizing: content` where the browser has it, otherwise the height is fitted to the text on each change and when the field's width changes, with `rows` as the smallest height. Sets `data-auto-resize` for your CSS. Nothing runs while it is off.
+- `autoResize` — boolean, default `false`. Grows and shrinks with the text: the height is fitted to the text on each change and when the field's width changes, with `rows` as the smallest height. Sets `data-auto-resize` for your CSS. Nothing runs while it is off.
 - `...restProps` — any additional HTML attributes spread onto the `<textarea>`.
 
 ## Usage

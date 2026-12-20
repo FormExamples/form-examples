@@ -9,11 +9,13 @@ A thin, unstyled wrapper around the native HTML `<input>` element. It exposes th
 ## What it does
 
 - Renders an `<input>` element with `class="input"` plus any consumer-provided CSS class.
-- Applies `aria-label` from the required `label` prop since there is no visible `<label>` element.
+- Supports a visible label, `aria-labelledby` or a translated `label` prop.
 - Provides a bindable `value` via `$bindable("")` for two-way data binding.
 - Accepts a `type` prop to switch between `text`, `email`, `password`, `number`, `search`, etc.
 - Forwards the `required` and `disabled` HTML attributes.
 - Spreads `...restProps` onto the `<input>` so consumers can add `placeholder`, `maxlength`, `pattern`, `autocomplete`, etc.
+
+The binding holds a string even for numeric input. Entering zero gives `"0"` and clearing the field gives `""`. Use `NumberInput` for a numeric binding. A form reset updates the binding to match the native reset value.
 
 ## When to use it
 
@@ -27,7 +29,7 @@ A thin, unstyled wrapper around the native HTML `<input>` element. It exposes th
 - Do not use when you need a visible `<label>` element — use `Field` with a separate `Label` + `TextInput`.
 - Do not use for complex widgets (date, time, colour, range) — prefer the dedicated components (`DateInput`, `TimeInput`, `ColorInput`, `RangeInput`).
 - Do not use for sensitive, format-specific values — use `EmailInput`, `PasswordInput`, `UrlInput`, `TelInput`, or regional identifier inputs.
-- Do not use without an accessible name — the `label` prop is required.
+- Give every input an accessible name.
 
 ## How to use it
 
@@ -36,7 +38,7 @@ Import the component, pass a `label` for screen readers, bind the `value`, and o
 ## Props
 
 - `class` (string, optional) — consumer CSS class appended to the base `input` class.
-- `label` (string, required) — accessible name applied via `aria-label`.
+- `label` (string, optional) — accessible name when no visible label or `aria-labelledby` names the field.
 - `value` (string, optional, default `""`) — bindable value via `bind:value`.
 - `type` (string, optional, default `"text"`) — HTML input type attribute.
 - `required` (boolean, optional, default `false`) — whether the input is required.

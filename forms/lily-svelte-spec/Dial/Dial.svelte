@@ -46,7 +46,7 @@
     //
     // Claude rules:
     //   - Headless: no CSS, no styles — consumer provides all styling
-    //   - Internal clamp() ensures value stays within min/max bounds
+    //   - The displayed value stays within the current bounds
     //   - No native dial element exists; uses div with role="slider"
     //
     // References:
@@ -54,6 +54,7 @@
     //   - WAI-ARIA slider role: https://www.w3.org/TR/wai-aria-1.2/#slider
 
     import type { SvelteHTMLElements } from "svelte/elements";
+    import { dialKey, dialValue } from "../dial-keys";
     import { warnMissingName } from "../dev-warning";
 
     let {
@@ -87,42 +88,17 @@
         warnMissingName("Dial", label, restProps["aria-label"], restProps["aria-labelledby"]),
     );
 
-    function clamp(v: number): number {
-        return Math.min(max, Math.max(min, v));
-    }
+    const position = $derived(dialValue(value, min, max));
 
-    function onkeydown(event: KeyboardEvent) {
-        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
-        if (disabled) return;
-        const multiplier = event.shiftKey ? 10 : 1;
-        // Right-to-left swaps the horizontal arrows, as the other components do (tasks.md P68-T2).
-        let key = event.key;
-        if (
-            (key === "ArrowLeft" || key === "ArrowRight") &&
-            getComputedStyle(event.currentTarget as Element).direction === "rtl"
-        )
-            key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
-        switch (key) {
-            case "ArrowRight":
-            case "ArrowUp":
-                value = clamp(value + step * multiplier);
-                event.preventDefault();
-                break;
-            case "ArrowLeft":
-            case "ArrowDown":
-                value = clamp(value - step * multiplier);
-                event.preventDefault();
-                break;
-            case "Home":
-                value = min;
-                event.preventDefault();
-                break;
-            case "End":
-                value = max;
-                event.preventDefault();
-                break;
-        }
+    const unavailable = $derived(
+        disabled || restProps["aria-disabled"] === true || restProps["aria-disabled"] === "true",
+    );
+
+    function onkeydown(event: KeyboardEvent & { currentTarget: HTMLDivElement }) {
+        restProps.onkeydown?.(event);
+        if (unavailable || event.keyCode === 229) return;
+        const next = dialKey(event, event.currentTarget, position, min, max, step);
+        if (next !== undefined) value = next;
     }
 </script>
 
@@ -130,12 +106,12 @@
 <div
     class={["dial", className]}
     role="slider"
-    tabindex={disabled ? -1 : 0}
     aria-label={label}
-    aria-valuenow={value}
+    aria-valuenow={position}
     aria-valuemin={min}
     aria-valuemax={max}
-    aria-disabled={disabled || undefined}
-    {onkeydown}
     {...restProps}
+    tabindex={unavailable ? -1 : (restProps.tabindex ?? 0)}
+    aria-disabled={disabled || restProps["aria-disabled"]}
+    {onkeydown}
 ></div>

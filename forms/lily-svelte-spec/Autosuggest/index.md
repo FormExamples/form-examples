@@ -2,6 +2,8 @@
 
 A text input that proposes matching options as users type.
 
+Give each suggestion a unique, stable `value`. If results arrive in a different order, the highlight follows that value. Removing the highlighted suggestion clears the highlight. Press Escape while waiting for results to keep the list closed when they arrive.
+
 ## Canonical documentation
 
 See [components/autosuggest/index.md](../../../components/autosuggest/index.md) for the full component documentation, including ARIA, keyboard interactions, props, and usage guidance.
@@ -33,9 +35,11 @@ See [components/autosuggest/index.md](../../../components/autosuggest/index.md) 
 />
 ```
 
-Props: `label` (required), `value` (bindable), `suggestions` (`{ value, label }[]`), `onInput(query)`, `onSelect(value)`,
-`placeholder`, `name`, `class`, and rest props on the root `<div>`. The keys: ArrowDown / ArrowUp open and move the
-highlight (wrapping), Home / End jump, Enter chooses, Escape closes.
+Give the field and list a shared name with `label` or `labelledBy`. Use `inputId` with a visible `<label for>`. If all three are absent, `aria-label` or `aria-labelledby` names the input and list. Descriptions and validation attributes reach the input.
+
+`onInput` receives the typed query. Choosing an option updates `bind:value` and calls `onSelect` with the option value. Use `name` to submit the text. Resetting the form restores the initial text and closes suggestions. Cancelling the reset preserves the edit.
+
+Arrow keys open the list and wrap through results. Home and End jump to the first and last options while the list is open. Enter chooses the highlighted result and Escape closes the list.
 
 ## Files
 

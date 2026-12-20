@@ -118,4 +118,70 @@ describe("FlexStack", () => {
         expect(root.className).toContain("flex-stack");
         expect(root.className).toContain("extra");
     });
+    // Without a style attribute (Roadmaps' tracker, 2026-12-17): under a Content Security Policy without
+    // 'unsafe-inline' styles a style attribute is dropped, so inlineStyle={false} writes none and exposes the layout
+    // as data-* for the consumer's own stylesheet.
+    test("inlineStyle={false} writes no style attribute", () => {
+        const { container } = render(Subject, {
+            props: {
+                inlineStyle: false,
+                direction: "row",
+                gap: "md",
+                align: "center",
+                justify: "space-between",
+                children: textSnippet("No style"),
+            },
+        });
+
+        const root = container.querySelector(".flex-stack") as HTMLElement;
+        expect(root.hasAttribute("style")).toBe(false);
+        expect(root.getAttribute("data-direction")).toBe("row");
+        expect(root.getAttribute("data-gap")).toBe("md");
+        expect(root.getAttribute("data-align")).toBe("center");
+        expect(root.getAttribute("data-justify")).toBe("space-between");
+    });
+
+    test("inlineStyle={false} leaves out data-align and data-justify when unset", () => {
+        const { container } = render(Subject, {
+            props: { inlineStyle: false, children: textSnippet("No style") },
+        });
+
+        const root = container.querySelector(".flex-stack") as HTMLElement;
+        expect(root.hasAttribute("style")).toBe(false);
+        expect(root.getAttribute("data-direction")).toBe("column");
+        expect(root.getAttribute("data-gap")).toBe("1rem");
+        expect(root.hasAttribute("data-align")).toBe(false);
+        expect(root.hasAttribute("data-justify")).toBe(false);
+    });
+
+    test("inlineStyle={false} stays without a style attribute when its props change", async () => {
+        const { container, rerender } = render(Subject, {
+            props: { inlineStyle: false, gap: "sm", children: textSnippet("No style") },
+        });
+
+        await rerender({
+            inlineStyle: false,
+            gap: "lg",
+            direction: "row",
+            children: textSnippet("No style"),
+        });
+        const root = container.querySelector(".flex-stack") as HTMLElement;
+        expect(root.hasAttribute("style")).toBe(false);
+        expect(root.getAttribute("data-gap")).toBe("lg");
+        expect(root.getAttribute("data-direction")).toBe("row");
+    });
+
+    test("by default writes the inline style and no layout data-* beyond data-direction", () => {
+        const { container } = render(Subject, {
+            props: { align: "center", justify: "end", children: textSnippet("Default") },
+        });
+
+        const root = container.querySelector(".flex-stack") as HTMLElement;
+        expect(root.getAttribute("style")).toBe(
+            "display: flex; flex-direction: column; gap: 1rem; align-items: center; justify-content: end;",
+        );
+        expect(root.hasAttribute("data-gap")).toBe(false);
+        expect(root.hasAttribute("data-align")).toBe(false);
+        expect(root.hasAttribute("data-justify")).toBe(false);
+    });
 });

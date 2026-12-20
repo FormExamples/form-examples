@@ -46,7 +46,10 @@
     // References:
     //   - MDN text-area-input element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/text-area-input
 
+    import { untrack } from "svelte";
+    import { syncIsolatedReset } from "../Form/isolated-reset";
     import type { SvelteHTMLElements } from "svelte/elements";
+    import { attachAutoResize, type AutoResize } from "../auto-resize";
     import { warnMissingName } from "../dev-warning";
 
     let {
@@ -70,9 +73,9 @@
         /** Whether disabled. */
         disabled?: boolean;
         /**
-         * Grow and shrink with the text (the Roadmaps tracker, tasks.md P87-T16): CSS `field-sizing: content` where the
-         * browser has it, else the height is fitted to the text on each change and when the width changes. `rows` stays
-         * the smallest height in the fallback. Sets `data-auto-resize`. Off by default; nothing runs while it is off.
+         * Grow and shrink with the text (the Roadmaps tracker, tasks.md P87-T16): the height is fitted to the text on each
+         * change and when the width changes. `rows` and your own min-height stay the smallest height, and a max-height
+         * the largest. Sets `data-auto-resize`. Off by default; nothing runs while it is off.
          */
         autoResize?: boolean;
     } & Omit<
@@ -80,52 +83,28 @@
         "label" | "value" | "rows" | "required" | "disabled" | "autoResize"
     > = $props();
 
-    // Auto-resize: native where it can be, otherwise fitted while it is on, and nothing at all while it is off.
-    function nativeFieldSizing(): boolean {
-        return (
-            typeof CSS !== "undefined" &&
-            typeof CSS.supports === "function" &&
-            CSS.supports("field-sizing", "content")
-        );
-    }
-
-    // Physical height, because scrollHeight is physical.
-    function fit(node: HTMLTextAreaElement) {
-        node.style.height = "auto";
-        const style = getComputedStyle(node);
-        const borders =
-            style.boxSizing === "border-box"
-                ? // A computed border width is always a length, "0px" with no border.
-                  parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth)
-                : 0;
-        node.style.height = `${node.scrollHeight + borders}px`;
-    }
-
+    const initialValue = untrack(() => value);
     $effect(() => {
-        const node = element;
-        if (!node || !autoResize) return;
-        if (nativeFieldSizing()) {
-            node.style.setProperty("field-sizing", "content");
-            return () => node.style.removeProperty("field-sizing");
-        }
-        void value;
-        fit(node);
-        return () => node.style.removeProperty("height");
+        if (element)
+            return syncIsolatedReset(element, (field) => (value = field.value), restProps.form)
+                ?.destroy;
     });
 
-    // A narrower field wraps more lines: refit when the width changes (not the height, which fit() itself changes).
+    // Auto-resize: fitted while it is on, and nothing at all while it is off.
+    let resizer: AutoResize | undefined;
     $effect(() => {
-        const node = element;
-        if (!node || !autoResize || nativeFieldSizing() || typeof ResizeObserver === "undefined")
-            return;
-        let width = node.clientWidth;
-        const observer = new ResizeObserver(() => {
-            if (node.clientWidth === width) return;
-            width = node.clientWidth;
-            fit(node);
-        });
-        observer.observe(node);
-        return () => observer.disconnect();
+        if (!element || !autoResize) return;
+        const attached = attachAutoResize(element);
+        resizer = attached;
+        return () => {
+            attached.stop();
+            resizer = undefined;
+        };
+    });
+    $effect(() => {
+        void value;
+        void rows;
+        resizer?.refit();
     });
 
     // A <label for> or a wrapping <label> names it too: element.labels finds both (tasks.md P85-T24).
@@ -148,6 +127,7 @@
     bind:this={element}
     aria-label={label || undefined}
     bind:value
+    defaultValue={initialValue}
     {rows}
     {required}
     {disabled}

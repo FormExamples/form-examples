@@ -15,7 +15,7 @@
     // Syntax:
     //   <WarningText>
     //       {#snippet icon()}!{/snippet}
-    //       <span class="screen-reader-span">Warning</span>
+    //       <span class="screen-reader-span">Warning{"\u00a0"}</span>
     //       You can be fined if you do not register.
     //   </WarningText>
     import type { SvelteHTMLElements } from "svelte/elements";

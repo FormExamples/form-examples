@@ -54,6 +54,7 @@
 
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
+    import { selectText } from "../select-text";
     import type { Snippet } from "svelte";
 
     let {
@@ -63,6 +64,7 @@
         fallback = undefined,
         duration = 2000,
         label,
+        onclick,
         onsuccess = undefined,
         onerror = undefined,
         children = undefined,
@@ -101,39 +103,44 @@
     let copied = $state(false);
     let timer: ReturnType<typeof setTimeout> | undefined;
 
-    // A pending reset is the only thing this button keeps; it goes when the button does.
-    $effect(() => () => clearTimeout(timer));
+    let request = 0;
+    $effect(() => () => {
+        request++;
+        clearTimeout(timer);
+    });
 
-    // Select the fallback's text, so a copy the browser refused can be made by hand.
-    function selectFallback(element: HTMLElement) {
-        if (element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement) {
-            element.focus();
-            element.select();
-            return;
-        }
-        const range = document.createRange();
-        range.selectNodeContents(element);
-        const selection = window.getSelection();
-        selection?.removeAllRanges();
-        selection?.addRange(range);
-    }
+    async function handleClick(event: MouseEvent & { currentTarget: HTMLButtonElement }) {
+        if (event.currentTarget.matches(":disabled")) return;
+        onclick?.(event);
+        if (event.defaultPrevented) return;
 
-    async function handleClick() {
+        const current = ++request;
         clearTimeout(timer);
         copied = false;
         try {
-            // `text` is required unless `copy` is given; no default text is invented for neither.
-            const value = copy ? await copy() : text!;
-            await navigator.clipboard.writeText(value);
-            copied = true;
-            onsuccess?.();
-            timer = setTimeout(() => {
-                copied = false;
-            }, duration);
-        } catch (err) {
-            if (fallback) selectFallback(fallback);
-            onerror?.(err);
+            // Write synchronous text during user activation. A slow provider can
+            // be superseded by another click or by unmounting the button.
+            const source = copy ? copy() : text;
+            const content = typeof source === "string" ? source : await source;
+            if (current !== request) return;
+            if (typeof content !== "string") {
+                throw new TypeError(
+                    "ClipboardCopyButton requires text or a copy function returning text",
+                );
+            }
+            await navigator.clipboard.writeText(content);
+        } catch (error) {
+            if (current !== request) return;
+            if (fallback) selectText(fallback);
+            onerror?.(error);
+            return;
         }
+
+        // A write already sent to the browser cannot be cancelled.
+        if (current !== request) return;
+        copied = true;
+        timer = setTimeout(() => (copied = false), duration);
+        onsuccess?.();
     }
 </script>
 

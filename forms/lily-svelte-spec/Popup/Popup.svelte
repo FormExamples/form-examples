@@ -68,6 +68,7 @@
         label,
         open = $bindable(false),
         children,
+        ontoggle,
         ...restProps
     }: {
         /** Accessible label for the popup dialog. */
@@ -93,7 +94,10 @@
     aria-label={label}
     popover="auto"
     use:popoverState={open}
-    ontoggle={(event) => (open = toggleOpened(event))}
+    ontoggle={(event) => {
+        open = toggleOpened(event);
+        ontoggle?.(event);
+    }}
     {...restProps}
 >
     {@render children?.()}

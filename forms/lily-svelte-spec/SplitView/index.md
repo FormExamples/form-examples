@@ -51,6 +51,8 @@ A headless Svelte 5 component that renders a wrapper `<div class="split-view">` 
 </SplitView>
 ```
 
+The default separator uses the group label and points to the primary panel with `aria-controls`. Keyboard and pointer changes update `data-split-percent` on the group and `--splitter-position` on the separator. The application styles the panels. Supply an accessible name on a custom divider. Use `bind:splitPercent` for live updates.
+
 ## Accessibility
 
 - The default divider implements the WAI-ARIA Window Splitter pattern: `role="separator"`, `aria-orientation`, `aria-valuenow/min/max`, and `tabindex="0"` for keyboard resize.

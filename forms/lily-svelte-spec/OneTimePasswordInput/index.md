@@ -1,6 +1,6 @@
 # OneTimePasswordInput
 
-One real numeric input for a verification code, with SMS autofill and a fixed length.
+A single text field for a verification code. It preserves leading zeros and requests one-time-code autofill.
 
 ## Canonical documentation
 
@@ -11,10 +11,17 @@ See [components/one-time-password-input/index.md](../../../components/one-time-p
 ```svelte
 <script lang="ts">
   import OneTimePasswordInput from "./OneTimePasswordInput.svelte";
+  let code = $state("");
 </script>
 
-<OneTimePasswordInput />
+<OneTimePasswordInput
+  label="Verification code"
+  length={6}
+  bind:value={code}
+/>
 ```
+
+Set `inputMode="text"` and `pattern="[A-Z0-9]*"` for codes that can include uppercase letters. The `length` prop limits typing. Your application decides when to submit and verify the code.
 
 ## Files
 

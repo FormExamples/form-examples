@@ -12,6 +12,9 @@
     //   gap — string, default "1rem". Gap CSS value.
     //   align — string, optional. align-items value.
     //   justify — string, optional. justify-content value.
+    //   inlineStyle — boolean, default true. When false, no style attribute is written: the layout is exposed as
+    //     data-direction, data-gap, data-align and data-justify for the consumer's own stylesheet, so the component
+    //     renders under a Content Security Policy without 'unsafe-inline' styles.
     //   children — Snippet, required. The stacked content.
     //   ...restProps — additional HTML attributes spread onto the <div>.
     //
@@ -35,6 +38,7 @@
     //
     // Claude rules:
     //   - Headless: only inline styles are flex behavior (display, direction, gap, align, justify)
+    //   - inlineStyle={false}: no style attribute at all; the same values go to data-* attributes instead
     //
     // References:
     //   - MDN flexbox: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout
@@ -48,6 +52,7 @@
         gap = "1rem",
         align = undefined,
         justify = undefined,
+        inlineStyle = true,
         children,
         ...restProps
     }: {
@@ -59,11 +64,13 @@
         align?: string;
         /** justify-content value */
         justify?: string;
+        /** false: write no style attribute; expose the layout as data-* for the consumer's stylesheet (strict CSP) */
+        inlineStyle?: boolean;
         /** Children content */
         children: Snippet;
     } & Omit<
         SvelteHTMLElements["div"],
-        "direction" | "gap" | "align" | "justify" | "children"
+        "direction" | "gap" | "align" | "justify" | "inlineStyle" | "children"
     > = $props();
 
     const styleString = $derived(
@@ -83,7 +90,10 @@
 <div
     class={["flex-stack", className]}
     data-direction={direction}
-    style={styleString}
+    data-gap={inlineStyle ? undefined : gap}
+    data-align={inlineStyle ? undefined : align || undefined}
+    data-justify={inlineStyle ? undefined : justify || undefined}
+    style={inlineStyle ? styleString : undefined}
     {...restProps}
 >
     {@render children?.()}

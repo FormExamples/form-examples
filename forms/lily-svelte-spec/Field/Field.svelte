@@ -19,12 +19,14 @@
     //   inputId — string, default undefined. ID of the input to link the label to; auto-generated if omitted.
     //   children — Snippet<[{ id, describedBy, invalid }]>, required. Form control (input, select, text-area-input, etc.).
     //     It receives the id the label points at, the ids of the description and the error shown (describedBy, or
-    //     undefined), and whether there is an error, to spread onto the control: id={f.id} aria-describedby={f.describedBy}
-    //     aria-invalid={f.invalid || undefined} (P86-T3). A snippet that takes no argument still works.
+    //     undefined), and whether there is an error (P86-T3). Give the control the id ({f.id}); Field then puts the
+    //     description and error ids in its aria-describedby, after none of yours are lost, and aria-invalid="true" while an
+    //     error is shown, in the browser (P96-T46). For server-rendered HTML that has them before any script runs, also
+    //     spread aria-describedby={f.describedBy} aria-invalid={f.invalid || undefined}. A snippet with no argument works.
     //   ...restProps — additional HTML attributes spread onto the outer <div>.
     //
     // Syntax:
-    //   <Field label="Name">{#snippet children(f)}<input id={f.id} aria-describedby={f.describedBy} />{/snippet}</Field>
+    //   <Field label="Name">{#snippet children(f)}<input id={f.id} />{/snippet}</Field>
     //
     // Examples (each one is rendered and checked by browser-tests/field-examples.browser.ts, from FieldExamplesFixture.svelte):
     //   <!-- Field with description -->
@@ -52,6 +54,9 @@
     //
     // Accessibility:
     //   - <label for={fieldId}> links the visible label to the input element
+    //   - The control the label points at (its id) gets aria-describedby with the description and error ids, merged with
+    //     the consumer's own, and aria-invalid="true" while an error is shown; a MutationObserver on the field keeps the link
+    //     while the field is rendered (shared/field-control.ts, P96-T46)
     //   - The error paragraph is static text, not role="alert": several fields failing at once would each interrupt the
     //     screen reader. The control names it through aria-describedby, and on submit the error-summary takes focus and is
     //     read (P86-T3)
@@ -72,6 +77,8 @@
 
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
+    import { descriptionIds } from "./composite-aria";
+    import { attachFieldLink, newFieldLinkMemory } from "./field-control";
 
     let {
         class: className = "",
@@ -143,10 +150,22 @@
     let descId = $derived(`${fieldId}-desc`);
     let errorId = $derived(`${fieldId}-error`);
     let describedBy = $derived(
-        [description ? descId : undefined, error ? errorId : undefined, extraDescribedBy]
-            .filter(Boolean)
-            .join(" ") || undefined,
+        descriptionIds(
+            description ? descId : undefined,
+            error ? errorId : undefined,
+            extraDescribedBy,
+            as === "fieldset" || !restProps.role ? restProps["aria-describedby"] : undefined,
+        ),
     );
+
+    // Link the description and the error to the control the label points at, merged with the consumer's own ids, and mark
+    // it aria-invalid while an error is shown (tasks.md P96-T46). A fieldset is described itself, above.
+    let root = $state<HTMLElement>();
+    const memory = newFieldLinkMemory();
+    $effect(() => {
+        if (!root || as === "fieldset") return;
+        return attachFieldLink(root, { id: fieldId, describedBy, invalid: Boolean(error) }, memory);
+    });
 </script>
 
 {#snippet errorText()}
@@ -165,11 +184,16 @@
 
 <svelte:element
     this={as}
+    bind:this={root}
     class={["field", className]}
     data-required={required || undefined}
     data-invalid={error ? "" : undefined}
-    aria-describedby={as === "fieldset" ? describedBy : undefined}
     {...restProps}
+    aria-describedby={as === "fieldset"
+        ? describedBy
+        : restProps.role
+          ? restProps["aria-describedby"]
+          : undefined}
 >
     {#if as === "fieldset"}
         <legend class="field-label">{@render labelText()}</legend>

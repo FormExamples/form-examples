@@ -46,7 +46,8 @@
     class={["kbd-shortcut", className]}
     {...restProps}
 >
-    {#if label}<span class="screen-reader-span">{`${label} `}</span>{/if}{#each keys as key, i (i)}
+    {#if label}<span class="screen-reader-span">{`${label}\u00a0`}</span
+        >{/if}{#each keys as key, i (i)}
         {#if i > 0}<span
                 class="kbd-shortcut-separator"
                 aria-hidden="true">{separator}</span

@@ -12,6 +12,11 @@
     //   label — string, required. Accessible name via aria-label.
     //   checked — boolean, default false. Whether the switch is on; bindable with bind:checked.
     //   disabled — boolean, default false. Whether the switch is disabled.
+    //   name — string, optional. When set, the switch is a form field: a hidden input inside the button carries name=value
+    //     while the switch is on, and nothing while it is off or disabled, as a checkbox does. A form reset puts the switch
+    //     back to the state it was given first (tasks.md P96-T45).
+    //   value — string, default "on". What the form sends while the switch is on, as a checkbox's value.
+    //   form — string, optional. The id of the form the switch belongs to, when it sits outside it.
     //   ...restProps — additional HTML attributes spread onto the <button>.
     //
     // Syntax:
@@ -20,6 +25,9 @@
     // Examples:
     //   <!-- Dark mode switch with conditional disabled -->
     //   <SwitchButton label="Dark mode" bind:checked={darkMode} disabled={locked} />
+    //
+    //   <!-- In a form: sends reminders=yes while on -->
+    //   <SwitchButton label="Text message reminders" name="reminders" value="yes" bind:checked={reminders} />
     //
     // Keyboard:
     //   - Space: toggles the switch between on and off states (custom handler with preventDefault)
@@ -38,12 +46,17 @@
     //   - Headless: no CSS, no styles -- consumer provides all styling
     //   - Uses $bindable() for two-way data binding on checked prop
     //   - type="button" prevents accidental form submission
+    //   - With name, a hidden &lt;input&gt; inside the button is the form value (a hidden input is not interactive content, so it
+    //     may sit in a button); it is disabled, so not sent, while the switch is off or disabled
     //
     // References:
     //   - WAI-ARIA Switch Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/switch/
     //   - WAI-ARIA Switch Role: https://www.w3.org/TR/wai-aria-1.2/#switch
 
+    import { toggleActivation } from "../ToggleButton/activation";
     import type { SvelteHTMLElements } from "svelte/elements";
+    import { untrack } from "svelte";
+    import { afterFormReset, formOwner } from "../after-form-reset";
     import { warnMissingName } from "../dev-warning";
 
     let {
@@ -51,6 +64,9 @@
         label,
         checked = $bindable(false),
         disabled = false,
+        name = undefined,
+        value = "on",
+        form = undefined,
         ...restProps
     }: {
         /** Accessible label. */
@@ -59,7 +75,16 @@
         checked?: boolean;
         /** Whether disabled. */
         disabled?: boolean;
-    } & Omit<SvelteHTMLElements["button"], "label" | "checked" | "disabled"> = $props();
+        /** Form field name: with it, the form sends name=value while the switch is on (tasks.md P96-T45). */
+        name?: string;
+        /** What the form sends while the switch is on. Default "on", as a checkbox. */
+        value?: string;
+        /** The id of the form the switch belongs to, when it sits outside it. */
+        form?: string;
+    } & Omit<
+        SvelteHTMLElements["button"],
+        "label" | "checked" | "disabled" | "name" | "value" | "form"
+    > = $props();
 
     $effect(() =>
         warnMissingName(
@@ -70,12 +95,24 @@
         ),
     );
 
-    function handleKeydown(event: KeyboardEvent) {
-        if (event.key === " " && !disabled) {
-            event.preventDefault();
+    // Form reset: put the switch back to the state it was given first, one tick after `reset` (once the browser has reset
+    // the form), and not when the reset was cancelled. Only a switch with a name is a form field.
+    let field = $state<HTMLInputElement>();
+    const initialChecked = untrack(() => checked);
+    $effect(() => {
+        const owner = formOwner(field, form);
+        if (!owner) return;
+        return afterFormReset(owner, () => {
+            checked = initialChecked;
+        });
+    });
+
+    const activation = toggleActivation(
+        () => restProps,
+        () => {
             checked = !checked;
-        }
-    }
+        },
+    );
 </script>
 
 <!-- SwitchButton.svelte -->
@@ -86,9 +123,14 @@
     aria-checked={checked}
     aria-label={label}
     {disabled}
-    onclick={() => {
-        if (!disabled) checked = !checked;
-    }}
-    onkeydown={handleKeydown}
     {...restProps}
-></button>
+    {...activation}
+    >{#if name}<input
+            bind:this={field}
+            type="hidden"
+            {name}
+            {value}
+            {form}
+            disabled={!checked || disabled}
+        />{/if}</button
+>

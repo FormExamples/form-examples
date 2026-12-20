@@ -41,6 +41,8 @@
     // References:
     //   - MDN input type="time": https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/time
 
+    import { untrack } from "svelte";
+    import { inputReset } from "../Form/isolated-reset";
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
 
@@ -58,6 +60,8 @@
         required?: boolean;
         disabled?: boolean;
     } & Omit<SvelteHTMLElements["input"], "label" | "value" | "required" | "disabled"> = $props();
+
+    const initialValue = untrack(() => value);
 
     // A <label for> or a wrapping <label> names it too: element.labels finds both (tasks.md P85-T24).
     let element: HTMLInputElement | undefined = $state();
@@ -82,5 +86,7 @@
     bind:value
     {required}
     {disabled}
+    defaultValue={initialValue}
     {...restProps}
+    {@attach inputReset(restProps.form, (field) => (value = field.value))}
 />

@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { buttonActivation } from "../Button/disabled-activation";
     import type { SvelteHTMLElements } from "svelte/elements";
     // ButtonInput component
     //
@@ -80,7 +81,8 @@
     {value}
     {disabled}
     {name}
-    aria-label={label}
+    aria-label={label || undefined}
     {onclick}
     {...restProps}
+    {...buttonActivation(restProps, disabled)}
 />

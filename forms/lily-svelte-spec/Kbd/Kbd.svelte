@@ -48,7 +48,7 @@
     class={["kbd", className]}
     {...restProps}
 >
-    {#if label}<span class="screen-reader-span">{`${label} `}</span>{/if}<span
+    {#if label}<span class="screen-reader-span">{`${label}\u00a0`}</span>{/if}<span
         class="kbd-text"
         aria-hidden={label ? "true" : undefined}>{@render children?.()}</span
     >

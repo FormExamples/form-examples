@@ -15,6 +15,8 @@ A headless telephone-number input that renders a native `<input type="tel">` wit
 - Forwards `required` and `disabled` attributes.
 - Spreads additional HTML attributes onto the `<input>` (e.g. `placeholder`, `pattern`, `maxlength`).
 
+A form reset restores the initial text and updates `bind:value`. Supply `defaultValue` for a different reset value. Cancelling a reset preserves the edit.
+
 ## When to use it
 
 - Contact forms that collect a phone number.
@@ -36,7 +38,7 @@ Import the component, bind `value`, and pass a translated `label`. Extend with p
 ## Props
 
 - `class` — string, optional. Extra CSS class appended to `tel-input`.
-- `label` — string, required. Accessible name via `aria-label`.
+- `label` — string, optional with a visible label or `aria-labelledby`. Accessible name via `aria-label`.
 - `value` — string, default `""`, bindable via `bind:value`. The telephone number value.
 - `required` — boolean, default `false`. Whether the field is required.
 - `disabled` — boolean, default `false`. Whether the field is disabled.

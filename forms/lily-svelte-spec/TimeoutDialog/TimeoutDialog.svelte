@@ -79,7 +79,9 @@
     );
 
     // An open popup inside takes the first Escape (tasks.md P76-T4); without dismissible, Escape does nothing.
-    function handleCancel(event: Event) {
+    function handleCancel(event: Event & { currentTarget: HTMLDialogElement }) {
+        restProps.oncancel?.(event);
+        if (event.target !== event.currentTarget || event.defaultPrevented) return;
         if (!dismissible || popupTakesEscape(event.currentTarget as Element))
             event.preventDefault();
     }
@@ -102,9 +104,11 @@
     });
 
     // Before, Escape closed the native dialog and left `open` true, so a later warning, which sets it true again, never
-    // reopened it. A detached dialog's late close event is ignored, as in Dialog.
+    // reopened it. A detached dialog's late close event is ignored, as in Dialog, and so is the one that arrives after
+    // the next warning has already opened it again (tasks.md P86-T3): that warning stays.
     function handleClose(event: Event) {
-        if (!(event.currentTarget as Element).isConnected) return;
+        const dialog = event.currentTarget as HTMLDialogElement;
+        if (event.target !== dialog || !dialog.isConnected || dialog.open) return;
         open = false;
         onclose?.(event);
     }
@@ -115,11 +119,12 @@
     class={["timeout-dialog", className]}
     role="alertdialog"
     aria-modal="true"
+    tabindex="-1"
     aria-label={label || undefined}
     bind:this={el}
     onclose={handleClose}
-    oncancel={handleCancel}
     {...restProps}
+    oncancel={handleCancel}
 >
     {@render children?.()}
 </dialog>

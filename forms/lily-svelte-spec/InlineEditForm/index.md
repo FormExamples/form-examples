@@ -4,14 +4,14 @@ A `<form>` wrapper for inline editing. Renders only when `editing` is `true`, su
 
 ## What it is
 
-`InlineEditForm` is a headless form wrapper that appears only while `editing` is `true` and exits edit mode automatically on submit or cancel. It calls `event.preventDefault()` on submit so the consumer can handle saves without a page navigation. Escape toggles `editing` back to `false` and invokes `oncancel`.
+`InlineEditForm` is a headless form wrapper that appears only while `editing` is `true` and exits edit mode on cancel or, by default, on submit. It calls `event.preventDefault()` on submit so the consumer can handle saves without a page navigation. Escape toggles `editing` back to `false` and invokes `oncancel`.
 
 ## What it does
 
 - Conditionally renders a `<form>` only when `editing` is `true`.
 - Applies `aria-label` for the accessible name and `tabindex="-1"` for programmatic focus.
-- Intercepts submit: prevents default, sets `editing = false`, then calls `onsubmit`.
-- Intercepts Escape: sets `editing = false`, then calls `oncancel`.
+- Prevents navigation and calls `onsubmit`. Set `closeOnSubmit={false}` to keep the form open.
+- Escape sets `editing = false` and calls `oncancel`. Composition and keys cancelled by a nested widget or your `onkeydown` handler leave the form open.
 
 ## When to use it
 
@@ -54,15 +54,16 @@ Bind `editing` and handle `onsubmit`. Place any inputs and action buttons inside
 
 ## Props
 
-| Prop       | Type                           | Default     | Description                                 |
-| ---------- | ------------------------------ | ----------- | ------------------------------------------- |
-| `class`    | `string`                       | `""`        | CSS class appended to the base class.       |
-| `label`    | `string`                       | required    | Accessible name via `aria-label`.           |
-| `editing`  | `boolean`                      | `false`     | Whether the form is in edit mode. Bindable. |
-| `onsubmit` | `(event: SubmitEvent) => void` | `undefined` | Called after a submit completes.            |
-| `oncancel` | `() => void`                   | `undefined` | Called when Escape cancels editing.         |
-| `children` | `Snippet`                      | required    | Form content (inputs, buttons).             |
-| `...rest`  | `unknown`                      | —           | Additional HTML attributes on the `<form>`. |
+| Prop            | Type                           | Default     | Description                                                                                                                          |
+| --------------- | ------------------------------ | ----------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `class`         | `string`                       | `""`        | CSS class appended to the base class.                                                                                                |
+| `label`         | `string`                       | required    | Accessible name via `aria-label`.                                                                                                    |
+| `editing`       | `boolean`                      | `false`     | Whether the form is in edit mode. Bindable.                                                                                          |
+| `onsubmit`      | `(event: SubmitEvent) => void` | `undefined` | Called after a submit completes.                                                                                                     |
+| `oncancel`      | `() => void`                   | `undefined` | Called when Escape cancels editing.                                                                                                  |
+| `closeOnSubmit` | `boolean`                      | `true`      | Whether a submit leaves edit mode. With `false` the form stays open for a fresh draft, or a rejected value stays as typed (P96-T16). |
+| `children`      | `Snippet`                      | required    | Form content (inputs, buttons).                                                                                                      |
+| `...rest`       | `unknown`                      | —           | Additional HTML attributes on the `<form>`.                                                                                          |
 
 ## Usage
 

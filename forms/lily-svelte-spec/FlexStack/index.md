@@ -12,6 +12,7 @@ A headless Svelte 5 component that renders a single `<div>` element. Category: l
 - Sets inline `display: flex`, `flex-direction`, and `gap` from props.
 - Optionally sets `align-items` and `justify-content` when provided.
 - Sets `data-direction` for consumer CSS hooks.
+- With `inlineStyle={false}`, writes no `style` attribute: sets `data-gap`, and `data-align` / `data-justify` when given, for the consumer's stylesheet.
 - Spreads `...restProps` onto the underlying `<div>`.
 
 ## When to use it
@@ -33,6 +34,7 @@ A headless Svelte 5 component that renders a single `<div>` element. Category: l
 - `gap` — string, default `"1rem"`. Gap CSS value.
 - `align` — string, optional. `align-items` value.
 - `justify` — string, optional. `justify-content` value.
+- `inlineStyle` — boolean, default `true`. `false` writes no `style` attribute; the layout is exposed as `data-*` for a strict Content Security Policy.
 - `children` — `Snippet`, required. Stacked content.
 - `...restProps` — additional HTML attributes spread onto the `<div>`.
 
@@ -65,6 +67,24 @@ A headless Svelte 5 component that renders a single `<div>` element. Category: l
   <span>Right</span>
 </FlexStack>
 ```
+
+### Without a style attribute (strict Content Security Policy)
+
+```svelte
+<FlexStack
+  inlineStyle={false}
+  direction="row"
+  gap="sm"
+  align="center"
+>
+  <span>Left</span>
+  <span>Right</span>
+</FlexStack>
+```
+
+Renders `<div class="flex-stack" data-direction="row" data-gap="sm" data-align="center">` with no `style` attribute.
+Your stylesheet lays it out, for example `.flex-stack { display: flex; }` and
+`.flex-stack[data-gap="sm"] { gap: var(--theme-space-sm); }`. See `recipes/grid/without-style-attribute.html`.
 
 ## Accessibility
 

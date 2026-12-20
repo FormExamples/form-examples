@@ -51,10 +51,10 @@
     // References:
     //   - WAI-ARIA Menu Bar Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/menubar/
 
+    import { attachMenuNavigation } from "../Menu/menu-tab-stop";
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
-    import { attachMenu } from "../Menu/menu-keys";
 
     let {
         class: className = "",
@@ -74,7 +74,9 @@
 
     let barRef: HTMLElement | undefined = $state(undefined);
 
-    $effect(() => attachMenu(barRef!, "horizontal"));
+    $effect(() => {
+        if (barRef) return attachMenuNavigation(barRef, "horizontal");
+    });
 </script>
 
 <!-- MenuBar.svelte -->

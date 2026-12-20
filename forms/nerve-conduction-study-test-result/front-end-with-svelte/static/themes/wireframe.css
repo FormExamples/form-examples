@@ -207,6 +207,12 @@
             var(--color-error) 22%,
             var(--color-base-content)
         );
+        /* Success as text: the success colour is a fill, often too pale to read as text on the page. */
+        --lily-success-text: color-mix(
+            in oklch,
+            var(--color-success) 22%,
+            var(--color-base-content)
+        );
         /* Muted / secondary text — mixed 70% with transparent to keep the
            hue but lower contrast for captions, helptext, placeholders. */
         --lily-text-muted: color-mix(
@@ -290,6 +296,7 @@
         :is([class$="-picker-button"], [class*="-picker-button "]),
         .button,
         .input,
+        .date-field > input,
         .select,
         .option,
         .menu-item,
@@ -300,7 +307,10 @@
         .radio-input,
         .file-upload,
         .signature-pad,
-        .editable
+        .editable,
+        summary,
+        .error-summary,
+        .record-editor-error-summary
     ):focus-visible {
         outline: 2px solid var(--lily-focus-ring);
         outline-offset: 2px;
@@ -325,7 +335,8 @@
     /* Baseline visual treatment for every textual input. */
     :where(:is(
         :is([class$="-input"], [class*="-input "]):not(:is([class$="-with-mask-input"], [class*="-with-mask-input "])):not([type="hidden"]),
-        .input
+        .input,
+        .date-field > input
     ):not([hidden])) {
         appearance: none; /* drop UA native chrome (Safari especially) */
         display: inline-block;
@@ -351,15 +362,15 @@
        users get a visual cue that the field is interactive. The `:not(:disabled)`
        guard prevents the cue from appearing on locked-out controls. */
     @media (hover: hover) {
-        :where(:is([class$="-input"], [class*="-input "]), .input):hover:not(:disabled):not([aria-disabled="true"]) {
+        :where(:is([class$="-input"], [class*="-input "]), .input, .date-field > input):hover:not(:disabled):not([aria-disabled="true"]) {
             border-color: var(--color-primary);
         }
     }
 
     /* Disabled / aria-disabled — desaturate and shift to the muted surface so
        the control reads as inactive without losing its layout footprint. */
-    :where(:is([class$="-input"], [class*="-input "]), .input):disabled,
-    :where(:is([class$="-input"], [class*="-input "]), .input)[aria-disabled="true"] {
+    :where(:is([class$="-input"], [class*="-input "]), .input, .date-field > input, .select):disabled,
+    :where(:is([class$="-input"], [class*="-input "]), .input, .date-field > input, .select)[aria-disabled="true"] {
         color: var(--lily-text-muted);
         background-color: var(--lily-surface-alt);
         cursor: not-allowed;
@@ -370,15 +381,15 @@
        state that matches only after the user has interacted, so a required
        field is not styled invalid on load. Pairing a colour change with the
        ARIA state keeps WCAG 1.4.1 (no colour-only meaning) honest. */
-    :where(:is([class$="-input"], [class*="-input "]), .input)[aria-invalid="true"],
-    :where(:is([class$="-input"], [class*="-input "]), .input):user-invalid {
+    :where(:is([class$="-input"], [class*="-input "]), .input, .date-field > input, .select)[aria-invalid="true"],
+    :where(:is([class$="-input"], [class*="-input "]), .input, .date-field > input, .select):user-invalid {
         border-color: var(--color-error);
     }
 
     /* Placeholder — match the muted text token. `opacity: 1` overrides Firefox's
        legacy default placeholder opacity, which would otherwise compound on
        our already-muted colour. */
-    :where(:is([class$="-input"], [class*="-input "]), .input)::placeholder {
+    :where(:is([class$="-input"], [class*="-input "]), .input, .date-field > input)::placeholder {
         color: var(--lily-text-muted);
         opacity: 1;
     }
@@ -509,15 +520,21 @@
         background-color: var(--lily-surface);
         color: var(--lily-text);
         border: var(--border) solid var(--lily-border-strong);
-        border-right: 0; /* drop the seam where input meets button */
-        border-radius: var(--lily-radius-md) 0 0 var(--lily-radius-md);
+        border-inline-end: 0; /* drop the seam where input meets button */
+        border-start-start-radius: var(--lily-radius-md);
+        border-start-end-radius: 0;
+        border-end-end-radius: 0;
+        border-end-start-radius: var(--lily-radius-md);
     }
     :where(.password-input-or-text-input-div > button) {
         padding: 0 0.75rem;
         background-color: var(--lily-surface-alt);
         color: var(--lily-text);
         border: var(--border) solid var(--lily-border-strong);
-        border-radius: 0 var(--lily-radius-md) var(--lily-radius-md) 0;
+        border-start-start-radius: 0;
+        border-start-end-radius: var(--lily-radius-md);
+        border-end-end-radius: var(--lily-radius-md);
+        border-end-start-radius: 0;
         cursor: pointer;
     }
 
@@ -532,16 +549,16 @@
     }
     :where(.input-group > *) {
         border-radius: 0;
-        margin-left: calc(-1 * var(--border));
+        margin-inline-start: calc(-1 * var(--border));
     }
     :where(.input-group > *:first-child) {
-        border-top-left-radius: var(--lily-radius-md);
-        border-bottom-left-radius: var(--lily-radius-md);
-        margin-left: 0;
+        border-start-start-radius: var(--lily-radius-md);
+        border-end-start-radius: var(--lily-radius-md);
+        margin-inline-start: 0;
     }
     :where(.input-group > *:last-child) {
-        border-top-right-radius: var(--lily-radius-md);
-        border-bottom-right-radius: var(--lily-radius-md);
+        border-start-end-radius: var(--lily-radius-md);
+        border-end-end-radius: var(--lily-radius-md);
     }
 
     /* Masked input — monospaced font + slight letter-spacing so the mask
@@ -668,6 +685,31 @@
     }
 
     /* --- Button variants ---------------------------------------------------- */
+
+    /* Ranked actions: `data-variant="secondary"` beside the one primary button, `data-variant="warning"` for an action that
+       destroys something. The default, with no attribute, is primary. They set the button's own variables, so the disabled
+       and pressed looks above and an app's own --lily-button-* values still work. */
+    :where(.button, :is([class$="-button"], [class*="-button "]))[data-variant="secondary"] {
+        --lily-button-background: var(--lily-surface);
+        --lily-button-color: var(--lily-text);
+        border-color: var(--lily-border-strong);
+    }
+    :where(.button, :is([class$="-button"], [class*="-button "]))[data-variant="warning"] {
+        --lily-button-background: var(--color-error);
+        --lily-button-color: var(--color-error-content);
+    }
+    @media (hover: hover) {
+        :where(.button, :is([class$="-button"], [class*="-button "]))[data-variant="secondary"]:hover:not(:disabled, [aria-disabled="true"], [aria-pressed="true"]) {
+            background-color: var(--lily-surface-alt);
+            color: var(--lily-text);
+        }
+        /* The fill stays, since darkening it would lower the contrast of a dark label; a line inside the edge marks it. */
+        :where(.button, :is([class$="-button"], [class*="-button "]))[data-variant="warning"]:hover:not(:disabled, [aria-disabled="true"], [aria-pressed="true"]) {
+            background-color: var(--color-error);
+            color: var(--color-error-content);
+            box-shadow: inset 0 0 0 0.125rem var(--color-error-content);
+        }
+    }
 
     /* Icon button — square; aspect-ratio keeps it from squashing when the
        icon font changes size. */
@@ -976,11 +1018,11 @@
        generic baseline above intentionally kept that. */
     :where(.check-list-item)::marker {
         content: "✓ ";
-        color: var(--color-success);
+        color: var(--lily-success-text);
     }
     :where(.do-list-item)::marker {
         content: "✓ ";
-        color: var(--color-success);
+        color: var(--lily-success-text);
     }
     :where(.dont-list-item)::marker {
         content: "✗ ";
@@ -1020,8 +1062,15 @@
         color: var(--lily-text);
         font-weight: 600;
     }
-    /* Step status variants — colour-coded badge fill. */
+    /* Step status variants: a fill, and never colour alone (WCAG 1.4.1). A finished step's number becomes a tick, a failed
+       one's an exclamation mark, and the current step is bold. The marks have empty alternative text where the browser
+       supports it; the page says the state in words. */
+    :where(.step-list-item[data-current]) {
+        font-weight: 600;
+    }
     :where(.step-list-item[data-status="finished"])::before {
+        content: "✓";
+        content: "✓" / "";
         background-color: var(--color-success);
         color: var(--color-success-content);
     }
@@ -1030,6 +1079,8 @@
         color: var(--color-primary-content);
     }
     :where(.step-list-item[data-status="error"])::before {
+        content: "!";
+        content: "!" / "";
         background-color: var(--color-error);
         color: var(--color-error-content);
     }
@@ -1047,7 +1098,7 @@
     :where(.timeline-list-item) {
         position: relative;
         padding-inline-start: 1.5rem;
-        border-left: var(--border) solid var(--lily-border-strong);
+        border-inline-start: var(--border) solid var(--lily-border-strong);
         margin-inline-start: 0.5rem;
     }
     :where(.timeline-list-item)::before {
@@ -1063,7 +1114,7 @@
 
     /* --- Validation list — pass / fail / pending status colours ------------ */
     :where(.validation-list-item[data-status="passed"]) {
-        color: var(--color-success);
+        color: var(--lily-success-text);
     }
     :where(.validation-list-item[data-status="failed"]) {
         color: var(--lily-error-text);
@@ -1431,15 +1482,15 @@
        data-type the component renders. Pattern adapted from the NHS care-card guidance. */
     :where(.care-card[data-type="urgent"]) {
         border-color: var(--color-error);
-        border-left-width: 0.375rem;
+        border-inline-start-width: 0.375rem;
     }
     :where(.care-card[data-type="non-urgent"]) {
         border-color: var(--color-info);
-        border-left-width: 0.375rem;
+        border-inline-start-width: 0.375rem;
     }
     :where(.care-card[data-type="immediate"]) {
         border-color: var(--color-primary);
-        border-left-width: 0.375rem;
+        border-inline-start-width: 0.375rem;
     }
 
     /* ==========================================================================
@@ -1525,7 +1576,7 @@
     :where(
         .alert[data-type="error"],
         .error-message,
-        .error-summary,
+        .error-summary, .record-editor-error-summary,
         .super-banner
     ) {
         border-inline-start-color: var(--color-error);
@@ -1600,7 +1651,7 @@
     }
     /* Error summary — heavyweight 4px border (GOV.UK pattern) so users
        scrolling back to the top of a form see it immediately. */
-    :where(.error-summary) {
+    :where(.error-summary, .record-editor-error-summary) {
         padding: 1rem;
         border: 0.25rem solid var(--color-error);
     }
@@ -2029,7 +2080,9 @@
         background-color: var(--lily-surface-alt);
         border-radius: var(--lily-radius-md);
     }
-    /* Segment items — transparent until pressed; then primary fill. */
+    /* Segment items — transparent until selected (pressed, selected, or a
+       checked radio, as SegmentGroupItem renders); then primary fill and a
+       heavier weight, so the state is not shown by colour alone. */
     :where(.segment-group-item) {
         padding: 0.375rem 0.75rem;
         background: transparent;
@@ -2040,10 +2093,12 @@
     }
     :where(
         .segment-group-item[aria-pressed="true"],
-        .segment-group-item[aria-selected="true"]
+        .segment-group-item[aria-selected="true"],
+        .segment-group-item[aria-checked="true"]
     ) {
         background-color: var(--color-primary);
         color: var(--color-primary-content);
+        font-weight: 600;
     }
     /* Avatar group — overlap each subsequent avatar by 0.5rem, with a
        contrast ring for separation. */
@@ -2301,7 +2356,8 @@
     :where(select.theme-select, .select, .select-with-extras, .tree-select) {
         width: 100%;
         min-height: 2.5rem;
-        padding: 0.5rem 2rem 0.5rem 0.75rem; /* extra right padding for caret */
+        padding-block: 0.5rem;
+        padding-inline: 0.75rem 2rem; /* extra right padding for caret */
         font: inherit;
         background-color: var(--lily-surface);
         color: var(--lily-text);
@@ -2316,6 +2372,12 @@
             calc(100% - 0.7rem) 1.1rem;
         background-size: 0.4rem 0.4rem;
         background-repeat: no-repeat;
+    }
+    /* A background has no logical side: the arrow moves to the left in a right-to-left page. */
+    :where(select.theme-select, .select, .select-with-extras, .tree-select):where(:dir(rtl)) {
+        background-position:
+            0.7rem 1.1rem,
+            1.1rem 1.1rem;
     }
     /* Options inherit the select colours so the dropdown matches the input. */
     :where(.option, .theme-select-option) {
@@ -3021,6 +3083,45 @@
         gap: var(--lily-space-md);
         min-inline-size: 0;
     }
+    /* The errors of the form as a whole (or the consumer's error summary), above the fields. */
+    :where(.record-editor-error-summary) {
+        margin-block-end: var(--lily-space-md);
+    }
+    :where(.record-editor-error-summary > p) {
+        margin: 0;
+    }
+    :where(.record-editor-error-summary > p + p) {
+        margin-block-start: var(--lily-space-sm);
+    }
+    /* A record editor's sections: a fieldset, or a details the person opens. The legend is the group's heading; a closed
+       section with an error keeps the mark its fields would show. */
+    :where(.record-editor-fields:has(> .record-editor-section)) {
+        gap: var(--lily-space-lg);
+    }
+    :where(.record-editor-section) {
+        min-inline-size: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+    :where(.record-editor-section-fields) {
+        display: grid;
+        gap: var(--lily-space-md);
+        min-inline-size: 0;
+    }
+    :where(.record-editor-section-legend) {
+        margin-block-end: var(--lily-space-sm);
+        padding: 0;
+        font-size: 1.25rem;
+        font-weight: 600;
+    }
+    :where(summary.record-editor-section-legend) {
+        cursor: pointer;
+    }
+    :where(details.record-editor-section[data-invalid]:not([open])) {
+        border-inline-start: 0.25rem solid var(--color-error);
+        padding-inline-start: var(--lily-space-sm);
+    }
     :where(.record-editor-field) {
         display: grid;
         gap: var(--lily-space-xs);
@@ -3033,11 +3134,98 @@
         border-inline-start: 0.25rem solid var(--color-error);
         padding-inline-start: var(--lily-space-sm);
     }
+    /* The editor's select and textarea take this theme's own select and text area look. Their class does not end in
+       `-input`, so the input rules miss them, and they drew as the browser's 13px controls beside styled ones. */
+    :where(.record-editor-textarea) {
+        appearance: none;
+        padding: 0.5rem 0.75rem;
+        font: inherit;
+        font-family: var(--lily-font-body);
+        color: var(--lily-text);
+        background-color: var(--lily-surface);
+        border: var(--border) solid var(--lily-border-strong);
+        border-radius: var(--lily-radius-md);
+        transition: border-color 120ms ease, box-shadow 120ms ease;
+        min-height: 6rem;
+        line-height: 1.5;
+        resize: vertical;
+    }
+    :where(.record-editor-select) {
+        min-height: 2.5rem;
+        padding-block: 0.5rem;
+        padding-inline: 0.75rem 2rem;
+        font: inherit;
+        background-color: var(--lily-surface);
+        color: var(--lily-text);
+        border: var(--border) solid var(--lily-border-strong);
+        border-radius: var(--lily-radius-md);
+        appearance: none;
+        background-image: linear-gradient(45deg, transparent 50%, var(--lily-text) 50%), linear-gradient(135deg, var(--lily-text) 50%, transparent 50%);
+        background-position: calc(100% - 1.1rem) 1.1rem, calc(100% - 0.7rem) 1.1rem;
+        background-size: 0.4rem 0.4rem;
+        background-repeat: no-repeat;
+    }
+    /* A background has no logical side: the arrow moves to the left in a right-to-left page. */
+    :where(.record-editor-select):where(:dir(rtl)) {
+        background-position:
+            0.7rem 1.1rem,
+            1.1rem 1.1rem;
+    }
+    @media (hover: hover) {
+        :where(.record-editor-select, .record-editor-textarea):hover:not(:disabled):not([aria-disabled="true"]) {
+            border-color: var(--color-primary);
+        }
+    }
+    :where(.record-editor-select, .record-editor-textarea):disabled,
+    :where(.record-editor-select, .record-editor-textarea)[aria-disabled="true"] {
+        color: var(--lily-text-muted);
+        background-color: var(--lily-surface-alt);
+        cursor: not-allowed;
+    }
+    :where(.record-editor-select, .record-editor-textarea)[aria-invalid="true"],
+    :where(.record-editor-select, .record-editor-textarea):user-invalid {
+        border-color: var(--color-error);
+    }
+    :where(.record-editor-select, .record-editor-textarea):focus-visible {
+        outline: 2px solid var(--lily-focus-ring);
+        outline-offset: 2px;
+    }
+    :where(.record-editor-textarea)::placeholder {
+        color: var(--lily-text-muted);
+        opacity: 1;
+    }
     :where(.record-editor-input, .record-editor-textarea, .record-editor-select) {
         box-sizing: border-box;
         inline-size: 100%;
         max-inline-size: 100%;
         min-inline-size: 0;
+    }
+    /* A field's control and what sits beside it (`adjacent`: a Today button, a swatch) on one row that wraps; the
+       control takes the room that is left. */
+    :where(.record-editor-control-row) {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--lily-space-sm);
+        min-inline-size: 0;
+    }
+    :where(.record-editor-control-row)
+        > :where(.record-editor-input, .record-editor-textarea, .record-editor-select) {
+        flex: 1 1 12rem;
+        inline-size: auto;
+        min-inline-size: 0;
+    }
+    /* A read-only record editor's values (readOnly): a paragraph keeps its line breaks, a long value wraps, and a set's
+       chosen options are a plain list. */
+    :where(.record-editor-value) {
+        overflow-wrap: anywhere;
+    }
+    :where(.record-editor-field[data-kind="paragraph"] .record-editor-value) {
+        white-space: pre-line;
+    }
+    :where(ul.record-editor-value) {
+        margin: 0;
+        padding-inline-start: 1.25rem;
     }
     :where(.record-editor-option) {
         display: flex;
@@ -3152,6 +3340,7 @@
             inset: auto;
             margin: 0;
             position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline;
+            box-sizing: border-box;
             width: max-content;
             max-width: calc(100vw - 1rem);
         }
@@ -3309,6 +3498,46 @@
         }
     }
 
+    /* A step button that has reached `min` or `max`: unavailable but still focusable, dimmed as a disabled button is. */
+    :where(.date-time-picker-header) > :where([aria-disabled="true"]) {
+        opacity: 0.5;
+        cursor: not-allowed;
+        background-color: var(--lily-surface);
+    }
+
+    :where(.date-time-picker-limit) {
+        margin: 0;
+    }
+
+    /* A narrow screen: the four steps back, the month, then the four steps on, each on its own row, so the dialog is no
+       wider than its grid. On one row, 44px targets made it 476px wide, off the side of a phone (WCAG 1.4.10). */
+    @media (max-width: 40rem) {
+        /* The dialog is placed across the page, not from the field's edge, so it is in view wherever the field sits. The
+           field then holds the tooltip. */
+        :where(.date-time-picker) {
+            position: static;
+        }
+        :where(.date-time-picker-field) {
+            position: relative;
+        }
+        :where(.date-time-picker-dialog) {
+            inset-inline: 0;
+            inline-size: min-content;
+            margin-inline: auto;
+            padding: var(--lily-space-xs);
+        }
+        :where(.date-time-picker-header) {
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        :where(.date-time-picker-period) {
+            flex: 1 0 100%;
+        }
+        :where(.date-time-picker-calendar td) {
+            padding: 0;
+        }
+    }
+
     /* The commit action is the primary one on the dialog. */
     :where(.date-time-picker-confirm) {
         color: var(--color-primary-content);
@@ -3406,7 +3635,7 @@
         color: var(--lily-text-muted);
     }
 
-    :where(.date-time-picker-time-zone) {
+    :where(.date-time-picker-time-zone, .date-time-picker-month-year) {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
@@ -3414,7 +3643,7 @@
         margin-block-end: var(--lily-space-sm);
     }
 
-    :where(.date-time-picker-time-zone-label) {
+    :where(.date-time-picker-time-zone-label, .date-time-picker-month-year-label) {
         font-size: 0.8125em;
         color: var(--lily-text-muted);
     }
@@ -3423,7 +3652,9 @@
         .date-time-picker-hour,
         .date-time-picker-minute,
         .date-time-picker-meridiem,
-        .date-time-picker-time-zone-select
+        .date-time-picker-time-zone-select,
+        .date-time-picker-month-select,
+        .date-time-picker-year-select
     ) {
         padding: var(--lily-space-xs);
         font: inherit;
@@ -4128,6 +4359,13 @@
         );
         border-radius: 999px;
     }
+    :where(.slider):where(:dir(rtl)) {
+        background: linear-gradient(
+            to left,
+            var(--color-primary) calc(var(--slider-value, 50) * 1%),
+            var(--lily-surface-sunken) 0
+        );
+    }
 
     /* Timer — fixed-width digits so the display doesn't jiggle as it ticks. */
     :where(.timer) {
@@ -4194,6 +4432,18 @@
  * fail the 24px floor under typographic sizing alone, so the link-shaped
  * hooks become inline-block with a minimum box. :where() keeps specificity
  * at zero, so any consumer rule still wins. Shared verbatim by all themes.
+ *
+ * data-target-size="minimum" on <html> or on any element (tasks.md P96-T34)
+ * asks for the same 24x24 floor on every interactive hook inside it, buttons,
+ * tabs, options, menu items, checkboxes and radios included. So does
+ * data-density="highest", the densest level, which never goes below it. This
+ * floor never lowers a larger one: a coarse pointer's 44px, an "enhanced"
+ * target size or a roomier density still wins, and neither does it lower a
+ * theme's own minimum (a 40px button stays 40px): it is written without
+ * @scope, whose nearer root would beat them, and in a layer nested in lily,
+ * target-floor, which the theme's own rules in the lily layer beat. A
+ * checkbox or radio, whose theme rule resets its minimum to 0, gets the floor
+ * outside the layer.
  * ========================================================================= */
 
 :where(.action-link,
@@ -4215,6 +4465,38 @@
     min-block-size: 24px;
 }
 
+@layer lily {
+    @layer target-floor {
+        :where(button,
+               [role="button"],
+               [role="tab"],
+               [role="option"],
+               [role="menuitem"],
+               [class*="-picker-button"],
+               summary,
+               input:not([type="hidden"]),
+               select,
+               textarea,
+               .action-link,
+               .back-link,
+               .breadcrumb-list-item > a,
+               .pagination-list-item > a,
+               .contents-list-item > a,
+               .section-list-item > a):where([data-target-size="minimum"],
+               [data-target-size="minimum"] *,
+               [data-density="highest"],
+               [data-density="highest"] *) {
+            min-inline-size: 24px;
+            min-block-size: 24px;
+        }
+    }
+}
+
+:where(input[type="checkbox"], input[type="radio"]):where([data-target-size="minimum"] *, [data-density="highest"] *) {
+    min-inline-size: 24px;
+    min-block-size: 24px;
+}
+
 /* ============================================================================
  * Coarse pointer targets — WCAG 2.2 2.5.5 (AAA), shared verbatim by all themes.
  *
@@ -4225,15 +4507,68 @@
  * query is the capability, never a viewport width. :where() keeps specificity
  * at zero, so any consumer rule still wins.
  *
- * A page can force the same sizes (tasks.md P76-T2): data-density="touch" on
- * <html> or on any element gives everything inside it 44x44 targets, for a
+ * Every data-density keeps this floor but one (tasks.md P96-T34).
+ * data-density="highest" is an adopter's opt-in for staff tools used with a
+ * stylus or a mouse, where a pen tablet still reports a coarse pointer: inside
+ * it the 44px floor is lifted and targets keep their dense sizes, never below
+ * the 24px of WCAG 2.5.8 (AA). Such a region gives up AAA 2.5.5, so it is not
+ * for public pages. Any other data-density inside it brings the floor back.
+ *
+ * A page can force the same 44x44 targets whatever the pointer:
+ * data-target-size="enhanced" (WCAG 2.5.5) on <html> or on any element, for a
  * laptop with a touch screen or a person who wants larger targets. The nearest
- * data-density wins: a "compact" (or any other value) inside a "touch" region
- * ends it there, which @scope's lower boundary expresses. "compact" never takes
- * a target below 44x44 under a coarse pointer: the query above still applies.
+ * data-target-size wins: "minimum" inside an "enhanced" region ends it there,
+ * which @scope's lower boundary expresses. Target size is apart from density,
+ * so a dense region can keep its type scale with enhanced targets.
+ * data-density="touch" is the deprecated alias of data-target-size="enhanced"
+ * until 1.0; as a data-density value it ends at the nearest other data-density.
  * ========================================================================= */
 
 @media (pointer: coarse) {
+    :where(button,
+           [role="button"],
+           [role="tab"],
+           [role="option"],
+           [role="menuitem"],
+           [class*="-picker-button"],
+           summary,
+           input:not([type="hidden"]),
+           select,
+           textarea,
+           .action-link,
+           .back-link,
+           .breadcrumb-list-item > a,
+           .pagination-list-item > a,
+           .contents-list-item > a,
+           .section-list-item > a):where(:not([data-density="highest"], [data-density="highest"] *)) {
+        min-inline-size: 44px;
+        min-block-size: 44px;
+    }
+
+    @scope ([data-density="highest"] [data-density]:not([data-density="highest"])) to ([data-density="highest"]) {
+        :where(button,
+               [role="button"],
+               [role="tab"],
+               [role="option"],
+               [role="menuitem"],
+               [class*="-picker-button"],
+               summary,
+               input:not([type="hidden"]),
+               select,
+               textarea,
+               .action-link,
+               .back-link,
+               .breadcrumb-list-item > a,
+               .pagination-list-item > a,
+               .contents-list-item > a,
+               .section-list-item > a) {
+            min-inline-size: 44px;
+            min-block-size: 44px;
+        }
+    }
+}
+
+@scope ([data-target-size="enhanced"]) to ([data-target-size]:not([data-target-size="enhanced"])) {
     :where(button,
            [role="button"],
            [role="tab"],
@@ -4642,6 +4977,9 @@
             inset-inline-start: anchor(end);
             translate: 0 -50%;
             margin-inline-start: 0.25rem;
+            /* Never flip-block: the label is centred on its link, so a flip draws it a whole label too high, and WebKit keeps
+               a flip chosen before the rail scrolled the link into view. */
+            position-try: flip-inline;
         }
     }
 
@@ -5456,11 +5794,15 @@
  * sets `data-motion`; neither styles anything itself. These rules are what make
  * the choice visible.
  *
- * Text size: the seven steps scale the root font size, and every theme sizes in
+ * Text size: the ten steps scale the root font size, and every theme sizes in
  * `rem`, so the whole page follows (WCAG 1.4.4). `normal` is 100% (the viewer's
  * own browser setting), and the scale is percentages of that, never pixels, so
  * a viewer who raised their browser font size keeps it. The steps below
- * `normal` are the viewer's explicit choice.
+ * `normal` are the viewer's explicit choice; `tiny`, `tinier` and `tiniest`
+ * (75%, 62.5% and 50%, tasks.md P96-T40) only ever are: the picker never makes
+ * them the default. Each step also sets `--lily-text-scale`, its share of the
+ * browser's size, so a rule can measure against the browser's size rather than
+ * the scaled `rem`: the clinical value floor below does.
  *
  * Motion: `data-motion="reduce"` shortens every animation and transition to
  * 0.01ms instead of removing it. The end state still arrives and `animationend`
@@ -5469,13 +5811,16 @@
  * state and a toast's content are untouched. Scrolling is instant.
  * ========================================================================= */
 
-:where(html[data-text-size="smallest"]) { font-size: 80%; }
-:where(html[data-text-size="smaller"]) { font-size: 90%; }
-:where(html[data-text-size="small"]) { font-size: 95%; }
-:where(html[data-text-size="normal"]) { font-size: 100%; }
-:where(html[data-text-size="large"]) { font-size: 110%; }
-:where(html[data-text-size="larger"]) { font-size: 125%; }
-:where(html[data-text-size="largest"]) { font-size: 150%; }
+:where(html[data-text-size="tiniest"]) { font-size: 50%; --lily-text-scale: 0.5; }
+:where(html[data-text-size="tinier"]) { font-size: 62.5%; --lily-text-scale: 0.625; }
+:where(html[data-text-size="tiny"]) { font-size: 75%; --lily-text-scale: 0.75; }
+:where(html[data-text-size="smallest"]) { font-size: 80%; --lily-text-scale: 0.8; }
+:where(html[data-text-size="smaller"]) { font-size: 90%; --lily-text-scale: 0.9; }
+:where(html[data-text-size="small"]) { font-size: 95%; --lily-text-scale: 0.95; }
+:where(html[data-text-size="normal"]) { font-size: 100%; --lily-text-scale: 1; }
+:where(html[data-text-size="large"]) { font-size: 110%; --lily-text-scale: 1.1; }
+:where(html[data-text-size="larger"]) { font-size: 125%; --lily-text-scale: 1.25; }
+:where(html[data-text-size="largest"]) { font-size: 150%; --lily-text-scale: 1.5; }
 
 :where(html[data-motion="reduce"]) {
     scroll-behavior: auto;
@@ -5519,6 +5864,15 @@
     :where([aria-current]:not([aria-current="false"])) {
         outline: 2px solid Highlight;
         outline-offset: -2px;
+    }
+    /* A status chip and a status light's dot are fills the browser erases (tasks.md P96-T56): an outline keeps the chip a
+       chip, and the dot is drawn in the text colour. The words beside them carry the status. */
+    :where(.badge, .flair, .status-tag, .tag, .ai-label, .red-amber-green-view) {
+        border: 1px solid CanvasText;
+    }
+    :where(.status-light)::before {
+        background: CanvasText;
+        forced-color-adjust: none;
     }
     :where(:disabled, [aria-disabled="true"]) {
         border-color: GrayText;
@@ -5918,6 +6272,43 @@
     max-inline-size: 100%;
 }
 
+/* A date in parts: each label above its box, the boxes in one row, then the hint and the error across the whole width. */
+:where(fieldset.date-field) {
+    display: grid;
+    grid-template-rows: auto auto;
+    grid-template-columns: repeat(3, auto);
+    grid-auto-flow: column;
+    justify-content: start;
+    gap: var(--lily-space-xs) var(--lily-space-md);
+    min-inline-size: 0;
+}
+
+:where(fieldset.date-field > label) {
+    align-self: end;
+}
+
+/* As wide as two digits and the box's own padding; the year, four. */
+:where(.date-field > input) {
+    inline-size: calc(2ch + 2.5rem);
+    max-inline-size: 100%;
+}
+
+:where(.date-field > .date-field-year) {
+    inline-size: calc(4ch + 2.5rem);
+}
+
+:where(fieldset.date-field > p) {
+    grid-row: 3;
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+:where(fieldset.date-field > p[role="alert"]) {
+    grid-row: 4;
+    color: var(--lily-error-text);
+    font-weight: 600;
+}
+
 :where(.repeatable-fieldset) {
     display: flex;
     flex-direction: column;
@@ -6218,4 +6609,988 @@
     font-family: var(--lily-font-mono);
     background: var(--lily-surface);
     resize: vertical;
+}
+
+/* ============================================================================
+ * Alert layout — shared verbatim by all themes (tasks.md P96-T8).
+ *
+ * An alert lays out five parts. Each optional part is found by its class, never
+ * by its element type, so an svg in the message or a button in the actions is
+ * not mistaken for the icon or the dismiss button:
+ *
+ *   .alert-icon     optional: a decorative svg or img (aria-hidden) at the start
+ *   .alert-heading  optional: Alert's headingLevel renders it; without it the
+ *                   heading is the message's first part
+ *   the message     every other child, in order, in one column
+ *   .alert-actions  optional: Retry and the like, beside the message
+ *   .alert-dismiss  optional: a close button at the end of the first line
+ *
+ * A part that is not there takes no room: its column exists only when the part
+ * does (:has), and the space between parts is the parts' own margin, never a
+ * column gap. The alert is an inline-size container, so its actions move under
+ * the message when the alert itself is narrower than 30rem, in a narrow column
+ * on a wide screen as on a phone. The icon, actions and dismiss span the first
+ * nine rows, which keeps a bare text node (Alert's heading prop followed by
+ * plain text) in the message column. Colours, the rail and the tint stay each
+ * theme's, through data-type; who announces what (role, aria-live) stays the
+ * caller's. :where() keeps specificity at zero, so any consumer rule wins.
+ * ========================================================================= */
+
+:where(.alert) {
+    --lily-alert-icon-track: ;
+    --lily-alert-actions-track: ;
+    --lily-alert-dismiss-track: ;
+    container: lily-alert / inline-size;
+    display: grid;
+    grid-template-columns: var(--lily-alert-icon-track) [message-start] minmax(0, 1fr) [message-end] var(--lily-alert-actions-track) var(--lily-alert-dismiss-track);
+    align-items: start;
+    gap: 0;
+}
+
+:where(.alert:has(> .alert-icon)) {
+    --lily-alert-icon-track: auto;
+}
+
+:where(.alert:has(> .alert-actions)) {
+    --lily-alert-actions-track: auto;
+}
+
+:where(.alert:has(> .alert-dismiss)) {
+    --lily-alert-dismiss-track: auto;
+}
+
+:where(.alert) > * {
+    grid-column: message;
+    min-inline-size: 0;
+    margin-block: 0;
+}
+
+:where(.alert) > * + * {
+    margin-block-start: 0.25rem;
+}
+
+:where(.alert) > :where(.alert-icon) {
+    grid-column: 1 / 2;
+    grid-row: 1 / span 9;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    margin: 0;
+    margin-inline-end: 0.75rem;
+}
+
+:where(.alert) > :where(.alert-actions) {
+    grid-column: message-end / span 1;
+    grid-row: 1 / span 9;
+    align-self: center;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    margin-inline-start: 0.75rem;
+}
+
+:where(.alert) > :where(.alert-actions:empty) {
+    display: none;
+}
+
+:where(.alert) > :where(.alert-dismiss) {
+    grid-column: -2 / -1;
+    grid-row: 1 / span 9;
+    min-inline-size: 24px;
+    min-block-size: 24px;
+    margin: 0;
+    margin-inline-start: 0.75rem;
+}
+
+@container lily-alert (max-width: 30rem) {
+    :where(.alert:has(> .alert-actions)) > :where(:not(.alert-icon, .alert-dismiss)) {
+        grid-column: message-start / span 2;
+    }
+
+    :where(.alert) > :where(.alert-actions) {
+        grid-column: message-start / span 2;
+        grid-row: auto;
+        align-self: start;
+        margin-inline-start: 0;
+        margin-block-start: 0.75rem;
+    }
+}
+
+/* ============================================================================
+ * Checkbox sizes — shared verbatim by all themes (tasks.md P96-T9, P96-T34).
+ *
+ * A checkbox is the browser's own control (appearance: auto), so its tick is
+ * always drawn: in every theme, disabled and checked together, and under forced
+ * colours, where the system draws it in system colours. The inputs baseline
+ * above removes native chrome from every *-input hook, which left a checked
+ * checkbox looking exactly like an unchecked one. accent-color still tints it.
+ *
+ * The theme's own box (1.125rem in most themes) is the standard, for a checkbox
+ * whose label is part of its target. data-density on any element picks another
+ * size for everything inside it, and the nearest data-density wins:
+ *
+ *   data-density="high"    1.5rem (24px, and never less at a small root
+ *                          size): a dense row, such as a table of people,
+ *                          where the box is the whole target and so meets
+ *                          WCAG 2.5.8's 24px alone; also inside
+ *                          data-density="higher", "highest" and the deprecated
+ *                          "compact"
+ *   data-density="low"     2.5rem (40px): a form choice, the box itself a
+ *                          large target (the NHS and GOV.UK size)
+ *   data-density="lower"   and data-density="lowest" make every target at
+ *                          least 48px and 56px, the box included (below)
+ *
+ * Under a coarse pointer, or inside data-target-size="enhanced", the 44px floor
+ * above still applies. The focus ring is the themes' ring (Highlight under
+ * forced colours). :where() keeps specificity at zero, so any consumer rule wins.
+ * ========================================================================= */
+
+:where(.checkbox-input, .radio-input) {
+    appearance: auto;
+}
+
+:where(.checkbox-input:disabled, .radio-input:disabled) {
+    cursor: not-allowed;
+}
+
+@scope ([data-density="highest"], [data-density="higher"], [data-density="high"], [data-density="compact"]) to ([data-density]:not([data-density="highest"], [data-density="higher"], [data-density="high"], [data-density="compact"])) {
+    :where(.checkbox-input) {
+        inline-size: max(24px, 1.5rem);
+        block-size: max(24px, 1.5rem);
+    }
+}
+
+@scope ([data-density="low"]) to ([data-density]:not([data-density="low"])) {
+    :where(.checkbox-input) {
+        inline-size: 2.5rem;
+        block-size: 2.5rem;
+    }
+}
+
+/* ============================================================================
+ * Staff density — shared verbatim by all themes (tasks.md P96-T6, P96-T34).
+ *
+ * Staff applications edit several fields on one page, so they opt into a denser
+ * type scale and smaller actions with data-density on <html>, on an editor or on
+ * any region. Public pages carry no data-density and keep every size the theme
+ * gives them. Three levels share the type scale and differ in their actions;
+ * read each with the attribute, densest first:
+ *
+ *   data-density="highest"  actions 1.75rem (28px), compact 1.5rem (24px), each
+ *                           never below 24px at a small root size; for a
+ *                           stylus or a mouse, and the one level exempt from
+ *                           the coarse-pointer 44px floor
+ *   data-density="higher"   actions 2rem (32px), compact 1.75rem (28px)
+ *   data-density="high"     actions 2.5rem (40px), compact 2rem (32px): the
+ *                           staff editor. data-density="compact" is its
+ *                           deprecated alias until 1.0.
+ *
+ * The scale is DHCW's mobile scale at every width (the Roadmaps ADR-010), as
+ * relative sizes with paired, unitless line heights, so it follows the viewer's
+ * text size (rem) and a Welsh line that wraps keeps its leading. Text never goes
+ * below 1rem, so the three levels share it:
+ *
+ *   body             1rem on 1.5       (16 on 24)
+ *   largest heading  2rem on 1.1875    (32 on 38), given to h1
+ *   small            0.875rem on 20/14 (14 on 20), given to small
+ *
+ * Heading level is independent of visual size: h1 takes the largest size by
+ * default, and any element (an h2 that is the largest on its page, a dialog
+ * title) can take a role with
+ * font-size: var(--lily-staff-font-size-heading) and
+ * line-height: var(--lily-staff-line-height-heading).
+ *
+ * Actions: a button that itself carries one of these values is a compact action,
+ * so a compact one can sit beside a standard one in a header or a bar of pending
+ * changes. Only the button's own variables (--lily-button-*, rule 27) are set,
+ * never its size, so under a coarse pointer, or inside
+ * data-target-size="enhanced", the 44px floor of the coarse-pointer section
+ * still applies (except inside "highest"). A theme may tune the sizes through
+ * the --lily-staff-* variables below; bin/check-theme keeps "highest" at 24px or
+ * more. A data-density of another value inside the scope ends it there; on
+ * <html> the scale leaves the root font size to the Text Sizes picker.
+ * ========================================================================= */
+
+:where(:root) {
+    --lily-staff-font-size-body: 1rem;
+    --lily-staff-line-height-body: 1.5;
+    --lily-staff-font-size-heading: 2rem;
+    --lily-staff-line-height-heading: 1.1875;
+    --lily-staff-font-size-small: 0.875rem;
+    --lily-staff-line-height-small: calc(20 / 14);
+    --lily-staff-action-block-size: 2.5rem;
+    --lily-staff-compact-action-block-size: 2rem;
+    --lily-staff-higher-action-block-size: 2rem;
+    --lily-staff-higher-compact-action-block-size: 1.75rem;
+    --lily-staff-highest-action-block-size: max(24px, 1.75rem);
+    --lily-staff-highest-compact-action-block-size: max(24px, 1.5rem);
+}
+
+:where([data-density="high"], [data-density="compact"]) {
+    --lily-staff-level-action: var(--lily-staff-action-block-size);
+    --lily-staff-level-compact-action: var(--lily-staff-compact-action-block-size);
+    --lily-staff-level-padding-block: 0.375rem;
+    --lily-staff-level-compact-padding-block: 0.125rem;
+    --lily-staff-level-action-line-height: 1.5;
+}
+
+:where([data-density="higher"]) {
+    --lily-staff-level-action: var(--lily-staff-higher-action-block-size);
+    --lily-staff-level-compact-action: var(--lily-staff-higher-compact-action-block-size);
+    --lily-staff-level-padding-block: 0.125rem;
+    --lily-staff-level-compact-padding-block: 0;
+    --lily-staff-level-action-line-height: 1.25;
+}
+
+:where([data-density="highest"]) {
+    --lily-staff-level-action: var(--lily-staff-highest-action-block-size);
+    --lily-staff-level-compact-action: var(--lily-staff-highest-compact-action-block-size);
+    --lily-staff-level-padding-block: 0;
+    --lily-staff-level-compact-padding-block: 0;
+    --lily-staff-level-action-line-height: 1.25;
+}
+
+@scope ([data-density="highest"], [data-density="higher"], [data-density="high"], [data-density="compact"]) to ([data-density]:not([data-density="highest"], [data-density="higher"], [data-density="high"], [data-density="compact"])) {
+    :where(:scope:not(button, .button)) {
+        --lily-button-min-height: var(--lily-staff-level-action);
+        --lily-button-padding-block: var(--lily-staff-level-padding-block);
+        --lily-button-font-size: var(--lily-staff-font-size-body);
+    }
+
+    :where(:scope:not(button, .button, :root), :root:scope > body) {
+        font-size: var(--lily-staff-font-size-body);
+        line-height: var(--lily-staff-line-height-body);
+    }
+
+    :where(p, li, dt, dd, th, td, caption, figcaption, label, legend, blockquote) {
+        font-size: var(--lily-staff-font-size-body);
+        line-height: var(--lily-staff-line-height-body);
+    }
+
+    :where(h1) {
+        font-size: var(--lily-staff-font-size-heading);
+        line-height: var(--lily-staff-line-height-heading);
+    }
+
+    :where(small) {
+        font-size: var(--lily-staff-font-size-small);
+        line-height: var(--lily-staff-line-height-small);
+    }
+
+    :where(button, .button) {
+        line-height: var(--lily-staff-level-action-line-height);
+    }
+
+    :where([data-density]:is(button, .button)) {
+        --lily-button-min-height: var(--lily-staff-level-compact-action);
+        --lily-button-padding-block: var(--lily-staff-level-compact-padding-block);
+        --lily-button-padding-inline: 0.75rem;
+    }
+}
+
+/* ============================================================================
+ * Normal and roomier densities — shared verbatim by all themes (tasks.md P96-T34).
+ *
+ * data-density takes seven values; read each with the attribute, densest first:
+ * data-density="highest", "higher" and "high" (the staff section above),
+ * data-density="normal" (the theme's own sizes), and the roomier three here.
+ * Each step differs from its neighbours in size or spacing, and the nearest
+ * data-density wins, through @scope's lower boundary:
+ *
+ *   data-density="normal"  the theme's own sizes: on <html> it changes nothing,
+ *                          and inside a denser or roomier region it brings the
+ *                          theme's actions, text and spacing back (the body's
+ *                          text size, which --lily-body-font-size keeps as a
+ *                          length)
+ *   data-density="low"     every target at least 44px (2.75rem), a 40px
+ *                          checkbox whose label is part of its target: roomy
+ *                          form choices
+ *   data-density="lower"   every target at least 48px (3rem), the box included
+ *   data-density="lowest"  an accessibility level for people with hand
+ *                          mobility, eye or cognitive disorders: every target
+ *                          at least 56px (3.5rem), at least 1rem between
+ *                          adjacent targets, and WCAG 1.4.12 text spacing
+ *                          (line height at least 1.5, paragraph spacing twice
+ *                          the font size, letter spacing 0.12em, word spacing
+ *                          0.16em). Text size is unchanged: the Text Sizes
+ *                          picker composes with it, and every rem size grows
+ *                          with it.
+ *
+ * Each size is max(px, rem), so it is never below its pixel floor at a small
+ * root size and grows with a larger one. A theme may tune the --lily-density-*
+ * variables below; bin/check-theme keeps "low" at 44px or more, "lower" at 48px,
+ * "lowest" at 56px and its gap at 1rem. Under a coarse pointer every one of
+ * them keeps the 44px floor.
+ * ========================================================================= */
+
+:where(:root) {
+    --lily-density-low-target-size: max(44px, 2.75rem);
+    --lily-density-lower-target-size: max(48px, 3rem);
+    --lily-density-lowest-target-size: max(56px, 3.5rem);
+    --lily-density-lowest-gap: 1rem;
+}
+
+@property --lily-body-font-size {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 16px;
+}
+
+:where(body) {
+    --lily-body-font-size: 1em;
+}
+
+:where([data-density="normal"]) {
+    --lily-button-min-height: initial;
+    --lily-button-padding-block: initial;
+    --lily-button-padding-inline: initial;
+    --lily-button-font-size: initial;
+}
+
+:where([data-density="normal"]:not(:root)) {
+    font-size: var(--lily-body-font-size);
+    letter-spacing: normal;
+    word-spacing: normal;
+}
+
+@scope ([data-density="low"]) to ([data-density]:not([data-density="low"])) {
+    :where(button,
+           [role="button"],
+           [role="tab"],
+           [role="option"],
+           [role="menuitem"],
+           [class*="-picker-button"],
+           summary,
+           input:not([type="hidden"], [type="checkbox"], [type="radio"]),
+           select,
+           textarea,
+           .action-link,
+           .back-link,
+           .breadcrumb-list-item > a,
+           .pagination-list-item > a,
+           .contents-list-item > a,
+           .section-list-item > a) {
+        min-inline-size: var(--lily-density-low-target-size);
+        min-block-size: var(--lily-density-low-target-size);
+    }
+}
+
+@scope ([data-density="lower"]) to ([data-density]:not([data-density="lower"])) {
+    :where(button,
+           [role="button"],
+           [role="tab"],
+           [role="option"],
+           [role="menuitem"],
+           [class*="-picker-button"],
+           summary,
+           input:not([type="hidden"]),
+           select,
+           textarea,
+           .action-link,
+           .back-link,
+           .breadcrumb-list-item > a,
+           .pagination-list-item > a,
+           .contents-list-item > a,
+           .section-list-item > a) {
+        min-inline-size: var(--lily-density-lower-target-size);
+        min-block-size: var(--lily-density-lower-target-size);
+    }
+}
+
+@scope ([data-density="lowest"]) to ([data-density]:not([data-density="lowest"])) {
+    :where(button,
+           [role="button"],
+           [role="tab"],
+           [role="option"],
+           [role="menuitem"],
+           [class*="-picker-button"],
+           summary,
+           input:not([type="hidden"]),
+           select,
+           textarea,
+           .action-link,
+           .back-link,
+           .breadcrumb-list-item > a,
+           .pagination-list-item > a,
+           .contents-list-item > a,
+           .section-list-item > a) {
+        min-inline-size: var(--lily-density-lowest-target-size);
+        min-block-size: var(--lily-density-lowest-target-size);
+        margin-block: var(--lily-density-lowest-gap);
+        margin-inline-end: var(--lily-density-lowest-gap);
+        max-inline-size: calc(100% - var(--lily-density-lowest-gap));
+    }
+
+    :where(:scope, *) {
+        line-height: max(1.5, var(--lily-line-height-body));
+        letter-spacing: 0.12em;
+        word-spacing: 0.16em;
+    }
+
+    /* The added letter spacing widens every word, so a long word in large text
+       (a heading at a 200% text size) can pass the edge of a 320px column.
+       break-word wraps only a word too long for its line, and it is inherited,
+       so an element's own overflow-wrap (anywhere in a data cell, break-word on
+       a clinical value) still wins (WCAG 1.4.10). */
+    :where(:scope) {
+        overflow-wrap: break-word;
+    }
+
+    :where(p) {
+        margin-block-end: 2em;
+    }
+}
+
+:where([data-density="lowest"] [data-density]:not([data-density="lowest"])) {
+    letter-spacing: normal;
+    word-spacing: normal;
+    line-height: var(--lily-line-height-body);
+}
+
+/* ============================================================================
+ * Component motion — shared verbatim by all themes (tasks.md P96-T7).
+ *
+ * One duration for each kind of component transition, built on the "Timing
+ * scale" above, so a disclosure, a dialog and a loading indicator move at the
+ * same pace in every theme and a consumer retimes them in one place:
+ *
+ *   --lily-duration-disclosure  a details panel fading in as it opens
+ *   --lily-duration-dialog      a dialog fading in as it opens
+ *   --lily-duration-loading     one turn of a spinner; a skeleton's shimmer
+ *                               takes 1.75 turns
+ *
+ * Opening fades in; closing is immediate, so a closed dialog never lingers over
+ * the page and a closed panel never takes clicks. The fade changes opacity
+ * only, never size or position, so nothing moves under the pointer or the
+ * reading point.
+ *
+ * Reduced motion (prefers-reduced-motion: reduce, or data-motion="reduce" from
+ * the motion-picker): every duration is 0s, so a spinner shows no travelling
+ * arc and a skeleton no moving shimmer, and a dialog or a panel is fully shown
+ * the moment it opens, never left invisible. When the preference changes during
+ * a fade, the fade is cancelled (transition-property: none) and the element
+ * lands on its final state at once: a running transition would otherwise keep
+ * its old duration. A spinner or skeleton keeps no stale frame either: its
+ * duration is 0s, so its animation has already ended. role="status" text and
+ * aria-busy, which say that something is loading, are untouched.
+ * ========================================================================= */
+
+:where(:root) {
+    --lily-duration-disclosure: var(--lily-duration-base);
+    --lily-duration-dialog: var(--lily-duration-base);
+    --lily-duration-loading: 0.8s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :where(:root) {
+        --lily-duration-disclosure: 0s;
+        --lily-duration-dialog: 0s;
+        --lily-duration-loading: 0s;
+    }
+}
+
+:where(html[data-motion="reduce"]) {
+    --lily-duration-disclosure: 0s;
+    --lily-duration-dialog: 0s;
+    --lily-duration-loading: 0s;
+}
+
+:where(.progress-spinner, .loading) {
+    animation-duration: var(--lily-duration-loading);
+}
+
+:where(.skeleton) {
+    animation-duration: calc(var(--lily-duration-loading) * 1.75);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    :where(dialog[open]) {
+        transition: opacity var(--lily-duration-dialog) var(--lily-ease-state);
+    }
+
+    @starting-style {
+        :where(dialog[open]) {
+            opacity: 0;
+        }
+    }
+
+    :where(details)::details-content {
+        transition: opacity var(--lily-duration-disclosure) var(--lily-ease-state);
+    }
+
+    :where(details:not([open]))::details-content {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :where(dialog) {
+        transition-property: none;
+    }
+
+    :where(details)::details-content {
+        transition-property: none;
+    }
+}
+
+:where(html[data-motion="reduce"] dialog) {
+    transition-property: none;
+}
+
+:where(html[data-motion="reduce"] details)::details-content {
+    transition-property: none;
+}
+
+/* ============================================================================
+ * Navigation hooks — shared verbatim by all themes (tasks.md P96-T24).
+ *
+ * One set of hooks for every menu (Menu, DropdownMenu, ContextMenu, MenuGroup and
+ * the consumer's own items inside them), read from the roles and states the
+ * components and the WAI-ARIA menu pattern already render, so no new class:
+ *
+ *   item           [role="menuitem"], [role="menuitemcheckbox"] and
+ *                  [role="menuitemradio"] inside [role="menu"]
+ *   group heading  .menu-group-heading (MenuGroup)
+ *   separator      [role="separator"] or <hr> inside [role="menu"]
+ *   icon           an <svg>, <img> or aria-hidden element that is a direct
+ *                  child of an item: it keeps its size, never shrinks
+ *   selected mark  a tick drawn by ::before on aria-checked="true"; every
+ *                  checkable item keeps the mark's column, so labels line up.
+ *                  The tick is a border, not a character, so a screen reader
+ *                  hears aria-checked and nothing more. An item that draws its
+ *                  own mark sets --lily-menu-mark-display: none.
+ *
+ * States: focus (the theme's ring, and the item's fill), hover (where a pointer
+ * can hover), expanded (aria-expanded="true" on an item that opens a submenu,
+ * with a chevron that mirrors in right-to-left), disabled (aria-disabled="true":
+ * muted text at full opacity, no fill on hover) and current (aria-current on a
+ * menu item or a navigation-menu link: bold, never colour alone). A long label,
+ * as Welsh often is, wraps inside its item; a menu is never wider than the
+ * viewport (WCAG 1.4.10).
+ *
+ * Drawer edge: a drawer, slide-out drawer or sheet draws its edge in
+ * --lily-border-strong, 2px, so the panel's edge reads against the dimmed
+ * backdrop in a dark theme, where the surface and the backdrop are both dark.
+ *
+ * Splitter: the visible bar stays thin; a ::before widens what the pointer can
+ * hit to 24px (WCAG 2.5.8), and to 44px under a coarse pointer (2.5.5), without
+ * moving anything. The cursor names the direction it drags.
+ * ========================================================================= */
+
+@layer lily {
+    :where([role="menu"]) {
+        max-inline-size: calc(100vw - 1rem);
+        overflow-wrap: break-word;
+    }
+
+    :where([role="menu"] :is([role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"])) {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-block-size: 24px;
+        min-inline-size: 0;
+        text-align: start;
+        white-space: normal;
+        cursor: pointer;
+    }
+
+    :where([role="menu"] :is([role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]):not(.menu-item, .context-menu-item)) {
+        padding: 0.5rem 0.75rem;
+        border-radius: var(--lily-radius-md);
+    }
+
+    :where([role="menu"] :is([role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]):focus) {
+        background-color: var(--lily-surface-alt);
+        color: var(--lily-text);
+    }
+
+    @media (hover: hover) {
+        :where([role="menu"] :is([role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]):not([aria-disabled="true"]):hover) {
+            background-color: var(--lily-surface-alt);
+            color: var(--lily-text);
+        }
+    }
+
+    :where([role="menu"] :is([role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"])) > :where(svg, img, [aria-hidden="true"]) {
+        flex: none;
+    }
+
+    :where([role="menu"] :is([role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"])) > :where(svg, img) {
+        inline-size: 1.25em;
+        block-size: 1.25em;
+    }
+
+    :where([role="menu"] :is([role="menuitemcheckbox"], [role="menuitemradio"]))::before {
+        content: "";
+        display: var(--lily-menu-mark-display, inline-block);
+        flex: none;
+        box-sizing: border-box;
+        inline-size: 0.5em;
+        block-size: 0.9em;
+        margin-inline: 0.25em;
+        border-block-end: 0.15em solid currentColor;
+        border-inline-end: 0.15em solid currentColor;
+        transform: translateY(-0.1em) rotate(45deg);
+        visibility: hidden;
+    }
+
+    :where([role="menu"] :is([role="menuitemcheckbox"], [role="menuitemradio"])[aria-checked="true"])::before {
+        visibility: visible;
+    }
+
+    :where([role="menu"] [aria-haspopup="menu"], [role="menu"] [aria-haspopup="true"])::after {
+        content: "";
+        flex: none;
+        margin-inline-start: auto;
+        inline-size: 0.45em;
+        block-size: 0.45em;
+        border-block-start: 0.15em solid currentColor;
+        border-inline-end: 0.15em solid currentColor;
+        transform: rotate(45deg);
+    }
+
+    :where([role="menu"] [aria-haspopup="menu"], [role="menu"] [aria-haspopup="true"]):dir(rtl)::after {
+        transform: rotate(-45deg);
+    }
+
+    :where([role="menu"] [aria-expanded="true"]) {
+        background-color: var(--lily-surface-alt);
+        color: var(--lily-text);
+    }
+
+    :where([role="menu"] [aria-disabled="true"]) {
+        color: var(--lily-text-muted);
+        cursor: not-allowed;
+    }
+
+    :where([role="menu"] [aria-current]:not([aria-current="false"]), .navigation-menu a[aria-current]:not([aria-current="false"])) {
+        font-weight: 700;
+    }
+
+    :where([role="menu"] [role="separator"], [role="menu"] hr) {
+        display: block;
+        block-size: 0;
+        margin-block: 0.25rem;
+        margin-inline: 0;
+        padding: 0;
+        border: 0;
+        border-block-start: var(--border, 1px) solid var(--lily-border);
+    }
+
+    :where(.menu-group-heading) {
+        overflow-wrap: break-word;
+    }
+
+    :where(.drawer, .slide-out-drawer, .sheet) {
+        border-inline-start: 2px solid var(--lily-border-strong);
+    }
+
+    :where(.splitter) {
+        position: relative;
+        touch-action: none;
+        cursor: col-resize;
+    }
+
+    :where(.splitter[aria-orientation="horizontal"]) {
+        cursor: row-resize;
+    }
+
+    :where(.splitter)::before {
+        content: "";
+        position: absolute;
+        inset-block: 0;
+        inset-inline: min(0px, calc(50% - 12px));
+    }
+
+    :where(.splitter[aria-orientation="horizontal"])::before {
+        inset-inline: 0;
+        inset-block: min(0px, calc(50% - 12px));
+    }
+
+    @media (pointer: coarse) {
+        :where(.splitter)::before {
+            inset-inline: min(0px, calc(50% - 22px));
+        }
+
+        :where(.splitter[aria-orientation="horizontal"])::before {
+            inset-inline: 0;
+            inset-block: min(0px, calc(50% - 22px));
+        }
+    }
+}
+
+/* ============================================================================
+ * Expander trigger — shared verbatim by all themes (tasks.md P96-T24).
+ *
+ * Expander's toggle is a plain <button class="expander-trigger">, so without
+ * this it keeps the browser's button look: a 13.33px system font and a grey
+ * fill. It is a text disclosure, as a details summary is: the page's font, no
+ * fill or border, the link colour with an underline, at least 24px high
+ * (WCAG 2.5.8), and the theme's focus ring, with the dark inner line where a
+ * theme has one (NHS Wales DHCW), so the ring reads on any page.
+ * ========================================================================= */
+
+@layer lily {
+    :where(.expander-trigger) {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-block-size: 24px;
+        margin: 0;
+        padding: 0;
+        font: inherit;
+        text-align: start;
+        text-decoration: underline;
+        text-underline-offset: 0.12em;
+        border: 0;
+        border-radius: 0;
+        cursor: pointer;
+    }
+
+    :where(.expander-trigger:not(:focus-visible)) {
+        color: var(--lily-link);
+        background: none;
+    }
+
+    @media (hover: hover) {
+        :where(.expander-trigger:hover) {
+            text-decoration-thickness: max(3px, 0.1875rem);
+        }
+    }
+
+    :where(.expander-trigger:focus-visible) {
+        outline: 2px solid var(--lily-focus-ring);
+        outline-offset: 2px;
+        box-shadow: 0 0 0 2px var(--lily-focus-ring-inner, transparent);
+    }
+}
+
+/* ============================================================================
+ * Clinical value floor — shared verbatim by all themes (tasks.md P96-T40).
+ *
+ * A person may choose text far smaller than the author would set (the
+ * text-size picker goes down to 50%), but a clinical value never renders
+ * below 0.75rem of the browser's own size (12px at its default): a misread
+ * dose, unit, date or decimal point causes harm. That covers <data>, <time>,
+ * the clinical views (age, date and time, duration, early warning score,
+ * measurements, medication, observation), the record list items and every
+ * national identifier view. Each keeps its own size when that is larger.
+ *
+ * The text-size steps shrink the root, and `rem` with it, so the floor
+ * divides by --lily-text-scale (set by each step in "Text size and motion
+ * preferences") to measure against the browser's size, whichever step is
+ * chosen. Browser zoom still enlarges the floor with everything else.
+ * bin/check-theme (rule 32) pins it.
+ * ========================================================================= */
+
+:where(data,
+       time,
+       .age-view,
+       .date-time-view,
+       .duration-view,
+       .early-warning-score-view,
+       .measurement-instance-view,
+       .measurement-system-view,
+       .measurement-unit-view,
+       .medication-view,
+       .observation-view,
+       .allergy-record-list-item,
+       .device-record-list-item,
+       .immunization-record-list-item,
+       .medication-record-list-item,
+       .problem-record-list-item,
+       .procedure-record-list-item,
+       .record-list-item,
+       .al-imarat-raqm-al-huwiyah-view,
+       .alba-community-health-index-view,
+       .aotearoa-national-health-index-view,
+       .argentina-codigo-unico-de-identificacion-laboral-view,
+       .as-saudiyah-raqm-al-huwiyah-al-wataniyah-view,
+       .australia-individual-healthcare-identifier-view,
+       .australia-tax-file-number-view,
+       .bangladesh-national-identity-card-view,
+       .belgique-numero-de-registre-national-view,
+       .bharat-aadhaar-view,
+       .brasil-cartao-nacional-de-saude-view,
+       .bulgaria-edinen-grazhdanski-nomer-view,
+       .canada-social-insurance-number-view,
+       .cesko-cestovni-pas-view,
+       .cesko-rodne-cislo-view,
+       .chile-rol-unico-nacional-view,
+       .colombia-cedula-de-ciudadania-view,
+       .costa-rica-cedula-de-identidad-view,
+       .cymru-rhif-y-gwasanaeth-iechyd-gwladol-view,
+       .danmark-personnummer-view,
+       .deutschland-krankenversichertennummer-view,
+       .ecuador-cedula-de-identidad-view,
+       .eesti-isikukood-view,
+       .eire-individual-health-identifier-view,
+       .ellada-dematerialised-securities-system-view,
+       .england-national-health-service-number-view,
+       .espana-codigo-de-identificacion-fiscal-view,
+       .espana-tarjeta-sanitaria-individual-view,
+       .france-numero-d-identification-au-repertoire-view,
+       .ghana-card-personal-identification-number-view,
+       .guatemala-codigo-unico-de-identificacion-view,
+       .hanguk-jumin-deungnok-beonho-view,
+       .hong-kong-identity-card-view,
+       .hrvatska-osobni-identifikacijski-broj-view,
+       .iban-view,
+       .indonesia-nomor-induk-kependudukan-view,
+       .iran-kod-e-melli-view,
+       .island-kennitala-view,
+       .italia-codice-fiscale-view,
+       .ityopya-fayda-identification-number-view,
+       .kypros-national-passport-number-view,
+       .latvija-personas-kods-view,
+       .liechtenstein-national-identity-card-number-view,
+       .liechtenstein-passport-number-view,
+       .lietuva-asmens-kodas-view,
+       .lietuva-pasas-view,
+       .luxembourg-matricule-view,
+       .magyarorszag-taj-szam-view,
+       .malaysia-kad-pengenalan-view,
+       .malta-national-identification-number-view,
+       .malta-passport-number-view,
+       .mauritius-national-identity-card-number-view,
+       .mexico-clave-unica-de-registro-de-poblacion-view,
+       .misr-al-raqm-al-qawmi-view,
+       .nederland-burgerservice-nummer-view,
+       .nederland-identiteitskaart-nummer-view,
+       .nederland-paspoort-nummer-view,
+       .nigeria-national-identification-number-view,
+       .nihon-kojin-bango-view,
+       .norge-fodselsnummer-view,
+       .osterreich-sozialversicherungsnummer-view,
+       .ozbekiston-jismoniy-shaxsning-shaxsiy-identifikatsion-raqami-view,
+       .pakistan-computerized-national-identity-card-view,
+       .peru-documento-nacional-de-identidad-view,
+       .pilipinas-philhealth-identification-number-view,
+       .polska-numer-identyfikacji-podatkowej-view,
+       .polska-pesel-view,
+       .portugal-numero-de-identificacao-fiscal-view,
+       .portugal-passaporte-view,
+       .prathet-thai-lek-prajam-tua-prachachon-view,
+       .qazaqstan-zheke-saikestendiru-nomiri-view,
+       .republica-dominicana-cedula-de-identidad-y-electoral-view,
+       .romania-cod-numeric-personal-view,
+       .romania-pasaport-view,
+       .rossiya-snils-view,
+       .schweiz-ahv-nummer-view,
+       .singapore-national-registration-identity-card-view,
+       .slovenija-emso-view,
+       .slovensko-pas-view,
+       .slovensko-rodne-cislo-view,
+       .south-africa-identity-number-view,
+       .sri-lanka-national-identity-card-view,
+       .suomi-henkilotunnus-view,
+       .sverige-personnummer-view,
+       .taiwan-guomin-shenfenzheng-tongyi-bianhao-view,
+       .tuaisceart-eireann-health-and-care-number-view,
+       .turkiye-tc-kimlik-numarasi-view,
+       .ukrayina-reyestratsiyniy-nomer-oblikovoyi-kartky-platnyka-podatkiv-view,
+       .united-kingdom-national-health-service-number-view,
+       .united-kingdom-national-insurance-number-view,
+       .united-states-social-security-number-view,
+       .uruguay-cedula-de-identidad-view,
+       .viet-nam-can-cuoc-cong-dan-view,
+       .yisrael-teudat-zehut-view,
+       .zhongguo-jumin-shenfenzheng-haoma-view) {
+    font-size: max(calc(0.75rem / var(--lily-text-scale, 1)), 1em);
+}
+
+:where(.record-provenance-view) {
+    font-size: max(calc(0.75rem / var(--lily-text-scale, 1)), 0.875em);
+}
+
+/* ============================================================================
+ * Joined buttons — shared verbatim by all themes (tasks.md P96-T66).
+ *
+ * A button-group whose buttons carry aria-pressed is one set of toggle
+ * buttons, drawn as a single joined control: no gap, the inner corners square,
+ * neighbouring borders overlapping, so the outer edge reads as one shape. It is
+ * not a segment-group: each button is its own Tab stop and is pressed or not on
+ * its own (Space, Enter), where a segment-group is one radio group moved
+ * through with the arrow keys. A pressed button takes the primary pair and a
+ * bar inside its lower edge, so the state is not shown by colour alone. Labels may wrap
+ * onto two lines, and the set may wrap onto two rows, at any width: the joins
+ * stay, and the focused button is raised above its neighbours so its focus
+ * ring is never covered. Who is pressed, and whether several may be, stays the
+ * caller's. :where() keeps specificity at zero, so any consumer rule wins.
+ * ========================================================================= */
+
+:where(.button-group:has(> [aria-pressed])) {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0;
+    max-inline-size: 100%;
+}
+
+:where(.button-group:has(> [aria-pressed])) > :where(*) {
+    position: relative;
+    margin: 0;
+    border-radius: 0;
+    background-color: var(--lily-surface);
+    border: var(--border, 1px) solid var(--lily-border-strong);
+    box-shadow: none;
+    color: var(--lily-text);
+}
+
+:where(.button-group:has(> [aria-pressed])) > :where(* + *) {
+    margin-inline-start: calc(-1 * var(--border, 1px));
+}
+
+:where(.button-group:has(> [aria-pressed])) > :where(:first-child) {
+    border-start-start-radius: var(--lily-radius-md);
+    border-end-start-radius: var(--lily-radius-md);
+}
+
+:where(.button-group:has(> [aria-pressed])) > :where(:last-child) {
+    border-start-end-radius: var(--lily-radius-md);
+    border-end-end-radius: var(--lily-radius-md);
+}
+
+:where(.button-group:has(> [aria-pressed])) > :where([aria-pressed="true"]) {
+    z-index: 1;
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-primary-content);
+    box-shadow: inset 0 -0.1875rem 0 0 var(--color-primary-content);
+}
+
+:where(.button-group:has(> [aria-pressed])) > :where(:focus-visible) {
+    z-index: 2;
+}
+
+/* ============================================================================
+ * Print status colours — shared verbatim by all themes (tasks.md P96-T56).
+ *
+ * A browser printing without "background graphics" drops every fill but keeps
+ * the text colour, so white text on a status fill (a status tag, a badge, a
+ * red-amber-green value, the pressed button of a joined set) prints white on
+ * white, and a status light's dot or a progress bar's value prints as nothing.
+ * Where the fill is the information, ask the browser to print it as shown.
+ * print-color-adjust is inherited, so a status light's dot follows its host.
+ * ========================================================================= */
+
+@media print {
+    :where(
+        .badge,
+        .flair,
+        .status-tag,
+        .tag,
+        .ai-label,
+        .red-amber-green-view,
+        .status-light,
+        .progress,
+        .progress-bar,
+        .progress-circle,
+        .meter,
+        .color-radio-input,
+        .button-group:has(> [aria-pressed]) > [aria-pressed="true"]
+    ) {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
 }

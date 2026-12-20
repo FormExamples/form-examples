@@ -43,7 +43,9 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FORMS = ROOT / "forms"
-DATA_GRID = "^0.11.2"
+DATA_GRID = "^0.12.0"
+OLD_DATA_GRID = re.compile(r"^\^0\.11\.")
+OLD_LABELS_PROP = re.compile(r"\blabels=(\{\{\s*sortAnnouncement:)")
 
 IMPORT_OLD = re.compile(r"import \{ Grid, Willow, WillowDark(?:, type IApi)?(?:, type IRow)? \} from '@svar-ui/svelte-grid';")
 IMPORT_NEW = (
@@ -220,7 +222,7 @@ def convert(page: pathlib.Path) -> str:
         f"{indent}  bind:sort\n"
         f"{indent}  emptyValue=\"—\"\n"
         f"{indent}  onRowActivate={{open}}\n"
-        f"{indent}  labels={{{{ sortAnnouncement: (header, direction) => `${{header}} sorted ${{direction}}` }}}}\n"
+        f"{indent}  messages={{{{ sortAnnouncement: (header, direction) => `${{header}} sorted ${{direction}}` }}}}\n"
         f"{indent}/>"
     )
     rest = rest[: m.start()] + grid + rest[m.end():]
@@ -232,10 +234,18 @@ def convert(page: pathlib.Path) -> str:
 def problems(slug: str) -> list[str]:
     app = FORMS / slug / "front-end-with-svelte"
     found = [f"{p.relative_to(app)} still uses SVAR" for p in dashboards(app)]
-    pkg = (app / "package.json").read_text()
-    if "@svar-ui/svelte-grid" in pkg:
+    for page in sorted(app.glob("src/**/*.svelte")):
+        text = page.read_text()
+        if "<DataGrid" in text and OLD_LABELS_PROP.search(text):
+            found.append(f"{page.relative_to(app)} passes DataGrid labels= instead of messages= (0.12)")
+    pkg_text = (app / "package.json").read_text()
+    if "@svar-ui/svelte-grid" in pkg_text:
         found.append("package.json still depends on @svar-ui/svelte-grid")
-    if "@lilydesignsystem/svelte-data-grid" in pkg and "@lilydesignsystem/svelte-data-grid" not in (app / "pnpm-lock.yaml").read_text():
+    pkg = json.loads(pkg_text)
+    dg_ver = pkg.get("dependencies", {}).get("@lilydesignsystem/svelte-data-grid", "")
+    if OLD_DATA_GRID.match(dg_ver):
+        found.append("package.json pins svelte-data-grid <0.12")
+    if "@lilydesignsystem/svelte-data-grid" in pkg_text and "@lilydesignsystem/svelte-data-grid" not in (app / "pnpm-lock.yaml").read_text():
         found.append("pnpm-lock.yaml lacks @lilydesignsystem/svelte-data-grid")
     return found
 
@@ -260,6 +270,10 @@ def apply(slug: str, lock: bool) -> list[str]:
                 page_ts.write_text(text.replace("export const ssr = false;\n", ""))
     if notes:
         return notes
+    for page in sorted(app.glob("src/**/*.svelte")):
+        text = page.read_text()
+        if "<DataGrid" in text and OLD_LABELS_PROP.search(text):
+            page.write_text(OLD_LABELS_PROP.sub(r"messages=\1", text))
     css = app / "src" / "app.css"
     if ".data-grid-status" not in css.read_text():
         css.write_text(css.read_text().rstrip("\n") + "\n" + CSS)
@@ -267,7 +281,7 @@ def apply(slug: str, lock: bool) -> list[str]:
     pkg = json.loads(pkg_path.read_text())
     deps = pkg.setdefault("dependencies", {})
     changed = False
-    if "@lilydesignsystem/svelte-data-grid" not in deps:
+    if "@lilydesignsystem/svelte-data-grid" not in deps or OLD_DATA_GRID.match(deps["@lilydesignsystem/svelte-data-grid"]):
         deps["@lilydesignsystem/svelte-data-grid"] = DATA_GRID
         changed = True
     sources = [p for p in app.glob("src/**/*") if p.suffix in {".svelte", ".ts", ".js"}]

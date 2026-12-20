@@ -107,7 +107,7 @@
     bind:sort
     emptyValue="—"
     onRowActivate={open}
-    labels={{
+    messages={{
       sortAnnouncement: (header, direction) => `${header} sorted ${direction}`
     }}
   />

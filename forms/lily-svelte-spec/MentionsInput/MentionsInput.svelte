@@ -3,12 +3,14 @@
     //
     // A text input with at-mention autocomplete suggestions. Renders a wrapper
     // <div> containing an <input role="combobox"> and a suggestions panel.
-    // Consumers manage `expanded`, `value`, and the suggestions content.
+    // Consumers provide suggestions and can bind the text and open state.
     //
     // Props:
     //   class — string, optional. CSS class appended to the base class.
-    //   label — string, REQUIRED. aria-label for the input.
-    //   value — string, default "". Input value.
+    //   label — accessible name when a visible label is absent.
+    //   inputId — string, optional. Put on the inner control, so a <label for> (Field's inputId) names it; label is then
+    //     optional, and an empty label renders no aria-label (tasks.md P85-T24).
+    //   value — bindable string, default "". Reset restores its initial value.
     //   triggerChar — string, default "@". Character that opens suggestions.
     //   expanded — boolean, default false. Whether the suggestions panel is open.
     //   placeholder — string, optional.
@@ -18,7 +20,7 @@
     //   ...restProps — additional HTML attributes spread onto the root <div>.
     //
     // Syntax:
-    //   <MentionsInput label="Comment" value={text} expanded={open} oninput={handle}>
+    //   <MentionsInput label="Comment" bind:value={text} bind:expanded={open}>
     //     {#snippet children()}<ul role="listbox">…</ul>{/snippet}
     //   </MentionsInput>
     //
@@ -32,22 +34,26 @@
     //
     // Claude rules:
     //   - Headless: no styles.
-    //   - label is REQUIRED.
+    //   - Supply an accessible name.
     //
     // References:
     //   - Ant Design Mentions: https://ant.design/components/mentions
     //   - WAI-ARIA Combobox Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/combobox/
 
+    import { untrack, type Snippet } from "svelte";
     import type { SvelteHTMLElements } from "svelte/elements";
-    import type { Snippet } from "svelte";
-    import { attachMentions } from "../widget-keys";
-
+    import { afterFormReset } from "../after-form-reset";
+    import { compositeAria } from "../Field/composite-aria";
+    import { warnMissingName } from "../dev-warning";
     import { popoverState } from "../Popover/popover.js";
+    import { attachMentions } from "../widget-keys";
 
     let {
         class: className = "",
-        label,
-        value = "",
+        label = undefined,
+        inputId = undefined,
+        labelledBy = undefined,
+        value = $bindable(""),
         triggerChar = "@",
         expanded = $bindable(false),
         onQuery = undefined,
@@ -60,9 +66,13 @@
     }: {
         /** CSS class appended to the base class */
         class?: string;
-        /** Accessible label (REQUIRED) */
-        label: string;
-        /** Input value */
+        /** Accessible name when a visible label is absent */
+        label?: string;
+        /** The id of the inner control, for a <label for> such as Field's (its inputId); a visible label then names it, and label is optional (tasks.md P85-T24). */
+        inputId?: string;
+        /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby. Takes precedence over the forwarded name (tasks.md P85-T24). */
+        labelledBy?: string;
+        /** Bindable input value */
         value?: string;
         /** Character that opens the suggestions panel */
         triggerChar?: string;
@@ -95,15 +105,55 @@
         | "children"
     > = $props();
 
+    const initialValue = untrack(() => value);
+    const aria = $derived(compositeAria(restProps, { label, inputId, labelledBy }));
+
+    $effect(() =>
+        warnMissingName(
+            "MentionsInput",
+            label,
+            inputId,
+            labelledBy,
+            restProps["aria-label"],
+            restProps["aria-labelledby"],
+        ),
+    );
+
     const uid = $props.id();
     const suggestionsId = `${uid}-suggestions`;
 
-    let rootEl = $state<HTMLElement>();
+    let rootEl: HTMLDivElement;
+    let field: HTMLInputElement;
+    let querySource = $state.raw<{ text: string; trigger: string }>();
+
+    // An option belongs to the query that produced it. Replacing the draft
+    // or changing the trigger from the parent invalidates that choice.
+    $effect(() => {
+        if (!expanded) querySource = undefined;
+        else if (
+            disabled ||
+            (querySource && (querySource.text !== value || querySource.trigger !== triggerChar))
+        ) {
+            expanded = false;
+        }
+    });
+
+    $effect(() => {
+        if (field.form)
+            return afterFormReset(field.form, () => {
+                if (field.value !== field.defaultValue) return;
+                expanded = false;
+                value = field.value;
+            });
+    });
 
     $effect(() =>
-        attachMentions(rootEl!, {
+        attachMentions(rootEl, {
             onOpen: (open) => (expanded = open),
-            onQuery: (query) => onQuery?.(query),
+            onQuery: (query) => {
+                querySource = { text: field.value, trigger: triggerChar };
+                onQuery?.(query);
+            },
             onSelect: (mention) => onSelect?.(mention),
         }),
     );
@@ -115,17 +165,21 @@
     class={["mentions-input", className]}
     data-trigger-char={triggerChar}
     {...restProps}
+    {...aria.wrapper}
 >
     <input
+        bind:this={field}
         class="mentions-input-control"
         type="text"
         role="combobox"
-        aria-label={label}
+        id={inputId}
+        {...aria.control}
         aria-haspopup="listbox"
         aria-controls={suggestionsId}
-        aria-expanded={expanded}
+        aria-expanded={expanded && !disabled}
         aria-autocomplete="list"
-        {value}
+        bind:value
+        defaultValue={initialValue}
         {placeholder}
         {disabled}
         {oninput}
@@ -134,7 +188,7 @@
         class="mentions-input-suggestions"
         id={suggestionsId}
         popover="manual"
-        use:popoverState={expanded}
+        use:popoverState={expanded && !disabled}
     >
         {#if children}{@render children()}{/if}
     </div>

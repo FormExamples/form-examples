@@ -51,6 +51,7 @@
     //   - WAI-ARIA Tabs Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/tabs/
     //   - WAI-ARIA Tab Role: https://www.w3.org/TR/wai-aria-1.2/#tab
 
+    import { buttonActivation } from "../Button/disabled-activation";
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
@@ -79,6 +80,8 @@
     aria-controls={controls}
     tabindex={selected ? 0 : -1}
     {...restProps}
+    {...buttonActivation(restProps, restProps.disabled)}
+    type={restProps.type ?? "button"}
 >
     {@render children?.()}
 </button>

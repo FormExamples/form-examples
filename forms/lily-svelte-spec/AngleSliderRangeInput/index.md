@@ -15,6 +15,10 @@ A headless Svelte 5 input wrapping `<input type="range">`. Category: range input
 - Derives `aria-valuetext` as `{value}{valueTextSuffix}` (default suffix `"°"`), e.g. `"90°"` for screen readers.
 - Spreads any additional HTML attributes onto the `<input>`.
 
+If you narrow the range, the browser moves the thumb inside the new limits and `bind:value` follows it. The current limits also apply on reset.
+
+A form reset restores the initial `value` and updates `bind:value`. Supply `defaultValue` to choose a different reset value. Cancelling the reset preserves edits. The announced angle follows the restored value and keeps your `valueTextSuffix`.
+
 ## When to use it
 
 - Rotation, compass heading, or hue selection.
@@ -39,7 +43,7 @@ Import `AngleSliderRangeInput` from `./AngleSliderRangeInput.svelte`. Provide `l
 - `min` — number, default `0`.
 - `max` — number, default `360`.
 - `step` — number, default `1`.
-- `label` — string, required. Accessible name.
+- `label` — string, optional with a visible label or `aria-labelledby`. Accessible name.
 - `disabled` — boolean, default `false`.
 - `name` — string, optional. Form field name.
 - `id` — string, optional.

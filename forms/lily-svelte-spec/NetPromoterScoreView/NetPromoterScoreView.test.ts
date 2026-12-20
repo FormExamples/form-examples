@@ -15,7 +15,7 @@ describe("NetPromoterScoreView", () => {
         render(Subject, { props: { label: "NPS Score" } });
 
         const el = document.querySelector(".net-promoter-score-view") as HTMLElement;
-        expect(el.querySelector(".screen-reader-span")?.textContent).toBe(`${"NPS Score"} `);
+        expect(el.querySelector(".screen-reader-span")?.textContent).toBe(`${"NPS Score"}\u00a0`);
         expect(el.hasAttribute("aria-label")).toBe(false);
     });
 

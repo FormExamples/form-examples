@@ -1,4 +1,6 @@
 <script lang="ts">
+    import { untrack } from "svelte";
+    import { inputReset } from "../Form/isolated-reset";
     import type { SvelteHTMLElements } from "svelte/elements";
     // MeasurementInstanceInput component
     //
@@ -61,6 +63,8 @@
         /** Whether the input is disabled */
         disabled?: boolean;
     } & Omit<SvelteHTMLElements["input"], "label" | "value" | "required" | "disabled"> = $props();
+
+    const initialValue = untrack(() => value);
 </script>
 
 <!-- MeasurementInstanceInput.svelte -->
@@ -71,5 +75,7 @@
     bind:value
     {required}
     {disabled}
+    defaultValue={initialValue}
     {...restProps}
+    {@attach inputReset(restProps.form, (field) => (value = field.value))}
 />

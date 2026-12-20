@@ -51,6 +51,7 @@
     //   - WAI-ARIA Disclosure Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/
 
     import type { SvelteHTMLElements } from "svelte/elements";
+    import { firstFocusable } from "../Dialog/focus.js";
     import { warnMissingName } from "../dev-warning";
     import { untrack, type Snippet } from "svelte";
 
@@ -103,19 +104,20 @@
     // Focus (tasks.md P85-T7, finding 9). Closing unmounts the region, so focus inside it would fall to the body: it
     // returns to the trigger instead. With focusOnOpen, opening moves focus to the region's first control. The first
     // render never moves focus.
-    const FOCUSABLE =
-        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
     let triggerButton: HTMLButtonElement | undefined = $state();
     let regionElement: HTMLDivElement | undefined = $state();
     let returnFocus = false;
     let wasExpanded = untrack(() => expanded);
     $effect.pre(() => {
-        if (!expanded && regionElement?.contains(document.activeElement)) returnFocus = true;
+        if (!expanded && regionElement) {
+            const root = regionElement.getRootNode() as Document | ShadowRoot;
+            returnFocus = regionElement.contains(root.activeElement);
+        }
     });
     $effect(() => {
         const opened = expanded && !wasExpanded;
         wasExpanded = expanded;
-        if (opened && focusOnOpen) regionElement?.querySelector<HTMLElement>(FOCUSABLE)?.focus();
+        if (opened && focusOnOpen && regionElement) firstFocusable(regionElement, false)?.focus();
         if (!expanded && returnFocus) {
             returnFocus = false;
             triggerButton?.focus();

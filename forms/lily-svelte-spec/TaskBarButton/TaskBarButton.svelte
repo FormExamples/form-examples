@@ -41,6 +41,7 @@
     // References:
     //   - WAI-ARIA Toolbar Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/
 
+    import { buttonActivation } from "../Button/disabled-activation";
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
@@ -63,6 +64,7 @@
     type="button"
     {disabled}
     {...restProps}
+    {...buttonActivation(restProps, disabled)}
 >
     {@render children?.()}
 </button>

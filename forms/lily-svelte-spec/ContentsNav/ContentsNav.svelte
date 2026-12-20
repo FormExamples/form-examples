@@ -39,7 +39,7 @@
         return decodeFragment((link.getAttribute("href") ?? "").slice(1));
     }
 
-    export function contentsTarget(link: Element, doc: Document): HTMLElement | null {
+    export function contentsTarget(link: Element, doc: Document | ShadowRoot): HTMLElement | null {
         return doc.getElementById(contentsLinkId(link));
     }
 </script>
@@ -107,7 +107,7 @@
     //   - MDN nav element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/nav
 
     import type { SvelteHTMLElements } from "svelte/elements";
-    import type { Snippet } from "svelte";
+    import { untrack, type Snippet } from "svelte";
 
     let {
         class: className = "",
@@ -134,149 +134,186 @@
         "label" | "children" | "spy" | "offset" | "root" | "current" | "active" | "onActiveChange"
     > = $props();
 
-    let navEl: HTMLElement | undefined = $state();
+    let navEl: HTMLElement;
+    let last = "";
 
     $effect(() => {
+        if (!spy) {
+            if (last) {
+                last = "";
+                active = "";
+            }
+            return;
+        }
         const nav = navEl;
-        if (!spy || !nav || typeof window === "undefined") return;
+        const doc = nav.ownerDocument;
+        if (!doc.defaultView) return;
+        const view = doc.defaultView;
+        const tree = nav.getRootNode() as Document | ShadowRoot;
         const spyOffset = offset;
         const spyRoot = root;
         const token = current;
-        let locked = false;
+        const scroller = spyRoot ?? view;
+        let frame: number | undefined;
         let lockTimer: ReturnType<typeof setTimeout> | undefined;
-        let frame = 0;
-        let last = "";
-        // Until the reader first scrolls, the URL hash decides (links may render after mount).
-        let hashPending = false;
+        let hashPending = !!view.location.hash;
+        let marked: HTMLAnchorElement | undefined;
 
-        const scroller: Window | HTMLElement = spyRoot ?? window;
-
-        function mark(link: HTMLAnchorElement | undefined): void {
-            for (const a of contentsLinks(nav!)) {
-                if (a === link) {
-                    a.setAttribute("aria-current", token);
-                    a.setAttribute("data-active", "");
-                } else {
-                    a.removeAttribute("aria-current");
-                    a.removeAttribute("data-active");
+        // Save the author's attributes while scroll tracking owns them. A
+        // repointed link or a disabled spy should leave no stale current item.
+        const original = new Map<Element, Map<string, string | null>>();
+        function set(node: Element, name: string, value: string | null) {
+            const before = node.getAttribute(name);
+            if (before === value) return;
+            let attrs = original.get(node);
+            if (!attrs) {
+                attrs = new Map();
+                original.set(node, attrs);
+            }
+            if (!attrs.has(name)) attrs.set(name, before);
+            if (value === null) node.removeAttribute(name);
+            else node.setAttribute(name, value);
+        }
+        function restore() {
+            for (const [node, attrs] of original) {
+                for (const [name, value] of attrs) {
+                    if (value === null) node.removeAttribute(name);
+                    else node.setAttribute(name, value);
                 }
             }
-            for (const li of nav!.querySelectorAll("li")) {
-                if (link && li.contains(link) && li.querySelector(":scope > a") !== link) {
-                    li.setAttribute("data-descendant-active", "");
-                } else {
-                    li.removeAttribute("data-descendant-active");
-                }
+            original.clear();
+        }
+
+        let links = contentsLinks(nav);
+        const Observer = view.MutationObserver;
+        let dirty = true;
+        function mark(link?: HTMLAnchorElement) {
+            if (!dirty && link === marked) return;
+            dirty = false;
+            marked = link;
+            for (const a of links) {
+                set(a, "aria-current", a === link ? token : null);
+                set(a, "data-active", a === link ? "" : null);
+            }
+            for (const li of nav.querySelectorAll("li")) {
+                const ancestor =
+                    link && li.contains(link) && li.querySelector(":scope > a") !== link;
+                set(li, "data-descendant-active", ancestor ? "" : null);
             }
             const id = link ? contentsLinkId(link) : "";
-            if (id !== last) {
-                last = id;
-                active = id;
-                if (id) onActiveChange?.(id);
-            }
+            if (id === last) return;
+            last = id;
+            active = id;
+            if (id) untrack(() => onActiveChange?.(id));
         }
 
-        function update(): void {
-            if (locked) return;
-            if (hashPending) {
-                const id = decodeFragment(window.location.hash.slice(1));
-                const hashed = id
-                    ? contentsLinks(nav!).find((a) => contentsLinkId(a) === id)
-                    : undefined;
-                if (hashed) {
-                    mark(hashed);
-                    return;
-                }
+        function update() {
+            if (lockTimer !== undefined) return;
+            if (!Observer) readLinks();
+            const hash = hashPending ? decodeFragment(view.location.hash.slice(1)) : "";
+            const available: HTMLAnchorElement[] = [];
+            const tops: number[] = [];
+            const base = spyRoot?.getBoundingClientRect().top ?? 0;
+            // Sections may be replaced independently of the navigation.
+            for (const link of links) {
+                const section = contentsTarget(link, tree);
+                if (!section) continue;
+                if (hash && section.id === hash) return mark(link);
+                available.push(link);
+                tops.push(section.getBoundingClientRect().top - base);
             }
-            const links = contentsLinks(nav!);
-            const pairs = links
-                .map((a) => ({ a, el: contentsTarget(a, nav!.ownerDocument) }))
-                .filter((p): p is { a: HTMLAnchorElement; el: HTMLElement } => p.el !== null);
-            if (pairs.length === 0) {
-                mark(undefined);
-                return;
-            }
-            const base = spyRoot ? spyRoot.getBoundingClientRect().top : 0;
-            const tops = pairs.map((p) => p.el.getBoundingClientRect().top - base);
             const atBottom = spyRoot
                 ? spyRoot.scrollTop + spyRoot.clientHeight >= spyRoot.scrollHeight - 1
-                : window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 1;
-            mark(pairs[activeSectionIndex(tops, spyOffset, atBottom)].a);
+                : view.innerHeight + view.scrollY >= doc.documentElement.scrollHeight - 1;
+            mark(available[activeSectionIndex(tops, spyOffset, atBottom)]);
         }
 
-        function schedule(): void {
-            if (frame) return;
-            frame = requestAnimationFrame(() => {
-                frame = 0;
+        function schedule() {
+            if (frame !== undefined) return;
+            frame = view.requestAnimationFrame(() => {
+                frame = undefined;
                 update();
             });
         }
-
-        function onScroll(): void {
+        function onScroll() {
             hashPending = false;
             schedule();
         }
-
-        function release(): void {
-            locked = false;
-            if (lockTimer) clearTimeout(lockTimer);
+        function release() {
+            clearTimeout(lockTimer);
+            lockTimer = undefined;
             update();
         }
-
-        function onClick(event: Event): void {
-            const link = (event.target as Element | null)?.closest?.("a");
+        function onClick(event: MouseEvent) {
             if (
-                !link ||
-                !nav!.contains(link) ||
-                !contentsTarget(link as HTMLAnchorElement, nav!.ownerDocument)
+                event.defaultPrevented ||
+                event.button !== 0 ||
+                event.altKey ||
+                event.ctrlKey ||
+                event.shiftKey ||
+                event.metaKey
             )
                 return;
-            // The link is current at once; observer-style updates wait until the scroll settles.
-            mark(link as HTMLAnchorElement);
-            locked = true;
-            if (lockTimer) clearTimeout(lockTimer);
+            const link = (event.target as Element)?.closest<HTMLAnchorElement>('a[href^="#"]');
+            if (
+                !link ||
+                !nav.contains(link) ||
+                link.hasAttribute("download") ||
+                (link.target && link.target !== "_self") ||
+                !contentsTarget(link, tree)
+            )
+                return;
+            hashPending = false;
+            mark(link);
+            clearTimeout(lockTimer);
             lockTimer = setTimeout(release, 1000);
         }
-
-        function onHashChange(): void {
-            const id = decodeFragment(window.location.hash.slice(1));
-            const link = contentsLinks(nav!).find((a) => contentsLinkId(a) === id);
-            if (link) mark(link);
+        function onHashChange() {
+            // A click can deliver hashchange after scrolling has begun. The
+            // click already owns the mark until scrollend, then position wins.
+            if (lockTimer !== undefined) return;
+            hashPending = !!view.location.hash;
+            update();
         }
 
         scroller.addEventListener("scroll", onScroll, { passive: true });
         scroller.addEventListener("scrollend", release);
-        window.addEventListener("resize", schedule);
-        window.addEventListener("hashchange", onHashChange);
+        view.addEventListener("resize", schedule);
+        view.addEventListener("hashchange", onHashChange);
         nav.addEventListener("click", onClick);
-        // Links rendered or re-pointed after mount (a list built from data) are picked up too.
-        const mutations =
-            typeof MutationObserver === "undefined" ? null : new MutationObserver(schedule);
-        mutations?.observe(nav, {
-            childList: true,
-            subtree: true,
-            attributes: true,
-            attributeFilter: ["href"],
-        });
-
-        // The URL hash wins on load; otherwise the position decides.
-        const initial = decodeFragment(window.location.hash.slice(1));
-        hashPending = initial !== "";
-        const hashLink = initial
-            ? contentsLinks(nav).find((a) => contentsLinkId(a) === initial)
-            : undefined;
-        if (hashLink) mark(hashLink);
-        else update();
+        function readLinks() {
+            restore();
+            links = contentsLinks(nav);
+            dirty = true;
+        }
+        function refreshLinks() {
+            readLinks();
+            if (
+                lockTimer !== undefined &&
+                marked &&
+                links.includes(marked) &&
+                contentsLinkId(marked) === last &&
+                contentsTarget(marked, tree)
+            ) {
+                mark(marked);
+            } else {
+                release();
+            }
+        }
+        const mutations = Observer ? new Observer(refreshLinks) : null;
+        mutations?.observe(nav, { childList: true, subtree: true, attributeFilter: ["href"] });
+        update();
 
         return () => {
             scroller.removeEventListener("scroll", onScroll);
             scroller.removeEventListener("scrollend", release);
-            window.removeEventListener("resize", schedule);
-            window.removeEventListener("hashchange", onHashChange);
+            view.removeEventListener("resize", schedule);
+            view.removeEventListener("hashchange", onHashChange);
             nav.removeEventListener("click", onClick);
             mutations?.disconnect();
-            if (frame) cancelAnimationFrame(frame);
-            if (lockTimer) clearTimeout(lockTimer);
+            if (frame !== undefined) view.cancelAnimationFrame(frame);
+            clearTimeout(lockTimer);
+            restore();
         };
     });
 </script>

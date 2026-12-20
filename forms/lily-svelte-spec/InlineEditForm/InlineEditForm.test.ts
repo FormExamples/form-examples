@@ -124,4 +124,51 @@ describe("InlineEditForm", () => {
         expect(handleCancel).not.toHaveBeenCalled();
         expect(screen.getByRole("form")).toBeTruthy();
     });
+
+    // P96-T16: inline creation keeps the form open after a submit, so the caller can start a fresh draft in the same
+    // field, or keep a rejected value as typed.
+    test("closes on submit by default", async () => {
+        const user: UserEvent = userEvent.setup();
+        render(Subject, {
+            props: { label: "Edit", editing: true, children: buttonSnippet("Save") },
+        });
+        await user.click(screen.getByRole("button", { name: "Save" }));
+        expect(screen.queryByRole("form")).toBeNull();
+    });
+
+    test("closeOnSubmit false keeps the form and its field after a submit", async () => {
+        const user: UserEvent = userEvent.setup();
+        const handleSubmit = vi.fn();
+        render(Subject, {
+            props: {
+                label: "Add",
+                editing: true,
+                closeOnSubmit: false,
+                onsubmit: handleSubmit,
+                children: buttonSnippet("Add"),
+            },
+        });
+        const form = screen.getByRole("form", { name: "Add" });
+        await user.click(screen.getByRole("button", { name: "Add" }));
+        expect(handleSubmit).toHaveBeenCalledOnce();
+        expect(screen.getByRole("form", { name: "Add" })).toBe(form);
+    });
+
+    test("closeOnSubmit false still cancels on Escape", async () => {
+        const user: UserEvent = userEvent.setup();
+        const handleCancel = vi.fn();
+        render(Subject, {
+            props: {
+                label: "Add",
+                editing: true,
+                closeOnSubmit: false,
+                oncancel: handleCancel,
+                children: textSnippet("Form"),
+            },
+        });
+        screen.getByRole("form").focus();
+        await user.keyboard("{Escape}");
+        expect(handleCancel).toHaveBeenCalledOnce();
+        expect(screen.queryByRole("form")).toBeNull();
+    });
 });

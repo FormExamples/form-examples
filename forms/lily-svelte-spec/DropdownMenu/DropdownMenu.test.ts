@@ -215,6 +215,32 @@ describe("DropdownMenu and modifier keys", () => {
     });
 });
 
+describe("DropdownMenu focus on closing", () => {
+    test("focus an item's action moved out of the menu stays there; it is not pulled back to the trigger", async () => {
+        const user = userEvent.setup();
+        const outside = document.createElement("input");
+        outside.setAttribute("aria-label", "Search");
+        document.body.append(outside);
+        try {
+            const children = (($$anchor: Comment) => {
+                const item = document.createElement("li");
+                item.setAttribute("role", "menuitem");
+                item.setAttribute("tabindex", "-1");
+                item.textContent = "Find";
+                item.addEventListener("click", () => outside.focus());
+                $$anchor.before(item);
+            }) as any;
+            render(Subject, { props: { label: "Options", open: true, children } });
+            const button = screen.getByRole("button", { name: "Options" });
+            await user.click(screen.getByText("Find"));
+            expect(button.getAttribute("aria-expanded")).toBe("false");
+            expect(document.activeElement).toBe(outside);
+        } finally {
+            outside.remove();
+        }
+    });
+});
+
 describe("DropdownMenu Tab where the browser has the Popover API", () => {
     test("Tab hides the popover and hands focus to the trigger", async () => {
         const proto = HTMLElement.prototype as unknown as Record<string, unknown>;

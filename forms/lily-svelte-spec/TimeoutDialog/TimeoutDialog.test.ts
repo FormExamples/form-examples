@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { render } from "@testing-library/svelte";
-import { createRawSnippet, tick } from "svelte";
+import { createRawSnippet, flushSync, tick } from "svelte";
 import TimeoutDialog from "./TimeoutDialog.svelte";
 import TimeoutDialogTestHost from "./TimeoutDialogTestHost.svelte";
 import { isTopModal } from "../Dialog/modal";
@@ -53,6 +53,23 @@ describe("TimeoutDialog keeps open in step with the dialog", () => {
         expect(dialog.open).toBe(false);
         await rerender({ open: false });
         await rerender({ open: true });
+        expect(dialog.open).toBe(true);
+    });
+
+    it("a late close event leaves a warning that is shown again", () => {
+        const closes: Event[] = [];
+        const { container } = render(TimeoutDialog, {
+            props: {
+                label: "x",
+                open: true,
+                onclose: (e: Event) => closes.push(e),
+                children: textSnippet("x"),
+            },
+        });
+        const dialog = container.querySelector("dialog") as HTMLDialogElement;
+        dialog.dispatchEvent(new Event("close")); // from the close before; the dialog is open again
+        flushSync();
+        expect(closes).toHaveLength(0);
         expect(dialog.open).toBe(true);
     });
 

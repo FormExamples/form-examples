@@ -1,6 +1,6 @@
 # SplitButton
 
-A button with a primary action and a dropdown for related actions. This headless Svelte component renders a `<div role="group">` containing two native `<button>` elements (primary action and menu trigger) and a menu container that is hidden via the `hidden` attribute when `menuOpen` is false.
+A button with a primary action and a dropdown for related actions. This headless Svelte component renders a `<div role="group">` containing two native `<button>` elements (primary action and menu trigger) and a menu container that uses `popover="auto"`.
 
 ## What it is
 
@@ -12,7 +12,7 @@ A headless Svelte 5 component that renders a `<div role="group">` plus two `<but
 - Sets `aria-label` from `label` (required).
 - Renders a primary `<button class="split-button-primary">` with `primaryLabel` text and an `onprimaryclick` handler.
 - Renders a menu trigger `<button class="split-button-menu-trigger">` with `menuLabel` (`aria-label`), `aria-haspopup="menu"`, and `aria-expanded={menuOpen}`. Trigger has no inner content — consumer styles the chevron via CSS background or ::before/::after.
-- Renders a `<div class="split-button-menu">` containing the `children` snippet, hidden via the `hidden` attribute when `menuOpen` is false.
+- Renders a `<div class="split-button-menu">` containing the `children` snippet, with a `hidden` fallback in browsers without popovers.
 - Applies `disabled` to both buttons.
 - Spreads `...restProps`.
 
@@ -34,10 +34,10 @@ A headless Svelte 5 component that renders a `<div role="group">` plus two `<but
 - `label` — string, **required**. Accessible label for the group.
 - `primaryLabel` — string, **required**. Primary button label.
 - `menuLabel` — string, **required**. Accessible label for the menu trigger.
-- `menuOpen` — boolean, default `false`. Whether the menu is open.
+- `menuOpen` — boolean, default `false`. Bindable open state.
 - `disabled` — boolean, default `false`. Disables both buttons.
 - `onprimaryclick` — `(event: MouseEvent) => void`, optional. Primary handler.
-- `onmenutoggle` — `(event: MouseEvent) => void`, optional. Menu toggle handler.
+- `onmenutoggle` — `(event: MouseEvent) => void`, optional. Called on a trigger click. Call `event.preventDefault()` to cancel the toggle.
 - `children` — `Snippet`, required. Menu content.
 - `...restProps` — additional HTML attributes spread onto the `<div>`.
 
@@ -49,13 +49,13 @@ A headless Svelte 5 component that renders a `<div role="group">` plus two `<but
 <script lang="ts">
   import SplitButton from "./SplitButton.svelte";
 
+  import Menu from "../Menu/Menu.svelte";
+  import MenuItem from "../MenuItem/MenuItem.svelte";
+
   let menuOpen = $state(false);
 
   function save() {
     /* … */
-  }
-  function toggleMenu() {
-    menuOpen = !menuOpen;
   }
 </script>
 
@@ -63,14 +63,13 @@ A headless Svelte 5 component that renders a `<div role="group">` plus two `<but
   label="Save options"
   primaryLabel="Save"
   menuLabel="More save options"
-  {menuOpen}
+  bind:menuOpen
   onprimaryclick={save}
-  onmenutoggle={toggleMenu}
 >
-  <ul role="menu">
-    <li role="menuitem">Save as draft</li>
-    <li role="menuitem">Save and close</li>
-  </ul>
+  <Menu label="Save options">
+    <MenuItem>Save as draft</MenuItem>
+    <MenuItem>Save and close</MenuItem>
+  </Menu>
 </SplitButton>
 ```
 
@@ -78,8 +77,8 @@ A headless Svelte 5 component that renders a `<div role="group">` plus two `<but
 
 - `role="group"` ties the two buttons together; `aria-label` provides the group's accessible name.
 - The menu trigger uses `aria-haspopup="menu"` and `aria-expanded` per the WAI-ARIA Menu Button pattern.
-- The menu container is removed from interaction via the native `hidden` attribute when closed.
-- Consumers must close the menu on Escape key and outside-click; this headless component does not implement those behaviors.
+- Escape and outside presses close the menu. Provide a `Menu` for keyboard navigation between items.
+- Choosing an action returns focus to the trigger if focus is still inside the menu. Cancelled choices, disabled items, and submenu triggers leave the menu open.
 - Keyboard: **Tab** focuses each button; **Enter** and **Space** activate.
 
 ## Related components

@@ -5,6 +5,8 @@
 
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
+    import { nestLevel } from "../NestNav/level";
+    const trackLevel = nestLevel();
 
     let {
         class: className = "",
@@ -24,6 +26,7 @@
     class={["nest-list", className]}
     aria-label={label}
     {...restProps}
+    use:trackLevel={restProps.id}
 >
     {@render children?.()}
 </ol>

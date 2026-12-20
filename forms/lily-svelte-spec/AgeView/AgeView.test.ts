@@ -16,7 +16,7 @@ describe("AgeView", () => {
 
     test("label renders as hidden text", () => {
         render(Subject, { props: { label: "Age", value: "76 years" } });
-        expect(root().querySelector(".screen-reader-span")?.textContent).toBe("Age ");
+        expect(root().querySelector(".screen-reader-span")?.textContent).toBe("Age\u00a0");
         expect(root().hasAttribute("aria-label")).toBe(false);
     });
 

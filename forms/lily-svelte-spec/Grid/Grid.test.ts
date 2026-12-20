@@ -134,4 +134,68 @@ describe("Grid", () => {
         expect(style).toContain("min(120px, 100%)");
         expect(style).not.toContain("repeat(3,");
     });
+    // Without a style attribute (Roadmaps' tracker, 2026-12-17): under a Content Security Policy without
+    // 'unsafe-inline' styles a style attribute is dropped, so inlineStyle={false} writes none and exposes the layout
+    // as data-* for the consumer's own stylesheet.
+    test("inlineStyle={false} writes no style attribute", () => {
+        const { container } = render(Subject, {
+            props: {
+                inlineStyle: false,
+                columns: "cards",
+                gap: "md",
+                children: textSnippet("No style"),
+            },
+        });
+
+        const root = container.querySelector(".grid") as HTMLElement;
+        expect(root.hasAttribute("style")).toBe(false);
+        expect(root.getAttribute("data-columns")).toBe("cards");
+        expect(root.getAttribute("data-gap")).toBe("md");
+        expect(root.hasAttribute("data-min-column-width")).toBe(false);
+    });
+
+    test("inlineStyle={false} keeps data-min-column-width", () => {
+        const { container } = render(Subject, {
+            props: {
+                inlineStyle: false,
+                minColumnWidth: "12rem",
+                children: textSnippet("No style"),
+            },
+        });
+
+        const root = container.querySelector(".grid") as HTMLElement;
+        expect(root.hasAttribute("style")).toBe(false);
+        expect(root.getAttribute("data-min-column-width")).toBe("12rem");
+        expect(root.getAttribute("data-columns")).toBe("12");
+        expect(root.getAttribute("data-gap")).toBe("1rem");
+    });
+
+    test("inlineStyle={false} stays without a style attribute when its props change", async () => {
+        const { container, rerender } = render(Subject, {
+            props: { inlineStyle: false, columns: 3, children: textSnippet("No style") },
+        });
+
+        await rerender({
+            inlineStyle: false,
+            columns: 4,
+            gap: "lg",
+            children: textSnippet("No style"),
+        });
+        const root = container.querySelector(".grid") as HTMLElement;
+        expect(root.hasAttribute("style")).toBe(false);
+        expect(root.getAttribute("data-columns")).toBe("4");
+        expect(root.getAttribute("data-gap")).toBe("lg");
+    });
+
+    test("by default writes the inline style and no data-gap", () => {
+        const { container } = render(Subject, {
+            props: { columns: 3, children: textSnippet("Default") },
+        });
+
+        const root = container.querySelector(".grid") as HTMLElement;
+        expect(root.getAttribute("style")).toMatch(
+            /^display: grid; grid-template-columns: repeat\(3, minmax\(0(px)?, 1fr\)\); gap: 1rem;$/,
+        );
+        expect(root.hasAttribute("data-gap")).toBe(false);
+    });
 });

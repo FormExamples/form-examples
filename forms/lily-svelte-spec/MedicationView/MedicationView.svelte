@@ -64,7 +64,7 @@
 <span
     class={["medication-view", className]}
     {...restProps}
-    >{#if label}<span class="screen-reader-span">{`${label} `}</span>{/if}<span
+    >{#if label}<span class="screen-reader-span">{`${label}\u00a0`}</span>{/if}<span
         class="medication-view-name"
         >{#if nameSegments?.length}{#each nameSegments as segment, i (i)}{#if segment.tallMan}<span
                         class="medication-view-tall-man">{segment.text}</span

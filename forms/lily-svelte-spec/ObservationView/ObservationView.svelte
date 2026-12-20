@@ -185,7 +185,7 @@
     data-interpretation={withheld || withdrawn ? undefined : interpretation || undefined}
     data-status={status}
     {...restProps}
-    >{#if label}<span class="screen-reader-span">{`${label} `}</span>{/if}{#if withheld}<span
+    >{#if label}<span class="screen-reader-span">{`${label}\u00a0`}</span>{/if}{#if withheld}<span
             class="observation-view-status">{statusLabel}</span
         >{:else if withdrawn}<span class="observation-view-status">{statusLabel}</span>{" "}<del
             class="observation-view-withdrawn-value"

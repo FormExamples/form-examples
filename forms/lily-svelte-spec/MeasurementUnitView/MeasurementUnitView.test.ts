@@ -20,7 +20,7 @@ describe("MeasurementUnitView", () => {
             (document.querySelector(".measurement-unit-view") as HTMLElement).querySelector(
                 ".screen-reader-span",
             )?.textContent,
-        ).toBe(`${"Centimeters"} `);
+        ).toBe(`${"Centimeters"}\u00a0`);
     });
 
     test("passes through attributes", () => {

@@ -50,7 +50,8 @@
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
-    import { attachRadioGroup } from "../widget-keys";
+    import { attachRadioGroup, syncTabStops } from "../widget-keys";
+    import { watchTabStops } from "../ToolBar/watch-tab-stops";
 
     let {
         class: className = "",
@@ -75,7 +76,11 @@
 
     let rootEl = $state<HTMLElement>();
 
-    $effect(() => attachRadioGroup(rootEl!));
+    $effect(() => {
+        const root = rootEl;
+        if (root)
+            return watchTabStops(root, () => syncTabStops(root, "radio"), attachRadioGroup(root));
+    });
 </script>
 
 <!-- SegmentGroup.svelte -->

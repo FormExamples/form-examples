@@ -48,6 +48,8 @@ Set `spy` to highlight the table-of-contents entry for the section the reader is
 `<a href="#id">` elements inside the nav and the targets are the elements with those ids, so the list works as a
 plain jump list without script.
 
+Only links with a matching target in the same document or shadow root participate. A matching URL fragment takes priority until the first scroll. Modified clicks and links that download a file or open another window leave the current section alone. Turning off `spy` restores the original link attributes.
+
 ```svelte
 <ContentsNav
   label="On this page"

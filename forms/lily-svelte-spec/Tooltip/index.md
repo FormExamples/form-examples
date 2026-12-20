@@ -1,17 +1,13 @@
 # Tooltip
 
-A conditionally rendered `<div role="tooltip">` that shows brief contextual text, designed to be linked to a trigger element via `aria-describedby` and controlled by a bindable `visible` flag.
-
-## What it is
-
-`Tooltip` is a headless Svelte 5 component that renders a `<div role="tooltip">` only when its bindable `visible` prop is true. It is not self-anchoring — it does not position itself or manage hover/focus logic; consumers wire visibility and placement externally.
+A short description for a control. The `role="tooltip"` element stays mounted, so the trigger can reference it with `aria-describedby` even while it is hidden.
 
 ## What it does
 
-- When `visible` is true, renders `<div class="tooltip {className}" role="tooltip" id={id}>{label}</div>`.
-- When `visible` is false, renders nothing (the element is fully removed from the DOM).
-- Uses `$bindable` for `visible` so consumers can `bind:visible`.
-- Spreads additional HTML attributes onto the `<div>`.
+- With `trigger` or `triggerId`, hover or keyboard focus shows the tooltip. Escape dismisses it without moving focus.
+- The pointer can cross to the tooltip within 100 ms and keep it visible. A touch does not open it.
+- Uses a manual popover where supported and the `hidden` attribute elsewhere.
+- Without a trigger, the consumer controls visibility with `bind:visible`.
 
 ## When to use it
 
@@ -28,7 +24,7 @@ A conditionally rendered `<div role="tooltip">` that shows brief contextual text
 
 ## How to use it
 
-Import, bind `visible`, set an `id` and `aria-describedby` on the trigger that matches. Wire trigger's `onmouseenter` / `onmouseleave` / `onfocus` / `onblur` (and `Escape` to dismiss) to flip `visible`.
+Give the tooltip an `id`. Reference that ID in the trigger’s `aria-describedby`. Set `triggerId` to the trigger’s ID in the same document or shadow root, or pass the element directly with `trigger`.
 
 ## Props
 
@@ -42,7 +38,7 @@ Import, bind `visible`, set an `id` and `aria-describedby` on the trigger that m
 
 ## Usage
 
-The tooltip wires itself to a trigger element:
+Use `bind:this` for a trigger that can be replaced or removed.
 
 ```svelte
 <script lang="ts">
@@ -63,102 +59,18 @@ The tooltip wires itself to a trigger element:
 />
 ```
 
-Or you manage it yourself:
+For a trigger with a stable ID, keep the trigger and tooltip in the same DOM tree.
 
 ```svelte
-<script lang="ts">
-  import Tooltip from "./Tooltip.svelte";
-
-  let show = $state(false);
-</script>
-
 <button
   type="button"
-  aria-describedby="tip"
-  onmouseenter={() => (show = true)}
-  onmouseleave={() => (show = false)}
-  onfocus={() => (show = true)}
-  onblur={() => (show = false)}
+  id="save"
+  aria-describedby="draft-tip">Save draft</button
 >
-  Save
-</button>
 <Tooltip
-  id="tip"
-  label="Save your changes"
-  bind:visible={show}
-/>
-```
-
-```svelte
-<script lang="ts">
-  import Tooltip from "./Tooltip.svelte";
-
-  let show = $state(false);
-
-  function onkeydown(e: KeyboardEvent) {
-    if (e.key === "Escape") show = false;
-  }
-</script>
-
-<svelte:window {onkeydown} />
-
-<button
-  type="button"
-  aria-describedby="del-tip"
-  onmouseenter={() => (show = true)}
-  onmouseleave={() => (show = false)}
->
-  Delete
-</button>
-<Tooltip
-  id="del-tip"
-  label="Permanently deletes this item"
-  bind:visible={show}
-/>
-```
-
-```svelte
-<script lang="ts">
-  import Tooltip from "./Tooltip.svelte";
-
-  let show = $state(false);
-</script>
-
-<span
-  tabindex="0"
-  aria-describedby="info"
-  onfocus={() => (show = true)}
-  onblur={() => (show = false)}
->
-  ⓘ
-</span>
-<Tooltip
-  id="info"
-  label="More information"
-  bind:visible={show}
-/>
-```
-
-```svelte
-<script lang="ts">
-  import Tooltip from "./Tooltip.svelte";
-
-  let show = $state(false);
-</script>
-
-<button
-  type="button"
-  aria-describedby="upgrade-tip"
-  onmouseenter={() => (show = true)}
-  onmouseleave={() => (show = false)}
->
-  Upgrade
-</button>
-<Tooltip
-  id="upgrade-tip"
-  label="Available on the Pro plan"
-  bind:visible={show}
-  data-placement="top"
+  id="draft-tip"
+  triggerId="save"
+  label="Only you can see this draft."
 />
 ```
 
@@ -167,7 +79,7 @@ Or you manage it yourself:
 - `role="tooltip"` identifies the popup for screen readers.
 - The trigger's `aria-describedby` must reference the tooltip's `id` so assistive technology associates them.
 - Tooltip itself does not receive focus — focus stays with the trigger.
-- Consumers should handle `Escape` to dismiss for keyboard users.
+- Handle Escape yourself if you control visibility without a trigger.
 - Avoid placing essential information only in tooltips; surface it visibly when possible.
 
 ## Related components

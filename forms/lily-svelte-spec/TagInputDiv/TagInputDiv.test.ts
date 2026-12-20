@@ -68,4 +68,52 @@ describe("TagInputDiv", () => {
         expect(onadd).not.toHaveBeenCalled();
         expect(field("T").value).toBe("one");
     });
+
+    // P96-T16: a controlled tag input whose draft survives a rejection.
+    test("an onadd that returns false rejects the tag and keeps the text", async () => {
+        const onadd = vi.fn(() => false);
+        render(Subject, { props: { label: "T", value: "too long", onadd } });
+        const notPrevented = await fireEvent.keyDown(field("T"), { key: "Enter" });
+        expect(onadd).toHaveBeenCalledWith("too long");
+        expect(field("T").value).toBe("too long");
+        // Still the tag field's Enter, never a form submit.
+        expect(notPrevented).toBe(false);
+    });
+
+    test("with parse, Enter keeps only the rejected tags, so a retry adds none twice (P96-T64)", async () => {
+        const onadd = vi.fn((tag: string) => tag !== "b" && tag !== "d");
+        const parse = (text: string) => text.split(",");
+        render(Subject, { props: { label: "T", value: "a, b ,c,d", onadd, parse } });
+        await fireEvent.keyDown(field("T"), { key: "Enter" });
+        expect(onadd.mock.calls.map(([tag]) => tag)).toEqual(["a", "b", "c", "d"]);
+        expect(field("T").value).toBe("b ,d");
+        onadd.mockClear();
+        await fireEvent.keyDown(field("T"), { key: "Enter" });
+        expect(onadd.mock.calls.map(([tag]) => tag)).toEqual(["b", "d"]);
+    });
+
+    test("with parse, Enter keeps the text as typed when every tag is rejected", async () => {
+        const onadd = vi.fn(() => false);
+        const parse = (text: string) => text.split(",");
+        render(Subject, { props: { label: "T", value: " a, b ", onadd, parse } });
+        await fireEvent.keyDown(field("T"), { key: "Enter" });
+        expect(field("T").value).toBe(" a, b ");
+    });
+
+    test("a tag parse changed falls back to the rejected tags joined by a space", async () => {
+        const onadd = vi.fn((tag: string) => tag !== "B" && tag !== "C");
+        const parse = (text: string) => text.split(",").map((tag) => tag.toUpperCase());
+        render(Subject, { props: { label: "T", value: "a,b,c", onadd, parse } });
+        await fireEvent.keyDown(field("T"), { key: "Enter" });
+        expect(field("T").value).toBe("B C");
+    });
+});
+
+test("aria-labelledby names the group and the fields inside it (tasks.md P85-T24)", () => {
+    const { container } = render(Subject, { props: { "aria-labelledby": "heading" } });
+    for (const field of container.querySelectorAll("input")) {
+        expect(field.getAttribute("aria-labelledby")).toBe("heading");
+        expect(field.hasAttribute("aria-label")).toBe(false);
+    }
+    expect(container.querySelector("input")).not.toBeNull();
 });

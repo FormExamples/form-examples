@@ -3,8 +3,8 @@
     //
     // A headless button with a primary action and a dropdown for related actions.
     // Renders a `<div role="group">` containing two native `<button>` elements
-    // (primary action and menu trigger) and a menu container hidden via the
-    // `hidden` attribute when `menuOpen` is false. The menu content goes in the
+    // (primary action and menu trigger) and an automatic popover with a
+    // `hidden` fallback. The menu content goes in the
     // `children` snippet.
     //
     // Props:
@@ -21,13 +21,13 @@
     //
     // Syntax:
     //   <SplitButton label="Save options" primaryLabel="Save" menuLabel="More save options"
-    //     menuOpen={open} onprimaryclick={save} onmenutoggle={toggle}>
+    //     bind:menuOpen={open} onprimaryclick={save}>
     //     <Menu>…</Menu>
     //   </SplitButton>
     //
     // Examples:
     //   <SplitButton label="Export" primaryLabel="Export PDF" menuLabel="More export options"
-    //     menuOpen={isOpen} onprimaryclick={exportPdf} onmenutoggle={() => isOpen = !isOpen}>
+    //     bind:menuOpen={isOpen} onprimaryclick={exportPdf}>
     //     <ul role="menu">…</ul>
     //   </SplitButton>
     //
@@ -54,6 +54,7 @@
 
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
+    import { choseItem, dismissOutside, returnFocus } from "../Menu/popup";
     import type { Snippet } from "svelte";
     import { popoverState, popoverSupported, toggleOpened } from "../Popover/popover.js";
 
@@ -108,23 +109,36 @@
 
     const uid = $props.id();
     const menuId = `split-button-menu-${uid}`;
-    let menu: HTMLDivElement | undefined = $state();
-    let trigger: HTMLButtonElement | undefined = $state();
+    let menu: HTMLDivElement;
+    let trigger: HTMLButtonElement;
 
-    // A chosen item closes the menu and focus goes back to the trigger (tasks.md P75-T2b, the APG menu button). Enter
-    // and Space click the item through the consumer's menu. A submenu's parent (aria-controls) and a disabled item
-    // leave it open. WebKit does not hand focus back when script hides a popover, so it is moved here.
+    $effect(() => {
+        if (menuOpen) return dismissOutside(menu, () => (menuOpen = false), trigger);
+    });
+
+    function close() {
+        returnFocus(menu, trigger);
+        menuOpen = false;
+    }
+
     function onMenuClick(event: MouseEvent) {
-        const item = (event.target as Element).closest("[role='menuitem']");
+        if (menuOpen && choseItem(event, menu)) close();
+    }
+
+    // A nested menu can consume Escape first. Native popovers dismiss
+    // themselves, including when the trigger still has focus.
+    function onEscape(event: KeyboardEvent) {
         if (
-            !item ||
-            item.getAttribute("aria-disabled") === "true" ||
-            item.hasAttribute("aria-controls")
+            !menuOpen ||
+            event.key !== "Escape" ||
+            event.defaultPrevented ||
+            event.isComposing ||
+            event.keyCode === 229 ||
+            popoverSupported(menu)
         )
             return;
-        const hadFocus = (menu as HTMLDivElement).contains(document.activeElement);
-        menuOpen = false;
-        if (hadFocus) (trigger as HTMLButtonElement).focus();
+        event.preventDefault();
+        close();
     }
 
     // With the Popover API the trigger's command="toggle-popover" opens and closes the menu and the toggle event
@@ -132,7 +146,7 @@
     function toggle(event: MouseEvent) {
         onmenutoggle?.(event);
         if (event.defaultPrevented) return;
-        if (menu && !popoverSupported(menu)) menuOpen = !menuOpen;
+        if (!popoverSupported(menu)) menuOpen = !menuOpen;
     }
 </script>
 
@@ -163,6 +177,7 @@
         command="toggle-popover"
         commandfor={menuId}
         popovertarget={menuId}
+        onkeydown={onEscape}
         onclick={toggle}
     ></button>
     <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions (a delegated listener: the items are the consumer's menu, whose keys click them) -->
@@ -173,6 +188,7 @@
         popover="auto"
         use:popoverState={menuOpen}
         ontoggle={(event) => (menuOpen = toggleOpened(event))}
+        onkeydown={onEscape}
         onclick={onMenuClick}
     >
         {@render children?.()}

@@ -36,7 +36,7 @@ describe("ReviewDate", () => {
 
         const el = document.querySelector(".review-date") as HTMLElement;
         expect(el.getAttribute("aria-label")).toBeNull();
-        expect(el.querySelector(".screen-reader-span")?.textContent).toBe("Next review ");
+        expect(el.querySelector(".screen-reader-span")?.textContent).toBe("Next review\u00a0");
     });
 
     test("has datetime attribute", () => {

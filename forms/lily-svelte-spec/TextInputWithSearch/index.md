@@ -15,6 +15,8 @@ A text input paired with a search button inside a `<div role="search">` wrapper,
 - Binds `value` via `bind:value`.
 - Spreads additional HTML attributes onto the wrapper `<div>`.
 
+A form reset restores the starting query and updates `bind:value` without running `onsearch`. Cancelling the reset keeps the edited query.
+
 ## When to use it
 
 - Site-wide search bars.
@@ -36,9 +38,9 @@ Import the component, bind `value`, and supply `label`, `inputLabel`, and `searc
 ## Props
 
 - `class` — string, optional. Extra CSS class appended to `text-input-with-search` on the wrapper.
-- `label` — string, required. Accessible name for the search region via `aria-label`.
-- `inputLabel` — string, default `"Search"`. Accessible name for the text input.
-- `searchLabel` — string, default `"Search"`. Accessible label and visible text of the button.
+- `label` — string, optional when `aria-labelledby` names the search region.
+- `inputLabel` — string, required. Accessible name for the text input.
+- `searchLabel` — string, required. Accessible label and visible text of the button.
 - `value` — string, default `""`, bindable via `bind:value`. Current input value.
 - `placeholder` — string, optional. Placeholder text.
 - `onsearch` — `(value: string) => void`, optional. Callback invoked when search is triggered.
@@ -60,6 +62,8 @@ Import the component, bind `value`, and supply `label`, `inputLabel`, and `searc
 
 <TextInputWithSearch
   label="Site search"
+  inputLabel="Query"
+  searchLabel="Search"
   onsearch={handleSearch}
   bind:value={q}
 />
@@ -116,6 +120,8 @@ Import the component, bind `value`, and supply `label`, `inputLabel`, and `searc
 
 <TextInputWithSearch
   label="Knowledge base"
+  inputLabel="Article title"
+  searchLabel="Search"
   bind:value={q}
   disabled={busy}
   required
@@ -131,7 +137,8 @@ Import the component, bind `value`, and supply `label`, `inputLabel`, and `searc
 
 - `role="search"` on the wrapper designates a search landmark.
 - `aria-label` on the wrapper, input, and button provide distinct accessible names.
-- Pressing `Enter` in the input triggers the search and prevents default form submission.
+- Pressing Enter in the input runs the search without submitting the surrounding form. Enter used to confirm an input method candidate leaves the search alone.
+- The button and Enter both check native validity. With `required`, the browser prompts for a missing query before `onsearch` can run.
 - `disabled` removes both controls from the tab order and disables interaction.
 
 ## Related components

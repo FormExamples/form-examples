@@ -11,6 +11,9 @@
     //   minColumnWidth — string, optional. A CSS length (e.g. "12rem"). When set, as many columns fit as the
     //     container allows, each at least this wide: repeat(auto-fit, minmax(min(<W>, 100%), 1fr)). Wins over `columns`.
     //   gap — string, default "1rem". Gap CSS value.
+    //   inlineStyle — boolean, default true. When false, no style attribute is written: the layout is exposed as
+    //     data-columns, data-min-column-width and data-gap for the consumer's own stylesheet, so the component
+    //     renders under a Content Security Policy without 'unsafe-inline' styles.
     //   children — Snippet, required. Grid items.
     //   ...restProps — additional HTML attributes spread onto the <div>.
     //
@@ -36,6 +39,7 @@
     //   - When columns is a number, uses repeat(N, minmax(0, 1fr))
     //   - When columns is a string, uses it as-is
     //   - When minColumnWidth is set it wins over columns (columns has a default, so "unset" cannot be detected)
+    //   - inlineStyle={false}: no style attribute at all; the same values go to data-* attributes instead
     //
     // References:
     //   - MDN CSS Grid: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout
@@ -48,6 +52,7 @@
         columns = 12,
         minColumnWidth,
         gap = "1rem",
+        inlineStyle = true,
         children,
         ...restProps
     }: {
@@ -57,11 +62,13 @@
         minColumnWidth?: string;
         /** Gap CSS value */
         gap?: string;
+        /** false: write no style attribute; expose the layout as data-* for the consumer's stylesheet (strict CSP) */
+        inlineStyle?: boolean;
         /** Grid items */
         children: Snippet;
     } & Omit<
         SvelteHTMLElements["div"],
-        "columns" | "minColumnWidth" | "gap" | "children"
+        "columns" | "minColumnWidth" | "gap" | "inlineStyle" | "children"
     > = $props();
 
     const templateColumns = $derived(
@@ -78,7 +85,10 @@
     class={["grid", className]}
     data-columns={String(columns)}
     data-min-column-width={minColumnWidth || undefined}
-    style={`display: grid; grid-template-columns: ${templateColumns}; gap: ${gap};`}
+    data-gap={inlineStyle ? undefined : gap}
+    style={inlineStyle
+        ? `display: grid; grid-template-columns: ${templateColumns}; gap: ${gap};`
+        : undefined}
     {...restProps}
 >
     {@render children?.()}

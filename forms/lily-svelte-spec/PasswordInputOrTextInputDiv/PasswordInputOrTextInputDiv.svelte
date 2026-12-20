@@ -9,7 +9,9 @@
     //
     // Props:
     //   className — string, optional. CSS class name.
-    //   label — string, required. Accessible name for the password input via aria-label.
+    //   label — string, optional with a visible label. Accessible name for the password input via aria-label.
+    //   inputId — string, optional. Put on the inner control, so a <label for> (Field's inputId) names it; label is then
+    //     optional, and an empty label renders no aria-label (tasks.md P85-T24).
     //   value — string, default "". Current password value; bindable with bind:value.
     //   showToggle — boolean, default true. Whether to render the show/hide toggle button.
     //   toggleLabel — string, required. No default: the words are yours. Accessible label for the toggle button.
@@ -52,12 +54,16 @@
     //   - HTML password input: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/password
     //   - WAI-ARIA Button Pattern (toggle): https://www.w3.org/WAI/ARIA/apg/patterns/button/
 
+    import { afterFormReset } from "../after-form-reset";
     import type { SvelteHTMLElements } from "svelte/elements";
+    import { compositeAria } from "../Field/composite-aria";
     import { warnMissingName } from "../dev-warning";
 
     let {
         class: className = "",
-        label,
+        label = undefined,
+        inputId = undefined,
+        labelledBy = undefined,
         value = $bindable(""),
         showToggle = true,
         toggleLabel,
@@ -65,7 +71,11 @@
         disabled = false,
         ...restProps
     }: {
-        label: string;
+        label?: string;
+        /** The id of the inner control, for a <label for> such as Field's (its inputId); a visible label then names it, and label is optional (tasks.md P85-T24). */
+        inputId?: string;
+        /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby. Takes precedence over the forwarded name (tasks.md P85-T24). */
+        labelledBy?: string;
         value?: string;
         showToggle?: boolean;
         toggleLabel: string;
@@ -80,22 +90,39 @@
         warnMissingName(
             "PasswordInputOrTextInputDiv",
             label,
+            inputId,
+            labelledBy,
             restProps["aria-label"],
             restProps["aria-labelledby"],
         ),
     );
 
+    const aria = $derived(compositeAria(restProps, { label, inputId, labelledBy }));
+    let field: HTMLInputElement;
     let visible = $state(false);
+    $effect.pre(() => {
+        if (disabled || !showToggle) visible = false;
+    });
+    $effect(() => {
+        if (field.form)
+            return afterFormReset(field.form, () => {
+                value = field.value;
+                visible = false;
+            });
+    });
 </script>
 
 <!-- PasswordInputOrTextInputDiv.svelte -->
 <div
     class={["password-input-or-text-input-div", className]}
     {...restProps}
+    {...aria.wrapper}
 >
     <input
+        bind:this={field}
         type={visible ? "text" : "password"}
-        aria-label={label}
+        id={inputId}
+        {...aria.control}
         bind:value
         {required}
         {disabled}
@@ -107,6 +134,7 @@
             type="button"
             aria-label={toggleLabel}
             aria-pressed={visible}
+            {disabled}
             onclick={() => (visible = !visible)}
         >
             {toggleLabel}

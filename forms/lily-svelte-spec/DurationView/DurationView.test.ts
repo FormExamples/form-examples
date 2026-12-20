@@ -38,8 +38,10 @@ describe("DurationView", () => {
 
     test("names the value with hidden text when a label is given", () => {
         render(Subject, { props: { value: "4 days", duration: "P4D", label: "Length of stay" } });
-        expect(root().querySelector(".screen-reader-span")?.textContent).toBe("Length of stay ");
-        expect(root().textContent).toBe("Length of stay 4 days");
+        expect(root().querySelector(".screen-reader-span")?.textContent).toBe(
+            "Length of stay\u00a0",
+        );
+        expect(root().textContent).toBe("Length of stay\u00a04 days");
     });
 
     test("warns when the words are missing", () => {

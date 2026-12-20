@@ -10,9 +10,9 @@ A headless Svelte 5 component inspired by [Ant Design Popconfirm](https://ant.de
 
 - Renders a `<div class="popconfirm-dialog" role="alertdialog" aria-modal="false">`.
 - Applies `aria-labelledby` to the title and (when present) `aria-describedby` to the description.
-- Toggles the `hidden` attribute by `open`.
+- Uses `popover="manual"` to show and hide the dialog. Browsers without the Popover API use `hidden` instead.
 - Renders cancel and confirm buttons with `type="button"` and consumer-supplied labels.
-- Generates stable ids using `crypto.randomUUID()` (fallback to a random string).
+- Generates stable IDs with `$props.id()` across server rendering and hydration.
 
 ## When to use it
 
@@ -29,6 +29,7 @@ A headless Svelte 5 component inspired by [Ant Design Popconfirm](https://ant.de
 - `class` — string, default `""`. CSS class appended to `popconfirm-dialog`.
 - `open` — boolean, default `false`. Whether the dialog is open.
 - `title` — string, **required**. Dialog heading text.
+- `aria-describedby` — optional space-separated IDs of additional instructions. The component links its own description first, then your IDs in order, omitting duplicates.
 - `description` — string, optional. Body text.
 - `confirmLabel` — string, **required**. Confirm button text.
 - `cancelLabel` — string, **required**. Cancel button text.

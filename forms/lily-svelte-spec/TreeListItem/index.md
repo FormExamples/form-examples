@@ -1,6 +1,6 @@
 # TreeListItem
 
-One item in a tree navigation list.
+One item in a tree navigation list. Bind `expanded` for a branch and omit it for a leaf. ArrowRight opens a branch or enters its first available child. ArrowLeft closes a branch or moves to its parent. Right-to-left layouts reverse those two keys.
 
 ## Canonical documentation
 
@@ -10,10 +10,24 @@ See [components/tree-list-item/index.md](../../../components/tree-list-item/inde
 
 ```svelte
 <script lang="ts">
+  import TreeList from "../TreeList/TreeList.svelte";
   import TreeListItem from "./TreeListItem.svelte";
+  let open = $state(false);
 </script>
 
-<TreeListItem />
+<TreeList label="Files">
+  <TreeListItem
+    label="Documents"
+    bind:expanded={open}
+  >
+    Documents
+    {#if open}
+      <TreeList label="Documents">
+        <TreeListItem>Notes</TreeListItem>
+      </TreeList>
+    {/if}
+  </TreeListItem>
+</TreeList>
 ```
 
 ## Files

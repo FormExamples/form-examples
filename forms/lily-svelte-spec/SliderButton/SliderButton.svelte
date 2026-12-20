@@ -2,16 +2,16 @@
     // SliderButton component
     //
     // A slide-to-confirm control: a <button role="slider"> whose aria-valuenow is the position, 0 to 100.
-    // Reaching 100 calls `onconfirm` and resets to 0. The consumer draws the track and thumb from aria-
-    // valuenow and wires pointer drag through the same position if it wants one; the keyboard is the
-    // built-in alternative to dragging.
+    // Drag from the first tenth of the button and release in the last tenth to confirm.
+    // The consumer draws the track and thumb from aria-valuenow. An incomplete or
+    // cancelled drag returns to zero without calling onconfirm.
     //
     // Props:
     //   className — string, optional. CSS class name.
     //   label — string, required. Accessible name describing the confirmation action, rendered as aria-label.
     //   step — number, default 10. How far one arrow press moves the slider, in percent.
-    //   disabled — boolean, default false. A disabled slider ignores keys.
-    //   onconfirm — () => void, optional. Called when the slider reaches 100.
+    //   disabled — boolean, default false. Disabling the slider cancels any gesture.
+    //   onconfirm — () => void, optional. Called on a completed drag or keyboard confirmation.
     //   children — Snippet, optional. The visible content (thumb, text).
     //   ...restProps — additional HTML attributes spread onto the root <button>.
     //
@@ -22,15 +22,15 @@
     //   <SliderButton label="Slide to confirm payment" onconfirm={pay}>Slide to pay</SliderButton>
     //
     // Keyboard:
-    //   - ArrowRight: moves forward by `step`
-    //   - ArrowLeft: moves back by `step`, not below 0
-    //   - Home: returns to 0
+    //   - ArrowUp or ArrowRight: moves forward by `step`
+    //   - ArrowDown or ArrowLeft: moves back by `step`, not below 0
+    //   - Home or Escape: returns to 0
     //   - End, Enter or Space: complete it at once (the keyboard fallback for the drag)
     //
     // Accessibility:
     //   - role="slider" with aria-valuenow, aria-valuemin 0 and aria-valuemax 100
-    //   - A pointer-only gesture would fail WCAG 2.5.1 (Pointer Gestures); the keys above are the single-pointer and keyboard alternative
-    //   - Because the value resets to 0 on confirm, aria-valuenow never reports 100
+    //   - Offer a separate non-drag action for people who cannot drag or use keys.
+    //   - A pointer can reach 100 and move back before release to cancel.
     //
     // Internationalization:
     //   - No hardcoded user-facing strings
@@ -60,7 +60,7 @@
         /** How far one arrow press moves the slider, in percent. */
         step?: number;
         disabled?: boolean;
-        /** Called when the slider reaches 100%. */
+        /** Called on a completed drag or keyboard confirmation. */
         onconfirm?: () => void;
         children?: Snippet;
     } & Omit<
@@ -78,46 +78,148 @@
     );
 
     let position = $state(0);
+    let drag: { button: HTMLButtonElement; id: number; rtl: boolean } | undefined;
 
-    function moveTo(next: number) {
-        if (next >= 100) {
-            position = 0;
-            onconfirm?.();
-        } else {
-            position = Math.max(0, next);
+    type Pointer = PointerEvent & { currentTarget: HTMLButtonElement };
+
+    function isRtl(button: HTMLButtonElement) {
+        return button.ownerDocument.defaultView?.getComputedStyle(button).direction === "rtl";
+    }
+
+    // Leave room for the thumb at each end. Clamp only the preview, so a
+    // release outside the track can still abandon the gesture.
+    function progress(event: Pointer, rtl: boolean) {
+        const { left, width, top, height } = event.currentTarget.getBoundingClientRect();
+        if (width <= 0 || height <= 0) return;
+        const x = (event.clientX - left) / width;
+        const y = (event.clientY - top) / height;
+        if (x < 0 || x > 1 || y < 0 || y > 1) return;
+        const fraction = rtl ? 1 - x : x;
+        const inset = 0.1;
+        if (fraction <= inset) return 0;
+        if (fraction >= 1 - inset) return 100;
+        const percent = ((fraction - inset) / (1 - 2 * inset)) * 100;
+        return Math.max(1, Math.min(99, Math.round(percent)));
+    }
+
+    function reset() {
+        const active = drag;
+        drag = undefined;
+        position = 0;
+        if (active?.button.hasPointerCapture?.(active.id)) {
+            active.button.releasePointerCapture(active.id);
         }
     }
 
-    function onkeydown(event: KeyboardEvent) {
-        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
-        if (disabled) return;
-        // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
-        let key = event.key;
+    $effect(() => {
+        if (disabled) reset();
+    });
+
+    function begin(event: Pointer) {
+        restProps.onpointerdown?.(event);
+        const button = event.currentTarget;
         if (
-            (key === "ArrowLeft" || key === "ArrowRight") &&
-            getComputedStyle(event.currentTarget as Element).direction === "rtl"
+            event.defaultPrevented ||
+            drag ||
+            !event.isPrimary ||
+            event.button !== 0 ||
+            disabled ||
+            button.matches(":disabled")
         )
+            return;
+        const rtl = isRtl(button);
+        if (progress(event, rtl) !== 0) return;
+        // A consumer may have removed the button or ended the pointer.
+        if (!button.isConnected) return;
+        try {
+            button.setPointerCapture?.(event.pointerId);
+        } catch (error) {
+            if (error instanceof DOMException && error.name === "NotFoundError") return;
+            throw error;
+        }
+        drag = { button, id: event.pointerId, rtl };
+        position = 0;
+    }
+
+    function slide(event: Pointer) {
+        restProps.onpointermove?.(event);
+        if (!drag || drag.id !== event.pointerId) return;
+        if (event.defaultPrevented || disabled || event.currentTarget.matches(":disabled")) {
+            reset();
+            return;
+        }
+        position = progress(event, drag.rtl) ?? 0;
+    }
+
+    function release(event: Pointer) {
+        restProps.onpointerup?.(event);
+        if (!drag || drag.id !== event.pointerId) return;
+        const complete = progress(event, drag.rtl) === 100;
+        reset();
+        if (
+            complete &&
+            !event.defaultPrevented &&
+            !disabled &&
+            !event.currentTarget.matches(":disabled")
+        ) {
+            onconfirm?.();
+        }
+    }
+
+    function keydown(event: KeyboardEvent & { currentTarget: HTMLButtonElement }) {
+        restProps.onkeydown?.(event);
+        if (
+            disabled ||
+            event.currentTarget.matches(":disabled") ||
+            event.defaultPrevented ||
+            event.isComposing ||
+            event.keyCode === 229 ||
+            event.altKey ||
+            event.ctrlKey ||
+            event.metaKey
+        )
+            return;
+        if (event.key === "Escape" && (drag || position)) {
+            event.preventDefault();
+            reset();
+            return;
+        }
+        if (drag) return;
+        let key = event.key;
+        if ((key === "ArrowLeft" || key === "ArrowRight") && isRtl(event.currentTarget)) {
             key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
+        }
+        const increment = Number.isFinite(step) && step > 0 ? step : 10;
+        let next: number;
         switch (key) {
             case "ArrowRight":
-                moveTo(position + step);
+            case "ArrowUp":
+                next = position + increment;
                 break;
             case "ArrowLeft":
-                moveTo(position - step);
+            case "ArrowDown":
+                next = Math.max(0, position - increment);
                 break;
             case "Home":
-                moveTo(0);
+                next = 0;
                 break;
             case "End":
             case "Enter":
             case " ":
-                moveTo(100);
+                next = 100;
                 break;
             default:
                 return;
         }
         event.preventDefault();
+        // A deliberate press is needed for each step of a confirmation.
+        if (event.repeat) return;
+        if (next >= 100) {
+            reset();
+            onconfirm?.();
+        } else {
+            position = next;
+        }
     }
 </script>
 
@@ -131,8 +233,23 @@
     aria-valuemin={0}
     aria-valuemax={100}
     {disabled}
-    {onkeydown}
     {...restProps}
+    onkeydown={keydown}
+    onpointerdown={begin}
+    onpointermove={slide}
+    onpointerup={release}
+    onpointercancel={(event) => {
+        if (drag?.id === event.pointerId) reset();
+        restProps.onpointercancel?.(event);
+    }}
+    onlostpointercapture={(event) => {
+        if (drag?.id === event.pointerId) reset();
+        restProps.onlostpointercapture?.(event);
+    }}
+    onblur={(event) => {
+        reset();
+        restProps.onblur?.(event);
+    }}
 >
     {@render children?.()}
 </button>

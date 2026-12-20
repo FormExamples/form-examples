@@ -26,6 +26,7 @@
     // References:
     //   - https://en.wikipedia.org/wiki/International_Bank_Account_Number
 
+    import { inputReset } from "../Form/isolated-reset";
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
 
@@ -69,4 +70,5 @@
     {required}
     {disabled}
     {...restProps}
+    {@attach inputReset(restProps.form, (input) => (value = input.value))}
 />

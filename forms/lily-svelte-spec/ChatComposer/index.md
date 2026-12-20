@@ -22,7 +22,9 @@ See [components/chat-composer/index.md](../../../components/chat-composer/index.
 
 ## Contract
 
-A `<form class="chat-composer">` with a named `<textarea>` and one send/stop button; Enter sends, Shift+Enter inserts a line break, IME Enter is ignored; the button is disabled, never hidden, when empty; no string, animation or clearing of the text.
+Enter and the Send button use the same native form validation, including required fields in the children snippet. A form `onsubmit` handler can call `event.preventDefault()` to stop `onSend`. Shift+Enter inserts a line break. Enter during composition or a held Enter key does not send another message.
+
+The component keeps the draft after sending. Clear it in `onSend` when appropriate. Resetting the form restores its initial text. During a reply the same button stops the reply, even with an empty draft.
 
 ---
 

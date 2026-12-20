@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { inputReset } from "../Form/isolated-reset";
     import type { SvelteHTMLElements } from "svelte/elements";
     // PasswordInput component
     //
@@ -84,4 +85,5 @@
     {required}
     {disabled}
     {...restProps}
+    {@attach inputReset(restProps.form, (input) => (value = input.value))}
 />

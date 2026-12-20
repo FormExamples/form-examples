@@ -29,6 +29,13 @@
          style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); gap: 1rem;">
       ...
     </div>
+
+  Without a style attribute (tasks.md P96-T28): under a Content Security Policy whose style-src has no
+    'unsafe-inline', a style attribute is dropped. Leave it out and write the layout as data-* for your own
+    stylesheet instead (the inline-style="false" of the other catalogs):
+      <div class="grid" data-columns="cards" data-gap="md">
+    with rules such as .grid[data-columns="cards"] { display: grid; grid-template-columns: minmax(0, 1fr); } and
+    .grid[data-gap="md"] { gap: var(--theme-space-md); }. Recipe: recipes/grid/without-style-attribute.html.
 -->
 
 <div

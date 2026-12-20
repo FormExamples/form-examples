@@ -1,6 +1,6 @@
 # CurrencyInput
 
-A locale-aware currency input with automatic formatting, symbols, separators.
+A text input that reads amounts using the chosen locale and exposes a numeric value. The caller supplies the currency code and any visible symbol.
 
 ## Canonical documentation
 
@@ -11,14 +11,34 @@ See [components/currency-input/index.md](../../../components/currency-input/inde
 ```svelte
 <script lang="ts">
   import CurrencyInput from "./CurrencyInput.svelte";
+  let amount = $state<number | undefined>(12.5);
 </script>
 
-<CurrencyInput
-  label="Amount"
-  currencyCode="EUR"
-  bind:value
-/>
+<form>
+  <label
+    >Amount in euros
+    <CurrencyInput
+      name="amount"
+      currencyCode="EUR"
+      locale="fr-FR"
+      min={0}
+      minError="Enter zero or more."
+      bind:value={amount}
+    />
+  </label>
+  <button type="reset">Reset</button>
+</form>
 ```
+
+Typing `12,50` keeps the trailing zero on screen and binds the number `12.5`. The native form submits the displayed text. An `oninput` handler runs after parsing. Without a locale, the control uses JavaScript number syntax.
+
+## Validation and reset
+
+- Clearing the input sets the binding to `undefined`. Zero remains a valid amount.
+- Unreadable text stays visible. The binding becomes `undefined` and `data-amount-invalid` reports `not-a-number` or `decimals`.
+- Changing `currencyCode` checks the draft against the new currency’s decimal places. It performs no exchange-rate conversion.
+- Values outside the limits stay visible. `data-amount-out-of-range` identifies the failed limit. Provide `minError` and `maxError` to set custom validity messages.
+- Resetting the owning form restores the initial amount in the current locale and rechecks the text. Cancelling the reset preserves the draft.
 
 ## Files
 

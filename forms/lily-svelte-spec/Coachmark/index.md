@@ -4,11 +4,11 @@ An anchored popover that spotlights and explains a single feature.
 
 ## What it is
 
-A headless Svelte 5 component that renders a `<div role="dialog" aria-modal="false">` with an internal heading, optional description, and a required dismiss button. Stable ids for `aria-labelledby` / `aria-describedby` are auto-generated using `crypto.randomUUID()` (with a `Math.random` fallback).
+A headless Svelte 5 component that renders a `<div role="dialog" aria-modal="false">` with an internal heading, optional description, and a required dismiss button. Svelte generates stable IDs with `$props.id()` across server rendering and hydration.
 
 ## What it does
 
-- Renders the dialog hidden via the native `hidden` attribute when `open` is false.
+- Uses `popover="manual"` to follow `open`. Browsers without the Popover API use `hidden` instead.
 - Renders an `<h2 class="coachmark-title">` and optional `<p class="coachmark-description">`.
 - Renders a `<button class="coachmark-dismiss">` whose `aria-label` is the required `dismissLabel`.
 - Wires `aria-labelledby` to the heading's id and `aria-describedby` to the description's id (when provided).
@@ -29,6 +29,7 @@ A headless Svelte 5 component that renders a `<div role="dialog" aria-modal="fal
 - `class` — string, default `""`.
 - `open` — boolean, default `false`.
 - `title` — string, **required**. Heading.
+- `aria-describedby` — optional space-separated IDs of additional instructions. The component links its own description first, then your IDs in order, omitting duplicates.
 - `description` — string, optional. Body text.
 - `dismissLabel` — string, **required**. `aria-label` for the dismiss button.
 - `onDismiss` — `() => void`, optional.
@@ -55,8 +56,8 @@ A headless Svelte 5 component that renders a `<div role="dialog" aria-modal="fal
 
 - `role="dialog"` with `aria-modal="false"` (non-modal popover dialog).
 - `aria-labelledby` always points at the heading.
-- `aria-describedby` is set only when a description is provided.
-- The native `hidden` attribute removes the closed coachmark from the accessibility tree.
+- The description is linked only while it is present. Any additional description IDs remain linked.
+- Closing the coachmark removes it from the accessibility tree.
 
 ## Related components
 
