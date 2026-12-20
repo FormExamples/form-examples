@@ -7,12 +7,12 @@
   },
   "type": "module",
   "scripts": {
-    "prebuild": "tsx scripts/generate-forms-data.ts && tsx scripts/generate-examples-data.ts",
+    "prebuild": "tsx scripts/generate-forms-data.ts && tsx scripts/generate-examples-data.ts && tsx scripts/generate-search-index.ts",
     "build": "vite build",
-    "predev": "tsx scripts/generate-forms-data.ts && tsx scripts/generate-examples-data.ts",
+    "predev": "tsx scripts/generate-forms-data.ts && tsx scripts/generate-examples-data.ts && tsx scripts/generate-search-index.ts",
     "dev": "vite dev",
     "preview": "vite preview",
-    "precheck": "tsx scripts/generate-forms-data.ts && tsx scripts/generate-examples-data.ts",
+    "precheck": "tsx scripts/generate-forms-data.ts && tsx scripts/generate-examples-data.ts && tsx scripts/generate-search-index.ts",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "build:forms": "node scripts/build-forms.mjs"
   },

@@ -1,0 +1,9 @@
+{
+  "defaultLocale": "en",
+  "locales": {
+    "en": {
+      "path": "/search/index.en.json",
+      "count": 402
+    }
+  }
+}

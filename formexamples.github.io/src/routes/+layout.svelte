@@ -5,15 +5,19 @@
   import Sidebar from '#lib/components/Sidebar.svelte';
   import Footer from '#lib/components/Footer.svelte';
   import { pageTitle } from '#lib/site.js';
+  import { jsonLdString, siteEntityJsonLd } from '#lib/seo/jsonld.js';
   import type { Snippet } from 'svelte';
 
   type Props = { children: Snippet };
   let { children }: Props = $props();
   let menuOpen = $state(false);
+  const entityJsonLd = `<script type="application/ld+json">${jsonLdString(siteEntityJsonLd())}<${'/script>'}`;
 </script>
 
 <svelte:head>
   <title>{pageTitle(page.data.title)}</title>
+  <!-- eslint-disable-next-line svelte/no-at-html-tags -->
+  {@html entityJsonLd}
 </svelte:head>
 
 <a

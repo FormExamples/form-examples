@@ -4,7 +4,7 @@
 > cardiovascular risk calculators, administrative healthcare documents,
 > privacy notices, and staff training checklists. 383 form projects, each
 > collecting data via a single-page, step-by-step questionnaire, applying a
-> validated scoring or grading engine, and generating a clinical report with
+> deterministic scoring or grading engine, and generating a clinical report with
 > flagged issues. Every form carries a full stack: a PostgreSQL SQL schema
 > (source of truth), generated representations (XML+DTD, FHIR HL7 R5,
 > Protocol Buffers, OpenAPI 3.1), two front-ends (HTML and SvelteKit, both on
@@ -16,6 +16,7 @@
 - [Get started](https://formexamples.com/get-started): run a form locally
 - [Forms](https://formexamples.com/forms): browse the form catalogue
 - [Examples](https://formexamples.com/examples): worked examples — hand-curated, engine-verified personas per form
+- [Search](https://formexamples.com/search/): per-locale static search over forms, examples, categories, and guides
 - [Architecture](https://formexamples.com/architecture): the big-picture design
 - [Tech stacks](https://formexamples.com/tech-stacks): the front-end/back-end stacks per form
 - [Compliance](https://formexamples.com/compliance): the regulatory standards this project tracks

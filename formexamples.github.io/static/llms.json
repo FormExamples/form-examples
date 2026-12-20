@@ -1,11 +1,12 @@
 {
   "title": "Medical Forms — form-examples",
-  "summary": "Medical forms monorepo for structured clinical assessments, patient intake, cardiovascular risk calculators, administrative healthcare documents, privacy notices, and staff training checklists. 383 form projects, each collecting data via a single-page, step-by-step questionnaire, applying a validated scoring or grading engine, and generating a clinical report with flagged issues. Every form carries a full stack: a PostgreSQL SQL schema (source of truth), generated representations (XML+DTD, FHIR HL7 R5, Protocol Buffers, OpenAPI 3.1), two front-ends (HTML and SvelteKit, both on the Lily Design System), and a Rust back-end JSON API (axum + axa + sqlx).",
+  "summary": "Medical forms monorepo for structured clinical assessments, patient intake, cardiovascular risk calculators, administrative healthcare documents, privacy notices, and staff training checklists. 383 form projects, each collecting data via a single-page, step-by-step questionnaire, applying a deterministic scoring or grading engine, and generating a clinical report with flagged issues. Every form carries a full stack: a PostgreSQL SQL schema (source of truth), generated representations (XML+DTD, FHIR HL7 R5, Protocol Buffers, OpenAPI 3.1), two front-ends (HTML and SvelteKit, both on the Lily Design System), and a Rust back-end JSON API (axum + axa + sqlx).",
   "site": [
     { "title": "Home", "url": "https://formexamples.com/", "description": "Project overview and highlights" },
     { "title": "Get started", "url": "https://formexamples.com/get-started", "description": "Run a form locally" },
     { "title": "Forms", "url": "https://formexamples.com/forms", "description": "Browse the form catalogue" },
     { "title": "Examples", "url": "https://formexamples.com/examples", "description": "Worked examples — hand-curated, engine-verified personas per form" },
+    { "title": "Search", "url": "https://formexamples.com/search/", "description": "Per-locale static search over forms, examples, categories, and guides" },
     { "title": "Architecture", "url": "https://formexamples.com/architecture", "description": "The big-picture design" },
     { "title": "Tech stacks", "url": "https://formexamples.com/tech-stacks", "description": "The front-end/back-end stacks per form" },
     { "title": "Compliance", "url": "https://formexamples.com/compliance", "description": "The regulatory standards this project tracks" }

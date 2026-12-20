@@ -1,8 +1,16 @@
 <script lang="ts">
   import { SITE_NAME, SITE_TAGLINE, REPO_URL, FORM_COUNT } from '#lib/site.js';
+  import { homeFaqJsonLd, jsonLdString } from '#lib/seo/jsonld.js';
   import CategoryTable from '#lib/components/CategoryTable.svelte';
   import CodeBlock from '#lib/components/CodeBlock.svelte';
+
+  const faqJsonLd = `<script type="application/ld+json">${jsonLdString(homeFaqJsonLd())}<${'/script>'}`;
 </script>
+
+<svelte:head>
+  <!-- eslint-disable-next-line svelte/no-at-html-tags -->
+  {@html faqJsonLd}
+</svelte:head>
 
 <h1 class="text-3xl font-semibold tracking-tight">{SITE_NAME}</h1>
 <p class="mt-2 text-lg text-muted">{SITE_TAGLINE}</p>
@@ -11,7 +19,7 @@
   Medical forms monorepo for structured clinical assessments, patient intake,
   cardiovascular risk calculators, administrative healthcare documents,
   privacy notices, and staff training checklists. Each project collects data
-  via a single-page, step-by-step questionnaire, applies a validated scoring
+  via a single-page, step-by-step questionnaire, applies a deterministic scoring
   or grading engine, and generates a clinical report with flagged issues.
 </p>
 

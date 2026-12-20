@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { SITE_NAME, REPO_URL, pageTitle } from '#lib/site.js';
   import { THEME_LABELS, THEME_OPTIONS, THEME_STORAGE_KEY } from '#lib/config/themes.js';
@@ -53,6 +54,11 @@
           share: 'Share this page'
         }}
         themesUrl="/themes/"
+        searchProps={{
+          action: '/search/',
+          placeholder: 'Search forms, examples, guides…',
+          navigate: (href: string) => void goto(href)
+        }}
         themes={themeValues}
         themeProps={{ themeLabels, systemLabel: 'Follow this device', cookieName: '', storageKey: THEME_STORAGE_KEY }}
         locales={localeValues}
