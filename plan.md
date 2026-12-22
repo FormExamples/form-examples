@@ -4,6 +4,43 @@ Living roadmap for the medical-forms monorepo. The current round is first;
 previous rounds are archived below, verbatim. Companion file:
 [`tasks.md`](tasks.md) holds the executable checklists.
 
+## Round 3 (2026-12-22) — engines that agree, and tests that prove it
+
+From the [2026-12-22 audit](docs/audits/2026-12-22.md). Checklist: `tasks.md`
+Phase 16. The fleet is uniform and its gates are green, but no gate compares a
+form's HTML and Svelte scoring engines, and some of them disagree. This round
+corrects the outputs first, then adds the gates that keep them correct.
+
+### Workstreams
+
+- **S1 — Correct the outputs.** Fix the forms whose engines disagree, change flag
+  priority `urgent` to `high` in 33 forms, stop FHIR samples from inventing values
+  or describing deleted records, and close the open QRISK3 item (P0-01). Specs:
+  [`scoring-engine-parity`](spec/scoring-engine-parity/index.md),
+  [`flag-priority`](spec/flag-priority/index.md).
+- **S2 — Add the missing gates.** A parity gate, a flag-priority gate, and personas
+  that pin the flags the page shows.
+- **S3 — Raise coverage.** Target 99% of scoring logic, then of the crates, with a
+  ratchet from the start. Spec: [`test-coverage`](spec/test-coverage/index.md).
+- **S4 — Settings, CI and tools.** Branch protection, secret scanning, retries for
+  crate downloads, tools that depend on one machine, and stale documentation.
+
+### Sequencing
+
+S1 and S2 go together: each fix lands with the gate that would have caught it. S3
+starts after the parity gate, so that new tests do not pin a wrong result. S4 can
+run at any time; its settings changes need the maintainer. The rest of Phase 15
+(P1-03 onwards) follows S1 and S2.
+
+### Decisions for the maintainer
+
+1. **REBA in `ergonomic-assessment`**: implement the published tables, or rename the
+   score. Recommended: implement the tables.
+2. **`urgent`**: map to `high` everywhere, or add the level to every schema.
+   Recommended: map to `high`, as `diabetes-assessment` did.
+3. **Rust engines**: only 7 crates have one. Drop the claim that all do, or build
+   the rest. Recommended: drop the claim.
+
 ## Round 2 (2026-08-26) — gate truth, CI completeness, professionalization
 
 Planned after a research pass over the whole monorepo (355 forms, ~146k

@@ -1,0 +1,39 @@
+# Test coverage
+
+Status: **not implemented**. Added from the
+[2026-12-22 audit](../../docs/audits/2026-12-22.md), findings A8 and A9.
+
+## Rules
+
+1. **Scoring logic targets 99% line coverage in every form**, in both the HTML and
+   the Svelte engine. Scoring logic means the grader, rule and flag modules. Type
+   definitions, labels and formatting helpers are reported but have no target.
+2. **Axum crates target 99% line coverage of `controllers/` and `models/`.** Most of
+   this code is generated, so the tests are generated too.
+3. **Coverage may not fall.** Each form's figure is recorded in a baseline, and CI
+   fails when a form drops below it. New forms start at the target.
+4. **Coverage counts only with assertions.** A persona or test that runs code without
+   checking the result does not count towards the target. The mutation score
+   (`bin/mutation-test-engines`) is the check on this, and every form with a scoring
+   engine has a row in `etc/mutation-baseline.tsv`.
+5. **Code that cannot be reached is removed**, not excluded. An exclusion needs a
+   reason beside it.
+
+## The fleet on 2026-12-22
+
+| Code | Line coverage | Forms at 99% or more |
+| --- | --- | --- |
+| HTML engines, by personas | 79.7% | 32 of 378 |
+| Svelte engines, by Vitest | 90.2% | 69 of 379 |
+| Axum crates | 46.9% and 43.0% (two sampled) | not measured |
+| Mutation score, HTML engines | 52.6% | 2 of 356 |
+
+## Verification
+
+To build:
+
+- `bin/test-engine-coverage [--check-baseline|--update-baseline] [<slug>…]` measures
+  both engines and applies rule 3.
+- `bin/test-coverage` (exists) measures the crates. It must find the LLVM tools by
+  itself, or stop with a clear message before it builds.
+- A nightly CI job runs crate coverage on a sample of forms, changing each night.
