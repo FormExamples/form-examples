@@ -7,7 +7,7 @@
 
 /**
  * Policy compliance band emitted by the engine's Axis A.
- * @typedef {'compliant' | 'needs-review' | 'likely-ineligible'} ComplianceBand
+ * @typedef {'compliant' | 'needs-review' | 'likely-ineligible' | ''} ComplianceBand
  */
 
 /**

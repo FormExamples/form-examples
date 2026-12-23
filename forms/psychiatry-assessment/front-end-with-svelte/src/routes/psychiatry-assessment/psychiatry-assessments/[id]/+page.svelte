@@ -25,6 +25,7 @@
   import Step9MedicalHistory from '#lib/components/steps/Step9MedicalHistory.svelte';
   import Step10SocialHistory from '#lib/components/steps/Step10SocialHistory.svelte';
   import Step11CapacityAndConsent from '#lib/components/steps/Step11CapacityAndConsent.svelte';
+  import Step12GlobalFunctioning from '#lib/components/steps/Step12GlobalFunctioning.svelte';
 
   let errors = $state<{ id: string; message: string }[]>([]);
 
@@ -77,8 +78,8 @@
     {isNew ? 'New psychiatry assessment' : `Psychiatry assessment ${id}`}
   </h1>
   <p class="mt-1 text-sm text-base-content/70">
-    Complete the eleven sections; the GAF score, violence risk, and flagged issues are computed on
-    submit.
+    Complete the twelve sections. You rate the GAF; the form does not calculate it. The report lists
+    the violence risk, the findings and the flagged issues.
   </p>
   <Progress label="Assessment sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
   <StepList label="Assessment sections" current={TOTAL_STEPS}>
@@ -111,9 +112,10 @@
     <Step9MedicalHistory />
     <Step10SocialHistory />
     <Step11CapacityAndConsent />
+    <Step12GlobalFunctioning />
 
     <div class="button-group">
-      <Button type="submit" data-variant="primary">Compute GAF &amp; view report</Button>
+      <Button type="submit" data-variant="primary">View report</Button>
       <Button data-variant="danger" onclick={startOver}>Start over</Button>
     </div>
   </Form>

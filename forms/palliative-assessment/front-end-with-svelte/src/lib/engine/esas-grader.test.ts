@@ -135,7 +135,7 @@ function withSymptoms(scores: Partial<AssessmentData['esasrSymptoms']>): Assessm
 }
 
 describe('classifyESASTotal', () => {
-  it('bands the total 0-100 correctly', () => {
+  it('bands the total correctly', () => {
     expect(classifyESASTotal(0)).toBe('none');
     expect(classifyESASTotal(10)).toBe('none');
     expect(classifyESASTotal(11)).toBe('mild');
@@ -143,7 +143,7 @@ describe('classifyESASTotal', () => {
     expect(classifyESASTotal(31)).toBe('moderate');
     expect(classifyESASTotal(60)).toBe('moderate');
     expect(classifyESASTotal(61)).toBe('severe');
-    expect(classifyESASTotal(100)).toBe('severe');
+    expect(classifyESASTotal(90)).toBe('severe');
   });
 });
 
@@ -159,22 +159,29 @@ describe('classifyIndividualSymptom', () => {
 });
 
 describe('ESAS-r grading engine', () => {
-  it('returns a blank/none grade for an unanswered assessment', () => {
+  it('gives no total or band for an unanswered assessment', () => {
     const result = calculatePalliativeGrade(blankAssessment());
-    expect(result.esasTotal).toBe(0);
+    expect(result.esasTotal).toBeNull();
     expect(result.answeredCount).toBe(0);
-    expect(result.severityBand).toBe('none');
+    expect(result.severityBand).toBe('');
     expect(result.individualFlags).toHaveLength(0);
     expect(result.firedRules).toHaveLength(0);
   });
 
   it('sums only answered symptoms and excludes nulls from the count', () => {
     const result = gradeESAS(withSymptoms({ pain: 5, tiredness: 3, nausea: null }));
-    expect(result.esasTotal).toBe(8);
+    expect(result.esasTotal).toBeNull();
+    expect(result.partialTotal).toBe(8);
     expect(result.answeredCount).toBe(2);
+    expect(result.severityBand).toBe('');
   });
 
-  it('classifies a severe total (61-100)', () => {
+  it('shows a proven band as a minimum', () => {
+    const result = gradeESAS(withSymptoms({ pain: 8, tiredness: 8 }));
+    expect(result).toMatchObject({ esasTotal: null, severityBand: 'mild', provisional: true });
+  });
+
+  it('classifies a severe total, without the optional other symptom', () => {
     const result = calculatePalliativeGrade(
       withSymptoms({
         pain: 8,
@@ -189,7 +196,7 @@ describe('ESAS-r grading engine', () => {
         other: 7
       })
     );
-    expect(result.esasTotal).toBe(74);
+    expect(result.esasTotal).toBe(67);
     expect(result.severityBand).toBe('severe');
   });
 
@@ -211,8 +218,10 @@ describe('ESAS-r grading engine', () => {
 });
 
 describe('Palliative flagged-issue detection', () => {
-  it('returns no flags for an unanswered assessment', () => {
-    expect(detectAdditionalFlags(blankAssessment())).toHaveLength(0);
+  it('flags only the unrated symptoms for an unanswered assessment', () => {
+    expect(detectAdditionalFlags(blankAssessment()).map((f) => f.id)).toEqual([
+      'FLAG-PALL-INCOMPLETE'
+    ]);
   });
 
   it('flags uncontrolled severe pain (high priority)', () => {

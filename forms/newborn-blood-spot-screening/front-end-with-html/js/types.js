@@ -14,7 +14,7 @@
 /**
  * @typedef {'not-suspected' | 'suspected' | 'carrier' | 'repeat-required' | 'declined' | 'pending' | ''} ResultClass
  * @typedef {'all-not-suspected' | 'referral-required' | 'repeat-required' | 'incomplete' | 'declined-only-outstanding'} OverallOutcome
- * @typedef {'routine' | 'repeat' | 'urgent'} ReferralStatus
+ * @typedef {'routine' | 'repeat' | 'urgent' | ''} ReferralStatus
  */
 
 /**
@@ -118,7 +118,7 @@
  * @property {string} id
  * @property {string} category
  * @property {string} message
- * @property {'urgent' | 'high' | 'medium' | 'low'} priority
+ * @property {'high' | 'medium' | 'low'} priority
  */
 
 /**
@@ -281,7 +281,7 @@ function referralStatusLabel(status) {
     case 'urgent':  return 'Urgent referral';
     case 'repeat':  return 'Repeat sample';
     case 'routine': return 'Routine — no referral';
-    default:        return '';
+    default:        return 'Incomplete — results outstanding';
   }
 }
 

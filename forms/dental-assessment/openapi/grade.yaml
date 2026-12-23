@@ -315,30 +315,32 @@ components:
           format: uuid
           description: Foreign key to the parent assessment (unique, enforcing 1:1).
         dmft_score:
-          type: integer
+          type: [integer, 'null']
           format: int32
-          description: Total DMFT score (D + M + F), range 0-28.
+          description: Total DMFT score (D + M + F), range 0-28. Null while an answer it needs is missing.
         decayed_count:
-          type: integer
+          type: [integer, 'null']
           format: int32
-          description: Number of decayed teeth contributing to the score.
+          description: Number of decayed teeth contributing to the score. Null while an answer it needs is missing.
         missing_count:
-          type: integer
+          type: [integer, 'null']
           format: int32
-          description: Number of missing teeth contributing to the score.
+          description: Number of missing teeth contributing to the score. Null while an answer it needs is missing.
         filled_count:
-          type: integer
+          type: [integer, 'null']
           format: int32
-          description: Number of filled teeth contributing to the score.
+          description: Number of filled teeth contributing to the score. Null while an answer it needs is missing.
         severity_level:
           type: string
           enum:
-            - very_low
+            - caries-free
+            - very-low
             - low
             - moderate
             - high
-            - very_high
-          description: "DMFT severity classification: very_low (0-4), low (5-8), moderate (9-13), high (14-17), very_high (18+)."
+            - very-high
+            - ""
+          description: "DMFT severity classification: caries-free (0), very-low (1-4), low (5-8), moderate (9-13), high (14-17), or very-high (18 or more). Empty while an answer it needs is missing."
         periodontal_risk:
           type: string
           enum:
@@ -354,10 +356,6 @@ components:
         - created_at
         - updated_at
         - assessment_id
-        - dmft_score
-        - decayed_count
-        - missing_count
-        - filled_count
         - severity_level
         - periodontal_risk
         - graded_at

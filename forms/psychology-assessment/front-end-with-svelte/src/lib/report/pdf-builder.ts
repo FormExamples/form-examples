@@ -1,6 +1,6 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult, SubscaleScore } from '#lib/engine/types.js';
-import { severityLabel, subscaleLabel, calculateAge } from '#lib/engine/utils.js';
+import { severityDisplay, subscaleLabel, calculateAge } from '#lib/engine/utils.js';
 
 /** Build the printable PDF document definition for a psychology assessment. */
 export function buildPdfDocument(
@@ -14,9 +14,9 @@ export function buildPdfDocument(
     score: SubscaleScore
   ): string[] => [
     subscaleLabel(name),
-    String(score.raw),
-    String(score.scaled),
-    severityLabel(score.severity),
+    String(score.raw ?? '-'),
+    String(score.scaled ?? '-'),
+    severityDisplay(score),
     `${score.answered}/7`
   ];
 

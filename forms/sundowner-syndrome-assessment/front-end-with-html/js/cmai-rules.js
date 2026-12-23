@@ -117,4 +117,24 @@ const npiDomains = [
     description: 'Loss of appetite, weight change, food preference change.' }
 ];
 
-export { cmaiItems, cmaiScaleOptions, npiDomains, npiFrequencyOptions, npiSeverityOptions };
+/**
+ * Score of one NPI domain: 0 when its screening question is answered "no",
+ * frequency × severity once both are rated, `null` while unanswered.
+ * @param {import('./types.js').NPIDomainScore | undefined} entry
+ * @returns {number | null}
+ */
+function npiDomainScore(entry) {
+  if (!entry) return null;
+  if (entry.present === 'no') return 0;
+  const { frequency: f, severity: s } = entry;
+  return f >= 1 && f <= 4 && s >= 1 && s <= 3 ? f * s : null;
+}
+
+export {
+  cmaiItems,
+  cmaiScaleOptions,
+  npiDomains,
+  npiDomainScore,
+  npiFrequencyOptions,
+  npiSeverityOptions
+};

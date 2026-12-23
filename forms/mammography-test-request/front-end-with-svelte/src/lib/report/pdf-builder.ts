@@ -7,7 +7,8 @@ import {
   examTypeLabel,
   indicationLabel,
   lateralityLabel,
-  ageInYears
+  ageInYears,
+  atLeast
 } from '#lib/engine/utils.js';
 
 /** Build the printable vetting report as a pdfmake document definition. */
@@ -66,13 +67,16 @@ export function buildPdfDocument(
             [
               field(
                 'A · Appropriateness',
-                `${result.appropriatenessScore} / 9 — ${appropriatenessLabel(result.appropriatenessBand)}`
+                `${result.appropriatenessScore ?? '–'} / 9 — ${appropriatenessLabel(result.appropriatenessBand)}`
               ),
               field('B · Cancer-pathway urgency', triageTierLabel(result.triageTier))
             ],
             [
               field('C · Completeness', `${result.completenessPercent}%`),
-              field('D · Clinical priority', priorityLabel(result.priorityBand))
+              field(
+                'D · Clinical priority',
+                atLeast(priorityLabel(result.priorityBand), result.provisional)
+              )
             ]
           ]
         },

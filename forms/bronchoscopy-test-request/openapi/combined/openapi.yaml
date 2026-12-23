@@ -1727,6 +1727,13 @@ components:
           - general
           - ''
           description: 'Planned sedation level: conscious, deep, general.'
+        haemodynamicallyUnstable:
+          type: boolean
+          description: Whether the patient is haemodynamically unstable.
+        screenComplete:
+          type: boolean
+          description: Every question behind the pre-procedure risk band was asked; unticked ones do not
+            apply.
         urgency:
           type: string
           enum:
@@ -1772,6 +1779,8 @@ components:
       - oxygenDependent
       - asaGrade
       - sedation
+      - haemodynamicallyUnstable
+      - screenComplete
       - urgency
       - supervisingConsultant
       - requesterContact
@@ -1969,7 +1978,7 @@ components:
           description: Foreign key to the parent grade.
         ruleId:
           type: string
-          maxLength: 40
+          maxLength: 80
           description: Stable rule identifier (e.g. R-APPROP-CANCER-01).
         axis:
           type: string

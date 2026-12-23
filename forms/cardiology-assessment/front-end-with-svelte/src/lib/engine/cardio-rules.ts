@@ -1,5 +1,10 @@
-import type { CardioRule } from './types';
+import type { AssessmentData, CardioRule } from './types';
 import { calculateAge } from './utils';
+
+const infarctInLast12Weeks = (d: AssessmentData) =>
+  d.cardiacHistory.recentMI === 'yes' &&
+  d.cardiacHistory.recentMIWeeks !== null &&
+  d.cardiacHistory.recentMIWeeks < 12;
 
 /**
  * Declarative cardiology grading rules.
@@ -118,17 +123,14 @@ export const cardioRules: CardioRule[] = [
     system: 'Cardiac History',
     description: 'Previous myocardial infarction',
     grade: 2,
-    evaluate: (d) => d.cardiacHistory.previousMI === 'yes' && d.cardiacHistory.recentMI !== 'yes'
+    evaluate: (d) => d.cardiacHistory.previousMI === 'yes' && !infarctInLast12Weeks(d)
   },
   {
     id: 'CH-002',
     system: 'Cardiac History',
     description: 'Recent MI (<3 months)',
     grade: 4,
-    evaluate: (d) =>
-      d.cardiacHistory.recentMI === 'yes' &&
-      d.cardiacHistory.recentMIWeeks !== null &&
-      d.cardiacHistory.recentMIWeeks < 12
+    evaluate: (d) => infarctInLast12Weeks(d)
   },
   {
     id: 'CH-003',
@@ -331,3 +333,67 @@ export const cardioRules: CardioRule[] = [
     evaluate: (d) => d.socialFunctional.alcohol === 'heavy'
   }
 ];
+
+/**
+ * Unanswered items that could still raise the overall risk, by name. A follow-up
+ * question counts only once it applies. Hyperlipidaemia and family history are
+ * left out because their rules are grade 1, which leaves the risk low.
+ */
+export function missingInputs(data: AssessmentData): string[] {
+  const d = data;
+  const angina = d.chestPainAngina;
+  const failure = d.heartFailureSymptoms;
+  const history = d.cardiacHistory;
+  const rhythm = d.arrhythmiaConduction;
+  const risk = d.riskFactors;
+  const tests = d.diagnosticResults;
+  const social = d.socialFunctional;
+
+  const chestPain = angina.chestPain === 'yes';
+  const heartFailure = [
+    failure.dyspnoea,
+    failure.orthopnoea,
+    failure.pnd,
+    failure.peripheralOedema
+  ].includes('yes');
+
+  const items: [string, boolean][] = [
+    ['date of birth', calculateAge(d.demographics.dateOfBirth) === null],
+    ['chest pain', angina.chestPain === ''],
+    ['CCS class', chestPain && angina.ccsClass === ''],
+    ['angina frequency', chestPain && angina.anginaFrequency === ''],
+    ['angina duration', chestPain && angina.anginaDuration === ''],
+    ['unstable angina', chestPain && angina.unstableAngina === ''],
+    ['breathlessness', failure.dyspnoea === ''],
+    ['orthopnoea', failure.orthopnoea === ''],
+    ['paroxysmal nocturnal dyspnoea', failure.pnd === ''],
+    ['peripheral oedema', failure.peripheralOedema === ''],
+    ['NYHA class', heartFailure && failure.nyhaClass === ''],
+    ['previous heart attack', history.previousMI === ''],
+    ['recent heart attack', history.previousMI === 'yes' && history.recentMI === ''],
+    ['weeks since heart attack', history.recentMI === 'yes' && history.recentMIWeeks === null],
+    ['PCI', history.pci === ''],
+    ['CABG', history.cabg === ''],
+    ['valvular disease', history.valvularDisease === ''],
+    ['cardiomyopathy', history.cardiomyopathy === ''],
+    ['pericarditis', history.pericarditis === ''],
+    ['atrial fibrillation', rhythm.atrialFibrillation === ''],
+    ['atrial fibrillation type', rhythm.atrialFibrillation === 'yes' && rhythm.afType === ''],
+    ['other arrhythmia', rhythm.otherArrhythmia === ''],
+    ['pacemaker or ICD', rhythm.pacemaker === ''],
+    ['syncope', rhythm.syncope === ''],
+    ['hypertension', risk.hypertension === ''],
+    ['hypertension control', risk.hypertension === 'yes' && risk.hypertensionControlled === ''],
+    ['diabetes', risk.diabetes === ''],
+    ['obesity', risk.obesity === '' && d.demographics.bmi === null],
+    ['ECG result', tests.ecgNormal === ''],
+    ['echocardiogram', tests.echoPerformed === ''],
+    ['LVEF', tests.echoPerformed === 'yes' && tests.echoLVEF === null],
+    ['stress test', tests.stressTestPerformed === ''],
+    ['stress test result', tests.stressTestPerformed === 'yes' && tests.stressTestResult === ''],
+    ['exercise tolerance', social.estimatedMETs === null],
+    ['smoking', social.smoking === ''],
+    ['alcohol', social.alcohol === '']
+  ];
+  return items.filter(([, missing]) => missing).map(([name]) => name);
+}

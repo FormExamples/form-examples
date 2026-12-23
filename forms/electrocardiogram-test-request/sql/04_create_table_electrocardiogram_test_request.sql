@@ -33,6 +33,7 @@ CREATE TABLE electrocardiogram_test_request.electrocardiogram_test_request (
     symptom_dizziness BOOLEAN NOT NULL DEFAULT FALSE,
     currently_symptomatic BOOLEAN NOT NULL DEFAULT FALSE,
     suspected_acs BOOLEAN NOT NULL DEFAULT FALSE,
+    screen_complete BOOLEAN NOT NULL DEFAULT FALSE,
     known_arrhythmia VARCHAR(25) NOT NULL DEFAULT ''
         CHECK (known_arrhythmia IN ('none', 'atrial-fibrillation', 'svt', 'vt', 'heart-block', 'other', '')),
 
@@ -103,6 +104,8 @@ COMMENT ON COLUMN electrocardiogram_test_request.electrocardiogram_test_request.
     'Whether the patient is symptomatic at the time of request (favours capturing the event).';
 COMMENT ON COLUMN electrocardiogram_test_request.electrocardiogram_test_request.suspected_acs IS
     'Whether acute coronary syndrome is suspected (red flag).';
+COMMENT ON COLUMN electrocardiogram_test_request.electrocardiogram_test_request.screen_complete IS
+    'Every question behind the clinical-priority band was asked; unticked ones do not apply.';
 COMMENT ON COLUMN electrocardiogram_test_request.electrocardiogram_test_request.known_arrhythmia IS
     'Known arrhythmia: none, atrial-fibrillation, svt, vt, heart-block, other.';
 COMMENT ON COLUMN electrocardiogram_test_request.electrocardiogram_test_request.relevant_medications IS

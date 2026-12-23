@@ -222,13 +222,18 @@ export interface AdditionalFlag {
 }
 
 export interface GradingResult {
-  eligibility: Eligibility;
-  overallRisk: RiskLevel;
+  /** The assessor's decision when there is one, otherwise the suggestion. */
+  eligibility: Eligibility | '';
+  /** What the findings suggest; '' while a missing answer could still rule it out. */
+  suggestedEligibility: Eligibility | '';
+  overallRisk: RiskLevel | '';
+  /** True when the risk is only the least it can be. */
+  provisional: boolean;
+  missingItems: string[];
   hlaMatchLevel: string;
   collectionMethod: string;
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
-  timestamp: string;
 }
 
 // ──────────────────────────────────────────────

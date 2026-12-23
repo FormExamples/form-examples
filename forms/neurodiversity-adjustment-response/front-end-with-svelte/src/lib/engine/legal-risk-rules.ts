@@ -21,6 +21,7 @@ const BAND_ORDER: Record<Exclude<LegalRiskBand, ''>, number> = {
  */
 export function gradeLegalRisk(r: NeurodiversityAdjustmentResponse): {
   legalRiskBand: LegalRiskBand;
+  provisional: boolean;
   firedRules: FiredRule[];
 } {
   const firedRules: FiredRule[] = [];
@@ -89,6 +90,16 @@ export function gradeLegalRisk(r: NeurodiversityAdjustmentResponse): {
     });
   }
 
+  if (firedRules.length === 0 && r.overallDecision === '') {
+    firedRules.push({
+      ruleId: 'R-LEGAL-UNDECIDED',
+      axis: 'legal-risk',
+      category: 'unspecified',
+      description: 'No overall decision recorded, so the discrimination risk is not judged.'
+    });
+    return { legalRiskBand: '', provisional: false, firedRules };
+  }
+
   if (firedRules.length === 0) {
     firedRules.push({
       ruleId: 'R-LEGAL-OK',
@@ -96,7 +107,7 @@ export function gradeLegalRisk(r: NeurodiversityAdjustmentResponse): {
       category: 'ok',
       description: 'No elevated discrimination risk detected.'
     });
-    return { legalRiskBand: 'ok', firedRules };
+    return { legalRiskBand: 'ok', provisional: false, firedRules };
   }
 
   let band: Exclude<LegalRiskBand, ''> = 'ok';
@@ -104,5 +115,7 @@ export function gradeLegalRisk(r: NeurodiversityAdjustmentResponse): {
     const c = rule.category as Exclude<LegalRiskBand, ''>;
     if (c in BAND_ORDER && BAND_ORDER[c] > BAND_ORDER[band]) band = c;
   }
-  return { legalRiskBand: band, firedRules };
+  // Without a decision, a caution could still become a high risk.
+  const provisional = r.overallDecision === '' && band === 'caution';
+  return { legalRiskBand: band, provisional, firedRules };
 }

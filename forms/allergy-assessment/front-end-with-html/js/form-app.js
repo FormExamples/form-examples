@@ -1,6 +1,6 @@
 import { calculateAllergySeverity } from './allergy-grader.js';
 import { detectAdditionalFlags } from './flagged-issues.js';
-import { bmiCategory, calculateAllergyBurdenScore, calculateBMI, emptyAssessment, severityClass, severityLabel } from './types.js';
+import { bmiCategory, burdenText, calculateAllergyBurdenScore, calculateBMI, emptyAssessment, severityClass, severityLabel, severityText } from './types.js';
 
 // Allergy Assessment - patient wizard (vanilla JavaScript, no build).
 //
@@ -1510,7 +1510,6 @@ function renderErrorSummary(errors) {
 
 function priorityClass(priority) {
   switch (priority) {
-    case 'urgent': return 'flag-urgent';
     case 'high': return 'flag-high';
     case 'medium': return 'flag-medium';
     case 'low': return 'flag-low';
@@ -1523,7 +1522,9 @@ function renderReport() {
   const out = document.getElementById('report');
   if (!out) return;
 
-  const { severityLevel, allergyBurdenScore, firedRules, additionalFlags, timestamp } = lastResult;
+  const {
+    severityLevel, provisional, missingItems, allergyBurdenScore, firedRules, additionalFlags, timestamp
+  } = lastResult;
 
   const flagsList = additionalFlags.length === 0
     ? `<p class="muted">No additional flags raised.</p>`
@@ -1549,7 +1550,7 @@ function renderReport() {
   `).join('');
 
   const firedTable = firedRules.length === 0
-    ? `<p class="muted">No severity rules fired — only mild localised reactions or no allergic conditions reported.</p>`
+    ? `<p class="muted">No severity rule fired on the answers given.</p>`
     : `
       <table class="subscales">
         <thead>
@@ -1573,8 +1574,8 @@ function renderReport() {
 
       <h3>Overall Severity</h3>
       <p class="severity-summary">
-        <span class="severity-badge ${esc(severityClass(severityLevel))}">${esc(severityLevel || 'mild')}</span>
-        <span class="burden-score">Allergy burden score: ${allergyBurdenScore}</span>
+        <span class="severity-badge ${esc(severityClass(severityLevel))}">${esc(severityText(severityLevel, provisional))}</span>
+        <span class="burden-score">Allergy burden score: ${esc(burdenText(allergyBurdenScore, missingItems))}</span>
       </p>
       <p class="muted">${esc(severityLabel(severityLevel))}</p>
 
@@ -1598,13 +1599,11 @@ function submitForm() {
   const errors = validateForm();
   if (errors.length > 0) return;
   recomputeDerived();
-  const { severityLevel, firedRules } = calculateAllergySeverity(state);
   const allergyBurdenScore = calculateAllergyBurdenScore(state);
   const additionalFlags = detectAdditionalFlags(state);
   lastResult = {
-    severityLevel,
+    ...calculateAllergySeverity(state),
     allergyBurdenScore,
-    firedRules,
     additionalFlags,
     timestamp: new Date().toISOString()
   };

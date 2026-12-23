@@ -326,7 +326,7 @@ table.subscales tbody th { font-weight: 500; white-space: nowrap; }
 .flags li.flag-urgent { background: var(--color-danger-bg); border-left-color: var(--color-danger); }
 .flags li.flag-urgent .flag-priority { background: var(--color-danger); color: white; }
 .flags li.flag-high   { background: #ffedd5; border-left-color: #ea580c; }
-.flags li.flag-high   .flag-priority { background: #ea580c; color: white; }
+.flags li.flag-high   .flag-priority { background: #c2410c; color: white; }
 .flags li.flag-medium { background: var(--color-warning-bg); border-left-color: var(--color-warning); }
 .flags li.flag-medium .flag-priority { background: var(--color-warning); color: white; }
 .flags li.flag-low    { background: var(--color-primary-light); border-left-color: var(--color-primary); }
@@ -442,3 +442,16 @@ table.subscales tbody th { font-weight: 500; white-space: nowrap; }
   white-space: nowrap;
   border: 0;
 }
+
+/* clinical-use-notice v1 — spec/clinical-use-notice/; printed on purpose. */
+.clinical-use-notice {
+  padding: 0.625rem 1rem; font-size: 0.875rem; line-height: 1.4; text-align: center;
+  color: var(--color-text, #1f2937); background: var(--color-surface, #ffffff);
+  border-bottom: 3px solid var(--color-warning, #976d00);
+}
+
+/* The theme sets display on alerts and fields, which would show the hidden ones. */
+[hidden] { display: none !important; }
+
+/* The theme sizes .checkbox-input and .radio-input for the input, not for a label. */
+label:is(.checkbox-input, .radio-input) { width: auto; height: auto; }

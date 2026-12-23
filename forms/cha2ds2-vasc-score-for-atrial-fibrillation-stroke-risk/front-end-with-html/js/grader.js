@@ -1,4 +1,4 @@
-import { cha2ds2VascRules } from './rules.js';
+import { cha2ds2VascRules, missingInputs } from './rules.js';
 
 // CHA2DS2-VASc grader. Pure functions: take an `AssessmentData` object,
 // evaluate the eight criterion rules in `cha2ds2VascRules`, award their
@@ -14,12 +14,13 @@ import { cha2ds2VascRules } from './rules.js';
 //   agePoint = ageYears == null ? 0 : ageYears >= 75 ? 2 : ageYears >= 65 ? 1 : 0
 //   sexPoint                    = sex == 'female'                        ? 1 : 0
 //   cha2ds2VascScore = sum (0..9)
-//   riskBand = (male && score==0) low | (female && score==1) low
-//            | (male && score==1) intermediate | otherwise high
+//   riskBand = (score - sexPoint == 0) low | (score == 1) intermediate
+//            | otherwise high
 //   annualStrokeRatePercent = LOOKUP[score]
 //
-// A missing enum input is treated as absent (0 points); a missing ageYears
-// scores 0 for age. `flags.js` raises data-completeness flags separately.
+// An unanswered criterion scores 0 in `minimumScore`, the least severe result
+// still possible. The total and rate are null, and a low band is withheld (''),
+// until every criterion is answered.
 
 /**
  * @typedef {import('./types.js').AssessmentData} AssessmentData
@@ -29,8 +30,8 @@ import { cha2ds2VascRules } from './rules.js';
  */
 
 // Adjusted annual ischaemic-stroke rate (%) indexed by total score 0-9
-// (Lip et al., Chest 2010).
-const ANNUAL_STROKE_RATE_PERCENT = [0.2, 1.3, 2.2, 3.2, 4.0, 6.7, 9.8, 9.6, 6.7, 15.2];
+// (Lip et al., Stroke 2010;41:2731-2738).
+const ANNUAL_STROKE_RATE_PERCENT = [0, 1.3, 2.2, 3.2, 4.0, 6.7, 9.8, 9.6, 6.7, 15.2];
 
 /**
  * Evaluate the eight criterion rules and collect the ones that fired.
@@ -76,8 +77,9 @@ function calculateAgePoint(ageYears) {
  * @returns {{ congestiveHeartFailurePoint: 0|1, hypertensionPoint: 0|1,
  *             agePoint: 0|1|2, diabetesPoint: 0|1, strokePoint: 0|2,
  *             vascularDiseasePoint: 0|1, sexPoint: 0|1,
- *             cha2ds2VascScore: number, riskBand: RiskBand,
- *             annualStrokeRatePercent: number,
+ *             cha2ds2VascScore: number | null, minimumScore: number,
+ *             complete: boolean, provisional: boolean, riskBand: RiskBand,
+ *             annualStrokeRatePercent: number | null,
  *             anticoagulationRecommendation: AnticoagulationRecommendation,
  *             firedCriteria: FiredCriterion[] }}
  */
@@ -94,7 +96,7 @@ function calculateCha2ds2VascGrade(data) {
   const vascularDiseasePoint = data.cardiac.vascularDisease === 'yes' ? 1 : 0;
   const sexPoint = data.identification.sex === 'female' ? 1 : 0;
 
-  const cha2ds2VascScore =
+  const minimumScore =
     congestiveHeartFailurePoint +
     hypertensionPoint +
     agePoint +
@@ -103,39 +105,49 @@ function calculateCha2ds2VascGrade(data) {
     vascularDiseasePoint +
     sexPoint;
 
-  const sex = data.identification.sex;
+  const complete = missingInputs(data).length === 0;
+  const cha2ds2VascScore = complete ? minimumScore : null;
+
   /** @type {RiskBand} */
   let riskBand;
-  if (sex === 'male' && cha2ds2VascScore === 0) {
-    riskBand = 'low';
-  } else if (sex === 'female' && cha2ds2VascScore === 1) {
-    riskBand = 'low'; // sex point only
-  } else if (sex === 'male' && cha2ds2VascScore === 1) {
+  if (minimumScore - sexPoint === 0) {
+    // No risk factor apart from the sex category, which does not count alone.
+    riskBand = complete ? 'low' : '';
+  } else if (minimumScore === 1) {
     riskBand = 'intermediate';
-  } else if (cha2ds2VascScore === 0) {
-    riskBand = 'low'; // no risk factors and sex not yet recorded
   } else {
     riskBand = 'high';
   }
+  const provisional = !complete && riskBand !== '';
 
   /** @type {AnticoagulationRecommendation} */
   const anticoagulationRecommendation =
-    riskBand === 'low' ? 'none' : riskBand === 'intermediate' ? 'consider' : 'recommended';
+    riskBand === ''
+      ? ''
+      : riskBand === 'low'
+        ? 'none'
+        : riskBand === 'intermediate'
+          ? 'consider'
+          : 'recommended';
 
+  // A rate belongs to one total, so there is none until the total is final.
   const annualStrokeRatePercent =
-    ANNUAL_STROKE_RATE_PERCENT[cha2ds2VascScore] ?? 0;
+    cha2ds2VascScore === null ? null : ANNUAL_STROKE_RATE_PERCENT[cha2ds2VascScore];
 
   // Record the derived risk-band decision as a `risk-band` audit row, mirroring
   // the grade_rule table's `risk-band` criterion.
-  firedCriteria.push({
-    id: 'R-RISK-BAND-01',
-    criterion: 'risk-band',
-    points: 0,
-    category: 'risk-band',
-    description:
-      `CHA2DS2-VASc ${cha2ds2VascScore} of 9 — ${riskBand} risk; ` +
-      `estimated annual stroke rate ${annualStrokeRatePercent}%`
-  });
+  if (riskBand !== '') {
+    firedCriteria.push({
+      id: 'R-RISK-BAND-01',
+      criterion: 'risk-band',
+      points: 0,
+      category: 'risk-band',
+      description: complete
+        ? `CHA2DS2-VASc ${cha2ds2VascScore} of 9 — ${riskBand} risk; ` +
+          `estimated annual stroke rate ${annualStrokeRatePercent}%`
+        : `CHA2DS2-VASc at least ${minimumScore} of 9 — at least ${riskBand} risk`
+    });
+  }
 
   return {
     congestiveHeartFailurePoint,
@@ -146,6 +158,9 @@ function calculateCha2ds2VascGrade(data) {
     vascularDiseasePoint,
     sexPoint,
     cha2ds2VascScore,
+    minimumScore,
+    complete,
+    provisional,
     riskBand,
     annualStrokeRatePercent,
     anticoagulationRecommendation,

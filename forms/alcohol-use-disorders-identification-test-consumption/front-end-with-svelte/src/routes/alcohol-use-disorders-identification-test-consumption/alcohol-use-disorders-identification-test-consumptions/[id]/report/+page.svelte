@@ -4,7 +4,8 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
-    riskBandLabel,
+    riskBandDisplay,
+    scoreDisplay,
     riskBandColor,
     priorityLabel,
     priorityColor,
@@ -80,8 +81,8 @@
   <main class="mx-16 px-4 py-6">
     <!-- Score banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {riskBandColor(result.riskBand)}">
-      <div class="text-3xl font-bold">AUDIT-C {result.auditcScore} of 12</div>
-      <div class="mt-2 text-sm font-semibold">{riskBandLabel(result.riskBand)}</div>
+      <div class="text-3xl font-bold">AUDIT-C {scoreDisplay(result)}</div>
+      <div class="mt-2 text-sm font-semibold">{riskBandDisplay(result)}</div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
@@ -90,12 +91,19 @@
     <!-- Recommended action -->
     <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
       <h2 class="mb-2 text-lg font-bold text-base-content">Recommended action</h2>
-      {#if result.positiveScreen}
+      {#if result.positiveScreen === null}
         <p class="text-sm text-base-content/80">
-          This is a <strong>positive AUDIT-C screen</strong> (score {result.auditcScore} of 12, &ge; 5).
-          Deliver a brief structured intervention and complete the full 10-item AUDIT to characterise
-          risk. A very high score (&ge; 11) suggests possible dependence — consider referral to specialist
-          alcohol services.
+          This screen is <strong>incomplete</strong> (score {scoreDisplay(result).toLowerCase()}),
+          so no result is given. Answer the missing item(s) and re-score; do not reassure the
+          patient on this result.
+        </p>
+      {:else if result.positiveScreen}
+        <p class="text-sm text-base-content/80">
+          This is a <strong>positive AUDIT-C screen</strong> (score {scoreDisplay(
+            result
+          ).toLowerCase()}, &ge; 5). Deliver a brief structured intervention and complete the full
+          10-item AUDIT to characterise risk. A very high score (&ge; 11) suggests possible
+          dependence — consider referral to specialist alcohol services.
         </p>
       {:else}
         <p class="text-sm text-base-content/80">
@@ -130,7 +138,7 @@
                   result.frequencyOfDrinkingPoint
                 )}"
               >
-                {result.frequencyOfDrinkingPoint}
+                {result.frequencyOfDrinkingPoint ?? '—'}
               </span>
             </td>
           </tr>
@@ -143,7 +151,7 @@
                   result.typicalQuantityPoint
                 )}"
               >
-                {result.typicalQuantityPoint}
+                {result.typicalQuantityPoint ?? '—'}
               </span>
             </td>
           </tr>
@@ -158,14 +166,14 @@
                   result.heavyEpisodeFrequencyPoint
                 )}"
               >
-                {result.heavyEpisodeFrequencyPoint}
+                {result.heavyEpisodeFrequencyPoint ?? '—'}
               </span>
             </td>
           </tr>
           <tr>
             <td class="py-2 pr-4 font-bold">Total</td>
             <td class="py-2 pr-4"></td>
-            <td class="py-2 font-bold">{result.auditcScore} of 12</td>
+            <td class="py-2 font-bold">{scoreDisplay(result)}</td>
           </tr>
         </tbody>
       </table>

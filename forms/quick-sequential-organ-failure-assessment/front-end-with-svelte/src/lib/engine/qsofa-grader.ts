@@ -35,35 +35,52 @@ export function evaluateCriteria(data: AssessmentData): FiredCriterion[] {
  *   systolicBloodPressurePoint = systolicBloodPressure != null && <= 100 ? 1 : 0
  *   qsofaScore = sum (0..3); riskBand = qsofaScore >= 2 ? 'higher' : 'lower'
  *
- * A missing numeric input contributes 0 points (absent, not positive);
- * `flagged-issues.ts` raises a data-completeness flag separately.
+ * A criterion whose observation is missing has no point (null). While one is
+ * missing, a score below 2 is withheld (qsofaScore null, riskBand ''): one or
+ * more missing criteria could still make the screen positive. A score of 2 or 3
+ * already is positive, and is given as provisional (complete false).
  */
 export function calculateQsofaGrade(data: AssessmentData): GradingResult {
   const firedCriteria = evaluateCriteria(data);
   const has = (criterion: string) => firedCriteria.some((f) => f.criterion === criterion);
 
-  const respiratoryRatePoint: 0 | 1 = has('respiratory-rate') ? 1 : 0;
-  const mentationPoint: 0 | 1 = has('mentation') ? 1 : 0;
-  const systolicBloodPressurePoint: 0 | 1 = has('systolic-blood-pressure') ? 1 : 0;
+  // A criterion whose observation is missing has no point: it is not negative.
+  const point = (criterion: string, recorded: boolean): 0 | 1 | null =>
+    has(criterion) ? 1 : recorded ? 0 : null;
+  const respiratoryRatePoint = point('respiratory-rate', data.respiratory.respiratoryRate !== null);
+  const mentationPoint = point(
+    'mentation',
+    data.mentation.glasgowComaScale !== null || data.mentation.mentationAltered !== ''
+  );
+  const systolicBloodPressurePoint = point(
+    'systolic-blood-pressure',
+    data.circulation.systolicBloodPressure !== null
+  );
+  const points = [respiratoryRatePoint, mentationPoint, systolicBloodPressurePoint];
+  const complete = points.every((p) => p !== null);
 
-  const qsofaScore = (respiratoryRatePoint + mentationPoint + systolicBloodPressurePoint) as
-    0 | 1 | 2 | 3;
-
-  const riskBand: RiskBand = qsofaScore >= 2 ? 'higher' : 'lower';
-  const thresholdMet: 'yes' | 'no' = qsofaScore >= 2 ? 'yes' : 'no';
+  // Positive criteria so far. While one is unrecorded this is the lowest score
+  // still possible, so a "lower" band is withheld and a positive screen stands.
+  const positives = points.filter((p) => p === 1).length as 0 | 1 | 2 | 3;
+  const withheld = !complete && positives < 2;
+  const qsofaScore = withheld ? null : positives;
+  const riskBand: RiskBand = withheld ? '' : positives >= 2 ? 'higher' : 'lower';
+  const thresholdMet: 'yes' | 'no' | '' = withheld ? '' : positives >= 2 ? 'yes' : 'no';
 
   // Record the derived risk-band decision as a `band` audit row, mirroring the
   // grade_rule table's `band` criterion.
-  firedCriteria.push({
-    id: 'R-BAND-01',
-    criterion: 'band',
-    points: 0,
-    category: 'risk-band',
-    description:
-      qsofaScore >= 2
-        ? 'qSOFA >= 2 — positive screen; higher risk band'
-        : 'qSOFA < 2 — negative screen; lower risk band'
-  });
+  if (!withheld) {
+    firedCriteria.push({
+      id: 'R-BAND-01',
+      criterion: 'band',
+      points: 0,
+      category: 'risk-band',
+      description:
+        positives >= 2
+          ? 'qSOFA >= 2 — positive screen; higher risk band'
+          : 'qSOFA < 2 — negative screen; lower risk band'
+    });
+  }
 
   const flaggedIssues = detectFlaggedIssues(data, qsofaScore);
 
@@ -74,6 +91,7 @@ export function calculateQsofaGrade(data: AssessmentData): GradingResult {
     qsofaScore,
     riskBand,
     thresholdMet,
+    complete,
     firedCriteria,
     flaggedIssues,
     timestamp: new Date().toISOString()

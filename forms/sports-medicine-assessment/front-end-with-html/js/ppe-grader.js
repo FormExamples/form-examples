@@ -1,4 +1,4 @@
-import { ppeRules } from './rules.js';
+import { ppeRules, unansweredScreeningItems } from './rules.js';
 
 // PPE clearance grader. Pure functions: take an `AssessmentData` object,
 // run every rule in `ppeRules`, and aggregate the highest-grade rule that
@@ -60,8 +60,12 @@ function gradePPE(data) {
   // Sort highest grade first so the report reads worst-first.
   firedRules.sort((a, b) => b.grade - a.grade);
 
-  const clearance = aggregateClearance(firedRules);
-  return { clearance, firedRules };
+  const worst = aggregateClearance(firedRules);
+  const incomplete = unansweredScreeningItems(data).length > 0;
+  const clearance = incomplete && worst === 'cleared' ? '' : worst;
+  // An unanswered question could still stop clearance.
+  const provisional = incomplete && worst !== 'cleared' && worst !== 'not-cleared';
+  return { clearance, provisional, firedRules };
 }
 
 export { gradePPE, aggregateClearance };

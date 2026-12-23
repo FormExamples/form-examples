@@ -325,10 +325,11 @@ components:
             - respiration
             - circulation
             - consciousness
-            - oxygen-saturation
             - padss
             - readiness
-          description: "Scored parameter the rule belongs to: activity, respiration, circulation, consciousness, oxygen-saturation, padss, or readiness."
+            - oxygenSaturation
+            - band
+          description: "Scored parameter the rule belongs to: activity, respiration, circulation, consciousness, padss, readiness, oxygenSaturation, or band."
         points:
           type: [integer, 'null']
           format: int32

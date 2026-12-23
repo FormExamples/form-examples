@@ -104,18 +104,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:employee-onboarding-checklist",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:employee-onboarding-checklist",
                   "code": "name",
                   "display": "Name"
                 }
@@ -295,18 +283,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:employee-onboarding-checklist",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:employee-onboarding-checklist",
                   "code": "first_name",
                   "display": "First Name"
                 }
@@ -434,7 +410,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Employee Onboarding Checklist grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Completion Percentage: 0.0; Completion Status: not-started; Overall Risk Level: low; Items Completed: 1; Items Total: 5"
+        "summary": "Completion Percentage: 0.0; Completion Status: not-started; Overall Risk Level: low; Items Completed: 1; Items Total: 5"
       }
     },
     {

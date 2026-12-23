@@ -74,7 +74,7 @@
     {
       id: 'complianceBand',
       header: 'Compliance',
-      format: fmt((v: string) => complianceLabel(v))
+      format: (v) => complianceLabel(String(v ?? ''))
     },
     {
       id: 'approvalTier',

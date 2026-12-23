@@ -17,12 +17,12 @@ export function gradeEuTrauma(data: AssessmentData): EuTraumaResult {
   const validation = validateEuTrauma(data);
   const flags = detectFlaggedIssues(data);
 
-  const urgentCount = flags.filter((f) => f.priority === 'urgent').length;
+  const urgentCount = flags.filter((f) => f.priority === 'critical').length;
   const highCount = flags.filter((f) => f.priority === 'high').length;
   const mediumCount = flags.filter((f) => f.priority === 'medium').length;
   const lowCount = flags.filter((f) => f.priority === 'low').length;
 
-  const order: FlagPriority[] = ['urgent', 'high', 'medium', 'low'];
+  const order: FlagPriority[] = ['critical', 'high', 'medium', 'low'];
   const topPriority = order.find((p) => flags.some((f) => f.priority === p)) ?? null;
 
   return {

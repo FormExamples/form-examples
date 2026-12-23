@@ -109,7 +109,7 @@ COMMENT ON COLUMN chronic_kidney_disease_review.chronic_kidney_disease_review.ag
 COMMENT ON COLUMN chronic_kidney_disease_review.chronic_kidney_disease_review.sex IS
     'Patient sex: female, male, intersex, or unknown.';
 COMMENT ON COLUMN chronic_kidney_disease_review.chronic_kidney_disease_review.diabetes_status IS
-    'Diabetes status: none, type1, or type2; drives the tighter 130/80 blood-pressure target.';
+    'Diabetes status: none, type1, or type2. It does not change the blood-pressure target.';
 COMMENT ON COLUMN chronic_kidney_disease_review.chronic_kidney_disease_review.primary_cause IS
     'Primary cause of CKD: diabetic, hypertensive, glomerular, polycystic, obstructive, unknown, or other.';
 COMMENT ON COLUMN chronic_kidney_disease_review.chronic_kidney_disease_review.months_since_diagnosis IS

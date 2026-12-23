@@ -3,7 +3,13 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import { cfsScoreLabel, cfsScoreColor, bmiCategory, calculateAge } from '#lib/engine/utils.js';
+  import {
+    cfsScoreLabel,
+    cfsShortLabel,
+    cfsScoreColor,
+    bmiCategory,
+    calculateAge
+  } from '#lib/engine/utils.js';
   import Badge from '#lib/components/ui/Badge.svelte';
   import Button from '#lib/components/ui/Button.svelte';
 
@@ -69,7 +75,7 @@
   <main class="mx-16 px-4 py-6">
     <!-- CFS score banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {cfsScoreColor(result.cfsScore)}">
-      <div class="text-3xl font-bold">CFS {result.cfsScore}</div>
+      <div class="text-3xl font-bold">{cfsShortLabel(result.cfsScore)}</div>
       <div class="mt-1 text-lg">{cfsScoreLabel(result.cfsScore)}</div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
@@ -102,7 +108,7 @@
     <!-- Fired rules -->
     {#if result.firedRules.length > 0}
       <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
-        <h2 class="mb-4 text-lg font-bold text-base-content">CFS score justification</h2>
+        <h2 class="mb-4 text-lg font-bold text-base-content">Recorded CFS score</h2>
         <table class="w-full text-sm">
           <thead>
             <tr class="border-b border-base-300 text-left text-base-content/70">

@@ -7,7 +7,7 @@ Alpine.js, no CSS, no Lily Design System.**
 
 ## Layout
 
-- [`structured_medication_review/`](structured_medication_review/) — the Axum crate (migrations, `src/models/`,
+- This directory is the Axum crate (migrations, `src/models/`,
   `src/controllers/`, `migrations/`, `tests/`).
 - Relational per-table schema mirroring [`../sql/`](../sql/): patients,
   clinicians, the form header, child tables, and the grade /
@@ -16,5 +16,5 @@ Alpine.js, no CSS, no Lily Design System.**
 ## Verify
 
 ```sh
-cd structured_medication_review && cargo build && cargo test
+cargo build && cargo test
 ```

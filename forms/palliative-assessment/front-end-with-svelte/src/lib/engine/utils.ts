@@ -62,8 +62,8 @@ export const ESAS_ITEMS: ESASItem[] = [
 ];
 
 /**
- * Classify a numeric ESAS-r total (0-100) into a severity band.
- * Bands: None 0-10, Mild 11-30, Moderate 31-60, Severe 61-100.
+ * Classify a numeric ESAS-r total (0-90) into a severity band.
+ * Bands: None 0-10, Mild 11-30, Moderate 31-60, Severe 61-90.
  */
 export function classifyESASTotal(total: number): SeverityBand {
   if (total <= 10) return 'none';
@@ -73,23 +73,30 @@ export function classifyESASTotal(total: number): SeverityBand {
 }
 
 /** Friendly label for a severity band. */
-export function severityBandLabel(band: SeverityBand): string {
+export function severityBandLabel(band: SeverityBand | '', provisional = false): string {
+  const prefix = provisional ? 'At least ' : '';
   switch (band) {
     case 'none':
       return 'None / Minimal';
     case 'mild':
-      return 'Mild';
+      return `${prefix}Mild`;
     case 'moderate':
-      return 'Moderate';
+      return `${prefix}Moderate`;
     case 'severe':
       return 'Severe';
     default:
-      return '';
+      return 'Incomplete';
   }
 }
 
+/** The ESAS-r total as text; a minimum while symptoms are unrated. */
+export function esasTotalText(esasTotal: number | null, partialTotal: number): string {
+  if (esasTotal !== null) return `${esasTotal} / 90`;
+  return partialTotal > 0 ? `At least ${partialTotal} / 90` : 'Incomplete';
+}
+
 /** Lily token colour triple for a severity band (used by the Badge / banner). */
-export function severityBandColor(band: SeverityBand): string {
+export function severityBandColor(band: SeverityBand | ''): string {
   switch (band) {
     case 'none':
       return 'bg-success text-success-content border-success';

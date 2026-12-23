@@ -8,7 +8,7 @@ Alpine.js, no CSS, no Lily Design System.**
 
 ## Layout
 
-- [`medical_human_leukocyte_and_disease_association_request/`](./medical_human_leukocyte_and_disease_association_request/) — the crate: `src/medical_human_leukocyte_and_disease_association_request/` holds `app.rs`
+- This directory is the Axum crate: `src/medical_human_leukocyte_and_disease_association_request/` holds `app.rs`
   (wiring and route registration), `controllers/`, `models/`, `support/`, and
   `bin/main.rs`; alongside `migrations/` (plain SQL) and `tests/`. Settings come
   from the environment.
@@ -36,12 +36,11 @@ supporting list (`GET`), create (`POST`), and `GET` / `PUT` / `PATCH` /
 
 ## Engine
 
-`src/medical_human_leukocyte_and_disease_association_request/` also carries the form-specific scoring engine (types + a grader
-/ calculator + rules + flagged-issues), exercised by `cargo test` and matching
-the front-end engine and the form's `spec/`.
+None. The front ends grade the form (`../front-end-with-html/js/`,
+`../front-end-with-svelte/src/lib/`); this crate stores and serves the result.
 
 ## Verify
 
 ```sh
-cd medical_human_leukocyte_and_disease_association_request && cargo check --all-targets && cargo test
+cargo check --all-targets && cargo test
 ```

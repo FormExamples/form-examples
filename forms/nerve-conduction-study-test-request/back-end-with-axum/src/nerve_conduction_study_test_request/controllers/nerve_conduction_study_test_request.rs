@@ -37,6 +37,8 @@ pub struct Params {
     pub supervising_consultant: String,
     pub requester_contact: String,
     pub notes: String,
+    #[serde(default)]
+    pub screen_complete: Option<bool>,
 }
 
 impl Params {
@@ -48,9 +50,9 @@ impl Params {
             region, laterality, primary_indication, clinical_question, relevant_history, \
             symptom_numbness, symptom_weakness, symptom_pain, symptom_tingling, \
             symptom_duration, diabetes, taking_anticoagulant, pacemaker_or_icd, urgency, \
-            supervising_consultant, requester_contact, notes) VALUES ($1, $2, $3, $4, \
-            $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, \
-            $21, $22, $23, $24, $25) RETURNING *",
+            supervising_consultant, requester_contact, notes, screen_complete) VALUES \
+            ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, \
+            $18, $19, $20, $21, $22, $23, $24, $25, COALESCE($26, FALSE)) RETURNING *",
         )
         .bind(self.patient_id)
         .bind(self.clinician_id)
@@ -77,6 +79,7 @@ impl Params {
         .bind(&self.supervising_consultant)
         .bind(&self.requester_contact)
         .bind(&self.notes)
+        .bind(self.screen_complete)
         .fetch_one(db)
         .await
     }
@@ -92,7 +95,8 @@ impl Params {
             symptom_tingling = $18, symptom_duration = $19, diabetes = $20, \
             taking_anticoagulant = $21, pacemaker_or_icd = $22, urgency = $23, \
             supervising_consultant = $24, requester_contact = $25, notes = $26, \
-            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            screen_complete = COALESCE($27, screen_complete), updated_at = now() WHERE \
+            id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.patient_id)
@@ -120,6 +124,7 @@ impl Params {
         .bind(&self.supervising_consultant)
         .bind(&self.requester_contact)
         .bind(&self.notes)
+        .bind(self.screen_complete)
         .fetch_optional(db)
         .await
     }

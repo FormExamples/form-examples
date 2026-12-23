@@ -60,6 +60,10 @@ to give a total from **0 to 12**.
 | **1–3** | Possible cognitive impairment |
 | **0** | Delirium or severe cognitive impairment unlikely (but delirium is still possible if item 4 information is incomplete) |
 
+No total is given until every item is answered. Until then the points so far are
+shown as "At least N"; with 0 points so far the result is "Incomplete", never
+"unlikely". "Untestable" is an answer and scores 2.
+
 A score of **4 or more** should prompt a full clinical assessment for delirium.
 A score of **1–3** suggests possible cognitive impairment warranting further
 cognitive testing and collateral history. A score of **0** does not exclude
@@ -92,6 +96,7 @@ Computed independently of the total score, with priority high / medium / low.
   further cognitive assessment and collateral history.
 - **Incomplete acute-change information** (medium) — item 4 could not be
   reliably established; a score of 0 does not exclude delirium.
+- **Incomplete assessment** (medium) — item 1, 2 or 3 is unanswered.
 
 ## Output
 

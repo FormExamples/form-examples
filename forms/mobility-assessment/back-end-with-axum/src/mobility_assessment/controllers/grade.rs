@@ -11,9 +11,9 @@ use crate::support::validation::{unprocessable};
 #[serde(rename_all = "camelCase")]
 pub struct Params {
     pub assessment_id: Uuid,
-    pub balance_score: i32,
-    pub gait_score: i32,
-    pub total_tinetti_score: i32,
+    pub balance_score: Option<i32>,
+    pub gait_score: Option<i32>,
+    pub total_tinetti_score: Option<i32>,
     pub fall_risk_category: String,
     #[validate(range(min = -9999.9, max = 9999.9))]
     pub tug_time_seconds: Option<f64>,

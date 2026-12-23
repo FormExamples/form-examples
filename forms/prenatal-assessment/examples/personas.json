@@ -94,6 +94,7 @@
       "expected": {
         "riskScore": 1,
         "riskLevel": "low",
+        "provisional": false,
         "firedRules": [
           {
             "id": "RISK-OB-004",
@@ -192,6 +193,7 @@
       "expected": {
         "riskScore": 4,
         "riskLevel": "moderate",
+        "provisional": false,
         "firedRules": [
           {
             "id": "RISK-OB-002",
@@ -303,6 +305,7 @@
       "expected": {
         "riskScore": 13,
         "riskLevel": "very-high",
+        "provisional": false,
         "firedRules": [
           {
             "id": "RISK-OB-001",
@@ -353,6 +356,112 @@
             "category": "Preeclampsia Risk",
             "message": "Previous preeclampsia with current hypertension - high recurrence risk",
             "priority": "high"
+          }
+        ]
+      }
+    },
+    {
+      "name": "blood-pressure-and-edinburgh-missing",
+      "description": "A booking visit with one minor factor (previous cesarean section, 1 point), but blood pressure and the Edinburgh score are not recorded — expect the score and level withheld, not low.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": "female"
+        },
+        "pregnancyDetails": {
+          "gestationalWeeks": 12,
+          "estimatedDueDate": "",
+          "conceptionMethod": "natural",
+          "multipleGestation": "no",
+          "placentaLocation": "fundal"
+        },
+        "obstetricHistory": {
+          "gravida": 2,
+          "para": 1,
+          "abortions": 0,
+          "livingChildren": 1,
+          "previousComplications": {
+            "preeclampsia": "no",
+            "gestationalDiabetes": "no",
+            "pretermBirth": "no",
+            "cesareanSection": "yes"
+          }
+        },
+        "medicalHistory": {
+          "chronicConditions": "",
+          "autoimmune": "no",
+          "thyroid": "no",
+          "diabetes": "no",
+          "hypertension": "no"
+        },
+        "currentSymptoms": {
+          "nausea": "yes",
+          "bleeding": "no",
+          "headache": "no",
+          "visionChanges": "no",
+          "edema": "no",
+          "abdominalPain": "no",
+          "reducedFetalMovement": "no"
+        },
+        "vitalSigns": {
+          "bloodPressureSystolic": null,
+          "bloodPressureDiastolic": null,
+          "weight": 65,
+          "height": 165,
+          "bmi": 24,
+          "fundalHeight": null,
+          "fetalHeartRate": 140
+        },
+        "laboratoryResults": {
+          "bloodType": "O",
+          "rhFactor": "positive",
+          "hemoglobin": 12.5,
+          "glucose": 5,
+          "urinalysis": "normal",
+          "gbs": "no"
+        },
+        "lifestyleNutrition": {
+          "smoking": "no",
+          "alcohol": "no",
+          "drugs": "no",
+          "exercise": "moderate",
+          "diet": "balanced",
+          "supplements": "",
+          "folicAcid": "yes"
+        },
+        "mentalHealthScreening": {
+          "edinburghScore": null,
+          "anxietyLevel": "mild",
+          "supportSystem": "good",
+          "domesticViolenceScreen": "no"
+        },
+        "birthPlanPreferences": {
+          "deliveryPreference": "",
+          "painManagement": "",
+          "feedingPlan": "",
+          "specialRequests": ""
+        }
+      },
+      "expected": {
+        "riskScore": null,
+        "riskLevel": "",
+        "provisional": false,
+        "firedRules": [
+          {
+            "id": "RISK-OB-004",
+            "category": "Obstetric History",
+            "description": "Previous cesarean section",
+            "weight": 1
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Completeness",
+            "message": "Not yet answered: systolic blood pressure, diastolic blood pressure, Edinburgh score. A low risk level is not given until these are answered.",
+            "priority": "medium"
           }
         ]
       }

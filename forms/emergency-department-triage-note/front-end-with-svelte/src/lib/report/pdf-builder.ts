@@ -2,7 +2,10 @@ import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, TriageResult, Subscores } from '#lib/engine/types.js';
 import {
   priorityLabel,
-  targetLabel,
+  completenessNote,
+  news2Text,
+  priorityText,
+  targetText,
   careSettingLabel,
   arrivalModeLabel,
   ageBandLabel,
@@ -58,14 +61,14 @@ export function buildPdfDocument(data: AssessmentData, result: TriageResult): TD
     }),
     content: [
       {
-        text: `Priority ${result.priorityLevel} — ${result.priorityName}`,
+        text: priorityText(result),
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: `${result.priorityColour.toUpperCase()} · target: ${targetLabel(result.priorityLevel)} · supporting NEWS2 ${result.news2Total}`,
+        text: `${result.priorityColour ? `${result.priorityColour.toUpperCase()} · ` : ''}target: ${targetText(result)} · supporting NEWS2: ${news2Text(result)}`,
         fontSize: 12,
         alignment: 'center' as const,
         color: '#4b5563',
@@ -78,18 +81,28 @@ export function buildPdfDocument(data: AssessmentData, result: TriageResult): TD
           widths: ['*', '*'],
           body: [
             [
-              field('Priority level', `${result.priorityLevel} (${result.priorityName})`),
-              field('Colour', result.priorityColour.toUpperCase())
+              field('Priority level', priorityText(result)),
+              field('Colour', result.priorityColour.toUpperCase() || 'Incomplete')
             ],
             [
-              field('Target to first assessment', targetLabel(result.priorityLevel)),
-              field('Supporting NEWS2 aggregate', String(result.news2Total))
+              field('Target to first assessment', targetText(result)),
+              field('Supporting NEWS2 aggregate', news2Text(result))
             ]
           ]
         },
         layout: 'lightHorizontalLines',
         margin: [0, 0, 0, 16] as [number, number, number, number]
       },
+
+      ...(completenessNote(result)
+        ? [
+            {
+              text: completenessNote(result),
+              color: '#dc2626',
+              margin: [0, 0, 0, 16] as [number, number, number, number]
+            }
+          ]
+        : []),
 
       ...(result.firedDiscriminators.length > 0
         ? [
@@ -123,6 +136,13 @@ export function buildPdfDocument(data: AssessmentData, result: TriageResult): TD
             ],
             [
               field('Presenting complaint', data.complaint.presentingComplaint || 'N/A'),
+              field(
+                'Glasgow Coma Scale',
+                data.vitals.glasgowComaScale === null ? 'N/A' : `${data.vitals.glasgowComaScale}/15`
+              )
+            ],
+            [
+              field('Symptom onset', data.complaint.symptomOnset || 'N/A'),
               field(
                 'Pain score',
                 data.pain.painScore === null ? 'N/A' : `${data.pain.painScore}/10`

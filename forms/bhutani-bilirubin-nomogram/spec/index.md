@@ -78,10 +78,6 @@ Pure function, no I/O. Two independent lookups against tabulated curves.
 TSB tracks at `ageHours`, then band the measured TSB:
 
 ```
-p40 = percentile40(ageHours)
-p75 = percentile75(ageHours)
-p95 = percentile95(ageHours)
-
 riskZone = TSB <  p40 ? 'low'
          : TSB <  p75 ? 'low-intermediate'
          : TSB <  p95 ? 'high-intermediate'
@@ -89,24 +85,59 @@ riskZone = TSB <  p40 ? 'low'
 percentileBand mirrors riskZone (<40 / 40-75 / 75-95 / >=95)
 ```
 
-**(b) Threshold comparison (treatment signal).** Select the phototherapy and
-exchange curves for the infant's gestational band, interpolate at `ageHours`,
-and compare:
+The tracks are those of Bhutani *et al.* 1999, reprinted as Figure 2 of the AAP
+2004 guideline. The source is a figure, not a table, so the values are readings of
+that figure at 4-hour steps from 12 to 148 hours, taken from the open-source
+[biligram](https://github.com/dmr001/biligram) tool and converted with
+1 mg/dL = 17.1 µmol/L. Some anchor points (mg/dL):
+
+| Age (h) | 40th | 75th | 95th |
+| --- | --- | --- | --- |
+| 24 | 4.9 | 6.1 | 7.8 |
+| 48 | 8.6 | 10.8 | 13.2 |
+| 72 | 11.2 | 13.4 | 15.9 |
+| 96 | 12.3 | 15.2 | 17.4 |
+| 120 | 13.2 | 15.8 | 17.7 |
+
+No zone is assigned below 35 weeks' gestation, before 12 hours or after 148 hours:
+the nomogram does not cover them.
+
+**(b) Threshold comparison (treatment signal).** NICE CG98, by gestational age in
+completed weeks and age in hours.
+
+*38 weeks or more* — the NICE threshold table (µmol/L), joined by straight lines:
+
+| Age (h) | 0 | 6 | 12 | 18 | 24 | 30 | 36 | 42 | 48 | 54 | 60 | 66 | 72 | 78 | 84 | 90 | 96+ |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Phototherapy | 100 | 125 | 150 | 175 | 200 | 212 | 225 | 237 | 250 | 262 | 275 | 287 | 300 | 312 | 325 | 337 | 350 |
+| Exchange | 100 | 150 | 200 | 250 | 300 | 350 | 400 | 450 | 450 | 450 | 450 | 450 | 450 | 450 | 450 | 450 | 450 |
+
+*23 to 37 weeks* — the formula behind the NICE treatment threshold graphs:
 
 ```
-phototherapyThreshold = phototherapyCurve(gestationBand)(ageHours)
-exchangeThreshold     = exchangeCurve(gestationBand)(ageHours)
-
-abovePhototherapy = TSB != null && TSB >= phototherapyThreshold
-aboveExchange     = TSB != null && TSB >= exchangeThreshold
+from 72 h:   phototherapy = weeks × 10 − 100      exchange = weeks × 10
+before 72 h: a straight line to that value from 40 (phototherapy) or 80 (exchange) at birth
 ```
 
-- `ageHours` is clamped to the defined nomogram domain (approximately 0–168 h);
-  values outside raise a data-range flag rather than extrapolating.
-- If `ageHours` or `totalSerumBilirubin` is `null`, no zone is assigned and a
-  data-completeness flag is raised.
-- Threshold curves are lower for lower gestational age; the tool never treats a
-  lower-gestation infant against a term curve.
+Below 23 weeks, or from 28 days of age, NICE gives no threshold and none is shown.
+
+A TSB exactly on a line counts as reaching it. The NICE table is headed ">", and
+its measurement recommendations say "at or above"; this form takes the more
+cautious reading.
+
+**(c) Missing inputs.** Age, TSB and gestational age are all needed
+([incomplete assessments](../../../spec/incomplete-assessment/index.md)).
+
+- While one is missing, a low or low-intermediate zone and "below threshold" are
+  withheld, and the result is shown as "Incomplete".
+- A raised result is still shown, marked provisional. The TSB is compared with the
+  highest line the missing input allows (the 38-week line, the 96-hour value), so
+  "at or above" is certain.
+- `abovePhototherapy` and `aboveExchange` are `null` when the comparison is open.
+
+Reference cases: 28 weeks, 96 h, 220 µmol/L is at or above phototherapy (180) and
+below exchange (280). 40 weeks, 48 h, 360 µmol/L is at or above phototherapy (250)
+and below exchange (450).
 
 ## 5. Flagged issues (red flags)
 
@@ -119,18 +150,20 @@ Emitted independently of the zone, each with a priority:
   phototherapy per the gestation-specific chart and repeat TSB.
 - **High-risk zone** (high) — `riskZone == 'high'`: TSB ≥ 95th percentile for
   age; ensure timely re-testing and treatment review.
-- **Rapid rise** (high) — where a prior TSB is available, a rate of rise above
-  the age-appropriate concern (e.g. crossing centiles) suggests haemolysis.
+- **Rapid rise** — not raised: the form does not collect an earlier TSB. NICE
+  treats more than 8.5 µmol/L per hour as rapid.
 - **Early jaundice** (high) — `onsetUnder24Hours`: jaundice within 24 hours is
   pathological until proven otherwise; urgent investigation.
 - **Risk factors present** (medium) — any of the risk-factor flags set: lower the
   effective threshold and reassess sooner.
 - **High-intermediate zone** (medium) — `riskZone == 'high-intermediate'`:
   closer surveillance and earlier re-measurement.
-- **Out-of-range age** (low) — `ageHours` outside the nomogram domain: result not
-  computed; re-check age.
-- **Incomplete assessment** (low) — `ageHours` or `totalSerumBilirubin` missing:
-  no zone assigned; re-measure.
+- **No NICE threshold** (medium) — below 23 weeks, or age outside 0 to 28 days.
+- **Gestation outside the nomogram** (low) — below 35 weeks: no zone assigned.
+- **Out-of-range age** (low) — `ageHours` outside 12–148 h: no zone assigned; the
+  NICE thresholds still apply.
+- **Incomplete assessment** (low) — `ageHours`, `totalSerumBilirubin` or
+  `gestationalAgeWeeks` missing: names what is missing.
 
 ## 6. Inputs and outputs
 
@@ -147,8 +180,10 @@ and time fields default to `null`.
   percentileBand: '<40' | '40-75' | '75-95' | '>=95' | null;
   phototherapyThreshold: number | null;
   exchangeThreshold: number | null;
-  abovePhototherapy: boolean;
-  aboveExchange: boolean;
+  abovePhototherapy: boolean | null; // null: a missing input leaves it open
+  aboveExchange: boolean | null;
+  missingItems: string[];
+  provisional: boolean;              // shown although an input is missing
   firedRiskFactors: FiredRiskFactor[];
   flaggedIssues: FlaggedIssue[];
 }
@@ -198,6 +233,12 @@ the baseline.
 
 ## 10. References
 
+- NICE CG98, *Jaundice in newborn babies under 28 days*:
+  [threshold table](https://www.nice.org.uk/guidance/cg98/chapter/recommendations) and
+  [full guideline](https://www.nice.org.uk/guidance/cg98/evidence/full-guideline-245411821),
+  section 7 (formula for babies under 38 weeks)
+- Bhutani V.K. *et al.* *Pediatrics* 1999; 103(1):6–14
+- American Academy of Pediatrics. *Pediatrics* 2004; 114(1):297–316, Figure 2
 - [`index.md`](../index.md) — form description and risk-zone model
 - [`AGENTS.md`](../AGENTS.md) — agent instructions
 - [`plan.md`](../plan.md) — implementation roadmap

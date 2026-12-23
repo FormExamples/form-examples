@@ -38,7 +38,7 @@ function routineTdmRequest(): ToxicologyRequest {
     primaryIndication: 'therapeutic-drug-monitoring',
     clinicalDetails: 'Stable on lithium for bipolar affective disorder; routine 3-monthly level.',
     suspectedAgent: 'lithium',
-    timeSinceIngestionHours: null,
+    timeSinceIngestionHours: 12,
     deliberateOverdose: false,
     symptomatic: false
   };

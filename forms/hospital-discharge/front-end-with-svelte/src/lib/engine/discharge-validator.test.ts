@@ -244,7 +244,7 @@ describe('Discharge Flagged Issues Detection', () => {
     const data = createCompleteDischarge();
     data.dischargeMedications.reconciliationCompleted = 'no';
     const flags = detectAdditionalFlags(data);
-    expect(flags.some((f) => f.id === 'FLAG-MEDS-001' && f.priority === 'urgent')).toBe(true);
+    expect(flags.some((f) => f.id === 'FLAG-MEDS-001' && f.priority === 'critical')).toBe(true);
   });
 
   it('flags a discharge date before the admission date', () => {
@@ -268,7 +268,7 @@ describe('Discharge Flagged Issues Detection', () => {
     data.dischargeMedications.reconciliationCompleted = 'no'; // urgent
     data.warningSigns.writtenInfoGiven = 'no'; // low
     const flags = detectAdditionalFlags(data);
-    const order = { urgent: 0, high: 1, medium: 2, low: 3 } as const;
+    const order = { critical: 0, high: 1, medium: 2, low: 3 } as const;
     const priorities = flags.map((f) => order[f.priority]);
     const sorted = [...priorities].sort((a, b) => a - b);
     expect(priorities).toEqual(sorted);

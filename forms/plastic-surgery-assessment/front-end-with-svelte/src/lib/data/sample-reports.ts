@@ -56,6 +56,7 @@ function lowRisk(): AssessmentData {
   d.currentCondition = {
     ...d.currentCondition,
     conditionCategory: 'skin-lesion',
+    tissueLoss: 'no',
     functionalImpairment: 'none',
     painLevel: 0,
     cosmeticConcern: 'mild',
@@ -80,6 +81,10 @@ function lowRisk(): AssessmentData {
   d.anaestheticRisk = {
     ...d.anaestheticRisk,
     asaClass: '1',
+    anaestheticComplications: 'no',
+    difficultAirway: 'no',
+    malignantHyperthermiaRisk: 'no',
+    obstructiveSleepApnoea: 'no',
     smokingStatus: 'never',
     alcoholConsumption: 'within-guidelines',
     anaestheticPreference: 'local'
@@ -93,6 +98,17 @@ function lowRisk(): AssessmentData {
     vteRisk: 'low',
     consentDiscussion: 'yes',
     consentFormSigned: 'yes'
+  };
+  d.medicalSurgicalHistory = {
+    ...d.medicalSurgicalHistory,
+    woundHealingProblems: 'no',
+    keloidScarring: 'no',
+    diabetes: 'no',
+    cardiacDisease: 'no',
+    autoimmuneDisease: 'no',
+    bleedingDisorder: 'no',
+    immunosuppressed: 'no',
+    cancerHistory: 'no'
   };
   return d;
 }

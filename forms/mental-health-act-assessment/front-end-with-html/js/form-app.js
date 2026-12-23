@@ -1,6 +1,6 @@
 import { detectFlaggedIssues } from './flags.js';
 import { gradeMentalHealthActAssessment } from './grader.js';
-import { completenessStatusClass, completenessStatusLabel, criterionLabel, emptyAssessment, outcomeLabel, priorityLabel, sectionClassLabel, urgencyClass, urgencyLabel } from './types.js';
+import { completenessStatusClass, completenessStatusLabel, criterionLabel, emptyAssessment, outcomeLabel, priorityLabel, sectionClassLabel, urgencyClass, urgencyDisplay } from './types.js';
 
 // Mental Health Act Assessment — wizard (vanilla JavaScript, no build).
 //
@@ -684,7 +684,7 @@ function renderLiveStatus() {
   const completeness =
     `<span class="risk-badge ${completenessStatusClass(grade.completenessStatus)}">${esc(completenessStatusLabel(grade.completenessStatus))}</span>`;
   const urgency =
-    `<span class="risk-badge ${urgencyClass(grade.urgencyClass)}">${esc(urgencyLabel(grade.urgencyClass))}</span>`;
+    `<span class="risk-badge ${urgencyClass(grade.urgencyClass)}">${esc(urgencyDisplay(grade))}</span>`;
   const present = grade.requiredSignatories.filter((s) => s.present).length;
   const total = grade.requiredSignatories.length;
   return `${completeness} ${urgency} ` +
@@ -786,7 +786,7 @@ function renderReport() {
   } = lastResult;
 
   const signatoryRows = requiredSignatories.length === 0
-    ? `<tr><th scope="row">No statutory signatories required</th><td class="num">—</td></tr>`
+    ? `<tr><th scope="row">${recommendedSectionClass === '' ? 'Not known until a section is recorded' : 'No statutory signatories required'}</th><td class="num">—</td></tr>`
     : requiredSignatories.map((s) => `
       <tr>
         <th scope="row">${esc(s.label)}</th>
@@ -799,7 +799,7 @@ function renderReport() {
     `).join('');
 
   const criteriaRows = criteriaSummary.length === 0
-    ? `<tr><th scope="row">No statutory criteria required</th><td class="num">—</td><td class="num">—</td></tr>`
+    ? `<tr><th scope="row">${recommendedSectionClass === '' ? 'Not known until a section is recorded' : 'No statutory criteria required'}</th><td class="num">—</td><td class="num">—</td></tr>`
     : criteriaSummary.map((c) => `
       <tr>
         <th scope="row">${esc(c.label)}</th>
@@ -846,7 +846,7 @@ function renderReport() {
           <span class="risk-banner-label">Legal-completeness status</span>
           <span class="risk-banner-value">${esc(completenessStatusLabel(completenessStatus))}</span>
         </div>
-        <span class="risk-badge ${urgencyClass(urgency)}">${esc(urgencyLabel(urgency))}</span>
+        <span class="risk-badge ${urgencyClass(urgency)}">Urgency: ${esc(urgencyDisplay(lastResult))}</span>
       </div>
 
       <p><strong>Recommended section:</strong> ${esc(sectionClassLabel(recommendedSectionClass))}</p>
@@ -900,6 +900,7 @@ function submitForm() {
     completenessStatus: grade.completenessStatus,
     recommendedSectionClass: grade.recommendedSectionClass,
     urgencyClass: grade.urgencyClass,
+    provisional: grade.provisional,
     requiredSignatories: grade.requiredSignatories,
     criteriaSummary: grade.criteriaSummary,
     flaggedIssues,

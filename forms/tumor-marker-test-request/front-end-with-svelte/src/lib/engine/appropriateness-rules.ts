@@ -91,7 +91,7 @@ export function appropriatenessBand(score: number): AppropriatenessBand {
 
 /** The result of scoring Axis A. */
 export interface AppropriatenessResult {
-  score: number;
+  score: number | null;
   band: AppropriatenessBand;
   firedRules: FiredRule[];
   mismatchedMarkers: MarkerField[];
@@ -129,14 +129,14 @@ export function scoreAppropriateness(
 
   if (!indication) {
     return {
-      score: 5,
-      band: 'may-be-appropriate',
+      score: null,
+      band: '',
       firedRules: [
         {
           ruleId: 'R-APPROP-INDICATION-UNSPECIFIED',
           axis: 'appropriateness',
           category: 'unspecified',
-          description: 'Primary indication not yet specified — provisional appropriateness.'
+          description: 'Primary indication not yet specified — appropriateness not scored.'
         }
       ],
       mismatchedMarkers: [],

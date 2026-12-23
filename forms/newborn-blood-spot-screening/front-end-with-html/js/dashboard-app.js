@@ -74,7 +74,8 @@ const outcomeBadge = {
 const referralLabels = {
   'urgent': 'Urgent',
   'repeat': 'Repeat',
-  'routine': 'Routine'
+  'routine': 'Routine',
+  '': 'Incomplete'
 };
 
 // ----------------------------------------------------------------------
@@ -227,7 +228,7 @@ function renderTableBody() {
       <td>${esc(row.nhsNumber)}</td>
       <td>${esc(row.babyName)}</td>
       <td><span class="risk-badge ${outcomeBadge[row.overallOutcome] || 'risk-moderate'}">${esc(outcomeLabels[row.overallOutcome] || row.overallOutcome)}</span></td>
-      <td><span class="risk-badge ${row.referralStatus === 'urgent' ? 'risk-critical' : (row.referralStatus === 'repeat' ? 'risk-high' : 'risk-low')}">${esc(referralLabels[row.referralStatus] || row.referralStatus)}</span></td>
+      <td><span class="risk-badge ${row.referralStatus === 'urgent' ? 'risk-critical' : (row.referralStatus === 'repeat' ? 'risk-high' : (row.referralStatus === 'routine' ? 'risk-low' : 'risk-moderate'))}">${esc(referralLabels[row.referralStatus] || row.referralStatus)}</span></td>
       <td><span class="class-cell${row.ageAtSampleDays === null ? ' class-cell-na' : ''}">${esc(ageText)}</span></td>
       <td>
         <span class="flag-badge ${row.sampleAdequate ? 'flag-yes' : 'flag-no'}">

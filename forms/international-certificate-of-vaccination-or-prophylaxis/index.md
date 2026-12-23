@@ -102,17 +102,25 @@ that drives the warning panel on Step 8.
 | Code | Severity | Rule |
 | --- | --- | --- |
 | `VAL001` | error | date of vaccination must not be in the future |
-| `VAL002` | error | validity start must be ≥ vaccination date |
+| `VAL002` | error | validity start must be on or after the vaccination date |
 | `VAL003` | error | yellow fever validity start must be vaccination date + 10 days |
-| `VAL004` | warning | yellow fever validity end is overridden to "lifetime" per 2016 IHR amendment when not set |
+| `VAL004` | warning | yellow fever entry not marked as lifetime; it is still valid for life |
 | `VAL005` | error | manufacturer and batch number must both be present |
-| `VAL006` | error | supervising clinician signature must be handwritten — stamps are not acceptable |
-| `VAL007` | error | official centre stamp must be present |
-| `VAL008` | warning | vaccinee date of birth implies age < 9 months for yellow fever — clinician confirmation required |
-| `VAL009` | warning | vaccinee date of birth implies age > 60 years for yellow fever — clinician confirmation required |
-| `VAL010` | warning | vaccinee declared pregnancy or breastfeeding — yellow fever contraindication |
-| `VAL011` | warning | vaccinee declared immunosuppression — yellow fever contraindication |
-| `VAL012` | error | certificate language must be English or French (IHR Annex 6) plus the issuing country's official language |
+| `VAL006` | error | the supervising clinician's handwritten signature and professional status must both be present; a stamp does not replace the signature |
+| `VAL007` | error | official centre stamp must be marked as applied |
+| `VAL008` | warning | yellow fever: younger than 9 completed months at vaccination |
+| `VAL009` | warning | yellow fever: aged 60 years or over at vaccination |
+| `VAL010` | warning | vaccinee declared pregnancy or breastfeeding |
+| `VAL011` | warning | vaccinee declared immunosuppression |
+| `VAL012` | not automated | certificate must be completed in English or French; the form has no language question and prints in English |
+| `VAL013` | error | any disease other than yellow fever needs a validity end date and cannot be lifetime |
+| `VAL014` | error | a required part of the certificate is blank; the message names it |
+| `VAL015` | error | validity end must not be before validity start |
+| `VAL016` | error | a medical waiver needs a written reason |
+| `VAL017` | warning | yellow fever: pregnancy, breastfeeding (unless sex is male) or immunosuppression not yet asked about |
+
+A certificate with only missing parts is shown as "Incomplete", one with an
+error as "Invalid". See [`spec/index.md`](spec/index.md) §3.
 
 ## Output
 

@@ -45,7 +45,7 @@
       id: 'concernLevel',
       header: 'Concern',
       sortable: true,
-      format: fmt((v: string) => concernLevelLabel(v as never))
+      format: (v) => concernLevelLabel(v as never)
     },
     { id: 'concernScore', header: 'Score', sortable: true },
     {
@@ -77,8 +77,8 @@
     <div>
       <h1 class="text-2xl font-bold text-base-content">Fertility clinician dashboard</h1>
       <p class="mt-1 text-sm text-base-content/70">
-        NICE CG156 concern level and score for assessed patients, computed by the shared engine.
-        Select a row to open the assessment.
+        Concern level and score for assessed patients, computed by the shared engine. Select a row
+        to open the assessment.
       </p>
     </div>
     <a href="/fertility-assessment/fertility-assessments/new" class="button" data-variant="primary">

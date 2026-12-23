@@ -3158,6 +3158,28 @@ components:
           - 'no'
           - ''
           description: Documented history of previous difficult intubation.
+        previousAnaestheticIssues:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has had problems with an anaesthetic before (yes, no, or empty
+            string if unanswered).
+        previousAnaestheticIssuesDetails:
+          type: string
+          description: Details of any earlier problems with an anaesthetic.
+        familyHistoryAnaestheticComplications:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a relative has had complications of an anaesthetic (yes, no, or empty string
+            if unanswered).
+        familyHistoryAnaestheticComplicationsDetails:
+          type: string
+          description: Details of any complications of an anaesthetic in a relative.
         stopbangSnoring:
           type: string
           enum:
@@ -5002,6 +5024,10 @@ components:
       - beard
       - upperLipBiteTest
       - priorDifficultIntubation
+      - previousAnaestheticIssues
+      - previousAnaestheticIssuesDetails
+      - familyHistoryAnaestheticComplications
+      - familyHistoryAnaestheticComplicationsDetails
       - stopbangSnoring
       - stopbangTired
       - stopbangObservedApnoea
@@ -5549,7 +5575,7 @@ components:
           description: 'Scoring instrument the rule belongs to: asa, mallampati, rcri, stopbang, frailty.'
         grade:
           type: string
-          maxLength: 5
+          maxLength: 20
           description: Grade contributed by this rule (e.g. III for ASA).
         category:
           type: string

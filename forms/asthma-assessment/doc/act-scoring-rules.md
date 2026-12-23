@@ -37,6 +37,9 @@ Each item is scored 1-5; total ranges 5-25.
 The 20-point control threshold is supported by Schatz et al. 2006 with
 sensitivity and specificity ≈70-80% against specialist assessment.
 
+This form splits the top category: 25 is "Well controlled" and 20-24 is "Well
+controlled, could be better". With a question unanswered there is no total.
+
 ## Minimal clinically important difference (MCID)
 
 - MCID = **3 points** (Schatz M et al. *J Allergy Clin Immunol*

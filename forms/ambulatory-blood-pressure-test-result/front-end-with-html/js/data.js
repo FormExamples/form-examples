@@ -103,6 +103,18 @@ const sampleReports = [
     abnormalitySeverity: 'none',
     followUpUrgency: 'recommended',
     reportCompletenessPercent: 40,
+    flagCount: 4
+  },
+  {
+    id: 'ABPM-2026-0009',
+    patientName: 'Ingrid Larsen',
+    monitoringType: '24-hour-abpm',
+    reportStatus: 'preliminary',
+    reportedDate: '2026-06-22',
+    resultClassification: '',
+    abnormalitySeverity: '',
+    followUpUrgency: '',
+    reportCompletenessPercent: 60,
     flagCount: 3
   }
 ];

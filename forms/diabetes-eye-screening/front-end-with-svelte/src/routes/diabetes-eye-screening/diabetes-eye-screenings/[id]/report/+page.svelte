@@ -4,10 +4,11 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
-    outcomeLabel,
+    noWorstGrade,
+    outcomeDisplay,
     outcomeColor,
     referralLabel,
-    recallIntervalLabel,
+    recallIntervalDisplay,
     retinopathyLabel,
     maculopathyLabel,
     photocoagulationLabel,
@@ -57,15 +58,15 @@
   const outcomeRows = $derived(
     result
       ? [
-          { label: 'Recall interval', value: recallIntervalLabel(result.recallIntervalMonths) },
-          { label: 'Referral', value: referralLabel(result.referral) || 'N/A' },
+          { label: 'Recall interval', value: recallIntervalDisplay(result) },
+          { label: 'Referral', value: referralLabel(result.referral) },
           {
             label: 'Worst-eye retinopathy',
-            value: retinopathyLabel(result.worstRetinopathy) || result.worstRetinopathy
+            value: retinopathyLabel(result.worstRetinopathy) || noWorstGrade(result.status)
           },
           {
             label: 'Worst-eye maculopathy',
-            value: maculopathyLabel(result.worstMaculopathy) || result.worstMaculopathy
+            value: maculopathyLabel(result.worstMaculopathy) || noWorstGrade(result.status)
           },
           { label: 'Any eye ungradable', value: result.anyUngradable ? 'Yes' : 'No' }
         ]
@@ -96,9 +97,9 @@
   <main class="mx-16 px-4 py-6">
     <!-- Outcome banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {outcomeColor(result.recallPathway)}">
-      <div class="text-3xl font-bold">{outcomeLabel(result.recallPathway)}</div>
+      <div class="text-3xl font-bold">{outcomeDisplay(result)}</div>
       <div class="mt-2 text-sm font-semibold">
-        {referralLabel(result.referral)} · {recallIntervalLabel(result.recallIntervalMonths)} · {statusLabel(
+        {referralLabel(result.referral)} · {recallIntervalDisplay(result)} · {statusLabel(
           result.status
         )}
       </div>
@@ -142,8 +143,7 @@
       {:else if result.status === 'incomplete'}
         <p class="text-sm text-base-content/80">
           This record is <strong>incomplete</strong>: an eye is missing its R or M grade and is not
-          marked ungradable. Complete the outstanding grade(s) so the outcome does not understate
-          risk.
+          marked ungradable. The outcome is given when every eye has its grades.
         </p>
       {:else}
         <p class="text-sm text-base-content/80">

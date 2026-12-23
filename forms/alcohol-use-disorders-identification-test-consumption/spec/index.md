@@ -54,50 +54,62 @@ A single logical assessment record. Fields default to `''` (text/enum) or `null`
 | `heavyEpisodeFrequency` | numeric (0–4) | Q3 — frequency of ≥ 6/≥ 8 units in one session |
 
 **Derived (never stored as input).** `frequencyOfDrinkingPoint`,
-`typicalQuantityPoint`, `heavyEpisodeFrequencyPoint`, `auditcScore`, `riskBand`,
-`firedItems[]`, `flaggedIssues[]`.
+`typicalQuantityPoint`, `heavyEpisodeFrequencyPoint`, `auditcScore`, `minimumScore`, `riskBand`,
+`provisional`, `positiveScreen`, `firedItems[]`, `flaggedIssues[]`.
 
 ## 4. Grading algorithm
 
-Pure function, no I/O. Each item contributes its own 0–4 point value:
+Pure function, no I/O. Each answered item contributes its own 0–4 point value.
+An incomplete screen follows
+[`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md):
 
 ```
-frequencyOfDrinkingPoint   = frequencyOfDrinking   != null ? frequencyOfDrinking   : 0
-typicalQuantityPoint       = typicalQuantity       != null ? typicalQuantity       : 0
-heavyEpisodeFrequencyPoint = heavyEpisodeFrequency != null ? heavyEpisodeFrequency : 0
+point(item)  = the 0–4 answer, or null when unanswered
+               (Q2 and Q3 score 0 when Q1 = 0 and they are blank)
 
-auditcScore = frequencyOfDrinkingPoint + typicalQuantityPoint + heavyEpisodeFrequencyPoint  // 0..12
+minimumScore = sum of the answered points                    // 0..12
+maximumScore = minimumScore + 4 × number of unanswered items
+auditcScore  = minimumScore when every item is answered, else null
 
-riskBand =
-    auditcScore >= 11 ? 'possible-dependence'
-  : auditcScore >=  8 ? 'higher'
-  : auditcScore >=  5 ? 'increasing'
-  :                     'lower'
+band(score) =
+    score >= 11 ? 'possible-dependence'
+  : score >=  8 ? 'higher'
+  : score >=  5 ? 'increasing'
+  :               'lower'
+
+riskBand       = '' if an item is unanswered and band(minimumScore) = 'lower'
+                 else band(minimumScore)
+provisional    = riskBand != '' and band(maximumScore) != riskBand
+positiveScreen = minimumScore >= 5 → true; else null if an item is unanswered,
+                 else false
 ```
 
-- The positive-screen threshold is `auditcScore >= 5` (UK default cut for both
-  sexes). The optional sex-specific cut (≥ 4 for women) is recorded in
-  §5 as an additional flag, not applied to the default band.
-- A missing item input contributes 0 points for that item and raises a
-  data-completeness flag — the total can understate risk.
-- If Q1 = 0 (Never) a lifetime abstainer would answer 0 throughout; the engine
-  does not special-case this beyond the additive sum.
+- The bands and the positive-screen threshold (`>= 5` for both sexes) are those of
+  the UK government AUDIT-C sheet. The optional sex-specific cut (≥ 4 for women) is
+  recorded in §5 as an additional flag, not applied to the default band.
+- An unanswered item is never scored as 0. A withheld band is shown as
+  "Incomplete"; a provisional band is shown as "At least: …".
+- **Published exception.** The AUDIT skips Q2 and Q3 when Q1 is "Never" (WHO
+  interview version), so blank answers there score 0 and the screen is complete.
 
 ## 5. Flagged issues (red flags)
 
 Emitted independently of the total, each with a priority:
 
-- **Positive screen** (high) — `auditcScore >= 5`: increasing- or higher-risk
+The score flags use `minimumScore`, so an unanswered item never hides a positive
+screen; their text then says "at least".
+
+- **Positive screen** (high) — `minimumScore >= 5`: increasing- or higher-risk
   drinking; complete the full 10-item AUDIT and deliver a brief intervention.
-- **Possible dependence** (high) — `auditcScore >= 11`: complete the full AUDIT;
+- **Possible dependence** (high) — `minimumScore >= 11`: complete the full AUDIT;
   consider referral to specialist alcohol services.
 - **Heavy episodic drinking** (medium) — `heavyEpisodeFrequency >= 3` (weekly or
   more): binge pattern; advise on single-session harm.
 - **Sex-specific low-cut positive** (low) — `sex == 'female'` and
-  `auditcScore == 4`: below the default cut but at or above the female-specific
+  `minimumScore == 4`: below the default cut but at or above the female-specific
   cut; consider brief advice.
-- **Incomplete assessment** (low) — any of the three item inputs missing: score
-  may understate risk; re-administer.
+- **Incomplete assessment** (low) — any item unanswered (and not skipped):
+  names the items; answer them before reassuring the patient.
 
 ## 6. Inputs and outputs
 
@@ -109,11 +121,14 @@ and time fields default to `null`.
 
 ```ts
 {
-  frequencyOfDrinkingPoint: 0 | 1 | 2 | 3 | 4;
-  typicalQuantityPoint: 0 | 1 | 2 | 3 | 4;
-  heavyEpisodeFrequencyPoint: 0 | 1 | 2 | 3 | 4;
-  auditcScore: number; // 0..12
-  riskBand: 'lower' | 'increasing' | 'higher' | 'possible-dependence';
+  frequencyOfDrinkingPoint: 0 | 1 | 2 | 3 | 4 | null;   // null = unanswered
+  typicalQuantityPoint: 0 | 1 | 2 | 3 | 4 | null;
+  heavyEpisodeFrequencyPoint: 0 | 1 | 2 | 3 | 4 | null;
+  auditcScore: number | null; // 0..12; null while incomplete
+  minimumScore: number;       // lowest total still possible
+  riskBand: 'lower' | 'increasing' | 'higher' | 'possible-dependence' | '';
+  provisional: boolean;
+  positiveScreen: boolean | null;
   firedItems: FiredItem[];
   flaggedIssues: FlaggedIssue[];
 }
@@ -164,6 +179,10 @@ the baseline.
 ## 10. References
 
 - [`index.md`](../index.md) — form description and scoring details
+- UK government, [*Alcohol use screening tests*](https://www.gov.uk/government/publications/alcohol-use-screening-tests):
+  AUDIT-C sheet (item options, bands, positive screen at 5 or more)
+- WHO AUDIT, interview version, [reproduced by bpac NZ](https://bpac.org.nz/magazine/2010/june/docs/addiction_all_screening_tools_web.pdf)
+  (skip after "Never")
 - [`AGENTS.md`](../AGENTS.md) — agent instructions
 - [`plan.md`](../plan.md) — implementation roadmap
 - [`tasks.md`](../tasks.md) — task tracking

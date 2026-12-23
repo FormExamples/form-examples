@@ -5,15 +5,15 @@ CREATE TABLE gynecology_assessment.grade (
     deleted_at TIMESTAMPTZ DEFAULT NULL,
     assessment_id UUID NOT NULL UNIQUE
         REFERENCES gynecology_assessment.assessment(id) ON DELETE CASCADE,
-    severity_level VARCHAR(10) NOT NULL DEFAULT 'mild'
-        CHECK (severity_level IN ('mild', 'moderate', 'severe')),
-    total_symptom_score INTEGER NOT NULL DEFAULT 0
+    severity_level VARCHAR(10) NOT NULL DEFAULT ''
+        CHECK (severity_level IN ('minimal', 'mild', 'moderate', 'severe', '')),
+    total_symptom_score INTEGER
         CHECK (total_symptom_score >= 0),
-    menstrual_domain_score INTEGER NOT NULL DEFAULT 0
+    menstrual_domain_score INTEGER
         CHECK (menstrual_domain_score >= 0),
-    pelvic_symptom_score INTEGER NOT NULL DEFAULT 0
+    pelvic_symptom_score INTEGER
         CHECK (pelvic_symptom_score >= 0),
-    urogenital_symptom_score INTEGER NOT NULL DEFAULT 0
+    urogenital_symptom_score INTEGER
         CHECK (urogenital_symptom_score >= 0),
     graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
@@ -26,15 +26,15 @@ CREATE TRIGGER trigger_grade_updated_at
 COMMENT ON TABLE gynecology_assessment.grade IS
     'Computed gynaecological symptom severity result based on frequency, intensity, and clinical significance. One-to-one child of assessment.';
 COMMENT ON COLUMN gynecology_assessment.grade.severity_level IS
-    'Overall severity classification: mild, moderate, or severe.';
+    'Overall severity classification: minimal, mild, moderate, or severe. Empty while an answer it needs is missing.';
 COMMENT ON COLUMN gynecology_assessment.grade.total_symptom_score IS
-    'Composite symptom severity score across all domains.';
+    'Composite symptom severity score across all domains. Null while an answer it needs is missing.';
 COMMENT ON COLUMN gynecology_assessment.grade.menstrual_domain_score IS
-    'Sub-score for menstrual symptoms.';
+    'Sub-score for menstrual symptoms. Null while an answer it needs is missing.';
 COMMENT ON COLUMN gynecology_assessment.grade.pelvic_symptom_score IS
-    'Sub-score for pelvic pain and prolapse symptoms.';
+    'Sub-score for pelvic pain and prolapse symptoms. Null while an answer it needs is missing.';
 COMMENT ON COLUMN gynecology_assessment.grade.urogenital_symptom_score IS
-    'Sub-score for urogenital and vulval symptoms.';
+    'Sub-score for urogenital and vulval symptoms. Null while an answer it needs is missing.';
 COMMENT ON COLUMN gynecology_assessment.grade.graded_at IS
     'Timestamp when the grading was computed.';
 

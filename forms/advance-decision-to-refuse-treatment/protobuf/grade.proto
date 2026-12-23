@@ -7,9 +7,10 @@ package form_examples.advance_decision_to_refuse_treatment;
 
 enum GradeValidityLevelEnum {
   VALIDITYLEVEL_UNSPECIFIED = 0;
-  VALIDITYLEVEL_VALID = 1;  // valid
-  VALIDITYLEVEL_INVALID = 2;  // invalid
-  VALIDITYLEVEL_INCOMPLETE = 3;  // incomplete
+  VALIDITYLEVEL_DRAFT = 1;  // draft
+  VALIDITYLEVEL_COMPLETE = 2;  // complete
+  VALIDITYLEVEL_VALID = 3;  // valid
+  VALIDITYLEVEL_INVALID = 4;  // invalid
 }
 
 message Grade {

@@ -21,6 +21,7 @@ pub struct Params {
     #[serde(default)]
     pub state_code: Option<String>,
     #[serde(default)]
+    #[validate(length(max = TEXT_MAX))]
     pub phone: Option<String>,
     #[serde(default)]
     pub capacity_confirmed: Option<String>,
@@ -31,6 +32,7 @@ pub struct Params {
     #[serde(default)]
     pub agent_age: Option<i32>,
     #[serde(default)]
+    #[validate(length(max = TEXT_MAX))]
     pub agent_phone: Option<String>,
     #[serde(default)]
     pub agent_is_health_care_provider: Option<String>,
@@ -41,10 +43,13 @@ pub struct Params {
     #[serde(default)]
     pub agent_accepted: Option<String>,
     #[serde(default)]
+    #[validate(length(max = TEXT_MAX))]
     pub successor1_name: Option<String>,
     #[serde(default)]
+    #[validate(length(max = TEXT_MAX))]
     pub successor1_phone: Option<String>,
     #[serde(default)]
+    #[validate(length(max = TEXT_MAX))]
     pub successor2_name: Option<String>,
     #[serde(default)]
     pub effective_when: Option<String>,
@@ -73,14 +78,17 @@ pub struct Params {
     #[serde(default)]
     pub polst_status: Option<String>,
     #[serde(default)]
+    #[validate(length(max = TEXT_MAX))]
     pub wishes_note: Option<String>,
     #[serde(default)]
+    #[validate(custom(function = "plausible_date"))]
     pub signature_date: Option<Date>,
     #[serde(default)]
     pub execution_method: Option<String>,
     #[serde(default)]
     pub witnesses_present: Option<String>,
     #[serde(default)]
+    #[validate(length(max = TEXT_MAX))]
     pub witness1_name: Option<String>,
     #[serde(default)]
     pub witness1_is_relative: Option<String>,
@@ -91,6 +99,7 @@ pub struct Params {
     #[serde(default)]
     pub witness1_is_provider: Option<String>,
     #[serde(default)]
+    #[validate(length(max = TEXT_MAX))]
     pub witness2_name: Option<String>,
     #[serde(default)]
     pub witness2_is_relative: Option<String>,
@@ -101,6 +110,7 @@ pub struct Params {
     #[serde(default)]
     pub witness2_is_provider: Option<String>,
     #[serde(default)]
+    #[validate(length(max = TEXT_MAX))]
     pub notary_name: Option<String>,
     #[serde(default)]
     pub principal_in_skilled_nursing_facility: Option<String>,

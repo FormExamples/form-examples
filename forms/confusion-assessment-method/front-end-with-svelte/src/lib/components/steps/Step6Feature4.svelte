@@ -1,5 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
+  import { camRules } from '#lib/engine/cam-rules.js';
   import { featureStateLabel } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Field from '@lilydesignsystem/svelte-headless/Field';
@@ -13,9 +14,11 @@
     { value: 'present', label: 'Present' },
     { value: 'absent', label: 'Absent' }
   ];
+  // The rule also reads the observed level and, for CAM-ICU, the RASS.
+  const positive = $derived(camRules[3].evaluate(assessment.data));
   const isIcu = $derived(ctx.camVariant === 'cam-icu');
   const pillColor = $derived(
-    f.alteredConsciousness === 'present'
+    positive
       ? 'bg-error text-error-content border-error'
       : 'bg-base-300 text-base-content border-base-300'
   );
@@ -79,7 +82,7 @@
 
   <Field label="Feature 4 status">
     <span class="inline-block rounded-full border px-3 py-1 text-sm font-bold {pillColor}">
-      {featureStateLabel(f.alteredConsciousness)}
+      {featureStateLabel(positive === null ? '' : positive ? 'present' : 'absent')}
     </span>
   </Field>
 </Fieldset>

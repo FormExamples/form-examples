@@ -3,7 +3,13 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import { severityLabel, severityColor, scoreBandLabel, calculateAge } from '#lib/engine/utils.js';
+  import {
+    overallSeverityDisplay,
+    severityLabel,
+    severityColor,
+    scoreBandLabel,
+    calculateAge
+  } from '#lib/engine/utils.js';
   import { Button } from '@lilydesignsystem/svelte-headless';
 
   const id = $derived(page.params.id ?? 'new');
@@ -39,7 +45,6 @@
   }
 
   const priorityColor: Record<string, string> = {
-    urgent: 'bg-error text-error-content border-error',
     high: 'bg-error text-error-content border-error',
     medium: 'bg-warning text-warning-content border-warning',
     low: 'bg-base-300 text-base-content border-base-300'
@@ -76,7 +81,7 @@
   <main class="mx-16 px-4 py-6">
     <!-- Overall severity banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {severityColor(result.overallSeverity)}">
-      <div class="text-3xl font-bold">{severityLabel(result.overallSeverity)}</div>
+      <div class="text-3xl font-bold">{overallSeverityDisplay(result)}</div>
       <div class="mt-2 text-sm">
         {#if result.lowestScore === null}
           No standardised scores entered

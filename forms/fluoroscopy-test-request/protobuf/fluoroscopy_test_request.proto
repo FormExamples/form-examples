@@ -86,9 +86,10 @@ message FluoroscopyTestRequest {
   bool contrast_allergy = 17;  // BOOLEAN
   bool aspiration_risk = 18;  // BOOLEAN
   bool diabetes = 19;  // BOOLEAN
-  FluoroscopyTestRequestUrgencyEnum urgency = 20;  // VARCHAR(15)
-  string ir_me_r_justification = 21;  // VARCHAR(1000) — max 1000 chars
-  string supervising_consultant = 22;  // VARCHAR(255) — max 255 chars
-  string requester_contact = 23;  // VARCHAR(255) — max 255 chars
-  string notes = 24;  // VARCHAR(1000) — max 1000 chars
+  bool screen_complete = 20;  // BOOLEAN
+  FluoroscopyTestRequestUrgencyEnum urgency = 21;  // VARCHAR(15)
+  string ir_me_r_justification = 22;  // VARCHAR(1000) — max 1000 chars
+  string supervising_consultant = 23;  // VARCHAR(255) — max 255 chars
+  string requester_contact = 24;  // VARCHAR(255) — max 255 chars
+  string notes = 25;  // VARCHAR(1000) — max 1000 chars
 }

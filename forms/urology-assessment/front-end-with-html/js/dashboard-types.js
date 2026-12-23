@@ -9,7 +9,7 @@
  * IPSS symptom severity labels — match the strings emitted by the scoring
  * engine. Used both as filter values and as the badge label.
  *
- * @typedef {'Mild' | 'Moderate' | 'Severe'} SymptomSeverity
+ * @typedef {'Mild' | 'Moderate' | 'Severe' | ''} SymptomSeverity
  */
 
 /**
@@ -28,7 +28,7 @@
  * @property {string} id                       - UUID of the assessment record
  * @property {string} nhsNumber                - NHS number, formatted "NNN NNN NNNN"
  * @property {string} patientName              - "Surname, Given" display name
- * @property {number} ipssScore                - IPSS total score, 0-35
+ * @property {number|null} ipssScore           - IPSS total score, 0-35; null when incomplete
  * @property {SymptomSeverity} symptomSeverity - IPSS severity category
  * @property {string} psaLevel                 - PSA level in ng/mL (string for one-decimal display)
  * @property {ReferralUrgency} referralUrgency - Referral urgency band

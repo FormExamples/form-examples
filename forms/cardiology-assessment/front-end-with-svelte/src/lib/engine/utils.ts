@@ -1,4 +1,4 @@
-import type { CCSClass, NYHAClass, RiskLevel } from './types';
+import type { CCSClass, GradingResult, NYHAClass, RiskLevel } from './types';
 
 /** Calculate BMI from weight (kg) and height (cm). Returns null if inputs are invalid. */
 export function calculateBMI(weightKg: number | null, heightCm: number | null): number | null {
@@ -96,7 +96,17 @@ export function riskLevelLabel(risk: RiskLevel): string {
       return 'High Risk';
     case 'critical':
       return 'Critical Risk';
+    default:
+      return 'Incomplete';
   }
+}
+
+/** The overall risk as shown. One that unanswered items can still raise is "at least". */
+export function riskText(grade: Pick<GradingResult, 'overallRisk' | 'provisional'>): string {
+  const label = riskLevelLabel(grade.overallRisk);
+  return grade.provisional && grade.overallRisk !== 'critical'
+    ? `At least ${label.toLowerCase()}`
+    : label;
 }
 
 /** Cardiology classification label (used by Badge component). */
@@ -142,5 +152,7 @@ export function riskLevelColor(risk: RiskLevel): string {
       return 'bg-warning text-warning-content border-warning';
     case 'critical':
       return 'bg-error text-error-content border-error';
+    default:
+      return 'bg-base-300 text-base-content border-base-300';
   }
 }

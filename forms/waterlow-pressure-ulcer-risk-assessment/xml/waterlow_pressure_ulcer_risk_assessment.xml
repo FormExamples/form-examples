@@ -16,12 +16,15 @@
 <age_band>14-49</age_band>
 <sex>female</sex>
 <build_weight_for_height>average</build_weight_for_height>
-<skin_type>healthy</skin_type>
+<skin_type>standard</skin_type>
 <continence>complete-catheterised</continence>
-<mobility>fully-mobile</mobility>
-<tissue_malnutrition>none</tissue_malnutrition>
+<mobility></mobility>
+<recent_weight_loss>no</recent_weight_loss>
+<weight_loss_amount>0-5-to-5-kg</weight_loss_amount>
+<eating_poorly>no</eating_poorly>
+<tissue_malnutrition></tissue_malnutrition>
 <neurological_deficit>none</neurological_deficit>
-<major_surgery_trauma>none</major_surgery_trauma>
+<major_surgery_trauma>Example procedure</major_surgery_trauma>
 <medication>none</medication>
 <existing_pressure_damage>no</existing_pressure_damage>
 <clinical_note>Example Hospital</clinical_note>

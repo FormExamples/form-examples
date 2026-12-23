@@ -1,9 +1,9 @@
 # QRISK3 equation summary
 
-This form implements a *simplified* QRISK3-inspired point system. The real
-QRISK3 algorithm is a fractional-polynomial Cox proportional-hazards model
-with sex-stratified coefficients. The full source is published by the
-QResearch group and ClinRisk Ltd under an open licence.
+This form does not calculate QRISK3. It records the inputs and points to the
+calculator at <https://qrisk.org>. The real QRISK3 algorithm is a
+fractional-polynomial Cox proportional-hazards model with sex-stratified
+coefficients. This page describes it for reference.
 
 ## Authoritative sources
 
@@ -62,17 +62,11 @@ the official source directly when implementing the real model.
 | SBP SD | continuous | mmHg |
 | TC/HDL ratio | continuous | unitless |
 
-## What this form's simplified scoring does
+## What this form does
 
-The form computes a point total from the inputs above using a transparent
-linear weighting (documented in AGENTS.md "Risk factor point contributions"
-section) and maps the total to a 10-year risk percentage. This is
-adequate for prototype demonstration and is **explicitly identified in the
-UI as a teaching implementation** rather than QRISK3.
-
-For production use, integrate the QRISK3 algorithm via
-<https://qrisk.org/src.php> (C source under GNU GPL/AGPL hybrid licence —
-see ClinRisk licence page) or use the validated QRISK3 web calculator.
+The form records the inputs above, except SLE, and names those still needed. It
+shows no percentage. The QRISK3 source is licensed by ClinRisk Ltd; whether to
+integrate it is a decision for the maintainer.
 
 ## References
 

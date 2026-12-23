@@ -13,7 +13,7 @@ export type CareSetting =
 export type AgeBand = '18-39' | '40-64' | '65-74' | '75-84' | '85-plus' | '';
 export type Sex = 'female' | 'male' | 'intersex' | 'unknown' | '';
 export type YesNo = 'yes' | 'no' | '';
-export type Classification = 'hypocalcaemia' | 'normal' | 'hypercalcaemia' | 'unknown';
+export type Classification = 'hypocalcaemia' | 'normal' | 'hypercalcaemia' | '';
 export type Priority = 'high' | 'medium' | 'low';
 
 /** Step 1 — assessment context. */

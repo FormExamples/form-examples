@@ -249,3 +249,33 @@ describe('Additional Flags Detection', () => {
     expect(priorities).toEqual(sortedPriorities);
   });
 });
+
+describe('unanswered questions', () => {
+  it('withholds low and the score while blood pressure is not recorded, and names it', () => {
+    const d = createHealthyPatient();
+    d.vitalSigns.bloodPressureSystolic = null;
+    const result = calculateRisk(d);
+    expect(result).toMatchObject({ riskScore: null, riskLevel: '', provisional: false });
+    const flag = detectAdditionalFlags(d).find((f) => f.id === 'FLAG-INCOMPLETE-001');
+    expect(flag?.message).toContain('Not yet answered: systolic blood pressure.');
+  });
+
+  it('asks about fetal movements only from 24 weeks', () => {
+    const d = createHealthyPatient();
+    d.currentSymptoms.reducedFetalMovement = '';
+    expect(calculateRisk(d).riskLevel).toBe('');
+    d.pregnancyDetails.gestationalWeeks = 20;
+    expect(calculateRisk(d).riskLevel).toBe('low');
+  });
+
+  it('shows a higher level at once, marked provisional', () => {
+    const d = createHealthyPatient();
+    d.medicalHistory.hypertension = 'yes';
+    d.vitalSigns.bmi = null;
+    expect(calculateRisk(d)).toMatchObject({
+      riskScore: 3,
+      riskLevel: 'moderate',
+      provisional: true
+    });
+  });
+});

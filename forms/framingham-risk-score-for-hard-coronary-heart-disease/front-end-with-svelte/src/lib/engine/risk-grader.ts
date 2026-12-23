@@ -1,32 +1,37 @@
-import type { AssessmentData, FiredRule, RiskLevel } from './types';
+import type { AssessmentData, FiredRule, RiskCategory } from './types';
 import { allRules } from './risk-rules';
-import { calculateFraminghamRisk, isLikelyDraft } from './utils';
+import { calculateFraminghamRisk, lowestPossibleRisk, missingItems } from './utils';
+
+/** What `calculateRisk` works out, before flags and a timestamp are added. */
+export interface RiskResult {
+  riskCategory: RiskCategory;
+  provisional: boolean;
+  tenYearRiskPercent: number | null;
+  missingItems: string[];
+  firedRules: FiredRule[];
+}
+
+function categoryFor(percent: number): RiskCategory {
+  if (percent < 10.0) return 'low';
+  if (percent < 20.0) return 'intermediate';
+  return 'high';
+}
 
 /**
- * Pure function: evaluates all risk rules against assessment data.
- * Returns the risk level, 10-year risk percentage, and fired rules.
- * If age and sex are missing, returns "draft" status.
+ * While an item is unanswered there is no percentage. The category is then the
+ * lowest one still possible: withheld ('') if that is low, otherwise shown as
+ * provisional, because the answers so far already reach it.
  */
-export function calculateRisk(data: AssessmentData): {
-  riskCategory: RiskLevel;
-  tenYearRiskPercent: number;
-  firedRules: FiredRule[];
-} {
-  // Check if draft (age and sex missing)
-  if (isLikelyDraft(data)) {
-    return { riskCategory: 'draft', tenYearRiskPercent: 0, firedRules: [] };
-  }
+export function calculateRisk(data: AssessmentData): RiskResult {
+  const exact = calculateFraminghamRisk(data);
+  const percent = Math.round((exact ?? lowestPossibleRisk(data)) * 10) / 10;
+  const lowest = categoryFor(percent);
+  const provisional = exact === null && lowest !== 'low';
+  const riskCategory = exact === null && lowest === 'low' ? '' : lowest;
 
-  // Calculate 10-year risk using Framingham Cox regression
-  const rawRisk = calculateFraminghamRisk(data);
-
-  // Round to 1 decimal place
-  const tenYearRiskPercent = Math.round(rawRisk * 10) / 10;
-
-  // Fire rules
   const firedRules: FiredRule[] = [];
   for (const rule of allRules()) {
-    if (rule.evaluate(data, tenYearRiskPercent)) {
+    if (rule.evaluate(data, { riskCategory, provisional })) {
       firedRules.push({
         id: rule.id,
         category: rule.category,
@@ -36,15 +41,11 @@ export function calculateRisk(data: AssessmentData): {
     }
   }
 
-  // Determine risk category from 10-year risk
-  let riskCategory: RiskLevel;
-  if (tenYearRiskPercent < 10.0) {
-    riskCategory = 'low';
-  } else if (tenYearRiskPercent < 20.0) {
-    riskCategory = 'intermediate';
-  } else {
-    riskCategory = 'high';
-  }
-
-  return { riskCategory, tenYearRiskPercent, firedRules };
+  return {
+    riskCategory,
+    provisional,
+    tenYearRiskPercent: exact === null ? null : percent,
+    missingItems: missingItems(data),
+    firedRules
+  };
 }

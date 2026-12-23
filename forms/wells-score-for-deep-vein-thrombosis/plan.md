@@ -40,5 +40,5 @@ JSON-API back-end — plus `CHANGELOG.md` and `examples/`.
 - The two-level band (≥ 2 likely / ≤ 1 unlikely) drives the recommended
   investigation and is the primary NICE pathway; the three-level band
   (low / moderate / high) is recorded for continuity with the original rule.
-- A blank criterion scores 0 and raises a data-completeness flag — the total can
-  understate or overstate probability, so completeness matters.
+- A blank criterion has no points. While one is blank, "DVT unlikely" is withheld
+  ("Incomplete") and a data-completeness flag names the gaps.

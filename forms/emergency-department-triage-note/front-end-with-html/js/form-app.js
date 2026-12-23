@@ -1,6 +1,6 @@
-import { detectFlaggedIssues } from './flags.js';
 import { triage } from './grader.js';
-import { acvpuLabel, ageBandLabel, arrivalModeLabel, careSettingLabel, emptyAssessment, onOxygenLabel, priorityClass, priorityLabel, priorityName, sexLabel, targetLabel } from './types.js';
+import { completenessNote, news2Text, noDiscriminatorText, priorityText, targetText } from './result-text.js';
+import { acvpuLabel, ageBandLabel, arrivalModeLabel, careSettingLabel, emptyAssessment, onOxygenLabel, priorityClass, priorityLabel, sexLabel } from './types.js';
 
 // Emergency Department Triage Note — first-contact triage wizard
 // (vanilla JavaScript, no build).
@@ -434,11 +434,11 @@ function renderStep3() {
   card.appendChild(selectInput({
     label: 'Age band',
     section: 'identification', field: 'ageBand',
-    hint: 'Paediatric red-flag discriminators apply for children; paediatric early-warning scoring (PEWS) is out of scope.',
+    hint: 'Adult NEWS2 is not applied under 16. Score a paediatric early-warning chart (PEWS) separately.',
     options: [
-      { value: 'paediatric', label: 'Paediatric' },
-      { value: 'adult', label: 'Adult' },
-      { value: 'older-adult', label: 'Older adult' }
+      { value: 'paediatric', label: 'Paediatric (under 16)' },
+      { value: 'adult', label: 'Adult (16 to 64)' },
+      { value: 'older-adult', label: 'Older adult (65 or over)' }
     ]
   }));
   card.appendChild(selectInput({
@@ -481,7 +481,7 @@ function renderStep5() {
   const card = sectionCard({
     stepNumber: 5,
     title: 'Vital signs',
-    description: 'Triage observations. These feed the supporting NEWS2 aggregate; missing values never lower the category.'
+    description: 'Triage observations. From the age of 16 these feed the supporting NEWS2 aggregate. A category of Standard or Non-urgent needs all of them.'
   });
   card.appendChild(textInput({
     label: 'Respiratory rate',
@@ -532,7 +532,7 @@ function renderStep5() {
     label: 'Glasgow Coma Scale (optional)',
     section: 'vitals', field: 'glasgowComaScale',
     type: 'number', min: 3, max: 15, step: 1, unit: '/15',
-    hint: 'Optional supporting disability finding (3–15).'
+    hint: 'Optional (3–15). 8 or less is Immediate; 9 to 14 is Very urgent.'
   }));
   card.appendChild(readOnlyReadout({
     label: 'Supporting NEWS2 aggregate',
@@ -608,9 +608,7 @@ function renderStep8() {
 
 function renderNews2Readout() {
   const r = triage(state);
-  const red = r.news2AnyParameterThree
-    ? ` <span class="flag-priority flag-high">RED SCORE</span>` : '';
-  return `<strong>${r.news2Total}</strong> aggregate${red}` +
+  return `<strong>${esc(news2Text(r))}</strong>` +
     `<br><span class="muted">Supports, but does not replace, the MTS category.</span>`;
 }
 
@@ -626,10 +624,11 @@ function renderPainReadout() {
 
 function renderLiveScore() {
   const r = triage(state);
-  const badge =
-    `<span class="risk-badge ${priorityClass(r.priorityLevel)}">${esc(r.priorityColour.toUpperCase())} · ${esc(r.priorityName)}</span>`;
-  return `<strong>Level ${r.priorityLevel}</strong> ${badge}` +
-    `<br><span class="muted">Target: ${esc(targetLabel(r.priorityLevel))} · NEWS2 ${r.news2Total}</span>`;
+  const colour = r.priorityColour ? `${r.priorityColour.toUpperCase()} · ` : '';
+  const note = completenessNote(r);
+  return `<span class="risk-badge ${priorityClass(r.priorityLevel)}">${esc(colour + priorityText(r))}</span>` +
+    `<br><span class="muted">Target: ${esc(targetText(r))} · NEWS2: ${esc(news2Text(r))}</span>` +
+    (note ? `<br><span class="muted">${esc(note)}</span>` : '');
 }
 
 function refreshLiveScore() {
@@ -727,11 +726,7 @@ function renderReport() {
   const out = document.getElementById('report');
   if (!out) return;
 
-  const {
-    subscores, news2Total, news2AnyParameterThree, firedDiscriminators,
-    priorityLevel, priorityColour, priorityName: pName, complete,
-    flaggedIssues, timestamp
-  } = lastResult;
+  const { subscores, firedDiscriminators, priorityLevel, priorityColour, flaggedIssues, timestamp } = lastResult;
 
   const s = state;
   const fmt = (v, unit) => (v === null || v === '' || v === undefined)
@@ -747,7 +742,8 @@ function renderReport() {
     ['Systolic blood pressure', fmt(s.vitals.systolicBp, 'mmHg'), subscores.systolicBp],
     ['Pulse', fmt(s.vitals.pulse, 'beats/min'), subscores.pulse],
     ['Consciousness (ACVPU)', acvpuLabel(s.vitals.consciousnessAcvpu) || 'Not recorded', subscores.consciousness],
-    ['Temperature', fmt(s.vitals.temperature, '°C'), subscores.temperature]
+    ['Temperature', fmt(s.vitals.temperature, '°C'), subscores.temperature],
+    ['Glasgow Coma Scale (not part of NEWS2)', fmt(s.vitals.glasgowComaScale, '/ 15'), null]
   ].map(([name, value, point]) => `
     <tr>
       <th scope="row">${esc(name)}</th>
@@ -757,7 +753,7 @@ function renderReport() {
   `).join('');
 
   const discList = firedDiscriminators.length === 0
-    ? `<p class="muted">No discriminators fired; default Standard (Level 4) or Non-urgent (Level 5).</p>`
+    ? `<p class="muted">${esc(noDiscriminatorText(lastResult))}</p>`
     : `
       <ul class="flags">
         ${firedDiscriminators.map((d) => `
@@ -784,11 +780,8 @@ function renderReport() {
       </ul>
     `;
 
-  const incompleteNote = complete
-    ? ''
-    : `<p class="muted">One or more core vital signs have not been recorded; the NEWS2 aggregate and category may understate risk until the observation set is complete.</p>`;
-
-  const target = targetLabel(priorityLevel);
+  const note = completenessNote(lastResult);
+  const incompleteNote = note ? `<p><strong>${esc(note)}</strong></p>` : '';
 
   out.innerHTML = `
     <div class="report-card">
@@ -800,13 +793,13 @@ function renderReport() {
       <div class="risk-banner ${priorityClass(priorityLevel)}">
         <div>
           <span class="risk-banner-label">MTS priority</span>
-          <span class="risk-banner-value">Level ${priorityLevel} · ${esc(pName)}</span>
+          <span class="risk-banner-value">${esc(priorityText(lastResult))}</span>
         </div>
-        <span class="risk-badge ${priorityClass(priorityLevel)}">${esc(priorityColour.toUpperCase())}</span>
+        <span class="risk-badge ${priorityClass(priorityLevel)}">${esc(priorityColour.toUpperCase() || 'Incomplete')}</span>
       </div>
 
-      <p><strong>Target time to first clinical assessment:</strong> ${esc(target)}</p>
-      <p><strong>Supporting NEWS2 aggregate:</strong> ${news2Total}${news2AnyParameterThree ? ' · single-parameter red score' : ''}</p>
+      <p><strong>Target time to first clinical assessment:</strong> ${esc(targetText(lastResult))}</p>
+      <p><strong>Supporting NEWS2 aggregate:</strong> ${esc(news2Text(lastResult))}</p>
       ${incompleteNote}
 
       <h3>Vital signs (supporting NEWS2)</h3>
@@ -840,21 +833,7 @@ function renderReport() {
 function submitForm() {
   const _errors = validateForm();
   if (_errors.length > 0) return;
-  const result = triage(state);
-  const flaggedIssues = detectFlaggedIssues(state, result);
-  lastResult = {
-    subscores: result.subscores,
-    news2Total: result.news2Total,
-    news2AnyParameterThree: result.news2AnyParameterThree,
-    firedDiscriminators: result.firedDiscriminators,
-    priorityLevel: result.priorityLevel,
-    priorityColour: result.priorityColour,
-    priorityName: result.priorityName,
-    targetMinutes: result.targetMinutes,
-    complete: result.complete,
-    flaggedIssues,
-    timestamp: new Date().toISOString()
-  };
+  lastResult = triage(state);
   renderReport();
 }
 

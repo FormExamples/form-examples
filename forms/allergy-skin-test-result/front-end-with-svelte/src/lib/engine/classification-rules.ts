@@ -1,5 +1,6 @@
 import type { AllergySkinResult, ResultClassification, FiredRule } from './types';
 import { hasCriticalFinding, isInvalidTest } from './utils';
+import { missingForConclusion } from './completeness-rules';
 
 /**
  * Axis A — result classification.
@@ -9,6 +10,8 @@ import { hasCriticalFinding, isInvalidTest } from './utils';
  * - inconclusive: the test was invalid / non-interpretable.
  * - abnormal: clinically relevant sensitisation or a positive reaction is present.
  * - normal: all allergens negative on a valid, interpretable test.
+ * - '' (shown as Incomplete): nothing abnormal is recorded, but an item a normal
+ *   result rests on is missing.
  *
  * Returns the classification plus the audit-trail rules that fired.
  * Rule IDs are stable and identical across every front-end and the back-end.
@@ -60,6 +63,18 @@ export function classifyResult(r: AllergySkinResult): {
         'One or more positive reactions are present (sensitisation, not necessarily clinical allergy); classified as abnormal.'
     });
     return { resultClassification: 'abnormal', firedRules };
+  }
+
+  // Nothing abnormal is recorded, but the evidence for a normal result is not all there.
+  if (missingForConclusion(r).length > 0) {
+    firedRules.push({
+      ruleId: 'R-CLASS-INCOMPLETE-01',
+      axis: 'classification',
+      category: 'incomplete-report',
+      description:
+        'No abnormality is recorded, but the report is incomplete; result classification withheld.'
+    });
+    return { resultClassification: '', firedRules };
   }
 
   firedRules.push({

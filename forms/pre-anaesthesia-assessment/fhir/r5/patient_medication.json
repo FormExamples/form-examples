@@ -34,19 +34,5 @@
   "encounter": {
     "reference": "Encounter/9e661c0f-99d1-5ae7-bdfa-60e925de300c"
   },
-  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
-  "component": [
-    {
-      "code": {
-        "coding": [
-          {
-            "system": "urn:form-examples:pre-anaesthesia-assessment",
-            "code": "deleted_at",
-            "display": "Deleted At"
-          }
-        ]
-      },
-      "valueDateTime": "2026-04-09T10:00:00+00:00"
-    }
-  ]
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00"
 }

@@ -28,6 +28,14 @@
     <CheckboxInput label="Active skin disease at test site" bind:checked={s.currentSkinDisease} />
     <span>Active skin disease at test site (eczema, dermographism)</span>
   </label>
+
+  <label class="bool-field">
+    <CheckboxInput
+      label="All validity and safety questions asked: anything not ticked does not apply"
+      bind:checked={s.screenComplete}
+    />
+    <span>All validity and safety questions asked: anything not ticked does not apply</span>
+  </label>
 </Fieldset>
 
 <style>

@@ -72,7 +72,7 @@ export function bpPresent(d: AbpmRequest): boolean {
 // ----------------------------------------------------------------------
 
 export interface AppropriatenessResult {
-  score: number;
+  score: number | null;
   band: AppropriatenessBand;
   firedRule: FiredRule | null;
 }
@@ -85,13 +85,13 @@ export function scoreAppropriateness(data: AbpmRequest): AppropriatenessResult {
 
   if (!indication) {
     return {
-      score: 5,
-      band: 'may-be-appropriate',
+      score: null,
+      band: '',
       firedRule: {
         ruleId: 'R-APPROP-UNSPECIFIED',
         axis: 'appropriateness',
         category: 'unspecified',
-        description: 'Indication not yet specified — provisional appropriateness.'
+        description: 'Indication not yet specified — appropriateness not scored.'
       }
     };
   }

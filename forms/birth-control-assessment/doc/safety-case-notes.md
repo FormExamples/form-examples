@@ -41,10 +41,10 @@ influences a clinical decision but does not directly diagnose or treat.
 | -- | ------ | ---------- |
 | H1 | Misclassification of migraine with aura as without aura, leading to CHC prescription in UKMEC 4 patient | Aura screening uses ICHD-3-aligned questions; any positive response triggers flagged issue with no recommendation |
 | H2 | Missed VTE history (patient under-reports) | Form prompts for personal, family, surgical, and travel-related VTE history; recommends VTE risk reassessment annually |
-| H3 | Drug interaction (enzyme inducer + CHC) not detected | Medication list cross-checked against FSRH drug-interactions list; flagged issue raised for any match |
-| H4 | Blood pressure not measured before CHC prescription | Engine refuses to recommend CHC without a BP measurement dated within the last 12 months |
-| H5 | Pregnancy at time of assessment | Engine flags if LMP > 28 days ago without protection; recommends pregnancy test before initiating any method |
-| H6 | Postpartum CHC < 6 weeks | Engine sets UKMEC 4 for CHC if delivery date within last 42 days |
+| H3 | Drug interaction (enzyme inducer + CHC) not detected | A "yes" to enzyme-inducing, antiepileptic, antiretroviral or herbal medicines raises a flag. The form does not check drug names against a list |
+| H4 | Blood pressure not measured before CHC prescription | The CHC category stays "At least" or "Incomplete" until both blood pressure values are entered. The form does not record when it was measured |
+| H5 | Pregnancy at time of assessment | Not mitigated by the engine: the form records the last period but raises no flag. The clinician must exclude pregnancy |
+| H6 | Postpartum CHC < 6 weeks | Engine sets UKMEC 4 for CHC under 3 weeks after delivery, and under 6 weeks if breastfeeding; UKMEC 3 at 3 to 6 weeks if not breastfeeding |
 | H7 | Over-reliance on tool by trainee clinician | UI displays explicit "decision support — clinician must confirm" banner; PDF report records "advisory only" footer |
 | H8 | Data leakage of sensitive sexual health data | No PHI persisted by default in the front-end build; back-end uses standard NHS DSPT controls |
 

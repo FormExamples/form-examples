@@ -1,17 +1,18 @@
 import { detectFlaggedIssues } from './flags.js';
 import { calculateQrisk3Grade } from './grader.js';
-import { emptyAssessment, priorityLabel, riskBandClass, riskBandLabel } from './types.js';
+import {
+  emptyAssessment, inputStatusLabel, nextStepText, priorityLabel, QRISK3_URL, RESULT_TEXT
+} from './types.js';
 
 // QRISK3 Cardiovascular Disease Risk Score — clinician wizard (vanilla
 // JavaScript, no build).
 //
 // Single-page continuous wizard: every step is rendered into the page in
 // document order. The clinician scrolls through them; a sticky top-of-page
-// progress summary reflects how many fields have been answered and a live
-// 10-year CVD risk percentage updates as the model inputs are entered.
-// Submission runs the pure representative scoring engine (linear predictor ->
-// 10-year risk %, risk band, heart age, flagged issues) and renders an inline
-// report. State is persisted to localStorage so a partial fill survives a
+// progress summary reflects how many fields have been answered, and step 8 says
+// which QRISK3 inputs are still needed. The form does not calculate a QRISK3
+// result: submission checks eligibility and completeness, raises the flags, and
+// renders an inline record of the inputs. State is persisted to localStorage so a partial fill survives a
 // page reload.
 
 // ----------------------------------------------------------------------
@@ -109,7 +110,7 @@ window.__FORM_STATE__ = {
     renderForm();
     updateProgress();
     updateConditionalSections();
-    refreshLiveRisk();
+    refreshInputStatus();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 };
@@ -133,7 +134,7 @@ function setField(section, field, value) {
   saveState(state);
   updateProgress();
   updateConditionalSections();
-  refreshLiveRisk();
+  refreshInputStatus();
 }
 
 /** Escape user-entered text for safe rendering. */
@@ -400,7 +401,7 @@ function renderStep2() {
   card.appendChild(selectInput({
     label: 'Sex',
     section: 'identification', field: 'sex', required: true,
-    hint: 'Selects the sex-specific QRISK3 model.',
+    hint: 'QRISK3 uses separate models for women and men.',
     options: [
       { value: 'female', label: 'Female' },
       { value: 'male', label: 'Male' }
@@ -430,7 +431,7 @@ function renderStep2() {
     label: 'Townsend deprivation score (optional)',
     section: 'identification', field: 'townsendScore',
     type: 'number', min: -8, max: 12, step: 0.1,
-    hint: 'Derived from postcode. Leave blank to use the cohort mean (0).'
+    hint: 'Derived from postcode. The QRISK3 calculator works it out from the postcode.'
   }));
 
   return card;
@@ -602,19 +603,19 @@ function renderStep8() {
   const card = sectionCard({
     stepNumber: 8,
     title: 'Summary and result',
-    description: 'Live 10-year CVD risk and a free-text clinical note. Submit to generate the full report.'
+    description: 'Whether the QRISK3 inputs are complete, and a free-text clinical note. Submit to generate the report.'
   });
 
   card.appendChild(readOnlyReadout({
-    label: 'Live 10-year CVD risk',
-    id: 'live-risk-readout',
-    render: () => renderLiveRisk()
+    label: 'QRISK3 inputs',
+    id: 'input-status-readout',
+    render: () => renderInputStatus()
   }));
 
   card.appendChild(textArea({
     label: 'Clinical note',
     section: 'note', field: 'clinicalNote',
-    placeholder: 'Free-text clinical note: discussion, shared decision, and any lifestyle or prescribing actions.'
+    placeholder: 'Free-text clinical note: QRISK3 result from qrisk.org, discussion, shared decision, and any lifestyle or prescribing actions.'
   }));
 
   return card;
@@ -625,22 +626,26 @@ function renderStep8() {
 // ----------------------------------------------------------------------
 
 /** Render the live 10-year risk %, band badge, and heart age. */
-function renderLiveRisk() {
-  const grade = calculateQrisk3Grade(state);
-  if (!grade.computable) {
-    return '<span class="muted">Enter age, sex, BMI, cholesterol : HDL ratio and systolic BP to compute the risk.</span>';
-  }
-  const badge =
-    `<span class="risk-badge ${riskBandClass(grade.riskBand)}">${esc(riskBandLabel(grade.riskBand))}</span>`;
-  const heart = grade.heartAge !== null
-    ? ` <span class="muted">Heart age ~${grade.heartAge} years</span>`
-    : '';
-  return `<strong>${grade.tenYearRiskPercent}%</strong> ${badge}${heart}`;
+/** Badge colour for the input status; a complete record has no colour. */
+function inputStatusClass(status) {
+  if (status === 'not-eligible') return 'risk-critical';
+  return status === 'incomplete' ? 'risk-medium' : '';
 }
 
-function refreshLiveRisk() {
-  const live = document.getElementById('live-risk-readout');
-  if (live) live.innerHTML = renderLiveRisk();
+/** Escaped text with the QRISK3 calculator's address as a link. */
+function linkQrisk3(text) {
+  return esc(text).replace(QRISK3_URL, `<a href="${QRISK3_URL}">${QRISK3_URL}</a>`);
+}
+
+function renderInputStatus() {
+  const grade = calculateQrisk3Grade(state);
+  return `<span class="risk-badge ${inputStatusClass(grade.inputStatus)}">${esc(inputStatusLabel(grade.inputStatus))}</span>
+    <span>${linkQrisk3(nextStepText(grade))}</span>`;
+}
+
+function refreshInputStatus() {
+  const live = document.getElementById('input-status-readout');
+  if (live) live.innerHTML = renderInputStatus();
 }
 
 // ----------------------------------------------------------------------
@@ -725,46 +730,15 @@ function renderReport() {
   const out = document.getElementById('report');
   if (!out) return;
 
-  const {
-    linearPredictor, tenYearRiskPercent, riskBand, heartAge,
-    computable, contributions, flaggedIssues, timestamp
-  } = lastResult;
+  const { inputStatus, inputs, flaggedIssues, timestamp } = lastResult;
 
-  const riskDisplay = computable ? `${tenYearRiskPercent}%` : 'Not computable';
-  const heartDisplay = heartAge !== null ? `${heartAge} years` : 'Not available';
-
-  const contributionRows = contributions
-    .slice()
-    .sort((a, b) => b.weight - a.weight)
-    .map((c) => `
+  const inputRows = inputs
+    .map((i) => `
       <tr>
-        <th scope="row">${esc(c.factor)}</th>
-        <td>${esc(c.value)}</td>
-        <td class="num"><span class="grade-pill">${c.weight >= 0 ? '+' : ''}${c.weight.toFixed(3)}</span></td>
+        <th scope="row">${esc(i.factor)}</th>
+        <td>${i.value === '' ? '<span class="muted">Not recorded</span>' : esc(i.value)}</td>
       </tr>
     `).join('');
-
-  const contributionTable = contributions.length === 0
-    ? `<p class="muted">No model inputs recorded yet.</p>`
-    : `
-      <table class="subscales">
-        <thead>
-          <tr>
-            <th scope="col">Factor</th>
-            <th scope="col">Value</th>
-            <th scope="col">Weight</th>
-          </tr>
-        </thead>
-        <tbody>${contributionRows}</tbody>
-        <tfoot>
-          <tr>
-            <th scope="row">Linear predictor</th>
-            <td></td>
-            <td class="num"><span class="grade-pill">${linearPredictor.toFixed(3)}</span></td>
-          </tr>
-        </tfoot>
-      </table>
-    `;
 
   const flagsList = flaggedIssues.length === 0
     ? `<p class="muted">No red-flag issues raised.</p>`
@@ -780,58 +754,38 @@ function renderReport() {
       </ul>
     `;
 
-  let recommendation;
-  if (!computable) {
-    recommendation = `<p>The 10-year risk could not be computed because one or more required inputs (age, sex, BMI, cholesterol : HDL ratio, systolic blood pressure) are missing. Record the missing measurements and re-calculate.</p>`;
-  } else if (riskBand === 'low') {
-    recommendation = `<p>The estimated 10-year CVD risk is <strong>below the 10% NICE threshold</strong>. Reinforce lifestyle measures and reassess per local policy (typically every 5 years). A low score does not exclude future risk.</p>`;
-  } else {
-    recommendation = `<p>The estimated 10-year CVD risk <strong>meets or exceeds the 10% NICE threshold</strong>. Offer a statin (atorvastatin 20 mg) for primary prevention after informed discussion, alongside structured lifestyle advice.${riskBand === 'high' ? ' This is in the high band (>= 20%) — prioritise the statin offer and intensive lifestyle optimisation.' : ''}</p>`;
-  }
-
   out.innerHTML = `
     <div class="report-card">
       <header class="report-header">
-        <h2>QRISK3 Cardiovascular Risk Report</h2>
+        <h2>QRISK3 Input Record</h2>
         <p class="muted">Generated ${esc(new Date(timestamp).toLocaleString())}</p>
       </header>
 
-      <div class="risk-banner ${riskBandClass(riskBand)}">
+      <div class="risk-banner">
         <div>
-          <span class="risk-banner-label">10-year CVD risk</span>
-          <span class="risk-banner-value">${esc(riskDisplay)}</span>
+          <span class="risk-banner-label">QRISK3 10-year risk</span>
+          <span class="risk-banner-value">${esc(RESULT_TEXT)}</span>
         </div>
-        <span class="risk-badge ${riskBandClass(riskBand)}">${esc(riskBandLabel(riskBand))}</span>
+        <span class="risk-badge ${inputStatusClass(inputStatus)}">${esc(inputStatusLabel(inputStatus))}</span>
       </div>
 
-      <h3>Key figures</h3>
-      <div class="class-row">
-        <div class="class-card">
-          <span class="class-label">10-year CVD risk</span>
-          <span class="class-value">${esc(riskDisplay)}</span>
-        </div>
-        <div class="class-card">
-          <span class="class-label">Heart age (est.)</span>
-          <span class="class-value">${esc(heartDisplay)}</span>
-        </div>
-        <div class="class-card">
-          <span class="class-label">Risk band</span>
-          <span class="class-value">${esc(riskBandLabel(riskBand))}</span>
-        </div>
-      </div>
-
+      <h3>Next step</h3>
+      <p>${linkQrisk3(nextStepText(lastResult))}</p>
       <p class="disclaimer">
-        <strong>Representative model.</strong> This score uses a documented
-        approximation in the shape of QRISK3, not the official QRISK3-2017
-        algorithm. It is for demonstration only and must not drive real
-        prescribing decisions.
+        This form records the QRISK3 inputs. It does not calculate the QRISK3
+        percentage, a risk band, or a heart age, and it gives no treatment advice.
       </p>
 
-      <h3>Recommended action</h3>
-      ${recommendation}
-
-      <h3>Weighted contributions</h3>
-      ${contributionTable}
+      <h3>Recorded inputs</h3>
+      <table class="subscales">
+        <thead>
+          <tr>
+            <th scope="col">Input</th>
+            <th scope="col">Recorded value</th>
+          </tr>
+        </thead>
+        <tbody>${inputRows}</tbody>
+      </table>
 
       <h3>Flagged issues (${flaggedIssues.length})</h3>
       ${flagsList}
@@ -850,15 +804,9 @@ function submitForm() {
   const _errors = validateForm();
   if (_errors.length > 0) return;
   const grade = calculateQrisk3Grade(state);
-  const flaggedIssues = detectFlaggedIssues(state, grade.tenYearRiskPercent);
   lastResult = {
-    linearPredictor: grade.linearPredictor,
-    tenYearRiskPercent: grade.tenYearRiskPercent,
-    riskBand: grade.riskBand,
-    heartAge: grade.heartAge,
-    computable: grade.computable,
-    contributions: grade.contributions,
-    flaggedIssues,
+    ...grade,
+    flaggedIssues: detectFlaggedIssues(state),
     timestamp: new Date().toISOString()
   };
   renderReport();
@@ -875,7 +823,7 @@ function startOver() {
   renderForm();
   updateProgress();
   updateConditionalSections();
-  refreshLiveRisk();
+  refreshInputStatus();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -1044,7 +992,7 @@ function init() {
   renderForm();
   updateProgress();
   updateConditionalSections();
-  refreshLiveRisk();
+  refreshInputStatus();
 
   document.getElementById('submit-btn').addEventListener('click', submitForm);
   document.getElementById('reset-btn').addEventListener('click', startOver);

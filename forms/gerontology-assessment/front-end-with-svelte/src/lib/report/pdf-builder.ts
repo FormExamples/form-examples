@@ -30,7 +30,7 @@ export function buildPdfDocument(
     content: [
       // Title & CFS Score
       {
-        text: `Clinical Frailty Scale: ${result.cfsScore}`,
+        text: `Clinical Frailty Scale: ${result.cfsScore ?? 'Incomplete'}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
@@ -88,7 +88,7 @@ export function buildPdfDocument(
       // Fired Rules
       ...(result.firedRules.length > 0
         ? [
-            sectionHeader('CFS Score Justification'),
+            sectionHeader('Recorded CFS Score'),
             {
               table: {
                 headerRows: 1,

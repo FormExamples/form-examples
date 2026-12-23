@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { calculateRockallGrade } from './rockall-grader';
 import { detectFlaggedIssues } from './flagged-issues';
 import { rockallRules } from './rockall-rules';
+import { bandText, scoreText } from './utils';
 import type { AssessmentData } from './types';
 
 /**
@@ -40,6 +41,7 @@ function lowClinicalPatient(): AssessmentData {
   d.shock.systolicBloodPressure = 120; // >= 100 → 0
   d.shock.heartRate = 80; // < 100 → 0
   d.comorbidityStep.comorbidity = 'none'; // 0
+  d.endoscopy.endoscopyPerformed = 'no';
   return d;
 }
 
@@ -195,6 +197,64 @@ describe('Rockall grader — clinical-only path (no endoscopy)', () => {
     d.endoscopy.stigmata = 'high-risk';
     const r = calculateRockallGrade(d);
     expect(r.fullRockallScore).toBeNull();
+  });
+});
+
+describe('Rockall grader — unanswered items', () => {
+  it('withholds the totals and the band on a blank form', () => {
+    const r = calculateRockallGrade(createDefaultAssessment());
+    expect(r.clinicalRockallScore).toBeNull();
+    expect(r.score).toBeNull();
+    expect(r.riskBand).toBe('');
+    expect(bandText(r)).toBe('Incomplete');
+    expect(scoreText(r)).toBe('No total yet');
+    expect(r.firedRules.some((f) => f.parameter === 'band')).toBe(false);
+  });
+
+  it.each([
+    ['age', (d: AssessmentData) => (d.identification.ageYears = null)],
+    ['heart rate', (d: AssessmentData) => (d.shock.heartRate = null)],
+    ['blood pressure', (d: AssessmentData) => (d.shock.systolicBloodPressure = null)],
+    ['comorbidity', (d: AssessmentData) => (d.comorbidityStep.comorbidity = '')],
+    ['endoscopy', (d: AssessmentData) => (d.endoscopy.endoscopyPerformed = '')]
+  ])('withholds the low band while %s is unanswered', (_name, clear) => {
+    const d = lowClinicalPatient();
+    clear(d);
+    const r = calculateRockallGrade(d);
+    expect(r.riskBand).toBe('');
+    expect(r.flaggedIssues.map((f) => f.id)).toEqual(['F-INCOMPLETE-ASSESSMENT-001']);
+  });
+
+  it('withholds a low full score while the stigmata are unanswered', () => {
+    const d = lowClinicalPatient();
+    d.endoscopy.endoscopyPerformed = 'yes';
+    d.endoscopy.diagnosis = 'mallory-weiss-or-none';
+    const r = calculateRockallGrade(d);
+    expect(r.clinicalRockallScore).toBe(0);
+    expect(r.fullRockallScore).toBeNull();
+    expect(r.riskBand).toBe('');
+  });
+
+  it('does not need a heart rate once hypotension settles the shock item', () => {
+    const d = lowClinicalPatient();
+    d.shock.systolicBloodPressure = 90;
+    d.shock.heartRate = null;
+    const r = calculateRockallGrade(d);
+    expect(r.complete).toBe(true);
+    expect(r.clinicalRockallScore).toBe(2);
+  });
+
+  it('is high risk as soon as the answers so far reach 5', () => {
+    const d = createDefaultAssessment();
+    d.shock.systolicBloodPressure = 84; // 2
+    d.comorbidityStep.comorbidity = 'severe'; // 3
+    d.endoscopy.endoscopyPerformed = 'yes';
+    const r = calculateRockallGrade(d);
+    expect(r.minimumScore).toBe(5);
+    expect(r.riskBand).toBe('high');
+    expect(r.provisional).toBe(true);
+    expect(scoreText(r)).toBe('At least 5 of 11');
+    expect(r.flaggedIssues[0].description).toContain('at least 5 of 11');
   });
 });
 

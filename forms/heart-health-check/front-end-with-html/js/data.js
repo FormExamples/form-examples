@@ -2,9 +2,8 @@
 //
 // Mirrors the SvelteKit dashboard's `src/lib/data.ts` so the two
 // implementations show identical demo content when the backend is offline.
-// Twelve realistic rows: spans every risk category (low/moderate/high), both
-// sexes, a range of ages 39-73, heart-age gaps positive and negative, and
-// flag counts from 0 to 6. NHS numbers in canonical "NNN NNN NNNN" form.
+// Twelve realistic rows: complete and incomplete QRISK3 inputs, both sexes, a
+// range of ages 39-73, and flag counts from 0 to 6. NHS numbers in canonical "NNN NNN NNNN" form.
 
 /** @type {import('./types.js').PatientRow[]} */
 const samplePatients = [
@@ -14,9 +13,7 @@ const samplePatients = [
     patientName: 'Smith, John',
     age: 62,
     sex: 'male',
-    riskCategory: 'high',
-    tenYearRisk: 24.3,
-    heartAge: 78,
+    inputStatus: 'complete',
     flagCount: 3,
     submittedDate: '2026-03-01'
   },
@@ -26,9 +23,7 @@ const samplePatients = [
     patientName: 'Patel, Priya',
     age: 55,
     sex: 'female',
-    riskCategory: 'moderate',
-    tenYearRisk: 14.7,
-    heartAge: 64,
+    inputStatus: 'complete',
     flagCount: 2,
     submittedDate: '2026-03-05'
   },
@@ -38,9 +33,7 @@ const samplePatients = [
     patientName: 'Jones, Margaret',
     age: 48,
     sex: 'female',
-    riskCategory: 'low',
-    tenYearRisk: 4.2,
-    heartAge: 46,
+    inputStatus: 'complete',
     flagCount: 0,
     submittedDate: '2026-03-08'
   },
@@ -50,9 +43,7 @@ const samplePatients = [
     patientName: 'Williams, David',
     age: 71,
     sex: 'male',
-    riskCategory: 'high',
-    tenYearRisk: 31.5,
-    heartAge: 89,
+    inputStatus: 'incomplete',
     flagCount: 5,
     submittedDate: '2026-02-18'
   },
@@ -62,9 +53,7 @@ const samplePatients = [
     patientName: 'Brown, Sarah',
     age: 44,
     sex: 'female',
-    riskCategory: 'low',
-    tenYearRisk: 2.8,
-    heartAge: 40,
+    inputStatus: 'complete',
     flagCount: 0,
     submittedDate: '2026-03-10'
   },
@@ -74,9 +63,7 @@ const samplePatients = [
     patientName: 'Taylor, James',
     age: 58,
     sex: 'male',
-    riskCategory: 'moderate',
-    tenYearRisk: 16.2,
-    heartAge: 68,
+    inputStatus: 'complete',
     flagCount: 2,
     submittedDate: '2026-03-06'
   },
@@ -86,9 +73,7 @@ const samplePatients = [
     patientName: 'Davies, Helen',
     age: 67,
     sex: 'female',
-    riskCategory: 'high',
-    tenYearRisk: 22.1,
-    heartAge: 80,
+    inputStatus: 'incomplete',
     flagCount: 4,
     submittedDate: '2026-02-28'
   },
@@ -98,9 +83,7 @@ const samplePatients = [
     patientName: 'Wilson, Robert',
     age: 52,
     sex: 'male',
-    riskCategory: 'moderate',
-    tenYearRisk: 11.8,
-    heartAge: 60,
+    inputStatus: 'complete',
     flagCount: 1,
     submittedDate: '2026-03-02'
   },
@@ -110,10 +93,8 @@ const samplePatients = [
     patientName: 'Evans, Catherine',
     age: 39,
     sex: 'female',
-    riskCategory: 'low',
-    tenYearRisk: 1.5,
-    heartAge: 35,
-    flagCount: 0,
+    inputStatus: 'incomplete',
+    flagCount: 1,
     submittedDate: '2026-03-09'
   },
   {
@@ -122,9 +103,7 @@ const samplePatients = [
     patientName: 'Thomas, Michael',
     age: 65,
     sex: 'male',
-    riskCategory: 'high',
-    tenYearRisk: 28.9,
-    heartAge: 84,
+    inputStatus: 'complete',
     flagCount: 4,
     submittedDate: '2026-02-20'
   },
@@ -134,9 +113,7 @@ const samplePatients = [
     patientName: 'Robinson, Emma',
     age: 50,
     sex: 'female',
-    riskCategory: 'low',
-    tenYearRisk: 5.6,
-    heartAge: 52,
+    inputStatus: 'complete',
     flagCount: 1,
     submittedDate: '2026-03-07'
   },
@@ -146,9 +123,7 @@ const samplePatients = [
     patientName: 'Clark, George',
     age: 73,
     sex: 'male',
-    riskCategory: 'high',
-    tenYearRisk: 35.2,
-    heartAge: 92,
+    inputStatus: 'complete',
     flagCount: 6,
     submittedDate: '2026-02-15'
   }

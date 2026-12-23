@@ -9,8 +9,8 @@ enum WaterlowPressureUlcerRiskAssessmentGradeRiskBandEnum {
   RISKBAND_UNSPECIFIED = 0;
   RISKBAND_LOW = 1;  // low
   RISKBAND_AT_RISK = 2;  // at-risk
-  RISKBAND_HIGH_RISK = 3;  // high-risk
-  RISKBAND_VERY_HIGH_RISK = 4;  // very-high-risk
+  RISKBAND_HIGH = 3;  // high
+  RISKBAND_VERY_HIGH = 4;  // very-high
 }
 
 message WaterlowPressureUlcerRiskAssessmentGrade {
@@ -25,12 +25,13 @@ message WaterlowPressureUlcerRiskAssessmentGrade {
   int32 age_points = 9;  // INT
   int32 continence_points = 10;  // INT
   int32 mobility_points = 11;  // INT
-  int32 tissue_malnutrition_points = 12;  // INT
-  int32 neurological_deficit_points = 13;  // INT
-  int32 major_surgery_trauma_points = 14;  // INT
-  int32 medication_points = 15;  // INT
-  int32 total_score = 16;  // INT
-  WaterlowPressureUlcerRiskAssessmentGradeRiskBandEnum risk_band = 17;  // VARCHAR(20)
-  string prevention_actions = 18;  // TEXT
-  string graded_at = 19;  // TIMESTAMPTZ — iso 8601
+  int32 nutrition_points = 12;  // INT
+  int32 tissue_malnutrition_points = 13;  // INT
+  int32 neurological_deficit_points = 14;  // INT
+  int32 major_surgery_trauma_points = 15;  // INT
+  int32 medication_points = 16;  // INT
+  int32 total_score = 17;  // INT
+  WaterlowPressureUlcerRiskAssessmentGradeRiskBandEnum risk_band = 18;  // VARCHAR(20)
+  string prevention_actions = 19;  // TEXT
+  string graded_at = 20;  // TIMESTAMPTZ — iso 8601
 }

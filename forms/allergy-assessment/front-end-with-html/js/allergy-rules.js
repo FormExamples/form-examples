@@ -1,24 +1,10 @@
-// Allergy severity classification rules.
-//
-// Each rule evaluates patient data and returns true if the condition is
-// present. The overall severity level is the highest level among all fired
-// rules; mild is the default when no rules fire. Mirrors the SvelteKit
-// reference engine in `src/lib/engine/allergy-rules.ts`.
-
 /**
- * @typedef {import('./types.js').AssessmentData} AssessmentData
- * @typedef {import('./types.js').SeverityLevel} SeverityLevel
- *
- * @typedef {Object} AllergyRule
- * @property {string} id
- * @property {string} category
- * @property {string} description
- * @property {SeverityLevel} severityLevel
- * @property {(d: AssessmentData) => boolean} evaluate
+ * Declarative allergy severity classification rules.
+ * Each rule evaluates patient data and returns true if the condition is present.
+ * The severity level is determined by the highest-severity rule that fires.
+ * With no rule above mild the severity is mild, if every question is answered.
  */
-
-/** @type {AllergyRule[]} */
-const allergyRules = [
+export const allergyRules = [
   // ─── ANAPHYLAXIS INDICATORS (SEVERE) ────────────────────────
   {
     id: 'AN-001',
@@ -42,16 +28,14 @@ const allergyRules = [
     category: 'Anaphylaxis',
     description: 'Drug allergy with anaphylaxis history',
     severityLevel: 'severe',
-    evaluate: (d) =>
-      d.drugAllergies.drugAllergies.some((a) => a.severity === 'anaphylaxis')
+    evaluate: (d) => d.drugAllergies.drugAllergies.some((a) => a.severity === 'anaphylaxis')
   },
   {
     id: 'AN-004',
     category: 'Anaphylaxis',
     description: 'Food allergy with anaphylaxis history',
     severityLevel: 'severe',
-    evaluate: (d) =>
-      d.foodAllergies.foodAllergies.some((a) => a.severity === 'anaphylaxis')
+    evaluate: (d) => d.foodAllergies.foodAllergies.some((a) => a.severity === 'anaphylaxis')
   },
   {
     id: 'AN-005',
@@ -69,16 +53,14 @@ const allergyRules = [
     category: 'Drug Allergy',
     description: 'Severe drug allergy reaction',
     severityLevel: 'severe',
-    evaluate: (d) =>
-      d.drugAllergies.drugAllergies.some((a) => a.severity === 'severe')
+    evaluate: (d) => d.drugAllergies.drugAllergies.some((a) => a.severity === 'severe')
   },
   {
     id: 'DA-002',
     category: 'Drug Allergy',
     description: 'Multiple drug allergies (>=3)',
     severityLevel: 'moderate',
-    evaluate: (d) =>
-      d.drugAllergies.drugAllergies.filter((a) => a.allergen).length >= 3
+    evaluate: (d) => d.drugAllergies.drugAllergies.filter((a) => a.allergen).length >= 3
   },
   {
     id: 'DA-003',
@@ -86,24 +68,21 @@ const allergyRules = [
     description: 'Drug allergy with cross-reactivity concerns',
     severityLevel: 'moderate',
     evaluate: (d) =>
-      d.drugAllergies.hasDrugAllergies === 'yes' &&
-      d.drugAllergies.crossReactivityConcerns !== ''
+      d.drugAllergies.hasDrugAllergies === 'yes' && d.drugAllergies.crossReactivityConcerns !== ''
   },
   {
     id: 'DA-004',
     category: 'Drug Allergy',
     description: 'Moderate drug allergy reaction',
     severityLevel: 'moderate',
-    evaluate: (d) =>
-      d.drugAllergies.drugAllergies.some((a) => a.severity === 'moderate')
+    evaluate: (d) => d.drugAllergies.drugAllergies.some((a) => a.severity === 'moderate')
   },
   {
     id: 'DA-005',
     category: 'Drug Allergy',
     description: 'Mild drug allergy reaction',
     severityLevel: 'mild',
-    evaluate: (d) =>
-      d.drugAllergies.drugAllergies.some((a) => a.severity === 'mild')
+    evaluate: (d) => d.drugAllergies.drugAllergies.some((a) => a.severity === 'mild')
   },
 
   // ─── FOOD ALLERGY SEVERITY ──────────────────────────────────
@@ -112,24 +91,21 @@ const allergyRules = [
     category: 'Food Allergy',
     description: 'Severe food allergy reaction',
     severityLevel: 'severe',
-    evaluate: (d) =>
-      d.foodAllergies.foodAllergies.some((a) => a.severity === 'severe')
+    evaluate: (d) => d.foodAllergies.foodAllergies.some((a) => a.severity === 'severe')
   },
   {
     id: 'FA-002',
     category: 'Food Allergy',
     description: 'Multiple food allergies (>=3)',
     severityLevel: 'moderate',
-    evaluate: (d) =>
-      d.foodAllergies.foodAllergies.filter((a) => a.allergen).length >= 3
+    evaluate: (d) => d.foodAllergies.foodAllergies.filter((a) => a.allergen).length >= 3
   },
   {
     id: 'FA-003',
     category: 'Food Allergy',
     description: 'Moderate food allergy reaction',
     severityLevel: 'moderate',
-    evaluate: (d) =>
-      d.foodAllergies.foodAllergies.some((a) => a.severity === 'moderate')
+    evaluate: (d) => d.foodAllergies.foodAllergies.some((a) => a.severity === 'moderate')
   },
   {
     id: 'FA-004',
@@ -186,6 +162,15 @@ const allergyRules = [
     severityLevel: 'mild',
     evaluate: (d) => d.environmentalAllergies.dustMiteAllergy === 'yes'
   },
+  {
+    id: 'EA-006',
+    category: 'Environmental',
+    description: 'Moderate insect sting allergy',
+    severityLevel: 'moderate',
+    evaluate: (d) =>
+      d.environmentalAllergies.insectStingAllergy === 'yes' &&
+      d.environmentalAllergies.insectStingSeverity === 'moderate'
+  },
 
   // ─── COMORBIDITY INDICATORS ─────────────────────────────────
   {
@@ -200,8 +185,7 @@ const allergyRules = [
     category: 'Comorbidity',
     description: 'Severe asthma comorbidity',
     severityLevel: 'severe',
-    evaluate: (d) =>
-      d.comorbidities.asthma === 'yes' && d.comorbidities.asthmaSeverity === 'severe'
+    evaluate: (d) => d.comorbidities.asthma === 'yes' && d.comorbidities.asthmaSeverity === 'severe'
   },
   {
     id: 'CM-003',
@@ -249,5 +233,3 @@ const allergyRules = [
       d.anaphylaxisHistory.adrenalineAutoInjectorPrescribed === 'no'
   }
 ];
-
-export { allergyRules };

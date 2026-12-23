@@ -70,6 +70,7 @@ function routineSkin(): BiopsyRequestData {
     imagingCorrelate: 'none'
   };
   d.triage = { ...d.triage, urgency: 'routine', requestedByDate: '2026-06-15' };
+  d.bleeding.screenComplete = true;
   return d;
 }
 
@@ -115,6 +116,7 @@ function twoWeekWaitBreast(): BiopsyRequestData {
     imagingCorrelate: 'ultrasound'
   };
   d.triage = { ...d.triage, urgency: 'two-week-wait', requestedByDate: '2026-05-18' };
+  d.bleeding.screenComplete = true;
   return d;
 }
 
@@ -165,6 +167,7 @@ function anticoagulatedLiver(): BiopsyRequestData {
     inr: 1.2
   };
   d.triage = { ...d.triage, urgency: 'routine', requestedByDate: '2026-06-20' };
+  d.bleeding.screenComplete = true;
   return d;
 }
 
@@ -194,6 +197,7 @@ function mismatchedEmergency(): BiopsyRequestData {
   d.indication = { ...d.indication, primaryIndication: 'lymphadenopathy', clinicalQuestion: '' };
   d.bleeding = { ...d.bleeding, plateletCount: 35, bleedingDisorder: true, immunosuppressed: true };
   d.triage = { ...d.triage, urgency: 'emergency' };
+  d.bleeding.screenComplete = true;
   return d;
 }
 

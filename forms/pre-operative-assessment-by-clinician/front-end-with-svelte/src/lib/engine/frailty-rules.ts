@@ -5,7 +5,7 @@ import type { ClinicianAssessment, FiredRule } from './types.js';
  * Five criteria, each yes/no: weakness, slowness, low physical activity,
  * exhaustion, unintentional weight loss. Score = count of criteria met.
  * 0 = robust, 1-2 = pre-frail, 3-5 = frail. Returns null when no criterion
- * has been answered yet, so an incomplete step does not fire "robust".
+ * is met and any is unanswered, so an incomplete step does not fire "robust".
  */
 export function computeFriedPhenotypeScore(data: ClinicianAssessment): {
   score: number | null;
@@ -19,9 +19,9 @@ export function computeFriedPhenotypeScore(data: ClinicianAssessment): {
     fc.friedExhaustion,
     fc.friedUnintentionalWeightLoss
   ];
-  if (criteria.every((c) => c === '')) return { score: null, category: '' };
-
   const score = criteria.filter((c) => c === 'yes').length;
+  if (score === 0 && criteria.some((c) => c === '')) return { score: null, category: '' };
+
   const category = score === 0 ? 'robust' : score <= 2 ? 'pre-frail' : 'frail';
   return { score, category };
 }

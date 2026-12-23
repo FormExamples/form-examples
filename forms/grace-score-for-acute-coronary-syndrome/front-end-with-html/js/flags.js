@@ -1,4 +1,4 @@
-import { normaliseCreatinine } from './rules.js';
+import { missingGraceVariables, normaliseCreatinine } from './rules.js';
 
 // Flagged-issue detection (red flags). Independent of the GRACE point total
 // (which the grader produces), this module raises clinician-facing safety flags
@@ -22,15 +22,13 @@ import { normaliseCreatinine } from './rules.js';
 
 /**
  * @param {AssessmentData} data
- * @param {'low' | 'intermediate' | 'high'} riskCategory  - overall category from the grader
+ * @param {'' | 'low' | 'intermediate' | 'high'} riskCategory  - category from the grader
  * @returns {FlaggedIssue[]}
  */
 function detectFlaggedIssues(data, riskCategory) {
   /** @type {FlaggedIssue[]} */
   const flags = [];
 
-  const age = data.identification.ageYears;
-  const hr = data.haemodynamics.heartRate;
   const sbp = data.haemodynamics.systolicBloodPressure;
   const creatRaw = data.renal.serumCreatinine;
   const creatUnit = data.renal.serumCreatinineUnit;
@@ -38,15 +36,14 @@ function detectFlaggedIssues(data, riskCategory) {
   const killip = data.heartFailure.killipClass;
   const arrest = data.highRiskFeatures.cardiacArrestAtAdmission;
   const stDeviation = data.highRiskFeatures.stSegmentDeviation;
-  const enzymes = data.highRiskFeatures.elevatedCardiacEnzymes;
 
   // ─── High-risk category (HIGH) ──────────────────────────────
   if (riskCategory === 'high') {
     flags.push({
       id: 'F-HIGH-RISK-CATEGORY-001',
-      category: 'high-risk-category',
+      category: 'high-risk-early-angiography',
       priority: 'high',
-      description: 'High GRACE risk category — increased in-hospital and 6-month mortality',
+      description: 'High GRACE risk category — increased in-hospital mortality',
       suggestedAction:
         'Recommend an early invasive strategy: coronary angiography within 24 hours, with senior cardiology review.'
     });
@@ -68,7 +65,7 @@ function detectFlaggedIssues(data, riskCategory) {
   if (killip === 'II' || killip === 'III' || killip === 'IV') {
     flags.push({
       id: 'F-KILLIP-CLASS-001',
-      category: 'heart-failure',
+      category: 'killip-2-plus',
       priority: 'high',
       description: `Killip class ${killip} — clinical heart failure to cardiogenic shock`,
       suggestedAction:
@@ -104,7 +101,7 @@ function detectFlaggedIssues(data, riskCategory) {
   if (stDeviation === 'yes') {
     flags.push({
       id: 'F-ST-DEVIATION-001',
-      category: 'st-deviation',
+      category: 'st-segment-deviation',
       priority: 'medium',
       description: 'ST-segment deviation on the admission ECG — dynamic ischaemia',
       suggestedAction:
@@ -113,19 +110,11 @@ function detectFlaggedIssues(data, riskCategory) {
   }
 
   // ─── Incomplete assessment (LOW) ────────────────────────────
-  const missing = [];
-  if (age === null) missing.push('age');
-  if (hr === null) missing.push('heart rate');
-  if (sbp === null) missing.push('systolic blood pressure');
-  if (creatRaw === null || creatUnit === '') missing.push('serum creatinine (value and unit)');
-  if (killip === '') missing.push('Killip class');
-  if (arrest === '') missing.push('cardiac arrest at admission');
-  if (stDeviation === '') missing.push('ST-segment deviation');
-  if (enzymes === '') missing.push('elevated cardiac enzymes');
+  const missing = missingGraceVariables(data);
   if (missing.length > 0) {
     flags.push({
       id: 'F-INCOMPLETE-ASSESSMENT-001',
-      category: 'incomplete-assessment',
+      category: 'incomplete',
       priority: 'low',
       description: `Missing GRACE variable input(s): ${missing.join(', ')} — the score may understate risk`,
       suggestedAction:

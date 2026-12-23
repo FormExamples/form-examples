@@ -2,23 +2,11 @@
 
 ## Overview
 
-The NHS Heart Health Check is a cardiovascular risk assessment programme for adults aged 40–74 in England. This implementation uses a simplified QRISK3-based scoring system to estimate 10-year cardiovascular disease (CVD) risk and calculate heart age.
+The NHS Heart Health Check is a cardiovascular risk assessment programme for adults aged 40–74 in England. This form records the risk factors and the QRISK3 inputs. It does not calculate a 10-year cardiovascular disease (CVD) risk or a heart age.
 
 ## Risk assessment methodology
 
-The scoring engine assigns points based on clinical and lifestyle risk factors, then maps the total to a 10-year CVD risk percentage via an exponential function calibrated so ~8 points maps to ~3%, ~15 points to ~6%, ~25 points to ~12%, and ~35+ points to ~25%+. The result is clamped to 0.1–95.0%.
-
-### Risk categories
-
-| Category | 10-Year Risk | Clinical action                            |
-| -------- | ------------ | ------------------------------------------ |
-| Low      | <10%         | Lifestyle advice                           |
-| Moderate | 10–19.9%     | Lifestyle modification, consider statin    |
-| High     | >=20%        | Statin therapy, intensive risk management  |
-
-### Heart age
-
-Heart age is the age at which an otherwise-average person (non-smoker, systolic BP 120 mmHg, TC/HDL ratio 4.0, same sex) would have the same 10-year risk. A heart age significantly above chronological age motivates behaviour change.
+The NHS Health Check uses QRISK3. QRISK3 is licensed software, so this form holds no coefficients and no substitute formula. It names the inputs still needed, lists findings and safety flags, and points to the QRISK3 calculator at <https://qrisk.org>.
 
 ## Data model
 

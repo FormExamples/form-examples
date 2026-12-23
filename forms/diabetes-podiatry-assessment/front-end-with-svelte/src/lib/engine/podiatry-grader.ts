@@ -1,5 +1,5 @@
 import type { AssessmentData, FiredRule, FootExam, GradingResult, Risk, Status } from './types';
-import { RISK_SEVERITY, deriveContext, reviewRules } from './podiatry-rules';
+import { RISK_SEVERITY, deriveContext, missingFootItems, reviewRules } from './podiatry-rules';
 import { detectFlaggedIssues } from './flagged-issues';
 
 // Diabetes-podiatry-assessment grader. Pure functions: take an
@@ -13,35 +13,32 @@ import { detectFlaggedIssues } from './flagged-issues';
 // worst-foot with overrides.
 //   perFootRisk(foot) — active ulcer / suspected Charcot -> active-urgent;
 //     previous ulcer / amputation -> at least high; otherwise the
-//     risk-factor count (0 low, 1 moderate, 2+ high).
+//     NICE NG19 table; '' while the examination is unfinished and no
+//     raised risk is found.
 //   overallRisk — the worse of the two feet, raised to at least high by
 //     renal replacement therapy.
 //   reviewPathway — urgent-mdt-referral (active-urgent), high-risk-review
-//     (high; 1 month with an ulcer/amputation history, else 3 months),
+//     (high; 1 month with an ulcer/amputation history, else 2 months),
 //     moderate-risk-review (moderate; 6 months), annual-review (low; 12
 //     months).
 //
 // This is a result-classification outcome, not a numeric score.
 
-/**
- * Completeness of one foot's examination: it must carry a neuropathy status
- * and a pulses status, and both must be tested (not `not-tested` / `''`).
- */
+/** True when every finding of one foot that the risk table uses is recorded. */
 export function footComplete(foot: FootExam): boolean {
-  return (
-    foot.neuropathyStatus !== '' &&
-    foot.neuropathyStatus !== 'not-tested' &&
-    foot.pulsesStatus !== '' &&
-    foot.pulsesStatus !== 'not-tested'
-  );
+  return missingFootItems(foot).length === 0;
 }
 
 /**
- * Completeness status: complete when both feet have a neuropathy and pulses
- * status recorded (and tested); otherwise incomplete.
+ * Completeness status: complete when both feet are fully examined and renal
+ * replacement therapy is answered.
  */
 export function computeStatus(d: AssessmentData): Status {
-  return footComplete(d.rightFoot) && footComplete(d.leftFoot) ? 'complete' : 'incomplete';
+  return footComplete(d.rightFoot) &&
+    footComplete(d.leftFoot) &&
+    d.riskFactors.onRenalReplacementTherapy !== ''
+    ? 'complete'
+    : 'incomplete';
 }
 
 /**
@@ -62,7 +59,26 @@ export function computeOverallRisk(ctx: ReturnType<typeof deriveContext>): Risk 
 export function calculateGrade(data: AssessmentData): GradingResult {
   const timestamp = new Date().toISOString();
   const ctx = deriveContext(data);
-  const overallRisk = computeOverallRisk(ctx);
+  const status = computeStatus(data);
+  const worstRisk = computeOverallRisk(ctx);
+  // Renal replacement therapy alone means high risk, so low also needs its answer.
+  const overallRisk: Risk = worstRisk === 'low' && status === 'incomplete' ? '' : worstRisk;
+
+  if (overallRisk === '') {
+    return {
+      rightFootRisk: ctx.rightFootRisk,
+      leftFootRisk: ctx.leftFootRisk,
+      overallRisk,
+      provisional: false,
+      reviewPathway: '',
+      reviewIntervalMonths: null,
+      referral: '',
+      status,
+      firedRules: [],
+      flaggedIssues: detectFlaggedIssues(data, { status, overallRisk }),
+      timestamp
+    };
+  }
 
   let winner = reviewRules[reviewRules.length - 1];
   for (const rule of reviewRules) {
@@ -77,8 +93,6 @@ export function calculateGrade(data: AssessmentData): GradingResult {
     }
   }
 
-  const status = computeStatus(data);
-
   const firedRules: FiredRule[] = [
     {
       id: winner.id,
@@ -92,6 +106,8 @@ export function calculateGrade(data: AssessmentData): GradingResult {
     rightFootRisk: ctx.rightFootRisk,
     leftFootRisk: ctx.leftFootRisk,
     overallRisk,
+    // Active-urgent is the top category, so nothing unanswered can raise it.
+    provisional: status === 'incomplete' && overallRisk !== 'active-urgent',
     reviewPathway: winner.reviewPathway,
     reviewIntervalMonths: winner.intervalMonths,
     referral: winner.referral,

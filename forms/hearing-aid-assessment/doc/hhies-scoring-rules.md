@@ -17,7 +17,8 @@ years and is widely used as a hearing-aid-candidacy triage tool.
 
 ## Items
 
-10 items: 5 emotional + 5 social/situational. Each item scored:
+10 items: 5 emotional (1, 2, 4, 7, 9) + 5 social/situational (3, 5, 6, 8, 10). Each
+item scored:
 
 - **Yes = 4**
 - **Sometimes = 2**
@@ -35,6 +36,10 @@ Total range **0-40**.
 
 (Lichtenstein 1988 derivation; sensitivity 72%, specificity 77% against
 audiometric pure-tone threshold ≥40 dB HL.)
+
+The bands apply to a full set of ten answers. The form gives no band and no total
+while an unanswered question could still change "no handicap"; see
+[`../spec/index.md`](../spec/index.md) §3.
 
 ## Use in hearing-aid candidacy
 

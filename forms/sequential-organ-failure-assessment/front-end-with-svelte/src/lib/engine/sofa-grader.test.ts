@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { calculateSofaGrade, deriveMortalityBand } from './sofa-grader';
-import { detectFlaggedIssues } from './flagged-issues';
+import { deltaText, sepsisText, totalText } from './result-text';
 import {
   scoreRespiration,
   scoreCoagulation,
@@ -235,6 +235,83 @@ describe('SOFA grading engine', () => {
   });
 });
 
+describe('Unknown baseline', () => {
+  it('assumes 0 and says so: SOFA 9 with suspected infection meets Sepsis-3', () => {
+    const d = createNormalPatient();
+    d.baseline.suspectedInfection = 'yes';
+    d.coagulation.platelets = 49; // 3
+    d.liver.bilirubin = 150; // 3
+    d.renal.creatinine = 350; // 3
+    const r = calculateSofaGrade(d);
+    expect(r.totalSofa).toBe(9);
+    expect(r.baselineAssumed).toBe(true);
+    expect(r.sepsis3).toBe(true);
+    expect(deltaText(r, null)).toBe('+9 versus an assumed baseline of 0 (none recorded)');
+    expect(sepsisText(r)).toContain('No baseline was recorded, so it is assumed to be 0');
+  });
+
+  it('cannot judge Sepsis-3 while the infection question is open', () => {
+    const d = createNormalPatient();
+    d.baseline.suspectedInfection = 'unknown';
+    d.coagulation.platelets = 49; // 3
+    expect(calculateSofaGrade(d).sepsis3).toBeNull();
+    d.coagulation.platelets = 250;
+    expect(calculateSofaGrade(d).sepsis3).toBe(false);
+  });
+});
+
+describe('Missing inputs', () => {
+  it('withholds every reassuring result for a blank form', () => {
+    const r = calculateSofaGrade(createDefaultAssessment());
+    expect(r.totalSofa).toBeNull();
+    expect(r.deltaSofa).toBeNull();
+    expect(r.mortalityBand).toBe('');
+    expect(r.sepsis3).toBeNull();
+    expect(totalText(r)).toBe('Incomplete');
+    expect(r.flaggedIssues.map((f) => f.id)).toEqual(['F-INCOMPLETE-ASSESSMENT-001']);
+  });
+
+  it('shows a raised partial result as a minimum', () => {
+    const d = createDefaultAssessment();
+    d.baseline.suspectedInfection = 'yes';
+    d.coagulation.platelets = 49; // 3
+    const r = calculateSofaGrade(d);
+    expect(totalText(r)).toBe('at least 3 of 24');
+    expect(r.mortalityBand).toBe('');
+    expect(r.sepsis3).toBe(true);
+  });
+
+  it('asks for the respiratory-support answer only when it decides the sub-score', () => {
+    const d = createNormalPatient();
+    d.respiration.respiratorySupport = '';
+    expect(scoreRespiration(d).missing).toEqual([]);
+    d.respiration.pao2Fio2Ratio = 150;
+    expect(scoreRespiration(d)).toMatchObject({ score: 2, missing: ['respiratory support'] });
+  });
+
+  it('does not score a normal MAP as 0 until vasopressor use is answered', () => {
+    const d = createNormalPatient();
+    d.cardiovascular.vasopressor = '';
+    expect(scoreCardiovascular(d)).toMatchObject({ score: null, missing: ['vasopressor use'] });
+  });
+
+  it('gives no points for a vasopressor SOFA does not score', () => {
+    const d = createNormalPatient();
+    d.cardiovascular.vasopressor = 'other';
+    expect(scoreCardiovascular(d).score).toBeNull();
+    d.cardiovascular.map = 60;
+    expect(scoreCardiovascular(d).score).toBe(1);
+  });
+
+  it('does not score a normal urine output as 0 without a creatinine', () => {
+    const d = createNormalPatient();
+    d.renal.creatinine = null;
+    expect(scoreRenal(d)).toMatchObject({ score: null, missing: ['creatinine'] });
+    d.renal.urineOutput = 150;
+    expect(scoreRenal(d)).toMatchObject({ score: 4, missing: [] });
+  });
+});
+
 describe('SOFA flagged-issue detection', () => {
   it('raises no red flags for a complete normal patient', () => {
     const d = createNormalPatient();
@@ -242,69 +319,41 @@ describe('SOFA flagged-issue detection', () => {
     expect(g.flaggedIssues).toHaveLength(0);
   });
 
+  const flagIds = (d: AssessmentData) => calculateSofaGrade(d).flaggedIssues.map((f) => f.id);
+
   it('raises severe single-organ failure when any sub-score is 4', () => {
-    const flags = detectFlaggedIssues(createNormalPatient(), {
-      subScores: {
-        respiration: 4,
-        coagulation: 0,
-        liver: 0,
-        cardiovascular: 0,
-        cns: 0,
-        renal: 0
-      },
-      totalSofa: 4,
-      deltaSofa: null
-    });
-    expect(flags.some((f) => f.id === 'F-SEVERE-SINGLE-ORGAN-FAILURE-001')).toBe(true);
+    const d = createNormalPatient();
+    d.coagulation.platelets = 19;
+    expect(flagIds(d)).toEqual(['F-SEVERE-SINGLE-ORGAN-FAILURE-001']);
   });
 
   it('raises multi-organ failure when two or more systems are >= 3', () => {
-    const flags = detectFlaggedIssues(createNormalPatient(), {
-      subScores: {
-        respiration: 3,
-        coagulation: 3,
-        liver: 0,
-        cardiovascular: 0,
-        cns: 0,
-        renal: 0
-      },
-      totalSofa: 6,
-      deltaSofa: null
-    });
-    expect(flags.some((f) => f.id === 'F-MULTI-ORGAN-FAILURE-001')).toBe(true);
+    const d = createNormalPatient();
+    d.coagulation.platelets = 49; // 3
+    d.liver.bilirubin = 150; // 3
+    expect(flagIds(d)).toEqual(['F-MULTI-ORGAN-FAILURE-001']);
   });
 
-  it('raises rising-SOFA and high-mortality-risk flags', () => {
-    const flags = detectFlaggedIssues(createNormalPatient(), {
-      subScores: {
-        respiration: 3,
-        coagulation: 3,
-        liver: 3,
-        cardiovascular: 3,
-        cns: 0,
-        renal: 0
-      },
-      totalSofa: 12,
-      deltaSofa: 3
-    });
-    expect(flags.some((f) => f.id === 'F-RISING-SOFA-001')).toBe(true);
-    expect(flags.some((f) => f.id === 'F-HIGH-MORTALITY-RISK-001')).toBe(true);
+  it('raises high mortality risk from a total of 12', () => {
+    const d = createNormalPatient();
+    d.respiration.respiratorySupport = 'ventilated';
+    d.respiration.pao2Fio2Ratio = 180; // 3
+    d.coagulation.platelets = 49; // 3
+    d.liver.bilirubin = 150; // 3
+    d.renal.creatinine = 200; // 2
+    expect(flagIds(d)).not.toContain('F-HIGH-MORTALITY-RISK-001');
+    d.renal.creatinine = 350; // 3
+    expect(flagIds(d)).toContain('F-HIGH-MORTALITY-RISK-001');
   });
 
-  it('raises the incomplete-assessment flag when a sub-score is null', () => {
-    const flags = detectFlaggedIssues(createNormalPatient(), {
-      subScores: {
-        respiration: null,
-        coagulation: 0,
-        liver: 0,
-        cardiovascular: 0,
-        cns: 0,
-        renal: 0
-      },
-      totalSofa: 0,
-      deltaSofa: null
-    });
-    expect(flags.some((f) => f.id === 'F-INCOMPLETE-ASSESSMENT-001')).toBe(true);
+  it('calls a rise "marked deterioration" only against a recorded baseline', () => {
+    const d = createNormalPatient();
+    d.baseline.suspectedInfection = 'yes';
+    d.coagulation.platelets = 19; // 4
+    expect(flagIds(d)).toContain('F-RISING-SOFA-001');
+    expect(flagIds(d)).not.toContain('F-MARKED-DETERIORATION-001');
+    d.baseline.baselineSofaTotal = 0;
+    expect(flagIds(d)).toContain('F-MARKED-DETERIORATION-001');
   });
 
   it('sorts flags by priority (high first)', () => {

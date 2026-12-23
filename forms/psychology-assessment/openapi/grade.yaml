@@ -325,9 +325,9 @@ components:
             - mild
             - moderate
             - severe
-            - extremely_severe
+            - extremely-severe
             - ""
-          description: "Depression severity category: normal, mild, moderate, severe, or extremely_severe."
+          description: "Depression severity category: normal, mild, moderate, severe, or extremely-severe."
         anxiety_score:
           type: [integer, 'null']
           format: int32
@@ -339,9 +339,9 @@ components:
             - mild
             - moderate
             - severe
-            - extremely_severe
+            - extremely-severe
             - ""
-          description: "Anxiety severity category: normal, mild, moderate, severe, or extremely_severe."
+          description: "Anxiety severity category: normal, mild, moderate, severe, or extremely-severe."
         stress_score:
           type: [integer, 'null']
           format: int32
@@ -353,9 +353,9 @@ components:
             - mild
             - moderate
             - severe
-            - extremely_severe
+            - extremely-severe
             - ""
-          description: "Stress severity category: normal, mild, moderate, severe, or extremely_severe."
+          description: "Stress severity category: normal, mild, moderate, severe, or extremely-severe."
         graded_at:
           type: string
           format: date-time

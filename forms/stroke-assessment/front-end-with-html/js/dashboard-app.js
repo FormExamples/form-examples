@@ -222,8 +222,8 @@ function renderTableBody() {
     tr.innerHTML = `
       <td>${esc(row.nhsNumber)}</td>
       <td>${esc(row.patientName)}</td>
-      <td><span class="nihss-score">${esc(row.nihssScore)}/42</span></td>
-      <td><span class="severity-badge ${severityClass(row.strokeSeverity)}">${esc(row.strokeSeverity)}</span></td>
+      <td><span class="nihss-score">${row.nihssScore === null ? 'Incomplete' : `${esc(row.nihssScore)}/42`}</span></td>
+      <td><span class="severity-badge ${severityClass(row.strokeSeverity)}">${esc(row.strokeSeverity || 'Incomplete')}</span></td>
       <td><span class="onset-time">${esc(row.onsetTime)}</span></td>
       <td>
         <span class="thrombolysis-badge ${row.thrombolysisEligible ? 'thrombolysis-yes' : 'thrombolysis-no'}">

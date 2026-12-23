@@ -31,6 +31,12 @@ pub struct Params {
     pub existing_pressure_damage: String,
     #[validate(length(max = TEXT_MAX))]
     pub clinical_note: String,
+    #[serde(default)]
+    pub recent_weight_loss: Option<String>,
+    #[serde(default)]
+    pub weight_loss_amount: Option<String>,
+    #[serde(default)]
+    pub eating_poorly: Option<String>,
 }
 
 impl Params {
@@ -42,8 +48,10 @@ impl Params {
             assessment_reason, patient_identifier, age_band, sex, \
             build_weight_for_height, skin_type, continence, mobility, \
             tissue_malnutrition, neurological_deficit, major_surgery_trauma, medication, \
-            existing_pressure_damage, clinical_note) VALUES ($1, $2, $3, $4, $5, $6, $7, \
-            $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20) RETURNING *",
+            existing_pressure_damage, clinical_note, recent_weight_loss, \
+            weight_loss_amount, eating_poorly) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, \
+            $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, COALESCE($21, \
+            ''), COALESCE($22, ''), COALESCE($23, '')) RETURNING *",
         )
         .bind(self.patient_id)
         .bind(self.clinician_id)
@@ -65,6 +73,9 @@ impl Params {
         .bind(&self.medication)
         .bind(&self.existing_pressure_damage)
         .bind(&self.clinical_note)
+        .bind(&self.recent_weight_loss)
+        .bind(&self.weight_loss_amount)
+        .bind(&self.eating_poorly)
         .fetch_one(db)
         .await
     }
@@ -78,8 +89,10 @@ impl Params {
             = $10, sex = $11, build_weight_for_height = $12, skin_type = $13, continence \
             = $14, mobility = $15, tissue_malnutrition = $16, neurological_deficit = \
             $17, major_surgery_trauma = $18, medication = $19, existing_pressure_damage \
-            = $20, clinical_note = $21, updated_at = now() WHERE id = $1 AND deleted_at \
-            IS NULL RETURNING *",
+            = $20, clinical_note = $21, recent_weight_loss = COALESCE($22, \
+            recent_weight_loss), weight_loss_amount = COALESCE($23, weight_loss_amount), \
+            eating_poorly = COALESCE($24, eating_poorly), updated_at = now() WHERE id = \
+            $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.patient_id)
@@ -102,6 +115,9 @@ impl Params {
         .bind(&self.medication)
         .bind(&self.existing_pressure_damage)
         .bind(&self.clinical_note)
+        .bind(&self.recent_weight_loss)
+        .bind(&self.weight_loss_amount)
+        .bind(&self.eating_poorly)
         .fetch_optional(db)
         .await
     }

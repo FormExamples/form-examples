@@ -268,17 +268,25 @@
       "types": "./package/data/sample-reports.d.ts",
       "default": "./package/data/sample-reports.js"
     },
-    "./engine/allergy-grader.test": {
-      "types": "./package/engine/allergy-grader.test.d.ts",
-      "default": "./package/engine/allergy-grader.test.js"
-    },
     "./engine/allergy-grader": {
       "types": "./package/engine/allergy-grader.d.ts",
       "default": "./package/engine/allergy-grader.js"
     },
+    "./engine/allergy-grader.test": {
+      "types": "./package/engine/allergy-grader.test.d.ts",
+      "default": "./package/engine/allergy-grader.test.js"
+    },
     "./engine/allergy-rules": {
       "types": "./package/engine/allergy-rules.d.ts",
       "default": "./package/engine/allergy-rules.js"
+    },
+    "./engine/completeness": {
+      "types": "./package/engine/completeness.d.ts",
+      "default": "./package/engine/completeness.js"
+    },
+    "./engine/factory": {
+      "types": "./package/engine/factory.d.ts",
+      "default": "./package/engine/factory.js"
     },
     "./engine/flagged-issues": {
       "types": "./package/engine/flagged-issues.d.ts",

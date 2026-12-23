@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Post-Traumatic Stress Assessment — clinician dashboard</title>
-  <meta name="description" content="PCL-5 (PTSD Checklist for DSM-5) clinician dashboard: review patient submissions with PCL-5 total score, severity category, probable DSM-5 diagnosis, and ongoing-trauma flag.">
+  <meta name="description" content="PCL-5 (PTSD Checklist for DSM-5) clinician dashboard: review patient submissions with PCL-5 total score, cut-off result, probable DSM-5 diagnosis, and ongoing-trauma flag.">
   <link rel="stylesheet" href="css/dashboard.css">
   <link rel="stylesheet" id="theme-stylesheet" href="css/themes/light.css">
   <script>
@@ -27,8 +27,8 @@
         <div class="page-header-title">
           <h1>Post-Traumatic Stress Assessment — Clinician Dashboard</h1>
           <p class="subtitle">
-        PCL-5 (PTSD Checklist for DSM-5) patient list with severity
-        category, probable DSM-5 diagnosis, and ongoing-trauma flag.
+        PCL-5 (PTSD Checklist for DSM-5) patient list with cut-off
+        result, probable DSM-5 diagnosis, and ongoing-trauma flag.
       </p>
         </div>
         <div class="page-header-controls no-print">
@@ -110,6 +110,12 @@
     </div>
   </header>
 
+  <aside class="clinical-use-notice" aria-label="Important notice">
+    <strong>Example only. Not for clinical or official use.</strong>
+    Results have not been validated. Do not use them to make decisions, and do not
+    enter real patient or personal data.
+  </aside>
+
   <main>
     <!-- Status banner: shown when backend fetch fails and we fall back -->
     <div
@@ -140,13 +146,12 @@
         </div>
 
         <div class="filter-field">
-          <label for="filter-severity">Severity</label>
+          <label for="filter-severity">Cut-off result</label>
           <select id="filter-severity" class="select">
-            <option value="">All severities</option>
-            <option value="Minimal">Minimal</option>
-            <option value="Mild">Mild</option>
-            <option value="Moderate">Moderate</option>
-            <option value="Severe">Severe</option>
+            <option value="">All results</option>
+              <option value="Below cut-off">Below cut-off</option>
+              <option value="At or above cut-off">At or above cut-off</option>
+              <option value="incomplete">Incomplete</option>
           </select>
         </div>
 

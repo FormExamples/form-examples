@@ -5,7 +5,7 @@
   "flagsArgs": [
     "state"
   ],
-  "note": "calculateCOPM() averages up to 5 answered performance scores and 5 answered satisfaction scores (1-10 each) independently, defaulting each average to 0 when nothing is answered. Both category labels are computed by the SAME copmPerformanceCategory() helper, so satisfactionCategoryLabel reads 'Good performance' rather than 'Good satisfaction' even for a satisfaction score - a naming quirk in the shared label function, not a bug in the score itself. detectAdditionalFlags() does independent free-text substring matching (case-insensitive) on several narrative fields (cognition, homeEnvironment, socialSupport, pain, lowerExtremity, coordination, vision, fatigue), so persona narrative text was chosen deliberately to trigger, or deliberately avoid, those substrings.",
+  "note": "calculateCOPM() averages the performance and the satisfaction ratings (1-10 each) of up to 5 listed activities independently; while a listed activity is unrated that average is null. Both category labels are computed by the SAME copmPerformanceCategory() helper, so satisfactionCategoryLabel reads 'Good performance' rather than 'Good satisfaction' even for a satisfaction score - a naming quirk in the shared label function, not a bug in the score itself. detectAdditionalFlags() does independent free-text substring matching (case-insensitive) on several narrative fields (cognition, homeEnvironment, socialSupport, pain, lowerExtremity, coordination, vision, fatigue), so persona narrative text was chosen deliberately to trigger, or deliberately avoid, those substrings.",
   "personas": [
     {
       "name": "Independent, well-supported retiree",
@@ -703,6 +703,343 @@
             "id": "FLAG-WORK-001",
             "category": "Productivity",
             "message": "Patient unable to perform paid work - vocational rehabilitation referral recommended",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Three problems, hand-worked",
+      "description": "Hand-worked from the published method, ratings summed and divided by the number of problems: performance (3 + 5 + 4) / 3 = 4.0, Significant issues; satisfaction (2 + 6 + 8) / 3 = 5.3, Moderate concerns. Two unused activities are not missing.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": ""
+        },
+        "referralInfo": {
+          "referralSource": "",
+          "referralReason": "",
+          "referringClinician": "",
+          "referralDate": "",
+          "primaryDiagnosis": ""
+        },
+        "selfCareActivities": {
+          "personalCare": {
+            "difficulty": "",
+            "details": ""
+          },
+          "functionalMobility": {
+            "difficulty": "",
+            "details": ""
+          },
+          "communityManagement": {
+            "difficulty": "",
+            "details": ""
+          }
+        },
+        "productivityActivities": {
+          "paidWork": {
+            "difficulty": "",
+            "details": ""
+          },
+          "householdManagement": {
+            "difficulty": "",
+            "details": ""
+          },
+          "education": {
+            "difficulty": "",
+            "details": ""
+          }
+        },
+        "leisureActivities": {
+          "quietRecreation": {
+            "difficulty": "",
+            "details": ""
+          },
+          "activeRecreation": {
+            "difficulty": "",
+            "details": ""
+          },
+          "socialParticipation": {
+            "difficulty": "",
+            "details": ""
+          }
+        },
+        "performanceRatings": {
+          "activity1": {
+            "name": "Dressing",
+            "importance": 9,
+            "performanceScore": 3
+          },
+          "activity2": {
+            "name": "Cooking",
+            "importance": 8,
+            "performanceScore": 5
+          },
+          "activity3": {
+            "name": "Shopping",
+            "importance": 7,
+            "performanceScore": 4
+          },
+          "activity4": {
+            "name": "",
+            "importance": null,
+            "performanceScore": null
+          },
+          "activity5": {
+            "name": "",
+            "importance": null,
+            "performanceScore": null
+          }
+        },
+        "satisfactionRatings": {
+          "activity1": {
+            "name": "Dressing",
+            "satisfactionScore": 2
+          },
+          "activity2": {
+            "name": "Cooking",
+            "satisfactionScore": 6
+          },
+          "activity3": {
+            "name": "Shopping",
+            "satisfactionScore": 8
+          },
+          "activity4": {
+            "name": "",
+            "satisfactionScore": null
+          },
+          "activity5": {
+            "name": "",
+            "satisfactionScore": null
+          }
+        },
+        "environmentalFactors": {
+          "homeEnvironment": "",
+          "workEnvironment": "",
+          "communityAccess": "",
+          "assistiveDevices": "",
+          "socialSupport": ""
+        },
+        "physicalCognitiveStatus": {
+          "upperExtremity": "",
+          "lowerExtremity": "",
+          "coordination": "",
+          "cognition": "",
+          "vision": "",
+          "fatigue": "",
+          "pain": ""
+        },
+        "goalsPriorities": {
+          "shortTermGoals": "",
+          "longTermGoals": "",
+          "priorityAreas": "",
+          "dischargeGoals": ""
+        }
+      },
+      "expected": {
+        "performanceScore": 4,
+        "satisfactionScore": 5.3,
+        "performanceCategoryLabel": "Significant issues",
+        "satisfactionCategoryLabel": "Moderate concerns",
+        "firedRules": [
+          {
+            "id": "COPM-PERF-01",
+            "domain": "Performance",
+            "description": "Dressing",
+            "score": 3
+          },
+          {
+            "id": "COPM-PERF-02",
+            "domain": "Performance",
+            "description": "Cooking",
+            "score": 5
+          },
+          {
+            "id": "COPM-PERF-03",
+            "domain": "Performance",
+            "description": "Shopping",
+            "score": 4
+          },
+          {
+            "id": "COPM-SAT-01",
+            "domain": "Satisfaction",
+            "description": "Dressing",
+            "score": 2
+          },
+          {
+            "id": "COPM-SAT-02",
+            "domain": "Satisfaction",
+            "description": "Cooking",
+            "score": 6
+          },
+          {
+            "id": "COPM-SAT-03",
+            "domain": "Satisfaction",
+            "description": "Shopping",
+            "score": 8
+          }
+        ],
+        "additionalFlags": []
+      }
+    },
+    {
+      "name": "Partly answered, second problem unrated",
+      "description": "Performance 8 with one activity unrated could still average 9, so it is Incomplete. Satisfaction 3 with one unrated averages at most 6.5, so it is at least moderate concerns.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": ""
+        },
+        "referralInfo": {
+          "referralSource": "",
+          "referralReason": "",
+          "referringClinician": "",
+          "referralDate": "",
+          "primaryDiagnosis": ""
+        },
+        "selfCareActivities": {
+          "personalCare": {
+            "difficulty": "",
+            "details": ""
+          },
+          "functionalMobility": {
+            "difficulty": "",
+            "details": ""
+          },
+          "communityManagement": {
+            "difficulty": "",
+            "details": ""
+          }
+        },
+        "productivityActivities": {
+          "paidWork": {
+            "difficulty": "",
+            "details": ""
+          },
+          "householdManagement": {
+            "difficulty": "",
+            "details": ""
+          },
+          "education": {
+            "difficulty": "",
+            "details": ""
+          }
+        },
+        "leisureActivities": {
+          "quietRecreation": {
+            "difficulty": "",
+            "details": ""
+          },
+          "activeRecreation": {
+            "difficulty": "",
+            "details": ""
+          },
+          "socialParticipation": {
+            "difficulty": "",
+            "details": ""
+          }
+        },
+        "performanceRatings": {
+          "activity1": {
+            "name": "Dressing",
+            "importance": 9,
+            "performanceScore": 8
+          },
+          "activity2": {
+            "name": "Cooking",
+            "importance": 8,
+            "performanceScore": null
+          },
+          "activity3": {
+            "name": "",
+            "importance": null,
+            "performanceScore": null
+          },
+          "activity4": {
+            "name": "",
+            "importance": null,
+            "performanceScore": null
+          },
+          "activity5": {
+            "name": "",
+            "importance": null,
+            "performanceScore": null
+          }
+        },
+        "satisfactionRatings": {
+          "activity1": {
+            "name": "Dressing",
+            "satisfactionScore": 3
+          },
+          "activity2": {
+            "name": "Cooking",
+            "satisfactionScore": null
+          },
+          "activity3": {
+            "name": "",
+            "satisfactionScore": null
+          },
+          "activity4": {
+            "name": "",
+            "satisfactionScore": null
+          },
+          "activity5": {
+            "name": "",
+            "satisfactionScore": null
+          }
+        },
+        "environmentalFactors": {
+          "homeEnvironment": "",
+          "workEnvironment": "",
+          "communityAccess": "",
+          "assistiveDevices": "",
+          "socialSupport": ""
+        },
+        "physicalCognitiveStatus": {
+          "upperExtremity": "",
+          "lowerExtremity": "",
+          "coordination": "",
+          "cognition": "",
+          "vision": "",
+          "fatigue": "",
+          "pain": ""
+        },
+        "goalsPriorities": {
+          "shortTermGoals": "",
+          "longTermGoals": "",
+          "priorityAreas": "",
+          "dischargeGoals": ""
+        }
+      },
+      "expected": {
+        "performanceScore": null,
+        "satisfactionScore": null,
+        "performanceCategoryLabel": "Incomplete",
+        "satisfactionCategoryLabel": "At least moderate concerns",
+        "firedRules": [
+          {
+            "id": "COPM-PERF-01",
+            "domain": "Performance",
+            "description": "Dressing",
+            "score": 8
+          },
+          {
+            "id": "COPM-SAT-01",
+            "domain": "Satisfaction",
+            "description": "Dressing",
+            "score": 3
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete",
+            "message": "COPM is incomplete — not rated: Activity 2 performance, Activity 2 satisfaction.",
             "priority": "medium"
           }
         ]

@@ -326,8 +326,13 @@ function ecogGradeLabel(grade) {
     case 2: return 'ECOG 2 - Ambulatory, Self-Care';
     case 3: return 'ECOG 3 - Limited Self-Care';
     case 4: return 'ECOG 4 - Completely Disabled';
-    default: return `ECOG ${grade}`;
+    default: return 'ECOG status not recorded';
   }
+}
+
+/** ECOG grade short label: "ECOG 2" or "Incomplete". */
+function ecogShortLabel(grade) {
+  return grade === null ? 'Incomplete' : `ECOG ${grade}`;
 }
 
 /** CSS class hint for the ECOG grade badge. */
@@ -342,14 +347,18 @@ function ecogGradeClass(grade) {
   }
 }
 
-/** Karnofsky score to approximate ECOG mapping. */
+/**
+ * Karnofsky score to approximate ECOG mapping. Used only to spot two records that
+ * disagree, never to set the grade.
+ */
 function karnofskyToECOG(kps) {
   if (kps === null || kps === undefined) return null;
   if (kps >= 90) return 0;
   if (kps >= 70) return 1;
   if (kps >= 50) return 2;
   if (kps >= 30) return 3;
-  return 4;
+  if (kps >= 10) return 4;
+  return 5;
 }
 
-export { emptyAssessment, calculateBMI, bmiCategory, ecogGradeLabel, ecogGradeClass, karnofskyToECOG };
+export { emptyAssessment, calculateBMI, bmiCategory, ecogGradeLabel, ecogShortLabel, ecogGradeClass, karnofskyToECOG };

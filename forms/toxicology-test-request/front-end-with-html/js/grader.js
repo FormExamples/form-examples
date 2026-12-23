@@ -1,5 +1,6 @@
 import { detectFlags } from './flags.js';
 import { evaluateTiming, scoreAppropriateness, scoreCompleteness, scoreTriage } from './rules.js';
+import { screenBand, unansweredFlag, unansweredQuestions } from './unanswered.js';
 
 // Four-axis grader for the Toxicology Test Request.
 //
@@ -52,7 +53,9 @@ function calculateGrade(data) {
 
   // Axis B — ingestion-timing validity.
   const timing = evaluateTiming(data);
-  if (timing.firedRule) firedRules.push(timing.firedRule);
+  const missing = unansweredQuestions(data);
+  const screen = screenBand(timing.band, [timing.firedRule], missing);
+  for (const r of screen.firedRules) firedRules.push(r);
 
   // Axis C — completeness.
   const completeness = scoreCompleteness(data);
@@ -62,18 +65,26 @@ function calculateGrade(data) {
   const triage = scoreTriage(data);
   for (const r of triage.firedRules) firedRules.push(r);
 
-  const recommendation = deriveRecommendation(
+  const derived = deriveRecommendation(
     appr.band,
-    timing.band,
+    screen.band,
     completeness.percent
   );
+  // An unanswered question is the referrer's to answer, so nothing open is accepted,
+  // except a stat sample: testing must not wait for the answer. The flag asks for it.
+  const open = screen.band === '' && missing.length > 0;
+  const unscored = appr.band === '';
+  const recommendation =
+    derived === 'accept' && triage.tier !== 'stat' && (open || screen.provisional || unscored) ? 'query-referrer' : derived;
 
-  const flags = detectFlags(data, { timingBand: timing.band });
+  const flags = detectFlags(data, { timingBand: screen.band });
+  if (missing.length > 0) flags.push(unansweredFlag(missing));
 
   return {
     appropriatenessScore: appr.score,
     appropriatenessBand: appr.band,
-    timingBand: timing.band,
+    timingBand: screen.band,
+    provisional: screen.provisional,
     completenessPercent: completeness.percent,
     triageTier: triage.tier,
     targetTimeframe: triage.targetTimeframe,

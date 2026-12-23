@@ -18,7 +18,11 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 
 - **Instrument**: FMS Score
 - **Range**: 0-21
-- **Categories**: 0-14 = Increased injury risk, 15-17 = Moderate risk, 18-21 = Low risk
+- **Categories**: 0-14 = Increased injury risk, 15-17 = Moderate injury risk, 18-21 = Low injury risk
+
+**Method.** Seven patterns, each 0-3. For the bilateral patterns the lower side counts. Pain during a pattern sets it to 0. Pain on a clearing test sets its pattern to 0 as well: shoulder clearing sets shoulder mobility, trunk extension (press-up) clearing sets the trunk stability push-up, and trunk flexion (rocking) clearing sets rotary stability. Source: Cook G, Burton L, Hoogenboom B. Pre-participation screening: the use of fundamental movements as an assessment of function, parts 1 and 2. *N Am J Sports Med* 2006;1(2):62-72 and 1(3):132-139. The threshold of 14 or less is published (Kiesel K, Plisky PJ, Voight ML. Can serious injury in professional football be predicted by a preseason functional movement screen? *N Am J Sports Phys Ther* 2007;2(3):147-158). The split between 15-17 and 18-21 is this form's own and has no published validation.
+
+**Unanswered items** ([`/spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md)). A lower score is worse. While any pattern is unscored, or a bilateral pattern has only one side, `totalScore` is `null` and `highestPossibleScore` counts an unscored pattern as 3 and a one-sided pattern as the side that was scored. If that is 17 or less the band is shown with `provisional: true`; otherwise it is withheld (`''`, shown as "Incomplete"). `FLAG-INCOMPLETE-001` (medium) names the patterns. The pain and clearing-test boxes are tick boxes, so an unticked box means that no pain was recorded.
 
 ## 4. Inputs and outputs
 

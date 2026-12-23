@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateOttawaDecision } from '#lib/engine/ottawa-ankle-grader.js';
-  import { decisionLabel, decisionColor } from '#lib/engine/utils.js';
+  import { decisionLabel, decisionColor, weightBearingLabel } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -31,7 +31,7 @@
   </Field>
 
   <Field label="Unable to bear weight">
-    <span class="text-base-content">{decision.unableToBearWeight ? 'Yes' : 'No'}</span>
+    <span class="text-base-content">{weightBearingLabel(decision.unableToBearWeight)}</span>
   </Field>
 
   <Field label="Clinical note" inputId="note-clinicalNotes">

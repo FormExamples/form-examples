@@ -456,6 +456,13 @@
             "priority": "medium",
             "description": "No impression / conclusion has been recorded.",
             "suggestedAction": "Add an impression that answers the clinical question."
+          },
+          {
+            "flagId": "F-INCOMPLETE-REPORT-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Report incomplete. Not recorded: ventilatory pattern; impression.",
+            "suggestedAction": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
           }
         ]
       }
@@ -545,13 +552,20 @@
             "priority": "high",
             "description": "Test quality is unacceptable; diagnostic confidence may be reduced.",
             "suggestedAction": "Consider repeating the test to ATS/ERS acceptability and repeatability standards."
+          },
+          {
+            "flagId": "F-INCOMPLETE-REPORT-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Report incomplete. Not recorded: measured values; ventilatory pattern.",
+            "suggestedAction": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
           }
         ]
       }
     },
     {
-      "name": "unmarked-interpretation-default-inconclusive",
-      "description": "A technically acceptable test where the reporting clinician recorded the raw measured values and a narrative but never explicitly ticked either 'normal spirometry' or any abnormal structured-finding box — a genuinely important, easy-to-miss default-state trap verified directly against classifyResult()'s source: because normalSpirometry defaults to false and stays false here, and no abnormal-finding box was ticked either, the study falls through every other branch to R-CLASS-INCONCLUSIVE-03 ('no structured finding was recorded and the study was not flagged as normal') and is classified inconclusive even though nothing about the measured values themselves is actually equivocal.",
+      "name": "unmarked-interpretation-result-withheld",
+      "description": "Normal measured values and a narrative, but no ventilatory pattern and no interpretation box ticked. The result is withheld until the pattern is recorded, and the incomplete-report flag names it.",
       "state": {
         "reportingClinician": "Dr Marcus Webb",
         "originatingRequestReference": "PFT-REQ-101004",
@@ -587,26 +601,26 @@
         "signed": false
       },
       "expected": {
-        "resultClassification": "inconclusive",
-        "abnormalitySeverity": "none",
-        "reportingCategory": "indeterminate",
+        "resultClassification": "",
+        "abnormalitySeverity": "",
+        "reportingCategory": "",
         "reportCompletenessPercent": 80,
-        "followUpUrgency": "recommended",
-        "targetTimeframe": "within 4 weeks",
-        "recommendedAction": "Recommend repeat lung-function testing to acceptable quality to resolve the inconclusive study.",
-        "recommendation": "further-testing",
+        "followUpUrgency": "",
+        "targetTimeframe": "",
+        "recommendedAction": "",
+        "recommendation": "",
         "firedRules": [
           {
-            "ruleId": "R-CLASS-INCONCLUSIVE-03",
+            "ruleId": "R-CLASS-INCOMPLETE-01",
             "axis": "classification",
-            "category": "indeterminate",
-            "description": "No structured finding was recorded and the study was not flagged as normal; classified as inconclusive."
+            "category": "incomplete-report",
+            "description": "No abnormality is recorded, but the report is incomplete; result classification withheld."
           },
           {
-            "ruleId": "R-SEV-NONE-02",
+            "ruleId": "R-SEV-INCOMPLETE-01",
             "axis": "severity",
-            "category": "inconclusive",
-            "description": "Inconclusive study; abnormality severity not established."
+            "category": "incomplete-report",
+            "description": "No finding that grades severity is recorded, but the report is incomplete; severity withheld."
           },
           {
             "ruleId": "R-COMP-INTERPRETATION-01",
@@ -615,13 +629,21 @@
             "description": "Mandatory report section missing: ventilatory interpretation."
           },
           {
-            "ruleId": "R-FU-RECOMMENDED-02",
+            "ruleId": "R-FU-INCOMPLETE-01",
             "axis": "follow-up",
-            "category": "inconclusive",
-            "description": "Inconclusive study; repeat testing recommended."
+            "category": "incomplete-report",
+            "description": "No escalation rule fired, but the report is incomplete; follow-up advice withheld."
           }
         ],
-        "flags": []
+        "flags": [
+          {
+            "flagId": "F-INCOMPLETE-REPORT-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Report incomplete. Not recorded: ventilatory pattern.",
+            "suggestedAction": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
+          }
+        ]
       }
     },
     {
@@ -711,6 +733,102 @@
             "priority": "medium",
             "description": "Reduced gas transfer (low DLCO) is present and may warrant respiratory referral.",
             "suggestedAction": "Consider referral to the respiratory team for further characterisation."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-result-withheld",
+      "description": "A preliminary report saved part-way: ventilatory pattern and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing.",
+      "state": {
+        "reportingClinician": "Dr Elena Vasquez",
+        "originatingRequestReference": "PFT-REQ-100221",
+        "testType": "spirometry",
+        "reportStatus": "preliminary",
+        "performedDate": "2026-06-24",
+        "reportedDate": "2026-06-24",
+        "testQuality": "acceptable",
+        "clinicalHistory": "Routine pre-employment respiratory screening",
+        "fev1Litres": 3.4,
+        "fev1PercentPredicted": 98,
+        "fvcLitres": 4.1,
+        "fvcPercentPredicted": 100,
+        "fev1FvcRatio": 0.83,
+        "peakExpiratoryFlow": 520,
+        "dlcoPercentPredicted": 95,
+        "ventilatoryPattern": "",
+        "severity": "",
+        "bronchodilatorReversibility": "not-tested",
+        "airflowObstruction": false,
+        "restriction": false,
+        "reducedGasTransfer": false,
+        "significantReversibility": false,
+        "normalSpirometry": true,
+        "findingsNarrative": "Normal FEV1, FVC, and FEV1/FVC ratio, all within the predicted range. No obstructive or restrictive pattern.",
+        "comparisonWithPrevious": "No previous study for comparison",
+        "impression": "",
+        "reportingCategory": "",
+        "recommendedFollowUp": "None required",
+        "criticalResultCommunicated": false,
+        "reportedTo": "",
+        "clinicianNotes": "",
+        "signed": false
+      },
+      "expected": {
+        "resultClassification": "",
+        "abnormalitySeverity": "",
+        "reportingCategory": "",
+        "reportCompletenessPercent": 60,
+        "followUpUrgency": "",
+        "targetTimeframe": "",
+        "recommendedAction": "",
+        "recommendation": "",
+        "firedRules": [
+          {
+            "ruleId": "R-CLASS-INCOMPLETE-01",
+            "axis": "classification",
+            "category": "incomplete-report",
+            "description": "No abnormality is recorded, but the report is incomplete; result classification withheld."
+          },
+          {
+            "ruleId": "R-SEV-INCOMPLETE-01",
+            "axis": "severity",
+            "category": "incomplete-report",
+            "description": "No finding that grades severity is recorded, but the report is incomplete; severity withheld."
+          },
+          {
+            "ruleId": "R-COMP-INTERPRETATION-01",
+            "axis": "completeness",
+            "category": "interpretation",
+            "description": "Mandatory report section missing: ventilatory interpretation."
+          },
+          {
+            "ruleId": "R-COMP-IMPRESSION-01",
+            "axis": "completeness",
+            "category": "impression",
+            "description": "Mandatory report section missing: impression."
+          },
+          {
+            "ruleId": "R-FU-INCOMPLETE-01",
+            "axis": "follow-up",
+            "category": "incomplete-report",
+            "description": "No escalation rule fired, but the report is incomplete; follow-up advice withheld."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-MISSING-IMPRESSION-001",
+            "category": "missing-impression",
+            "priority": "medium",
+            "description": "No impression / conclusion has been recorded.",
+            "suggestedAction": "Add an impression that answers the clinical question."
+          },
+          {
+            "flagId": "F-INCOMPLETE-REPORT-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Report incomplete. Not recorded: ventilatory pattern; impression.",
+            "suggestedAction": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
           }
         ]
       }

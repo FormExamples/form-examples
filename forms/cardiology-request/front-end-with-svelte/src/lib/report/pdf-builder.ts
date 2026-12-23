@@ -3,11 +3,11 @@ import type { CardiologyRequest, GradingResult } from '#lib/engine/types.js';
 import {
   appropriatenessLabel,
   safetyLabel,
+  bandText,
   triageTierLabel,
   recommendationLabel,
   requestedServiceLabel,
-  referralReasonLabel,
-  statusLabel
+  referralReasonLabel
 } from '#lib/engine/utils.js';
 
 type Margin = [number, number, number, number];
@@ -38,7 +38,7 @@ export function buildPdfDocument(
       bold: true
     },
     footer: (currentPage: number, pageCount: number) => ({
-      text: `Page ${currentPage} of ${pageCount} | Generated ${new Date(result.gradedAt).toLocaleString()} | NICE CG95 / NG106 / CG109`,
+      text: `Page ${currentPage} of ${pageCount} | Generated ${new Date().toLocaleString()} | NICE CG95 / NG106 / CG109`,
       alignment: 'center',
       margin: [0, 20, 0, 0],
       fontSize: 8,
@@ -53,14 +53,14 @@ export function buildPdfDocument(
         margin: [0, 0, 0, 4] as Margin
       },
       {
-        text: `${requestedServiceLabel(data.requestedService)} — ${referralReasonLabel(data.referralReason)}`,
+        text: `${requestedServiceLabel(data.request.requestedService)} — ${referralReasonLabel(data.request.referralReason)}`,
         fontSize: 12,
         alignment: 'center',
         color: '#4b5563',
         margin: [0, 0, 0, 4] as Margin
       },
       {
-        text: `Triage: ${triageTierLabel(result.triageTier)} (${result.targetTimeframe})`,
+        text: `Triage: ${bandText(triageTierLabel(result.triageTier), result.triageTier, result.provisional)}${result.targetTimeframe ? ` (${result.targetTimeframe})` : ''}`,
         fontSize: 14,
         bold: true,
         alignment: 'center',
@@ -76,11 +76,17 @@ export function buildPdfDocument(
           body: [
             [
               field('A. Appropriateness', appropriatenessLabel(result.appropriatenessBand)),
-              field('B. Safety / red-flag', safetyLabel(result.safetyBand))
+              field(
+                'B. Safety / red-flag',
+                bandText(safetyLabel(result.safetyBand), result.safetyBand, result.provisional)
+              )
             ],
             [
               field('C. Request completeness', `${result.completenessPercent}%`),
-              field('D. Triage priority', triageTierLabel(result.triageTier))
+              field(
+                'D. Triage priority',
+                bandText(triageTierLabel(result.triageTier), result.triageTier, result.provisional)
+              )
             ],
             [
               field('Target timeframe', result.targetTimeframe || 'N/A'),
@@ -92,6 +98,15 @@ export function buildPdfDocument(
         margin: [0, 0, 0, 16] as Margin
       },
 
+      ...(result.missingItems.length > 0
+        ? [
+            {
+              text: `Safety screen not answered: ${result.missingItems.join(', ')}`,
+              margin: [0, 0, 0, 16] as Margin
+            }
+          ]
+        : []),
+
       // Patient and referrer
       sectionHeader('Patient and referrer'),
       {
@@ -99,14 +114,20 @@ export function buildPdfDocument(
           widths: ['*', '*'],
           body: [
             [
-              field('Patient', data.patientName || 'N/A'),
-              field('NHS number', data.nhsNumber || 'N/A')
+              field(
+                'Patient',
+                `${data.patient.firstName} ${data.patient.lastName}`.trim() || 'N/A'
+              ),
+              field('NHS number', data.patient.nhsNumber || 'N/A')
             ],
             [
-              field('Referring clinician', data.referringClinician || 'N/A'),
-              field('Status', statusLabel(data.status))
+              field('Referring clinician', data.clinician.clinicianName || 'N/A'),
+              field('Care setting', data.request.setting || 'Not recorded')
             ],
-            [field('Site', data.siteName || 'N/A'), field('Setting', data.setting || 'N/A')]
+            [
+              field('Site', data.clinician.siteName || 'N/A'),
+              field('Setting', data.request.setting || 'N/A')
+            ]
           ]
         },
         layout: 'lightHorizontalLines',
@@ -116,11 +137,11 @@ export function buildPdfDocument(
       // Reason and question
       sectionHeader('Reason and clinical question'),
       {
-        text: `Clinical question: ${data.clinicalQuestion || 'Not specified'}`,
+        text: `Clinical question: ${data.request.clinicalQuestion || 'Not specified'}`,
         margin: [0, 0, 0, 4] as Margin
       },
       {
-        text: `Relevant history: ${data.relevantHistory || 'Not specified'}`,
+        text: `Relevant history: ${data.request.relevantHistory || 'Not specified'}`,
         margin: [0, 0, 0, 16] as Margin
       },
 
@@ -132,12 +153,12 @@ export function buildPdfDocument(
       sectionHeader('Red flags and investigations'),
       {
         ul: [
-          `Suspected ACS: ${data.suspectedAcs ? 'Yes' : 'No'}`,
-          `Exertional syncope: ${data.exertionalSyncope ? 'Yes' : 'No'}`,
-          `New-onset heart failure: ${data.newOnsetHeartFailure ? 'Yes' : 'No'}`,
-          `Resting ECG: ${data.ecgDone ? `Done — ${data.ecgFindings || 'no findings recorded'}` : 'Not done'}`,
-          `Troponin: ${data.troponinStatus || 'N/A'}`,
-          `BNP / NT-proBNP: ${data.bnpStatus || 'N/A'}`
+          `Suspected ACS: ${data.redFlags.suspectedAcs ? 'Yes' : 'No'}`,
+          `Exertional syncope: ${data.redFlags.exertionalSyncope ? 'Yes' : 'No'}`,
+          `New-onset heart failure: ${data.redFlags.newOnsetHeartFailure ? 'Yes' : 'No'}`,
+          `Resting ECG: ${data.redFlags.ecgDone ? `Done — ${data.redFlags.ecgFindings || 'no findings recorded'}` : 'Not done'}`,
+          `Troponin: ${data.redFlags.troponinStatus || 'N/A'}`,
+          `BNP / NT-proBNP: ${data.redFlags.bnpStatus || 'N/A'}`
         ],
         margin: [0, 0, 0, 16] as Margin
       },
@@ -146,7 +167,7 @@ export function buildPdfDocument(
       sectionHeader('Cardiac history and risk factors'),
       { ul: historyList(data), margin: [0, 0, 0, 8] as Margin },
       {
-        text: `Current medications: ${data.currentMedications || 'None recorded'}`,
+        text: `Current medications: ${data.history.currentMedications || 'None recorded'}`,
         margin: [0, 0, 0, 16] as Margin
       },
 
@@ -185,8 +206,8 @@ export function buildPdfDocument(
         : []),
 
       // Notes
-      ...(data.notes
-        ? [sectionHeader('Notes'), { text: data.notes, margin: [0, 0, 0, 8] as Margin }]
+      ...(data.triage.notes
+        ? [sectionHeader('Notes'), { text: data.triage.notes, margin: [0, 0, 0, 8] as Margin }]
         : [])
     ],
     defaultStyle: {
@@ -197,26 +218,30 @@ export function buildPdfDocument(
 
 function symptomList(data: CardiologyRequest): string[] {
   const list: string[] = [];
-  if (data.symptomChestPain)
-    list.push(`Chest pain${data.chestPainCharacter ? ` (${data.chestPainCharacter})` : ''}`);
-  if (data.symptomBreathlessness)
-    list.push(`Breathlessness${data.nyhaClass ? ` (NYHA ${data.nyhaClass.toUpperCase()})` : ''}`);
-  if (data.symptomPalpitations) list.push('Palpitations');
-  if (data.symptomSyncope) list.push('Syncope / blackout');
-  if (data.symptomOedema) list.push('Peripheral oedema');
+  if (data.symptoms.symptomChestPain)
+    list.push(
+      `Chest pain${data.symptoms.chestPainCharacter ? ` (${data.symptoms.chestPainCharacter})` : ''}`
+    );
+  if (data.symptoms.symptomBreathlessness)
+    list.push(
+      `Breathlessness${data.symptoms.nyhaClass ? ` (NYHA ${data.symptoms.nyhaClass.toUpperCase()})` : ''}`
+    );
+  if (data.symptoms.symptomPalpitations) list.push('Palpitations');
+  if (data.symptoms.symptomSyncope) list.push('Syncope / blackout');
+  if (data.symptoms.symptomOedema) list.push('Peripheral oedema');
   if (list.length === 0) list.push('No symptoms recorded');
   return list;
 }
 
 function historyList(data: CardiologyRequest): string[] {
   const list: string[] = [];
-  if (data.knownCoronaryArteryDisease) list.push('Known coronary artery disease');
-  if (data.previousMi) list.push('Previous myocardial infarction');
-  if (data.heartFailure) list.push('Established heart failure');
-  if (data.valveDisease) list.push('Valve disease');
-  if (data.arrhythmia) list.push('Arrhythmia');
-  if (data.hypertension) list.push('Hypertension');
-  if (data.diabetes) list.push('Diabetes');
+  if (data.history.knownCoronaryArteryDisease) list.push('Known coronary artery disease');
+  if (data.history.previousMi) list.push('Previous myocardial infarction');
+  if (data.history.heartFailure) list.push('Established heart failure');
+  if (data.history.valveDisease) list.push('Valve disease');
+  if (data.history.arrhythmia) list.push('Arrhythmia');
+  if (data.history.hypertension) list.push('Hypertension');
+  if (data.history.diabetes) list.push('Diabetes');
   if (list.length === 0) list.push('No cardiac history recorded');
   return list;
 }

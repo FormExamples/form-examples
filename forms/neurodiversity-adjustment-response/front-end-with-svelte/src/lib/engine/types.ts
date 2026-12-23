@@ -178,6 +178,8 @@ export interface GradingResult {
   outcomeClassification: OutcomeClassification;
   // Axis B
   legalRiskBand: LegalRiskBand;
+  /** True while the missing overall decision could still raise the legal risk. */
+  provisional: boolean;
   // Axis C
   completenessPercent: number;
   // Axis D

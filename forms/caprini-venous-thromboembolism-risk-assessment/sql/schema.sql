@@ -464,7 +464,7 @@ COMMENT ON COLUMN caprini_venous_thromboembolism_risk_assessment.caprini_venous_
 COMMENT ON COLUMN caprini_venous_thromboembolism_risk_assessment.caprini_venous_thromboembolism_risk_assessment_grade.total_score IS
     'Summed Caprini score: age-band weight plus the fixed weight of every fired factor (0..40+).';
 COMMENT ON COLUMN caprini_venous_thromboembolism_risk_assessment.caprini_venous_thromboembolism_risk_assessment_grade.risk_band IS
-    'Derived risk band: very-low (0-1), low (2), moderate (3-4), or high (>= 5).';
+    'Derived risk band: very-low (0), low (1-2), moderate (3-4), or high (>= 5). Empty while an answer it needs is missing.';
 COMMENT ON COLUMN caprini_venous_thromboembolism_risk_assessment.caprini_venous_thromboembolism_risk_assessment_grade.prophylaxis_recommendation IS
     'Recommended prophylaxis strategy: early-ambulation, mechanical, pharmacological-or-mechanical, or pharmacological-plus-mechanical (downgraded to mechanical when the bleeding risk is high).';
 COMMENT ON COLUMN caprini_venous_thromboembolism_risk_assessment.caprini_venous_thromboembolism_risk_assessment_grade.graded_at IS
@@ -492,7 +492,7 @@ CREATE TABLE caprini_venous_thromboembolism_risk_assessment.caprini_venous_throm
     caprini_venous_thromboembolism_risk_assessment_grade_id UUID NOT NULL
         REFERENCES caprini_venous_thromboembolism_risk_assessment.caprini_venous_thromboembolism_risk_assessment_grade(id) ON DELETE CASCADE,
 
-    rule_id VARCHAR(40) NOT NULL,
+    rule_id VARCHAR(80) NOT NULL,
     factor VARCHAR(60) NOT NULL DEFAULT '',
     weight_group VARCHAR(10) NOT NULL DEFAULT ''
         CHECK (weight_group IN ('age', '1-point', '2-point', '3-point', '5-point', '')),

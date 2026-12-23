@@ -1,4 +1,5 @@
 import type { AssessmentData, AdditionalFlag } from './types';
+import { missingMRSItems, missingRiskQuestions, yearsSinceMenopause } from './mrs-grader';
 
 /**
  * Detects additional flags that should be highlighted for the clinician,
@@ -77,20 +78,31 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
     });
   }
 
+  // ─── Unanswered questions (MEDIUM) ──────────────────────
+  const missingItems = missingMRSItems(data);
+  const missingRisk = missingRiskQuestions(data);
+  if (missingItems.length + missingRisk.length > 0) {
+    const parts = [
+      missingItems.length > 0 ? `MRS items: ${missingItems.join('; ')}` : '',
+      missingRisk.length > 0 ? `HRT risk questions: ${missingRisk.join('; ')}` : ''
+    ].filter(Boolean);
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Incomplete assessment',
+      message: `Not answered (${missingItems.length + missingRisk.length}). ${parts.join('. ')}`,
+      priority: 'medium'
+    });
+  }
+
   // ─── >10 years post-menopause (MEDIUM) ──────────────────
-  if (data.menopauseStatus.ageAtMenopause !== null && data.demographics.dateOfBirth) {
-    const age = calculateAge(data.demographics.dateOfBirth);
-    if (age !== null && data.menopauseStatus.ageAtMenopause > 0) {
-      const yearsSinceMenopause = age - data.menopauseStatus.ageAtMenopause;
-      if (yearsSinceMenopause > 10) {
-        flags.push({
-          id: 'FLAG-LATE-001',
-          category: 'Timing',
-          message: `>10 years post-menopause (${yearsSinceMenopause} years) - increased CVD risk with HRT initiation`,
-          priority: 'medium'
-        });
-      }
-    }
+  const yearsSince = yearsSinceMenopause(data);
+  if (yearsSince !== null && yearsSince > 10) {
+    flags.push({
+      id: 'FLAG-LATE-001',
+      category: 'Timing',
+      message: `>10 years post-menopause (${yearsSince} years) - increased CVD risk with HRT initiation`,
+      priority: 'medium'
+    });
   }
 
   // ─── Premature ovarian insufficiency (MEDIUM) ───────────
@@ -189,17 +201,4 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
   flags.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
 
   return flags;
-}
-
-function calculateAge(dob: string): number | null {
-  if (!dob) return null;
-  const birth = new Date(dob);
-  if (isNaN(birth.getTime())) return null;
-  const today = new Date();
-  let age = today.getFullYear() - birth.getFullYear();
-  const m = today.getMonth() - birth.getMonth();
-  if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) {
-    age--;
-  }
-  return age;
 }

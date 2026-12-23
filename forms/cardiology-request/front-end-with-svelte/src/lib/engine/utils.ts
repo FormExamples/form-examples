@@ -1,5 +1,4 @@
 import type {
-  CardiologyRequest,
   AppropriatenessBand,
   SafetyBand,
   TriageTier,
@@ -8,43 +7,6 @@ import type {
   ReferralReason,
   RequestStatus
 } from './types';
-
-// ──────────────────────────────────────────────
-// Red-flag predicates
-// ──────────────────────────────────────────────
-
-/**
- * Any acute red flag (suspected acute coronary syndrome, exertional syncope, or
- * new-onset heart failure) drives the safety axis and auto-escalates the triage
- * tier. Mirrors the back-end invariant.
- */
-export function hasRedFlag(r: CardiologyRequest): boolean {
-  return r.suspectedAcs || r.exertionalSyncope || r.newOnsetHeartFailure;
-}
-
-/** Whether the referral describes typical-angina chest pain (a near-red-flag). */
-export function hasTypicalAngina(r: CardiologyRequest): boolean {
-  return r.symptomChestPain && r.chestPainCharacter === 'typical-angina';
-}
-
-/** Whether the requested service matches the typical service for the reason. */
-export function serviceMatchesReason(r: CardiologyRequest): boolean {
-  const map: Partial<Record<ReferralReason, RequestedService[]>> = {
-    'chest-pain': ['rapid-access-chest-pain', 'general-cardiology'],
-    breathlessness: ['heart-failure', 'general-cardiology'],
-    'heart-failure-symptoms': ['heart-failure', 'general-cardiology'],
-    palpitations: ['arrhythmia-ep', 'general-cardiology'],
-    arrhythmia: ['arrhythmia-ep', 'general-cardiology'],
-    syncope: ['arrhythmia-ep', 'general-cardiology'],
-    'murmur-or-valve': ['valve-clinic', 'general-cardiology'],
-    'abnormal-ecg': ['general-cardiology', 'arrhythmia-ep'],
-    hypertension: ['general-cardiology'],
-    'pre-operative-assessment': ['pre-operative-cardiac', 'general-cardiology']
-  };
-  const allowed = map[r.referralReason];
-  if (!allowed) return false;
-  return allowed.includes(r.requestedService);
-}
 
 // ──────────────────────────────────────────────
 // Display labels
@@ -60,7 +22,7 @@ export function appropriatenessLabel(value: string): string {
     case 'usually-not-appropriate':
       return 'Usually not appropriate';
     default:
-      return 'Not graded';
+      return 'Incomplete';
   }
 }
 
@@ -74,8 +36,18 @@ export function safetyLabel(value: string): string {
     case 'red-flag':
       return 'Red flag';
     default:
-      return 'Not graded';
+      return 'Incomplete';
   }
+}
+
+/** A safety band or triage tier that can still rise is shown as "At least". */
+export function bandText(
+  label: string,
+  value: SafetyBand | TriageTier,
+  provisional: boolean
+): string {
+  const canRise = value === 'caution' || value === 'urgent';
+  return provisional && canRise ? `At least: ${label}` : label;
 }
 
 /** Axis D triage-tier display label. */
@@ -88,7 +60,7 @@ export function triageTierLabel(value: string): string {
     case 'emergency':
       return 'Emergency';
     default:
-      return 'Not graded';
+      return 'Incomplete';
   }
 }
 
@@ -104,7 +76,7 @@ export function recommendationLabel(value: string): string {
     case 'reject':
       return 'Reject';
     default:
-      return 'Not graded';
+      return 'Incomplete';
   }
 }
 

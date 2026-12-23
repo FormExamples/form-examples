@@ -27,26 +27,40 @@ export function computeItemScores(data: AssessmentData): (number | null)[] {
  * drives the urgent flagged issue.
  */
 export function calculateEpdsGrade(data: AssessmentData): GradingResult {
-  const rawScores = computeItemScores(data);
+  // null means unanswered: a blank is never read as 0 points.
+  const itemScores = computeItemScores(data);
+  const unanswered = itemScores.filter((s) => s === null).length;
+  const minimumScore = itemScores.reduce<number>((sum, s) => sum + (s ?? 0), 0);
+  const maximumScore = minimumScore + 3 * unanswered;
+  const totalScore = unanswered === 0 ? minimumScore : null;
 
-  // For the total, a missing item contributes 0.
-  const itemScores = rawScores.map((s) => (s === null ? 0 : s));
-  const totalScore = itemScores.reduce((sum, s) => sum + s, 0);
-
-  const band: Band = totalScore >= 13 ? 'likely' : totalScore >= 10 ? 'possible' : 'lower';
+  // "Lower" needs every item answered; a higher band shows as soon as it is reached.
+  const band: Band | '' =
+    minimumScore >= 13
+      ? 'likely'
+      : minimumScore >= 10
+        ? 'possible'
+        : unanswered === 0
+          ? 'lower'
+          : '';
+  const provisional = band === 'possible' && maximumScore >= 13;
 
   const item10Score = itemScores[9];
-  const selfHarmFlag = rawScores[9] !== null && rawScores[9] > 0;
+  // null while item 10 is unanswered: "No" would be a false reassurance.
+  const selfHarmFlag = item10Score === null ? null : item10Score > 0;
 
   // Anxiety subscale (EPDS-3A): items 3, 4 and 5 (spec §5).
-  const anxietySubscale = itemScores[2] + itemScores[3] + itemScores[4];
+  const anxietyItems = itemScores.slice(2, 5);
+  const anxietyMinimum = anxietyItems.reduce<number>((sum, s) => sum + (s ?? 0), 0);
+  const anxietySubscale = anxietyItems.includes(null) ? null : anxietyMinimum;
+  const atLeast = unanswered > 0 ? 'at least ' : '';
 
   const firedItems: FiredItem[] = [];
 
   // One audit row per item that contributed points.
   epdsItems.forEach((item, i) => {
     const score = itemScores[i];
-    if (score > 0) {
+    if (score !== null && score > 0) {
       firedItems.push({
         id: `R-ITEM-${item.number}-SCORE`,
         parameter: 'item',
@@ -63,9 +77,9 @@ export function calculateEpdsGrade(data: AssessmentData): GradingResult {
   firedItems.push({
     id: 'R-TOTAL-SCORE',
     parameter: 'total',
-    points: totalScore,
+    points: minimumScore,
     category: 'total-score',
-    description: `Summed EPDS total ${totalScore} of 30`
+    description: `Summed EPDS total ${atLeast}${minimumScore} of 30`
   });
 
   // Band audit row.
@@ -79,11 +93,13 @@ export function calculateEpdsGrade(data: AssessmentData): GradingResult {
         ? 'Total >= 13 — likely depression band'
         : band === 'possible'
           ? 'Total >= 10 and < 13 — possible depression band'
-          : 'Total < 10 — lower-likelihood band'
+          : band === 'lower'
+            ? 'Total < 10 — lower-likelihood band'
+            : `Band withheld — ${unanswered} item(s) unanswered`
   });
 
   // Self-harm audit row (only when item 10 is positive).
-  if (selfHarmFlag) {
+  if (item10Score !== null && item10Score > 0) {
     firedItems.push({
       id: 'R-ITEM-10-SELF-HARM',
       parameter: 'self-harm',
@@ -96,28 +112,28 @@ export function calculateEpdsGrade(data: AssessmentData): GradingResult {
   }
 
   // Anxiety-subscale audit row (only when elevated).
-  if (anxietySubscale >= 4) {
+  if (anxietyMinimum >= 4) {
     firedItems.push({
       id: 'R-ANXIETY-SUBSCALE',
       parameter: 'anxiety-subscale',
-      points: anxietySubscale,
+      points: anxietyMinimum,
       category: 'anxiety-subscale',
-      description: `Anxiety subscale (items 3, 4, 5) scored ${anxietySubscale} of 9 (EPDS-3A >= 4)`
+      description: `Anxiety subscale (items 3, 4, 5) scored ${anxietySubscale === null ? 'at least ' : ''}${anxietyMinimum} of 9 (EPDS-3A >= 4)`
     });
   }
 
   const flaggedIssues = detectFlaggedIssues(data, {
     itemScores,
-    totalScore,
-    item10Score,
-    selfHarmFlag,
-    anxietySubscale
+    minimumScore,
+    item10Score
   });
 
   return {
     itemScores,
     totalScore,
+    minimumScore,
     band,
+    provisional,
     item10Score,
     selfHarmFlag,
     anxietySubscale,

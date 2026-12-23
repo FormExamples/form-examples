@@ -17,7 +17,7 @@ export interface DashboardRow {
   patientName: string;
   assessedDate: string;
   gestationalWeeks: number | null;
-  riskScore: number;
+  riskScore: number | null;
   riskLevel: RiskLevel;
   bpFlag: boolean;
   multipleFlag: boolean;
@@ -46,7 +46,13 @@ function lowRisk(): AssessmentData {
     gravida: 2,
     para: 1,
     abortions: 0,
-    livingChildren: 1
+    livingChildren: 1,
+    previousComplications: {
+      preeclampsia: 'no',
+      gestationalDiabetes: 'no',
+      pretermBirth: 'no',
+      cesareanSection: 'no'
+    }
   };
   d.vitalSigns = {
     ...d.vitalSigns,
@@ -81,6 +87,20 @@ function lowRisk(): AssessmentData {
     anxietyLevel: 'none',
     supportSystem: 'yes',
     domesticViolenceScreen: 'no'
+  };
+  d.medicalHistory = {
+    ...d.medicalHistory,
+    autoimmune: 'no',
+    thyroid: 'no',
+    diabetes: 'no',
+    hypertension: 'no'
+  };
+  d.currentSymptoms = {
+    ...d.currentSymptoms,
+    bleeding: 'no',
+    headache: 'no',
+    visionChanges: 'no',
+    reducedFetalMovement: 'no'
   };
   return d;
 }

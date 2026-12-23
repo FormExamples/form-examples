@@ -30,6 +30,8 @@ function routineRequest(): BloodTestRequest {
     relevantMedications: 'Ramipril 5 mg OD.'
   };
   d.triage.urgency = 'routine';
+  d.preanalytical.specimenCollected = 'no';
+  d.safety.screenComplete = true;
   return d;
 }
 
@@ -148,5 +150,25 @@ describe('Blood test request flag detection', () => {
   it('returns no flags for a complete routine appropriate request', () => {
     const flags = detectFlags(routineRequest(), {});
     expect(flags).toHaveLength(0);
+  });
+});
+
+describe('unanswered questions', () => {
+  it('withholds the pre-analytical band from a blank request', () => {
+    const g = calculateGrade(createDefaultRequest());
+    expect(g.preanalyticalBand).toBe('');
+    expect(g.provisional).toBe(false);
+    expect(g.recommendation).not.toBe('accept');
+    expect(g.firedRules.some((r) => r.ruleId === 'R-PREANALYTICAL-INCOMPLETE')).toBe(true);
+    expect(g.firedRules.some((r) => r.ruleId === 'R-PREANALYTICAL-OK')).toBe(false);
+    expect(g.flags.some((f) => f.flagId === 'F-UNANSWERED-001')).toBe(true);
+  });
+
+  it('shows a raised band at once, marked provisional', () => {
+    const r = createDefaultRequest();
+    r.safety.difficultVenousAccess = true;
+    const g = calculateGrade(r);
+    expect(g.preanalyticalBand).toBe('caution');
+    expect(g.provisional).toBe(true);
   });
 });

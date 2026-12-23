@@ -11,6 +11,7 @@ enum EstimatedGlomerularFiltrationRateCalculatorGradeRuleInstrumentEnum {
   INSTRUMENT_EQUATION = 2;  // equation
   INSTRUMENT_BANDING = 3;  // banding
   INSTRUMENT_COMPOSITE = 4;  // composite
+  INSTRUMENT_STAGING = 5;  // staging
 }
 
 enum EstimatedGlomerularFiltrationRateCalculatorGradeRuleBandEnum {
@@ -21,6 +22,7 @@ enum EstimatedGlomerularFiltrationRateCalculatorGradeRuleBandEnum {
   BAND_G3B = 4;  // G3b
   BAND_G4 = 5;  // G4
   BAND_G5 = 6;  // G5
+  BAND_UNKNOWN = 7;  // unknown
 }
 
 message EstimatedGlomerularFiltrationRateCalculatorGradeRule {
@@ -31,7 +33,7 @@ message EstimatedGlomerularFiltrationRateCalculatorGradeRule {
   string estimated_glomerular_filtration_rate_calculator_grade_id = 5;  // UUID — uuid
   string rule_id = 6;  // VARCHAR(40) — max 40 chars
   EstimatedGlomerularFiltrationRateCalculatorGradeRuleInstrumentEnum instrument = 7;  // VARCHAR(20)
-  EstimatedGlomerularFiltrationRateCalculatorGradeRuleBandEnum band = 8;  // VARCHAR(3)
+  EstimatedGlomerularFiltrationRateCalculatorGradeRuleBandEnum band = 8;  // VARCHAR(10)
   string category = 9;  // VARCHAR(50) — max 50 chars
   string description = 10;  // VARCHAR(500) — max 500 chars
 }

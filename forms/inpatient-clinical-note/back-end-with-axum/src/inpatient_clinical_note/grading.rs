@@ -88,6 +88,7 @@ pub fn to_engine_note(
                 .and_then(|d| d.to_string().parse::<f64>().ok()),
             news2_total: note.news2_total,
             news2_trend: note.news2_trend.clone(),
+            news2_applicable: note.news2_applicable.clone(),
         },
 
         examination_documented,
@@ -96,6 +97,8 @@ pub fn to_engine_note(
             .iter()
             .map(|row| InvestigationRow {
                 test_name: row.test_name.clone(),
+                result_date: row.result_date.map_or_default(|d| d.to_jiff().to_string()),
+                result_summary: row.result_summary.clone(),
                 abnormal: row.abnormal.clone(),
                 actioned: row.actioned.clone(),
             })

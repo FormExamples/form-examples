@@ -46,8 +46,6 @@
     // References:
     //   - MDN text-area-input element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/text-area-input
 
-    import { untrack } from "svelte";
-    import { syncIsolatedReset } from "../Form/isolated-reset";
     import type { SvelteHTMLElements } from "svelte/elements";
     import { attachAutoResize, type AutoResize } from "../auto-resize";
     import { warnMissingName } from "../dev-warning";
@@ -83,13 +81,6 @@
         "label" | "value" | "rows" | "required" | "disabled" | "autoResize"
     > = $props();
 
-    const initialValue = untrack(() => value);
-    $effect(() => {
-        if (element)
-            return syncIsolatedReset(element, (field) => (value = field.value), restProps.form)
-                ?.destroy;
-    });
-
     // Auto-resize: fitted while it is on, and nothing at all while it is off.
     let resizer: AutoResize | undefined;
     $effect(() => {
@@ -103,7 +94,6 @@
     });
     $effect(() => {
         void value;
-        void rows;
         resizer?.refit();
     });
 
@@ -127,7 +117,6 @@
     bind:this={element}
     aria-label={label || undefined}
     bind:value
-    defaultValue={initialValue}
     {rows}
     {required}
     {disabled}

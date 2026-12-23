@@ -556,6 +556,7 @@ function renderLiveGrade() {
   const category = g.reportingCategory
     ? ` <span class="muted">${esc(g.reportingCategory)}</span>` : '';
   return `
+    ${incompleteNotice(g)}
     <div class="axis-grid">
       ${axisBadge('Axis A — Classification', g.resultClassification, resultClassificationLabel, resultClassificationClass)}
       <div class="axis-cell">
@@ -658,6 +659,13 @@ function priorityClass(priority) {
   }
 }
 
+/** Shown above the grade while the report is incomplete. */
+function incompleteNotice(g) {
+  const flag = g.flags.find((f) => f.flagId === 'F-INCOMPLETE-REPORT-001');
+  if (!flag) return '';
+  return `<div class="alert" data-type="warning"><p>${esc(flag.description)} Any result shown is provisional ("at least").</p></div>`;
+}
+
 function renderReport() {
   if (!lastResult) return;
   const out = document.getElementById('report');
@@ -721,7 +729,7 @@ function renderReport() {
       </ul>
     `;
 
-  const bandClass = followUpUrgencyClass(g.followUpUrgency);
+  const bandClass = followUpUrgencyClass(g.followUpUrgency) || 'risk-moderate';
 
   out.innerHTML = `
     <div class="report-card">
@@ -738,6 +746,7 @@ function renderReport() {
         <span class="risk-badge ${bandClass}">${esc(followUpUrgencyLabel(g.followUpUrgency))}</span>
       </div>
 
+      ${incompleteNotice(g)}
       <h3>Four-axis interpretation grade</h3>
       <table class="subscales">
         <thead>
@@ -750,7 +759,7 @@ function renderReport() {
       </table>
 
       <h3>Recommended action</h3>
-      <p>${esc(g.recommendedAction)}</p>
+      <p>${esc(g.recommendedAction || 'Incomplete: record the missing items first.')}</p>
 
       <h3>Specimen and diagnosis</h3>
       <table class="subscales">

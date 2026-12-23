@@ -45,11 +45,15 @@
         "shockPoints": 0,
         "comorbidityPoints": 0,
         "clinicalRockallScore": 0,
+        "minimumClinicalScore": 0,
         "diagnosisPoints": 0,
         "stigmataPoints": 0,
         "fullRockallScore": 0,
+        "minimumScore": 0,
         "riskBand": "low",
         "score": 0,
+        "complete": true,
+        "provisional": false,
         "endoscopyDone": true,
         "firedRules": [
           {
@@ -92,7 +96,7 @@
             "parameter": "band",
             "points": null,
             "category": "risk-band",
-            "description": "Full Rockall score 0 of 11 -> low risk"
+            "description": "Full Rockall score 0 of 11 → low risk"
           }
         ],
         "flaggedIssues": []
@@ -135,11 +139,15 @@
         "shockPoints": 1,
         "comorbidityPoints": 0,
         "clinicalRockallScore": 2,
+        "minimumClinicalScore": 2,
         "diagnosisPoints": 1,
         "stigmataPoints": 0,
         "fullRockallScore": 3,
+        "minimumScore": 3,
         "riskBand": "intermediate",
         "score": 3,
+        "complete": true,
+        "provisional": false,
         "endoscopyDone": true,
         "firedRules": [
           {
@@ -182,7 +190,7 @@
             "parameter": "band",
             "points": null,
             "category": "risk-band",
-            "description": "Full Rockall score 3 of 11 -> intermediate risk"
+            "description": "Full Rockall score 3 of 11 → intermediate risk"
           }
         ],
         "flaggedIssues": [
@@ -233,11 +241,15 @@
         "shockPoints": 2,
         "comorbidityPoints": 3,
         "clinicalRockallScore": 7,
+        "minimumClinicalScore": 7,
         "diagnosisPoints": 2,
         "stigmataPoints": 2,
         "fullRockallScore": 11,
+        "minimumScore": 11,
         "riskBand": "high",
         "score": 11,
+        "complete": true,
+        "provisional": false,
         "endoscopyDone": true,
         "firedRules": [
           {
@@ -280,7 +292,7 @@
             "parameter": "band",
             "points": null,
             "category": "risk-band",
-            "description": "Full Rockall score 11 of 11 -> high risk"
+            "description": "Full Rockall score 11 of 11 → high risk"
           }
         ],
         "flaggedIssues": [
@@ -311,6 +323,291 @@
             "priority": "medium",
             "description": "Endoscopic diagnosis of upper GI malignancy.",
             "suggestedAction": "Arrange oncology / upper-GI MDT referral and staging; discuss goals of care."
+          }
+        ]
+      }
+    },
+    {
+      "name": "worked-case-score-9",
+      "description": "Worked by hand from the published table: age 82 (2), systolic pressure 96 mmHg (2), major comorbidity (2) = clinical 6; another diagnosis (1) and a visible vessel (2) = full 9, high risk.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "",
+          "assessedAt": "",
+          "careSetting": "",
+          "presentingComplaint": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageYears": 82,
+          "sex": ""
+        },
+        "shock": {
+          "systolicBloodPressure": 96,
+          "heartRate": 88
+        },
+        "comorbidityStep": {
+          "comorbidity": "major"
+        },
+        "endoscopy": {
+          "endoscopyPerformed": "yes",
+          "diagnosis": "all-other",
+          "stigmata": "high-risk"
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "agePoints": 2,
+        "shockPoints": 2,
+        "comorbidityPoints": 2,
+        "clinicalRockallScore": 6,
+        "minimumClinicalScore": 6,
+        "diagnosisPoints": 1,
+        "stigmataPoints": 2,
+        "fullRockallScore": 9,
+        "minimumScore": 9,
+        "riskBand": "high",
+        "score": 9,
+        "complete": true,
+        "provisional": false,
+        "endoscopyDone": true,
+        "firedRules": [
+          {
+            "id": "R-AGE-2POINT-01",
+            "parameter": "age",
+            "points": 2,
+            "category": "clinical-parameter",
+            "description": "Age >= 80 years"
+          },
+          {
+            "id": "R-SHOCK-2POINT-01",
+            "parameter": "shock",
+            "points": 2,
+            "category": "clinical-parameter",
+            "description": "Hypotension (systolic BP < 100 mmHg)"
+          },
+          {
+            "id": "R-COMORBIDITY-2POINT-01",
+            "parameter": "comorbidity",
+            "points": 2,
+            "category": "clinical-parameter",
+            "description": "Cardiac failure, ischaemic heart disease, or any major comorbidity"
+          },
+          {
+            "id": "R-DIAGNOSIS-1POINT-01",
+            "parameter": "diagnosis",
+            "points": 1,
+            "category": "endoscopic-parameter",
+            "description": "All other diagnoses"
+          },
+          {
+            "id": "R-STIGMATA-2POINT-01",
+            "parameter": "stigmata",
+            "points": 2,
+            "category": "endoscopic-parameter",
+            "description": "Blood in the upper GI tract, adherent clot, or visible / spurting vessel"
+          },
+          {
+            "id": "R-BAND-HIGH-01",
+            "parameter": "band",
+            "points": null,
+            "category": "risk-band",
+            "description": "Full Rockall score 9 of 11 → high risk"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-HIGH-MORTALITY-RISK-001",
+            "category": "high-mortality-risk",
+            "priority": "high",
+            "description": "Full Rockall score 9 of 11 — high risk of rebleeding and death.",
+            "suggestedAction": "Admit and monitor closely; arrange endoscopic therapy, transfusion, and surgical / interventional-radiology input as indicated."
+          },
+          {
+            "id": "F-SHOCK-001",
+            "category": "shock",
+            "priority": "high",
+            "description": "Hypotension (systolic BP 96 mmHg, < 100) — haemodynamic instability.",
+            "suggestedAction": "Resuscitate and monitor: secure IV access, fluids / blood as indicated, and continuous observation."
+          },
+          {
+            "id": "F-HIGH-RISK-STIGMATA-001",
+            "category": "high-risk-stigmata",
+            "priority": "high",
+            "description": "High-risk stigmata of recent haemorrhage — active bleeding, non-bleeding visible vessel, or adherent clot.",
+            "suggestedAction": "Endoscopic haemostatic therapy is indicated; plan for possible rebleeding and repeat endoscopy."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-already-high",
+      "description": "Hypotension (2) and severe comorbidity (3) with endoscopy done but not described and no age: at least 5 of 11, so high risk already.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "",
+          "assessedAt": "",
+          "careSetting": "",
+          "presentingComplaint": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageYears": null,
+          "sex": ""
+        },
+        "shock": {
+          "systolicBloodPressure": 84,
+          "heartRate": null
+        },
+        "comorbidityStep": {
+          "comorbidity": "severe"
+        },
+        "endoscopy": {
+          "endoscopyPerformed": "yes",
+          "diagnosis": "",
+          "stigmata": ""
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "agePoints": 0,
+        "shockPoints": 2,
+        "comorbidityPoints": 3,
+        "clinicalRockallScore": null,
+        "minimumClinicalScore": 5,
+        "diagnosisPoints": 0,
+        "stigmataPoints": 0,
+        "fullRockallScore": null,
+        "minimumScore": 5,
+        "riskBand": "high",
+        "score": null,
+        "complete": false,
+        "provisional": true,
+        "endoscopyDone": true,
+        "firedRules": [
+          {
+            "id": "R-SHOCK-2POINT-01",
+            "parameter": "shock",
+            "points": 2,
+            "category": "clinical-parameter",
+            "description": "Hypotension (systolic BP < 100 mmHg)"
+          },
+          {
+            "id": "R-COMORBIDITY-3POINT-01",
+            "parameter": "comorbidity",
+            "points": 3,
+            "category": "clinical-parameter",
+            "description": "Renal failure, liver failure, or disseminated malignancy"
+          },
+          {
+            "id": "R-BAND-HIGH-01",
+            "parameter": "band",
+            "points": null,
+            "category": "risk-band",
+            "description": "Full Rockall score at least 5 of 11 → high risk"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-HIGH-MORTALITY-RISK-001",
+            "category": "high-mortality-risk",
+            "priority": "high",
+            "description": "Full Rockall score at least 5 of 11 — high risk of rebleeding and death.",
+            "suggestedAction": "Admit and monitor closely; arrange endoscopic therapy, transfusion, and surgical / interventional-radiology input as indicated."
+          },
+          {
+            "id": "F-SHOCK-001",
+            "category": "shock",
+            "priority": "high",
+            "description": "Hypotension (systolic BP 84 mmHg, < 100) — haemodynamic instability.",
+            "suggestedAction": "Resuscitate and monitor: secure IV access, fluids / blood as indicated, and continuous observation."
+          },
+          {
+            "id": "F-INCOMPLETE-ASSESSMENT-001",
+            "category": "incomplete",
+            "priority": "low",
+            "description": "Missing input(s): age (years), endoscopic diagnosis, stigmata of recent haemorrhage — the score may understate risk.",
+            "suggestedAction": "Record the missing parameter(s) and re-score."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-withheld",
+      "description": "Young patient with normal vital signs, but comorbidity and endoscopy are unanswered: at least 0, which would be low, so the band is withheld.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "",
+          "assessedAt": "",
+          "careSetting": "",
+          "presentingComplaint": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageYears": 38,
+          "sex": ""
+        },
+        "shock": {
+          "systolicBloodPressure": 122,
+          "heartRate": 76
+        },
+        "comorbidityStep": {
+          "comorbidity": ""
+        },
+        "endoscopy": {
+          "endoscopyPerformed": "",
+          "diagnosis": "",
+          "stigmata": ""
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "agePoints": 0,
+        "shockPoints": 0,
+        "comorbidityPoints": 0,
+        "clinicalRockallScore": null,
+        "minimumClinicalScore": 0,
+        "diagnosisPoints": 0,
+        "stigmataPoints": 0,
+        "fullRockallScore": null,
+        "minimumScore": 0,
+        "riskBand": "",
+        "score": null,
+        "complete": false,
+        "provisional": false,
+        "endoscopyDone": false,
+        "firedRules": [
+          {
+            "id": "R-AGE-0POINT-01",
+            "parameter": "age",
+            "points": 0,
+            "category": "clinical-parameter",
+            "description": "Age < 60 years"
+          },
+          {
+            "id": "R-SHOCK-0POINT-01",
+            "parameter": "shock",
+            "points": 0,
+            "category": "clinical-parameter",
+            "description": "No shock (systolic BP >= 100 mmHg and heart rate < 100 bpm)"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-ASSESSMENT-001",
+            "category": "incomplete",
+            "priority": "low",
+            "description": "Missing input(s): comorbidity, whether endoscopy was performed — the risk band is withheld.",
+            "suggestedAction": "Record the missing parameter(s) and re-score."
           }
         ]
       }

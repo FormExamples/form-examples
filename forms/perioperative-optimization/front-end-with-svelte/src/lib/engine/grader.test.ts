@@ -8,6 +8,7 @@ import { describe, expect, it } from 'vitest';
 import { calculateOptimization } from './grader';
 import { createDefaultAssessment } from './defaults';
 import { weeksBetween } from './gating';
+import { readinessText, totalText } from './labels';
 import type { DomainKey, GradingResult, PerioperativeOptimization } from './types';
 
 function emptyAssessment(): PerioperativeOptimization {
@@ -25,6 +26,44 @@ function dated(weeks: number): PerioperativeOptimization {
   const surgery = new Date(Date.UTC(2026, 8, 1) + weeks * 7 * 86400000);
   a.procedure.plannedSurgeryDate = surgery.toISOString().slice(0, 10);
   return a;
+}
+
+/** Everything needed to assess the eight domains, with nothing triggered. */
+function fit(weeks: number): PerioperativeOptimization {
+  const a = dated(weeks);
+  a.patient.sex = 'male';
+  a.history.conditionRespiratory = 'no';
+  Object.assign(a.anaemia, { haemoglobinGPerL: 148, ferritinUgPerL: 120 });
+  a.glycaemic.diabetesType = 'none';
+  a.smoking.smokingStatus = 'never';
+  Object.assign(a.alcohol, {
+    auditCFrequency: 1,
+    auditCTypicalQuantity: 0,
+    auditCBingeFrequency: 0
+  });
+  Object.assign(a.nutrition, {
+    heightAsCm: 178,
+    weightAsKg: 80,
+    usualWeightAsKg: 80,
+    acutelyIll: 'no'
+  });
+  a.fitness.metabolicEquivalents = 7;
+  noHoldRequiringMedicines(a);
+  Object.assign(a.cardioresp, { systolicBp: 128, diastolicBp: 78 });
+  return a;
+}
+
+function noHoldRequiringMedicines(a: PerioperativeOptimization) {
+  Object.assign(a.medication, {
+    takesAnticoagulant: 'no',
+    takesAntiplatelet: 'no',
+    takesAceInhibitorOrArb: 'no',
+    takesSglt2Inhibitor: 'no',
+    takesGlp1Agonist: 'no',
+    takesCorticosteroid: 'no',
+    takesImmunosuppressant: 'no',
+    takesHormoneTherapy: 'no'
+  });
 }
 
 describe('weeksBetween', () => {
@@ -47,8 +86,11 @@ describe('weeksBetween', () => {
 
 describe('Blank assessment', () => {
   const blank = calculateOptimization(emptyAssessment());
-  it('blank readiness', () => {
-    expect(blank.computedReadiness).toEqual('ready');
+  it('blank readiness is withheld', () => {
+    expect(blank.computedReadiness).toEqual('');
+    expect(blank.finalReadiness).toEqual('');
+    expect(blank.provisional).toEqual(false);
+    expect(readinessText(blank.finalReadiness, blank.provisional)).toEqual('Incomplete');
   });
   it('blank gatingApplied', () => {
     expect(blank.gatingApplied).toEqual(false);
@@ -56,24 +98,17 @@ describe('Blank assessment', () => {
   it('blank weeksToSurgery', () => {
     expect(blank.weeksToSurgery).toEqual(null);
   });
-  it('blank flags', () => {
-    expect(blank.flags.length).toEqual(0);
+  it('blank flags name every domain', () => {
+    expect(blank.flags.map((f) => f.flagId)).toEqual(['F-DOMAIN-NOT-ASSESSED-001']);
+    expect(blank.flags[0].description).toContain('8 domains are not assessed: anaemia,');
   });
   it('blank has 8 domains', () => {
     expect(blank.domains.length).toEqual(8);
   });
-  it('blank all optimized/na', () => {
-    expect(blank.counts.optimized).toEqual(8);
-  });
-  it('blank domains are all not-applicable, not falsely optimized', () => {
-    // The counts.optimized check above passes either way, since it counts
-    // 'optimized' and 'not-applicable' together — this is the test that
-    // actually distinguishes them. Every domain must report
-    // 'not-applicable' here: none of the eight has had any of its own
-    // fields answered, so none can be genuinely "optimized".
-    for (const d of blank.domains) {
-      expect(d.status).toEqual('not-applicable');
-    }
+  it('blank domains are not assessed, and none counts as optimized', () => {
+    expect(blank.counts.optimized).toEqual(0);
+    expect(blank.counts.notAssessed).toEqual(8);
+    for (const d of blank.domains) expect(d.status).toEqual('');
   });
 });
 
@@ -263,6 +298,7 @@ describe('Glycaemic control', () => {
   }
   {
     const a = dated(20);
+    a.glycaemic.diabetesType = 'none';
     it('no diabetes -> glycaemic not-applicable', () => {
       expect(domain(calculateOptimization(a), 'glycaemic-control').status).toEqual(
         'not-applicable'
@@ -389,6 +425,7 @@ describe('Nutrition / MUST', () => {
     a.nutrition.heightAsCm = 170;
     a.nutrition.weightAsKg = 75; // BMI 26 -> 0
     a.nutrition.usualWeightAsKg = 76; // loss 1.3% -> 0
+    a.nutrition.acutelyIll = 'no';
     const r = calculateOptimization(a);
     it('MUST 0', () => {
       expect(r.mustScore).toEqual(0);
@@ -470,6 +507,7 @@ describe('Medication', () => {
   }
   {
     const a = dated(20);
+    noHoldRequiringMedicines(a);
     it('no medicines -> medication not-applicable', () => {
       expect(domain(calculateOptimization(a), 'medication').status).toEqual('not-applicable');
     });
@@ -726,13 +764,127 @@ describe('Override changes the band but never the flags', () => {
     });
   }
   {
-    const a = dated(20);
+    const a = fit(20);
     a.signoff.overrideReadiness = 'ready';
     a.signoff.overrideReason = 'Not needed.';
     it('no reason stored when override matches computed', () => {
       expect(calculateOptimization(a).overrideReason).toEqual('');
     });
   }
+});
+
+describe('unanswered questions', () => {
+  it('is ready only when every domain is assessed', () => {
+    const r = calculateOptimization(fit(12));
+    expect(r.computedReadiness).toEqual('ready');
+    expect(r.counts).toEqual({
+      optimized: 8,
+      inProgress: 0,
+      actionRequired: 0,
+      insufficientTime: 0,
+      notAssessed: 0
+    });
+    expect(r.flags).toEqual([]);
+  });
+
+  it.each([
+    ['anaemia', (a: PerioperativeOptimization) => (a.anaemia.haemoglobinGPerL = null)],
+    ['anaemia', (a: PerioperativeOptimization) => (a.anaemia.ferritinUgPerL = null)],
+    ['anaemia', (a: PerioperativeOptimization) => (a.anaemia.ferritinUgPerL = 60)],
+    ['glycaemic-control', (a: PerioperativeOptimization) => (a.glycaemic.diabetesType = 'type-2')],
+    ['smoking', (a: PerioperativeOptimization) => (a.smoking.smokingStatus = '')],
+    ['alcohol', (a: PerioperativeOptimization) => (a.alcohol.auditCBingeFrequency = null)],
+    ['nutrition', (a: PerioperativeOptimization) => (a.nutrition.usualWeightAsKg = null)],
+    ['physical-fitness', (a: PerioperativeOptimization) => (a.fitness.metabolicEquivalents = null)],
+    ['medication', (a: PerioperativeOptimization) => (a.medication.takesSglt2Inhibitor = '')],
+    ['cardiorespiratory', (a: PerioperativeOptimization) => (a.cardioresp.diastolicBp = null)],
+    ['cardiorespiratory', (a: PerioperativeOptimization) => (a.history.conditionRespiratory = '')]
+  ] as Array<[DomainKey, (a: PerioperativeOptimization) => unknown]>)(
+    'withholds ready when %s lacks an answer it needs',
+    (key, blankOut) => {
+      const a = fit(12);
+      blankOut(a);
+      const r = calculateOptimization(a);
+      expect(domain(r, key).status).toEqual('');
+      expect(r.computedReadiness).toEqual('');
+      expect(r.counts.optimized).toEqual(7);
+      expect(r.flags[0].description).toEqual(`1 domain is not assessed: ${key}.`);
+    }
+  );
+
+  it('keeps a worse band, marked provisional', () => {
+    const a = dated(10);
+    a.smoking.smokingStatus = 'current';
+    const r = calculateOptimization(a);
+    expect(r.finalReadiness).toEqual('optimization-required');
+    expect(r.provisional).toEqual(true);
+    expect(readinessText(r.finalReadiness, r.provisional)).toEqual(
+      'Optimization required (provisional)'
+    );
+  });
+
+  it('treats deferral as final', () => {
+    const a = dated(2);
+    a.smoking.smokingStatus = 'current';
+    const r = calculateOptimization(a);
+    expect(r.finalReadiness).toEqual('defer-surgery');
+    expect(r.provisional).toEqual(false);
+  });
+
+  it('lets a clinician override, and keeps the flag', () => {
+    const a = dated(10);
+    a.signoff.overrideReadiness = 'ready';
+    a.signoff.overrideReason = 'Assessed on paper today.';
+    const r = calculateOptimization(a);
+    expect(r.computedReadiness).toEqual('');
+    expect(r.finalReadiness).toEqual('ready');
+    expect(r.overrideReason).toEqual('Assessed on paper today.');
+    expect(r.flags[0].flagId).toEqual('F-DOMAIN-NOT-ASSESSED-001');
+  });
+
+  it('gives a partial MUST total only when it is already high risk', () => {
+    const a = dated(10);
+    Object.assign(a.nutrition, { heightAsCm: 170, weightAsKg: 50 }); // BMI 17.3 scores 2
+    const r = calculateOptimization(a);
+    expect(r.mustScore).toEqual(2);
+    expect(r.mustRisk).toEqual('high');
+    expect(totalText(r.mustScore, 6, r.mustProvisional)).toEqual('At least 2 / 6');
+    a.nutrition.weightAsKg = 75; // BMI 26 scores 0
+    expect(calculateOptimization(a).mustScore).toBeNull();
+    expect(calculateOptimization(a).mustRisk).toEqual('');
+  });
+
+  it('gives a partial AUDIT-C total only when it is already positive', () => {
+    const a = dated(10);
+    a.patient.sex = 'male';
+    Object.assign(a.alcohol, { auditCFrequency: 3, auditCTypicalQuantity: 1 });
+    expect(calculateOptimization(a).auditCScore).toBeNull();
+    a.alcohol.auditCTypicalQuantity = 2;
+    const r = calculateOptimization(a);
+    expect(r.auditCScore).toEqual(5);
+    expect(domain(r, 'alcohol').finding).toEqual(
+      'AUDIT-C score of at least 5 is at or above the threshold of 5 for men.'
+    );
+  });
+
+  it('takes "never drinks" as a complete AUDIT-C', () => {
+    const a = dated(10);
+    a.alcohol.auditCFrequency = 0;
+    const r = calculateOptimization(a);
+    expect(r.auditCScore).toEqual(0);
+    expect(r.auditCProvisional).toEqual(false);
+    expect(domain(r, 'alcohol').status).toEqual('optimized');
+  });
+
+  it('withholds "robust" from a partly answered Fried phenotype', () => {
+    const a = dated(10);
+    a.frailty.friedWeakness = 'no';
+    expect(calculateOptimization(a).friedFrailtyCategory).toEqual('');
+    a.frailty.friedExhaustion = 'yes';
+    const r = calculateOptimization(a);
+    expect(r.friedFrailtyCategory).toEqual('pre-frail');
+    expect(r.friedProvisional).toEqual(true);
+  });
 });
 
 describe('Paediatric and pregnancy', () => {

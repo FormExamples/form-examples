@@ -14,7 +14,13 @@
 //   low    - moderate-only concerns, or identifying details in the anonymous
 //            comments box (flagged so reviewers know to redact).
 
-import type { AdditionalFlag, AssessmentData, DomainKey, DomainResults } from './types';
+import type {
+  AdditionalFlag,
+  AssessmentData,
+  DomainKey,
+  DomainResult,
+  DomainResults
+} from './types';
 
 const DOMAIN_LABELS: Record<DomainKey, string> = {
   demands: 'Demands',
@@ -64,6 +70,13 @@ const PRIORITY_ORDER: Record<AdditionalFlag['priority'], number> = {
   low: 2
 };
 
+/** The domain mean, or its highest possible value while items are unanswered. */
+function meanText(result: DomainResult) {
+  return result.mean === null
+    ? `mean at most ${result.meanHighestPossible}, with items unanswered`
+    : `mean ${result.mean}`;
+}
+
 export function detectAdditionalFlags(
   data: AssessmentData,
   domains: DomainResults
@@ -85,7 +98,7 @@ export function detectAdditionalFlags(
     flags.push({
       id: `FLAG-DOMAIN-VH-${key}`,
       category: DOMAIN_LABELS[key],
-      message: `${DOMAIN_LABELS[key]} domain at very-high concern (mean ${domains[key].mean ?? '?'}). Immediate review recommended.`,
+      message: `${DOMAIN_LABELS[key]} domain at very-high concern (${meanText(domains[key])}). Immediate review recommended.`,
       priority: 'high'
     });
   }
@@ -106,7 +119,7 @@ export function detectAdditionalFlags(
       id: `FLAG-DOMAIN-H-${key}`,
       category: DOMAIN_LABELS[key],
       message:
-        `${DOMAIN_LABELS[key]} domain at high concern (mean ${domains[key].mean ?? '?'}).` +
+        `${DOMAIN_LABELS[key]} domain at high concern (${meanText(domains[key])}).` +
         (isCascading
           ? ' Consider prioritising — this domain frequently amplifies other stressors.'
           : ''),
@@ -115,9 +128,8 @@ export function detectAdditionalFlags(
   }
 
   // ─── Bullying / harassment items in Relationships domain ─────
-  // rel1 (harassment) and rel3 (bullying) are reverse-scored, so a *raw* value
-  // of 4 (Often) or 5 (Always) is a direct, individually-reported experience
-  // of mistreatment and should be flagged regardless of the domain mean.
+  // rel1 (harassment) is flagged from a raw 4 (Often) and rel3 (bullying) from a raw
+  // 3 (Sometimes), the level HSE reports, whatever the domain mean.
   const rel = data.relationships;
   if (rel) {
     if (rel.rel1 !== null && rel.rel1 >= 4) {
@@ -129,12 +141,12 @@ export function detectAdditionalFlags(
         priority: 'high'
       });
     }
-    if (rel.rel3 !== null && rel.rel3 >= 4) {
+    if (rel.rel3 !== null && rel.rel3 >= 3) {
       flags.push({
         id: 'FLAG-REL-BULLY',
         category: 'Relationships',
         message:
-          'Employee reports being subject to bullying at work "often" or "always". Safeguarding review recommended.',
+          'Employee reports being subject to bullying at work "sometimes", "often" or "always". Safeguarding review recommended.',
         priority: 'high'
       });
     }
@@ -182,6 +194,22 @@ export function detectAdditionalFlags(
         priority: 'low'
       });
     }
+  }
+
+  const unfinished = (Object.keys(DOMAIN_LABELS) as DomainKey[]).filter(
+    (key) => domains[key] && domains[key].answeredCount < domains[key].totalCount
+  );
+  if (unfinished.length > 0) {
+    const missing = unfinished.reduce(
+      (n, key) => n + domains[key].totalCount - domains[key].answeredCount,
+      0
+    );
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Overall',
+      message: `${missing} of 35 items unanswered, in: ${unfinished.map((key) => DOMAIN_LABELS[key]).join(', ')}. Concern levels are withheld or are minimums.`,
+      priority: 'medium'
+    });
   }
 
   // Sort: high > medium > low.

@@ -1,4 +1,4 @@
-import { calculateAuditScore, calculateDastScore } from './utils.js';
+import { gradeAudit, gradeDast, scoreDisplay, unansweredQuestions } from './utils.js';
 
 // Detect additional flags that should be highlighted for the clinician,
 // independent of AUDIT/DAST scoring. These are safety-critical alerts.
@@ -104,23 +104,23 @@ function detectAdditionalFlags(data) {
   }
 
   // ─── AUDIT dependence likely (HIGH) ────────────────────────
-  const auditScore = calculateAuditScore(data.alcoholUseAudit);
-  if (auditScore >= 20) {
+  const audit = gradeAudit(data.alcoholUseAudit);
+  if (audit.minimumScore >= 20) {
     flags.push({
       id: 'FLAG-AUDIT-001',
       category: 'Alcohol',
-      message: 'AUDIT score ' + auditScore + '/40 - alcohol dependence likely, specialist referral recommended',
+      message: `AUDIT score ${scoreDisplay(audit.score, audit.minimumScore, 40).toLowerCase()} - alcohol dependence likely, specialist referral recommended`,
       priority: 'high'
     });
   }
 
   // ─── DAST severe (HIGH) ────────────────────────────────────
-  const dastScore = calculateDastScore(data.drugUseDast);
-  if (dastScore >= 9) {
+  const dast = gradeDast(data.drugUseDast);
+  if (dast.minimumScore >= 9) {
     flags.push({
       id: 'FLAG-DAST-001',
       category: 'Drug',
-      message: 'DAST score ' + dastScore + '/10 - severe drug problem, intensive treatment needed',
+      message: `DAST score ${scoreDisplay(dast.score, dast.minimumScore, 10).toLowerCase()} - severe drug problem, intensive treatment needed`,
       priority: 'high'
     });
   }
@@ -172,6 +172,17 @@ function detectAdditionalFlags(data) {
       id: 'FLAG-SH-001',
       category: 'Mental Health',
       message: 'History of self-harm - risk assessment and monitoring',
+      priority: 'medium'
+    });
+  }
+
+  // ─── Unanswered questions (MEDIUM) ─────────────────────────
+  const missing = unansweredQuestions(data);
+  if (missing.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Incomplete',
+      message: `Unanswered: ${missing.map((m) => m.label).join('; ')} - no low-risk result is given until every question is answered`,
       priority: 'medium'
     });
   }

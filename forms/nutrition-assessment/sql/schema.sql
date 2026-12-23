@@ -275,7 +275,7 @@ CREATE TABLE nutrition_assessment.grade (
     deleted_at TIMESTAMPTZ DEFAULT NULL,
     assessment_id UUID NOT NULL UNIQUE
         REFERENCES nutrition_assessment.assessment(id) ON DELETE CASCADE,
-    must_total_score INTEGER NOT NULL DEFAULT 0
+    must_total_score INTEGER
         CHECK (must_total_score >= 0 AND must_total_score <= 6),
     must_risk_category VARCHAR(10) NOT NULL DEFAULT ''
         CHECK (must_risk_category IN ('low', 'medium', 'high', '')),
@@ -294,7 +294,7 @@ COMMENT ON TABLE nutrition_assessment.grade IS
 COMMENT ON COLUMN nutrition_assessment.grade.assessment_id IS
     'Foreign key to the parent assessment (unique, enforcing 1:1).';
 COMMENT ON COLUMN nutrition_assessment.grade.must_total_score IS
-    'MUST total score (sum of steps 1-3), range 0-6.';
+    'MUST total score (sum of steps 1-3), range 0-6. Null while an answer it needs is missing.';
 COMMENT ON COLUMN nutrition_assessment.grade.must_risk_category IS
     'MUST risk category: low (score 0), medium (score 1), high (score >=2), or empty.';
 COMMENT ON COLUMN nutrition_assessment.grade.overall_risk_level IS

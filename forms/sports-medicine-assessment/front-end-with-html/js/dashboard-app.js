@@ -277,7 +277,7 @@ function renderTableBody() {
       <td><span class="sport-badge">${esc(row.sport)}</span></td>
       <td>${esc(row.position)}</td>
       <td><span class="contact-badge ${contactClass(row.contactLevel)}">${esc(row.contactLevel)}</span></td>
-      <td><span class="clearance-badge ${clearanceClass(row.clearance)}">${esc(row.clearance)}</span></td>
+      <td><span class="clearance-badge ${clearanceClass(row.clearance)}">${esc(row.clearance || 'Incomplete')}</span></td>
       <td>${renderFlagsCell(row)}</td>
     `;
     body.appendChild(tr);

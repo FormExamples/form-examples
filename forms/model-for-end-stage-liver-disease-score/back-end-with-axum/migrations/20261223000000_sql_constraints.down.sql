@@ -1,0 +1,2 @@
+ALTER TABLE "model_for_end_stage_liver_disease_score_grade_flags" DROP CONSTRAINT IF EXISTS "model_for_end_stage_liver_disease_score_grade_flags_ca_bba3a389";
+ALTER TABLE "model_for_end_stage_liver_disease_score_grade_flags" ADD CONSTRAINT "model_for_end_stage_liver_disease_score_grade_flags_ca_bba3a389" CHECK (category IN ( 'transplant-referral', 'urgent-review', 'on-dialysis', 'hyponatraemia', 'coagulopathy', 'incomplete', 'other', '' )) NOT VALID;

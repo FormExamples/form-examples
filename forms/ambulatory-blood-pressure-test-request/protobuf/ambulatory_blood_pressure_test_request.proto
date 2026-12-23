@@ -72,8 +72,9 @@ message AmbulatoryBloodPressureTestRequest {
   bool symptom_headache = 21;  // BOOLEAN
   bool atrial_fibrillation = 22;  // BOOLEAN
   bool pregnant = 23;  // BOOLEAN
-  AmbulatoryBloodPressureTestRequestUrgencyEnum urgency = 24;  // VARCHAR(15)
-  string supervising_consultant = 25;  // VARCHAR(255) — max 255 chars
-  string requester_contact = 26;  // VARCHAR(255) — max 255 chars
-  string notes = 27;  // VARCHAR(1000) — max 1000 chars
+  bool screen_complete = 24;  // BOOLEAN
+  AmbulatoryBloodPressureTestRequestUrgencyEnum urgency = 25;  // VARCHAR(15)
+  string supervising_consultant = 26;  // VARCHAR(255) — max 255 chars
+  string requester_contact = 27;  // VARCHAR(255) — max 255 chars
+  string notes = 28;  // VARCHAR(1000) — max 1000 chars
 }

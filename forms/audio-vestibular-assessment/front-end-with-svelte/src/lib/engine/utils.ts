@@ -34,7 +34,7 @@ export function hearingLossGradeLabel(grade: HearingLossGrade): string {
     case 'profound':
       return 'Profound hearing loss';
     default:
-      return 'Not assessed';
+      return 'Incomplete';
   }
 }
 
@@ -54,7 +54,7 @@ export function hearingLossGradeShort(grade: HearingLossGrade): string {
     case 'profound':
       return 'Profound';
     default:
-      return '—';
+      return 'Incomplete';
   }
 }
 
@@ -76,6 +76,11 @@ export function hearingLossGradeColor(grade: HearingLossGrade): string {
   }
 }
 
+/** A band as shown: "Incomplete" when withheld, "At least: …" while it could still be worse. */
+export function bandDisplay(label: string, provisional: boolean): string {
+  return provisional ? `At least: ${label}` : label;
+}
+
 /** Friendly label for a DHI handicap level. */
 export function dhiHandicapLabel(level: DhiHandicapLevel): string {
   switch (level) {
@@ -88,7 +93,7 @@ export function dhiHandicapLabel(level: DhiHandicapLevel): string {
     case 'severe':
       return 'Severe handicap';
     default:
-      return '';
+      return 'Incomplete';
   }
 }
 
@@ -104,7 +109,7 @@ export function dhiHandicapShort(level: DhiHandicapLevel): string {
     case 'severe':
       return 'Severe';
     default:
-      return '—';
+      return 'Incomplete';
   }
 }
 
@@ -127,7 +132,7 @@ export function dhiHandicapColor(level: DhiHandicapLevel): string {
 /** Lily-token colour class for a flag priority. */
 export function priorityColor(priority: AdditionalFlag['priority']): string {
   switch (priority) {
-    case 'urgent':
+    case 'critical':
       return 'bg-error text-error-content border-error';
     case 'high':
       return 'bg-error text-error-content border-error';

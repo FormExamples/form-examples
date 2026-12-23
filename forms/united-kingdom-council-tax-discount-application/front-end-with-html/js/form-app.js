@@ -673,9 +673,9 @@ function renderLiveStatus() {
   const badge =
     `<span class="risk-badge ${eligibilityClassClass(result.eligibilityClass)}">${esc(eligibilityClassLabel(result.eligibilityClass))}</span>`;
   const adults = `<strong>Counted adults:</strong> ${result.countedAdults}`;
-  const outcome = result.indicativeOutcome !== 'none'
+  const outcome = result.indicativeOutcome !== ''
     ? `<span class="muted">— indicative outcome: ${esc(indicativeOutcomeLabel(result.indicativeOutcome))}</span>`
-    : `<span class="muted">— no discount indicated yet</span>`;
+    : `<span class="muted">— choose a claim type to see the indicative outcome</span>`;
   return `${badge} ${adults} ${outcome}`;
 }
 

@@ -3,7 +3,7 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
-  import { gradeForm } from '#lib/engine/grader.js';
+  import { grade } from '#lib/engine/grader.js';
   import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
@@ -35,20 +35,29 @@
   function validate(): boolean {
     const d = assessment.data;
     const found: { id: string; message: string }[] = [];
-    if (d.practiceConfiguration.practiceName.trim() === '') {
+    if (d.config.practiceName.trim() === '') {
       found.push({ id: 'practiceName', message: 'Practice name is required.' });
     }
-    if (d.practiceConfiguration.dpoName.trim() === '') {
+    if (d.config.practiceAddress.trim() === '') {
+      found.push({ id: 'practiceAddress', message: 'Practice address is required.' });
+    }
+    if (d.config.dpoName.trim() === '') {
       found.push({ id: 'dpoName', message: 'Data Protection Officer name is required.' });
     }
-    if (!d.acknowledgmentSignature.agreed) {
-      found.push({ id: 'agreed', message: 'The patient must acknowledge the privacy notice.' });
+    if (d.config.dpoContactDetails.trim() === '') {
+      found.push({
+        id: 'dpoContactDetails',
+        message: 'Data Protection Officer contact details are required.'
+      });
     }
-    if (d.acknowledgmentSignature.patientTypedFullName.trim() === '') {
-      found.push({ id: 'patientTypedFullName', message: 'The patient must type their full name.' });
+    if (!d.acknowledgment.checked) {
+      found.push({ id: 'checked', message: 'The patient must acknowledge the privacy notice.' });
     }
-    if (d.acknowledgmentSignature.patientTypedDate === '') {
-      found.push({ id: 'patientTypedDate', message: "Today's date is required." });
+    if (d.acknowledgment.patientName.trim() === '') {
+      found.push({ id: 'patientName', message: 'The patient must type their full name.' });
+    }
+    if (d.acknowledgment.date === '') {
+      found.push({ id: 'date', message: "Today's date is required." });
     }
     errors = found;
     return found.length === 0;
@@ -59,7 +68,9 @@
       document.querySelector('.error-summary')?.scrollIntoView({ behavior: 'smooth' });
       return;
     }
-    assessment.result = gradeForm(assessment.data);
+    const timestamp = new Date().toISOString();
+    assessment.data.submittedAt = timestamp;
+    assessment.result = { ...grade(assessment.data), timestamp };
     goto(`/care-privacy-notice/care-privacy-notices/${id}/report`);
   }
 

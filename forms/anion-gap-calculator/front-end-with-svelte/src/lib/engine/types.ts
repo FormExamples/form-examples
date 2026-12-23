@@ -15,7 +15,7 @@ export type CareSetting =
   'emergency-department' | 'ward' | 'intensive-care' | 'laboratory' | 'other' | '';
 export type AgeBand = '18-39' | '40-64' | '65-74' | '75-84' | '85-plus' | '';
 export type Sex = 'female' | 'male' | 'intersex' | 'unknown' | '';
-export type Classification = 'low' | 'normal' | 'high' | 'very-high' | 'unknown';
+export type Classification = 'low' | 'normal' | 'high' | 'very-high' | '';
 export type Priority = 'urgent' | 'high' | 'medium' | 'low';
 
 /** Step 1 — assessment context. */

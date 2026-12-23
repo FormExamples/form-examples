@@ -6,7 +6,8 @@ import {
   appropriatenessBandLabel,
   validityBandLabel,
   triageTierLabel,
-  calculateAge
+  calculateAge,
+  atLeast
 } from '#lib/engine/utils.js';
 import { selectedPanelCategories, ALLERGEN_PANELS } from '#lib/engine/rules.js';
 
@@ -62,9 +63,12 @@ export function buildPdfDocument(data: RequestData, result: GradingResult): TDoc
             [
               field(
                 'A · Appropriateness',
-                `${result.appropriatenessScore} / 9 — ${appropriatenessBandLabel(result.appropriatenessBand)}`
+                `${result.appropriatenessScore ?? '–'} / 9 — ${appropriatenessBandLabel(result.appropriatenessBand)}`
               ),
-              field('B · Validity & safety', validityBandLabel(result.validitySafetyBand))
+              field(
+                'B · Validity & safety',
+                atLeast(validityBandLabel(result.validitySafetyBand), result.provisional)
+              )
             ],
             [
               field('C · Completeness', `${result.completenessPercent}%`),

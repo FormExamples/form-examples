@@ -462,7 +462,7 @@ export const forms: Form[] = [
   {
     "slug": "contraception-assessment",
     "title": "Contraception Assessment",
-    "description": "Contraceptive method eligibility screening using UKMEC (UK Medical Eligibility Criteria) categories for 11 contraceptive methods.",
+    "description": "Contraceptive method eligibility screening using UKMEC (UK Medical Eligibility Criteria) categories. The form lists 11 methods; UKMEC classifies 8 of them.",
     "app": true
   },
   {
@@ -780,7 +780,7 @@ export const forms: Form[] = [
   {
     "slug": "framingham-risk-score-for-hard-coronary-heart-disease",
     "title": "Framingham Risk Score for Hard Coronary Heart Disease",
-    "description": "Estimates 10-year risk of heart attack (myocardial infarction or coronary death) in patients aged 30-79 years with no history of CHD or diabetes, using the Wilson/D'Agostino 1998 Cox regression model.",
+    "description": "Estimates 10-year risk of heart attack (myocardial infarction or coronary death) in patients aged 30-79 years with no history of CHD or diabetes, using the ATP III (NCEP 2002) Framingham equation for hard coronary heart…",
     "app": true
   },
   {
@@ -918,13 +918,13 @@ export const forms: Form[] = [
   {
     "slug": "heart-health-check",
     "title": "Heart Health Check",
-    "description": "NHS Heart Health Check for cardiovascular risk assessment using simplified QRISK3-based scoring with 10-year CVD risk estimation and heart age calculation.",
+    "description": "NHS Heart Health Check: a structured record of cardiovascular risk factors and the QRISK3 inputs, with clinical findings and safety flags.",
     "app": true
   },
   {
     "slug": "hematology-assessment",
     "title": "Hematology Assessment",
-    "description": "Haematological evaluation covering complete blood count, coagulation studies, peripheral blood film, iron studies, haemoglobinopathy screening, bone-marrow review, transfusion history, and current treatment, producing a…",
+    "description": "Haematological evaluation covering complete blood count, coagulation studies, peripheral blood film, iron studies, haemoglobinopathy screening, bone-marrow review, transfusion history, and current treatment, graded by…",
     "app": true
   },
   {
@@ -1752,7 +1752,7 @@ export const forms: Form[] = [
   {
     "slug": "qrisk3-cardiovascular-disease-risk-score",
     "title": "QRISK3 Cardiovascular Disease Risk Score",
-    "description": "A primary-prevention risk calculator that estimates an adult's 10-year risk of a first cardiovascular disease (CVD) event — coronary heart disease, stroke, or transient ischaemic attack — from routinely available…",
+    "description": "A record of the inputs of QRISK3, the calculator that estimates an adult's 10-year risk of a first cardiovascular disease (CVD) event — coronary heart disease, stroke, or transient ischaemic attack.",
     "app": true
   },
   {
@@ -1920,7 +1920,7 @@ export const forms: Form[] = [
   {
     "slug": "systematic-coronary-risk-evaluation-2-diabetes",
     "title": "SCORE2-Diabetes",
-    "description": "SCORE2-Diabetes predicts 10-year risk of fatal and non-fatal cardiovascular disease in individuals with type 2 diabetes without prior CVD, aged 40-69 years.",
+    "description": "SCORE2-Diabetes estimates the 10-year risk of fatal and non-fatal cardiovascular disease in people with type 2 diabetes, aged 40-79, who have no cardiovascular disease.",
     "app": true
   },
   {

@@ -1,5 +1,5 @@
-import type { AssessmentData, SeverityCategory } from '#lib/engine/types.js';
-import { gradeAssessment } from '#lib/engine/pcl5-grader.js';
+import type { AssessmentData, CutOffCategory } from '#lib/engine/types.js';
+import { calculatePcl5 } from '#lib/engine/pcl5-grader.js';
 import { createDefaultAssessment } from '#lib/stores/assessment.svelte.js';
 
 /** A sample assessment: an identifier and the full data the engine grades. */
@@ -15,17 +15,17 @@ export interface DashboardRow {
   id: string;
   patientName: string;
   assessedDate: string;
-  totalScore: number;
-  category: SeverityCategory;
-  probableDsm5: boolean;
-  clusterB: number;
-  clusterC: number;
-  clusterD: number;
-  clusterE: number;
+  totalScore: number | null;
+  category: CutOffCategory;
+  probableDsm5: boolean | null;
+  clusterB: number | null;
+  clusterC: number | null;
+  clusterD: number | null;
+  clusterE: number | null;
   flagCount: number;
 }
 
-/** Minimal — few, mild symptoms; below clinical concern. */
+/** Few, mild symptoms; well below the cut-off. */
 function minimal(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
@@ -70,7 +70,7 @@ function minimal(): AssessmentData {
   return d;
 }
 
-/** Mild — sub-threshold symptom burden; monitor and support. */
+/** More symptoms, still below the cut-off. */
 function mild(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
@@ -115,7 +115,7 @@ function mild(): AssessmentData {
   return d;
 }
 
-/** Moderate — meets the provisional PTSD cut-off and DSM-5 pattern. */
+/** At or just above the provisional PTSD cut-off, with the DSM-5 pattern. */
 function moderate(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
@@ -160,7 +160,7 @@ function moderate(): AssessmentData {
   return d;
 }
 
-/** Severe — high symptom burden with safety-critical flags. */
+/** High total with safety-critical flags. */
 function severe(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
@@ -220,7 +220,7 @@ export const sampleAssessments: SampleAssessment[] = [
 
 /** Dashboard rows derived by running the shared engine over each sample. */
 export const sampleAssessmentRows: DashboardRow[] = sampleAssessments.map((s) => {
-  const g = gradeAssessment(s.data);
+  const g = calculatePcl5(s.data);
   return {
     id: s.id,
     patientName: s.patientName,

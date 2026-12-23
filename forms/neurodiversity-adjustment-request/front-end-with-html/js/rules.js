@@ -195,6 +195,16 @@ function scoreImpact(data) {
       });
     }
   }
+  const unanswered = data.impact.currentImpact === '';
+  if (firedRules.length === 0 && unanswered) {
+    firedRules.push({
+      ruleId: 'R-IMPACT-UNANSWERED',
+      axis: 'impact',
+      category: 'impact',
+      description: 'Current impact not answered, so the wellbeing risk is not judged.'
+    });
+    return { band: '', provisional: false, firedRules };
+  }
   if (firedRules.length === 0) {
     firedRules.push({
       ruleId: 'R-IMPACT-OK',
@@ -203,7 +213,9 @@ function scoreImpact(data) {
       description: 'No wellbeing risk detected from the impact screen.'
     });
   }
-  return { band, firedRules };
+  // A blank impact could still turn out to be severe.
+  const provisional = unanswered && band === 'caution';
+  return { band, provisional, firedRules };
 }
 
 // ----------------------------------------------------------------------

@@ -1,6 +1,6 @@
 import { detectFlaggedIssues } from './flags.js';
 import { calculateQsofaGrade } from './grader.js';
-import { emptyAssessment, priorityLabel, riskBandClass, riskBandLabel } from './types.js';
+import { emptyAssessment, gradedBandLabel, priorityLabel, riskBandClass, totalLabel } from './types.js';
 
 // Quick Sequential Organ Failure Assessment (qSOFA) — bedside wizard
 // (vanilla JavaScript, no build).
@@ -524,6 +524,7 @@ function renderPointReadout(criterion) {
     criterion === 'respiratory-rate' ? grade.respiratoryRatePoint
     : criterion === 'mentation' ? grade.mentationPoint
     : grade.systolicBloodPressurePoint;
+  if (point === null) return `<span class="muted">Not recorded</span>`;
   const cls = point === 1 ? 'warn' : 'ok';
   const note = point === 1 ? '(positive)' : '(negative)';
   return `<strong class="${cls}">${point} point</strong> <span class="muted">${note}</span>`;
@@ -533,8 +534,8 @@ function renderPointReadout(criterion) {
 function renderLiveScore() {
   const grade = calculateQsofaGrade(state);
   const badge =
-    `<span class="risk-badge ${riskBandClass(grade.riskBand)}">${esc(riskBandLabel(grade.riskBand))}</span>`;
-  return `<strong>${grade.qsofaScore} of 3</strong> ${badge}`;
+    `<span class="risk-badge ${riskBandClass(grade.riskBand)}">${esc(gradedBandLabel(grade.riskBand, grade.complete))}</span>`;
+  return `<strong>${esc(totalLabel(grade.qsofaScore, grade.complete))} of 3</strong> ${badge}`;
 }
 
 function refreshLiveScore() {
@@ -632,7 +633,7 @@ function renderReport() {
 
   const {
     respiratoryRatePoint, mentationPoint, systolicBloodPressurePoint,
-    qsofaScore, riskBand, firedCriteria, flaggedIssues, timestamp
+    qsofaScore, riskBand, complete, firedCriteria, flaggedIssues, timestamp
   } = lastResult;
 
   const rr = state.respiratory.respiratoryRate;
@@ -651,7 +652,7 @@ function renderReport() {
     <tr>
       <th scope="row">${esc(name)}</th>
       <td>${esc(value)}</td>
-      <td class="num"><span class="grade-pill">${point} point</span></td>
+      <td class="num"><span class="grade-pill">${point === null ? '—' : `${point} point`}</span></td>
     </tr>
   `).join('');
 
@@ -669,7 +670,9 @@ function renderReport() {
       </ul>
     `;
 
-  const escalation = riskBand === 'higher'
+  const escalation = riskBand === ''
+    ? `<p>One or more criteria have not been recorded, so there is no qSOFA result yet. Record the missing observations and re-score. Do not read this as a negative screen.</p>`
+    : riskBand === 'higher'
     ? `<p>This is a <strong>positive qSOFA screen</strong>. Consider possible sepsis or organ dysfunction: obtain senior / critical-care review, calculate a full SOFA score, and initiate a sepsis workup and management bundle per local policy.</p>`
     : `<p>This is a <strong>negative qSOFA screen</strong>. Continue standard monitoring and clinical assessment. A low score does not rule out sepsis — re-score if the patient deteriorates.</p>`;
 
@@ -683,9 +686,9 @@ function renderReport() {
       <div class="risk-banner ${riskBandClass(riskBand)}">
         <div>
           <span class="risk-banner-label">qSOFA score</span>
-          <span class="risk-banner-value">${qsofaScore} of 3</span>
+          <span class="risk-banner-value">${esc(totalLabel(qsofaScore, complete))} of 3</span>
         </div>
-        <span class="risk-badge ${riskBandClass(riskBand)}">${esc(riskBandLabel(riskBand))}</span>
+        <span class="risk-badge ${riskBandClass(riskBand)}">${esc(gradedBandLabel(riskBand, complete))}</span>
       </div>
 
       <h3>Criteria</h3>
@@ -728,6 +731,7 @@ function submitForm() {
     qsofaScore: grade.qsofaScore,
     riskBand: grade.riskBand,
     thresholdMet: grade.thresholdMet,
+    complete: grade.complete,
     firedCriteria: grade.firedCriteria,
     flaggedIssues,
     timestamp: new Date().toISOString()

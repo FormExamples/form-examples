@@ -16,8 +16,8 @@ export interface DashboardRow {
   patientName: string;
   assessedDate: string;
   riskLevel: RiskLevel;
-  manchesterScore: number;
-  bethesdaMet: number;
+  manchesterScore: number | null;
+  bethesdaMet: number | null;
   premm5: number | null;
   brcaTestingFlag: boolean;
   flagCount: number;
@@ -165,7 +165,7 @@ export const sampleAssessmentRows: DashboardRow[] = sampleAssessments.map((s) =>
     manchesterScore: g.manchesterScore,
     bethesdaMet: g.bethesdaMet,
     premm5: g.premm5Score,
-    brcaTestingFlag: g.manchesterScore >= 15,
+    brcaTestingFlag: g.manchesterMinimum >= 15,
     flagCount: g.additionalFlags.length
   };
 });

@@ -51,6 +51,8 @@ pub struct Params {
     pub supervising_consultant: String,
     pub requester_contact: String,
     pub notes: String,
+    #[serde(default)]
+    pub screen_complete: Option<bool>,
 }
 
 impl Params {
@@ -66,9 +68,10 @@ impl Params {
             clinical_details, relevant_medications, fasting_required, fasting_status, \
             specimen_collected, collection_datetime, known_blood_borne_virus, \
             difficult_venous_access, urgency, supervising_consultant, requester_contact, \
-            notes) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, \
-            $15, $16, $17, $18, $19, $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, \
-            $30, $31, $32, $33, $34, $35, $36, $37, $38, $39, $40) RETURNING *",
+            notes, screen_complete) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, \
+            $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24, $25, \
+            $26, $27, $28, $29, $30, $31, $32, $33, $34, $35, $36, $37, $38, $39, $40, \
+            COALESCE($41, FALSE)) RETURNING *",
         )
         .bind(self.patient_id)
         .bind(self.clinician_id)
@@ -110,6 +113,7 @@ impl Params {
         .bind(&self.supervising_consultant)
         .bind(&self.requester_contact)
         .bind(&self.notes)
+        .bind(self.screen_complete)
         .fetch_one(db)
         .await
     }
@@ -129,7 +133,8 @@ impl Params {
             fasting_status = $33, specimen_collected = $34, collection_datetime = $35, \
             known_blood_borne_virus = $36, difficult_venous_access = $37, urgency = $38, \
             supervising_consultant = $39, requester_contact = $40, notes = $41, \
-            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            screen_complete = COALESCE($42, screen_complete), updated_at = now() WHERE \
+            id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.patient_id)
@@ -172,6 +177,7 @@ impl Params {
         .bind(&self.supervising_consultant)
         .bind(&self.requester_contact)
         .bind(&self.notes)
+        .bind(self.screen_complete)
         .fetch_optional(db)
         .await
     }

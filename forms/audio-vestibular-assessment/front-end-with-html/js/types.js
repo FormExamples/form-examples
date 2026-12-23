@@ -41,8 +41,8 @@
  */
 
 /**
- * @typedef {'normal' | 'mild' | 'moderate' | 'moderately-severe' | 'severe' | 'profound' | 'unknown'} HearingLossGrade
- * @typedef {'no-handicap' | 'mild' | 'moderate' | 'severe'} DhiHandicapLevel
+ * @typedef {'normal' | 'mild' | 'moderate' | 'moderately-severe' | 'severe' | 'profound' | ''} HearingLossGrade
+ * @typedef {'no-handicap' | 'mild' | 'moderate' | 'severe' | ''} DhiHandicapLevel
  */
 
 /** Build an empty {hz500, hz1000, hz2000, hz4000} object. */
@@ -59,8 +59,8 @@ function emptyPtaEar() {
   };
 }
 
-/** Canonical DHI item ordering. 25 items: 7 functional (F), 9 emotional (E),
- * 9 physical (P). Numbering matches the Jacobson & Newman 1990 instrument. */
+/** Canonical DHI item ordering. 25 items: 9 functional (F), 9 emotional (E),
+ * 7 physical (P). Numbering matches the Jacobson & Newman 1990 instrument. */
 const DHI_ITEMS = [
   { num: 1,  subscale: 'P', text: 'Does looking up increase your problem?' },
   { num: 2,  subscale: 'E', text: 'Because of your problem, do you feel frustrated?' },

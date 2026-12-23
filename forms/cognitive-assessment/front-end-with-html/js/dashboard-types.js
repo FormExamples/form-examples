@@ -9,7 +9,7 @@
  * MMSE-derived cognitive level emitted by the scoring engine. Used both as a
  * filter value and as the badge label.
  *
- * @typedef {'Normal cognition' | 'Mild cognitive impairment' | 'Moderate cognitive impairment' | 'Severe cognitive impairment'} CognitiveLevel
+ * @typedef {'Normal cognition' | 'Mild cognitive impairment' | 'Severe cognitive impairment' | ''} CognitiveLevel
  */
 
 /**
@@ -34,7 +34,7 @@
  * @property {string} id                     - UUID of the assessment record
  * @property {string} nhsNumber              - NHS number, formatted "NNN NNN NNNN"
  * @property {string} patientName            - "Surname, Given" display name
- * @property {number} mmseScore              - MMSE total score, 0-30
+ * @property {number | null} mmseScore       - MMSE total score 0-30, null when incomplete
  * @property {CognitiveLevel} cognitiveLevel - MMSE-derived cognitive level
  * @property {AgeGroup} ageGroup             - Patient age band
  * @property {ReferralSource} referralSource - Who referred the patient

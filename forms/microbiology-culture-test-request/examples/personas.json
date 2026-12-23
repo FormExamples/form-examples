@@ -45,7 +45,8 @@
           "currentAntibiotics": false,
           "antibioticName": "",
           "recentTravel": false,
-          "immunocompromised": false
+          "immunocompromised": false,
+          "screenComplete": true
         },
         "triage": {
           "urgency": "routine",
@@ -58,6 +59,7 @@
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
         "preanalyticalBand": "ok",
+        "provisional": false,
         "completenessPercent": 100,
         "triageTier": "routine",
         "targetTimeframe": "Routine — standard laboratory turnaround",
@@ -128,7 +130,8 @@
           "currentAntibiotics": false,
           "antibioticName": "",
           "recentTravel": false,
-          "immunocompromised": false
+          "immunocompromised": false,
+          "screenComplete": true
         },
         "triage": {
           "urgency": "routine",
@@ -141,6 +144,7 @@
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
         "preanalyticalBand": "caution",
+        "provisional": false,
         "completenessPercent": 100,
         "triageTier": "stat",
         "targetTimeframe": "Stat — process immediately / within the hour",
@@ -219,7 +223,8 @@
           "currentAntibiotics": true,
           "antibioticName": "Co-amoxiclav",
           "recentTravel": false,
-          "immunocompromised": false
+          "immunocompromised": false,
+          "screenComplete": true
         },
         "triage": {
           "urgency": "",
@@ -232,6 +237,7 @@
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
         "preanalyticalBand": "reject-risk",
+        "provisional": false,
         "completenessPercent": 88,
         "triageTier": "routine",
         "targetTimeframe": "Routine — standard laboratory turnaround",
@@ -276,6 +282,99 @@
             "priority": "high",
             "description": "Blood culture requested while the patient is on antibiotics.",
             "suggestedAction": "Cultures should be taken before the first antibiotic dose; flag reduced yield to the requester."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-routine-urinary-tract-infection-urine-culture",
+      "description": "The same request as \"routine-urinary-tract-infection-urine-culture-complete\", but nobody has confirmed that the antibiotic and clinical-context questions were asked. An unanswered safety question is not a pass, so the pre-analytical band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer.",
+      "state": {
+        "clinician": {
+          "clinicianName": "Dr Priya Anand",
+          "clinicianRole": "gp",
+          "registrationBody": "GMC",
+          "registrationNumber": "7123456",
+          "requesterContact": "p.anand@example.nhs.uk",
+          "supervisingConsultant": "",
+          "siteName": "Riverbank Medical Practice",
+          "referralDate": "2026-08-20"
+        },
+        "patient": {
+          "firstName": "Harold",
+          "lastName": "Fenwick",
+          "dateOfBirth": "1970-03-14",
+          "nhsNumber": "943 476 5922"
+        },
+        "specimen": {
+          "specimenType": "urine",
+          "specimenSiteDetail": "Midstream urine",
+          "specimenCollected": "yes",
+          "collectionDatetime": "2026-08-20T09:00"
+        },
+        "tests": {
+          "cultureAndSensitivity": true,
+          "gramStain": false,
+          "acidFastBacilliTb": false,
+          "fungalCulture": false,
+          "pcrMolecular": false,
+          "cDifficileToxin": false,
+          "mrsaScreen": false
+        },
+        "clinical": {
+          "primaryIndication": "urinary-tract-infection",
+          "clinicalDetails": "Two days of dysuria and frequency, no fever or loin pain.",
+          "fever": false,
+          "currentAntibiotics": false,
+          "antibioticName": "",
+          "recentTravel": false,
+          "immunocompromised": false,
+          "screenComplete": false
+        },
+        "triage": {
+          "urgency": "routine",
+          "requestedByDate": "2026-08-27",
+          "setting": "outpatient",
+          "notes": "Sample brought in with the appointment."
+        }
+      },
+      "expected": {
+        "appropriatenessScore": 8,
+        "appropriatenessBand": "usually-appropriate",
+        "preanalyticalBand": "",
+        "provisional": false,
+        "completenessPercent": 100,
+        "triageTier": "routine",
+        "targetTimeframe": "Routine — standard laboratory turnaround",
+        "recommendation": "query-referrer",
+        "recommendationLabel": "Query the referrer",
+        "firedRules": [
+          {
+            "ruleId": "R-APPROP-URINARY-TRACT-INFECTION-IDEAL",
+            "axis": "appropriateness",
+            "category": "urinary-tract-infection",
+            "description": "A urine specimen is the recommended sample for \"urinary-tract-infection\"."
+          },
+          {
+            "ruleId": "R-PREANALYTICAL-INCOMPLETE",
+            "axis": "preanalytical",
+            "category": "unanswered",
+            "description": "Pre-analytical band withheld. Not answered: confirmation that the antibiotic and clinical-context questions were all asked."
+          },
+          {
+            "ruleId": "R-TRIAGE-REQUESTED",
+            "axis": "triage",
+            "category": "requested",
+            "description": "No escalation; triage follows the requested urgency (routine)."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-UNANSWERED-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "The pre-analytical band depends on questions not yet answered: confirmation that the antibiotic and clinical-context questions were all asked.",
+            "suggestedAction": "Answer these questions before the request is accepted."
           }
         ]
       }

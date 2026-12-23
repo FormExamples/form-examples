@@ -14,8 +14,8 @@
 //! Invariant: any adjustment reported as not-working, a dissatisfied worker,
 //! declining wellbeing, or an escalation drives the wellbeing-risk axis and the
 //! next-step urgency, and raises the corresponding flag, regardless of the other
-//! axes. The least-alarming band is chosen only when no rule fires. No side
-//! effects.
+//! axes. The least-alarming band is chosen only when no rule fires, and is
+//! withheld (empty) while a wellbeing question is unanswered. No side effects.
 
 use super::completeness_rules::grade_completeness;
 use super::effectiveness_rules::grade_effectiveness;
@@ -35,8 +35,9 @@ pub fn calculate_grade(review: &NeurodiversityAdjustmentReview) -> GradingResult
     fired_rules.extend(a_rules);
 
     // Axis B — wellbeing risk
-    let (wellbeing_risk_band, b_rules) = grade_wellbeing(review);
-    fired_rules.extend(b_rules);
+    let b = grade_wellbeing(review);
+    let wellbeing_risk_band = b.wellbeing_risk_band;
+    fired_rules.extend(b.fired_rules);
 
     // Axis C — completeness
     let (completeness_percent, c_rules) = grade_completeness(review);
@@ -54,6 +55,7 @@ pub fn calculate_grade(review: &NeurodiversityAdjustmentReview) -> GradingResult
     GradingResult {
         effectiveness_band,
         wellbeing_risk_band,
+        provisional: b.provisional,
         completeness_percent,
         next_step_urgency: d.next_step_urgency,
         target_timeframe: d.target_timeframe,
@@ -83,6 +85,10 @@ fn derive_recommendation(
     }
     if r.next_review_date.trim().is_empty() {
         return "schedule-next-review".to_string();
+    }
+    // Without the worker's answers there is no reason to keep things as they are.
+    if wellbeing_risk_band.is_empty() {
+        return String::new();
     }
     "maintain".to_string()
 }

@@ -17,5 +17,5 @@
   "effectiveDateTime": "2026-04-09T10:00:00+00:00",
   "date": "2026-04-09T10:00:00+00:00",
   "description": "United Kingdom Statement Of Fitness For Work grading result",
-  "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Fitness Category: not_fit; Adaptation Intensity: none; Adaptation Count: 2; Period Days: 1; Period Compliance: self_cert_range; Recommendation: standard; Is Within First Six Months Of Condition: yes; Is Valid: yes; Grader Notes: Example text.; Clinician Override: yes; Clinician Override Reason: Example text.; Clinician Final Recommendation: standard"
+  "summary": "Fitness Category: not_fit; Adaptation Intensity: none; Adaptation Count: 2; Period Days: 1; Period Compliance: self_cert_range; Recommendation: standard; Is Within First Six Months Of Condition: yes; Is Valid: yes; Grader Notes: Example text.; Clinician Override: yes; Clinician Override Reason: Example text.; Clinician Final Recommendation: standard"
 }

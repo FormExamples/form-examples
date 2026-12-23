@@ -277,7 +277,7 @@ CREATE TABLE hematology_assessment.hem_rule (
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     deleted_at TIMESTAMPTZ DEFAULT NULL,
-    -- Human-readable rule code (e.g. 'DM-001'). Stable identifier.
+    -- Human-readable rule code (e.g. 'HEM-001'). Stable identifier.
     code TEXT NOT NULL UNIQUE,
     -- Rule metadata
     category        TEXT NOT NULL,
@@ -291,7 +291,7 @@ CREATE TRIGGER trigger_hem_rule_updated_at
     FOR EACH ROW EXECUTE FUNCTION hematology_assessment.set_updated_at();
 
 -- ──────────────────────────────────────────────────────────────
--- Seed all 20 hematology rules
+-- Seed all 21 hematology rules
 -- ──────────────────────────────────────────────────────────────
 
 -- HIGH CONCERN (HEM-001 to HEM-005)
@@ -314,19 +314,20 @@ INSERT INTO hematology_assessment.hem_rule (code, category, description, concern
     ('HEM-013', 'Iron Studies', 'Severely depleted ferritin (<10 ng/mL) - iron deficiency',                     'medium'),
     ('HEM-014', 'Iron Studies', 'Iron overload (ferritin >500 ng/mL) - hemochromatosis risk',                   'medium');
 
--- LOW CONCERN (HEM-015 to HEM-020)
+-- OTHER RULES (HEM-015 to HEM-021)
 INSERT INTO hematology_assessment.hem_rule (code, category, description, concern_level) VALUES
-    ('HEM-015', 'Blood Count',  'Mild anemia (hemoglobin 10-12 g/dL)',                                          'low'),
-    ('HEM-016', 'Blood Count',  'Mild thrombocytopenia (platelets 100-150 x10^9/L)',                            'low'),
-    ('HEM-017', 'Blood Count',  'Mild leukocytosis (WBC 11-15 x10^9/L)',                                       'low'),
-    ('HEM-018', 'Coagulation',  'Mildly elevated aPTT (35-45 seconds)',                                         'low'),
-    ('HEM-019', 'Iron Studies', 'Borderline low ferritin (10-30 ng/mL)',                                        'low'),
-    ('HEM-020', 'Iron Studies', 'Elevated TIBC (>400 mcg/dL) - possible iron deficiency',                       'low');
+    ('HEM-015', 'Blood Count',  'Two or more of hemoglobin, white cells and platelets out of range', 'medium'),
+    ('HEM-016', 'Blood Count',  'All entered blood count results within the reference range', 'low'),
+    ('HEM-017', 'Coagulation',  'All entered coagulation results within the reference range', 'low'),
+    ('HEM-018', 'Iron Studies', 'All entered iron results within the reference range', 'low'),
+    ('HEM-019', 'Coagulation',  'Mildly elevated D-dimer (0.5-2.0 mg/L) - monitor', 'low'),
+    ('HEM-020', 'Blood Count',  'Elevated RDW (>14.5%) - anisocytosis', 'low'),
+    ('HEM-021', 'Blood Count',  'Severe leukopenia (WBC <1.0 x10^9/L) - infection risk', 'high');
 
 COMMENT ON TABLE hematology_assessment.hem_rule IS
-    'Catalogue of 20 hematology rules evaluated during grading.';
+    'Catalogue of 21 hematology rules evaluated during grading.';
 COMMENT ON COLUMN hematology_assessment.hem_rule.code IS
-    'Human-readable rule code (e.g. DM-001). UNIQUE stable identifier used by application code and audit records.';
+    'Human-readable rule code (e.g. HEM-001). UNIQUE stable identifier used by application code and audit records.';
 COMMENT ON COLUMN hematology_assessment.hem_rule.category IS
     'Clinical category (e.g. Blood Count, Coagulation, Iron Studies).';
 COMMENT ON COLUMN hematology_assessment.hem_rule.description IS
@@ -361,7 +362,7 @@ CREATE TABLE hematology_assessment.grade (
     abnormality_level           TEXT NOT NULL
                                 CHECK (abnormality_level IN ('draft', 'normal', 'mildAbnormality', 'moderateAbnormality', 'severeAbnormality', 'critical')),
     -- Computed abnormality score (0-100 percentage)
-    abnormality_score           NUMERIC(5,1) NOT NULL CHECK (abnormality_score >= 0 AND abnormality_score <= 100),
+    abnormality_score           NUMERIC(5,1) CHECK (abnormality_score >= 0 AND abnormality_score <= 100),
     -- Clinician override: when clinical judgement differs from computed level
     abnormality_level_override  TEXT CHECK (abnormality_level_override IS NULL OR abnormality_level_override IN ('normal', 'mildAbnormality', 'moderateAbnormality', 'severeAbnormality', 'critical')),
     override_reason             TEXT NOT NULL DEFAULT ''
@@ -382,7 +383,7 @@ COMMENT ON COLUMN hematology_assessment.grade.assessment_id IS
 COMMENT ON COLUMN hematology_assessment.grade.abnormality_level IS
     'Computed abnormality level: draft (insufficient data), normal (0%), mildAbnormality (1-20%), moderateAbnormality (21-50%), severeAbnormality (51-75%), critical (76-100%).';
 COMMENT ON COLUMN hematology_assessment.grade.abnormality_score IS
-    'Composite abnormality score as percentage (0.0-100.0).';
+    'Composite abnormality score as percentage (0.0-100.0). Null while an answer it needs is missing.';
 COMMENT ON COLUMN hematology_assessment.grade.abnormality_level_override IS
     'Clinician-assigned abnormality level override. NULL means no override.';
 COMMENT ON COLUMN hematology_assessment.grade.override_reason IS

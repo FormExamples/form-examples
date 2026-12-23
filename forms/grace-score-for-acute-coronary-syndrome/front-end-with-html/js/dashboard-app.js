@@ -80,6 +80,7 @@ function categoryLabel(category) {
   if (category === 'high') return 'High';
   if (category === 'intermediate') return 'Intermediate';
   if (category === 'low') return 'Low';
+  if (!category) return 'Incomplete';
   return 'N/A';
 }
 

@@ -1,3 +1,5 @@
+import type { NPIDomainScore } from './types';
+
 // Cohen-Mansfield Agitation Inventory (CMAI) item bank and the
 // Neuropsychiatric Inventory (NPI) domain bank.
 //
@@ -163,3 +165,14 @@ export const npiDomains: NPIDomain[] = [
     description: 'Loss of appetite, weight change, food preference change.'
   }
 ];
+
+/**
+ * Score of one NPI domain: 0 when its screening question is answered "no",
+ * frequency × severity once both are rated, `null` while unanswered.
+ */
+export function npiDomainScore(entry: NPIDomainScore | undefined): number | null {
+  if (!entry) return null;
+  if (entry.present === 'no') return 0;
+  const { frequency: f, severity: s } = entry;
+  return f >= 1 && f <= 4 && s >= 1 && s <= 3 ? f * s : null;
+}

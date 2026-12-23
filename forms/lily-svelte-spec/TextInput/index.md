@@ -14,8 +14,6 @@ A single-line text input rendered as a native `<input type="text">` with `aria-l
 - Forwards `required` and `disabled`.
 - Spreads additional HTML attributes onto the `<input>` (e.g. `placeholder`, `maxlength`, `pattern`, `id`, `autocomplete`).
 
-A form reset restores the initial text and updates `bind:value`. Supply `defaultValue` for a different reset value. Cancelling a reset preserves the edit.
-
 ## When to use it
 
 - Entering short text values like names, titles, or brief free-form strings.
@@ -37,7 +35,7 @@ Import and bind `value`. Supply a translated `label`. Extend with placeholder/pa
 ## Props
 
 - `class` — string, optional. Extra CSS class appended to `text-input`.
-- `label` — string, optional with a visible label or `aria-labelledby`. Accessible name via `aria-label`.
+- `label` — string, required. Accessible name via `aria-label`.
 - `value` — string, default `""`, bindable via `bind:value`. Input value.
 - `required` — boolean, default `false`. Whether the field is required.
 - `disabled` — boolean, default `false`. Whether the field is disabled.

@@ -106,7 +106,7 @@ function matchesFilters(row) {
       row.patientName.toLowerCase().includes(term);
     if (!matches) return false;
   }
-  if (filters.severity && row.severity !== filters.severity) {
+  if (filters.severity && (row.severity || 'Incomplete') !== filters.severity) {
     return false;
   }
   if (filters.ageBand && row.ageBand !== filters.ageBand) {
@@ -234,8 +234,8 @@ function renderTableBody() {
       <td>${esc(row.patientName)}</td>
       <td>${esc(row.age)}</td>
       <td><span class="age-band-badge">${esc(row.ageBand)}</span></td>
-      <td><span class="hhies-score">${esc(row.hhiesScore)}/40</span></td>
-      <td><span class="severity-badge ${severityClass(row.severity)}">${esc(row.severity)}</span></td>
+      <td><span class="hhies-score">${row.hhiesScore === null ? '—' : `${esc(row.hhiesScore)}/40`}</span></td>
+      <td><span class="severity-badge ${severityClass(row.severity)}">${esc(row.severity || 'Incomplete')}</span></td>
       <td>
         <span class="hearing-aid-badge ${row.hearingAidUser ? 'hearing-aid-yes' : 'hearing-aid-no'}">
           ${row.hearingAidUser ? 'User' : 'Non-user'}

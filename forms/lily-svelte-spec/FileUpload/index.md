@@ -11,9 +11,7 @@ A button-triggered file picker for uploading files. Wraps a hidden `<input type=
 - Renders a `<div>` containing a `<button type="button">`, a hidden `<input type="file">`, and a polite status `<span>`.
 - Clicks on the button invoke `inputRef.click()` to open the native picker.
 - Tracks selection count via `$state()` (`data-file-count`) and renders the consumer's `selectedLabel(count)` in the live region; without it the region stays empty.
-- Calls `onchange` with the chosen files. Turn on `dropZone` to accept files dropped on the wrapper. Single-file mode keeps the first dropped file.
-- The button remains available for keyboard access. Disabling the control blocks both the picker and drops. Resetting the form clears the count without calling `onchange`.
-- `accept` guides the file chooser. Validate files received by either route in your application.
+- Calls `onchange` with the resulting `FileList`.
 
 ## When to use it
 
@@ -23,6 +21,7 @@ A button-triggered file picker for uploading files. Wraps a hidden `<input type=
 
 ## When not to use it
 
+- For drag-and-drop zones. Compose a drop target around `FileInput` or extend this component.
 - For image-only with preview. Use `ImageFileInput`.
 - For simple native-styled pickers. Use `FileInput`.
 
@@ -47,19 +46,15 @@ Provide an accessible `label` (also used as button text) and a handler.
 
 ## Props
 
-| Prop            | Type                                | Default     | Description                                                                    |
-| --------------- | ----------------------------------- | ----------- | ------------------------------------------------------------------------------ |
-| `class`         | `string`                            | `""`        | CSS class appended to the base class.                                          |
-| `label`         | `string`                            | required    | Accessible name and button text.                                               |
-| `accept`        | `string`                            | `undefined` | Accepted file types.                                                           |
-| `multiple`      | `boolean`                           | `false`     | Allow selecting multiple files.                                                |
-| `disabled`      | `boolean`                           | `false`     | Disable the button, input and drop zone.                                       |
-| `dropZone`      | `boolean`                           | `false`     | Accept dropped files. The wrapper exposes `data-drag-over` during a file drag. |
-| `selectedLabel` | `(count: number) => string`         | —           | Localized status text. Omit to leave the status empty.                         |
-| `live`          | `"polite" \| "assertive" \| "off"`  | `"polite"`  | Announcement priority.                                                         |
-| `atomic`        | `boolean`                           | —           | Announce the whole status when it changes.                                     |
-| `onchange`      | `(files: FileList \| null) => void` | `undefined` | Callback when files are selected.                                              |
-| `...rest`       | `unknown`                           | —           | Additional HTML attributes on the wrapper.                                     |
+| Prop       | Type                                | Default     | Description                                |
+| ---------- | ----------------------------------- | ----------- | ------------------------------------------ |
+| `class`    | `string`                            | `""`        | CSS class appended to the base class.      |
+| `label`    | `string`                            | required    | Accessible name and button text.           |
+| `accept`   | `string`                            | `undefined` | Accepted file types.                       |
+| `multiple` | `boolean`                           | `false`     | Allow selecting multiple files.            |
+| `disabled` | `boolean`                           | `false`     | Whether the button is disabled.            |
+| `onchange` | `(files: FileList \| null) => void` | `undefined` | Callback when files are selected.          |
+| `...rest`  | `unknown`                           | —           | Additional HTML attributes on the wrapper. |
 
 ## Usage
 

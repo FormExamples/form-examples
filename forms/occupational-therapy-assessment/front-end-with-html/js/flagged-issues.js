@@ -1,3 +1,5 @@
+import { listedActivities, missingRatings } from './copm-rules.js';
+
 // Detects additional flags that should be highlighted for the occupational
 // therapist, independent of the COPM score. These are safety-critical or
 // clinically significant alerts. Mirrors the SvelteKit engine's
@@ -167,6 +169,20 @@
         id: 'FLAG-WORK-001',
         category: 'Productivity',
         message: 'Patient unable to perform paid work - vocational rehabilitation referral recommended',
+        priority: 'medium'
+      });
+    }
+
+    // ─── Unrated activities ──────────────────────────────────
+    const missing = missingRatings(data);
+    if (missing.length > 0 || !listedActivities(data).some(Boolean)) {
+      flags.push({
+        id: 'FLAG-INCOMPLETE-001',
+        category: 'Incomplete',
+        message:
+          missing.length > 0
+            ? `COPM is incomplete — not rated: ${missing.join(', ')}.`
+            : 'COPM is incomplete — no activity has been rated.',
         priority: 'medium'
       });
     }

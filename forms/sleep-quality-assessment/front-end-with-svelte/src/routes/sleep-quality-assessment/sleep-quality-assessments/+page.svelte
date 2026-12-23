@@ -44,13 +44,14 @@
       id: 'psqiScore',
       header: 'PSQI',
       sortable: true,
-      format: fmt((v: number) => `${v}/21`)
+      format: (v: unknown) => (typeof v === 'number' ? `${v}/21` : 'No total')
     },
 
     {
       id: 'psqiCategory',
       header: 'Sleep quality',
-      sortable: true
+      sortable: true,
+      format: (v: unknown) => String(v || 'Incomplete')
     },
 
     {
@@ -102,8 +103,6 @@
         <option value="">All</option>
         <option value="Good sleep quality">Good sleep quality</option>
         <option value="Poor sleep quality">Poor sleep quality</option>
-        <option value="Sleep disorder likely">Sleep disorder likely</option>
-        <option value="Severe sleep disturbance">Severe sleep disturbance</option>
       </select>
     </label>
     <label class="text-sm">

@@ -1,4 +1,19 @@
-import type { CamRule } from './types';
+import type { AssessmentData, CamRule, FeatureState } from './types';
+
+/** Feature 4 follows the observations: anything other than alert is positive. */
+function alteredConsciousness(d: AssessmentData): boolean | null {
+  const f = d.feature4;
+  const notAlert =
+    (f.consciousnessLevel !== '' && f.consciousnessLevel !== 'alert') ||
+    (d.context.camVariant === 'cam-icu' && f.rassScore !== null && f.rassScore !== 0);
+  if (f.alteredConsciousness === 'present' || notAlert) return true;
+  return f.alteredConsciousness === 'absent' || f.consciousnessLevel === 'alert' ? false : null;
+}
+
+/** null means not recorded: a blank is never read as "absent". */
+function recorded(value: FeatureState): boolean | null {
+  return value === '' ? null : value === 'present';
+}
 
 /**
  * Declarative CAM feature rules.
@@ -10,9 +25,7 @@ import type { CamRule } from './types';
  * numeric-score form there are no points: a feature is simply positive or
  * negative. Rows mirror the `confusion_assessment_method_grade_rule` SQL table.
  *
- * A feature left unset ('') is treated as ABSENT for evaluation (spec §3), but
- * the raw tri-state is preserved in storage so an incomplete assessment can
- * still be detected by `flagged-issues.ts`.
+ * A feature left unset ('') is not known (null), never absent (spec §3).
  */
 export const camRules: CamRule[] = [
   // ─── FEATURE 1: ACUTE ONSET AND FLUCTUATING COURSE ────────────
@@ -23,7 +36,7 @@ export const camRules: CamRule[] = [
     category: 'feature-evaluation',
     description:
       'Feature 1 — acute change in mental status from baseline with a fluctuating course',
-    evaluate: (d) => d.feature1.acuteOnsetFluctuating === 'present'
+    evaluate: (d) => recorded(d.feature1.acuteOnsetFluctuating)
   },
 
   // ─── FEATURE 2: INATTENTION ───────────────────────────────────
@@ -33,7 +46,7 @@ export const camRules: CamRule[] = [
     feature: 'inattention',
     category: 'feature-evaluation',
     description: 'Feature 2 — difficulty focusing attention, confirmed by a formal attention test',
-    evaluate: (d) => d.feature2.inattention === 'present'
+    evaluate: (d) => recorded(d.feature2.inattention)
   },
 
   // ─── FEATURE 3: DISORGANISED THINKING ─────────────────────────
@@ -44,7 +57,7 @@ export const camRules: CamRule[] = [
     category: 'feature-evaluation',
     description:
       'Feature 3 — disorganised or incoherent thinking (rambling, illogical, unpredictable switching)',
-    evaluate: (d) => d.feature3.disorganisedThinking === 'present'
+    evaluate: (d) => recorded(d.feature3.disorganisedThinking)
   },
 
   // ─── FEATURE 4: ALTERED LEVEL OF CONSCIOUSNESS ────────────────
@@ -54,6 +67,6 @@ export const camRules: CamRule[] = [
     feature: 'altered-consciousness',
     category: 'feature-evaluation',
     description: 'Feature 4 — level of consciousness anything other than alert',
-    evaluate: (d) => d.feature4.alteredConsciousness === 'present'
+    evaluate: alteredConsciousness
   }
 ];

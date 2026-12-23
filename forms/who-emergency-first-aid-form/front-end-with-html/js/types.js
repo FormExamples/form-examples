@@ -6,7 +6,7 @@
 /**
  * @typedef {'yes' | 'no' | 'unknown' | ''} YesNoUnknown
  * @typedef {'male' | 'female' | 'unknown' | ''} Sex
- * @typedef {'urgent' | 'high' | 'medium' | 'low'} FlagPriority
+ * @typedef {'critical' | 'high' | 'medium' | 'low'} FlagPriority
  */
 
 /**
@@ -413,7 +413,7 @@ function sectionLabel(section) {
 
 function priorityLabel(priority) {
   switch (priority) {
-    case 'urgent': return 'Urgent';
+    case 'critical': return 'Critical';
     case 'high': return 'High';
     case 'medium': return 'Medium';
     case 'low': return 'Low';

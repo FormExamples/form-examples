@@ -3,7 +3,7 @@ import { gradeAssessment } from './composite-grader.js';
 import { detectAdditionalFlags } from './flagged-issues.js';
 import { mallampatiLabel } from './mallampati-rules.js';
 import { rcriMacePercent } from './rcri-rules.js';
-import { bmiCategory, calculateAge, calculateBMI, emptyAssessment, riskLevelClass, riskLevelLabel } from './types.js';
+import { bmiCategory, calculateAge, calculateBMI, emptyAssessment, riskLevelClass, maceText, riskLevelLabel, scoreText } from './types.js';
 
 // Anesthesiology Assessment - patient wizard (vanilla JavaScript, no build).
 //
@@ -1148,8 +1148,12 @@ function renderStep10() {
 
   card.appendChild(listSectionHeader(
     'Revised Cardiac Risk Index (RCRI)',
-    'Confirm cardiac criteria. High-risk surgery and insulin use are auto-counted from earlier sections.'
+    'Confirm the cardiac criteria. Insulin use is counted from the medications section.'
   ));
+  card.appendChild(radioGroup({
+    label: 'High-risk surgery (intraperitoneal, intrathoracic or suprainguinal vascular)?',
+    section: 'investigationsAndPlan', field: 'rcriHighRiskSurgery', options: yesNo
+  }));
   card.appendChild(radioGroup({
     label: 'History of ischaemic heart disease?',
     section: 'investigationsAndPlan', field: 'rcriIschaemicHeartDisease', options: yesNo
@@ -1361,6 +1365,7 @@ const TRACKED_FIELDS = [
   ['investigationsAndPlan', 'lftsStatus'],
   ['investigationsAndPlan', 'coagStatus'],
   ['investigationsAndPlan', 'ecgStatus'],
+  ['investigationsAndPlan', 'rcriHighRiskSurgery'],
   ['investigationsAndPlan', 'rcriIschaemicHeartDisease'],
   ['investigationsAndPlan', 'rcriCongestiveHeartFailure'],
   ['investigationsAndPlan', 'rcriCerebrovascularDisease'],
@@ -1399,7 +1404,7 @@ function updateProgress() {
 
 function priorityClass(priority) {
   switch (priority) {
-    case 'urgent': return 'flag-urgent';
+    case 'critical': return 'flag-critical';
     case 'high': return 'flag-high';
     case 'medium': return 'flag-medium';
     case 'low': return 'flag-low';
@@ -1413,7 +1418,7 @@ function renderReport() {
   if (!out) return;
 
   const { grading, additionalFlags, timestamp } = lastResult;
-  const { asa, airway, rcri, stopbang, overallRisk, firedRules } = grading;
+  const { asa, airway, rcri, stopbang, overallRisk, provisional, firedRules } = grading;
 
   const flagsList = additionalFlags.length === 0
     ? `<p class="muted">No additional flags raised.</p>`
@@ -1467,23 +1472,23 @@ function renderReport() {
       <h4>Airway Risk</h4>
       <p class="score-value">${airway.mallampatiClass ? esc(airway.mallampatiClass.toUpperCase()) : '—'}</p>
       <p class="score-label">${esc(airway.mallampatiClass ? mallampatiLabel(airway.mallampatiClass) : 'Not assessed')}</p>
-      <span class="risk-badge ${riskLevelClass(airway.riskLevel)}">${esc(riskLevelLabel(airway.riskLevel))}</span>
+      <span class="risk-badge ${riskLevelClass(airway.riskLevel)}">${esc(riskLevelLabel(airway.riskLevel, airway.provisional))}</span>
     </div>
   `;
   const rcriCard = `
     <div class="score-card">
       <h4>RCRI (Lee)</h4>
-      <p class="score-value">${rcri.score} / 6</p>
-      <p class="score-label">MACE risk ~ ${rcri.macePercent}%</p>
-      <span class="risk-badge ${riskLevelClass(rcri.riskLevel)}">${esc(riskLevelLabel(rcri.riskLevel))}</span>
+      <p class="score-value">${esc(scoreText(rcri, 6))}</p>
+      <p class="score-label">${esc(maceText(rcri.macePercent))}</p>
+      <span class="risk-badge ${riskLevelClass(rcri.riskLevel)}">${esc(riskLevelLabel(rcri.riskLevel, rcri.provisional))}</span>
     </div>
   `;
   const stopbangCard = `
     <div class="score-card">
       <h4>STOP-BANG</h4>
-      <p class="score-value">${stopbang.score} / 8</p>
+      <p class="score-value">${esc(scoreText(stopbang, 8))}</p>
       <p class="score-label">OSA screening</p>
-      <span class="risk-badge ${riskLevelClass(stopbang.riskLevel)}">${esc(riskLevelLabel(stopbang.riskLevel))}</span>
+      <span class="risk-badge ${riskLevelClass(stopbang.riskLevel)}">${esc(riskLevelLabel(stopbang.riskLevel, stopbang.provisional))}</span>
     </div>
   `;
 
@@ -1496,7 +1501,7 @@ function renderReport() {
 
       <div class="risk-banner ${riskLevelClass(overallRisk)}">
         <span class="risk-banner-label">Overall perioperative risk</span>
-        <span class="risk-banner-value">${esc(riskLevelLabel(overallRisk))}</span>
+        <span class="risk-banner-value">${esc(riskLevelLabel(overallRisk, provisional))}</span>
       </div>
 
       <h3>Sub-scores</h3>

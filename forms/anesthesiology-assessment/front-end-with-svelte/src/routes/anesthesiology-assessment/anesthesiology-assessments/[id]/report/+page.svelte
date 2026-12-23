@@ -5,6 +5,8 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
     riskLevelLabel,
+    scoreText,
+    maceText,
     riskLevelColor,
     priorityColor,
     asaClassLabel,
@@ -71,7 +73,7 @@
   <main class="mx-16 px-4 py-6">
     <!-- Overall risk banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {riskLevelColor(result.overallRisk)}">
-      <div class="text-3xl font-bold">{riskLevelLabel(result.overallRisk)}</div>
+      <div class="text-3xl font-bold">{riskLevelLabel(result.overallRisk, result.provisional)}</div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
@@ -94,21 +96,21 @@
           {result.airway.mallampatiClass ? result.airway.mallampatiClass.toUpperCase() : '—'}
         </div>
         <div class="mt-1 text-xs text-base-content/70">
-          {riskLevelLabel(result.airway.riskLevel)}
+          {riskLevelLabel(result.airway.riskLevel, result.airway.provisional)}
         </div>
       </div>
       <div class="rounded-xl border border-base-300 bg-base-100 p-4 text-center">
         <div class="text-xs font-medium uppercase tracking-wide text-base-content/60">RCRI</div>
-        <div class="mt-1 text-xl font-bold text-base-content">{result.rcri.score}</div>
-        <div class="mt-1 text-xs text-base-content/70">MACE {result.rcri.macePercent}%</div>
+        <div class="mt-1 text-xl font-bold text-base-content">{scoreText(result.rcri, 6)}</div>
+        <div class="mt-1 text-xs text-base-content/70">{maceText(result.rcri.macePercent)}</div>
       </div>
       <div class="rounded-xl border border-base-300 bg-base-100 p-4 text-center">
         <div class="text-xs font-medium uppercase tracking-wide text-base-content/60">
           STOP-BANG
         </div>
-        <div class="mt-1 text-xl font-bold text-base-content">{result.stopbang.score} / 8</div>
+        <div class="mt-1 text-xl font-bold text-base-content">{scoreText(result.stopbang, 8)}</div>
         <div class="mt-1 text-xs text-base-content/70">
-          {riskLevelLabel(result.stopbang.riskLevel)}
+          {riskLevelLabel(result.stopbang.riskLevel, result.stopbang.provisional)}
         </div>
       </div>
     </div>

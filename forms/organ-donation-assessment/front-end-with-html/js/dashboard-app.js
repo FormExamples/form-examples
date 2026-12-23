@@ -310,8 +310,8 @@ function renderTableBody() {
       <td><span class="organ-badge ${organClass(row.organ)}">${esc(row.organ)}</span></td>
       <td><span class="abo-badge ${aboClass(row.aboCompatibility)}">${esc(row.aboCompatibility)}</span></td>
       <td><span class="hla-badge ${hlaClass(row.hlaMatch)}">${esc(row.hlaMatch)}</span></td>
-      <td><span class="eligibility-badge ${eligibilityClass(row.eligibility)}">${esc(row.eligibility)}</span></td>
-      <td><span class="risk-badge ${riskClass(row.riskLevel)}">${esc(row.riskLevel)}</span></td>
+      <td><span class="eligibility-badge ${eligibilityClass(row.eligibility)}">${esc(row.eligibility || 'Incomplete')}</span></td>
+      <td><span class="risk-badge ${riskClass(row.riskLevel)}">${esc(row.riskLevel || 'Incomplete')}</span></td>
     `;
     body.appendChild(tr);
   }

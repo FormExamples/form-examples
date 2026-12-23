@@ -244,21 +244,25 @@
       "types": "./package/data/sample-reports.d.ts",
       "default": "./package/data/sample-reports.js"
     },
+    "./engine/bulk-import": {
+      "types": "./package/engine/bulk-import.d.ts",
+      "default": "./package/engine/bulk-import.js"
+    },
     "./engine/bulk-import.test": {
       "types": "./package/engine/bulk-import.test.d.ts",
       "default": "./package/engine/bulk-import.test.js"
     },
-    "./engine/bulk-import": {
-      "types": "./package/engine/bulk-import.d.ts",
-      "default": "./package/engine/bulk-import.js"
+    "./engine/diff": {
+      "types": "./package/engine/diff.d.ts",
+      "default": "./package/engine/diff.js"
     },
     "./engine/diff.test": {
       "types": "./package/engine/diff.test.d.ts",
       "default": "./package/engine/diff.test.js"
     },
-    "./engine/diff": {
-      "types": "./package/engine/diff.d.ts",
-      "default": "./package/engine/diff.js"
+    "./engine/factory": {
+      "types": "./package/engine/factory.d.ts",
+      "default": "./package/engine/factory.js"
     },
     "./engine/flagged-issues": {
       "types": "./package/engine/flagged-issues.d.ts",
@@ -272,41 +276,41 @@
       "types": "./package/engine/parity.test.d.ts",
       "default": "./package/engine/parity.test.js"
     },
-    "./engine/pre-tender.test": {
-      "types": "./package/engine/pre-tender.test.d.ts",
-      "default": "./package/engine/pre-tender.test.js"
-    },
     "./engine/pre-tender": {
       "types": "./package/engine/pre-tender.d.ts",
       "default": "./package/engine/pre-tender.js"
+    },
+    "./engine/pre-tender.test": {
+      "types": "./package/engine/pre-tender.test.d.ts",
+      "default": "./package/engine/pre-tender.test.js"
     },
     "./engine/principles-rules": {
       "types": "./package/engine/principles-rules.d.ts",
       "default": "./package/engine/principles-rules.js"
     },
-    "./engine/recommendations.test": {
-      "types": "./package/engine/recommendations.test.d.ts",
-      "default": "./package/engine/recommendations.test.js"
-    },
     "./engine/recommendations": {
       "types": "./package/engine/recommendations.d.ts",
       "default": "./package/engine/recommendations.js"
     },
-    "./engine/schema.test": {
-      "types": "./package/engine/schema.test.d.ts",
-      "default": "./package/engine/schema.test.js"
+    "./engine/recommendations.test": {
+      "types": "./package/engine/recommendations.test.d.ts",
+      "default": "./package/engine/recommendations.test.js"
     },
     "./engine/schema": {
       "types": "./package/engine/schema.d.ts",
       "default": "./package/engine/schema.js"
     },
-    "./engine/score-grader.test": {
-      "types": "./package/engine/score-grader.test.d.ts",
-      "default": "./package/engine/score-grader.test.js"
+    "./engine/schema.test": {
+      "types": "./package/engine/schema.test.d.ts",
+      "default": "./package/engine/schema.test.js"
     },
     "./engine/score-grader": {
       "types": "./package/engine/score-grader.d.ts",
       "default": "./package/engine/score-grader.js"
+    },
+    "./engine/score-grader.test": {
+      "types": "./package/engine/score-grader.test.d.ts",
+      "default": "./package/engine/score-grader.test.js"
     },
     "./engine/types": {
       "types": "./package/engine/types.d.ts",

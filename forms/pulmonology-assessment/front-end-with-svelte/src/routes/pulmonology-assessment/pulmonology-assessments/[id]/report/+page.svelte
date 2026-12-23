@@ -4,9 +4,9 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
-    goldStageLabel,
+    goldResultLabel,
+    goldGroupLabel,
     goldStageColor,
-    abcdGroupLabel,
     bmiCategory,
     calculateAge
   } from '#lib/engine/utils.js';
@@ -75,10 +75,9 @@
   <main class="mx-16 px-4 py-6">
     <!-- GOLD stage banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {goldStageColor(result.goldStage)}">
-      <div class="text-3xl font-bold">GOLD {result.goldStage}</div>
-      <div class="mt-1 text-lg">{goldStageLabel(result.goldStage)}</div>
+      <div class="text-3xl font-bold">{goldResultLabel(result.goldStatus, result.goldStage)}</div>
       <div class="mt-2 text-sm font-medium">
-        ABCD Group: {result.abcdGroup} - {abcdGroupLabel(result.abcdGroup)}
+        GOLD A/B/E group: {goldGroupLabel(result.goldStatus, result.abcdGroup)}
       </div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}

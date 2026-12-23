@@ -36,7 +36,7 @@ const columns = [
   { key: 'specimenDate',       label: 'Specimen Date' },
   { key: 'referringPhysician', label: 'Physician' },
   { key: 'abnormalityLevel',   label: 'Level' },
-  { key: 'abnormalityScore',   label: 'Score' },
+  { key: 'abnormalityScore',   label: 'Worst deviation' },
   { key: 'diagnosis',          label: 'Diagnosis' },
   { key: 'flagCount',          label: 'Flags' }
 ];
@@ -59,7 +59,7 @@ const levelLabels = {
   'moderateAbnormality': 'Moderate',
   'severeAbnormality': 'Severe',
   'critical': 'Critical',
-  'draft': 'Draft'
+  'draft': 'Incomplete'
 };
 
 // ----------------------------------------------------------------------
@@ -98,6 +98,7 @@ function hasActiveFilters() {
  * Mirrors `scoreInRange` in the SvelteKit dashboard.
  */
 function scoreInRange(score, range) {
+  if (score == null) return false;
   switch (range) {
     case '0':      return score === 0;
     case '1-20':   return score >= 1  && score <= 20;
@@ -153,7 +154,7 @@ function compareRows(a, b) {
   }
 
   if (key === 'abnormalityScore' || key === 'flagCount') {
-    return ((av ?? 0) - (bv ?? 0)) * dir;
+    return ((av ?? -1) - (bv ?? -1)) * dir;
   }
 
   // Default: string compare (patientName, mrn, specimenDate ISO,
@@ -233,7 +234,7 @@ function renderTableBody() {
       <td>${esc(row.specimenDate)}</td>
       <td>${esc(row.referringPhysician)}</td>
       <td><span class="level-badge ${levelClass(row.abnormalityLevel)}">${esc(levelLabel(row.abnormalityLevel))}</span></td>
-      <td><span class="score-value">${esc(row.abnormalityScore)}%</span></td>
+      <td><span class="score-value">${row.abnormalityScore == null ? 'Not graded' : `${esc(row.abnormalityScore)}%`}</span></td>
       <td class="cell-diagnosis">${esc(row.diagnosis)}</td>
       <td><span class="flag-badge ${flagClass}">${esc(row.flagCount)}</span></td>
     `;

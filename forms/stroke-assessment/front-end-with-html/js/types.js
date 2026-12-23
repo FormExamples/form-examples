@@ -130,13 +130,15 @@
  * @property {string} id
  * @property {string} category
  * @property {string} message
- * @property {'urgent' | 'high' | 'medium' | 'low'} priority
+ * @property {'high' | 'medium' | 'low'} priority
  */
 
 /**
  * @typedef {Object} GradingResult
- * @property {number} nihssScore
- * @property {string} nihssCategory
+ * @property {number | null} nihssScore - a minimum when incomplete; null = withheld (Incomplete)
+ * @property {string} nihssCategory - a minimum when incomplete; '' = withheld (Incomplete)
+ * @property {boolean} complete
+ * @property {string[]} missingItems
  * @property {FiredRule[]} firedRules
  * @property {AdditionalFlag[]} additionalFlags
  * @property {string} timestamp
@@ -220,24 +222,9 @@ function calculateAge(dob) {
   return age;
 }
 
-/**
- * NIHSS score category label.
- *   0     = No stroke symptoms
- *   1-4   = Minor stroke
- *   5-15  = Moderate stroke
- *   16-20 = Moderate to severe stroke
- *   21-42 = Severe stroke
- */
-function nihssCategory(score) {
-  if (score === 0) return 'No stroke symptoms';
-  if (score <= 4) return 'Minor stroke';
-  if (score <= 15) return 'Moderate stroke';
-  if (score <= 20) return 'Moderate to severe stroke';
-  return 'Severe stroke';
-}
-
 /** CSS class hint for the NIHSS score badge. */
 function nihssCategoryClass(score) {
+  if (score === null) return '';
   if (score === 0) return 'nihss-none';
   if (score <= 4) return 'nihss-minor';
   if (score <= 15) return 'nihss-moderate';
@@ -245,15 +232,4 @@ function nihssCategoryClass(score) {
   return 'nihss-severe';
 }
 
-/** Calculate hours elapsed from onset time string. Returns null if invalid. */
-function hoursFromOnset(onsetTime) {
-  if (!onsetTime) return null;
-  const onset = new Date(onsetTime);
-  if (isNaN(onset.getTime())) return null;
-  const now = new Date();
-  const diffMs = now.getTime() - onset.getTime();
-  if (diffMs < 0) return null;
-  return diffMs / (1000 * 60 * 60);
-}
-
-export { emptyAssessment, calculateAge, nihssCategory, nihssCategoryClass, hoursFromOnset };
+export { emptyAssessment, calculateAge, nihssCategoryClass };

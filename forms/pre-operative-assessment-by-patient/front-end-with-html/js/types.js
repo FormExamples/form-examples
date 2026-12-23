@@ -256,7 +256,9 @@
  * @property {'high' | 'medium' | 'low'} priority
  *
  * @typedef {Object} GradingResult
- * @property {ASAGrade} asaGrade
+ * @property {ASAGrade | null} asaGrade - null while incomplete
+ * @property {boolean} provisional
+ * @property {string[]} missingItems
  * @property {FiredRule[]} firedRules
  * @property {AdditionalFlag[]} additionalFlags
  * @property {string} timestamp

@@ -60,11 +60,8 @@
       document.querySelector('.error-summary')?.scrollIntoView({ behavior: 'smooth' });
       return;
     }
-    const { severityScore, severityLevel, firedRules } = calculateGISeverity(assessment.data);
     assessment.result = {
-      severityScore,
-      severityLevel,
-      firedRules,
+      ...calculateGISeverity(assessment.data),
       additionalFlags: detectAdditionalFlags(assessment.data),
       timestamp: new Date().toISOString()
     };

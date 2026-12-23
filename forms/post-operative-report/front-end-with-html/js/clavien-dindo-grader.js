@@ -1,18 +1,16 @@
-import { clavienDindoRuleByGrade } from './clavien-dindo-rules.js';
+import { clavienDindoRuleByGrade, missingComplicationAnswer } from './clavien-dindo-rules.js';
 
 // Clavien-Dindo grader. Pure functions: take an `AssessmentData` object,
 // return the highest-graded complication observed (the patient's overall
 // Clavien-Dindo grade), the count of complications, and the list of fired
 // rules (one entry per complication actually graded).
 //
-// Rules:
-//   * If the user explicitly recorded `complicationsOccurred = 'no'`, OR has
-//     not added any complications at all and `complicationsOccurred = 'no'`,
-//     the overall grade is Grade 0 (no complication).
-//   * Otherwise, the overall grade is the worst grade across all entered
-//     complications (using the canonical Clavien-Dindo ordering).
-//   * Unanswered grade fields are skipped; if all complications are
-//     unanswered, the overall grade is Grade 0.
+// Rules (spec §3):
+//   * The overall grade is the worst grade across all graded complications.
+//   * With none graded, it is Grade 0 only when the answer to "Did any
+//     complications occur?" is no. Otherwise it is '' (shown as Incomplete).
+//   * While an answer or a grade is missing, a grade already reached is
+//     provisional: the overall grade can only be that or worse.
 
 /**
  * @typedef {import('./types.js').AssessmentData} AssessmentData
@@ -30,6 +28,12 @@ function gradeLabel(grade) {
 function gradeShortLabel(grade) {
   const rule = clavienDindoRuleByGrade[grade];
   return rule ? rule.shortLabel : '';
+}
+
+/** The overall grade as shown: "At least" while it could still rise. */
+function overallGradeText(grade, provisional) {
+  if (!grade) return 'Incomplete';
+  return `${provisional ? 'At least ' : ''}${gradeLabel(grade)}`;
 }
 
 /** CSS class hint for the overall grade badge. */
@@ -58,7 +62,7 @@ function gradeOrder(grade) {
  * a per-complication audit trail.
  *
  * @param {AssessmentData} data
- * @returns {{ overallGrade: ClavienDindoGradeKey, complicationCount: number, firedRules: FiredRule[] }}
+ * @returns {{ overallGrade: ClavienDindoGradeKey, provisional: boolean, complicationCount: number, firedRules: FiredRule[] }}
  */
 function calculateClavienDindo(data) {
   /** @type {FiredRule[]} */
@@ -87,24 +91,16 @@ function calculateClavienDindo(data) {
     }
   }
 
-  // If user explicitly said "no complications" we record Grade 0.
-  if (
-    data.complicationsAssessment.complicationsOccurred === 'no' &&
-    graded === 0
-  ) {
-    worstGrade = 'grade-0';
-  }
-
-  // If the form hasn't been touched at all, default to Grade 0.
-  if (graded === 0 && data.complicationsAssessment.complicationsOccurred !== 'yes') {
-    worstGrade = 'grade-0';
-  }
+  // Grade 0 needs the answer "no": an unanswered question is not "no complication".
+  const incomplete = missingComplicationAnswer(data) !== '';
+  const overallGrade = incomplete && worstGrade === 'grade-0' ? '' : worstGrade;
 
   return {
-    overallGrade: worstGrade,
+    overallGrade,
+    provisional: incomplete && overallGrade !== '' && overallGrade !== 'grade-v',
     complicationCount: graded,
     firedRules
   };
 }
 
-export { gradeLabel, gradeShortLabel, gradeBadgeClass, gradeOrder, calculateClavienDindo };
+export { gradeLabel, gradeShortLabel, overallGradeText, gradeBadgeClass, gradeOrder, calculateClavienDindo };

@@ -41,7 +41,7 @@ KDIGO classification and documentation completeness (no total):
 gfrCategory   = G1 (≥90) | G2 (60–89) | G3a (45–59) | G3b (30–44) | G4 (15–29) | G5 (<15) | null
 albuminuria   = A1 (<3) | A2 (3–30) | A3 (>30) | null
 kdigoRiskZone = low | moderate | high | very-high | null  (G × A heat-map)
-bpTarget      = 130/80 when ACR ≥ 70 or diabetes; else 140/90
+bpTarget      = 130/80 when ACR ≥ 70; else 140/90; null without an ACR
 reviewStatus  = incomplete (no eGFR, or ≥2 items missing) | complete (all items) | partial
 ```
 

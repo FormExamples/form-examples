@@ -93,9 +93,10 @@ message HolterMonitorTestRequest {
   HolterMonitorTestRequestSymptomFrequencyEnum symptom_frequency = 20;  // VARCHAR(15)
   HolterMonitorTestRequestKnownArrhythmiaEnum known_arrhythmia = 21;  // VARCHAR(30)
   bool recent_stroke_tia = 22;  // BOOLEAN
-  string relevant_medications = 23;  // VARCHAR(1000) — max 1000 chars
-  HolterMonitorTestRequestUrgencyEnum urgency = 24;  // VARCHAR(15)
-  string supervising_consultant = 25;  // VARCHAR(255) — max 255 chars
-  string requester_contact = 26;  // VARCHAR(255) — max 255 chars
-  string notes = 27;  // VARCHAR(1000) — max 1000 chars
+  bool screen_complete = 23;  // BOOLEAN
+  string relevant_medications = 24;  // VARCHAR(1000) — max 1000 chars
+  HolterMonitorTestRequestUrgencyEnum urgency = 25;  // VARCHAR(15)
+  string supervising_consultant = 26;  // VARCHAR(255) — max 255 chars
+  string requester_contact = 27;  // VARCHAR(255) — max 255 chars
+  string notes = 28;  // VARCHAR(1000) — max 1000 chars
 }

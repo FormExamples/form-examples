@@ -28,6 +28,18 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
   - High: MFS >= 45, multiple risk factors
   - Critical: Recurrent falls with injury, anticoagulated patient, or MFS >= 75
 
+Source: Morse JM, Morse RM, Tylko SJ, *Can J Aging* 1989;8:366-77. 45 is Morse's cut-off for high
+risk; 25 is in common use for moderate risk. Morse advises each unit to set its own cut-off. The
+Critical level is this form's own addition.
+
+While an answer is missing:
+
+- `mfsScore` is `null` until all six items are answered; `partialScore` holds the points so far.
+- Low needs the six items, anticoagulant use, and (if there was a fall in the past year)
+  recurrent falls with injury. Until then the severity is `''`, shown "Incomplete".
+- Moderate and High are shown as "At least …" (`provisional`). Critical is final.
+- `FLAG-INCOMPLETE-001` (medium) names the missing answers. Other flags do not wait.
+
 ## 4. Inputs and outputs
 
 **Inputs.** A typed assessment object whose shape mirrors the SQL schema in `sql/` (9 migration files). Unanswered text and enum fields default to `''`; unanswered numeric, date, and time fields default to `null`.

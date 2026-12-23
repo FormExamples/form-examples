@@ -1,4 +1,5 @@
-import { capriniRules } from './rules.js';
+import { detectFlaggedIssues } from './flags.js';
+import { capriniRules, countUnansweredFactors } from './rules.js';
 import { ageBandPoints } from './types.js';
 
 // Caprini grader. Pure functions: take an `AssessmentData` object, evaluate
@@ -14,15 +15,16 @@ import { ageBandPoints } from './types.js';
 //                 + sum(2 for each fired 2-point factor)
 //                 + sum(3 for each fired 3-point factor)
 //                 + sum(5 for each fired 5-point factor)
-//   riskBand      = score <= 1 ? very-low : score == 2 ? low : score <= 4 ? moderate : high
+//   riskBand      = score == 0 ? very-low : score <= 2 ? low : score <= 4 ? moderate : high
 //   prophylaxis   = very-low -> early-ambulation, low -> mechanical,
 //                   moderate -> pharmacological-or-mechanical,
 //                   high     -> pharmacological-plus-mechanical
 //   When highBleedingRisk == 'yes', any pharmacological recommendation is
 //   downgraded to 'mechanical' (a contraindication flag is raised in flags.js).
 //
-// A factor answered '' (unanswered) contributes 0 points; `flags.js` raises a
-// data-completeness flag separately.
+// An unanswered factor scores 0 in `minimumScore`, the least severe result still
+// possible. The total is null and a very low or low band is withheld ('') until
+// every scored item is answered.
 
 /**
  * @typedef {import('./types.js').AssessmentData} AssessmentData
@@ -64,8 +66,8 @@ function evaluateFactors(data) {
  * @returns {RiskBand}
  */
 function bandForScore(score) {
-  if (score <= 1) return 'very-low';
-  if (score === 2) return 'low';
+  if (score === 0) return 'very-low';
+  if (score <= 2) return 'low';
   if (score <= 4) return 'moderate';
   return 'high';
 }
@@ -82,7 +84,7 @@ function baseProphylaxisForBand(band) {
     case 'low': return 'mechanical';
     case 'moderate': return 'pharmacological-or-mechanical';
     case 'high': return 'pharmacological-plus-mechanical';
-    default: return 'early-ambulation';
+    default: return '';
   }
 }
 
@@ -119,10 +121,15 @@ function calculateCapriniGrade(data) {
     groupSubtotals['1-point'] + groupSubtotals['2-point'] +
     groupSubtotals['3-point'] + groupSubtotals['5-point'];
 
-  const capriniScore = agePoints + factorPointsTotal;
+  const complete = countUnansweredFactors(data) === 0;
+  // An unanswered item scores 0 here: the least severe result still possible.
+  const minimumScore = agePoints + factorPointsTotal;
+  const capriniScore = complete ? minimumScore : null;
 
   /** @type {RiskBand} */
-  const riskBand = bandForScore(capriniScore);
+  // Very low and low are withheld until every scored item is answered.
+  const riskBand = complete || minimumScore >= 3 ? bandForScore(minimumScore) : '';
+  const provisional = !complete && riskBand !== '';
 
   const baseProphylaxis = baseProphylaxisForBand(riskBand);
 
@@ -133,19 +140,28 @@ function calculateCapriniGrade(data) {
     baseProphylaxis === 'pharmacological-or-mechanical' ||
     baseProphylaxis === 'pharmacological-plus-mechanical';
   const bleedingDowngraded = highBleeding && isPharmacological;
-  const recommendedProphylaxis = bleedingDowngraded ? 'mechanical' : baseProphylaxis;
+  // No anticoagulant is recommended before the bleeding question is answered.
+  const bleedingUnknown = data.bleeding.highBleedingRisk === '' && isPharmacological;
+  const recommendedProphylaxis = bleedingDowngraded
+    ? 'mechanical'
+    : bleedingUnknown
+      ? ''
+      : baseProphylaxis;
 
   return {
     ageBandPoints: agePoints,
     groupSubtotals,
     capriniScore,
+    minimumScore,
+    complete,
+    provisional,
     riskBand,
     baseProphylaxis,
     recommendedProphylaxis,
     bleedingDowngraded,
     firedFactors,
     factorPoints: firedFactors,
-    flaggedIssues: [],
+    flaggedIssues: detectFlaggedIssues(data, { minimumScore, complete, riskBand }),
     timestamp: ''
   };
 }

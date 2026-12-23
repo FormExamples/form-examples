@@ -110,6 +110,12 @@
     </div>
   </header>
 
+  <aside class="clinical-use-notice" aria-label="Important notice">
+    <strong>Example only. Not for clinical or official use.</strong>
+    Results have not been validated. Do not use them to make decisions, and do not
+    enter real patient or personal data.
+  </aside>
+
   <main>
     <!-- Status banner: shown when backend fetch fails and we fall back -->
     <div
@@ -145,8 +151,9 @@
             <option value="">All MRS scores</option>
             <option value="minimal">No/Minimal (0-4)</option>
             <option value="mild">Mild (5-8)</option>
-            <option value="moderate">Moderate (9-15)</option>
-            <option value="severe">Severe (16-44)</option>
+            <option value="moderate">Moderate (9-16)</option>
+            <option value="severe">Severe (17-44)</option>
+            <option value="incomplete">Incomplete</option>
           </select>
         </div>
 
@@ -158,6 +165,7 @@
             <option value="Acceptable">Acceptable</option>
             <option value="Cautious">Cautious</option>
             <option value="Contraindicated">Contraindicated</option>
+            <option value="Incomplete">Incomplete</option>
           </select>
         </div>
 

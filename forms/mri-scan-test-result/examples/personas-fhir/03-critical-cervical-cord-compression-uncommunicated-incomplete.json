@@ -97,18 +97,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:mri-scan-test-result",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:mri-scan-test-result",
                   "code": "name",
                   "display": "Name"
                 }
@@ -959,6 +947,53 @@
           {
             "action": {
               "text": "Add an impression that answers the clinical question."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:81d862f9-246a-5a9f-acce-f53331857222",
+      "resource": {
+        "resourceType": "DetectedIssue",
+        "id": "81d862f9-246a-5a9f-acce-f53331857222",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+          ],
+          "lastUpdated": "2026-04-09T10:00:00+00:00"
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "urn:form-examples:mri-scan-test-result",
+                "code": "grading-additional-flag",
+                "display": "other"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "urn:form-examples:mri-scan-test-result:flags",
+              "code": "F-INCOMPLETE-REPORT-001",
+              "display": "other"
+            }
+          ]
+        },
+        "severity": "moderate",
+        "subject": {
+          "reference": "urn:uuid:010c1270-3118-54d6-b9b2-c87a4e641205"
+        },
+        "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+        "detail": "Report incomplete. Not recorded: impression.",
+        "mitigation": [
+          {
+            "action": {
+              "text": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
             }
           }
         ]

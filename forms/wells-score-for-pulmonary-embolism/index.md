@@ -52,6 +52,11 @@ Total score ranges from **0 to 12.5**.
 
 The positive threshold for the "PE likely" pathway is **> 4 points**.
 
+**Incomplete assessments.** An unanswered criterion is not a "no". "PE unlikely",
+and the D-dimer pathway that goes with it, is given only when all six questions are
+answered and the heart rate is measured; until then the result reads "Incomplete".
+A score already above 4 is shown as "PE likely", marked provisional.
+
 ### Three-level interpretation (original, informational)
 
 | Total score | Probability band |

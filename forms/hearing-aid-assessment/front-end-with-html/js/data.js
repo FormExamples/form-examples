@@ -83,7 +83,7 @@ const samplePatients = [
     age: 79,
     ageBand: '75-84',
     hhiesScore: 24,
-    severity: 'Significant handicap',
+    severity: 'Mild to moderate handicap',
     hearingAidUser: false,
     occupationalNoiseExposure: false
   },

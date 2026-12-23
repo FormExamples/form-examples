@@ -17,7 +17,7 @@ both powered by the shared SNOT-22 scoring engine.
 ## Scoring
 
 SNOT-22 (Sino-Nasal Outcome Test): 22 items each rated 0-5, total 0-110,
-banded Mild (0-7), Moderate (8-19), Severe (20+). A separate flag engine
+banded Normal range (0-7), Mild (8-20), Moderate (21-50), Severe (51-110). A separate flag engine
 raises red-flag clinician alerts (neck mass, sudden hearing loss,
 tympanic perforation, nasal polyps, asymmetric tonsils, and more).
 

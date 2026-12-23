@@ -1,5 +1,7 @@
 import type { AssessmentData, AdditionalFlag } from './types';
-import { calculateAge } from './utils';
+import { calculateCFS } from './cfs-grader';
+import { lowestFittingCFS } from './cfs-rules';
+import { calculateAge, countDependentADLs } from './utils';
 
 /**
  * Detects additional flags that should be highlighted for the geriatrician,
@@ -223,6 +225,102 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       priority: 'medium'
     });
   }
+
+  // ─── Clinical Frailty Scale ─────────────────────────────
+  const { cfsScore } = calculateCFS(data);
+  const lowest = lowestFittingCFS(data);
+  if (cfsScore === null) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Incomplete assessment',
+      message:
+        'Clinical Frailty Scale score not recorded - a clinician must judge it. Other findings cannot replace it',
+      priority: 'medium'
+    });
+  } else if (lowest !== null && cfsScore < lowest.score) {
+    flags.push({
+      id: 'FLAG-CFS-001',
+      category: 'Frailty',
+      message: `CFS ${cfsScore} recorded, but the patient ${lowest.reason}, which the scale describes as CFS ${lowest.score} or higher - check both`,
+      priority: 'medium'
+    });
+  }
+
+  // ─── Other findings that need review ────────────────────
+  const dependentADLs = countDependentADLs(data.functionalAssessment);
+  const cognition = data.cognitiveScreen;
+  const { appetite, mnaScore } = data.nutrition;
+  const findings: [boolean, AdditionalFlag][] = [
+    [
+      dependentADLs > 0,
+      {
+        id: 'FLAG-FUNCTION-001',
+        category: 'Function',
+        message: `Dependent for ${dependentADLs} of 5 basic activities of daily living - review care needs`,
+        priority: 'medium'
+      }
+    ],
+    [
+      cognition.cognitiveStatus === 'mild-impairment' ||
+        cognition.cognitiveStatus === 'moderate-impairment',
+      {
+        id: 'FLAG-COGNITION-001',
+        category: 'Cognition',
+        message: `${cognition.cognitiveStatus === 'mild-impairment' ? 'Mild' : 'Moderate'} cognitive impairment - further assessment`,
+        priority: 'medium'
+      }
+    ],
+    [
+      cognition.mmseScore !== null &&
+        cognition.mmseScore < 10 &&
+        cognition.cognitiveStatus !== 'severe-impairment',
+      {
+        id: 'FLAG-COGNITION-002',
+        category: 'Cognition',
+        message: `MMSE ${cognition.mmseScore} is in the severe range but severe impairment is not recorded - check both`,
+        priority: 'medium'
+      }
+    ],
+    [
+      data.mobilityFalls.gaitAssessment === 'unsteady' ||
+        data.mobilityFalls.balanceAssessment === 'severely-impaired',
+      {
+        id: 'FLAG-MOBILITY-001',
+        category: 'Mobility',
+        message: 'Unsteady gait or severely impaired balance - physiotherapy assessment',
+        priority: 'medium'
+      }
+    ],
+    [
+      appetite === 'poor' || (appetite === 'reduced' && mnaScore === null),
+      {
+        id: 'FLAG-NUTR-005',
+        category: 'Nutrition',
+        message: 'Reduced or poor appetite - nutritional assessment',
+        priority: 'medium'
+      }
+    ],
+    [
+      data.comorbidities.diabetes === 'yes' &&
+        data.comorbidities.diabetesControl === 'poorly-controlled',
+      {
+        id: 'FLAG-DIABETES-001',
+        category: 'Comorbidities',
+        message: 'Poorly controlled diabetes - review treatment',
+        priority: 'medium'
+      }
+    ],
+    [
+      data.continenceSkin.faecalIncontinence === 'yes',
+      {
+        id: 'FLAG-CONT-002',
+        category: 'Continence',
+        message: 'Faecal incontinence - assess underlying cause',
+        priority: 'medium'
+      }
+    ]
+  ];
+  for (const [present, flag] of findings) if (present) flags.push(flag);
 
   // Sort: high > medium > low
   const priorityOrder = { high: 0, medium: 1, low: 2 };

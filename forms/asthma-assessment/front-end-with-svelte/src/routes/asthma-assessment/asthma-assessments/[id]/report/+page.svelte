@@ -3,12 +3,7 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import {
-    actScoreLabel,
-    actScoreColor,
-    controlLevelLabel,
-    calculateAge
-  } from '#lib/engine/utils.js';
+  import { controlLevelColor, controlLevelLabel, calculateAge } from '#lib/engine/utils.js';
   import { Button } from '@lilydesignsystem/svelte-headless';
 
   const id = $derived(page.params.id ?? 'new');
@@ -67,10 +62,16 @@
   </header>
 
   <main class="mx-16 px-4 py-6">
-    <div class="mb-6 rounded-xl border-2 p-6 text-center {actScoreColor(result.actScore)}">
-      <div class="text-3xl font-bold">{result.actScore} / 25</div>
-      <div class="mt-1 text-lg font-semibold">{actScoreLabel(result.actScore)}</div>
-      <div class="mt-2 text-sm">Control level: {controlLevelLabel(result.controlLevel)}</div>
+    <div class="mb-6 rounded-xl border-2 p-6 text-center {controlLevelColor(result.controlLevel)}">
+      <div class="text-3xl font-bold">
+        ACT: {result.actScore === null ? 'No total' : `${result.actScore} / 25`}
+      </div>
+      <div class="mt-1 text-lg font-semibold">
+        {controlLevelLabel(result.controlLevel, result.provisional)}
+      </div>
+      <div class="mt-2 text-sm">
+        Based on {result.answeredCount} of 5 ACT questions answered.
+      </div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>

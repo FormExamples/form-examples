@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateCentorGrade } from '#lib/engine/centor-grader.js';
-  import { riskBandLabel, riskBandColor } from '#lib/engine/utils.js';
+  import { gradedBandLabel, riskBandColor, totalLabel } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -17,18 +17,20 @@
   </p>
 
   <Field label="Live Centor total">
-    <strong class="text-lg text-base-content">{grade.centorScore} of 4</strong>
+    <strong class="text-lg text-base-content">{grade.centorScore ?? '—'} of 4</strong>
   </Field>
 
   <Field label="Modified McIsaac score">
     <span class="inline-flex items-center gap-3">
-      <strong class="text-lg text-base-content">{grade.mcIsaacScore}</strong>
+      <strong class="text-lg text-base-content">
+        {totalLabel(grade.mcIsaacScore, grade.complete)}
+      </strong>
       <span
         class="inline-block rounded-full border px-3 py-1 text-sm font-bold {riskBandColor(
           grade.riskBand
         )}"
       >
-        {riskBandLabel(grade.riskBand)}
+        {gradedBandLabel(grade.riskBand, grade.complete)}
       </span>
     </span>
   </Field>

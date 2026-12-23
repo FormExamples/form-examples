@@ -10,6 +10,7 @@ import {
   scoreConsciousness,
   scoreRespiratoryEffort
 } from './pews-rules';
+import { gradedBandLabel, totalLabel } from './utils';
 import type { AssessmentData } from './types';
 
 /**
@@ -228,10 +229,59 @@ describe('PEWS aggregate grading engine', () => {
     expect(ids).toContain('T-PARENT-CONCERN');
   });
 
-  it('unanswered parameters contribute 0 and mark the grade incomplete', () => {
+  it.each(['nurseConcern', 'parentConcern'] as const)(
+    '%s alone raises a routine score to at least medium',
+    (field) => {
+      const d = createNormalChild();
+      d.concern[field] = 'yes';
+      const r = gradePews(d);
+      expect(r.aggregateScore).toBe(0);
+      expect(r.escalationBand).toBe('medium');
+      expect(r.monitoringFrequency).toBe('Continuous monitoring');
+      expect(r.recommendation).toContain('Urgent review');
+    }
+  );
+
+  it('concern does not lower a high band', () => {
+    const d = createNormalChild();
+    d.respiratory.respiratoryEffort = 'severe'; // 3
+    d.respiratory.supplementalOxygen = 'high-flow'; // 3
+    d.concern.parentConcern = 'yes';
+    expect(gradePews(d).escalationBand).toBe('high');
+  });
+
+  it('withholds the band and total for a blank assessment', () => {
     const r = gradePews(createDefaultAssessment());
-    expect(r.aggregateScore).toBe(0);
+    expect(r.aggregateScore).toBeNull();
+    expect(r.escalationBand).toBe('');
     expect(r.complete).toBe(false);
+    expect(gradedBandLabel(r.escalationBand, r.complete)).toBe('Incomplete');
+  });
+
+  it('withholds a routine band when only the age band is missing', () => {
+    const d = createNormalChild();
+    d.identification.ageBand = '';
+    const r = gradePews(d);
+    expect(r.escalationBand).toBe('');
+    expect(r.aggregateScore).toBeNull();
+  });
+
+  it('keeps a raised band, as provisional, when observations are missing', () => {
+    const d = createDefaultAssessment();
+    d.respiratory.respiratoryEffort = 'moderate'; // 2
+    d.cardiovascular.capillaryRefill = '3-4s'; // 2
+    const r = gradePews(d);
+    expect(r.escalationBand).toBe('medium');
+    expect(gradedBandLabel(r.escalationBand, r.complete)).toBe(
+      'At least medium escalation (provisional)'
+    );
+    expect(totalLabel(r.aggregateScore, r.complete)).toBe('At least 4');
+  });
+
+  it('gives a concern band without waiting for observations', () => {
+    const d = createDefaultAssessment();
+    d.concern.parentConcern = 'yes';
+    expect(gradePews(d).escalationBand).toBe('medium');
   });
 
   it('all fired-rule IDs are unique', () => {
@@ -249,7 +299,8 @@ describe('PEWS flagged-issue detection', () => {
     return detectFlaggedIssues(d, {
       subscores: g.subscores,
       aggregateScore: g.aggregateScore,
-      maxParameterScore: g.maxParameterScore
+      maxParameterScore: g.maxParameterScore,
+      complete: g.complete
     });
   }
 

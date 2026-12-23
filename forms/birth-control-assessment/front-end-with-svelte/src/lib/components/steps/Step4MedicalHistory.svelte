@@ -42,6 +42,7 @@
 
   <Field label="Breast cancer history" inputId="breastCancer">
     <Select id="breastCancer" label="Breast cancer history" bind:value={h.breastCancer}>
+      <option value="">-- Select --</option>
       <option value="no">No history</option>
       <option value="current">Current breast cancer</option>
       <option value="past-5-years">Within past 5 years</option>
@@ -50,7 +51,7 @@
   </Field>
 
   <RadioGroup
-    label="History of cervical cancer or abnormal smear?"
+    label="History of cervical cancer?"
     name="cervicalCancer"
     options={yesNo}
     bind:value={h.cervicalCancer}
@@ -58,6 +59,7 @@
 
   <Field label="Liver disease" inputId="liverDisease">
     <Select id="liverDisease" label="Liver disease" bind:value={h.liverDisease}>
+      <option value="">-- Select --</option>
       <option value="no">None</option>
       <option value="active-hepatitis">Active viral hepatitis</option>
       <option value="cirrhosis">Cirrhosis</option>
@@ -97,6 +99,7 @@
 
   <Field label="Diabetes" inputId="diabetes">
     <Select id="diabetes" label="Diabetes" bind:value={h.diabetes}>
+      <option value="">-- Select --</option>
       <option value="no">No</option>
       <option value="type-1">Type 1</option>
       <option value="type-2">Type 2</option>

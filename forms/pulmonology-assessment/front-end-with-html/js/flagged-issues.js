@@ -1,30 +1,14 @@
-// Flagged-issue detection. Independent of the GOLD stage, this module
-// raises clinician-facing alerts for severe airflow limitation, oxygen
-// desaturation, intubation/ICU history, frequent exacerbations, smoking,
-// occupational/biomass exposure, lung cancer, cardiovascular disease,
-// long-term oxygen / oral steroid therapy, anaphylaxis, low BMI,
-// depression, bronchodilator response, ADL limitations, and osteoporosis.
-//
-// Mirrors `src/lib/engine/flagged-issues.ts` from the SvelteKit reference.
+import { airflowRatio, missingItems } from './gold-rules.js';
 
 /**
- * @typedef {import('./types.js').AssessmentData} AssessmentData
- * @typedef {import('./types.js').AdditionalFlag} AdditionalFlag
- */
-
-/**
- * @param {AssessmentData} data
- * @returns {AdditionalFlag[]}
+ * Detects additional flags that should be highlighted for the pulmonologist,
+ * independent of the GOLD grade. They never wait for spirometry.
  */
 function detectAdditionalFlags(data) {
-  /** @type {AdditionalFlag[]} */
   const flags = [];
 
   // ─── Severe airflow limitation ────────────────────────────
-  if (
-    data.spirometry.fev1PercentPredicted !== null &&
-    data.spirometry.fev1PercentPredicted < 30
-  ) {
+  if (data.spirometry.fev1PercentPredicted !== null && data.spirometry.fev1PercentPredicted < 30) {
     flags.push({
       id: 'FLAG-SPIRO-001',
       category: 'Spirometry',
@@ -94,7 +78,7 @@ function detectAdditionalFlags(data) {
     });
   }
 
-  // ─── Current smoker ───────────────────────────────────────
+  // ─── Current smoker ──────────────────────────────────────
   if (data.smokingExposures.smokingStatus === 'current') {
     flags.push({
       id: 'FLAG-SMOKE-001',
@@ -124,7 +108,7 @@ function detectAdditionalFlags(data) {
     });
   }
 
-  // ─── Lung cancer ──────────────────────────────────────────
+  // ─── Lung cancer ─────────────────────────────────────────
   if (data.comorbidities.lungCancer === 'yes') {
     flags.push({
       id: 'FLAG-CANCER-001',
@@ -134,7 +118,7 @@ function detectAdditionalFlags(data) {
     });
   }
 
-  // ─── Cardiovascular disease ───────────────────────────────
+  // ─── Cardiovascular disease ──────────────────────────────
   if (data.comorbidities.cardiovascularDisease === 'yes') {
     flags.push({
       id: 'FLAG-CVD-001',
@@ -164,14 +148,13 @@ function detectAdditionalFlags(data) {
     });
   }
 
-  // ─── Allergy alerts ───────────────────────────────────────
-  for (let i = 0; i < data.allergies.length; i++) {
-    const allergy = data.allergies[i];
-    if (allergy && allergy.severity === 'anaphylaxis') {
+  // ─── Allergy alerts ──────────────────────────────────────
+  for (const [i, allergy] of data.allergies.entries()) {
+    if (allergy.severity === 'anaphylaxis') {
       flags.push({
         id: `FLAG-ALLERGY-ANAPH-${i}`,
         category: 'Allergy',
-        message: `ANAPHYLAXIS history: ${allergy.allergen || '(allergen not specified)'}`,
+        message: `ANAPHYLAXIS history: ${allergy.allergen}`,
         priority: 'high'
       });
     }
@@ -186,7 +169,7 @@ function detectAdditionalFlags(data) {
     });
   }
 
-  // ─── Low BMI / cachexia ───────────────────────────────────
+  // ─── Low BMI / cachexia ──────────────────────────────────
   if (data.demographics.bmi !== null && data.demographics.bmi < 21) {
     flags.push({
       id: 'FLAG-BMI-001',
@@ -196,7 +179,7 @@ function detectAdditionalFlags(data) {
     });
   }
 
-  // ─── Depression ───────────────────────────────────────────
+  // ─── Depression ──────────────────────────────────────────
   if (data.comorbidities.depression === 'yes') {
     flags.push({
       id: 'FLAG-DEPR-001',
@@ -216,7 +199,7 @@ function detectAdditionalFlags(data) {
     });
   }
 
-  // ─── ADL limitations ──────────────────────────────────────
+  // ─── ADL limitations ─────────────────────────────────────
   if (data.functionalStatus.adlLimitations === 'yes') {
     flags.push({
       id: 'FLAG-ADL-001',
@@ -226,13 +209,118 @@ function detectAdditionalFlags(data) {
     });
   }
 
-  // ─── Osteoporosis ─────────────────────────────────────────
+  // ─── Osteoporosis ────────────────────────────────────────
   if (data.comorbidities.osteoporosis === 'yes') {
     flags.push({
       id: 'FLAG-OSTEO-001',
       category: 'Comorbidities',
       message: 'Osteoporosis - review steroid use and fall risk',
       priority: 'low'
+    });
+  }
+
+  // ─── Findings that need review but are not part of the GOLD grade ───
+  const ratio = airflowRatio(data);
+  const fev1 = data.spirometry.fev1PercentPredicted;
+  const { catScore, mmrcDyspnoea, sputumProduction } = data.symptomAssessment;
+  const { exerciseTolerance, sixMinuteWalkDistance } = data.functionalStatus;
+  const admissions = data.exacerbationHistory.hospitalizationsPerYear;
+  const packYears = data.smokingExposures.packYears;
+  const findings = [
+    [
+      ratio !== null && ratio >= 0.7 && fev1 !== null && fev1 < 80,
+      {
+        id: 'FLAG-SPIRO-002',
+        category: 'Spirometry',
+        message: `FEV1 ${fev1}% predicted with FEV1/FVC of 0.70 or more (preserved ratio impaired spirometry) - look for another cause`,
+        priority: 'medium'
+      }
+    ],
+    [
+      admissions !== null && admissions >= 1,
+      {
+        id: 'FLAG-HOSP-001',
+        category: 'Exacerbations',
+        message: `${admissions} hospital admission(s) for exacerbation in the past year`,
+        priority: 'high'
+      }
+    ],
+    [
+      catScore !== null && catScore > 20,
+      {
+        id: 'FLAG-CAT-001',
+        category: 'Symptoms',
+        message: `High symptom impact (CAT ${catScore})`,
+        priority: 'medium'
+      }
+    ],
+    [
+      Number(mmrcDyspnoea) >= 3,
+      {
+        id: 'FLAG-DYSPNOEA-001',
+        category: 'Symptoms',
+        message: `Severe breathlessness (mMRC ${mmrcDyspnoea})`,
+        priority: 'medium'
+      }
+    ],
+    [
+      sputumProduction === 'copious',
+      {
+        id: 'FLAG-SPUTUM-001',
+        category: 'Symptoms',
+        message: 'Copious sputum - consider bronchiectasis',
+        priority: 'medium'
+      }
+    ],
+    [
+      packYears !== null && packYears >= 40,
+      {
+        id: 'FLAG-PACKYEARS-001',
+        category: 'Smoking',
+        message: `Heavy smoking history (${packYears} pack-years)`,
+        priority: 'low'
+      }
+    ],
+    [
+      exerciseTolerance === 'unable' ||
+        exerciseTolerance === 'light-housework' ||
+        (sixMinuteWalkDistance !== null && sixMinuteWalkDistance < 250),
+      {
+        id: 'FLAG-EXERCISE-001',
+        category: 'Functional Status',
+        message: 'Poor exercise tolerance - consider pulmonary rehabilitation',
+        priority: 'medium'
+      }
+    ],
+    [
+      data.comorbidities.diabetes === 'yes',
+      {
+        id: 'FLAG-DIABETES-001',
+        category: 'Comorbidities',
+        message: 'Diabetes - monitor glucose with corticosteroids',
+        priority: 'low'
+      }
+    ],
+    [
+      data.demographics.bmi !== null && data.demographics.bmi >= 35,
+      {
+        id: 'FLAG-BMI-002',
+        category: 'Nutrition',
+        message: `High BMI (${data.demographics.bmi}) - may add to breathlessness`,
+        priority: 'low'
+      }
+    ]
+  ];
+  for (const [present, flag] of findings) if (present) flags.push(flag);
+
+  // ─── Incomplete assessment ────────────────────────────────
+  const missing = missingItems(data);
+  if (missing.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Incomplete assessment',
+      message: `GOLD grade or group withheld. Not answered: ${missing.join(', ')}`,
+      priority: 'medium'
     });
   }
 

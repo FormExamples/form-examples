@@ -27,8 +27,7 @@ conventions: [`../../AGENTS-front-end-svelte.md`](../../AGENTS-front-end-svelte.
 ## Scoring engine
 
 Additive weighted — eleven factors summed to 0-20; Padua ≥ 4 → `high` risk band.
-A missing numeric input (`ageYears`, `bodyMassIndex`) contributes 0 points and
-raises a data-completeness flag. The bleeding-risk fields gate
+The total and a low band are withheld until all eleven factors are answered. The bleeding-risk fields gate
 `prophylaxisRecommendation` (`pharmacological` | `mechanical` | `none`) but never
 change `paduaScore`.
 

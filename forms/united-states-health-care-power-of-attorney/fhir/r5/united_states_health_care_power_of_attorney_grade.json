@@ -38,18 +38,6 @@
         "coding": [
           {
             "system": "urn:form-examples:united-states-health-care-power-of-attorney",
-            "code": "deleted_at",
-            "display": "Deleted At"
-          }
-        ]
-      },
-      "valueDateTime": "2026-04-09T10:00:00+00:00"
-    },
-    {
-      "code": {
-        "coding": [
-          {
-            "system": "urn:form-examples:united-states-health-care-power-of-attorney",
             "code": "readiness_class",
             "display": "Readiness Class"
           }

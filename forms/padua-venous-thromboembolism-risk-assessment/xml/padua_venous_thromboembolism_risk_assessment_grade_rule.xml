@@ -7,7 +7,7 @@
 <deleted_at>2026-04-09T10:00:00Z</deleted_at>
 <padua_venous_thromboembolism_risk_assessment_grade_id>c1972d7f-88e5-5fba-92d5-2aae8e3cc5bf</padua_venous_thromboembolism_risk_assessment_grade_id>
 <rule_id>f57967dc-d0ab-564d-b04e-034ed83c3ee6</rule_id>
-<factor>active-cancer</factor>
+<factor>obesity</factor>
 <points>1</points>
 <category>General</category>
 <description>Example text.</description>

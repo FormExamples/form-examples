@@ -1,7 +1,8 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult, YesNo } from '#lib/engine/types.js';
 import {
-  resultBandLabel,
+  resultBandDisplay,
+  scoreDisplay,
   priorityLabel,
   careSettingLabel,
   clinicianRoleLabel,
@@ -39,14 +40,14 @@ export function buildPdfDocument(
     }),
     content: [
       {
-        text: `CAGE score: ${result.cageScore} of 4`,
+        text: `CAGE score: ${scoreDisplay(result)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: resultBandLabel(result.resultBand),
+        text: resultBandDisplay(result),
         fontSize: 12,
         alignment: 'center' as const,
         color: '#4b5563',
@@ -106,22 +107,22 @@ export function buildPdfDocument(
             [
               { text: 'C — Felt you should cut down', fontSize: 9 },
               { text: answer(c.cutDown), fontSize: 9 },
-              { text: String(result.cutDownPoint), fontSize: 9, bold: true }
+              { text: String(result.cutDownPoint ?? '—'), fontSize: 9, bold: true }
             ],
             [
               { text: 'A — Annoyed by criticism of drinking', fontSize: 9 },
               { text: answer(c.annoyed), fontSize: 9 },
-              { text: String(result.annoyedPoint), fontSize: 9, bold: true }
+              { text: String(result.annoyedPoint ?? '—'), fontSize: 9, bold: true }
             ],
             [
               { text: 'G — Felt bad or guilty about drinking', fontSize: 9 },
               { text: answer(c.guilty), fontSize: 9 },
-              { text: String(result.guiltyPoint), fontSize: 9, bold: true }
+              { text: String(result.guiltyPoint ?? '—'), fontSize: 9, bold: true }
             ],
             [
               { text: 'E — Morning eye-opener drink', fontSize: 9 },
               { text: answer(c.eyeOpener), fontSize: 9 },
-              { text: String(result.eyeOpenerPoint), fontSize: 9, bold: true }
+              { text: String(result.eyeOpenerPoint ?? '—'), fontSize: 9, bold: true }
             ]
           ]
         },

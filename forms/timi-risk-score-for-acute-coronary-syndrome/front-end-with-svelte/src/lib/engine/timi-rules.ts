@@ -1,4 +1,4 @@
-import type { TimiRule } from './types';
+import type { AssessmentData, TimiRule } from './types';
 
 /**
  * Declarative TIMI UA/NSTEMI grading rules.
@@ -82,3 +82,18 @@ export const timiRules: TimiRule[] = [
     evaluate: (d) => d.investigations.positiveCardiacMarker === 'yes'
   }
 ];
+
+/** The seven criteria that are still unanswered, by name. */
+export function missingInputs(data: AssessmentData): string[] {
+  const missing: string[] = [];
+  if (data.riskProfile.ageOver65 === '') missing.push('age >= 65');
+  if (data.riskProfile.threeOrMoreCadRiskFactors === '') missing.push('>= 3 coronary risk factors');
+  if (data.cardiacHistory.knownCadStenosis === '') missing.push('known CAD (stenosis >= 50%)');
+  if (data.cardiacHistory.aspirinUsePrior7Days === '') missing.push('aspirin use in prior 7 days');
+  if (data.presentation.twoOrMoreAnginaEpisodes24h === '') {
+    missing.push('>= 2 anginal episodes in 24 h');
+  }
+  if (data.investigations.stDeviation === '') missing.push('ST deviation');
+  if (data.investigations.positiveCardiacMarker === '') missing.push('positive cardiac marker');
+  return missing;
+}

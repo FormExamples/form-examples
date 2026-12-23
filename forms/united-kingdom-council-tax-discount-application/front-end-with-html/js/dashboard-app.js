@@ -215,7 +215,7 @@ function renderTableBody() {
       <td>${esc(row.applicantName)}</td>
       <td>${esc(claimLabels[row.claimType] || row.claimType)}</td>
       <td><span class="risk-badge ${validityClassName(row.eligibilityClass)}">${esc(validityLabel(row.eligibilityClass))}</span></td>
-      <td>${esc(outcomeLabels[row.indicativeOutcome] || row.indicativeOutcome)}</td>
+      <td>${esc(outcomeLabels[row.indicativeOutcome] || row.indicativeOutcome || 'Incomplete')}</td>
       <td>${row.billingAuthority ? esc(row.billingAuthority) : '<span class="muted">Not recorded</span>'}</td>
     `;
     body.appendChild(tr);

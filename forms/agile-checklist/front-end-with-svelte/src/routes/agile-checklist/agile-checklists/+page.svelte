@@ -12,8 +12,8 @@
     (value: unknown, row: DataGridRow): string =>
       value === null || value === undefined || value === '' ? '' : template(value as T, row);
   import { sampleAssessmentRows } from '#lib/data/sample-reports.js';
-  import { maturityLabel, bandLabel, pctOrDash } from '#lib/engine/utils.js';
-  import type { Band, Maturity } from '#lib/engine/types.js';
+  import { bandText, pctOrDash } from '#lib/engine/utils.js';
+  import type { Band } from '#lib/engine/types.js';
 
   let maturityFilter = $state('');
   let weakFilter = $state('');
@@ -42,10 +42,9 @@
     },
 
     {
-      id: 'maturity',
+      id: 'maturityText',
       header: 'Maturity',
-      sortable: true,
-      format: fmt((v: Maturity) => maturityLabel(v))
+      sortable: true
     },
     {
       id: 'overallPercent',
@@ -57,15 +56,19 @@
     {
       id: 'teamsBand',
       header: 'Teams',
-      format: fmt((v: Band) => bandLabel(v))
+      format: fmt((v: Band, row) => bandText(v, Boolean(row.teamsProvisional)))
     },
 
     {
       id: 'stakeholdersBand',
       header: 'Stakeholders',
-      format: fmt((v: Band) => bandLabel(v))
+      format: fmt((v: Band, row) => bandText(v, Boolean(row.stakeholdersProvisional)))
     },
-    { id: 'practicesBand', header: 'Practices', format: fmt((v: Band) => bandLabel(v)) },
+    {
+      id: 'practicesBand',
+      header: 'Practices',
+      format: fmt((v: Band, row) => bandText(v, Boolean(row.practicesProvisional)))
+    },
     { id: 'weakSection', header: 'Weakest', format: fmt((v: string) => cap(v)) },
     { id: 'flagCount', header: 'Flags', sortable: true }
   ];
@@ -105,7 +108,7 @@
         <option value="developing">Developing</option>
         <option value="initial">Initial</option>
         <option value="ad-hoc">Ad-hoc</option>
-        <option value="insufficient-data">Insufficient data</option>
+        <option value="insufficient-data">Incomplete</option>
       </select>
     </label>
     <label class="text-sm">

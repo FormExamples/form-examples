@@ -6,7 +6,9 @@ CREATE TABLE anesthesiology_assessment.assessment (
     patient_id UUID NOT NULL
         REFERENCES anesthesiology_assessment.patient(id) ON DELETE CASCADE,
     status VARCHAR(20) NOT NULL DEFAULT 'draft'
-        CHECK (status IN ('draft', 'submitted', 'reviewed', 'urgent'))
+        CHECK (status IN ('draft', 'submitted', 'reviewed', 'urgent')),
+    rcri_high_risk_surgery VARCHAR(5) NOT NULL DEFAULT ''
+        CHECK (rcri_high_risk_surgery IN ('yes', 'no', ''))
 );
 
 CREATE TRIGGER trigger_assessment_updated_at
@@ -17,6 +19,8 @@ CREATE TRIGGER trigger_assessment_updated_at
 COMMENT ON TABLE anesthesiology_assessment.assessment IS 'Top-level assessment instance for anesthesiology-assessment. Parent entity for domain-specific sections and the grading result.';
 COMMENT ON COLUMN anesthesiology_assessment.assessment.patient_id IS 'Foreign key to the patient who owns this assessment.';
 COMMENT ON COLUMN anesthesiology_assessment.assessment.status IS 'Lifecycle status: draft, submitted, reviewed, or urgent.';
+COMMENT ON COLUMN anesthesiology_assessment.assessment.rcri_high_risk_surgery IS
+    'Revised Cardiac Risk Index: high-risk surgery, as confirmed by the clinician (yes, no, or empty string if unanswered).';
 
 COMMENT ON COLUMN anesthesiology_assessment.assessment.id IS
     'Primary key UUID, auto-generated.';

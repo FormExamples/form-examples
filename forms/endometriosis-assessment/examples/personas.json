@@ -5,7 +5,7 @@
   "flagsArgs": [
     "state"
   ],
-  "note": "Realistic filled-in states in the scoring engine's shape. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`. Overall severity (mild / moderate / severe / critical) is driven by the worst fired-rule grade and derived ASRM stage. Flags: this is a split engine, so the detector is pinned as expected.additionalFlags via flagsHint \"detectAdditionalFlags\" with flagsArgs [\"state\"], mirroring form-app.js's call detectAdditionalFlags(state); the wall clock is frozen at the oracle's default while grading. Flags: this is a split engine, so the detector is pinned as expected.additionalFlags via flagsHint \"detectAdditionalFlags\" with flagsArgs [\"state\"], mirroring form-app.js's call detectAdditionalFlags(state); the wall clock is frozen at the oracle's default while grading.",
+  "note": "Realistic filled-in states in the scoring engine's shape. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`. Overall severity (mild / moderate / severe / critical) is driven by the fired-rule grades, the ASRM stage at surgery and the EHP-30 mean. Flags: this is a split engine, so the detector is pinned as expected.additionalFlags via flagsHint \"detectAdditionalFlags\" with flagsArgs [\"state\"], mirroring form-app.js's call detectAdditionalFlags(state); the wall clock is frozen at the oracle's default while grading. Flags: this is a split engine, so the detector is pinned as expected.additionalFlags via flagsHint \"detectAdditionalFlags\" with flagsArgs [\"state\"], mirroring form-app.js's call detectAdditionalFlags(state); the wall clock is frozen at the oracle's default while grading.",
   "personas": [
     {
       "name": "minimal-mild",
@@ -152,10 +152,10 @@
         }
       },
       "expected": {
-        "asrmStage": 1,
-        "asrmPoints": 2,
+        "asrmStage": null,
         "ehp30Score": 19,
         "overallSeverity": "mild",
+        "provisional": false,
         "firedRules": [
           {
             "id": "MH-005",
@@ -318,10 +318,10 @@
         }
       },
       "expected": {
-        "asrmStage": 2,
-        "asrmPoints": 25,
+        "asrmStage": null,
         "ehp30Score": 48,
         "overallSeverity": "moderate",
+        "provisional": false,
         "firedRules": [
           {
             "id": "MH-002",
@@ -503,9 +503,9 @@
       },
       "expected": {
         "asrmStage": 4,
-        "asrmPoints": 231,
         "ehp30Score": 81,
         "overallSeverity": "critical",
+        "provisional": false,
         "firedRules": [
           {
             "id": "MH-001",
@@ -772,6 +772,179 @@
             "category": "Quality of Life",
             "message": "Severe mental health impact - psychology/counselling referral recommended",
             "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "mild-bowel-and-ehp30-answers-missing",
+      "description": "Same patient, but the bowel obstruction question and two EHP-30 domains are unanswered: \"mild\" and the EHP-30 mean are withheld.",
+      "state": {
+        "demographics": {
+          "firstName": "Hannah",
+          "lastName": "Price",
+          "dateOfBirth": "1996-05-14",
+          "sex": "female",
+          "weight": 64,
+          "height": 166,
+          "bmi": 23.2
+        },
+        "menstrualHistory": {
+          "ageAtMenarche": 13,
+          "cycleRegularity": "irregular",
+          "cycleLengthDays": 32,
+          "periodDurationDays": 5,
+          "flowHeaviness": "moderate",
+          "clotsPresent": "no",
+          "intermenstrualBleeding": "no",
+          "postcoitalBleeding": "no",
+          "dysmenorrhoeaSeverity": "mild",
+          "daysOffWorkPerCycle": 0,
+          "currentContraception": "none",
+          "menstrualNotes": ""
+        },
+        "painAssessment": {
+          "hasPelvicPain": "no",
+          "pelvicPainSeverity": null,
+          "pelvicPainCharacter": "",
+          "pelvicPainLocation": "",
+          "pelvicPainTiming": "",
+          "dyspareunia": "no",
+          "dyspareuniaSeverity": null,
+          "dyschezia": "no",
+          "dyscheziaCyclical": "",
+          "backPain": "no",
+          "legPain": "no",
+          "painWorseWithActivity": "no",
+          "painNotes": ""
+        },
+        "gastrointestinalSymptoms": {
+          "hasGiSymptoms": "yes",
+          "bloating": "yes",
+          "bloatingCyclical": "yes",
+          "nausea": "no",
+          "constipation": "no",
+          "diarrhoea": "no",
+          "alternatingBowelHabit": "no",
+          "rectalBleeding": "no",
+          "rectalBleedingCyclical": "",
+          "bowelObstructionSymptoms": "",
+          "giNotes": ""
+        },
+        "urinarySymptoms": {
+          "hasUrinarySymptoms": "no",
+          "frequency": "no",
+          "urgency": "no",
+          "dysuria": "no",
+          "haematuria": "no",
+          "haematuriaCyclical": "",
+          "flankPain": "no",
+          "urinaryObstructionSymptoms": "no",
+          "recurrentUtis": "no",
+          "urinaryNotes": ""
+        },
+        "fertilityAssessment": {
+          "tryingToConceive": "no",
+          "durationTryingMonths": null,
+          "previousPregnancies": 0,
+          "liveBirths": 0,
+          "miscarriages": 0,
+          "ectopicPregnancies": 0,
+          "previousFertilityTreatment": "no",
+          "fertilityTreatmentDetails": "",
+          "amhLevel": null,
+          "partnerSemenAnalysis": "",
+          "futureFertilityConcerns": "no",
+          "fertilityNotes": ""
+        },
+        "previousTreatments": {
+          "nsaidsTried": "yes",
+          "nsaidsEffective": "effective",
+          "paracetamolTried": "yes",
+          "opioidsTried": "no",
+          "opioidsCurrent": "no",
+          "combinedPillTried": "no",
+          "combinedPillEffective": "",
+          "progesteroneTried": "no",
+          "progesteroneType": "",
+          "gnrhAgonistTried": "no",
+          "gnrhAgonistDurationMonths": null,
+          "mirenaIusTried": "no",
+          "otherTreatments": "",
+          "treatmentNotes": ""
+        },
+        "surgicalHistory": {
+          "previousLaparoscopy": "no",
+          "numberOfLaparoscopies": 0,
+          "mostRecentLaparoscopyDate": "",
+          "endometriosisConfirmedSurgically": "no",
+          "histologicalConfirmation": "",
+          "asrmStageAtSurgery": "",
+          "sitesFound": "",
+          "excisionPerformed": "",
+          "ablationPerformed": "",
+          "adhesiolysisPerformed": "",
+          "endometriomaDrained": "no",
+          "bowelSurgery": "no",
+          "bladderSurgery": "no",
+          "otherPelvicSurgery": "no",
+          "surgicalComplications": "",
+          "surgicalNotes": ""
+        },
+        "qualityOfLife": {
+          "painDomainScore": 20,
+          "controlPowerlessnessScore": 18,
+          "emotionalWellbeingScore": 22,
+          "socialSupportScore": null,
+          "selfImageScore": null,
+          "workImpact": "minimal",
+          "relationshipImpact": "minimal",
+          "sleepImpact": "minimal",
+          "mentalHealthImpact": "minimal",
+          "exerciseImpact": "minimal",
+          "qolNotes": ""
+        },
+        "treatmentPlanning": {
+          "treatmentGoals": "Symptom monitoring.",
+          "preferredApproach": "medical",
+          "surgeryConsidered": "no",
+          "surgeryTypeConsidered": "",
+          "fertilityPreservationNeeded": "no",
+          "mdtReferralNeeded": "no",
+          "painManagementReferral": "no",
+          "psychologyReferral": "no",
+          "physiotherapyReferral": "no",
+          "fertilityClinicReferral": "no",
+          "imagingRequested": "no",
+          "followUpInterval": "12-months",
+          "planningNotes": ""
+        }
+      },
+      "expected": {
+        "asrmStage": null,
+        "ehp30Score": null,
+        "overallSeverity": "",
+        "provisional": false,
+        "firedRules": [
+          {
+            "id": "MH-005",
+            "category": "Menstrual",
+            "description": "Irregular or absent menstrual cycles",
+            "grade": 1
+          },
+          {
+            "id": "GI-003",
+            "category": "Gastrointestinal",
+            "description": "Cyclical bloating",
+            "grade": 1
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Completeness",
+            "message": "Assessment incomplete - not answered: bowel obstruction symptoms, EHP-30 social support, EHP-30 self-image",
+            "priority": "low"
           }
         ]
       }

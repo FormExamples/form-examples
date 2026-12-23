@@ -1,0 +1,5 @@
+# Result values a form's SQL refuses, and why that is right. Read by bin/test-engine-sql-values.
+# This list may only shrink. Columns: form, table.column, value, reason.
+medical-operation-note	medical_operation_note_grade.asa_physical_status	"0"	The form offers grades 1 to 6; only a generated answer is 0.
+medical-operation-note	medical_operation_note_grade.asa_physical_status	"8"	The form offers grades 1 to 6; only a generated answer is 8.
+plastic-surgery-assessment	grade.wound_class	null	The engine gives the class as a number; the column holds its name, and '' while it is not known.

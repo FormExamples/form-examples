@@ -1,4 +1,5 @@
 import type {
+  GradingResult,
   AdmissionType,
   AgeBand,
   CareSetting,
@@ -22,15 +23,15 @@ export const ageBandPoints: Record<Exclude<AgeBand, ''>, number> = {
 export function riskBandLabel(band: RiskBand): string {
   switch (band) {
     case 'very-low':
-      return 'Very low risk (Caprini 0-1)';
+      return 'Very low risk (Caprini 0)';
     case 'low':
-      return 'Low risk (Caprini 2)';
+      return 'Low risk (Caprini 1-2)';
     case 'moderate':
       return 'Moderate risk (Caprini 3-4)';
     case 'high':
       return 'High risk (Caprini 5+)';
     default:
-      return '';
+      return 'Incomplete';
   }
 }
 
@@ -72,8 +73,35 @@ export function recommendedProphylaxisLabel(rec: Prophylaxis): string {
     case 'pharmacological-plus-mechanical':
       return 'Pharmacological prophylaxis plus mechanical prophylaxis; consider extended-duration prophylaxis';
     default:
-      return '';
+      return 'Incomplete';
   }
+}
+
+/** The total as shown: final, a lower limit, or not yet available. */
+export function scoreText(
+  grade: Pick<GradingResult, 'complete' | 'provisional' | 'capriniScore' | 'minimumScore'>
+): string {
+  if (grade.complete) return `${grade.capriniScore}`;
+  return grade.provisional ? `At least ${grade.minimumScore}` : 'No total yet';
+}
+
+/** The band as shown. One that unanswered items can still raise is "at least". */
+export function bandText(grade: Pick<GradingResult, 'provisional' | 'riskBand'>): string {
+  const label = riskBandLabel(grade.riskBand);
+  return grade.provisional && grade.riskBand !== 'high'
+    ? `At least ${label.charAt(0).toLowerCase()}${label.slice(1)}`
+    : label;
+}
+
+/** The recommendation as shown, or what is still needed before there is one. */
+export function prophylaxisText(
+  grade: Pick<GradingResult, 'riskBand' | 'recommendedProphylaxis'>
+): string {
+  if (grade.riskBand === '') return 'Not available until every risk factor is answered';
+  if (grade.recommendedProphylaxis === '') {
+    return 'Answer the bleeding-risk question before choosing prophylaxis';
+  }
+  return recommendedProphylaxisLabel(grade.recommendedProphylaxis);
 }
 
 /** Lily-token colour utility classes for a flag priority. */

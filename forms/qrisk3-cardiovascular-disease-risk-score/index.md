@@ -1,14 +1,15 @@
 # QRISK3 Cardiovascular Disease Risk Score
 
-A primary-prevention risk calculator that estimates an adult's **10-year risk of
-a first cardiovascular disease (CVD) event** — coronary heart disease, stroke, or
-transient ischaemic attack — from routinely available clinical data. It records
-demographic, lifestyle, comorbidity, and measurement inputs on a single
-continuous single-page wizard, applies the published **QRISK3 Cox
-proportional-hazards model**, and returns a **10-year CVD risk percentage**, a
-risk band, and a **heart age**. A result of **≥ 10 %** meets the NICE threshold
-at which a lipid-lowering statin (atorvastatin 20 mg) should be offered alongside
-lifestyle advice.
+A record of the inputs of **QRISK3**, the calculator that estimates an adult's
+**10-year risk of a first cardiovascular disease (CVD) event** — coronary heart
+disease, stroke, or transient ischaemic attack. The form collects demographic,
+lifestyle, comorbidity, and measurement inputs on a single continuous single-page
+wizard, checks that QRISK3 is valid for the patient, lists what is missing, and
+raises safety flags.
+
+**This form does not calculate the QRISK3 percentage.** It shows no risk
+percentage, no risk band, no heart age, and no statin advice. Use the QRISK3
+calculator at <https://qrisk.org> with the recorded inputs.
 
 QRISK3 (Hippisley-Cox *et al.*, *BMJ* 2017) is the calculator recommended by
 NICE for CVD risk assessment in England and Wales. It refines the earlier QRISK2
@@ -34,14 +35,17 @@ prevention.
 
 ## Scoring system
 
-**Primary instrument:** QRISK3 — a sex-specific **Cox proportional-hazards
-survival model**. Each input is transformed (continuous variables via fractional
-polynomials, some centred on the cohort mean) and multiplied by a fitted
-regression coefficient; the weighted contributions are summed into a linear
-predictor, combined with age interaction terms, and mapped through the model's
-baseline survival function to a **10-year risk percentage**. It is a **weighted
-risk engine**, not a simple additive point score — no input is worth a fixed
-number of "points".
+**Primary instrument:** QRISK3, a sex-specific survival model published by
+Hippisley-Cox *et al.* and distributed by ClinRisk Ltd as licensed software. The
+form holds no QRISK3 coefficients and no substitute for them: a formula of our own
+would give a number that is not a QRISK3 risk.
+
+The report gives, in place of a result:
+
+- **Input status** — inputs complete, incomplete, or QRISK3 not valid.
+- **Next step** — what is still needed, or the link to the QRISK3 calculator.
+- **Recorded inputs** — every QRISK3 input in words, ready to enter there.
+- **Flagged issues** — see [`spec/index.md`](spec/index.md) §5.
 
 **Inputs.**
 
@@ -53,17 +57,8 @@ number of "points".
 | History | family history of coronary heart disease in a first-degree relative under 60, atrial fibrillation, chronic kidney disease (stage 3, 4, or 5), migraine, rheumatoid arthritis, systemic lupus erythematosus (SLE), severe mental illness, erectile dysfunction (men) |
 | Medication | on atypical antipsychotics, on regular corticosteroids |
 
-**Interpretation.**
-
-| 10-year risk | Risk band | Recommended action |
-| --- | --- | --- |
-| < 10 % | Low / not raised | Reinforce lifestyle measures; reassess per local policy (typically every 5 years). A low score does not exclude future risk. |
-| ≥ 10 % | Raised | Meets the NICE threshold: offer a statin (**atorvastatin 20 mg**) for primary prevention after informed discussion, plus structured lifestyle advice (smoking, diet, activity, alcohol, weight). |
-| ≥ 20 % | High | Raised band; prioritize statin and intensive lifestyle optimization, and consider review of modifiable factors and adherence. |
-
-The decision threshold is **10-year QRISK3 ≥ 10 %** (NICE NG238 / CG181). The
-model also reports a **heart age** — the age of a person of the same sex with the
-same estimated risk but otherwise optimal risk factors — as a communication aid.
+**Use of the result.** NICE NG238 sets out what to do with a QRISK3 result. This
+form does not interpret one, because it does not calculate one.
 
 ## Assessment steps
 
@@ -79,7 +74,7 @@ routinely collected primary-care data.
 | 5 | Cardiometabolic measurements | total-cholesterol : HDL ratio, systolic blood pressure, systolic BP standard deviation, on blood-pressure treatment |
 | 6 | Comorbidities | diabetes status, family history of CHD, atrial fibrillation, chronic kidney disease stage, migraine, rheumatoid arthritis, SLE, severe mental illness, erectile dysfunction |
 | 7 | Medication | atypical antipsychotics, regular corticosteroids |
-| 8 | Summary and result | computed 10-year CVD risk %, risk band, heart age, flagged issues, statin/lifestyle recommendation, free-text clinical note |
+| 8 | Summary and result | input status, next step, recorded inputs, flagged issues, free-text clinical note |
 
 ## Conventions
 
@@ -94,9 +89,8 @@ routinely collected primary-care data.
 
 ## Compliance
 
-- **MDCG 2019-11 Rev.1** (EU MDR/IVDR software classification) — clinical
-  decision-support risk calculator; the output informs a prescribing discussion
-  rather than determining treatment automatically.
+- **MDCG 2019-11 Rev.1** (EU MDR/IVDR software classification) — the form records
+  inputs and checks eligibility; it gives no risk result.
 - **UK Medical Devices Regulations 2002.**
 - **ISO/IEC/IEEE 26514:2022** — design and development of information for users.
 - **UK MHRA** *Software and AI as a Medical Device.*
@@ -110,7 +104,7 @@ routinely collected primary-care data.
   lipid modification* (2023, updating CG181).
 - NICE CG181. *Cardiovascular disease: risk assessment and reduction* (2014,
   updated 2016).
-- ClinRisk Ltd. *QRISK3-2017* open-source reference implementation.
+- ClinRisk Ltd. QRISK3 calculator. <https://qrisk.org>
 
 ## Verify
 

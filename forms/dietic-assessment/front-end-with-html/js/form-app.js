@@ -1,6 +1,8 @@
 import { calculateNutritionRisk } from './composite-grader.js';
 import {
-  COMPOSITE_RISK_LABELS,
+  compositeRiskDisplay,
+  mustStepDisplay,
+  mustTotalDisplay,
   GLIM_DIAGNOSIS_LABELS,
   MUST_RISK_LABELS,
   RECOMMENDATION_LABELS,
@@ -1720,8 +1722,8 @@ function renderReport() {
     ? `
       <div class="alert" data-type="warning" role="alert">
         <strong>Dietitian override.</strong>
-        Computed risk was <strong>${esc(titleCase(r.computedCompositeRisk))}</strong>;
-        the dietitian recorded <strong>${esc(titleCase(r.finalCompositeRisk))}</strong>.
+        Computed risk was <strong>${esc(titleCase(r.computedCompositeRisk) || 'Incomplete')}</strong>;
+        the dietitian recorded <strong>${esc(titleCase(r.finalCompositeRisk) || 'Incomplete')}</strong>.
         Reason: ${esc(r.overrideReason || 'not stated')}.
         Safety flags below are unaffected by the override.
       </div>
@@ -1764,7 +1766,7 @@ function renderReport() {
     ${overrideBlock}
 
     <div class="recommendation-banner">
-      <span class="band-badge band-${esc(r.finalCompositeRisk)}">${esc(labelFor(COMPOSITE_RISK_LABELS, r.finalCompositeRisk))}</span>
+      <span class="band-badge band-${esc(r.finalCompositeRisk)}">${esc(compositeRiskDisplay(r))}</span>
       <span class="band-badge rec-${esc(r.recommendation)}">${esc(labelFor(RECOMMENDATION_LABELS, r.recommendation))}</span>
     </div>
 
@@ -1772,20 +1774,20 @@ function renderReport() {
     <div class="axis-grid">
       <div class="axis-card">
         <span class="axis-name">Step 1 · Body mass index</span>
-        <span class="axis-value"><strong>${r.mustBmiScore}</strong>${r.bmi === null ? '' : ` · ${r.bmi} kg/m²`}</span>
+        <span class="axis-value"><strong>${esc(mustStepDisplay(r.mustBmiScore))}</strong>${r.bmi === null ? '' : ` · ${r.bmi} kg/m²`}</span>
       </div>
       <div class="axis-card">
         <span class="axis-name">Step 2 · Unplanned weight loss</span>
-        <span class="axis-value"><strong>${r.mustWeightLossScore}</strong>${r.weightLossPercent === null ? '' : ` · ${r.weightLossPercent}%`}</span>
+        <span class="axis-value"><strong>${esc(mustStepDisplay(r.mustWeightLossScore))}</strong>${r.weightLossPercent === null ? '' : ` · ${r.weightLossPercent}%`}</span>
       </div>
       <div class="axis-card">
         <span class="axis-name">Step 3 · Acute disease effect</span>
-        <span class="axis-value"><strong>${r.mustAcuteDiseaseScore}</strong></span>
+        <span class="axis-value"><strong>${esc(mustStepDisplay(r.mustAcuteDiseaseScore))}</strong></span>
       </div>
       <div class="axis-card">
         <span class="axis-name">MUST total</span>
         <span class="axis-value">
-          <strong>${r.mustScore}</strong> of 6 ·
+          <strong>${esc(mustTotalDisplay(r))}</strong> ·
           <span class="band-badge must-${esc(r.mustRisk)}">${esc(labelFor(MUST_RISK_LABELS, r.mustRisk))}</span>
         </span>
       </div>
@@ -1795,12 +1797,12 @@ function renderReport() {
     <div class="axis-grid">
       <div class="axis-card">
         <span class="axis-name">GLIM</span>
-        <span class="axis-value">${esc(labelFor(GLIM_DIAGNOSIS_LABELS, r.glimDiagnosis || 'none'))}</span>
+        <span class="axis-value">${esc(labelFor(GLIM_DIAGNOSIS_LABELS, r.glimDiagnosis))}</span>
         <span class="axis-detail">Phenotypic: ${esc(r.glimPhenotypicCriteria.join(', ') || 'none')} · Etiologic: ${esc(r.glimEtiologicCriteria.join(', ') || 'none')}</span>
       </div>
       <div class="axis-card">
         <span class="axis-name">Refeeding-syndrome risk</span>
-        <span class="axis-value"><span class="band-badge refeed-${esc(r.refeedingRisk)}">${esc(titleCase(r.refeedingRisk))}</span></span>
+        <span class="axis-value"><span class="band-badge refeed-${esc(r.refeedingRisk)}">${esc(titleCase(r.refeedingRisk) || 'Incomplete')}</span></span>
       </div>
       <div class="axis-card">
         <span class="axis-name">NRS-2002</span>

@@ -43,7 +43,7 @@ narrative.
 | 2 | Patient & diagnosis | patient identifier, age band, sex, diabetes status, primary CKD cause, months since diagnosis |
 | 3 | Renal function (eGFR) | current eGFR (mL/min/1.73 m²), sample date, previous eGFR and date → G-stage and rapid-decline check |
 | 4 | Albuminuria (ACR) | urine ACR (mg/mmol), sample date, whether ACR measured this review → A-stage |
-| 5 | Blood pressure | systolic and diastolic BP, whether target met (target derived from ACR / diabetes) |
+| 5 | Blood pressure | systolic and diastolic BP, whether target met (target derived from ACR) |
 | 6 | Medication review | ACEi/ARB prescribed, SGLT2 inhibitor prescribed, statin prescribed, nephrotoxic drug present, nephrotoxic dose-adjusted / held, medication review completed |
 | 7 | Metabolic bloods | HbA1c, potassium, bicarbonate, calcium, phosphate, PTH, haemoglobin |
 | 8 | Referral & summary | derived G-stage, A-stage, KDIGO risk zone, completeness grade, fired criteria, flagged issues, referral decision, free-text clinical note |
@@ -89,6 +89,9 @@ The two stages combine into a risk zone — the KDIGO "heat-map":
   progressing.
 - **Very high** — consider / arrange nephrology referral; frequent monitoring.
 
+With one stage missing, the zone is shown as "at least" the least severe one the
+other stage allows. A low zone needs both stages; until then it is "Incomplete".
+
 ### Review completeness
 
 The engine grades whether the recommended annual-review bundle is documented:
@@ -102,18 +105,19 @@ The engine grades whether the recommended annual-review bundle is documented:
 ### Flagged issues and referral criteria
 
 Computed independently of the risk zone, each with a priority (high / medium /
-low). Categories, aligned to NICE NG203:
+low). Categories, aligned to NICE NG203 (and to
+KDIGO for the risk zone and the eGFR < 30 referral):
 
 - **Nephrology referral — very-high risk** (high) — KDIGO zone `very high`.
 - **Nephrology referral — eGFR < 30** (high) — G4 or G5.
 - **Nephrology referral — ACR ≥ 70** (high) — severe albuminuria threshold.
-- **Rapid eGFR decline** (high) — sustained fall ≥ 25 % with a change in G-stage,
-  or ≥ 15 mL/min/1.73 m² per year, between current and previous eGFR.
+- **Rapid eGFR decline** (high) — sustained fall ≥ 25 % with a change in G-stage
+  within 12 months, or ≥ 15 mL/min/1.73 m² per year, between current and previous eGFR.
 - **Hyperkalaemia** (high when ≥ 6.0; medium 5.5–5.9 mmol/L) — potassium raised;
   review ACEi/ARB and diet.
-- **Anaemia of CKD** (medium) — haemoglobin < 110 g/L; assess iron status,
+- **Anaemia of CKD** (medium) — haemoglobin ≤ 110 g/L; assess iron status,
   consider ESA / referral.
-- **Uncontrolled blood pressure** (medium) — BP above the ACR/diabetes-derived
+- **Uncontrolled blood pressure** (medium) — BP above the ACR-derived
   target.
 - **Nephrotoxic drug without dose adjustment** (high) — a nephrotoxic or
   renally-cleared drug present that has not been dose-adjusted or held.
@@ -125,8 +129,9 @@ low). Categories, aligned to NICE NG203:
 
 The target is derived, per NICE NG203:
 
-- **< 130/80 mmHg** when ACR ≥ 70 mg/mmol or the patient has diabetes with CKD.
-- **< 140/90 mmHg** otherwise.
+- **< 130/80 mmHg** when ACR ≥ 70 mg/mmol.
+- **< 140/90 mmHg** when the ACR is lower, with or without diabetes.
+- With no ACR, the pressure is judged only when both targets give the same answer.
 
 ## Assessment steps
 

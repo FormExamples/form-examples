@@ -4,7 +4,7 @@
 //! Flags are returned sorted high → medium → low priority.
 
 use super::types::{CardiologyResponse, Flag};
-use super::utils::{has_critical_finding, has_reduced_ejection_fraction};
+use super::utils::{has_critical_finding, has_reduced_ejection_fraction, missing_for_conclusion};
 
 fn priority_order(priority: &str) -> u8 {
     match priority {
@@ -105,20 +105,32 @@ pub fn detect_flags(r: &CardiologyResponse) -> Vec<Flag> {
     }
 
     // ─── incomplete-response ───
-    let missing_sections = i32::from(r.clinical_summary.trim().is_empty())
-        + i32::from(r.examination_findings.trim().is_empty())
-        + i32::from(r.management_plan.trim().is_empty())
-        + i32::from(r.recommended_follow_up.trim().is_empty());
-    if missing_sections > 0 {
+    let missing_evidence = missing_for_conclusion(r);
+    let mut missing = missing_evidence.clone();
+    if r.management_plan.trim().is_empty() {
+        missing.push("management plan");
+    }
+    if r.recommended_follow_up.trim().is_empty() {
+        missing.push("recommended follow-up");
+    }
+    if !missing.is_empty() {
+        let evidence_missing = !missing_evidence.is_empty();
         flags.push(Flag {
             flag_id: "F-INCOMPLETE-RESPONSE-001".to_string(),
             category: "incomplete-response".to_string(),
-            priority: if missing_sections >= 2 { "medium" } else { "low" }.to_string(),
-            description: format!(
-                "One or more mandatory response sections are missing ({missing_sections} of summary / examination / management / follow-up)."
-            ),
-            suggested_action: "Complete the missing response sections before finalising the reply."
-                .to_string(),
+            priority: if evidence_missing || missing.len() >= 2 {
+                "medium"
+            } else {
+                "low"
+            }
+            .to_string(),
+            description: format!("Response incomplete. Not recorded: {}.", missing.join("; ")),
+            suggested_action: if evidence_missing {
+                "Record the missing items. Until then a no-abnormality result is withheld, and any other result is provisional (\"at least\")."
+            } else {
+                "Complete the missing response sections before finalising the reply."
+            }
+            .to_string(),
         });
     }
 

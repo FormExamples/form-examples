@@ -2,195 +2,236 @@
   import { store } from '#lib/state.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import { Hint, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
+  import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import Select from '#lib/components/ui/Select.svelte';
 </script>
 
 <Fieldset legend="Step 10 — Safety, counts, EBL and complications">
-  <h3 class="step-subhead">Counts (WHO Sign-Out)</h3>
-  <div class="field-grid field-grid-3">
+  <h3 class="step-subhead">Swab count</h3>
+  <div class="field-grid">
     <Field label="Swab — first count">
       <NumberInput
         label="Swab — first count"
-        bind:value={store.data.safetyCountsEbl.swabCountFirst}
+        min={0}
+        max={999}
+        bind:value={store.data.safety.swabCountFirst}
       />
     </Field>
     <Field label="Swab — final count">
       <NumberInput
         label="Swab — final count"
-        bind:value={store.data.safetyCountsEbl.swabCountFinal}
+        min={0}
+        max={999}
+        bind:value={store.data.safety.swabCountFinal}
       />
     </Field>
-    <Field label="Swab agreed">
-      <Select label="Swab agreed" bind:value={store.data.safetyCountsEbl.swabCountAgreed}>
-        <option value="">—</option>
-        <option value="yes">Yes</option>
-        <option value="no">No</option>
+    <Field label="Swab — agreed?">
+      <Select label="Swab — agreed?" bind:value={store.data.safety.swabCountAgreed}>
+        <option value="">—</option><option value="yes">Yes</option><option value="no">No</option>
       </Select>
     </Field>
+  </div>
+  <h3 class="step-subhead">Needle count</h3>
+  <div class="field-grid">
     <Field label="Needle — first count">
       <NumberInput
         label="Needle — first count"
-        bind:value={store.data.safetyCountsEbl.needleCountFirst}
+        min={0}
+        max={999}
+        bind:value={store.data.safety.needleCountFirst}
       />
     </Field>
     <Field label="Needle — final count">
       <NumberInput
         label="Needle — final count"
-        bind:value={store.data.safetyCountsEbl.needleCountFinal}
+        min={0}
+        max={999}
+        bind:value={store.data.safety.needleCountFinal}
       />
     </Field>
-    <Field label="Needle agreed">
-      <Select label="Needle agreed" bind:value={store.data.safetyCountsEbl.needleCountAgreed}>
-        <option value="">—</option>
-        <option value="yes">Yes</option>
-        <option value="no">No</option>
+    <Field label="Needle — agreed?">
+      <Select label="Needle — agreed?" bind:value={store.data.safety.needleCountAgreed}>
+        <option value="">—</option><option value="yes">Yes</option><option value="no">No</option>
       </Select>
     </Field>
+  </div>
+  <h3 class="step-subhead">Instrument count</h3>
+  <div class="field-grid">
     <Field label="Instrument — first count">
       <NumberInput
         label="Instrument — first count"
-        bind:value={store.data.safetyCountsEbl.instrumentCountFirst}
+        min={0}
+        max={999}
+        bind:value={store.data.safety.instrumentCountFirst}
       />
     </Field>
     <Field label="Instrument — final count">
       <NumberInput
         label="Instrument — final count"
-        bind:value={store.data.safetyCountsEbl.instrumentCountFinal}
+        min={0}
+        max={999}
+        bind:value={store.data.safety.instrumentCountFinal}
       />
     </Field>
-    <Field label="Instrument agreed">
-      <Select
-        label="Instrument agreed"
-        bind:value={store.data.safetyCountsEbl.instrumentCountAgreed}
-      >
-        <option value="">—</option>
-        <option value="yes">Yes</option>
-        <option value="no">No</option>
+    <Field label="Instrument — agreed?">
+      <Select label="Instrument — agreed?" bind:value={store.data.safety.instrumentCountAgreed}>
+        <option value="">—</option><option value="yes">Yes</option><option value="no">No</option>
       </Select>
     </Field>
-    <Field label="Count discrepancy resolution" class="field-span-3">
+    <Field label="Count discrepancy resolution" class="field-span-2">
       <TextAreaInput
         label="Count discrepancy resolution"
         rows={2}
-        bind:value={store.data.safetyCountsEbl.countDiscrepancyResolution}
+        bind:value={store.data.safety.countDiscrepancyResolution}
       />
     </Field>
   </div>
-
-  <h3 class="step-subhead">Estimated blood loss and transfusion</h3>
-  <div class="field-grid field-grid-3">
+  <h3 class="step-subhead">Blood loss &amp; transfusion</h3>
+  <div class="field-grid">
     <Field label="Estimated blood loss (mL)">
       <NumberInput
         label="Estimated blood loss (mL)"
-        bind:value={store.data.safetyCountsEbl.estimatedBloodLossMl}
+        min={0}
+        max={30000}
+        bind:value={store.data.safety.estimatedBloodLossMl}
       />
     </Field>
     <Field label="PRBC (units)">
-      <NumberInput label="PRBC (units)" bind:value={store.data.safetyCountsEbl.prbcUnits} />
+      <NumberInput
+        label="PRBC (units)"
+        min={0}
+        max={100}
+        bind:value={store.data.safety.transfusionPrbcUnits}
+      />
     </Field>
     <Field label="FFP (units)">
-      <NumberInput label="FFP (units)" bind:value={store.data.safetyCountsEbl.ffpUnits} />
+      <NumberInput
+        label="FFP (units)"
+        min={0}
+        max={100}
+        bind:value={store.data.safety.transfusionFfpUnits}
+      />
     </Field>
     <Field label="Platelets (units)">
       <NumberInput
         label="Platelets (units)"
-        bind:value={store.data.safetyCountsEbl.plateletsUnits}
+        min={0}
+        max={100}
+        bind:value={store.data.safety.transfusionPlateletsUnits}
       />
     </Field>
     <Field label="Cryoprecipitate (units)">
       <NumberInput
         label="Cryoprecipitate (units)"
-        bind:value={store.data.safetyCountsEbl.cryoUnits}
+        min={0}
+        max={100}
+        bind:value={store.data.safety.transfusionCryoUnits}
       />
     </Field>
-    <Field label="Massive haemorrhage protocol activated">
+    <Field label="Massive haemorrhage protocol activated?">
       <Select
-        label="Massive haemorrhage protocol activated"
-        bind:value={store.data.safetyCountsEbl.massiveHaemorrhageProtocolActivated}
+        label="Massive haemorrhage protocol activated?"
+        bind:value={store.data.safety.massiveHaemorrhageProtocolActivated}
       >
-        <option value="">—</option>
-        <option value="yes">Yes</option>
-        <option value="no">No</option>
+        <option value="">—</option><option value="yes">Yes</option><option value="no">No</option>
       </Select>
     </Field>
   </div>
-
   <h3 class="step-subhead">Complications</h3>
   <div class="field-grid">
-    <Field label="Clavien–Dindo grade">
-      <Select label="Clavien–Dindo grade" bind:value={store.data.safetyCountsEbl.clavienDindoGrade}>
-        <option value="">—</option>
-        <option value="0">0 — no complication</option>
-        <option value="I">I</option>
-        <option value="II">II</option>
-        <option value="IIIa">IIIa</option>
-        <option value="IIIb">IIIb</option>
-        <option value="IVa">IVa</option>
-        <option value="IVb">IVb</option>
-        <option value="V">V — death</option>
-      </Select>
-    </Field>
-    <Field label="Complication description" class="field-span-2">
-      <TextInput
-        label="Complication description"
-        bind:value={store.data.safetyCountsEbl.complicationDescription}
-      />
-    </Field>
-    <Field label="Conversion to open">
-      <Select label="Conversion to open" bind:value={store.data.safetyCountsEbl.conversionToOpen}>
-        <option value="">—</option>
-        <option value="yes">Yes</option>
-        <option value="no">No</option>
-      </Select>
-    </Field>
-    <Field label="Retained foreign body">
+    <Field label="Intra-operative complication?">
       <Select
-        label="Retained foreign body"
-        bind:value={store.data.safetyCountsEbl.retainedForeignBody}
+        label="Intra-operative complication?"
+        bind:value={store.data.safety.intraOpComplication}
       >
-        <option value="">—</option>
-        <option value="yes">Yes</option>
-        <option value="no">No</option>
+        <option value="">—</option><option value="yes">Yes</option><option value="no">No</option>
       </Select>
     </Field>
-    <Field label="Intra-operative arrest">
-      <Select
-        label="Intra-operative arrest"
-        bind:value={store.data.safetyCountsEbl.intraOperativeArrest}
-      >
-        <option value="">—</option>
-        <option value="yes">Yes</option>
-        <option value="no">No</option>
+  </div>
+  {#if store.data.safety.intraOpComplication === 'yes'}
+    <div class="field-grid">
+      <Field label="Description" class="field-span-2">
+        <TextAreaInput
+          label="Description"
+          rows={2}
+          bind:value={store.data.safety.complicationDescription}
+        />
+      </Field>
+      <Field label="Clavien-Dindo grade">
+        <Select label="Clavien-Dindo grade" bind:value={store.data.safety.clavienDindoGrade}>
+          <option value="">—</option><option value="0">0 — No deviation</option><option value="I">
+            I — Minor deviation
+          </option><option value="II">
+            II — Pharmacological intervention / transfusion
+          </option><option value="IIIa">IIIa — Intervention, not under GA</option><option
+            value="IIIb"
+          >
+            IIIb — Intervention, under GA
+          </option><option value="IVa">IVa — Single-organ life-threatening</option><option
+            value="IVb"
+          >
+            IVb — Multi-organ life-threatening
+          </option><option value="V">V — Death</option>
+        </Select>
+      </Field>
+    </div>
+  {/if}
+  <div class="field-grid">
+    <Field label="Never-event flagged?">
+      <Select label="Never-event flagged?" bind:value={store.data.safety.neverEventFlagged}>
+        <option value="">—</option><option value="yes">Yes</option><option value="no">No</option>
       </Select>
     </Field>
-    <Field label="Specimen labelling issue">
-      <Select
-        label="Specimen labelling issue"
-        bind:value={store.data.safetyCountsEbl.specimenLabellingIssue}
-      >
-        <option value="">—</option>
-        <option value="yes">Yes</option>
-        <option value="no">No</option>
+  </div>
+  {#if store.data.safety.neverEventFlagged === 'yes'}
+    <div class="field-grid">
+      <Field label="Never-event type">
+        <Select label="Never-event type" bind:value={store.data.safety.neverEventType}>
+          <option value="">—</option><option value="wrong-site">Wrong-site surgery</option><option
+            value="wrong-side"
+          >
+            Wrong-side surgery
+          </option><option value="wrong-patient">Wrong-patient surgery</option><option
+            value="wrong-procedure"
+          >
+            Wrong-procedure surgery
+          </option><option value="wrong-implant">Wrong-implant</option><option
+            value="retained-item"
+          >
+            Retained foreign object
+          </option>
+        </Select>
+      </Field>
+    </div>
+  {/if}
+  <div class="field-grid">
+    <Field label="Retained item suspected?">
+      <Select label="Retained item suspected?" bind:value={store.data.safety.retainedItemSuspected}>
+        <option value="">—</option><option value="yes">Yes</option><option value="no">No</option>
       </Select>
     </Field>
-    <Field label="Equipment problem">
-      <Select label="Equipment problem" bind:value={store.data.safetyCountsEbl.equipmentProblem}>
-        <option value="">—</option>
-        <option value="yes">Yes</option>
-        <option value="no">No</option>
+    <Field label="Conversion to open?">
+      <Select label="Conversion to open?" bind:value={store.data.safety.conversionToOpen}>
+        <option value="">—</option><option value="yes">Yes</option><option value="no">
+          No
+        </option><option value="na">N/A</option>
       </Select>
     </Field>
-    <Field label="Never-event flags" class="field-span-2">
-      <TextInput
-        label="Never-event flags"
-        bind:value={store.data.safetyCountsEbl.neverEventFlags}
-      />
-      <Hint>
-        Comma-separated tokens. Recognised: wrong-site, wrong-side, wrong-patient, wrong-procedure,
-        wrong-implant.
-      </Hint>
+    <Field label="Intra-op cardiac/resp arrest?">
+      <Select label="Intra-op cardiac/resp arrest?" bind:value={store.data.safety.intraOpArrest}>
+        <option value="">—</option><option value="yes">Yes</option><option value="no">No</option>
+      </Select>
+    </Field>
+    <Field label="Equipment problem?">
+      <Select label="Equipment problem?" bind:value={store.data.safety.equipmentProblem}>
+        <option value="">—</option><option value="yes">Yes</option><option value="no">No</option>
+      </Select>
+    </Field>
+    <Field label="Sterility breach?">
+      <Select label="Sterility breach?" bind:value={store.data.safety.sterilityBreach}>
+        <option value="">—</option><option value="yes">Yes</option><option value="no">No</option>
+      </Select>
     </Field>
   </div>
 </Fieldset>

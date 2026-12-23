@@ -2353,26 +2353,40 @@ components:
         severityLevel:
           type: string
           enum:
+          - minimal
           - mild
           - moderate
           - severe
-          description: 'Overall severity classification: mild, moderate, or severe.'
+          - ''
+          description: 'Overall severity classification: minimal, mild, moderate, or severe. Empty while
+            an answer it needs is missing.'
         totalSymptomScore:
-          type: integer
+          type:
+          - integer
+          - 'null'
           format: int32
-          description: Composite symptom severity score across all domains.
+          description: Composite symptom severity score across all domains. Null while an answer it needs
+            is missing.
         menstrualDomainScore:
-          type: integer
+          type:
+          - integer
+          - 'null'
           format: int32
-          description: Sub-score for menstrual symptoms.
+          description: Sub-score for menstrual symptoms. Null while an answer it needs is missing.
         pelvicSymptomScore:
-          type: integer
+          type:
+          - integer
+          - 'null'
           format: int32
-          description: Sub-score for pelvic pain and prolapse symptoms.
+          description: Sub-score for pelvic pain and prolapse symptoms. Null while an answer it needs
+            is missing.
         urogenitalSymptomScore:
-          type: integer
+          type:
+          - integer
+          - 'null'
           format: int32
-          description: Sub-score for urogenital and vulval symptoms.
+          description: Sub-score for urogenital and vulval symptoms. Null while an answer it needs is
+            missing.
         gradedAt:
           type: string
           format: date-time
@@ -2382,10 +2396,6 @@ components:
       - updatedAt
       - assessmentId
       - severityLevel
-      - totalSymptomScore
-      - menstrualDomainScore
-      - pelvicSymptomScore
-      - urogenitalSymptomScore
       - gradedAt
       description: Computed gynaecological symptom severity result based on frequency, intensity, and
         clinical significance. One-to-one child of assessment.

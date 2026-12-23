@@ -3,7 +3,7 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import { aq10ScoreLabel, aq10ScoreColor, calculateAge } from '#lib/engine/utils.js';
+  import { aq10ScoreDisplay, aq10ScoreColor, calculateAge } from '#lib/engine/utils.js';
   import { Button } from '@lilydesignsystem/svelte-headless';
 
   const id = $derived(page.params.id ?? 'new');
@@ -62,10 +62,16 @@
   </header>
 
   <main class="mx-16 px-4 py-6">
-    <div class="mb-6 rounded-xl border-2 p-6 text-center {aq10ScoreColor(result.aq10Score)}">
-      <div class="text-3xl font-bold">{result.aq10Score} / 10</div>
-      <div class="mt-1 text-lg font-semibold">{aq10ScoreLabel(result.aq10Score)}</div>
-      <div class="mt-2 text-sm">{result.aq10Category}</div>
+    <div
+      class="mb-6 rounded-xl border-2 p-6 text-center {aq10ScoreColor(
+        result.aq10Score,
+        result.minimumScore
+      )}"
+    >
+      <div class="text-3xl font-bold">
+        {aq10ScoreDisplay(result.aq10Score, result.minimumScore)}
+      </div>
+      <div class="mt-1 text-lg font-semibold">{result.aq10Category || 'Incomplete'}</div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>

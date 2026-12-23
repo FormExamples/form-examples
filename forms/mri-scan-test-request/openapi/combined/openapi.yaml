@@ -2094,7 +2094,7 @@ components:
           description: Foreign key to the parent grade.
         ruleId:
           type: string
-          maxLength: 40
+          maxLength: 80
           description: Stable rule identifier (e.g. R-APPROP-NEURO-01).
         axis:
           type: string

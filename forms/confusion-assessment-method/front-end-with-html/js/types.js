@@ -127,7 +127,7 @@
 
 /**
  * @typedef {Object} GradingResult
- * @property {Classification} classification
+ * @property {Classification | ''} classification  - '' when withheld (a needed feature is missing)
  * @property {boolean | null} deliriumPresent
  * @property {number[]} positiveFeatures        - subset of [1,2,3,4]
  * @property {boolean | null} feature1Positive
@@ -199,7 +199,7 @@ function classificationLabel(classification) {
     case 'present': return 'Delirium present';
     case 'absent': return 'Delirium absent';
     case 'unable-to-assess': return 'Unable to assess';
-    default: return '';
+    default: return 'Incomplete';
   }
 }
 

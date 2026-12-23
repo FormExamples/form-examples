@@ -6,13 +6,11 @@ export function classificationLabel(classification: Classification): string {
     case 'hypocalcaemia':
       return 'Hypocalcaemia (< 2.20 mmol/L)';
     case 'normal':
-      return 'Normal (2.20-2.60 mmol/L)';
+      return 'Normal (2.20–2.60 mmol/L)';
     case 'hypercalcaemia':
       return 'Hypercalcaemia (> 2.60 mmol/L)';
-    case 'unknown':
-      return 'Awaiting both inputs';
     default:
-      return '';
+      return 'Incomplete';
   }
 }
 

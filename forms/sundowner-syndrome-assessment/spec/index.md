@@ -18,12 +18,31 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 
 - **Instruments**: Cohen-Mansfield Agitation Inventory (CMAI) + Neuropsychiatric Inventory (NPI)
 - **CMAI Range**: 29-203 (29 items scored 1-7)
-- **NPI Range**: 0-144 (12 domains, frequency x severity)
-- **Severity Categories**:
-  - Mild: Occasional restlessness, redirectable, CMAI 29-45
-  - Moderate: Daily episodes, requires intervention, CMAI 46-75
-  - Severe: Aggressive behaviour, safety risk, CMAI 76-120
-  - Critical: Self-harm risk, requires constant supervision, CMAI >120
+- **NPI Range**: 0-144 (12 domains, frequency x severity, 0 for a domain that is not present)
+- **CMAI bands**: mild 29-45, moderate 46-75, severe 76-120, critical above 120.
+  These are this form's own grouping of the total. Neither instrument has
+  published severity bands, and a total does not show which behaviours occur:
+  aggression and self-harm are flagged from their own items
+
+Rules for the engines:
+
+- `gradeSundowner(data)` is the entry function in both front ends.
+- `cmaiScore` is `null` until all 29 items are rated. `cmaiLowestTotal` is the
+  lowest total still possible, counting an unanswered item as 1.
+- `severity` is the CMAI band. While items are unanswered the lowest band is
+  withheld (`''`, shown as "Incomplete"); a higher band is shown as soon as
+  `cmaiLowestTotal` reaches it, with `provisional: true`.
+- Each NPI domain starts with its screening question (`present`). "No" scores 0;
+  "yes" needs both frequency and severity. `npiScore` is `null` until all 12
+  domains are answered. The NPI total has no band.
+- A domain score of 4 or more is listed as elevated (`NPI-DOMAINS`), the usual
+  convention for a clinically significant symptom.
+- `FLAG-INCOMPLETE-001` (medium) counts the CMAI items and NPI domains answered.
+  The other flags do not wait for them.
+
+Sources: Cohen-Mansfield, Marx and Rosenthal (1989), *J Gerontol* 44(3) M77-84
+(CMAI); Cummings et al. (1994), *Neurology* 44(12) 2308-14 (NPI); Peters et al.
+(2015), *Am J Psychiatry* 172(5) 460-5 (domain score of 4 or more).
 
 ## 4. Inputs and outputs
 

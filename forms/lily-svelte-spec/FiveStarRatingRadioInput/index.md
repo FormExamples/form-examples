@@ -14,7 +14,7 @@ A headless bare `<input type="radio">` without a wrapping label, for custom five
 - Renders a native radio input.
 - Applies `aria-label` as the accessible name.
 - Supports `name`, `value`, `checked`, and `disabled` via native attributes.
-- Forwards native input attributes and events such as `onchange`.
+- Forwards any other attributes (e.g. `bind:group`, event handlers) onto the `<input>`.
 
 ## When to use it
 
@@ -23,13 +23,22 @@ A headless bare `<input type="radio">` without a wrapping label, for custom five
 
 ## When not to use it
 
+- For a labeled radio with a visible text label — wrap a native `<input type="radio">` inside a `<label>` element, or use a different component.
 - For multi-select — use a checkbox, `CheckboxInput`, or `CheckboxGroup`.
 - For a toggle — use `SwitchButton`.
+
+## How to use it
+
+Import and place inside a `FiveStarRatingRadioGroup`. Use the same `name` across radios to make them mutually exclusive.
+
+```svelte
+import FiveStarRatingRadioInput from './FiveStarRatingRadioInput.svelte';
+```
 
 ## Props
 
 - `class` (`className`): string, default `""`. CSS class appended to `five-star-rating-radio-input`.
-- `label`: string, optional with a visible label. Accessible name via `aria-label`.
+- `label`: string, required. Accessible name via `aria-label`.
 - `name`: string, optional. Radio group name for mutual exclusion.
 - `value`: string, optional. The value representing this option.
 - `checked`: boolean, default `false`. Whether this radio is selected.
@@ -38,44 +47,124 @@ A headless bare `<input type="radio">` without a wrapping label, for custom five
 
 ## Usage
 
-Give the options a shared `name` and distinct values. A native form reset restores the initial `checked` option. Set `defaultChecked` to override the reset choice. The browser submits the selected value with the form.
+### Single radio input
+
+```svelte
+<script lang="ts">
+  import FiveStarRatingRadioInput from "./FiveStarRatingRadioInput.svelte";
+</script>
+
+<FiveStarRatingRadioInput
+  label="Option A"
+  name="choice"
+  value="a"
+/>
+```
+
+### Group of radios inside a FiveStarRatingRadioGroup
 
 ```svelte
 <script lang="ts">
   import FiveStarRatingRadioGroup from "../FiveStarRatingRadioGroup/FiveStarRatingRadioGroup.svelte";
   import FiveStarRatingRadioInput from "./FiveStarRatingRadioInput.svelte";
-  const options = [
-    { value: "1", label: "1 star" },
-    { value: "2", label: "2 stars" },
-    { value: "3", label: "3 stars" },
-    { value: "4", label: "4 stars" },
-    { value: "5", label: "5 stars" },
-  ];
 </script>
 
-<form>
-  <FiveStarRatingRadioGroup>
-    <legend>Rate the workshop</legend>
-    {#each options as option (option.value)}
-      <label>
-        <FiveStarRatingRadioInput
-          name="rating"
-          value={option.value}
-          checked={option.value === "3"}
-        />
-        {option.label}
-      </label>
-    {/each}
-  </FiveStarRatingRadioGroup>
-  <button type="reset">Reset</button>
-</form>
+<FiveStarRatingRadioGroup label="Size">
+  <FiveStarRatingRadioInput
+    label="Small"
+    name="size"
+    value="small"
+    checked
+  />
+  <FiveStarRatingRadioInput
+    label="Medium"
+    name="size"
+    value="medium"
+  />
+  <FiveStarRatingRadioInput
+    label="Large"
+    name="size"
+    value="large"
+  />
+</FiveStarRatingRadioGroup>
 ```
 
-To drive the selection from parent state, pass `checked={choice === option.value}` and `onchange={() => (choice = option.value)}`. If you keep a separate `choice`, synchronise it when the form resets. Native reset does not fire a change event.
+### Bind a group to state
+
+```svelte
+<script lang="ts">
+  import FiveStarRatingRadioGroup from "../FiveStarRatingRadioGroup/FiveStarRatingRadioGroup.svelte";
+  import FiveStarRatingRadioInput from "./FiveStarRatingRadioInput.svelte";
+
+  let shipping = $state<"standard" | "express" | "overnight">("standard");
+</script>
+
+<FiveStarRatingRadioGroup label="Shipping">
+  <FiveStarRatingRadioInput
+    label="Standard"
+    name="shipping"
+    value="standard"
+    bind:group={shipping}
+  />
+  <FiveStarRatingRadioInput
+    label="Express"
+    name="shipping"
+    value="express"
+    bind:group={shipping}
+  />
+  <FiveStarRatingRadioInput
+    label="Overnight"
+    name="shipping"
+    value="overnight"
+    bind:group={shipping}
+  />
+</FiveStarRatingRadioGroup>
+```
+
+### Card-style custom layout
+
+```svelte
+<script lang="ts">
+  import FiveStarRatingRadioGroup from "../FiveStarRatingRadioGroup/FiveStarRatingRadioGroup.svelte";
+  import FiveStarRatingRadioInput from "./FiveStarRatingRadioInput.svelte";
+</script>
+
+<FiveStarRatingRadioGroup label="Plan">
+  <div class="card">
+    <FiveStarRatingRadioInput
+      label="Free"
+      name="plan"
+      value="free"
+    />
+    <h3>Free</h3>
+    <p>Basic features</p>
+  </div>
+  <div class="card">
+    <FiveStarRatingRadioInput
+      label="Pro"
+      name="plan"
+      value="pro"
+    />
+    <h3>Pro</h3>
+    <p>All features</p>
+  </div>
+</FiveStarRatingRadioGroup>
+```
+
+### Disabled option
+
+```svelte
+<FiveStarRatingRadioInput
+  label="Region EU"
+  name="region"
+  value="eu"
+  disabled
+/>
+```
 
 ## Accessibility
 
-- Give every option a visible label when possible. Use `label` to supply an accessible name when a visible label is unavailable.
+- `aria-label` provides the accessible name since no visible `<label>` is rendered.
 - Native `<input type="radio">` provides `role="radio"`, focus management, and Arrow-key selection when grouped by `name`.
 - WCAG 2.2 AAA: consumer CSS must provide a visible focus indicator.
 

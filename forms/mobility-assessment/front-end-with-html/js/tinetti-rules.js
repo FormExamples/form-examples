@@ -1,6 +1,6 @@
 // Tinetti Performance-Oriented Mobility Assessment (POMA) item definitions.
 //
-// 9 balance items (max 16 points) + 8 gait items (max 12 points) = 28-point total.
+// 9 balance items (max 16 points) + 10 gait items (max 12 points) = 28-point total.
 // Each item is scored 0-1 or 0-2 depending on the item.
 
 /**
@@ -96,10 +96,24 @@ const tinettiGaitItems = [
     maxScore: 1
   },
   {
+    id: 'GAIT-09',
+    itemNumber: 9,
+    domain: 'gait',
+    text: 'Step length (left foot passes right stance foot) (0 = does not pass, 1 = passes)',
+    maxScore: 1
+  },
+  {
     id: 'GAIT-03',
     itemNumber: 3,
     domain: 'gait',
     text: 'Step height (right foot clears floor) (0 = does not clear, 1 = clears)',
+    maxScore: 1
+  },
+  {
+    id: 'GAIT-10',
+    itemNumber: 10,
+    domain: 'gait',
+    text: 'Step height (left foot clears floor) (0 = does not clear, 1 = clears)',
     maxScore: 1
   },
   {
@@ -140,5 +154,60 @@ const tinettiGaitItems = [
 ];
 
 export const allTinettiItems = [...tinettiBalanceItems, ...tinettiGaitItems];
+
+/**
+ * The answers in the order of the item lists above.
+ * @param {import('./types.js').AssessmentData} data
+ */
+export function tinettiAnswers(data) {
+  const b = data.balanceAssessment;
+  const g = data.gaitAssessment;
+  return {
+    balance: [
+      b.sittingBalance,
+      b.risesFromChair,
+      b.attemptingToRise,
+      b.immediateStandingBalance,
+      b.standingBalance,
+      b.nudgedBalance,
+      b.eyesClosed,
+      b.turning360,
+      b.sittingDown
+    ],
+    gait: [
+      g.initiationOfGait,
+      g.stepLength,
+      g.leftStepLength,
+      g.stepHeight,
+      g.leftStepHeight,
+      g.stepSymmetry,
+      g.stepContinuity,
+      g.path,
+      g.trunk,
+      g.walkingStance
+    ].map((v) => v ?? null)
+  };
+}
+
+/**
+ * Sum one domain. A lower score is worse, so an unanswered item is counted at its
+ * maximum in `highest`: the best result the patient could still reach.
+ */
+export function scoreDomain(items, answers) {
+  let sum = 0;
+  let highest = 0;
+  let unanswered = 0;
+  items.forEach((item, i) => {
+    const score = answers[i];
+    if (score === null) {
+      highest += item.maxScore;
+      unanswered++;
+    } else {
+      sum += score;
+      highest += score;
+    }
+  });
+  return { sum, highest, unanswered };
+}
 
 export { tinettiBalanceItems, tinettiGaitItems };

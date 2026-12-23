@@ -3,6 +3,7 @@ import { deriveNews2 } from './news2.js';
 import {
   acuityClass,
   acuityLabel,
+  acuityText,
   emptyAssessment,
   emptyInvestigationRow,
   emptyJobRow,
@@ -987,7 +988,7 @@ function renderNews2Readout() {
   const d = deriveNews2(obs);
   const entered = typeof obs.news2Total === 'number' ? obs.news2Total : null;
 
-  if (!d.complete && entered === null) {
+  if (!d.complete && entered === null && !d.anyParameterScoresThree) {
     return '<span class="muted">Enter a NEWS2 total, or all seven parameters, to see the aggregate.</span>';
   }
 
@@ -1491,7 +1492,7 @@ function renderLiveSummary() {
   const statusBadge =
     `<span class="risk-badge ${statusClass(g.status)}">${esc(statusLabel(g.status))}</span>`;
   const acuityBadge =
-    `<span class="risk-badge ${acuityClass(g.acuityBand)}">${esc(acuityLabel(g.acuityBand))}</span>`;
+    `<span class="risk-badge ${acuityClass(g.acuityBand)}">${esc(acuityText(g.acuityBand, g.acuityProvisional))}</span>`;
   const pctCls = g.completenessPercent === 100 ? 'ok' : 'warn';
   const typeNote = state.header.noteType
     ? `<span class="muted"> for a ${esc(noteTypeLabel(state.header.noteType).toLowerCase())}</span>`
@@ -1635,6 +1636,7 @@ function renderReport() {
 
   const {
     status, completenessPercent, acuityBand, computedAcuityBand, acuityOverridden,
+    acuityProvisional,
     news2Total, componentStatuses, documentedRequired, totalRequired,
     firedRules, flags, timestamp
   } = lastResult;
@@ -1666,7 +1668,7 @@ function renderReport() {
 
   const acuityRules = firedRules.filter((r) => r.engine === 'acuity');
   const acuityList = acuityRules.length === 0
-    ? `<p class="muted">No acuity rule fired — the band defaults to Stable. Note that a note with no observations recorded fires no NEWS2 rule at all.</p>`
+    ? `<p class="muted">No acuity rule fired. “Stable” is given only when NEWS2 and every deterioration marker are recorded.</p>`
     : `
       <ul class="flags">
         ${acuityRules.map((r) => `
@@ -1709,9 +1711,9 @@ function renderReport() {
       <div class="risk-banner ${acuityClass(acuityBand)}">
         <div>
           <span class="risk-banner-label">Clinical acuity band</span>
-          <span class="risk-banner-value">${esc(acuityLabel(acuityBand))}</span>
+          <span class="risk-banner-value">${esc(acuityText(acuityBand, acuityProvisional))}</span>
         </div>
-        <span class="risk-badge ${acuityClass(acuityBand)}">${news2Total !== null ? `NEWS2 ${news2Total}` : 'NEWS2 not recorded'}</span>
+        <span class="risk-badge ${acuityClass(acuityBand)}">${news2Total !== null ? `NEWS2 ${news2Total}` : 'NEWS2 total not recorded'}</span>
       </div>
 
       ${acuityOverridden

@@ -9,11 +9,13 @@
  * SNOT-22 severity band emitted by the scoring engine.
  *
  * Thresholds (from the form specification):
- *   Mild      0-7
- *   Moderate  8-19
- *   Severe    20+
+ *   Normal    0-7
+ *   Mild      8-20
+ *   Moderate  21-50
+ *   Severe    51-110
+ *   ''        withheld: the SNOT-22 is incomplete
  *
- * @typedef {'Mild' | 'Moderate' | 'Severe'} Severity
+ * @typedef {'Normal' | 'Mild' | 'Moderate' | 'Severe' | ''} Severity
  */
 
 /**
@@ -33,7 +35,7 @@
  * @property {string} id              - UUID of the assessment record
  * @property {string} nhsNumber       - NHS number, formatted "NNN NNN NNNN"
  * @property {string} patientName     - "Surname, Given" display name
- * @property {number} snot22Score     - SNOT-22 total score, 0-110
+ * @property {number|null} snot22Score - SNOT-22 total score, 0-110; null while incomplete
  * @property {Severity} severity      - SNOT-22 severity band
  * @property {Priority} priority      - Clinician-assigned management priority
  * @property {boolean} redFlag        - True when an ENT red-flag feature is present

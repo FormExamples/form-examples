@@ -1,3 +1,5 @@
+import { countUnansweredAsrs } from './types.js';
+
 // Flagged-issue detection for the Attention Deficit Assessment.
 // These flags are independent of the ASRS score and surface
 // safety-critical alerts: cardiovascular contra-indications for
@@ -168,6 +170,17 @@ function detectAdditionalFlags(data) {
       category: 'History',
       message: `Previous ADHD diagnosis: ${data.socialSupport.previousDiagnosisDetails || 'details not specified'}`,
       priority: 'low'
+    });
+  }
+
+  // ─── Unanswered questions ──────────────────────────────
+  const unanswered = countUnansweredAsrs(data);
+  if (unanswered > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Incomplete Questionnaire',
+      message: `${unanswered} of 18 ASRS questions unanswered - scores that need them are withheld`,
+      priority: 'medium'
     });
   }
 

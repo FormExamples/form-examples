@@ -1,5 +1,5 @@
 import type { AssessmentData, FiredCriterion, GradingResult, RiskBand } from './types';
-import { hasBledRules } from './hasbled-rules';
+import { hasBledRules, missingInputs } from './hasbled-rules';
 import { detectFlaggedIssues } from './flagged-issues';
 
 /**
@@ -88,7 +88,7 @@ export function calculateHasBledGrade(data: AssessmentData): GradingResult {
   const drugsPoint: 0 | 1 = has('drugs') ? 1 : 0;
   const alcoholPoint: 0 | 1 = has('alcohol') ? 1 : 0;
 
-  const hasBledScore = (hypertensionPoint +
+  const minimumScore = (hypertensionPoint +
     renalPoint +
     liverPoint +
     strokePoint +
@@ -96,27 +96,36 @@ export function calculateHasBledGrade(data: AssessmentData): GradingResult {
     labileInrPoint +
     elderlyPoint +
     drugsPoint +
-    alcoholPoint) as GradingResult['hasBledScore'];
+    alcoholPoint) as GradingResult['minimumScore'];
 
-  const riskBand = deriveRiskBand(hasBledScore);
+  const complete = missingInputs(data).length === 0;
+  const hasBledScore = complete ? minimumScore : null;
+  const minimumBand = deriveRiskBand(minimumScore);
+  // An unanswered criterion scores 0 above, so a low band is not yet certain.
+  const riskBand: RiskBand = !complete && minimumBand === 'low' ? '' : minimumBand;
+  const provisional = !complete && riskBand !== '';
   const modifiableFactors = summariseModifiableFactors(data);
 
   // Record the derived risk-band decision as a `band` audit row, mirroring the
   // grade_rule table's `band` criterion.
-  firedCriteria.push({
-    id: 'R-BAND-01',
-    criterion: 'band',
-    points: 0,
-    category: 'risk-band',
-    description:
-      hasBledScore >= 3
-        ? 'HAS-BLED >= 3 — higher estimated risk of major bleeding; high risk band'
-        : hasBledScore >= 1
-          ? 'HAS-BLED 1-2 — moderate estimated bleeding risk; moderate risk band'
-          : 'HAS-BLED 0 — low estimated bleeding risk; low risk band'
-  });
+  if (riskBand !== '') {
+    firedCriteria.push({
+      id: 'R-BAND-01',
+      criterion: 'band',
+      points: 0,
+      category: 'risk-band',
+      description:
+        riskBand === 'high'
+          ? 'HAS-BLED >= 3 — higher estimated risk of major bleeding; high risk band'
+          : riskBand === 'moderate'
+            ? provisional
+              ? 'HAS-BLED 1 or more — at least moderate estimated bleeding risk; moderate risk band'
+              : 'HAS-BLED 1-2 — moderate estimated bleeding risk; moderate risk band'
+            : 'HAS-BLED 0 — low estimated bleeding risk; low risk band'
+    });
+  }
 
-  const flaggedIssues = detectFlaggedIssues(data, hasBledScore);
+  const flaggedIssues = detectFlaggedIssues(data, { minimumScore, complete, riskBand });
 
   return {
     hypertensionPoint,
@@ -129,6 +138,9 @@ export function calculateHasBledGrade(data: AssessmentData): GradingResult {
     drugsPoint,
     alcoholPoint,
     hasBledScore,
+    minimumScore,
+    complete,
+    provisional,
     riskBand,
     modifiableFactors,
     firedCriteria,

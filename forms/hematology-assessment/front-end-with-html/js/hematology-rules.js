@@ -1,34 +1,23 @@
-import { bloodCountScore } from './types.js';
+import { deviations, missingCoreResults, worstDeviation } from './lab-ranges.js';
 
-// Hematology grading rules. Each rule maps a single declarative predicate
-// over `AssessmentData` to a fired-rule entry with a concern level (high /
-// medium / low). Rules mirror the SvelteKit reference engine in
-// `src/lib/engine/hematology-rules.ts`.
+/** A declarative hematology concern rule. */
 
-/**
- * @typedef {import('./types.js').AssessmentData} AssessmentData
- * @typedef {import('./types.js').FiredRule} FiredRule
- *
- * @typedef {Object} HematologyRule
- * @property {string} id
- * @property {string} category
- * @property {string} description
- * @property {string} concernLevel
- * @property {(d: AssessmentData) => boolean} evaluate
- */
+/** True when every entered result in the panel is inside its reference range. */
+function panelInRange(data, panel) {
+  return worstDeviation(data, panel)?.score === 0;
+}
 
-/** @returns {HematologyRule[]} */
+/** All hematology rules, ordered by concern level (high -> medium -> low). */
 function allRules() {
   return [
-    // ─── HIGH CONCERN ─────────────────────────────────────
+    // ─── HIGH CONCERN ───────────────────────────────────────
     {
       id: 'HEM-001',
       category: 'Blood Count',
       description: 'Critical hemoglobin level (<7 g/dL) - severe anemia',
       concernLevel: 'high',
       evaluate: (d) =>
-        d.bloodCountAnalysis.hemoglobin !== null &&
-        d.bloodCountAnalysis.hemoglobin < 7.0
+        d.bloodCountAnalysis.hemoglobin !== null && d.bloodCountAnalysis.hemoglobin < 7.0
     },
     {
       id: 'HEM-002',
@@ -36,8 +25,7 @@ function allRules() {
       description: 'Severe thrombocytopenia (platelets <20 x10^9/L) - bleeding risk',
       concernLevel: 'high',
       evaluate: (d) =>
-        d.bloodCountAnalysis.plateletCount !== null &&
-        d.bloodCountAnalysis.plateletCount < 20.0
+        d.bloodCountAnalysis.plateletCount !== null && d.bloodCountAnalysis.plateletCount < 20.0
     },
     {
       id: 'HEM-003',
@@ -53,9 +41,7 @@ function allRules() {
       category: 'Coagulation',
       description: 'Critically elevated INR (>4.0) - major hemorrhage risk',
       concernLevel: 'high',
-      evaluate: (d) =>
-        d.coagulationStudies.inr !== null &&
-        d.coagulationStudies.inr > 4.0
+      evaluate: (d) => d.coagulationStudies.inr !== null && d.coagulationStudies.inr > 4.0
     },
     {
       id: 'HEM-005',
@@ -63,10 +49,18 @@ function allRules() {
       description: 'Severely low fibrinogen (<100 mg/dL) - DIC risk',
       concernLevel: 'high',
       evaluate: (d) =>
-        d.coagulationStudies.fibrinogen !== null &&
-        d.coagulationStudies.fibrinogen < 100.0
+        d.coagulationStudies.fibrinogen !== null && d.coagulationStudies.fibrinogen < 100.0
     },
-    // ─── MEDIUM CONCERN ───────────────────────────────────
+    {
+      id: 'HEM-021',
+      category: 'Blood Count',
+      description: 'Severe leukopenia (WBC <1.0 x10^9/L) - infection risk',
+      concernLevel: 'high',
+      evaluate: (d) =>
+        d.bloodCountAnalysis.whiteBloodCellCount !== null &&
+        d.bloodCountAnalysis.whiteBloodCellCount < 1.0
+    },
+    // ─── MEDIUM CONCERN ─────────────────────────────────────
     {
       id: 'HEM-006',
       category: 'Blood Count',
@@ -129,88 +123,56 @@ function allRules() {
       category: 'Coagulation',
       description: 'Elevated D-dimer (>2.0 mg/L) - thrombotic concern',
       concernLevel: 'medium',
-      evaluate: (d) =>
-        d.coagulationStudies.dDimer !== null &&
-        d.coagulationStudies.dDimer > 2.0
+      evaluate: (d) => d.coagulationStudies.dDimer !== null && d.coagulationStudies.dDimer > 2.0
     },
     {
       id: 'HEM-013',
       category: 'Iron Studies',
       description: 'Severely depleted ferritin (<10 ng/mL) - iron deficiency',
       concernLevel: 'medium',
-      evaluate: (d) =>
-        d.ironStudies.serumFerritin !== null &&
-        d.ironStudies.serumFerritin < 10.0
+      evaluate: (d) => d.ironStudies.serumFerritin !== null && d.ironStudies.serumFerritin < 10.0
     },
     {
       id: 'HEM-014',
       category: 'Iron Studies',
       description: 'Iron overload (ferritin >500 ng/mL) - hemochromatosis risk',
       concernLevel: 'medium',
-      evaluate: (d) =>
-        d.ironStudies.serumFerritin !== null &&
-        d.ironStudies.serumFerritin > 500.0
+      evaluate: (d) => d.ironStudies.serumFerritin !== null && d.ironStudies.serumFerritin > 500.0
     },
     {
       id: 'HEM-015',
       category: 'Blood Count',
-      description: 'Blood count dimension score above 60% - multiple abnormalities',
+      description: 'Two or more of hemoglobin, white cells and platelets out of range',
       concernLevel: 'medium',
       evaluate: (d) => {
-        const s = bloodCountScore(d);
-        return s !== null && s > 60;
+        const lines = ['Hemoglobin', 'White cell count', 'Platelet count'];
+        const abnormal = deviations(d, 'bloodCount').filter(
+          (item) => item.score > 0 && lines.includes(item.label)
+        );
+        return abnormal.length >= 2;
       }
     },
-    // ─── LOW CONCERN ──────────────────────────────────────
+    // ─── LOW CONCERN ────────────────────────────────────────
     {
       id: 'HEM-016',
       category: 'Blood Count',
-      description: 'All blood count values within normal range',
+      description: 'All entered blood count results within the reference range',
       concernLevel: 'low',
-      evaluate: (d) => {
-        const hgb = d.bloodCountAnalysis.hemoglobin;
-        const wbc = d.bloodCountAnalysis.whiteBloodCellCount;
-        const plt = d.bloodCountAnalysis.plateletCount;
-        const mcv = d.bloodCountAnalysis.meanCorpuscularVolume;
-        return (
-          hgb !== null && hgb >= 12.0 && hgb <= 17.0 &&
-          wbc !== null && wbc >= 4.0 && wbc <= 11.0 &&
-          plt !== null && plt >= 150.0 && plt <= 400.0 &&
-          (mcv === null || (mcv >= 80.0 && mcv <= 100.0))
-        );
-      }
+      evaluate: (d) => missingCoreResults(d).length === 0 && panelInRange(d, 'bloodCount')
     },
     {
       id: 'HEM-017',
       category: 'Coagulation',
-      description: 'All coagulation studies within normal range',
+      description: 'All entered coagulation results within the reference range',
       concernLevel: 'low',
-      evaluate: (d) => {
-        const pt = d.coagulationStudies.prothrombinTime;
-        const inr = d.coagulationStudies.inr;
-        const aptt = d.coagulationStudies.activatedPartialThromboplastinTime;
-        return (
-          inr !== null && inr >= 0.8 && inr <= 1.2 &&
-          (pt === null || (pt >= 11.0 && pt <= 13.5)) &&
-          (aptt === null || (aptt >= 25.0 && aptt <= 35.0))
-        );
-      }
+      evaluate: (d) => d.coagulationStudies.inr !== null && panelInRange(d, 'coagulation')
     },
     {
       id: 'HEM-018',
       category: 'Iron Studies',
-      description: 'Iron studies within normal range',
+      description: 'All entered iron results within the reference range',
       concernLevel: 'low',
-      evaluate: (d) => {
-        const ferritin = d.ironStudies.serumFerritin;
-        const iron = d.ironStudies.serumIron;
-        const tsat = d.ironStudies.transferrinSaturation;
-        return (
-          ferritin !== null && ferritin >= 20.0 && ferritin <= 250.0 &&
-          (iron === null || (iron >= 60.0 && iron <= 170.0)) &&
-          (tsat === null || (tsat >= 20.0 && tsat <= 50.0))
-        );
-      }
+      evaluate: (d) => d.ironStudies.serumFerritin !== null && panelInRange(d, 'iron')
     },
     {
       id: 'HEM-019',
@@ -234,26 +196,17 @@ function allRules() {
   ];
 }
 
-/**
- * Evaluate every rule against the supplied data and return the rules that fire.
- * @param {AssessmentData} data
- * @returns {FiredRule[]}
- */
+/** Evaluate all rules against data and return fired rules. */
 function evaluateRules(data) {
-  /** @type {FiredRule[]} */
   const fired = [];
   for (const rule of allRules()) {
-    try {
-      if (rule.evaluate(data)) {
-        fired.push({
-          id: rule.id,
-          category: rule.category,
-          description: rule.description,
-          concernLevel: rule.concernLevel
-        });
-      }
-    } catch (e) {
-      console.warn(`Hematology rule ${rule.id} evaluation failed:`, e);
+    if (rule.evaluate(data)) {
+      fired.push({
+        id: rule.id,
+        category: rule.category,
+        description: rule.description,
+        concernLevel: rule.concernLevel
+      });
     }
   }
   return fired;

@@ -51,6 +51,20 @@ function normal(): AssessmentData {
     cognitive: 'pass'
   };
   d.immunizationStatus = { ...d.immunizationStatus, upToDate: 'yes', adverseReactions: 'no' };
+  d.familyHistory = {
+    ...d.familyHistory,
+    developmentalDisorders: 'no',
+    consanguinity: 'no'
+  };
+  d.medicalHistory = {
+    ...d.medicalHistory,
+    chronicConditions: 'no',
+    recurringInfections: 'no'
+  };
+  d.socialEnvironmental = {
+    ...d.socialEnvironmental,
+    behaviouralConcerns: 'no'
+  };
   return d;
 }
 

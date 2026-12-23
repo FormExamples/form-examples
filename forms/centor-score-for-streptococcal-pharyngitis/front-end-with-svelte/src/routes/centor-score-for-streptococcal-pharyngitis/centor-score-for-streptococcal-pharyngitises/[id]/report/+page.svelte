@@ -4,7 +4,8 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
-    riskBandLabel,
+    gradedBandLabel,
+    totalLabel,
     riskBandColor,
     priorityLabel,
     priorityColor,
@@ -88,9 +89,13 @@
   <main class="mx-16 px-4 py-6">
     <!-- Score banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {riskBandColor(result.riskBand)}">
-      <div class="text-3xl font-bold">McIsaac {result.mcIsaacScore}</div>
-      <div class="mt-1 text-sm font-semibold">Centor total {result.centorScore} of 4</div>
-      <div class="mt-2 text-sm font-semibold">{riskBandLabel(result.riskBand)}</div>
+      <div class="text-3xl font-bold">
+        McIsaac {totalLabel(result.mcIsaacScore, result.complete)}
+      </div>
+      <div class="mt-1 text-sm font-semibold">Centor total {result.centorScore ?? '—'} of 4</div>
+      <div class="mt-2 text-sm font-semibold">
+        {gradedBandLabel(result.riskBand, result.complete)}
+      </div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
@@ -99,7 +104,17 @@
     <!-- Recommended action -->
     <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
       <h2 class="mb-2 text-lg font-bold text-base-content">Recommended action</h2>
-      {#if result.riskBand === 'high'}
+      {#if result.riskBand === '' && result.complete}
+        <p class="text-sm text-base-content/80">
+          The McIsaac score is defined from 3 years of age, so no score is given. Assess clinically,
+          following local guidance for young children.
+        </p>
+      {:else if result.riskBand === ''}
+        <p class="text-sm text-base-content/80">
+          One or more criteria or the age have not been recorded, so there is no McIsaac result yet.
+          Complete the assessment and re-score. Do not read this as a low probability.
+        </p>
+      {:else if result.riskBand === 'high'}
         <p class="text-sm text-base-content/80">
           <strong>High probability</strong> of streptococcal infection. Consider a rapid antigen detection
           test (RADT) or throat swab, or empirical antibiotics under antimicrobial-stewardship principles,
@@ -140,7 +155,7 @@
                   result.tonsillarExudatePoint
                 )}"
               >
-                {result.tonsillarExudatePoint}
+                {result.tonsillarExudatePoint ?? '—'}
               </span>
             </td>
           </tr>
@@ -153,7 +168,7 @@
                   result.tenderNodesPoint
                 )}"
               >
-                {result.tenderNodesPoint}
+                {result.tenderNodesPoint ?? '—'}
               </span>
             </td>
           </tr>
@@ -166,7 +181,7 @@
                   result.feverPoint
                 )}"
               >
-                {result.feverPoint}
+                {result.feverPoint ?? '—'}
               </span>
             </td>
           </tr>
@@ -179,7 +194,7 @@
                   result.coughAbsentPoint
                 )}"
               >
-                {result.coughAbsentPoint}
+                {result.coughAbsentPoint ?? '—'}
               </span>
             </td>
           </tr>

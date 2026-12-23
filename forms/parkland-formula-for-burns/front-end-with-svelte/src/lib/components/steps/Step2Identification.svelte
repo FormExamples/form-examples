@@ -10,8 +10,9 @@
 
 <Fieldset legend="Step 2 of 7 — Patient identification">
   <p class="hint">
-    Local identifier, age band, and sex. The age band sets the major-burn referral threshold: %TBSA
-    &ge; 15% for an adult, or &ge; 10% for a child.
+    Local identifier, age band, and sex. The age band sets the referral threshold (%TBSA &ge; 3% for
+    an adult, &ge; 2% for a child), the formal resuscitation threshold (&ge; 15% or &ge; 10%), and
+    the urine-output target.
   </p>
 
   <Field label="Patient identifier" required inputId="identification-patientIdentifier">

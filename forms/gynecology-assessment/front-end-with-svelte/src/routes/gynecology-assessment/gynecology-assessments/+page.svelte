@@ -45,13 +45,14 @@
       id: 'symptomScore',
       header: 'Score',
       sortable: true,
-      format: fmt((v: number) => `${v}/30`)
+      format: (v: unknown) => (typeof v === 'number' ? `${v}/18` : 'Incomplete')
     },
 
     {
       id: 'symptomCategory',
       header: 'Severity',
-      sortable: true
+      sortable: true,
+      emptyValue: 'Incomplete'
     },
 
     {

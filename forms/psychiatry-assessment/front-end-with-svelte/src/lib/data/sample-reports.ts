@@ -1,4 +1,4 @@
-import type { AssessmentData, GAFScore, RiskLevel } from '#lib/engine/types.js';
+import type { AssessmentData, GAFScore, RiskLevel, YesNo } from '#lib/engine/types.js';
 import { gradeAssessment } from '#lib/engine/gaf-grader.js';
 import { gafBracketLabel } from '#lib/engine/utils.js';
 import { createDefaultAssessment } from '#lib/stores/assessment.svelte.js';
@@ -20,7 +20,7 @@ export interface DashboardRow {
   gafBracket: string;
   violenceRisk: RiskLevel;
   legalStatus: string;
-  suicideFlag: boolean;
+  suicideFlag: YesNo;
   flagCount: number;
 }
 
@@ -55,6 +55,7 @@ function lowRisk(): AssessmentData {
     safeguardingConcerns: 'no'
   };
   d.socialHistory = { ...d.socialHistory, housing: 'stable', employment: 'employed' };
+  d.globalFunctioning = { ...d.globalFunctioning, gafScore: 75 };
   return d;
 }
 
@@ -101,6 +102,7 @@ function moderateRisk(): AssessmentData {
     compliance: 'yes'
   };
   d.socialHistory = { ...d.socialHistory, housing: 'stable', employment: 'unemployed' };
+  d.globalFunctioning = { ...d.globalFunctioning, gafScore: 48 };
   return d;
 }
 
@@ -153,6 +155,7 @@ function highRisk(): AssessmentData {
     complianceDetails: 'Stopped two weeks ago'
   };
   d.socialHistory = { ...d.socialHistory, housing: 'temporary', employment: 'disability' };
+  d.globalFunctioning = { ...d.globalFunctioning, gafScore: 35 };
   return d;
 }
 
@@ -209,6 +212,7 @@ function critical(): AssessmentData {
   };
   d.capacityAndConsent = { ...d.capacityAndConsent, decisionMakingCapacity: 'lacks-capacity' };
   d.socialHistory = { ...d.socialHistory, housing: 'homeless', employment: 'unemployed' };
+  d.globalFunctioning = { ...d.globalFunctioning, gafScore: 20 };
   return d;
 }
 
@@ -244,9 +248,9 @@ export const sampleAssessmentRows: DashboardRow[] = sampleAssessments.map((s) =>
     assessedDate: s.assessedDate,
     gafScore: g.gafScore,
     gafBracket: gafBracketLabel(g.gafScore),
-    violenceRisk: (s.data.riskAssessment.violenceRisk || 'none') as RiskLevel,
-    legalStatus: s.data.demographics.legalStatus || 'voluntary',
-    suicideFlag: s.data.riskAssessment.suicidalIdeation === 'yes',
+    violenceRisk: s.data.riskAssessment.violenceRisk,
+    legalStatus: s.data.demographics.legalStatus,
+    suicideFlag: s.data.riskAssessment.suicidalIdeation,
     flagCount: g.additionalFlags.length
   };
 });

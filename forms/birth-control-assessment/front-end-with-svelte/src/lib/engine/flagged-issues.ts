@@ -1,4 +1,5 @@
 import type { AssessmentData, AdditionalFlag } from './types';
+import { openQuestions } from './mec-rules';
 import { calculateAge } from './utils';
 
 /**
@@ -8,12 +9,23 @@ import { calculateAge } from './utils';
 export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
   const flags: AdditionalFlag[] = [];
 
+  // ─── Questions UK MEC needs that are not answered (MEDIUM) ─
+  const missing = openQuestions(data).map((q) => q.label);
+  if (missing.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Incomplete assessment',
+      message: `UK MEC categories not final. Not answered (${missing.length}): ${missing.join('; ')}`,
+      priority: 'medium'
+    });
+  }
+
   // ─── Previous DVT/PE (HIGH) ────────────────────────────────
   if (data.thromboembolismRisk.previousDVT === 'yes') {
     flags.push({
       id: 'FLAG-DVT-001',
       category: 'Thromboembolism',
-      message: `Previous DVT: ${data.thromboembolismRisk.dvtDetails || 'details not specified'} - COC CONTRAINDICATED`,
+      message: `Previous DVT: ${data.thromboembolismRisk.dvtDetails || 'details not specified'} - CHC CONTRAINDICATED`,
       priority: 'high'
     });
   }
@@ -22,7 +34,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
     flags.push({
       id: 'FLAG-PE-001',
       category: 'Thromboembolism',
-      message: `Previous PE: ${data.thromboembolismRisk.peDetails || 'details not specified'} - COC CONTRAINDICATED`,
+      message: `Previous PE: ${data.thromboembolismRisk.peDetails || 'details not specified'} - CHC CONTRAINDICATED`,
       priority: 'high'
     });
   }
@@ -32,17 +44,17 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
     flags.push({
       id: 'FLAG-THROMBO-001',
       category: 'Thromboembolism',
-      message: `Known thrombophilia (${data.thromboembolismRisk.thrombophiliaType || 'type not specified'}) - COC CONTRAINDICATED`,
+      message: `Known thrombophilia (${data.thromboembolismRisk.thrombophiliaType || 'type not specified'}) - CHC CONTRAINDICATED`,
       priority: 'high'
     });
   }
 
   // ─── Migraine with aura (HIGH) ─────────────────────────────
-  if (data.medicalHistory.migraine === 'yes' && data.medicalHistory.migraineWithAura === 'yes') {
+  if (data.medicalHistory.migraine !== 'no' && data.medicalHistory.migraineWithAura === 'yes') {
     flags.push({
       id: 'FLAG-MIGRAINE-001',
       category: 'Migraine',
-      message: 'Migraine with aura - COC CONTRAINDICATED (UK MEC 4)',
+      message: 'Migraine with aura - CHC CONTRAINDICATED (UK MEC 4)',
       priority: 'high'
     });
   }
@@ -52,7 +64,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
     flags.push({
       id: 'FLAG-IHD-001',
       category: 'Cardiovascular',
-      message: 'Ischaemic heart disease - COC CONTRAINDICATED',
+      message: 'Ischaemic heart disease - CHC CONTRAINDICATED',
       priority: 'high'
     });
   }
@@ -62,7 +74,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
     flags.push({
       id: 'FLAG-STROKE-001',
       category: 'Cardiovascular',
-      message: 'History of stroke - COC CONTRAINDICATED',
+      message: 'History of stroke - CHC CONTRAINDICATED',
       priority: 'high'
     });
   }
@@ -85,7 +97,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
     flags.push({
       id: 'FLAG-BP-001',
       category: 'Cardiovascular',
-      message: `Severe hypertension (${data.cardiovascularRisk.systolicBP ?? '?'}/${data.cardiovascularRisk.diastolicBP ?? '?'} mmHg) - COC CONTRAINDICATED`,
+      message: `Severe hypertension (${data.cardiovascularRisk.systolicBP ?? '?'}/${data.cardiovascularRisk.diastolicBP ?? '?'} mmHg) - CHC CONTRAINDICATED`,
       priority: 'high'
     });
   }
@@ -95,7 +107,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
     flags.push({
       id: 'FLAG-SLE-001',
       category: 'SLE',
-      message: 'SLE with antiphospholipid antibodies - COC CONTRAINDICATED',
+      message: 'SLE with antiphospholipid antibodies - CHC CONTRAINDICATED',
       priority: 'high'
     });
   }
@@ -112,7 +124,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
     flags.push({
       id: 'FLAG-SMOKE-001',
       category: 'Smoking',
-      message: `Age ${age}, heavy smoker (${data.lifestyleAssessment.cigarettesPerDay} cigs/day) - COC CONTRAINDICATED`,
+      message: `Age ${age}, heavy smoker (${data.lifestyleAssessment.cigarettesPerDay} cigs/day) - CHC CONTRAINDICATED`,
       priority: 'high'
     });
   }
@@ -126,7 +138,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
     flags.push({
       id: 'FLAG-BF-001',
       category: 'Breastfeeding',
-      message: `Breastfeeding ${data.contraceptivePreferences.postpartumWeeks} weeks postpartum - COC CONTRAINDICATED`,
+      message: `Breastfeeding ${data.contraceptivePreferences.postpartumWeeks} weeks postpartum - CHC CONTRAINDICATED`,
       priority: 'high'
     });
   }
@@ -136,7 +148,22 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
     flags.push({
       id: 'FLAG-ENZYME-001',
       category: 'Medications',
-      message: `On enzyme-inducing drugs: ${data.currentMedications.enzymeInducingDetails || 'details not specified'} - reduces COC/POP efficacy`,
+      message: `On enzyme-inducing drugs: ${data.currentMedications.enzymeInducingDetails || 'details not specified'} - makes CHC, the progestogen-only pill and the implant less effective`,
+      priority: 'medium'
+    });
+  }
+
+  // ─── Medicines that may be enzyme inducers (MEDIUM) ────────
+  if (
+    data.currentMedications.enzymeInducingDrugs !== 'yes' &&
+    (data.currentMedications.antiepileptics === 'yes' ||
+      data.currentMedications.antiretrovirals === 'yes')
+  ) {
+    flags.push({
+      id: 'FLAG-INTERACT-001',
+      category: 'Medications',
+      message:
+        'On antiepileptic or antiretroviral drugs - check whether any is an enzyme inducer or interacts with hormonal methods',
       priority: 'medium'
     });
   }
@@ -146,7 +173,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
     flags.push({
       id: 'FLAG-HERBAL-001',
       category: 'Medications',
-      message: `Herbal remedies: ${data.currentMedications.herbalDetails || 'details not specified'} - may reduce COC efficacy`,
+      message: `Herbal remedies: ${data.currentMedications.herbalDetails || 'details not specified'} - may make hormonal contraception less effective (check for St John's wort)`,
       priority: 'medium'
     });
   }
@@ -181,12 +208,23 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
     });
   }
 
+  // ─── Pelvic inflammatory disease (MEDIUM) ──────────────────
+  if (data.medicalHistory.pid === 'yes') {
+    flags.push({
+      id: 'FLAG-PID-001',
+      category: 'Sexual Health',
+      message:
+        'History of PID - UK MEC 1 for every method if it has resolved. If PID is current, IUD and IUS insertion is UK MEC 4',
+      priority: 'medium'
+    });
+  }
+
   // ─── BMI >= 35 (MEDIUM) ────────────────────────────────────
   if (data.demographics.bmi !== null && data.demographics.bmi >= 35) {
     flags.push({
       id: 'FLAG-BMI-001',
       category: 'BMI',
-      message: `BMI ${data.demographics.bmi} - COC use requires careful consideration`,
+      message: `BMI ${data.demographics.bmi} - CHC is UK MEC 3`,
       priority: 'medium'
     });
   }

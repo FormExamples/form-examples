@@ -116,12 +116,20 @@ export interface GradingResult {
   p75: number | null;
   /** Interpolated 95th-percentile track (µmol/L). */
   p95: number | null;
+  /** 'term', '23' to '37' (completed weeks), 'under23', or '' when not recorded. */
   gestationBand: string;
+  /** NICE line for this gestation and age, or the highest possible line when provisional. */
   phototherapyThreshold: number | null;
   exchangeThreshold: number | null;
-  abovePhototherapy: boolean;
-  aboveExchange: boolean;
+  /** Null when a missing input leaves the comparison open. */
+  abovePhototherapy: boolean | null;
+  aboveExchange: boolean | null;
+  /** True when the age is outside the nomogram's hours, so no zone is assigned. */
   outOfRange: boolean;
+  /** Required inputs that have not been answered. */
+  missingItems: string[];
+  /** True when a result is shown although an input is missing: it is the least it can be. */
+  provisional: boolean;
   firedRiskFactors: FiredRiskFactor[];
   firedRules: FiredRule[];
   flaggedIssues: FlaggedIssue[];

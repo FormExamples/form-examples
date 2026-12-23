@@ -16,6 +16,7 @@ fn create_routine_referral() -> CardiologyRequest {
         chest_pain_character: "atypical".to_string(),
         ecg_done: true,
         troponin_status: "normal".to_string(),
+        bnp_status: "not-done".to_string(),
         hypertension: true,
         urgency: "routine".to_string(),
         ..CardiologyRequest::default()

@@ -20,7 +20,8 @@
     priorityColor,
     bodyRegionLabel,
     indicationLabel,
-    contrastLabel
+    contrastLabel,
+    atLeast
   } from '#lib/engine/utils.js';
 
   const id = $derived(page.params.id ?? 'new');
@@ -106,7 +107,9 @@
           A · Appropriateness
         </div>
         <div class="mb-1 text-2xl font-bold text-base-content">
-          {result.appropriatenessScore}<span class="text-sm font-normal text-base-content/60">
+          {result.appropriatenessScore ?? '–'}<span
+            class="text-sm font-normal text-base-content/60"
+          >
             /9
           </span>
         </div>
@@ -121,7 +124,7 @@
         </div>
         <div class="flex flex-col items-center gap-1">
           <Badge
-            label={contrastSafetyLabel(result.contrastSafetyBand)}
+            label={atLeast(contrastSafetyLabel(result.contrastSafetyBand), result.provisional)}
             color={contrastSafetyColor(result.contrastSafetyBand)}
           />
           <Badge

@@ -1,55 +1,57 @@
 # Scoring equations
 
-The "Hard CHD" Framingham risk equation predicts 10-year risk of myocardial
-infarction or coronary heart disease death using the Cox proportional-hazards
-model fit by Wilson et al. (1998) on the Framingham Offspring cohort.
+This form uses the "hard CHD" Framingham equation published with the ATP III
+cholesterol guideline. It predicts the 10-year risk of myocardial infarction or
+coronary death. It is a continuous equation, not the ATP III point tables, so a
+result can differ by a few percentage points from a paper score sheet.
 
-## Primary source
+It is not the model of Wilson et al. (1998), which predicts total CHD, uses risk
+factor categories, and includes diabetes.
 
-- Wilson PWF, D'Agostino RB, Levy D, Belanger AM, Silbershatz H, Kannel WB.
-  *Prediction of coronary heart disease using risk factor categories.*
-  Circulation 1998;97(18):1837-1847. DOI: 10.1161/01.CIR.97.18.1837.
-  PMID: 9603539.
-
-The ATP III adult treatment panel published the simplified point-system
-implementation derived from the Wilson equation:
+## Sources
 
 - National Cholesterol Education Program (NCEP) Expert Panel. *Third Report
   of the Expert Panel on Detection, Evaluation, and Treatment of High Blood
-  Cholesterol in Adults (ATP III).* NIH Publication No. 02-5215; 2002.
-  Appendix III contains the point tables.
-  <https://www.nhlbi.nih.gov/files/docs/resources/heart/atp-3-cholesterol-full-report.pdf>
+  Cholesterol in Adults (Adult Treatment Panel III) final report.*
+  Circulation 2002;106(25):3143-3421. NIH Publication No. 02-5215.
+- Coefficients as printed for use in a trial: Amgen, statistical analysis plan for
+  study 20130286, Framingham risk score appendix (NCT02634580), which cites the
+  NHLBI ATP III calculator.
+  <https://cdn.clinicaltrials.gov/large-docs/80/NCT02634580/SAP_001.pdf>
 
-## Model form
+## Equation
 
-The Cox model has the form:
+Cholesterol in mg/dL, systolic pressure (SBP) in mmHg, natural logarithms.
 
 ```
-P(CHD in 10 y) = 1 - S0(10) ^ exp(Σ βi · (xi − x̄i))
+risk = 1 - S ^ exp(L)
 ```
 
-where `S0(10)` is the baseline 10-year survival from the Framingham cohort
-and `βi` are the coefficients of each risk-factor category. The Wilson 1998
-paper publishes baseline survival values and coefficients separately for
-men and women.
+| Term | Men | Women |
+| --- | --- | --- |
+| ln(age) | 52.00961 | 31.764001 |
+| ln(total cholesterol) | 20.014077 | 22.465206 |
+| ln(HDL) | -0.905964 | -1.187731 |
+| ln(SBP) | 1.305784 | 2.552905 |
+| Treated for blood pressure, and SBP above 120 | 0.241549 | 0.420251 |
+| Current smoker | 12.096316 | 13.07543 |
+| ln(age) × ln(total cholesterol) | -4.605038 | -5.060998 |
+| ln(age) × current smoker | -2.84367 | -2.996945 |
+| ln(age) × ln(age) | -2.93323 | none |
+| Constant | -172.300168 | -146.5933061 |
+| Baseline survival S | 0.9402 | 0.98767 |
 
-## Risk-factor categories (ATP III point system)
+- **Treatment** adds its value once. It is not multiplied by ln(SBP).
+- **Smoking by age**: the age in this term stops at 70 for men and 78 for women.
 
-The point system used in this form mirrors the ATP III implementation of
-the Wilson 1998 equation. Inputs:
+### Worked example
 
-- **Age** in years (range 20–79).
-- **Total cholesterol** in mg/dL, banded < 160, 160–199, 200–239, 240–279,
-  ≥ 280.
-- **HDL cholesterol** in mg/dL, banded ≥ 60, 50–59, 40–49, < 40.
-- **Systolic blood pressure** in mmHg, banded < 120, 120–129, 130–139,
-  140–159, ≥ 160; treatment status further modifies the points.
-- **Smoking status** (current smoker, yes/no).
+Man, 55, non-smoker, total cholesterol 213, HDL 50, SBP 140 on treatment:
 
-Sex-stratified point tables are reproduced in ATP III Appendix III. The
-final point total is mapped to the 10-year hard-CHD probability via the
-sex-specific look-up table (men: ≤ −1 → < 1 %; 17+ → ≥ 30 %; women: ≤ 8 →
-< 1 %; 25+ → ≥ 30 %).
+```
+L    = 208.420 + 107.301 - 3.544 + 6.453 + 0.242 - 98.937 - 47.104 - 172.300 = 0.530
+risk = 1 - 0.9402 ^ exp(0.530) = 9.9%
+```
 
 ## Categorization
 
@@ -61,7 +63,7 @@ Standard cut-points (ATP III §I-B):
 
 ## Eligibility and exclusions
 
-Per the Wilson 1998 paper and ATP III §II-A:
+Per ATP III §II-A:
 
 - Adults aged 30–79 years.
 - No history of CHD (prior MI, angina, coronary revascularization, or CHD
@@ -76,10 +78,10 @@ Per the Wilson 1998 paper and ATP III §II-A:
 
 ## Calibration and limitations
 
-- The Wilson 1998 cohort was 94 % white, US-based (Framingham,
+- The Framingham cohorts were mostly white and US-based (Framingham,
   Massachusetts). Calibration is poorer in non-white populations.
 - The model does not include family history of premature CHD, eGFR,
   BMI, or ethnicity. These limitations motivated successor equations
-  (ATP III General CVD 2008, ACC/AHA PCE 2013, AHA PREVENT 2023).
+  (Framingham General CVD 2008, ACC/AHA PCE 2013, AHA PREVENT 2023).
 - Diabetes is **not** an input — patients with diabetes should instead be
   assessed with SCORE2-Diabetes (Europe) or PCE/PREVENT (US).

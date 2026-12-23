@@ -1,6 +1,7 @@
 import type { AssessmentData, MRSSeverity, HRTRiskClassification } from '#lib/engine/types.js';
-import { calculateMRS, classifyHRTRisk } from '#lib/engine/mrs-grader.js';
+import { evaluateHRT } from '#lib/engine/mrs-grader.js';
 import { detectAdditionalFlags } from '#lib/engine/flagged-issues.js';
+import { mrsTotalLabel, riskResultLabel } from '#lib/engine/utils.js';
 import { createDefaultAssessment } from '#lib/stores/assessment.svelte.js';
 
 /** A sample assessment: an identifier and the full data the engine grades. */
@@ -16,12 +17,31 @@ export interface DashboardRow {
   id: string;
   patientName: string;
   assessedDate: string;
+  /** Total, or the least it can be; the label says which. */
   mrsScore: number;
+  mrsLabel: string;
   severity: MRSSeverity;
+  provisional: boolean;
   riskClassification: HRTRiskClassification;
+  riskLabel: string;
   currentHRTFlag: boolean;
   flagCount: number;
 }
+
+/** Every MRS item answered "none". */
+const noSymptoms: AssessmentData['mrsSymptomScale'] = {
+  hotFlushes: 0,
+  heartDiscomfort: 0,
+  sleepProblems: 0,
+  jointPain: 0,
+  depressiveMood: 0,
+  irritability: 0,
+  anxiety: 0,
+  fatigue: 0,
+  sexualProblems: 0,
+  bladderProblems: 0,
+  vaginalDryness: 0
+};
 
 /** Favourable: mild symptoms, no contraindications or caution factors. */
 function favourable(): AssessmentData {
@@ -44,7 +64,7 @@ function favourable(): AssessmentData {
     prematureOvarianInsufficiency: 'no'
   };
   d.mrsSymptomScale = {
-    ...d.mrsSymptomScale,
+    ...noSymptoms,
     hotFlushes: 2,
     sleepProblems: 2,
     irritability: 1,
@@ -98,7 +118,7 @@ function acceptable(): AssessmentData {
     prematureOvarianInsufficiency: 'no'
   };
   d.mrsSymptomScale = {
-    ...d.mrsSymptomScale,
+    ...noSymptoms,
     hotFlushes: 3,
     sleepProblems: 2,
     jointPain: 2,
@@ -157,7 +177,7 @@ function cautious(): AssessmentData {
     prematureOvarianInsufficiency: 'no'
   };
   d.mrsSymptomScale = {
-    ...d.mrsSymptomScale,
+    ...noSymptoms,
     hotFlushes: 4,
     heartDiscomfort: 3,
     sleepProblems: 3,
@@ -200,7 +220,7 @@ function cautious(): AssessmentData {
   return d;
 }
 
-/** Contraindicated: absolute contraindication (breast cancer history). */
+/** Contraindicated: breast cancer history. Several MRS items are not answered yet. */
 function contraindicated(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
@@ -285,16 +305,19 @@ export const sampleAssessments: SampleAssessment[] = [
 
 /** Dashboard rows derived by running the shared engine over each sample. */
 export const sampleAssessmentRows: DashboardRow[] = sampleAssessments.map((s) => {
-  const { mrsResult } = calculateMRS(s.data);
-  const riskClassification = classifyHRTRisk(s.data);
+  const result = evaluateHRT(s.data);
+  const { mrsResult } = result;
   const flags = detectAdditionalFlags(s.data);
   return {
     id: s.id,
     patientName: s.patientName,
     assessedDate: s.assessedDate,
-    mrsScore: mrsResult.totalScore,
+    mrsScore: mrsResult.minimumScore,
+    mrsLabel: mrsTotalLabel(mrsResult),
     severity: mrsResult.severity,
-    riskClassification,
+    provisional: mrsResult.provisional,
+    riskClassification: result.riskClassification,
+    riskLabel: riskResultLabel(result),
     currentHRTFlag: s.data.currentMedications.currentHRT === 'yes',
     flagCount: flags.length
   };

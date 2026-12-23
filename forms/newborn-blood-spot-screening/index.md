@@ -42,6 +42,11 @@ irreversible harm occurs.
 
 ## Conditions and result-classification model
 
+England now screens for a tenth condition, hereditary tyrosinaemia type 1 (HT1)
+([programme overview](https://www.gov.uk/guidance/newborn-blood-spot-screening-programme-overview)).
+This form does not record HT1 yet, so `all-not-suspected` covers the nine conditions
+below and says nothing about HT1.
+
 **The nine screened conditions.**
 
 | # | Condition | Code | Category | Suspected result refers to |
@@ -79,7 +84,7 @@ result and the class is invalid.
 | `all-not-suspected` | every screened (non-declined) condition is `not-suspected` (SCD may be `carrier`). | routine — no referral; inform parents of result. |
 | `referral-required` | **any** condition is `suspected`. | **urgent referral** to each relevant specialist service. |
 | `repeat-required` | no `suspected`, but **any** condition is `repeat-required`. | arrange repeat sample; screening incomplete. |
-| `incomplete` | no `suspected` or `repeat-required`, but any condition is `pending`. | await outstanding results. |
+| `incomplete` | no `suspected` or `repeat-required`, but any condition is `pending` or blank. | none yet; await outstanding results. |
 | `declined-only-outstanding` | remaining conditions are `declined`; the rest are `not-suspected` / `carrier`. | document decline; no referral. |
 
 `referral-required` takes precedence over every other outcome: a single

@@ -269,6 +269,7 @@ CREATE TABLE lumbar_puncture_test_request.lumbar_puncture_test_request (
         CHECK (platelet_count IS NULL OR platelet_count BETWEEN 0 AND 2000),
     bleeding_disorder BOOLEAN NOT NULL DEFAULT FALSE,
     local_skin_infection BOOLEAN NOT NULL DEFAULT FALSE,
+    screen_complete BOOLEAN NOT NULL DEFAULT FALSE,
 
     -- Procedure details / triage
     opening_pressure_required BOOLEAN NOT NULL DEFAULT FALSE,
@@ -351,6 +352,8 @@ COMMENT ON COLUMN lumbar_puncture_test_request.lumbar_puncture_test_request.blee
     'Whether the patient has a known bleeding disorder or coagulopathy.';
 COMMENT ON COLUMN lumbar_puncture_test_request.lumbar_puncture_test_request.local_skin_infection IS
     'Whether there is local skin or soft-tissue infection at the puncture site (contraindication).';
+COMMENT ON COLUMN lumbar_puncture_test_request.lumbar_puncture_test_request.screen_complete IS
+    'Every question behind the contraindication band was asked; unticked ones do not apply.';
 COMMENT ON COLUMN lumbar_puncture_test_request.lumbar_puncture_test_request.opening_pressure_required IS
     'Whether manometry (CSF opening pressure measurement) is required, e.g. for idiopathic intracranial hypertension.';
 COMMENT ON COLUMN lumbar_puncture_test_request.lumbar_puncture_test_request.urgency IS
@@ -463,7 +466,7 @@ CREATE TABLE lumbar_puncture_test_request.lumbar_puncture_test_request_grade_rul
 
     lumbar_puncture_test_request_grade_id UUID NOT NULL
         REFERENCES lumbar_puncture_test_request.lumbar_puncture_test_request_grade(id) ON DELETE CASCADE,
-    rule_id VARCHAR(40) NOT NULL,
+    rule_id VARCHAR(80) NOT NULL,
     axis VARCHAR(20) NOT NULL DEFAULT ''
         CHECK (axis IN ('appropriateness', 'safety', 'completeness', 'triage', '')),
     category VARCHAR(50) NOT NULL DEFAULT '',

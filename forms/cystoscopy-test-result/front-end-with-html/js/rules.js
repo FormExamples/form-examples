@@ -44,7 +44,8 @@ function hasAnyAbnormalFinding(r) {
     r.bladderStones ||
     r.urethralStricture ||
     r.trabeculation ||
-    r.prostaticEnlargement
+    r.prostaticEnlargement ||
+    (r.tumourSizeMm !== null && r.tumourSizeMm >= 30)
   );
 }
 
@@ -72,11 +73,10 @@ function hasOnlyMinorFinding(r) {
  * Determines the overall reporting conclusion:
  * - critical: a critical structured finding (bladder tumour / suspicious
  *   lesion) is present.
- * - inconclusive: no structured finding was recorded (neither a normal
- *   examination nor any abnormal finding) and no impression was given, so the
- *   examination could not reach a conclusion.
  * - abnormal: any abnormal structured finding is present.
  * - normal: an explicitly normal examination with no abnormal finding.
+ * - '' (shown as Incomplete): nothing abnormal is recorded, but an item a normal
+ *   result rests on is missing.
  *
  * Returns the classification plus the audit-trail rules that fired.
  * Rule IDs are stable and identical across every front-end and the back-end.
@@ -99,17 +99,6 @@ function classifyResult(r) {
     return { resultClassification: 'critical', firedRules };
   }
 
-  if (!r.normalExamination && !hasAnyAbnormalFinding(r) && r.impression.trim() === '') {
-    firedRules.push({
-      ruleId: 'R-CLASS-INCONCLUSIVE-01',
-      axis: 'classification',
-      category: 'no-conclusion',
-      description:
-        'No structured finding was recorded and no impression was given; classified as inconclusive.'
-    });
-    return { resultClassification: 'inconclusive', firedRules };
-  }
-
   if (hasAnyAbnormalFinding(r)) {
     firedRules.push({
       ruleId: 'R-CLASS-ABNORMAL-01',
@@ -118,6 +107,18 @@ function classifyResult(r) {
       description: 'One or more abnormal structured findings are present; classified as abnormal.'
     });
     return { resultClassification: 'abnormal', firedRules };
+  }
+
+  // Nothing abnormal is recorded, but the evidence for a normal result is not all there.
+  if (missingForConclusion(r).length > 0) {
+    firedRules.push({
+      ruleId: 'R-CLASS-INCOMPLETE-01',
+      axis: 'classification',
+      category: 'incomplete-report',
+      description:
+        'No abnormality is recorded, but the report is incomplete; result classification withheld.'
+    });
+    return { resultClassification: '', firedRules };
   }
 
   firedRules.push({
@@ -213,6 +214,22 @@ function gradeSeverity(r, classification) {
       description: 'Inconclusive study; abnormality severity not established.'
     });
     return { abnormalitySeverity: 'none', reportingCategory: 'indeterminate', firedRules };
+  }
+
+  // No finding grades the severity, but the report is incomplete: "none" is not yet known.
+  if (missingForConclusion(r).length > 0) {
+    firedRules.push({
+      ruleId: 'R-SEV-INCOMPLETE-01',
+      axis: 'severity',
+      category: 'incomplete-report',
+      description:
+        'No finding that grades severity is recorded, but the report is incomplete; severity withheld.'
+    });
+    return {
+      abnormalitySeverity: '',
+      reportingCategory: '',
+      firedRules
+    };
   }
 
   firedRules.push({
@@ -407,6 +424,18 @@ function gradeFollowUp(r, classification, severity) {
     };
   }
 
+  // Nothing abnormal is recorded, but the evidence for a normal result is not all there.
+  if (missingForConclusion(r).length > 0) {
+    firedRules.push({
+      ruleId: 'R-FU-INCOMPLETE-01',
+      axis: 'follow-up',
+      category: 'incomplete-report',
+      description:
+        'No escalation rule fired, but the report is incomplete; follow-up advice withheld.'
+    });
+    return { followUpUrgency: '', targetTimeframe: '', recommendedAction: '', firedRules };
+  }
+
   // ─── routine: least-urgent band, no rule fired ───
   firedRules.push({
     ruleId: 'R-FU-ROUTINE-01',
@@ -422,4 +451,27 @@ function gradeFollowUp(r, classification, severity) {
   };
 }
 
-export { hasCriticalFinding, hasAnyAbnormalFinding, hasOnlyMinorFinding, classifyResult, gradeSeverity, gradeCompleteness, gradeFollowUp };
+/**
+ * What a normal result rests on (spec section 3). History and comparison are not on the
+ * list: a report without them is less complete, but its result still stands.
+ */
+const conclusionItems = [
+  {
+    label: 'findings narrative',
+    recorded: (r) => r.findingsNarrative.trim() !== ''
+  },
+  {
+    label: 'impression',
+    recorded: (r) => r.impression.trim() !== ''
+  }
+];
+
+/**
+ * Labels of the items still to be recorded before the report can support a normal result.
+ * @returns {string[]}
+ */
+function missingForConclusion(r) {
+  return conclusionItems.filter((item) => !item.recorded(r)).map((item) => item.label);
+}
+
+export { hasCriticalFinding, hasAnyAbnormalFinding, hasOnlyMinorFinding, classifyResult, gradeSeverity, gradeCompleteness, missingForConclusion, gradeFollowUp };

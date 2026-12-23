@@ -11,7 +11,7 @@ CREATE TABLE chronic_obstructive_pulmonary_disease_review.chronic_obstructive_pu
     chronic_obstructive_pulmonary_disease_review_grade_id UUID NOT NULL
         REFERENCES chronic_obstructive_pulmonary_disease_review.chronic_obstructive_pulmonary_disease_review_grade(id) ON DELETE CASCADE,
 
-    rule_id VARCHAR(40) NOT NULL,
+    rule_id VARCHAR(80) NOT NULL,
     section VARCHAR(20) NOT NULL DEFAULT ''
         CHECK (section IN ('gold', 'symptom', 'exacerbation', 'abe', 'completeness', '')),
     category VARCHAR(50) NOT NULL DEFAULT '',

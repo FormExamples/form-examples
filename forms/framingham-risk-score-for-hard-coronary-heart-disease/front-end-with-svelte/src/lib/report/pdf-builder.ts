@@ -32,14 +32,17 @@ export function buildPdfDocument(
     content: [
       // Title & risk
       {
-        text: `${result.tenYearRiskPercent.toFixed(1)} %`,
+        text:
+          result.tenYearRiskPercent === null
+            ? 'Not calculated'
+            : `${result.tenYearRiskPercent.toFixed(1)} %`,
         fontSize: 28,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 2]
       },
       {
-        text: riskLevelLabel(result.riskCategory),
+        text: riskLevelLabel(result.riskCategory, result.provisional),
         fontSize: 14,
         alignment: 'center',
         color: '#4b5563',

@@ -103,15 +103,12 @@
     );
 
     function handleSubmit(event: SubmitEvent) {
-        if (event.defaultPrevented) return;
         event.preventDefault();
         if (closeOnSubmit) editing = false;
         onsubmit?.(event);
     }
 
-    function handleKeydown(event: KeyboardEvent & { currentTarget: HTMLFormElement }) {
-        restProps.onkeydown?.(event);
-        if (event.isComposing || event.keyCode === 229) return;
+    function handleKeydown(event: KeyboardEvent) {
         if (event.key === "Escape" && !event.defaultPrevented) {
             event.preventDefault();
             editing = false;
@@ -127,8 +124,8 @@
         aria-label={label}
         tabindex="-1"
         onsubmit={handleSubmit}
-        {...restProps}
         onkeydown={handleKeydown}
+        {...restProps}
     >
         {@render children?.()}
     </form>

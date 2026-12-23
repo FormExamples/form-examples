@@ -61,18 +61,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:rockall-score-for-upper-gastrointestinal-bleeding",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:rockall-score-for-upper-gastrointestinal-bleeding",
                   "code": "name",
                   "display": "Name"
                 }
@@ -298,7 +286,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Rockall Score For Upper Gastrointestinal Bleeding grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Age Points: 45; Shock Points: 1; Comorbidity Points: 1; Clinical Score: 5; Diagnosis Points: 1; Stigmata Points: 1; Full Score: 5; Risk Band: low"
+        "summary": "Age Points: 45; Shock Points: 1; Comorbidity Points: 1; Clinical Score: 5; Diagnosis Points: 1; Stigmata Points: 1; Full Score: 5; Risk Band: low"
       }
     },
     {

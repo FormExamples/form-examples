@@ -11,7 +11,7 @@ import type { AssessmentData, InstrumentForm, Items, ZaritItem } from './types';
  * over the active item set:
  *
  *   - ZBI-22 (full):  all twenty-two items                     -> total 0..88
- *   - ZBI-12 (short): items 1,2,3,6,9,10,11,12,17,20,21,22     -> total 0..48
+ *   - ZBI-12 (short): items 2,3,5,6,9,10,11,12,17,19,20,21     -> total 0..48
  *
  * The remaining ten items may still be recorded on the short form, but they do
  * not contribute to the ZBI-12 total. Rows here mirror the
@@ -19,8 +19,8 @@ import type { AssessmentData, InstrumentForm, Items, ZaritItem } from './types';
  * the standard Zarit, Reeves & Bach-Peterson (1980) instrument.
  */
 
-/** The 12-item short-form subset (spec §3 / §4). */
-export const SHORT_FORM_ITEMS = [1, 2, 3, 6, 9, 10, 11, 12, 17, 20, 21, 22];
+/** The 12-item short form of Bédard et al. (2001). It leaves out the global item 22. */
+export const SHORT_FORM_ITEMS = [2, 3, 5, 6, 9, 10, 11, 12, 17, 19, 20, 21];
 
 /** The five-point frequency response scale shared by every item. */
 export const RESPONSE_SCALE = [

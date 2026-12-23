@@ -1,4 +1,4 @@
-import type { DassRule } from './types';
+import type { AssessmentData, DassRule } from './types';
 
 /**
  * DASS-21 (Depression Anxiety Stress Scales — 21 item) rules.
@@ -169,3 +169,14 @@ export const dass21Rules: DassRule[] = [
     evaluate: (d) => d.dassStress.item18TouchyEasily
   }
 ];
+
+/** DASS-21 questions with no answer, grouped by subscale: "depression items 3, 5". */
+export function unansweredDassItems(data: AssessmentData): string[] {
+  return ['depression', 'anxiety', 'stress'].flatMap((subscale) => {
+    const items = dass21Rules
+      .filter((rule) => rule.subscale === subscale && rule.evaluate(data) === null)
+      .map((rule) => rule.itemNumber);
+    if (items.length === 0) return [];
+    return [`${subscale} item${items.length === 1 ? '' : 's'} ${items.join(', ')}`];
+  });
+}

@@ -39,7 +39,14 @@ export function riskLevelLabel(level: RiskLevel): string {
       return 'High Risk';
     case 'very-high':
       return 'Very High Risk';
+    default:
+      return 'Incomplete';
   }
+}
+
+/** Risk level for display; "At least" while an unanswered question could raise it. */
+export function riskLevelDisplay(result: { riskLevel: RiskLevel; provisional: boolean }): string {
+  return `${result.provisional ? 'At least ' : ''}${riskLevelLabel(result.riskLevel)}`;
 }
 
 /** Risk score label for display. */
@@ -60,6 +67,8 @@ export function riskScoreColor(score: number): string {
       return 'bg-warning text-warning-content border-warning';
     case 'very-high':
       return 'bg-error text-error-content border-error';
+    default:
+      return 'bg-base-300 text-base-content border-base-300';
   }
 }
 

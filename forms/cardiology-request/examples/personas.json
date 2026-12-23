@@ -9,7 +9,7 @@
       "state": {
         "clinician": {
           "clinicianName": "Dr Sarah Ellison",
-          "clinicianRole": "general-practitioner",
+          "clinicianRole": "gp",
           "registrationBody": "GMC",
           "registrationNumber": "6543210",
           "requesterContact": "s.ellison@example.nhs.uk",
@@ -28,7 +28,7 @@
           "referralReason": "palpitations",
           "clinicalQuestion": "Intermittent palpitations with documented ectopy — does this need EP assessment or reassurance?",
           "relevantHistory": "Six months of brief self-terminating palpitations. No syncope. Normal thyroid function.",
-          "setting": "primary-care"
+          "setting": "community"
         },
         "symptoms": {
           "symptomChestPain": false,
@@ -45,8 +45,8 @@
           "newOnsetHeartFailure": false,
           "ecgDone": true,
           "ecgFindings": "Sinus rhythm, occasional ventricular ectopics",
-          "troponinStatus": "",
-          "bnpStatus": ""
+          "troponinStatus": "not-done",
+          "bnpStatus": "not-done"
         },
         "history": {
           "knownCoronaryArteryDisease": false,
@@ -71,7 +71,8 @@
         "triageTier": "routine",
         "targetTimeframe": "Within 6 weeks",
         "recommendation": "accept",
-        "recommendationLabel": "Accept and book",
+        "provisional": false,
+        "missingItems": [],
         "firedRules": [
           {
             "ruleId": "R-APPROP-PALPITATIONS-IDEAL",
@@ -82,14 +83,14 @@
           {
             "ruleId": "R-SAFETY-OK",
             "axis": "safety",
-            "category": "red-flag",
+            "category": "no-red-flag",
             "description": "No acute red flag detected from the safety screen."
           },
           {
             "ruleId": "R-TRIAGE-REQUESTED",
             "axis": "triage",
             "category": "requested",
-            "description": "No red flags; triage follows the requested urgency (routine)."
+            "description": "The referrer requested routine review; the tier is not set below it."
           }
         ],
         "flags": []
@@ -101,7 +102,7 @@
       "state": {
         "clinician": {
           "clinicianName": "Dr Marcus Boateng",
-          "clinicianRole": "general-practitioner",
+          "clinicianRole": "gp",
           "registrationBody": "GMC",
           "registrationNumber": "7100223",
           "requesterContact": "m.boateng@example.nhs.uk",
@@ -120,7 +121,7 @@
           "referralReason": "chest-pain",
           "clinicalQuestion": "New exertional chest tightness, relieved by rest — please assess for stable angina.",
           "relevantHistory": "Type 2 diabetes, ex-smoker (30 pack-years). Symptoms for 3 weeks on moderate exertion.",
-          "setting": "primary-care"
+          "setting": "community"
         },
         "symptoms": {
           "symptomChestPain": true,
@@ -158,12 +159,15 @@
       },
       "expected": {
         "appropriatenessBand": "usually-appropriate",
-        "safetyBand": "caution",
+        "safetyBand": "red-flag",
         "completenessPercent": 100,
         "triageTier": "urgent",
         "targetTimeframe": "Within 2 weeks",
         "recommendation": "accept",
-        "recommendationLabel": "Accept and book",
+        "provisional": true,
+        "missingItems": [
+          "BNP / NT-proBNP status"
+        ],
         "firedRules": [
           {
             "ruleId": "R-APPROP-CHEST-PAIN-IDEAL",
@@ -174,14 +178,20 @@
           {
             "ruleId": "R-SAFETY-TYPICAL-ANGINA",
             "axis": "safety",
-            "category": "red-flag",
-            "description": "Typical-angina chest pain — expedite rapid-access chest-pain assessment."
+            "category": "red-flag-chest-pain",
+            "description": "Typical-angina chest pain — vet for urgent rather than routine review."
           },
           {
             "ruleId": "R-TRIAGE-TYPICAL-ANGINA",
             "axis": "triage",
             "category": "red-flag",
             "description": "Typical-angina chest pain — expedited rapid-access chest-pain assessment."
+          },
+          {
+            "ruleId": "R-TRIAGE-REQUESTED",
+            "axis": "triage",
+            "category": "requested",
+            "description": "The referrer requested urgent review; the tier is not set below it."
           }
         ],
         "flags": [
@@ -191,6 +201,13 @@
             "priority": "medium",
             "description": "Typical-angina chest pain reported.",
             "suggestedAction": "Expedite rapid-access chest-pain assessment (NICE CG95)."
+          },
+          {
+            "flagId": "F-INCOMPLETE-SCREEN-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Safety screen incomplete: BNP / NT-proBNP status not answered.",
+            "suggestedAction": "Answer these before treating the referral as safe or routine."
           }
         ]
       }
@@ -263,7 +280,11 @@
         "triageTier": "emergency",
         "targetTimeframe": "Same day / immediate",
         "recommendation": "accept",
-        "recommendationLabel": "Accept and book",
+        "provisional": true,
+        "missingItems": [
+          "BNP / NT-proBNP status",
+          "requested urgency"
+        ],
         "firedRules": [
           {
             "ruleId": "R-APPROP-CHEST-PAIN-PLAUSIBLE",
@@ -274,13 +295,13 @@
           {
             "ruleId": "R-SAFETY-SUSPECTED-ACS",
             "axis": "safety",
-            "category": "red-flag",
+            "category": "suspected-acs",
             "description": "Suspected acute coronary syndrome — divert to the emergency ACS pathway, not a routine cardiology referral."
           },
           {
             "ruleId": "R-SAFETY-ELEVATED-TROPONIN",
             "axis": "safety",
-            "category": "red-flag",
+            "category": "elevated-troponin",
             "description": "Elevated troponin — treat as possible acute coronary syndrome until excluded."
           },
           {
@@ -304,7 +325,7 @@
           {
             "ruleId": "R-TRIAGE-SUSPECTED-ACS",
             "axis": "triage",
-            "category": "red-flag",
+            "category": "suspected-acs",
             "description": "Suspected acute coronary syndrome — emergency pathway, do not wait for routine clinic."
           }
         ],
@@ -314,7 +335,7 @@
             "category": "suspected-acs",
             "priority": "high",
             "description": "Suspected acute coronary syndrome (red flag or elevated troponin).",
-            "suggestedAction": "Divert to the emergency ACS pathway; do not wait for a routine cardiology clinic."
+            "suggestedAction": "Divert to the emergency ACS pathway now; do not wait for a routine cardiology clinic."
           },
           {
             "flagId": "F-MISSING-CLINICAL-QUESTION-001",
@@ -322,6 +343,205 @@
             "priority": "medium",
             "description": "No specific clinical question recorded.",
             "suggestedAction": "Query the referrer for the specific question the cardiology team should answer."
+          },
+          {
+            "flagId": "F-INCOMPLETE-SCREEN-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Safety screen incomplete: BNP / NT-proBNP status, requested urgency not answered.",
+            "suggestedAction": "Answer these before treating the referral as safe or routine."
+          }
+        ]
+      }
+    },
+    {
+      "name": "published-ng106-raised-nt-probnp",
+      "description": "NICE NG106: suspected heart failure with NT-proBNP above 2,000 ng/L is seen within 2 weeks. The referrer asked for a routine review and ticked no red flag. Expect caution, urgent, within 2 weeks, from the BNP rules alone.",
+      "state": {
+        "clinician": {
+          "clinicianName": "Dr Sarah Ellison",
+          "clinicianRole": "gp",
+          "registrationBody": "GMC",
+          "registrationNumber": "6543210",
+          "requesterContact": "s.ellison@example.nhs.uk",
+          "supervisingConsultant": "",
+          "siteName": "Riverbank Medical Practice",
+          "referralDate": "2026-08-20"
+        },
+        "patient": {
+          "firstName": "Alan",
+          "lastName": "Whitfield",
+          "dateOfBirth": "1962-04-09",
+          "nhsNumber": "943 476 5922"
+        },
+        "request": {
+          "requestedService": "heart-failure",
+          "referralReason": "heart-failure-symptoms",
+          "clinicalQuestion": "NT-proBNP 2,600 ng/L with ankle swelling. Heart failure?",
+          "relevantHistory": "Six weeks of ankle swelling.",
+          "setting": "community"
+        },
+        "symptoms": {
+          "symptomChestPain": false,
+          "chestPainCharacter": "",
+          "symptomBreathlessness": false,
+          "nyhaClass": "",
+          "symptomPalpitations": false,
+          "symptomSyncope": false,
+          "symptomOedema": true
+        },
+        "redFlags": {
+          "suspectedAcs": false,
+          "exertionalSyncope": false,
+          "newOnsetHeartFailure": false,
+          "ecgDone": true,
+          "ecgFindings": "Sinus rhythm",
+          "troponinStatus": "not-done",
+          "bnpStatus": "elevated"
+        },
+        "history": {
+          "knownCoronaryArteryDisease": false,
+          "previousMi": false,
+          "heartFailure": false,
+          "valveDisease": false,
+          "arrhythmia": false,
+          "hypertension": true,
+          "diabetes": false,
+          "currentMedications": "Amlodipine 5 mg od"
+        },
+        "triage": {
+          "urgency": "routine",
+          "requestedByDate": "",
+          "notes": ""
+        }
+      },
+      "expected": {
+        "appropriatenessBand": "usually-appropriate",
+        "safetyBand": "caution",
+        "completenessPercent": 100,
+        "triageTier": "urgent",
+        "targetTimeframe": "Within 2 weeks",
+        "recommendation": "accept",
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "ruleId": "R-APPROP-HEART-FAILURE-SYMPTOMS-IDEAL",
+            "axis": "appropriateness",
+            "category": "heart-failure-symptoms",
+            "description": "Requested heart-failure is the recommended service for \"heart-failure-symptoms\"."
+          },
+          {
+            "ruleId": "R-SAFETY-ELEVATED-BNP",
+            "axis": "safety",
+            "category": "acuity-signal",
+            "description": "Elevated BNP / NT-proBNP — supports heart failure; expedite the heart-failure pathway."
+          },
+          {
+            "ruleId": "R-TRIAGE-NEW-ONSET-HEART-FAILURE",
+            "axis": "triage",
+            "category": "red-flag",
+            "description": "New-onset heart failure or elevated BNP — urgent heart-failure assessment per NICE NG106."
+          }
+        ],
+        "flags": []
+      }
+    },
+    {
+      "name": "partly-answered-screen",
+      "description": "The routine palpitations referral with breathlessness ticked, and NYHA class, troponin status and requested urgency left blank. Expect no safety band or triage tier, 93% complete, query-referrer, and F-INCOMPLETE-SCREEN-001.",
+      "state": {
+        "clinician": {
+          "clinicianName": "Dr Sarah Ellison",
+          "clinicianRole": "gp",
+          "registrationBody": "GMC",
+          "registrationNumber": "6543210",
+          "requesterContact": "s.ellison@example.nhs.uk",
+          "supervisingConsultant": "",
+          "siteName": "Riverbank Medical Practice",
+          "referralDate": "2026-08-20"
+        },
+        "patient": {
+          "firstName": "Alan",
+          "lastName": "Whitfield",
+          "dateOfBirth": "1962-04-09",
+          "nhsNumber": "943 476 5922"
+        },
+        "request": {
+          "requestedService": "arrhythmia-ep",
+          "referralReason": "palpitations",
+          "clinicalQuestion": "Intermittent palpitations with documented ectopy — does this need EP assessment or reassurance?",
+          "relevantHistory": "Six months of brief self-terminating palpitations. No syncope. Normal thyroid function.",
+          "setting": "community"
+        },
+        "symptoms": {
+          "symptomChestPain": false,
+          "chestPainCharacter": "",
+          "symptomBreathlessness": true,
+          "nyhaClass": "",
+          "symptomPalpitations": true,
+          "symptomSyncope": false,
+          "symptomOedema": false
+        },
+        "redFlags": {
+          "suspectedAcs": false,
+          "exertionalSyncope": false,
+          "newOnsetHeartFailure": false,
+          "ecgDone": true,
+          "ecgFindings": "Sinus rhythm, occasional ventricular ectopics",
+          "troponinStatus": "",
+          "bnpStatus": "not-done"
+        },
+        "history": {
+          "knownCoronaryArteryDisease": false,
+          "previousMi": false,
+          "heartFailure": false,
+          "valveDisease": false,
+          "arrhythmia": false,
+          "hypertension": true,
+          "diabetes": false,
+          "currentMedications": "Amlodipine 5 mg od"
+        },
+        "triage": {
+          "urgency": "",
+          "requestedByDate": "",
+          "notes": ""
+        }
+      },
+      "expected": {
+        "appropriatenessBand": "usually-appropriate",
+        "safetyBand": "",
+        "completenessPercent": 93,
+        "triageTier": "",
+        "targetTimeframe": "",
+        "recommendation": "query-referrer",
+        "provisional": true,
+        "missingItems": [
+          "troponin status",
+          "NYHA class",
+          "requested urgency"
+        ],
+        "firedRules": [
+          {
+            "ruleId": "R-APPROP-PALPITATIONS-IDEAL",
+            "axis": "appropriateness",
+            "category": "palpitations",
+            "description": "Requested arrhythmia-ep is the recommended service for \"palpitations\"."
+          },
+          {
+            "ruleId": "R-COMPLETE-URGENCY",
+            "axis": "completeness",
+            "category": "missing-field",
+            "description": "Missing requested urgency."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-INCOMPLETE-SCREEN-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Safety screen incomplete: troponin status, NYHA class, requested urgency not answered.",
+            "suggestedAction": "Answer these before treating the referral as safe or routine."
           }
         ]
       }

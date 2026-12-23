@@ -53,14 +53,14 @@
       id: 'hearingLossGrade',
       header: 'WHO hearing grade',
       sortable: true,
-      format: fmt((v: HearingLossGrade) => hearingLossGradeShort(v))
+      format: (v) => hearingLossGradeShort(v as HearingLossGrade)
     },
-    { id: 'dhiTotal', header: 'DHI', sortable: true },
+    { id: 'dhiTotal', header: 'DHI', sortable: true, format: (v) => String(v ?? 'Incomplete') },
     {
       id: 'dhiHandicapLevel',
       header: 'DHI handicap',
       sortable: true,
-      format: fmt((v: DhiHandicapLevel) => dhiHandicapShort(v))
+      format: (v) => dhiHandicapShort(v as DhiHandicapLevel)
     },
     {
       id: 'vestibularFlag',

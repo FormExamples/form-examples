@@ -4,9 +4,9 @@
   "flagsHint": "detectFlaggedIssues",
   "flagsArgs": [
     "state",
-    "result.totalScore"
+    "result"
   ],
-  "note": "Realistic filled-in states in the HAS-BLED Score engine's shape. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`. Flags: this is a split engine, so the detector is pinned as expected.flaggedIssues via flagsHint \"detectFlaggedIssues\" with flagsArgs [\"state\",\"result.totalScore\"], mirroring form-app.js's call detectFlaggedIssues(state, grade.totalScore); the wall clock is frozen at the oracle's default while grading.",
+  "note": "Realistic filled-in states in the HAS-BLED Score engine's shape. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`. Flags: this is a split engine, so the detector is pinned as expected.flaggedIssues via flagsHint \"detectFlaggedIssues\" with flagsArgs [\"state\",\"result\"], mirroring form-app.js's call detectFlaggedIssues(state, grade); the wall clock is frozen at the oracle's default while grading.",
   "personas": [
     {
       "name": "low-risk",
@@ -60,6 +60,9 @@
         "drugsPoints": 0,
         "alcoholPoints": 0,
         "totalScore": 0,
+        "minimumScore": 0,
+        "complete": true,
+        "provisional": false,
         "riskBand": "low",
         "modifiableFactors": "",
         "firedCriteria": [
@@ -126,6 +129,9 @@
         "drugsPoints": 0,
         "alcoholPoints": 0,
         "totalScore": 2,
+        "minimumScore": 2,
+        "complete": true,
+        "provisional": false,
         "riskBand": "moderate",
         "modifiableFactors": "uncontrolled hypertension (SBP > 160 mmHg)",
         "firedCriteria": [
@@ -214,6 +220,9 @@
         "drugsPoints": 1,
         "alcoholPoints": 1,
         "totalScore": 9,
+        "minimumScore": 9,
+        "complete": true,
+        "provisional": false,
         "riskBand": "high",
         "modifiableFactors": "uncontrolled hypertension (SBP > 160 mmHg); labile INR / time in therapeutic range < 60%; concomitant antiplatelets or NSAIDs; alcohol >= 8 units per week",
         "firedCriteria": [
@@ -323,6 +332,278 @@
             "priority": "medium",
             "description": "Alcohol 12 units per week (>= 8) — a correctable bleeding-risk factor",
             "suggestedAction": "Offer alcohol-reduction advice and support to lower bleeding risk."
+          }
+        ]
+      }
+    },
+    {
+      "name": "worked-case-score-4",
+      "description": "Worked by hand from the published table: age 72 (1), systolic pressure over 160 mmHg (1), previous stroke (1), aspirin (1); no other criterion = 4, high risk.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "",
+          "assessedAt": "",
+          "careSetting": "",
+          "anticoagulationStatus": "",
+          "chaDsVascScore": null
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageYears": 72,
+          "sex": "male"
+        },
+        "hypertension": {
+          "hypertensionUncontrolled": "yes"
+        },
+        "organFunction": {
+          "abnormalRenalFunction": "no",
+          "abnormalLiverFunction": "no"
+        },
+        "stroke": {
+          "strokeHistory": "yes"
+        },
+        "bleeding": {
+          "bleedingHistory": "no"
+        },
+        "labileInr": {
+          "labileInr": "no"
+        },
+        "drugsAlcohol": {
+          "antiplateletOrNsaid": "yes",
+          "alcoholUnitsPerWeek": 2
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "hypertensionPoints": 1,
+        "renalPoints": 0,
+        "liverPoints": 0,
+        "strokePoints": 1,
+        "bleedingPoints": 0,
+        "labileInrPoints": 0,
+        "elderlyPoints": 1,
+        "drugsPoints": 1,
+        "alcoholPoints": 0,
+        "totalScore": 4,
+        "minimumScore": 4,
+        "complete": true,
+        "provisional": false,
+        "riskBand": "high",
+        "modifiableFactors": "uncontrolled hypertension (SBP > 160 mmHg); concomitant antiplatelets or NSAIDs",
+        "firedCriteria": [
+          {
+            "id": "R-HYPERTENSION-01",
+            "criterion": "hypertension",
+            "points": 1,
+            "category": "has-bled-criterion",
+            "description": "Uncontrolled hypertension — systolic blood pressure > 160 mmHg"
+          },
+          {
+            "id": "R-STROKE-01",
+            "criterion": "stroke",
+            "points": 1,
+            "category": "has-bled-criterion",
+            "description": "Previous stroke history"
+          },
+          {
+            "id": "R-ELDERLY-01",
+            "criterion": "elderly",
+            "points": 1,
+            "category": "has-bled-criterion",
+            "description": "Elderly — age > 65 years"
+          },
+          {
+            "id": "R-DRUGS-01",
+            "criterion": "drugs",
+            "points": 1,
+            "category": "has-bled-criterion",
+            "description": "Drugs — concomitant antiplatelet agents or NSAIDs"
+          },
+          {
+            "id": "R-BAND-01",
+            "criterion": "band",
+            "points": 0,
+            "category": "risk-band",
+            "description": "HAS-BLED >= 3 — higher estimated risk of major bleeding; high risk band"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-HIGH-BLEEDING-RISK-001",
+            "category": "high-bleeding-risk",
+            "priority": "high",
+            "description": "HAS-BLED score 4 of 9 (>= 3) — higher estimated risk of major bleeding",
+            "suggestedAction": "Not a contraindication to anticoagulation: exercise caution, review more frequently, correct modifiable factors, and weigh against the CHA2DS2-VASc stroke risk."
+          },
+          {
+            "id": "F-MODIFIABLE-HYPERTENSION-001",
+            "category": "modifiable-hypertension",
+            "priority": "medium",
+            "description": "Uncontrolled hypertension (systolic blood pressure > 160 mmHg) — a correctable bleeding-risk factor",
+            "suggestedAction": "Optimise blood-pressure control to reduce bleeding risk and re-score."
+          },
+          {
+            "id": "F-MODIFIABLE-DRUGS-001",
+            "category": "modifiable-drugs",
+            "priority": "medium",
+            "description": "Concomitant antiplatelet agents or NSAIDs — a correctable bleeding-risk factor",
+            "suggestedAction": "Review the need for concomitant antiplatelets or NSAIDs and stop where not essential."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-at-least-moderate",
+      "description": "Age 71 only (1 point): at least moderate; the other eight criteria are blank and may raise it.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "",
+          "assessedAt": "",
+          "careSetting": "",
+          "anticoagulationStatus": "",
+          "chaDsVascScore": null
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageYears": 71,
+          "sex": ""
+        },
+        "hypertension": {
+          "hypertensionUncontrolled": ""
+        },
+        "organFunction": {
+          "abnormalRenalFunction": "",
+          "abnormalLiverFunction": ""
+        },
+        "stroke": {
+          "strokeHistory": ""
+        },
+        "bleeding": {
+          "bleedingHistory": ""
+        },
+        "labileInr": {
+          "labileInr": ""
+        },
+        "drugsAlcohol": {
+          "antiplateletOrNsaid": "",
+          "alcoholUnitsPerWeek": null
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "hypertensionPoints": 0,
+        "renalPoints": 0,
+        "liverPoints": 0,
+        "strokePoints": 0,
+        "bleedingPoints": 0,
+        "labileInrPoints": 0,
+        "elderlyPoints": 1,
+        "drugsPoints": 0,
+        "alcoholPoints": 0,
+        "totalScore": null,
+        "minimumScore": 1,
+        "complete": false,
+        "provisional": true,
+        "riskBand": "moderate",
+        "modifiableFactors": "",
+        "firedCriteria": [
+          {
+            "id": "R-ELDERLY-01",
+            "criterion": "elderly",
+            "points": 1,
+            "category": "has-bled-criterion",
+            "description": "Elderly — age > 65 years"
+          },
+          {
+            "id": "R-BAND-01",
+            "criterion": "band",
+            "points": 0,
+            "category": "risk-band",
+            "description": "HAS-BLED 1 or more — at least moderate estimated bleeding risk; moderate risk band"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-ASSESSMENT-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing criterion input(s): hypertension, abnormal renal function, abnormal liver function, stroke history, bleeding history, labile INR, drugs (antiplatelets/NSAIDs), alcohol units per week — the score may understate risk",
+            "suggestedAction": "Record the missing item(s) and re-score."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-withheld",
+      "description": "Age 58, no hypertension and 4 units of alcohol a week, the rest blank: at least 0, which would be low, so the band is withheld.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "",
+          "assessedAt": "",
+          "careSetting": "",
+          "anticoagulationStatus": "",
+          "chaDsVascScore": null
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageYears": 58,
+          "sex": ""
+        },
+        "hypertension": {
+          "hypertensionUncontrolled": "no"
+        },
+        "organFunction": {
+          "abnormalRenalFunction": "",
+          "abnormalLiverFunction": ""
+        },
+        "stroke": {
+          "strokeHistory": ""
+        },
+        "bleeding": {
+          "bleedingHistory": ""
+        },
+        "labileInr": {
+          "labileInr": ""
+        },
+        "drugsAlcohol": {
+          "antiplateletOrNsaid": "",
+          "alcoholUnitsPerWeek": 4
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "hypertensionPoints": 0,
+        "renalPoints": 0,
+        "liverPoints": 0,
+        "strokePoints": 0,
+        "bleedingPoints": 0,
+        "labileInrPoints": 0,
+        "elderlyPoints": 0,
+        "drugsPoints": 0,
+        "alcoholPoints": 0,
+        "totalScore": null,
+        "minimumScore": 0,
+        "complete": false,
+        "provisional": false,
+        "riskBand": "",
+        "modifiableFactors": "",
+        "firedCriteria": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-ASSESSMENT-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing criterion input(s): abnormal renal function, abnormal liver function, stroke history, bleeding history, labile INR, drugs (antiplatelets/NSAIDs) — the risk band is withheld",
+            "suggestedAction": "Record the missing item(s) and re-score."
           }
         ]
       }

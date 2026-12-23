@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { calculateReview, gradeReview } from './structured-medication-review-grader';
+import { calculateSmrGrade, gradeReview } from './structured-medication-review-grader';
 import { detectFlaggedIssues } from './flagged-issues';
 import type { Medicine, ReviewData } from './types';
 
@@ -73,16 +73,18 @@ function createCompleteReview(): ReviewData {
 
 describe('structured-medication-review grading engine', () => {
   it('a blank review is incomplete with zero counts', () => {
-    const r = calculateReview(createDefaultReview());
+    const r = calculateSmrGrade(createDefaultReview());
     expect(r.reviewStatus).toBe('incomplete');
     expect(r.medicineCount).toBe(0);
     expect(r.regularMedicineCount).toBe(0);
     expect(r.anticholinergicBurdenScore).toBe(0);
-    expect(r.polypharmacyBand).toBe('none');
+    expect(r.polypharmacyBand).toBe('');
+    expect(r.anticholinergicBand).toBe('');
+    expect(r.burdenBand).toBe('');
   });
 
   it('grades a fully-documented review complete', () => {
-    const r = calculateReview(createCompleteReview());
+    const r = calculateSmrGrade(createCompleteReview());
     expect(r.reviewStatus).toBe('complete');
     expect(r.medicineCount).toBe(2);
     expect(r.regularMedicineCount).toBe(2);
@@ -91,44 +93,44 @@ describe('structured-medication-review grading engine', () => {
   it('a medicine without an indication keeps the review incomplete', () => {
     const d = createCompleteReview();
     d.medicines[0].indication = '';
-    expect(calculateReview(d).reviewStatus).toBe('incomplete');
+    expect(calculateSmrGrade(d).reviewStatus).toBe('incomplete');
   });
 
   it('an unknown adherence keeps the review incomplete', () => {
     const d = createCompleteReview();
     d.medicines[0].adherence = 'unknown';
-    expect(calculateReview(d).reviewStatus).toBe('incomplete');
+    expect(calculateSmrGrade(d).reviewStatus).toBe('incomplete');
   });
 
   it('review left unmarked keeps the review incomplete', () => {
     const d = createCompleteReview();
     d.plan.reviewCompleted = 'no';
-    expect(calculateReview(d).reviewStatus).toBe('incomplete');
+    expect(calculateSmrGrade(d).reviewStatus).toBe('incomplete');
   });
 
   // Polypharmacy boundaries (4/5 and 9/10 regular medicines).
   it('bands 4 regular medicines as none', () => {
     const d = createCompleteReview();
     d.medicines = Array.from({ length: 4 }, () => medicine());
-    expect(calculateReview(d).polypharmacyBand).toBe('none');
+    expect(calculateSmrGrade(d).polypharmacyBand).toBe('none');
   });
 
   it('bands 5 regular medicines as polypharmacy', () => {
     const d = createCompleteReview();
     d.medicines = Array.from({ length: 5 }, () => medicine());
-    expect(calculateReview(d).polypharmacyBand).toBe('polypharmacy');
+    expect(calculateSmrGrade(d).polypharmacyBand).toBe('polypharmacy');
   });
 
   it('bands 9 regular medicines as polypharmacy', () => {
     const d = createCompleteReview();
     d.medicines = Array.from({ length: 9 }, () => medicine());
-    expect(calculateReview(d).polypharmacyBand).toBe('polypharmacy');
+    expect(calculateSmrGrade(d).polypharmacyBand).toBe('polypharmacy');
   });
 
   it('bands 10 regular medicines as hyperpolypharmacy', () => {
     const d = createCompleteReview();
     d.medicines = Array.from({ length: 10 }, () => medicine());
-    const r = calculateReview(d);
+    const r = calculateSmrGrade(d);
     expect(r.polypharmacyBand).toBe('hyperpolypharmacy');
     expect(r.burdenBand).toBe('high');
   });
@@ -139,7 +141,7 @@ describe('structured-medication-review grading engine', () => {
       ...Array.from({ length: 4 }, () => medicine()),
       ...Array.from({ length: 3 }, () => medicine({ isRegular: 'no' }))
     ];
-    const r = calculateReview(d);
+    const r = calculateSmrGrade(d);
     expect(r.medicineCount).toBe(7);
     expect(r.regularMedicineCount).toBe(4);
     expect(r.polypharmacyBand).toBe('none');
@@ -152,7 +154,7 @@ describe('structured-medication-review grading engine', () => {
       medicine({ anticholinergicBurdenPoints: 1 }),
       medicine({ anticholinergicBurdenPoints: 1 })
     ];
-    const r = calculateReview(d);
+    const r = calculateSmrGrade(d);
     expect(r.anticholinergicBurdenScore).toBe(2);
     expect(r.anticholinergicBand).toBe('low');
   });
@@ -160,7 +162,7 @@ describe('structured-medication-review grading engine', () => {
   it('bands ACB sum of 3 as significant and burden high', () => {
     const d = createCompleteReview();
     d.medicines = [medicine({ anticholinergicBurdenPoints: 3 })];
-    const r = calculateReview(d);
+    const r = calculateSmrGrade(d);
     expect(r.anticholinergicBurdenScore).toBe(3);
     expect(r.anticholinergicBand).toBe('significant');
     expect(r.burdenBand).toBe('high');
@@ -172,13 +174,13 @@ describe('structured-medication-review grading engine', () => {
       medicine({ anticholinergicBurdenPoints: null }),
       medicine({ anticholinergicBurdenPoints: 2 })
     ];
-    expect(calculateReview(d).anticholinergicBurdenScore).toBe(2);
+    expect(calculateSmrGrade(d).anticholinergicBurdenScore).toBe(2);
   });
 
   it('composite burden is moderate for 5 regular medicines with low ACB', () => {
     const d = createCompleteReview();
     d.medicines = Array.from({ length: 5 }, () => medicine({ anticholinergicBurdenPoints: 0 }));
-    expect(calculateReview(d).burdenBand).toBe('moderate');
+    expect(calculateSmrGrade(d).burdenBand).toBe('moderate');
   });
 
   it('collects STOPP and START flags per medicine', () => {
@@ -187,7 +189,7 @@ describe('structured-medication-review grading engine', () => {
       medicine({ stoppCriterion: 'STOPP D5 — TCA with dementia' }),
       medicine({ startCriterion: 'START A6 — statin in diabetes' })
     ];
-    const r = calculateReview(d);
+    const r = calculateSmrGrade(d);
     expect(r.stopFlags).toHaveLength(1);
     expect(r.startFlags).toHaveLength(1);
   });
@@ -196,42 +198,42 @@ describe('structured-medication-review grading engine', () => {
 describe('structured-medication-review flag detection', () => {
   it('raises no flags for a complete, clean review', () => {
     const d = createCompleteReview();
-    const grade = calculateReview(d);
+    const grade = calculateSmrGrade(d);
     expect(detectFlaggedIssues(d, grade)).toHaveLength(0);
   });
 
   it('raises high-acb when the ACB sum is 3 or more', () => {
     const d = createCompleteReview();
     d.medicines = [medicine({ anticholinergicBurdenPoints: 3 })];
-    const flags = detectFlaggedIssues(d, calculateReview(d));
+    const flags = detectFlaggedIssues(d, calculateSmrGrade(d));
     expect(flags.some((f) => f.id === 'F-HIGH-ACB-001')).toBe(true);
   });
 
   it('raises a STOPP-trigger flag', () => {
     const d = createCompleteReview();
     d.medicines = [medicine({ stoppCriterion: 'STOPP D5' })];
-    const flags = detectFlaggedIssues(d, calculateReview(d));
+    const flags = detectFlaggedIssues(d, calculateSmrGrade(d));
     expect(flags.some((f) => f.id === 'F-STOPP-TRIGGER-001')).toBe(true);
   });
 
   it('raises a missing-monitoring flag when monitoring is not up to date', () => {
     const d = createCompleteReview();
     d.medicines = [medicine({ monitoringRequired: 'yes', monitoringUpToDate: 'no' })];
-    const flags = detectFlaggedIssues(d, calculateReview(d));
+    const flags = detectFlaggedIssues(d, calculateSmrGrade(d));
     expect(flags.some((f) => f.id === 'F-MISSING-MONITORING-001')).toBe(true);
   });
 
   it('raises a missing-monitoring flag when there are overdue items', () => {
     const d = createCompleteReview();
     d.monitoring.overdueMonitoringCount = 2;
-    const flags = detectFlaggedIssues(d, calculateReview(d));
+    const flags = detectFlaggedIssues(d, calculateSmrGrade(d));
     expect(flags.some((f) => f.id === 'F-MISSING-MONITORING-001')).toBe(true);
   });
 
   it('raises an adherence-concern flag for partial/poor adherence', () => {
     const d = createCompleteReview();
     d.medicines = [medicine({ adherence: 'poor' })];
-    const flags = detectFlaggedIssues(d, calculateReview(d));
+    const flags = detectFlaggedIssues(d, calculateSmrGrade(d));
     expect(flags.some((f) => f.id === 'F-ADHERENCE-CONCERN-001')).toBe(true);
   });
 
@@ -246,20 +248,20 @@ describe('structured-medication-review flag detection', () => {
         indicationRecorded: 'no'
       })
     ];
-    const flags = detectFlaggedIssues(d, calculateReview(d));
+    const flags = detectFlaggedIssues(d, calculateSmrGrade(d));
     expect(flags.some((f) => f.id === 'F-HIGH-RISK-NO-INDICATION-001')).toBe(true);
   });
 
   it('raises an incomplete flag for an incomplete review', () => {
     const d = createDefaultReview();
-    const flags = detectFlaggedIssues(d, calculateReview(d));
+    const flags = detectFlaggedIssues(d, calculateSmrGrade(d));
     expect(flags.some((f) => f.id === 'F-INCOMPLETE-001')).toBe(true);
   });
 
   it('sorts flags by priority (high first)', () => {
     const d = createDefaultReview();
     d.medicines = [medicine({ anticholinergicBurdenPoints: 3, adherence: 'poor' })];
-    const flags = detectFlaggedIssues(d, calculateReview(d));
+    const flags = detectFlaggedIssues(d, calculateSmrGrade(d));
     const order: Record<string, number> = { high: 0, medium: 1, low: 2 };
     const priorities = flags.map((f) => f.priority);
     const sorted = [...priorities].sort((a, b) => order[a] - order[b]);
@@ -270,5 +272,32 @@ describe('structured-medication-review flag detection', () => {
     const r = gradeReview(createCompleteReview());
     expect(Array.isArray(r.flaggedIssues)).toBe(true);
     expect(typeof r.timestamp).toBe('string');
+  });
+});
+
+describe('missing medicine answers', () => {
+  it('withholds the low bands while a medicine has no anticholinergic points', () => {
+    const d = createCompleteReview();
+    d.medicines[0].anticholinergicBurdenPoints = null;
+    const r = calculateSmrGrade(d);
+    expect(r).toMatchObject({ polypharmacyBand: 'none', anticholinergicBand: '', burdenBand: '' });
+    expect(
+      detectFlaggedIssues(d, r).find((f) => f.id === 'F-BURDEN-INCOMPLETE-001')?.description
+    ).toBe('Not yet answered: anticholinergic points (Amlodipine)');
+  });
+
+  it('withholds "no polypharmacy" while a medicine is not marked regular or not', () => {
+    const d = createCompleteReview();
+    d.medicines[1].isRegular = '';
+    expect(calculateSmrGrade(d)).toMatchObject({ polypharmacyBand: '', burdenBand: '' });
+  });
+
+  it('marks a moderate burden provisional, and a high one final', () => {
+    const d = createCompleteReview();
+    d.medicines = Array.from({ length: 5 }, () => medicine());
+    d.medicines[4].anticholinergicBurdenPoints = null;
+    expect(calculateSmrGrade(d)).toMatchObject({ burdenBand: 'moderate', provisional: true });
+    d.medicines[0].anticholinergicBurdenPoints = 3;
+    expect(calculateSmrGrade(d)).toMatchObject({ burdenBand: 'high', provisional: false });
   });
 });

@@ -4,15 +4,16 @@ A headless context menu that appears on demand (typically right-click or long-pr
 
 ## What it is
 
-The menu stays mounted as a `popover="auto"` with a `hidden` fallback. Provide a visible way to reach the same actions by keyboard and touch.
+ContextMenu renders `<div role="menu" aria-label={label}>` conditionally (`{#if open}`) and wires up keyboard handling for ArrowUp/ArrowDown (wrapping), Home/End, and Escape (closes the menu). When the menu opens, an `$effect` moves focus to the first element with `role="menuitem"`.
 
 Consumers trigger opening via their own `contextmenu` event handler and provide menu items as children.
 
 ## What it does
 
-- Focuses the first available item on open, or the menu itself if no item can take focus.
+- Renders a `role="menu"` container when `open` is true.
+- Focuses the first `[role="menuitem"]` on open.
 - Navigates between menu items with arrow keys (wraps), Home/End.
-- Closes on Escape, Tab, an outside press, or a choice. Calling `preventDefault()` on a menu click keeps it open.
+- Closes on Escape (sets `open = false`).
 
 ## When to use it
 
@@ -54,13 +55,7 @@ Control `open` from your `oncontextmenu` handler on the trigger element. Provide
   }
 </script>
 
-<button
-  type="button"
-  aria-haspopup="menu"
-  aria-expanded={open}
-  onclick={() => (open = true)}
-  oncontextmenu={openMenu}>Actions</button
->
+<div oncontextmenu={openMenu}>Right-click here</div>
 
 <ContextMenu
   label="Actions"
@@ -141,7 +136,7 @@ Control `open` from your `oncontextmenu` handler on the trigger element. Provide
 
 - `role="menu"` with `aria-label` names the menu container.
 - Keyboard: ArrowDown/ArrowUp move focus (wrapping), Home/End jump, a letter moves to the next item that starts with it, Escape closes, and Tab closes and goes on from what opened it. A disabled or hidden item is skipped and never runs.
-- Keep a visible trigger available alongside the context menu gesture.
+- Focus is placed on the first menu item when opened.
 - Consumers should add `aria-disabled="true"` to disabled items.
 
 ## Related components

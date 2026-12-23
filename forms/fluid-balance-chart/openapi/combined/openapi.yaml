@@ -2166,10 +2166,12 @@ components:
           - oliguria
           - anuria
           - incomplete-recording
+          - fluid-overload-risk
+          - dehydration-hypovolaemia
           - other
           - ''
           description: 'Flag category: fluid-overload, dehydration, oliguria, anuria, incomplete-recording,
-            or other.'
+            fluid-overload-risk, dehydration-hypovolaemia, or other.'
         priority:
           type: string
           enum:

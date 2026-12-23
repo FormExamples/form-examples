@@ -1702,6 +1702,10 @@ components:
         currentSkinDisease:
           type: boolean
           description: Whether the patient has active skin disease at the test site (e.g. eczema, dermographism).
+        screenComplete:
+          type: boolean
+          description: Every question behind the validity and safety band was asked; unticked ones do
+            not apply.
         urgency:
           type: string
           enum:
@@ -1743,6 +1747,7 @@ components:
       - onAntihistamines
       - onBetaBlocker
       - currentSkinDisease
+      - screenComplete
       - urgency
       - supervisingConsultant
       - requesterContact
@@ -1932,7 +1937,7 @@ components:
           description: Foreign key to the parent grade.
         ruleId:
           type: string
-          maxLength: 40
+          maxLength: 80
           description: Stable rule identifier (e.g. R-APPROP-FOOD-01).
         axis:
           type: string

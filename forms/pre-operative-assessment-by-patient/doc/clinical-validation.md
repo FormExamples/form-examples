@@ -4,7 +4,7 @@ This document provides test scenarios, expected outcomes, and procedures for val
 
 ## Validation Principles
 
-1. **Every rule must be independently testable.** Each of the 42 ASA rules should be testable in isolation by constructing a patient profile that triggers only that rule.
+1. **Every rule must be independently testable.** Each of the 43 ASA rules should be testable in isolation by constructing a patient profile that triggers only that rule.
 2. **Combination scenarios must be tested.** Real patients typically have multiple comorbidities; tests should verify that the maximum-grade algorithm works correctly.
 3. **Boundary conditions must be tested.** Values at the exact boundary of rule thresholds (e.g., BMI 30.0, age exactly 80) should be tested.
 4. **Negative testing is essential.** Healthy patient profiles must consistently return ASA I with zero fired rules.
@@ -27,7 +27,7 @@ pnpm exec vitest run
 | Controlled hypertension + mild asthma | ASA II, >= 2 fired rules |
 | COPD + uncontrolled diabetes + morbid obesity | ASA III, >= 3 fired rules |
 | Recent MI + NYHA IV heart failure | ASA IV |
-| All rule IDs are unique | 42 unique IDs |
+| All rule IDs are unique | 43 unique IDs |
 | Healthy patient flags | 0 flags |
 | Difficult airway flag | FLAG-AIRWAY-001 present |
 | Anaphylaxis allergy flag | High-priority allergy flag |
@@ -262,7 +262,7 @@ pnpm exec vitest run
 | BMI exactly 40.0 | 40.0 | Triggers OB-002 (BMI >= 40) |
 | Age exactly 80 | 80 | Does NOT trigger AG-001 (requires > 80) |
 | Age 81 | 81 | Triggers AG-001 |
-| MI 12 weeks ago | 12 | Does NOT trigger CV-004 (requires < 12) |
+| MI 12 weeks ago | 12 | Does NOT trigger CV-004 (requires < 12); triggers CV-011 |
 | MI 11 weeks ago | 11 | Triggers CV-004 |
 | METs exactly 4 | 4 | Does NOT trigger FC-001 (requires < 4) |
 | METs 3 | 3 | Triggers FC-001 |

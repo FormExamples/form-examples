@@ -317,7 +317,7 @@ components:
         rule_id:
           type: string
           maxLength: 20
-          description: Identifier of the rule that fired (e.g. MRC-001, COUGH-002, PFT-003).
+          description: Identifier of the rule that fired (MRC-GRADE-1 to MRC-GRADE-5).
         category:
           type: string
           maxLength: 100

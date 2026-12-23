@@ -6,6 +6,10 @@ notices, and staff training checklists. Each project collects data via a
 single-page, step-by-step questionnaire, applies a deterministic scoring or grading
 engine, and generates a clinical report with flagged issues.
 
+> **Example only. Not for clinical or official use.** Results have not been
+> validated. Do not use them to make decisions, and do not enter real patient or
+> personal data. See [`spec/clinical-use-notice/`](spec/clinical-use-notice/index.md).
+
 ## Contents
 
 - **383** form project directories under `forms/<slug>/`.

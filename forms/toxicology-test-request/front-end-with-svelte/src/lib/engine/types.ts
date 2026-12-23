@@ -158,10 +158,12 @@ export interface Flag {
 /** The computed four-axis vetting grade. */
 export interface GradingResult {
   // Axis A
-  appropriatenessScore: number;
+  appropriatenessScore: number | null;
   appropriatenessBand: AppropriatenessBand;
   // Axis B
   timingBand: TimingBand;
+  /** True while an unanswered question could still raise the band. */
+  provisional: boolean;
   // Axis C
   completenessPercent: number;
   // Axis D
@@ -201,7 +203,7 @@ export interface RequestRow {
   patientName: string;
   indication: PrimaryIndication;
   assayCount: number;
-  appropriatenessScore: number;
+  appropriatenessScore: number | null;
   appropriatenessBand: AppropriatenessBand;
   timingBand: TimingBand;
   completenessPercent: number;

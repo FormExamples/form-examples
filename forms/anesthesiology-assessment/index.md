@@ -8,11 +8,7 @@ See `doc/` and `spec/index.md` for the full design spec.
 
 - **Instruments**: ASA Physical Status (I-VI), Mallampati Airway Class (I-IV), RCRI (0-6), STOP-BANG (0-8)
 - **Range**: Composite perioperative risk — Low / Moderate / High / Critical
-- **Categories**:
-  - Low: ASA I-II, Mallampati I-II, RCRI 0, STOP-BANG 0-2 — routine anaesthesia
-  - Moderate: any single marker in the mid-band — additional planning
-  - High: ASA III, Mallampati III-IV, RCRI ≥ 2, or STOP-BANG ≥ 5 — senior anaesthetist review
-  - Critical: ASA IV-V, anatomy predicting difficult airway plus significant cardiac / respiratory comorbidity — MDT pre-op review
+- **Categories**: the worst of the four instruments; the table is in [`spec/index.md`](spec/index.md) §3
 
 ## Steps
 

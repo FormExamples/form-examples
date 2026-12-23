@@ -18,8 +18,8 @@ pub struct Params {
     pub two_week_wait_eligible: bool,
     pub two_week_wait_rationale: String,
     pub completeness_percent: Option<i32>,
-    pub glasgow_blatchford_score: Option<i32>,
-    pub rockall_score: Option<i32>,
+    pub bleeding_points: Option<i32>,
+    pub comorbidity_points: Option<i32>,
     pub risk_band: String,
     pub anticoagulant_action: String,
     pub recommendation: String,
@@ -36,7 +36,7 @@ impl Params {
             "INSERT INTO endoscopy_test_request_grades (endoscopy_test_request_id, \
             appropriateness_score, appropriateness_band, triage_tier, target_timeframe, \
             two_week_wait_eligible, two_week_wait_rationale, completeness_percent, \
-            glasgow_blatchford_score, rockall_score, risk_band, anticoagulant_action, \
+            bleeding_points, comorbidity_points, risk_band, anticoagulant_action, \
             recommendation, clinician_notes, signed_at, graded_at) VALUES ($1, $2, $3, \
             $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16) RETURNING *",
         )
@@ -48,8 +48,8 @@ impl Params {
         .bind(self.two_week_wait_eligible)
         .bind(&self.two_week_wait_rationale)
         .bind(self.completeness_percent)
-        .bind(self.glasgow_blatchford_score)
-        .bind(self.rockall_score)
+        .bind(self.bleeding_points)
+        .bind(self.comorbidity_points)
         .bind(&self.risk_band)
         .bind(&self.anticoagulant_action)
         .bind(&self.recommendation)
@@ -66,8 +66,8 @@ impl Params {
             "UPDATE endoscopy_test_request_grades SET endoscopy_test_request_id = $2, \
             appropriateness_score = $3, appropriateness_band = $4, triage_tier = $5, \
             target_timeframe = $6, two_week_wait_eligible = $7, two_week_wait_rationale \
-            = $8, completeness_percent = $9, glasgow_blatchford_score = $10, \
-            rockall_score = $11, risk_band = $12, anticoagulant_action = $13, \
+            = $8, completeness_percent = $9, bleeding_points = $10, \
+            comorbidity_points = $11, risk_band = $12, anticoagulant_action = $13, \
             recommendation = $14, clinician_notes = $15, signed_at = $16, graded_at = \
             $17, updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
         )
@@ -80,8 +80,8 @@ impl Params {
         .bind(self.two_week_wait_eligible)
         .bind(&self.two_week_wait_rationale)
         .bind(self.completeness_percent)
-        .bind(self.glasgow_blatchford_score)
-        .bind(self.rockall_score)
+        .bind(self.bleeding_points)
+        .bind(self.comorbidity_points)
         .bind(&self.risk_band)
         .bind(&self.anticoagulant_action)
         .bind(&self.recommendation)

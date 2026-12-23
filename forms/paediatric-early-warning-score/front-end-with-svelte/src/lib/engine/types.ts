@@ -20,7 +20,8 @@ export type SupplementalOxygen = 'room-air' | 'low-flow' | 'high-flow' | '';
 export type CapillaryRefill = 'under-2s' | '2-3s' | '3-4s' | 'over-4s' | '';
 export type Consciousness = 'alert' | 'voice' | 'pain' | 'unresponsive' | '';
 export type YesNo = 'yes' | 'no' | '';
-export type EscalationBand = 'routine' | 'low' | 'medium' | 'high';
+/** '' while the band is withheld because observations are missing. */
+export type EscalationBand = 'routine' | 'low' | 'medium' | 'high' | '';
 export type Priority = 'high' | 'medium' | 'low';
 
 /** Step 1 — assessment context. */
@@ -136,7 +137,8 @@ export interface Subscores {
 /** The full grading result for one assessment. */
 export interface GradingResult {
   subscores: Subscores;
-  aggregateScore: number;
+  /** null while the band is withheld; a lower bound when `complete` is false. */
+  aggregateScore: number | null;
   maxParameterScore: 0 | 1 | 2 | 3;
   singleParameterTrigger: boolean;
   escalationBand: EscalationBand;

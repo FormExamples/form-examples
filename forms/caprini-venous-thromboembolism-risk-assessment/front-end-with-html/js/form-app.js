@@ -1,7 +1,6 @@
-import { detectFlaggedIssues } from './flags.js';
 import { calculateCapriniGrade } from './grader.js';
 import { capriniRules } from './rules.js';
-import { emptyAssessment, priorityLabel, recommendedProphylaxisLabel, riskBandClass, riskBandLabel, weightGroupLabel } from './types.js';
+import { bandText, emptyAssessment, priorityLabel, prophylaxisText, recommendedProphylaxisLabel, riskBandClass, scoreText, weightGroupLabel } from './types.js';
 
 // Caprini Venous Thromboembolism Risk Assessment — clinician wizard
 // (vanilla JavaScript, no build).
@@ -524,8 +523,8 @@ function renderSubtotalReadout(group) {
 function renderLiveScore() {
   const grade = calculateCapriniGrade(state);
   const badge =
-    `<span class="risk-badge ${riskBandClass(grade.riskBand)}">${esc(riskBandLabel(grade.riskBand))}</span>`;
-  return `<strong>${grade.capriniScore}</strong> <span class="muted">total</span> ${badge}`;
+    `<span class="risk-badge ${riskBandClass(grade.riskBand)}">${esc(bandText(grade))}</span>`;
+  return `<strong>${esc(scoreText(grade))}</strong> ${badge}`;
 }
 
 function renderLiveProphylaxis() {
@@ -533,7 +532,7 @@ function renderLiveProphylaxis() {
   const downgrade = grade.bleedingDowngraded
     ? ` <span class="muted">(downgraded from pharmacological — high bleeding risk)</span>`
     : '';
-  return `<span>${esc(recommendedProphylaxisLabel(grade.recommendedProphylaxis))}</span>${downgrade}`;
+  return `<span>${esc(prophylaxisText(grade))}</span>${downgrade}`;
 }
 
 function refreshLiveScore() {
@@ -619,8 +618,8 @@ function renderReport() {
   if (!out) return;
 
   const {
-    capriniScore, ageBandPoints, groupSubtotals, riskBand,
-    baseProphylaxis, recommendedProphylaxis, bleedingDowngraded,
+    ageBandPoints, groupSubtotals, riskBand,
+    baseProphylaxis, bleedingDowngraded,
     firedFactors, flaggedIssues, timestamp
   } = lastResult;
 
@@ -677,13 +676,13 @@ function renderReport() {
       <div class="risk-banner ${riskBandClass(riskBand)}">
         <div>
           <span class="risk-banner-label">Caprini score</span>
-          <span class="risk-banner-value">${capriniScore}</span>
+          <span class="risk-banner-value">${esc(scoreText(lastResult))}</span>
         </div>
-        <span class="risk-badge ${riskBandClass(riskBand)}">${esc(riskBandLabel(riskBand))}</span>
+        <span class="risk-badge ${riskBandClass(riskBand)}">${esc(bandText(lastResult))}</span>
       </div>
 
       <h3>Recommended prophylaxis</h3>
-      <p>${esc(recommendedProphylaxisLabel(recommendedProphylaxis))}</p>
+      <p>${esc(prophylaxisText(lastResult))}</p>
       ${downgradeNote}
 
       <h3>Score breakdown</h3>
@@ -719,10 +718,8 @@ function submitForm() {
   const _errors = validateForm();
   if (_errors.length > 0) return;
   const grade = calculateCapriniGrade(state);
-  const flaggedIssues = detectFlaggedIssues(state, grade);
   lastResult = {
     ...grade,
-    flaggedIssues,
     timestamp: new Date().toISOString()
   };
   renderReport();

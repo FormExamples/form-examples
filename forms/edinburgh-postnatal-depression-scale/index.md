@@ -68,6 +68,11 @@ scored in normal order (top option = 0, bottom = 3).
 | 10–12 | Possible depression | Positive screen at the sensitive threshold. Arrange further assessment / clinical review and repeat the EPDS in 2–4 weeks or refer per local pathway. |
 | 13–30 | Likely depression | Positive screen at the specific threshold. Likely depressive illness — arrange assessment by an appropriately qualified clinician and refer per local perinatal mental-health pathway. |
 
+**Unanswered items.** No total is given until all ten items are answered. Until
+then the points so far are shown as "At least N of 30", a higher band shows as soon
+as it is reached, and otherwise the result is "Incomplete", never "lower
+likelihood". A blank item 10 raises its own high-priority flag.
+
 **Item-10 safety rule (overrides the total).** If item 10 (*"The thought of
 harming myself has occurred to me"*) scores **greater than 0** — i.e. any
 response other than *"Never"* — this is a **mandatory red flag** requiring an

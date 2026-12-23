@@ -17,5 +17,5 @@
   "effectiveDateTime": "2026-04-09T10:00:00+00:00",
   "date": "2026-04-09T10:00:00+00:00",
   "description": "Diabetes Podiatry Assessment grading result",
-  "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Right Foot Risk: low; Left Foot Risk: low; Overall Risk: low; Review Pathway: urgent-mdt-referral; Referral: none; Review Interval Months: 1; Status: complete"
+  "summary": "Right Foot Risk: low; Left Foot Risk: low; Overall Risk: low; Review Pathway: urgent-mdt-referral; Referral: none; Review Interval Months: 1; Status: complete"
 }

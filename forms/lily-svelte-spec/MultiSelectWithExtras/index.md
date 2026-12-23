@@ -8,30 +8,12 @@ See [components/multi-select-with-extras/index.md](../../../components/multi-sel
 
 ## Svelte usage
 
-Give the select a visible label with `inputId` and a matching `<label for>`, or use `labelledBy` to reference existing text. You can also supply `label`. When all three are absent, the select uses the wrapper's `aria-label` or `aria-labelledby`.
-
-Pass `aria-describedby` to associate instructions with the select. Use `aria-invalid` and `aria-errormessage` to identify a validation error.
-
-A form reset restores the initial selection and updates `bind:value`. Cancelling the reset keeps the user's choices.
-
 ```svelte
 <script lang="ts">
   import MultiSelectWithExtras from "./MultiSelectWithExtras.svelte";
-  let days = $state(["Mon", "Wed"]);
 </script>
 
-<form>
-  <MultiSelectWithExtras
-    label="Working days"
-    bind:value={days}
-  >
-    <option value="Mon">Monday</option>
-    <option value="Tue">Tuesday</option>
-    <option value="Wed">Wednesday</option>
-    {#snippet after()}<p role="status">{days.join(", ")}</p>{/snippet}
-  </MultiSelectWithExtras>
-  <button type="reset">Reset</button>
-</form>
+<MultiSelectWithExtras />
 ```
 
 ## Files

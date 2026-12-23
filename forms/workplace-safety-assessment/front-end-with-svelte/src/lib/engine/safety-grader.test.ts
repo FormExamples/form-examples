@@ -109,7 +109,7 @@ function createCompliantAudit(): AssessmentData {
 }
 
 describe('Workplace Safety Grading Engine', () => {
-  it('returns compliant for a blank (unanswered) audit', () => {
+  it('gives no outcome for a blank (unanswered) audit', () => {
     const blank = createCompliantAudit();
     // Wipe every Yes/No/N/A answer back to unanswered.
     for (const rule of safetyRules) void rule; // keep import used
@@ -121,7 +121,7 @@ describe('Workplace Safety Grading Engine', () => {
       }
     });
     const result = gradeSafety(empty);
-    expect(result.outcome).toBe('compliant');
+    expect(result.outcome).toBe('');
     expect(result.answeredCount).toBe(0);
   });
 
@@ -210,9 +210,35 @@ describe('Workplace Safety Flagged Issues Detection', () => {
     data.fireSafety.fireExtinguishersServiced = 'no'; // high
     data.ppeHazardControls.housekeepingSatisfactory = 'no'; // low
     const flags = detectAdditionalFlags(data);
-    const order = { urgent: 0, high: 1, medium: 2, low: 3 } as const;
+    const order = { critical: 0, high: 1, medium: 2, low: 3 } as const;
     const priorities = flags.map((f) => f.priority);
     const sorted = [...priorities].sort((a, b) => order[a] - order[b]);
     expect(priorities).toEqual(sorted);
+  });
+});
+
+describe('unanswered checklist items', () => {
+  it('withholds compliant while one item is not answered, and names it', () => {
+    const data = createCompliantAudit();
+    data.fireSafety.emergencyEgressClear = '';
+    const result = gradeSafety(data);
+    expect(result.outcome).toBe('');
+    const flag = result.additionalFlags.find((f) => f.id === 'FLAG-INCOMPLETE-001');
+    expect(flag?.message).toContain('Not yet answered: Fire Safety WS-028.');
+  });
+
+  it('counts N/A as an answer', () => {
+    const data = createCompliantAudit();
+    data.ergonomicsManualHandling.patientHandlingPlansInPlace = 'na';
+    expect(gradeSafety(data).outcome).toBe('compliant');
+  });
+
+  it('marks major provisional, and critical final', () => {
+    const data = createCompliantAudit();
+    data.fireSafety.fireRiskAssessmentCurrent = 'no';
+    data.electricalSafety.patTestingInDate = '';
+    expect(gradeSafety(data)).toMatchObject({ outcome: 'major', provisional: true });
+    data.fireSafety.emergencyEgressClear = 'no';
+    expect(gradeSafety(data)).toMatchObject({ outcome: 'critical', provisional: false });
   });
 });

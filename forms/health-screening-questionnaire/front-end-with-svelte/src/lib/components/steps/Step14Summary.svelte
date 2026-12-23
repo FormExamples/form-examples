@@ -6,10 +6,10 @@
   import Select from '#lib/components/ui/Select.svelte';
   import { OPTIONS } from '#lib/config/options.js';
   import {
-    AUDIT_C_BAND_LABELS,
     PARQ_CLEARANCE_LABELS,
-    RECOMMENDATION_LABELS,
-    RISK_BAND_LABELS
+    auditCDisplay,
+    recommendationDisplay,
+    riskBandDisplay
   } from '#lib/engine/grader.js';
   import { questionnaireStore } from '#lib/stores/questionnaire.svelte.js';
 
@@ -30,22 +30,19 @@
     <div class="flex justify-between gap-4">
       <dt class="text-base-content/70">AUDIT-C</dt>
       <dd class="font-semibold">
-        {result.auditCScore === null ? '—' : `${result.auditCScore} / 12`}
-        {result.auditCBand ? `— ${AUDIT_C_BAND_LABELS[result.auditCBand]}` : ''}
+        {auditCDisplay(result)}
       </dd>
     </div>
     <div class="flex justify-between gap-4">
       <dt class="text-base-content/70">Computed risk band</dt>
       <dd class="font-semibold">
-        {result.isPaediatric
-          ? 'Not scored — paediatric'
-          : RISK_BAND_LABELS[result.computedRiskBand || 'low']}
+        {riskBandDisplay(result, result.computedRiskBand)}
       </dd>
     </div>
     <div class="flex justify-between gap-4">
       <dt class="text-base-content/70">Computed recommendation</dt>
       <dd class="font-semibold">
-        {RECOMMENDATION_LABELS[result.computedRecommendation || 'clear-to-proceed']}
+        {recommendationDisplay(result.computedRecommendation)}
       </dd>
     </div>
   </dl>

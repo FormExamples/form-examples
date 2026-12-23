@@ -1,22 +1,16 @@
-import { ANAESTHETIC_EVENTS } from './anaesthetic-event-rules.js';
+import { anaestheticEvent } from './anaesthetic-event-rules.js';
+import { isMassiveTransfusion } from './blood-loss-rules.js';
+import { listItems, unansweredItems } from './completeness.js';
+import { isUnplannedStepUp } from './context-rules.js';
 import { countsAgreed } from './count-rules.js';
+import { NEVER_EVENT_TYPES, neverEventDeclared, neverEventType } from './never-event-rules.js';
 
-// Additional safety-flag detection. Mirrors the SvelteKit
-// `src/lib/engine/flagged-issues.ts`. Pure function — same output shape
-// and flag IDs as the canonical engine.
-//
-// Flag categories (from the form's index.md): incorrect count, retained
-// foreign body, wrong-site / wrong-side / wrong-patient / wrong-implant,
-// unplanned ICU admission, massive haemorrhage, massive transfusion,
-// conversion to open, intra-operative arrest, anaesthetic incident,
-// implant registry pending, specimen labelling issue, equipment problem,
-// documentation gap.
-
-function detectAdditionalFlags(data) {
+/** Safety flags, independent of the composite band. */
+export function detectAdditionalFlags(data) {
   const flags = [];
 
   // ---- Counts ----
-  if (!countsAgreed(data)) {
+  if (countsAgreed(data) === 'no') {
     flags.push({
       flagId: 'F-INCORRECT-COUNT',
       category: 'incorrect-count',
@@ -38,33 +32,30 @@ function detectAdditionalFlags(data) {
   }
 
   // ---- Never event ----
-  if (data.safety.neverEventFlagged === 'yes') {
+  if (neverEventDeclared(data)) {
     flags.push({
       flagId: 'F-NEVER-EVENT',
       category: 'never-event',
       priority: 'high',
-      description: `Never-event candidate: ${data.safety.neverEventType || 'unspecified'}`,
+      description: `Never-event candidate: ${NEVER_EVENT_TYPES[neverEventType(data)] ?? 'type not specified'}`,
       suggestedAction: 'StEIS reporting; Duty of Candour disclosure; root-cause analysis.'
     });
   }
 
   // ---- Unplanned ICU / HDU step-up ----
-  const order = ['day-case', 'ward', 'pacu', 'enhanced-care', 'hdu', 'icu'];
-  const planned = order.indexOf(data.postOp.preOpPlannedDestination);
-  const actual = order.indexOf(data.postOp.recoveryDestination);
-  if (planned >= 0 && actual >= 0 && actual > planned) {
+  if (isUnplannedStepUp(data)) {
     flags.push({
       flagId: 'F-UNPLANNED-ICU',
       category: 'unplanned-icu-admission',
       priority: 'high',
-      description: `Recovery destination escalated from ${data.postOp.preOpPlannedDestination} to ${data.postOp.recoveryDestination}`,
+      description: `Recovery destination escalated from ${data.postOp.preOpPlannedDestination || 'no recorded plan'} to ${data.postOp.recoveryDestination}`,
       suggestedAction: 'Critical-care handover; document indication for escalation.'
     });
   }
 
   // ---- Massive haemorrhage ----
-  const ebl = Number(data.safety.estimatedBloodLossMl);
-  if (Number.isFinite(ebl) && ebl > 1500) {
+  const ebl = data.safety.estimatedBloodLossMl;
+  if (ebl !== null && ebl > 1500) {
     flags.push({
       flagId: 'F-MASSIVE-HAEMORRHAGE',
       category: 'massive-haemorrhage',
@@ -75,13 +66,12 @@ function detectAdditionalFlags(data) {
   }
 
   // ---- Massive transfusion ----
-  const prbc = Number(data.safety.transfusionPrbcUnits) || 0;
-  if (prbc >= 4 || data.safety.massiveHaemorrhageProtocolActivated === 'yes') {
+  if (isMassiveTransfusion(data)) {
     flags.push({
       flagId: 'F-MASSIVE-TRANSFUSION',
       category: 'massive-transfusion',
       priority: 'high',
-      description: `${prbc} units PRBC transfused${data.safety.massiveHaemorrhageProtocolActivated === 'yes' ? '; MHP activated' : ''}`,
+      description: `${data.safety.transfusionPrbcUnits ?? 'Unrecorded'} units PRBC transfused${data.safety.massiveHaemorrhageProtocolActivated === 'yes' ? '; MHP activated' : ''}`,
       suggestedAction: 'Post-op coagulation panel; transfusion reaction surveillance.'
     });
   }
@@ -109,18 +99,15 @@ function detectAdditionalFlags(data) {
   }
 
   // ---- Anaesthetic incident ----
-  const ae = data.anaesthesia.anaestheticEvent;
-  if (ae && ae !== 'none') {
-    const meta = ANAESTHETIC_EVENTS[ae] || {};
-    if (meta.severity === 'high' || meta.severity === 'critical') {
-      flags.push({
-        flagId: 'F-ANAESTHETIC-INCIDENT',
-        category: 'anaesthetic-incident',
-        priority: 'high',
-        description: `Anaesthetic event: ${meta.label || ae}`,
-        suggestedAction: 'Anaesthetist debrief; consider NAP / Datix report.'
-      });
-    }
+  const event = anaestheticEvent(data);
+  if (event && event.band !== 'complicated') {
+    flags.push({
+      flagId: 'F-ANAESTHETIC-INCIDENT',
+      category: 'anaesthetic-incident',
+      priority: 'high',
+      description: `Anaesthetic event: ${event.label}`,
+      suggestedAction: 'Anaesthetist debrief; consider NAP / Datix report.'
+    });
   }
 
   // ---- Implant registry pending ----
@@ -128,8 +115,8 @@ function detectAdditionalFlags(data) {
     data.materials.prostheticJoint === 'yes' ||
     data.materials.meshUsed === 'yes' ||
     data.materials.vascularGraft === 'yes' ||
-    (data.materials.implantLot || '').trim() !== '' ||
-    (data.materials.implantSerial || '').trim() !== '';
+    data.materials.implantLot.trim() !== '' ||
+    data.materials.implantSerial.trim() !== '';
   if (implantPlaced && data.materials.registrySubmitted !== 'yes') {
     flags.push({
       flagId: 'F-IMPLANT-REGISTRY-PENDING',
@@ -143,9 +130,9 @@ function detectAdditionalFlags(data) {
   // ---- Specimen labelling issue ----
   if (
     data.drains.specimensSent === 'yes' &&
-    ((data.drains.specimenLabel || '').trim() === '' ||
-     (data.drains.specimenContainer || '').trim() === '' ||
-     (data.drains.specimenDestination || '').trim() === '')
+    (data.drains.specimenLabel.trim() === '' ||
+      data.drains.specimenContainer.trim() === '' ||
+      data.drains.specimenDestination.trim() === '')
   ) {
     flags.push({
       flagId: 'F-SPECIMEN-LABELLING',
@@ -157,10 +144,7 @@ function detectAdditionalFlags(data) {
   }
 
   // ---- Equipment / sterility ----
-  if (
-    data.safety.equipmentProblem === 'yes' ||
-    data.safety.sterilityBreach === 'yes'
-  ) {
+  if (data.safety.equipmentProblem === 'yes' || data.safety.sterilityBreach === 'yes') {
     flags.push({
       flagId: 'F-EQUIPMENT-PROBLEM',
       category: 'equipment-problem',
@@ -172,25 +156,33 @@ function detectAdditionalFlags(data) {
 
   // ---- Documentation gap ----
   const required = [
-    ['operation', 'hospital'],
-    ['team', 'leadSurgeonName'],
-    ['diagnoses', 'procedurePerformed'],
-    ['summary', 'finalAttestation']
+    ['hospital', data.operation.hospital],
+    ['lead surgeon', data.team.leadSurgeonName],
+    ['procedure performed', data.diagnoses.procedurePerformed],
+    ['final attestation', data.summary.finalAttestation]
   ];
-  for (const [section, field] of required) {
-    if (!data[section][field]) {
-      flags.push({
-        flagId: 'F-DOCUMENTATION-GAP',
-        category: 'documentation-gap',
-        priority: 'low',
-        description: `Required field missing at sign-off: ${section}.${field}`,
-        suggestedAction: 'Complete before electronic signature.'
-      });
-      break;
-    }
+  const gaps = required.filter(([, value]) => value.trim() === '').map(([name]) => name);
+  if (gaps.length > 0) {
+    flags.push({
+      flagId: 'F-DOCUMENTATION-GAP',
+      category: 'documentation-gap',
+      priority: 'low',
+      description: `Required field missing at sign-off: ${gaps.join(', ')}`,
+      suggestedAction: 'Complete before electronic signature.'
+    });
+  }
+
+  // ---- Scored questions left blank ----
+  const missing = unansweredItems(data);
+  if (missing.length > 0) {
+    flags.push({
+      flagId: 'F-INCOMPLETE',
+      category: 'documentation-gap',
+      priority: 'medium',
+      description: `${missing.length} ${missing.length === 1 ? 'question' : 'questions'} that can raise the risk not answered: ${listItems(missing)}`,
+      suggestedAction: 'Answer them before relying on the composite risk.'
+    });
   }
 
   return flags;
 }
-
-export { detectAdditionalFlags };

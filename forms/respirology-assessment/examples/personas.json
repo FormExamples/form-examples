@@ -5,11 +5,11 @@
   "flagsArgs": [
     "state"
   ],
-  "note": "calculateMRC takes the MAX grade among fired mrc-rules.js rules (MRC 1 default when none fire). detectAdditionalFlags is fully independent. Verified engine quirk: PF-004 ('Reduced FEV1/FVC ratio') compares fev1FvcRatio < 70, not < 0.7, even though the ratio is stored as a 0-1 fraction elsewhere in this same form (pulmonaryFunction.fev1FvcRatio) - so PF-004 fires whenever the field is answered with any realistic fraction (e.g. 0.68), regardless of whether the patient's airflow is actually obstructed. This is a genuine, verified divergence from the sibling forms' spirometry rules (e.g. pulmonology-assessment's own GOLD rules correctly compare the same kind of ratio against 0.7), left as-is per the mirrored-engine convention rather than silently patched here. The baseline persona below leaves fev1FvcRatio unanswered specifically to avoid this quirk firing in a case meant to have zero fired rules.",
+  "note": "calculateMRC() returns the MRC dyspnoea grade that was recorded, or null when none was. Test results, diagnoses and treatment never change it: detectAdditionalFlags() raises flags for them. pulmonaryFunction.fev1FvcRatio is a percentage. STOP-Bang is counted from its eight answers.",
   "personas": [
     {
       "name": "MRC 1, no respiratory disease",
-      "description": "Self-reported MRC grade 1 (breathless only on strenuous exercise), no respiratory history, no pulmonary function results recorded (fev1FvcRatio deliberately left unanswered - see the engine-quirk note above), normal oximetry, never smoked, independent functional status. No rule fires, giving the MRC 1 default with an empty audit trail and no flags.",
+      "description": "The patient chose the statement for grade 1. All eight STOP-Bang answers are no: 0/8, low risk. Normal oximetry, never smoked. No flags.",
       "state": {
         "demographics": {
           "firstName": "Nora",
@@ -90,21 +90,36 @@
         "sleepFunctional": {
           "sleepQuality": "good",
           "osaScreenSnoring": "no",
-          "stopBangScore": 1,
+          "stopBangScore": 0,
           "daytimeSomnolence": "no",
           "epworthScore": null,
-          "functionalStatus": "independent"
+          "functionalStatus": "independent",
+          "osaScreenTired": "no",
+          "osaScreenObservedApnoea": "no",
+          "osaScreenHypertension": "no",
+          "osaScreenBMIOver35": "no",
+          "osaScreenAge50Plus": "no",
+          "osaScreenNeckOver40cm": "no",
+          "osaScreenMale": "no"
         }
       },
       "expected": {
         "mrcGrade": 1,
-        "firedRules": [],
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "MRC-GRADE-1",
+            "system": "Dyspnoea",
+            "description": "Not troubled by breathlessness except on strenuous exercise",
+            "grade": 1
+          }
+        ],
         "additionalFlags": []
       }
     },
     {
       "name": "MRC 3, moderate obstruction on oral steroids",
-      "description": "Self-reported MRC grade 3 (walks slower than peers), FEV1 65% predicted (moderate obstruction), an obstructive-range FEV1/FVC ratio of 0.68 (which also fires PF-004 under the quirk above), a short course of oral corticosteroids, an ex-smoker with 20 pack-years, and an intermediate STOP-BANG score of 4. Four rules fire (MRC-002, moderate FEV1, the ratio quirk, oral corticosteroids), the highest tied at grade 3. Two medium flags fire: intermediate OSA risk and oral corticosteroid use.",
+      "description": "The patient chose the statement for grade 3. STOP-Bang: snoring, high blood pressure, age 61 and male sex score 4/8, intermediate risk. Four medium flags: OSA risk, oral corticosteroids, FEV1 65% predicted, and FEV1/FVC 68%.",
       "state": {
         "demographics": {
           "firstName": "Desmond",
@@ -154,7 +169,7 @@
         "pulmonaryFunction": {
           "fev1": 65,
           "fvc": 90,
-          "fev1FvcRatio": 0.68,
+          "fev1FvcRatio": 68,
           "dlco": 70,
           "tlc": null,
           "oxygenSaturation": 95
@@ -194,34 +209,24 @@
           "stopBangScore": 4,
           "daytimeSomnolence": "no",
           "epworthScore": null,
-          "functionalStatus": "independent"
+          "functionalStatus": "independent",
+          "osaScreenTired": "no",
+          "osaScreenObservedApnoea": "no",
+          "osaScreenHypertension": "yes",
+          "osaScreenBMIOver35": "no",
+          "osaScreenAge50Plus": "yes",
+          "osaScreenNeckOver40cm": "no",
+          "osaScreenMale": "yes"
         }
       },
       "expected": {
         "mrcGrade": 3,
+        "missingItems": [],
         "firedRules": [
           {
-            "id": "MRC-002",
+            "id": "MRC-GRADE-3",
             "system": "Dyspnoea",
-            "description": "Patient self-reported MRC Grade 3",
-            "grade": 3
-          },
-          {
-            "id": "PF-001",
-            "system": "Pulmonary Function",
-            "description": "FEV1 50-79% predicted (moderate obstruction)",
-            "grade": 3
-          },
-          {
-            "id": "PF-004",
-            "system": "Pulmonary Function",
-            "description": "Reduced FEV1/FVC ratio (<0.70, obstructive pattern)",
-            "grade": 2
-          },
-          {
-            "id": "OX-002",
-            "system": "Current Treatment",
-            "description": "On oral corticosteroids",
+            "description": "Walks slower than people of the same age on the level because of breathlessness, or has to stop for breath when walking at own pace",
             "grade": 3
           }
         ],
@@ -229,7 +234,7 @@
           {
             "id": "FLAG-OSA-002",
             "category": "Obstructive Sleep Apnoea",
-            "message": "STOP-BANG score 4/7 - intermediate risk of OSA",
+            "message": "STOP-Bang score 4/8 (intermediate risk of OSA)",
             "priority": "medium"
           },
           {
@@ -237,13 +242,25 @@
             "category": "Medication",
             "message": "On oral corticosteroids: Prednisolone 10mg tapering - consider side effects",
             "priority": "medium"
+          },
+          {
+            "id": "FLAG-FEV1-001",
+            "category": "Pulmonary Function",
+            "message": "FEV1 65% predicted - reduced",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-SPIRO-001",
+            "category": "Pulmonary Function",
+            "message": "FEV1/FVC 68% (<70%) - obstructive pattern, confirm after bronchodilator",
+            "priority": "medium"
           }
         ]
       }
     },
     {
       "name": "MRC 5, very severe multi-morbid respiratory failure",
-      "description": "Self-reported MRC grade 5 (too breathless to leave the house) with orthopnoea and PND, haemoptysis, very severe airflow obstruction (FEV1 25%) with critically low oxygen saturation (82%) and reduced DLCO, severe COPD with bronchiectasis and idiopathic pulmonary fibrosis, untreated previous TB, recurrent pneumonia, a previous pulmonary embolism, long-term home oxygen and oral corticosteroids, current smoking with 45 pack-years and both quarry-dust and asbestos exposure, a documented penicillin anaphylaxis, morbid obesity (BMI 41.9), a high STOP-BANG score of 6 with daytime somnolence, and dependent functional status. Nineteen rules fire; the highest tie at grade 5 (self-reported MRC-004, very severe FEV1). Fourteen flags fire: six high (haemoptysis, both respiratory-failure flags, previous PE, unclear TB treatment status, the anaphylaxis history), six medium (oxygen dependence, intermediate/high OSA risk, ILD, asbestos exposure, oral corticosteroids, the drug-allergy count), two low (daytime somnolence, occupational exposure).",
+      "description": "The patient chose the statement for grade 5. STOP-Bang: snoring, tiredness, high blood pressure, BMI 41.9, age 78 and neck size score 6/8, high risk. Twenty-five flags: six high (haemoptysis, two for respiratory failure, previous PE, TB treatment unclear, anaphylaxis), sixteen medium and three low.",
       "state": {
         "demographics": {
           "firstName": "Rita",
@@ -293,7 +310,7 @@
         "pulmonaryFunction": {
           "fev1": 25,
           "fvc": 60,
-          "fev1FvcRatio": 0.4,
+          "fev1FvcRatio": 40,
           "dlco": 35,
           "tlc": null,
           "oxygenSaturation": 82
@@ -347,125 +364,25 @@
           "stopBangScore": 6,
           "daytimeSomnolence": "yes",
           "epworthScore": 18,
-          "functionalStatus": "dependent"
+          "functionalStatus": "dependent",
+          "osaScreenTired": "yes",
+          "osaScreenObservedApnoea": "no",
+          "osaScreenHypertension": "yes",
+          "osaScreenBMIOver35": "yes",
+          "osaScreenAge50Plus": "yes",
+          "osaScreenNeckOver40cm": "yes",
+          "osaScreenMale": "no"
         }
       },
       "expected": {
         "mrcGrade": 5,
+        "missingItems": [],
         "firedRules": [
           {
-            "id": "MRC-004",
+            "id": "MRC-GRADE-5",
             "system": "Dyspnoea",
-            "description": "Patient self-reported MRC Grade 5",
+            "description": "Too breathless to leave the house, or breathless when dressing or undressing",
             "grade": 5
-          },
-          {
-            "id": "PF-003",
-            "system": "Pulmonary Function",
-            "description": "FEV1 <30% predicted (very severe obstruction)",
-            "grade": 5
-          },
-          {
-            "id": "PF-004",
-            "system": "Pulmonary Function",
-            "description": "Reduced FEV1/FVC ratio (<0.70, obstructive pattern)",
-            "grade": 2
-          },
-          {
-            "id": "PF-006",
-            "system": "Pulmonary Function",
-            "description": "Very low oxygen saturation (SpO2 <88%)",
-            "grade": 4
-          },
-          {
-            "id": "PF-007",
-            "system": "Pulmonary Function",
-            "description": "Reduced DLCO (<60% predicted)",
-            "grade": 3
-          },
-          {
-            "id": "RH-004",
-            "system": "Respiratory History",
-            "description": "Severe COPD",
-            "grade": 4
-          },
-          {
-            "id": "RH-005",
-            "system": "Respiratory History",
-            "description": "Bronchiectasis",
-            "grade": 3
-          },
-          {
-            "id": "RH-006",
-            "system": "Respiratory History",
-            "description": "Interstitial lung disease",
-            "grade": 3
-          },
-          {
-            "id": "RH-007",
-            "system": "Respiratory History",
-            "description": "Previous pulmonary embolism",
-            "grade": 3
-          },
-          {
-            "id": "RH-008",
-            "system": "Respiratory History",
-            "description": "Recurrent pneumonia",
-            "grade": 3
-          },
-          {
-            "id": "OX-001",
-            "system": "Current Treatment",
-            "description": "On long-term oxygen therapy",
-            "grade": 4
-          },
-          {
-            "id": "OX-002",
-            "system": "Current Treatment",
-            "description": "On oral corticosteroids",
-            "grade": 3
-          },
-          {
-            "id": "FS-002",
-            "system": "Functional",
-            "description": "Dependent functional status",
-            "grade": 4
-          },
-          {
-            "id": "DY-001",
-            "system": "Dyspnoea",
-            "description": "Orthopnoea present",
-            "grade": 3
-          },
-          {
-            "id": "DY-002",
-            "system": "Dyspnoea",
-            "description": "Paroxysmal nocturnal dyspnoea (PND)",
-            "grade": 3
-          },
-          {
-            "id": "SM-001",
-            "system": "Smoking",
-            "description": "Current smoker",
-            "grade": 2
-          },
-          {
-            "id": "SM-002",
-            "system": "Smoking",
-            "description": "Heavy smoking history (>30 pack-years)",
-            "grade": 3
-          },
-          {
-            "id": "SL-001",
-            "system": "Sleep",
-            "description": "High STOP-BANG score (>=5)",
-            "grade": 3
-          },
-          {
-            "id": "OB-002",
-            "system": "Obesity",
-            "description": "BMI >=40 (Morbid obesity)",
-            "grade": 3
           }
         ],
         "additionalFlags": [
@@ -514,7 +431,7 @@
           {
             "id": "FLAG-OSA-001",
             "category": "Obstructive Sleep Apnoea",
-            "message": "STOP-BANG score 6/7 - high risk of OSA",
+            "message": "STOP-Bang score 6/8 (high risk of OSA)",
             "priority": "medium"
           },
           {
@@ -542,6 +459,66 @@
             "priority": "medium"
           },
           {
+            "id": "FLAG-SPIRO-001",
+            "category": "Pulmonary Function",
+            "message": "FEV1/FVC 40% (<70%) - obstructive pattern, confirm after bronchodilator",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-DLCO-001",
+            "category": "Pulmonary Function",
+            "message": "DLCO 35% predicted (<60%) - reduced gas transfer",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-DYSP-001",
+            "category": "Dyspnoea",
+            "message": "Orthopnoea - consider cardiac causes",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-DYSP-002",
+            "category": "Dyspnoea",
+            "message": "Paroxysmal nocturnal dyspnoea - consider cardiac causes",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-HIST-001",
+            "category": "Respiratory History",
+            "message": "COPD (severe)",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-HIST-002",
+            "category": "Respiratory History",
+            "message": "Bronchiectasis",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-HIST-003",
+            "category": "Respiratory History",
+            "message": "Recurrent pneumonia - look for an underlying cause",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-SMOKE-001",
+            "category": "Smoking",
+            "message": "Current smoker - offer help to stop",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-SMOKE-002",
+            "category": "Smoking",
+            "message": "Heavy smoking history (45 pack-years)",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-FUNC-001",
+            "category": "Functional",
+            "message": "Functional status: dependent",
+            "priority": "medium"
+          },
+          {
             "id": "FLAG-SOMN-001",
             "category": "Sleep",
             "message": "Daytime somnolence reported (Epworth score: 18)",
@@ -552,6 +529,265 @@
             "category": "Occupational Exposure",
             "message": "Occupational respiratory exposure: Quarry dust, 20 years",
             "priority": "low"
+          },
+          {
+            "id": "FLAG-BMI-001",
+            "category": "Obesity",
+            "message": "BMI 41.9 (30 or more)",
+            "priority": "low"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Reference case: MRC 2 with severe airflow obstruction",
+      "description": "The patient chose the published statement for grade 2, \"Short of breath when hurrying on the level or walking up a slight hill\" (Fletcher et al., BMJ 1959;2:257-66). FEV1 42% predicted, FEV1/FVC 55% and severe COPD do not raise the grade: they are flags.",
+      "state": {
+        "demographics": {
+          "firstName": "Agnes",
+          "lastName": "Lindqvist",
+          "dateOfBirth": "1965-09-02",
+          "sex": "female",
+          "weight": 80,
+          "height": 170,
+          "bmi": 27.7
+        },
+        "chiefComplaint": {
+          "primarySymptom": "Breathless on hills",
+          "onsetDate": "2026-05-01",
+          "duration": "4 months",
+          "severityRating": 6
+        },
+        "dyspnoeaAssessment": {
+          "mrcGrade": "2",
+          "triggers": "Hills",
+          "exerciseToleranceMetres": 300,
+          "orthopnoea": "no",
+          "orthopnoeaPillows": null,
+          "pnd": "no"
+        },
+        "coughAssessment": {
+          "duration": "6 months",
+          "character": "productive",
+          "sputumVolume": "small",
+          "sputumColour": "white",
+          "haemoptysis": "no",
+          "haemoptysisDetails": ""
+        },
+        "respiratoryHistory": {
+          "asthma": "no",
+          "copd": "yes",
+          "copdSeverity": "severe",
+          "bronchiectasis": "no",
+          "interstitialLungDisease": "no",
+          "ildType": "",
+          "tuberculosis": "no",
+          "tbTreatmentComplete": "",
+          "pneumonia": "no",
+          "pneumoniaRecurrent": "no",
+          "pulmonaryEmbolism": "no",
+          "peDate": ""
+        },
+        "pulmonaryFunction": {
+          "fev1": 42,
+          "fvc": 90,
+          "fev1FvcRatio": 55,
+          "dlco": 70,
+          "tlc": null,
+          "oxygenSaturation": 95
+        },
+        "currentMedications": {
+          "inhalers": [
+            {
+              "name": "Salbutamol",
+              "dose": "100mcg",
+              "frequency": "as needed"
+            }
+          ],
+          "nebulizers": [],
+          "oxygenTherapy": "no",
+          "oxygenDelivery": "",
+          "oxygenFlowRate": null,
+          "oralSteroids": "no",
+          "oralSteroidDetails": "",
+          "antibiotics": "no",
+          "antibioticDetails": ""
+        },
+        "allergies": {
+          "drugAllergies": [],
+          "environmentalAllergens": []
+        },
+        "smokingExposures": {
+          "smokingStatus": "ex",
+          "packYears": 20,
+          "vaping": "no",
+          "occupationalExposure": "no",
+          "asbestosExposure": "no",
+          "pets": "no"
+        },
+        "sleepFunctional": {
+          "sleepQuality": "fair",
+          "osaScreenSnoring": "no",
+          "stopBangScore": 1,
+          "daytimeSomnolence": "no",
+          "epworthScore": null,
+          "functionalStatus": "independent",
+          "osaScreenTired": "no",
+          "osaScreenObservedApnoea": "no",
+          "osaScreenHypertension": "no",
+          "osaScreenBMIOver35": "no",
+          "osaScreenAge50Plus": "yes",
+          "osaScreenNeckOver40cm": "no",
+          "osaScreenMale": "no"
+        }
+      },
+      "expected": {
+        "mrcGrade": 2,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "MRC-GRADE-2",
+            "system": "Dyspnoea",
+            "description": "Short of breath when hurrying on the level or walking up a slight hill",
+            "grade": 2
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-FEV1-001",
+            "category": "Pulmonary Function",
+            "message": "FEV1 42% predicted - reduced",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-SPIRO-001",
+            "category": "Pulmonary Function",
+            "message": "FEV1/FVC 55% (<70%) - obstructive pattern, confirm after bronchodilator",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-HIST-001",
+            "category": "Respiratory History",
+            "message": "COPD (severe)",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Partly answered: no MRC grade, STOP-Bang started",
+      "description": "No MRC statement chosen, so no grade. Three STOP-Bang answers are yes and five are missing: at least 3/8, so at least intermediate risk.",
+      "state": {
+        "demographics": {
+          "firstName": "Marek",
+          "lastName": "Sobol",
+          "dateOfBirth": "1980-05-19",
+          "sex": "male",
+          "weight": 70,
+          "height": 174,
+          "bmi": 23.1
+        },
+        "chiefComplaint": {
+          "primarySymptom": "Routine respiratory review",
+          "onsetDate": "",
+          "duration": "",
+          "severityRating": null
+        },
+        "dyspnoeaAssessment": {
+          "mrcGrade": "",
+          "triggers": "",
+          "exerciseToleranceMetres": null,
+          "orthopnoea": "no",
+          "orthopnoeaPillows": null,
+          "pnd": "no"
+        },
+        "coughAssessment": {
+          "duration": "",
+          "character": "",
+          "sputumVolume": "none",
+          "sputumColour": "",
+          "haemoptysis": "no",
+          "haemoptysisDetails": ""
+        },
+        "respiratoryHistory": {
+          "asthma": "no",
+          "copd": "no",
+          "copdSeverity": "",
+          "bronchiectasis": "no",
+          "interstitialLungDisease": "no",
+          "ildType": "",
+          "tuberculosis": "no",
+          "tbTreatmentComplete": "",
+          "pneumonia": "no",
+          "pneumoniaRecurrent": "no",
+          "pulmonaryEmbolism": "no",
+          "peDate": ""
+        },
+        "pulmonaryFunction": {
+          "fev1": null,
+          "fvc": null,
+          "fev1FvcRatio": null,
+          "dlco": null,
+          "tlc": null,
+          "oxygenSaturation": 98
+        },
+        "currentMedications": {
+          "inhalers": [],
+          "nebulizers": [],
+          "oxygenTherapy": "no",
+          "oxygenDelivery": "",
+          "oxygenFlowRate": null,
+          "oralSteroids": "no",
+          "oralSteroidDetails": "",
+          "antibiotics": "no",
+          "antibioticDetails": ""
+        },
+        "allergies": {
+          "drugAllergies": [],
+          "environmentalAllergens": []
+        },
+        "smokingExposures": {
+          "smokingStatus": "never",
+          "packYears": null,
+          "vaping": "no",
+          "occupationalExposure": "no",
+          "asbestosExposure": "no",
+          "pets": "no"
+        },
+        "sleepFunctional": {
+          "sleepQuality": "good",
+          "osaScreenSnoring": "yes",
+          "stopBangScore": null,
+          "daytimeSomnolence": "no",
+          "epworthScore": null,
+          "functionalStatus": "independent",
+          "osaScreenTired": "yes",
+          "osaScreenObservedApnoea": "",
+          "osaScreenHypertension": "",
+          "osaScreenBMIOver35": "",
+          "osaScreenAge50Plus": "",
+          "osaScreenNeckOver40cm": "",
+          "osaScreenMale": "yes"
+        }
+      },
+      "expected": {
+        "mrcGrade": null,
+        "missingItems": [
+          "MRC dyspnoea grade"
+        ],
+        "firedRules": [],
+        "additionalFlags": [
+          {
+            "id": "FLAG-OSA-002",
+            "category": "Obstructive Sleep Apnoea",
+            "message": "STOP-Bang score at least 3/8 (at least intermediate risk of OSA)",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete assessment",
+            "message": "Not answered: MRC dyspnoea grade, STOP-Bang observed apnoea, STOP-Bang high blood pressure, STOP-Bang BMI, STOP-Bang age, STOP-Bang neck size",
+            "priority": "medium"
           }
         ]
       }

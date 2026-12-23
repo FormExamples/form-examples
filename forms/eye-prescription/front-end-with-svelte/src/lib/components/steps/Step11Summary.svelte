@@ -2,17 +2,13 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import StepCard from '#lib/components/ui/StepCard.svelte';
   import FormField from '#lib/components/ui/FormField.svelte';
-  import { fmtDioptres } from '#lib/engine/utils.js';
+  import { classLabel, complexityDisplay, fmtDioptres } from '#lib/engine/utils.js';
   const input = 'input w-full';
   const cbLabel = 'flex items-center gap-2 text-sm text-base-content/80';
 
   const r = $derived(assessment.result);
   const effective = $derived(assessment.data.grade.overrideComplexity || r.complexity);
 
-  function classLabel(c: string): string {
-    if (!c || c === 'none') return '—';
-    return c.replace(/-/g, ' ');
-  }
   function priorityClass(p: string): string {
     if (p === 'high') return 'bg-error text-error-content border-error';
     if (p === 'medium') return 'bg-warning text-warning-content border-warning';
@@ -21,7 +17,8 @@
   function complexityClass(c: string): string {
     if (c === 'complex') return 'bg-error text-error-content';
     if (c === 'moderate') return 'bg-warning text-warning-content';
-    return 'bg-success text-success-content';
+    if (c === 'simple') return 'bg-success text-success-content';
+    return 'bg-base-300 text-base-content';
   }
 </script>
 
@@ -62,7 +59,7 @@
       <strong class="ml-3">Anisometropia:</strong>
       {r.anisometropia === null ? '—' : fmtDioptres(r.anisometropia)} D
       <strong class="ml-3">Prism:</strong>
-      {r.prismPresent ? 'present' : 'none'}
+      {r.prismPresent ? 'present' : r.anisometropia === null ? '—' : 'none'}
     </div>
     <div>
       <strong>Complexity:</strong>
@@ -71,13 +68,13 @@
           effective
         )}"
       >
-        {effective}
+        {complexityDisplay(assessment.data.grade.overrideComplexity, r)}
       </span>
       {#if assessment.data.grade.overrideComplexity}
         <span
           class="inline-block px-2 py-0.5 rounded-full bg-base-100 border border-primary text-xs ml-1"
         >
-          overridden from {r.complexity}
+          overridden from {r.complexity || 'incomplete'}
         </span>
       {/if}
     </div>

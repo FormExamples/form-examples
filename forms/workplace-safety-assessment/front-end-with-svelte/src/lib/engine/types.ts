@@ -11,13 +11,13 @@
 export type YesNoNA = 'yes' | 'no' | 'na' | '';
 
 /** Overall audit outcome. */
-export type Outcome = 'compliant' | 'minor' | 'major' | 'critical';
+export type Outcome = 'compliant' | 'minor' | 'major' | 'critical' | '';
 
 /** Finding severity grade (1 = compliant control … 4 = critical finding). */
 export type SeverityGrade = 1 | 2 | 3 | 4;
 
 /** Flag priority for the auditor-facing flagged-issues list. */
-export type FlagPriority = 'urgent' | 'high' | 'medium' | 'low';
+export type FlagPriority = 'critical' | 'high' | 'medium' | 'low';
 
 /** Action-plan item priority. */
 export type ActionPriority = 'critical' | 'major' | 'minor' | '';
@@ -208,6 +208,8 @@ export interface AdditionalFlag {
 /** The full result of grading an assessment. */
 export interface GradingResult {
   outcome: Outcome;
+  /** True while an unanswered item could still raise the outcome. */
+  provisional: boolean;
   findingsByCategory: Record<string, CategoryFindings>;
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];

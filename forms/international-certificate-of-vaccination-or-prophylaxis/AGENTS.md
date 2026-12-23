@@ -46,28 +46,14 @@ clinician professional status, centre stamp image, optional medical waiver.
 
 ## Validation engine
 
-- **Input shape:** `Certificate` TypeScript type containing the vaccinee
-  identity, centre, supervising clinician, and a `VaccinationEntry[]`.
-- **Output shape:**
-  ```ts
-  validateCertificate(data: Certificate): {
-    validityComputedAt: string;     // ISO 8601 UTC
-    overallValid: boolean;
-    firedRules: FiredRule[];        // VAL001..VAL012
-    warnings: Warning[];
-    perEntryValidity: {
-      entryId: string;
-      validFrom: string;
-      validUntil: string | 'lifetime';
-    }[];
-  }
-  ```
-- **Algorithm:** deterministic rule evaluation in a fixed order; severity
-  hierarchy `error > warning > info`. `overallValid` is `true` when no rule
-  with `severity = 'error'` fires.
-- **Engine files:** `types.ts`, `utils.ts`, `validation-rules.ts`,
-  `validity-dates.ts`, `lifetime-override.ts`, `report-builder.ts`.
-- **Tests:** `validation-rules.test.ts`, `validity-dates.test.ts`.
+- **Input shape:** `Certificate`, a flat object with one key per question, the
+  same in both front-ends (`emptyCertificate()` in `types`).
+- **Output shape:** `overallValid`, `validityStatus` (`valid`, `invalid`,
+  `incomplete`), `validFrom`, `validUntil`, `missingItems[]`, `firedRules[]`.
+- **Algorithm:** the rules in `spec/index.md` §3, in code order.
+- **Engine files:** `types` and `validation-rules` (Svelte), `types.js` and
+  `validator.js` (HTML).
+- **Tests:** `validation-rules.test.ts` and `examples/personas.json`.
 
 ## Form-specific rules
 
@@ -75,9 +61,9 @@ clinician professional status, centre stamp image, optional medical waiver.
   Reject typed names or stamped signatures (VAL006).
 - The centre stamp is the **WHO-designated uniform stamp**; record an image of
   the stamp and the centre identifier (VAL007).
-- For **yellow fever**, automatically compute `validFrom = vaccinationDate +
-  10 days` (VAL003) and set `validUntil = 'lifetime'` unless the operator
-  explicitly enters an end date (VAL004).
+- For **yellow fever**, require `validFrom = vaccinationDate +
+  10 days` (VAL003) and set `validUntil = 'lifetime'`; no other disease has lifetime validity
+  (VAL004, VAL013).
 - The certificate must be issued in English **and** in French, plus the
   issuing country's official language (VAL012). The Svelte templates
   expose `lang` slots for the secondary language.

@@ -69,6 +69,8 @@ export interface Safety {
   onAntihistamines: boolean;
   onBetaBlocker: boolean;
   currentSkinDisease: boolean;
+  /** Every question behind the validity and safety band was asked; unticked ones do not apply. */
+  screenComplete: boolean;
 }
 
 export interface Triage {
@@ -96,9 +98,9 @@ export interface RequestData {
 // ──────────────────────────────────────────────
 
 export type AppropriatenessBand =
-  'usually-appropriate' | 'may-be-appropriate' | 'usually-not-appropriate';
+  'usually-appropriate' | 'may-be-appropriate' | 'usually-not-appropriate' | '';
 
-export type ValidityBand = 'ok' | 'caution' | 'contraindicated';
+export type ValidityBand = 'ok' | 'caution' | 'contraindicated' | '';
 
 export type TriageTier = 'routine' | 'urgent';
 
@@ -125,9 +127,11 @@ export interface SafetyFlag {
 
 /** The complete, deterministic grading result for one request. */
 export interface GradingResult {
-  appropriatenessScore: number;
+  appropriatenessScore: number | null;
   appropriatenessBand: AppropriatenessBand;
   validitySafetyBand: ValidityBand;
+  /** True while an unanswered question could still raise the band. */
+  provisional: boolean;
   completenessPercent: number;
   triageTier: TriageTier;
   targetTimeframe: string;

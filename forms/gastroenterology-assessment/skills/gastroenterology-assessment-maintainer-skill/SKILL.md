@@ -26,9 +26,9 @@ Generated artefacts (`xml`, `fhir`, `protobuf`, `openapi`, the Axum setup script
 
 ## Scoring system
 
-- **Instrument**: GI Symptom Severity Score
-- **Range**: Composite severity score
-- **Categories**: Based on symptom frequency, intensity, and red flag presence
+- **Instrument**: GI Symptom Severity Score, this form's own composite, not a published instrument
+- **Range**: 0 upwards; points are added for each finding
+- **Bands**: Minimal 0-10, Mild 11-20, Moderate 21-30, Severe 31-40, Very Severe 41 or more (this form's own)
 - **Engine files**: `types.ts`, `gi-grader.ts`, `rules.ts`, `flagged-issues.ts`, `utils.ts`
 - **Test file**: `gi-grader.test.ts`
 

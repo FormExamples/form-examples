@@ -54,11 +54,9 @@
       document.querySelector('.error-summary')?.scrollIntoView({ behavior: 'smooth' });
       return;
     }
-    const { actScore, controlLevel, firedRules } = calculateACT(assessment.data);
+    const act = calculateACT(assessment.data);
     assessment.result = {
-      actScore,
-      controlLevel,
-      firedRules,
+      ...act,
       additionalFlags: detectAdditionalFlags(assessment.data),
       timestamp: new Date().toISOString()
     };

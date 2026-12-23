@@ -264,8 +264,8 @@ function renderTableBody() {
       <td>${esc(row.nhsNumber)}</td>
       <td>${esc(row.patientName)}</td>
       <td><span class="hla-badge ${hlaClass(row.hlaMatch)}">${esc(row.hlaMatch)}</span></td>
-      <td><span class="eligibility-badge ${eligibilityClass(row.eligibility)}">${esc(row.eligibility)}</span></td>
-      <td><span class="risk-badge ${riskClass(row.riskLevel)}">${esc(row.riskLevel)}</span></td>
+      <td><span class="eligibility-badge ${eligibilityClass(row.eligibility)}">${esc(row.eligibility || 'Incomplete')}</span></td>
+      <td><span class="risk-badge ${riskClass(row.riskLevel)}">${esc(row.riskLevel || 'Incomplete')}</span></td>
       <td><span class="method-badge ${methodClass(row.collectionMethod)}">${esc(row.collectionMethod)}</span></td>
     `;
     body.appendChild(tr);

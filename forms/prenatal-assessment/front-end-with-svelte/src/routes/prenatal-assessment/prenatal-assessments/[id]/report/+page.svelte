@@ -4,8 +4,8 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
-    riskScoreColor,
-    riskLevelLabel,
+    riskLevelColor,
+    riskLevelDisplay,
     calculateAge,
     gestationalWeeksLabel
   } from '#lib/engine/utils.js';
@@ -72,9 +72,9 @@
 
   <main class="mx-16 px-4 py-6">
     <!-- Risk level banner -->
-    <div class="mb-6 rounded-xl border-2 p-6 text-center {riskScoreColor(result.riskScore)}">
-      <div class="text-3xl font-bold">{riskLevelLabel(result.riskLevel)}</div>
-      <div class="mt-1 text-lg">Risk score: {result.riskScore}</div>
+    <div class="mb-6 rounded-xl border-2 p-6 text-center {riskLevelColor(result.riskLevel)}">
+      <div class="text-3xl font-bold">{riskLevelDisplay(result)}</div>
+      <div class="mt-1 text-lg">Risk score: {result.riskScore ?? 'not given yet'}</div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>

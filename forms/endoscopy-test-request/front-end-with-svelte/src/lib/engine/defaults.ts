@@ -58,6 +58,7 @@ export function createDefaultRequest(): EndoscopyRequest {
       egfrMlMin: null,
       sleepApnoea: false,
       neutropenia: false,
+      screenComplete: false,
       asaGrade: ''
     },
     infectionPrep: {

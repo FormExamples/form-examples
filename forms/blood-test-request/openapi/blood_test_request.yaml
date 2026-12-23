@@ -462,6 +462,9 @@ components:
         difficult_venous_access:
           type: boolean
           description: Whether the patient has difficult venous access.
+        screen_complete:
+          type: boolean
+          description: Every question behind the pre-analytical band was asked; unticked ones do not apply.
         urgency:
           type: string
           enum:
@@ -519,6 +522,7 @@ components:
         - specimen_collected
         - known_blood_borne_virus
         - difficult_venous_access
+        - screen_complete
         - urgency
         - supervising_consultant
         - requester_contact

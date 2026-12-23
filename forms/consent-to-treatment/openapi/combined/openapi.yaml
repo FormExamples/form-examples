@@ -1718,9 +1718,9 @@ components:
         completenessStatus:
           type: string
           enum:
-          - complete
-          - incomplete
-          description: 'Overall form completeness: complete or incomplete.'
+          - Complete
+          - Incomplete
+          description: 'Overall form completeness: Complete or Incomplete.'
         sectionsComplete:
           type: integer
           format: int32

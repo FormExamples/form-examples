@@ -38,7 +38,7 @@
 
   <Field
     label="Chronic kidney disease (CKD)"
-    description="With diabetes or ACR 70 mg/mmol and over tightens the target to 130/80."
+    description="The target is 140/90 at any age, or 130/80 if the urine ACR is 70 mg/mmol or more."
     inputId="diagnosis-chronicKidneyDisease"
   >
     <Select

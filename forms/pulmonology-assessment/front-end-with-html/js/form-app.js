@@ -1,6 +1,7 @@
 import { detectAdditionalFlags } from './flagged-issues.js';
 import { calculateGold } from './gold-grader.js';
-import { abcdGroupLabel, bmiCategory, calculateBMI, calculateFev1FvcRatio, catImpactLabel, emptyAssessment, goldStageClass, goldStageLabel } from './types.js';
+import { airflowRatio } from './gold-rules.js';
+import { bmiCategory, calculateBMI, calculateFev1FvcRatio, catImpactLabel, emptyAssessment, goldGroupLabel, goldResultLabel, goldStageClass } from './types.js';
 
 // Pulmonology Assessment - patient wizard (vanilla JavaScript, no build).
 //
@@ -617,17 +618,17 @@ function renderStep3() {
   const card = sectionCard({
     stepNumber: 3,
     title: 'Spirometry Results',
-    description: 'Lung function test measurements (leave blank if unknown).'
+    description: 'Enter the values measured after a bronchodilator. The GOLD grade is defined only for these (leave blank if unknown).'
   });
 
   const grid1 = document.createElement('div');
   grid1.className = 'two-col';
   grid1.appendChild(textInput({
-    label: 'FEV1', section: 'spirometry', field: 'fev1',
+    label: 'Post-bronchodilator FEV1', section: 'spirometry', field: 'fev1',
     type: 'number', min: 0, max: 10, step: 0.01, unit: 'litres'
   }));
   grid1.appendChild(textInput({
-    label: 'FVC', section: 'spirometry', field: 'fvc',
+    label: 'Post-bronchodilator FVC', section: 'spirometry', field: 'fvc',
     type: 'number', min: 0, max: 10, step: 0.01, unit: 'litres'
   }));
   card.appendChild(grid1);
@@ -640,7 +641,7 @@ function renderStep3() {
     render: () => renderFev1FvcReadout()
   }));
   grid2.appendChild(textInput({
-    label: 'FEV1 % Predicted',
+    label: 'Post-bronchodilator FEV1 % predicted',
     section: 'spirometry', field: 'fev1PercentPredicted',
     type: 'number', min: 0, max: 150, unit: '%'
   }));
@@ -661,9 +662,9 @@ function renderFev1FvcReadout() {
   if (r == null) {
     return '<span class="muted">Auto-calculated from FEV1/FVC</span>';
   }
-  const note = r < 0.7
-    ? '<span class="obstructive">(Obstructive pattern)</span>'
-    : '<span class="normal">(Normal)</span>';
+  const note = airflowRatio(state) < 0.7
+    ? '<span class="obstructive">(Obstructive, below 0.70)</span>'
+    : '<span class="normal">(Not obstructive, 0.70 or more)</span>';
   return `<strong>${r}</strong> ${note}`;
 }
 
@@ -1247,7 +1248,7 @@ function renderReport() {
   const out = document.getElementById('report');
   if (!out) return;
 
-  const { goldStage, abcdGroup, firedRules, additionalFlags, timestamp } = lastResult;
+  const { goldStatus, goldStage, abcdGroup, firedRules, additionalFlags, timestamp } = lastResult;
 
   const flagsList = additionalFlags.length === 0
     ? `<p class="muted">No additional flags raised.</p>`
@@ -1273,7 +1274,7 @@ function renderReport() {
   `).join('');
 
   const firedTable = firedRules.length === 0
-    ? `<p class="muted">No GOLD rules fired (defaulting to GOLD I).</p>`
+    ? `<p class="muted">No GOLD grade: it needs post-bronchodilator FEV1/FVC below 0.70 and FEV1 % predicted.</p>`
     : `
       <table class="subscales">
         <thead>
@@ -1297,13 +1298,13 @@ function renderReport() {
 
       <h3>GOLD Stage</h3>
       <p class="stage-summary">
-        <span class="stage-badge ${goldStageClass(goldStage)}">${esc(goldStageLabel(goldStage))}</span>
+        <span class="stage-badge ${goldStageClass(goldStage)}">${esc(goldResultLabel(goldStatus, goldStage))}</span>
       </p>
 
-      <h3>ABCD Group</h3>
+      <h3>GOLD A/B/E Group</h3>
       <p class="stage-summary">
-        <span class="abcd-badge abcd-${esc(abcdGroup)}">${esc(abcdGroup)}</span>
-        <span class="abcd-label">${esc(abcdGroupLabel(abcdGroup))}</span>
+        ${abcdGroup === '' ? '' : `<span class="abcd-badge abcd-${esc(abcdGroup)}">${esc(abcdGroup)}</span>`}
+        <span class="abcd-label">${esc(goldGroupLabel(goldStatus, abcdGroup))}</span>
       </p>
 
       <h3>Fired rules</h3>
@@ -1326,13 +1327,9 @@ function submitForm() {
   const errors = validateForm();
   if (errors.length > 0) return;
   recomputeDerived();
-  const { goldStage, abcdGroup, firedRules } = calculateGold(state);
-  const additionalFlags = detectAdditionalFlags(state);
   lastResult = {
-    goldStage,
-    abcdGroup,
-    firedRules,
-    additionalFlags,
+    ...calculateGold(state),
+    additionalFlags: detectAdditionalFlags(state),
     timestamp: new Date().toISOString()
   };
   renderReport();

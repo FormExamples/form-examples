@@ -1,5 +1,5 @@
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
-import { dlqiScoreLabel, calculateAge } from '#lib/engine/utils.js';
+import { calculateAge, dlqiScoreText } from '#lib/engine/utils.js';
 
 /** Build the pdfmake document definition for a dermatology assessment report. */
 export function buildPdfDocument(data: AssessmentData, result: GradingResult) {
@@ -9,7 +9,7 @@ export function buildPdfDocument(data: AssessmentData, result: GradingResult) {
   const content: unknown[] = [
     { text: 'Dermatology Assessment Report', style: 'title' },
     {
-      text: `DLQI score: ${result.dlqiScore} / 30 — ${dlqiScoreLabel(result.dlqiScore)}  ·  ${result.dlqiCategory}`,
+      text: `DLQI score: ${dlqiScoreText(result.dlqiScore)}  ·  ${result.dlqiCategory || 'Incomplete'}  ·  ${result.answeredCount} of 10 questions answered`,
       style: 'subtitle'
     },
     { text: 'Patient', style: 'h2' },

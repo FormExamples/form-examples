@@ -53,6 +53,7 @@
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
         "specimenQualityBand": "ok",
+        "provisional": false,
         "completenessPercent": 100,
         "triageTier": "routine",
         "targetTimeframe": "Within 7-10 working days",
@@ -132,6 +133,7 @@
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
         "specimenQualityBand": "caution",
+        "provisional": false,
         "completenessPercent": 100,
         "triageTier": "two-week-wait",
         "targetTimeframe": "Within the 2-week-wait cancer pathway",
@@ -226,6 +228,7 @@
         "appropriatenessScore": 2,
         "appropriatenessBand": "usually-not-appropriate",
         "specimenQualityBand": "reject-risk",
+        "provisional": false,
         "completenessPercent": 72,
         "triageTier": "routine",
         "targetTimeframe": "Within 7-10 working days",
@@ -303,6 +306,100 @@
             "priority": "low",
             "description": "No specific clinical question recorded.",
             "suggestedAction": "Query the referrer for the specific question the report should answer."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-routine-characterise-lesion-skin-lesion",
+      "description": "The same request as \"routine-characterise-lesion-skin-lesion-complete\", but the specimen type is left blank. An unanswered safety question is not a pass, so the specimen-quality band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer.",
+      "state": {
+        "clinician": {
+          "clinicianName": "Dr Priya Anand",
+          "clinicianRole": "dermatologist",
+          "registrationBody": "GMC",
+          "registrationNumber": "7123456",
+          "requesterContact": "p.anand@example.nhs.uk",
+          "supervisingConsultant": "",
+          "siteName": "Riverbank Dermatology Clinic",
+          "referralDate": "2026-08-20"
+        },
+        "patient": {
+          "firstName": "Harold",
+          "lastName": "Fenwick",
+          "dateOfBirth": "1970-03-14",
+          "nhsNumber": "943 476 5922",
+          "interpreterRequired": false
+        },
+        "specimen": {
+          "specimenType": "",
+          "specimenSite": "Left forearm skin lesion",
+          "numberOfSpecimens": 1,
+          "fixative": "formalin",
+          "specimenLabelled": true
+        },
+        "indication": {
+          "primaryIndication": "characterise-lesion",
+          "clinicalQuestion": "Irregular pigmented lesion on the left forearm, changing in size over 3 months — characterise for malignancy.",
+          "clinicalDetails": "No personal or family history of melanoma. Lesion excised in clinic under local anaesthetic.",
+          "provisionalDiagnosis": "Atypical naevus vs early melanoma",
+          "previousHistology": "none"
+        },
+        "urgency": {
+          "urgentFrozenSection": false,
+          "twoWeekWait": false,
+          "urgency": "routine"
+        },
+        "triage": {
+          "setting": "outpatient",
+          "requestedByDate": "2026-09-10",
+          "notes": "Excision margins marked with sutures for orientation."
+        }
+      },
+      "expected": {
+        "appropriatenessScore": null,
+        "appropriatenessBand": "",
+        "specimenQualityBand": "",
+        "provisional": false,
+        "completenessPercent": 89,
+        "triageTier": "routine",
+        "targetTimeframe": "Within 7-10 working days",
+        "immediate": false,
+        "recommendation": "query-referrer",
+        "recommendationLabel": "Query the referrer",
+        "firedRules": [
+          {
+            "ruleId": "R-APPROP-UNSPECIFIED",
+            "axis": "appropriateness",
+            "category": "characterise-lesion",
+            "description": "Indication or specimen type not yet specified — appropriateness not scored."
+          },
+          {
+            "ruleId": "R-SPECIMEN-INCOMPLETE",
+            "axis": "specimen",
+            "category": "unanswered",
+            "description": "Specimen-quality band withheld. Not answered: specimen type."
+          },
+          {
+            "ruleId": "R-COMPLETE-SPECIMEN-TYPE",
+            "axis": "completeness",
+            "category": "missing-field",
+            "description": "Missing specimen type."
+          },
+          {
+            "ruleId": "R-URGENCY-REQUESTED",
+            "axis": "urgency",
+            "category": "requested",
+            "description": "No escalation; triage follows the requested urgency (routine)."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-UNANSWERED-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "The specimen-quality band depends on questions not yet answered: specimen type.",
+            "suggestedAction": "Answer these questions before the request is accepted."
           }
         ]
       }

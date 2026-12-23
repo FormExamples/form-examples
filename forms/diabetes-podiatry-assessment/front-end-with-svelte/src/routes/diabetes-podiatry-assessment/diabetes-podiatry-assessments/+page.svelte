@@ -44,31 +44,31 @@
       id: 'rightFootRisk',
       header: 'Right foot',
       sortable: true,
-      format: fmt((v: string) => riskLabel(v))
+      format: (v: unknown) => riskLabel(String(v ?? ''))
     },
     {
       id: 'leftFootRisk',
       header: 'Left foot',
       sortable: true,
-      format: fmt((v: string) => riskLabel(v))
+      format: (v: unknown) => riskLabel(String(v ?? ''))
     },
     {
       id: 'overallRisk',
       header: 'Overall risk',
       sortable: true,
-      format: fmt((v: string) => riskLabel(v))
+      format: (v: unknown) => riskLabel(String(v ?? ''))
     },
     {
       id: 'reviewPathway',
       header: 'Review pathway',
       sortable: true,
-      format: fmt((v: string) => reviewPathwayLabel(v))
+      format: (v: unknown) => reviewPathwayLabel(String(v ?? ''))
     },
     {
       id: 'referral',
       header: 'Referral',
       sortable: true,
-      format: fmt((v: string) => referralLabel(v))
+      format: (v: unknown) => referralLabel(String(v ?? ''))
     },
     {
       id: 'urgentFlag',

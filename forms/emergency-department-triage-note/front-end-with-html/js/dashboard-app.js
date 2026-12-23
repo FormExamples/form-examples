@@ -78,6 +78,7 @@ function settingLabel(setting) {
 }
 
 function targetText(minutes) {
+  if (minutes === null) return 'Incomplete';
   return minutes === 0 ? 'Immediate' : String(minutes);
 }
 
@@ -188,7 +189,7 @@ function renderTableBody() {
 
   for (const row of rows) {
     const tr = document.createElement('tr');
-    if (row.priorityLevel <= 2) {
+    if (row.priorityLevel !== null && row.priorityLevel <= 2) {
       tr.classList.add('row-critical');
     }
 
@@ -199,11 +200,11 @@ function renderTableBody() {
       <td>${esc(row.presentingComplaint || 'N/A')}</td>
       <td>
         <span class="risk-badge ${levelClass(row.priorityLevel)}">
-          ${row.priorityLevel} · ${esc(row.priorityName)}
+          ${row.priorityLevel === null ? 'Incomplete' : `${row.priorityLevel} · ${esc(row.priorityName)}`}
         </span>
       </td>
       <td><span class="class-cell">${esc(targetText(row.targetMinutes))}</span></td>
-      <td><span class="class-cell">${esc(String(row.news2Total))}</span></td>
+      <td><span class="class-cell">${esc(row.news2Total === null ? 'Incomplete' : String(row.news2Total))}</span></td>
     `;
     body.appendChild(tr);
   }

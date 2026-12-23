@@ -13,7 +13,8 @@ enum Qrisk3CardiovascularDiseaseRiskScoreGradeFlagCategoryEnum {
   CATEGORY_MISSING_CHOLESTEROL = 4;  // missing-cholesterol
   CATEGORY_INCOMPLETE = 5;  // incomplete
   CATEGORY_SEVERE_HYPERTENSION = 6;  // severe-hypertension
-  CATEGORY_OTHER = 7;  // other
+  CATEGORY_INCOMPLETE_ASSESSMENT = 7;  // incomplete-assessment
+  CATEGORY_OTHER = 8;  // other
 }
 
 enum Qrisk3CardiovascularDiseaseRiskScoreGradeFlagPriorityEnum {

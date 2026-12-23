@@ -4,7 +4,7 @@
   import {
     INTAKE_CATEGORIES,
     categoryLabel,
-    fluidStatusLabel,
+    fluidStatusText,
     fluidStatusColor,
     formatSignedMl
   } from '#lib/engine/utils.js';
@@ -97,7 +97,7 @@
           grade.fluidStatus
         )}"
       >
-        {fluidStatusLabel(grade.fluidStatus)}
+        {fluidStatusText(grade.fluidStatus, grade.provisional)}
       </span>
       <strong class="text-base-content">Intake {grade.totalIntakeMl} mL</strong>
       <span class="text-base-content/70">Output {grade.totalOutputMl} mL</span>

@@ -6,7 +6,7 @@
 //
 // Every function here is pure.
 
-import type { MustResult } from './must-rules';
+import { bmiSettled, weightLossSettled, type MustResult } from './must-rules';
 import type { DieticAssessment, FiredRule, GlimDiagnosis, RefeedingRisk } from './types';
 import { num, rule } from './utils';
 
@@ -24,13 +24,17 @@ export interface GlimResult {
 }
 
 export interface SarcfResult {
+  /** null until every question is answered. */
   score: number | null;
+  minimum: number;
   atRisk: boolean;
   firedRules: FiredRule[];
 }
 
 export interface ScoffResult {
+  /** null until every question is answered. */
   score: number | null;
+  minimum: number;
   positive: boolean;
   firedRules: FiredRule[];
 }
@@ -249,10 +253,27 @@ export function scoreGlim(
   const etiologic = scoreGlimEtiologic(data);
   const firedRules = [...phenotypic.firedRules, ...etiologic.firedRules];
 
-  const diagnosis: GlimDiagnosis =
-    phenotypic.criteria.length > 0 && etiologic.criteria.length > 0 ? phenotypic.severity : 'none';
+  // No diagnosis is safe to report once either criteria list is known to be empty.
+  const bmi = must.bmi;
+  const phenotypicExcluded =
+    phenotypic.criteria.length === 0 &&
+    bmiSettled(data.anthropometry, must) &&
+    weightLossSettled(data.anthropometry, must) &&
+    // From age 70 the body mass index threshold rises to 22.
+    !(age === null && bmi !== null && bmi < 22);
+  const etiologicExcluded =
+    etiologic.criteria.length === 0 &&
+    num(data.dietaryRecall.proportionOfUsualIntakePercent) !== null &&
+    data.screening.acutelyIll !== '';
 
-  if (diagnosis !== 'none') {
+  let diagnosis: GlimDiagnosis = '';
+  if (phenotypic.criteria.length > 0 && etiologic.criteria.length > 0) {
+    diagnosis = phenotypic.severity;
+  } else if (phenotypicExcluded || etiologicExcluded) {
+    diagnosis = 'none';
+  }
+
+  if (diagnosis === 'moderate' || diagnosis === 'severe') {
     firedRules.push(
       rule(
         'R-GLIM-DX',
@@ -284,10 +305,12 @@ export function scoreSarcf(data: DieticAssessment): SarcfResult {
     data.activity.sarcfFalls
   ].map(num);
 
-  if (parts.every((p) => p === null)) return { score: null, atRisk: false, firedRules: [] };
+  if (parts.every((p) => p === null))
+    return { score: null, minimum: 0, atRisk: false, firedRules: [] };
 
-  const score = parts.reduce<number>((sum, p) => sum + (p ?? 0), 0);
-  const atRisk = score >= 4;
+  const minimum = parts.reduce<number>((sum, p) => sum + (p ?? 0), 0);
+  const score = parts.includes(null) ? null : minimum;
+  const atRisk = minimum >= 4;
   const firedRules = atRisk
     ? [
         rule(
@@ -297,11 +320,11 @@ export function scoreSarcf(data: DieticAssessment): SarcfResult {
           score,
           'moderate',
           'function',
-          `SARC-F score ${score} is at or above the at-risk threshold of 4.`
+          `SARC-F score ${score ?? `of at least ${minimum}`} is at or above the at-risk threshold of 4.`
         )
       ]
     : [];
-  return { score, atRisk, firedRules };
+  return { score, minimum, atRisk, firedRules };
 }
 
 /** SCOFF disordered-eating screening score, 0 to 5. Threshold is 2. */
@@ -313,10 +336,12 @@ export function scoreScoff(data: DieticAssessment): ScoffResult {
     data.behavioural.scoffBelieveYourselfFat,
     data.behavioural.scoffFoodDominates
   ];
-  if (answers.every((a) => a === '')) return { score: null, positive: false, firedRules: [] };
+  if (answers.every((a) => a === ''))
+    return { score: null, minimum: 0, positive: false, firedRules: [] };
 
-  const score = answers.filter((a) => a === 'yes').length;
-  const positive = score >= 2;
+  const minimum = answers.filter((a) => a === 'yes').length;
+  const score = answers.includes('') ? null : minimum;
+  const positive = minimum >= 2;
   const firedRules = positive
     ? [
         rule(
@@ -326,11 +351,11 @@ export function scoreScoff(data: DieticAssessment): ScoffResult {
           score,
           'moderate',
           'behavioural',
-          `SCOFF score ${score} is at or above the threshold of 2 for further eating-disorder assessment.`
+          `SCOFF score ${score ?? `of at least ${minimum}`} is at or above the threshold of 2 for further eating-disorder assessment.`
         )
       ]
     : [];
-  return { score, positive, firedRules };
+  return { score, minimum, positive, firedRules };
 }
 
 /** Refeeding-syndrome risk per NICE CG32. */
@@ -484,5 +509,14 @@ export function scoreRefeedingRisk(data: DieticAssessment, must: MustResult): Re
     return { risk: 'high', firedRules };
   }
 
-  return { risk: 'none', firedRules: [] };
+  // "None" waits until the missing answers can no longer reach a criterion.
+  // Electrolytes are not required: they are checked when feeding is planned.
+  const daysSettled = days !== null || data.screening.noNutritionalIntakeOver5Days === 'no';
+  const majorOpen =
+    !bmiSettled(data.anthropometry, must) ||
+    !weightLossSettled(data.anthropometry, must) ||
+    !daysSettled;
+  const minorOpen = alcohol === null ? 1 : 0;
+  const open = majorOpen || minor.length + minorOpen >= 2;
+  return { risk: open ? '' : 'none', firedRules: [] };
 }

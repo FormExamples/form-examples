@@ -1,6 +1,6 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
-import { riskCategoryLabel } from '#lib/engine/utils.js';
+import { inputStatusLabel, nextStepText, RESULT_TEXT } from '#lib/engine/qrisk3-inputs.js';
 
 export function buildPdfDocument(
   data: AssessmentData,
@@ -28,25 +28,34 @@ export function buildPdfDocument(
       color: '#9ca3af'
     }),
     content: [
-      // Title & Risk Category
+      // The withheld result, and what to do instead
       {
-        text: `${riskCategoryLabel(result.riskCategory)} — ${result.tenYearRiskPercent}% 10-year CVD risk`,
-        fontSize: 22,
+        text: `10-year CVD risk (QRISK3): ${RESULT_TEXT}`,
+        fontSize: 18,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
-      ...(result.heartAge != null
-        ? [
-            {
-              text: `Heart age: ${result.heartAge} years${age != null ? ` (chronological age ${age})` : ''}`,
-              fontSize: 12,
-              alignment: 'center' as const,
-              color: '#4b5563',
-              margin: [0, 0, 0, 20] as [number, number, number, number]
-            }
-          ]
-        : [{ text: '', margin: [0, 0, 0, 16] as [number, number, number, number] }]),
+      {
+        text: inputStatusLabel(result.inputStatus),
+        fontSize: 12,
+        alignment: 'center',
+        color: '#4b5563',
+        margin: [0, 0, 0, 4]
+      },
+      {
+        text: nextStepText(result),
+        fontSize: 10,
+        alignment: 'center',
+        margin: [0, 0, 0, 4]
+      },
+      {
+        text: 'This form records the QRISK3 inputs. It does not calculate a 10-year risk percentage, a risk category, or a heart age, and it gives no statin advice.',
+        fontSize: 8,
+        alignment: 'center',
+        color: '#6b7280',
+        margin: [0, 0, 0, 20]
+      },
 
       // Patient Details
       sectionHeader('Patient Details'),
@@ -95,7 +104,7 @@ export function buildPdfDocument(
       // Fired Rules
       ...(result.firedRules.length > 0
         ? [
-            sectionHeader('Risk Assessment Justification'),
+            sectionHeader('Findings'),
             {
               table: {
                 headerRows: 1,

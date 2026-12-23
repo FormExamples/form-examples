@@ -64,6 +64,8 @@ export function appropriatenessBandLabel(band: AppropriatenessBand): string {
       return 'May be appropriate';
     case 'usually-not-appropriate':
       return 'Usually not appropriate';
+    default:
+      return 'Incomplete';
   }
 }
 
@@ -75,6 +77,8 @@ export function appropriatenessBandColor(band: AppropriatenessBand): string {
       return 'bg-warning text-warning-content border-warning';
     case 'usually-not-appropriate':
       return 'bg-error text-error-content border-error';
+    default:
+      return 'bg-base-300 text-base-content border-base-300';
   }
 }
 
@@ -90,6 +94,8 @@ export function validityBandLabel(band: ValidityBand): string {
       return 'Caution';
     case 'contraindicated':
       return 'Contraindicated';
+    default:
+      return 'Incomplete';
   }
 }
 
@@ -101,6 +107,8 @@ export function validityBandColor(band: ValidityBand): string {
       return 'bg-warning text-warning-content border-warning';
     case 'contraindicated':
       return 'bg-error text-error-content border-error';
+    default:
+      return 'bg-base-300 text-base-content border-base-300';
   }
 }
 
@@ -166,4 +174,9 @@ export function calculateAge(dob: string): number | null {
   const m = today.getMonth() - birth.getMonth();
   if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) age--;
   return age;
+}
+
+/** A band reached before every question is answered is the least it can be. */
+export function atLeast(label: string, provisional: boolean): string {
+  return provisional ? `At least: ${label}` : label;
 }

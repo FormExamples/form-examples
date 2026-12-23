@@ -1,6 +1,12 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
-import { dmftCategoryLabel, dmftScoreLabel, calculateAge } from '#lib/engine/utils.js';
+import {
+  calculateAge,
+  countText,
+  dmftCategoryText,
+  dmftScoreText,
+  dmftShortLabel
+} from '#lib/engine/utils.js';
 
 export function buildPdfDocument(
   data: AssessmentData,
@@ -29,21 +35,21 @@ export function buildPdfDocument(
     content: [
       // Title & DMFT Score
       {
-        text: `DMFT Score: ${result.dmftScore}`,
+        text: `DMFT Score: ${dmftScoreText(result)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: dmftCategoryLabel(result.dmftCategory),
+        text: dmftCategoryText(result.dmftCategory, result.provisional),
         fontSize: 14,
         alignment: 'center',
         color: '#4b5563',
         margin: [0, 0, 0, 4]
       },
       {
-        text: `D = ${data.dmftAssessment.decayedTeeth ?? 0} | M = ${data.dmftAssessment.missingTeeth ?? 0} | F = ${data.dmftAssessment.filledTeeth ?? 0}`,
+        text: `D = ${countText(data.dmftAssessment.decayedTeeth)} | M = ${countText(data.dmftAssessment.missingTeeth)} | F = ${countText(data.dmftAssessment.filledTeeth)}`,
         fontSize: 11,
         alignment: 'center',
         color: '#6b7280',
@@ -118,7 +124,7 @@ export function buildPdfDocument(
                     { text: r.id, fontSize: 8, color: '#6b7280' },
                     { text: r.system, fontSize: 9 },
                     { text: r.description, fontSize: 9 },
-                    { text: dmftScoreLabel(0), fontSize: 9, bold: true }
+                    { text: dmftShortLabel(r.category), fontSize: 9, bold: true }
                   ])
                 ]
               },

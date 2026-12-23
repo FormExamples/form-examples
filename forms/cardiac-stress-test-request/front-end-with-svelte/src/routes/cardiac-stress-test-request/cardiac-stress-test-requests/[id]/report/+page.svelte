@@ -20,7 +20,8 @@
     indicationLabel,
     clinicianRoleLabel,
     aorticStenosisLabel,
-    settingLabel
+    settingLabel,
+    atLeast
   } from '#lib/engine/utils.js';
 
   const id = $derived(page.params.id ?? 'new');
@@ -126,14 +127,14 @@
       <div class="rounded-xl border border-base-300 bg-base-100 p-4 text-center">
         <div class="mb-2 text-xs font-semibold uppercase text-base-content/60">Appropriateness</div>
         <Badge
-          label={`${appropriatenessLabel(result.appropriatenessBand)} (${result.appropriatenessScore}/9)`}
+          label={`${appropriatenessLabel(result.appropriatenessBand)} (${result.appropriatenessScore ?? '–'}/9)`}
           color={appropriatenessColor(result.appropriatenessBand)}
         />
       </div>
       <div class="rounded-xl border border-base-300 bg-base-100 p-4 text-center">
         <div class="mb-2 text-xs font-semibold uppercase text-base-content/60">Safety</div>
         <Badge
-          label={contraindicationLabel(result.contraindicationBand)}
+          label={atLeast(contraindicationLabel(result.contraindicationBand), result.provisional)}
           color={contraindicationColor(result.contraindicationBand)}
         />
       </div>

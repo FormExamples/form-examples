@@ -4278,9 +4278,12 @@ components:
           format: uuid
           description: Foreign key to the assessment table.
         dashScore:
-          type: number
+          type:
+          - number
+          - 'null'
           format: double
-          description: 'DASH score: 0 = no disability, 100 = most severe disability.'
+          description: 'DASH score: 0 = no disability, 100 = most severe disability. Null while an answer
+            it needs is missing.'
         disabilityCategory:
           type: string
           enum:
@@ -4299,7 +4302,6 @@ components:
       - createdAt
       - updatedAt
       - assessmentId
-      - dashScore
       - disabilityCategory
       - gradedAt
       description: Computed DASH grading result for the orthopedic assessment. One-to-one child of assessment.

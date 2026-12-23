@@ -790,6 +790,8 @@ function renderReport() {
     ? `<p>Seizure control is <strong>uncontrolled</strong> (frequent seizures, an increasing trend, or status epilepticus). Refer or escalate to <strong>neurology / epilepsy specialist</strong> review.</p>`
     : seizureControl === 'seizure-free'
     ? `<p>The patient is <strong>seizure-free</strong> since the last review. This does not by itself authorise driving or medication withdrawal — those remain clinical and DVLA decisions.</p>`
+    : seizureControl === ''
+    ? `<p>Seizure control is <strong>not classified</strong> until seizure frequency, seizure trend and status epilepticus are all answered.</p>`
     : `<p>Seizures are present but <strong>stable or decreasing</strong> (controlled). Continue current management and routine recall.</p>`;
 
   const reviewAdvice = reviewStatus === 'complete'

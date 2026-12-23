@@ -4,9 +4,9 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
-    childPughClassLabel,
     childPughClassColor,
-    surgicalRiskLabel,
+    classText,
+    prognosisText,
     priorityLabel,
     priorityColor,
     careSettingLabel,
@@ -17,7 +17,7 @@
     ascitesLabel,
     encephalopathyLabel,
     formatPoint,
-    formatScore
+    scoreText
   } from '#lib/engine/utils.js';
   import { Button } from '@lilydesignsystem/svelte-headless';
 
@@ -88,12 +88,11 @@
       class="mb-6 rounded-xl border-2 p-6 text-center {childPughClassColor(result.childPughClass)}"
     >
       <div class="text-3xl font-bold">
-        Child-Pugh {formatScore(result.childPughScore, result.complete)}
+        Child-Pugh score: {scoreText(result)}
       </div>
-      <div class="mt-2 text-sm font-semibold">{childPughClassLabel(result.childPughClass)}</div>
+      <div class="mt-2 text-sm font-semibold">{classText(result)}</div>
       <div class="mt-2 text-sm opacity-75">
-        ~1-year survival {result.oneYearSurvival} · ~2-year survival {result.twoYearSurvival} · peri-operative
-        risk {surgicalRiskLabel(result.surgicalRisk)}
+        {prognosisText(result)}
       </div>
       <div class="mt-1 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
@@ -106,7 +105,7 @@
       {#if !result.complete}
         <p class="text-sm text-base-content/80">
           One or more parameters are missing, so the score and class are <strong>
-            provisional
+            {result.provisional ? 'provisional' : 'withheld'}
           </strong>. Record the missing parameter(s) and re-score; a Child-Pugh total is only valid
           once all five parameters are answered.
         </p>
@@ -179,7 +178,7 @@
           <tr class="border-b border-base-200 font-semibold">
             <td class="py-2 pr-4">Child-Pugh total</td>
             <td class="py-2 pr-4"></td>
-            <td class="py-2">{formatScore(result.childPughScore, result.complete)}</td>
+            <td class="py-2">{scoreText(result)}</td>
           </tr>
         </tbody>
       </table>

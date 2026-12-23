@@ -13,12 +13,7 @@
 // reassuring examination, mirroring how `perioperative-optimization`'s
 // `insufficient-time` domain forces `defer-surgery`.
 
-import {
-  assessReducibility,
-  classifyHernia,
-  computeUrgency,
-  screenRedFlags
-} from './classification-rules.js';
+import { assessReducibility, classifyHernia, computeUrgency, missingUrgencyAnswers, screenRedFlags } from './classification-rules.js';
 import { detectFlags } from './flagged-issues.js';
 import { ageInYears } from './utils.js';
 
@@ -74,6 +69,10 @@ function calculateHerniaEvaluation(data) {
   const urgencyResult = computeUrgency(data, reducibility, redFlag);
   firedRules.push(...urgencyResult.firedRules);
   const computedUrgency = urgencyResult.urgency;
+  // A missing answer can only raise the urgency, so a raised band already stands.
+  const missing = missingUrgencyAnswers(data, redFlag);
+  const provisional =
+    missing.length > 0 && (computedUrgency === 'soon' || computedUrgency === 'urgent');
 
   // --- Clinician override ------------------------------------------------------
   // The override changes the urgency band only. Safety flags are computed
@@ -83,7 +82,7 @@ function calculateHerniaEvaluation(data) {
     override && URGENCY_ORDER.includes(override) ? override : computedUrgency;
   const overrideReason = finalUrgency !== computedUrgency ? data.summary.overrideReason : '';
 
-  const flags = detectFlags(data, { reducibility, redFlag, age });
+  const flags = detectFlags(data, { reducibility, redFlag, age, missing });
 
   return {
     herniaType: classification.herniaType,
@@ -92,6 +91,8 @@ function calculateHerniaEvaluation(data) {
     ehsSizeGrade: classification.ehsSizeGrade,
     reducibilityStatus: reducibility.status,
     anyRedFlag: redFlag.anyRedFlag,
+    redFlagScreenComplete: redFlag.missingFlags.length === 0,
+    provisional,
     computedUrgency,
     finalUrgency,
     overrideReason,
@@ -107,7 +108,7 @@ const URGENCY_LABELS = {
   soon: 'Soon (elective referral)',
   urgent: 'Urgent',
   emergency: 'Emergency',
-  '': 'Not yet computed'
+  '': 'Incomplete'
 };
 
 /** Display labels for the overall recommendation. */
@@ -119,4 +120,21 @@ const RECOMMENDATION_LABELS = {
   conservative: 'Conservative management'
 };
 
-export { calculateHerniaEvaluation, deriveRecommendation, URGENCY_ORDER, URGENCY_LABELS, RECOMMENDATION_LABELS };
+/** Urgency band as shown, marked "at least" while a missing answer could raise it. */
+function urgencyDisplay(result, band) {
+  const atLeast = result.provisional && band === result.computedUrgency ? 'At least: ' : '';
+  return atLeast + URGENCY_LABELS[band];
+}
+
+/** Whether a red flag is positive, as shown. "No" needs the whole screen answered. */
+function redFlagDisplay(result) {
+  if (result.anyRedFlag) return 'Yes';
+  return result.redFlagScreenComplete ? 'No' : 'Incomplete';
+}
+
+/** Recommendation as shown; withheld while the urgency band is. */
+function recommendationDisplay(recommendation) {
+  return RECOMMENDATION_LABELS[recommendation] ?? 'Incomplete';
+}
+
+export { urgencyDisplay, redFlagDisplay, recommendationDisplay, calculateHerniaEvaluation, deriveRecommendation, URGENCY_ORDER, URGENCY_LABELS, RECOMMENDATION_LABELS };

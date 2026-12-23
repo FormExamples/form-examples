@@ -21,7 +21,7 @@ export function eligibilityLabel(status: EligibilityStatus): string {
     case 'symptomatic-referral':
       return 'Symptomatic — refer to breast pathway';
     default:
-      return '';
+      return 'Incomplete';
   }
 }
 

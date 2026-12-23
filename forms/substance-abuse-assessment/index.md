@@ -17,6 +17,7 @@ Substance use disorder evaluation using AUDIT (Alcohol Use Disorders Identificat
   - Substantial level (6-8): Intensive assessment and treatment
   - Severe level (9-10): Intensive assessment and treatment, referral to specialist
 - **Combined Severity**: low, moderate, high, critical (active withdrawal/overdose risk)
+- **Incomplete**: no total, and no "low risk" or "no problems" result, while a question it depends on is unanswered
 
 ## Steps
 

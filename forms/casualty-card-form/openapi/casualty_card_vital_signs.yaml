@@ -356,11 +356,12 @@ components:
           type: string
           enum:
             - alert
+            - confusion
             - verbal
             - pain
             - unresponsive
             - ""
-          description: "AVPU consciousness level: alert, verbal, pain, unresponsive, or empty string if unanswered."
+          description: "ACVPU consciousness level: alert, confusion (new), verbal, pain, unresponsive, or empty string if unanswered."
         pupil_left_size:
           type: [integer, 'null']
           format: int32

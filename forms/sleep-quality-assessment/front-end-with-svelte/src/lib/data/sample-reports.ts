@@ -17,12 +17,33 @@ export interface DashboardRow {
   id: string;
   patientName: string;
   assessedDate: string;
-  psqiScore: number;
+  psqiScore: number | null;
   psqiCategory: string;
   snoringFlag: boolean;
   medicationFlag: boolean;
   flagCount: number;
 }
+
+/** Every listed cause answered "not during the past month". */
+const undisturbed: AssessmentData['sleepDisturbances'] = {
+  wakeUpMiddleNight: 'not-during-past-month',
+  bathroomTrips: 'not-during-past-month',
+  breathingDifficulty: 'not-during-past-month',
+  coughingSnoring: 'not-during-past-month',
+  tooHot: 'not-during-past-month',
+  tooCold: 'not-during-past-month',
+  badDreams: 'not-during-past-month',
+  pain: 'not-during-past-month',
+  otherDisturbances: '',
+  otherDisturbancesFrequency: ''
+};
+
+/** No sleep medicine taken. */
+const noMedication: AssessmentData['sleepMedicationUse'] = {
+  prescriptionSleepMeds: 'no',
+  otcSleepAids: 'no',
+  frequency: 'not-during-past-month'
+};
 
 /** A good sleeper: PSQI in the 0–5 (Good sleep quality) band. */
 function goodSleeper(): AssessmentData {
@@ -33,7 +54,8 @@ function goodSleeper(): AssessmentData {
     usualWakeTime: '06:30',
     minutesToFallAsleep: 10,
     hoursOfSleep: 8,
-    sleepEnvironment: 'good'
+    sleepEnvironment: 'good',
+    overallSleepQuality: 'fairly-good'
   };
   d.sleepLatency = {
     timeToFallAsleep: 'not-during-past-month',
@@ -41,11 +63,13 @@ function goodSleeper(): AssessmentData {
   };
   d.sleepDuration = { actualSleepHours: 7.5, feelEnoughSleep: 'yes' };
   d.sleepEfficiency = { bedtime: '22:30', wakeTime: '06:30', hoursInBed: 8, hoursAsleep: 7.5 };
+  d.sleepDisturbances = { ...undisturbed };
   d.daytimeDysfunction = {
     troubleStayingAwake: 'not-during-past-month',
-    enthusiasmProblem: 'not-during-past-month',
+    enthusiasmProblem: 'no-problem',
     drivingDrowsiness: 'no'
   };
+  d.sleepMedicationUse = { ...noMedication };
   d.medicalLifestyle = {
     ...d.medicalLifestyle,
     caffeineIntake: 'low-1-2',
@@ -57,7 +81,7 @@ function goodSleeper(): AssessmentData {
   return d;
 }
 
-/** A poor sleeper: PSQI in the 6–10 (Poor sleep quality) band, snores. */
+/** A poor sleeper: PSQI above 5, snores. */
 function poorSleeper(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
@@ -71,7 +95,8 @@ function poorSleeper(): AssessmentData {
     usualWakeTime: '06:45',
     minutesToFallAsleep: 45,
     hoursOfSleep: 6.5,
-    sleepEnvironment: 'fair'
+    sleepEnvironment: 'fair',
+    overallSleepQuality: 'fairly-bad'
   };
   d.sleepLatency = {
     timeToFallAsleep: 'once-or-twice-week',
@@ -80,16 +105,17 @@ function poorSleeper(): AssessmentData {
   d.sleepDuration = { actualSleepHours: 6.5, feelEnoughSleep: 'no' };
   d.sleepEfficiency = { bedtime: '23:30', wakeTime: '06:45', hoursInBed: 8, hoursAsleep: 6.5 };
   d.sleepDisturbances = {
-    ...d.sleepDisturbances,
+    ...undisturbed,
     wakeUpMiddleNight: 'once-or-twice-week',
     bathroomTrips: 'less-than-once-week',
     coughingSnoring: 'once-or-twice-week'
   };
   d.daytimeDysfunction = {
     troubleStayingAwake: 'less-than-once-week',
-    enthusiasmProblem: 'not-during-past-month',
+    enthusiasmProblem: 'no-problem',
     drivingDrowsiness: 'no'
   };
+  d.sleepMedicationUse = { ...noMedication };
   d.medicalLifestyle = {
     ...d.medicalLifestyle,
     caffeineIntake: 'moderate-3-4',
@@ -101,8 +127,8 @@ function poorSleeper(): AssessmentData {
   return d;
 }
 
-/** A patient with a likely sleep disorder: PSQI 11–15, snores, low efficiency. */
-function disorderLikely(): AssessmentData {
+/** A poor sleeper with short sleep and low efficiency, snores. */
+function shortSleeper(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     firstName: 'Margaret',
@@ -115,7 +141,8 @@ function disorderLikely(): AssessmentData {
     usualWakeTime: '07:00',
     minutesToFallAsleep: 60,
     hoursOfSleep: 4.5,
-    sleepEnvironment: 'poor'
+    sleepEnvironment: 'poor',
+    overallSleepQuality: 'very-bad'
   };
   d.sleepLatency = {
     timeToFallAsleep: 'three-or-more-week',
@@ -124,16 +151,17 @@ function disorderLikely(): AssessmentData {
   d.sleepDuration = { actualSleepHours: 4.5, feelEnoughSleep: 'no' };
   d.sleepEfficiency = { bedtime: '22:00', wakeTime: '07:00', hoursInBed: 9, hoursAsleep: 4.5 };
   d.sleepDisturbances = {
-    ...d.sleepDisturbances,
+    ...undisturbed,
     wakeUpMiddleNight: 'three-or-more-week',
     bathroomTrips: 'once-or-twice-week',
     coughingSnoring: 'once-or-twice-week'
   };
   d.daytimeDysfunction = {
     troubleStayingAwake: 'once-or-twice-week',
-    enthusiasmProblem: 'once-or-twice-week',
+    enthusiasmProblem: 'somewhat-problem',
     drivingDrowsiness: 'no'
   };
+  d.sleepMedicationUse = { ...noMedication };
   d.medicalLifestyle = {
     ...d.medicalLifestyle,
     caffeineIntake: 'moderate-3-4',
@@ -146,7 +174,7 @@ function disorderLikely(): AssessmentData {
   return d;
 }
 
-/** A severe case: PSQI 16–21, suspected apnea, on sleep medication. */
+/** A poor sleeper near the top of the PSQI range: suspected apnoea, on sleep medication. */
 function severeDisturbance(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
@@ -160,7 +188,8 @@ function severeDisturbance(): AssessmentData {
     usualWakeTime: '06:00',
     minutesToFallAsleep: 90,
     hoursOfSleep: 3,
-    sleepEnvironment: 'poor'
+    sleepEnvironment: 'poor',
+    overallSleepQuality: 'very-bad'
   };
   d.sleepLatency = {
     timeToFallAsleep: 'three-or-more-week',
@@ -177,11 +206,12 @@ function severeDisturbance(): AssessmentData {
     tooCold: 'not-during-past-month',
     badDreams: 'once-or-twice-week',
     pain: 'three-or-more-week',
-    otherDisturbances: ''
+    otherDisturbances: '',
+    otherDisturbancesFrequency: ''
   };
   d.daytimeDysfunction = {
     troubleStayingAwake: 'three-or-more-week',
-    enthusiasmProblem: 'three-or-more-week',
+    enthusiasmProblem: 'big-problem',
     drivingDrowsiness: 'yes'
   };
   d.sleepMedicationUse = {
@@ -220,7 +250,7 @@ export const sampleAssessments: SampleAssessment[] = [
     id: 'SQ-2026-0003',
     patientName: 'Jones, Margaret',
     assessedDate: '2026-06-15',
-    data: disorderLikely()
+    data: shortSleeper()
   },
   {
     id: 'SQ-2026-0004',

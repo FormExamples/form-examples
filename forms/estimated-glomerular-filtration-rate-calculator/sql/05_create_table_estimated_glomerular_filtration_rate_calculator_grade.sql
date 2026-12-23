@@ -13,7 +13,7 @@ CREATE TABLE estimated_glomerular_filtration_rate_calculator.estimated_glomerula
 
     serum_creatinine_mg_dl NUMERIC(6,3),
     egfr_ml_min_1_73m2 NUMERIC(6,1),
-    g_stage VARCHAR(3) NOT NULL DEFAULT ''
+    g_stage VARCHAR(3)
         CHECK (g_stage IN ('G1', 'G2', 'G3a', 'G3b', 'G4', 'G5', '')),
     g_stage_label VARCHAR(60) NOT NULL DEFAULT '',
     graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
@@ -41,7 +41,7 @@ COMMENT ON COLUMN estimated_glomerular_filtration_rate_calculator.estimated_glom
 COMMENT ON COLUMN estimated_glomerular_filtration_rate_calculator.estimated_glomerular_filtration_rate_calculator_grade.egfr_ml_min_1_73m2 IS
     'Estimated glomerular filtration rate in mL/min/1.73 m^2 (null when any required input is missing).';
 COMMENT ON COLUMN estimated_glomerular_filtration_rate_calculator.estimated_glomerular_filtration_rate_calculator_grade.g_stage IS
-    'CKD G-stage banded from the unrounded eGFR: G1 (>=90), G2 (60-89), G3a (45-59), G3b (30-44), G4 (15-29), or G5 (<15).';
+    'CKD G-stage banded from the unrounded eGFR: G1 (>=90), G2 (60-89), G3a (45-59), G3b (30-44), G4 (15-29), or G5 (<15). Null while an answer it needs is missing.';
 COMMENT ON COLUMN estimated_glomerular_filtration_rate_calculator.estimated_glomerular_filtration_rate_calculator_grade.g_stage_label IS
     'Human-readable G-stage label (e.g. "Mildly decreased").';
 COMMENT ON COLUMN estimated_glomerular_filtration_rate_calculator.estimated_glomerular_filtration_rate_calculator_grade.graded_at IS

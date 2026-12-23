@@ -58,7 +58,7 @@
       id: 'seizureControl',
       header: 'Seizure control',
       sortable: true,
-      format: fmt((v: string) => seizureControlLabel(v as never))
+      format: (v) => seizureControlLabel(v as never)
     },
     {
       id: 'reviewStatus',

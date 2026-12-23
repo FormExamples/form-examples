@@ -5,7 +5,7 @@ CREATE TABLE mast_cell_activation_syndrome_assessment.grade (
     deleted_at TIMESTAMPTZ DEFAULT NULL,
     assessment_id UUID NOT NULL UNIQUE
         REFERENCES mast_cell_activation_syndrome_assessment.assessment(id) ON DELETE CASCADE,
-    total_symptom_score INTEGER NOT NULL DEFAULT 0
+    total_symptom_score INTEGER
         CHECK (total_symptom_score >= 0),
     dermatological_score INTEGER NOT NULL DEFAULT 0
         CHECK (dermatological_score >= 0),
@@ -36,7 +36,7 @@ COMMENT ON TABLE mast_cell_activation_syndrome_assessment.grade IS
 COMMENT ON COLUMN mast_cell_activation_syndrome_assessment.grade.assessment_id IS
     'Foreign key to the parent assessment (unique, enforcing 1:1).';
 COMMENT ON COLUMN mast_cell_activation_syndrome_assessment.grade.total_symptom_score IS
-    'Total cumulative symptom severity score across all organ systems.';
+    'Total cumulative symptom severity score across all organ systems. Null while an answer it needs is missing.';
 COMMENT ON COLUMN mast_cell_activation_syndrome_assessment.grade.dermatological_score IS
     'Symptom severity score for dermatological system.';
 COMMENT ON COLUMN mast_cell_activation_syndrome_assessment.grade.gastrointestinal_score IS

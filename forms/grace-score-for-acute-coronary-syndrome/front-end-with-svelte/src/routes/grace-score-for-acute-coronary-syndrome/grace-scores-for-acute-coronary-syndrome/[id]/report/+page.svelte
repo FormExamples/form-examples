@@ -4,7 +4,8 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
-    riskCategoryLabel,
+    riskText,
+    scoreText,
     riskCategoryColor,
     bandLabel,
     priorityLabel,
@@ -92,15 +93,15 @@
   <main class="mx-16 px-4 py-6">
     <!-- Score banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {riskCategoryColor(result.riskCategory)}">
-      <div class="text-3xl font-bold">GRACE {result.gracePoints} points</div>
-      <div class="mt-2 text-sm font-semibold">{riskCategoryLabel(result.riskCategory)}</div>
+      <div class="text-3xl font-bold">GRACE: {scoreText(result)}</div>
+      <div class="mt-2 text-sm font-semibold">{riskText(result)}</div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>
 
-    <!-- Mortality bands -->
-    <div class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+    <!-- Mortality band -->
+    <div class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
       <div class="rounded-xl border border-base-300 bg-base-100 p-4 text-center">
         <div class="text-xs font-semibold uppercase text-base-content/60">
           In-hospital mortality
@@ -111,14 +112,8 @@
       </div>
       <div class="rounded-xl border border-base-300 bg-base-100 p-4 text-center">
         <div class="text-xs font-semibold uppercase text-base-content/60">6-month mortality</div>
-        <div class="mt-1 text-lg font-bold text-base-content">
-          {bandLabel(result.sixMonthMortalityBand)}
-        </div>
-      </div>
-      <div class="rounded-xl border border-base-300 bg-base-100 p-4 text-center">
-        <div class="text-xs font-semibold uppercase text-base-content/60">Overall (worse band)</div>
-        <div class="mt-1 text-lg font-bold text-base-content">
-          {riskCategoryLabel(result.riskCategory)}
+        <div class="mt-1 text-sm text-base-content">
+          Not calculated: needs the separate GRACE discharge model
         </div>
       </div>
     </div>
@@ -126,10 +121,11 @@
     <!-- Recommended strategy -->
     <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
       <h2 class="mb-2 text-lg font-bold text-base-content">Recommended strategy</h2>
-      <p class="text-sm text-base-content/80">{result.invasiveStrategy}</p>
+      <p class="text-sm text-base-content/80">
+        {result.invasiveStrategy || 'Not available until every GRACE variable is recorded.'}
+      </p>
       <p class="mt-2 text-xs text-base-content/60">
-        Bands: in-hospital &le; 108 low, 109&ndash;140 intermediate, &gt; 140 high; 6-month &le; 88
-        low, 89&ndash;118 intermediate, &gt; 118 high. Overall category is the worse of the two.
+        In-hospital mortality limits: &le; 108 low, 109&ndash;140 intermediate, &gt; 140 high.
       </p>
     </div>
 
@@ -202,7 +198,7 @@
           <tr class="border-t-2 border-base-300">
             <td class="py-2 pr-4 font-bold">Total</td>
             <td class="py-2 pr-4"></td>
-            <td class="py-2 font-bold">{result.gracePoints}</td>
+            <td class="py-2 font-bold">{scoreText(result)}</td>
           </tr>
         </tbody>
       </table>

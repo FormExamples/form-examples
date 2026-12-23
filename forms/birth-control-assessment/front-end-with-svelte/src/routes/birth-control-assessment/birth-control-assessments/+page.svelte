@@ -12,16 +12,21 @@
     (value: unknown, row: DataGridRow): string =>
       value === null || value === undefined || value === '' ? '' : template(value as T, row);
   import { sampleAssessmentRows } from '#lib/data/sample-reports.js';
-  import { riskLevelLabel } from '#lib/engine/utils.js';
+  import type { MECCategory, MECStatus, RiskLevel } from '#lib/engine/types.js';
+  import { mecCategoryShort, riskLevelLabel } from '#lib/engine/utils.js';
+
+  // A withheld category is null, which must read "Incomplete" and not blank.
+  const mec = (statusField: string) => (value: unknown, row: DataGridRow) =>
+    mecCategoryShort(value as MECCategory | null, row[statusField] as MECStatus);
 
   let riskFilter = $state('');
-  let cocFilter = $state('');
+  let chcFilter = $state('');
 
   const rows = $derived(
     sampleAssessmentRows.filter(
       (r) =>
-        (riskFilter === '' || r.riskLevel === riskFilter) &&
-        (cocFilter === '' || String(r.cocMEC) === cocFilter)
+        (riskFilter === '' || (r.riskLevel || 'incomplete') === riskFilter) &&
+        (chcFilter === '' || String(r.chcMEC) === chcFilter)
     )
   );
 
@@ -43,22 +48,25 @@
     },
 
     {
-      id: 'cocMEC',
-      header: 'COC',
+      id: 'chcMEC',
+      header: 'CHC',
       sortable: true,
-      format: fmt((v: number) => `MEC ${v}`)
+      format: mec('chcStatus')
     },
     {
       id: 'popMEC',
       header: 'POP',
       sortable: true,
-      format: fmt((v: number) => `MEC ${v}`)
+      format: mec('popStatus')
     },
     {
       id: 'riskLevel',
       header: 'Overall risk',
       sortable: true,
-      format: fmt((v: string) => riskLevelLabel(v as never))
+      format: (value, row) => {
+        const label = riskLevelLabel(value as RiskLevel);
+        return row.provisional ? `At least ${label}` : label;
+      }
     },
 
     {
@@ -113,16 +121,18 @@
         <option value="moderate">Moderate</option>
         <option value="high">High</option>
         <option value="critical">Critical</option>
+        <option value="incomplete">Incomplete</option>
       </select>
     </label>
     <label class="text-sm">
-      <span class="mr-2 font-medium text-base-content/80">COC eligibility</span>
-      <select class="select inline-block w-auto" bind:value={cocFilter}>
+      <span class="mr-2 font-medium text-base-content/80">CHC eligibility</span>
+      <select class="select inline-block w-auto" bind:value={chcFilter}>
         <option value="">All</option>
         <option value="1">MEC 1</option>
         <option value="2">MEC 2</option>
         <option value="3">MEC 3</option>
         <option value="4">MEC 4</option>
+        <option value="null">Incomplete</option>
       </select>
     </label>
   </div>

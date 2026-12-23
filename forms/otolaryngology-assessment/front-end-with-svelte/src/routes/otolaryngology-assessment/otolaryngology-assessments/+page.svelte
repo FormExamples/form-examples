@@ -38,7 +38,8 @@
       id: 'severity',
       header: 'Severity',
       sortable: true,
-      format: fmt((v: string) => severityShortLabel(v as SeverityLevel))
+      // Not through fmt(): a withheld band must read "Incomplete", not as a gap.
+      format: (v: unknown) => severityShortLabel((v ?? '') as SeverityLevel)
     },
     { id: 'answeredCount', header: 'Items', sortable: true },
     {
@@ -83,6 +84,7 @@
       <span class="mr-2 font-medium text-base-content/80">Severity</span>
       <select class="select inline-block w-auto" bind:value={severityFilter}>
         <option value="">All</option>
+        <option value="normal">Normal range</option>
         <option value="mild">Mild</option>
         <option value="moderate">Moderate</option>
         <option value="severe">Severe</option>

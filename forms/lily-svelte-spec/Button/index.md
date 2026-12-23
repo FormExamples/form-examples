@@ -35,14 +35,13 @@ A headless Svelte 5 component that renders a single native `<button>` element. I
 
 ## How to use it
 
-Import `Button` from `./Button.svelte` and pass children. For toggle buttons, pass a local boolean as `pressed` and flip it in `onclick`. For form submit, set `type="submit"`. Required prop: `children`.
+Import `Button` from `./Button.svelte` and pass children. For toggle buttons, bind `pressed` to a local `$state` boolean and flip it in `onclick`. For form submit, set `type="submit"`. Required prop: `children`.
 
 ## Props
 
 - `class` — string, default `""`. CSS class appended to the base `button` class.
 - `type` — `"button" | "submit" | "reset"`, default `"button"`. HTML button type.
 - `disabled` — boolean, default `false`. Whether the button is disabled.
-- `disabledFocusable` keeps a disabled button in the tab order. Use it when someone needs to hear why the action is unavailable. It sets `aria-disabled="true"` and blocks clicks, Enter and Space before they reach the button’s content. Without `disabled`, the button works as usual.
 - `pressed` — boolean | undefined, default `undefined`. Toggle-button state; when provided, `aria-pressed` is rendered.
 - `label` — string, optional. Accessible label override mapped to `aria-label`.
 - `onclick` — `(event: MouseEvent) => void`, optional. Click handler.
@@ -74,17 +73,10 @@ Import `Button` from `./Button.svelte` and pass children. For toggle buttons, pa
   let isSubmitting = $state(false);
 </script>
 
-<form
-  onsubmit={(event) => {
-    event.preventDefault();
-    isSubmitting = true;
-  }}
->
+<form onsubmit={() => (isSubmitting = true)}>
   <Button
     type="submit"
-    disabled={isSubmitting}
-    disabledFocusable
-    aria-busy={isSubmitting}>Submit</Button
+    disabled={isSubmitting}>Submit</Button
   >
 </form>
 ```
@@ -109,16 +101,13 @@ Import `Button` from `./Button.svelte` and pass children. For toggle buttons, pa
 ```svelte
 <script lang="ts">
   import Button from "./Button.svelte";
-  let visible = $state(true);
+  let closeLabel = "Close dialog";
 </script>
 
-{#if visible}
-  <p>Draft saved.</p>
-  <Button
-    label="Dismiss message"
-    onclick={() => (visible = false)}>×</Button
-  >
-{/if}
+<Button
+  label={closeLabel}
+  onclick={() => dialog.close()}>×</Button
+>
 ```
 
 ### Button as a dialog trigger
@@ -139,12 +128,7 @@ Import `Button` from `./Button.svelte` and pass children. For toggle buttons, pa
   Open settings
 </Button>
 
-<Dialog
-  label="Settings"
-  bind:open
->
-  <Button onclick={() => (open = false)}>Close settings</Button>
-</Dialog>
+<Dialog {open}>...</Dialog>
 ```
 
 ## Accessibility
@@ -155,6 +139,7 @@ Import `Button` from `./Button.svelte` and pass children. For toggle buttons, pa
 - Native `disabled` attribute prevents click events and communicates the disabled state to assistive tech.
 - Keyboard: **Tab** focuses the button; **Enter** and **Space** both activate it — all handled natively.
 - Focus indicator is consumer-supplied CSS; the design system contributes no default visible-focus styling.
+- Follows WCAG 2.2 AAA guidance for name, role, value and for keyboard operability.
 
 ## Related components
 

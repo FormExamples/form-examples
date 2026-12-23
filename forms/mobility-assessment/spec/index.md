@@ -20,6 +20,10 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 - **Range**: 0-28
 - **Categories**: <19 = High fall risk, 19-24 = Moderate risk, 25-28 = Low risk
 
+**Items.** Balance has 9 items (maximum 16). Gait has 10 scored items (maximum 12): initiation, step length for the right and for the left foot, step height for the right and for the left foot, step symmetry, step continuity, path (0-2), trunk (0-2), and walking stance. Source: Tinetti ME. Performance-oriented assessment of mobility problems in elderly patients. *J Am Geriatr Soc* 1986;34(2):119-126, as laid out in the University of Missouri Geriatric Assessment Tool Kit POMA sheet, which also gives the bands above. Some score sheets put 24 in the low band; this form keeps the more cautious 25.
+
+**Unanswered items** ([`/spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md)). A lower score is worse, so while any of the 19 items is unanswered the engine works out `highestPossibleScore`: the points so far plus the maximum of every unanswered item. `tinettiTotal` is `null`. If the highest possible score is still in the high or moderate band, that band is shown with `provisional: true`; otherwise the category is withheld (`''`, shown as "Incomplete"). The balance and gait subscores are `null` until their own items are all answered, and the low-score flags use the highest possible score in the same way. `FLAG-INCOMPLETE-001` (medium) counts the unanswered items.
+
 ## 4. Inputs and outputs
 
 **Inputs.** A typed assessment object whose shape mirrors the SQL schema in `sql/` (9 migration files). Unanswered text and enum fields default to `''`; unanswered numeric, date, and time fields default to `null`.

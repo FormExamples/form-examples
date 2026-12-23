@@ -1,12 +1,7 @@
 {
   "engine": "front-end-with-html",
   "graderHint": "calculateApgarGrade",
-  "flagsHint": "detectFlaggedIssues",
-  "flagsArgs": [
-    "state",
-    "result.timepoints"
-  ],
-  "note": "Realistic filled-in states in the scoring engine's shape. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`. Flags: this is a split engine, so the detector is pinned as expected.flaggedIssues via flagsHint \"detectFlaggedIssues\" with flagsArgs [\"state\",\"result.timepoints\"], mirroring form-app.js's call detectFlaggedIssues(state, grade.timepoints); the wall clock is frozen at the oracle's default while grading.",
+  "note": "Realistic filled-in states in the scoring engine's shape. Each `expected` was worked out by hand from the tables in spec/index.md before `bin/test-personas --update` wrote it. The grader raises its own flags. The wall clock is frozen at the oracle's default while grading.",
   "personas": [
     {
       "name": "reassuring",
@@ -18,7 +13,7 @@
           "bornAt": "",
           "careSetting": "delivery-room",
           "gestationalAgeWeeks": 40,
-          "modeOfDelivery": "spontaneous-vaginal"
+          "modeOfDelivery": "vaginal"
         },
         "identification": {
           "newbornIdentifier": "",
@@ -28,19 +23,19 @@
         "timepoints": [
           {
             "timepointMinutes": 1,
-            "appearance": 1,
-            "pulse": 2,
-            "grimace": 2,
-            "activity": 2,
-            "respiration": 1
+            "appearance": "1",
+            "pulse": "2",
+            "grimace": "2",
+            "activity": "2",
+            "respiration": "1"
           },
           {
             "timepointMinutes": 5,
-            "appearance": 2,
-            "pulse": 2,
-            "grimace": 2,
-            "activity": 2,
-            "respiration": 2
+            "appearance": "2",
+            "pulse": "2",
+            "grimace": "2",
+            "activity": "2",
+            "respiration": "2"
           }
         ]
       },
@@ -49,18 +44,25 @@
           {
             "timepointMinutes": 1,
             "total": 8,
+            "maxTotal": 8,
             "band": "reassuring",
             "answeredCount": 5,
+            "missingSigns": [],
             "scored": true
           },
           {
             "timepointMinutes": 5,
             "total": 10,
+            "maxTotal": 10,
             "band": "reassuring",
             "answeredCount": 5,
+            "missingSigns": [],
             "scored": true
           }
         ],
+        "lowestTotal": 8,
+        "summaryBand": "reassuring",
+        "complete": true,
         "trend": "improving",
         "firedSigns": [
           {
@@ -103,19 +105,19 @@
         "timepoints": [
           {
             "timepointMinutes": 1,
-            "appearance": 1,
-            "pulse": 1,
-            "grimace": 0,
-            "activity": 1,
-            "respiration": 1
+            "appearance": "1",
+            "pulse": "1",
+            "grimace": "0",
+            "activity": "1",
+            "respiration": "1"
           },
           {
             "timepointMinutes": 5,
-            "appearance": 2,
-            "pulse": 2,
-            "grimace": 1,
-            "activity": 2,
-            "respiration": 2
+            "appearance": "2",
+            "pulse": "2",
+            "grimace": "1",
+            "activity": "2",
+            "respiration": "2"
           }
         ]
       },
@@ -124,18 +126,25 @@
           {
             "timepointMinutes": 1,
             "total": 4,
+            "maxTotal": 4,
             "band": "moderately-low",
             "answeredCount": 5,
+            "missingSigns": [],
             "scored": true
           },
           {
             "timepointMinutes": 5,
             "total": 9,
+            "maxTotal": 9,
             "band": "reassuring",
             "answeredCount": 5,
+            "missingSigns": [],
             "scored": true
           }
         ],
+        "lowestTotal": 4,
+        "summaryBand": "moderately-low",
+        "complete": true,
         "trend": "improving",
         "firedSigns": [
           {
@@ -192,7 +201,7 @@
             "id": "F-SUPPORT-AND-STIMULATION-001",
             "category": "support-and-stimulation",
             "priority": "medium",
-            "description": "Apgar total 4 of 10 at 1-minute is moderately low (4-6)",
+            "description": "Apgar total 4 of 10 at 1 minute is moderately low (4-6)",
             "suggestedAction": "Provide support and stimulation (drying, warmth, airway positioning, tactile stimulation, oxygen as indicated) and reassess."
           }
         ]
@@ -218,19 +227,19 @@
         "timepoints": [
           {
             "timepointMinutes": 1,
-            "appearance": 0,
-            "pulse": 1,
-            "grimace": 0,
-            "activity": 0,
-            "respiration": 1
+            "appearance": "0",
+            "pulse": "1",
+            "grimace": "0",
+            "activity": "0",
+            "respiration": "1"
           },
           {
             "timepointMinutes": 5,
-            "appearance": 1,
-            "pulse": 1,
-            "grimace": 0,
-            "activity": 0,
-            "respiration": 1
+            "appearance": "1",
+            "pulse": "1",
+            "grimace": "0",
+            "activity": "0",
+            "respiration": "1"
           }
         ]
       },
@@ -239,18 +248,25 @@
           {
             "timepointMinutes": 1,
             "total": 2,
+            "maxTotal": 2,
             "band": "low",
             "answeredCount": 5,
+            "missingSigns": [],
             "scored": true
           },
           {
             "timepointMinutes": 5,
             "total": 3,
+            "maxTotal": 3,
             "band": "low",
             "answeredCount": 5,
+            "missingSigns": [],
             "scored": true
           }
         ],
+        "lowestTotal": 2,
+        "summaryBand": "low",
+        "complete": true,
         "trend": "improving",
         "firedSigns": [
           {
@@ -337,9 +353,9 @@
         "flaggedIssues": [
           {
             "id": "F-RESUSCITATION-REQUIRED-001",
-            "category": "resuscitation-required",
+            "category": "resuscitation-needed",
             "priority": "high",
-            "description": "Apgar total 2 of 10 at 1-minute — the newborn is severely depressed (0-3, low band)",
+            "description": "Apgar total 2 of 10 at 1 minute — the newborn is severely depressed (0-3, low band)",
             "suggestedAction": "Commence active resuscitation per the newborn-life-support algorithm and obtain senior / neonatal support immediately."
           },
           {
@@ -347,14 +363,416 @@
             "category": "continue-scoring",
             "priority": "high",
             "description": "5-minute Apgar total 3 of 10 is below 7 — the newborn has not yet adapted",
-            "suggestedAction": "Repeat scoring at 10 minutes and every 5 minutes thereafter until the newborn stabilises or is transferred."
+            "suggestedAction": "Repeat scoring at 10 minutes and every 5 minutes thereafter, up to 20 minutes, while the total is below 7."
           },
           {
             "id": "F-MISSING-TEN-MINUTE-SCORE-001",
             "category": "missing-ten-minute-score",
             "priority": "medium",
             "description": "The 5-minute total is below 7 but no 10-minute (or later) timepoint has been scored",
-            "suggestedAction": "Add and complete the required 10-minute timepoint (and further 5-minute scores until the newborn stabilises)."
+            "suggestedAction": "Add and complete the required 10-minute timepoint (and further scores every 5 minutes, up to 20 minutes, while the total is below 7)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "reference-falling-to-ten-minutes",
+      "description": "Hand-worked from the published sign table. 1 minute: 1+2+2+2+2 = 9. 5 minutes: 1+1+1+1+1 = 5. 10 minutes: 0+1+1+1+0 = 3. Lowest 3, low; falling; resuscitation, continue-scoring, falling-trend and support flags.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "midwife",
+          "bornAt": "",
+          "careSetting": "delivery-room",
+          "gestationalAgeWeeks": 40,
+          "modeOfDelivery": "vaginal"
+        },
+        "identification": {
+          "newbornIdentifier": "",
+          "sex": "female",
+          "birthOrder": 1
+        },
+        "timepoints": [
+          {
+            "timepointMinutes": 1,
+            "appearance": "1",
+            "pulse": "2",
+            "grimace": "2",
+            "activity": "2",
+            "respiration": "2"
+          },
+          {
+            "timepointMinutes": 5,
+            "appearance": "1",
+            "pulse": "1",
+            "grimace": "1",
+            "activity": "1",
+            "respiration": "1"
+          },
+          {
+            "timepointMinutes": 10,
+            "appearance": "0",
+            "pulse": "1",
+            "grimace": "1",
+            "activity": "1",
+            "respiration": "0"
+          }
+        ]
+      },
+      "expected": {
+        "timepoints": [
+          {
+            "timepointMinutes": 1,
+            "total": 9,
+            "maxTotal": 9,
+            "band": "reassuring",
+            "answeredCount": 5,
+            "missingSigns": [],
+            "scored": true
+          },
+          {
+            "timepointMinutes": 5,
+            "total": 5,
+            "maxTotal": 5,
+            "band": "moderately-low",
+            "answeredCount": 5,
+            "missingSigns": [],
+            "scored": true
+          },
+          {
+            "timepointMinutes": 10,
+            "total": 3,
+            "maxTotal": 3,
+            "band": "low",
+            "answeredCount": 5,
+            "missingSigns": [],
+            "scored": true
+          }
+        ],
+        "lowestTotal": 3,
+        "summaryBand": "low",
+        "complete": true,
+        "trend": "falling",
+        "firedSigns": [
+          {
+            "id": "R-APPEARANCE-01",
+            "timepointMinutes": 1,
+            "sign": "appearance",
+            "points": 1,
+            "category": "apgar-sign",
+            "description": "Appearance (skin colour) — 0 blue/pale, 1 acrocyanosis, 2 completely pink"
+          },
+          {
+            "id": "R-APPEARANCE-01",
+            "timepointMinutes": 5,
+            "sign": "appearance",
+            "points": 1,
+            "category": "apgar-sign",
+            "description": "Appearance (skin colour) — 0 blue/pale, 1 acrocyanosis, 2 completely pink"
+          },
+          {
+            "id": "R-PULSE-01",
+            "timepointMinutes": 5,
+            "sign": "pulse",
+            "points": 1,
+            "category": "apgar-sign",
+            "description": "Pulse (heart rate) — 0 absent, 1 below 100/min, 2 at least 100/min"
+          },
+          {
+            "id": "R-GRIMACE-01",
+            "timepointMinutes": 5,
+            "sign": "grimace",
+            "points": 1,
+            "category": "apgar-sign",
+            "description": "Grimace (reflex irritability) — 0 no response, 1 grimace/feeble cry, 2 cry/cough/sneeze"
+          },
+          {
+            "id": "R-ACTIVITY-01",
+            "timepointMinutes": 5,
+            "sign": "activity",
+            "points": 1,
+            "category": "apgar-sign",
+            "description": "Activity (muscle tone) — 0 limp, 1 some flexion, 2 active movement"
+          },
+          {
+            "id": "R-RESPIRATION-01",
+            "timepointMinutes": 5,
+            "sign": "respiration",
+            "points": 1,
+            "category": "apgar-sign",
+            "description": "Respiration — 0 absent, 1 slow/irregular/weak cry, 2 strong regular cry"
+          },
+          {
+            "id": "R-APPEARANCE-01",
+            "timepointMinutes": 10,
+            "sign": "appearance",
+            "points": 0,
+            "category": "apgar-sign",
+            "description": "Appearance (skin colour) — 0 blue/pale, 1 acrocyanosis, 2 completely pink"
+          },
+          {
+            "id": "R-PULSE-01",
+            "timepointMinutes": 10,
+            "sign": "pulse",
+            "points": 1,
+            "category": "apgar-sign",
+            "description": "Pulse (heart rate) — 0 absent, 1 below 100/min, 2 at least 100/min"
+          },
+          {
+            "id": "R-GRIMACE-01",
+            "timepointMinutes": 10,
+            "sign": "grimace",
+            "points": 1,
+            "category": "apgar-sign",
+            "description": "Grimace (reflex irritability) — 0 no response, 1 grimace/feeble cry, 2 cry/cough/sneeze"
+          },
+          {
+            "id": "R-ACTIVITY-01",
+            "timepointMinutes": 10,
+            "sign": "activity",
+            "points": 1,
+            "category": "apgar-sign",
+            "description": "Activity (muscle tone) — 0 limp, 1 some flexion, 2 active movement"
+          },
+          {
+            "id": "R-RESPIRATION-01",
+            "timepointMinutes": 10,
+            "sign": "respiration",
+            "points": 0,
+            "category": "apgar-sign",
+            "description": "Respiration — 0 absent, 1 slow/irregular/weak cry, 2 strong regular cry"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-RESUSCITATION-REQUIRED-001",
+            "category": "resuscitation-needed",
+            "priority": "high",
+            "description": "Apgar total 3 of 10 at 10 minutes — the newborn is severely depressed (0-3, low band)",
+            "suggestedAction": "Commence active resuscitation per the newborn-life-support algorithm and obtain senior / neonatal support immediately."
+          },
+          {
+            "id": "F-CONTINUE-SCORING-001",
+            "category": "continue-scoring",
+            "priority": "high",
+            "description": "5-minute Apgar total 5 of 10 is below 7 — the newborn has not yet adapted",
+            "suggestedAction": "Repeat scoring at 10 minutes and every 5 minutes thereafter, up to 20 minutes, while the total is below 7."
+          },
+          {
+            "id": "F-FALLING-TREND-001",
+            "category": "falling-trend",
+            "priority": "high",
+            "description": "Apgar total fell from 9 at 1 minute to 3 at 10 minutes — the newborn deteriorated",
+            "suggestedAction": "Escalate: reassess airway, breathing, and circulation, provide active support, and obtain senior / neonatal review."
+          },
+          {
+            "id": "F-SUPPORT-AND-STIMULATION-001",
+            "category": "support-and-stimulation",
+            "priority": "medium",
+            "description": "Apgar total 5 of 10 at 5 minutes is moderately low (4-6)",
+            "suggestedAction": "Provide support and stimulation (drying, warmth, airway positioning, tactile stimulation, oxygen as indicated) and reassess."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-withheld",
+      "description": "Four signs score 2 at 1 minute, respiration is blank, and 5 minutes is blank: total and band are Incomplete, never reassuring.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "midwife",
+          "bornAt": "",
+          "careSetting": "delivery-room",
+          "gestationalAgeWeeks": 40,
+          "modeOfDelivery": "vaginal"
+        },
+        "identification": {
+          "newbornIdentifier": "",
+          "sex": "female",
+          "birthOrder": 1
+        },
+        "timepoints": [
+          {
+            "timepointMinutes": 1,
+            "appearance": "2",
+            "pulse": "2",
+            "grimace": "2",
+            "activity": "2",
+            "respiration": ""
+          },
+          {
+            "timepointMinutes": 5,
+            "appearance": "",
+            "pulse": "",
+            "grimace": "",
+            "activity": "",
+            "respiration": ""
+          }
+        ]
+      },
+      "expected": {
+        "timepoints": [
+          {
+            "timepointMinutes": 1,
+            "total": null,
+            "maxTotal": 10,
+            "band": "",
+            "answeredCount": 4,
+            "missingSigns": [
+              "respiration"
+            ],
+            "scored": true
+          },
+          {
+            "timepointMinutes": 5,
+            "total": null,
+            "maxTotal": 10,
+            "band": "",
+            "answeredCount": 0,
+            "missingSigns": [
+              "appearance",
+              "pulse",
+              "grimace",
+              "activity",
+              "respiration"
+            ],
+            "scored": false
+          }
+        ],
+        "lowestTotal": null,
+        "summaryBand": "",
+        "complete": false,
+        "trend": "insufficient",
+        "firedSigns": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-ASSESSMENT-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Signs not recorded: 1 minute (respiration); 5 minutes (all five signs) — a total needs all five signs",
+            "suggestedAction": "Record every sign (Appearance, Pulse, Grimace, Activity, Respiration) at each timepoint and re-score."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-already-low",
+      "description": "Appearance blank at 1 minute, the others 1+0+0+0: at most 3 whatever the missing sign is, so the low band and the resuscitation flag stand.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "midwife",
+          "bornAt": "",
+          "careSetting": "delivery-room",
+          "gestationalAgeWeeks": 40,
+          "modeOfDelivery": "vaginal"
+        },
+        "identification": {
+          "newbornIdentifier": "",
+          "sex": "female",
+          "birthOrder": 1
+        },
+        "timepoints": [
+          {
+            "timepointMinutes": 1,
+            "appearance": "",
+            "pulse": "1",
+            "grimace": "0",
+            "activity": "0",
+            "respiration": "0"
+          },
+          {
+            "timepointMinutes": 5,
+            "appearance": "",
+            "pulse": "",
+            "grimace": "",
+            "activity": "",
+            "respiration": ""
+          }
+        ]
+      },
+      "expected": {
+        "timepoints": [
+          {
+            "timepointMinutes": 1,
+            "total": null,
+            "maxTotal": 3,
+            "band": "low",
+            "answeredCount": 4,
+            "missingSigns": [
+              "appearance"
+            ],
+            "scored": true
+          },
+          {
+            "timepointMinutes": 5,
+            "total": null,
+            "maxTotal": 10,
+            "band": "",
+            "answeredCount": 0,
+            "missingSigns": [
+              "appearance",
+              "pulse",
+              "grimace",
+              "activity",
+              "respiration"
+            ],
+            "scored": false
+          }
+        ],
+        "lowestTotal": 3,
+        "summaryBand": "low",
+        "complete": false,
+        "trend": "insufficient",
+        "firedSigns": [
+          {
+            "id": "R-PULSE-01",
+            "timepointMinutes": 1,
+            "sign": "pulse",
+            "points": 1,
+            "category": "apgar-sign",
+            "description": "Pulse (heart rate) — 0 absent, 1 below 100/min, 2 at least 100/min"
+          },
+          {
+            "id": "R-GRIMACE-01",
+            "timepointMinutes": 1,
+            "sign": "grimace",
+            "points": 0,
+            "category": "apgar-sign",
+            "description": "Grimace (reflex irritability) — 0 no response, 1 grimace/feeble cry, 2 cry/cough/sneeze"
+          },
+          {
+            "id": "R-ACTIVITY-01",
+            "timepointMinutes": 1,
+            "sign": "activity",
+            "points": 0,
+            "category": "apgar-sign",
+            "description": "Activity (muscle tone) — 0 limp, 1 some flexion, 2 active movement"
+          },
+          {
+            "id": "R-RESPIRATION-01",
+            "timepointMinutes": 1,
+            "sign": "respiration",
+            "points": 0,
+            "category": "apgar-sign",
+            "description": "Respiration — 0 absent, 1 slow/irregular/weak cry, 2 strong regular cry"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-RESUSCITATION-REQUIRED-001",
+            "category": "resuscitation-needed",
+            "priority": "high",
+            "description": "Apgar total at most 3 of 10 at 1 minute — the newborn is severely depressed (0-3, low band)",
+            "suggestedAction": "Commence active resuscitation per the newborn-life-support algorithm and obtain senior / neonatal support immediately."
+          },
+          {
+            "id": "F-INCOMPLETE-ASSESSMENT-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Signs not recorded: 1 minute (appearance); 5 minutes (all five signs) — a total needs all five signs",
+            "suggestedAction": "Record every sign (Appearance, Pulse, Grimace, Activity, Respiration) at each timepoint and re-score."
           }
         ]
       }

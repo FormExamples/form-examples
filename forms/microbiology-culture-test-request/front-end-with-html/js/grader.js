@@ -1,5 +1,6 @@
 import { detectFlags } from './flags.js';
 import { scoreAppropriateness, scoreCompleteness, scorePreanalytical, scoreTriage } from './rules.js';
+import { screenBand, unansweredFlag, unansweredQuestions } from './unanswered.js';
 
 // Four-axis grader for the Microbiology Culture Test Request.
 //
@@ -57,7 +58,9 @@ function calculateGrade(data) {
 
   // Axis B — pre-analytical / specimen safety.
   const preanalytical = scorePreanalytical(data);
-  for (const r of preanalytical.firedRules) firedRules.push(r);
+  const missing = unansweredQuestions(data);
+  const screen = screenBand(preanalytical.band, preanalytical.firedRules, missing);
+  for (const r of screen.firedRules) firedRules.push(r);
 
   // Axis C — completeness.
   const completeness = scoreCompleteness(data);
@@ -67,18 +70,25 @@ function calculateGrade(data) {
   const triage = scoreTriage(data);
   for (const r of triage.firedRules) firedRules.push(r);
 
-  const recommendation = deriveRecommendation(
+  const derived = deriveRecommendation(
     appr.band,
-    preanalytical.band,
+    screen.band,
     completeness.percent
   );
+  // An unanswered question is the referrer's to answer, so nothing open is accepted.
+  const open = screen.band === '' && missing.length > 0;
+  const unscored = appr.band === '';
+  const recommendation =
+    derived === 'accept' && (open || screen.provisional || unscored) ? 'query-referrer' : derived;
 
   const flags = detectFlags(data);
+  if (missing.length > 0) flags.push(unansweredFlag(missing));
 
   return {
     appropriatenessScore: appr.score,
     appropriatenessBand: appr.band,
-    preanalyticalBand: preanalytical.band,
+    preanalyticalBand: screen.band,
+    provisional: screen.provisional,
     completenessPercent: completeness.percent,
     triageTier: triage.tier,
     targetTimeframe: triage.targetTimeframe,

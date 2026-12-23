@@ -1,5 +1,6 @@
 import type { CardiologyResponse, ResponseClassification, Severity, FiredRule } from './types';
-import { hasCriticalFinding, hasAnyCardiacFinding, hasReducedEjectionFraction } from './utils';
+import { hasCriticalFinding, hasReducedEjectionFraction } from './utils';
+import { missingForConclusion } from './completeness-rules';
 
 /**
  * Axis B — condition severity & structured-finding category.
@@ -112,15 +113,16 @@ export function gradeSeverity(
     return { severity: 'none', severityCategory: 'indeterminate', firedRules };
   }
 
-  // Defensive: no finding but somehow flagged as a cardiac condition.
-  if (hasAnyCardiacFinding(r)) {
+  // No finding grades the severity, but the response is incomplete: "none" is not yet known.
+  if (missingForConclusion(r).length > 0) {
     firedRules.push({
-      ruleId: 'R-SEVERITY-MODERATE-02',
+      ruleId: 'R-SEVERITY-INCOMPLETE-01',
       axis: 'severity',
-      category: 'cardiac-finding',
-      description: 'A structured cardiac finding is present; severity graded moderate.'
+      category: 'incomplete-response',
+      description:
+        'No finding that grades severity is recorded, but the response is incomplete; severity withheld.'
     });
-    return { severity: 'moderate', severityCategory: 'cardiac-finding', firedRules };
+    return { severity: '', severityCategory: '', firedRules };
   }
 
   firedRules.push({

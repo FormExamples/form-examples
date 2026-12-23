@@ -269,10 +269,16 @@ export interface AdditionalFlag {
 
 export interface GradingResult {
   riskLevel: RiskLevel;
-  manchesterScore: number;
-  bethesdaMet: number;
+  /** True while a missing answer could still raise the risk level. */
+  provisional: boolean;
+  /** Null until every count is entered; `manchesterMinimum` holds the points so far. */
+  manchesterScore: number | null;
+  manchesterMinimum: number;
+  /** Null until all five criteria are answered; `bethesdaMinimum` counts those met. */
+  bethesdaMet: number | null;
+  bethesdaMinimum: number;
   premm5Score: number | null;
-  tyrerCuzickLifetime: number;
+  tyrerCuzickLifetime: number | null;
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
   timestamp: string;

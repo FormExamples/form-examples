@@ -13,7 +13,7 @@
  * graded. Kebab-case strings matching the SQL and the SvelteKit dashboard so
  * the same backend payload can drive either UI without translation.
  *
- * @typedef {'present' | 'absent' | 'unable-to-assess' | null} Classification
+ * @typedef {'present' | 'absent' | 'unable-to-assess' | '' | null} Classification
  */
 
 /**
@@ -42,7 +42,7 @@
  * @property {CamVariant} camVariant     - assessment variant
  * @property {Classification} classification - derived CAM classification
  * @property {MotoricSubtype} motoricSubtype - psychomotor subtype
- * @property {boolean} deliriumFlag      - true when classification == 'present'
+ * @property {boolean | null} deliriumFlag - true when classification == 'present'; null when not known
  * @property {string} assessedAt         - ISO date of assessment (yyyy-mm-dd)
  */
 

@@ -61,19 +61,19 @@
       id: 'overallCompetency',
       header: 'Competency',
       sortable: true,
-      format: fmt((v: string) => competencyLabel(v as never))
+      format: (v) => competencyLabel(v as never)
     },
     {
       id: 'overallFitness',
       header: 'Fitness decision',
       sortable: true,
-      format: fmt((v: string) => fitnessDecisionLabel(v as never))
+      format: (v) => fitnessDecisionLabel(v as never)
     },
     {
       id: 'overallRisk',
       header: 'Overall risk',
       sortable: true,
-      format: fmt((v: string) => riskLevelLabel(v as never))
+      format: (v) => riskLevelLabel(v as never)
     },
     { id: 'flagCount', header: 'Flags', sortable: true }
   ];

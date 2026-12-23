@@ -47,7 +47,8 @@ identical across every front-end and the back-end.
 `malignancy_present`, an unexpected malignancy, or an **involved** resection
 margin **auto-escalates** Axis D to *critical-alert* / *urgent MDT* and raises
 the `critical-result-alert` flag regardless of the other axes. Choose the
-least-urgent band only when no rule fires.
+least-urgent band only when no rule fires
+and the report is complete ([rule](spec/index.md)).
 
 ## Conventions
 

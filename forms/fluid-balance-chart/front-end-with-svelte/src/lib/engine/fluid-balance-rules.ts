@@ -14,6 +14,7 @@
 //     oliguria  when urineRate != null && hoursObserved >= 6 && urineRate < 0.5
 //     positive  when netBalanceMl >=  positiveThresholdMl
 //     negative  when netBalanceMl <= -negativeThresholdMl
+//     ''        when the chart is incomplete (shown as "Incomplete")
 //     balanced  otherwise
 
 import type { FluidStatus } from './types';
@@ -47,6 +48,27 @@ export function significantBalanceThresholdMl(hoursObserved: number): number {
 }
 
 /**
+ * Whether the chart is too incomplete to be called balanced (spec §4). A volume
+ * of 0 is a recorded volume; an empty one is not.
+ */
+export function isChartIncomplete(args: {
+  intakeVolumes: (number | null)[];
+  outputVolumes: (number | null)[];
+  weightKg: number | null;
+  hoursObserved: number;
+}): boolean {
+  const { intakeVolumes, outputVolumes, weightKg, hoursObserved } = args;
+  const noVolume = (volumes: (number | null)[]) => !volumes.some((v) => v !== null);
+  return (
+    noVolume(intakeVolumes) ||
+    noVolume(outputVolumes) ||
+    [...intakeVolumes, ...outputVolumes].some((v) => v === null) ||
+    !(weightKg !== null && weightKg > 0) ||
+    !(hoursObserved > 0)
+  );
+}
+
+/**
  * Classify fluid status in precedence order (spec §4). Oliguria takes precedence
  * because low urine output is the highest-priority monitoring signal, independent
  * of the net-balance sign.
@@ -57,13 +79,15 @@ export function classifyFluidStatus(args: {
   hoursObserved: number;
   positiveThresholdMl: number;
   negativeThresholdMl: number;
+  incomplete: boolean;
 }): FluidStatus {
   const {
     netBalanceMl,
     urineOutputRateMlPerKgPerHour,
     hoursObserved,
     positiveThresholdMl,
-    negativeThresholdMl
+    negativeThresholdMl,
+    incomplete
   } = args;
 
   if (
@@ -75,5 +99,6 @@ export function classifyFluidStatus(args: {
   }
   if (netBalanceMl >= positiveThresholdMl) return 'positive';
   if (netBalanceMl <= -negativeThresholdMl) return 'negative';
-  return 'balanced';
+  // 'balanced' reassures, so it waits for a complete chart.
+  return incomplete ? '' : 'balanced';
 }

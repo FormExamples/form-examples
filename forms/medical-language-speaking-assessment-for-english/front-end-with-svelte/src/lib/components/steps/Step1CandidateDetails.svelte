@@ -1,68 +1,67 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
+  import { DateInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import { DateInput, RadioGroup, TextInput } from '@lilydesignsystem/svelte-headless';
 
-  const d = assessment.data.candidateDetails;
-
-  const professionOptions = [
-    { value: 'medicine', label: 'Medicine' },
-    { value: 'nursing', label: 'Nursing' },
-    { value: 'dentistry', label: 'Dentistry' },
-    { value: 'pharmacy', label: 'Pharmacy' },
-    { value: 'physiotherapy', label: 'Physiotherapy' },
-    { value: 'other', label: 'Other' }
-  ];
+  const d = assessment.data.candidate;
 </script>
 
 <Fieldset legend="Candidate details">
-  <p class="hint">Identifying details for the candidate and the test sitting.</p>
-
+  <p class="hint">Identifying details for the candidate, the examiner, and the test sitting.</p>
   <div class="field-grid">
-    <Field label="Candidate number" inputId="candidateNumber">
-      <TextInput id="candidateNumber" label="Candidate number" bind:value={d.candidateNumber} />
+    <Field label="Candidate ID" required inputId="candidate-candidateId">
+      <TextInput
+        id="candidate-candidateId"
+        label="Candidate ID"
+        required
+        bind:value={d.candidateId}
+      />
     </Field>
-    <Field label="Date of test" required inputId="dateOfTest">
-      <DateInput id="dateOfTest" label="Date of test" required bind:value={d.dateOfTest} />
+    <Field label="Candidate name" required inputId="candidate-candidateName">
+      <TextInput
+        id="candidate-candidateName"
+        label="Candidate name"
+        required
+        bind:value={d.candidateName}
+      />
     </Field>
-  </div>
-
-  <div class="field-grid">
-    <Field label="First name" required inputId="firstName">
-      <TextInput id="firstName" label="First name" required bind:value={d.firstName} />
+    <Field label="Examiner name" required inputId="candidate-examinerName">
+      <TextInput
+        id="candidate-examinerName"
+        label="Examiner name"
+        required
+        bind:value={d.examinerName}
+      />
     </Field>
-    <Field label="Last name" required inputId="lastName">
-      <TextInput id="lastName" label="Last name" required bind:value={d.lastName} />
+    <Field label="Test centre" inputId="candidate-testCentre">
+      <TextInput id="candidate-testCentre" label="Test centre" bind:value={d.testCentre} />
     </Field>
-  </div>
-
-  <Field label="Profession" required>
-    <RadioGroup label="Profession">
-      {#each professionOptions as opt (opt.value)}
-        <label>
-          <input
-            type="radio"
-            class="radio-input"
-            name="profession"
-            value={opt.value}
-            bind:group={d.profession}
-          />
-          {opt.label}
-        </label>
-      {/each}
-    </RadioGroup>
-  </Field>
-
-  <div class="field-grid field-grid-3">
-    <Field label="First language" inputId="firstLanguage">
-      <TextInput id="firstLanguage" label="First language" bind:value={d.firstLanguage} />
+    <Field label="Test date" required inputId="candidate-testDate">
+      <DateInput id="candidate-testDate" label="Test date" required bind:value={d.testDate} />
     </Field>
-    <Field label="Test venue" inputId="testVenue">
-      <TextInput id="testVenue" label="Test venue" bind:value={d.testVenue} />
+    <Field label="Candidate first language" inputId="candidate-firstLanguage">
+      <TextInput
+        id="candidate-firstLanguage"
+        label="Candidate first language"
+        bind:value={d.firstLanguage}
+      />
     </Field>
-    <Field label="Assessor name" inputId="assessorName">
-      <TextInput id="assessorName" label="Assessor name" bind:value={d.assessorName} />
+    <Field label="Country where the candidate trained" inputId="candidate-countryOfTraining">
+      <TextInput
+        id="candidate-countryOfTraining"
+        label="Country where the candidate trained"
+        bind:value={d.countryOfTraining}
+      />
+    </Field>
+    <Field label="Years of clinical experience" inputId="candidate-yearsOfExperience">
+      <select id="candidate-yearsOfExperience" class="select" bind:value={d.yearsOfExperience}>
+        <option value="">Select…</option>
+        <option value="0-2">0 to 2 years</option>
+        <option value="3-5">3 to 5 years</option>
+        <option value="6-10">6 to 10 years</option>
+        <option value="11+">11 or more years</option>
+      </select>
     </Field>
   </div>
 </Fieldset>
@@ -73,12 +72,8 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
   }
-  .field-grid.field-grid-3 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
   @media (max-width: 640px) {
-    .field-grid,
-    .field-grid.field-grid-3 {
+    .field-grid {
       grid-template-columns: 1fr;
     }
   }

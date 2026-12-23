@@ -37,8 +37,8 @@ JSON-API back-end — plus `CHANGELOG.md` and `examples/`.
   probability is reflected.
 - The fever criterion scores from either the yes/no flag or a measured
   temperature > 38 °C, so the tool works with or without a thermometer.
-- Missing age applies a modifier of 0 (adult 15–44 default) and raises a
-  data-completeness flag.
+- While a criterion or the age is missing, "low" is withheld ("Incomplete") and a
+  data-completeness flag names the gaps. Under 3 years no McIsaac score is given.
 - Red-flag airway/quinsy features fire independently of the score and always
   prompt urgent same-day assessment.
 - NICE NG84 lists FeverPAIN as an alternative UK tool; this form implements

@@ -1725,11 +1725,11 @@ components:
         screeningResult:
           type: string
           enum:
-          - highly_consistent
           - unlikely
-          - incomplete
-          description: 'ASRS screening outcome: highly_consistent (4+ shaded), unlikely (fewer than 4),
-            or incomplete.'
+          - highly-consistent
+          - ''
+          description: 'ASRS screening outcome: highly-consistent (4 or more shaded) or unlikely (fewer
+            than 4). Empty while an answer it needs is missing.'
         gradedAt:
           type: string
           format: date-time

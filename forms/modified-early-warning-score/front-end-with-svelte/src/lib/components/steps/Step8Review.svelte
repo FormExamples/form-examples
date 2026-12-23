@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { gradeMews } from '#lib/engine/mews-grader.js';
-  import { riskBandLabel, riskBandColor } from '#lib/engine/utils.js';
+  import { totalLabel, gradedBandLabel, riskBandColor } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
@@ -35,13 +35,15 @@
 
   <Field label="Live MEWS aggregate">
     <span class="inline-flex flex-wrap items-center gap-3">
-      <strong class="text-lg text-base-content">{grade.mewsScore}</strong>
+      <strong class="text-lg text-base-content">
+        {totalLabel(grade.mewsScore, grade.complete)}
+      </strong>
       <span
         class="inline-block rounded-full border px-3 py-1 text-sm font-bold {riskBandColor(
           grade.riskBand
         )}"
       >
-        {riskBandLabel(grade.riskBand)}
+        {gradedBandLabel(grade.riskBand, grade.complete)}
       </span>
       {#if grade.singleParameterTrigger}
         <span
@@ -59,8 +61,8 @@
 
   {#if !grade.complete}
     <p class="hint">
-      Some observations are not yet recorded — the aggregate may understate risk until every
-      parameter is supplied.
+      Some observations are not yet recorded. A low band is given only when all five parameters are
+      supplied.
     </p>
   {/if}
 

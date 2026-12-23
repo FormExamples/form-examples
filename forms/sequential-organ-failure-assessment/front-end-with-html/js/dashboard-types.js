@@ -6,13 +6,13 @@
 // engineers can read the canonical shape of the dashboard data in one place.
 
 /**
- * Total SOFA score — integer 0-24, or null when not yet scored.
+ * Total SOFA score — integer 0-24, or null when withheld (Incomplete).
  *
  * @typedef {number | null} TotalSofa
  */
 
 /**
- * Change in total SOFA versus baseline — integer, or null when no baseline.
+ * Change in total SOFA versus baseline — integer, or null when withheld (Incomplete).
  *
  * @typedef {number | null} DeltaSofa
  */
@@ -22,7 +22,7 @@
  * matching the SvelteKit dashboard so the same backend payload can drive either
  * UI without translation.
  *
- * @typedef {'low' | 'moderate' | 'high' | 'veryHigh' | 'extreme'} MortalityBand
+ * @typedef {'low' | 'moderate' | 'high' | 'veryHigh' | 'extreme' | ''} MortalityBand
  */
 
 /**
@@ -45,7 +45,7 @@
  * @property {TotalSofa} totalSofa        - total SOFA score (0-24) or null
  * @property {DeltaSofa} deltaSofa        - change versus baseline or null
  * @property {MortalityBand} mortalityBand - derived mortality-risk band
- * @property {boolean} sepsis3Flag        - true when Sepsis-3 criterion met
+ * @property {boolean | null} sepsis3Flag - true when Sepsis-3 criterion met; null = cannot be judged
  * @property {string} assessedAt          - ISO date of assessment (yyyy-mm-dd)
  */
 

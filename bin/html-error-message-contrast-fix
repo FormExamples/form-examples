@@ -67,6 +67,17 @@ axe-core) against each token's own actual rendered *-bg background:
    and *better* against white (7.09:1 vs 5.73:1 before), confirmed via
    the same oklab conversion used for the other three tokens.
 
+4. White text on the "high" flag label's #ea580c is 3.55:1. Darkened to
+   #c2410c (5.18:1) wherever it is a fill or a text colour, in style.css and
+   dashboard.css. Borders keep #ea580c.
+
+5. Theme CSS sets `display` on alerts and fields, which shows elements marked
+   `hidden`. A style.css without a rule for them gets `[hidden]`.
+
+6. Theme CSS gives `.checkbox-input` and `.radio-input` a fixed box, meant for
+   the input. 71 forms have the class on the label too, so its text spilled over
+   the next field. Every style.css gets a rule that frees the label.
+
 Usage:
   bin/html-error-message-contrast-fix [--check] [--dry-run]
 """
@@ -128,6 +139,27 @@ def tracked_files() -> list[Path]:
     return [ROOT / line for line in out.splitlines() if line]
 
 
+ORANGE_RE = re.compile(r"((?:background|background-color|--color-high)|(?<![-\w])color)(:\s*)#ea580c\b")
+HIDDEN_RULE = (
+    "\n/* The theme sets display on alerts and fields, which would show the hidden ones. */\n"
+    "[hidden] { display: none !important; }\n"
+)
+LABEL_RULE = (
+    "\n/* The theme sizes .checkbox-input and .radio-input for the input, not for a label. */\n"
+    "label:is(.checkbox-input, .radio-input) { width: auto; height: auto; }\n"
+)
+HIDDEN_RE = re.compile(r"(?:^|[\s,}])(?:\.alert)?\[hidden\][^{}]*\{\s*display:\s*none")
+
+
+def tracked_dashboards() -> list[Path]:
+    return [p for p in (f.with_name("dashboard.css") for f in tracked_files()) if p.exists()]
+
+
+def fixed_orange(text: str) -> tuple[str, list[str]] | None:
+    new_text, n = ORANGE_RE.subn(r"\1\2#c2410c", text)
+    return (new_text, [f"#ea580c -> #c2410c ({n})"]) if n else None
+
+
 def fixed(text: str) -> tuple[str, list[str]] | None:
     changes: list[str] = []
     new_text = text
@@ -174,6 +206,17 @@ def fixed(text: str) -> tuple[str, list[str]] | None:
     if n:
         changes.append("--color-muted 62% -> 68%")
 
+    orange = fixed_orange(new_text)
+    if orange:
+        new_text = orange[0]
+        changes += orange[1]
+    if not HIDDEN_RE.search(new_text):
+        new_text = new_text.rstrip("\n") + "\n" + HIDDEN_RULE
+        changes.append("[hidden]")
+    if "label:is(.checkbox-input, .radio-input)" not in new_text:
+        new_text = new_text.rstrip("\n") + "\n" + LABEL_RULE
+        changes.append("label size")
+
     if not changes:
         return None
     return new_text, changes
@@ -188,9 +231,10 @@ def main() -> int:
     apply = not (args.check or args.dry_run)
     drifted: dict[str, list[str]] = {}
 
-    for path in tracked_files():
+    fixes = [(p, fixed) for p in tracked_files()] + [(p, fixed_orange) for p in tracked_dashboards()]
+    for path, fix in fixes:
         text = path.read_text()
-        result = fixed(text)
+        result = fix(text)
         if result is not None:
             new_text, changes = result
             drifted[str(path.relative_to(ROOT))] = changes

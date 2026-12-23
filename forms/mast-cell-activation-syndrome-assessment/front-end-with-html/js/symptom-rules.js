@@ -64,4 +64,20 @@ const frequencyOptions = [
   { value: 'daily', label: 'Daily' }
 ];
 
-export { symptomDomains, severityOptions, frequencyOptions };
+/** The five sections whose symptom severities are summed. */
+const SCORED_SECTIONS = [
+  'dermatologicalSymptoms',
+  'gastrointestinalSymptoms',
+  'cardiovascularSymptoms',
+  'respiratorySymptoms',
+  'neurologicalSymptoms'
+];
+
+/** How many of the 20 severities are unanswered. "None" is an answer and scores 0. */
+function unansweredSeverityCount(data) {
+  return SCORED_SECTIONS.flatMap((section) => Object.values(data[section])).filter(
+    (symptom) => typeof symptom.severity !== 'number'
+  ).length;
+}
+
+export { symptomDomains, severityOptions, frequencyOptions, unansweredSeverityCount };

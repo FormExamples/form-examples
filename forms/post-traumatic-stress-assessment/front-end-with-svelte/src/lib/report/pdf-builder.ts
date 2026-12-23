@@ -1,6 +1,13 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
-import { categoryDescription, calculateAge } from '#lib/engine/utils.js';
+import {
+  calculateAge,
+  categoryDescription,
+  categoryText,
+  clusterText,
+  dsm5Text,
+  scoreText
+} from '#lib/engine/utils.js';
 
 export function buildPdfDocument(
   data: AssessmentData,
@@ -29,23 +36,21 @@ export function buildPdfDocument(
     content: [
       // Total score & severity
       {
-        text: `PCL-5 Total: ${result.totalScore} / 80`,
+        text: `PCL-5 Total: ${scoreText(result.totalScore, result.answeredTotal, result.provisional)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: `${result.category} — ${categoryDescription(result.category)}`,
+        text: `${categoryText(result.category, result.provisional)} — ${categoryDescription(result.category)}`,
         fontSize: 12,
         alignment: 'center',
         color: '#4b5563',
         margin: [0, 0, 0, 4]
       },
       {
-        text: result.probableDsm5Diagnosis
-          ? 'DSM-5 symptom pattern met — probable PTSD (provisional)'
-          : 'DSM-5 symptom pattern not met',
+        text: dsm5Text(result.probableDsm5Diagnosis),
         fontSize: 11,
         alignment: 'center',
         color: result.probableDsm5Diagnosis ? '#dc2626' : '#4b5563',
@@ -59,10 +64,10 @@ export function buildPdfDocument(
           widths: ['*', '*', '*', '*'],
           body: [
             [
-              field('B — Intrusion', `${result.clusterScores.b} / 20`),
-              field('C — Avoidance', `${result.clusterScores.c} / 8`),
-              field('D — Neg. Alterations', `${result.clusterScores.d} / 28`),
-              field('E — Arousal', `${result.clusterScores.e} / 24`)
+              field('B — Intrusion', clusterText(result.clusterScores.b, 20)),
+              field('C — Avoidance', clusterText(result.clusterScores.c, 8)),
+              field('D — Neg. Alterations', clusterText(result.clusterScores.d, 28)),
+              field('E — Arousal', clusterText(result.clusterScores.e, 24))
             ]
           ]
         },

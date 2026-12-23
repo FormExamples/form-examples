@@ -4,14 +4,13 @@ Listbox is a headless Svelte 5 component that presents a list of selectable opti
 
 ## What it is
 
-An accessible list container that implements the WAI-ARIA listbox pattern. The list tracks its own options as groups and results change. Consumers are responsible for rendering option elements with `role="option"` and `tabindex="-1"`, and for managing selection state.
+An accessible list container that implements the WAI-ARIA listbox pattern. It observes keydown events on the container and uses the DOM `querySelectorAll("[role='option']")` to discover focusable options. Consumers are responsible for rendering option elements with `role="option"` and `tabindex="-1"`, and for managing selection state.
 
 ## What it does
 
 - Renders a `<div>` with `class="listbox"` plus any consumer-provided CSS class.
 - Applies `role="listbox"` and `aria-label` from the required `label` prop.
-- Hidden and inert options are skipped. Options inside a nested listbox belong to that list.
-- In active-descendant mode, supply an id for each option. If results are replaced, the list updates `aria-activedescendant` to the id at the active position and clears it when that position disappears.
+- Binds an internal `listRef` to the DOM element so keyboard handling can enumerate options.
 - Handles these keys (wrapping at boundaries):
   - `ArrowDown` — focus the next option, wrapping to the first.
   - `ArrowUp` — focus the previous option, wrapping to the last.
@@ -41,11 +40,6 @@ Render `Listbox` as a container, pass an accessible `label`, and include child e
 - `class` (string, optional) — consumer CSS class appended to the base `listbox` class.
 - `label` (string, required) — accessible name applied via `aria-label`.
 - `children` (Snippet, required) — option elements (should have `role="option"` and `tabindex="-1"`).
-- `navigation` defaults to `roving-focus`. Use `active-descendant` to keep focus on the list and move a virtual cursor.
-- `bind:activeIndex` tracks the option in document order, including hidden entries. The initial value `-1` means no active option.
-- `onActivate(index)` receives the original option index when Enter or Space activates the current item. Disabled options cannot be activated.
-- `typeahead` enables prefix matching, `clamp` stops at the ends, and `pageSize` sets the size of a page in active-descendant mode.
-- `onEscape` and `onTabOut` report Escape and Tab in active-descendant mode. Tab continues normally.
 - `...restProps` (unknown) — additional HTML attributes spread onto the `<div>`.
 
 ## Usage

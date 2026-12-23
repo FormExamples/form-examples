@@ -258,6 +258,7 @@ CREATE TABLE nuclear_medicine_test_request.nuclear_medicine_test_request (
     egfr NUMERIC(5,1)
         CHECK (egfr IS NULL OR egfr BETWEEN 0 AND 200),
     recent_other_nuclear_scan BOOLEAN NOT NULL DEFAULT FALSE,
+    screen_complete BOOLEAN NOT NULL DEFAULT FALSE,
     weight_kg NUMERIC(5,1)
         CHECK (weight_kg IS NULL OR weight_kg BETWEEN 0 AND 500),
 
@@ -320,6 +321,8 @@ COMMENT ON COLUMN nuclear_medicine_test_request.nuclear_medicine_test_request.eg
     'Estimated glomerular filtration rate (mL/min/1.73m2), relevant to renal radiopharmaceutical handling.';
 COMMENT ON COLUMN nuclear_medicine_test_request.nuclear_medicine_test_request.recent_other_nuclear_scan IS
     'Whether the patient had another recent radionuclide study (residual activity may interfere with imaging).';
+COMMENT ON COLUMN nuclear_medicine_test_request.nuclear_medicine_test_request.screen_complete IS
+    'Every question behind the preparation and radiation safety band was asked; unticked ones do not apply.';
 COMMENT ON COLUMN nuclear_medicine_test_request.nuclear_medicine_test_request.weight_kg IS
     'Patient weight in kg, used for administered-activity calculation.';
 COMMENT ON COLUMN nuclear_medicine_test_request.nuclear_medicine_test_request.urgency IS
@@ -438,7 +441,7 @@ CREATE TABLE nuclear_medicine_test_request.nuclear_medicine_test_request_grade_r
 
     nuclear_medicine_test_request_grade_id UUID NOT NULL
         REFERENCES nuclear_medicine_test_request.nuclear_medicine_test_request_grade(id) ON DELETE CASCADE,
-    rule_id VARCHAR(40) NOT NULL,
+    rule_id VARCHAR(80) NOT NULL,
     axis VARCHAR(20) NOT NULL DEFAULT ''
         CHECK (axis IN ('appropriateness', 'safety', 'completeness', 'triage', '')),
     category VARCHAR(50) NOT NULL DEFAULT '',

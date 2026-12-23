@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { calculateCha2ds2VascGrade, ANNUAL_STROKE_RATE_PERCENT } from './cha2ds2vasc-grader';
 import { detectFlaggedIssues } from './flagged-issues';
 import { cha2ds2VascRules } from './cha2ds2vasc-rules';
+import { bandText, strokeRateText } from './utils';
 import type { AssessmentData } from './types';
 
 /**
@@ -133,11 +134,56 @@ describe('CHA2DS2-VASc grading engine', () => {
     }
   });
 
-  it('a missing enum / age input contributes 0 points', () => {
-    const d = createDefaultAssessment();
+  it('withholds everything on a blank form', () => {
+    const r = calculateCha2ds2VascGrade(createDefaultAssessment());
+    expect(r.cha2ds2VascScore).toBeNull();
+    expect(r.riskBand).toBe('');
+    expect(r.annualStrokeRatePercent).toBeNull();
+    expect(r.anticoagulationRecommendation).toBe('');
+    expect(bandText(r)).toBe('Incomplete');
+    expect(r.firedCriteria).toHaveLength(0);
+  });
+
+  it('withholds a low band, and the sex-modifier flag, while a criterion is unanswered', () => {
+    const d = createNegativePatient();
+    d.identification.sex = 'female';
+    d.metabolic.diabetes = '';
     const r = calculateCha2ds2VascGrade(d);
-    expect(r.cha2ds2VascScore).toBe(0);
-    expect(r.riskBand).toBe('low');
+    expect(r.riskBand).toBe('');
+    expect(r.flaggedIssues.map((f) => f.id)).toEqual(['F-INCOMPLETE-ASSESSMENT-001']);
+  });
+
+  it('is at least intermediate with one risk factor and the sex unanswered', () => {
+    const d = createNegativePatient();
+    d.identification.sex = '';
+    d.cardiac.hypertension = 'yes';
+    const r = calculateCha2ds2VascGrade(d);
+    expect(r.riskBand).toBe('intermediate');
+    expect(bandText(r)).toBe('At least intermediate risk');
+    expect(r.annualStrokeRatePercent).toBeNull();
+  });
+
+  it('recommends anticoagulation as soon as the answers so far reach 2', () => {
+    const d = createDefaultAssessment();
+    d.metabolic.priorStrokeTiaThromboembolism = 'yes';
+    const r = calculateCha2ds2VascGrade(d);
+    expect(r.riskBand).toBe('high');
+    expect(r.provisional).toBe(true);
+    expect(r.anticoagulationRecommendation).toBe('recommended');
+    expect(r.flaggedIssues[0].description).toContain('at least 2 of 9');
+  });
+
+  it('bands one risk factor as intermediate when no sex point applies', () => {
+    const d = createNegativePatient();
+    d.identification.sex = 'other';
+    d.cardiac.hypertension = 'yes';
+    expect(calculateCha2ds2VascGrade(d).riskBand).toBe('intermediate');
+  });
+
+  it('uses the published rate of 0 at a total of 0', () => {
+    const r = calculateCha2ds2VascGrade(createNegativePatient());
+    expect(r.annualStrokeRatePercent).toBe(0);
+    expect(strokeRateText(r)).toBe('0% in the source cohort');
   });
 
   it('all rule IDs are unique', () => {
@@ -149,13 +195,21 @@ describe('CHA2DS2-VASc grading engine', () => {
 describe('CHA2DS2-VASc flagged-issue detection', () => {
   it('raises no red flags for a complete low-risk patient', () => {
     const d = createNegativePatient();
-    const flags = detectFlaggedIssues(d, { riskBand: 'low', cha2ds2VascScore: 0 });
+    const flags = detectFlaggedIssues(d, {
+      riskBand: 'low',
+      minimumScore: 0,
+      complete: true
+    });
     expect(flags).toHaveLength(0);
   });
 
   it('raises anticoagulation, high-risk-untreated, and bleeding-risk flags when high', () => {
     const d = createNegativePatient();
-    const flags = detectFlaggedIssues(d, { riskBand: 'high', cha2ds2VascScore: 4 });
+    const flags = detectFlaggedIssues(d, {
+      riskBand: 'high',
+      minimumScore: 4,
+      complete: true
+    });
     expect(flags.some((f) => f.id === 'F-ANTICOAGULATION-RECOMMENDED-001')).toBe(true);
     expect(flags.some((f) => f.id === 'F-HIGH-RISK-UNTREATED-001')).toBe(true);
     expect(flags.some((f) => f.id === 'F-BLEEDING-RISK-CROSS-REF-001')).toBe(true);
@@ -165,7 +219,11 @@ describe('CHA2DS2-VASc flagged-issue detection', () => {
     const d = createNegativePatient();
     d.metabolic.priorStrokeTiaThromboembolism = 'yes';
     d.identification.ageYears = 82;
-    const flags = detectFlaggedIssues(d, { riskBand: 'high', cha2ds2VascScore: 4 });
+    const flags = detectFlaggedIssues(d, {
+      riskBand: 'high',
+      minimumScore: 4,
+      complete: true
+    });
     expect(flags.some((f) => f.id === 'F-PRIOR-STROKE-TIA-001')).toBe(true);
     expect(flags.some((f) => f.id === 'F-ADVANCED-AGE-001')).toBe(true);
   });
@@ -173,13 +231,21 @@ describe('CHA2DS2-VASc flagged-issue detection', () => {
   it('raises the female-sex-modifier flag when total is 1', () => {
     const d = createNegativePatient();
     d.identification.sex = 'female';
-    const flags = detectFlaggedIssues(d, { riskBand: 'low', cha2ds2VascScore: 1 });
+    const flags = detectFlaggedIssues(d, {
+      riskBand: 'low',
+      minimumScore: 1,
+      complete: true
+    });
     expect(flags.some((f) => f.id === 'F-FEMALE-SEX-MODIFIER-001')).toBe(true);
   });
 
   it('raises the incomplete-assessment flag when an input is missing', () => {
     const d = createDefaultAssessment();
-    const flags = detectFlaggedIssues(d, { riskBand: 'low', cha2ds2VascScore: 0 });
+    const flags = detectFlaggedIssues(d, {
+      riskBand: 'low',
+      minimumScore: 0,
+      complete: true
+    });
     expect(flags.some((f) => f.id === 'F-INCOMPLETE-ASSESSMENT-001')).toBe(true);
   });
 
@@ -187,7 +253,11 @@ describe('CHA2DS2-VASc flagged-issue detection', () => {
     const d = createNegativePatient();
     d.metabolic.priorStrokeTiaThromboembolism = 'yes'; // high
     d.identification.ageYears = 80; // medium
-    const flags = detectFlaggedIssues(d, { riskBand: 'high', cha2ds2VascScore: 4 });
+    const flags = detectFlaggedIssues(d, {
+      riskBand: 'high',
+      minimumScore: 4,
+      complete: true
+    });
     const order: Record<string, number> = { high: 0, medium: 1, low: 2 };
     const priorities = flags.map((f) => f.priority);
     const sorted = [...priorities].sort((a, b) => order[a] - order[b]);

@@ -74,3 +74,35 @@ export function gradeCompleteness(r: HolterMonitorResult): {
   const reportCompletenessPercent = Math.round((presentCount / sections.length) * 100);
   return { reportCompletenessPercent, firedRules };
 }
+
+/**
+ * What a normal result rests on (spec section 3). History and comparison are not on the
+ * list: a report without them is less complete, but its result still stands.
+ */
+const conclusionItems: { label: string; recorded: (r: HolterMonitorResult) => boolean }[] = [
+  {
+    label: 'percentage of recording analysed',
+    recorded: (r) => r.analysedPercent !== null
+  },
+  {
+    label: 'predominant rhythm',
+    recorded: (r) => r.predominantRhythm !== ''
+  },
+  {
+    label: 'mean heart rate',
+    recorded: (r) => r.meanHeartRateBpm !== null
+  },
+  {
+    label: 'findings narrative',
+    recorded: (r) => r.findingsNarrative.trim() !== ''
+  },
+  {
+    label: 'impression',
+    recorded: (r) => r.impression.trim() !== ''
+  }
+];
+
+/** Labels of the items still to be recorded before the report can support a normal result. */
+export function missingForConclusion(r: HolterMonitorResult): string[] {
+  return conclusionItems.filter((item) => !item.recorded(r)).map((item) => item.label);
+}

@@ -112,17 +112,22 @@ function emptyAssessment() {
 // Hearing-grade utilities (mirrors engine/utils.ts)
 // ──────────────────────────────────────────────────
 
+/**
+ * Severity order. '' (not measured) ranks above normal and below every loss: an
+ * unmeasured ear keeps a result from being normal, and never hides a loss.
+ */
 const GRADE_ORDER = {
   normal: 0,
-  mild: 1,
-  moderate: 2,
-  severe: 3,
-  profound: 4
+  '': 1,
+  mild: 2,
+  moderate: 3,
+  severe: 4,
+  profound: 5
 };
 
-/** Classify dB HL value into WHO hearing loss grade. */
+/** Classify dB HL value into WHO hearing loss grade; '' when not measured. */
 function classifyDbHL(dbHL) {
-  if (dbHL === null || dbHL === undefined) return 'normal';
+  if (dbHL === null || dbHL === undefined) return '';
   if (dbHL <= 25) return 'normal';
   if (dbHL <= 40) return 'mild';
   if (dbHL <= 60) return 'moderate';
@@ -143,13 +148,18 @@ function hearingGradeLabel(grade) {
     case 'moderate': return 'Moderate Hearing Loss (41-60 dB HL)';
     case 'severe':   return 'Severe Hearing Loss (61-80 dB HL)';
     case 'profound': return 'Profound Hearing Loss (>80 dB HL)';
-    default: return String(grade);
+    default: return 'Incomplete';
   }
+}
+
+/** Hearing grade as shown, marked "At least" while an unmeasured ear could make it worse. */
+function hearingGradeDisplay(result) {
+  return (result.provisional ? 'At least: ' : '') + hearingGradeLabel(result.hearingGrade);
 }
 
 /** CSS class for a hearing grade badge. */
 function hearingGradeClass(grade) {
-  return 'grade-' + (grade || 'normal');
+  return 'grade-' + (grade || 'incomplete');
 }
 
-export { emptyAssessment, classifyDbHL, worseGrade, hearingGradeLabel, hearingGradeClass, GRADE_ORDER };
+export { emptyAssessment, classifyDbHL, worseGrade, hearingGradeLabel, hearingGradeDisplay, hearingGradeClass, GRADE_ORDER };

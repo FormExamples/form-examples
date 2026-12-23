@@ -113,6 +113,21 @@ function detectFlags(data, context) {
     });
   }
 
+  // ─── impact not answered ───
+  if (impact.currentImpact === '') {
+    flags.push({
+      flagId: 'F-IMPACT-UNANSWERED-001',
+      category: 'other',
+      priority: 'medium',
+      description: 'The current impact on work and wellbeing is not answered.',
+      suggestedAction: 'Ask the worker about the current impact; the wellbeing risk is not judged until then.'
+    });
+  }
+
+  // Sort: high > medium > low
+  const priorityOrder = { high: 0, medium: 1, low: 2 };
+  flags.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
+
   return flags;
 }
 

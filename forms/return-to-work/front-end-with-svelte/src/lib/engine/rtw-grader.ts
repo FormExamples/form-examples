@@ -5,7 +5,7 @@ import type {
   GradingResult,
   RestrictionPriority
 } from './types';
-import { restrictionRules } from './restriction-rules';
+import { restrictionRules, unansweredFitnessItems } from './restriction-rules';
 import { detectAdditionalFlags } from './flagged-issues';
 import { gradeToPriority } from './utils';
 
@@ -14,8 +14,8 @@ import { gradeToPriority } from './utils';
  * restriction-priority grade from clinician input.
  *
  * - Fitness statement is the clinician's outcome selection, with the
- *   sign-off override applied when present. A blank outcome defaults to the
- *   conservative `not-fit` (no positive statement of fitness).
+ *   sign-off override applied when present. A blank outcome gives no
+ *   statement, and is never read as "not fit".
  * - Restriction priority uses the max-grade rule: the most severe fired
  *   adjustment rule sets the overall grade.
  */
@@ -37,7 +37,11 @@ export function calculateReturnToWork(data: AssessmentData): GradingResult {
     }
   }
 
-  const restrictionPriority = deriveRestrictionPriority(firedRules);
+  const highest = deriveRestrictionPriority(firedRules);
+  const incomplete = unansweredFitnessItems(data).length > 0;
+  const restrictionPriority: RestrictionPriority =
+    incomplete && highest === 'routine' ? '' : highest;
+  const provisional = incomplete && (highest === 'standard' || highest === 'restricted');
   const computedFitness = deriveFitness(data);
   const overridden =
     data.signOff.clinicianOverride === 'yes' && data.signOff.overrideOutcome !== '';
@@ -52,6 +56,7 @@ export function calculateReturnToWork(data: AssessmentData): GradingResult {
     computedFitness,
     overridden,
     restrictionPriority,
+    provisional,
     firedRules,
     additionalFlags,
     timestamp: new Date().toISOString()
@@ -64,8 +69,8 @@ function deriveFitness(data: AssessmentData): FitnessStatement {
   if (outcome === 'fit' || outcome === 'may-be-fit' || outcome === 'not-fit') {
     return outcome;
   }
-  // No positive statement of fitness → conservative default.
-  return 'not-fit';
+  // Nothing chosen: no statement, not "not fit".
+  return '';
 }
 
 /** Derive the overall restriction priority via the max-grade rule. */

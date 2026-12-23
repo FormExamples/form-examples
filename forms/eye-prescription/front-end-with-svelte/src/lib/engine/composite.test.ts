@@ -204,6 +204,26 @@ describe('classify end-to-end', () => {
     expect(r.additionalFlags.length).toBe(0);
   });
 
+  it('withholds simple and no presbyopia until both eyes have a sphere', () => {
+    const p = createEmptyPrescription();
+    expect(classify(p).complexity).toBe('');
+    p.rightEye.sphereDiopters = -1.5;
+    let r = classify(p);
+    expect(r.complexity).toBe('');
+    expect(r.presbyopiaClass).toBe('');
+    expect(r.additionalFlags.map((f) => f.description)).toEqual([
+      'Prescription incomplete - not answered: left sphere'
+    ]);
+    p.rightEye.additionDiopters = 1.5;
+    r = classify(p);
+    expect(r.complexity).toBe('moderate');
+    expect(r.provisional).toBe(true);
+    p.leftEye.sphereDiopters = -1.25;
+    r = classify(p);
+    expect(r.complexity).toBe('moderate');
+    expect(r.provisional).toBe(false);
+  });
+
   it('paediatric and expired flags fire', () => {
     const p = createEmptyPrescription();
     p.patient.birthDate = '2018-01-01';

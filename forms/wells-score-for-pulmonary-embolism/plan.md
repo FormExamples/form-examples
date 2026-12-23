@@ -43,5 +43,6 @@ JSON-API back-end — plus `CHANGELOG.md` and `examples/`.
   gate to treatment.
 - For **PE unlikely** with low gestalt probability, PERC may support ruling PE
   out without D-dimer. PERC is an adjunct, not a replacement.
-- A missing heart rate scores 0 for that criterion and raises a
-  data-completeness flag — the total can understate risk.
+- A missing input has no points. While one is missing, the lowest band is withheld
+  ("Incomplete"), a higher band is provisional, and a data-completeness flag names
+  the gaps.

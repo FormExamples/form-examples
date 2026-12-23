@@ -9,7 +9,7 @@
   "personas": [
     {
       "name": "unlikely",
-      "description": "Rare inattentive or hyperactive symptoms, Part A screener negative: ADHD unlikely.",
+      "description": "Rare symptoms: no Part A answer in the shaded range, so the screen is negative.",
       "state": {
         "demographics": {
           "firstName": "",
@@ -104,14 +104,14 @@
         "partAScreenerPositive": false,
         "shadedCount": 0,
         "classification": "unlikely",
-        "subtype": "unspecified",
+        "provisional": false,
         "firedRules": [],
         "additionalFlags": []
       }
     },
     {
-      "name": "possible",
-      "description": "Part A screener positive (shaded items) with a moderate total and childhood onset: ADHD possible.",
+      "name": "positive-moderate-total",
+      "description": "All six Part A answers just reach the shaded range: positive screen. Total 25 has no cut-off of its own.",
       "state": {
         "demographics": {
           "firstName": "",
@@ -201,44 +201,30 @@
         "asrsTotal": 25,
         "partAScore": 15,
         "partBScore": 10,
-        "inattentiveSubscore": 11,
-        "hyperactiveImpulsiveSubscore": 14,
+        "inattentiveSubscore": 14,
+        "hyperactiveImpulsiveSubscore": 11,
         "partAScreenerPositive": true,
         "shadedCount": 6,
-        "classification": "possible",
-        "subtype": "hyperactive-impulsive",
+        "classification": "highly-consistent",
+        "provisional": false,
         "firedRules": [
           {
             "id": "ASRS-PA-001",
             "domain": "Part A Screener",
-            "description": "Part A screener positive (4+ items in shaded range)",
-            "classification": "likely"
-          },
-          {
-            "id": "ASRS-HI-002",
-            "domain": "Hyperactive-Impulsive",
-            "description": "Moderate hyperactive-impulsive symptom frequency (hyperactive subscore 14-19)",
-            "classification": "possible"
-          },
-          {
-            "id": "ASRS-TOT-003",
-            "domain": "Total Score",
-            "description": "ASRS total score mildly elevated (24-27 of 72)",
-            "classification": "possible"
+            "description": "Part A screener positive (4+ items in shaded range)"
           },
           {
             "id": "ASRS-CH-001",
             "domain": "Childhood History",
-            "description": "Childhood symptoms confirmed with onset before age 12",
-            "classification": "likely"
+            "description": "Childhood symptoms confirmed with onset before age 12"
           }
         ],
         "additionalFlags": []
       }
     },
     {
-      "name": "highly-likely",
-      "description": "Very frequent symptoms across all items with childhood onset and functional impairment: ADHD highly likely, combined presentation.",
+      "name": "positive-frequent-symptoms",
+      "description": "Very frequent symptoms across all items, with childhood onset and functional impairment: positive screen.",
       "state": {
         "demographics": {
           "firstName": "",
@@ -328,54 +314,32 @@
         "asrsTotal": 60,
         "partAScore": 24,
         "partBScore": 36,
-        "inattentiveSubscore": 27,
-        "hyperactiveImpulsiveSubscore": 33,
+        "inattentiveSubscore": 31,
+        "hyperactiveImpulsiveSubscore": 29,
         "partAScreenerPositive": true,
         "shadedCount": 6,
-        "classification": "highly-likely",
-        "subtype": "combined",
+        "classification": "highly-consistent",
+        "provisional": false,
         "firedRules": [
           {
             "id": "ASRS-PA-001",
             "domain": "Part A Screener",
-            "description": "Part A screener positive (4+ items in shaded range)",
-            "classification": "likely"
-          },
-          {
-            "id": "ASRS-IN-001",
-            "domain": "Inattentive",
-            "description": "High inattentive symptom frequency (Part A Q1-3 + Part B Q7-11 total >= 20)",
-            "classification": "likely"
-          },
-          {
-            "id": "ASRS-HI-001",
-            "domain": "Hyperactive-Impulsive",
-            "description": "High hyperactive-impulsive symptom frequency (Part A Q4-6 + Part B Q12-18 total >= 20)",
-            "classification": "likely"
-          },
-          {
-            "id": "ASRS-TOT-001",
-            "domain": "Total Score",
-            "description": "ASRS total score highly elevated (>= 46 of 72)",
-            "classification": "highly-likely"
+            "description": "Part A screener positive (4+ items in shaded range)"
           },
           {
             "id": "ASRS-CH-001",
             "domain": "Childhood History",
-            "description": "Childhood symptoms confirmed with onset before age 12",
-            "classification": "likely"
+            "description": "Childhood symptoms confirmed with onset before age 12"
           },
           {
             "id": "ASRS-FI-001",
             "domain": "Functional Impact",
-            "description": "Severe functional impairment in 2+ domains",
-            "classification": "likely"
+            "description": "Severe functional impairment in 2+ domains"
           },
           {
             "id": "ASRS-FI-002",
             "domain": "Functional Impact",
-            "description": "Moderate functional impairment in 2+ domains",
-            "classification": "possible"
+            "description": "Moderate functional impairment in 2+ domains"
           }
         ],
         "additionalFlags": [
@@ -383,6 +347,331 @@
             "id": "FLAG-ANX-001",
             "category": "Comorbidity",
             "message": "Anxiety reported: details not specified - stimulants may worsen anxiety",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "threshold-four-shaded",
+      "description": "From the WHO ASRS v1.1 form: Sometimes on items 1-3 and Often on item 4 are shaded, Sometimes on items 5-6 is not. Four shaded, the lowest positive screen. Total 13, inattentive 9, hyperactive-impulsive 4.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": "male",
+          "occupation": "",
+          "educationLevel": ""
+        },
+        "asrsPartA": {
+          "focusDifficulty": 2,
+          "organizationDifficulty": 2,
+          "rememberingDifficulty": 2,
+          "avoidingTasks": 3,
+          "fidgeting": 2,
+          "overlyActive": 2
+        },
+        "asrsPartB": {
+          "carelessMistakes": 0,
+          "attentionDifficulty": 0,
+          "concentrationDifficulty": 0,
+          "misplacingThings": 0,
+          "distractedByNoise": 0,
+          "leavingSeat": 0,
+          "restlessness": 0,
+          "difficultyRelaxing": 0,
+          "talkingTooMuch": 0,
+          "finishingSentences": 0,
+          "difficultyWaiting": 0,
+          "interruptingOthers": 0
+        },
+        "childhoodHistory": {
+          "childhoodSymptoms": "",
+          "childhoodSymptomsDetails": "",
+          "schoolPerformance": "",
+          "behaviouralReports": "",
+          "behaviouralReportsDetails": "",
+          "onsetBeforeAge12": "no"
+        },
+        "functionalImpact": {
+          "workAcademicImpact": "",
+          "relationshipImpact": "",
+          "dailyLivingImpact": "",
+          "financialManagementImpact": "",
+          "timeManagementImpact": ""
+        },
+        "comorbidConditions": {
+          "anxiety": "",
+          "anxietyDetails": "",
+          "depression": "",
+          "depressionDetails": "",
+          "substanceUse": "",
+          "substanceUseDetails": "",
+          "sleepDisorders": "",
+          "sleepDisordersDetails": "",
+          "learningDisabilities": "",
+          "learningDisabilitiesDetails": "",
+          "autismSpectrum": "",
+          "autismSpectrumDetails": ""
+        },
+        "medications": [],
+        "allergies": [],
+        "medicalHistory": {
+          "cardiovascularIssues": "",
+          "cardiovascularDetails": "",
+          "seizureHistory": "",
+          "seizureDetails": "",
+          "ticDisorder": "",
+          "ticDetails": "",
+          "thyroidDisease": "",
+          "thyroidDetails": "",
+          "headInjuries": "",
+          "headInjuryDetails": ""
+        },
+        "socialSupport": {
+          "familyHistoryADHD": "",
+          "familyHistoryDetails": "",
+          "supportSystems": "",
+          "copingStrategies": "",
+          "previousAssessments": "",
+          "previousAssessmentDetails": "",
+          "previousDiagnosis": "",
+          "previousDiagnosisDetails": ""
+        }
+      },
+      "expected": {
+        "asrsTotal": 13,
+        "partAScore": 13,
+        "partBScore": 0,
+        "inattentiveSubscore": 9,
+        "hyperactiveImpulsiveSubscore": 4,
+        "partAScreenerPositive": true,
+        "shadedCount": 4,
+        "classification": "highly-consistent",
+        "provisional": false,
+        "firedRules": [
+          {
+            "id": "ASRS-PA-001",
+            "domain": "Part A Screener",
+            "description": "Part A screener positive (4+ items in shaded range)"
+          }
+        ],
+        "additionalFlags": []
+      }
+    },
+    {
+      "name": "high-total-negative-screen",
+      "description": "No Part A answer is shaded, but Part B is Often throughout: total 45, inattentive 20, hyperactive-impulsive 25. The screen is still negative, because Part B has no cut-off.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": "male",
+          "occupation": "",
+          "educationLevel": ""
+        },
+        "asrsPartA": {
+          "focusDifficulty": 1,
+          "organizationDifficulty": 1,
+          "rememberingDifficulty": 1,
+          "avoidingTasks": 2,
+          "fidgeting": 2,
+          "overlyActive": 2
+        },
+        "asrsPartB": {
+          "carelessMistakes": 3,
+          "attentionDifficulty": 3,
+          "concentrationDifficulty": 3,
+          "misplacingThings": 3,
+          "distractedByNoise": 3,
+          "leavingSeat": 3,
+          "restlessness": 3,
+          "difficultyRelaxing": 3,
+          "talkingTooMuch": 3,
+          "finishingSentences": 3,
+          "difficultyWaiting": 3,
+          "interruptingOthers": 3
+        },
+        "childhoodHistory": {
+          "childhoodSymptoms": "",
+          "childhoodSymptomsDetails": "",
+          "schoolPerformance": "",
+          "behaviouralReports": "",
+          "behaviouralReportsDetails": "",
+          "onsetBeforeAge12": "no"
+        },
+        "functionalImpact": {
+          "workAcademicImpact": "",
+          "relationshipImpact": "",
+          "dailyLivingImpact": "",
+          "financialManagementImpact": "",
+          "timeManagementImpact": ""
+        },
+        "comorbidConditions": {
+          "anxiety": "",
+          "anxietyDetails": "",
+          "depression": "",
+          "depressionDetails": "",
+          "substanceUse": "",
+          "substanceUseDetails": "",
+          "sleepDisorders": "",
+          "sleepDisordersDetails": "",
+          "learningDisabilities": "",
+          "learningDisabilitiesDetails": "",
+          "autismSpectrum": "",
+          "autismSpectrumDetails": ""
+        },
+        "medications": [],
+        "allergies": [],
+        "medicalHistory": {
+          "cardiovascularIssues": "",
+          "cardiovascularDetails": "",
+          "seizureHistory": "",
+          "seizureDetails": "",
+          "ticDisorder": "",
+          "ticDetails": "",
+          "thyroidDisease": "",
+          "thyroidDetails": "",
+          "headInjuries": "",
+          "headInjuryDetails": ""
+        },
+        "socialSupport": {
+          "familyHistoryADHD": "",
+          "familyHistoryDetails": "",
+          "supportSystems": "",
+          "copingStrategies": "",
+          "previousAssessments": "",
+          "previousAssessmentDetails": "",
+          "previousDiagnosis": "",
+          "previousDiagnosisDetails": ""
+        }
+      },
+      "expected": {
+        "asrsTotal": 45,
+        "partAScore": 9,
+        "partBScore": 36,
+        "inattentiveSubscore": 20,
+        "hyperactiveImpulsiveSubscore": 25,
+        "partAScreenerPositive": false,
+        "shadedCount": 0,
+        "classification": "unlikely",
+        "provisional": false,
+        "firedRules": [],
+        "additionalFlags": []
+      }
+    },
+    {
+      "name": "partly-answered",
+      "description": "Items 1-4 answered and all shaded, the other 14 blank: a provisional positive screen, with every total withheld.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": "male",
+          "occupation": "",
+          "educationLevel": ""
+        },
+        "asrsPartA": {
+          "focusDifficulty": 2,
+          "organizationDifficulty": 2,
+          "rememberingDifficulty": 3,
+          "avoidingTasks": 3,
+          "fidgeting": null,
+          "overlyActive": null
+        },
+        "asrsPartB": {
+          "carelessMistakes": null,
+          "attentionDifficulty": null,
+          "concentrationDifficulty": null,
+          "misplacingThings": null,
+          "distractedByNoise": null,
+          "leavingSeat": null,
+          "restlessness": null,
+          "difficultyRelaxing": null,
+          "talkingTooMuch": null,
+          "finishingSentences": null,
+          "difficultyWaiting": null,
+          "interruptingOthers": null
+        },
+        "childhoodHistory": {
+          "childhoodSymptoms": "",
+          "childhoodSymptomsDetails": "",
+          "schoolPerformance": "",
+          "behaviouralReports": "",
+          "behaviouralReportsDetails": "",
+          "onsetBeforeAge12": "no"
+        },
+        "functionalImpact": {
+          "workAcademicImpact": "",
+          "relationshipImpact": "",
+          "dailyLivingImpact": "",
+          "financialManagementImpact": "",
+          "timeManagementImpact": ""
+        },
+        "comorbidConditions": {
+          "anxiety": "",
+          "anxietyDetails": "",
+          "depression": "",
+          "depressionDetails": "",
+          "substanceUse": "",
+          "substanceUseDetails": "",
+          "sleepDisorders": "",
+          "sleepDisordersDetails": "",
+          "learningDisabilities": "",
+          "learningDisabilitiesDetails": "",
+          "autismSpectrum": "",
+          "autismSpectrumDetails": ""
+        },
+        "medications": [],
+        "allergies": [],
+        "medicalHistory": {
+          "cardiovascularIssues": "",
+          "cardiovascularDetails": "",
+          "seizureHistory": "",
+          "seizureDetails": "",
+          "ticDisorder": "",
+          "ticDetails": "",
+          "thyroidDisease": "",
+          "thyroidDetails": "",
+          "headInjuries": "",
+          "headInjuryDetails": ""
+        },
+        "socialSupport": {
+          "familyHistoryADHD": "",
+          "familyHistoryDetails": "",
+          "supportSystems": "",
+          "copingStrategies": "",
+          "previousAssessments": "",
+          "previousAssessmentDetails": "",
+          "previousDiagnosis": "",
+          "previousDiagnosisDetails": ""
+        }
+      },
+      "expected": {
+        "asrsTotal": null,
+        "partAScore": null,
+        "partBScore": null,
+        "inattentiveSubscore": null,
+        "hyperactiveImpulsiveSubscore": null,
+        "partAScreenerPositive": true,
+        "shadedCount": 4,
+        "classification": "highly-consistent",
+        "provisional": true,
+        "firedRules": [
+          {
+            "id": "ASRS-PA-001",
+            "domain": "Part A Screener",
+            "description": "Part A screener positive (4+ items in shaded range)"
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete Questionnaire",
+            "message": "14 of 18 ASRS questions unanswered - scores that need them are withheld",
             "priority": "medium"
           }
         ]

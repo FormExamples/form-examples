@@ -104,18 +104,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:medical-error-report",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:medical-error-report",
                   "code": "name",
                   "display": "Name"
                 }
@@ -271,7 +259,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Medical Error Report grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Who Severity: near-miss; Ncc Merp Category: A; Overall Risk Level: low"
+        "summary": "Who Severity: near-miss; Ncc Merp Category: A; Overall Risk Level: low"
       }
     },
     {

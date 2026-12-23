@@ -7,22 +7,22 @@
 
 /**
  * MUST risk category emitted by the engine.
- * @typedef {'low' | 'medium' | 'high'} MustRisk
+ * @typedef {'low' | 'medium' | 'high' | ''} MustRisk
  */
 
 /**
  * GLIM malnutrition diagnosis.
- * @typedef {'none' | 'moderate' | 'severe'} GlimDiagnosis
+ * @typedef {'none' | 'moderate' | 'severe' | ''} GlimDiagnosis
  */
 
 /**
  * Refeeding-syndrome risk per NICE CG32.
- * @typedef {'none' | 'high' | 'highest'} RefeedingRisk
+ * @typedef {'none' | 'high' | 'highest' | ''} RefeedingRisk
  */
 
 /**
  * Composite nutrition risk, by the max-grade algorithm.
- * @typedef {'low' | 'moderate' | 'high' | 'critical'} CompositeRisk
+ * @typedef {'low' | 'moderate' | 'high' | 'critical' | ''} CompositeRisk
  */
 
 /**
@@ -40,7 +40,7 @@
  * @property {string} nhs                   - NHS number, formatted "NNN NNN NNNN"
  * @property {number|null} bmi              - Body mass index in kg/m², or null when estimated from MUAC
  * @property {number|null} weightLossPercent - Unplanned weight loss over 3 to 6 months
- * @property {number} mustScore             - MUST total, 0 to 6
+ * @property {number | null} mustScore             - MUST total, 0 to 6
  * @property {MustRisk} mustRisk            - MUST risk category
  * @property {boolean} mustIsEstimated      - Whether the MUST score relies on an estimate
  * @property {GlimDiagnosis} glimDiagnosis  - GLIM malnutrition diagnosis

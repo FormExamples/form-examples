@@ -58,7 +58,8 @@ ventricular tachycardia, complete (third-degree) heart block, or a markedly
 prolonged QTc (≥ 500 ms) — **auto-escalates** Axis D to *critical-alert* and
 raises the `critical-result-alert` flag regardless of the other axes, implying
 an **urgent same-hour** communication to the responsible team. Choose the
-least-urgent band only when no rule fires.
+least-urgent band only when no rule fires
+and the report is complete ([rule](spec/index.md)).
 
 ### Structured findings
 

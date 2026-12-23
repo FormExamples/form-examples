@@ -102,135 +102,96 @@
 // bin/sync-shared-modules strips the types for Nunjucks and Blazor and inlines the result in the HTML snippets. Edit it
 // here. The contracts in pattern-contracts.json hold every port to it.
 
-const groups = {
-    tabs: { items: '[role="tab"]', boundary: '[role="tablist"]', entry: '[aria-selected="true"]' },
-    radio: {
-        items: '[role="radio"]',
-        boundary: '[role="radiogroup"]',
-        entry: '[aria-checked="true"]',
-    },
-    toolbar: {
-        items: 'button,a[href],input,select,textarea,[role="button"],[tabindex]',
-        boundary: '[popover],[role="menu"],[role="toolbar"],[role="tablist"],[role="radiogroup"]',
-        entry: '[tabindex="0"]',
-    },
-};
+const FOCUSABLE = 'button,a[href],input,select,textarea,[role="button"],[tabindex]';
+
+/** A toolbar's popup: its own keys are its own. Without the Popover API the attribute is gone, so the role says it. */
+const OVERLAY = "[popover],[hidden],[role='menu']";
+
+const enabled = (el         )          =>
+    !(el                     ).disabled && el.getAttribute("aria-disabled") !== "true";
 
 const isRtl = (el         )          =>
     el.ownerDocument.defaultView?.getComputedStyle(el).direction === "rtl";
 
-// Only a boundary inside this widget excludes an item. A whole toolbar can
-// itself be in a popover, or in a panel that is hidden until it opens.
-function inside(root             , item         , selector        )          {
-    const ancestor = item.closest(selector);
-    return !!ancestor && ancestor !== root && root.contains(ancestor);
-}
-
-function available(root             , item             )          {
-    return (
-        !item.matches(':disabled,[aria-disabled="true"],input[type="hidden"]') &&
-        !inside(root, item, "[hidden],[inert]")
+/** The toolbar's own controls: not what sits in its popover. */
+function toolbarItems(root             )                {
+    return [...root.querySelectorAll             (FOCUSABLE)].filter(
+        (el) => enabled(el) && !el.closest(OVERLAY),
     );
-}
-
-function ownItems(root             , kind                     )                {
-    const { items, boundary } = groups[kind];
-    return [...root.querySelectorAll             (items)].filter(
-        (item) => !inside(root, item, boundary),
-    );
-}
-
-function tabStop(items               , stop                         )       {
-    for (const item of items) {
-        const index = item === stop ? "0" : "-1";
-        if (item.getAttribute("tabindex") !== index) item.setAttribute("tabindex", index);
-    }
-}
-
-/** Restore one entry point after a render, without changing the selection. */
-function syncTabStops(root             , kind                     )       {
-    const items = ownItems(root, kind);
-    const candidates = items.filter((item) => available(root, item));
-    const selected = candidates.find((item) => item.matches(groups[kind].entry));
-    tabStop(items, selected ?? candidates[0]);
-}
-
-// Some hosts forward a key to the group itself. Resolve its focused child
-// within this document or shadow root, leaving other widgets alone.
-function keyTarget(root             , event               )              {
-    if (event.target !== root) return event.target               ;
-    const active = (root.getRootNode()                         ).activeElement;
-    return active && root.contains(active) ? (active               ) : root;
-}
-
-/** Manual tabs and toolbars share direction, orientation and wrapping. */
-function moveFocus(
-    root             ,
-    event               ,
-    kind                    ,
-    dismiss         ,
-)       {
-    if (
-        event.defaultPrevented ||
-        event.isComposing ||
-        event.altKey ||
-        event.ctrlKey ||
-        event.metaKey
-    )
-        return;
-    const target = keyTarget(root, event);
-    if (inside(root, target, groups[kind].boundary)) return;
-    if (event.key === "Escape" && dismiss) {
-        const button = ownItems(root, kind).find(
-            (item) => item.matches(dismiss) && available(root, item),
-        );
-        if (button) {
-            event.preventDefault();
-            button.click();
-        }
-        return;
-    }
-    // Editable controls keep their arrows, Home and End.
-    if (target.matches("input,select,textarea") || target.isContentEditable) return;
-    if (event.key !== "Home" && event.key !== "End" && !event.key.startsWith("Arrow")) return;
-    const items = ownItems(root, kind).filter((item) => available(root, item));
-    const index = items.indexOf(target);
-    if (index < 0) return;
-    const vertical = root.getAttribute("aria-orientation") === "vertical";
-    const rtl = !vertical && isRtl(root);
-    const next = vertical ? "ArrowDown" : rtl ? "ArrowLeft" : "ArrowRight";
-    const prev = vertical ? "ArrowUp" : rtl ? "ArrowRight" : "ArrowLeft";
-    let to                         ;
-    if (event.key === next) to = items[(index + 1) % items.length];
-    else if (event.key === prev) to = items[index > 0 ? index - 1 : items.length - 1];
-    else if (event.key === "Home") to = items[0];
-    else if (event.key === "End") to = items[items.length - 1];
-    if (!to) return;
-    event.preventDefault();
-    to.focus();
 }
 
 function attachTabs(root             )             {
     function onKeydown(event               )       {
-        moveFocus(root, event, "tabs");
+        if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
+        const target = event.target               ;
+        if (target.getAttribute("role") !== "tab") return;
+        const items = [...root.querySelectorAll             ('[role="tab"]')].filter(enabled);
+        if (items.length === 0) return;
+        const vertical = root.getAttribute("aria-orientation") === "vertical";
+        const rtl = isRtl(root);
+        const next = vertical ? "ArrowDown" : rtl ? "ArrowLeft" : "ArrowRight";
+        const prev = vertical ? "ArrowUp" : rtl ? "ArrowRight" : "ArrowLeft";
+        const index = items.indexOf(target);
+        let to                         ;
+        if (event.key === next) to = items[(index + 1) % items.length];
+        else if (event.key === prev) to = items[index > 0 ? index - 1 : items.length - 1];
+        else if (event.key === "Home") to = items[0];
+        else if (event.key === "End") to = items[items.length - 1];
+        if (!to) return;
+        event.preventDefault();
+        to.focus();
     }
     root.addEventListener("keydown", onKeydown);
     return () => root.removeEventListener("keydown", onKeydown);
 }
 
 function attachToolbar(root             , options                 = {})             {
+    const tabStop = (item             )       => {
+        for (const el of toolbarItems(root)) el.tabIndex = el === item ? 0 : -1;
+    };
+
     function onKeydown(event               )       {
-        moveFocus(root, event, "toolbar", options.dismiss);
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T1).
+        if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
+        const target = event.target               ;
+        if (target.closest(OVERLAY)) return;
+        if (event.key === "Escape") {
+            const button = options.dismiss
+                ? root.querySelector             (options.dismiss)
+                : null;
+            if (button) {
+                event.preventDefault();
+                button.click();
+            }
+            return;
+        }
+        // An editable control keeps its arrows, Home and End.
+        if (target.matches("input,select,textarea")) return;
+        const items = toolbarItems(root);
+        if (items.length === 0) return;
+        const vertical = root.getAttribute("aria-orientation") === "vertical";
+        const rtl = isRtl(root);
+        const next = vertical ? "ArrowDown" : rtl ? "ArrowLeft" : "ArrowRight";
+        const prev = vertical ? "ArrowUp" : rtl ? "ArrowRight" : "ArrowLeft";
+        const index = items.indexOf(root.ownerDocument.activeElement               );
+        let to                         ;
+        if (event.key === next) to = items[(index + 1) % items.length];
+        else if (event.key === prev) to = items[index > 0 ? index - 1 : items.length - 1];
+        else if (event.key === "Home") to = items[0];
+        else if (event.key === "End") to = items[items.length - 1];
+        if (!to) return;
+        event.preventDefault();
+        to.focus();
     }
     function onFocusin(event            )       {
         const target = event.target               ;
-        const controls = ownItems(root, "toolbar");
-        if (controls.includes(target) && available(root, target)) tabStop(controls, target);
+        if (toolbarItems(root).includes(target)) tabStop(target);
     }
 
     root.addEventListener("keydown", onKeydown);
     root.addEventListener("focusin", onFocusin);
-    syncTabStops(root, "toolbar");
+    const first = toolbarItems(root)[0];
+    if (first) tabStop(first);
     return () => {
         root.removeEventListener("keydown", onKeydown);
         root.removeEventListener("focusin", onFocusin);
@@ -238,19 +199,21 @@ function attachToolbar(root             , options                 = {})         
 }
 
 function attachRadioGroup(root             )             {
-    const radios = () => ownItems(root, "radio");
+    const radios = ()                => [...root.querySelectorAll             ('[role="radio"]')];
+    const mark = (checked                         )       => {
+        const stop = checked ?? radios().find(enabled);
+        for (const el of radios()) {
+            if (checked) el.setAttribute("aria-checked", String(el === checked));
+            el.tabIndex = el === stop ? 0 : -1;
+        }
+    };
+    const current = ()                          =>
+        radios().find((el) => el.getAttribute("aria-checked") === "true");
 
     function onKeydown(event               )       {
-        if (
-            event.defaultPrevented ||
-            event.isComposing ||
-            event.altKey ||
-            event.ctrlKey ||
-            event.metaKey
-        )
-            return;
-        const items = radios().filter((item) => available(root, item));
-        const active = keyTarget(root, event);
+        if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
+        const items = radios().filter(enabled);
+        const active = root.ownerDocument.activeElement               ;
         const index = items.indexOf(active);
         if (index < 0) return;
         const rtl = isRtl(root);
@@ -269,16 +232,12 @@ function attachRadioGroup(root             )             {
     }
     function onClick(event       )       {
         const radio = (event.target           ).closest             ('[role="radio"]');
-        if (!radio || !available(root, radio)) return;
-        const items = radios();
-        if (!items.includes(radio)) return;
-        for (const item of items) item.setAttribute("aria-checked", String(item === radio));
-        tabStop(items, radio);
+        if (radio && enabled(radio)) mark(radio);
     }
 
     root.addEventListener("keydown", onKeydown);
     root.addEventListener("click", onClick);
-    syncTabStops(root, "radio");
+    mark(current());
     return () => {
         root.removeEventListener("keydown", onKeydown);
         root.removeEventListener("click", onClick);
@@ -290,39 +249,23 @@ function attachRadioGroup(root             )             {
  * Roadmaps audit, 2026-12-16: 280 units of 1px was written as 280%).
  */
 function splitterPosition(value        , unitSize         )         {
-    return unitSize && unitSize > 0 && Number.isFinite(unitSize)
-        ? `${value * unitSize}px`
-        : `${value}%`;
+    return unitSize && unitSize > 0 ? `${value * unitSize}px` : `${value}%`;
 }
-
-/** Keep the rendered ARIA value and the position used for movement in the same range. */
-function splitterValue(value        , min = 0, max = 100)         {
-    return Math.min(max, Math.max(min, Number.isFinite(value) ? value : 50));
-}
-
-// A custom Splitter and its containing SplitView can mount in either order.
-// The component that knows the step and units owns the input handlers.
-const splitters = new WeakMap                                                          ();
 
 function attachSplitter(separator             , options                  = {})             {
-    const step = options.step ?? 1;
-    if (!Number.isFinite(step) || step <= 0) {
-        throw new RangeError("Splitter step must be a positive finite number.");
-    }
-    splitters.get(separator)?.detach();
     const number = (name        , fallback        )         => {
         const read = Number(separator.getAttribute(name));
         return separator.hasAttribute(name) && Number.isFinite(read) ? read : fallback;
     };
+    const step = options.step ?? 1;
     let restore                = null;
-
-    function bounded(value        )         {
-        return splitterValue(value, number("aria-valuemin", 0), number("aria-valuemax", 100));
-    }
 
     /** Moves the separator; true when the value changed. */
     function set(value        )          {
-        const next = bounded(value);
+        const next = Math.min(
+            number("aria-valuemax", 100),
+            Math.max(number("aria-valuemin", 0), value),
+        );
         if (next === number("aria-valuenow", 50)) return false;
         separator.setAttribute("aria-valuenow", String(next));
         separator.style.setProperty(
@@ -350,7 +293,7 @@ function attachSplitter(separator             , options                  = {})  
     let dragging                                                                             = null;
     function position(event              )                {
         const unit = options.unitSize;
-        if (unit && unit > 0 && Number.isFinite(unit) && dragging) {
+        if (unit && unit > 0 && dragging) {
             const vertical = separator.getAttribute("aria-orientation") !== "horizontal";
             const moved = vertical
                 ? (event.clientX - dragging.x) * (isRtl(separator) ? -1 : 1)
@@ -371,10 +314,8 @@ function attachSplitter(separator             , options                  = {})  
     }
     function onPointermove(event              )       {
         if (!dragging || event.pointerId !== dragging.id) return;
-        const drag = dragging;
         const value = position(event);
-        // The change callback can synchronously remove the separator.
-        if (value !== null && Number.isFinite(value) && set(value)) drag.moved = true;
+        if (value !== null && set(value)) dragging.moved = true;
     }
     function endDrag(event              )       {
         if (!dragging || event.pointerId !== dragging.id) return;
@@ -389,11 +330,9 @@ function attachSplitter(separator             , options                  = {})  
         if (moved) commit();
     }
     function onPointerdown(event              )       {
-        if (event.defaultPrevented || dragging || event.button !== 0) return;
+        if (dragging || event.button !== 0) return;
         event.preventDefault();
         separator.focus();
-        // A focus handler can unmount or replace the separator synchronously.
-        if (splitters.get(separator)?.detach !== detach || dragging) return;
         // Capture first: when the pointer has already gone, setPointerCapture throws, and a drag marked active before
         // it would stay stuck with no end listeners. Abandon that drag; the next pointerdown starts afresh (Roadmaps
         // tracker, Splitter in 0.19.0).
@@ -416,7 +355,6 @@ function attachSplitter(separator             , options                  = {})  
     }
 
     function onKeydown(event               )       {
-        if (event.defaultPrevented || event.isComposing || event.target !== separator) return;
         if (event.altKey || event.ctrlKey || event.metaKey) return;
         const vertical = separator.getAttribute("aria-orientation") !== "horizontal";
         const rtl = vertical && isRtl(separator);
@@ -440,99 +378,34 @@ function attachSplitter(separator             , options                  = {})  
         if (moved) commit();
     }
 
-    function refresh()       {
-        const value = bounded(number("aria-valuenow", 50));
-        if (separator.getAttribute("aria-valuenow") !== String(value)) {
-            separator.setAttribute("aria-valuenow", String(value));
-        }
-        const position = splitterPosition(value, options.unitSize);
-        if (separator.style.getPropertyValue("--splitter-position") !== position) {
-            separator.style.setProperty("--splitter-position", position);
-        }
-    }
-
-    function detach()       {
-        if (splitters.get(separator)?.detach !== detach) return;
-        splitters.delete(separator);
+    // Through the CSSOM, never a style attribute, so a strict style-src policy allows it; set at once, not on the first move.
+    separator.style.setProperty(
+        "--splitter-position",
+        splitterPosition(number("aria-valuenow", 50), options.unitSize),
+    );
+    separator.addEventListener("keydown", onKeydown);
+    separator.addEventListener("pointerdown", onPointerdown);
+    return () => {
         separator.removeEventListener("keydown", onKeydown);
         separator.removeEventListener("pointerdown", onPointerdown);
         separator.removeEventListener("pointermove", onPointermove);
         separator.removeEventListener("pointerup", endDrag);
         separator.removeEventListener("pointercancel", endDrag);
         separator.removeEventListener("lostpointercapture", endDrag);
-        if (dragging && separator.hasPointerCapture?.(dragging.id)) {
-            separator.releasePointerCapture(dragging.id);
-        }
         dragging = null;
-    }
-
-    refresh();
-    splitters.set(separator, { detach, refresh });
-    separator.addEventListener("keydown", onKeydown);
-    separator.addEventListener("pointerdown", onPointerdown);
-    return detach;
+    };
 }
 
-/** The divider slot can wrap its separator. Neither panel belongs to the search. */
-function splitViewDivider(root             )                     {
-    for (const slot of Array.from(root.children)) {
-        if (slot.matches(".split-view-primary,.split-view-secondary")) continue;
-        if (slot.matches('[role="separator"]')) return slot               ;
-        const nested = slot.querySelector             ('[role="separator"]');
-        if (nested) return nested;
-    }
-    return null;
-}
-
-/** Call refresh after rendering a new divider or changing its value from outside. */
-function attachSplitView(root             , options                  = {}) {
-    let separator                     = null;
-    let detach                          ;
-
-    function changed(event       )       {
-        if (event.target !== separator) return;
-        const { value } = (event                                  ).detail;
-        root.setAttribute("data-split-percent", String(value));
-        options.onChange?.(value);
-    }
-    function committed(event       )       {
-        if (event.target === separator) {
-            options.onCommit?.((event                                  ).detail.value);
-        }
-    }
-    function cleanup()       {
-        separator?.removeEventListener("splitter-change", changed);
-        separator?.removeEventListener("splitter-commit", committed);
-        detach?.();
-        detach = undefined;
-        separator = null;
-    }
-    function refresh()       {
-        const next = splitViewDivider(root);
-        if (next !== separator) {
-            cleanup();
-            separator = next;
-            if (!separator) return;
-            separator.addEventListener("splitter-change", changed);
-            if (options.onCommit) separator.addEventListener("splitter-commit", committed);
-        }
-        if (!separator) return;
-        const binding = splitters.get(separator);
-        if (binding) binding.refresh();
-        else {
-            detach = attachSplitter(separator, {
-                step: options.step,
-                unitSize: options.unitSize,
-            });
-        }
-        const value = separator.getAttribute("aria-valuenow");
-        if (value !== null && root.getAttribute("data-split-percent") !== value) {
-            root.setAttribute("data-split-percent", value);
-        }
-    }
-
-    refresh();
-    return Object.assign(cleanup, { refresh });
+function attachSplitView(root             , options                  = {})             {
+    const separator = root.querySelector             ('[role="separator"]');
+    if (!separator) return () => {};
+    return attachSplitter(separator, {
+        ...options,
+        onChange(value) {
+            root.setAttribute("data-split-percent", String(value));
+            options.onChange?.(value);
+        },
+    });
 }
 
 /** Show or hide a panel by the Popover API, or `hidden` where it is gone. */
@@ -576,27 +449,15 @@ function attachTreePopup(root             , options                   = {})     
     if (!panel.id) panel.id = `${hook}-panel-${++treePopupCount}`;
     trigger.setAttribute("aria-controls", panel.id);
 
-    const treeRoot = ()              => panel.querySelector             ('[role="tree"]') ?? panel;
-    const items = ()                => {
-        const tree = treeRoot();
-        return [...tree.querySelectorAll             (TREE_ITEM)].filter(
-            (item) => !inside(tree, item, '[role="tree"]'),
-        );
-    };
-    const parentOf = (item             )                     => {
-        const parent = item.parentElement?.closest             (TREE_ITEM);
-        return parent && panel.contains(parent) ? parent : null;
-    };
+    const items = ()                => [...panel.querySelectorAll             (TREE_ITEM)];
+    const parentOf = (item             )                     =>
+        item.parentElement?.closest             (TREE_ITEM) ?? null;
     const visible = ()                =>
-        items().filter(
-            (item) =>
-                available(panel, item) &&
-                !inside(
-                    panel,
-                    item.parentElement ,
-                    '[role="treeitem"][aria-expanded="false"],[aria-disabled="true"]',
-                ),
-        );
+        items().filter((item) => {
+            for (let p = parentOf(item); p; p = parentOf(p))
+                if (p.getAttribute("aria-expanded") === "false") return false;
+            return true;
+        });
     const ownText = (item             )         =>
         [...item.childNodes]
             .filter((n) => !(n instanceof Element && n.getAttribute("role") === "group"))
@@ -624,7 +485,7 @@ function attachTreePopup(root             , options                   = {})     
     }
     function focusItem(item                         )       {
         if (!item) return;
-        tabStop(items(), item);
+        for (const el of items()) el.tabIndex = el === item ? 0 : -1;
         item.focus();
     }
     function setOpen(open         )       {
@@ -632,20 +493,13 @@ function attachTreePopup(root             , options                   = {})     
         showPanel(panel               , open);
         options.onOpen?.(open);
     }
-    function prepareTree()       {
+    function open()       {
         for (const item of items())
             for (const group of item.querySelectorAll             (':scope > [role="group"]'))
-                if (item.hasAttribute("aria-expanded"))
-                    group.hidden = item.getAttribute("aria-expanded") === "false";
+                group.hidden = item.getAttribute("aria-expanded") === "false";
         const tree = panel?.querySelector('[role="tree"]');
-        if (tree) {
-            if (multiple()) tree.setAttribute("aria-multiselectable", "true");
-            else tree.removeAttribute("aria-multiselectable");
-        }
-    }
-    function open()       {
-        prepareTree();
-        if (!isOpen()) setOpen(true);
+        if (tree && multiple()) tree.setAttribute("aria-multiselectable", "true");
+        setOpen(true);
         const shown = visible();
         focusItem(shown.find((el) => el.getAttribute("aria-selected") === "true") ?? shown[0]);
     }
@@ -676,39 +530,32 @@ function attachTreePopup(root             , options                   = {})     
         else choose(item);
     }
 
-    function onTriggerClick(event       )       {
-        if (event.defaultPrevented || !available(root, trigger )) return;
+    function onTriggerClick()       {
+        if ((trigger                     ).disabled) return;
         if (isOpen()) setOpen(false);
         else open();
     }
     function onTriggerKeydown(event               )       {
         // Alt+ArrowDown opens too; Ctrl and Meta are the browser's (tasks.md P69-T2).
-        if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.metaKey) return;
-        if (event.key === "ArrowDown" && available(root, trigger )) {
+        if (event.ctrlKey || event.metaKey) return;
+        if (event.key === "ArrowDown" && !isOpen() && !(trigger                     ).disabled) {
             event.preventDefault();
             open();
         }
     }
     function onRootKeydown(event               )       {
-        if (event.key === "Escape" && !event.isComposing && isOpen() && !event.defaultPrevented) {
+        if (event.key === "Escape" && isOpen() && !event.defaultPrevented) {
             event.preventDefault();
-            close();
+            setOpen(false);
+            (trigger               ).focus();
         }
     }
     function onPanelKeydown(event               )       {
-        if (
-            event.defaultPrevented ||
-            event.isComposing ||
-            event.altKey ||
-            event.ctrlKey ||
-            event.metaKey
-        )
-            return;
-        const item = event.target               ;
-        if (!isOpen() || !available(root, trigger ) || !item.matches(TREE_ITEM)) return;
+        if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
+        const item = (event.target           ).closest             (TREE_ITEM);
+        if (!item) return;
         const shown = visible();
         const index = shown.indexOf(item);
-        if (index < 0) return;
         const rtl = isRtl(item);
         const go = (to                                )       => {
             if (!to) return;
@@ -738,8 +585,7 @@ function attachTreePopup(root             , options                   = {})     
                     if (expanded === "false") {
                         event.preventDefault();
                         setExpanded(item, true);
-                    } else if (expanded === "true")
-                        go(shown.find((child) => parentOf(child) === item));
+                    } else if (expanded === "true") go(item.querySelector             (TREE_ITEM));
                 } else if (expanded === "true") {
                     event.preventDefault();
                     setExpanded(item, false);
@@ -749,24 +595,14 @@ function attachTreePopup(root             , options                   = {})     
         go(typeahead(shown, index, event, ownText));
     }
     function onPanelClick(event       )       {
-        if (event.defaultPrevented || !isOpen() || !available(root, trigger )) return;
-        const target = event.target           ;
-        const item = target.closest             (TREE_ITEM);
-        if (
-            !item ||
-            inside(item, target, "button,a[href],input,select,textarea,[contenteditable]") ||
-            !visible().includes(item)
-        )
-            return;
-        focusItem(item);
-        activate(item);
+        const item = (event.target           ).closest             (TREE_ITEM);
+        if (item) activate(item);
     }
     function onFocusout(event            )       {
         if (isOpen() && event.relatedTarget && !root.contains(event.relatedTarget        ))
             setOpen(false);
     }
 
-    if (isOpen()) prepareTree();
     trigger.addEventListener("click", onTriggerClick);
     trigger.addEventListener("keydown", onTriggerKeydown);
     panel.addEventListener("keydown", onPanelKeydown);
@@ -785,73 +621,26 @@ function attachTreePopup(root             , options                   = {})     
 
 function attachMentions(root             , options                  = {})             {
     const input = root.querySelector                  ('input,textarea,[role="combobox"]');
-    const id = input?.getAttribute("aria-controls");
-    if (!input || !id) return () => {};
-    // Look in the input's own tree, including a shadow root or detached component.
-    const scope = (root.getRootNode?.() ?? root.ownerDocument)
-                                             ;
-    const byId = (key        ) =>
-        "getElementById" in scope
-            ? scope.getElementById(key)
-            : [...scope.querySelectorAll             ("[id]")].find((el) => el.id === key);
-    const panel = byId(id);
-    if (!panel) return () => {};
+    const panel =
+        input && root.ownerDocument.getElementById(input.getAttribute("aria-controls") ?? "");
+    if (!input || !panel) return () => {};
     const trigger = ()         => root.dataset["triggerChar"] || "@";
     const isOpen = ()          => input.getAttribute("aria-expanded") === "true";
-    const canEdit = ()          => !input.readOnly && available(root, input);
-    const optionSelector = '[role="option"]';
     const shown = ()                =>
-        [...panel.querySelectorAll             (optionSelector)].filter((o) => available(panel, o));
-    let nextId = 0;
-    let active                     = null;
-    let observer                              ;
+        [...panel.querySelectorAll             ('[role="option"]')].filter(
+            (o) => !o.hidden && o.getAttribute("aria-disabled") !== "true",
+        );
 
     function highlight(option                    )       {
-        observer?.disconnect();
-        if (active) {
-            active.setAttribute("aria-selected", "false");
-            active.removeAttribute("data-active");
-        }
-        active = option;
-        if (!option) {
-            input .removeAttribute("aria-activedescendant");
-            return;
-        }
-        // Filtering can move an option to a different position. Its id stays with it.
-        if (!option.id) {
-            let candidate        ;
-            do candidate = `${panel .id}-option-${++nextId}`;
-            while (byId(candidate));
-            option.id = candidate;
-        }
-        option.setAttribute("aria-selected", "true");
-        option.toggleAttribute("data-active", true);
-        input .setAttribute("aria-activedescendant", option.id);
-        option.scrollIntoView?.({ block: "nearest" });
-        // Watch only while an option is highlighted. An asynchronous result list
-        // may remove or disable it without another input or keyboard event.
-        if (typeof MutationObserver !== "undefined") {
-            observer ??= new MutationObserver(() => {
-                if (!active) return;
-                if (
-                    !isOpen() ||
-                    !canEdit() ||
-                    !panel .contains(active) ||
-                    !active.matches(optionSelector) ||
-                    !available(panel , active) ||
-                    active.id !== input .getAttribute("aria-activedescendant")
-                )
-                    highlight(null);
-            });
-            observer.observe(panel , {
-                subtree: true,
-                childList: true,
-                attributeFilter: ["role", "id", "hidden", "inert", "disabled", "aria-disabled"],
-            });
-            observer.observe(input , {
-                attributeFilter: ["disabled", "readonly", "aria-expanded"],
-            });
-        }
+        [...panel .querySelectorAll             ('[role="option"]')].forEach((el, index) => {
+            if (el === option && !el.id) el.id = `${panel .id}-option-${index}`;
+            el.setAttribute("aria-selected", String(el === option));
+            el.toggleAttribute("data-active", el === option);
+        });
+        if (option) {
+            input .setAttribute("aria-activedescendant", option.id);
+            option.scrollIntoView?.({ block: "nearest" });
+        } else input .removeAttribute("aria-activedescendant");
     }
     function setOpen(open         )       {
         if (!open) highlight(null);
@@ -892,36 +681,25 @@ function attachMentions(root             , options                  = {})       
     }
 
     function onInput()       {
-        if (!canEdit()) return;
         const found = mention();
-        if (found) highlight(null);
+        highlight(null);
         setOpen(found !== null);
         if (found) options.onQuery?.(found.query);
     }
     function onKeydown(event               )       {
-        if (
-            event.defaultPrevented ||
-            event.isComposing ||
-            event.altKey ||
-            event.ctrlKey ||
-            event.metaKey ||
-            !isOpen() ||
-            !canEdit()
-        )
+        if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey || !isOpen())
             return;
-        if (event.key === "Escape") {
-            event.preventDefault();
-            setOpen(false);
-            return;
-        }
-        if (!["ArrowDown", "ArrowUp", "Enter"].includes(event.key)) return;
         const options_ = shown();
-        const index = active ? options_.indexOf(active) : -1;
+        const id = input .getAttribute("aria-activedescendant");
+        const index = id ? options_.findIndex((o) => o.id === id) : -1;
         const move = (option             )       => {
             event.preventDefault();
             highlight(option);
         };
-        if (options_.length === 0) return;
+        if (event.key === "Escape") {
+            event.preventDefault();
+            setOpen(false);
+        } else if (options_.length === 0) return;
         else if (event.key === "ArrowDown") move(options_[(index + 1) % options_.length]);
         else if (event.key === "ArrowUp")
             move(options_[index > 0 ? index - 1 : options_.length - 1]);
@@ -937,9 +715,8 @@ function attachMentions(root             , options                  = {})       
         event.preventDefault();
     }
     function onClick(event       )       {
-        if (event.defaultPrevented || !isOpen() || !canEdit()) return;
-        const option = (event.target           ).closest             (optionSelector);
-        if (option && panel .contains(option) && available(panel , option)) write(option);
+        const option = (event.target           ).closest             ('[role="option"]');
+        if (option && option.getAttribute("aria-disabled") !== "true") write(option);
     }
 
     input.addEventListener("input", onInput);
@@ -948,7 +725,6 @@ function attachMentions(root             , options                  = {})       
     panel.addEventListener("mousedown", onMousedown);
     panel.addEventListener("click", onClick);
     return () => {
-        highlight(null);
         input.removeEventListener("input", onInput);
         input.removeEventListener("keydown", onKeydown);
         input.removeEventListener("blur", onBlur);
@@ -1020,75 +796,44 @@ function attachCropper(root             , options                 = {})         
 
 const GRID_CELL = 'th,td,[role="gridcell"],[role="columnheader"],[role="rowheader"]';
 const GRID_ROW = 'tr,[role="row"]';
-const GRID_BOUNDARY = 'table,[role="grid"],[role="treegrid"],[role="table"]';
-const GRID_WIDGET =
-    'a[href],button,input,select,textarea,[tabindex],[contenteditable="true"],[contenteditable=""]';
+const GRID_WIDGET = "a[href],button,input,select,textarea,[tabindex]";
 
-/** Include only this grid's rows and cells, even when a cell contains another table. */
+/** Each row's cells, not a nested table's. */
 function gridRows(root             )                  {
     return [...root.querySelectorAll             (GRID_ROW)]
-        .filter((row) => !inside(root, row, GRID_BOUNDARY))
         .map((row) =>
             [...row.querySelectorAll             (GRID_CELL)].filter(
-                (cell) => cell.closest(GRID_ROW) === row && !inside(row, cell, GRID_BOUNDARY),
+                (cell) => cell.closest(GRID_ROW) === row,
             ),
         )
-        .filter((cells) => cells.length > 0);
+        .filter((cells) => cells.length > 0 && root.contains(cells[0]));
+}
+
+function gridCells(root             )                {
+    return ([]                 ).concat(...gridRows(root));
 }
 
 function attachGrid(root             , options              = {})             {
     // A consumer that runs its own grid keys, as the kanban-board helpers do, says so, or each key would move twice.
     if (root.closest("[data-consumer-keys]")) return () => {};
     const pageStep = options.pageStep ?? 10;
-    let rows                  = [];
-    let stop                         ;
 
-    // Rows can arrive after mount. Rebuild on structural changes, not at every
-    // arrow press. A cell explicitly made active by the application takes priority.
-    function refresh()       {
-        const all = gridRows(root);
-        rows = all
-            .map((row) => row.filter((cell) => !inside(root, cell, "[hidden],[inert]")))
-            .filter((row) => row.length > 0);
-        const active = ([]                 ).concat(...rows).filter((cell) => cell.tabIndex === 0);
-        stop = active.find((cell) => cell !== stop) ?? active[0] ?? rows[0]?.[0];
-        for (const row of all) tabStop(row, stop);
-    }
-
-    function changed(records                  )       {
-        // Ignore our own two tabindex writes and any changes to a control's tab stop.
-        for (const record of records) {
-            if (record.attributeName === "tabindex") {
-                const cell = record.target               ;
-                if (!cell.matches(GRID_CELL) || inside(root, cell, GRID_BOUNDARY)) continue;
-                if (cell.getAttribute("tabindex") === (cell === stop ? "0" : "-1")) continue;
-            }
-            refresh();
-            return;
-        }
-    }
-
-    const Observer = root.ownerDocument.defaultView?.MutationObserver;
-    const observer = Observer ? new Observer(changed) : null;
-    // A key can follow a synchronous row replacement before the observer runs.
-    function syncRows()       {
-        if (observer) changed(observer.takeRecords());
-        else refresh();
-    }
-
-    function activate(cell             )       {
-        if (cell === stop) return;
-        if (stop) stop.tabIndex = -1;
-        cell.tabIndex = 0;
-        stop = cell;
-    }
+    const tabStop = (cell             )       => {
+        for (const el of gridCells(root)) el.tabIndex = el === cell ? 0 : -1;
+    };
+    // Rows arrive after this runs in some catalogs, and a consumer may replace them.
+    const ensureTabStop = ()       => {
+        const cells = gridCells(root);
+        const stops = cells.filter((el) => el.tabIndex === 0);
+        if (cells.length > 0 && stops.length !== 1) tabStop(stops[0] ?? cells[0]);
+    };
 
     function onKeydown(event               )       {
-        if (event.defaultPrevented || event.isComposing || event.altKey || event.shiftKey) return;
+        if (event.isComposing || event.altKey || event.shiftKey) return;
         if ((event.ctrlKey || event.metaKey) && event.key !== "Home" && event.key !== "End") return;
         const target = event.target               ;
         const cell = target.closest             (GRID_CELL);
-        if (!cell || !root.contains(cell) || inside(root, target, GRID_BOUNDARY)) return;
+        if (!cell || !root.contains(cell)) return;
         // A control in a cell keeps its keys. Escape comes back to the cell.
         if (target !== cell) {
             if (event.key === "Escape") {
@@ -1098,16 +843,14 @@ function attachGrid(root             , options              = {})             {
             return;
         }
         if (event.key === "Enter" || event.key === "F2") {
-            const inner = [...cell.querySelectorAll             (GRID_WIDGET)].find(
-                (control) => !inside(cell, control, GRID_BOUNDARY) && available(cell, control),
-            );
+            const inner = cell.querySelector             (GRID_WIDGET);
             if (inner) {
                 event.preventDefault();
                 inner.focus();
             }
             return;
         }
-        syncRows();
+        const rows = gridRows(root);
         const fromRow = rows.findIndex((cells) => cells.includes(cell));
         if (fromRow === -1) return;
         const fromCol = rows[fromRow].indexOf(cell);
@@ -1128,26 +871,21 @@ function attachGrid(root             , options              = {})             {
         event.preventDefault();
         const cells = rows[Math.min(Math.max(row, 0), lastRow)];
         const to = cells[Math.min(Math.max(col, 0), cells.length - 1)];
-        // At an edge focus may stay put, so no focusin event will follow.
-        activate(to);
+        tabStop(to);
         to.focus();
     }
     function onFocusin(event            )       {
-        const target = event.target               ;
-        const cell = target.closest             (GRID_CELL);
-        if (!cell || !root.contains(cell) || inside(root, target, GRID_BOUNDARY)) return;
-        syncRows();
-        if (cell !== stop && rows.some((row) => row.includes(cell))) activate(cell);
+        const cell = (event.target               ).closest             (GRID_CELL);
+        if (cell && root.contains(cell)) tabStop(cell);
     }
 
-    refresh();
-    observer?.observe(root, {
-        childList: true,
-        subtree: true,
-        attributeFilter: ["hidden", "inert", "role", "tabindex"],
-    });
+    // A server's DOM may have no MutationObserver, and there are no keys to press there.
+    const Observer = root.ownerDocument.defaultView?.MutationObserver;
+    const observer = Observer ? new Observer(ensureTabStop) : null;
+    observer?.observe(root, { childList: true, subtree: true });
     root.addEventListener("keydown", onKeydown);
     root.addEventListener("focusin", onFocusin);
+    ensureTabStop();
     return () => {
         observer?.disconnect();
         root.removeEventListener("keydown", onKeydown);

@@ -5,6 +5,8 @@
 //! `spec/index.md` §4 and §5, so the Rust engine and the two front-end engines
 //! stay in agreement.
 
+mod personas_test;
+
 use inpatient_clinical_note::engine::{
     grade, AcuityBand, CompletenessStatus, InpatientClinicalNote, NoteType, Observations,
 };
@@ -21,11 +23,13 @@ fn normal_observations() -> Observations {
         acvpu: "alert".into(),
         temperature_celsius: Some(36.8),
         news2_total: None,
-        news2_trend: String::new(),
+        news2_trend: "stable".into(),
+        news2_applicable: "yes".into(),
     }
 }
 
-/// A progress note with all nine base components documented.
+/// A progress note with all nine base components documented and every item the
+/// acuity band needs answered.
 fn complete_progress_note() -> InpatientClinicalNote {
     InpatientClinicalNote {
         note_type: Some(NoteType::Progress),
@@ -38,6 +42,12 @@ fn complete_progress_note() -> InpatientClinicalNote {
         no_medication_changes: "yes".into(),
         vte_status: "done".into(),
         clinical_impression: "Resolving pneumonia.".into(),
+        new_oxygen_requirement: "no".into(),
+        new_confusion: "no".into(),
+        sepsis_screen: "negative".into(),
+        arrest_call: "none".into(),
+        critical_care_referral: "no".into(),
+        new_organ_support: "none".into(),
         plan: "Continue antibiotics.".into(),
         escalation_status: "for-full-escalation".into(),
         ceiling_of_care: "full-active-treatment".into(),
@@ -52,6 +62,57 @@ fn all_normal_observations_derive_news2_zero_and_grade_stable() {
     let g = grade(&note);
     assert_eq!(g.news2_derived_total, Some(0));
     assert_eq!(g.acuity_band, AcuityBand::Stable);
+    assert!(!g.acuity_provisional);
+}
+
+#[test]
+fn stable_is_withheld_while_a_scored_item_is_missing() {
+    let mut note = complete_progress_note();
+    note.sepsis_screen = String::new();
+    let g = grade(&note);
+    assert_eq!(g.acuity_band, AcuityBand::Incomplete);
+    assert!(!g.acuity_provisional);
+    let flag = g.flags.iter().find(|f| f.id == "F-ACUITY-INCOMPLETE-001");
+    assert!(flag.is_some_and(|f| f.description.ends_with("Not recorded: sepsis screen.")));
+}
+
+#[test]
+fn part_of_an_observation_set_raises_the_band_provisionally() {
+    // Respiratory rate 26 and a pulse of 135 score 3 each; five are missing.
+    let mut note = complete_progress_note();
+    note.observations = Observations {
+        respiratory_rate: Some(26),
+        pulse_rate: Some(135),
+        ..Observations::default()
+    };
+    let g = grade(&note);
+    assert_eq!(g.news2_total, None);
+    assert_eq!(g.acuity_band, AcuityBand::Watch);
+    assert!(g.acuity_provisional);
+    let fired = |id| g.fired_rules.iter().find(|r| r.id == id);
+    assert!(fired("A-NEWS2-MEDIUM").is_some_and(|r| r.description.starts_with("NEWS2 at least 6 ")));
+    assert!(fired("A-NEWS2-SINGLE-3").is_some());
+}
+
+#[test]
+fn news2_recorded_as_not_applicable_never_gives_stable() {
+    let mut note = complete_progress_note();
+    note.observations.news2_applicable = "no".into();
+    let g = grade(&note);
+    assert_eq!(g.acuity_band, AcuityBand::Incomplete);
+    assert!(g.fired_rules.iter().all(|r| r.id != "A-NEWS2-LOW"));
+}
+
+#[test]
+fn a_critical_band_is_final_even_with_items_missing() {
+    let note = InpatientClinicalNote {
+        arrest_call: "yes".into(),
+        ..InpatientClinicalNote::default()
+    };
+    let g = grade(&note);
+    assert_eq!(g.acuity_band, AcuityBand::Critical);
+    assert!(!g.acuity_provisional);
+    assert!(g.flags.iter().all(|f| f.id != "F-ACUITY-INCOMPLETE-001"));
 }
 
 #[test]
@@ -113,7 +174,7 @@ fn an_empty_note_is_incomplete_at_zero_percent_and_fires_no_acuity_rule() {
     assert_eq!(g.status, CompletenessStatus::Incomplete);
     assert_eq!(g.completeness_percent, 0);
     assert!(g.fired_rules.iter().all(|r| r.engine != "acuity"));
-    assert_eq!(g.acuity_band, AcuityBand::Stable);
+    assert_eq!(g.acuity_band, AcuityBand::Incomplete);
 }
 
 #[test]
@@ -243,6 +304,10 @@ fn as_str_matches_the_serde_representation() {
         assert_wire!(band);
         assert_eq!(AcuityBand::from_wire(band.as_str()), Some(band));
     }
+
+    // "Incomplete" is written as the schema's empty string, which reads as no band.
+    assert_wire!(AcuityBand::Incomplete);
+    assert_eq!(AcuityBand::from_wire(AcuityBand::Incomplete.as_str()), None);
 
     for status in [
         CompletenessStatus::Complete,

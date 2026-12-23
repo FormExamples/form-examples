@@ -83,7 +83,7 @@
     {isNew ? 'New QRISK3 assessment' : `QRISK3 assessment ${id}`}
   </h1>
   <p class="mt-1 text-sm text-base-content/70">
-    Complete the eight sections; the 10-year CVD risk and risk band are computed on submit.
+    Complete the eight sections; the report lists the recorded QRISK3 inputs and anything missing.
   </p>
   <Progress label="Assessment sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
   <StepList label="Assessment sections" current={TOTAL_STEPS}>
@@ -115,7 +115,7 @@
     <Step8Summary />
 
     <div class="button-group">
-      <Button type="submit" data-variant="primary">Compute risk &amp; view report</Button>
+      <Button type="submit" data-variant="primary">View report</Button>
       <Button data-variant="danger" onclick={startOver}>Start over</Button>
     </div>
   </Form>

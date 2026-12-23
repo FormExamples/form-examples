@@ -7,7 +7,7 @@ Alpine.js, no CSS, no Lily Design System.**
 
 ## Layout
 
-- [`united_kingdom_lasting_power_of_attorney_for_financial_decisions/`](./united_kingdom_lasting_power_of_attorney_for_financial_decisions/) — the Axum crate: `src/united_kingdom_lasting_power_of_attorney_for_financial_decisions/` holds `app.rs`
+- This directory is the Axum crate: `src/united_kingdom_lasting_power_of_attorney_for_financial_decisions/` holds `app.rs`
   (route registration), `controllers/`, `models/`, `bin/main.rs`; alongside
   `migrations/` (plain SQL) and `tests/`. Settings come from the environment.
 - **Relational per-table schema** mirroring [`../sql/`](../sql/): one sqlx
@@ -28,12 +28,11 @@ supporting list (`GET`), create (`POST`), and `GET` / `PUT` / `PATCH` /
 
 ## Engine
 
-`src/united_kingdom_lasting_power_of_attorney_for_financial_decisions/` also carries the form-specific scoring engine (types + a grader
-/ calculator + rules + flagged-issues), exercised by `cargo test` and matching
-the front-end engine and the form's `spec/`.
+None. The front ends grade the form (`../front-end-with-html/js/`,
+`../front-end-with-svelte/src/lib/`); this crate stores and serves the result.
 
 ## Verify
 
 ```sh
-cd united_kingdom_lasting_power_of_attorney_for_financial_decisions && cargo check --all-targets && cargo test
+cargo check --all-targets && cargo test
 ```

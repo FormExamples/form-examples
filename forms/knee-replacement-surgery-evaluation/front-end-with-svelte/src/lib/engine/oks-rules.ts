@@ -20,54 +20,89 @@ import { num, rule } from './utils';
 
 export interface OksResult {
   itemScores: Record<string, number | null>;
-  total: number;
+  /** The 0 to 48 total, or null until all 12 items are answered. */
+  total: number | null;
+  /** The total if every unanswered item scored 0. */
+  lowestPossible: number;
+  /** The total if every unanswered item scored 4, the best answer. */
+  highestPossible: number;
+  itemsAnswered: number;
+  /** Published item numbers with no answer. */
+  unansweredItems: number[];
+  /** The band of the highest possible total; '' while that is still 'satisfactory'. */
   category: OksCategory;
+  /** True when the category is a minimum because items are unanswered. */
+  provisional: boolean;
   firedRules: FiredRule[];
 }
 
-/** Sum the 12 Oxford Knee Score items, treating an unanswered item as 0. */
+/**
+ * Score the 12-item Oxford Knee Score. A low score is a bad one, so an unanswered item
+ * must not count as 0: the band comes from the highest total still possible, and is
+ * withheld while that is 'satisfactory'.
+ */
 export function scoreOks(oks: OksSection): OksResult {
   const itemScores: Record<string, number | null> = {};
-  let total = 0;
-  let answeredCount = 0;
+  let lowestPossible = 0;
+  const unansweredItems: number[] = [];
 
-  for (const key of OKS_ITEM_KEYS) {
-    const v = num(oks[key]);
-    itemScores[key] = v;
-    if (v !== null) {
-      total += v;
-      answeredCount += 1;
-    }
+  for (const [index, key] of OKS_ITEM_KEYS.entries()) {
+    const value = num(oks[key]);
+    itemScores[key] = value;
+    if (value === null) unansweredItems.push(index + 1);
+    else lowestPossible += value;
   }
 
-  const category = oksCategory(total);
-  const firedRules: FiredRule[] = [
-    rule(
-      'R-OKS-TOTAL',
-      'oks',
-      'total',
-      total,
-      category,
-      'oxford-knee-score',
-      `Oxford Knee Score total ${total} of 48 falls in the ${category.replace(/-/g, ' ')} band.`
-    )
-  ];
+  const unanswered = unansweredItems.length;
+  const itemsAnswered = OKS_ITEM_KEYS.length - unanswered;
+  const highestPossible = lowestPossible + unanswered * 4;
+  const total = unanswered === 0 ? lowestPossible : null;
+  const leastSevere = oksCategory(highestPossible);
+  const category = unanswered > 0 && leastSevere === 'satisfactory' ? '' : leastSevere;
+  const provisional = unanswered > 0 && category !== '';
 
-  if (answeredCount < OKS_ITEM_KEYS.length) {
+  const firedRules: FiredRule[] = [];
+  if (total !== null) {
+    firedRules.push(
+      rule(
+        'R-OKS-TOTAL',
+        'oks',
+        'total',
+        total,
+        category,
+        'oxford-knee-score',
+        `Oxford Knee Score total ${total} of 48 falls in the ${category.replace(/-/g, ' ')} band.`
+      )
+    );
+  } else {
     firedRules.push(
       rule(
         'R-OKS-INCOMPLETE',
         'oks',
         'total',
-        answeredCount,
-        '',
+        null,
+        category,
         'oxford-knee-score',
-        `Only ${answeredCount} of the 12 Oxford Knee Score items have been answered; the total is a partial score.`
+        `${itemsAnswered} of the 12 Oxford Knee Score items are answered, so the total is at most ${highestPossible} of 48. ${
+          category === ''
+            ? 'No band can be given yet.'
+            : `The band is at least ${category.replace(/-/g, ' ')}.`
+        }`
       )
     );
   }
 
-  return { itemScores, total, category, firedRules };
+  return {
+    itemScores,
+    total,
+    lowestPossible,
+    highestPossible,
+    itemsAnswered,
+    unansweredItems,
+    category,
+    provisional,
+    firedRules
+  };
 }
 
 /** Map an Oxford Knee Score total to this form's operational category. */
@@ -96,39 +131,60 @@ export interface CandidacyResult {
 }
 
 /**
- * Compute the surgical-candidacy recommendation. Evaluated in order; the
- * first matching rule wins. See ../../../AGENTS.md "Candidacy computation".
+ * Compute the surgical-candidacy recommendation. The total is passed as a range,
+ * because unanswered items leave more than one total possible. A recommendation is
+ * given only when every total in the range leads to it (or to a stronger one);
+ * otherwise it is ''.
  */
 export function scoreCandidacy(
   data: KneeReplacementSurgeryEvaluation,
-  oksTotal: number
+  lowestTotal: number,
+  highestTotal: number = lowestTotal
 ): CandidacyResult {
+  const { conservativeMeasuresExhausted } = data.conservative;
+  const compartments = [
+    num(data.imaging.kellgrenLawrenceGradeMedial),
+    num(data.imaging.kellgrenLawrenceGradeLateral),
+    num(data.imaging.kellgrenLawrenceGradePatellofemoral)
+  ];
+  const everyCompartmentGraded = compartments.every((grade) => grade !== null);
   const maxKl = maxKellgrenLawrenceGrade(data.imaging);
-  const conservativeExhausted = data.conservative.conservativeMeasuresExhausted === 'yes';
+  const oksText =
+    lowestTotal === highestTotal ? String(highestTotal) : `of at most ${highestTotal}`;
 
   let candidacy: Candidacy;
   let description: string;
 
-  if (oksTotal <= 19 && maxKl !== null && maxKl >= 3 && conservativeExhausted) {
-    candidacy = 'strong-candidate';
-    description = `Oxford Knee Score ${oksTotal} is 19 or below, Kellgren-Lawrence grade ${maxKl} is 3 or above, and conservative measures are exhausted.`;
-  } else if (oksTotal <= 29 && conservativeExhausted && maxKl !== null && maxKl >= 2) {
-    candidacy = 'candidate';
-    description = `Oxford Knee Score ${oksTotal} is 29 or below, conservative measures are exhausted, and Kellgren-Lawrence grade ${maxKl} is 2 or above.`;
-  } else if (!conservativeExhausted) {
+  if (conservativeMeasuresExhausted === 'no') {
     candidacy = 'continue-conservative';
     description =
-      'Conservative measures have not been recorded as exhausted, regardless of Oxford Knee Score or Kellgren-Lawrence grade.';
-  } else if (oksTotal >= 40 || maxKl === null || maxKl <= 1) {
-    candidacy = 'not-indicated';
+      'Conservative measures are not exhausted, regardless of Oxford Knee Score or Kellgren-Lawrence grade.';
+  } else if (conservativeMeasuresExhausted !== 'yes') {
+    candidacy = '';
     description =
-      oksTotal >= 40
-        ? `Oxford Knee Score ${oksTotal} is 40 or above, a satisfactory outcome.`
-        : 'Kellgren-Lawrence grade is 1 or below in every recorded compartment.';
+      'No recommendation: it is not recorded whether conservative measures are exhausted.';
+  } else if (highestTotal <= 19 && maxKl !== null && maxKl >= 3) {
+    candidacy = 'strong-candidate';
+    description = `Oxford Knee Score ${oksText} is 19 or below, Kellgren-Lawrence grade ${maxKl} is 3 or above, and conservative measures are exhausted.`;
+  } else if (highestTotal <= 29 && maxKl !== null && maxKl >= 2) {
+    candidacy = 'candidate';
+    description = `Oxford Knee Score ${oksText} is 29 or below, conservative measures are exhausted, and Kellgren-Lawrence grade ${maxKl} is 2 or above.`;
+  } else if (lowestTotal >= 40) {
+    candidacy = 'not-indicated';
+    description = 'Oxford Knee Score is 40 or above, a satisfactory outcome.';
+  } else if (everyCompartmentGraded && maxKl !== null && maxKl <= 1) {
+    candidacy = 'not-indicated';
+    description = 'Kellgren-Lawrence grade is 1 or below in every compartment.';
+  } else if (highestTotal >= 40 || (maxKl !== null && maxKl >= 2 && lowestTotal < 30)) {
+    candidacy = '';
+    description =
+      'No recommendation: too many Oxford Knee Score items are unanswered to decide between surgery and no surgery.';
   } else {
     candidacy = 'mdt-review';
     description =
-      'The findings are mixed or borderline and do not clearly satisfy the strong-candidate, candidate, continue-conservative, or not-indicated criteria.';
+      maxKl === null || (maxKl <= 1 && !everyCompartmentGraded)
+        ? 'A Kellgren-Lawrence grade is missing, so the picture cannot be settled without multidisciplinary-team review.'
+        : 'The findings are mixed or borderline and do not clearly satisfy the strong-candidate, candidate, continue-conservative, or not-indicated criteria.';
   }
 
   const firedRules: FiredRule[] = [

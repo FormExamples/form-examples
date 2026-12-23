@@ -58,11 +58,9 @@ A headless Svelte 5 component that renders a `<div>` with `role="toolbar"`. Insp
 
 ## Accessibility
 
-- Tab enters the group at one available control. When that control is hidden, disabled or removed, the first available control becomes the next entry point. Adding a new control leaves the current entry point in place.
-
 - `role="toolbar"` and `aria-label` describe the bar to assistive tech.
 - The clear button's accessible name is the `clearSelectionLabel`.
-- Use the arrow keys to move between actions and Home or End to jump to the first or last one. Escape activates the clear button when available.
+- Use Tab/Shift+Tab to navigate buttons.
 
 ## Related components
 

@@ -82,10 +82,16 @@ function createFullyDocumented(): AssessmentData {
   d.appearance.appearanceGrooming = 'well-kempt';
   d.speech.speechRate = 'normal';
   d.emotion.moodDescriptor = 'euthymic';
+  d.appearance.appearancePsychomotor = 'normal';
   d.perception.hallucinationsPresent = 'none';
   d.thought.thoughtForm = 'linear';
+  d.thought.delusions = 'none';
+  d.thought.suicidalIdeation = 'none';
+  d.thought.homicidalIdeation = 'none';
+  d.thought.selfHarmThoughts = 'none';
   d.insight.insightLevel = 'full';
   d.cognition.orientation = 'orientated';
+  d.cognition.cognitiveImpression = 'no-concern';
   return d;
 }
 
@@ -128,12 +134,40 @@ describe('MSE risk-level derivation', () => {
     expect(r.riskLevel).toBe('none');
   });
 
-  it('is low when only the incomplete-examination flag fires', () => {
+  it('withholds the level when only the incomplete-examination flags fire', () => {
     const d = createDefaultAssessment();
-    d.appearance.appearanceGrooming = 'well-kempt'; // partial → incomplete flag (low)
+    d.appearance.appearanceGrooming = 'well-kempt';
     const r = calculateMseGrade(d);
-    expect(r.riskLevel).toBe('low');
+    expect(r.riskLevel).toBe('');
+    expect(r.provisional).toBe(false);
     expect(r.flags.some((f) => f.id === 'F-INCOMPLETE-001')).toBe(true);
+  });
+
+  it('withholds the level when all domains are documented but suicidal ideation is blank', () => {
+    const d = createFullyDocumented();
+    d.thought.suicidalIdeation = '';
+    const r = calculateMseGrade(d);
+    expect(r.status).toBe('complete');
+    expect(r.riskLevel).toBe('');
+    const flag = r.flags.find((f) => f.id === 'F-INCOMPLETE-002');
+    expect(flag?.description).toBe('Safety questions not answered: suicidal ideation');
+  });
+
+  it('shows a moderate level as provisional while a safety question is blank', () => {
+    const d = createFullyDocumented();
+    d.thought.delusions = 'persecutory';
+    d.thought.homicidalIdeation = '';
+    const r = calculateMseGrade(d);
+    expect(r.riskLevel).toBe('moderate');
+    expect(r.provisional).toBe(true);
+  });
+
+  it('never hides a high level behind unanswered questions', () => {
+    const d = createDefaultAssessment();
+    d.thought.suicidalIdeation = 'active-with-plan';
+    const r = calculateMseGrade(d);
+    expect(r.riskLevel).toBe('high');
+    expect(r.provisional).toBe(false);
   });
 
   it('is moderate for passive suicidal ideation in a complete record', () => {

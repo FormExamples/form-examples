@@ -125,16 +125,17 @@ function scoreParameters(obs) {
  * Derive the NEWS2 aggregate from the seven parameters.
  *
  * @param {Observations} obs
- * @returns {{total: number|null, subScores: object,
+ * @returns {{total: number|null, lowest: number, subScores: object,
  *            anyParameterScoresThree: boolean, complete: boolean}}
  */
 function deriveNews2(obs) {
   const subScores = scoreParameters(obs);
   const values = Object.values(subScores);
   const complete = values.every((v) => v !== null);
-  const total = complete ? values.reduce((sum, v) => sum + v, 0) : null;
+  const lowest = values.reduce((sum, v) => sum + (v ?? 0), 0);
+  const total = complete ? lowest : null;
   const anyParameterScoresThree = values.some((v) => v === 3);
-  return { total, subScores, anyParameterScoresThree, complete };
+  return { total, lowest, subScores, anyParameterScoresThree, complete };
 }
 
 /**
@@ -144,7 +145,7 @@ function deriveNews2(obs) {
  *
  * @param {Observations} obs
  * @returns {{effective: number|null, entered: number|null, derived: number|null,
- *            anyParameterScoresThree: boolean}}
+ *            lowest: number, anyParameterScoresThree: boolean}}
  */
 function effectiveNews2(obs) {
   const d = deriveNews2(obs);
@@ -153,6 +154,7 @@ function effectiveNews2(obs) {
     effective: entered !== null ? entered : d.total,
     entered,
     derived: d.total,
+    lowest: d.lowest,
     anyParameterScoresThree: d.anyParameterScoresThree
   };
 }

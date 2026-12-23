@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateRockallGrade } from '#lib/engine/rockall-grader.js';
-  import { riskBandColor, riskBandLabel, formatScore } from '#lib/engine/utils.js';
+  import { riskBandColor, bandText, clinicalText, scoreText } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -18,16 +18,16 @@
 
   <Field label="Live Rockall score">
     <span class="inline-flex flex-wrap items-center gap-3">
-      <strong class="text-lg text-base-content">{formatScore(grade)}</strong>
+      <strong class="text-lg text-base-content">{scoreText(grade)}</strong>
       <span
         class="inline-block rounded-full border px-3 py-1 text-sm font-bold {riskBandColor(
           grade.riskBand
         )}"
       >
-        {riskBandLabel(grade.riskBand)}
+        {bandText(grade)}
       </span>
       <span class="text-sm text-base-content/70">
-        Clinical component {grade.clinicalRockallScore} of 7
+        Clinical component: {clinicalText(grade)}
       </span>
     </span>
   </Field>

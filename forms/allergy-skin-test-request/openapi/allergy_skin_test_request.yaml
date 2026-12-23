@@ -411,6 +411,9 @@ components:
         current_skin_disease:
           type: boolean
           description: Whether the patient has active skin disease at the test site (e.g. eczema, dermographism).
+        screen_complete:
+          type: boolean
+          description: Every question behind the validity and safety band was asked; unticked ones do not apply.
         urgency:
           type: string
           enum:
@@ -452,6 +455,7 @@ components:
         - on_antihistamines
         - on_beta_blocker
         - current_skin_disease
+        - screen_complete
         - urgency
         - supervising_consultant
         - requester_contact

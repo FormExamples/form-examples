@@ -3,7 +3,8 @@
 // The clinician selects ASA I-VI directly. The risk mapping promotes the
 // class to a four-band perioperative risk level used by the composite grader.
 //
-// ASA-001 — class I-II = low; III = medium; IV = high; V-VI = critical.
+// ASA-001 — class I-II = low; III = medium; IV = high; V-VI = critical (this form's own
+// mapping; the ASA publishes no risk bands).
 
 import type { AssessmentData, AsaClass, AsaResult, RiskLevel } from './types';
 import { asaClassLabel } from './utils';
@@ -22,7 +23,7 @@ export function asaRiskFromClass(klass: AsaClass): RiskLevel {
     case 'vi':
       return 'critical';
     default:
-      return 'low';
+      return '';
   }
 }
 

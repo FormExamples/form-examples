@@ -5,9 +5,13 @@
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
+  import MultipleChoiceField from './MultipleChoiceField.svelte';
+  import { MULTIPLE_CHOICE_FIELDS } from '#lib/engine/waterlow-rules.js';
   import { RadioGroup } from '@lilydesignsystem/svelte-headless';
 
   const s = assessment.data.special as unknown as Record<string, string>;
+  // The same section, for the categories that hold a list of options.
+  const lists = assessment.data.special as unknown as Record<string, string[]>;
 
   const fields: { field: string; label: string }[] = [
     { field: 'tissueMalnutrition', label: 'Tissue malnutrition' },
@@ -35,19 +39,23 @@
 
 <Fieldset legend="Step 4 of 5 — Special-risk groups">
   <p class="hint">
-    Select the highest applicable option in each special-risk group, then record whether pressure
+    Several options can apply in tissue malnutrition and surgery. Then record whether pressure
     damage is already present.
   </p>
 
   {#each fields as f (f.field)}
-    <Field label={f.label} inputId={`special-${f.field}`}>
-      <Select id={`special-${f.field}`} label={f.label} bind:value={s[f.field]}>
-        <option value="">— Select —</option>
-        {#each options[f.field] as opt (opt.value)}
-          <option value={opt.value}>{opt.label}</option>
-        {/each}
-      </Select>
-    </Field>
+    {#if MULTIPLE_CHOICE_FIELDS.includes(f.field)}
+      <MultipleChoiceField field={f.field} label={f.label} bind:value={lists[f.field]} />
+    {:else}
+      <Field label={f.label} inputId={`special-${f.field}`}>
+        <Select id={`special-${f.field}`} label={f.label} bind:value={s[f.field]}>
+          <option value="">— Select —</option>
+          {#each options[f.field] as opt (opt.value)}
+            <option value={opt.value}>{opt.label}</option>
+          {/each}
+        </Select>
+      </Field>
+    {/if}
   {/each}
 
   <Field

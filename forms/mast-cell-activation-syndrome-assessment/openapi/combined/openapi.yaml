@@ -1716,9 +1716,12 @@ components:
           format: uuid
           description: Foreign key to the parent assessment (unique, enforcing 1:1).
         totalSymptomScore:
-          type: integer
+          type:
+          - integer
+          - 'null'
           format: int32
-          description: Total cumulative symptom severity score across all organ systems.
+          description: Total cumulative symptom severity score across all organ systems. Null while an
+            answer it needs is missing.
         dermatologicalScore:
           type: integer
           format: int32
@@ -1763,7 +1766,6 @@ components:
       - createdAt
       - updatedAt
       - assessmentId
-      - totalSymptomScore
       - dermatologicalScore
       - gastrointestinalScore
       - cardiovascularScore
@@ -1843,7 +1845,7 @@ components:
           description: Foreign key to the parent grading result.
         ruleId:
           type: string
-          maxLength: 20
+          maxLength: 40
           description: Identifier of the rule that fired (e.g. MCAS-DERM-001, MCAS-CV-002).
         category:
           type: string

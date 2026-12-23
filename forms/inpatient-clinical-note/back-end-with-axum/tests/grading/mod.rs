@@ -88,9 +88,12 @@ async fn seed_complete_note(db: &PgPool) -> Uuid {
         no_investigations_reviewed, no_medication_changes, allergy_checked, vte_status, \
         clinical_impression, plan, escalation_status, ceiling_of_care, senior_review_by, \
         team_handover, consent_status, capacity_assessed, patient_id, author_id, \
-        responsible_consultant_id) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, \
+        responsible_consultant_id, news2_trend, news2_applicable, new_oxygen_requirement, \
+        new_confusion, sepsis_screen, arrest_call, critical_care_referral, \
+        new_organ_support) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, \
         $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24, $25, $26, $27, \
-        $28, $29, $30) RETURNING *",
+        $28, $29, $30, 'stable', 'yes', 'no', 'no', 'negative', 'none', 'no', 'none') \
+        RETURNING *",
     )
     .bind("progress".to_owned())
     .bind(Some(

@@ -125,7 +125,7 @@ pub struct CardiologyRequest {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct FiredRule {
-    /// Stable rule identifier (e.g. `R-APPROP-MATCH-01`).
+    /// Stable rule identifier (e.g. `R-TRIAGE-REQUESTED`).
     pub rule_id: String,
     /// Scoring axis the rule belongs to.
     pub axis: String,
@@ -182,6 +182,11 @@ pub struct GradingResult {
     pub target_timeframe: String,
     /// Overall vetting recommendation.
     pub recommendation: String,
+    /// Whether an unanswered question could still raise the safety band or the
+    /// triage tier ("at least").
+    pub provisional: bool,
+    /// The unanswered questions behind `provisional`.
+    pub missing_items: Vec<String>,
     /// Audit trail of every rule that fired, in firing order.
     pub fired_rules: Vec<FiredRule>,
     /// Safety-critical flags, sorted high → medium → low.

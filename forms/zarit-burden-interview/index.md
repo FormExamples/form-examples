@@ -70,8 +70,13 @@ and the global item 22, are the primary triggers for the flagged issues.
 **Short form (ZBI-12).** The validated 12-item short form uses the same 0–4
 scale and sums to a total of **0–48**. A commonly used cut-off of **≥ 17**
 indicates high burden warranting support and mental-health screening. The engine
-supports the short form as a scoring mode over the corresponding 12 items; see
-[`spec/index.md`](spec/index.md) §4.
+supports the short form as a scoring mode over the 12 items that Bédard *et al.*
+chose: 2, 3, 5, 6, 9, 10, 11, 12, 17, 19, 20 and 21. The global item 22 is not one
+of them.
+
+**Unanswered items.** While any scored item is blank there is no total. The band is
+withheld ("Incomplete"), unless the answered items already reach a higher one, which
+is then shown as "At least". See [`spec/index.md`](spec/index.md) §4.
 
 ## Assessment steps
 

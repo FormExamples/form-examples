@@ -5,7 +5,7 @@
   "flagsArgs": [
     "state"
   ],
-  "note": "Three hand-authored personas for the Genetics Assessment grader. gradeGenetics(state) builds a context (Manchester score from the per-band counts, Bethesda criteria met, external PREMM5 percent or null, external Tyrer-Cuzick lifetime or 0, affected first-degree relatives = parents/siblings/children with affectedWithCancer 'yes' AND a non-empty cancers list, early-onset count using age <= 50 inclusive across relatives AND proband, paediatric < 18, tumour-spectrum booleans), runs 23 rules in catalogue order and returns riskLevel = max severity of the fired rules ('low' when nothing fires), plus manchesterScore/bethesdaMet/premm5Score/tyrerCuzickLifetime and firedRules. Flags are SPLIT: form-app.js calls detectAdditionalFlags(state) with the state only (it re-runs gradeGenetics internally), mirrored by flagsArgs [\"state\"]; flags are stable-sorted high > medium > low. Quirks verified: the Manchester rules are mutually exclusive bands (15-19 / 20-29 / >= 30) while GEN-BET-001 and GEN-BET-002 are cumulative; GEN-FAM-002 uses === 2 so 3+ affected FDRs fire only GEN-FAM-001; hasMaleBreast tests type.includes('male breast'), and 'female breast'.includes('male breast') is TRUE, so any relative cancer typed 'Female breast ...' spuriously fires GEN-TUM-001 (BUG, pinned by the moderate persona); a proband's own male breast cancer is never detected (proband loop only checks ovarian/pancreatic/bilateral); FLAG-COUN-001 fires on priorGeneticCounselling '' as well as 'no'; FLAG-LINE-001/002 need the OTHER side to list <= 1 aunts/uncles + cousins in total, affected or not; the Tyrer-Cuzick >= 17 boundary is inclusive. The 'timestamp' key is added by form-app.js, not the grader. Regenerate expected with: bin/test-personas genetics-assessment --update",
+  "note": "Three hand-authored personas for the Genetics Assessment grader. gradeGenetics(state) builds a context (Manchester score from the per-band counts, Bethesda criteria met, external PREMM5 percent or null, external Tyrer-Cuzick lifetime or 0, affected first-degree relatives = parents/siblings/children with affectedWithCancer 'yes' AND a non-empty cancers list, early-onset count using age <= 50 inclusive across relatives AND proband, paediatric < 18, tumour-spectrum booleans), runs 23 rules in catalogue order and returns riskLevel = max severity of the fired rules ('low' when nothing fires and every needed answer is given, else ''), plus manchesterScore/bethesdaMet/premm5Score/tyrerCuzickLifetime and firedRules. Flags are SPLIT: form-app.js calls detectAdditionalFlags(state) with the state only (it re-runs gradeGenetics internally), mirrored by flagsArgs [\"state\"]; flags are stable-sorted high > medium > low. Quirks verified: the Manchester rules are mutually exclusive bands (15-19 / 20-29 / >= 30) while GEN-BET-001 and GEN-BET-002 are cumulative; GEN-FAM-002 uses === 2 so 3+ affected FDRs fire only GEN-FAM-001; a relative cancer typed 'Female breast ...' must not fire the male breast rule GEN-TUM-001 (pinned by the moderate persona); FLAG-COUN-001 fires on priorGeneticCounselling '' as well as 'no'; FLAG-LINE-001/002 need the OTHER side to list <= 1 aunts/uncles + cousins in total, affected or not; the Tyrer-Cuzick >= 17 boundary is inclusive. The 'timestamp' key is added by form-app.js, not the grader. Regenerate expected with: bin/test-personas genetics-assessment --update",
   "personas": [
     {
       "name": "Low - reassurance referral, single late-onset relative",
@@ -189,18 +189,18 @@
         },
         "targetedRiskScoring": {
           "manchester": {
-            "probandFemaleBreastUnder30": null,
-            "probandFemaleBreast30to39": null,
-            "probandFemaleBreast40to49": null,
-            "probandOvarianUnder60": null,
-            "probandMaleBreast": null,
-            "relativeFemaleBreastUnder30": null,
-            "relativeFemaleBreast30to39": null,
-            "relativeFemaleBreast40to49": null,
-            "relativeOvarianUnder60": null,
-            "relativeMaleBreast": null,
-            "relativePancreaticUnder60": null,
-            "relativeProstateUnder60": null
+            "probandFemaleBreastUnder30": 0,
+            "probandFemaleBreast30to39": 0,
+            "probandFemaleBreast40to49": 0,
+            "probandOvarianUnder60": 0,
+            "probandMaleBreast": 0,
+            "relativeFemaleBreastUnder30": 0,
+            "relativeFemaleBreast30to39": 0,
+            "relativeFemaleBreast40to49": 0,
+            "relativeOvarianUnder60": 0,
+            "relativeMaleBreast": 0,
+            "relativePancreaticUnder60": 0,
+            "relativeProstateUnder60": 0
           },
           "bethesda": {
             "crcUnder50": "no",
@@ -279,8 +279,11 @@
       },
       "expected": {
         "riskLevel": "low",
+        "provisional": false,
         "manchesterScore": 0,
+        "manchesterMinimum": 0,
         "bethesdaMet": 0,
+        "bethesdaMinimum": 0,
         "premm5Score": null,
         "tyrerCuzickLifetime": 11,
         "firedRules": [],
@@ -288,8 +291,8 @@
       }
     },
     {
-      "name": "Moderate - Tyrer-Cuzick exactly 17%, maternal-only line, 'Female breast' substring bug",
-      "description": "45-year-old woman: mother breast cancer at 52 (typed 'Female breast cancer'), maternal aunt ovarian at 58, no paternal relatives listed beyond the father and grandparents, dense breasts, external Tyrer-Cuzick lifetime exactly 17%, no PREMM5, no prior counselling recorded (''). Manchester 8 (aunt ovarian < 60 only; mother at 52 is outside every band) -> no MAN rule; Bethesda 0; affectedFirstDegree 1 -> no FAM rule; earlyOnset 0. Expect riskLevel 'moderate' with firedRules GEN-TC-001 (17 is inclusive), GEN-TUM-001 (spurious - 'female breast cancer'.includes('male breast') is true) and GEN-TUM-002 (ovarian), in that order. Flags: FLAG-TC-002 (medium), FLAG-LINE-001 (medium: maternal affected 2, paternal 0, 0 paternal aunts/uncles/cousins listed), FLAG-TC-MOD-002 (medium, dense), FLAG-COUN-001 (low, counselling ''). No FLAG-PAT-001 (paternal affected 0).",
+      "name": "Moderate - Tyrer-Cuzick exactly 17%, maternal-only line, 'Female breast' is not male breast",
+      "description": "45-year-old woman: mother breast cancer at 52 (typed 'Female breast cancer'), maternal aunt ovarian at 58, no paternal relatives listed beyond the father and grandparents, dense breasts, external Tyrer-Cuzick lifetime exactly 17%, no PREMM5, no prior counselling recorded (''). Manchester at least 13 (aunt ovarian < 60: BRCA1 8 + BRCA2 5; mother at 52 is outside every band; the other counts are blank, so the score is null) -> no MAN rule; Bethesda 0; affectedFirstDegree 1 -> no FAM rule; earlyOnset 0. Expect riskLevel 'moderate', provisional, with firedRules GEN-TC-001 (17 is inclusive) and GEN-TUM-002 (ovarian), in that order; not GEN-TUM-001, as 'Female breast cancer' is not male breast cancer. Flags: FLAG-TC-002 (medium), FLAG-LINE-001 (medium: maternal affected 2, paternal 0, 0 paternal aunts/uncles/cousins listed), FLAG-TC-MOD-002 (medium, dense), FLAG-COUN-001 (low, counselling ''). No FLAG-PAT-001 (paternal affected 0).",
       "state": {
         "probandDemographics": {
           "firstName": "Rebecca",
@@ -550,8 +553,11 @@
       },
       "expected": {
         "riskLevel": "moderate",
-        "manchesterScore": 8,
+        "provisional": true,
+        "manchesterScore": null,
+        "manchesterMinimum": 13,
         "bethesdaMet": 0,
+        "bethesdaMinimum": 0,
         "premm5Score": null,
         "tyrerCuzickLifetime": 17,
         "firedRules": [
@@ -559,12 +565,6 @@
             "id": "GEN-TC-001",
             "category": "Tyrer-Cuzick",
             "description": "Tyrer-Cuzick lifetime risk >= 17% — moderate-risk breast surveillance per NICE FH.",
-            "severity": "moderate"
-          },
-          {
-            "id": "GEN-TUM-001",
-            "category": "Tumour Spectrum",
-            "description": "Male breast cancer in family — consider BRCA2 testing.",
             "severity": "moderate"
           },
           {
@@ -598,13 +598,19 @@
             "category": "General Counselling",
             "message": "No prior formal genetic counselling recorded — pre-test counselling appointment recommended.",
             "priority": "low"
+          },
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Completeness",
+            "message": "Assessment incomplete - not answered: count of proband breast cancer under 30, count of proband breast cancer 30-39, count of proband breast cancer 40-49, count of proband ovarian cancer under 60, count of proband male breast cancer, count of relatives with breast cancer under 30, count of relatives with breast cancer 30-39, count of relatives with breast cancer 40-49, count of relatives with male breast cancer, count of relatives with pancreatic cancer under 60, count of relatives with prostate cancer under 60",
+            "priority": "low"
           }
         ]
       }
     },
     {
       "name": "High - bilateral breast + endometrial proband, Lynch and BRCA signals, Ashkenazi, paediatric Wilms",
-      "description": "41-year-old Ashkenazi Jewish woman with bilateral breast cancer at 38 and endometrial cancer at 41 (multiple primaries), dense breasts, previous VUS on a 2023 panel, insurance and reproductive concerns, no prior counselling, syndrome suspected by referrer. Pedigree: mother breast 44, sister ovarian 47, brother colorectal 45 (3 affected FDRs), maternal grandmother breast 49, maternal aunt ovarian 51, paternal uncle pancreatic 57, paternal grandfather prostate 59, paternal cousin Wilms tumour at 3. Manchester: proband 30-39 x2 (bilateral) = 8, relatives 40-49 x2 = 6, ovarian < 60 x2 = 16, pancreatic 1, prostate 1 -> 32 -> GEN-MAN-003. Bethesda 2 (FDR Lynch tumour, multiple relatives) -> GEN-BET-001 + GEN-BET-002. PREMM5 12.4 -> GEN-PREMM5-001. Tyrer-Cuzick 38 -> GEN-TC-002. affectedFirstDegree 3 -> GEN-FAM-001 (not FAM-002). earlyOnset <= 50: mother, sister, brother, grandmother, cousin + proband x2 = 7 -> GEN-FAM-003; paediatric 1 -> GEN-FAM-004. Ovarian -> GEN-TUM-002, pancreatic -> GEN-TUM-003, bilateral -> GEN-TUM-004, multiple primaries -> GEN-TUM-005, Ashkenazi + proband breast -> GEN-ANC-001, suspected syndrome -> GEN-SYN-001, reproductive -> GEN-COUN-001. 15 rules, riskLevel 'high'. Flags (15): high FLAG-BRCA-001, FLAG-LYNCH-001 ('2 Revised Bethesda criteria'), FLAG-LYNCH-002, FLAG-TC-001, FLAG-EARLY-001 ('7 cancers'), FLAG-PAEDS-001, FLAG-MPRIM-001; medium FLAG-PAT-001, FLAG-ANC-001, FLAG-TC-MOD-002, FLAG-SYN-001, FLAG-VUS-001, FLAG-PSYCH-001; low FLAG-REPRO-001, FLAG-COUN-001. No LINE flag (both sides affected), no consent flag.",
+      "description": "41-year-old Ashkenazi Jewish woman with bilateral breast cancer at 38 and endometrial cancer at 41 (multiple primaries), dense breasts, previous VUS on a 2023 panel, insurance and reproductive concerns, no prior counselling, syndrome suspected by referrer. Pedigree: mother breast 44, sister ovarian 47, brother colorectal 45 (3 affected FDRs), maternal grandmother breast 49, maternal aunt ovarian 51, paternal uncle pancreatic 57, paternal grandfather prostate 59, paternal cousin Wilms tumour at 3. Manchester: proband 30-39 x2 (bilateral) = 16, relatives 40-49 x2 = 12, ovarian < 60 x2 = 26, pancreatic 1, prostate 2 -> 57 -> GEN-MAN-003. Bethesda 2 (FDR Lynch tumour, multiple relatives) -> GEN-BET-001 + GEN-BET-002. PREMM5 12.4 -> GEN-PREMM5-001. Tyrer-Cuzick 38 -> GEN-TC-002. affectedFirstDegree 3 -> GEN-FAM-001 (not FAM-002). earlyOnset <= 50: mother, sister, brother, grandmother, cousin + proband x2 = 7 -> GEN-FAM-003; paediatric 1 -> GEN-FAM-004. Ovarian -> GEN-TUM-002, pancreatic -> GEN-TUM-003, bilateral -> GEN-TUM-004, multiple primaries -> GEN-TUM-005, Ashkenazi + proband breast -> GEN-ANC-001, suspected syndrome -> GEN-SYN-001, reproductive -> GEN-COUN-001. 15 rules, riskLevel 'high'. Flags (15): high FLAG-BRCA-001, FLAG-LYNCH-001 ('2 Revised Bethesda criteria'), FLAG-LYNCH-002, FLAG-TC-001, FLAG-EARLY-001 ('7 cancers'), FLAG-PAEDS-001, FLAG-MPRIM-001; medium FLAG-PAT-001, FLAG-ANC-001, FLAG-TC-MOD-002, FLAG-SYN-001, FLAG-VUS-001, FLAG-PSYCH-001; low FLAG-REPRO-001, FLAG-COUN-001. No LINE flag (both sides affected), no consent flag.",
       "state": {
         "probandDemographics": {
           "firstName": "Miriam",
@@ -877,16 +883,16 @@
         },
         "targetedRiskScoring": {
           "manchester": {
-            "probandFemaleBreastUnder30": null,
+            "probandFemaleBreastUnder30": 0,
             "probandFemaleBreast30to39": 2,
-            "probandFemaleBreast40to49": null,
-            "probandOvarianUnder60": null,
-            "probandMaleBreast": null,
-            "relativeFemaleBreastUnder30": null,
-            "relativeFemaleBreast30to39": null,
+            "probandFemaleBreast40to49": 0,
+            "probandOvarianUnder60": 0,
+            "probandMaleBreast": 0,
+            "relativeFemaleBreastUnder30": 0,
+            "relativeFemaleBreast30to39": 0,
             "relativeFemaleBreast40to49": 2,
             "relativeOvarianUnder60": 2,
-            "relativeMaleBreast": null,
+            "relativeMaleBreast": 0,
             "relativePancreaticUnder60": 1,
             "relativeProstateUnder60": 1
           },
@@ -974,8 +980,11 @@
       },
       "expected": {
         "riskLevel": "high",
-        "manchesterScore": 32,
+        "provisional": false,
+        "manchesterScore": 57,
+        "manchesterMinimum": 57,
         "bethesdaMet": 2,
+        "bethesdaMinimum": 2,
         "premm5Score": 12.4,
         "tyrerCuzickLifetime": 38,
         "firedRules": [
@@ -1074,7 +1083,7 @@
           {
             "id": "FLAG-BRCA-001",
             "category": "BRCA Testing",
-            "message": "Manchester score 32 (>=15) — BRCA1/2 germline testing indicated.",
+            "message": "Manchester score 57 (>=15) — BRCA1/2 germline testing indicated.",
             "priority": "high"
           },
           {
@@ -1159,6 +1168,296 @@
             "id": "FLAG-COUN-001",
             "category": "General Counselling",
             "message": "No prior formal genetic counselling recorded — pre-test counselling appointment recommended.",
+            "priority": "low"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Incomplete - father and ovarian count unanswered",
+      "description": "Same patient, but whether the father has had cancer and the count of relatives with ovarian cancer are unanswered: \"low\" and the Manchester score are withheld.",
+      "state": {
+        "probandDemographics": {
+          "firstName": "Charlotte",
+          "lastName": "Nairn",
+          "dateOfBirth": "1992-06-18",
+          "sex": "female",
+          "mrn": "RGT-0451229",
+          "preferredContact": "Mobile 07700 900255"
+        },
+        "presentingConcern": {
+          "chiefConcern": "Worried about breast cancer risk after grandmother's diagnosis",
+          "referralReason": "Patient request for family-history risk assessment",
+          "referringClinician": "Dr Imogen Clarke (GP, Meanwood Group Practice)",
+          "urgency": "routine",
+          "suspectedSyndrome": ""
+        },
+        "personalMedicalHistory": {
+          "personalCancerHistory": "no",
+          "cancers": [],
+          "multiplePrimaryCancers": "no",
+          "congenitalAnomalies": "no",
+          "congenitalAnomaliesDetails": "",
+          "developmentalDelay": "no",
+          "priorRadiation": "no",
+          "otherSignificantHistory": "Fit and well; no breast symptoms."
+        },
+        "familyPedigree": {
+          "maternalGrandmother": {
+            "id": "maternal-grandmother",
+            "relation": "Maternal grandmother",
+            "side": "maternal",
+            "generation": 1,
+            "sex": "female",
+            "name": "Edith",
+            "affectedWithCancer": "yes",
+            "cancers": [
+              {
+                "type": "Breast",
+                "ageAtDiagnosis": 72
+              }
+            ],
+            "deceased": "no",
+            "ageAtDeath": null,
+            "causeOfDeath": "",
+            "notes": "Treated with lumpectomy and radiotherapy 2024; well."
+          },
+          "maternalGrandfather": {
+            "id": "maternal-grandfather",
+            "relation": "Maternal grandfather",
+            "side": "maternal",
+            "generation": 1,
+            "sex": "male",
+            "name": "Frank",
+            "affectedWithCancer": "no",
+            "cancers": [],
+            "deceased": "yes",
+            "ageAtDeath": 81,
+            "causeOfDeath": "Stroke",
+            "notes": ""
+          },
+          "paternalGrandmother": {
+            "id": "paternal-grandmother",
+            "relation": "Paternal grandmother",
+            "side": "paternal",
+            "generation": 1,
+            "sex": "female",
+            "name": "Jean",
+            "affectedWithCancer": "no",
+            "cancers": [],
+            "deceased": "no",
+            "ageAtDeath": null,
+            "causeOfDeath": "",
+            "notes": ""
+          },
+          "paternalGrandfather": {
+            "id": "paternal-grandfather",
+            "relation": "Paternal grandfather",
+            "side": "paternal",
+            "generation": 1,
+            "sex": "male",
+            "name": "Alan",
+            "affectedWithCancer": "no",
+            "cancers": [],
+            "deceased": "yes",
+            "ageAtDeath": 77,
+            "causeOfDeath": "Myocardial infarction",
+            "notes": ""
+          },
+          "mother": {
+            "id": "mother",
+            "relation": "Mother",
+            "side": "maternal",
+            "generation": 2,
+            "sex": "female",
+            "name": "Susan",
+            "affectedWithCancer": "no",
+            "cancers": [],
+            "deceased": "no",
+            "ageAtDeath": null,
+            "causeOfDeath": "",
+            "notes": "Age 61, routine NHS screening normal."
+          },
+          "father": {
+            "id": "father",
+            "relation": "Father",
+            "side": "paternal",
+            "generation": 2,
+            "sex": "male",
+            "name": "David",
+            "affectedWithCancer": "",
+            "cancers": [],
+            "deceased": "no",
+            "ageAtDeath": null,
+            "causeOfDeath": "",
+            "notes": ""
+          },
+          "maternalAuntsUncles": [],
+          "paternalAuntsUncles": [
+            {
+              "id": "paternal-aunt-uncle-1",
+              "relation": "Paternal uncle",
+              "side": "paternal",
+              "generation": 2,
+              "sex": "male",
+              "name": "Peter",
+              "affectedWithCancer": "no",
+              "cancers": [],
+              "deceased": "no",
+              "ageAtDeath": null,
+              "causeOfDeath": "",
+              "notes": ""
+            },
+            {
+              "id": "paternal-aunt-uncle-2",
+              "relation": "Paternal uncle",
+              "side": "paternal",
+              "generation": 2,
+              "sex": "male",
+              "name": "Michael",
+              "affectedWithCancer": "no",
+              "cancers": [],
+              "deceased": "no",
+              "ageAtDeath": null,
+              "causeOfDeath": "",
+              "notes": ""
+            }
+          ],
+          "siblings": [
+            {
+              "id": "sibling-1",
+              "relation": "Sibling",
+              "side": "self",
+              "generation": 3,
+              "sex": "male",
+              "name": "James",
+              "affectedWithCancer": "no",
+              "cancers": [],
+              "deceased": "no",
+              "ageAtDeath": null,
+              "causeOfDeath": "",
+              "notes": ""
+            }
+          ],
+          "children": [],
+          "maternalCousins": [],
+          "paternalCousins": []
+        },
+        "consanguinityAncestry": {
+          "consanguinity": "no",
+          "consanguinityDetails": "",
+          "maternalAncestry": "White British (Yorkshire)",
+          "paternalAncestry": "White British (Northumberland)",
+          "ashkenaziJewish": "no",
+          "sephardicJewish": "no",
+          "foundingPopulation": "no",
+          "foundingPopulationDetails": ""
+        },
+        "targetedRiskScoring": {
+          "manchester": {
+            "probandFemaleBreastUnder30": 0,
+            "probandFemaleBreast30to39": 0,
+            "probandFemaleBreast40to49": 0,
+            "probandOvarianUnder60": 0,
+            "probandMaleBreast": 0,
+            "relativeFemaleBreastUnder30": 0,
+            "relativeFemaleBreast30to39": 0,
+            "relativeFemaleBreast40to49": 0,
+            "relativeOvarianUnder60": null,
+            "relativeMaleBreast": 0,
+            "relativePancreaticUnder60": 0,
+            "relativeProstateUnder60": 0
+          },
+          "bethesda": {
+            "crcUnder50": "no",
+            "synchronousMetachronous": "no",
+            "msiHistology": "no",
+            "firstDegreeLynchTumour": "no",
+            "multipleRelativesLynch": "no"
+          },
+          "tyrerCuzick": {
+            "ageYears": 34,
+            "ageAtMenarche": 13,
+            "parous": "yes",
+            "ageAtFirstLiveBirth": 29,
+            "menopausal": "no",
+            "ageAtMenopause": null,
+            "heightCm": 166,
+            "weightKg": 62,
+            "hrtCurrent": "no",
+            "priorBenignBreastDisease": "no",
+            "atypicalHyperplasia": "no",
+            "lcis": "no",
+            "dense": "no",
+            "externalTenYearRisk": 1.2,
+            "externalLifetimeRisk": 11
+          },
+          "premm5": {
+            "probandColorectal": "no",
+            "probandEndometrial": "no",
+            "probandOtherLynchTumour": "no",
+            "youngestProbandAgeAtLynchTumour": null,
+            "firstDegreeWithCRC": 0,
+            "firstDegreeWithEndometrial": 0,
+            "firstDegreeWithOtherLynch": 0,
+            "secondDegreeWithLynch": 0,
+            "youngestRelativeAgeAtLynchTumour": null,
+            "externalPREMM5Percent": null
+          }
+        },
+        "priorGeneticTesting": {
+          "priorTesting": "no",
+          "priorTests": [],
+          "variantsOfUncertainSignificance": "no",
+          "variantsOfUncertainSignificanceDetails": "",
+          "familialVariantKnown": "no",
+          "familialVariantDetails": "",
+          "priorGeneticCounselling": "yes",
+          "priorCounsellingNotes": "Telephone triage with genetic counsellor 2026-08-12."
+        },
+        "patientUnderstandingConcerns": {
+          "understandingOfReferral": "Wants to know whether she needs earlier mammograms.",
+          "primaryConcerns": "Breast cancer risk",
+          "expectations": "Reassurance or a screening plan",
+          "insuranceConcerns": "no",
+          "confidentialityConcerns": "no",
+          "reproductiveImplications": "no",
+          "supportSystem": "Partner and mother",
+          "consentToTesting": "yes"
+        },
+        "recommendationReferralPlan": {
+          "clinicianAssignedRisk": "low",
+          "recommendBRCATesting": "no",
+          "recommendLynchTesting": "no",
+          "recommendPanelTesting": "no",
+          "recommendMMRIHC": "no",
+          "recommendedPanel": "",
+          "referClinicalGenetics": "no",
+          "referBreastSurveillance": "no",
+          "referColonoscopy": "no",
+          "referPsychologicalSupport": "no",
+          "referralUrgency": "routine",
+          "clinicianSummary": "Population-level risk; standard NHS breast screening from 50. Discharged with written information.",
+          "clinicianName": "Dr Imogen Clarke",
+          "clinicianRole": "GP",
+          "signatureDate": "2026-08-28"
+        }
+      },
+      "expected": {
+        "riskLevel": "",
+        "provisional": false,
+        "manchesterScore": null,
+        "manchesterMinimum": 0,
+        "bethesdaMet": 0,
+        "bethesdaMinimum": 0,
+        "premm5Score": null,
+        "tyrerCuzickLifetime": 11,
+        "firedRules": [],
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Completeness",
+            "message": "Assessment incomplete - not answered: whether the father has had cancer, count of relatives with ovarian cancer under 60",
             "priority": "low"
           }
         ]

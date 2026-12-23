@@ -82,8 +82,13 @@ export function impactLabel(value: string): string {
     case 'high-risk':
       return 'High risk';
     default:
-      return 'Not graded';
+      return 'Incomplete';
   }
+}
+
+/** Impact band for display; "At least" while the unanswered impact could raise it. */
+export function impactDisplay(result: { impactBand: string; provisional: boolean }): string {
+  return `${result.provisional ? 'At least ' : ''}${impactLabel(result.impactBand)}`;
 }
 
 /** Axis D priority-tier display label. */

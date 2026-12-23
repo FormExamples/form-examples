@@ -5,6 +5,7 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
     mustRiskLabel,
+    mustScoreText,
     severityLabel,
     severityColor,
     flagPriorityColor,
@@ -69,10 +70,12 @@
   <main class="mx-16 px-4 py-6">
     <!-- Severity banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {severityColor(result.severity)}">
-      <div class="text-3xl font-bold">{severityLabel(result.severity)}</div>
+      <div class="text-3xl font-bold">
+        {severityLabel(result.severity, result.severityProvisional)}
+      </div>
       <div class="mt-2 flex justify-center gap-6 text-sm">
-        <span>MUST score {result.mustScore} / 6</span>
-        <span>{mustRiskLabel(result.mustRisk)}</span>
+        <span>MUST score {mustScoreText(result.mustScore, result.partialScore)}</span>
+        <span>{mustRiskLabel(result.mustRisk, result.provisional)}</span>
       </div>
       <div class="mt-1 text-sm opacity-75">
         Based on {result.answeredCount} of 3 MUST screening steps answered.

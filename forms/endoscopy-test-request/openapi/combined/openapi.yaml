@@ -1876,6 +1876,10 @@ components:
         neutropenia:
           type: boolean
           description: Whether the patient is neutropenic (antibiotic-prophylaxis / infection consideration).
+        screenComplete:
+          type: boolean
+          description: Every question behind the pre-procedure risk band was asked; unticked ones do not
+            apply.
         asaGrade:
           type: string
           enum:
@@ -1982,6 +1986,7 @@ components:
       - chronicKidneyDisease
       - sleepApnoea
       - neutropenia
+      - screenComplete
       - asaGrade
       - vcjdRisk
       - cpeCarriage
@@ -2061,19 +2066,20 @@ components:
           - 'null'
           format: int32
           description: Request completeness as a percentage of mandatory fields (0-100).
-        glasgowBlatchfordScore:
+        bleedingPoints:
           type:
           - integer
           - 'null'
           format: int32
-          description: Glasgow-Blatchford bleeding score (0-23); 0 indicates very low risk suitable for
-            outpatient management.
-        rockallScore:
+          description: Local bleeding points from haemoglobin, GI bleeding, anaemia, and cardiac or renal
+            disease (0-13). Not the Glasgow-Blatchford score.
+        comorbidityPoints:
           type:
           - integer
           - 'null'
           format: int32
-          description: Pre-endoscopy Rockall score (0-11) for upper-GI-bleed mortality / rebleed risk.
+          description: Local comorbidity points from the age flag, GI bleeding, cardiac or renal disease,
+            and ASA grade (0-9). Not the Rockall score.
         riskBand:
           type: string
           enum:
@@ -2211,7 +2217,7 @@ components:
           description: Foreign key to the parent grade.
         ruleId:
           type: string
-          maxLength: 40
+          maxLength: 80
           description: Stable rule identifier (e.g. R-URGENCY-2WW-DYSPHAGIA-01).
         axis:
           type: string

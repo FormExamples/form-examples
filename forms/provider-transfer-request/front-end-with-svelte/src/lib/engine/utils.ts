@@ -44,8 +44,8 @@ export function sectionLabel(section: SectionKey | string): string {
 /** Flag-priority label. */
 export function priorityLabel(priority: FlagPriority): string {
   switch (priority) {
-    case 'urgent':
-      return 'Urgent';
+    case 'critical':
+      return 'Critical';
     case 'high':
       return 'High';
     case 'medium':
@@ -88,7 +88,7 @@ export function completenessColor(level: CompletenessLevel): string {
 /** Lily token colour triple for a flag priority. */
 export function priorityColor(priority: FlagPriority): string {
   switch (priority) {
-    case 'urgent':
+    case 'critical':
       return 'bg-error text-error-content border-error';
     case 'high':
       return 'bg-warning text-warning-content border-warning';

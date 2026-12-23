@@ -152,20 +152,30 @@ export interface CssrsRule {
 
 /** The lean grade summary consumed by the flag detector. */
 export interface GradeSummary {
-  ideationLevel: IdeationLevel;
-  suicidalBehaviourPresent: boolean;
-  recentBehaviour: boolean;
+  /** null when not known: no "yes" yet and an ideation item is unanswered. */
+  ideationLevel: IdeationLevel | null;
+  /** null when not known. */
+  suicidalBehaviourPresent: boolean | null;
+  /** null when the date of the behaviour is not recorded. */
+  recentBehaviour: boolean | null;
   highLethality: boolean;
-  riskTier: RiskTier;
+  /** '' when withheld because an input is unanswered. */
+  riskTier: RiskTier | '';
 }
 
 /** The full classification result for one assessment. */
 export interface GradingResult {
-  ideationLevel: IdeationLevel;
-  suicidalBehaviourPresent: boolean;
-  recentBehaviour: boolean;
+  /** null when not known: no "yes" yet and an ideation item is unanswered. */
+  ideationLevel: IdeationLevel | null;
+  /** null when not known. */
+  suicidalBehaviourPresent: boolean | null;
+  /** null when the date of the behaviour is not recorded. */
+  recentBehaviour: boolean | null;
   highLethality: boolean;
-  riskTier: RiskTier;
+  /** '' when withheld because an input is unanswered. */
+  riskTier: RiskTier | '';
+  /** An unanswered input could still raise the tier. */
+  provisional: boolean;
   managementRecommendation: string;
   firedCriteria: FiredCriterion[];
   flaggedIssues: FlaggedIssue[];

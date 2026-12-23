@@ -33,7 +33,8 @@ CFS levels:
 
 The form uses CFS v2.0 labels and the published descriptive vignettes. The
 CFS score is assigned by the clinician based on clinical judgement; the
-form does not algorithmically compute it.
+form does not algorithmically compute it. It flags a score that is lower
+than the description fitting the recorded activities of daily living.
 
 ## Supporting instruments
 

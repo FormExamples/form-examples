@@ -4,7 +4,8 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
-    concernLevelLabel,
+    concernLevelDisplay,
+    concernScoreDisplay,
     concernLevelColor,
     recommendationLabel,
     bmiCategory,
@@ -46,7 +47,7 @@
   }
 
   const priorityColor: Record<string, string> = {
-    urgent: 'bg-error text-error-content border-error',
+    critical: 'bg-error text-error-content border-error',
     high: 'bg-error text-error-content border-error',
     medium: 'bg-warning text-warning-content border-warning',
     low: 'bg-base-300 text-base-content border-base-300'
@@ -76,8 +77,8 @@
   <main class="mx-16 px-4 py-6">
     <!-- Concern level banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {concernLevelColor(result.concernLevel)}">
-      <div class="text-3xl font-bold">{concernLevelLabel(result.concernLevel)}</div>
-      <div class="mt-2 text-sm">Concern score: {result.concernScore}</div>
+      <div class="text-3xl font-bold">{concernLevelDisplay(result)}</div>
+      <div class="mt-2 text-sm">Concern score: {concernScoreDisplay(result)}</div>
       {#if data.clinicalRecommendation.recommendation}
         <div class="mt-1 text-sm">
           Recommendation: {recommendationLabel(data.clinicalRecommendation.recommendation)}

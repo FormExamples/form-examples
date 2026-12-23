@@ -20,7 +20,8 @@ Seasonal mood disorder evaluation using SPAQ Global Seasonality Score (GSS) and 
   - Mild: Subsyndromal SAD (GSS 8-10), PHQ-9 5-9
   - Moderate: SAD likely (GSS 11-24), PHQ-9 10-14
   - Severe: SAD likely (GSS 11-24), PHQ-9 15-19
-  - Critical: SAD likely (GSS 11-24), PHQ-9 20-27, or suicidal ideation present
+  - Critical: PHQ-9 20-27, PHQ-9 item 9 above 0, or suicidal ideation, suicidal intent, self-harm or a previous attempt
+- **Incomplete**: no "No SAD", "minimal" or combined result is given while a question it depends on is unanswered. One or two blank PHQ-9 items are estimated from the rest, and the report says so
 
 ## Steps
 

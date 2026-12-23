@@ -28,6 +28,7 @@
 <platelet_count>0.0</platelet_count>
 <bleeding_disorder>true</bleeding_disorder>
 <local_skin_infection>true</local_skin_infection>
+<screen_complete>true</screen_complete>
 <opening_pressure_required>true</opening_pressure_required>
 <urgency>routine</urgency>
 <supervising_consultant></supervising_consultant>

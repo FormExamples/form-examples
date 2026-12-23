@@ -1,154 +1,108 @@
 import { detectAdditionalFlags } from './flagged-issues.js';
-import { calculateAuditCScore, calculateGad7Score, calculatePhq9Score, gad7Questions, gad7Severity, gad7SeverityLabel, gadKeys, phq9Questions, phq9Severity, phq9SeverityLabel, phqKeys } from './mh-rules.js';
+import {
+  auditCThreshold,
+  gad7Questions,
+  gad7Severity,
+  gad7SeverityLabel,
+  gadKeys,
+  phq9Questions,
+  phq9Severity,
+  phq9SeverityLabel,
+  phqKeys,
+  tallyAuditC,
+  tallyItems
+} from './mh-rules.js';
 
-// PHQ-9 + GAD-7 grader. Pure functions: take an `AssessmentData` object,
-// return a `GradingResult` containing PHQ-9 / GAD-7 score totals, severity
-// classification, and per-question audit trail.
+// PHQ-9 + GAD-7 grader. Pure functions: take an `AssessmentData` object and
+// return the totals, severities and the item scores behind them.
 //
-// Mirrors `src/lib/engine/mh-grader.ts` from the SvelteKit reference.
+// A total is given only when every item is answered. An unanswered item can only
+// raise it, so before that "minimal" is withheld, and a higher severity is shown
+// as soon as the answers given already reach it.
 
-/**
- * @typedef {import('./types.js').AssessmentData} AssessmentData
- * @typedef {import('./types.js').ScoreResult} ScoreResult
- * @typedef {import('./types.js').GradingResult} GradingResult
- */
-
-// `detectAdditionalFlags` is resolved at call time because flagged-issues.js
-// loads after this file in index.html.
-
-/**
- * Build the per-item PHQ-9 audit trail. Items the patient has not answered
- * are excluded from the trail.
- * @param {AssessmentData} data
- */
-function phq9ItemScores(data) {
-  /** @type {{ id: string, question: string, score: number }[]} */
-  const items = [];
-  phqKeys.forEach((key, i) => {
-    const v = data.phqResponses[key];
-    if (v === null || v === undefined) return;
-    items.push({
-      id: `PHQ9-${String(i + 1).padStart(2, '0')}`,
-      question: phq9Questions[i],
-      score: v
+/** Score one questionnaire from its item answers, in question order. */
+function scoreInstrument(values, def) {
+  const { answeredTotal, answeredCount, complete } = tallyItems(values);
+  const reached = def.severityOf(answeredTotal);
+  const severity = complete || reached !== 'minimal' ? reached : '';
+  const provisional = !complete && severity !== '';
+  const itemScores = [];
+  values.forEach((score, i) => {
+    if (score === null || score === undefined) return;
+    itemScores.push({
+      id: `${def.idPrefix}-${String(i + 1).padStart(2, '0')}`,
+      question: def.questions[i],
+      score
     });
   });
-  return items;
+  return {
+    instrument: def.instrument,
+    score: complete ? answeredTotal : null,
+    answeredTotal,
+    answeredCount,
+    itemCount: values.length,
+    maxScore: def.maxScore,
+    severity,
+    provisional,
+    label:
+      severity === '' ? 'Incomplete' : `${provisional ? 'At least: ' : ''}${def.labelOf(severity)}`,
+    itemScores
+  };
 }
 
 /**
- * Build the per-item GAD-7 audit trail. Items the patient has not answered
- * are excluded from the trail.
- * @param {AssessmentData} data
- */
-function gad7ItemScores(data) {
-  /** @type {{ id: string, question: string, score: number }[]} */
-  const items = [];
-  gadKeys.forEach((key, i) => {
-    const v = data.gadResponses[key];
-    if (v === null || v === undefined) return;
-    items.push({
-      id: `GAD7-${String(i + 1).padStart(2, '0')}`,
-      question: gad7Questions[i],
-      score: v
-    });
-  });
-  return items;
-}
-
-/**
- * Calculate the PHQ-9 depression ScoreResult.
- * @param {AssessmentData} data
- * @returns {ScoreResult}
+ * PHQ-9 depression score.
+ * @param {import('./types.js').AssessmentData} data
+ * @returns {import('./types.js').ScoreResult}
  */
 function calculatePHQ9(data) {
-  const score = calculatePhq9Score(data.phqResponses);
-  const itemScores = phq9ItemScores(data);
-  if (score === null) {
-    return {
+  return scoreInstrument(
+    phqKeys.map((key) => data.phqResponses[key]),
+    {
       instrument: 'PHQ-9',
-      score: 0,
+      idPrefix: 'PHQ9',
       maxScore: 27,
-      severity: 'minimal',
-      label: 'Incomplete',
-      itemScores
-    };
-  }
-  const severity = phq9Severity(score);
-  return {
-    instrument: 'PHQ-9',
-    score,
-    maxScore: 27,
-    severity,
-    label: phq9SeverityLabel(severity),
-    itemScores
-  };
+      questions: phq9Questions,
+      severityOf: phq9Severity,
+      labelOf: phq9SeverityLabel
+    }
+  );
 }
 
 /**
- * Calculate the GAD-7 anxiety ScoreResult.
- * @param {AssessmentData} data
- * @returns {ScoreResult}
+ * GAD-7 anxiety score.
+ * @param {import('./types.js').AssessmentData} data
+ * @returns {import('./types.js').ScoreResult}
  */
 function calculateGAD7(data) {
-  const score = calculateGad7Score(data.gadResponses);
-  const itemScores = gad7ItemScores(data);
-  if (score === null) {
-    return {
+  return scoreInstrument(
+    gadKeys.map((key) => data.gadResponses[key]),
+    {
       instrument: 'GAD-7',
-      score: 0,
+      idPrefix: 'GAD7',
       maxScore: 21,
-      severity: 'minimal',
-      label: 'Incomplete',
-      itemScores
-    };
-  }
-  const severity = gad7Severity(score);
-  return {
-    instrument: 'GAD-7',
-    score,
-    maxScore: 21,
-    severity,
-    label: gad7SeverityLabel(severity),
-    itemScores
-  };
+      questions: gad7Questions,
+      severityOf: gad7Severity,
+      labelOf: gad7SeverityLabel
+    }
+  );
 }
 
 /**
- * Pure function: evaluates PHQ-9, GAD-7, AUDIT-C, and detects additional
- * flags. Returns the complete GradingResult.
- * @param {AssessmentData} data
- * @returns {GradingResult}
+ * Grade PHQ-9, GAD-7 and AUDIT-C, and detect the additional flags.
+ * @param {import('./types.js').AssessmentData} data
+ * @returns {import('./types.js').GradingResult}
  */
 function gradeAssessment(data) {
-  const phq9 = calculatePHQ9(data);
-  const gad7 = calculateGAD7(data);
-  const auditC = calculateAuditCScore(
-    data.substanceUse.alcoholFrequency,
-    data.substanceUse.alcoholQuantity,
-    data.substanceUse.bingeDrinking
-  );
-  const additionalFlags = detectAdditionalFlags(data);
-
+  const auditC = tallyAuditC(data.substanceUse);
   return {
-    phq9,
-    gad7,
-    auditC,
-    additionalFlags,
+    phq9: calculatePHQ9(data),
+    gad7: calculateGAD7(data),
+    auditC: auditC.complete ? auditC.answeredTotal : null,
+    auditCAnsweredTotal: auditC.answeredTotal,
+    additionalFlags: detectAdditionalFlags(data),
     timestamp: new Date().toISOString()
   };
-}
-
-/** Severity-level human-readable label. */
-function severityLabel(level) {
-  switch (level) {
-    case 'minimal':           return 'Minimal';
-    case 'mild':              return 'Mild';
-    case 'moderate':          return 'Moderate';
-    case 'moderately-severe': return 'Moderately Severe';
-    case 'severe':            return 'Severe';
-    default:                  return level || '';
-  }
 }
 
 /** Severity-level CSS class hint. */
@@ -163,4 +117,31 @@ function severityClass(level) {
   }
 }
 
-export { calculatePHQ9, calculateGAD7, gradeAssessment, severityLabel, severityClass };
+/** A questionnaire total as shown to the reader. */
+function scoreText(result) {
+  if (result.score !== null) return `${result.score} / ${result.maxScore}`;
+  return result.provisional ? `At least ${result.answeredTotal} / ${result.maxScore}` : 'No total';
+}
+
+/** The AUDIT-C total and what it means, as shown to the reader. */
+function auditCText(result) {
+  const positive = result.auditCAnsweredTotal >= auditCThreshold;
+  if (result.auditC === null && !positive)
+    return { score: 'No total', label: 'Incomplete', positive };
+  return {
+    score: `${result.auditC === null ? 'At least ' : ''}${result.auditCAnsweredTotal} / 12`,
+    label: positive
+      ? 'Hazardous drinking screen positive'
+      : `Below the screening threshold of ${auditCThreshold}`,
+    positive
+  };
+}
+
+export {
+  calculatePHQ9,
+  calculateGAD7,
+  gradeAssessment,
+  severityClass,
+  scoreText,
+  auditCText
+};

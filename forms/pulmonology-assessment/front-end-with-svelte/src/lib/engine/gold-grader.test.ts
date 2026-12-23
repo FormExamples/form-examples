@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { calculateGold } from './gold-grader';
 import { detectAdditionalFlags } from './flagged-issues';
-import { goldRules } from './gold-rules';
 import type { AssessmentData } from './types';
+import { catImpactLabel, goldGroupLabel, goldResultLabel } from './utils';
 
 function createHealthyPatient(): AssessmentData {
   return {
@@ -79,85 +79,118 @@ function createHealthyPatient(): AssessmentData {
   };
 }
 
-describe('GOLD Grading Engine', () => {
-  it('returns GOLD I for patient with no significant findings', () => {
-    const data = createHealthyPatient();
+function withSpirometry(ratio: number, fev1: number): AssessmentData {
+  const data = createHealthyPatient();
+  data.spirometry.fev1FvcRatio = ratio;
+  data.spirometry.fev1PercentPredicted = fev1;
+  data.symptomAssessment.catScore = 5;
+  data.symptomAssessment.mmrcDyspnoea = '1';
+  data.exacerbationHistory.exacerbationsPerYear = 0;
+  data.exacerbationHistory.hospitalizationsPerYear = 0;
+  return data;
+}
+
+describe('GOLD grade', () => {
+  // The GOLD report table: FEV1 % predicted when FEV1/FVC is below 0.70.
+  it.each([
+    [80, 1],
+    [79, 2],
+    [50, 2],
+    [49, 3],
+    [30, 3],
+    [29, 4]
+  ])('FEV1 %i%% predicted is GOLD %i', (fev1, stage) => {
+    expect(calculateGold(withSpirometry(0.69, fev1)).goldStage).toBe(stage);
+  });
+
+  it('gives no grade or group when FEV1/FVC is 0.70 or more', () => {
+    const data = withSpirometry(0.7, 25);
+    data.exacerbationHistory.exacerbationsPerYear = 4;
+    const result = calculateGold(data);
+    expect(result).toMatchObject({ goldStatus: 'not-copd', goldStage: null, abcdGroup: '' });
+    expect(goldResultLabel(result.goldStatus, result.goldStage)).toContain('Not COPD');
+    expect(goldGroupLabel(result.goldStatus, result.abcdGroup)).toBe('Not applicable');
+  });
+
+  it('works the ratio out from the volumes, not the rounded ratio', () => {
+    const data = withSpirometry(0.7, 65);
+    data.spirometry.fev1 = 2.79;
+    data.spirometry.fvc = 4;
+    expect(calculateGold(data).goldStage).toBe(2);
+  });
+
+  it('is not changed by symptoms, treatment, comorbidity or smoking', () => {
+    const data = withSpirometry(0.65, 85);
+    data.symptomAssessment.catScore = 35;
+    data.exacerbationHistory.icuAdmissions = 1;
+    data.currentMedications.oxygenTherapy = 'yes';
+    data.comorbidities.lungCancer = 'yes';
+    data.smokingExposures.smokingStatus = 'current';
+    data.demographics.bmi = 17;
     const result = calculateGold(data);
     expect(result.goldStage).toBe(1);
-    expect(result.firedRules).toHaveLength(0);
+    expect(result.firedRules.map((r) => r.id)).toEqual(['GOLD-001']);
   });
 
-  it('returns GOLD II for moderate airflow limitation', () => {
+  it('is incomplete, not GOLD 1, without spirometry', () => {
     const data = createHealthyPatient();
-    data.spirometry.fev1PercentPredicted = 65;
-    data.spirometry.fev1FvcRatio = 0.6;
-
     const result = calculateGold(data);
-    expect(result.goldStage).toBe(2);
-    expect(result.firedRules.some((r) => r.id === 'GOLD-002')).toBe(true);
+    expect(result).toMatchObject({ goldStatus: 'incomplete', goldStage: null, abcdGroup: '' });
+    expect(goldResultLabel(result.goldStatus, result.goldStage)).toBe('Incomplete');
+    expect(goldGroupLabel(result.goldStatus, result.abcdGroup)).toBe('Incomplete');
+    expect(result.missingItems).toHaveLength(5);
+    expect(detectAdditionalFlags(data).map((f) => f.id)).toEqual(['FLAG-INCOMPLETE-001']);
   });
+});
 
-  it('returns GOLD III for severe airflow limitation with frequent exacerbations', () => {
-    const data = createHealthyPatient();
-    data.spirometry.fev1PercentPredicted = 40;
-    data.spirometry.fev1FvcRatio = 0.55;
-    data.exacerbationHistory.exacerbationsPerYear = 3;
-    data.symptomAssessment.catScore = 22;
+describe('GOLD A/B/E group', () => {
+  it.each([
+    [9, '1', 1, 0, 'A'],
+    [10, '1', 1, 0, 'B'],
+    [9, '2', 0, 0, 'B'],
+    [5, '0', 2, 0, 'E'],
+    [5, '0', 0, 1, 'E']
+  ] as const)(
+    'CAT %i, mMRC %s, %i exacerbations, %i admissions is group %s',
+    (cat, mmrc, exacerbations, admissions, group) => {
+      const data = withSpirometry(0.6, 60);
+      data.symptomAssessment.catScore = cat;
+      data.symptomAssessment.mmrcDyspnoea = mmrc;
+      data.exacerbationHistory.exacerbationsPerYear = exacerbations;
+      data.exacerbationHistory.hospitalizationsPerYear = admissions;
+      expect(calculateGold(data).abcdGroup).toBe(group);
+    }
+  );
 
-    const result = calculateGold(data);
-    expect(result.goldStage).toBe(3);
-    expect(result.firedRules.length).toBeGreaterThanOrEqual(2);
-  });
-
-  it('returns GOLD IV for very severe disease with oxygen therapy', () => {
-    const data = createHealthyPatient();
-    data.spirometry.fev1PercentPredicted = 25;
-    data.spirometry.fev1FvcRatio = 0.5;
-    data.currentMedications.oxygenTherapy = 'yes';
-    data.exacerbationHistory.icuAdmissions = 1;
-
-    const result = calculateGold(data);
-    expect(result.goldStage).toBe(4);
-  });
-
-  it('assigns ABCD Group E for frequent exacerbations', () => {
-    const data = createHealthyPatient();
+  it('is withheld while admissions are unanswered, but E does not wait', () => {
+    const data = withSpirometry(0.6, 60);
+    data.exacerbationHistory.hospitalizationsPerYear = null;
+    expect(calculateGold(data)).toMatchObject({
+      goldStage: 2,
+      abcdGroup: '',
+      missingItems: ['hospital admissions per year']
+    });
     data.exacerbationHistory.exacerbationsPerYear = 2;
-    data.symptomAssessment.catScore = 15;
-
-    const result = calculateGold(data);
-    expect(result.abcdGroup).toBe('E');
+    expect(calculateGold(data)).toMatchObject({ abcdGroup: 'E', missingItems: [] });
   });
+});
 
-  it('assigns ABCD Group B for high symptoms without exacerbations', () => {
-    const data = createHealthyPatient();
-    data.symptomAssessment.catScore = 12;
-    data.exacerbationHistory.exacerbationsPerYear = 0;
-
-    const result = calculateGold(data);
-    expect(result.abcdGroup).toBe('B');
-  });
-
-  it('assigns ABCD Group A for low symptoms without exacerbations', () => {
-    const data = createHealthyPatient();
-    data.symptomAssessment.catScore = 5;
-    data.symptomAssessment.mmrcDyspnoea = '1';
-    data.exacerbationHistory.exacerbationsPerYear = 0;
-
-    const result = calculateGold(data);
-    expect(result.abcdGroup).toBe('A');
-  });
-
-  it('detects all rule IDs are unique', () => {
-    const ids = goldRules.map((r) => r.id);
-    const uniqueIds = new Set(ids);
-    expect(uniqueIds.size).toBe(ids.length);
+describe('CAT impact', () => {
+  it.each([
+    [9, 'Low impact'],
+    [10, 'Medium impact'],
+    [20, 'Medium impact'],
+    [21, 'High impact'],
+    [30, 'High impact'],
+    [31, 'Very high impact']
+  ])('CAT %i is %s', (score, label) => {
+    expect(catImpactLabel(score)).toBe(label);
   });
 });
 
 describe('Additional Flags Detection', () => {
   it('returns no flags for healthy patient', () => {
-    const data = createHealthyPatient();
+    const data = withSpirometry(0.65, 85);
     const flags = detectAdditionalFlags(data);
     expect(flags).toHaveLength(0);
   });

@@ -629,18 +629,18 @@ function renderReport() {
   const out = document.getElementById('report');
   if (!out) return;
 
-  const { domains, overallRisk, answeredCount, additionalFlags, timestamp } = lastResult;
+  const { domains, overallRisk, provisional, answeredCount, additionalFlags, timestamp } = lastResult;
 
   // Per-domain breakdown table.
   const domainRows = DOMAIN_DISPLAY_ORDER.map(({ key, label }) => {
     const r = domains[key];
     if (!r) return '';
     const meanText = r.mean === null
-      ? '<span class="muted">No answers</span>'
+      ? '<span class="muted">—</span>'
       : r.mean.toFixed(2);
     const badge = r.category
-      ? `<span class="risk-badge ${esc(riskLevelClass(r.category))}">${esc(riskLevelLabel(r.category))}</span>`
-      : '<span class="muted">—</span>';
+      ? `<span class="risk-badge ${esc(riskLevelClass(r.category))}">${esc(riskLevelLabel(r.category, r.provisional))}</span>`
+      : '<span class="muted">Incomplete</span>';
     return `
       <tr>
         <th scope="row">${esc(label)}</th>
@@ -702,14 +702,14 @@ function renderReport() {
     <h3>Overall risk</h3>
     <p class="overall-summary">
       ${overallRisk
-        ? `<span class="risk-badge ${esc(riskLevelClass(overallRisk))}">${esc(riskLevelLabel(overallRisk))}</span>`
-        : '<span class="muted">No items answered yet.</span>'}
+        ? `<span class="risk-badge ${esc(riskLevelClass(overallRisk))}">${esc(riskLevelLabel(overallRisk, provisional))}</span>`
+        : '<span class="muted">Incomplete</span>'}
       <span class="muted">${answeredCount} of 35 items answered</span>
     </p>
     <p class="muted">
       Overall risk reflects the worst-performing of the seven HSE domains.
-      Means are benchmarked against the indicative HSE 2007 norms (20th, 50th
-      and 80th percentile cut-offs).
+      Means are compared with the 20th, 50th and 80th centiles of the HSE 2004
+      national survey. HSE designed the tool for groups of staff, not to assess one person.
     </p>
 
     <h3>Per-domain breakdown</h3>
@@ -738,10 +738,7 @@ function submitForm() {
   const grading = gradeStress(state);
   const additionalFlags = detectAdditionalFlags(state, grading.domains);
   lastResult = {
-    domains: grading.domains,
-    overallRisk: grading.overallRisk,
-    answeredCount: grading.answeredCount,
-    firedRules: grading.firedRules,
+    ...grading,
     additionalFlags,
     timestamp: new Date().toISOString()
   };

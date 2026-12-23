@@ -104,18 +104,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:endometriosis-assessment",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:endometriosis-assessment",
                   "code": "name",
                   "display": "Name"
                 }
@@ -271,7 +259,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Endometriosis Assessment grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Asrm Stage: I; Asrm Points: 1; Ehp30 Total Score: 5; Overall Severity: mild"
+        "summary": "Asrm Stage: I; Asrm Points: 1; Ehp30 Total Score: 5; Overall Severity: mild"
       }
     },
     {

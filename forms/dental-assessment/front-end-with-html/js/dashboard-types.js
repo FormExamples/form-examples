@@ -15,7 +15,7 @@
  * @property {string} id                   - UUID of the assessment record
  * @property {string} nhsNumber            - NHS number, formatted "NNN NNN NNNN"
  * @property {string} patientName          - "Surname, Given" display name
- * @property {number} dmftScore            - DMFT total score, 0-28
+ * @property {number | null} dmftScore     - DMFT total score 0-28, null when a count is missing
  * @property {string} chiefComplaint       - Free-text chief complaint
  * @property {string} periodontalStatus    - Periodontal status label
  */

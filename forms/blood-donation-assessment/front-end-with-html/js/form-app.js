@@ -949,7 +949,7 @@ function updateProgress() {
 
 function priorityClass(priority) {
   switch (priority) {
-    case 'urgent': return 'flag-urgent';
+    case 'critical': return 'flag-critical';
     case 'high': return 'flag-high';
     case 'medium': return 'flag-medium';
     case 'low': return 'flag-low';
@@ -980,7 +980,7 @@ function renderReport() {
   const out = document.getElementById('report');
   if (!out) return;
 
-  const { eligibilityStatus, deferralWindow, firedRules, additionalFlags, answeredCount, timestamp } = lastResult;
+  const { eligibilityStatus, provisional, deferralWindow, firedRules, additionalFlags, answeredCount, timestamp } = lastResult;
 
   const flagsList = additionalFlags.length === 0
     ? `<p class="muted">No additional flags raised.</p>`
@@ -1007,7 +1007,7 @@ function renderReport() {
   `).join('');
 
   const firedTable = firedRules.length === 0
-    ? `<p class="muted">No deferral criteria triggered — donor is eligible based on supplied answers.</p>`
+    ? `<p class="muted">No deferral criteria triggered by the answers given.</p>`
     : `
       <table class="subscales">
         <thead>
@@ -1036,7 +1036,7 @@ function renderReport() {
 
       <h3>Eligibility Status</h3>
       <p class="status-summary">
-        <span class="status-badge ${statusClass(eligibilityStatus)}">${esc(eligibilityLabel(eligibilityStatus))}</span>
+        <span class="status-badge ${statusClass(eligibilityStatus)}">${provisional ? 'At least: ' : ''}${esc(eligibilityLabel(eligibilityStatus))}</span>
         ${windowText}
       </p>
       <p class="muted">Based on ${answeredCount} of ${TRACKED_FIELDS.length} fields answered.</p>
@@ -1060,7 +1060,7 @@ function renderReport() {
 function submitForm() {
   const _errors = validateForm();
   if (_errors.length > 0) return;
-  const { eligibilityStatus, deferralWindow, firedRules } = gradeDonor(state);
+  const { eligibilityStatus, provisional, deferralWindow, firedRules } = gradeDonor(state);
   const additionalFlags = detectAdditionalFlags(state);
   let answered = 0;
   for (const [section, field] of TRACKED_FIELDS) {
@@ -1069,6 +1069,7 @@ function submitForm() {
   }
   lastResult = {
     eligibilityStatus,
+    provisional,
     deferralWindow,
     firedRules,
     additionalFlags,

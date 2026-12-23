@@ -295,4 +295,74 @@ const endoRules = [
   }
 ];
 
-export { endoRules };
+/**
+ * The answers still missing before a mild severity can be reported, in words.
+ * They are the answers that could raise the severity on their own. An AMH result
+ * and the stage at surgery are optional, because not every patient has them.
+ */
+function missingSeverityAnswers(d) {
+  const missing = [];
+  const need = (label, answer) => {
+    if (answer === '' || answer === null) missing.push(label);
+  };
+  const m = d.menstrualHistory;
+  if (m.cycleRegularity !== 'absent') {
+    need('period pain', m.dysmenorrhoeaSeverity);
+    need('menstrual flow', m.flowHeaviness);
+    need('days off work per cycle', m.daysOffWorkPerCycle);
+  }
+  const p = d.painAssessment;
+  need('pelvic pain', p.hasPelvicPain);
+  if (p.hasPelvicPain === 'yes') {
+    need('pelvic pain severity', p.pelvicPainSeverity);
+    need('pelvic pain timing', p.pelvicPainTiming);
+  }
+  need('dyspareunia', p.dyspareunia);
+  need('dyschezia', p.dyschezia);
+  if (p.dyschezia === 'yes') need('whether dyschezia is cyclical', p.dyscheziaCyclical);
+  const g = d.gastrointestinalSymptoms;
+  if (g.hasGiSymptoms !== 'no') {
+    need('rectal bleeding', g.rectalBleeding);
+    if (g.rectalBleeding === 'yes') {
+      need('whether rectal bleeding is cyclical', g.rectalBleedingCyclical);
+    }
+    need('bowel obstruction symptoms', g.bowelObstructionSymptoms);
+  }
+  const u = d.urinarySymptoms;
+  if (u.hasUrinarySymptoms !== 'no') {
+    need('haematuria', u.haematuria);
+    if (u.haematuria === 'yes') need('whether haematuria is cyclical', u.haematuriaCyclical);
+    need('urinary obstruction symptoms', u.urinaryObstructionSymptoms);
+  }
+  const f = d.fertilityAssessment;
+  need('trying to conceive', f.tryingToConceive);
+  if (f.tryingToConceive === 'yes') need('months trying to conceive', f.durationTryingMonths);
+  if (f.previousPregnancies !== 0) need('ectopic pregnancies', f.ectopicPregnancies);
+  need('future fertility concerns', f.futureFertilityConcerns);
+  const t = d.previousTreatments;
+  if (t.opioidsTried !== 'no') need('current opioid use', t.opioidsCurrent);
+  need('combined pill', t.combinedPillTried);
+  need('progestogen treatment', t.progesteroneTried);
+  need('GnRH agonist', t.gnrhAgonistTried);
+  need('hormonal intrauterine system', t.mirenaIusTried);
+  const o = d.surgicalHistory;
+  need('previous laparoscopy', o.previousLaparoscopy);
+  if (o.previousLaparoscopy === 'yes') {
+    need('number of laparoscopies', o.numberOfLaparoscopies);
+    need('endometrioma drainage', o.endometriomaDrained);
+    need('bowel surgery', o.bowelSurgery);
+    need('bladder surgery', o.bladderSurgery);
+  }
+  const q = d.qualityOfLife;
+  need('EHP-30 pain', q.painDomainScore);
+  need('EHP-30 control and powerlessness', q.controlPowerlessnessScore);
+  need('EHP-30 emotional well-being', q.emotionalWellbeingScore);
+  need('EHP-30 social support', q.socialSupportScore);
+  need('EHP-30 self-image', q.selfImageScore);
+  need('work impact', q.workImpact);
+  need('sleep impact', q.sleepImpact);
+  need('mental health impact', q.mentalHealthImpact);
+  return missing;
+}
+
+export { endoRules, missingSeverityAnswers };

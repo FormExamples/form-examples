@@ -20,8 +20,8 @@
   const rows = $derived(
     sampleAssessmentRows.filter(
       (r) =>
-        (phq9Filter === '' || r.phq9Severity === phq9Filter) &&
-        (gad7Filter === '' || r.gad7Severity === gad7Filter)
+        (phq9Filter === '' || (r.phq9Severity || 'incomplete') === phq9Filter) &&
+        (gad7Filter === '' || (r.gad7Severity || 'incomplete') === gad7Filter)
     )
   );
 
@@ -45,25 +45,25 @@
       id: 'phq9Score',
       header: 'PHQ-9',
       sortable: true,
-      format: fmt((v: number) => `${v}/27`)
+      format: (v: unknown) => (typeof v === 'number' ? `${v}/27` : 'No total')
     },
     {
       id: 'phq9Severity',
       header: 'Depression',
       sortable: true,
-      format: fmt((v: string) => severityLabel(v))
+      format: (v: unknown) => severityLabel(String(v ?? ''))
     },
     {
       id: 'gad7Score',
       header: 'GAD-7',
       sortable: true,
-      format: fmt((v: number) => `${v}/21`)
+      format: (v: unknown) => (typeof v === 'number' ? `${v}/21` : 'No total')
     },
     {
       id: 'gad7Severity',
       header: 'Anxiety',
       sortable: true,
-      format: fmt((v: string) => severityLabel(v))
+      format: (v: unknown) => severityLabel(String(v ?? ''))
     },
     {
       id: 'safetyFlag',
@@ -112,6 +112,7 @@
         <option value="moderate">Moderate</option>
         <option value="moderately-severe">Moderately Severe</option>
         <option value="severe">Severe</option>
+        <option value="incomplete">Incomplete</option>
       </select>
     </label>
     <label class="text-sm">
@@ -122,6 +123,7 @@
         <option value="mild">Mild</option>
         <option value="moderate">Moderate</option>
         <option value="severe">Severe</option>
+        <option value="incomplete">Incomplete</option>
       </select>
     </label>
   </div>

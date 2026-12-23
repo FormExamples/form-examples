@@ -43,13 +43,13 @@ const INDICATION_EXAM_MAP = {
 function scoreAppropriateness(indication, examType) {
   if (!indication || !examType) {
     return {
-      score: 5,
-      band: 'may-be-appropriate',
+      score: null,
+      band: '',
       firedRule: {
         ruleId: 'R-APPROP-UNSPECIFIED',
         axis: 'appropriateness',
         category: indication || 'unspecified',
-        description: 'Indication or exam type not yet specified — provisional appropriateness.'
+        description: 'Indication or exam type not yet specified — appropriateness not scored.'
       }
     };
   }
@@ -124,7 +124,7 @@ const TRIAGE_ORDER = ['routine', 'urgent', 'two-week-wait', 'emergency'];
 
 const TARGET_TIMEFRAMES = {
   'routine': 'Within 6 weeks (routine)',
-  'urgent': 'Within 1-2 weeks (urgent)',
+  'urgent': 'Within 1–2 weeks (urgent)',
   'two-week-wait': 'Seen within 14 days (NICE NG12 two-week-wait)',
   'emergency': 'Same day / immediate'
 };

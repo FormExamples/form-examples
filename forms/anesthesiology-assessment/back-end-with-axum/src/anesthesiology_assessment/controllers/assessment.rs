@@ -11,27 +11,35 @@ use crate::models::assessments::Model;
 pub struct Params {
     pub patient_id: Uuid,
     pub status: String,
+    #[serde(default)]
+    pub rcri_high_risk_surgery: Option<String>,
 }
 
 impl Params {
     /// Insert a row.
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
-        sqlx::query_as("INSERT INTO assessments (patient_id, status) VALUES ($1, $2) RETURNING *")
-            .bind(self.patient_id)
-            .bind(&self.status)
-            .fetch_one(db)
-            .await
+        sqlx::query_as(
+            "INSERT INTO assessments (patient_id, status, rcri_high_risk_surgery) VALUES \
+            ($1, $2, COALESCE($3, '')) RETURNING *",
+        )
+        .bind(self.patient_id)
+        .bind(&self.status)
+        .bind(&self.rcri_high_risk_surgery)
+        .fetch_one(db)
+        .await
     }
 
     /// Update the row with this id, if there is one.
     async fn update(&self, db: &PgPool, id: Uuid) -> sqlx::Result<Option<Model>> {
         sqlx::query_as(
-            "UPDATE assessments SET patient_id = $2, status = $3, updated_at = now() \
-            WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            "UPDATE assessments SET patient_id = $2, status = $3, rcri_high_risk_surgery \
+            = COALESCE($4, rcri_high_risk_surgery), updated_at = now() WHERE id = $1 AND \
+            deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.patient_id)
         .bind(&self.status)
+        .bind(&self.rcri_high_risk_surgery)
         .fetch_optional(db)
         .await
     }

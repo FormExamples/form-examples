@@ -24,6 +24,7 @@
 <symptom_headache>true</symptom_headache>
 <atrial_fibrillation>true</atrial_fibrillation>
 <pregnant>true</pregnant>
+<screen_complete>true</screen_complete>
 <urgency>routine</urgency>
 <supervising_consultant></supervising_consultant>
 <requester_contact>07700900001</requester_contact>

@@ -8,7 +8,8 @@ import {
   recommendationLabel,
   bodyRegionLabel,
   indicationLabel,
-  contrastLabel
+  contrastLabel,
+  atLeast
 } from '#lib/engine/utils.js';
 
 type Margin = [number, number, number, number];
@@ -75,9 +76,12 @@ export function buildPdfDocument(data: CtScanRequest, result: GradingResult): TD
             [
               field(
                 'A. Appropriateness',
-                `${result.appropriatenessScore}/9 — ${appropriatenessLabel(result.appropriatenessBand)}`
+                `${result.appropriatenessScore ?? '–'}/9 — ${appropriatenessLabel(result.appropriatenessBand)}`
               ),
-              field('B. Contrast safety', contrastSafetyLabel(result.contrastSafetyBand))
+              field(
+                'B. Contrast safety',
+                atLeast(contrastSafetyLabel(result.contrastSafetyBand), result.provisional)
+              )
             ],
             [
               field('B. Estimated dose', doseLabel(result.estimatedDoseBand)),

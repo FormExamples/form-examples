@@ -1,70 +1,52 @@
 <script lang="ts">
   import { store } from '#lib/state.svelte.js';
-  import type { SurgicalTeamMember } from '#lib/engine/types.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Field from '@lilydesignsystem/svelte-headless/Field';
-  import { Button, TextInput } from '@lilydesignsystem/svelte-headless';
-  import Select from '#lib/components/ui/Select.svelte';
-
-  function add() {
-    const m: SurgicalTeamMember = {
-      role: '',
-      name: '',
-      registrationBody: '',
-      registrationNumber: ''
-    };
-    store.data.team = [...store.data.team, m];
-  }
-
-  function remove(index: number) {
-    store.data.team = store.data.team.filter((_, i) => i !== index);
-  }
+  import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
 </script>
 
 <Fieldset legend="Step 3 — Surgical team">
-  <p class="hint">
-    Record the lead surgeon, assistants, anaesthetist, ODP, scrub nurse, circulating nurse, and any
-    students present.
-  </p>
-
-  {#each store.data.team as member, i (i)}
-    <div class="field-grid field-grid-4" style="margin-bottom:0.5rem;">
-      <Field label="Role">
-        <Select label="Role" bind:value={member.role}>
-          <option value="">—</option>
-          <option value="lead-surgeon">Lead surgeon</option>
-          <option value="first-assistant">First assistant</option>
-          <option value="second-assistant">Second assistant</option>
-          <option value="anaesthetist">Anaesthetist</option>
-          <option value="odp">ODP</option>
-          <option value="scrub-nurse">Scrub nurse</option>
-          <option value="circulating-nurse">Circulating nurse</option>
-          <option value="student">Student</option>
-          <option value="other">Other</option>
-        </Select>
-      </Field>
-      <Field label="Name">
-        <TextInput label="Name" bind:value={member.name} />
-      </Field>
-      <Field label="Reg. body">
-        <Select label="Registration body" bind:value={member.registrationBody}>
-          <option value="">—</option>
-          <option value="GMC">GMC</option>
-          <option value="NMC">NMC</option>
-          <option value="HCPC">HCPC</option>
-          <option value="other">Other</option>
-        </Select>
-      </Field>
-      <Field label="Reg. number">
-        <div style="display:flex; gap:0.5rem;">
-          <TextInput label="Registration number" bind:value={member.registrationNumber} />
-          <Button data-variant="danger" onclick={() => remove(i)}>Remove</Button>
-        </div>
-      </Field>
-    </div>
-  {/each}
-
-  <div class="button-group">
-    <Button onclick={add}>Add team member</Button>
+  <div class="field-grid">
+    <Field
+      label="Lead surgeon"
+      inputId="step-3-lead-surgeon-name"
+      error={store.errors['step-3-lead-surgeon-name']}
+    >
+      <TextInput
+        id="step-3-lead-surgeon-name"
+        label="Lead surgeon"
+        bind:value={store.data.team.leadSurgeonName}
+        aria-invalid={store.errors['step-3-lead-surgeon-name'] ? 'true' : undefined}
+      />
+    </Field>
+    <Field label="Lead surgeon GMC">
+      <TextInput label="Lead surgeon GMC" bind:value={store.data.team.leadSurgeonGmc} />
+    </Field>
+    <Field label="First assistant">
+      <TextInput label="First assistant" bind:value={store.data.team.firstAssistant} />
+    </Field>
+    <Field label="Second assistant">
+      <TextInput label="Second assistant" bind:value={store.data.team.secondAssistant} />
+    </Field>
+    <Field label="Anaesthetist">
+      <TextInput label="Anaesthetist" bind:value={store.data.team.anaesthetistName} />
+    </Field>
+    <Field label="Anaesthetist GMC">
+      <TextInput label="Anaesthetist GMC" bind:value={store.data.team.anaesthetistGmc} />
+    </Field>
+    <Field label="ODP"><TextInput label="ODP" bind:value={store.data.team.odp} /></Field>
+    <Field label="Scrub nurse">
+      <TextInput label="Scrub nurse" bind:value={store.data.team.scrubNurse} />
+    </Field>
+    <Field label="Circulating nurse">
+      <TextInput label="Circulating nurse" bind:value={store.data.team.circulatingNurse} />
+    </Field>
+    <Field label="Students present (names / roles)" class="field-span-2">
+      <TextAreaInput
+        label="Students present (names / roles)"
+        rows={2}
+        bind:value={store.data.team.studentsPresent}
+      />
+    </Field>
   </div>
 </Fieldset>

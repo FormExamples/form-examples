@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { calculatePHQ9, calculateGAD7, gradeAssessment } from './mh-grader';
 import { detectAdditionalFlags } from './flagged-issues';
+import { tallyAuditC } from './mh-rules';
+import { auditCText, scoreText, severityLabel } from './utils';
 import type { AssessmentData } from './types';
 
 function createHealthyPatient(): AssessmentData {
@@ -294,5 +296,76 @@ describe('gradeAssessment', () => {
     expect(result.gad7.instrument).toBe('GAD-7');
     expect(result.timestamp).toBeTruthy();
     expect(Array.isArray(result.additionalFlags)).toBe(true);
+  });
+});
+
+describe('Incomplete questionnaires', () => {
+  function blankQuestionnaires(): AssessmentData {
+    const data = createHealthyPatient();
+    for (const responses of [data.phqResponses, data.gadResponses])
+      for (const key of Object.keys(responses))
+        (responses as unknown as Record<string, null>)[key] = null;
+    Object.assign(data.substanceUse, {
+      alcoholFrequency: '',
+      alcoholQuantity: '',
+      bingeDrinking: ''
+    });
+    return data;
+  }
+
+  it('gives a blank form no total and no severity', () => {
+    const result = gradeAssessment(blankQuestionnaires());
+    for (const score of [result.phq9, result.gad7]) {
+      expect(score.score).toBeNull();
+      expect(score.severity).toBe('');
+      expect(score.label).toBe('Incomplete');
+      expect(severityLabel(score.severity)).toBe('Incomplete');
+      expect(scoreText(score)).toBe('No total');
+    }
+    expect(auditCText(result).label).toBe('Incomplete');
+    expect(result.additionalFlags.map((f) => f.id)).toEqual(['FLAG-INCOMPLETE-001']);
+    expect(result.additionalFlags[0].message).toContain(
+      '9 of 9 PHQ-9 items, 7 of 7 GAD-7 items, 3 of 3 AUDIT-C items'
+    );
+  });
+
+  it('withholds minimal when only item 9 is unanswered', () => {
+    const data = createHealthyPatient();
+    data.phqResponses.suicidalThoughts = null;
+    expect(calculatePHQ9(data).severity).toBe('');
+  });
+
+  it('shows a severity the answers already reach, and flags it', () => {
+    const data = blankQuestionnaires();
+    for (const key of ['interest', 'depression', 'sleep', 'energy', 'appetite'] as const)
+      data.phqResponses[key] = 3;
+    const result = calculatePHQ9(data);
+    expect(result.score).toBeNull();
+    expect(result.severity).toBe('moderately-severe');
+    expect(result.provisional).toBe(true);
+    expect(scoreText(result)).toBe('At least 15 / 27');
+    const flag = detectAdditionalFlags(data).find((f) => f.id === 'FLAG-DEP-002');
+    expect(flag?.message).toContain('at least 15/27');
+  });
+});
+
+describe('AUDIT-C', () => {
+  it('is complete at 0 for a person who never drinks', () => {
+    const use = createHealthyPatient().substanceUse;
+    Object.assign(use, { alcoholFrequency: 'never', alcoholQuantity: '', bingeDrinking: '' });
+    expect(tallyAuditC(use)).toEqual({ answeredTotal: 0, answeredCount: 3, complete: true });
+  });
+
+  it('is positive at 4', () => {
+    const data = createHealthyPatient();
+    Object.assign(data.substanceUse, {
+      alcoholFrequency: '2-3-per-week',
+      alcoholQuantity: '1-2',
+      bingeDrinking: 'less-than-monthly'
+    });
+    const result = gradeAssessment(data);
+    expect(result.auditC).toBe(4);
+    expect(auditCText(result).positive).toBe(true);
+    expect(result.additionalFlags.map((f) => f.id)).toEqual(['FLAG-SUB-001']);
   });
 });

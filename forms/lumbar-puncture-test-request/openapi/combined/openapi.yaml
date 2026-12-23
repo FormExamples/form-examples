@@ -1807,6 +1807,10 @@ components:
         localSkinInfection:
           type: boolean
           description: Whether there is local skin or soft-tissue infection at the puncture site (contraindication).
+        screenComplete:
+          type: boolean
+          description: Every question behind the contraindication band was asked; unticked ones do not
+            apply.
         openingPressureRequired:
           type: boolean
           description: Whether manometry (CSF opening pressure measurement) is required, e.g. for idiopathic
@@ -1853,6 +1857,7 @@ components:
       - antiplateletAgent
       - bleedingDisorder
       - localSkinInfection
+      - screenComplete
       - openingPressureRequired
       - urgency
       - supervisingConsultant
@@ -2042,7 +2047,7 @@ components:
           description: Foreign key to the parent grade.
         ruleId:
           type: string
-          maxLength: 40
+          maxLength: 80
           description: Stable rule identifier (e.g. R-APPROP-MENINGITIS-01).
         axis:
           type: string

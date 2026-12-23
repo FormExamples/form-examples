@@ -2,14 +2,16 @@
 """bin/axum-sql-columns — give each form's `back-end-with-axum/` every column its
 `sql/` declares, under the name `sql/` gives it.
 
-bin/axum-sql-columns [--check] [--root DIR] [--all|<slug>...]
+bin/axum-sql-columns [--check] [--stamp YYYYMMDDHHMMSS] [--root DIR] [--all|<slug>...]
 
 The scaffold left some `sql/` columns out of the crates, so the API dropped what
 the form collected (outpatient-outcome's EQ-5D-5L and PROMIS answers), and it
 named some foreign keys after the parent table rather than as `sql/` does. The
 renames were done once, by hand, in `20261109000000_sql_column_names`; this tool
-adds what is still missing, in one migration per crate,
-`20261109100000_sql_columns`:
+adds what is still missing, in one new migration per crate, `<stamp>_sql_columns`
+(first `20261109100000_sql_columns`; a migration already written is never changed,
+because a database may have run it). Run bin/axum-sql-constraints first: it renames
+columns and brings the old columns' CHECKs up to date.
 
   migrations   ADD COLUMN in the fleet's type mapping, then each `sql/` CHECK
                and VARCHAR(n) length on those columns, NOT VALID, named as
@@ -52,7 +54,7 @@ checks = load("axum-check-constraints")
 soft = load("axum-soft-delete")
 routes = load("axum-entity-routes")
 
-NAME = "20261109100000_sql_columns"
+NAME = "sql_columns"
 LITERAL = re.compile(r'"((?:[^"\\]|\\.|\\\n)*)"', re.S)
 
 
@@ -105,7 +107,7 @@ def migration(form, crate, rows):
             constraints.append(f'ALTER TABLE "{target}" ADD CONSTRAINT "{name}" '
                                f'CHECK (char_length("{column}") <= {length}) NOT VALID;')
             undo.insert(0, f'ALTER TABLE "{target}" DROP CONSTRAINT IF EXISTS "{name}";')
-    head = "-- The sql/ columns the scaffold left out, with their CHECKs.\n"
+    head = "-- The sql/ columns the crate lacked, with their CHECKs.\n"
     return head + "\n".join(up + constraints) + "\n", head + "\n".join(undo + down) + "\n"
 
 
@@ -179,9 +181,10 @@ def add_statements(text, table, columns):
     if len(done) != 2:
         raise SystemExit(f"{table}: expected one insert and one update, found {len(done)}")
     binds = "".join(bind(c) for c in columns)
-    if len(re.findall(r"\n        \.fetch_(?:one|optional)\(db\)", text)) != 2:
+    if len(re.findall(r"\n +\.fetch_(?:one|optional)\(db\)", text)) != 2:
         raise SystemExit(f"{table}: expected two fetches to bind before")
-    return re.sub(r"(\n)(        \.fetch_(?:one|optional)\(db\))", lambda m: m[1] + binds + m[2], text)
+    return re.sub(r"(\n)( +)(\.fetch_(?:one|optional)\(db\))",
+                  lambda m: m[1] + binds.replace(" " * 8, m[2]) + m[2] + m[3], text)
 
 
 def controller_for(source, table):
@@ -198,6 +201,7 @@ def main():
     parser.add_argument("slugs", nargs="*")
     parser.add_argument("--all", action="store_true")
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--stamp")
     parser.add_argument("--root", type=Path, default=BIN.parent)
     args = parser.parse_args()
     if not args.all and not args.slugs:
@@ -221,20 +225,23 @@ def main():
         if not rows:
             continue
         up, down = migration(form, crate, rows)
-        (crate / "migrations" / f"{NAME}.up.sql").write_text(up)
-        (crate / "migrations" / f"{NAME}.down.sql").write_text(down)
+        name = f"{ac.next_stamp(crate, args.stamp)}_{NAME}"
+        files = {crate / "migrations" / f"{name}.up.sql": up,
+                 crate / "migrations" / f"{name}.down.sql": down}
         source = ac.source_dir(crate)
         by_table = {}
         for _, target, column in rows:
             by_table.setdefault(target, []).append(column)
         for target, columns in by_table.items():
             model = source / "models" / f"{target}.rs"
-            model.write_text(add_model_fields(model.read_text(), columns))
+            files[model] = add_model_fields(model.read_text(), columns)
             control = controller_for(source, target)
             if control is None:
                 raise SystemExit(f"{form.name}: no controller inserts into {target}")
             text = add_params_fields(control.read_text(), columns)
-            control.write_text(add_statements(text, target, columns))
+            files[control] = add_statements(text, target, columns)
+        for path, text in files.items():
+            path.write_text(text)
         written += 1
         print(f"{form.name}: {len(rows)} columns added")
     for line in refused:

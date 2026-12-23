@@ -56,7 +56,8 @@ A **critical finding** — **sudden sensorineural hearing loss** (an otological
 emergency) or a **marked asymmetry** between ears (red flag for retrocochlear
 pathology such as vestibular schwannoma) — **auto-escalates** Axis D to
 *critical-alert* and raises the `critical-result-alert` flag regardless of the
-other axes. Choose the least-urgent band only when no rule fires.
+other axes. Choose the least-urgent band only when no rule fires
+and the report is complete ([rule](spec/index.md)).
 
 ### Hearing-loss severity bands (BSA descriptors)
 

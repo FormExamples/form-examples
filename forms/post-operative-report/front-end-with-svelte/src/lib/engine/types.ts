@@ -208,11 +208,14 @@ export interface AdditionalFlag {
   id: string;
   category: string;
   message: string;
-  priority: 'urgent' | 'high' | 'medium' | 'low';
+  priority: 'critical' | 'high' | 'medium' | 'low';
 }
 
 export interface GradingResult {
+  /** '' while Grade 0 cannot be given. */
   overallGrade: ClavienDindoGradeKey;
+  /** The grade is the lowest still possible: an answer or a grade is missing. */
+  provisional: boolean;
   complicationCount: number;
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];

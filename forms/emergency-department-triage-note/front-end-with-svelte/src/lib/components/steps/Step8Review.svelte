@@ -1,7 +1,13 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { triage } from '#lib/engine/ed-triage-grader.js';
-  import { priorityLevelColor, targetLabel } from '#lib/engine/utils.js';
+  import {
+    completenessNote,
+    news2Text,
+    priorityLevelColor,
+    priorityText,
+    targetText
+  } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -19,20 +25,14 @@
 
   <Field label="Live triage priority">
     <span class="inline-flex flex-wrap items-center gap-3">
-      <Badge
-        label={`Priority ${result.priorityLevel} — ${result.priorityName}`}
-        colorClass={priorityLevelColor(result.priorityLevel)}
-      />
-      <span class="text-sm text-base-content/80">{targetLabel(result.priorityLevel)}</span>
-      <span class="text-sm text-base-content/60">Supporting NEWS2 {result.news2Total}</span>
+      <Badge label={priorityText(result)} colorClass={priorityLevelColor(result.priorityLevel)} />
+      <span class="text-sm text-base-content/80">{targetText(result)}</span>
+      <span class="text-sm text-base-content/60">Supporting NEWS2: {news2Text(result)}</span>
     </span>
   </Field>
 
-  {#if !result.complete}
-    <p class="hint">
-      Some observations are not yet recorded — missing vital signs never lower the category, but the
-      supporting NEWS2 aggregate may understate risk.
-    </p>
+  {#if completenessNote(result)}
+    <p class="hint">{completenessNote(result)}</p>
   {/if}
 
   <Field label="Triage note" inputId="note-clinicalNotes">

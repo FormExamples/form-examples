@@ -8,7 +8,7 @@ CREATE TABLE endoscopy_test_request.endoscopy_test_request_grade_rule (
 
     endoscopy_test_request_grade_id UUID NOT NULL
         REFERENCES endoscopy_test_request.endoscopy_test_request_grade(id) ON DELETE CASCADE,
-    rule_id VARCHAR(40) NOT NULL,
+    rule_id VARCHAR(80) NOT NULL,
     axis VARCHAR(20) NOT NULL DEFAULT ''
         CHECK (axis IN ('appropriateness', 'urgency', 'completeness', 'risk', '')),
     category VARCHAR(50) NOT NULL DEFAULT '',

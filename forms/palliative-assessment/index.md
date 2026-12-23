@@ -5,12 +5,12 @@ Symptom-focused palliative care assessment using the Edmonton Symptom Assessment
 ## Scoring system
 
 - **Instrument**: Edmonton Symptom Assessment System-revised (ESAS-r)
-- **Range**: 10 symptoms rated 0-10; total 0-100
+- **Range**: nine named symptoms rated 0-10, total 0-90; a tenth, optional symptom is rated but not added
 - **Categories**:
   - None (0-10): Minimal symptom burden
   - Mild (11-30): Low symptom burden; routine review
   - Moderate (31-60): Meaningful symptom burden; escalation of symptom control
-  - Severe (61-100): High symptom burden; urgent review / hospice referral
+  - Severe (61-90): High symptom burden; urgent review / hospice referral
 - **Individual flag**: Any symptom ≥ 7 → urgent single-symptom review regardless of total
 
 ## Steps

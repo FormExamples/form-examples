@@ -4,14 +4,14 @@ A `<form>` wrapper for inline editing. Renders only when `editing` is `true`, su
 
 ## What it is
 
-`InlineEditForm` is a headless form wrapper that appears only while `editing` is `true` and exits edit mode on cancel or, by default, on submit. It calls `event.preventDefault()` on submit so the consumer can handle saves without a page navigation. Escape toggles `editing` back to `false` and invokes `oncancel`.
+`InlineEditForm` is a headless form wrapper that appears only while `editing` is `true` and exits edit mode automatically on submit or cancel. It calls `event.preventDefault()` on submit so the consumer can handle saves without a page navigation. Escape toggles `editing` back to `false` and invokes `oncancel`.
 
 ## What it does
 
 - Conditionally renders a `<form>` only when `editing` is `true`.
 - Applies `aria-label` for the accessible name and `tabindex="-1"` for programmatic focus.
-- Prevents navigation and calls `onsubmit`. Set `closeOnSubmit={false}` to keep the form open.
-- Escape sets `editing = false` and calls `oncancel`. Composition and keys cancelled by a nested widget or your `onkeydown` handler leave the form open.
+- Intercepts submit: prevents default, sets `editing = false`, then calls `onsubmit`.
+- Intercepts Escape: sets `editing = false`, then calls `oncancel`.
 
 ## When to use it
 

@@ -622,10 +622,8 @@ main {
   font-weight: 600;
   font-size: 1rem;
 }
-.score-badge.severity-Minimal  { background: #d1fae5; color: #065f46; border-color: #6ee7b7; }
-.score-badge.severity-Mild     { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
-.score-badge.severity-Moderate { background: #ffedd5; color: #9a3412; border-color: #fdba74; }
-.score-badge.severity-Severe   { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+.score-badge.severity-below { background: #d1fae5; color: #065f46; border-color: #6ee7b7; }
+.score-badge.severity-above { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
 
 .dsm5-badge {
   display: inline-block;
@@ -716,12 +714,12 @@ table.subscales td.num {
 .flag-message { line-height: 1.4; }
 
 .rules li.severity-critical,
-.flags li.flag-urgent {
+.flags li.flag-critical {
   background: var(--color-danger-bg);
   border-left-color: var(--color-danger);
 }
 .rules li.severity-critical .rule-severity,
-.flags li.flag-urgent .flag-priority {
+.flags li.flag-critical .flag-priority {
   background: var(--color-danger);
   color: white;
 }
@@ -732,7 +730,7 @@ table.subscales td.num {
 }
 .rules li.severity-high .rule-severity,
 .flags li.flag-high .flag-priority {
-  background: #ea580c;
+  background: #c2410c;
   color: white;
 }
 .rules li.severity-medium,
@@ -867,3 +865,16 @@ table.subscales td.num {
   white-space: nowrap;
   border: 0;
 }
+
+/* clinical-use-notice v1 — spec/clinical-use-notice/; printed on purpose. */
+.clinical-use-notice {
+  padding: 0.625rem 1rem; font-size: 0.875rem; line-height: 1.4; text-align: center;
+  color: var(--color-text, #1f2937); background: var(--color-surface, #ffffff);
+  border-bottom: 3px solid var(--color-warning, #976d00);
+}
+
+/* The theme sets display on alerts and fields, which would show the hidden ones. */
+[hidden] { display: none !important; }
+
+/* The theme sizes .checkbox-input and .radio-input for the input, not for a label. */
+label:is(.checkbox-input, .radio-input) { width: auto; height: auto; }

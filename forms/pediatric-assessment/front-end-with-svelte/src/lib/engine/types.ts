@@ -163,6 +163,8 @@ export interface AdditionalFlag {
 
 export interface GradingResult {
   overallResult: OverallResult;
+  /** True while an unanswered question could still turn a concern into a delay. */
+  provisional: boolean;
   domainResults: Record<string, DomainResult>;
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];

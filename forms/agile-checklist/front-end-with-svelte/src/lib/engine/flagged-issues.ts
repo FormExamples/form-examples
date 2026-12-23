@@ -9,6 +9,21 @@ interface Context {
   stakeholders: SectionScore;
   practices: SectionScore;
   answeredCount: number;
+  missingItems: string[];
+}
+
+const PRIORITY_ORDER = { high: 0, medium: 1, low: 2 };
+
+/** The percentage, marked "so far" while items of the section are blank. */
+function percentSoFar(s: SectionScore): string {
+  const percent = `${(s.percent ?? 0).toFixed(0)}%`;
+  return s.unansweredCount > 0 ? `${percent} so far` : percent;
+}
+
+/** Up to eight names, then "and N more". */
+function listItems(items: string[]): string {
+  if (items.length <= 8) return items.join(', ');
+  return `${items.slice(0, 8).join(', ')} and ${items.length - 8} more`;
 }
 
 function isNo(a: Answer): boolean {
@@ -26,7 +41,7 @@ export function detectAdditionalFlags(data: AgileChecklist, ctx: Context): Addit
       priority: 'high',
       section: 'teams',
       triggeringItems: [],
-      description: `Teams section scored ${ctx.teams.percent.toFixed(0)}% — autonomy and finishing habits are weak.`,
+      description: `Teams section scored ${percentSoFar(ctx.teams)} — autonomy and finishing habits are weak.`,
       suggestedAction:
         'Run a focused retrospective on autonomy, finishing work, and decision authority.'
     });
@@ -38,7 +53,7 @@ export function detectAdditionalFlags(data: AgileChecklist, ctx: Context): Addit
       priority: 'high',
       section: 'stakeholders',
       triggeringItems: [],
-      description: `Stakeholders section scored ${ctx.stakeholders.percent.toFixed(0)}% — sponsorship is the binding constraint.`,
+      description: `Stakeholders section scored ${percentSoFar(ctx.stakeholders)} — sponsorship is the binding constraint.`,
       suggestedAction:
         'Brief executive sponsors on agile delegation; renegotiate explicit decision rights.'
     });
@@ -50,7 +65,7 @@ export function detectAdditionalFlags(data: AgileChecklist, ctx: Context): Addit
       priority: 'high',
       section: 'practices',
       triggeringItems: [],
-      description: `Practices section scored ${ctx.practices.percent.toFixed(0)}% — operating practices are working against agility.`,
+      description: `Practices section scored ${percentSoFar(ctx.practices)} — operating practices are working against agility.`,
       suggestedAction:
         'Address finished-over-WIP, quality-over-deadline, and blame culture as system-level changes.'
     });
@@ -155,7 +170,18 @@ export function detectAdditionalFlags(data: AgileChecklist, ctx: Context): Addit
       description: `Only ${ctx.answeredCount} of 57 items answered; the composite maturity is not reportable below 30.`,
       suggestedAction: 'Complete more items before relying on the maturity result.'
     });
+  } else if (ctx.missingItems.length > 0) {
+    flags.push({
+      flagId: 'F-INCOMPLETE',
+      category: 'insufficient-data',
+      priority: 'medium',
+      section: '',
+      triggeringItems: [],
+      description: `Not answered: ${listItems(ctx.missingItems)}.`,
+      suggestedAction: 'Answer every item, or mark it not applicable: the maturity may change.'
+    });
   }
 
-  return flags;
+  // Highest priority first; the sort keeps the order above within a priority.
+  return flags.sort((a, b) => PRIORITY_ORDER[a.priority] - PRIORITY_ORDER[b.priority]);
 }

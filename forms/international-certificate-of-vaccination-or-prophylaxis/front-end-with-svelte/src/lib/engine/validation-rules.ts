@@ -1,164 +1,197 @@
-import type { Certificate, FiredRule, PerEntryValidity, ValidationReport } from './types';
+import type { Certificate, FiredRule, ValidationReport } from './types';
 
-function addDays(yyyymmdd: string, days: number): string {
-  const d = new Date(`${yyyymmdd}T00:00:00Z`);
+/** Required parts of the certificate that no other rule already asks for. */
+const REQUIRED_ITEMS: { key: keyof Certificate; label: string }[] = [
+  { key: 'centreName', label: 'centre name' },
+  { key: 'clinicianName', label: 'supervising clinician name' },
+  { key: 'patientSurname', label: 'surname' },
+  { key: 'patientGivenNames', label: 'given names' },
+  { key: 'patientBirthDate', label: 'date of birth' },
+  { key: 'patientSex', label: 'sex' },
+  { key: 'patientNationalityAlpha3', label: 'nationality' },
+  { key: 'patientSignature', label: 'vaccinee signature' },
+  { key: 'entryDisease', label: 'disease' },
+  { key: 'entryVaccineName', label: 'vaccine name' },
+  { key: 'entryVaccinationDate', label: 'date of vaccination' },
+  { key: 'entryValidityStartsOn', label: 'validity start date' }
+];
+
+/** Rules that only say something is missing, not that something is wrong. */
+const OMISSION_CODES = ['VAL005', 'VAL006', 'VAL007', 'VAL013', 'VAL014'];
+
+/** Add calendar days to an ISO date, in UTC so no time zone can move it. */
+export function addDays(date: string, days: number): string {
+  const d = new Date(`${date}T00:00:00Z`);
   d.setUTCDate(d.getUTCDate() + days);
   return d.toISOString().slice(0, 10);
 }
 
-function monthsBetween(start: string, end: string): number {
+/** Completed months between two ISO dates: a month counts once its day is reached. */
+export function monthsBetween(start: string, end: string): number {
   const a = new Date(`${start}T00:00:00Z`);
   const b = new Date(`${end}T00:00:00Z`);
-  return (b.getUTCFullYear() - a.getUTCFullYear()) * 12 + (b.getUTCMonth() - a.getUTCMonth());
+  const months =
+    (b.getUTCFullYear() - a.getUTCFullYear()) * 12 + (b.getUTCMonth() - a.getUTCMonth());
+  return b.getUTCDate() < a.getUTCDate() ? months - 1 : months;
 }
 
-function todayIso(): string {
-  return new Date().toISOString().slice(0, 10);
+function isBlank(value: unknown): boolean {
+  return value === null || value === undefined || String(value).trim() === '';
 }
 
-export function validateCertificate(cert: Certificate): ValidationReport {
+/** Labels of the required parts that are still blank, in form order. */
+export function missingItems(data: Certificate): string[] {
+  return REQUIRED_ITEMS.filter((item) => isBlank(data[item.key])).map((item) => item.label);
+}
+
+/** The first eight names, then a count of the rest, so a blank form stays readable. */
+function listItems(items: string[]): string {
+  const shown = items.slice(0, 8).join(', ');
+  return items.length > 8 ? `${shown} and ${items.length - 8} more` : shown;
+}
+
+/**
+ * Check one certificate against the rules in spec/index.md section 3, in code
+ * order. It is valid only when no rule of severity 'error' fires.
+ */
+export function validateCertificate(data: Certificate): ValidationReport {
   const fired: FiredRule[] = [];
-  const perEntry: PerEntryValidity[] = [];
-  const today = todayIso();
+  const add = (code: string, severity: FiredRule['severity'], message: string) =>
+    fired.push({ code, severity, message });
 
-  // VAL012 — primary + secondary language must include English or French.
-  const langs = [cert.primaryLanguageAsBcp47, cert.secondaryLanguageAsBcp47];
-  if (!langs.some((l) => l.startsWith('en') || l.startsWith('fr'))) {
-    fired.push({
-      code: 'VAL012',
-      severity: 'error',
-      message: 'Certificate languages must include English or French (IHR Annex 6).'
-    });
+  const today = new Date().toISOString().slice(0, 10);
+  const isYellowFever = data.entryDisease === 'yellow-fever';
+  const vaccinated = data.entryVaccinationDate;
+  const startsOn = data.entryValidityStartsOn;
+  const endsOn = data.entryValidityEndsOn;
+  const isLifetime = data.entryValidityIsLifetime === 'yes';
+
+  if (vaccinated && vaccinated > today) {
+    add('VAL001', 'error', 'Vaccination date is in the future.');
   }
 
-  for (const entry of cert.entries) {
-    const label = `entry ${entry.entryIndex}`;
-
-    // VAL001 — vaccination date not in the future
-    if (entry.vaccinationDate && entry.vaccinationDate > today) {
-      fired.push({
-        code: 'VAL001',
-        severity: 'error',
-        message: `${label}: vaccination date is in the future.`
-      });
-    }
-
-    // VAL002 — validity start >= vaccination date
-    if (
-      entry.vaccinationDate &&
-      entry.validityStartsOn &&
-      entry.validityStartsOn < entry.vaccinationDate
-    ) {
-      fired.push({
-        code: 'VAL002',
-        severity: 'error',
-        message: `${label}: validity start is before vaccination date.`
-      });
-    }
-
-    // VAL003 — yellow-fever validity start = vaccination + 10 days
-    if (entry.disease === 'yellow-fever' && entry.vaccinationDate && entry.validityStartsOn) {
-      const expected = addDays(entry.vaccinationDate, 10);
-      if (entry.validityStartsOn !== expected) {
-        fired.push({
-          code: 'VAL003',
-          severity: 'error',
-          message: `${label}: yellow-fever validity start must equal vaccination date + 10 days.`
-        });
-      }
-    }
-
-    // VAL004 — yellow-fever validity end overridden to lifetime when blank
-    if (
-      entry.disease === 'yellow-fever' &&
-      !entry.validityEndsOn &&
-      entry.validityIsLifetime !== 'yes'
-    ) {
-      fired.push({
-        code: 'VAL004',
-        severity: 'warning',
-        message: `${label}: yellow-fever validity end overridden to lifetime per 2016 IHR amendment.`
-      });
-    }
-
-    // VAL005 — manufacturer + batch required
-    if (!entry.manufacturer || !entry.batchNumber) {
-      fired.push({
-        code: 'VAL005',
-        severity: 'error',
-        message: `${label}: manufacturer and batch number are required.`
-      });
-    }
-
-    // VAL006 — clinician signature must be present
-    if (!entry.administeringClinicianSignatureDataUrl) {
-      fired.push({
-        code: 'VAL006',
-        severity: 'error',
-        message: `${label}: handwritten clinician signature is required (stamps are not acceptable).`
-      });
-    }
-
-    // VAL007 — centre stamp required
-    if (!entry.centreStampImageDataUrl && entry.centreStampApplied !== 'yes') {
-      fired.push({
-        code: 'VAL007',
-        severity: 'error',
-        message: `${label}: official centre stamp is required.`
-      });
-    }
-
-    // VAL008 / VAL009 — yellow-fever age window
-    if (entry.disease === 'yellow-fever' && cert.patient.birthDate && entry.vaccinationDate) {
-      const months = monthsBetween(cert.patient.birthDate, entry.vaccinationDate);
-      if (months < 9) {
-        fired.push({
-          code: 'VAL008',
-          severity: 'warning',
-          message: `${label}: vaccinee is younger than 9 months; yellow-fever vaccination is contraindicated.`
-        });
-      }
-      if (months / 12 > 60) {
-        fired.push({
-          code: 'VAL009',
-          severity: 'warning',
-          message: `${label}: vaccinee is older than 60 years; yellow-fever vaccination needs clinician review.`
-        });
-      }
-    }
-
-    perEntry.push({
-      entryIndex: entry.entryIndex,
-      validFrom: entry.validityStartsOn,
-      validUntil:
-        entry.validityIsLifetime === 'yes' || !entry.validityEndsOn
-          ? 'lifetime'
-          : entry.validityEndsOn
-    });
+  if (vaccinated && startsOn && startsOn < vaccinated) {
+    add('VAL002', 'error', 'Validity start is before vaccination date.');
   }
 
-  // VAL010 — declared pregnancy/breastfeeding
-  if (cert.declaredPregnancy === 'yes' || cert.declaredBreastfeeding === 'yes') {
-    fired.push({
-      code: 'VAL010',
-      severity: 'warning',
-      message:
-        'Vaccinee declared pregnancy or breastfeeding; yellow-fever vaccination is contraindicated.'
-    });
-  }
-  // VAL011 — declared immunosuppression
-  if (cert.declaredImmunosuppression === 'yes') {
-    fired.push({
-      code: 'VAL011',
-      severity: 'warning',
-      message: 'Vaccinee declared immunosuppression; yellow-fever vaccination is contraindicated.'
-    });
+  if (isYellowFever && vaccinated && startsOn && startsOn !== addDays(vaccinated, 10)) {
+    add('VAL003', 'error', 'Yellow-fever validity start must be vaccination date + 10 days.');
   }
 
+  // An end date on a yellow-fever certificate has no effect since 11 July 2016.
+  if (isYellowFever && !isLifetime) {
+    add(
+      'VAL004',
+      'warning',
+      'Yellow-fever validity is for the life of the person vaccinated (IHR Annex 7); it is not marked as lifetime.'
+    );
+  }
+
+  if (isBlank(data.entryManufacturer) || isBlank(data.entryBatchNumber)) {
+    add('VAL005', 'error', 'Manufacturer and batch number are required.');
+  }
+
+  // The signature and the professional status are separate parts of the entry:
+  // one never stands in for the other, nor does the centre's stamp.
+  if (isBlank(data.entryClinicianSignature) || isBlank(data.entryClinicianProfessionalStatus)) {
+    const missing = [
+      ...(isBlank(data.entryClinicianSignature) ? ['handwritten signature'] : []),
+      ...(isBlank(data.entryClinicianProfessionalStatus) ? ['professional status'] : [])
+    ].join(' and ');
+    add(
+      'VAL006',
+      'error',
+      `Supervising clinician ${missing} required; a stamp is not accepted in place of the signature.`
+    );
+  }
+
+  if (data.entryCentreStampApplied !== 'yes') {
+    add('VAL007', 'error', 'Official centre stamp is required.');
+  }
+
+  if (isYellowFever && data.patientBirthDate && vaccinated) {
+    const ageMonths = monthsBetween(data.patientBirthDate, vaccinated);
+    if (ageMonths < 9) {
+      add(
+        'VAL008',
+        'warning',
+        'Vaccinee was younger than 9 months; yellow-fever vaccination needs clinician confirmation and is contraindicated under 6 months.'
+      );
+    }
+    if (ageMonths >= 60 * 12) {
+      add(
+        'VAL009',
+        'warning',
+        'Vaccinee was aged 60 years or over; yellow-fever vaccination needs clinician confirmation.'
+      );
+    }
+  }
+
+  if (data.declaredPregnancy === 'yes' || data.declaredBreastfeeding === 'yes') {
+    add(
+      'VAL010',
+      'warning',
+      'Vaccinee declared pregnancy or breastfeeding; yellow-fever vaccination needs clinician confirmation.'
+    );
+  }
+
+  if (data.declaredImmunosuppression === 'yes') {
+    add(
+      'VAL011',
+      'warning',
+      'Vaccinee declared immunosuppression; yellow-fever vaccination is contraindicated.'
+    );
+  }
+
+  // Lifetime validity is a yellow-fever rule: any other entry needs an end date.
+  if (data.entryDisease && !isYellowFever && (isBlank(endsOn) || isLifetime)) {
+    add(
+      'VAL013',
+      'error',
+      'Validity end date is required; lifetime validity applies only to yellow fever.'
+    );
+  }
+
+  const missing = missingItems(data);
+  if (missing.length > 0) {
+    add('VAL014', 'error', `Certificate is incomplete: ${listItems(missing)}.`);
+  }
+
+  if (data.entryDisease && !isYellowFever && endsOn && startsOn && endsOn < startsOn) {
+    add('VAL015', 'error', 'Validity end is before validity start.');
+  }
+
+  if (data.medicalWaiver === 'yes' && isBlank(data.medicalWaiverReason)) {
+    add('VAL016', 'error', 'A medical waiver needs a written reason.');
+  }
+
+  if (isYellowFever) {
+    const unasked = [
+      ...(data.patientSex !== 'male' && !data.declaredPregnancy ? ['pregnancy'] : []),
+      ...(data.patientSex !== 'male' && !data.declaredBreastfeeding ? ['breastfeeding'] : []),
+      ...(!data.declaredImmunosuppression ? ['immunosuppression'] : [])
+    ];
+    if (unasked.length > 0) {
+      add(
+        'VAL017',
+        'warning',
+        `Yellow-fever contraindications not yet asked about: ${unasked.join(', ')}.`
+      );
+    }
+  }
+
+  const errors = fired.filter((r) => r.severity === 'error');
   return {
-    validityComputedAt: new Date().toISOString(),
-    overallValid: fired.every((r) => r.severity !== 'error'),
-    firedRules: fired,
-    perEntryValidity: perEntry
+    overallValid: errors.length === 0,
+    validityStatus:
+      errors.length === 0
+        ? 'valid'
+        : errors.every((r) => OMISSION_CODES.includes(r.code))
+          ? 'incomplete'
+          : 'invalid',
+    validFrom: startsOn,
+    validUntil: isYellowFever ? 'lifetime' : isLifetime ? '' : endsOn,
+    missingItems: missing,
+    firedRules: fired
   };
 }

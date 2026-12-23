@@ -36,7 +36,7 @@ both consolidated front-ends (`front-end-with-html` and
 - Only two scored inputs (total calcium, albumin); the wizard is deliberately
   short (6 steps) but must remain one continuous single-page wizard.
 - The corrected value requires both inputs; a missing input yields a `null`
-  result, `'unknown'` classification, and an incomplete-data flag rather than a
+  result, an "Incomplete" classification (`''`), and an incomplete-data flag rather than a
   misleading number.
 - Reference range default is 2.20–2.60 mmol/L, matching the adult SI range; both
   boundaries classify as `normal`.

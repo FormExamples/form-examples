@@ -20,7 +20,7 @@ pub struct Model {
     /// Assessment id.
     pub assessment_id: Uuid,
     /// Gaf score.
-    pub gaf_score: i32,
+    pub gaf_score: Option<i32>,
     /// Gaf category.
     pub gaf_category: String,
     /// Symptom severity.
@@ -31,6 +31,8 @@ pub struct Model {
     pub risk_classification: String,
     /// Graded at.
     pub graded_at: DateTimeWithTimeZone,
+    /// Gaf rationale.
+    pub gaf_rationale: String,
 }
 /// Grades.
 pub type Grades = Model;

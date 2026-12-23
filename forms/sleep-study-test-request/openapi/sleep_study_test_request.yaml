@@ -408,6 +408,9 @@ components:
         cardiovascular_disease:
           type: boolean
           description: Whether the patient has established cardiovascular disease.
+        screen_complete:
+          type: boolean
+          description: Every question behind the priority band was asked; unticked ones do not apply.
         urgency:
           type: string
           enum:
@@ -442,6 +445,7 @@ components:
         - witnessed_apnoeas
         - occupational_driver
         - cardiovascular_disease
+        - screen_complete
         - urgency
         - supervising_consultant
         - requester_contact

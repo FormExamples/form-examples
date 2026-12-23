@@ -6,19 +6,12 @@ interface RiskRule {
   category: string;
   description: string;
   riskLevel: string;
-  evaluate: (data: AssessmentData, risk: number, heartAge: number | null) => boolean;
+  evaluate: (data: AssessmentData) => boolean;
 }
 
 function allRules(): RiskRule[] {
   return [
     // ─── HIGH RISK ─────────────────────────────────────────
-    {
-      id: 'HHC-001',
-      category: 'Overall Risk',
-      description: '10-year CVD risk 20% or higher',
-      riskLevel: 'high',
-      evaluate: (_d, risk) => risk >= 20
-    },
     {
       id: 'HHC-002',
       category: 'Diabetes',
@@ -68,13 +61,6 @@ function allRules(): RiskRule[] {
       }
     },
     // ─── MEDIUM RISK ───────────────────────────────────────
-    {
-      id: 'HHC-006',
-      category: 'Overall Risk',
-      description: '10-year CVD risk between 10% and 19.9%',
-      riskLevel: 'medium',
-      evaluate: (_d, risk) => risk >= 10 && risk < 20
-    },
     {
       id: 'HHC-007',
       category: 'Smoking',
@@ -144,18 +130,6 @@ function allRules(): RiskRule[] {
       riskLevel: 'medium',
       evaluate: (d) => d.familyHistory.familyCVDUnder60 === 'yes'
     },
-    {
-      id: 'HHC-015',
-      category: 'Heart Age',
-      description: 'Heart age 10 or more years above chronological age',
-      riskLevel: 'medium',
-      evaluate: (d, _risk, ha) => {
-        if (ha != null && d.demographicsEthnicity.age != null) {
-          return ha >= d.demographicsEthnicity.age + 10;
-        }
-        return false;
-      }
-    },
     // ─── LOW RISK (positive indicators) ────────────────────
     {
       id: 'HHC-016',
@@ -174,7 +148,7 @@ function allRules(): RiskRule[] {
         d.bloodPressure.systolicBP < 120 &&
         d.bloodPressure.diastolicBP != null &&
         d.bloodPressure.diastolicBP < 80 &&
-        d.bloodPressure.onBPTreatment !== 'yes'
+        d.bloodPressure.onBPTreatment === 'no'
     },
     {
       id: 'HHC-018',
@@ -212,14 +186,11 @@ function allRules(): RiskRule[] {
   ];
 }
 
-export function evaluateRules(
-  data: AssessmentData,
-  tenYearRisk: number,
-  heartAge: number | null
-): FiredRule[] {
+/** The findings that hold for the recorded answers. They do not add up to a risk. */
+export function evaluateRules(data: AssessmentData): FiredRule[] {
   const fired: FiredRule[] = [];
   for (const rule of allRules()) {
-    if (rule.evaluate(data, tenYearRisk, heartAge)) {
+    if (rule.evaluate(data)) {
       fired.push({
         id: rule.id,
         category: rule.category,

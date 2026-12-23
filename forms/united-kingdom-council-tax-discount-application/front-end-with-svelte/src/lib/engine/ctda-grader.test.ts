@@ -186,3 +186,15 @@ describe('persona oracle (examples/personas.json)', () => {
     });
   }
 });
+
+describe('no claim type chosen', () => {
+  it('gives no indicative outcome, not "none"', () => {
+    const a = singlePerson();
+    a.claim.claimType = '';
+    expect(validateApplication(a)).toMatchObject({
+      eligibilityClass: 'incomplete',
+      indicativeOutcome: ''
+    });
+    expect(detectFlaggedIssues(a).map((f) => f.id)).toContain('F-INCOMPLETE-APPLICATION-001');
+  });
+});

@@ -489,6 +489,10 @@ function renderStep6() {
   ]));
   card.appendChild(subHead('Red flags'));
   card.appendChild(boolField({ label: 'Haemodynamically unstable', section: 'procedural', field: 'haemodynamicallyUnstable' }));
+  card.appendChild(boolField({
+    label: 'All bleeding-risk and procedural-risk questions asked: anything not ticked does not apply',
+    section: 'procedural', field: 'screenComplete'
+  }));
   return card;
 }
 
@@ -721,6 +725,12 @@ function priorityClass(priority) {
   }
 }
 
+/** A band for display: "Incomplete" when withheld, "At least" when provisional. */
+function bandLabel(band, provisional) {
+  if (!band) return 'Incomplete';
+  return provisional ? `At least: ${titleCase(band)}` : titleCase(band);
+}
+
 function titleCase(s) {
   return String(s || '')
     .replace(/[-_]/g, ' ')
@@ -740,6 +750,7 @@ function renderReport() {
     twoWeekWaitEligible,
     completenessPercent,
     riskBand,
+    provisional,
     anticoagulantAction,
     recommendation,
     recommendationLabel,
@@ -807,8 +818,8 @@ function renderReport() {
       <div class="axis-card">
         <span class="axis-name">A · Appropriateness</span>
         <span class="axis-value">
-          <span class="score-meter"><strong>${appropriatenessScore}</strong> / 9</span>
-          <span class="band-badge band-${esc(appropriatenessBand)}">${esc(titleCase(appropriatenessBand))}</span>
+          <span class="score-meter"><strong>${appropriatenessScore ?? '–'}</strong> / 9</span>
+          <span class="band-badge band-${esc(appropriatenessBand)}">${esc(bandLabel(appropriatenessBand))}</span>
         </span>
       </div>
       <div class="axis-card">
@@ -822,7 +833,7 @@ function renderReport() {
       </div>
       <div class="axis-card">
         <span class="axis-name">D · Pre-procedure risk</span>
-        <span class="axis-value"><span class="band-badge risk-${esc(riskBand)}">${esc(titleCase(riskBand))}</span></span>
+        <span class="axis-value"><span class="band-badge risk-${esc(riskBand)}">${esc(bandLabel(riskBand, provisional))}</span></span>
       </div>
     </div>
 

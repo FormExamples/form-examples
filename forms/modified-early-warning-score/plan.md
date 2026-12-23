@@ -40,7 +40,8 @@ setup script); both consolidated front-ends (`front-end-with-html` and
 - Two independent escalation signals: aggregate ≥ 5 **and** any single parameter
   = 3. Both must surface in the summary and as flagged issues.
 - The wizard is one continuous single-page wizard (8 steps) — do not split.
-- A missing numeric input scores 0 for that parameter and raises a
-  data-completeness flag; the aggregate can understate risk.
+- A missing input has no points. While one is missing, the lowest band is withheld
+  ("Incomplete"), a higher band is provisional, and a data-completeness flag names
+  the gaps.
 - MEWS is superseded by NEWS2; the summary and docs cross-reference the
   `national-early-warning-score-2` form.

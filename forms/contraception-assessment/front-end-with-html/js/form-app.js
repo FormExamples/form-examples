@@ -1,5 +1,12 @@
 import { detectAdditionalFlags } from './flagged-issues.js';
-import { emptyAssessment, ukmecBadgeClass, ukmecLabel } from './types.js';
+import {
+  emptyAssessment,
+  overallStatus,
+  ukmecBadgeClass,
+  ukmecCategory,
+  ukmecLabel,
+  ukmecShortLabel
+} from './types.js';
 import { evaluateUKMEC } from './ukmec-grader.js';
 
 // Contraception Assessment - patient wizard (vanilla JavaScript, no build).
@@ -947,7 +954,6 @@ function renderReport() {
   const {
     ukmecResults,
     overallHighestCategory,
-    preferredMethodCategory,
     firedRules,
     additionalFlags,
     timestamp
@@ -968,12 +974,12 @@ function renderReport() {
     `;
 
   const methodRows = ukmecResults.map((r) => `
-    <tr class="row-cat-${r.category}">
+    <tr${r.category === null ? '' : ` class="row-cat-${r.category}"`}>
       <th scope="row">${esc(r.methodLabel)}</th>
-      <td class="cat">${r.category}</td>
+      <td class="cat">${esc(ukmecShortLabel(r.category, r.status))}</td>
       <td>
         ${r.reasons.length === 0
-          ? '<span class="muted">No restrictions</span>'
+          ? `<span class="muted">${r.category === null ? '' : esc(ukmecCategory(r.category))}</span>`
           : `<ul class="reasons">${r.reasons.map((reason) => `<li>${esc(reason)}</li>`).join('')}</ul>`
         }
       </td>
@@ -981,7 +987,7 @@ function renderReport() {
   `).join('');
 
   const firedRows = firedRules.length === 0
-    ? `<p class="muted">No UKMEC rules triggered — all methods are UKMEC 1 (no restriction) based on the answers given.</p>`
+    ? `<p class="muted">No answer so far restricts a method.</p>`
     : `
       <table class="subscales">
         <thead>
@@ -1005,11 +1011,12 @@ function renderReport() {
       </table>
     `;
 
-  const preferredLine = preferredMethodCategory == null
+  const preferred = ukmecResults.find((r) => r.method === state.preferencesPriorities.preferredMethod);
+  const preferredLine = !preferred
     ? `<p class="muted">No preferred method specified.</p>`
     : `<p>Preferred method UKMEC category:
-        <span class="ukmec-badge ${ukmecBadgeClass(preferredMethodCategory)}">
-          ${esc(ukmecLabel(preferredMethodCategory))}
+        <span class="ukmec-badge ${ukmecBadgeClass(preferred.category)}">
+          ${esc(ukmecLabel(preferred.category, preferred.status))}
         </span>
       </p>`;
 
@@ -1023,7 +1030,7 @@ function renderReport() {
       <h3>Overall highest UKMEC category</h3>
       <p class="ukmec-summary">
         <span class="ukmec-badge ${ukmecBadgeClass(overallHighestCategory)}">
-          ${esc(ukmecLabel(overallHighestCategory))}
+          ${esc(ukmecLabel(overallHighestCategory, overallStatus(lastResult)))}
         </span>
       </p>
       ${preferredLine}
@@ -1039,6 +1046,7 @@ function renderReport() {
         </thead>
         <tbody>${methodRows}</tbody>
       </table>
+      <p class="muted">Categories: FSRH UKMEC 2016, amended September 2019. UKMEC 2025 has since replaced it: check the current edition.</p>
 
       <h3>Triggered UKMEC rules</h3>
       ${firedRows}
@@ -1059,30 +1067,10 @@ function renderReport() {
 function submitForm() {
   const errs = validateForm();
   if (errs.length > 0) return;
-  const { ukmecResults, firedRules } = evaluateUKMEC(state);
-
-  // Overall highest category across all methods
-  let overallHighestCategory = 1;
-  for (const r of ukmecResults) {
-    if (r.category > overallHighestCategory) overallHighestCategory = r.category;
-  }
-
-  // Preferred method category, if a preferred method is set
-  let preferredMethodCategory = null;
-  const preferred = state.preferencesPriorities.preferredMethod;
-  if (preferred) {
-    const match = ukmecResults.find((r) => r.method === preferred);
-    if (match) preferredMethodCategory = match.category;
-  }
-
-  const additionalFlags = detectAdditionalFlags(state, ukmecResults);
-
+  const evaluation = evaluateUKMEC(state);
   lastResult = {
-    ukmecResults,
-    overallHighestCategory,
-    preferredMethodCategory,
-    firedRules,
-    additionalFlags,
+    ...evaluation,
+    additionalFlags: detectAdditionalFlags(state, evaluation.ukmecResults),
     timestamp: new Date().toISOString()
   };
   renderReport();

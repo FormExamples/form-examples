@@ -17,7 +17,8 @@
   let anticoagFilter = $state('');
 
   /** Map a NIHSS total score to a severity band key. */
-  function band(score: number): string {
+  function band(score: number | null): string {
+    if (score === null) return 'incomplete';
     if (score === 0) return 'none';
     if (score <= 4) return 'minor';
     if (score <= 15) return 'moderate';
@@ -39,11 +40,17 @@
     { id: 'id', header: 'Assessment' },
     { id: 'patientName', header: 'Patient', sortable: true },
     { id: 'assessedDate', header: 'Assessed', sortable: true },
-    { id: 'nihssScore', header: 'NIHSS', sortable: true },
+    {
+      id: 'nihssScore',
+      header: 'NIHSS',
+      sortable: true,
+      format: (v) => (v === null ? 'Incomplete' : String(v))
+    },
     {
       id: 'nihssSeverity',
       header: 'Severity',
-      sortable: true
+      sortable: true,
+      format: (v) => String(v || 'Incomplete')
     },
 
     {

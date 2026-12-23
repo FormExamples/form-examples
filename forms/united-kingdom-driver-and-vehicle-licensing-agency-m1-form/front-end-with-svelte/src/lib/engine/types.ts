@@ -135,7 +135,7 @@ export interface AssessmentData {
 // Validation / rules engine types
 // ──────────────────────────────────────────────
 
-export type RulePriority = 'urgent' | 'high' | 'medium' | 'low';
+export type RulePriority = 'critical' | 'high' | 'medium' | 'low';
 
 export type RuleCategory = 'completeness' | 'consistency' | 'safety' | 'declaration';
 

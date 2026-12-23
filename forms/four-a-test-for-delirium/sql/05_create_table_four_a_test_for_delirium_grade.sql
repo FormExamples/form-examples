@@ -16,7 +16,7 @@ CREATE TABLE four_a_test_for_delirium.four_a_test_for_delirium_grade (
     item4_score INT,
     total_score INT CHECK (total_score IS NULL OR (total_score >= 0 AND total_score <= 12)),
     interpretation VARCHAR(40) NOT NULL DEFAULT ''
-        CHECK (interpretation IN ('delirium-unlikely', 'possible-cognitive-impairment', 'possible-delirium', '')),
+        CHECK (interpretation IN ('unlikely', 'possibleCognitiveImpairment', 'possibleDelirium', '')),
 
     graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
@@ -49,6 +49,6 @@ COMMENT ON COLUMN four_a_test_for_delirium.four_a_test_for_delirium_grade.item4_
 COMMENT ON COLUMN four_a_test_for_delirium.four_a_test_for_delirium_grade.total_score IS
     'Summed 4AT score across the four items (0-12 when complete).';
 COMMENT ON COLUMN four_a_test_for_delirium.four_a_test_for_delirium_grade.interpretation IS
-    'Derived interpretation band: delirium-unlikely (0), possible-cognitive-impairment (1-3), or possible-delirium (>= 4).';
+    'Derived interpretation band: unlikely (0), possibleCognitiveImpairment (1-3), or possibleDelirium (>= 4). Empty while an answer it needs is missing.';
 COMMENT ON COLUMN four_a_test_for_delirium.four_a_test_for_delirium_grade.graded_at IS
     'Timestamp when the engine last computed the grade.';

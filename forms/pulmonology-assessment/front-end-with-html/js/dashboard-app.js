@@ -37,7 +37,7 @@ const columns = [
   { key: 'nhsNumber',     label: 'NHS Number' },
   { key: 'patientName',   label: 'Patient Name' },
   { key: 'goldStage',     label: 'GOLD Stage' },
-  { key: 'abcdGroup',     label: 'ABCD Group' },
+  { key: 'abcdGroup',     label: 'A/B/E Group' },
   { key: 'allergyFlag',   label: 'Allergy' },
   { key: 'oxygenTherapy', label: 'O2 Therapy' }
 ];
@@ -74,7 +74,7 @@ function goldClass(stage) {
 
 function goldLabel(stage) {
   const idx = Number(stage) - 1;
-  if (idx < 0 || idx >= goldRomans.length) return '';
+  if (idx < 0 || idx >= goldRomans.length) return 'Not graded';
   return 'GOLD ' + goldRomans[idx];
 }
 
@@ -109,10 +109,10 @@ function matchesFilters(row) {
       row.patientName.toLowerCase().includes(term);
     if (!matches) return false;
   }
-  if (filters.gold && row.goldStage !== Number(filters.gold)) {
+  if (filters.gold && String(row.goldStage ?? 'none') !== filters.gold) {
     return false;
   }
-  if (filters.abcd && row.abcdGroup !== filters.abcd) {
+  if (filters.abcd && (row.abcdGroup || 'none') !== filters.abcd) {
     return false;
   }
   if (filters.allergy === 'yes' && !row.allergyFlag) return false;
@@ -219,7 +219,7 @@ function renderTableBody() {
       <td>${esc(row.nhsNumber)}</td>
       <td>${esc(row.patientName)}</td>
       <td><span class="gold-badge ${goldClass(row.goldStage)}">${esc(goldLabel(row.goldStage))}</span></td>
-      <td><span class="abcd-badge ${abcdClass(row.abcdGroup)}">Group ${esc(row.abcdGroup)}</span></td>
+      <td><span class="abcd-badge ${abcdClass(row.abcdGroup)}">${row.abcdGroup ? `Group ${esc(row.abcdGroup)}` : 'Not graded'}</span></td>
       <td>
         <span class="allergy-badge ${row.allergyFlag ? 'allergy-yes' : 'allergy-no'}">
           ${row.allergyFlag ? 'Yes' : 'No'}

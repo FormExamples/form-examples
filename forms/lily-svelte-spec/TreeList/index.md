@@ -9,7 +9,7 @@ A headless hierarchical list rendered as `<ol role="tree">` with built-in arrow-
 ## What it does
 
 - Renders `<ol class="tree-list {className}" role="tree" aria-label={label}>`.
-- Keeps one visible tree item in the tab order. The tab stop follows focus and moves to the nearest visible parent if a branch collapses.
+- Stores a DOM ref and, on arrow / Home / End keypresses, finds all descendants matching `[role='treeitem']` and moves focus accordingly.
 - Wraps focus at boundaries (down from last → first, up from first → last).
 - Renders the `children` snippet.
 - Spreads additional HTML attributes onto the `<ol>`.
@@ -159,8 +159,8 @@ Import and provide `<li role="treeitem" tabindex="-1">` children (the first visi
 - Keyboard:
   - `ArrowDown` / `ArrowUp` move focus between tree items, wrapping around.
   - `Home` / `End` jump to first/last items.
-- Set `tabindex="0"` to choose the initial tab stop. Otherwise the tree starts at a selected item or the first available item.
-- A nested `TreeList` renders a group within the same tree. Bind `expanded` on its parent `TreeListItem` and show the child list while expanded. A separate `role="tree"` keeps its own keyboard navigation.
+- Consumers should use `role="treeitem"` and `tabindex="-1"` on items (with one item getting `tabindex="0"` for initial tab stop).
+- For nested levels, children should use `role="group"` wrappers and `aria-expanded` on the parent item.
 
 ## Related components
 

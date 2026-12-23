@@ -50,13 +50,13 @@ function scoreAppropriateness(data) {
 
   if (!indication || selected.length === 0) {
     return {
-      score: 5,
-      band: 'may-be-appropriate',
+      score: null,
+      band: '',
       firedRule: {
         ruleId: 'R-APPROP-UNSPECIFIED',
         axis: 'appropriateness',
         category: indication || 'unspecified',
-        description: 'Indication or requested tests not yet specified — provisional appropriateness.'
+        description: 'Indication or requested tests not yet specified — appropriateness not scored.'
       }
     };
   }

@@ -1,10 +1,10 @@
 import { detectAdditionalFlags } from './flagged-issues.js';
+import { estimatePreventRisk } from './prevent-equations.js';
 import { evaluateRules } from './risk-rules.js';
-import { estimateTenYearRisk, estimateThirtyYearRisk, isLikelyDraft } from './types.js';
 
-// PREVENT risk grader. Pure functions: take an `AssessmentData` object,
-// return a complete GradingResult including risk category, percentages,
-// fired rules, and additional flags.
+// PREVENT risk grader. Pure function: takes an `AssessmentData` object and
+// returns a complete GradingResult: risk category, percentages, fired rules and
+// additional flags.
 //
 // Risk category cutoffs (10-year total CVD):
 //   < 5%       -> low
@@ -22,34 +22,11 @@ import { estimateTenYearRisk, estimateThirtyYearRisk, isLikelyDraft } from './ty
  * @returns {GradingResult}
  */
 function calculateRisk(data) {
-  if (isLikelyDraft(data)) {
-    return {
-      riskCategory: 'draft',
-      tenYearRiskPercent: 0.0,
-      thirtyYearRiskPercent: 0.0,
-      firedRules: [],
-      additionalFlags: [],
-      timestamp: new Date().toISOString()
-    };
-  }
-
-  const tenYear = estimateTenYearRisk(data);
-  const thirtyYear = estimateThirtyYearRisk(tenYear);
-  const firedRules = evaluateRules(data);
-  const additionalFlags = detectAdditionalFlags(data);
-
-  let category;
-  if (tenYear < 5.0) category = 'low';
-  else if (tenYear < 7.5) category = 'borderline';
-  else if (tenYear < 20.0) category = 'intermediate';
-  else category = 'high';
-
+  const risk = estimatePreventRisk(data);
   return {
-    riskCategory: category,
-    tenYearRiskPercent: tenYear,
-    thirtyYearRiskPercent: thirtyYear,
-    firedRules,
-    additionalFlags,
+    ...risk,
+    firedRules: evaluateRules(data, risk),
+    additionalFlags: detectAdditionalFlags(data, risk),
     timestamp: new Date().toISOString()
   };
 }

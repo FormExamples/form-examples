@@ -104,18 +104,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:eye-prescription",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:eye-prescription",
                   "code": "eye",
                   "display": "Eye"
                 }
@@ -291,7 +279,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Eye Prescription grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Right Eye Sphere Class: emmetropia; Right Eye Cylinder Class: none; Left Eye Sphere Class: emmetropia; Left Eye Cylinder Class: none; Presbyopia Class: none; Anisometropia Diopters: 0.0; Anisometropia Significant: True; Prism Present: True; Computed Complexity: simple; Final Complexity: simple; Override Reason: Example text.; Follow Up Interval Months: 1; Prescriber Notes: Example text.; Signed At: 2026-04-09T10:00:00+00:00"
+        "summary": "Right Eye Sphere Class: emmetropia; Right Eye Cylinder Class: none; Left Eye Sphere Class: emmetropia; Left Eye Cylinder Class: none; Presbyopia Class: none; Anisometropia Diopters: 0.0; Anisometropia Significant: True; Prism Present: True; Computed Complexity: simple; Final Complexity: simple; Override Reason: Example text.; Follow Up Interval Months: 1; Prescriber Notes: Example text.; Signed At: 2026-04-09T10:00:00+00:00"
       }
     },
     {
@@ -414,18 +402,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:eye-prescription",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [
@@ -655,18 +631,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:eye-prescription",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [
@@ -903,18 +867,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:eye-prescription",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:eye-prescription",
                   "code": "distance_total_mm",
                   "display": "Distance Total Mm"
                 }
@@ -1065,18 +1017,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:eye-prescription",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [
@@ -1347,18 +1287,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:eye-prescription",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [

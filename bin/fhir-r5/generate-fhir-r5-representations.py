@@ -132,7 +132,7 @@ def parse_create_table(sql_text):
 
 # Boilerplate columns dropped when folding `assessment_<section>` children
 # into the parent `assessment` row (so we don't carry per-child id/FK/timestamps).
-CHILD_SKIP_COLUMNS = {"id", "assessment_id", "created_at", "updated_at"}
+CHILD_SKIP_COLUMNS = {"id", "assessment_id", "created_at", "updated_at", "deleted_at"}
 
 
 def merge_assessment_tables(tables):
@@ -360,7 +360,7 @@ def build_patient_resource(table_name, columns):
     # Extract column values
     col_map = {}
     for col in columns:
-        if col['name'] in ('id', 'created_at', 'updated_at'):
+        if col['name'] in ('id', 'created_at', 'updated_at', 'deleted_at'):
             continue
         fhir_type = determine_fhir_type(col['name'], col['type'], col['check_values'])
         col_map[col['name']] = guess_fhir_value(col['name'], col['type'], col['check_values'], fhir_type)
@@ -541,7 +541,7 @@ def build_observation_resource(table_name, columns, form_slug):
     encounter_id = get_uuid("assessment")
 
     # Build components from columns (skip id, FKs, timestamps)
-    skip_cols = {'id', 'assessment_id', 'created_at', 'updated_at'}
+    skip_cols = {'id', 'assessment_id', 'created_at', 'updated_at', 'deleted_at'}
     components = []
 
     for col in columns:
@@ -632,8 +632,10 @@ def build_observation_resource(table_name, columns, form_slug):
             "reference": f"Encounter/{encounter_id}"
         },
         "effectiveDateTime": TIMESTAMP,
-        "component": components
     }
+    # FHIR does not allow an empty array.
+    if components:
+        resource["component"] = components
 
     return resource
 
@@ -645,7 +647,7 @@ def build_clinical_impression_resource(table_name, columns, form_slug):
     encounter_id = get_uuid("assessment")
 
     # Extract grading-specific values
-    skip_cols = {'id', 'assessment_id', 'created_at', 'updated_at', 'graded_at'}
+    skip_cols = {'id', 'assessment_id', 'created_at', 'updated_at', 'deleted_at', 'graded_at'}
     summary_parts = []
 
     for col in columns:
@@ -727,7 +729,7 @@ def build_fired_rule_resource(table_name, columns, form_slug):
 
     # Add evidence from columns
     evidence = []
-    skip_cols = {'id', 'grade_id', 'created_at', 'updated_at'}
+    skip_cols = {'id', 'grade_id', 'created_at', 'updated_at', 'deleted_at'}
     for col in columns:
         if col['name'] in skip_cols:
             continue
@@ -803,7 +805,7 @@ def build_additional_flag_resource(table_name, columns, form_slug):
     }
 
     # Map columns
-    skip_cols = {'id', 'grade_id', 'created_at', 'updated_at'}
+    skip_cols = {'id', 'grade_id', 'created_at', 'updated_at', 'deleted_at'}
     for col in columns:
         if col['name'] in skip_cols or col['name'].endswith('_id'):
             continue

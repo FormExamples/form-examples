@@ -323,4 +323,17 @@ function calculateAge(dob) {
   return age;
 }
 
-export { emptyFamilyMember, emptyAssessment, riskCategory, riskLabel, riskLevelClass, calculateAge };
+/** Risk level as shown, marked "at least" while a missing answer could raise it. */
+function riskLevelDisplay(result) {
+  if (result.riskLevel === '') return 'Incomplete';
+  return `${result.provisional ? 'At least: ' : ''}${result.riskLevel} Risk`;
+}
+
+/** Risk score as shown; a partial score is marked as a minimum. */
+function riskScoreDisplay(result) {
+  return result.riskScore === null
+    ? `at least ${result.minimumScore} (incomplete)`
+    : String(result.riskScore);
+}
+
+export { riskLevelDisplay, riskScoreDisplay, emptyFamilyMember, emptyAssessment, riskCategory, riskLabel, riskLevelClass, calculateAge };

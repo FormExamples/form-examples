@@ -333,7 +333,7 @@ components:
             - intermediate
             - high
             - ""
-          description: "Six-month mortality band: low (<=88), intermediate (89-118), or high (>118)."
+          description: "Always empty: the engine gives no six-month band, because its limits (88 and 118) belong to the separate GRACE discharge-to-six-months model."
         overall_band:
           type: string
           enum:
@@ -341,7 +341,7 @@ components:
             - intermediate
             - high
             - ""
-          description: "Overall risk category: the worse of the in-hospital and six-month bands (max-band rule)."
+          description: "Overall risk category, the same as the in-hospital band: low, intermediate, or high. Empty while an answer it needs is missing."
         invasive_strategy:
           type: string
           description: Derived invasive-strategy recommendation keyed on the overall risk category (e.g. early angiography within 24 h for high risk).

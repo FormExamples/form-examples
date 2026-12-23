@@ -99,7 +99,7 @@ function g4Case(): AssessmentData {
   };
   d.identification = { patientIdentifier: 'WD-573642', ageYears: 68, sex: 'female' };
   d.creatinine = { serumCreatinine: 230, specimenDate: '2026-06-25', steadyState: 'yes' };
-  d.note.clinicalNote = 'CKD G4; nephrology referral per NICE NG203.';
+  d.note.clinicalNote = 'CKD G4; nephrology referral.';
   return d;
 }
 
@@ -161,7 +161,7 @@ export const sampleAssessmentRows: DashboardRow[] = sampleAssessments.map((s) =>
     patientName: s.patientName,
     assessedDate: s.assessedDate,
     careSetting: s.data.context.careSetting,
-    egfr: g.egfr,
+    egfr: g.egfrRaw,
     egfrStage: g.egfrStage,
     referralFlag: referral,
     flagCount: g.flaggedIssues.length

@@ -59,6 +59,8 @@ elif presbyopia present:
     complexity = moderate
 elif any eye has moderate myopia / hyperopia / astigmatism:
     complexity = moderate
+elif either eye has no sphere recorded:
+    complexity = '' (incomplete)
 else:
     complexity = simple
 ```

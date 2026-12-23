@@ -1,28 +1,12 @@
 import { calculateAge } from './types.js';
 
-// ASA Physical Status Classification grading rules.
-//
-// Each rule evaluates a single patient-data condition. The overall ASA
-// grade is the maximum grade among all rules that fire (worst comorbidity
-// wins); ASA I is the default when no rules fire (healthy patient).
-//
-// Mirrors `front-end-with-svelte/src/lib/engine/asa-rules.ts`
-// rule-for-rule. Rule IDs are stable for clinical audit-trail purposes.
-
 /**
- * @typedef {import('./types.js').AssessmentData} AssessmentData
- * @typedef {import('./types.js').ASAGrade} ASAGrade
- *
- * @typedef {Object} ASARule
- * @property {string} id
- * @property {string} system
- * @property {string} description
- * @property {ASAGrade} grade
- * @property {(d: AssessmentData) => boolean} evaluate
+ * Declarative ASA grading rules.
+ * Each rule evaluates patient data and returns true if the condition is present.
+ * The ASA grade is determined by the highest-grade rule that fires.
+ * ASA I is the default when no rules fire and every scored item is answered.
  */
-
-/** @type {ASARule[]} */
-const asaRules = [
+export const asaRules = [
   // ─── CARDIOVASCULAR ──────────────────────────────────────
   {
     id: 'CV-001',
@@ -30,8 +14,7 @@ const asaRules = [
     description: 'Controlled hypertension',
     grade: 2,
     evaluate: (d) =>
-      d.cardiovascular.hypertension === 'yes' &&
-      d.cardiovascular.hypertensionControlled === 'yes'
+      d.cardiovascular.hypertension === 'yes' && d.cardiovascular.hypertensionControlled === 'yes'
   },
   {
     id: 'CV-002',
@@ -39,8 +22,7 @@ const asaRules = [
     description: 'Uncontrolled hypertension',
     grade: 3,
     evaluate: (d) =>
-      d.cardiovascular.hypertension === 'yes' &&
-      d.cardiovascular.hypertensionControlled === 'no'
+      d.cardiovascular.hypertension === 'yes' && d.cardiovascular.hypertensionControlled === 'no'
   },
   {
     id: 'CV-003',
@@ -48,8 +30,7 @@ const asaRules = [
     description: 'Stable ischaemic heart disease',
     grade: 2,
     evaluate: (d) =>
-      d.cardiovascular.ischemicHeartDisease === 'yes' &&
-      d.cardiovascular.recentMI !== 'yes'
+      d.cardiovascular.ischemicHeartDisease === 'yes' && d.cardiovascular.recentMI !== 'yes'
   },
   {
     id: 'CV-004',
@@ -57,9 +38,8 @@ const asaRules = [
     description: 'Recent myocardial infarction (<3 months)',
     grade: 4,
     evaluate: (d) =>
-      d.cardiovascular.recentMI === 'yes' &&
-      d.cardiovascular.recentMIWeeks !== null &&
-      d.cardiovascular.recentMIWeeks < 12
+      // A recent heart attack with no week count is treated as within 3 months.
+      d.cardiovascular.recentMI === 'yes' && (d.cardiovascular.recentMIWeeks ?? 0) < 12
   },
   {
     id: 'CV-005',
@@ -68,8 +48,7 @@ const asaRules = [
     grade: 2,
     evaluate: (d) =>
       d.cardiovascular.heartFailure === 'yes' &&
-      (d.cardiovascular.heartFailureNYHA === '1' ||
-        d.cardiovascular.heartFailureNYHA === '2')
+      (d.cardiovascular.heartFailureNYHA === '1' || d.cardiovascular.heartFailureNYHA === '2')
   },
   {
     id: 'CV-006',
@@ -77,8 +56,7 @@ const asaRules = [
     description: 'Heart failure NYHA III',
     grade: 3,
     evaluate: (d) =>
-      d.cardiovascular.heartFailure === 'yes' &&
-      d.cardiovascular.heartFailureNYHA === '3'
+      d.cardiovascular.heartFailure === 'yes' && d.cardiovascular.heartFailureNYHA === '3'
   },
   {
     id: 'CV-007',
@@ -86,8 +64,7 @@ const asaRules = [
     description: 'Heart failure NYHA IV',
     grade: 4,
     evaluate: (d) =>
-      d.cardiovascular.heartFailure === 'yes' &&
-      d.cardiovascular.heartFailureNYHA === '4'
+      d.cardiovascular.heartFailure === 'yes' && d.cardiovascular.heartFailureNYHA === '4'
   },
   {
     id: 'CV-008',
@@ -109,6 +86,15 @@ const asaRules = [
     description: 'Pacemaker/ICD in situ',
     grade: 2,
     evaluate: (d) => d.cardiovascular.pacemaker === 'yes'
+  },
+
+  {
+    id: 'CV-011',
+    system: 'Cardiovascular',
+    description: 'Myocardial infarction more than 3 months ago',
+    grade: 3,
+    evaluate: (d) =>
+      d.cardiovascular.recentMI === 'yes' && (d.cardiovascular.recentMIWeeks ?? 0) >= 12
   },
 
   // ─── RESPIRATORY ─────────────────────────────────────────
@@ -137,24 +123,21 @@ const asaRules = [
     system: 'Respiratory',
     description: 'Mild COPD',
     grade: 2,
-    evaluate: (d) =>
-      d.respiratory.copd === 'yes' && d.respiratory.copdSeverity === 'mild'
+    evaluate: (d) => d.respiratory.copd === 'yes' && d.respiratory.copdSeverity === 'mild'
   },
   {
     id: 'RS-004',
     system: 'Respiratory',
     description: 'Moderate COPD',
     grade: 3,
-    evaluate: (d) =>
-      d.respiratory.copd === 'yes' && d.respiratory.copdSeverity === 'moderate'
+    evaluate: (d) => d.respiratory.copd === 'yes' && d.respiratory.copdSeverity === 'moderate'
   },
   {
     id: 'RS-005',
     system: 'Respiratory',
     description: 'Severe COPD',
     grade: 3,
-    evaluate: (d) =>
-      d.respiratory.copd === 'yes' && d.respiratory.copdSeverity === 'severe'
+    evaluate: (d) => d.respiratory.copd === 'yes' && d.respiratory.copdSeverity === 'severe'
   },
   {
     id: 'RS-006',
@@ -179,18 +162,14 @@ const asaRules = [
     grade: 2,
     evaluate: (d) =>
       d.renal.ckd === 'yes' &&
-      (d.renal.ckdStage === '1' ||
-        d.renal.ckdStage === '2' ||
-        d.renal.ckdStage === '3')
+      (d.renal.ckdStage === '1' || d.renal.ckdStage === '2' || d.renal.ckdStage === '3')
   },
   {
     id: 'RN-002',
     system: 'Renal',
     description: 'CKD Stage 4-5',
     grade: 3,
-    evaluate: (d) =>
-      d.renal.ckd === 'yes' &&
-      (d.renal.ckdStage === '4' || d.renal.ckdStage === '5')
+    evaluate: (d) => d.renal.ckd === 'yes' && (d.renal.ckdStage === '4' || d.renal.ckdStage === '5')
   },
   {
     id: 'RN-003',
@@ -206,16 +185,14 @@ const asaRules = [
     system: 'Hepatic',
     description: 'Liver disease (non-cirrhotic)',
     grade: 2,
-    evaluate: (d) =>
-      d.hepatic.liverDisease === 'yes' && d.hepatic.cirrhosis !== 'yes'
+    evaluate: (d) => d.hepatic.liverDisease === 'yes' && d.hepatic.cirrhosis !== 'yes'
   },
   {
     id: 'HP-002',
     system: 'Hepatic',
     description: 'Cirrhosis Child-Pugh A',
     grade: 3,
-    evaluate: (d) =>
-      d.hepatic.cirrhosis === 'yes' && d.hepatic.childPughScore === 'A'
+    evaluate: (d) => d.hepatic.cirrhosis === 'yes' && d.hepatic.childPughScore === 'A'
   },
   {
     id: 'HP-003',
@@ -277,17 +254,14 @@ const asaRules = [
     description: 'Controlled epilepsy',
     grade: 2,
     evaluate: (d) =>
-      d.neurological.epilepsy === 'yes' &&
-      d.neurological.epilepsyControlled === 'yes'
+      d.neurological.epilepsy === 'yes' && d.neurological.epilepsyControlled === 'yes'
   },
   {
     id: 'NR-003',
     system: 'Neurological',
     description: 'Uncontrolled epilepsy',
     grade: 3,
-    evaluate: (d) =>
-      d.neurological.epilepsy === 'yes' &&
-      d.neurological.epilepsyControlled === 'no'
+    evaluate: (d) => d.neurological.epilepsy === 'yes' && d.neurological.epilepsyControlled === 'no'
   },
   {
     id: 'NR-004',
@@ -341,9 +315,7 @@ const asaRules = [
     description: 'BMI 30-39 (Obese)',
     grade: 2,
     evaluate: (d) =>
-      d.demographics.bmi !== null &&
-      d.demographics.bmi >= 30 &&
-      d.demographics.bmi < 40
+      d.demographics.bmi !== null && d.demographics.bmi >= 30 && d.demographics.bmi < 40
   },
   {
     id: 'OB-002',
@@ -360,8 +332,7 @@ const asaRules = [
     description: 'Poor functional capacity (<4 METs)',
     grade: 3,
     evaluate: (d) =>
-      d.functionalCapacity.estimatedMETs !== null &&
-      d.functionalCapacity.estimatedMETs < 4
+      d.functionalCapacity.estimatedMETs !== null && d.functionalCapacity.estimatedMETs < 4
   },
 
   // ─── AGE ─────────────────────────────────────────────────
@@ -392,5 +363,3 @@ const asaRules = [
     evaluate: (d) => d.socialHistory.recreationalDrugs === 'yes'
   }
 ];
-
-export { asaRules };

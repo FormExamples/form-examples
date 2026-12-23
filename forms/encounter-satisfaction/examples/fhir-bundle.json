@@ -61,18 +61,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:encounter-satisfaction",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:encounter-satisfaction",
                   "code": "ease_of_scheduling",
                   "display": "Ease Of Scheduling"
                 }
@@ -152,18 +140,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:encounter-satisfaction",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:encounter-satisfaction",
                   "code": "involvement_in_decisions",
                   "display": "Involvement In Decisions"
                 }
@@ -238,18 +214,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:encounter-satisfaction",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [
@@ -434,18 +398,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:encounter-satisfaction",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:encounter-satisfaction",
                   "code": "listening",
                   "display": "Listening"
                 }
@@ -580,18 +532,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:encounter-satisfaction",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:encounter-satisfaction",
                   "code": "cleanliness",
                   "display": "Cleanliness"
                 }
@@ -666,18 +606,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:encounter-satisfaction",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [
@@ -765,18 +693,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:encounter-satisfaction",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [
@@ -912,18 +828,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:encounter-satisfaction",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:encounter-satisfaction",
                   "code": "composite_score",
                   "display": "Composite Score"
                 }
@@ -1037,18 +941,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:encounter-satisfaction",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:encounter-satisfaction",
                   "code": "reception_courtesy",
                   "display": "Reception Courtesy"
                 }
@@ -1123,18 +1015,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:encounter-satisfaction",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [

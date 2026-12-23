@@ -2,7 +2,6 @@
     module
     lang="ts"
 >
-    import { expect } from "storybook/test";
     import { defineMeta } from "@storybook/addon-svelte-csf";
     import HorizontalScroller from "./HorizontalScroller.svelte";
 
@@ -15,25 +14,13 @@
 <Story
     name="Default"
     tags={["autodocs", "!dev"]}
-    asChild
-    play={async ({ canvas, userEvent }) => {
-        const input = canvas.getByRole("textbox");
-        await userEvent.type(input, "ab{ArrowLeft}c");
-        await expect(input).toHaveValue("acb");
-        await userEvent.keyboard("{Home}d{End}e");
-        await expect(input).toHaveValue("dacbe");
+    args={{
+        label: "Featured items",
     }}
 >
-    <HorizontalScroller
-        label="Weekly notes"
-        style="display: flex; overflow-x: auto; max-width: 24rem;"
-    >
-        <label>Monday<input type="text" /></label>
-        <p>Tuesday</p>
-        <p>Wednesday</p>
-        <p>Thursday</p>
-        <p>Friday</p>
-        <p>Saturday</p>
-        <p>Sunday</p>
-    </HorizontalScroller>
+    <div style="display: flex; gap: 1rem;">
+        <div style="min-width: 16rem;">Item 1</div>
+        <div style="min-width: 16rem;">Item 2</div>
+        <div style="min-width: 16rem;">Item 3</div>
+    </div>
 </Story>

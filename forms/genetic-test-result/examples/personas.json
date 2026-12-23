@@ -285,6 +285,13 @@
             "priority": "medium",
             "description": "Variants are described but no ACMG/AMP classification has been recorded.",
             "suggestedAction": "Record the overall ACMG/AMP (ACGS) five-tier variant classification."
+          },
+          {
+            "flagId": "F-INCOMPLETE-REPORT-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Report incomplete. Not recorded: variant classification.",
+            "suggestedAction": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
           }
         ]
       }
@@ -371,6 +378,13 @@
             "priority": "medium",
             "description": "Variants are described but no ACMG/AMP classification has been recorded.",
             "suggestedAction": "Record the overall ACMG/AMP (ACGS) five-tier variant classification."
+          },
+          {
+            "flagId": "F-INCOMPLETE-REPORT-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Report incomplete. Not recorded: variant classification.",
+            "suggestedAction": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
           }
         ]
       }
@@ -450,6 +464,13 @@
             "priority": "medium",
             "description": "Variants are described but no ACMG/AMP classification has been recorded.",
             "suggestedAction": "Record the overall ACMG/AMP (ACGS) five-tier variant classification."
+          },
+          {
+            "flagId": "F-INCOMPLETE-REPORT-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Report incomplete. Not recorded: variant classification.",
+            "suggestedAction": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
           }
         ]
       }
@@ -591,8 +612,8 @@
       }
     },
     {
-      "name": "variants-detected-no-classification-defaults-normal-missing-classification-flag",
-      "description": "A real, verified and arguably risky default: variants are described in free text but no structured ACMG classification was recorded and none of the interpretation booleans (pathogenicVariantFound, vusFound, carrierStatusPositive, secondaryFinding, noClinicallySignificantVariant) were set — classifyResult() has no catch-all for this state and falls all the way through to R-CLASS-NORMAL-02 ('No actionable variant or finding recorded'), classifying the report 'normal' even though a variant WAS described. The only safety net is F-MISSING-CLASSIFICATION-001, a flag rather than a classification change, confirmed to fire here (variantsDetected non-empty, variantClassification empty, noClinicallySignificantVariant false).",
+      "name": "variants-detected-not-classified-result-withheld",
+      "description": "Variants are described in free text, but no ACMG classification is recorded and none of the interpretation boxes is ticked. The result, severity, follow-up and recommendation are withheld, and F-MISSING-CLASSIFICATION-001 and the incomplete-report flag both fire.",
       "state": {
         "reportingClinician": "Dr Marcus Webb",
         "originatingRequestReference": "GEN-REQ-101004",
@@ -623,26 +644,26 @@
         "signed": false
       },
       "expected": {
-        "resultClassification": "normal",
-        "abnormalitySeverity": "none",
-        "reportingCategory": "Class 1/2 — benign / no variant",
+        "resultClassification": "",
+        "abnormalitySeverity": "",
+        "reportingCategory": "",
         "reportCompletenessPercent": 80,
-        "followUpUrgency": "routine",
-        "targetTimeframe": "no specific follow-up",
-        "recommendedAction": "No specific genetics follow-up required; manage per usual care.",
-        "recommendation": "no-action",
+        "followUpUrgency": "",
+        "targetTimeframe": "",
+        "recommendedAction": "",
+        "recommendation": "",
         "firedRules": [
           {
-            "ruleId": "R-CLASS-NORMAL-02",
+            "ruleId": "R-CLASS-INCOMPLETE-01",
             "axis": "classification",
-            "category": "no-abnormal-finding",
-            "description": "No actionable variant or finding recorded; classified as normal."
+            "category": "incomplete-report",
+            "description": "No abnormality is recorded, but the report is incomplete; result classification withheld."
           },
           {
-            "ruleId": "R-SEV-NONE-01",
+            "ruleId": "R-SEV-INCOMPLETE-01",
             "axis": "severity",
-            "category": "no-significant-variant",
-            "description": "No clinically significant variant; abnormality severity graded none."
+            "category": "incomplete-report",
+            "description": "No finding that grades severity is recorded, but the report is incomplete; severity withheld."
           },
           {
             "ruleId": "R-COMP-IMPRESSION-01",
@@ -651,10 +672,10 @@
             "description": "Mandatory report section missing: impression."
           },
           {
-            "ruleId": "R-FU-ROUTINE-01",
+            "ruleId": "R-FU-INCOMPLETE-01",
             "axis": "follow-up",
-            "category": "normal",
-            "description": "No escalation rule fired; routine follow-up only."
+            "category": "incomplete-report",
+            "description": "No escalation rule fired, but the report is incomplete; follow-up advice withheld."
           }
         ],
         "flags": [
@@ -671,6 +692,13 @@
             "priority": "medium",
             "description": "No impression / conclusion has been recorded.",
             "suggestedAction": "Add an impression that answers the clinical question."
+          },
+          {
+            "flagId": "F-INCOMPLETE-REPORT-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Report incomplete. Not recorded: variant classification; impression.",
+            "suggestedAction": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
           }
         ]
       }
@@ -771,6 +799,98 @@
             "priority": "low",
             "description": "An actionable variant is present but no originating request reference is recorded.",
             "suggestedAction": "Link the report to the originating request to support discrepancy review."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-result-withheld",
+      "description": "A preliminary report saved part-way: variant classification and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing.",
+      "state": {
+        "reportingClinician": "Dr Helena Kowalski",
+        "originatingRequestReference": "GEN-REQ-100913",
+        "reportStatus": "preliminary",
+        "testType": "diagnostic-single-gene",
+        "genesTested": "BRCA1, BRCA2",
+        "sampleType": "blood",
+        "performedDate": "2026-06-30",
+        "reportedDate": "2026-06-30",
+        "clinicalHistory": "Predictive testing, known familial BRCA1 pathogenic variant",
+        "inheritancePattern": "Autosomal dominant",
+        "variantsDetected": "No pathogenic or likely-pathogenic variant identified; the known familial BRCA1 variant was specifically tested for and not detected.",
+        "variantClassification": "",
+        "zygosity": "not-applicable",
+        "pathogenicVariantFound": false,
+        "vusFound": false,
+        "carrierStatusPositive": false,
+        "secondaryFinding": false,
+        "noClinicallySignificantVariant": false,
+        "interpretation": "Predictive testing for the known familial BRCA1 pathogenic variant (c.68_69delAG) is negative; the variant was not detected.",
+        "impression": "",
+        "reportingCategory": "",
+        "recommendedCascadeTesting": false,
+        "recommendedFollowUp": "None required; population-level breast screening applies",
+        "criticalResultCommunicated": false,
+        "reportedTo": "",
+        "clinicianNotes": "",
+        "signed": false
+      },
+      "expected": {
+        "resultClassification": "",
+        "abnormalitySeverity": "",
+        "reportingCategory": "",
+        "reportCompletenessPercent": 80,
+        "followUpUrgency": "",
+        "targetTimeframe": "",
+        "recommendedAction": "",
+        "recommendation": "",
+        "firedRules": [
+          {
+            "ruleId": "R-CLASS-INCOMPLETE-01",
+            "axis": "classification",
+            "category": "incomplete-report",
+            "description": "No abnormality is recorded, but the report is incomplete; result classification withheld."
+          },
+          {
+            "ruleId": "R-SEV-INCOMPLETE-01",
+            "axis": "severity",
+            "category": "incomplete-report",
+            "description": "No finding that grades severity is recorded, but the report is incomplete; severity withheld."
+          },
+          {
+            "ruleId": "R-COMP-IMPRESSION-01",
+            "axis": "completeness",
+            "category": "impression",
+            "description": "Mandatory report section missing: impression."
+          },
+          {
+            "ruleId": "R-FU-INCOMPLETE-01",
+            "axis": "follow-up",
+            "category": "incomplete-report",
+            "description": "No escalation rule fired, but the report is incomplete; follow-up advice withheld."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-MISSING-CLASSIFICATION-001",
+            "category": "missing-classification",
+            "priority": "medium",
+            "description": "Variants are described but no ACMG/AMP classification has been recorded.",
+            "suggestedAction": "Record the overall ACMG/AMP (ACGS) five-tier variant classification."
+          },
+          {
+            "flagId": "F-MISSING-IMPRESSION-001",
+            "category": "missing-impression",
+            "priority": "medium",
+            "description": "No impression / conclusion has been recorded.",
+            "suggestedAction": "Add an impression that answers the clinical question."
+          },
+          {
+            "flagId": "F-INCOMPLETE-REPORT-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Report incomplete. Not recorded: variant classification; impression.",
+            "suggestedAction": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
           }
         ]
       }

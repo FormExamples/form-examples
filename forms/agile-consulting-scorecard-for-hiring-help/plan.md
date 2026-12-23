@@ -2,11 +2,8 @@
 
 ## Status
 
-All six numbered high-priority items below are **done**. The remaining
-work is the full Loco app (controllers + Tera templates replacing the
-thin axum server), plus medium- and low-priority adapters and
-compliance work. `bin/test-form` reports zero errors and **60 tests
-pass** end-to-end (33 form Vitest + 13 dashboard Vitest + 14 Cargo).
+All six numbered high-priority items below are **done**. The remaining work is the
+medium- and low-priority adapters and compliance work.
 
 ## Architecture
 
@@ -15,14 +12,13 @@ pass** end-to-end (33 form Vitest + 13 dashboard Vitest + 14 Cargo).
 - Pure scoring engine producing `score_total` (0..16),
   `score_band` (low / borderline / medium / high), the manifesto and
   principles subtotals, and six readiness flags. Implemented in
-  TypeScript (form), Rust (server + CLI), and vanilla JS (static HTML).
+  TypeScript (Svelte) and vanilla JS (HTML).
 - One PostgreSQL schema, generated XML + DTD per SQL entity, and
   generated FHIR HL7 R5 JSON resources.
 - Four front-ends (form and dashboard, each in HTML and SvelteKit) plus
-  a Rust crate that ships a CLI and a minimal axum HTTP server.
+  a Rust JSON API over PostgreSQL.
 - Golden-file fixtures in `samples/` (`sample-assessment.json`,
-  `sample-grade.json`) anchor engine parity across the three
-  implementations.
+  `sample-grade.json`) anchor the engine's tests.
 
 ## Roadmap
 
@@ -33,8 +29,8 @@ pass** end-to-end (33 form Vitest + 13 dashboard Vitest + 14 Cargo).
    `*_done` boolean + `*_evidence` text).
 2. **Scoring engine.** ✅ `gradeScorecard(data)` returns `scoreTotal`,
    `computedBand`, `manifestoSubtotal`, `principlesSubtotal`,
-   `firedRules`, and `additionalFlags`. Implemented in TS, Rust, and
-   vanilla JS; parity-tested against a single golden file.
+   `firedRules`, and `additionalFlags`. Implemented in TS and
+   vanilla JS; `bin/test-engine-parity` compares the two.
 3. **Single-page wizard.** ✅ Six-step SvelteKit wizard with
    `StepNavigation`, `ProgressBar`, `ChecklistItem`, and the
    canonical class-based reactive store (`assessment.svelte.ts`).
@@ -49,12 +45,6 @@ pass** end-to-end (33 form Vitest + 13 dashboard Vitest + 14 Cargo).
    `pdfmake`. Validates input with zod, runs `gradeScorecard`, builds
    a `TDocumentDefinitions` with score header, organization /
    respondent block, 16-row item table, and readiness-flag list.
-
-### High priority — REMAINING
-
-- **Tera templates.** `assessment.html.tera` (six-step wizard with step
-  partials), `report.html.tera`, `dashboard.html.tera` (HTMX-driven
-  filter / sort).
 
 ### Medium priority
 

@@ -28,7 +28,8 @@ export interface WeightLossResult {
 }
 
 export interface ComponentResult {
-  score: number;
+  /** null while the answers for this step are missing. */
+  score: number | null;
   estimated: boolean;
   rule: FiredRule | null;
 }
@@ -37,10 +38,13 @@ export interface MustResult {
   bmi: number | null;
   adjustedWeightKg: number | null;
   weightLossPercent: number | null;
-  bmiScore: number;
-  weightLossScore: number;
-  acuteDiseaseScore: number;
-  total: number;
+  bmiScore: number | null;
+  weightLossScore: number | null;
+  acuteDiseaseScore: number | null;
+  /** null until all three steps are scored. */
+  total: number | null;
+  /** Sum of the steps scored so far. */
+  minimumTotal: number;
   risk: MustRisk;
   estimated: boolean;
   firedRules: FiredRule[];
@@ -140,7 +144,7 @@ export function scoreMustBmi(a: AnthropometrySection, bmi: number | null): Compo
   }
 
   const muac = num(a.midUpperArmCircumferenceAsCm);
-  if (muac === null) return { score: 0, estimated: true, rule: null };
+  if (muac === null) return { score: null, estimated: false, rule: null };
   if (muac < 20.0) {
     return {
       score: 2,
@@ -207,7 +211,10 @@ export function scoreMustWeightLoss(
         )
       };
     }
-    return { score: 0, estimated: true, rule: null };
+    // Clothes or jewellery no looser is the MUST subjective criterion for no loss.
+    return a.clothesOrJewelleryLooser === 'no'
+      ? { score: 0, estimated: true, rule: null }
+      : { score: null, estimated: false, rule: null };
   }
 
   if (a.weightLossIsIntentional === 'yes') {
@@ -274,7 +281,7 @@ export function scoreMustWeightLoss(
 
 /** MUST step 3 — acute disease effect. Both conditions must hold. */
 export function scoreMustAcuteDisease(s: ScreeningSection): {
-  score: number;
+  score: number | null;
   rule: FiredRule | null;
 } {
   if (s.acutelyIll === 'yes' && s.noNutritionalIntakeOver5Days === 'yes') {
@@ -291,7 +298,9 @@ export function scoreMustAcuteDisease(s: ScreeningSection): {
       )
     };
   }
-  return { score: 0, rule: null };
+  // One "no" settles this step; otherwise an answer is still missing.
+  const answered = s.acutelyIll === 'no' || s.noNutritionalIntakeOver5Days === 'no';
+  return { score: answered ? 0 : null, rule: null };
 }
 
 /** Map a MUST total to its BAPEN risk category. */
@@ -299,6 +308,23 @@ export function mustRiskCategory(total: number): MustRisk {
   if (total === 0) return 'low';
   if (total === 1) return 'medium';
   return 'high';
+}
+
+/**
+ * Whether body mass index is settled for the other instruments: measured, or a
+ * mid-upper-arm circumference of 23.5 cm or more, which suggests it is above 20.
+ */
+export function bmiSettled(a: AnthropometrySection, must: Pick<MustResult, 'bmi'>): boolean {
+  const muac = num(a.midUpperArmCircumferenceAsCm);
+  return must.bmi !== null || (muac !== null && muac >= 23.5);
+}
+
+/** Whether weight loss is settled: measured, or clothes and jewellery are no looser. */
+export function weightLossSettled(
+  a: AnthropometrySection,
+  must: Pick<MustResult, 'weightLossPercent'>
+): boolean {
+  return must.weightLossPercent !== null || a.clothesOrJewelleryLooser === 'no';
 }
 
 /** Compute the whole MUST result for an assessment. */
@@ -341,7 +367,9 @@ export function scoreMust(data: DieticAssessment): MustResult {
     );
   }
 
-  const total = bmiPart.score + weightLossPart.score + acutePart.score;
+  const scores = [bmiPart.score, weightLossPart.score, acutePart.score];
+  const minimumTotal = scores.reduce<number>((sum, score) => sum + (score ?? 0), 0);
+  const total = scores.includes(null) ? null : minimumTotal;
   const estimated =
     bmiPart.estimated ||
     weightLossPart.estimated ||
@@ -357,7 +385,9 @@ export function scoreMust(data: DieticAssessment): MustResult {
     weightLossScore: weightLossPart.score,
     acuteDiseaseScore: acutePart.score,
     total,
-    risk: mustRiskCategory(total),
+    minimumTotal,
+    // The answers so far can already show a raised risk, but not a low one.
+    risk: total === null && minimumTotal === 0 ? '' : mustRiskCategory(minimumTotal),
     estimated,
     firedRules
   };

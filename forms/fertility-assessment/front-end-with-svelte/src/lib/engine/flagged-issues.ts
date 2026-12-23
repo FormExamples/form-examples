@@ -7,6 +7,7 @@
 
 import type { AssessmentData, AdditionalFlag, FlagPriority } from './types';
 import { calculateAge } from './utils';
+import { missingConcernAnswers } from './rules';
 
 export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
   const flags: AdditionalFlag[] = [];
@@ -18,7 +19,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       id: 'FLAG-AGE-001',
       category: 'Age',
       message: `Female partner age ${femaleAge} — significant age-related fertility decline; urgent specialist referral.`,
-      priority: 'urgent'
+      priority: 'critical'
     });
   } else if (femaleAge !== null && femaleAge >= 36) {
     flags.push({
@@ -51,7 +52,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
   }
 
   // ─── Ovarian reserve ──────────────────────────────────────
-  if (data.hormoneProfile.amh !== null && data.hormoneProfile.amh < 5.4) {
+  if (data.hormoneProfile.amh !== null && data.hormoneProfile.amh <= 5.4) {
     flags.push({
       id: 'FLAG-OR-001',
       category: 'Ovarian Reserve',
@@ -71,7 +72,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
 
   if (
     data.investigations.antralFollicleCount !== null &&
-    data.investigations.antralFollicleCount < 7
+    data.investigations.antralFollicleCount <= 4
   ) {
     flags.push({
       id: 'FLAG-OR-003',
@@ -128,7 +129,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
         id: 'FLAG-SEM-001',
         category: 'Semen Analysis',
         message: `Severe oligozoospermia (${c} million/mL) — likely ICSI indicated.`,
-        priority: 'urgent'
+        priority: 'critical'
       });
     } else if (c !== null && c < 16) {
       flags.push({
@@ -319,8 +320,19 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
     });
   }
 
-  // Sort: urgent > high > medium > low
-  const priorityOrder: Record<FlagPriority, number> = { urgent: 0, high: 1, medium: 2, low: 3 };
+  // ─── Completeness ─────────────────────────────────────────
+  const missing = missingConcernAnswers(data);
+  if (missing.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Completeness',
+      message: `Assessment incomplete - not answered: ${missing.join(', ')}`,
+      priority: 'low'
+    });
+  }
+
+  // Sort: critical > high > medium > low
+  const priorityOrder: Record<FlagPriority, number> = { critical: 0, high: 1, medium: 2, low: 3 };
   flags.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
 
   return flags;

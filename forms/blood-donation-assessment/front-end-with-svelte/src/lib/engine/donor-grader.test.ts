@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { calculateDonorGrade, gradeDonor } from './donor-grader';
 import { detectAdditionalFlags } from './flagged-issues';
 import { dsgRules } from './donor-rules';
+import { eligibilityLabel } from './utils';
 import type { AssessmentData } from './types';
 
 /**
@@ -18,7 +19,7 @@ function eligibleDonor(): AssessmentData {
       weight: 80,
       height: 180,
       donorType: 'regular',
-      lastDonationDate: ''
+      lastDonationDate: '2025-01-10'
     },
     generalHealth: {
       feelingWellToday: 'yes',
@@ -137,6 +138,38 @@ describe('Blood Donation Grading Engine', () => {
   });
 });
 
+describe('Incomplete screening', () => {
+  it('withholds eligibility while one screening question is unanswered', () => {
+    const d = eligibleDonor();
+    d.medicalHistory.hivPositive = '';
+    const result = calculateDonorGrade(d);
+    expect(result.eligibilityStatus).toBe('');
+    expect(result.provisional).toBe(false);
+    expect(eligibilityLabel(result.eligibilityStatus)).toBe('Incomplete');
+    const flag = result.additionalFlags.find((f) => f.id === 'FLAG-INCOMPLETE-001');
+    expect(flag?.message).toBe(
+      'Assessment incomplete - screening questions not answered: Medical History (1)'
+    );
+  });
+
+  it('reports a temporary deferral as provisional while questions are unanswered', () => {
+    const d = eligibleDonor();
+    d.medicalHistory.hivPositive = '';
+    d.vitalSigns.hemoglobin = 12.0;
+    const result = calculateDonorGrade(d);
+    expect(result.eligibilityStatus).toBe('temporarily-deferred');
+    expect(result.provisional).toBe(true);
+  });
+
+  it('does not need the pregnancy answers for a male donor', () => {
+    const d = eligibleDonor();
+    d.pregnancyTransfusion.currentlyPregnant = '';
+    expect(calculateDonorGrade(d).eligibilityStatus).toBe('eligible');
+    d.donorDemographics.sex = 'female';
+    expect(calculateDonorGrade(d).eligibilityStatus).toBe('');
+  });
+});
+
 describe('Blood Donation Flagged Issues Detection', () => {
   it('returns no flags for a fully-clear donor', () => {
     expect(detectAdditionalFlags(eligibleDonor())).toHaveLength(0);
@@ -155,7 +188,7 @@ describe('Blood Donation Flagged Issues Detection', () => {
     const flags = detectAdditionalFlags(d);
     const f = flags.find((x) => x.id === 'FLAG-MED-INF-001');
     expect(f).toBeDefined();
-    expect(f?.priority).toBe('urgent');
+    expect(f?.priority).toBe('critical');
   });
 
   it('sorts flags by priority (urgent first)', () => {
@@ -163,7 +196,7 @@ describe('Blood Donation Flagged Issues Detection', () => {
     d.medicalHistory.diabetesOnInsulin = 'yes'; // medium
     d.generalHealth.feelingFaintOrUnwell = 'yes'; // urgent
     const priorities = detectAdditionalFlags(d).map((f) => f.priority);
-    const order = { urgent: 0, high: 1, medium: 2, low: 3 };
+    const order = { critical: 0, high: 1, medium: 2, low: 3 };
     const sorted = [...priorities].sort((a, b) => order[a] - order[b]);
     expect(priorities).toEqual(sorted);
   });

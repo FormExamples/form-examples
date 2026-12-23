@@ -306,7 +306,7 @@ COMMENT ON COLUMN corrected_calcium_calculator.corrected_calcium_calculator.symp
 
 -- Computed corrected-calcium result. Stores the albumin-adjusted corrected
 -- calcium value and its classification against the adult reference range
--- (hypocalcaemia / normal / hypercalcaemia / unknown), 1:1 with the parent
+-- (hypocalcaemia / normal / hypercalcaemia), 1:1 with the parent
 -- calculation record.
 
 CREATE TABLE corrected_calcium_calculator.corrected_calcium_calculator_grade (
@@ -344,7 +344,7 @@ COMMENT ON COLUMN corrected_calcium_calculator.corrected_calcium_calculator_grad
 COMMENT ON COLUMN corrected_calcium_calculator.corrected_calcium_calculator_grade.corrected_calcium_mmol_l IS
     'Albumin-adjusted corrected calcium in mmol/L (null when either input is missing).';
 COMMENT ON COLUMN corrected_calcium_calculator.corrected_calcium_calculator_grade.classification IS
-    'Classification against the adult reference range 2.20-2.60 mmol/L: hypocalcaemia, normal, hypercalcaemia, or unknown.';
+    'Classification against the adult reference range 2.20-2.60 mmol/L: hypocalcaemia, normal, or hypercalcaemia. Empty while an answer it needs is missing. Rows stored before 2026-12-23 may hold unknown.';
 COMMENT ON COLUMN corrected_calcium_calculator.corrected_calcium_calculator_grade.graded_at IS
     'Timestamp when the engine last computed the result.';
 
@@ -403,7 +403,7 @@ COMMENT ON COLUMN corrected_calcium_calculator.corrected_calcium_calculator_grad
 COMMENT ON COLUMN corrected_calcium_calculator.corrected_calcium_calculator_grade_rule.instrument IS
     'Instrument the rule belongs to: correction, classification, severity, or composite.';
 COMMENT ON COLUMN corrected_calcium_calculator.corrected_calcium_calculator_grade_rule.band IS
-    'Classification band contributed by this rule: hypocalcaemia, normal, hypercalcaemia, or unknown.';
+    'Classification band contributed by this rule: hypocalcaemia, normal, or hypercalcaemia. Empty while an answer it needs is missing. Rows stored before 2026-12-23 may hold unknown.';
 COMMENT ON COLUMN corrected_calcium_calculator.corrected_calcium_calculator_grade_rule.category IS
     'Subject category (e.g. reference-range, severity-threshold, missing-input).';
 COMMENT ON COLUMN corrected_calcium_calculator.corrected_calcium_calculator_grade_rule.description IS

@@ -1721,11 +1721,15 @@ components:
           - no-handicap
           - mild-moderate
           - significant
-          description: 'Hearing handicap classification: no-handicap, mild-moderate, or significant.'
+          - ''
+          description: 'Hearing handicap classification: no-handicap, mild-moderate, or significant. Empty
+            while an answer it needs is missing.'
         hhiesTotalScore:
-          type: integer
+          type:
+          - integer
+          - 'null'
           format: int32
-          description: Total HHIE-S score (0-40).
+          description: Total HHIE-S score (0-40). Null while an answer it needs is missing.
         hearingAidCandidacy:
           type: string
           enum:
@@ -1764,7 +1768,6 @@ components:
       - updatedAt
       - assessmentId
       - handicapLevel
-      - hhiesTotalScore
       - hearingAidCandidacy
       - leftEarRecommendation
       - rightEarRecommendation

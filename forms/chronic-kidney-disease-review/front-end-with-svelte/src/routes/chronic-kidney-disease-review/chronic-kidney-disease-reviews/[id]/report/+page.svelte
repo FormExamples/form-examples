@@ -8,7 +8,9 @@
     gfrCategoryColor,
     albuminuriaCategoryLabel,
     albuminuriaCategoryColor,
-    kdigoRiskZoneLabel,
+    bpStatusText,
+    bpTargetText,
+    zoneText,
     kdigoRiskZoneColor,
     reviewStatusLabel,
     reviewStatusColor,
@@ -60,13 +62,6 @@
   const documentedCount = $derived(
     result ? result.componentStatuses.filter((c) => c.documented).length : 0
   );
-  const bpNote = $derived(
-    result === null || result.bloodPressureAtTarget === null
-      ? 'blood pressure not recorded'
-      : result.bloodPressureAtTarget
-        ? 'recorded blood pressure at target'
-        : 'recorded blood pressure above target'
-  );
 </script>
 
 {#if result}
@@ -95,7 +90,7 @@
     <div class="mb-6 grid gap-4 sm:grid-cols-2">
       <div class="rounded-xl border-2 p-6 text-center {kdigoRiskZoneColor(result.kdigoRiskZone)}">
         <div class="text-3xl font-bold">
-          KDIGO {kdigoRiskZoneLabel(result.kdigoRiskZone)}
+          KDIGO: {zoneText(result)}
         </div>
         <div class="mt-2 text-sm font-semibold">
           G-stage {gfrCategoryLabel(result.gfrCategory)} · A-stage {albuminuriaCategoryLabel(
@@ -131,15 +126,9 @@
     <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
       <h2 class="mb-2 text-lg font-bold text-base-content">Blood-pressure target</h2>
       <p class="text-sm text-base-content/80">
-        {#if result.bloodPressureTarget}
-          Target
-          <strong>
-            {result.bloodPressureTarget.systolic}/{result.bloodPressureTarget.diastolic}
-          </strong>
-          mmHg — {bpNote}.
-        {:else}
-          No blood-pressure target derived.
-        {/if}
+        Target <strong>{bpTargetText(result.bloodPressureTarget)}</strong> — {bpStatusText(
+          result.bloodPressureAtTarget
+        )}.
       </p>
     </div>
 
@@ -152,7 +141,7 @@
           to determine the risk zone.
         {:else if result.kdigoRiskZone === 'very-high'}
           The KDIGO risk zone is <strong>very high</strong>. Consider or arrange nephrology referral
-          and increase monitoring frequency per NICE NG203.
+          and increase monitoring frequency.
         {:else if result.kdigoRiskZone === 'high'}
           The KDIGO risk zone is <strong>high</strong>. Optimise management and monitor more
           frequently per NICE NG203.
@@ -161,6 +150,9 @@
           risk-factor management.
         {:else}
           The KDIGO risk zone is <strong>low</strong>. Continue routine annual review.
+        {/if}
+        {#if result.kdigoRiskZoneProvisional && result.kdigoRiskZone !== 'very-high'}
+          The eGFR or the urine ACR is missing, so the risk zone may be higher.
         {/if}
         {#if result.reviewStatus === 'complete'}
           All {result.componentStatuses.length} review bundle items are recorded.

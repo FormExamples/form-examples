@@ -450,3 +450,13 @@ export function ruleById(id: string): SafetyRule | undefined {
 
 /** Re-exported for callers that wish to evaluate a single answer directly. */
 export type { AssessmentData };
+
+/** Checklist rules with no answer yet, grouped by category: "Fire Safety WS-025, WS-028". */
+export function unansweredChecklistItems(data: AssessmentData): string[] {
+  const groups = new Map<string, string[]>();
+  for (const rule of safetyRules) {
+    if (rule.evaluate(data) !== 0) continue;
+    groups.set(rule.category, [...(groups.get(rule.category) ?? []), rule.id]);
+  }
+  return [...groups].map(([category, ids]) => `${category} ${ids.join(', ')}`);
+}

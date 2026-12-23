@@ -26,8 +26,8 @@ score of 0-7. When endoscopy has been performed, two endoscopic parameters —
 diagnosis (0/1/2) and stigmata of recent haemorrhage (0/2) — extend it to a full
 (post-endoscopy) score of 0-11, banded low (≤ 2), intermediate (3-4), or high
 (≥ 5). Without endoscopy the clinical score stands and the band is reported
-`clinical-only` (except a clinical 0, reported `low`). Missing numeric inputs
-score 0 and raise a completeness flag. Tests in `rockall-grader.test.ts`.
+`clinical-only` (except a clinical 0, reported `low`). A low band
+is withheld until every scored item is answered. Tests in `rockall-grader.test.ts`.
 
 ## Stack
 

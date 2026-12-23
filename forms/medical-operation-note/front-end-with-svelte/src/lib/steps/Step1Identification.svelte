@@ -16,67 +16,66 @@
         aria-invalid={store.errors['step-1-hospital'] ? 'true' : undefined}
       />
     </Field>
-    <Field
-      label="Theatre / OR number"
-      inputId="step-1-theatre-number"
-      error={store.errors['step-1-theatre-number']}
-    >
-      <TextInput
-        id="step-1-theatre-number"
-        label="Theatre / OR number"
-        bind:value={store.data.operation.theatreNumber}
-        aria-invalid={store.errors['step-1-theatre-number'] ? 'true' : undefined}
-      />
+    <Field label="Theatre / OR number">
+      <TextInput label="Theatre / OR number" bind:value={store.data.operation.theatreNumber} />
     </Field>
     <Field label="List type">
       <Select label="List type" bind:value={store.data.operation.listType}>
-        <option value="">—</option>
-        <option value="elective">Elective</option>
-        <option value="cepod">CEPOD / emergency</option>
-        <option value="trauma">Trauma</option>
-        <option value="obstetric">Obstetric</option>
-        <option value="day-case">Day case</option>
-        <option value="endoscopy">Endoscopy</option>
+        <option value="">—</option><option value="elective">Elective</option><option value="cepod">
+          CEPOD / emergency list
+        </option><option value="trauma">Trauma</option><option value="obstetric">
+          Obstetric
+        </option><option value="day-case">Day case</option><option value="endoscopy">
+          Endoscopy
+        </option>
       </Select>
     </Field>
-    <Field label="Case start (date / time)">
+    <Field label="Operation date">
       <input
         class="text-input"
-        type="datetime-local"
-        aria-label="Case start (date / time)"
-        bind:value={store.data.operation.caseStartAt}
+        type="date"
+        aria-label="Operation date"
+        bind:value={store.data.operation.operationDate}
+      />
+    </Field>
+    <Field label="Case start time">
+      <input
+        class="text-input"
+        type="time"
+        aria-label="Case start time"
+        bind:value={store.data.operation.caseStartTime}
       />
     </Field>
     <Field label="Anaesthesia start">
       <input
         class="text-input"
-        type="datetime-local"
+        type="time"
         aria-label="Anaesthesia start"
-        bind:value={store.data.operation.anaesthesiaStartAt}
+        bind:value={store.data.operation.anaesthesiaStartTime}
       />
     </Field>
     <Field label="Knife to skin">
       <input
         class="text-input"
-        type="datetime-local"
+        type="time"
         aria-label="Knife to skin"
-        bind:value={store.data.operation.knifeToSkinAt}
+        bind:value={store.data.operation.knifeToSkinTime}
       />
     </Field>
     <Field label="End of surgery">
       <input
         class="text-input"
-        type="datetime-local"
+        type="time"
         aria-label="End of surgery"
-        bind:value={store.data.operation.endOfSurgeryAt}
+        bind:value={store.data.operation.endOfSurgeryTime}
       />
     </Field>
-    <Field label="Case end">
+    <Field label="Case end time">
       <input
         class="text-input"
-        type="datetime-local"
-        aria-label="Case end"
-        bind:value={store.data.operation.caseEndAt}
+        type="time"
+        aria-label="Case end time"
+        bind:value={store.data.operation.caseEndTime}
       />
     </Field>
   </div>

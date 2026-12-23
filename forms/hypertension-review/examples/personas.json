@@ -1,7 +1,7 @@
 {
   "engine": "front-end-with-html",
   "graderHint": "review",
-  "note": "Realistic filled-in states in the hypertension-review scoring engine's shape. Graded on blood-pressure control against the NICE NG136 target: within target -> controlled; above target -> uncontrolled; clinic >=180/120 -> severe-uncontrolled; plus the derived hypertension stage. The auto-discovered classifyControl needs a second target argument and the full review stamps a live timestamp, so graderHint pins the deterministic state-taking computeControlStatus. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`. graderHint re-pinned 2026-09-03 from \"computeControlStatus\" to \"review\", the composite that form-app.js actually calls at submit (the earlier hint pinned a sub-axis result).",
+  "note": "Realistic filled-in states in the hypertension-review scoring engine's shape. Graded on blood-pressure control against the NICE NG136 target: below target -> controlled; at or above target -> uncontrolled; clinic >=180/120 -> severe-uncontrolled; plus the derived hypertension stage. The auto-discovered classifyControl needs a second target argument and the full review stamps a live timestamp, so graderHint pins the deterministic state-taking computeControlStatus. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`. graderHint re-pinned 2026-09-03 from \"computeControlStatus\" to \"review\", the composite that form-app.js actually calls at submit (the earlier hint pinned a sub-axis result).",
   "personas": [
     {
       "name": "controlled",
@@ -15,7 +15,7 @@
         },
         "identification": {
           "patientIdentifier": "",
-          "ageBand": "50-64",
+          "ageBand": "40-59",
           "sex": "female",
           "ethnicity": "white"
         },
@@ -80,7 +80,7 @@
               "systolic": 135,
               "diastolic": 85
             },
-            "group": "Age < 80, no qualifying comorbidity"
+            "group": "Age under 80"
           },
           "primarySource": "home",
           "hypertensionStage": "none"
@@ -132,7 +132,7 @@
           {
             "id": "R-TARGET-01",
             "category": "target",
-            "description": "Target group: Age < 80, no qualifying comorbidity — clinic 140/90, home 135/85 mmHg"
+            "description": "Target group: Age under 80 — clinic 140/90, home 135/85 mmHg"
           },
           {
             "id": "R-CONTROL-01",
@@ -165,7 +165,7 @@
         },
         "identification": {
           "patientIdentifier": "",
-          "ageBand": "50-64",
+          "ageBand": "40-59",
           "sex": "male",
           "ethnicity": "african"
         },
@@ -230,7 +230,7 @@
               "systolic": 135,
               "diastolic": 85
             },
-            "group": "Age < 80, no qualifying comorbidity"
+            "group": "Age under 80"
           },
           "primarySource": "home",
           "hypertensionStage": "stage-1"
@@ -282,7 +282,7 @@
           {
             "id": "R-TARGET-01",
             "category": "target",
-            "description": "Target group: Age < 80, no qualifying comorbidity — clinic 140/90, home 135/85 mmHg"
+            "description": "Target group: Age under 80 — clinic 140/90, home 135/85 mmHg"
           },
           {
             "id": "R-CONTROL-01",
@@ -305,7 +305,7 @@
             "id": "F-UNCONTROLLED-BP-001",
             "category": "uncontrolled-bp",
             "priority": "high",
-            "description": "Blood pressure is above the applicable NICE target",
+            "description": "Blood pressure is at or above the applicable NICE target",
             "suggestedAction": "Review adherence and step up antihypertensive medication per NICE NG136; arrange follow-up."
           }
         ]
@@ -323,7 +323,7 @@
         },
         "identification": {
           "patientIdentifier": "",
-          "ageBand": "65-79",
+          "ageBand": "60-79",
           "sex": "male",
           "ethnicity": "south-asian"
         },
@@ -381,14 +381,14 @@
           "controlClass": "severe-uncontrolled",
           "bpTarget": {
             "clinic": {
-              "systolic": 130,
-              "diastolic": 80
+              "systolic": 140,
+              "diastolic": 90
             },
             "home": {
-              "systolic": 125,
-              "diastolic": 75
+              "systolic": 135,
+              "diastolic": 85
             },
-            "group": "CKD with type 2 diabetes"
+            "group": "Age under 80, CKD with ACR under 70 mg/mmol"
           },
           "primarySource": "home",
           "hypertensionStage": "stage-3-severe"
@@ -440,7 +440,7 @@
           {
             "id": "R-TARGET-01",
             "category": "target",
-            "description": "Target group: CKD with type 2 diabetes — clinic 130/80, home 125/75 mmHg"
+            "description": "Target group: Age under 80, CKD with ACR under 70 mg/mmol — clinic 140/90, home 135/85 mmHg"
           },
           {
             "id": "R-CONTROL-01",
@@ -472,6 +472,795 @@
             "priority": "medium",
             "description": "Poor self-reported medication adherence",
             "suggestedAction": "Explore barriers to adherence and tolerability; consider simplifying the regimen or switching agents."
+          }
+        ]
+      }
+    },
+    {
+      "name": "nice-140-90-is-not-controlled",
+      "description": "Reference case, NICE NG136 1.4.20: under 80 the clinic target is below 140/90. Clinic 140/90 with no home reading is uncontrolled and stage 1.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "gp",
+          "reviewedAt": "",
+          "practiceSite": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "40-59",
+          "sex": "female",
+          "ethnicity": "white"
+        },
+        "diagnosis": {
+          "diagnosisDate": "",
+          "type2Diabetes": "no",
+          "chronicKidneyDisease": "no",
+          "establishedCvd": "no",
+          "atrialFibrillation": "no"
+        },
+        "clinicBp": {
+          "clinicSystolic": 140,
+          "clinicDiastolic": 90,
+          "posturalDrop": "no"
+        },
+        "homeBp": {
+          "homeSystolic": null,
+          "homeDiastolic": null,
+          "monitoringMethod": "clinic-only"
+        },
+        "medication": {
+          "antihypertensiveAgents": 1,
+          "adherence": "good",
+          "sideEffects": "none"
+        },
+        "cardiovascularRisk": {
+          "qriskPercent": 9,
+          "smokingStatus": "never",
+          "statinTherapy": "yes"
+        },
+        "bloods": {
+          "serumCreatinine": 74,
+          "egfr": 82,
+          "serumPotassium": 4.2,
+          "hba1c": 38,
+          "totalCholesterol": 4.4,
+          "hdlCholesterol": 1.6
+        },
+        "urine": {
+          "urineAcr": 1.2
+        },
+        "lifestyle": {
+          "bmi": 26,
+          "lifestyleAdvice": "reinforced"
+        },
+        "complications": {
+          "complications": "none"
+        },
+        "summary": {
+          "reviewContext": ""
+        }
+      },
+      "expected": {
+        "controlStatus": {
+          "controlClass": "uncontrolled",
+          "bpTarget": {
+            "clinic": {
+              "systolic": 140,
+              "diastolic": 90
+            },
+            "home": {
+              "systolic": 135,
+              "diastolic": 85
+            },
+            "group": "Age under 80"
+          },
+          "primarySource": "clinic",
+          "hypertensionStage": "stage-1"
+        },
+        "reviewStatus": "complete",
+        "componentStatuses": [
+          {
+            "component": "blood-pressure",
+            "label": "Blood pressure (clinic or home/ambulatory)",
+            "documented": true
+          },
+          {
+            "component": "medication-adherence",
+            "label": "Medication and adherence",
+            "documented": true
+          },
+          {
+            "component": "cardiovascular-risk",
+            "label": "Cardiovascular risk (QRISK)",
+            "documented": true
+          },
+          {
+            "component": "renal-bloods",
+            "label": "U&E (creatinine / eGFR / potassium)",
+            "documented": true
+          },
+          {
+            "component": "hba1c",
+            "label": "HbA1c",
+            "documented": true
+          },
+          {
+            "component": "lipids",
+            "label": "Lipids (total / HDL cholesterol)",
+            "documented": true
+          },
+          {
+            "component": "urine-acr",
+            "label": "Urine albumin:creatinine ratio (ACR)",
+            "documented": true
+          },
+          {
+            "component": "lifestyle",
+            "label": "Lifestyle (smoking / BMI / advice)",
+            "documented": true
+          }
+        ],
+        "firedRules": [
+          {
+            "id": "R-TARGET-01",
+            "category": "target",
+            "description": "Target group: Age under 80 — clinic 140/90, home 135/85 mmHg"
+          },
+          {
+            "id": "R-CONTROL-01",
+            "category": "control",
+            "description": "Control classified Uncontrolled against the clinic reading"
+          },
+          {
+            "id": "R-STAGE-01",
+            "category": "stage",
+            "description": "Hypertension stage: Stage 1"
+          },
+          {
+            "id": "R-COMPLETENESS-01",
+            "category": "completeness",
+            "description": "All 8 review components documented — review complete"
+          }
+        ],
+        "flags": [
+          {
+            "id": "F-UNCONTROLLED-BP-001",
+            "category": "uncontrolled-bp",
+            "priority": "high",
+            "description": "Blood pressure is at or above the applicable NICE target",
+            "suggestedAction": "Review adherence and step up antihypertensive medication per NICE NG136; arrange follow-up."
+          }
+        ]
+      }
+    },
+    {
+      "name": "nice-age-80-diabetes-146-86-controlled",
+      "description": "Reference case, NICE NG136 table 2: at 80 and over, with type 2 diabetes, the clinic target is below 150/90. Clinic 146/86 is controlled, though the reading is in the stage 1 range.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "gp",
+          "reviewedAt": "",
+          "practiceSite": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": ">=80",
+          "sex": "female",
+          "ethnicity": "white"
+        },
+        "diagnosis": {
+          "diagnosisDate": "",
+          "type2Diabetes": "yes",
+          "chronicKidneyDisease": "no",
+          "establishedCvd": "no",
+          "atrialFibrillation": "no"
+        },
+        "clinicBp": {
+          "clinicSystolic": 146,
+          "clinicDiastolic": 86,
+          "posturalDrop": "no"
+        },
+        "homeBp": {
+          "homeSystolic": null,
+          "homeDiastolic": null,
+          "monitoringMethod": "clinic-only"
+        },
+        "medication": {
+          "antihypertensiveAgents": 1,
+          "adherence": "good",
+          "sideEffects": "none"
+        },
+        "cardiovascularRisk": {
+          "qriskPercent": 9,
+          "smokingStatus": "never",
+          "statinTherapy": "yes"
+        },
+        "bloods": {
+          "serumCreatinine": 74,
+          "egfr": 82,
+          "serumPotassium": 4.2,
+          "hba1c": 38,
+          "totalCholesterol": 4.4,
+          "hdlCholesterol": 1.6
+        },
+        "urine": {
+          "urineAcr": 1.2
+        },
+        "lifestyle": {
+          "bmi": 26,
+          "lifestyleAdvice": "reinforced"
+        },
+        "complications": {
+          "complications": "none"
+        },
+        "summary": {
+          "reviewContext": ""
+        }
+      },
+      "expected": {
+        "controlStatus": {
+          "controlClass": "controlled",
+          "bpTarget": {
+            "clinic": {
+              "systolic": 150,
+              "diastolic": 90
+            },
+            "home": {
+              "systolic": 145,
+              "diastolic": 85
+            },
+            "group": "Age 80 and over"
+          },
+          "primarySource": "clinic",
+          "hypertensionStage": "stage-1"
+        },
+        "reviewStatus": "complete",
+        "componentStatuses": [
+          {
+            "component": "blood-pressure",
+            "label": "Blood pressure (clinic or home/ambulatory)",
+            "documented": true
+          },
+          {
+            "component": "medication-adherence",
+            "label": "Medication and adherence",
+            "documented": true
+          },
+          {
+            "component": "cardiovascular-risk",
+            "label": "Cardiovascular risk (QRISK)",
+            "documented": true
+          },
+          {
+            "component": "renal-bloods",
+            "label": "U&E (creatinine / eGFR / potassium)",
+            "documented": true
+          },
+          {
+            "component": "hba1c",
+            "label": "HbA1c",
+            "documented": true
+          },
+          {
+            "component": "lipids",
+            "label": "Lipids (total / HDL cholesterol)",
+            "documented": true
+          },
+          {
+            "component": "urine-acr",
+            "label": "Urine albumin:creatinine ratio (ACR)",
+            "documented": true
+          },
+          {
+            "component": "lifestyle",
+            "label": "Lifestyle (smoking / BMI / advice)",
+            "documented": true
+          }
+        ],
+        "firedRules": [
+          {
+            "id": "R-TARGET-01",
+            "category": "target",
+            "description": "Target group: Age 80 and over — clinic 150/90, home 145/85 mmHg"
+          },
+          {
+            "id": "R-CONTROL-01",
+            "category": "control",
+            "description": "Control classified Controlled against the clinic reading"
+          },
+          {
+            "id": "R-STAGE-01",
+            "category": "stage",
+            "description": "Hypertension stage: Stage 1"
+          },
+          {
+            "id": "R-COMPLETENESS-01",
+            "category": "completeness",
+            "description": "All 8 review components documented — review complete"
+          }
+        ],
+        "flags": []
+      }
+    },
+    {
+      "name": "severe-systolic-only",
+      "description": "Partly answered: clinic systolic 190 with no diastolic. One value is enough for the severe class, stage 3 and the same-day flag.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "gp",
+          "reviewedAt": "",
+          "practiceSite": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "40-59",
+          "sex": "female",
+          "ethnicity": "white"
+        },
+        "diagnosis": {
+          "diagnosisDate": "",
+          "type2Diabetes": "no",
+          "chronicKidneyDisease": "no",
+          "establishedCvd": "no",
+          "atrialFibrillation": "no"
+        },
+        "clinicBp": {
+          "clinicSystolic": 190,
+          "clinicDiastolic": null,
+          "posturalDrop": "no"
+        },
+        "homeBp": {
+          "homeSystolic": null,
+          "homeDiastolic": null,
+          "monitoringMethod": ""
+        },
+        "medication": {
+          "antihypertensiveAgents": 1,
+          "adherence": "good",
+          "sideEffects": "none"
+        },
+        "cardiovascularRisk": {
+          "qriskPercent": 9,
+          "smokingStatus": "never",
+          "statinTherapy": "yes"
+        },
+        "bloods": {
+          "serumCreatinine": 74,
+          "egfr": 82,
+          "serumPotassium": 4.2,
+          "hba1c": 38,
+          "totalCholesterol": 4.4,
+          "hdlCholesterol": 1.6
+        },
+        "urine": {
+          "urineAcr": 1.2
+        },
+        "lifestyle": {
+          "bmi": 26,
+          "lifestyleAdvice": "reinforced"
+        },
+        "complications": {
+          "complications": "none"
+        },
+        "summary": {
+          "reviewContext": ""
+        }
+      },
+      "expected": {
+        "controlStatus": {
+          "controlClass": "severe-uncontrolled",
+          "bpTarget": {
+            "clinic": {
+              "systolic": 140,
+              "diastolic": 90
+            },
+            "home": {
+              "systolic": 135,
+              "diastolic": 85
+            },
+            "group": "Age under 80"
+          },
+          "primarySource": "clinic",
+          "hypertensionStage": "stage-3-severe"
+        },
+        "reviewStatus": "incomplete",
+        "componentStatuses": [
+          {
+            "component": "blood-pressure",
+            "label": "Blood pressure (clinic or home/ambulatory)",
+            "documented": false
+          },
+          {
+            "component": "medication-adherence",
+            "label": "Medication and adherence",
+            "documented": true
+          },
+          {
+            "component": "cardiovascular-risk",
+            "label": "Cardiovascular risk (QRISK)",
+            "documented": true
+          },
+          {
+            "component": "renal-bloods",
+            "label": "U&E (creatinine / eGFR / potassium)",
+            "documented": true
+          },
+          {
+            "component": "hba1c",
+            "label": "HbA1c",
+            "documented": true
+          },
+          {
+            "component": "lipids",
+            "label": "Lipids (total / HDL cholesterol)",
+            "documented": true
+          },
+          {
+            "component": "urine-acr",
+            "label": "Urine albumin:creatinine ratio (ACR)",
+            "documented": true
+          },
+          {
+            "component": "lifestyle",
+            "label": "Lifestyle (smoking / BMI / advice)",
+            "documented": true
+          }
+        ],
+        "firedRules": [
+          {
+            "id": "R-TARGET-01",
+            "category": "target",
+            "description": "Target group: Age under 80 — clinic 140/90, home 135/85 mmHg"
+          },
+          {
+            "id": "R-CONTROL-01",
+            "category": "control",
+            "description": "Control classified Severe uncontrolled against the clinic reading"
+          },
+          {
+            "id": "R-STAGE-01",
+            "category": "stage",
+            "description": "Hypertension stage: Stage 3 (severe)"
+          },
+          {
+            "id": "R-COMPLETENESS-01",
+            "category": "completeness",
+            "description": "No complete blood-pressure reading recorded — review incomplete"
+          }
+        ],
+        "flags": [
+          {
+            "id": "F-SEVERE-HYPERTENSION-001",
+            "category": "severe-hypertension",
+            "priority": "high",
+            "description": "Clinic blood pressure 190/? mmHg is >= 180/120",
+            "suggestedAction": "Arrange same-day clinical assessment; assess for accelerated hypertension and target-organ damage."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partial-systolic-below-target",
+      "description": "Partly answered: clinic systolic 132 with no diastolic. Neither the class nor the stage can be given.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "gp",
+          "reviewedAt": "",
+          "practiceSite": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "40-59",
+          "sex": "female",
+          "ethnicity": "white"
+        },
+        "diagnosis": {
+          "diagnosisDate": "",
+          "type2Diabetes": "no",
+          "chronicKidneyDisease": "no",
+          "establishedCvd": "no",
+          "atrialFibrillation": "no"
+        },
+        "clinicBp": {
+          "clinicSystolic": 132,
+          "clinicDiastolic": null,
+          "posturalDrop": "no"
+        },
+        "homeBp": {
+          "homeSystolic": null,
+          "homeDiastolic": null,
+          "monitoringMethod": ""
+        },
+        "medication": {
+          "antihypertensiveAgents": 1,
+          "adherence": "good",
+          "sideEffects": "none"
+        },
+        "cardiovascularRisk": {
+          "qriskPercent": 9,
+          "smokingStatus": "never",
+          "statinTherapy": "yes"
+        },
+        "bloods": {
+          "serumCreatinine": 74,
+          "egfr": 82,
+          "serumPotassium": 4.2,
+          "hba1c": 38,
+          "totalCholesterol": 4.4,
+          "hdlCholesterol": 1.6
+        },
+        "urine": {
+          "urineAcr": 1.2
+        },
+        "lifestyle": {
+          "bmi": 26,
+          "lifestyleAdvice": "reinforced"
+        },
+        "complications": {
+          "complications": "none"
+        },
+        "summary": {
+          "reviewContext": ""
+        }
+      },
+      "expected": {
+        "controlStatus": {
+          "controlClass": "",
+          "bpTarget": {
+            "clinic": {
+              "systolic": 140,
+              "diastolic": 90
+            },
+            "home": {
+              "systolic": 135,
+              "diastolic": 85
+            },
+            "group": "Age under 80"
+          },
+          "primarySource": "clinic",
+          "hypertensionStage": ""
+        },
+        "reviewStatus": "incomplete",
+        "componentStatuses": [
+          {
+            "component": "blood-pressure",
+            "label": "Blood pressure (clinic or home/ambulatory)",
+            "documented": false
+          },
+          {
+            "component": "medication-adherence",
+            "label": "Medication and adherence",
+            "documented": true
+          },
+          {
+            "component": "cardiovascular-risk",
+            "label": "Cardiovascular risk (QRISK)",
+            "documented": true
+          },
+          {
+            "component": "renal-bloods",
+            "label": "U&E (creatinine / eGFR / potassium)",
+            "documented": true
+          },
+          {
+            "component": "hba1c",
+            "label": "HbA1c",
+            "documented": true
+          },
+          {
+            "component": "lipids",
+            "label": "Lipids (total / HDL cholesterol)",
+            "documented": true
+          },
+          {
+            "component": "urine-acr",
+            "label": "Urine albumin:creatinine ratio (ACR)",
+            "documented": true
+          },
+          {
+            "component": "lifestyle",
+            "label": "Lifestyle (smoking / BMI / advice)",
+            "documented": true
+          }
+        ],
+        "firedRules": [
+          {
+            "id": "R-TARGET-01",
+            "category": "target",
+            "description": "Target group: Age under 80 — clinic 140/90, home 135/85 mmHg"
+          },
+          {
+            "id": "R-CONTROL-01",
+            "category": "control",
+            "description": "Control not classified — a blood pressure value, or an answer that sets the target, is missing"
+          },
+          {
+            "id": "R-STAGE-01",
+            "category": "stage",
+            "description": "Hypertension stage: Incomplete"
+          },
+          {
+            "id": "R-COMPLETENESS-01",
+            "category": "completeness",
+            "description": "No complete blood-pressure reading recorded — review incomplete"
+          }
+        ],
+        "flags": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete",
+            "priority": "medium",
+            "description": "Control cannot be classified; not recorded: a complete blood pressure reading",
+            "suggestedAction": "Record the missing items to complete the review."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partial-ckd-without-acr",
+      "description": "Partly answered: CKD with no urine ACR and clinic 134/78. The target could be 140/90 or 130/80, so the class is withheld; the stage is none.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "gp",
+          "reviewedAt": "",
+          "practiceSite": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "40-59",
+          "sex": "female",
+          "ethnicity": "white"
+        },
+        "diagnosis": {
+          "diagnosisDate": "",
+          "type2Diabetes": "no",
+          "chronicKidneyDisease": "yes",
+          "establishedCvd": "no",
+          "atrialFibrillation": "no"
+        },
+        "clinicBp": {
+          "clinicSystolic": 134,
+          "clinicDiastolic": 78,
+          "posturalDrop": "no"
+        },
+        "homeBp": {
+          "homeSystolic": null,
+          "homeDiastolic": null,
+          "monitoringMethod": "clinic-only"
+        },
+        "medication": {
+          "antihypertensiveAgents": 1,
+          "adherence": "good",
+          "sideEffects": "none"
+        },
+        "cardiovascularRisk": {
+          "qriskPercent": 9,
+          "smokingStatus": "never",
+          "statinTherapy": "yes"
+        },
+        "bloods": {
+          "serumCreatinine": 74,
+          "egfr": 82,
+          "serumPotassium": 4.2,
+          "hba1c": 38,
+          "totalCholesterol": 4.4,
+          "hdlCholesterol": 1.6
+        },
+        "urine": {
+          "urineAcr": null
+        },
+        "lifestyle": {
+          "bmi": 26,
+          "lifestyleAdvice": "reinforced"
+        },
+        "complications": {
+          "complications": "none"
+        },
+        "summary": {
+          "reviewContext": ""
+        }
+      },
+      "expected": {
+        "controlStatus": {
+          "controlClass": "",
+          "bpTarget": {
+            "clinic": {
+              "systolic": 140,
+              "diastolic": 90
+            },
+            "home": {
+              "systolic": 135,
+              "diastolic": 85
+            },
+            "group": "Age under 80, CKD with ACR under 70 mg/mmol (provisional: urine ACR not recorded)"
+          },
+          "primarySource": "clinic",
+          "hypertensionStage": "none"
+        },
+        "reviewStatus": "partial",
+        "componentStatuses": [
+          {
+            "component": "blood-pressure",
+            "label": "Blood pressure (clinic or home/ambulatory)",
+            "documented": true
+          },
+          {
+            "component": "medication-adherence",
+            "label": "Medication and adherence",
+            "documented": true
+          },
+          {
+            "component": "cardiovascular-risk",
+            "label": "Cardiovascular risk (QRISK)",
+            "documented": true
+          },
+          {
+            "component": "renal-bloods",
+            "label": "U&E (creatinine / eGFR / potassium)",
+            "documented": true
+          },
+          {
+            "component": "hba1c",
+            "label": "HbA1c",
+            "documented": true
+          },
+          {
+            "component": "lipids",
+            "label": "Lipids (total / HDL cholesterol)",
+            "documented": true
+          },
+          {
+            "component": "urine-acr",
+            "label": "Urine albumin:creatinine ratio (ACR)",
+            "documented": false
+          },
+          {
+            "component": "lifestyle",
+            "label": "Lifestyle (smoking / BMI / advice)",
+            "documented": true
+          }
+        ],
+        "firedRules": [
+          {
+            "id": "R-TARGET-01",
+            "category": "target",
+            "description": "Target group: Age under 80, CKD with ACR under 70 mg/mmol (provisional: urine ACR not recorded) — clinic 140/90, home 135/85 mmHg"
+          },
+          {
+            "id": "R-CONTROL-01",
+            "category": "control",
+            "description": "Control not classified — a blood pressure value, or an answer that sets the target, is missing"
+          },
+          {
+            "id": "R-STAGE-01",
+            "category": "stage",
+            "description": "Hypertension stage: No stage"
+          },
+          {
+            "id": "R-COMPLETENESS-01",
+            "category": "completeness",
+            "description": "7 of 8 review components documented — review partial"
+          }
+        ],
+        "flags": [
+          {
+            "id": "F-MISSING-ACR-001",
+            "category": "missing-acr",
+            "priority": "medium",
+            "description": "No urine albumin:creatinine ratio (ACR) recorded",
+            "suggestedAction": "Send a urine ACR to screen for hypertensive kidney damage and to confirm the applicable BP target."
+          },
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete",
+            "priority": "medium",
+            "description": "Control cannot be classified; not recorded: urine ACR",
+            "suggestedAction": "Record the missing items to complete the review."
           }
         ]
       }

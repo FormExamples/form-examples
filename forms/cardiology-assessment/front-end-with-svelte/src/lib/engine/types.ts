@@ -162,7 +162,8 @@ export interface AssessmentData {
 // Cardiology grading types
 // ──────────────────────────────────────────────
 
-export type RiskLevel = 'low' | 'moderate' | 'high' | 'critical';
+/** '' = withheld: an unanswered item could still raise the risk above low. */
+export type RiskLevel = '' | 'low' | 'moderate' | 'high' | 'critical';
 
 export interface CardioRule {
   id: string;
@@ -190,6 +191,10 @@ export interface GradingResult {
   ccsClass: CCSClass | null;
   nyhaClass: NYHAClass | null;
   overallRisk: RiskLevel;
+  /** Every item that could raise the overall risk is answered. */
+  complete: boolean;
+  /** Incomplete, but the answers so far already put the risk above low. */
+  provisional: boolean;
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
   timestamp: string;

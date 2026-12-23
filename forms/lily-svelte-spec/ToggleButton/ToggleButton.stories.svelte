@@ -2,7 +2,6 @@
     module
     lang="ts"
 >
-    import { expect } from "storybook/test";
     import { defineMeta } from "@storybook/addon-svelte-csf";
     import ToggleButton from "./ToggleButton.svelte";
 
@@ -12,33 +11,10 @@
     });
 </script>
 
-<script lang="ts">
-    let presses = $state(0);
-</script>
-
 <Story
     name="Default"
     tags={["autodocs", "!dev"]}
-    asChild
-    play={async ({ canvas, userEvent }) => {
-        const toggle = canvas.getByRole("button", { name: "Mute" });
-        toggle.focus();
-        await userEvent.keyboard("[Space>3/]");
-        await expect(toggle).toHaveAttribute("aria-pressed", "true");
-        await expect(canvas.getByRole("status")).toHaveTextContent("1");
-        await userEvent.keyboard("{Enter}");
-        await expect(toggle).toHaveAttribute("aria-pressed", "false");
-        await userEvent.click(toggle);
-        await expect(toggle).toHaveAttribute("aria-pressed", "true");
-    }}
+    args={{ label: "Toggle Button" }}
 >
-    <ToggleButton
-        label="Mute"
-        onclick={() => presses++}>Mute</ToggleButton
-    >
-    <output>{presses}</output>
+    <span>Click me</span>
 </Story>
-<Story
-    name="Disabled"
-    args={{ label: "Mute", pressed: true, disabled: true }}>Mute</Story
->

@@ -17,7 +17,7 @@ export interface DashboardRow {
   id: string;
   patientName: string;
   assessedDate: string;
-  hhiesScore: number;
+  hhiesScore: number | null;
   hhiesCategory: string;
   hearingLossGrade: string;
   currentAids: boolean;
@@ -30,10 +30,11 @@ export interface DashboardRow {
  * wizard does on submit, so the dashboard and the report stay aligned.
  */
 export function gradeAssessment(data: AssessmentData): GradingResult {
-  const { hhiesScore, hhiesCategoryLabel, firedRules } = calculateHHIES(data);
+  const { hhiesScore, hhiesCategoryLabel, provisional, firedRules } = calculateHHIES(data);
   return {
     hhiesScore,
     hhiesCategory: hhiesCategoryLabel,
+    provisional,
     firedRules,
     additionalFlags: detectAdditionalFlags(data),
     timestamp: new Date().toISOString()

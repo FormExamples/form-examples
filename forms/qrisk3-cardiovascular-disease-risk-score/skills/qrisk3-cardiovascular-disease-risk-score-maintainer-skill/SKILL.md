@@ -29,31 +29,13 @@ Generated artefacts (`xml`, `fhir`, `protobuf`, `openapi`, the Axum setup script
 - **Input shape:** `Qrisk3Assessment` TypeScript type — the model inputs
   (demographics, lifestyle, cardiometabolic, history, medication) plus context,
   identification, and eligibility fields.
-- **Output shape:**
-  ```ts
-  gradeQrisk3(data: Qrisk3Assessment): {
-    linearPredictor: number;
-    tenYearRiskPercent: number;   // 0.0..99.9, one decimal
-    riskBand: 'low' | 'raised' | 'high';
-    heartAge: number | null;      // years; null when not computable
-    flaggedIssues: FlaggedIssue[];
-  }
-  ```
-- **Algorithm:** weighted risk engine (**not** an additive point sum). Select the
-  female or male coefficient set by `sex`; centre and fractional-polynomial
-  transform the continuous inputs; multiply each transformed value by its fitted
-  Cox coefficient and add age-interaction terms to form the linear predictor
-  `LP`; then `tenYearRiskPercent = 100 × (1 − S0^exp(LP))` using the model's
-  10-year baseline survival `S0`. Band at `>= 10` (`raised`) and `>= 20`
-  (`high`). Heart age inverts the risk function with modifiable factors optimal.
-  See spec §4. Optional `townsendScore` defaults to the cohort mean; a missing
-  required input blocks a valid result and raises a completeness flag.
-- **Engine files:** `types.ts`, `utils.ts`, `qrisk3-rules.ts` (coefficient tables
-  and transforms), `qrisk3-grader.ts` (linear predictor → risk % + heart age),
+- **Output shape:** see spec §6. `tenYearRiskPercent`, `heartAge`, and
+  `linearPredictor` are always `null`; `riskBand` is always `''`.
+- **Engine files:** `types.ts`, `utils.ts`, `qrisk3-inputs.ts` (the list of inputs),
+  `qrisk3-eligibility.ts` (eligibility and missing items), `qrisk3-grader.ts`,
   `flagged-issues.ts`.
-- **Tests:** `qrisk3-grader.test.ts`, `qrisk3-rules.test.ts` — cover the 10 % and
-  20 % band boundaries, the male/female model split, the optional Townsend
-  default, and the eligibility guards (age 24/25/84/85, established CVD, FH).
+- **Tests:** `qrisk3-grader.test.ts` — the withheld result, no statin advice,
+  completeness, and the eligibility guards (age 24/25/84/85, established CVD, FH).
 
 ## Verify
 

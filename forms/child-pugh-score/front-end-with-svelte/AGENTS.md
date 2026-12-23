@@ -30,9 +30,9 @@ Additive class-band score: five parameters — total bilirubin, serum albumin,
 coagulation (INR preferred; prothrombin-time prolongation fallback), ascites, and
 hepatic encephalopathy — each award 1, 2, or 3 points against the thresholds in
 spec §4. The total 5-15 bands into Class A (5-6), B (7-9), or C (10-15), each
-carrying fixed survival and surgical-risk estimates. A missing parameter is
-excluded from a partial total and raises a data-completeness flag; the total is
-only valid once all five parameters are answered.
+carrying fixed survival and surgical-risk estimates. A missing parameter
+counts 1, the least it can score; the total and Class A are withheld until all
+five parameters are answered.
 
 ## Conventions
 

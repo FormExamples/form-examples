@@ -38,6 +38,6 @@ message UnitedKingdomBirthRegistrationGradeFlag {
   string flag_id = 6;  // VARCHAR(50) — max 50 chars
   UnitedKingdomBirthRegistrationGradeFlagCategoryEnum category = 7;  // VARCHAR(50)
   UnitedKingdomBirthRegistrationGradeFlagPriorityEnum priority = 8;  // VARCHAR(10)
-  string description = 9;  // VARCHAR(500) — max 500 chars
+  string description = 9;  // VARCHAR(1000) — max 1000 chars
   string suggested_action = 10;  // VARCHAR(500) — max 500 chars
 }

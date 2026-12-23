@@ -129,7 +129,7 @@ export function buildPdfDocument(
               ul: result.flaggedIssues.map((f) => ({
                 text: `[${priorityLabel(f.priority)}] ${f.category}: ${f.message}`,
                 color:
-                  f.priority === 'high' || f.priority === 'urgent'
+                  f.priority === 'high'
                     ? '#dc2626'
                     : f.priority === 'medium'
                       ? '#d97706'

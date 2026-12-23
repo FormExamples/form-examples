@@ -149,8 +149,9 @@
 
 /**
  * @typedef {Object} GradingResult
- * @property {number} hhiesScore
- * @property {string} hhiesCategory
+ * @property {number | null} hhiesScore - null while the total is withheld
+ * @property {string} hhiesCategory - '' while the band is withheld
+ * @property {boolean} provisional - the score and band are the lowest still possible
  * @property {FiredRule[]} firedRules
  * @property {AdditionalFlag[]} additionalFlags
  * @property {string} timestamp
@@ -268,14 +269,16 @@ function calculateAge(dob) {
 /**
  * HHIE-S score category label.
  *   0-8   = No handicap
- *   10-22 = Mild to moderate handicap
- *   24-40 = Significant handicap
+ *   10-24 = Mild to moderate handicap
+ *   26-40 = Significant handicap
+ *   null  = withheld while questions are unanswered
  * @param {number} score
  * @returns {string}
  */
 function hhiesCategory(score) {
+  if (score === null) return '';
   if (score <= 8) return 'No handicap';
-  if (score <= 22) return 'Mild to moderate handicap';
+  if (score <= 24) return 'Mild to moderate handicap';
   return 'Significant handicap';
 }
 
@@ -285,8 +288,9 @@ function hhiesCategory(score) {
  * @returns {string}
  */
 function hhiesSeverityClass(score) {
+  if (score === null) return '';
   if (score <= 8) return 'severity-no';
-  if (score <= 22) return 'severity-mild-mod';
+  if (score <= 24) return 'severity-mild-mod';
   return 'severity-significant';
 }
 
@@ -305,4 +309,18 @@ function hearingLossGrade(pta) {
   return 'Profound';
 }
 
-export { emptyAssessment, calculateAge, hhiesCategory, hhiesSeverityClass, hearingLossGrade };
+/** The total as shown: "At least" while questions are unanswered. */
+function hhiesScoreText(score, provisional) {
+  if (score === null) return 'Incomplete';
+  return `${provisional ? 'At least ' : ''}${score}/40`;
+}
+
+/** The band as shown. The highest band cannot rise, so it is never "at least". */
+function hhiesCategoryText(category, provisional) {
+  if (!category) return 'Incomplete';
+  return provisional && category !== 'Significant handicap'
+    ? `At least ${category.toLowerCase()}`
+    : category;
+}
+
+export { emptyAssessment, calculateAge, hhiesCategory, hhiesCategoryText, hhiesScoreText, hhiesSeverityClass, hearingLossGrade };

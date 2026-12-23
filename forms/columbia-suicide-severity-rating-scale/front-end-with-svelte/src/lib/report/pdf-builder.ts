@@ -1,7 +1,7 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 import {
-  riskTierLabel,
+  riskTierDisplay,
   ideationLevelLabel,
   priorityLabel,
   clinicianRoleLabel,
@@ -38,7 +38,7 @@ export function buildPdfDocument(
     }),
     content: [
       {
-        text: riskTierLabel(result.riskTier),
+        text: riskTierDisplay(result),
         fontSize: 24,
         bold: true,
         alignment: 'center',

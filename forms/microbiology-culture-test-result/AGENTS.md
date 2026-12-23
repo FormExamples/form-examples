@@ -49,7 +49,8 @@ A **critical organism** (positive blood culture, CSF isolate, CPE
 (`resistance_cpe`), or any record flagged `critical_organism`)
 **auto-escalates** Axis D to *critical-alert* and raises the
 `critical-result-alert` flag regardless of the other axes (RCPath critical-result
-communication). Choose the least-urgent band only when no rule fires.
+communication). Choose the least-urgent band only when no rule fires
+and the report is complete ([rule](spec/index.md)).
 
 ## Conventions
 

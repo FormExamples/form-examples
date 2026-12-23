@@ -1,4 +1,4 @@
-import { riskRules } from './rules.js';
+import { missingRiskAnswers, riskRules } from './rules.js';
 import { riskCategory } from './types.js';
 
 // Genetic Assessment risk grader.
@@ -168,8 +168,17 @@ function calculateRisk(data) {
     riskScore += fire('RISK-CARRIER-001', firedRules);
   }
 
-  const riskLevel = riskCategory(riskScore);
-  return { riskScore, riskLevel, firedRules };
+  // An unanswered item can only add to the score, so a raised level already stands.
+  const complete = missingRiskAnswers(data).length === 0;
+  const level = riskCategory(riskScore);
+  const riskLevel = level === 'Low' && !complete ? '' : level;
+  return {
+    riskScore: complete ? riskScore : null,
+    minimumScore: riskScore,
+    riskLevel,
+    provisional: !complete && riskLevel === 'Moderate',
+    firedRules
+  };
 }
 
 /**

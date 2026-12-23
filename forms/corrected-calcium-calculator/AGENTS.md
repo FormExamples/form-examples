@@ -36,7 +36,7 @@ and [`spec/index.md`](./spec/index.md) for the living domain spec.
   ```ts
   calculateCorrectedCalcium(data: CorrectedCalciumAssessment): {
     correctedCalcium: number | null;   // mmol/L, rounded to 2 dp for display
-    classification: 'hypocalcaemia' | 'normal' | 'hypercalcaemia' | 'unknown';
+    classification: 'hypocalcaemia' | 'normal' | 'hypercalcaemia' | '';
     flaggedIssues: FlaggedIssue[];
   }
   ```
@@ -56,7 +56,8 @@ Computed from the corrected value (see spec §5): severe hypercalcaemia
 (`>= 3.0`, high/urgent), severe hypocalcaemia (`< 1.9`, high/urgent), symptomatic
 hypercalcaemia (`> 2.60` and `symptomatic == 'yes'`, high), hypercalcaemia
 (`> 2.60`, medium), hypocalcaemia (`< 2.20`, medium), incomplete data (either
-input missing, low).
+input missing, low), uncorrected calcium (albumin missing and total `>= 3.0` or
+`< 1.9`, high).
 
 ## Conventions
 

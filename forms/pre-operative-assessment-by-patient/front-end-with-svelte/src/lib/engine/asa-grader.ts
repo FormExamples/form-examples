@@ -1,14 +1,18 @@
 import type { AssessmentData, ASAGrade, FiredRule } from './types';
 import { asaRules } from './asa-rules';
+import { unansweredItems } from './completeness';
 
 /**
  * Pure function: evaluates all ASA rules against patient data.
  * Returns the maximum grade among all fired rules (worst comorbidity),
- * defaulting to ASA I for healthy patients with no fired rules.
+ * defaulting to ASA I for healthy patients with no fired rules. While an item is
+ * unanswered, ASA I is withheld (null) and a higher grade is provisional.
  */
 export function calculateASA(data: AssessmentData): {
-  asaGrade: ASAGrade;
+  asaGrade: ASAGrade | null;
   firedRules: FiredRule[];
+  missingItems: string[];
+  provisional: boolean;
 } {
   const firedRules: FiredRule[] = [];
 
@@ -28,8 +32,19 @@ export function calculateASA(data: AssessmentData): {
     }
   }
 
-  const asaGrade: ASAGrade =
-    firedRules.length === 0 ? 1 : (Math.max(...firedRules.map((r) => r.grade)) as ASAGrade);
+  const unanswered = unansweredItems(data);
+  const leastPossible = Math.max(
+    1,
+    ...firedRules.map((r) => r.grade),
+    ...unanswered.map((item) => item.atLeast ?? 1)
+  ) as ASAGrade;
+  const incomplete = unanswered.length > 0;
+  const asaGrade = incomplete && leastPossible === 1 ? null : leastPossible;
 
-  return { asaGrade, firedRules };
+  return {
+    asaGrade,
+    firedRules,
+    missingItems: unanswered.map((item) => item.name),
+    provisional: incomplete && asaGrade !== null && asaGrade < 5
+  };
 }

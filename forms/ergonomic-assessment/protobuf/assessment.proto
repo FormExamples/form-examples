@@ -12,6 +12,38 @@ enum AssessmentStatusEnum {
   STATUS_REVIEWED = 3;  // reviewed
 }
 
+enum AssessmentShockForceEnum {
+  SHOCKFORCE_UNSPECIFIED = 0;
+  SHOCKFORCE_YES = 1;  // yes
+  SHOCKFORCE_NO = 2;  // no
+}
+
+enum AssessmentCouplingQualityEnum {
+  COUPLINGQUALITY_UNSPECIFIED = 0;
+  COUPLINGQUALITY_GOOD = 1;  // good
+  COUPLINGQUALITY_FAIR = 2;  // fair
+  COUPLINGQUALITY_POOR = 3;  // poor
+  COUPLINGQUALITY_UNACCEPTABLE = 4;  // unacceptable
+}
+
+enum AssessmentStaticPostureEnum {
+  STATICPOSTURE_UNSPECIFIED = 0;
+  STATICPOSTURE_YES = 1;  // yes
+  STATICPOSTURE_NO = 2;  // no
+}
+
+enum AssessmentRepeatedSmallMovementsEnum {
+  REPEATEDSMALLMOVEMENTS_UNSPECIFIED = 0;
+  REPEATEDSMALLMOVEMENTS_YES = 1;  // yes
+  REPEATEDSMALLMOVEMENTS_NO = 2;  // no
+}
+
+enum AssessmentRapidPostureChangeEnum {
+  RAPIDPOSTURECHANGE_UNSPECIFIED = 0;
+  RAPIDPOSTURECHANGE_YES = 1;  // yes
+  RAPIDPOSTURECHANGE_NO = 2;  // no
+}
+
 message Assessment {
   string id = 1;  // UUID — uuid
   string created_at = 2;  // TIMESTAMPTZ — iso 8601
@@ -19,4 +51,16 @@ message Assessment {
   string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
   string patient_id = 5;  // UUID — uuid
   AssessmentStatusEnum status = 6;  // TEXT
+  int32 neck_score = 7;  // INTEGER
+  int32 trunk_score = 8;  // INTEGER
+  int32 leg_score = 9;  // INTEGER
+  int32 upper_arm_score = 10;  // INTEGER
+  int32 lower_arm_score = 11;  // INTEGER
+  int32 wrist_score = 12;  // INTEGER
+  double load_weight_kg = 13;  // NUMERIC(6,1) — numeric(6,1)
+  AssessmentShockForceEnum shock_force = 14;  // TEXT
+  AssessmentCouplingQualityEnum coupling_quality = 15;  // TEXT
+  AssessmentStaticPostureEnum static_posture = 16;  // TEXT
+  AssessmentRepeatedSmallMovementsEnum repeated_small_movements = 17;  // TEXT
+  AssessmentRapidPostureChangeEnum rapid_posture_change = 18;  // TEXT
 }

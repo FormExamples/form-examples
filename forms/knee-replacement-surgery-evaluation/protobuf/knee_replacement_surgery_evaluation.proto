@@ -343,7 +343,7 @@ message KneeReplacementSurgeryEvaluation {
   int32 oks_washing_and_drying = 22;  // SMALLINT
   int32 oks_transport = 23;  // SMALLINT
   int32 oks_walking_distance = 24;  // SMALLINT
-  int32 oks_pain_sitting_or_lying = 25;  // SMALLINT
+  int32 oks_standing_from_chair = 25;  // SMALLINT
   int32 oks_limping = 26;  // SMALLINT
   int32 oks_kneeling = 27;  // SMALLINT
   int32 oks_night_pain_frequency = 28;  // SMALLINT

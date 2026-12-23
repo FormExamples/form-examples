@@ -26,6 +26,7 @@
 <aortic_stenosis>none</aortic_stenosis>
 <uncontrolled_hypertension>true</uncontrolled_hypertension>
 <beta_blocker>true</beta_blocker>
+<screen_complete>true</screen_complete>
 <urgency>routine</urgency>
 <supervising_consultant></supervising_consultant>
 <requester_contact>07700900001</requester_contact>

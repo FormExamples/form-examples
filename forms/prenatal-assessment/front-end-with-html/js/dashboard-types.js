@@ -9,7 +9,7 @@
  * Risk-level labels emitted by the prenatal risk-stratification engine.
  * Lower-cased slug form so they double as filter values.
  *
- * @typedef {'low' | 'moderate' | 'high' | 'very-high'} RiskLevel
+ * @typedef {'low' | 'moderate' | 'high' | 'very-high' | ''} RiskLevel
  */
 
 /**

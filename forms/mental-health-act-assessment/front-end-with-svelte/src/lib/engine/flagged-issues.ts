@@ -1,5 +1,5 @@
 import type { AssessmentData, FlaggedIssue, RecommendedSectionClass } from './types';
-import { isDetaining, nonEmpty, riskLimbStatus } from './mha-rules';
+import { isDetaining, nonEmpty, riskLimbStatus, unansweredClassItems } from './mha-rules';
 
 // Milliseconds in five days — the s2/s3 statutory window between the two medical
 // examinations (Mental Health Act 1983, Code of Practice).
@@ -211,6 +211,18 @@ export function detectFlaggedIssues(
       description:
         'One or more required signatories or evidence fields are missing, so the assessment cannot yet be classified as valid.',
       suggestedAction: 'Complete the outstanding signatories and evidence fields, then re-validate.'
+    });
+  }
+
+  // ─── Unanswered classification questions (MEDIUM) ──────────
+  const unanswered = unansweredClassItems(data);
+  if (unanswered.length > 0) {
+    flags.push({
+      id: 'F-INCOMPLETE-002',
+      category: 'incomplete',
+      priority: 'medium',
+      description: `Not yet recorded: ${unanswered.join(', ')}. No section class or routine urgency is given until these are recorded.`,
+      suggestedAction: 'Record the recommended section and how imminent the risk is.'
     });
   }
 

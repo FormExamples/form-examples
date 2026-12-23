@@ -56,7 +56,8 @@ A **critical finding** — e.g. **spinal-cord / cauda-equina compression**, a la
 or acute **haemorrhage**, or another unexpected significant abnormality —
 **auto-escalates** Axis D to *critical-alert* and raises the
 `critical-result-alert` flag regardless of the other axes. Choose the
-least-urgent band only when no rule fires.
+least-urgent band only when no rule fires
+and the report is complete ([rule](spec/index.md)).
 
 ### Structured reporting category (Axis B)
 

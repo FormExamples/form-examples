@@ -1,16 +1,35 @@
-import type { AssessmentData, OttawaRule } from './types';
+import type { AssessmentData, OttawaRule, YesNo } from './types';
+
+/** A yes/no answer as a truth value; null when unanswered. */
+export function known(v: YesNo): boolean | null {
+  return v === 'yes' ? true : v === 'no' ? false : null;
+}
+
+/** AND over truth values: any false settles it; otherwise any unknown leaves it unknown. */
+export function allOf(values: (boolean | null)[]): boolean | null {
+  if (values.includes(false)) return false;
+  return values.includes(null) ? null : true;
+}
+
+/** OR over truth values: any true settles it; otherwise any unknown leaves it unknown. */
+export function anyOf(values: (boolean | null)[]): boolean | null {
+  if (values.includes(true)) return true;
+  return values.includes(null) ? null : false;
+}
 
 /**
  * Derived input shared by criteria A3 and F3. "Unable to bear weight" is true
  * only when the patient cannot take four steps BOTH immediately after the
- * injury AND at the time of assessment. If either answer is 'yes' (able), or
- * either is unanswered, this is false for the purpose of the decision.
+ * injury AND at the time of assessment. One 'yes' (able) makes it false; it is
+ * null while the unanswered question could still make it true.
  */
-export function unableToBearWeight(d: AssessmentData): boolean {
-  return (
-    d.weightBearing.ableToBearWeightImmediately === 'no' &&
-    d.weightBearing.ableToBearWeightNow === 'no'
-  );
+export function unableToBearWeight(d: AssessmentData): boolean | null {
+  return allOf([
+    d.weightBearing.ableToBearWeightImmediately === ''
+      ? null
+      : d.weightBearing.ableToBearWeightImmediately === 'no',
+    d.weightBearing.ableToBearWeightNow === '' ? null : d.weightBearing.ableToBearWeightNow === 'no'
+  ]);
 }
 
 /**
@@ -52,7 +71,7 @@ export const ottawaRules: OttawaRule[] = [
     criterion: 'unable-to-bear-weight',
     description:
       'Inability to bear weight — cannot take four steps both immediately after the injury and at assessment',
-    evaluate: (d) => unableToBearWeight(d)
+    evaluate: (d) => unableToBearWeight(d) === true
   },
 
   // ─── FOOT CRITERION F1: BASE OF FIFTH METATARSAL ──────────────
@@ -80,6 +99,6 @@ export const ottawaRules: OttawaRule[] = [
     criterion: 'unable-to-bear-weight',
     description:
       'Inability to bear weight — cannot take four steps both immediately after the injury and at assessment',
-    evaluate: (d) => unableToBearWeight(d)
+    evaluate: (d) => unableToBearWeight(d) === true
   }
 ];

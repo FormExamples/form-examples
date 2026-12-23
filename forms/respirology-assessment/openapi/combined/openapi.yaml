@@ -2122,11 +2122,118 @@ components:
           - reviewed
           - urgent
           description: 'Lifecycle status: draft, submitted, reviewed, or urgent.'
+        fev1:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: FEV1 as a percentage of the predicted value.
+        fvc:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: FVC as a percentage of the predicted value.
+        fev1FvcRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: FEV1/FVC ratio as a percentage.
+        dlco:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Gas transfer (DLCO) as a percentage of the predicted value.
+        tlc:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Total lung capacity as a percentage of the predicted value.
+        oxygenSaturation:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Oxygen saturation (SpO2) as a percentage.
+        osaScreenSnoring:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'STOP-Bang item: loud snoring (yes, no, or empty string if unanswered).'
+        osaScreenTired:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'STOP-Bang item: tired or sleepy in the daytime (yes, no, or empty string if unanswered).'
+        osaScreenObservedApnoea:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'STOP-Bang item: observed to stop breathing in sleep (yes, no, or empty string
+            if unanswered).'
+        osaScreenHypertension:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'STOP-Bang item: high blood pressure (yes, no, or empty string if unanswered).'
+        osaScreenBmiOver35:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'STOP-Bang item: BMI over 35 kg/m2 (yes, no, or empty string if unanswered).'
+        osaScreenAge50Plus:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'STOP-Bang item: aged 50 or over (yes, no, or empty string if unanswered).'
+        osaScreenNeckOver40cm:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'STOP-Bang item: neck circumference over 40 cm (yes, no, or empty string if unanswered).'
+        osaScreenMale:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'STOP-Bang item: male (yes, no, or empty string if unanswered).'
+        stopBangScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: STOP-Bang total (0-8). Null while an answer it needs is missing.
       required:
       - createdAt
       - updatedAt
       - patientId
       - status
+      - osaScreenSnoring
+      - osaScreenTired
+      - osaScreenObservedApnoea
+      - osaScreenHypertension
+      - osaScreenBmiOver35
+      - osaScreenAge50Plus
+      - osaScreenNeckOver40cm
+      - osaScreenMale
       description: Respirology assessment form. Parent entity for all sections covering the MRC (Medical
         Research Council) Dyspnoea Scale evaluation.
     AssessmentCurrentMedications:
@@ -2390,10 +2497,13 @@ components:
           format: uuid
           description: Foreign key to the parent assessment (unique, enforcing 1:1).
         mrcGrade:
-          type: integer
+          type:
+          - integer
+          - 'null'
           format: int32
           description: 'MRC dyspnoea grade: 1=strenuous exercise only, 2=hurrying on flat, 3=slower than
-            peers, 4=stops after 100m, 5=too breathless to leave house.'
+            peers, 4=stops after 100m, 5=too breathless to leave house. Null while an answer it needs
+            is missing.'
         mrcDescription:
           type: string
           maxLength: 100
@@ -2429,7 +2539,6 @@ components:
       - createdAt
       - updatedAt
       - assessmentId
-      - mrcGrade
       - mrcDescription
       - overallSeverity
       - functionalImpairment
@@ -2506,7 +2615,7 @@ components:
         ruleId:
           type: string
           maxLength: 20
-          description: Identifier of the rule that fired (e.g. MRC-001, COUGH-002, PFT-003).
+          description: Identifier of the rule that fired (MRC-GRADE-1 to MRC-GRADE-5).
         category:
           type: string
           maxLength: 100

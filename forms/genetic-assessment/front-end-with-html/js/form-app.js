@@ -1,6 +1,6 @@
 import { detectAdditionalFlags } from './flagged-issues.js';
 import { gradeRisk } from './risk-grader.js';
-import { calculateAge, emptyAssessment, emptyFamilyMember, riskCategory, riskLevelClass } from './types.js';
+import { calculateAge, emptyAssessment, emptyFamilyMember, riskLevelClass, riskLevelDisplay, riskScoreDisplay } from './types.js';
 
 // Genetic Assessment - patient wizard (vanilla JavaScript, no build).
 //
@@ -1327,7 +1327,7 @@ function renderReport() {
   const out = document.getElementById('report');
   if (!out) return;
 
-  const { riskScore, riskLevel, firedRules, additionalFlags, timestamp } = lastResult;
+  const { riskLevel, firedRules, additionalFlags, timestamp } = lastResult;
 
   const flagsList = additionalFlags.length === 0
     ? `<p class="muted">No additional flags raised.</p>`
@@ -1377,8 +1377,8 @@ function renderReport() {
 
       <h3>Risk Score</h3>
       <p class="risk-summary">
-        <span class="risk-level-badge ${riskLevelClass(riskLevel)}">${esc(riskLevel)} Risk</span>
-        <span class="risk-score">Score: ${riskScore}</span>
+        <span class="risk-level-badge ${riskLevelClass(riskLevel)}">${esc(riskLevelDisplay(lastResult))}</span>
+        <span class="risk-score">Score: ${esc(riskScoreDisplay(lastResult))}</span>
       </p>
       <p class="muted">Stratification: 0–2 = Low, 3–5 = Moderate, 6+ = High.</p>
 
@@ -1401,12 +1401,9 @@ function renderReport() {
 function submitForm() {
   const errs = validateForm();
   if (errs.length > 0) return;
-  const { riskScore, riskLevel, firedRules } = gradeRisk(state);
   const additionalFlags = detectAdditionalFlags(state);
   lastResult = {
-    riskScore,
-    riskLevel,
-    firedRules,
+    ...gradeRisk(state),
     additionalFlags,
     timestamp: new Date().toISOString()
   };

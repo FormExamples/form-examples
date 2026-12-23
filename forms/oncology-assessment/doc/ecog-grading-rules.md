@@ -44,8 +44,8 @@ oncology literature is:
 | 5 | 0 |
 
 This mapping is informative only — the two scales are not
-inter-convertible at the individual-patient level and the engine does
-not auto-convert between them.
+inter-convertible at the individual-patient level. The engine uses the
+table only to flag two records that clearly disagree.
 
 ## Use in treatment decisions
 
@@ -54,13 +54,16 @@ eligibility in many tumour-specific guidelines (NICE, NCCN, ESMO).
 ECOG ≥ 3 strongly suggests symptom-focused / palliative care rather than
 disease-modifying treatment.
 
-The engine emits informational flags:
+The engine reports the grade that the clinician recorded and emits these flags:
 
-| Rule ID | Condition | Flag |
+| Flag ID | Condition | Priority |
 | --- | --- | --- |
-| R-ECOG-3 | ECOG ≥ 3 | Consider palliative-care referral |
-| R-ECOG-4 | ECOG = 4 | Urgent palliative-care review |
-| R-ECOG-DECLINE | ECOG worsened by ≥ 2 grades vs prior recorded | Disease deterioration alert |
+| FLAG-INCOMPLETE-001 | No ECOG grade recorded | Medium |
+| FLAG-ECOG-001 | ECOG 3 or 4 | High |
+| FLAG-ECOG-002 | The form's two ECOG answers differ | Medium |
+| FLAG-ECOG-003 | Karnofsky maps two or more grades away | Medium |
+
+The form holds one assessment, so it cannot detect a decline from an earlier grade.
 
 The engine does not auto-recommend a specific systemic therapy or a
 treatment line. Those decisions remain with the oncology MDT.

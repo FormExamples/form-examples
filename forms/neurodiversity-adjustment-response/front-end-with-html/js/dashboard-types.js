@@ -70,7 +70,7 @@ function legalRiskBandLabel(value) {
     case 'ok': return 'OK';
     case 'caution': return 'Caution';
     case 'high-risk': return 'High risk';
-    default: return 'Not graded';
+    default: return 'Incomplete';
   }
 }
 
@@ -81,7 +81,7 @@ function followUpUrgencyLabel(value) {
     case 'review-scheduled': return 'Review scheduled';
     case 'urgent-review': return 'Urgent review';
     case 'escalation-needed': return 'Escalation needed';
-    default: return 'Not graded';
+    default: return 'Incomplete';
   }
 }
 

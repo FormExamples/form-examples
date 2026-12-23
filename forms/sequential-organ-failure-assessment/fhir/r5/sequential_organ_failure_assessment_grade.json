@@ -17,5 +17,5 @@
   "effectiveDateTime": "2026-04-09T10:00:00+00:00",
   "date": "2026-04-09T10:00:00+00:00",
   "description": "Sequential Organ Failure Assessment grading result",
-  "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Respiration Score: 5; Coagulation Score: 5; Liver Score: 5; Cardiovascular Score: 5; Cns Score: 5; Renal Score: 5; Total Score: 5; Delta Sofa: 1; Mortality Band: low; Sepsis3: True"
+  "summary": "Respiration Score: 5; Coagulation Score: 5; Liver Score: 5; Cardiovascular Score: 5; Cns Score: 5; Renal Score: 5; Total Score: 5; Delta Sofa: 1; Mortality Band: low; Sepsis3: True"
 }

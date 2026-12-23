@@ -22,7 +22,7 @@ export interface DashboardRow {
   patientName: string;
   assessedDate: string;
   careSetting: CareSetting;
-  paduaScore: number;
+  paduaScore: number | null;
   riskBand: RiskBand;
   prophylaxis: ProphylaxisRecommendation;
   highRisk: boolean;

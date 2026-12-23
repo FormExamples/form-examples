@@ -12,7 +12,7 @@ Each of the 57 items has exactly four states:
 | `yes` | The behaviour is reliably true today | Counts in the **yes** numerator and the **applicable** denominator |
 | `no` | The behaviour is not reliably true today | Counts in the **applicable** denominator only |
 | `not-applicable` | The item does not apply in this context | Excluded from both numerator and denominator |
-| `''` (empty / unanswered) | No information yet | Excluded from both numerator and denominator |
+| `''` (empty / unanswered) | No information yet | Excluded from the percentage so far, but the band waits (see below) |
 
 ## Per-section percentage
 
@@ -28,6 +28,12 @@ band(S)         = high  when percent(S) >= 75
                 = unanswered when percent(S) is null
 ```
 
+The percentage is of the items answered. While items are blank, the band is
+that of the *highest* percentage still possible (every blank a `yes`): final when
+the *lowest* (every blank a `no`) is in the same band, withheld (`unanswered`)
+when the highest is `high`, and otherwise an upper limit. The composite maturity
+follows the same rule. See `spec/index.md` §3.
+
 ## Composite overall percent
 
 The composite is the **unweighted mean** of the three section percentages:
@@ -36,14 +42,16 @@ The composite is the **unweighted mean** of the three section percentages:
 overallPercent = mean(percent(Teams), percent(Stakeholders), percent(Practices))
 ```
 
-Two guard conditions force `overallPercent = null`:
+Three guard conditions force `overallPercent = null`:
 
 1. Any section is `unanswered` (i.e. its `applicable` is `0`).
 2. Fewer than 30 of the 57 items have received any answer
    (`yes` + `no` + `not-applicable` < 30).
+3. A blank item could still raise the result to `mature` or `optimising`, and
+   the answers so far do not settle it.
 
 When `overallPercent` is null, `maturity = insufficient-data` and the
-`F-INSUFFICIENT-DATA` flag fires.
+`F-INSUFFICIENT-DATA` flag (below 30 answers) or the `F-INCOMPLETE` flag fires.
 
 ## Maturity bands
 
@@ -54,7 +62,7 @@ When `overallPercent` is null, `maturity = insufficient-data` and the
 | Developing | 50 – 74 % | Practices in place but uneven; one or two weak sections |
 | Initial | 25 – 49 % | Partial adoption; multiple weak sections; coaching needed |
 | Ad-hoc | < 25 % | Agility is largely aspirational; foundational coaching required |
-| Insufficient data | n/a | < 30 items answered, or any section unanswered |
+| Insufficient data (shown as "Incomplete") | n/a | < 30 items answered, any section unanswered, or a blank item could still give Mature or better |
 
 ## Worked example
 
@@ -82,9 +90,6 @@ makes the disparity visible.
 
 ## Determinism and idempotency
 
-`calculate_maturity` (Rust) / `calculateMaturity` (TypeScript / vanilla
-JS) is a pure function with no side effects and no I/O. The Rust and
-TypeScript implementations produce **byte-identical** results for the
-same input (see browser smoke tests in each front-end's `tasks.md` and
-the engine unit tests in `front-end-with-svelte/` and
-`back-end-with-axum/`).
+`calculateMaturity` (TypeScript and the HTML front-end) is a pure function with no side effects and no I/O. The two
+front-ends give the same results, checked by `bin/test-engine-parity`. The Axum
+back-end has no scoring engine.

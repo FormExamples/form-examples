@@ -185,7 +185,7 @@ export interface ValidationResult {
 }
 
 /** Priority for clinician-relevant flags. */
-export type FlagPriority = 'urgent' | 'high' | 'medium' | 'low';
+export type FlagPriority = 'critical' | 'high' | 'medium' | 'low';
 
 export interface FlaggedIssue {
   id: string;

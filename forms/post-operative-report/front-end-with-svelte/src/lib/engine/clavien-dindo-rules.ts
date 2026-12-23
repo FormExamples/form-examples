@@ -1,11 +1,11 @@
-import type { ClavienDindoRule, ClavienDindoGradeKey } from './types';
+import type { AssessmentData, ClavienDindoRule, ClavienDindoGradeKey } from './types';
 
 /**
  * Clavien-Dindo classification rules. Each entry maps one complication grade
  * key to its canonical label, short (Roman-numeral) label, description, and a
  * numeric ordering used to compute the overall (worst) grade.
  *
- *   Grade 0:    No complication.
+ *   Grade 0:    No complication (this form's label; the published scale starts at I).
  *   Grade I:    Deviation from normal course; no intervention required.
  *   Grade II:   Pharmacological treatment (incl. blood transfusion, TPN).
  *   Grade IIIa: Intervention required, without general anaesthesia.
@@ -90,3 +90,20 @@ export const clavienDindoRuleByGrade: Record<string, ClavienDindoRule> = clavien
 
 /** Grade keys offered in the complication editor dropdown, in canonical order. */
 export const gradeKeys: Exclude<ClavienDindoGradeKey, ''>[] = clavienDindoRules.map((r) => r.grade);
+
+/**
+ * What is still missing from the complications section, as a sentence, or ''
+ * when it is complete. "No" is a complete answer whatever rows are left over.
+ */
+export function missingComplicationAnswer(data: AssessmentData): string {
+  const { complicationsOccurred, complications } = data.complicationsAssessment;
+  if (complicationsOccurred === 'no') return '';
+  if (complicationsOccurred === '') {
+    return 'The question "Did any complications occur?" is not answered';
+  }
+  const rows = complications || [];
+  if (rows.length === 0) return 'Complications are said to have occurred, but none is listed';
+  const ungraded = rows.filter((c) => !c || !clavienDindoRuleByGrade[c.grade]).length;
+  if (ungraded === 0) return '';
+  return `${ungraded} listed complication${ungraded === 1 ? ' has' : 's have'} no Clavien-Dindo grade`;
+}

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import { calculatePtaFromThresholds } from '#lib/engine/rules.js';
+  import { calculatePureToneAudiometry } from '#lib/engine/audio-vestibular-grader.js';
   import type { EarThresholds } from '#lib/engine/types.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Field from '@lilydesignsystem/svelte-headless/Field';
@@ -16,14 +16,7 @@
     { key: 'hz4000', label: '4 kHz' }
   ];
 
-  const rightPta = $derived(calculatePtaFromThresholds(p.rightEar.airConduction));
-  const leftPta = $derived(calculatePtaFromThresholds(p.leftEar.airConduction));
-  const betterPta = $derived(
-    rightPta != null && leftPta != null ? Math.min(rightPta, leftPta) : (rightPta ?? leftPta)
-  );
-  const asymmetry = $derived(
-    rightPta != null && leftPta != null ? Math.round(Math.abs(rightPta - leftPta) * 10) / 10 : null
-  );
+  const pta = $derived(calculatePureToneAudiometry(assessment.data));
 </script>
 
 <Fieldset legend="Pure-Tone Audiometry">
@@ -60,7 +53,9 @@
   </div>
 
   <Field label="Right ear PTA (4-frequency average, air conduction)" description="Auto-calculated">
-    <p class="font-semibold text-base-content">{rightPta == null ? '—' : `${rightPta} dB HL`}</p>
+    <p class="font-semibold text-base-content">
+      {pta.rightPta == null ? '—' : `${pta.rightPta} dB HL`}
+    </p>
   </Field>
 
   <h3 class="mt-2 text-sm font-semibold text-base-content/80">Left ear — Air conduction</h3>
@@ -94,17 +89,21 @@
   </div>
 
   <Field label="Left ear PTA (4-frequency average, air conduction)" description="Auto-calculated">
-    <p class="font-semibold text-base-content">{leftPta == null ? '—' : `${leftPta} dB HL`}</p>
+    <p class="font-semibold text-base-content">
+      {pta.leftPta == null ? '—' : `${pta.leftPta} dB HL`}
+    </p>
   </Field>
 
   <div class="grid gap-4 sm:grid-cols-2">
     <Field label="Better-ear PTA" description="Auto-calculated">
       <p class="font-semibold text-base-content">
-        {betterPta == null ? '—' : `${betterPta} dB HL`}
+        {pta.betterEarPta == null ? '—' : `${pta.betterEarPta} dB HL`}
       </p>
     </Field>
     <Field label="Inter-aural asymmetry" description="Both ears required">
-      <p class="font-semibold text-base-content">{asymmetry == null ? '—' : `${asymmetry} dB`}</p>
+      <p class="font-semibold text-base-content">
+        {pta.asymmetry == null ? '—' : `${pta.asymmetry} dB`}
+      </p>
     </Field>
   </div>
 

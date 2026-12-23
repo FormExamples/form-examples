@@ -4,7 +4,8 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
-    resultBandLabel,
+    resultBandDisplay,
+    scoreDisplay,
     resultBandColor,
     priorityLabel,
     priorityColor,
@@ -77,8 +78,8 @@
   <main class="mx-16 px-4 py-6">
     <!-- Score banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {resultBandColor(result.resultBand)}">
-      <div class="text-3xl font-bold">CAGE {result.cageScore} of 4</div>
-      <div class="mt-2 text-sm font-semibold">{resultBandLabel(result.resultBand)}</div>
+      <div class="text-3xl font-bold">CAGE {scoreDisplay(result)}</div>
+      <div class="mt-2 text-sm font-semibold">{resultBandDisplay(result)}</div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
@@ -92,6 +93,17 @@
           This is a <strong>positive CAGE screen</strong> (score &ge; 2), which is clinically significant.
           Undertake a fuller assessment of consumption, dependence, and harm, and consider a brief intervention
           or referral.
+        </p>
+      {:else if result.provisional}
+        <p class="text-sm text-base-content/80">
+          One item is positive so far and the screen is <strong>incomplete</strong>. One more "yes"
+          makes it a positive screen. Answer the missing item(s) and re-score, and inquire further
+          into drinking patterns.
+        </p>
+      {:else if result.resultBand === ''}
+        <p class="text-sm text-base-content/80">
+          This screen is <strong>incomplete</strong>, so no result is given. Answer the missing
+          item(s) and re-score; do not reassure the patient on this result.
         </p>
       {:else if result.resultBand === 'low'}
         <p class="text-sm text-base-content/80">
@@ -129,7 +141,7 @@
                   result.cutDownPoint
                 )}"
               >
-                {result.cutDownPoint}
+                {result.cutDownPoint ?? '—'}
               </span>
             </td>
           </tr>
@@ -142,7 +154,7 @@
                   result.annoyedPoint
                 )}"
               >
-                {result.annoyedPoint}
+                {result.annoyedPoint ?? '—'}
               </span>
             </td>
           </tr>
@@ -155,7 +167,7 @@
                   result.guiltyPoint
                 )}"
               >
-                {result.guiltyPoint}
+                {result.guiltyPoint ?? '—'}
               </span>
             </td>
           </tr>
@@ -168,7 +180,7 @@
                   result.eyeOpenerPoint
                 )}"
               >
-                {result.eyeOpenerPoint}
+                {result.eyeOpenerPoint ?? '—'}
               </span>
             </td>
           </tr>

@@ -139,6 +139,7 @@
         "anisometropia": 0.25,
         "prismPresent": false,
         "complexity": "simple",
+        "provisional": false,
         "firedRules": [
           {
             "ruleId": "R-SPH-LOW-MYOPIA",
@@ -304,6 +305,7 @@
         "anisometropia": 0,
         "prismPresent": false,
         "complexity": "moderate",
+        "provisional": false,
         "firedRules": [
           {
             "ruleId": "R-SPH-EMMETROPIA",
@@ -486,6 +488,7 @@
         "anisometropia": 3.25,
         "prismPresent": true,
         "complexity": "complex",
+        "provisional": false,
         "firedRules": [
           {
             "ruleId": "R-SPH-HIGH-MYOPIA",
@@ -608,6 +611,173 @@
             "priority": "high",
             "description": "Prescriber requests ophthalmology referral",
             "suggestedAction": "Acute PVD with Shafer sign and lattice with atrophic holes RE - urgent retinal review within 24 h"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Incomplete - left eye not entered",
+      "description": "Same patient with only the right eye entered: \"simple\" and \"no presbyopia\" are withheld.",
+      "state": {
+        "prescriber": {
+          "name": "Ms Helen Fairbrother",
+          "gocRegistrationNumber": "01-23456",
+          "role": "optometrist",
+          "practiceName": "Fairbrother Opticians",
+          "practiceAddress": "22 High Street, Ilkley",
+          "postcode": "LS29 8AB",
+          "countryAsIso31661Alpha2": "GB",
+          "email": "helen@fairbrother-opticians.example",
+          "phone": "01943 600123"
+        },
+        "patient": {
+          "name": "Oliver Bennett",
+          "birthDate": "1995-05-14",
+          "sex": "male",
+          "email": "oliver.bennett@example.com",
+          "phone": "07700 900412",
+          "postalAddressAsFullText": "8 Riverside Walk, Ilkley",
+          "countryAsIso31661Alpha2": "GB",
+          "postcode": "LS29 9EZ",
+          "unitedKingdomNhsNumber": "943 476 5919"
+        },
+        "examination": {
+          "examinationDate": "2026-08-20",
+          "examinationTime": "10:15",
+          "issueDate": "2026-08-20",
+          "expiryDate": "2028-08-20",
+          "reasonForSightTest": "routine",
+          "priorPrescriptionDate": "2024-08-05",
+          "priorSphereRight": -1,
+          "priorSphereLeft": -0.75,
+          "notes": "Two-yearly recall. Asymptomatic; VDU use 7 h/day."
+        },
+        "visualAcuity": {
+          "distanceRightUnaided": "6/12",
+          "distanceLeftUnaided": "6/9",
+          "distanceBinocularUnaided": "6/9",
+          "distanceRightCorrected": "6/5",
+          "distanceLeftCorrected": "6/5",
+          "distanceBinocularCorrected": "6/5",
+          "nearRightUnaided": "N5",
+          "nearLeftUnaided": "N5",
+          "nearBinocularUnaided": "N5",
+          "nearRightCorrected": "N5",
+          "nearLeftCorrected": "N5",
+          "nearBinocularCorrected": "N5",
+          "pinholeRight": "",
+          "pinholeLeft": "",
+          "dominantEye": "right"
+        },
+        "rightEye": {
+          "sphereDiopters": -1.25,
+          "cylinderDiopters": -0.5,
+          "axisDegrees": 180,
+          "additionDiopters": null,
+          "intermediateAdditionDiopters": null,
+          "prismHorizontalDiopters": 0,
+          "baseHorizontal": "",
+          "prismVerticalDiopters": 0,
+          "baseVertical": ""
+        },
+        "leftEye": {
+          "sphereDiopters": null,
+          "cylinderDiopters": null,
+          "axisDegrees": null,
+          "additionDiopters": null,
+          "intermediateAdditionDiopters": null,
+          "prismHorizontalDiopters": 0,
+          "baseHorizontal": "",
+          "prismVerticalDiopters": 0,
+          "baseVertical": ""
+        },
+        "pupillaryDistance": {
+          "distanceTotalMm": 64,
+          "distanceRightMm": 32,
+          "distanceLeftMm": 32,
+          "nearTotalMm": null,
+          "nearRightMm": null,
+          "nearLeftMm": null,
+          "segmentHeightRightMm": null,
+          "segmentHeightLeftMm": null
+        },
+        "lensRecommendation": {
+          "lensType": "single-vision-distance",
+          "material": "cr-39",
+          "refractiveIndex": 1.5,
+          "aspheric": false,
+          "coatingAntiReflective": true,
+          "coatingScratchResistant": true,
+          "coatingHydrophobic": false,
+          "coatingBlueLight": false,
+          "coatingPhotochromic": false,
+          "coatingPolarised": false,
+          "coatingUv400": true,
+          "tintDescription": "",
+          "tintPercent": null,
+          "dispenserNotes": ""
+        },
+        "ocularHealth": {
+          "slitLampRight": "Clear cornea, quiet AC, clear lens",
+          "slitLampLeft": "Clear cornea, quiet AC, clear lens",
+          "fundusRight": "Healthy disc, C:D 0.3, macula normal",
+          "fundusLeft": "Healthy disc, C:D 0.3, macula normal",
+          "intraocularPressureRightMmhg": 14,
+          "intraocularPressureLeftMmhg": 15,
+          "cupToDiscRatioRight": 0.3,
+          "cupToDiscRatioLeft": 0.3,
+          "octPerformed": false,
+          "octFindings": "",
+          "fieldsPerformed": false,
+          "fieldsFindings": "",
+          "pathologyFlag": false,
+          "referOphthalmology": false,
+          "referralReason": ""
+        },
+        "grade": {
+          "overrideComplexity": "",
+          "overrideReason": "",
+          "followUpIntervalMonths": 24,
+          "prescriberNotes": "",
+          "signedAt": true
+        }
+      },
+      "expected": {
+        "rightEyeSphereClass": "low-myopia",
+        "leftEyeSphereClass": "",
+        "rightEyeCylinderClass": "mild-astigmatism",
+        "leftEyeCylinderClass": "",
+        "presbyopiaClass": "",
+        "anisometropia": null,
+        "prismPresent": false,
+        "complexity": "",
+        "provisional": false,
+        "firedRules": [
+          {
+            "ruleId": "R-SPH-LOW-MYOPIA",
+            "instrument": "sphere",
+            "eye": "right",
+            "class": "low-myopia",
+            "category": "refraction",
+            "description": "Right sphere -1.25 D → low-myopia"
+          },
+          {
+            "ruleId": "R-CYL-MILD-ASTIGMATISM",
+            "instrument": "cylinder",
+            "eye": "right",
+            "class": "mild-astigmatism",
+            "category": "refraction",
+            "description": "Right cylinder -0.5 D → mild-astigmatism"
+          }
+        ],
+        "additionalFlags": [
+          {
+            "flagId": "F-OTHER-001",
+            "category": "other",
+            "eye": "both",
+            "priority": "low",
+            "description": "Prescription incomplete - not answered: left sphere",
+            "suggestedAction": "Enter the sphere for each eye; enter 0 for plano"
           }
         ]
       }

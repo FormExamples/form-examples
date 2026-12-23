@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { gradeOttawaKnee } from './ottawa-knee-grader';
 import { detectFlaggedIssues } from './flagged-issues';
 import { ottawaRules } from './ottawa-knee-rules';
+import { decisionLabel } from './result-text';
 import type { AssessmentData } from './types';
 
 /**
@@ -126,11 +127,44 @@ describe('Ottawa Knee Rule decision engine', () => {
     expect(gradeOttawaKnee(dMany).decision).toBe('xray-indicated');
   });
 
-  it('a blank criterion does not fire (missing input treated as absent)', () => {
-    const d = createDefaultAssessment();
+  it('withholds the decision for a blank form', () => {
+    const r = gradeOttawaKnee(createDefaultAssessment());
+    expect(r.xrayIndicated).toBeNull();
+    expect(r.decision).toBe('');
+    expect(decisionLabel(r.decision)).toBe('Incomplete');
+    expect(r.missingItems.length).toBe(6);
+    expect(r.firedCriteria).toEqual([]);
+  });
+
+  it('withholds "not indicated" while one criterion is unanswered', () => {
+    const d = createNegativePatient();
+    d.weightBearing.unableToBearWeight = '';
     const r = gradeOttawaKnee(d);
-    expect(r.xrayIndicated).toBe(false);
-    expect(r.decision).toBe('xray-not-indicated');
+    expect(r.weightBearingCriterion).toBeNull();
+    expect(r.decision).toBe('');
+    expect(r.missingItems).toEqual(['ability to bear weight']);
+    expect(
+      r.flaggedIssues.find((f) => f.id === 'F-INCOMPLETE-ASSESSMENT-001')?.description
+    ).toContain('withheld');
+  });
+
+  it('one positive criterion settles the decision on a partly answered form', () => {
+    const d = createDefaultAssessment();
+    d.tenderness.fibularHeadTenderness = 'yes';
+    const r = gradeOttawaKnee(d);
+    expect(r.decision).toBe('xray-indicated');
+    expect(r.ageCriterion).toBeNull();
+  });
+
+  it('the isolated-patellar criterion is unknown until isolation is known', () => {
+    const d = createNegativePatient();
+    d.tenderness.patellarTenderness = 'yes';
+    d.tenderness.otherBonyTenderness = '';
+    expect(gradeOttawaKnee(d).isolatedPatellarCriterion).toBeNull();
+    d.tenderness.patellarTenderness = 'no';
+    const settled = gradeOttawaKnee(d);
+    expect(settled.isolatedPatellarCriterion).toBe(false);
+    expect(settled.decision).toBe('xray-not-indicated');
   });
 
   it('all rule IDs are unique', () => {
@@ -141,12 +175,12 @@ describe('Ottawa Knee Rule decision engine', () => {
 
 describe('Ottawa Knee Rule flagged-issue detection', () => {
   it('raises the X-ray-indicated flag when a criterion fires', () => {
-    const flags = detectFlaggedIssues(createNegativePatient(), true);
+    const flags = detectFlaggedIssues(createNegativePatient(), true, []);
     expect(flags.some((f) => f.id === 'F-XRAY-INDICATED-001')).toBe(true);
   });
 
   it('does not raise the X-ray-indicated flag when no criterion fires', () => {
-    const flags = detectFlaggedIssues(createNegativePatient(), false);
+    const flags = detectFlaggedIssues(createNegativePatient(), false, []);
     expect(flags.some((f) => f.id === 'F-XRAY-INDICATED-001')).toBe(false);
   });
 
@@ -154,7 +188,7 @@ describe('Ottawa Knee Rule flagged-issue detection', () => {
     const d = createNegativePatient();
     d.weightBearing.unableToBearWeight = 'yes';
     d.tenderness.otherBonyTenderness = 'yes';
-    const flags = detectFlaggedIssues(d, true);
+    const flags = detectFlaggedIssues(d, true, []);
     expect(flags.some((f) => f.id === 'F-UNABLE-TO-BEAR-WEIGHT-001')).toBe(true);
     expect(flags.some((f) => f.id === 'F-OTHER-BONY-TENDERNESS-001')).toBe(true);
   });
@@ -162,19 +196,19 @@ describe('Ottawa Knee Rule flagged-issue detection', () => {
   it('raises an applicability caution when time since injury is missing', () => {
     const d = createNegativePatient();
     d.context.hoursSinceInjury = null;
-    const flags = detectFlaggedIssues(d, false);
+    const flags = detectFlaggedIssues(d, false, []);
     expect(flags.some((f) => f.id === 'F-APPLICABILITY-001')).toBe(true);
   });
 
   it('raises an applicability caution when the injury is not acute (> 168 h)', () => {
     const d = createNegativePatient();
     d.context.hoursSinceInjury = 200;
-    const flags = detectFlaggedIssues(d, false);
+    const flags = detectFlaggedIssues(d, false, []);
     expect(flags.some((f) => f.id === 'F-APPLICABILITY-002')).toBe(true);
   });
 
   it('raises the incomplete-assessment flag when a criterion input is missing', () => {
-    const flags = detectFlaggedIssues(createDefaultAssessment(), false);
+    const flags = gradeOttawaKnee(createDefaultAssessment()).flaggedIssues;
     expect(flags.some((f) => f.id === 'F-INCOMPLETE-ASSESSMENT-001')).toBe(true);
   });
 
@@ -182,7 +216,7 @@ describe('Ottawa Knee Rule flagged-issue detection', () => {
     const d = createNegativePatient();
     d.weightBearing.unableToBearWeight = 'yes'; // high
     d.tenderness.otherBonyTenderness = 'yes'; // medium
-    const flags = detectFlaggedIssues(d, true); // high (xray) + high (weight) + medium
+    const flags = detectFlaggedIssues(d, true, []); // high (xray) + high (weight) + medium
     const order: Record<string, number> = { high: 0, medium: 1, low: 2 };
     const priorities = flags.map((f) => f.priority);
     const sorted = [...priorities].sort((a, b) => order[a] - order[b]);

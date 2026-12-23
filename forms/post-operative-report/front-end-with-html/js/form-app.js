@@ -1,4 +1,4 @@
-import { calculateClavienDindo, gradeBadgeClass, gradeLabel, gradeShortLabel } from './clavien-dindo-grader.js';
+import { calculateClavienDindo, gradeBadgeClass, gradeLabel, gradeShortLabel, overallGradeText } from './clavien-dindo-grader.js';
 import { clavienDindoRuleByGrade, clavienDindoRules } from './clavien-dindo-rules.js';
 import { detectAdditionalFlags } from './flagged-issues.js';
 import { calculateDurationMinutes, emptyAssessment } from './types.js';
@@ -1492,7 +1492,7 @@ function renderErrorSummary(errors) {
 
 function priorityClass(priority) {
   switch (priority) {
-    case 'urgent': return 'flag-urgent';
+    case 'critical': return 'flag-critical';
     case 'high': return 'flag-high';
     case 'medium': return 'flag-medium';
     case 'low': return 'flag-low';
@@ -1505,7 +1505,7 @@ function renderReport() {
   const out = document.getElementById('report');
   if (!out) return;
 
-  const { overallGrade, complicationCount, firedRules, additionalFlags, timestamp } = lastResult;
+  const { overallGrade, provisional, complicationCount, firedRules, additionalFlags, timestamp } = lastResult;
   const overallRule = clavienDindoRuleByGrade[overallGrade];
 
   const flagsList = additionalFlags.length === 0
@@ -1557,8 +1557,8 @@ function renderReport() {
 
     <h3>Overall Clavien-Dindo Grade</h3>
     <p class="grade-summary">
-      <span class="grade-badge ${gradeBadgeClass(overallGrade)}">${esc(gradeShortLabel(overallGrade) || '0')}</span>
-      <span class="grade-label">${esc(gradeLabel(overallGrade))}</span>
+      <span class="grade-badge ${gradeBadgeClass(overallGrade)}">${esc(gradeShortLabel(overallGrade) || '—')}</span>
+      <span class="grade-label">${esc(overallGradeText(overallGrade, provisional))}</span>
     </p>
     <p class="muted">${overallDescription}</p>
     <p class="muted">${complicationCount} graded complication${complicationCount === 1 ? '' : 's'} recorded.</p>
@@ -1584,10 +1584,11 @@ function submitForm() {
   const errors = validateForm();
   if (errors.length > 0) return;
   recomputeDerived();
-  const { overallGrade, complicationCount, firedRules } = calculateClavienDindo(state);
+  const { overallGrade, provisional, complicationCount, firedRules } = calculateClavienDindo(state);
   const additionalFlags = detectAdditionalFlags(state);
   lastResult = {
     overallGrade,
+    provisional,
     complicationCount,
     firedRules,
     additionalFlags,

@@ -88,6 +88,8 @@ export interface Bleeding {
   anticoagulantAgent: string;
   takingAntiplatelet: boolean;
   bleedingDisorder: boolean;
+  /** Every question behind the contrast and radiation safety band was asked; unticked ones do not apply. */
+  screenComplete: boolean;
 }
 
 export interface Pregnancy {
@@ -121,8 +123,8 @@ export interface RequestData {
 // ──────────────────────────────────────────────
 
 export type AppropriatenessBand =
-  'usually-appropriate' | 'may-be-appropriate' | 'usually-not-appropriate';
-export type SafetyBand = 'ok' | 'caution' | 'contraindicated';
+  'usually-appropriate' | 'may-be-appropriate' | 'usually-not-appropriate' | '';
+export type SafetyBand = 'ok' | 'caution' | 'contraindicated' | '';
 export type TriageTier = 'routine' | 'urgent' | 'emergency';
 export type Recommendation = 'accept' | 'query-referrer' | 'redirect' | 'reject';
 
@@ -144,9 +146,11 @@ export interface Flag {
 }
 
 export interface GradingResult {
-  appropriatenessScore: number;
+  appropriatenessScore: number | null;
   appropriatenessBand: AppropriatenessBand;
   safetyBand: SafetyBand;
+  /** True while an unanswered question could still raise the band. */
+  provisional: boolean;
   completenessPercent: number;
   triageTier: TriageTier;
   targetTimeframe: string;

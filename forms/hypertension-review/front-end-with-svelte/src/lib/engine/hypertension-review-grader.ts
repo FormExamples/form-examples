@@ -52,12 +52,12 @@ export function gradeReviewStatus(
 }
 
 /**
- * Compute the full control status: tightest target, control class, primary
+ * Compute the full control status: target, control class, primary
  * source, and hypertension stage.
  */
 export function computeControlStatus(data: AssessmentData): ControlStatus {
   const bpTarget = selectTarget(data);
-  const { controlClass, primarySource } = classifyControl(data, bpTarget);
+  const { controlClass, primarySource } = classifyControl(data);
   const hypertensionStage = computeStage(data);
   return { controlClass, bpTarget, primarySource, hypertensionStage };
 }
@@ -94,8 +94,8 @@ export function review(data: AssessmentData): GradingResult {
     id: 'R-CONTROL-01',
     category: 'control',
     description:
-      controlStatus.primarySource === 'none'
-        ? 'No blood pressure recorded — control not classified'
+      controlStatus.controlClass === ''
+        ? 'Control not classified — a blood pressure value, or an answer that sets the target, is missing'
         : `Control classified ${controlStatusLabel(controlStatus.controlClass)} ` +
           `against the ${controlStatus.primarySource} reading`
   });
@@ -113,7 +113,7 @@ export function review(data: AssessmentData): GradingResult {
       reviewStatus === 'complete'
         ? `All ${total} review components documented — review complete`
         : reviewStatus === 'incomplete'
-          ? 'No blood-pressure reading recorded — review incomplete'
+          ? 'No complete blood-pressure reading recorded — review incomplete'
           : `${documented} of ${total} review components documented — review partial`
   });
 

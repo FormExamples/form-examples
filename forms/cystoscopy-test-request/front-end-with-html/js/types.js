@@ -48,7 +48,8 @@ function emptyRequest() {
       takingAnticoagulant: false,
       anticoagulantAgent: '',
       takingAntiplatelet: false,
-      previousBladderCancer: false
+      previousBladderCancer: false,
+      screenComplete: false
     },
     triage: {
       urgency: '',

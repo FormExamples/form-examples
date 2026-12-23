@@ -5,7 +5,7 @@
   import TextInput from '#lib/components/ui/TextInput.svelte';
   import TextAreaInput from '#lib/components/ui/TextAreaInput.svelte';
 
-  const dec = application.data.declaration;
+  const data = application.data;
 
   const yesNoOptions = [
     { value: 'yes', label: 'Yes' },
@@ -26,7 +26,7 @@
     label="I have access to the patient's medical records"
     name="practitionerHasAccessToMedicalRecords"
     options={yesNoOptions}
-    bind:value={dec.practitionerHasAccessToMedicalRecords}
+    bind:value={data.recordsAccess}
     required
   />
 
@@ -34,7 +34,7 @@
     label="Signature applied to the printed FP92A?"
     name="practitionerSignaturePresent"
     options={yesNoOptions}
-    bind:value={dec.practitionerSignaturePresent}
+    bind:value={data.signaturePresent}
     required
   />
 
@@ -42,14 +42,14 @@
     label="Signature date"
     name="signatureDate"
     type="date"
-    bind:value={dec.signatureDate}
+    bind:value={data.signedDate}
     required
   />
 
   <TextAreaInput
     label="Practitioner declaration text (optional)"
     name="practitionerDeclarationText"
-    bind:value={dec.practitionerDeclarationText}
+    bind:value={data.practitionerDeclaration}
     placeholder="Free-text declaration captured from the FP92A signature panel."
     rows={3}
   />

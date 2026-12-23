@@ -1,4 +1,4 @@
-import type { HHIESRuleDefinition } from './types';
+import type { AssessmentData, HHIESQuestionnaire, HHIESRuleDefinition } from './types';
 
 /**
  * The 10 HHIE-S (Hearing Handicap Inventory for the Elderly - Screening) questions.
@@ -14,7 +14,7 @@ export const hhiesQuestions: HHIESRuleDefinition[] = [
   {
     id: 'HHIES-01',
     questionNumber: 1,
-    domain: 'Social/Situational',
+    domain: 'Emotional',
     text: 'Does a hearing problem cause you to feel embarrassed when meeting new people?'
   },
   {
@@ -68,7 +68,7 @@ export const hhiesQuestions: HHIESRuleDefinition[] = [
   {
     id: 'HHIES-10',
     questionNumber: 10,
-    domain: 'Emotional',
+    domain: 'Social/Situational',
     text: 'Does a hearing problem cause you difficulty when in a restaurant with relatives or friends?'
   }
 ];
@@ -81,3 +81,12 @@ export const hhiesResponseOptions = [
   { value: 2, label: 'Sometimes' },
   { value: 4, label: 'Yes' }
 ];
+
+/** The numbers of the unanswered questions. "No" is an answer and scores 0. */
+export function unansweredHhiesQuestions(data: AssessmentData): number[] {
+  return hhiesQuestions
+    .map((q) => q.questionNumber)
+    .filter(
+      (n) => typeof data.hhiesQuestionnaire[`q${n}` as keyof HHIESQuestionnaire] !== 'number'
+    );
+}

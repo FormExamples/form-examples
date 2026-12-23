@@ -378,9 +378,9 @@ CREATE TABLE body_mass_index_and_body_surface_area_calculator.body_mass_index_an
 
     rule_id VARCHAR(40) NOT NULL,
     instrument VARCHAR(20) NOT NULL
-        CHECK (instrument IN ('bmi', 'bsa', 'classification', 'threshold', 'composite')),
+        CHECK (instrument IN ('bmi', 'bsa', 'classification', 'threshold', 'composite', 'bmi-category', 'asian-threshold')),
     band VARCHAR(20) NOT NULL DEFAULT ''
-        CHECK (band IN ('underweight', 'normal', 'overweight', 'obese-class-1', 'obese-class-2', 'obese-class-3', '')),
+        CHECK (band IN ('underweight', 'normal', 'overweight', 'obese-class-1', 'obese-class-2', 'obese-class-3', 'asian-increased-risk', 'asian-high-risk', '')),
     category VARCHAR(50) NOT NULL DEFAULT '',
     description VARCHAR(500) NOT NULL DEFAULT ''
 );
@@ -408,9 +408,9 @@ COMMENT ON COLUMN body_mass_index_and_body_surface_area_calculator.body_mass_ind
 COMMENT ON COLUMN body_mass_index_and_body_surface_area_calculator.body_mass_index_and_body_surface_area_calculator_grade_rule.rule_id IS
     'Stable rule identifier (e.g. R-BMI-BAND-OVERWEIGHT-01).';
 COMMENT ON COLUMN body_mass_index_and_body_surface_area_calculator.body_mass_index_and_body_surface_area_calculator_grade_rule.instrument IS
-    'Instrument the rule belongs to: bmi, bsa, classification, threshold, or composite.';
+    'Instrument the rule belongs to: bmi, bsa, classification, threshold, composite, bmi-category, or asian-threshold.';
 COMMENT ON COLUMN body_mass_index_and_body_surface_area_calculator.body_mass_index_and_body_surface_area_calculator_grade_rule.band IS
-    'BMI category band contributed by this rule: underweight, normal, overweight, obese-class-1, obese-class-2, or obese-class-3.';
+    'BMI category band contributed by this rule: underweight, normal, overweight, obese-class-1, obese-class-2, obese-class-3, asian-increased-risk, or asian-high-risk.';
 COMMENT ON COLUMN body_mass_index_and_body_surface_area_calculator.body_mass_index_and_body_surface_area_calculator_grade_rule.category IS
     'Subject category (e.g. who-band, asian-threshold, plausibility, missing-input).';
 COMMENT ON COLUMN body_mass_index_and_body_surface_area_calculator.body_mass_index_and_body_surface_area_calculator_grade_rule.description IS
@@ -445,6 +445,7 @@ CREATE TABLE body_mass_index_and_body_surface_area_calculator.body_mass_index_an
             'asian-high-risk',
             'asian-increased-risk',
             'incomplete',
+            'incomplete-data',
             'other',
             ''
         )),
@@ -477,7 +478,7 @@ COMMENT ON COLUMN body_mass_index_and_body_surface_area_calculator.body_mass_ind
 COMMENT ON COLUMN body_mass_index_and_body_surface_area_calculator.body_mass_index_and_body_surface_area_calculator_grade_flag.flag_id IS
     'Stable flag identifier (e.g. F-SEVERE-OBESITY-001).';
 COMMENT ON COLUMN body_mass_index_and_body_surface_area_calculator.body_mass_index_and_body_surface_area_calculator_grade_flag.category IS
-    'Flag category: severe-obesity, underweight, extreme-value, asian-high-risk, asian-increased-risk, incomplete, or other.';
+    'Flag category: severe-obesity, underweight, extreme-value, asian-high-risk, asian-increased-risk, incomplete, incomplete-data, or other.';
 COMMENT ON COLUMN body_mass_index_and_body_surface_area_calculator.body_mass_index_and_body_surface_area_calculator_grade_flag.priority IS
     'Priority: low, medium, high.';
 COMMENT ON COLUMN body_mass_index_and_body_surface_area_calculator.body_mass_index_and_body_surface_area_calculator_grade_flag.description IS

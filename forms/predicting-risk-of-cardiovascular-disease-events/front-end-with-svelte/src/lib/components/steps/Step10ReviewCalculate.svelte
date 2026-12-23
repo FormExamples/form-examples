@@ -15,8 +15,8 @@
   <Field label="PREVENT model type" inputId="step-10-modelType">
     <Select id="step-10-modelType" label="PREVENT model type" bind:value={rc.modelType}>
       <option value="">\u2014 Select \u2014</option>
-      <option value="base">Base model (without HbA1c/uACR)</option>
-      <option value="full">Full model (with HbA1c and uACR)</option>
+      <option value="base">Base model (without HbA1c/uACR; calculated here)</option>
+      <option value="full">Full model (with HbA1c and uACR; not calculated here)</option>
     </Select>
   </Field>
 

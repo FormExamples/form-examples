@@ -4,7 +4,7 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
-    gradeLabel,
+    overallGradeText,
     gradeDescription,
     gradeBadgeColor,
     priorityColor,
@@ -71,7 +71,9 @@
   <main class="mx-16 px-4 py-6">
     <!-- Overall grade banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {gradeBadgeColor(result.overallGrade)}">
-      <div class="text-3xl font-bold">{gradeLabel(result.overallGrade)}</div>
+      <div class="text-3xl font-bold">
+        {overallGradeText(result.overallGrade, result.provisional)}
+      </div>
       <div class="mt-2 text-sm">{gradeDescription(result.overallGrade)}</div>
       <div class="mt-2 text-sm opacity-75">
         {result.complicationCount} graded complication{result.complicationCount === 1 ? '' : 's'} · Generated

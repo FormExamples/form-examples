@@ -61,7 +61,7 @@ function hasActiveFilters() {
 // ----------------------------------------------------------------------
 
 function matchesFilters(row) {
-  if (filters.readiness && row.readiness !== filters.readiness) return false;
+  if (filters.readiness && (row.readiness || 'incomplete') !== filters.readiness) return false;
   if (filters.decision && row.gateDecision !== filters.decision) return false;
   if (filters.domain && !row.domainsShortOnTime.includes(filters.domain)) return false;
   if (filters.weeks) {
@@ -128,14 +128,14 @@ function renderRow(row) {
       .join(' ');
 
   return `
-    <tr class="data-table-row readiness-row-${esc(row.readiness)}">
+    <tr class="data-table-row readiness-row-${esc(row.readiness || 'incomplete')}">
       <td class="data-table-td">${esc(row.surgeryDate || '—')}</td>
       <td class="data-table-td">${weeksCell(row)}</td>
       <td class="data-table-td">${esc(row.patient)}</td>
       <td class="data-table-td">${esc(row.nhs)}</td>
       <td class="data-table-td">${esc(row.procedure)}</td>
       <td class="data-table-td">${esc(titleCase(row.severity))}</td>
-      <td class="data-table-td"><span class="band-badge readiness-${esc(row.readiness)}">${esc(labelFor(READINESS_LABELS, row.readiness))}</span></td>
+      <td class="data-table-td"><span class="band-badge readiness-${esc(row.readiness || 'incomplete')}">${esc(labelFor(READINESS_LABELS, row.readiness))}</span></td>
       <td class="data-table-td">${short}</td>
       <td class="data-table-td">${esc(row.actionRequired)}</td>
       <td class="data-table-td">${row.gateDecision ? esc(labelFor(GATE_DECISION_LABELS, row.gateDecision)) : '<span class="muted">not recorded</span>'}</td>

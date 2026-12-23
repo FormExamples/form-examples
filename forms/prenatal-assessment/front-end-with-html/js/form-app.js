@@ -1054,7 +1054,7 @@ function renderReport() {
   const out = document.getElementById('report');
   if (!out) return;
 
-  const { riskScore, riskLevel, firedRules, additionalFlags, timestamp } = lastResult;
+  const { riskScore, riskLevel, provisional, firedRules, additionalFlags, timestamp } = lastResult;
 
   const flagsList = additionalFlags.length === 0
     ? '<p class="muted">No additional flags raised.</p>'
@@ -1100,8 +1100,8 @@ function renderReport() {
     '<p class="muted">Gestation: ' + esc(gestText) + '</p>' +
     '<h3>Cumulative Risk Score</h3>' +
     '<p class="risk-summary">' +
-    '<span class="risk-score-badge ' + riskLevelClass(riskLevel) + '">' + riskScore + '</span>' +
-    '<span class="control-level">' + esc(riskLevelLabel(riskLevel)) + '</span>' +
+    '<span class="risk-score-badge ' + riskLevelClass(riskLevel) + '">' + (riskScore ?? '-') + '</span>' +
+    '<span class="control-level">' + (provisional ? 'At least ' : '') + esc(riskLevelLabel(riskLevel)) + '</span>' +
     '</p>' +
     '<p class="muted">' + firedRules.length + ' risk factor(s) triggered.</p>' +
     '<h3>Triggered risk factors</h3>' +
@@ -1121,11 +1121,12 @@ function submitForm() {
   const errors = validateForm();
   if (errors.length > 0) return;
   recomputeDerived();
-  const { riskScore, riskLevel, firedRules } = calculateRisk(state);
+  const { riskScore, riskLevel, provisional, firedRules } = calculateRisk(state);
   const additionalFlags = detectAdditionalFlags(state);
   lastResult = {
     riskScore,
     riskLevel,
+    provisional,
     firedRules,
     additionalFlags,
     timestamp: new Date().toISOString()

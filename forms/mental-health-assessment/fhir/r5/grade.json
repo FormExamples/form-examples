@@ -17,5 +17,5 @@
   "effectiveDateTime": "2026-04-09T10:00:00+00:00",
   "date": "2026-04-09T10:00:00+00:00",
   "description": "Mental Health Assessment grading result",
-  "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Phq9 Total Score: 5; Phq9 Severity: minimal; Gad7 Total Score: 5; Gad7 Severity: minimal; Risk Level: low"
+  "summary": "Phq9 Total Score: 5; Phq9 Severity: minimal; Gad7 Total Score: 5; Gad7 Severity: minimal; Risk Level: low"
 }

@@ -3,7 +3,6 @@ import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 import { DOMAIN_KEYS } from '#lib/engine/stress-grader.js';
 import {
   riskLevelLabel,
-  riskLevelShortLabel,
   domainTitle,
   formatMean,
   departmentLabel,
@@ -36,7 +35,7 @@ export function buildPdfDocument(
     content: [
       // Title & overall concern
       {
-        text: `Overall concern: ${riskLevelLabel(result.overallRisk)}`,
+        text: `Overall concern: ${riskLevelLabel(result.overallRisk, result.provisional)}`,
         fontSize: 22,
         bold: true,
         alignment: 'center',
@@ -72,7 +71,7 @@ export function buildPdfDocument(
       {
         table: {
           headerRows: 1,
-          widths: ['*', 70, 70, 90],
+          widths: ['*', 70, 70, 150],
           body: [
             [
               { text: 'Domain', bold: true, fontSize: 9 },
@@ -86,7 +85,7 @@ export function buildPdfDocument(
                 { text: domainTitle(key), fontSize: 9 },
                 { text: formatMean(r.mean), fontSize: 9 },
                 { text: `${r.answeredCount}/${r.totalCount}`, fontSize: 9, color: '#6b7280' },
-                { text: riskLevelShortLabel(r.category), fontSize: 9, bold: true }
+                { text: riskLevelLabel(r.category, r.provisional), fontSize: 9, bold: true }
               ];
             })
           ]

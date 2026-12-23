@@ -3,7 +3,13 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import { hhiesScoreColor, calculateAge, hearingLossGrade } from '#lib/engine/utils.js';
+  import {
+    hhiesCategoryText,
+    hhiesScoreColor,
+    hhiesScoreText,
+    calculateAge,
+    hearingLossGrade
+  } from '#lib/engine/utils.js';
   import Button from '#lib/components/ui/Button.svelte';
 
   const id = $derived(page.params.id ?? 'new');
@@ -68,8 +74,14 @@
   <main class="mx-16 px-4 py-6">
     <!-- HHIE-S score banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {hhiesScoreColor(result.hhiesScore)}">
-      <div class="text-3xl font-bold">HHIE-S {result.hhiesScore}/40</div>
-      <div class="mt-1 text-lg">{result.hhiesCategory}</div>
+      <div class="text-3xl font-bold">
+        HHIE-S {hhiesScoreText(result.hhiesScore, result.provisional)}
+      </div>
+      {#if result.hhiesCategory}
+        <div class="mt-1 text-lg">
+          {hhiesCategoryText(result.hhiesCategory, result.provisional)}
+        </div>
+      {/if}
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>

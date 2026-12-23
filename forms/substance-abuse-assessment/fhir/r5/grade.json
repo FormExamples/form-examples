@@ -17,5 +17,5 @@
   "effectiveDateTime": "2026-04-09T10:00:00+00:00",
   "date": "2026-04-09T10:00:00+00:00",
   "description": "Substance Abuse Assessment grading result",
-  "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Audit Score: 5; Audit Risk Category: low-risk; Dast Score: 5; Dast Risk Category: no-problems; Overall Risk Level: low"
+  "summary": "Audit Score: 5; Audit Risk Category: low-risk; Dast Score: 5; Dast Risk Category: no-problems; Overall Risk Level: low"
 }

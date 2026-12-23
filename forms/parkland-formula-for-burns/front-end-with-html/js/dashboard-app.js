@@ -35,7 +35,7 @@ const columns = [
   { key: 'careSetting',       label: 'Setting' },
   { key: 'tbsaPercent',       label: '%TBSA' },
   { key: 'total24hVolumeMl',  label: 'Total 24 h (mL)' },
-  { key: 'majorBurnFlag',     label: 'Major burn' }
+  { key: 'majorBurnFlag',     label: 'Refer to burn service' }
 ];
 
 const settingLabels = {
@@ -65,12 +65,12 @@ function settingLabel(setting) {
 }
 
 function tbsaLabel(value) {
-  return (value === null || value === undefined) ? 'N/A' : `${value}%`;
+  return (value === null || value === undefined) ? 'Not recorded' : `${value}%`;
 }
 
 function volumeLabel(value) {
   return (value === null || value === undefined)
-    ? 'N/A'
+    ? 'Incomplete'
     : `${Math.round(value * 10) / 10}`;
 }
 
@@ -99,15 +99,15 @@ function matchesFilters(row) {
     if (!matches) return false;
   }
   if (filters.setting && row.careSetting !== filters.setting) return false;
-  if (filters.majorBurn === 'yes' && !row.majorBurnFlag) return false;
-  if (filters.majorBurn === 'no' && row.majorBurnFlag) return false;
+  if (filters.majorBurn === 'yes' && row.majorBurnFlag !== true) return false;
+  if (filters.majorBurn === 'no' && row.majorBurnFlag !== false) return false;
   return true;
 }
 
 /**
  * Compare two rows for the active sort column. The nullable numeric columns
- * (%TBSA, total 24 h volume) sort nulls last; the major-burn boolean sorts
- * false<true; everything else uses a locale-aware string compare.
+ * (%TBSA, total 24 h volume) sort nulls last; the referral flag sorts
+ * unknown<false<true; everything else uses a locale-aware string compare.
  */
 function compareRows(a, b) {
   const key = sortState.key;
@@ -126,7 +126,8 @@ function compareRows(a, b) {
   }
 
   if (key === 'majorBurnFlag') {
-    return ((av === bv) ? 0 : (av ? 1 : -1)) * dir;
+    const rank = (v) => (v == null ? 0 : v ? 2 : 1);
+    return (rank(av) - rank(bv)) * dir;
   }
 
   // Default: string compare (patientIdentifier, patientName, careSetting)
@@ -211,8 +212,8 @@ function renderTableBody() {
       <td><span class="${tbsaClassName}">${esc(tbsaLabel(row.tbsaPercent))}</span></td>
       <td><span class="${volumeClassName}">${esc(volumeLabel(row.total24hVolumeMl))}</span></td>
       <td>
-        <span class="flag-badge ${row.majorBurnFlag ? 'flag-yes' : 'flag-no'}">
-          ${row.majorBurnFlag ? 'Yes' : 'No'}
+        <span class="flag-badge ${row.majorBurnFlag == null ? '' : row.majorBurnFlag ? 'flag-yes' : 'flag-no'}">
+          ${row.majorBurnFlag == null ? 'Incomplete' : row.majorBurnFlag ? 'Yes' : 'No'}
         </span>
       </td>
     `;

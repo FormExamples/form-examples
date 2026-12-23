@@ -6,6 +6,9 @@
 </script>
 
 <main class="mx-16 px-4 py-12">
+  <h1 class="mb-6 text-2xl font-bold text-base-content">
+    Mast Cell Activation Syndrome Assessment
+  </h1>
   <div class="grid gap-4 sm:grid-cols-2">
     <a
       href="/mast-cell-activation-syndrome-assessment/{plural}/new"
@@ -54,7 +57,7 @@
         <dd class="mt-1 text-base-content/70">
           Symptoms are graded 0–3 (none / mild / moderate / severe) across five organ systems and
           summed (capped at 40), with laboratory mediators (tryptase, histamine, prostaglandin D2)
-          informing safety flags.
+          informing safety flags. The total is this form's own, not a published or validated scale.
         </dd>
       </div>
     </dl>

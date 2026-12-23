@@ -462,17 +462,28 @@ export interface AdditionalFlag {
 }
 
 export interface GradingResult {
-  computedAsaGrade: AsaGrade;
+  /** '' while an unanswered item could still change a reassuring grade. */
+  computedAsaGrade: AsaGrade | '';
   finalAsaGrade: AsaGrade | '';
   asaEmergencySuffix: 'E' | '';
   overrideReason: string;
   mallampatiClass: 'I' | 'II' | 'III' | 'IV' | '';
-  rcriScore: number;
-  stopbangScore: number;
+  rcriScore: number | null;
+  stopbangScore: number | null;
   frailtyScale: number | null;
   friedPhenotypeScore: number | null;
   friedFrailtyCategory: 'robust' | 'pre-frail' | 'frail' | '';
-  compositeRisk: CompositeRisk;
+  compositeRisk: CompositeRisk | '';
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
+  /** Names of the scored items that are still unanswered. */
+  missingItems: string[];
+  /** Results that unanswered items could still raise, shown as "at least". */
+  provisional: {
+    asa: boolean;
+    rcri: boolean;
+    stopbang: boolean;
+    fried: boolean;
+    compositeRisk: boolean;
+  };
 }

@@ -1858,22 +1858,22 @@ components:
           - number
           - 'null'
           format: double
-          description: Hours elapsed from time of injury to assessment, clamped at >= 0 (null when injury_at
-            or assessed_at is missing).
+          description: Hours elapsed from time of injury to assessment (null when injury_at or assessed_at
+            is missing, or the assessment is before the injury).
         remainingFirst8hHours:
           type:
           - number
           - 'null'
           format: double
           description: 'Hours remaining in the first-8-hour window from injury: max(8 - hours_since_injury,
-            0); defaults to 8 when hours_since_injury is unknown.'
+            0) (null when hours_since_injury is unknown).'
         first8hRateMlH:
           type:
           - number
           - 'null'
           format: double
           description: 'First-phase infusion rate in mL/hour: first_8h_volume_ml / remaining_first_8h_hours
-            (null when overdue, i.e. the first-8-hour window has passed).'
+            (null when the first-8-hour window has passed, or the time since injury is unknown).'
         next16hRateMlH:
           type:
           - number
@@ -1886,15 +1886,15 @@ components:
           - number
           - 'null'
           format: double
-          description: 'Lower urine-output titration target in mL/hour: 0.5 x weight_kg (null when weight
-            is missing).'
+          description: 'Lower urine-output titration target in mL/hour: adult 0.5 x weight_kg, child 1.0
+            x weight_kg (null when weight or age band is missing).'
         urineOutputTargetMaxMlH:
           type:
           - number
           - 'null'
           format: double
           description: 'Upper urine-output titration target in mL/hour: 1.0 x weight_kg (null when weight
-            is missing).'
+            or age band is missing).'
         gradedAt:
           type: string
           format: date-time

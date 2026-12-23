@@ -7,7 +7,7 @@ import { gradeFailure } from './failure-rules';
 import { gradeMoscow } from './moscow-rules';
 import { gradeFrequency } from './frequency-rules';
 import { computeFlags } from './flagged-issues';
-import { bandToCompositePriority, maxBand } from './utils';
+import { maxBand, missingScores } from './utils';
 
 // Top-level scoring entrypoint. Takes a complete IssueTrackerAssessment and
 // returns the seven raw scores, the composite priority, fired rules, and
@@ -15,7 +15,7 @@ import { bandToCompositePriority, maxBand } from './utils';
 //
 // Algorithm: max-grade. The composite is the worst single-dimension band
 // across all seven instruments. The composite is `low` only when *every*
-// instrument is in its low band.
+// instrument is scored and in its low band; until then a would-be `low` is withheld (`''`).
 export function gradeIssue(data: IssueTrackerAssessment): GradeResult {
   const priority = gradePriority(data.scores);
   const severity = gradeSeverity(data.scores);
@@ -34,7 +34,12 @@ export function gradeIssue(data: IssueTrackerAssessment): GradeResult {
     moscow.band,
     frequency.band
   );
-  const compositePriority: CompositePriority = bandToCompositePriority(compositeBand);
+  // A missing score can only raise the priority, so a raised priority already stands.
+  const complete = missingScores(data.scores).length === 0;
+  const compositePriority: CompositePriority =
+    compositeBand === 'low' && !complete ? '' : compositeBand;
+  const provisional =
+    !complete && (compositePriority === 'moderate' || compositePriority === 'high');
 
   const firedRules: FiredRule[] = [
     ...priority.firedRules,
@@ -43,16 +48,18 @@ export function gradeIssue(data: IssueTrackerAssessment): GradeResult {
     ...harm.firedRules,
     ...failure.firedRules,
     ...moscow.firedRules,
-    ...frequency.firedRules,
-    {
+    ...frequency.firedRules
+  ];
+  if (compositePriority !== '') {
+    firedRules.push({
       ruleId: `R-COMPOSITE-${compositePriority.toUpperCase()}`,
       instrument: 'composite',
       grade: compositePriority,
       category: 'composite',
       description: `Composite priority is ${compositePriority} — the worst band across all seven instruments.`,
       band: compositeBand
-    }
-  ];
+    });
+  }
 
   const additionalFlags = computeFlags(data);
 
@@ -65,6 +72,7 @@ export function gradeIssue(data: IssueTrackerAssessment): GradeResult {
     scoreByMoscowRequirement: data.scores.scoreByMoscowRequirement,
     scoreByFrequencyPercent: data.scores.scoreByFrequencyPercent,
     compositePriority,
+    provisional,
     firedRules,
     additionalFlags
   };

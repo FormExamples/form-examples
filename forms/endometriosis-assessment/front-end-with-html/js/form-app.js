@@ -1,6 +1,6 @@
 import { calculateEndoGrade } from './endo-grader.js';
 import { detectAdditionalFlags } from './flagged-issues.js';
-import { asrmStageLabel, asrmStageShort, bmiCategory, calculateBMI, ehp30Label, emptyAssessment, endoGradeLabel, severityClass, severityLabel } from './types.js';
+import { asrmStageLabel, asrmStageShort, bmiCategory, calculateBMI, ehp30Label, emptyAssessment, endoGradeLabel, severityClass, severityDisplay } from './types.js';
 
 // Endometriosis Assessment - patient wizard (vanilla JavaScript, no build).
 //
@@ -1537,7 +1537,6 @@ function renderReport() {
 
   const {
     asrmStage,
-    asrmPoints,
     ehp30Score,
     overallSeverity,
     firedRules,
@@ -1569,7 +1568,7 @@ function renderReport() {
   `).join('');
 
   const firedTable = firedRules.length === 0
-    ? `<p class="muted">No grading rules fired — no significant findings detected.</p>`
+    ? `<p class="muted">No grading rules fired for the answers given.</p>`
     : `
       <table class="subscales">
         <thead>
@@ -1585,7 +1584,7 @@ function renderReport() {
     `;
 
   const ehp30Display = ehp30Score === null
-    ? '<span class="muted">Not assessed (need at least 3 EHP-30 domains)</span>'
+    ? '<span class="muted">Incomplete (needs all five EHP-30 domains)</span>'
     : `<strong>${ehp30Score}</strong> / 100 <span class="muted">— ${esc(ehp30Label(ehp30Score))}</span>`;
 
   out.innerHTML = `
@@ -1595,22 +1594,21 @@ function renderReport() {
         <p class="muted">Generated ${esc(new Date(timestamp).toLocaleString())}</p>
       </header>
 
-      <h3>ASRM Staging</h3>
+      <h3>ASRM Stage at Surgery</h3>
       <p class="summary-line">
-        <span class="severity-badge ${esc(severityClass(overallSeverity))}">
+        <span class="severity-badge">
           ${esc(asrmStageShort(asrmStage))}
         </span>
         <span class="summary-detail">${esc(asrmStageLabel(asrmStage))}</span>
       </p>
-      <p class="muted">Approximate ASRM points: <strong>${asrmPoints}</strong></p>
 
-      <h3>EHP-30 Quality of Life</h3>
+      <h3>EHP-30 Quality of Life (mean of five domains)</h3>
       <p class="summary-line">${ehp30Display}</p>
 
       <h3>Overall Severity</h3>
       <p class="summary-line">
         <span class="severity-badge ${esc(severityClass(overallSeverity))}">
-          ${esc(severityLabel(overallSeverity))}
+          ${esc(severityDisplay(lastResult))}
         </span>
       </p>
 
@@ -1637,9 +1635,9 @@ function submitForm() {
   const additionalFlags = detectAdditionalFlags(state);
   lastResult = {
     asrmStage: grade.asrmStage,
-    asrmPoints: grade.asrmPoints,
     ehp30Score: grade.ehp30Score,
     overallSeverity: grade.overallSeverity,
+    provisional: grade.provisional,
     firedRules: grade.firedRules,
     additionalFlags,
     timestamp: grade.timestamp

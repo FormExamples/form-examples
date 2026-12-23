@@ -68,7 +68,7 @@ Step 7: Vital Signs
 - heartRate, systolicBP, diastolicBP, respiratoryRate
 - oxygenSaturation, supplementalOxygen (yes/no), oxygenFlowRate
 - temperature, bloodGlucose
-- consciousnessLevel (alert/verbal/pain/unresponsive)
+- consciousnessLevel (alert/confusion/verbal/pain/unresponsive)
 - pupilLeftSize, pupilLeftReactive, pupilRightSize, pupilRightReactive
 - capillaryRefillTime, weight
 - NEWS2 score (auto-calculated from HR, BP, RR, SpO2, temp, consciousness, supplemental O2)
@@ -159,3 +159,4 @@ Safety alerts for clinical review:
 - Compromised/obstructed airway
 - Pregnancy
 - Mental Health Act section
+- NEWS2 incomplete: names the observations not recorded (a Low response is withheld)

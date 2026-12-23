@@ -43,6 +43,7 @@ CREATE TABLE mammography_test_request.mammography_test_request (
     pregnancy_or_lactating VARCHAR(15) NOT NULL DEFAULT ''
         CHECK (pregnancy_or_lactating IN ('no', 'pregnant', 'lactating', 'unknown', '')),
     hormone_replacement_therapy BOOLEAN NOT NULL DEFAULT FALSE,
+    screen_complete BOOLEAN NOT NULL DEFAULT FALSE,
 
     -- Requester / triage
     urgency VARCHAR(15) NOT NULL DEFAULT 'routine'
@@ -118,6 +119,8 @@ COMMENT ON COLUMN mammography_test_request.mammography_test_request.pregnancy_or
     'Pregnancy / lactation status: no, pregnant, lactating, unknown (affects radiation justification).';
 COMMENT ON COLUMN mammography_test_request.mammography_test_request.hormone_replacement_therapy IS
     'Whether the patient is on hormone replacement therapy (affects breast density).';
+COMMENT ON COLUMN mammography_test_request.mammography_test_request.screen_complete IS
+    'Every question behind the clinical-priority band was asked; unticked ones do not apply.';
 COMMENT ON COLUMN mammography_test_request.mammography_test_request.urgency IS
     'Requested triage urgency: routine, urgent, two-week-wait, emergency.';
 COMMENT ON COLUMN mammography_test_request.mammography_test_request.supervising_consultant IS

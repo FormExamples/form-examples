@@ -60,7 +60,8 @@ still describe a critical finding.
 A **critical finding** — in particular **distant metastasis** or **progressive
 disease** — **auto-escalates** Axis D to *critical-alert* and raises the
 `critical-result-alert` flag regardless of the other axes. Choose the
-least-urgent band only when no rule fires.
+least-urgent band only when no rule fires
+and the report is complete ([rule](spec/index.md)).
 
 ### Findings → axes mapping
 

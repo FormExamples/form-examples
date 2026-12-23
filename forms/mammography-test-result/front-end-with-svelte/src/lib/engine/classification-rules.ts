@@ -1,5 +1,6 @@
 import type { MammographyResult, ResultClassification, FiredRule } from './types';
 import { hasAnyAbnormalFinding, hasOnlyIncidentalFinding } from './utils';
+import { missingForConclusion } from './completeness-rules';
 
 /**
  * Axis A — result classification.
@@ -11,6 +12,8 @@ import { hasAnyAbnormalFinding, hasOnlyIncidentalFinding } from './utils';
  * - critical: BI-RADS 4c or 5 (≥ 50 % likelihood of malignancy).
  * - abnormal: BI-RADS 3, 4a, 4b, or 6 (known malignancy), or — when no
  *   BI-RADS category has been assigned — any abnormal structured finding.
+ * - '' (shown as Incomplete): nothing abnormal is recorded, but an item a normal
+ *   result rests on is missing.
  *
  * Returns the classification plus the audit-trail rules that fired.
  * Rule IDs are stable and identical across every front-end and the back-end.
@@ -68,7 +71,7 @@ export function classifyResult(r: MammographyResult): {
   }
 
   // ─── BI-RADS 1 / 2 — normal band ───
-  if (cat === '1' || cat === '2') {
+  if ((cat === '1' || cat === '2') && missingForConclusion(r).length === 0) {
     firedRules.push({
       ruleId: 'R-CLASS-NORMAL-01',
       axis: 'classification',
@@ -85,17 +88,6 @@ export function classifyResult(r: MammographyResult): {
       axis: 'classification',
       category: 'non-diagnostic',
       description: 'Examination was non-diagnostic; classified as inconclusive.'
-    });
-    return { resultClassification: 'inconclusive', firedRules };
-  }
-
-  if (r.examinationAdequacy === 'limited' && r.impression.trim() === '') {
-    firedRules.push({
-      ruleId: 'R-CLASS-INCONCLUSIVE-03',
-      axis: 'classification',
-      category: 'limited-no-impression',
-      description:
-        'Examination was limited and no impression was recorded; classified as inconclusive.'
     });
     return { resultClassification: 'inconclusive', firedRules };
   }
@@ -121,12 +113,24 @@ export function classifyResult(r: MammographyResult): {
     return { resultClassification: 'abnormal', firedRules };
   }
 
+  if (r.examinationAdequacy === 'limited' && r.impression.trim() === '') {
+    firedRules.push({
+      ruleId: 'R-CLASS-INCONCLUSIVE-03',
+      axis: 'classification',
+      category: 'limited-no-impression',
+      description:
+        'Examination was limited and no impression was recorded; classified as inconclusive.'
+    });
+    return { resultClassification: 'inconclusive', firedRules };
+  }
+
+  // Nothing abnormal is recorded, but the evidence for a normal result is not all there.
   firedRules.push({
-    ruleId: 'R-CLASS-NORMAL-02',
+    ruleId: 'R-CLASS-INCOMPLETE-01',
     axis: 'classification',
-    category: 'no-abnormal-finding',
+    category: 'incomplete-report',
     description:
-      'No BI-RADS category assigned and no abnormal structured findings on an interpretable examination; classified as normal.'
+      'No abnormality is recorded, but the report is incomplete; result classification withheld.'
   });
-  return { resultClassification: 'normal', firedRules };
+  return { resultClassification: '', firedRules };
 }

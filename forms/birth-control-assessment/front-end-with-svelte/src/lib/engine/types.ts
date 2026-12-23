@@ -193,22 +193,21 @@ export interface AssessmentData {
 // MEC grading types
 // ──────────────────────────────────────────────
 
-export type RiskLevel = 'low' | 'moderate' | 'high' | 'critical';
+/** Highest UK MEC category of any method; '' when it is withheld. */
+export type RiskLevel = 'low' | 'moderate' | 'high' | 'critical' | '';
 
-export interface MECRule {
-  id: string;
-  category: string;
-  description: string;
-  mecCategory: number;
-  affectedMethods: string[];
-  evaluate: (data: AssessmentData) => boolean;
-}
+/**
+ * final: no unanswered question can raise the category.
+ * at-least: an unanswered question could raise it.
+ * incomplete: UK MEC 1 is withheld until the questions are answered.
+ */
+export type MECStatus = 'final' | 'at-least' | 'incomplete';
 
 export interface FiredRule {
   id: string;
   category: string;
   description: string;
-  mecCategory: number;
+  mecCategory: MECCategory;
   affectedMethods: string[];
 }
 
@@ -219,18 +218,25 @@ export interface AdditionalFlag {
   priority: 'high' | 'medium' | 'low';
 }
 
+/** null: withheld. `coc` covers all combined hormonal contraception: pill, patch and ring. */
 export interface MethodMEC {
-  coc: MECCategory;
-  pop: MECCategory;
-  implant: MECCategory;
-  injection: MECCategory;
-  iud: MECCategory;
-  ius: MECCategory;
+  coc: MECCategory | null;
+  pop: MECCategory | null;
+  implant: MECCategory | null;
+  injection: MECCategory | null;
+  iud: MECCategory | null;
+  ius: MECCategory | null;
 }
+
+export type MethodStatus = Record<keyof MethodMEC, MECStatus>;
 
 export interface GradingResult {
   methodMEC: MethodMEC;
+  methodStatus: MethodStatus;
   overallRisk: RiskLevel;
+  /** The overall risk is the least it can be. */
+  provisional: boolean;
+  missingItems: string[];
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
   timestamp: string;

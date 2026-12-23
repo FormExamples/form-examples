@@ -12,8 +12,6 @@
     (value: unknown, row: DataGridRow): string =>
       value === null || value === undefined || value === '' ? '' : template(value as T, row);
   import { sampleAssessmentRows } from '#lib/data/sample-reports.js';
-  import { bandShortLabel } from '#lib/engine/utils.js';
-  import type { Band } from '#lib/engine/types.js';
 
   const plural = 'agile-consulting-scorecards-for-hiring-help';
 
@@ -25,7 +23,7 @@
   const rows = $derived(
     sampleAssessmentRows.filter(
       (r) =>
-        (bandFilter === '' || r.computedBand === bandFilter) &&
+        (bandFilter === '' || r.computedBand === (bandFilter === 'incomplete' ? '' : bandFilter)) &&
         (sectorFilter === '' || r.sector === sectorFilter)
     )
   );
@@ -52,7 +50,7 @@
       id: 'scoreTotal',
       header: 'Score',
       sortable: true,
-      format: fmt((v: number) => `${v} / 16`)
+      format: fmt((_v: number, row) => String(row.scoreText))
     },
 
     {
@@ -70,10 +68,9 @@
     },
 
     {
-      id: 'computedBand',
+      id: 'bandText',
       header: 'Readiness',
-      sortable: true,
-      format: fmt((v: Band) => bandShortLabel(v))
+      sortable: true
     },
     { id: 'flagCount', header: 'Flags', sortable: true }
   ];
@@ -116,6 +113,7 @@
         <option value="borderline">Borderline</option>
         <option value="medium">Medium</option>
         <option value="high">High</option>
+        <option value="incomplete">Incomplete</option>
       </select>
     </label>
     <label class="text-sm">

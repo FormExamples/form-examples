@@ -1,4 +1,5 @@
 import type { AssessmentData, AdditionalFlag } from './types';
+import { missingSeverityAnswers } from './endo-rules';
 
 /**
  * Detects additional flags that should be highlighted for the gynaecologist,
@@ -179,6 +180,17 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       category: 'Quality of Life',
       message: 'Severe mental health impact - psychology/counselling referral recommended',
       priority: 'medium'
+    });
+  }
+
+  // ─── Completeness (LOW) ─────────────────────────────────────
+  const missing = missingSeverityAnswers(data);
+  if (missing.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Completeness',
+      message: `Assessment incomplete - not answered: ${missing.join(', ')}`,
+      priority: 'low'
     });
   }
 

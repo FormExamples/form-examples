@@ -1,10 +1,92 @@
-import { CLAVIEN_DINDO_ORDER, COMPOSITE_RISK_ORDER, EBL_BAND_ORDER } from './types.js';
+/** Composite bands, least severe first. */
+const RISK_ORDER = ['routine', 'complicated', 'high-risk', 'critical'];
 
-// Small pure helpers shared by every other engine file. Pure functions,
-// no side effects. Published on `window.MedicalOperationNote`.
+export function maxRisk(a, b) {
+  return RISK_ORDER.indexOf(a) >= RISK_ORDER.indexOf(b) ? a : b;
+}
+
+/** Blood-loss band for a volume in mL; '' when no volume is recorded. */
+export function classifyBloodLoss(ml) {
+  if (ml === null) return '';
+  if (ml <= 100) return 'minimal';
+  if (ml <= 500) return 'mild';
+  if (ml <= 1500) return 'moderate';
+  if (ml <= 3000) return 'severe';
+  return 'massive';
+}
+
+/** Human-readable label for a composite operative-risk band. */
+export function compositeRiskLabel(r) {
+  switch (r) {
+    case 'routine':
+      return 'Routine';
+    case 'complicated':
+      return 'Complicated';
+    case 'high-risk':
+      return 'High-risk';
+    case 'critical':
+      return 'Critical';
+    default:
+      return 'Incomplete';
+  }
+}
+
+/** The band as shown on the page: a provisional band is only the least it can be. */
+export function compositeRiskText(r, provisional) {
+  const label = compositeRiskLabel(r);
+  return provisional ? `At least: ${label}` : label;
+}
+
+/**
+ * Lily-token utility classes (background / text / border triple) for a
+ * composite operative-risk band.
+ */
+export function compositeRiskColor(r) {
+  switch (r) {
+    case 'routine':
+      return 'bg-success text-success-content border-success';
+    case 'complicated':
+      return 'bg-warning text-warning-content border-warning';
+    case 'high-risk':
+    case 'critical':
+      return 'bg-error text-error-content border-error';
+    default:
+      return 'bg-base-300 text-base-content border-base-300';
+  }
+}
+
+/** Human-readable label for a Clavien–Dindo grade. */
+export function clavienDindoLabel(g) {
+  if (g === '') return 'Not recorded';
+  return g === '0' ? 'None' : `Grade ${g}`;
+}
+
+/** Human-readable label for an estimated-blood-loss band. */
+export function bloodLossBandLabel(b) {
+  switch (b) {
+    case 'minimal':
+      return 'Minimal (up to 100 mL)';
+    case 'mild':
+      return 'Mild (101 to 500 mL)';
+    case 'moderate':
+      return 'Moderate (501 to 1500 mL)';
+    case 'severe':
+      return 'Severe (1501 to 3000 mL)';
+    case 'massive':
+      return 'Massive (over 3000 mL)';
+    default:
+      return 'Not recorded';
+  }
+}
+
+/** Human-readable state of the swab, needle and instrument counts. */
+export function countsLabel(c) {
+  if (c === 'yes') return 'Agreed';
+  return c === 'no' ? 'NOT agreed' : 'Not confirmed';
+}
 
 /** HTML-escape a string for safe injection into innerHTML. */
-function esc(s) {
+export function esc(s) {
   return String(s ?? '')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -13,67 +95,8 @@ function esc(s) {
     .replace(/'/g, '&#39;');
 }
 
-/** Return whichever of two composite-risk bands is more severe. */
-function maxCompositeRisk(a, b) {
-  const ai = COMPOSITE_RISK_ORDER.indexOf(a);
-  const bi = COMPOSITE_RISK_ORDER.indexOf(b);
-  if (ai < 0) return b;
-  if (bi < 0) return a;
-  return ai >= bi ? a : b;
-}
-
-/** Return whichever of two Clavien-Dindo grades is more severe. */
-function maxClavienDindo(a, b) {
-  const ai = CLAVIEN_DINDO_ORDER.indexOf(a);
-  const bi = CLAVIEN_DINDO_ORDER.indexOf(b);
-  if (ai < 0) return b;
-  if (bi < 0) return a;
-  return ai >= bi ? a : b;
-}
-
-/** Return whichever of two EBL bands is more severe. */
-function maxBloodLossBand(a, b) {
-  const ai = EBL_BAND_ORDER.indexOf(a);
-  const bi = EBL_BAND_ORDER.indexOf(b);
-  if (ai < 0) return b;
-  if (bi < 0) return a;
-  return ai >= bi ? a : b;
-}
-
-/** Map a Clavien-Dindo grade to its corresponding composite-risk band. */
-function clavienToCompositeRisk(grade) {
-  switch (grade) {
-    case '0':    return 'routine';
-    case 'I':    return 'complicated';
-    case 'II':   return 'complicated';
-    case 'IIIa': return 'high-risk';
-    case 'IIIb': return 'high-risk';
-    case 'IVa':  return 'critical';
-    case 'IVb':  return 'critical';
-    case 'V':    return 'critical';
-    default:     return 'routine';
-  }
-}
-
-/** Map an EBL band to its corresponding composite-risk band. */
-function eblToCompositeRisk(band) {
-  switch (band) {
-    case 'minimal':  return 'routine';
-    case 'mild':     return 'routine';
-    case 'moderate': return 'complicated';
-    case 'severe':   return 'high-risk';
-    case 'massive':  return 'critical';
-    default:         return 'routine';
-  }
-}
-
-/** Sum a list of numeric-or-null values, treating null as 0. */
-function sumOrZero(list) {
-  return list.reduce((acc, v) => acc + (Number(v) || 0), 0);
-}
-
 /** Format a timestamp for display. */
-function formatTimestamp(iso) {
+export function formatTimestamp(iso) {
   if (!iso) return '';
   try {
     return new Date(iso).toLocaleString();
@@ -81,5 +104,3 @@ function formatTimestamp(iso) {
     return String(iso);
   }
 }
-
-export { esc, maxCompositeRisk, maxClavienDindo, maxBloodLossBand, clavienToCompositeRisk, eblToCompositeRisk, sumOrZero, formatTimestamp };

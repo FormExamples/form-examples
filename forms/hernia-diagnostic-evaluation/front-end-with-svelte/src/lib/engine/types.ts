@@ -279,6 +279,10 @@ export interface GradingResult {
   ehsSizeGrade: EhsSizeGrade;
   reducibilityStatus: ReducibilityStatus;
   anyRedFlag: boolean;
+  /** False while a red-flag question is unanswered. */
+  redFlagScreenComplete: boolean;
+  /** True while a missing answer could still raise the computed urgency. */
+  provisional: boolean;
   computedUrgency: UrgencyBand;
   finalUrgency: UrgencyBand;
   overrideReason: string;

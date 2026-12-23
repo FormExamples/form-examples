@@ -1,48 +1,19 @@
-// Flagged-issue detection (red flags). Independent of the two imaging decisions
-// (which the engine produces), this module raises clinician-facing safety and
-// data-quality flags per spec §5:
-//
-//   - Ankle X-ray indicated (high)        — ankleXrayIndicated == true
-//   - Foot X-ray indicated (high)         — footXrayIndicated == true
-//   - Unable to bear weight (high)        — unableToBearWeight == true
-//   - Applicability — age (medium)        — ageYears != null && ageYears < 18
-//   - Unreliable assessment (medium)      — assessmentReliable == 'no'
-//   - Incomplete assessment (low)         — a criterion input for a region whose
-//                                           zone pain is present is missing
-//
-// Rows here mirror the `ottawa_ankle_rules_grade_flag` SQL table (flag_id,
-// category, priority, description, suggested_action).
-
 /**
- * @typedef {import('./types.js').AssessmentData} AssessmentData
- * @typedef {import('./types.js').FlaggedIssue} FlaggedIssue
+ * Detect clinician-facing safety flags (red flags), independent of the two
+ * imaging decisions (spec §5):
+ *
+ *   - Ankle X-ray indicated (high)   — ankleXrayIndicated == true
+ *   - Foot X-ray indicated (high)    — footXrayIndicated == true
+ *   - Unable to bear weight (high)   — unableToBearWeight == true
+ *   - Applicability — age (medium)   — ageYears != null && ageYears < 18
+ *   - Unreliable assessment (medium) — assessmentReliable == 'no'
+ *   - Incomplete assessment (low)    — a decision is withheld; names the
+ *                                      unanswered findings
+ *
+ * Rows mirror the `ottawa_ankle_rules_grade_flag` SQL table (flag_id, category,
+ * priority, description, suggested_action).
  */
-
-// Criterion inputs that feed the ankle decision, with a human label for the
-// incomplete-assessment flag.
-const ANKLE_INPUTS = [
-  ['ankleTenderness', 'lateralMalleolusTenderness', 'lateral malleolus tenderness'],
-  ['ankleTenderness', 'medialMalleolusTenderness', 'medial malleolus tenderness'],
-  ['weightBearing', 'ableToBearWeightImmediately', 'able to bear weight immediately after injury'],
-  ['weightBearing', 'ableToBearWeightNow', 'able to bear weight at assessment']
-];
-
-// Criterion inputs that feed the foot decision.
-const FOOT_INPUTS = [
-  ['footTenderness', 'fifthMetatarsalBaseTenderness', 'fifth-metatarsal-base tenderness'],
-  ['footTenderness', 'navicularTenderness', 'navicular tenderness'],
-  ['weightBearing', 'ableToBearWeightImmediately', 'able to bear weight immediately after injury'],
-  ['weightBearing', 'ableToBearWeightNow', 'able to bear weight at assessment']
-];
-
-/**
- * @param {AssessmentData} data
- * @param {{ unableToBearWeight: boolean, ankleXrayIndicated: boolean,
- *           footXrayIndicated: boolean }} decision
- * @returns {FlaggedIssue[]}
- */
-function detectFlaggedIssues(data, decision) {
-  /** @type {FlaggedIssue[]} */
+export function detectFlaggedIssues(data, decision) {
   const flags = [];
 
   // ─── Ankle X-ray indicated (HIGH) ───────────────────────────
@@ -51,7 +22,8 @@ function detectFlaggedIssues(data, decision) {
       id: 'F-ANKLE-XRAY-INDICATED-001',
       category: 'ankle-xray-indicated',
       priority: 'high',
-      description: 'Ankle X-ray indicated — malleolar-zone pain with lateral/medial malleolus tenderness or inability to bear weight',
+      description:
+        'Ankle X-ray indicated — malleolar-zone pain with lateral/medial malleolus tenderness or inability to bear weight',
       suggestedAction: 'Request an ankle radiograph series.'
     });
   }
@@ -62,7 +34,8 @@ function detectFlaggedIssues(data, decision) {
       id: 'F-FOOT-XRAY-INDICATED-001',
       category: 'foot-xray-indicated',
       priority: 'high',
-      description: 'Foot X-ray indicated — midfoot-zone pain with fifth-metatarsal-base or navicular tenderness or inability to bear weight',
+      description:
+        'Foot X-ray indicated — midfoot-zone pain with fifth-metatarsal-base or navicular tenderness or inability to bear weight',
       suggestedAction: 'Request a foot radiograph series.'
     });
   }
@@ -73,7 +46,8 @@ function detectFlaggedIssues(data, decision) {
       id: 'F-UNABLE-TO-BEAR-WEIGHT-001',
       category: 'unable-to-bear-weight',
       priority: 'high',
-      description: 'Unable to bear weight — cannot take four steps both immediately after the injury and at assessment; this finding drives both the ankle and the foot decisions',
+      description:
+        'Unable to bear weight — cannot take four steps both immediately after the injury and at assessment; this finding drives both the ankle and the foot decisions',
       suggestedAction: 'Apply the Ottawa criteria for both regions and image as indicated.'
     });
   }
@@ -85,7 +59,8 @@ function detectFlaggedIssues(data, decision) {
       category: 'applicability-age',
       priority: 'medium',
       description: `Patient is under 18 (${data.identification.ageYears}) — the rule is validated for adults; paediatric variants differ`,
-      suggestedAction: 'Apply paediatric caution and follow local paediatric guidance, which takes precedence.'
+      suggestedAction:
+        'Apply paediatric caution and follow local paediatric guidance, which takes precedence.'
     });
   }
 
@@ -95,30 +70,24 @@ function detectFlaggedIssues(data, decision) {
       id: 'F-UNRELIABLE-ASSESSMENT-001',
       category: 'unreliable-assessment',
       priority: 'medium',
-      description: 'Assessment marked unreliable — intoxication, distracting injury, or sensory deficit may invalidate the rule',
+      description:
+        'Assessment marked unreliable — intoxication, distracting injury, or sensory deficit may invalidate the rule',
       suggestedAction: 'Consider imaging on clinical judgement regardless of the computed decision.'
     });
   }
 
   // ─── Incomplete assessment (LOW) ────────────────────────────
-  const missing = new Set();
-  if (data.painZones.malleolarZonePain === 'yes') {
-    for (const [section, field, label] of ANKLE_INPUTS) {
-      if (data[section][field] === '') missing.add(label);
-    }
-  }
-  if (data.painZones.midfootZonePain === 'yes') {
-    for (const [section, field, label] of FOOT_INPUTS) {
-      if (data[section][field] === '') missing.add(label);
-    }
-  }
-  if (missing.size > 0) {
+  if (decision.missingItems.length > 0) {
+    const withheld = [
+      ...(decision.ankleXrayIndicated === null ? ['ankle'] : []),
+      ...(decision.footXrayIndicated === null ? ['foot'] : [])
+    ].join(' and ');
     flags.push({
       id: 'F-INCOMPLETE-ASSESSMENT-001',
       category: 'incomplete-assessment',
       priority: 'low',
-      description: `Missing criterion input(s) for a region with zone pain: ${Array.from(missing).join(', ')} — the decision may understate the need for imaging`,
-      suggestedAction: 'Record the missing criterion answer(s) and re-assess.'
+      description: `Not answered: ${decision.missingItems.join(', ')} — the ${withheld} X-ray decision is withheld until then`,
+      suggestedAction: 'Record the missing findings and re-assess.'
     });
   }
 
@@ -128,5 +97,3 @@ function detectFlaggedIssues(data, decision) {
 
   return flags;
 }
-
-export { detectFlaggedIssues };

@@ -74,13 +74,18 @@ al. *N Engl J Med* 2010;363:1128-38. PMID: 20843247.
 
 ## Flagged-issue triggers
 
-- GOLD 3 or 4 (FEV1 < 50%) → respiratory specialist referral.
-- GOLD group E → triple therapy (ICS + LABA + LAMA) per GOLD 2024 Track 2.
-- BMI < 21 + FEV1 < 50% → flag for cachexia / pulmonary rehab (BODE index
-  risk).
-- Current smoker → mandatory smoking cessation referral.
-- Eosinophil count ≥ 300 cells/µL → ICS likely beneficial per GOLD.
-- α1-antitrypsin not measured → flag (recommended once per patient per GOLD).
+The engine raises flags for these findings. None changes the GOLD grade.
+
+- FEV1 < 30% predicted; FEV1 < 80% predicted with FEV1/FVC ≥ 0.70.
+- Resting SpO2 < 92%, exertional SpO2 < 88%, long-term oxygen therapy.
+- Two or more exacerbations a year, any hospital or ICU admission, previous intubation.
+- CAT > 20, mMRC 3-4, copious sputum, poor exercise tolerance or 6MWD < 250 m.
+- Current smoker, 40 or more pack-years, occupational or biomass exposure.
+- Lung cancer, cardiovascular disease, diabetes, osteoporosis, depression.
+- BMI < 21 or ≥ 35, oral corticosteroids, allergies.
+
+The form does not record eosinophil count or α1-antitrypsin, and does not
+recommend treatment.
 
 ## See also
 

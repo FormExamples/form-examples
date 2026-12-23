@@ -7,9 +7,10 @@ package form_examples.gynecology_assessment;
 
 enum GradeSeverityLevelEnum {
   SEVERITYLEVEL_UNSPECIFIED = 0;
-  SEVERITYLEVEL_MILD = 1;  // mild
-  SEVERITYLEVEL_MODERATE = 2;  // moderate
-  SEVERITYLEVEL_SEVERE = 3;  // severe
+  SEVERITYLEVEL_MINIMAL = 1;  // minimal
+  SEVERITYLEVEL_MILD = 2;  // mild
+  SEVERITYLEVEL_MODERATE = 3;  // moderate
+  SEVERITYLEVEL_SEVERE = 4;  // severe
 }
 
 message Grade {

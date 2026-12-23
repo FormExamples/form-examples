@@ -5,7 +5,9 @@
 //
 //   status              = complete | partial | incomplete   (never overridable)
 //   completenessPercent = round(100 * documentedRequired / totalRequired)
-//   acuityBand          = stable | watch | escalate | critical (overridable)
+//   acuityBand          = stable | watch | escalate | critical (overridable),
+//                         or '' while a scored item is missing
+//   acuityProvisional   = a scored item is missing, so the band could still rise
 //   computedAcuityBand  = what the acuity engine computed, retained for audit
 //   componentStatuses[] = per-component presence, all twelve components
 //   firedRules[]        = audit trail from both engines, mirroring
@@ -126,6 +128,8 @@ function assess(data) {
 
   const flags = detectFlaggedIssues(data, {
     acuityBand,
+    computedAcuityBand,
+    missingAcuityItems: acuity.missing,
     documentedRequired,
     totalRequired
   });
@@ -154,7 +158,7 @@ function assess(data) {
       band: acuityBand,
       category: 'override',
       description:
-        `Author overrode the computed acuity band (${computedAcuityBand}) to ${acuityBand}: ${overrideReason}`
+        `Author overrode the computed acuity band (${computedAcuityBand || 'incomplete'}) to ${acuityBand}: ${overrideReason}`
     });
   }
 
@@ -164,6 +168,7 @@ function assess(data) {
     acuityBand,
     computedAcuityBand,
     acuityOverridden,
+    acuityProvisional: acuity.provisional && !acuityOverridden,
     news2Total: acuity.news2.effective,
     news2DerivedTotal: acuity.news2.derived,
     componentStatuses: statuses,

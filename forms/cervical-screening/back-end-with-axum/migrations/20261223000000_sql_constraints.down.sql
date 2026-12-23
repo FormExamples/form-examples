@@ -1,0 +1,2 @@
+ALTER TABLE "cervical_screening_grade_flags" DROP CONSTRAINT IF EXISTS "cervical_screening_grade_flags_category_check";
+ALTER TABLE "cervical_screening_grade_flags" ADD CONSTRAINT "cervical_screening_grade_flags_category_check" CHECK (category IN ( 'urgent-colposcopy', 'symptomatic-refer-regardless', 'missing-consent', 'inadequate-sample', 'patient-overdue', 'age-outside-range', 'incomplete', 'other', '' )) NOT VALID;

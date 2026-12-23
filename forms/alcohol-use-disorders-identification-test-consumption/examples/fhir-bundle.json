@@ -80,7 +80,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Alcohol Use Disorders Identification Test Consumption grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Total Score: 5; Risk Band: lower; Positive Screen: yes"
+        "summary": "Total Score: 5; Risk Band: lower; Positive Screen: yes"
       }
     },
     {
@@ -203,18 +203,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:alcohol-use-disorders-identification-test-consumption",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [

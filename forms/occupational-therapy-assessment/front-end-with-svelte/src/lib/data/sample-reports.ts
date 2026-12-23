@@ -15,8 +15,8 @@ export interface DashboardRow {
   id: string;
   patientName: string;
   assessedDate: string;
-  performanceScore: number;
-  satisfactionScore: number;
+  performanceScore: number | null;
+  satisfactionScore: number | null;
   performanceCategory: string;
   satisfactionCategory: string;
   primaryDiagnosis: string;

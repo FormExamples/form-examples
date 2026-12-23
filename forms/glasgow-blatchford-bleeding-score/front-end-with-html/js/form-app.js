@@ -1,6 +1,6 @@
 import { detectFlaggedIssues } from './flags.js';
 import { calculateGbsGrade } from './grader.js';
-import { emptyAssessment, presentingComplaintLabel, priorityLabel, riskBandCss, riskBandLabel, yesNoLabel } from './types.js';
+import { bandText, emptyAssessment, presentingComplaintLabel, priorityLabel, riskBandCss, scoreText, yesNoLabel } from './types.js';
 
 // Glasgow-Blatchford Bleeding Score (GBS) — bedside wizard (vanilla
 // JavaScript, no build).
@@ -631,11 +631,11 @@ function renderPointReadout(parameter) {
 function renderLiveScore() {
   const grade = calculateGbsGrade(state);
   const badge =
-    `<span class="risk-badge ${riskBandCss(grade.riskBand)}">${esc(riskBandLabel(grade.riskBand))}</span>`;
-  const provisional = grade.complete
+    `<span class="risk-badge ${riskBandCss(grade.riskBand)}">${esc(bandText(grade))}</span>`;
+  const note = grade.complete
     ? ''
-    : ' <span class="muted">(provisional — not all parameters answered)</span>';
-  return `<strong>${grade.gbsScore} of 23</strong> ${badge}${provisional}`;
+    : ' <span class="muted">(not all parameters answered)</span>';
+  return `<strong>${esc(scoreText(grade))}</strong> ${badge}${note}`;
 }
 
 function refreshLiveScore() {
@@ -759,7 +759,7 @@ function renderReport() {
   if (!out) return;
 
   const {
-    gbsScore, riskBand, recommendedManagement, complete, flaggedIssues, timestamp
+    riskBand, recommendedManagement, complete, provisional, flaggedIssues, timestamp
   } = lastResult;
 
   const flagsList = flaggedIssues.length === 0
@@ -778,7 +778,9 @@ function renderReport() {
 
   const provisionalNote = complete
     ? ''
-    : `<p class="muted">The score and risk band are <strong>provisional</strong>: not all eight parameters (and the patient's sex) were answered. A missing input contributes 0 points, so the total may understate risk.</p>`;
+    : provisional
+      ? `<p class="muted">The score and risk band are <strong>provisional</strong>: not all eight parameters (and the patient's sex) were answered, and the missing ones can only raise them.</p>`
+      : `<p class="muted">The score and risk band are <strong>withheld</strong>: a very low risk score needs all eight parameters and the patient's sex.</p>`;
 
   out.innerHTML = `
     <div class="report-card">
@@ -790,9 +792,9 @@ function renderReport() {
       <div class="risk-banner ${riskBandCss(riskBand)}">
         <div>
           <span class="risk-banner-label">Glasgow-Blatchford score</span>
-          <span class="risk-banner-value">${gbsScore} of 23</span>
+          <span class="risk-banner-value">${esc(scoreText(lastResult))}</span>
         </div>
-        <span class="risk-badge ${riskBandCss(riskBand)}">${esc(riskBandLabel(riskBand))}</span>
+        <span class="risk-badge ${riskBandCss(riskBand)}">${esc(bandText(lastResult))}</span>
       </div>
 
       ${provisionalNote}
@@ -810,7 +812,7 @@ function renderReport() {
       </table>
 
       <h3>Recommended management</h3>
-      <p>${esc(recommendedManagement)}</p>
+      <p>${esc(recommendedManagement || 'Not available until every parameter is answered.')}</p>
 
       <h3>Flagged issues (${flaggedIssues.length})</h3>
       ${flagsList}
@@ -840,6 +842,8 @@ function submitForm() {
     hepaticDiseasePoint: grade.hepaticDiseasePoint,
     cardiacFailurePoint: grade.cardiacFailurePoint,
     gbsScore: grade.gbsScore,
+    minimumScore: grade.minimumScore,
+    provisional: grade.provisional,
     riskBand: grade.riskBand,
     recommendedManagement: grade.recommendedManagement,
     complete: grade.complete,

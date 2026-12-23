@@ -6,10 +6,9 @@
   import {
     asrsClassificationLabel,
     asrsClassificationColor,
-    adhdSubtypeLabel,
+    asrsScoreText,
     calculateAge
   } from '#lib/engine/utils.js';
-  import Badge from '#lib/components/ui/Badge.svelte';
   import { Button } from '@lilydesignsystem/svelte-headless';
 
   const id = $derived(page.params.id ?? 'new');
@@ -78,11 +77,12 @@
         result.classification
       )}"
     >
-      <div class="text-3xl font-bold">{asrsClassificationLabel(result.classification)}</div>
+      <div class="text-3xl font-bold">
+        {asrsClassificationLabel(result.classification, result.provisional)}
+      </div>
       <div class="mt-2 flex flex-wrap justify-center gap-6 text-sm">
-        <span>ASRS total {result.asrsTotal}/72</span>
-        <span>{adhdSubtypeLabel(result.subtype)}</span>
-        <span>Part A screener {result.partAScreenerPositive ? 'positive' : 'negative'}</span>
+        <span>{result.shadedCount} of 6 Part A answers in the shaded range</span>
+        <span>ASRS total: {asrsScoreText(result.asrsTotal, 72)}</span>
       </div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
@@ -95,24 +95,24 @@
       <div class="grid grid-cols-1 gap-4 text-sm sm:grid-cols-2">
         <div>
           <span class="font-medium text-base-content/70">Part A score:</span>
-          {result.partAScore}/24
+          {asrsScoreText(result.partAScore, 24)}
         </div>
         <div>
           <span class="font-medium text-base-content/70">Part B score:</span>
-          {result.partBScore}/48
+          {asrsScoreText(result.partBScore, 48)}
         </div>
         <div>
           <span class="font-medium text-base-content/70">Inattentive subscore:</span>
-          {result.inattentiveSubscore}
+          {asrsScoreText(result.inattentiveSubscore, 36)}
         </div>
         <div>
           <span class="font-medium text-base-content/70">Hyperactive-impulsive subscore:</span>
-          {result.hyperactiveImpulsiveSubscore}
+          {asrsScoreText(result.hyperactiveImpulsiveSubscore, 36)}
         </div>
-        <div>
-          <span class="font-medium text-base-content/70">Part A screener:</span>
-          {result.partAScreenerPositive ? 'POSITIVE' : 'Negative'}
-        </div>
+        <p class="sm:col-span-2 text-base-content/70">
+          Only Part A has a published threshold (4 or more shaded answers). The scores are for
+          information.
+        </p>
       </div>
     </div>
 
@@ -139,17 +139,16 @@
       </div>
     {/if}
 
-    <!-- Classification justification -->
+    <!-- Findings -->
     {#if result.firedRules.length > 0}
       <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
-        <h2 class="mb-4 text-lg font-bold text-base-content">Classification justification</h2>
+        <h2 class="mb-4 text-lg font-bold text-base-content">Findings</h2>
         <table class="w-full text-sm">
           <thead>
             <tr class="border-b border-base-300 text-left text-base-content/70">
               <th class="pb-2 pr-4">Rule</th>
               <th class="pb-2 pr-4">Domain</th>
-              <th class="pb-2 pr-4">Finding</th>
-              <th class="pb-2">Classification</th>
+              <th class="pb-2">Finding</th>
             </tr>
           </thead>
           <tbody>
@@ -158,7 +157,6 @@
                 <td class="py-2 pr-4 font-mono text-xs text-base-content/60">{rule.id}</td>
                 <td class="py-2 pr-4">{rule.domain}</td>
                 <td class="py-2 pr-4">{rule.description}</td>
-                <td class="py-2"><Badge classification={rule.classification} /></td>
               </tr>
             {/each}
           </tbody>

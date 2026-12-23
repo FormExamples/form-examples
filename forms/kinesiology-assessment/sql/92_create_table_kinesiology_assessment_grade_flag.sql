@@ -5,7 +5,7 @@ CREATE TABLE kinesiology_assessment.grading_additional_flag (
     deleted_at TIMESTAMPTZ DEFAULT NULL,
     grade_id UUID NOT NULL
         REFERENCES kinesiology_assessment.grade(id) ON DELETE CASCADE,
-    flag_id VARCHAR(30) NOT NULL,
+    flag_id VARCHAR(80) NOT NULL,
     category VARCHAR(100) NOT NULL DEFAULT '',
     message TEXT NOT NULL DEFAULT '',
     priority VARCHAR(10) NOT NULL DEFAULT 'medium'

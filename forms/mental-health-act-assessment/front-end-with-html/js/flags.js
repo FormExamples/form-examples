@@ -1,5 +1,5 @@
 import { gradeMentalHealthActAssessment } from './grader.js';
-import { isDetaining, nonEmpty, riskLimbStatus } from './rules.js';
+import { isDetaining, nonEmpty, riskLimbStatus, unansweredClassItems } from './rules.js';
 
 // Flagged-issue detection (safety, legal, and governance). Independent of the
 // completeness status (which the grader produces), this module raises
@@ -233,6 +233,18 @@ function detectFlaggedIssues(data, grade) {
         'One or more required signatories or evidence fields are missing, so the assessment cannot yet be classified as valid.',
       suggestedAction:
         'Complete the outstanding signatories and evidence fields, then re-validate.'
+    });
+  }
+
+  // ─── Unanswered classification questions (MEDIUM) ──────────
+  const unanswered = unansweredClassItems(data);
+  if (unanswered.length > 0) {
+    flags.push({
+      id: 'F-INCOMPLETE-002',
+      category: 'incomplete',
+      priority: 'medium',
+      description: `Not yet recorded: ${unanswered.join(', ')}. No section class or routine urgency is given until these are recorded.`,
+      suggestedAction: 'Record the recommended section and how imminent the risk is.'
     });
   }
 

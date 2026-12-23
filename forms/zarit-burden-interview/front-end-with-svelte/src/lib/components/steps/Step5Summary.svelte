@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateZaritGrade } from '#lib/engine/zarit-grader.js';
-  import { bandLabel, bandColor, instrumentFormLabel } from '#lib/engine/utils.js';
+  import { bandLabel, bandColor, instrumentFormLabel, totalLabel } from '#lib/engine/utils.js';
   import {
     activeItemNumbers,
     normalizeInstrumentForm,
@@ -31,13 +31,13 @@
 
   <Field label="Live ZBI total">
     <span class="inline-flex flex-wrap items-center gap-3">
-      <strong class="text-lg text-base-content">{grade.totalScore} of {grade.maxScore}</strong>
+      <strong class="text-lg text-base-content">{totalLabel(grade)}</strong>
       <span
         class="inline-block rounded-full border px-3 py-1 text-sm font-bold {bandColor(
           grade.burdenBand
         )}"
       >
-        {bandLabel(grade.burdenBand)}
+        {bandLabel(grade.burdenBand, grade.provisional)}
       </span>
       {#if missing > 0}
         <span class="text-sm text-base-content/60">

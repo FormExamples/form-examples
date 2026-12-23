@@ -4,7 +4,8 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
-    riskBandLabel,
+    totalLabel,
+    gradedBandLabel,
     riskBandColor,
     priorityLabel,
     priorityColor,
@@ -85,8 +86,12 @@
   <main class="mx-16 px-4 py-6">
     <!-- Score banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {riskBandColor(result.riskBand)}">
-      <div class="text-3xl font-bold">qSOFA {result.qsofaScore} of 3</div>
-      <div class="mt-2 text-sm font-semibold">{riskBandLabel(result.riskBand)}</div>
+      <div class="text-3xl font-bold">
+        qSOFA {totalLabel(result.qsofaScore, result.complete)} of 3
+      </div>
+      <div class="mt-2 text-sm font-semibold">
+        {gradedBandLabel(result.riskBand, result.complete)}
+      </div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
@@ -95,7 +100,12 @@
     <!-- Recommended action -->
     <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
       <h2 class="mb-2 text-lg font-bold text-base-content">Recommended action</h2>
-      {#if result.thresholdMet === 'yes'}
+      {#if result.thresholdMet === ''}
+        <p class="text-sm text-base-content/80">
+          One or more criteria have not been recorded, so there is no qSOFA result yet. Record the
+          missing observations and re-score. Do not read this as a negative screen.
+        </p>
+      {:else if result.thresholdMet === 'yes'}
         <p class="text-sm text-base-content/80">
           This is a <strong>positive qSOFA screen</strong>. Consider possible sepsis or organ
           dysfunction: obtain senior / critical-care review, calculate a full SOFA score, and
@@ -135,7 +145,7 @@
                   result.respiratoryRatePoint
                 )}"
               >
-                {result.respiratoryRatePoint}
+                {result.respiratoryRatePoint ?? '—'}
               </span>
             </td>
           </tr>
@@ -148,7 +158,7 @@
                   result.mentationPoint
                 )}"
               >
-                {result.mentationPoint}
+                {result.mentationPoint ?? '—'}
               </span>
             </td>
           </tr>
@@ -165,7 +175,7 @@
                   result.systolicBloodPressurePoint
                 )}"
               >
-                {result.systolicBloodPressurePoint}
+                {result.systolicBloodPressurePoint ?? '—'}
               </span>
             </td>
           </tr>

@@ -5,11 +5,11 @@
   "flagsArgs": [
     "state"
   ],
-  "note": "Realistic filled-in states in the kinesiology-assessment scoring engine's shape. Graded on the Functional Movement Screen (FMS): seven patterns each 0-3 (bilateral patterns take the lower of left/right; pain during movement scores 0), summed 0-21, categorised >=18 Excellent, 14-17 Good, 10-13 Fair, <10 Poor, with an injury risk band (>=15 low-risk else at-risk). `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`. Flags: this is a split engine, so the detector is pinned as expected.additionalFlags via flagsHint \"detectAdditionalFlags\" with flagsArgs [\"state\"], mirroring form-app.js's call detectAdditionalFlags(state); the wall clock is frozen at the oracle's default while grading.",
+  "note": "Realistic filled-in states in the kinesiology-assessment scoring engine's shape. Graded on the Functional Movement Screen (FMS): seven patterns each 0-3 (bilateral patterns take the lower of left/right; pain during movement scores 0), summed 0-21, 0-14 increased (the published threshold), 15-17 moderate, 18-21 low injury risk. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`. Flags: this is a split engine, so the detector is pinned as expected.additionalFlags via flagsHint \"detectAdditionalFlags\" with flagsArgs [\"state\"], mirroring form-app.js's call detectAdditionalFlags(state); the wall clock is frozen at the oracle's default while grading.",
   "personas": [
     {
-      "name": "excellent-low-risk",
-      "description": "Well-conditioned athlete with clean movement patterns and minor rotary-stability limitation: FMS total 20 — Excellent, low injury risk.",
+      "name": "low-risk",
+      "description": "Well-conditioned athlete with clean movement patterns and minor rotary-stability limitation: FMS total 20 — Low injury risk.",
       "state": {
         "demographics": {
           "firstName": "",
@@ -93,8 +93,11 @@
       },
       "expected": {
         "totalScore": 20,
-        "fmsCategoryLabel": "Excellent",
+        "highestPossibleScore": 20,
+        "fmsCategoryLabel": "Low injury risk",
         "riskBand": "low-risk",
+        "provisional": false,
+        "unansweredCount": 0,
         "firedRules": [
           {
             "id": "FMS-01",
@@ -143,8 +146,8 @@
       }
     },
     {
-      "name": "fair-at-risk",
-      "description": "Recreational runner with a low lunge and left-right asymmetry: FMS total 12 — Fair, at injury risk.",
+      "name": "increased-risk-asymmetry",
+      "description": "Recreational runner with a low lunge and left-right asymmetry: FMS total 12 — Increased injury risk (published threshold is 14 or less).",
       "state": {
         "demographics": {
           "firstName": "",
@@ -228,8 +231,11 @@
       },
       "expected": {
         "totalScore": 12,
-        "fmsCategoryLabel": "Fair",
+        "highestPossibleScore": 12,
+        "fmsCategoryLabel": "Increased injury risk",
         "riskBand": "at-risk",
+        "provisional": false,
+        "unansweredCount": 0,
         "firedRules": [
           {
             "id": "FMS-01",
@@ -303,8 +309,8 @@
       }
     },
     {
-      "name": "poor-at-risk",
-      "description": "Deconditioned patient with pain on squat and lunge and multiple limited patterns: FMS total 5 — Poor, at injury risk.",
+      "name": "increased-risk-pain",
+      "description": "Deconditioned patient with pain on squat and lunge and a painful trunk extension clearing test (trunk push-up set to 0): FMS total 4 — Increased injury risk.",
       "state": {
         "demographics": {
           "firstName": "",
@@ -387,9 +393,12 @@
         }
       },
       "expected": {
-        "totalScore": 5,
-        "fmsCategoryLabel": "Poor",
+        "totalScore": 4,
+        "highestPossibleScore": 4,
+        "fmsCategoryLabel": "Increased injury risk",
         "riskBand": "at-risk",
+        "provisional": false,
+        "unansweredCount": 0,
         "firedRules": [
           {
             "id": "FMS-01",
@@ -424,8 +433,8 @@
           {
             "id": "FMS-06",
             "pattern": "Trunk Stability Push-Up",
-            "description": "Assesses trunk stability in the sagittal plane while a symmetrical upper-extremity motion is performed. Tests the ability to stabilise the spine in an anterior and posterior plane during closed-chain upper body movement.",
-            "score": 1
+            "description": "Pain on the clearing test for Trunk Stability Push-Up - score set to 0",
+            "score": 0
           },
           {
             "id": "FMS-07",
@@ -472,12 +481,6 @@
             "priority": "medium"
           },
           {
-            "id": "FLAG-INABILITY-TRUNK-STABILITY-PUSH-UP",
-            "category": "Movement Limitation",
-            "message": "Unable to perform Trunk Stability Push-Up pattern - corrective exercise programme recommended",
-            "priority": "medium"
-          },
-          {
             "id": "FLAG-INABILITY-ROTARY-STABILITY",
             "category": "Movement Limitation",
             "message": "Unable to perform Rotary Stability pattern - corrective exercise programme recommended",
@@ -492,7 +495,454 @@
           {
             "id": "FLAG-LOW-TOTAL",
             "category": "Injury Risk",
-            "message": "FMS total score of 5 is at or below injury risk threshold (14) - modify training intensity and address movement deficiencies",
+            "message": "FMS total score of 4 is at or below injury risk threshold (14) - modify training intensity and address movement deficiencies",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "clearing-test-pain-zeroes-patterns",
+      "description": "Published rule (Cook, Burton and Hoogenboom 2006): as the 20-point athlete, but the shoulder clearing test is painful, so shoulder mobility 3 becomes 0 and the total is 17 — Moderate.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": "male"
+        },
+        "referralInfo": {
+          "referringProvider": "",
+          "referralReason": "Pre-season movement screen",
+          "referralDate": "",
+          "sportOrActivity": "football"
+        },
+        "movementHistory": {
+          "injuryHistory": "none",
+          "activityLevel": "high",
+          "sportParticipation": "competitive",
+          "currentPain": "no",
+          "currentPainDetails": "",
+          "previousTreatments": ""
+        },
+        "fmsPatterns": {
+          "deepSquat": {
+            "score": 3,
+            "painDuringMovement": false,
+            "leftScore": null,
+            "rightScore": null,
+            "asymmetryNotes": ""
+          },
+          "hurdleStep": {
+            "score": null,
+            "painDuringMovement": false,
+            "leftScore": 3,
+            "rightScore": 3,
+            "asymmetryNotes": ""
+          },
+          "inLineLunge": {
+            "score": null,
+            "painDuringMovement": false,
+            "leftScore": 3,
+            "rightScore": 3,
+            "asymmetryNotes": ""
+          },
+          "shoulderMobility": {
+            "score": null,
+            "painDuringMovement": false,
+            "leftScore": 3,
+            "rightScore": 3,
+            "asymmetryNotes": ""
+          },
+          "activeStraightLegRaise": {
+            "score": null,
+            "painDuringMovement": false,
+            "leftScore": 3,
+            "rightScore": 3,
+            "asymmetryNotes": ""
+          },
+          "trunkStabilityPushUp": {
+            "score": 3,
+            "painDuringMovement": false,
+            "leftScore": null,
+            "rightScore": null,
+            "asymmetryNotes": ""
+          },
+          "rotaryStability": {
+            "score": null,
+            "painDuringMovement": false,
+            "leftScore": 2,
+            "rightScore": 2,
+            "asymmetryNotes": "Symmetrical, unable to achieve unilateral pattern"
+          },
+          "clearingTests": {
+            "shoulderClearing": "yes",
+            "shoulderClearingPain": true,
+            "trunkFlexionClearing": "negative",
+            "trunkFlexionClearingPain": false,
+            "trunkExtensionClearing": "negative",
+            "trunkExtensionClearingPain": false
+          }
+        }
+      },
+      "expected": {
+        "totalScore": 17,
+        "highestPossibleScore": 17,
+        "fmsCategoryLabel": "Moderate injury risk",
+        "riskBand": "moderate-risk",
+        "provisional": false,
+        "unansweredCount": 0,
+        "firedRules": [
+          {
+            "id": "FMS-01",
+            "pattern": "Deep Squat",
+            "description": "Assesses bilateral, symmetrical, functional mobility of the hips, knees, and ankles. The dowel held overhead assesses bilateral, symmetrical mobility of the shoulders and thoracic spine.",
+            "score": 3
+          },
+          {
+            "id": "FMS-02",
+            "pattern": "Hurdle Step",
+            "description": "Assesses bilateral functional mobility and stability of the hips, knees, and ankles. Challenges the body's step and stride mechanics.",
+            "score": 3
+          },
+          {
+            "id": "FMS-03",
+            "pattern": "In-Line Lunge",
+            "description": "Assesses hip and trunk mobility and stability, quadriceps flexibility, and ankle and knee stability. Places the body in a position that challenges trunk and extremity mobility and stability.",
+            "score": 3
+          },
+          {
+            "id": "FMS-04",
+            "pattern": "Shoulder Mobility",
+            "description": "Pain on the clearing test for Shoulder Mobility - score set to 0",
+            "score": 0
+          },
+          {
+            "id": "FMS-05",
+            "pattern": "Active Straight Leg Raise",
+            "description": "Assesses active hamstring and gastroc-soleus flexibility while maintaining a stable pelvis and active extension of the opposite leg.",
+            "score": 3
+          },
+          {
+            "id": "FMS-06",
+            "pattern": "Trunk Stability Push-Up",
+            "description": "Assesses trunk stability in the sagittal plane while a symmetrical upper-extremity motion is performed. Tests the ability to stabilise the spine in an anterior and posterior plane during closed-chain upper body movement.",
+            "score": 3
+          },
+          {
+            "id": "FMS-07",
+            "pattern": "Rotary Stability",
+            "description": "Assesses multi-plane trunk stability during a combined upper and lower extremity motion. Challenges the body's ability to stabilise during combined movements.",
+            "score": 2
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-CLEARING-SHOULDER",
+            "category": "Clearing Test Failure",
+            "message": "Shoulder clearing test produced pain - refer for orthopedic evaluation before upper extremity training",
+            "priority": "high"
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-scored-withheld",
+      "description": "Deep squat not scored and the right hurdle step missing: a low-risk total is still possible, so the total and band are withheld.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": "male"
+        },
+        "referralInfo": {
+          "referringProvider": "",
+          "referralReason": "Pre-season movement screen",
+          "referralDate": "",
+          "sportOrActivity": "football"
+        },
+        "movementHistory": {
+          "injuryHistory": "none",
+          "activityLevel": "high",
+          "sportParticipation": "competitive",
+          "currentPain": "no",
+          "currentPainDetails": "",
+          "previousTreatments": ""
+        },
+        "fmsPatterns": {
+          "deepSquat": {
+            "score": null,
+            "painDuringMovement": false,
+            "leftScore": null,
+            "rightScore": null,
+            "asymmetryNotes": ""
+          },
+          "hurdleStep": {
+            "score": null,
+            "painDuringMovement": false,
+            "leftScore": 3,
+            "rightScore": null,
+            "asymmetryNotes": ""
+          },
+          "inLineLunge": {
+            "score": null,
+            "painDuringMovement": false,
+            "leftScore": 3,
+            "rightScore": 3,
+            "asymmetryNotes": ""
+          },
+          "shoulderMobility": {
+            "score": null,
+            "painDuringMovement": false,
+            "leftScore": 3,
+            "rightScore": 3,
+            "asymmetryNotes": ""
+          },
+          "activeStraightLegRaise": {
+            "score": null,
+            "painDuringMovement": false,
+            "leftScore": 3,
+            "rightScore": 3,
+            "asymmetryNotes": ""
+          },
+          "trunkStabilityPushUp": {
+            "score": 3,
+            "painDuringMovement": false,
+            "leftScore": null,
+            "rightScore": null,
+            "asymmetryNotes": ""
+          },
+          "rotaryStability": {
+            "score": null,
+            "painDuringMovement": false,
+            "leftScore": 2,
+            "rightScore": 2,
+            "asymmetryNotes": "Symmetrical, unable to achieve unilateral pattern"
+          },
+          "clearingTests": {
+            "shoulderClearing": "negative",
+            "shoulderClearingPain": false,
+            "trunkFlexionClearing": "negative",
+            "trunkFlexionClearingPain": false,
+            "trunkExtensionClearing": "negative",
+            "trunkExtensionClearingPain": false
+          }
+        }
+      },
+      "expected": {
+        "totalScore": null,
+        "highestPossibleScore": 20,
+        "fmsCategoryLabel": "",
+        "riskBand": "",
+        "provisional": false,
+        "unansweredCount": 2,
+        "firedRules": [
+          {
+            "id": "FMS-02",
+            "pattern": "Hurdle Step",
+            "description": "Assesses bilateral functional mobility and stability of the hips, knees, and ankles. Challenges the body's step and stride mechanics.",
+            "score": 3
+          },
+          {
+            "id": "FMS-03",
+            "pattern": "In-Line Lunge",
+            "description": "Assesses hip and trunk mobility and stability, quadriceps flexibility, and ankle and knee stability. Places the body in a position that challenges trunk and extremity mobility and stability.",
+            "score": 3
+          },
+          {
+            "id": "FMS-04",
+            "pattern": "Shoulder Mobility",
+            "description": "Assesses bilateral shoulder range of motion, combining internal rotation with adduction and external rotation with abduction. Requires normal scapular mobility and thoracic spine extension.",
+            "score": 3
+          },
+          {
+            "id": "FMS-05",
+            "pattern": "Active Straight Leg Raise",
+            "description": "Assesses active hamstring and gastroc-soleus flexibility while maintaining a stable pelvis and active extension of the opposite leg.",
+            "score": 3
+          },
+          {
+            "id": "FMS-06",
+            "pattern": "Trunk Stability Push-Up",
+            "description": "Assesses trunk stability in the sagittal plane while a symmetrical upper-extremity motion is performed. Tests the ability to stabilise the spine in an anterior and posterior plane during closed-chain upper body movement.",
+            "score": 3
+          },
+          {
+            "id": "FMS-07",
+            "pattern": "Rotary Stability",
+            "description": "Assesses multi-plane trunk stability during a combined upper and lower extremity motion. Challenges the body's ability to stabilise during combined movements.",
+            "score": 2
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete",
+            "message": "FMS incomplete - not fully scored: Deep Squat, Hurdle Step. No final total.",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-scored-provisional",
+      "description": "As the 12-point runner with the trunk push-up unscored: the total stays at or below 14 whatever it scores, so increased risk is provisional.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": "female"
+        },
+        "referralInfo": {
+          "referringProvider": "",
+          "referralReason": "Recurrent lower-limb niggles",
+          "referralDate": "",
+          "sportOrActivity": "distance-running"
+        },
+        "movementHistory": {
+          "injuryHistory": "previous-ankle-sprain",
+          "activityLevel": "moderate",
+          "sportParticipation": "recreational",
+          "currentPain": "no",
+          "currentPainDetails": "",
+          "previousTreatments": "physiotherapy"
+        },
+        "fmsPatterns": {
+          "deepSquat": {
+            "score": 2,
+            "painDuringMovement": false,
+            "leftScore": null,
+            "rightScore": null,
+            "asymmetryNotes": ""
+          },
+          "hurdleStep": {
+            "score": null,
+            "painDuringMovement": false,
+            "leftScore": 2,
+            "rightScore": 2,
+            "asymmetryNotes": ""
+          },
+          "inLineLunge": {
+            "score": null,
+            "painDuringMovement": false,
+            "leftScore": 2,
+            "rightScore": 1,
+            "asymmetryNotes": "Loss of balance on right stance leg"
+          },
+          "shoulderMobility": {
+            "score": null,
+            "painDuringMovement": false,
+            "leftScore": 2,
+            "rightScore": 2,
+            "asymmetryNotes": ""
+          },
+          "activeStraightLegRaise": {
+            "score": null,
+            "painDuringMovement": false,
+            "leftScore": 2,
+            "rightScore": 2,
+            "asymmetryNotes": ""
+          },
+          "trunkStabilityPushUp": {
+            "score": null,
+            "painDuringMovement": false,
+            "leftScore": null,
+            "rightScore": null,
+            "asymmetryNotes": ""
+          },
+          "rotaryStability": {
+            "score": null,
+            "painDuringMovement": false,
+            "leftScore": 1,
+            "rightScore": 1,
+            "asymmetryNotes": ""
+          },
+          "clearingTests": {
+            "shoulderClearing": "negative",
+            "shoulderClearingPain": false,
+            "trunkFlexionClearing": "negative",
+            "trunkFlexionClearingPain": false,
+            "trunkExtensionClearing": "negative",
+            "trunkExtensionClearingPain": false
+          }
+        }
+      },
+      "expected": {
+        "totalScore": null,
+        "highestPossibleScore": 13,
+        "fmsCategoryLabel": "Increased injury risk",
+        "riskBand": "at-risk",
+        "provisional": true,
+        "unansweredCount": 1,
+        "firedRules": [
+          {
+            "id": "FMS-01",
+            "pattern": "Deep Squat",
+            "description": "Assesses bilateral, symmetrical, functional mobility of the hips, knees, and ankles. The dowel held overhead assesses bilateral, symmetrical mobility of the shoulders and thoracic spine.",
+            "score": 2
+          },
+          {
+            "id": "FMS-02",
+            "pattern": "Hurdle Step",
+            "description": "Assesses bilateral functional mobility and stability of the hips, knees, and ankles. Challenges the body's step and stride mechanics.",
+            "score": 2
+          },
+          {
+            "id": "FMS-03",
+            "pattern": "In-Line Lunge",
+            "description": "Assesses hip and trunk mobility and stability, quadriceps flexibility, and ankle and knee stability. Places the body in a position that challenges trunk and extremity mobility and stability.",
+            "score": 1
+          },
+          {
+            "id": "FMS-04",
+            "pattern": "Shoulder Mobility",
+            "description": "Assesses bilateral shoulder range of motion, combining internal rotation with adduction and external rotation with abduction. Requires normal scapular mobility and thoracic spine extension.",
+            "score": 2
+          },
+          {
+            "id": "FMS-05",
+            "pattern": "Active Straight Leg Raise",
+            "description": "Assesses active hamstring and gastroc-soleus flexibility while maintaining a stable pelvis and active extension of the opposite leg.",
+            "score": 2
+          },
+          {
+            "id": "FMS-07",
+            "pattern": "Rotary Stability",
+            "description": "Assesses multi-plane trunk stability during a combined upper and lower extremity motion. Challenges the body's ability to stabilise during combined movements.",
+            "score": 1
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-INABILITY-IN-LINE-LUNGE",
+            "category": "Movement Limitation",
+            "message": "Unable to perform In-Line Lunge pattern - corrective exercise programme recommended",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-INABILITY-ROTARY-STABILITY",
+            "category": "Movement Limitation",
+            "message": "Unable to perform Rotary Stability pattern - corrective exercise programme recommended",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-ASYMMETRY-IN-LINE-LUNGE",
+            "category": "Mild Asymmetry",
+            "message": "In-Line Lunge: left-right difference of 1 point (L:2, R:1) - monitor and address with corrective exercises",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete",
+            "message": "FMS incomplete - not fully scored: Trunk Stability Push-Up. No final total.",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-LOW-TOTAL",
+            "category": "Injury Risk",
+            "message": "FMS total score of at most 13 is at or below injury risk threshold (14) - modify training intensity and address movement deficiencies",
             "priority": "medium"
           }
         ]

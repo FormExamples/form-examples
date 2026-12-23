@@ -29,7 +29,7 @@ export function buildPdfDocument(
     content: [
       // Title & GAF Score
       {
-        text: `GAF Score: ${result.gafScore}`,
+        text: `GAF (clinician's rating): ${result.gafScore ?? 'Incomplete'}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
@@ -101,23 +101,21 @@ export function buildPdfDocument(
       // Fired Rules
       ...(result.firedRules.length > 0
         ? [
-            sectionHeader('GAF Score Justification'),
+            sectionHeader('Findings to Weigh in the GAF Rating'),
             {
               table: {
                 headerRows: 1,
-                widths: [60, 100, '*', 50],
+                widths: [60, 100, '*'],
                 body: [
                   [
                     { text: 'Rule ID', bold: true, fontSize: 9 },
                     { text: 'Domain', bold: true, fontSize: 9 },
-                    { text: 'Finding', bold: true, fontSize: 9 },
-                    { text: 'Impact', bold: true, fontSize: 9 }
+                    { text: 'Finding', bold: true, fontSize: 9 }
                   ],
                   ...result.firedRules.map((r) => [
                     { text: r.id, fontSize: 8, color: '#6b7280' },
                     { text: r.domain, fontSize: 9 },
-                    { text: r.description, fontSize: 9 },
-                    { text: `-${r.scoreImpact}`, fontSize: 9, bold: true, color: '#dc2626' }
+                    { text: r.description, fontSize: 9 }
                   ])
                 ]
               },

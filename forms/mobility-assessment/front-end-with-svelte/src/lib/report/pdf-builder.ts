@@ -1,6 +1,12 @@
 import type { Content, TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
-import { calculateAge, tugCategory } from '#lib/engine/utils.js';
+import {
+  calculateAge,
+  tugCategory,
+  tinettiScoreText,
+  tinettiCategoryText,
+  subscoreText
+} from '#lib/engine/utils.js';
 
 export function buildPdfDocument(
   data: AssessmentData,
@@ -29,21 +35,21 @@ export function buildPdfDocument(
     content: [
       // Title & Tinetti Score
       {
-        text: `Tinetti Score: ${result.tinettiTotal}/28`,
+        text: `Tinetti Score: ${tinettiScoreText(result)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: `Balance: ${result.balanceScore}/16 | Gait: ${result.gaitScore}/12`,
+        text: `Balance: ${subscoreText(result.balanceScore, 16)} | Gait: ${subscoreText(result.gaitScore, 12)}`,
         fontSize: 14,
         alignment: 'center',
         color: '#4b5563',
         margin: [0, 0, 0, 4]
       },
       {
-        text: result.tinettiCategory,
+        text: tinettiCategoryText(result),
         fontSize: 14,
         alignment: 'center',
         color: '#4b5563',

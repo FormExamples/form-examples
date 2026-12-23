@@ -80,5 +80,6 @@ between the chart and the parameters is visible rather than silently resolved.
 - NEWS2 is a track-and-trigger tool, not a diagnostic instrument. A low score
   does not exclude serious illness, and the form's output says so.
 - The score is only as good as the observation set. An incomplete observation
-  set yields no derived total, and the `observations` component is then
+  set yields no derived total, but the recorded parameters give the lowest it can be,
+  and a single 3 still counts. The acuity band is then never `stable`, and the `observations` component is then
   documented only if a total was entered directly.

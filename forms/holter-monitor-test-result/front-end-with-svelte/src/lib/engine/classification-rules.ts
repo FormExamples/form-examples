@@ -1,5 +1,6 @@
 import type { HolterMonitorResult, ResultClassification, FiredRule } from './types';
 import { hasCriticalFinding, hasAnyAbnormalFinding } from './utils';
+import { missingForConclusion } from './completeness-rules';
 
 /**
  * Axis A — result classification.
@@ -7,10 +8,11 @@ import { hasCriticalFinding, hasAnyAbnormalFinding } from './utils';
  * Determines the overall reporting conclusion:
  * - critical: a critical rhythm finding (ventricular tachycardia, pause > 3 s,
  *   high-grade AV block, or fast atrial fibrillation) is present.
- * - inconclusive: the recording was inadequate (too little analysed), or the
- *   study is neither normal nor abnormal with no confident impression.
+ * - inconclusive: the recording was inadequate (too little analysed).
  * - abnormal: any abnormal structured finding is present.
  * - normal: the study is normal and the recording was adequate.
+ * - '' (shown as Incomplete): nothing abnormal is recorded, but an item a normal
+ *   result rests on is missing.
  *
  * Returns the classification plus the audit-trail rules that fired.
  * Rule IDs are stable and identical across every front-end and the back-end.
@@ -52,6 +54,18 @@ export function classifyResult(r: HolterMonitorResult): {
     return { resultClassification: 'abnormal', firedRules };
   }
 
+  // Nothing abnormal is recorded, but the evidence for a normal result is not all there.
+  if (missingForConclusion(r).length > 0) {
+    firedRules.push({
+      ruleId: 'R-CLASS-INCOMPLETE-01',
+      axis: 'classification',
+      category: 'incomplete-report',
+      description:
+        'No abnormality is recorded, but the report is incomplete; result classification withheld.'
+    });
+    return { resultClassification: '', firedRules };
+  }
+
   if (r.normalStudy) {
     firedRules.push({
       ruleId: 'R-CLASS-NORMAL-01',
@@ -60,17 +74,6 @@ export function classifyResult(r: HolterMonitorResult): {
       description: 'Study recorded as normal with no abnormal findings; classified as normal.'
     });
     return { resultClassification: 'normal', firedRules };
-  }
-
-  if (r.impression.trim() === '') {
-    firedRules.push({
-      ruleId: 'R-CLASS-INCONCLUSIVE-02',
-      axis: 'classification',
-      category: 'no-impression',
-      description:
-        'No abnormal finding, study not marked normal, and no impression recorded; classified as inconclusive.'
-    });
-    return { resultClassification: 'inconclusive', firedRules };
   }
 
   firedRules.push({

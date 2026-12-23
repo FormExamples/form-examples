@@ -16,7 +16,7 @@ import { DIASTOLIC_HYPERTENSION_MMHG, FHR_HIGH_BPM, FHR_LOW_BPM, MS_PER_HOUR, PO
 //   - maternal-hypotension   (medium) — any systolic < 90 mmHg
 //   - ketonuria              (low)    — any urine ketones present
 //   - proteinuria            (low)    — any urine protein present
-//   - incomplete             (low)    — a plotted row missing dilatation or time
+//   - incomplete             (medium/low)    — no start time, no rows, or a row missing dilatation or time
 
 /**
  * @typedef {import('./types.js').PartogramRecord} PartogramRecord
@@ -186,7 +186,7 @@ function detectFlaggedIssues(data, grade) {
   }
 
   // ─── Ketonuria (LOW) ────────────────────────────────────────
-  if (observations.some((o) => o.urineKetones !== '' && o.urineKetones !== 'negative')) {
+  if (observations.some((o) => o.urineKetones && o.urineKetones !== 'negative')) {
     flags.push({
       id: 'F-KETONURIA-001',
       category: 'ketonuria',
@@ -198,7 +198,7 @@ function detectFlaggedIssues(data, grade) {
   }
 
   // ─── Proteinuria (LOW) ──────────────────────────────────────
-  if (observations.some((o) => o.urineProtein !== '' && o.urineProtein !== 'negative')) {
+  if (observations.some((o) => o.urineProtein && o.urineProtein !== 'negative')) {
     flags.push({
       id: 'F-PROTEINURIA-001',
       category: 'proteinuria',
@@ -209,12 +209,22 @@ function detectFlaggedIssues(data, grade) {
     });
   }
 
-  // ─── Incomplete observation (LOW) ───────────────────────────
+  // ─── Incomplete observation (MEDIUM while progress is withheld, else LOW)
+  const withheld = grade.progressClassification === '';
+  if (!data.context?.activePhaseStartAt) {
+    flags.push({
+      id: 'F-INCOMPLETE-START-001',
+      category: 'incomplete',
+      priority: 'medium',
+      description: 'Active-phase start time not recorded — labour progress cannot be classified',
+      suggestedAction: 'Record when the active phase began (cervical dilatation 4 cm).'
+    });
+  }
   if (observations.length === 0) {
     flags.push({
       id: 'F-INCOMPLETE-NONE-001',
       category: 'incomplete',
-      priority: 'low',
+      priority: 'medium',
       description: 'No observations have been recorded — labour progress cannot be plotted',
       suggestedAction:
         'Record timed observations, including cervical dilatation, to plot progress against the reference lines.'
@@ -227,7 +237,7 @@ function detectFlaggedIssues(data, grade) {
       flags.push({
         id: 'F-INCOMPLETE-ROWS-001',
         category: 'incomplete',
-        priority: 'low',
+        priority: withheld ? 'medium' : 'low',
         description: `${incomplete} observation row(s) are missing a dilatation or a time and cannot be plotted`,
         suggestedAction:
           'Complete the time and cervical dilatation for every plotted row, or remove the empty rows.'

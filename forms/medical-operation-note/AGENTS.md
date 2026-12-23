@@ -42,17 +42,19 @@ table.
 - **Output shape:**
   ```ts
   calculateOperationGrade(data: OperationNote): {
-    compositeRisk: 'routine' | 'complicated' | 'high-risk' | 'critical';
+    compositeRisk: 'routine' | 'complicated' | 'high-risk' | 'critical' | ''; // '' = incomplete
+    provisional: boolean;
+    missingItems: string[];
     clavienDindoGrade: '0' | 'I' | 'II' | 'IIIa' | 'IIIb' | 'IVa' | 'IVb' | 'V';
     asaPhysicalStatus: 1 | 2 | 3 | 4 | 5 | 6 | null;
     bloodLossBand: 'minimal' | 'mild' | 'moderate' | 'severe' | 'massive';
-    countsAgreed: boolean;
+    countsAgreed: 'yes' | 'no' | '';
     firedRules: FiredRule[];
     additionalFlags: AdditionalFlag[];
   }
   ```
 - **Algorithm:** max-grade — the worst finding sets the composite grade;
-  Routine is the default when no rules fire.
+  Routine needs no rule to fire and every scored question answered.
 - **Engine files:** `types.ts`, `utils.ts`, `composite-grader.ts`,
   `clavien-dindo-rules.ts`, `blood-loss-rules.ts`, `count-rules.ts`,
   `never-event-rules.ts`, `anaesthetic-event-rules.ts`,

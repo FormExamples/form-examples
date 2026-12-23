@@ -258,6 +258,7 @@ CREATE TABLE electroencephalogram_test_request.electroencephalogram_test_request
     current_antiepileptics VARCHAR(1000) NOT NULL DEFAULT '',
     recent_seizure BOOLEAN NOT NULL DEFAULT FALSE,
     suspected_status_epilepticus BOOLEAN NOT NULL DEFAULT FALSE,
+    screen_complete BOOLEAN NOT NULL DEFAULT FALSE,
 
     -- Requester / triage
     urgency VARCHAR(15) NOT NULL DEFAULT 'routine'
@@ -321,6 +322,8 @@ COMMENT ON COLUMN electroencephalogram_test_request.electroencephalogram_test_re
     'Whether the patient had a recent seizure relevant to timing of the EEG.';
 COMMENT ON COLUMN electroencephalogram_test_request.electroencephalogram_test_request.suspected_status_epilepticus IS
     'Whether status epilepticus is suspected (red flag).';
+COMMENT ON COLUMN electroencephalogram_test_request.electroencephalogram_test_request.screen_complete IS
+    'Every question behind the clinical-priority band was asked; unticked ones do not apply.';
 COMMENT ON COLUMN electroencephalogram_test_request.electroencephalogram_test_request.urgency IS
     'Requested triage urgency: routine, urgent, emergency.';
 COMMENT ON COLUMN electroencephalogram_test_request.electroencephalogram_test_request.supervising_consultant IS
@@ -431,7 +434,7 @@ CREATE TABLE electroencephalogram_test_request.electroencephalogram_test_request
 
     electroencephalogram_test_request_grade_id UUID NOT NULL
         REFERENCES electroencephalogram_test_request.electroencephalogram_test_request_grade(id) ON DELETE CASCADE,
-    rule_id VARCHAR(40) NOT NULL,
+    rule_id VARCHAR(80) NOT NULL,
     axis VARCHAR(20) NOT NULL DEFAULT ''
         CHECK (axis IN ('appropriateness', 'urgency', 'completeness', 'priority', '')),
     category VARCHAR(50) NOT NULL DEFAULT '',

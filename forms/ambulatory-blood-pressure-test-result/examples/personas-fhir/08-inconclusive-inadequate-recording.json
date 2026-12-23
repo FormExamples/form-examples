@@ -97,18 +97,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:ambulatory-blood-pressure-test-result",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:ambulatory-blood-pressure-test-result",
                   "code": "name",
                   "display": "Name"
                 }
@@ -475,18 +463,6 @@
               ]
             },
             "valueString": "Insufficient valid readings to interpret reliably."
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:ambulatory-blood-pressure-test-result",
-                  "code": "reporting_category",
-                  "display": "Reporting Category"
-                }
-              ]
-            },
-            "valueString": "General"
           },
           {
             "code": {
@@ -871,10 +847,57 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:53b49010-d8c9-5784-a722-4d4d79b43455",
+      "fullUrl": "urn:uuid:d4bcce28-493d-5553-8511-f81583e641c2",
       "resource": {
         "resourceType": "DetectedIssue",
-        "id": "53b49010-d8c9-5784-a722-4d4d79b43455",
+        "id": "d4bcce28-493d-5553-8511-f81583e641c2",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+          ],
+          "lastUpdated": "2026-04-09T10:00:00+00:00"
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "urn:form-examples:ambulatory-blood-pressure-test-result",
+                "code": "grading-additional-flag",
+                "display": "other"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "urn:form-examples:ambulatory-blood-pressure-test-result:flags",
+              "code": "F-INCOMPLETE-REPORT-001",
+              "display": "other"
+            }
+          ]
+        },
+        "severity": "moderate",
+        "subject": {
+          "reference": "urn:uuid:368aaccc-3647-5b8e-b50c-653df0d33a71"
+        },
+        "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+        "detail": "Report incomplete. Not recorded: daytime or 24-hour average blood pressure; impression.",
+        "mitigation": [
+          {
+            "action": {
+              "text": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:96881ca0-5a36-5f66-9304-39f96cc92c0d",
+      "resource": {
+        "resourceType": "DetectedIssue",
+        "id": "96881ca0-5a36-5f66-9304-39f96cc92c0d",
         "meta": {
           "profile": [
             "http://hl7.org/fhir/StructureDefinition/DetectedIssue"

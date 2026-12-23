@@ -9,7 +9,8 @@ import {
   indicationLabel,
   frequencyLabel,
   arrhythmiaLabel,
-  settingLabel
+  settingLabel,
+  atLeast
 } from '#lib/engine/utils.js';
 
 type Margin = [number, number, number, number];
@@ -78,13 +79,16 @@ export function buildPdfDocument(data: HolterRequest, result: GradingResult): TD
             [
               field(
                 'A. Appropriateness',
-                `${appropriatenessLabel(result.appropriatenessBand)} (${result.appropriatenessScore}/9)`
+                `${appropriatenessLabel(result.appropriatenessBand)} (${result.appropriatenessScore ?? '–'}/9)`
               ),
               field('B. Triage priority', triageTierLabel(result.triageTier))
             ],
             [
               field('C. Request completeness', `${result.completenessPercent}%`),
-              field('D. Clinical priority', priorityLabel(result.priorityBand))
+              field(
+                'D. Clinical priority',
+                atLeast(priorityLabel(result.priorityBand), result.provisional)
+              )
             ],
             [
               field('Target timeframe', result.targetTimeframe || 'N/A'),

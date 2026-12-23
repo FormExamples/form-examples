@@ -9,34 +9,41 @@ import { nihssSeverityLabel } from './utils';
  * NIHSS 0 = no stroke symptoms, 42 = maximum severity.
  */
 export function calculateNIHSS(data: AssessmentData): {
-  nihssScore: number;
+  nihssScore: number | null;
+  minimumScore: number;
   nihssSeverity: string;
+  provisional: boolean;
   firedRules: FiredRule[];
 } {
   const firedRules: FiredRule[] = [];
-  let totalScore = 0;
+  let minimumScore = 0;
+  let complete = true;
 
   for (const rule of nihssRules) {
-    try {
-      const score = rule.evaluate(data);
-      if (score > 0) {
-        firedRules.push({
-          id: rule.id,
-          category: rule.category,
-          description: rule.description,
-          score
-        });
-      }
-      totalScore += score;
-    } catch (e) {
-      // Rule evaluation failed - log for debugging but continue scoring
-      console.warn(`NIHSS rule ${rule.id} evaluation failed:`, e);
+    const score = rule.evaluate(data);
+    // null means not scored: a blank item is never read as 0.
+    if (score === null) {
+      complete = false;
+      continue;
+    }
+    minimumScore += score;
+    if (score > 0) {
+      firedRules.push({
+        id: rule.id,
+        category: rule.category,
+        description: rule.description,
+        score
+      });
     }
   }
 
-  const nihssSeverity = nihssSeverityLabel(totalScore);
+  // "No stroke symptoms" needs all 15 items; a higher band shows as soon as it is
+  // reached, and only the highest cannot be raised by the rest.
+  const nihssScore = complete ? minimumScore : null;
+  const nihssSeverity = complete || minimumScore > 0 ? nihssSeverityLabel(minimumScore) : '';
+  const provisional = !complete && minimumScore > 0 && minimumScore <= 20;
 
-  return { nihssScore: totalScore, nihssSeverity, firedRules };
+  return { nihssScore, minimumScore, nihssSeverity, provisional, firedRules };
 }
 
 /**
@@ -45,13 +52,9 @@ export function calculateNIHSS(data: AssessmentData): {
  * {@link GradingResult} shared by the wizard, report, and dashboard.
  */
 export function gradeAssessment(data: AssessmentData): GradingResult {
-  const { nihssScore, nihssSeverity, firedRules } = calculateNIHSS(data);
-  const additionalFlags = detectAdditionalFlags(data);
   return {
-    nihssScore,
-    nihssSeverity,
-    firedRules,
-    additionalFlags,
+    ...calculateNIHSS(data),
+    additionalFlags: detectAdditionalFlags(data),
     timestamp: new Date().toISOString()
   };
 }

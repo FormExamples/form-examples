@@ -7,4 +7,16 @@
 <deleted_at>2026-04-09T10:00:00Z</deleted_at>
 <patient_id>a9d2525f-417f-553b-b629-f39036f0ab95</patient_id>
 <status>in_progress</status>
+<neck_score>5</neck_score>
+<trunk_score>5</trunk_score>
+<leg_score>5</leg_score>
+<upper_arm_score>5</upper_arm_score>
+<lower_arm_score>5</lower_arm_score>
+<wrist_score>5</wrist_score>
+<load_weight_kg>70.0</load_weight_kg>
+<shock_force>yes</shock_force>
+<coupling_quality>good</coupling_quality>
+<static_posture>yes</static_posture>
+<repeated_small_movements>yes</repeated_small_movements>
+<rapid_posture_change>yes</rapid_posture_change>
 </assessment>

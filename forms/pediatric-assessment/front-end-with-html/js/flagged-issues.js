@@ -1,3 +1,5 @@
+import { unansweredScreenItems } from './dev-rules.js';
+
 // Flagged-issue detection. Independent of the developmental screen result,
 // this module raises clinician-facing alerts for failure-to-thrive, low
 // growth percentiles, missing immunizations, vaccine adverse reactions,
@@ -247,6 +249,16 @@ function detectAdditionalFlags(data) {
       category: 'Social Environment',
       message: `Excessive screen time (${data.socialEnvironmental.screenTimeHoursPerDay} hours/day)`,
       priority: 'low'
+    });
+  }
+
+  const unanswered = unansweredScreenItems(data);
+  if (unanswered.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Completeness',
+      message: `Not yet answered: ${unanswered.join(', ')}. A normal result is not given until these are answered.`,
+      priority: 'medium'
     });
   }
 

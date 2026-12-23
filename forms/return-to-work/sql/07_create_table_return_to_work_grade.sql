@@ -10,10 +10,10 @@ CREATE TABLE return_to_work.return_to_work_grade (
     return_to_work_id UUID NOT NULL UNIQUE
         REFERENCES return_to_work.return_to_work(id) ON DELETE CASCADE,
 
-    fitness_statement VARCHAR(20) NOT NULL DEFAULT 'not-fit'
-        CHECK (fitness_statement IN ('fit', 'may-be-fit', 'not-fit')),
-    restriction_priority VARCHAR(20) NOT NULL DEFAULT 'routine'
-        CHECK (restriction_priority IN ('routine', 'standard', 'restricted', 'high-risk')),
+    fitness_statement VARCHAR(20) NOT NULL DEFAULT ''
+        CHECK (fitness_statement IN ('fit', 'may-be-fit', 'not-fit', '')),
+    restriction_priority VARCHAR(20) NOT NULL DEFAULT ''
+        CHECK (restriction_priority IN ('routine', 'standard', 'restricted', 'high-risk', '')),
     rule_count INTEGER NOT NULL DEFAULT 0 CHECK (rule_count >= 0),
     flag_count INTEGER NOT NULL DEFAULT 0 CHECK (flag_count >= 0),
     graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
@@ -37,9 +37,9 @@ COMMENT ON COLUMN return_to_work.return_to_work_grade.deleted_at IS
 COMMENT ON COLUMN return_to_work.return_to_work_grade.return_to_work_id IS
     'Foreign key to the return_to_work record.';
 COMMENT ON COLUMN return_to_work.return_to_work_grade.fitness_statement IS
-    'Engine-computed fitness statement: fit, may-be-fit, or not-fit.';
+    'Engine-computed fitness statement: fit, may-be-fit, or not-fit. Empty while an answer it needs is missing.';
 COMMENT ON COLUMN return_to_work.return_to_work_grade.restriction_priority IS
-    'Composite restriction-priority grade: routine, standard, restricted, or high-risk.';
+    'Composite restriction-priority grade: routine, standard, restricted, or high-risk. Empty while an answer it needs is missing.';
 COMMENT ON COLUMN return_to_work.return_to_work_grade.rule_count IS
     'Total number of grading rules that fired.';
 COMMENT ON COLUMN return_to_work.return_to_work_grade.flag_count IS

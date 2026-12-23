@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { calculateGrades } from './endocrine-grader';
 import { detectAdditionalFlags } from './flagged-issues';
 import { axisRules } from './endocrine-rules';
+import { overallStatusText } from './utils';
 import type { AssessmentData } from './types';
 
 /** A fully-blank assessment (mirrors `createDefaultAssessment`, but with no
@@ -122,17 +123,32 @@ function blank(): AssessmentData {
 }
 
 describe('Endocrinology grading engine', () => {
-  it('returns normal overall status and no fired rules for a blank assessment', () => {
+  it('withholds the overall status for a blank assessment', () => {
     const result = calculateGrades(blank());
-    expect(result.overallStatus).toBe('normal');
+    expect(result.overallStatus).toBe('');
+    expect(result.provisional).toBe(false);
+    expect(overallStatusText(result)).toBe('Incomplete');
     expect(result.firedRules).toHaveLength(0);
     expect(result.answeredCount).toBe(0);
     expect(result.axisGrades).toHaveLength(axisRules.length);
   });
 
-  it('grades the thyroid axis severe for overtly elevated TSH', () => {
+  it('does not call one raised TSH overt hypothyroidism', () => {
     const d = blank();
     d.thyroidAxis.tsh = 14;
+    const thyroid = () => calculateGrades(d).axisGrades.find((g) => g.axis === 'Thyroid');
+    const advice = () => detectAdditionalFlags(d).find((f) => f.id === 'FLAG-THY-002')?.message;
+    expect(thyroid()?.status).toBe('subclinical');
+    expect(advice()).toContain('measure FT4 before deciding on treatment');
+    d.thyroidAxis.ft4 = 14;
+    expect(thyroid()?.status).toBe('subclinical');
+    expect(advice()).toContain('repeat after 3 months');
+  });
+
+  it('grades the thyroid axis severe for a raised TSH with low FT4', () => {
+    const d = blank();
+    d.thyroidAxis.tsh = 14;
+    d.thyroidAxis.ft4 = 7;
     const result = calculateGrades(d);
     const thyroid = result.axisGrades.find((g) => g.axis === 'Thyroid');
     expect(thyroid?.status).toBe('severe');
@@ -171,8 +187,41 @@ describe('Endocrinology grading engine', () => {
 });
 
 describe('Endocrinology flagged-issue detection', () => {
-  it('returns no flags for a blank assessment', () => {
-    expect(detectAdditionalFlags(blank())).toHaveLength(0);
+  it('raises only the incomplete flag for a blank assessment', () => {
+    expect(detectAdditionalFlags(blank()).map((f) => f.id)).toEqual(['FLAG-INCOMPLETE-001']);
+  });
+
+  // NICE NG243: below 150 refer, 150 to 300 uncertain, above 300 very unlikely.
+  it.each([
+    [149, 'severe', 'FLAG-ADR-001'],
+    [150, 'subclinical', 'FLAG-ADR-004'],
+    [300, 'subclinical', 'FLAG-ADR-004'],
+    [301, 'normal', undefined]
+  ])('grades a morning cortisol of %i', (cortisol, status, flagId) => {
+    const d = blank();
+    d.adrenalAxis.morningCortisol = cortisol;
+    const adrenal = calculateGrades(d).axisGrades.find((g) => g.axis === 'Adrenal');
+    expect(adrenal?.status).toBe(status);
+    expect(detectAdditionalFlags(d).find((f) => f.category === 'Adrenal')?.id).toBe(flagId);
+  });
+
+  it('gives an overall normal only when all six axes are graded', () => {
+    const d = blank();
+    d.demographics.sex = 'male';
+    d.thyroidAxis.tsh = 2;
+    d.adrenalAxis.morningCortisol = 420;
+    d.glucoseMetabolism.hba1c = 36;
+    Object.assign(d.reproductiveAxis, {
+      infertility: 'no',
+      libidoChange: 'no',
+      galactorrhoea: 'no'
+    });
+    d.pituitaryFunction.prolactin = 200;
+    d.pituitaryFunction.visualDisturbance = 'no';
+    expect(calculateGrades(d).overallStatus).toBe('');
+    d.boneCalcium.calciumCorrected = 2.4;
+    expect(calculateGrades(d).overallStatus).toBe('normal');
+    expect(detectAdditionalFlags(d)).toHaveLength(0);
   });
 
   it('flags suspected adrenal insufficiency (urgent)', () => {
@@ -180,7 +229,7 @@ describe('Endocrinology flagged-issue detection', () => {
     d.adrenalAxis.morningCortisol = 60;
     const flags = detectAdditionalFlags(d);
     const flag = flags.find((f) => f.id === 'FLAG-ADR-001');
-    expect(flag?.priority).toBe('urgent');
+    expect(flag?.priority).toBe('critical');
   });
 
   it('flags severe hypercalcaemia (urgent)', () => {
@@ -203,7 +252,7 @@ describe('Endocrinology flagged-issue detection', () => {
     d.thyroidAxis.antibodiesPositive = 'yes'; // medium
     d.medicationsLifestyle.familyHistoryEndocrine = 'MEN1'; // low
     const flags = detectAdditionalFlags(d);
-    const order = { urgent: 0, high: 1, medium: 2, low: 3 } as const;
+    const order = { critical: 0, high: 1, medium: 2, low: 3 } as const;
     const priorities = flags.map((f) => f.priority);
     const sorted = [...priorities].sort((x, y) => order[x] - order[y]);
     expect(priorities).toEqual(sorted);

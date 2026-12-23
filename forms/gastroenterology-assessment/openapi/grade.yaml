@@ -315,16 +315,19 @@ components:
           format: uuid
           description: Foreign key to the parent assessment (unique, enforcing 1:1).
         severity_score:
-          type: integer
+          type: [integer, 'null']
           format: int32
-          description: Composite GI symptom severity score.
+          description: Composite GI symptom severity score. Null while an answer it needs is missing.
         severity_level:
           type: string
           enum:
+            - minimal
             - mild
             - moderate
             - severe
-          description: "Overall severity classification: mild, moderate, or severe."
+            - very-severe
+            - ""
+          description: "Overall severity classification: minimal, mild, moderate, severe, or very-severe. Empty while an answer it needs is missing."
         red_flag_count:
           type: integer
           format: int32
@@ -340,7 +343,6 @@ components:
         - created_at
         - updated_at
         - assessment_id
-        - severity_score
         - severity_level
         - red_flag_count
         - urgent_referral_recommended

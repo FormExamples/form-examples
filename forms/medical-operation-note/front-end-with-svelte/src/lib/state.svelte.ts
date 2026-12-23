@@ -8,9 +8,12 @@ export interface ValidationErrors {
   [fieldId: string]: string;
 }
 
-/** localStorage draft key for a given operation-note id (defaults to `new`). */
+/**
+ * localStorage draft key for a given operation-note id (defaults to `new`). v2: the
+ * note has the same sections and names as the HTML form.
+ */
 function storageKey(id: string): string {
-  return `medical-operation-note.front-end-with-svelte.${id || 'new'}.v1`;
+  return `medical-operation-note.front-end-with-svelte.${id || 'new'}.v2`;
 }
 
 /** A blank operation note with all fields at their unanswered defaults. */
@@ -127,22 +130,21 @@ class OperationNoteStore {
   validate(): ValidationErrors {
     const e: ValidationErrors = {};
     if (!this.data.operation.hospital) e['step-1-hospital'] = 'Enter the hospital name';
-    if (!this.data.operation.theatreNumber)
-      e['step-1-theatre-number'] = 'Enter the theatre or OR number';
     if (!this.data.patient.firstName) e['step-2-first-name'] = 'Enter the patient first name';
     if (!this.data.patient.lastName) e['step-2-last-name'] = 'Enter the patient last name';
-    if (!this.data.diagnosesAndProcedures.performedProcedures)
-      e['step-4-performed-procedures'] = 'Document the procedure(s) actually performed';
+    if (!this.data.team.leadSurgeonName) e['step-3-lead-surgeon-name'] = 'Enter the lead surgeon';
+    if (!this.data.diagnoses.procedurePerformed)
+      e['step-4-procedure-performed'] = 'Document the procedure(s) actually performed';
     if (
-      this.data.signOff.surgeonOverrideRisk &&
-      this.data.signOff.surgeonOverrideRisk !== this.result.compositeRisk &&
-      !this.data.signOff.surgeonOverrideReason.trim()
+      this.data.summary.surgeonOverrideGrade &&
+      this.data.summary.surgeonOverrideGrade !== this.result.computedCompositeRisk &&
+      !this.data.summary.surgeonOverrideReason.trim()
     ) {
-      e['step-12-override-reason'] =
+      e['step-12-surgeon-override-reason'] =
         'Document the reason for overriding the computed composite risk';
     }
-    if (!this.data.signOff.electronicSignatureName)
-      e['step-12-signature'] = 'Sign the operation note electronically';
+    if (!this.data.summary.electronicSignature)
+      e['step-12-electronic-signature'] = 'Sign the operation note electronically';
     return e;
   }
 }
@@ -152,11 +154,6 @@ function estimatePercentComplete(d: OperationNote): number {
   let total = 0;
   for (const key of Object.keys(d) as Array<keyof OperationNote>) {
     const v = d[key];
-    if (Array.isArray(v)) {
-      total += 1;
-      if (v.length > 0) filled += 1;
-      continue;
-    }
     if (v && typeof v === 'object') {
       for (const inner of Object.values(v)) {
         total += 1;
@@ -174,7 +171,6 @@ function estimatePercentComplete(d: OperationNote): number {
 function countStepFilled(d: OperationNote, stepNumber: number): number {
   const section = sectionForStep(d, stepNumber);
   if (!section) return 0;
-  if (Array.isArray(section)) return section.length;
   let n = 0;
   for (const v of Object.values(section)) {
     if (v !== null && v !== '' && v !== undefined) n += 1;
@@ -191,23 +187,23 @@ function sectionForStep(d: OperationNote, n: number): unknown {
     case 3:
       return d.team;
     case 4:
-      return d.diagnosesAndProcedures;
+      return d.diagnoses;
     case 5:
       return d.anaesthesia;
     case 6:
-      return d.positionPrepApproach;
+      return d.approach;
     case 7:
-      return d.operativeFindings;
+      return d.findings;
     case 8:
-      return d.materialsImplants;
+      return d.materials;
     case 9:
-      return d.drainsPacksSpecimens;
+      return d.drains;
     case 10:
-      return d.safetyCountsEbl;
+      return d.safety;
     case 11:
-      return d.postOperativePlan;
+      return d.postOp;
     case 12:
-      return d.signOff;
+      return d.summary;
     default:
       return null;
   }

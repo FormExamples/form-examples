@@ -19,7 +19,7 @@ export function detectFlaggedIssues(data: AssessmentData): FlaggedIssue[] {
       id: 'FLAG-URG-EMERG',
       category: 'Urgency',
       message: 'Emergent transfer urgency - receiving team must accept and prepare immediately.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -29,7 +29,7 @@ export function detectFlaggedIssues(data: AssessmentData): FlaggedIssue[] {
       id: 'FLAG-STAB-NO',
       category: 'Clinical stability',
       message: 'Patient flagged as not clinically stable for transfer - escalate before departure.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -39,7 +39,7 @@ export function detectFlaggedIssues(data: AssessmentData): FlaggedIssue[] {
       id: 'FLAG-LOC-UNRESP',
       category: 'Conscious level',
       message: 'Patient unresponsive - airway protection and critical-care escort likely required.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -49,7 +49,7 @@ export function detectFlaggedIssues(data: AssessmentData): FlaggedIssue[] {
       id: 'FLAG-VIT-SPO2',
       category: 'Vital signs',
       message: `Oxygen saturation ${v.oxygenSaturation}% is critically low (< 90%).`,
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -60,7 +60,7 @@ export function detectFlaggedIssues(data: AssessmentData): FlaggedIssue[] {
         id: 'FLAG-VIT-RR',
         category: 'Vital signs',
         message: `Respiratory rate ${rr}/min is outside the safe range (8-30).`,
-        priority: 'urgent'
+        priority: 'critical'
       });
     }
   }
@@ -72,7 +72,7 @@ export function detectFlaggedIssues(data: AssessmentData): FlaggedIssue[] {
         id: 'FLAG-VIT-NEWS-HIGH',
         category: 'Vital signs',
         message: `NEWS2 ${v.newsScore} indicates high clinical risk - urgent review required.`,
-        priority: 'urgent'
+        priority: 'critical'
       });
     } else if (v.newsScore >= 5) {
       flags.push({
@@ -230,8 +230,8 @@ export function detectFlaggedIssues(data: AssessmentData): FlaggedIssue[] {
     });
   }
 
-  // Sort: urgent > high > medium > low
-  const priorityOrder = { urgent: 0, high: 1, medium: 2, low: 3 };
+  // Sort: critical > high > medium > low
+  const priorityOrder = { critical: 0, high: 1, medium: 2, low: 3 };
   flags.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
 
   return flags;

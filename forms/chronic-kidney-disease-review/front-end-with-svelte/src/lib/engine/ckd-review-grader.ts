@@ -14,7 +14,7 @@ import {
   selectBpTarget
 } from './ckd-review-rules';
 import { detectFlaggedIssues } from './flagged-issues';
-import { albuminuriaCategoryLabel, gfrCategoryLabel, kdigoRiskZoneLabel } from './utils';
+import { albuminuriaCategoryLabel, bpTargetText, gfrCategoryLabel, zoneText } from './utils';
 
 // Chronic-kidney-disease review KDIGO-classification and completeness grader.
 // Pure functions: take an `AssessmentData` object and derive the documentation
@@ -63,7 +63,7 @@ export function gradeReviewStatus(componentStatuses: ComponentStatus[]): ReviewS
 export function review(data: AssessmentData): GradingResult {
   const g = gfrCategory(data.renal.egfr);
   const a = albuminuriaCategory(data.albuminuria.acr);
-  const zone = kdigoRiskZone(g, a);
+  const { zone, provisional } = kdigoRiskZone(g, a);
 
   const { target, group } = selectBpTarget(data);
   const atTarget = bloodPressureAtTarget(data, target);
@@ -105,7 +105,10 @@ export function review(data: AssessmentData): GradingResult {
     section: 'risk-zone',
     category: 'heat-map',
     description: zone
-      ? `${g} × ${a} → KDIGO ${kdigoRiskZoneLabel(zone)}`
+      ? `${g ?? 'G-stage unknown'} × ${a ?? 'A-stage unknown'} → KDIGO ${zoneText({
+          kdigoRiskZone: zone,
+          kdigoRiskZoneProvisional: provisional
+        })}`
       : 'KDIGO risk zone not determined (eGFR and/or ACR missing)'
   });
 
@@ -114,9 +117,9 @@ export function review(data: AssessmentData): GradingResult {
     section: 'bp-target',
     category: 'target-selection',
     description:
-      `Blood-pressure target ${target.systolic}/${target.diastolic} mmHg (${group})` +
+      `Blood-pressure target ${bpTargetText(target)} (${group})` +
       (atTarget === null
-        ? ' — blood pressure not recorded'
+        ? ' — not known whether blood pressure is at target'
         : atTarget
           ? ' — recorded blood pressure at target'
           : ' — recorded blood pressure above target')
@@ -138,6 +141,7 @@ export function review(data: AssessmentData): GradingResult {
     gfrCategory: g,
     albuminuriaCategory: a,
     kdigoRiskZone: zone,
+    kdigoRiskZoneProvisional: provisional,
     bloodPressureTarget: target,
     bloodPressureAtTarget: atTarget,
     reviewStatus,

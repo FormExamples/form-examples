@@ -16,9 +16,20 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 
 ## 3. Scoring system
 
-- **Instrument**: Symptom Severity Score
-- **Range**: Composite severity score
-- **Categories**: Based on symptom frequency, intensity, and clinical significance
+- **Instrument**: Symptom Severity Score. This form's own sum, not a published instrument:
+  there is no gynaecology symptom score in general use
+- **Range**: 0 to 18: six ratings of 0 to 3 (menstrual pain, menstrual flow, pelvic pain,
+  abnormal bleeding, vaginal discharge, urinary symptoms). Flow: light 0, moderate 1, heavy 2,
+  very heavy 3
+- **Categories**: Minimal 0 to 2, Mild 3 to 6, Moderate 7 to 12, Severe 13 to 18
+
+The score has no items for the effect on daily life, work, relationships or mood, because the
+form does not ask about them and must not infer them from the six ratings.
+
+While a rating is missing, `symptomScore` is `null` and `partialScore` holds the points so
+far. Minimal is withheld (`''`, shown "Incomplete"); Mild and Moderate are shown as "At least …"
+(`provisional`); Severe is final. Menstrual pain and flow are not needed after the menopause.
+`FLAG-INCOMPLETE-001` (medium) names the missing ratings. Other flags do not wait.
 
 ## 4. Inputs and outputs
 

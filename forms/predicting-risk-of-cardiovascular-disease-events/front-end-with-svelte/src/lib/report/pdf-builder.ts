@@ -1,6 +1,6 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
-import { riskCategoryLabel } from '#lib/engine/utils.js';
+import { percentText, riskCategoryText } from '#lib/engine/utils.js';
 
 export function buildPdfDocument(
   data: AssessmentData,
@@ -27,18 +27,53 @@ export function buildPdfDocument(
     content: [
       // Title & Risk Category
       {
-        text: riskCategoryLabel(result.riskCategory),
+        text: riskCategoryText(result),
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: `10-Year Risk: ${result.tenYearRiskPercent}%  |  30-Year Risk: ${result.thirtyYearRiskPercent}%`,
+        text: `10-year total CVD risk: ${percentText(result.tenYearRiskPercent)}`,
         fontSize: 14,
         alignment: 'center',
         color: '#4b5563',
         margin: [0, 0, 0, 20]
+      },
+
+      // Predicted risk by outcome
+      sectionHeader('Predicted Risk'),
+      {
+        table: {
+          headerRows: 1,
+          widths: ['*', '*', '*'],
+          body: [
+            ['Outcome', '10-year risk', '30-year risk'],
+            [
+              'Total CVD',
+              percentText(result.tenYearRiskPercent),
+              percentText(result.thirtyYearRiskPercent)
+            ],
+            [
+              'Atherosclerotic CVD',
+              percentText(result.tenYearAscvdPercent),
+              percentText(result.thirtyYearAscvdPercent)
+            ],
+            [
+              'Heart failure',
+              percentText(result.tenYearHeartFailurePercent),
+              percentText(result.thirtyYearHeartFailurePercent)
+            ]
+          ]
+        },
+        layout: 'lightHorizontalLines',
+        margin: [0, 0, 0, 4] as [number, number, number, number]
+      },
+      {
+        text: '30-year risk is published for ages 30 to 59. Heart failure risk also needs BMI. Categories (10-year total CVD): low below 5%, borderline 5-7.4%, intermediate 7.5-19.9%, high 20% or more. PREVENT has no categories of its own; these are the 2019 ACC/AHA cut-points, set for ASCVD risk.',
+        fontSize: 8,
+        color: '#6b7280',
+        margin: [0, 0, 0, 16] as [number, number, number, number]
       },
 
       // Patient Details

@@ -38,6 +38,30 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 
 See [`index.md`](../index.md) for the scoring instrument, ranges, and categories applicable to this form.
 
+### Incomplete reports
+
+A blank or partly filled report must not say that the test was normal. This
+rule is the same in every `-test-result` form, and follows [incomplete
+assessments](../../../spec/incomplete-assessment/index.md). In this form, a
+normal result rests on:
+
+- measurements (visual acuity, intraocular pressure or visual fields)
+- findings narrative
+- impression
+
+While any of these is missing:
+
+- a normal classification, a severity of none, its reporting category, routine
+  follow-up (urgency, timeframe and action) and the recommendation are
+  withheld: each is empty, and shown as "Incomplete";
+- an abnormal or critical finding is still classified, graded and escalated at
+  once, and is provisional ("at least");
+- the flag `F-INCOMPLETE-REPORT-001` (medium) names the missing items.
+
+Clinical history, comparison with earlier results and similar context lower the
+completeness score, but do not hold back the result. Inconclusive is a recorded
+outcome, not a synonym for blank.
+
 `hasAnyAbnormalFinding` (Axis A's classification predicate) did not check referable retinopathy, elevated IOP, or a bilateral visual-field defect, so any of those alone classified `normal` on Axis A while Axis B graded it independently. Fixed by adding all three conditions to `hasAnyAbnormalFinding` in both `js/rules.js` and `src/lib/engine/utils.ts` (safe here, since `gradeSeverity` already checks each as its own independent, higher-priority branch first). Fixed 2026-09-06; previously verified and documented (not silently patched) in `examples/personas.json`.
 
 ## 4. Inputs and outputs

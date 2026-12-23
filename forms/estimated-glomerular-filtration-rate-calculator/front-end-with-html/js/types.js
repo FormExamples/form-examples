@@ -130,7 +130,7 @@ function stageLabel(stage) {
     case 'G3b': return 'G3b — Moderately to severely decreased (30–44)';
     case 'G4': return 'G4 — Severely decreased (15–29)';
     case 'G5': return 'G5 — Kidney failure (< 15)';
-    default: return 'Awaiting required inputs';
+    default: return 'Incomplete';
   }
 }
 
@@ -146,6 +146,10 @@ function stageClass(stage) {
     default: return '';
   }
 }
+
+/** Shown with every result: which equation this is, and how it differs from UK practice. */
+const EQUATION_NOTE =
+  'UK advice (NICE NG203, UK Kidney Association) is to use the CKD-EPI 2009 equation without an ethnicity adjustment. This form uses CKD-EPI 2021, which often gives a slightly higher eGFR, so the result can differ from a UK laboratory report. Do not mix the two in one trend.';
 
 /** Assessing-clinician role label. */
 function clinicianRoleLabel(role) {
@@ -200,4 +204,4 @@ function priorityLabel(priority) {
   }
 }
 
-export { emptyAssessment, stageLabel, stageClass, clinicianRoleLabel, careSettingLabel, sexLabel, equationLabel, priorityLabel };
+export { EQUATION_NOTE, emptyAssessment, stageLabel, stageClass, clinicianRoleLabel, careSettingLabel, sexLabel, equationLabel, priorityLabel };

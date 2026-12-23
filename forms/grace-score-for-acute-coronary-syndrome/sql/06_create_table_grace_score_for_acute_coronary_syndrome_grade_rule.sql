@@ -13,8 +13,8 @@ CREATE TABLE grace_score_for_acute_coronary_syndrome.grace_score_for_acute_coron
         REFERENCES grace_score_for_acute_coronary_syndrome.grace_score_for_acute_coronary_syndrome_grade(id) ON DELETE CASCADE,
 
     rule_id VARCHAR(40) NOT NULL,
-    variable VARCHAR(20) NOT NULL
-        CHECK (variable IN ('age', 'heart-rate', 'systolic-bp', 'creatinine', 'killip', 'cardiac-arrest', 'st-deviation', 'cardiac-enzymes', 'band')),
+    variable VARCHAR(30) NOT NULL
+        CHECK (variable IN ('age', 'heart-rate', 'systolic-blood-pressure', 'creatinine', 'killip', 'cardiac-arrest', 'st-deviation', 'elevated-enzymes', 'band')),
     points INT,
     category VARCHAR(50) NOT NULL DEFAULT '',
     description VARCHAR(500) NOT NULL DEFAULT ''
@@ -43,7 +43,7 @@ COMMENT ON COLUMN grace_score_for_acute_coronary_syndrome.grace_score_for_acute_
 COMMENT ON COLUMN grace_score_for_acute_coronary_syndrome.grace_score_for_acute_coronary_syndrome_grade_rule.rule_id IS
     'Stable rule identifier (e.g. R-AGE-BAND-04).';
 COMMENT ON COLUMN grace_score_for_acute_coronary_syndrome.grace_score_for_acute_coronary_syndrome_grade_rule.variable IS
-    'GRACE variable the contributor belongs to: age, heart-rate, systolic-bp, creatinine, killip, cardiac-arrest, st-deviation, cardiac-enzymes, or band.';
+    'GRACE variable the contributor belongs to: age, heart-rate, systolic-blood-pressure, creatinine, killip, cardiac-arrest, st-deviation, elevated-enzymes, or band.';
 COMMENT ON COLUMN grace_score_for_acute_coronary_syndrome.grace_score_for_acute_coronary_syndrome_grade_rule.points IS
     'Weighted points contributed by this variable to the GRACE total.';
 COMMENT ON COLUMN grace_score_for_acute_coronary_syndrome.grace_score_for_acute_coronary_syndrome_grade_rule.category IS

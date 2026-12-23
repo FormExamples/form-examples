@@ -437,6 +437,9 @@ components:
         renal_impairment:
           type: boolean
           description: Whether the patient has known renal impairment.
+        screen_complete:
+          type: boolean
+          description: Every question behind the contrast-safety band was asked; unticked ones do not apply.
         weight_kg:
           type: [number, 'null']
           format: double
@@ -484,6 +487,7 @@ components:
         - metformin
         - diabetes
         - renal_impairment
+        - screen_complete
         - relevant_previous_imaging
         - urgency
         - supervising_consultant

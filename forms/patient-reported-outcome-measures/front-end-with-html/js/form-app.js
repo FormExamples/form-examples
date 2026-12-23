@@ -1,5 +1,7 @@
 import { emptyAssessment } from './types.js';
 import { computeAllScores } from './composite.js';
+import { mjoaBandLabel } from './mjoa-rules.js';
+import { ndiBandLabel } from './ndi-rules.js';
 
 // Patient-Reported Outcome Measures — single-page, 9-step wizard (vanilla
 // JavaScript, Lily-classes contract, no build).
@@ -244,22 +246,6 @@ const SF36_DOMAINS = [
   { key: 're', label: 'Role-Emotional' },
   { key: 'mh', label: 'Mental Health' }
 ];
-
-const NDI_BAND_LABEL = {
-  'no-disability': 'No disability',
-  mild: 'Mild disability',
-  moderate: 'Moderate disability',
-  severe: 'Severe disability',
-  complete: 'Complete disability',
-  '': 'Not scored (no sections answered)'
-};
-
-const MJOA_BAND_LABEL = {
-  mild: 'Mild myelopathy',
-  moderate: 'Moderate myelopathy',
-  severe: 'Severe myelopathy',
-  '': 'Not scored (incomplete — all 6 subscales required)'
-};
 
 // ----------------------------------------------------------------------
 // Persistence
@@ -761,13 +747,22 @@ function fmt(n, digits) {
 
 function renderSummaryHtml() {
   const scores = computeAllScores(state);
-  const { sf36, ndi, mjoa, eq5d } = scores;
+  const { sf36, ndi, mjoa, eq5d, flaggedIssues } = scores;
 
   const domainRows = SF36_DOMAINS.map(function (d) {
     return '<tr><th scope="row">' + esc(d.label) + '</th><td class="num">' + fmt(sf36[d.key]) + '</td></tr>';
   }).join('');
 
   return (
+    '<div class="summary-instrument">' +
+      '<h3>Flagged issues</h3>' +
+      (flaggedIssues.length === 0
+        ? '<p class="muted">Every scored item is answered.</p>'
+        : '<ul>' + flaggedIssues.map(function (f) {
+          return '<li><strong>' + esc(f.category) + ':</strong> ' + esc(f.description) + ' ' + esc(f.suggestedAction) + '</li>';
+        }).join('') + '</ul>') +
+    '</div>' +
+
     '<div class="summary-instrument">' +
       '<h3>SF-36v2 Health Survey</h3>' +
       '<table class="subscales"><thead><tr><th scope="col">Domain</th><th scope="col">Score (0-100, higher = better)</th></tr></thead>' +
@@ -783,13 +778,13 @@ function renderSummaryHtml() {
       '<p>Raw score <strong>' + esc(String(ndi.rawScore)) + '</strong> ' +
         '(' + ndi.answeredSections + ' of 10 sections answered) — ' +
         'percentage <strong>' + fmt(ndi.percentageScore, 1) + (ndi.percentageScore === null ? '' : '%') + '</strong> — ' +
-        'band: <strong>' + esc(NDI_BAND_LABEL[ndi.band] || ndi.band) + '</strong></p>' +
+        'band: <strong>' + esc(ndiBandLabel(ndi)) + '</strong></p>' +
     '</div>' +
 
     '<div class="summary-instrument">' +
       '<h3>modified JOA (mJOA)</h3>' +
       '<p>Total score <strong>' + (mjoa.totalScore === null ? '—' : mjoa.totalScore + ' of 17') + '</strong> — ' +
-        'band: <strong>' + esc(MJOA_BAND_LABEL[mjoa.band] || mjoa.band) + '</strong></p>' +
+        'band: <strong>' + esc(mjoaBandLabel(mjoa)) + '</strong></p>' +
     '</div>' +
 
     '<div class="summary-instrument">' +
@@ -894,8 +889,10 @@ function buildCsv(scores) {
   lines.push(['ndi', 'rawScore', scores.ndi.rawScore].map(csvEsc).join(','));
   lines.push(['ndi', 'percentageScore', scores.ndi.percentageScore].map(csvEsc).join(','));
   lines.push(['ndi', 'band', scores.ndi.band].map(csvEsc).join(','));
+  lines.push(['ndi', 'provisional', scores.ndi.provisional].map(csvEsc).join(','));
   lines.push(['mjoa', 'totalScore', scores.mjoa.totalScore].map(csvEsc).join(','));
   lines.push(['mjoa', 'band', scores.mjoa.band].map(csvEsc).join(','));
+  lines.push(['mjoa', 'provisional', scores.mjoa.provisional].map(csvEsc).join(','));
   lines.push(['eq5d', 'healthStateDescriptor', scores.eq5d.healthStateDescriptor].map(csvEsc).join(','));
   lines.push(['eq5d', 'ukIndexValue', scores.eq5d.ukIndexValue].map(csvEsc).join(','));
   lines.push(['eq5d', 'vasScore', scores.eq5d.vasScore].map(csvEsc).join(','));

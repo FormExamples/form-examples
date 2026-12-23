@@ -1,33 +1,9 @@
-// ──────────────────────────────────────────────
-// Core form data types — UK NHS England Medical Exemption Certificate (FP92A)
-// ──────────────────────────────────────────────
+// The FP92A application as both front-ends hold it: one key per question, the
+// same names in the HTML wizard and here. '' is an unanswered question.
 
-/** Generic yes / no / unanswered tri-state. */
 export type YesNo = 'yes' | 'no' | '';
 
-/** Yes / no / pending (used for cancer histology). */
-export type YesNoPending = 'yes' | 'no' | 'pending' | '';
-
-/** Personal title prefix as printed on the FP92A. */
-export type Title = 'Mr' | 'Mrs' | 'Miss' | 'Ms' | 'Mx' | 'Dr' | 'Prof' | 'Rev' | 'Other' | '';
-
-/** Recorded sex. */
-export type Sex = 'female' | 'male' | 'intersex' | 'unknown' | '';
-
-/** Pregnancy / post-partum status. */
-export type PregnancyStatus = 'not-pregnant' | 'pregnant' | 'post-partum-within-12-months' | '';
-
-/** Practitioner role / job title. */
-export type PractitionerRole =
-  'gp' | 'hospital-doctor' | 'nurse-practitioner' | 'pharmacist-prescriber' | 'other' | '';
-
-/** Professional registration body. */
-export type RegistrationBody = 'GMC' | 'NMC' | 'HCPC' | 'GPhC' | 'other' | '';
-
-/** Application kind: new, renewal, or replacement. */
-export type ApplicationKind = 'new' | 'renewal' | 'replacement' | '';
-
-/** The ten NHSBSA-recognised qualifying conditions. */
+/** The ten conditions that qualify for a medical exemption certificate. */
 export type EligibleConditionCode =
   | 'permanent-fistula'
   | 'hypoadrenalism'
@@ -40,26 +16,9 @@ export type EligibleConditionCode =
   | 'continuing-physical-disability'
   | 'cancer-or-effects';
 
-/** Anatomical site of a fistula. */
-export type FistulaSite =
-  | 'caecostomy'
-  | 'colostomy'
-  | 'laryngostomy'
-  | 'ileostomy'
-  | 'urostomy'
-  | 'gastrostomy'
-  | 'other'
-  | '';
-
-/** Appliance worn for a fistula. */
-export type ApplianceType =
-  'one-piece-bag' | 'two-piece-bag' | 'continuous-dressing' | 'irrigation-kit' | 'other' | '';
-
-/** Mode of treatment for diabetes mellitus. */
 export type DiabetesTreatmentMode =
   'insulin' | 'oral-hypoglycaemic' | 'insulin-and-oral' | 'glp1-agonist' | 'diet-only' | '';
 
-/** Cancer treatment phase. */
 export type CancerTreatmentPhase =
   | 'active-treatment'
   | 'effects-of-cancer'
@@ -68,152 +27,71 @@ export type CancerTreatmentPhase =
   | 'palliative'
   | '';
 
-/** Eligibility outcome from the grading engine. */
+export type PregnancyStatus = 'not-pregnant' | 'pregnant' | 'post-partum-within-12-months' | '';
+
+/** '' is "Incomplete": the form does not yet say enough to decide. */
 export type Outcome = 'eligible' | 'ineligible' | 'requires-clarification' | '';
 
-/** Suggested redirect when ineligible on FP92A. */
-export type RedirectTarget = '' | 'FW8' | 'age-exemption' | 'low-income-scheme' | 'hc1' | 'hc2';
+export type RedirectTarget = 'FW8' | 'age-exemption' | '';
 
-// ──────────────────────────────────────────────
-// Step 1 — Practitioner identification
-// ──────────────────────────────────────────────
-
-export interface Practitioner {
-  name: string;
-  role: PractitionerRole;
-  registrationBody: RegistrationBody;
+export interface Fp92aApplication {
+  // Step 1: practitioner
+  practitionerName: string;
+  practitionerRole: string;
+  registrationBody: string;
   registrationNumber: string;
   practiceName: string;
   practiceCode: string;
-  practitionerCode: string;
-  postalAddressAsFullText: string;
-  postcode: string;
-  countryAsIso31661Alpha2: string;
-  phone: string;
-  email: string;
-  completionDate: string;
-}
-
-// ──────────────────────────────────────────────
-// Step 2 — Patient identification
-// ──────────────────────────────────────────────
-
-export interface Patient {
-  title: Title;
-  surname: string;
-  forenames: string;
-  name: string;
-  birthDate: string;
-  sex: Sex;
-  postalAddressAsFullText: string;
-  postcode: string;
-  countryAsIso31661Alpha2: string;
-  unitedKingdomNhsNumber: string;
-  phone: string;
-  email: string;
+  practiceAddress: string;
+  practicePostcode: string;
+  practicePhone: string;
+  completedDate: string;
+  // Step 2: patient
+  patientTitle: string;
+  patientSurname: string;
+  patientForenames: string;
+  patientBirthDate: string;
+  patientSex: string;
+  patientNhsNumber: string;
+  patientAddress: string;
+  patientPostcode: string;
+  patientPhone: string;
+  patientEmail: string;
+  // Step 3: existing certificate
+  applicationKind: 'new' | 'renewal' | 'replacement';
+  previousCertificateNumber: string;
+  previousCertificateExpiry: string;
+  // Steps 4 and 5: other routes to free prescriptions
   fullTimeEducation: YesNo;
   pregnancyStatus: PregnancyStatus;
-}
-
-// ──────────────────────────────────────────────
-// Step 3 — Existing exemption check
-// ──────────────────────────────────────────────
-
-export interface ExistingExemption {
-  hasExistingCertificate: YesNo;
-  applicationKind: ApplicationKind;
-  previousCertificateNumber: string;
-  previousCertificateExpiryDate: string;
-}
-
-// ──────────────────────────────────────────────
-// Step 4 — Age-based exclusion check (derived from patient.birthDate)
-// ──────────────────────────────────────────────
-
-export interface AgeCheckAcknowledgement {
-  /** Practitioner has reviewed any age-based exemption advice. */
-  practitionerAcknowledgedAgeAdvice: YesNo;
-}
-
-// ──────────────────────────────────────────────
-// Step 5 — Pregnancy / maternity check
-// (pregnancyStatus lives on Patient; this step is purely an acknowledgement.)
-// ──────────────────────────────────────────────
-
-export interface PregnancyCheckAcknowledgement {
-  practitionerAcknowledgedFw8Redirect: YesNo;
-}
-
-// ──────────────────────────────────────────────
-// Step 6 / 7 / 8 — Qualifying condition selection + per-condition detail
-// ──────────────────────────────────────────────
-
-export interface QualifyingConditionDetail {
-  code: EligibleConditionCode;
-  selected: boolean;
+  // Step 6: conditions
+  conditions: EligibleConditionCode[];
+  // Step 7: detail of the conditions
   diagnosisDate: string;
-  snomedCtCode: string;
+  snomedCode: string;
   icd10Code: string;
   treatmentDetail: string;
-
-  // Fistula-specific
-  fistulaSite: FistulaSite;
-  applianceType: ApplianceType;
-
-  // Substitution-therapy-specific
-  substitutionTherapy: string;
-  onSubstitutionTherapy: YesNo;
-
-  // Diabetes-specific
+  hypoadrenalismSubstitutionTherapy: YesNo;
   diabetesTreatmentMode: DiabetesTreatmentMode;
-
-  // Epilepsy-specific
-  anticonvulsant: string;
+  myxoedemaThyroidReplacement: YesNo;
   continuousAnticonvulsantTherapy: YesNo;
-
-  // Continuing-physical-disability-specific
-  cannotLeaveHomeUnaided: YesNo;
-  disabilityCarerDetail: string;
-  disabilityExpectedToBePermanent: YesNo;
-
-  // Cancer-specific
   cancerSite: string;
   cancerTreatmentPhase: CancerTreatmentPhase;
-  histologyConfirmed: YesNoPending;
-
-  practitionerAttestationNotes: string;
+  histologyConfirmed: 'yes' | 'no' | 'pending' | '';
+  // Step 8: appliance and disability
+  fistulaSite: string;
+  applianceType: string;
+  cannotLeaveHomeUnaided: YesNo;
+  disabilityPermanent: YesNo;
+  carerDetail: string;
+  // Step 9: declaration
+  practitionerDeclaration: string;
+  recordsAccess: YesNo;
+  signaturePresent: YesNo;
+  signedDate: string;
 }
 
-// ──────────────────────────────────────────────
-// Step 9 — Practitioner declaration
-// ──────────────────────────────────────────────
-
-export interface PractitionerDeclaration {
-  practitionerSignaturePresent: YesNo;
-  practitionerHasAccessToMedicalRecords: YesNo;
-  practitionerDeclarationText: string;
-  signatureDate: string;
-}
-
-// ──────────────────────────────────────────────
-// Full application data model
-// ──────────────────────────────────────────────
-
-export interface Fp92aApplication {
-  practitioner: Practitioner;
-  patient: Patient;
-  existingExemption: ExistingExemption;
-  ageCheck: AgeCheckAcknowledgement;
-  pregnancyCheck: PregnancyCheckAcknowledgement;
-  qualifyingConditions: QualifyingConditionDetail[];
-  declaration: PractitionerDeclaration;
-}
-
-// ──────────────────────────────────────────────
-// Grading engine types
-// ──────────────────────────────────────────────
-
-export type RulePriority = 'urgent' | 'high' | 'medium' | 'low';
+export type RulePriority = 'high' | 'medium' | 'low';
 
 export type RuleCategory =
   'eligible-condition' | 'disqualifying' | 'redirect' | 'completeness' | 'renewal';
@@ -227,54 +105,41 @@ export type FlagCategory =
   | 'pregnancy'
   | 'age-exemption';
 
-/** A grading rule — pure predicate over the application data. */
 export interface ValidationRule {
   id: string;
   category: RuleCategory;
   priority: RulePriority;
-  description: string;
-  /** Returns true when the rule is *triggered*. */
-  evaluate: (data: Fp92aApplication) => boolean;
-  /** Human-readable message when the rule fires. */
   message: string;
-  /** Optional contributing condition code (for eligible-condition rules). */
-  contributingConditionCode?: EligibleConditionCode | '';
+  evaluate: (data: Fp92aApplication) => boolean;
 }
 
 export interface FiredRule {
   id: string;
   category: RuleCategory;
   priority: RulePriority;
-  description: string;
   message: string;
-  contributingConditionCode: EligibleConditionCode | '';
 }
 
 export interface AdditionalFlag {
   id: string;
-  category: FlagCategory | string;
+  category: FlagCategory;
   message: string;
   priority: RulePriority;
 }
 
 export interface EligibilityResult {
   outcome: Outcome;
+  /** Conditions that meet the published wording, with every detail it needs. */
   eligibleConditions: EligibleConditionCode[];
+  /** Parts of the application that are still missing. */
+  missingItems: string[];
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
-  /** ISO date (YYYY-MM-DD) when the certificate would become valid. */
   validFrom: string;
-  /** ISO date (YYYY-MM-DD) when the certificate would expire (validFrom + 5y). */
   validUntil: string;
   redirectTo: RedirectTarget;
-  /** Computed age from the patient's birth date, or null when missing. */
   ageYears: number | null;
-  timestamp: string;
 }
-
-// ──────────────────────────────────────────────
-// Step configuration
-// ──────────────────────────────────────────────
 
 export interface StepConfig {
   number: number;

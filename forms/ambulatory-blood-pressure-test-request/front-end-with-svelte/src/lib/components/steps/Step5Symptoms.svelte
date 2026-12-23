@@ -34,6 +34,14 @@
     <CheckboxInput id="pregnant" label="Pregnant" bind:checked={d.pregnant} />
     <span>Pregnant</span>
   </label>
+
+  <label class="bool-field">
+    <CheckboxInput
+      label="All symptom and history questions asked: anything not ticked does not apply"
+      bind:checked={d.screenComplete}
+    />
+    <span>All symptom and history questions asked: anything not ticked does not apply</span>
+  </label>
 </Fieldset>
 
 <style>

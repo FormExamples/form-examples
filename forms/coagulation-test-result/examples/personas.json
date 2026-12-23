@@ -247,11 +247,111 @@
             "suggestedAction": "Add an impression that answers the clinical question."
           },
           {
+            "flagId": "F-INCOMPLETE-REPORT-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Report incomplete. Not recorded: impression.",
+            "suggestedAction": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
+          },
+          {
             "flagId": "F-DISCREPANCY-001",
             "category": "discrepancy-with-request",
             "priority": "low",
             "description": "A significant result is present but no originating request reference is recorded.",
             "suggestedAction": "Link the report to the originating request to support discrepancy review."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-result-withheld",
+      "description": "A preliminary report saved part-way: findings narrative and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing.",
+      "state": {
+        "reportingClinician": "Dr Priya Anand (Biomedical Scientist)",
+        "originatingRequestReference": "REQ-2026-0820-COAG",
+        "reportStatus": "preliminary",
+        "performedDate": "2026-08-20",
+        "reportedDate": "2026-08-20",
+        "specimenCondition": "satisfactory",
+        "clinicalHistory": "Pre-operative coagulation screen for elective surgery; no bleeding history.",
+        "onAnticoagulant": false,
+        "anticoagulantAgent": "",
+        "prothrombinTimeSeconds": 12,
+        "inr": 1,
+        "activatedPartialThromboplastinTimeSeconds": 30,
+        "apttRatio": 0.9,
+        "fibrinogenGL": 2.8,
+        "dDimer": 200,
+        "thrombinTimeSeconds": 14,
+        "factorAssays": "",
+        "findingsNarrative": "",
+        "overallResultStatus": "normal",
+        "criticalValuePresent": false,
+        "criticalValueDetail": "",
+        "comparisonWithPrevious": "No previous coagulation screen on file; this is a baseline result.",
+        "reportingCategory": "",
+        "impression": "",
+        "recommendedFollowUp": "No further coagulation follow-up required.",
+        "criticalResultCommunicated": false,
+        "reportedTo": "",
+        "clinicianNotes": "",
+        "signed": false
+      },
+      "expected": {
+        "resultClassification": "",
+        "abnormalitySeverity": "",
+        "reportingCategory": "",
+        "reportCompletenessPercent": 60,
+        "followUpUrgency": "",
+        "targetTimeframe": "",
+        "recommendedAction": "",
+        "recommendation": "",
+        "firedRules": [
+          {
+            "ruleId": "R-CLASS-INCOMPLETE-01",
+            "axis": "classification",
+            "category": "incomplete-report",
+            "description": "No abnormality is recorded, but the report is incomplete; result classification withheld."
+          },
+          {
+            "ruleId": "R-SEV-INCOMPLETE-01",
+            "axis": "severity",
+            "category": "incomplete-report",
+            "description": "No finding that grades severity is recorded, but the report is incomplete; severity withheld."
+          },
+          {
+            "ruleId": "R-COMP-FINDINGS-01",
+            "axis": "completeness",
+            "category": "findings",
+            "description": "Mandatory report section missing: findings narrative."
+          },
+          {
+            "ruleId": "R-COMP-IMPRESSION-01",
+            "axis": "completeness",
+            "category": "impression",
+            "description": "Mandatory report section missing: impression."
+          },
+          {
+            "ruleId": "R-FU-INCOMPLETE-01",
+            "axis": "follow-up",
+            "category": "incomplete-report",
+            "description": "No escalation rule fired, but the report is incomplete; follow-up advice withheld."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-MISSING-IMPRESSION-001",
+            "category": "missing-impression",
+            "priority": "medium",
+            "description": "No impression / conclusion has been recorded.",
+            "suggestedAction": "Add an impression that answers the clinical question."
+          },
+          {
+            "flagId": "F-INCOMPLETE-REPORT-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Report incomplete. Not recorded: findings narrative; impression.",
+            "suggestedAction": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
           }
         ]
       }

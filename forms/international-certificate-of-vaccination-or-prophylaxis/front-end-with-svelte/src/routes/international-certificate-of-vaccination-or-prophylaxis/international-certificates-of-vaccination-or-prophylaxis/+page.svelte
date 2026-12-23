@@ -45,7 +45,6 @@
       sortable: true,
       format: fmt((v: string) => diseaseLabel(v))
     },
-    { id: 'entriesCount', header: 'Entries', sortable: true },
     {
       id: 'vaccinationDate',
       header: 'Vaccinated',
@@ -111,6 +110,7 @@
         <option value="">All</option>
         <option value="valid">Valid</option>
         <option value="invalid">Invalid</option>
+        <option value="incomplete">Incomplete</option>
       </select>
     </label>
   </div>

@@ -76,8 +76,9 @@ message CystoscopyTestRequest {
   string anticoagulant_agent = 23;  // VARCHAR(255) — max 255 chars
   bool taking_antiplatelet = 24;  // BOOLEAN
   bool previous_bladder_cancer = 25;  // BOOLEAN
-  CystoscopyTestRequestUrgencyEnum urgency = 26;  // VARCHAR(15)
-  string supervising_consultant = 27;  // VARCHAR(255) — max 255 chars
-  string requester_contact = 28;  // VARCHAR(255) — max 255 chars
-  string notes = 29;  // VARCHAR(1000) — max 1000 chars
+  bool screen_complete = 26;  // BOOLEAN
+  CystoscopyTestRequestUrgencyEnum urgency = 27;  // VARCHAR(15)
+  string supervising_consultant = 28;  // VARCHAR(255) — max 255 chars
+  string requester_contact = 29;  // VARCHAR(255) — max 255 chars
+  string notes = 30;  // VARCHAR(1000) — max 1000 chars
 }

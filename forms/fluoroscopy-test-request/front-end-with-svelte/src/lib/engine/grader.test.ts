@@ -35,6 +35,7 @@ function createCompleteRequest(): FluoroscopyRequest {
       contrastAllergy: false,
       aspirationRisk: false,
       diabetes: false,
+      screenComplete: true,
       irMeRJustification: 'Investigate progressive dysphagia; no recent equivalent imaging.'
     },
     triage: {
@@ -168,5 +169,27 @@ describe('Fluoroscopy request flag detection', () => {
   it('returns no flags for a complete, safe, appropriate request', () => {
     const flags = detectFlags(createCompleteRequest(), { radiationDoseBand: 'low' });
     expect(flags).toHaveLength(0);
+  });
+});
+
+describe('unanswered questions', () => {
+  it('withholds the safety band from a blank request', () => {
+    const g = calculateGrade(createDefaultRequest());
+    expect(g.safetyBand).toBe('');
+    expect(g.provisional).toBe(false);
+    expect(g.recommendation).not.toBe('accept');
+    expect(g.firedRules.some((r) => r.ruleId === 'R-SAFETY-INCOMPLETE')).toBe(true);
+    expect(g.firedRules.some((r) => r.ruleId === 'R-SAFETY-OK')).toBe(false);
+    expect(g.appropriatenessScore).toBeNull();
+    expect(g.appropriatenessBand).toBe('');
+    expect(g.flags.some((f) => f.flagId === 'F-UNANSWERED-001')).toBe(true);
+  });
+
+  it('shows a raised band at once, marked provisional', () => {
+    const r = createDefaultRequest();
+    r.safety.aspirationRisk = true;
+    const g = calculateGrade(r);
+    expect(g.safetyBand).toBe('caution');
+    expect(g.provisional).toBe(true);
   });
 });

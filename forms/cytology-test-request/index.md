@@ -37,7 +37,7 @@ pre-analytically poor, incomplete, or urgent.
 | Axis | Instrument | Output |
 | --- | --- | --- |
 | **A. Appropriateness** | NHS Cervical Screening Programme / indication match (1–9 ordinal) | usually-appropriate (7–9) / may-be-appropriate (4–6) / usually-not-appropriate (1–3) |
-| **B. Pre-analytical specimen adequacy** | Specimen collected / timing / fixation (RCPath cytopathology) | ok / caution / reject-risk |
+| **B. Pre-analytical specimen adequacy** | Specimen collected / timing / fixation (RCPath cytopathology) | ok / caution / reject-risk (no band before collection) |
 | **C. Request completeness** | Mandatory-field checklist, indication + clinical question weighted highest | 0–100 % complete (+ missing fields) |
 | **D. Triage priority** | NICE NG12 suspected-cancer escalation rules | routine / urgent / two-week-wait (+ target timeframe) |
 

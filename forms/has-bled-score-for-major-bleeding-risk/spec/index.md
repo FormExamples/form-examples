@@ -89,16 +89,24 @@ riskBand     = hasBledScore >= 3 ? 'high'
              : 'low'
 ```
 
-- A missing numeric input (`age`, `alcoholUnitsPerWeek`) contributes 0 points for
-  its criterion (treated as absent, not positive) and raises a data-completeness
-  flag.
-- Enum criteria treat any value other than `'yes'` (including `''`) as absent.
+- **Unanswered items** ([`/spec/incomplete-assessment`](../../../spec/incomplete-assessment/index.md)).
+  An
+  unanswered criterion scores 0. That gives `minimumScore`, the
+  least severe result still possible. `hasBledScore` is `null` until every item is
+  answered. If `minimumScore` still falls in the low band, `riskBand` and the
+  recommendation are withheld (`''`, shown "Incomplete"). If it already falls in a
+  higher band, that band is shown and `provisional` is true ("at least").
+- Labile INR applies to vitamin K antagonists. For a patient who takes none the
+  answer is "no", not blank; both UIs say so.
+- **Source.** Pisters R *et al.* *Chest* 2010;138:1093–1100. Worked case: age 72
+  (1), uncontrolled hypertension (1), previous stroke (1) and aspirin (1) = 4,
+  high risk.
 
 ## 5. Flagged issues (red flags)
 
 Emitted independently of the total, each with a priority:
 
-- **High bleeding risk** (high) — `hasBledScore >= 3`: higher estimated
+- **High bleeding risk** (high) — at least 3 points: higher estimated
   major-bleeding risk; not a contraindication to anticoagulation, but review more
   frequently and correct modifiable factors.
 - **Modifiable: uncontrolled hypertension** (medium) — `hypertensionPoint == 1`:
@@ -109,8 +117,8 @@ Emitted independently of the total, each with a priority:
   need for concomitant antiplatelet or NSAID therapy.
 - **Modifiable: excess alcohol** (medium) — `alcoholPoint == 1`: advise reducing
   alcohol to < 8 units/week.
-- **Incomplete assessment** (low) — any criterion input missing: score may
-  understate risk; re-assess.
+- **Incomplete assessment** (low) — any criterion unanswered: the band is
+  withheld or may understate risk; re-assess.
 
 The four "modifiable" flags exist because HAS-BLED's chief purpose is to surface
 correctable bleeding-risk factors rather than to gate anticoagulation.
@@ -134,8 +142,11 @@ and time fields default to `null`.
   elderlyPoint: 0 | 1;
   drugsPoint: 0 | 1;
   alcoholPoint: 0 | 1;
-  hasBledScore: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
-  riskBand: 'low' | 'moderate' | 'high';
+  hasBledScore: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | null;  // null until all nine are answered
+  minimumScore: number;                // unanswered criteria counted as 0
+  complete: boolean;
+  provisional: boolean;                // incomplete, already above low
+  riskBand: '' | 'low' | 'moderate' | 'high';
   firedCriteria: FiredCriterion[];
   flaggedIssues: FlaggedIssue[];
 }

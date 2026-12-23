@@ -20,6 +20,7 @@
 <contrast_allergy>true</contrast_allergy>
 <aspiration_risk>true</aspiration_risk>
 <diabetes>true</diabetes>
+<screen_complete>true</screen_complete>
 <urgency>routine</urgency>
 <ir_me_r_justification></ir_me_r_justification>
 <supervising_consultant></supervising_consultant>

@@ -1,6 +1,6 @@
 import { detectFlaggedIssues } from './flags.js';
-import { calculateMewsGrade } from './grader.js';
-import { avpuLabel, emptyObservation, priorityLabel, riskBandClass, riskBandLabel } from './types.js';
+import { gradeMews } from './grader.js';
+import { avpuLabel, emptyObservation, priorityLabel, gradedBandLabel, riskBandClass, totalLabel } from './types.js';
 
 // Modified Early Warning Score (MEWS) — bedside wizard (vanilla JavaScript,
 // no build).
@@ -569,27 +569,30 @@ function renderStep8() {
 
 /** Render the 0-3 sub-score pill for a single parameter. */
 function renderPointReadout(instrument) {
-  const grade = calculateMewsGrade(state);
+  const grade = gradeMews(state);
   const point =
-    instrument === 'systolic-blood-pressure' ? grade.systolicBloodPressurePoint
-    : instrument === 'heart-rate' ? grade.heartRatePoint
-    : instrument === 'respiratory-rate' ? grade.respiratoryRatePoint
-    : instrument === 'temperature' ? grade.temperaturePoint
-    : grade.avpuPoint;
+    instrument === 'systolic-blood-pressure' ? grade.subscores.systolicBloodPressure
+    : instrument === 'heart-rate' ? grade.subscores.heartRate
+    : instrument === 'respiratory-rate' ? grade.subscores.respiratoryRate
+    : instrument === 'temperature' ? grade.subscores.temperature
+    : grade.subscores.avpu;
+  if (point === null) {
+    return `<strong class="muted">—</strong> <span class="muted">(not recorded)</span>`;
+  }
   const cls = point >= 3 ? 'warn' : point >= 1 ? 'caution' : 'ok';
-  const note = point === 3 ? '(single-parameter trigger)' : point >= 1 ? '(contributes)' : '(normal / not scored)';
+  const note = point === 3 ? '(single-parameter trigger)' : point >= 1 ? '(contributes)' : '(normal)';
   return `<strong class="${cls}">${point} of 3</strong> <span class="muted">${note}</span>`;
 }
 
 /** Render the live overall MEWS aggregate and band. */
 function renderLiveScore() {
-  const grade = calculateMewsGrade(state);
+  const grade = gradeMews(state);
   const badge =
-    `<span class="risk-badge ${riskBandClass(grade.riskBand)}">${esc(riskBandLabel(grade.riskBand))}</span>`;
+    `<span class="risk-badge ${riskBandClass(grade.riskBand)}">${esc(gradedBandLabel(grade.riskBand, grade.complete))}</span>`;
   const trigger = grade.singleParameterTrigger
     ? ` <span class="risk-badge risk-high">Single-parameter trigger</span>`
     : '';
-  return `<strong>${grade.mewsScore} of 14</strong> ${badge}${trigger}`;
+  return `<strong>${esc(totalLabel(grade.mewsScore, grade.complete))} of 14</strong> ${badge}${trigger}`;
 }
 
 function refreshLiveScore() {
@@ -691,9 +694,8 @@ function renderReport() {
   if (!out) return;
 
   const {
-    systolicBloodPressurePoint, heartRatePoint, respiratoryRatePoint,
-    temperaturePoint, avpuPoint, mewsScore, riskBand, singleParameterTrigger,
-    monitoringFrequency, flaggedIssues, timestamp
+    subscores, mewsScore, riskBand, singleParameterTrigger,
+    monitoringFrequency, recommendation, complete, flaggedIssues, timestamp
   } = lastResult;
 
   const sbp = state.bloodPressure.systolicBloodPressure;
@@ -703,16 +705,16 @@ function renderReport() {
   const avpu = state.consciousness.avpu;
 
   const paramRows = [
-    ['Systolic blood pressure', sbp === null ? 'Not recorded' : `${sbp} mmHg`, systolicBloodPressurePoint],
-    ['Heart rate', hr === null ? 'Not recorded' : `${hr} bpm`, heartRatePoint],
-    ['Respiratory rate', rr === null ? 'Not recorded' : `${rr} breaths/min`, respiratoryRatePoint],
-    ['Temperature', temp === null ? 'Not recorded' : `${temp} °C`, temperaturePoint],
-    ['Consciousness (AVPU)', avpu === '' ? 'Not recorded' : avpuLabel(avpu), avpuPoint]
+    ['Systolic blood pressure', sbp === null ? 'Not recorded' : `${sbp} mmHg`, subscores.systolicBloodPressure],
+    ['Heart rate', hr === null ? 'Not recorded' : `${hr} bpm`, subscores.heartRate],
+    ['Respiratory rate', rr === null ? 'Not recorded' : `${rr} breaths/min`, subscores.respiratoryRate],
+    ['Temperature', temp === null ? 'Not recorded' : `${temp} °C`, subscores.temperature],
+    ['Consciousness (AVPU)', avpu === '' ? 'Not recorded' : avpuLabel(avpu), subscores.avpu]
   ].map(([name, value, point]) => `
     <tr>
       <th scope="row">${esc(name)}</th>
       <td>${esc(value)}</td>
-      <td class="num"><span class="grade-pill">${point} of 3</span></td>
+      <td class="num"><span class="grade-pill">${point === null ? '—' : `${point} of 3`}</span></td>
     </tr>
   `).join('');
 
@@ -734,9 +736,15 @@ function renderReport() {
     ? `<p><strong>Single-parameter trigger:</strong> at least one parameter scored the maximum 3. This warrants urgent medical review regardless of the aggregate.</p>`
     : '';
 
+  const incompleteNote = complete
+    ? ''
+    : `<p class="muted">One or more parameters have not been recorded, so this is not a full MEWS. A low band is given only for a full observation set.</p>`;
+
+  const monitoring =
+    `<p><strong>Recommended monitoring:</strong> ${esc(monitoringFrequency)}</p><p>${esc(recommendation)}</p>${incompleteNote}`;
   const escalation = (riskBand === 'high' || singleParameterTrigger)
-    ? `<p>This observation set indicates <strong>higher risk</strong>. ${esc(monitoringFrequency)}</p>${triggerNote}`
-    : `<p><strong>Recommended monitoring:</strong> ${esc(monitoringFrequency)} A low score does not exclude serious illness — re-score if the patient deteriorates.</p>`;
+    ? `<p>This observation set indicates <strong>higher risk</strong>.</p>${monitoring}${triggerNote}`
+    : `${monitoring}<p>A low score does not exclude serious illness — re-score if the patient deteriorates.</p>`;
 
   out.innerHTML = `
     <div class="report-card">
@@ -748,9 +756,9 @@ function renderReport() {
       <div class="risk-banner ${riskBandClass(riskBand)}">
         <div>
           <span class="risk-banner-label">Aggregate MEWS</span>
-          <span class="risk-banner-value">${mewsScore} of 14</span>
+          <span class="risk-banner-value">${esc(totalLabel(mewsScore, complete))} of 14</span>
         </div>
-        <span class="risk-badge ${riskBandClass(riskBand)}">${esc(riskBandLabel(riskBand))}</span>
+        <span class="risk-badge ${riskBandClass(riskBand)}">${esc(gradedBandLabel(riskBand, complete))}</span>
       </div>
 
       <h3>Parameters</h3>
@@ -784,19 +792,17 @@ function renderReport() {
 function submitForm() {
   const _errors = validateForm();
   if (_errors.length > 0) return;
-  const grade = calculateMewsGrade(state);
+  const grade = gradeMews(state);
   const flaggedIssues = detectFlaggedIssues(state, grade);
   lastResult = {
-    systolicBloodPressurePoint: grade.systolicBloodPressurePoint,
-    heartRatePoint: grade.heartRatePoint,
-    respiratoryRatePoint: grade.respiratoryRatePoint,
-    temperaturePoint: grade.temperaturePoint,
-    avpuPoint: grade.avpuPoint,
+    subscores: grade.subscores,
     mewsScore: grade.mewsScore,
     riskBand: grade.riskBand,
     singleParameterTrigger: grade.singleParameterTrigger,
     monitoringFrequency: grade.monitoringFrequency,
-    firedParameters: grade.firedParameters,
+    recommendation: grade.recommendation,
+    complete: grade.complete,
+    firedRules: grade.firedRules,
     flaggedIssues,
     timestamp: new Date().toISOString()
   };

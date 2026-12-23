@@ -4,7 +4,7 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
-    fluidStatusLabel,
+    fluidStatusText,
     fluidStatusColor,
     priorityLabel,
     priorityColor,
@@ -30,7 +30,7 @@
   const outputCategories = $derived(result ? Object.entries(result.outputByCategory) : []);
   const rateText = $derived(
     !result || result.urineOutputRateMlPerKgPerHour === null
-      ? 'Not computable (weight or hours missing)'
+      ? 'Not computable (weight, hours or volumes missing)'
       : `${result.urineOutputRateMlPerKgPerHour.toFixed(2)} mL/kg/h`
   );
 
@@ -78,7 +78,9 @@
   <main class="mx-16 px-4 py-6">
     <!-- Fluid-status banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {fluidStatusColor(result.fluidStatus)}">
-      <div class="text-3xl font-bold">{fluidStatusLabel(result.fluidStatus)}</div>
+      <div class="text-3xl font-bold">
+        {fluidStatusText(result.fluidStatus, result.provisional)}
+      </div>
       <div class="mt-2 text-sm font-semibold">
         Net balance {formatSignedMl(result.netBalanceMl)} over {result.hoursObserved} h
       </div>

@@ -4,9 +4,9 @@
   "flagsHint": "detectFlaggedIssues",
   "flagsArgs": [
     "state",
-    "result.cageScore"
+    "result.minimumScore"
   ],
-  "note": "Realistic filled-in states in the CAGE scoring engine's shape. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`. Flags: this is a split engine, so the detector is pinned as expected.flaggedIssues via flagsHint \"detectFlaggedIssues\" with flagsArgs [\"state\",\"result.cageScore\"], mirroring form-app.js's call detectFlaggedIssues(state, grade.cageScore); the wall clock is frozen at the oracle's default while grading.",
+  "note": "Realistic filled-in states in the CAGE scoring engine's shape. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`. Flags: this is a split engine, so the detector is pinned as expected.flaggedIssues via flagsHint \"detectFlaggedIssues\" with flagsArgs [\"state\",\"result.minimumScore\"], mirroring form-app.js's call detectFlaggedIssues(state, grade.minimumScore); the wall clock is frozen at the oracle's default while grading.",
   "personas": [
     {
       "name": "screen-negative",
@@ -39,7 +39,10 @@
         "guiltyPoint": 0,
         "eyeOpenerPoint": 0,
         "cageScore": 0,
+        "minimumScore": 0,
         "resultBand": "negative",
+        "provisional": false,
+        "thresholdMet": "no",
         "firedCriteria": [
           {
             "id": "R-TOTAL-BAND-01",
@@ -83,7 +86,10 @@
         "guiltyPoint": 1,
         "eyeOpenerPoint": 0,
         "cageScore": 2,
+        "minimumScore": 2,
         "resultBand": "positive",
+        "provisional": false,
+        "thresholdMet": "yes",
         "firedCriteria": [
           {
             "id": "R-CUT-DOWN-1POINT-01",
@@ -149,7 +155,10 @@
         "guiltyPoint": 1,
         "eyeOpenerPoint": 1,
         "cageScore": 4,
+        "minimumScore": 4,
         "resultBand": "positive",
+        "provisional": false,
+        "thresholdMet": "yes",
         "firedCriteria": [
           {
             "id": "R-CUT-DOWN-1POINT-01",
@@ -201,6 +210,213 @@
             "priority": "high",
             "description": "Morning drinking to steady nerves or relieve a hangover (eye-opener) — a marker of physical dependence",
             "suggestedAction": "Attend to this even when the total is below 2: assess for withdrawal and physical dependence."
+          }
+        ]
+      }
+    },
+    {
+      "name": "reference-two-positive",
+      "description": "Hand-worked from the published rule (Ewing 1984: one point per \"yes\", 2 or more is clinically significant): annoyed yes, eye-opener yes, the others no. 1 + 1 = 2, a positive screen, with the eye-opener flag.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "nurse",
+          "assessedAt": "",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "40-59",
+          "sex": "female"
+        },
+        "criteria": {
+          "cutDown": "no",
+          "annoyed": "yes",
+          "guilty": "no",
+          "eyeOpener": "yes"
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "cutDownPoint": 0,
+        "annoyedPoint": 1,
+        "guiltyPoint": 0,
+        "eyeOpenerPoint": 1,
+        "cageScore": 2,
+        "minimumScore": 2,
+        "resultBand": "positive",
+        "provisional": false,
+        "thresholdMet": "yes",
+        "firedCriteria": [
+          {
+            "id": "R-ANNOYED-1POINT-01",
+            "criterion": "annoyed",
+            "points": 1,
+            "category": "criterion-positive",
+            "description": "People have annoyed them by criticising their drinking"
+          },
+          {
+            "id": "R-EYE-OPENER-1POINT-01",
+            "criterion": "eye-opener",
+            "points": 1,
+            "category": "criterion-positive",
+            "description": "Had a morning drink to steady nerves or cure a hangover (an eye-opener)"
+          },
+          {
+            "id": "R-TOTAL-BAND-01",
+            "criterion": "total",
+            "points": 0,
+            "category": "total-band",
+            "description": "CAGE 2 of 4 (>= 2) — positive screen"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-POSITIVE-SCREEN-001",
+            "category": "positive-screen",
+            "priority": "high",
+            "description": "Positive CAGE screen (score 2 of 4) — clinically significant, suggesting problematic use or dependence",
+            "suggestedAction": "Undertake a fuller assessment of consumption, dependence, and harm, and consider a brief intervention or referral."
+          },
+          {
+            "id": "F-EYE-OPENER-DEPENDENCE-001",
+            "category": "eye-opener-dependence-marker",
+            "priority": "high",
+            "description": "Morning drinking to steady nerves or relieve a hangover (eye-opener) — a marker of physical dependence",
+            "suggestedAction": "Attend to this even when the total is below 2: assess for withdrawal and physical dependence."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-already-positive",
+      "description": "Partly answered: cut down yes and guilty yes, the other two blank. Already a positive screen; no total is given.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "nurse",
+          "assessedAt": "",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "40-59",
+          "sex": "female"
+        },
+        "criteria": {
+          "cutDown": "yes",
+          "annoyed": "",
+          "guilty": "yes",
+          "eyeOpener": ""
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "cutDownPoint": 1,
+        "annoyedPoint": null,
+        "guiltyPoint": 1,
+        "eyeOpenerPoint": null,
+        "cageScore": null,
+        "minimumScore": 2,
+        "resultBand": "positive",
+        "provisional": false,
+        "thresholdMet": "yes",
+        "firedCriteria": [
+          {
+            "id": "R-CUT-DOWN-1POINT-01",
+            "criterion": "cut-down",
+            "points": 1,
+            "category": "criterion-positive",
+            "description": "Felt they should cut down on their drinking"
+          },
+          {
+            "id": "R-GUILTY-1POINT-01",
+            "criterion": "guilty",
+            "points": 1,
+            "category": "criterion-positive",
+            "description": "Felt bad or guilty about their drinking"
+          },
+          {
+            "id": "R-TOTAL-BAND-01",
+            "criterion": "total",
+            "points": 0,
+            "category": "total-band",
+            "description": "CAGE at least 2 of 4 (>= 2) — positive screen"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-POSITIVE-SCREEN-001",
+            "category": "positive-screen",
+            "priority": "high",
+            "description": "Positive CAGE screen (score at least 2 of 4) — clinically significant, suggesting problematic use or dependence",
+            "suggestedAction": "Undertake a fuller assessment of consumption, dependence, and harm, and consider a brief intervention or referral."
+          },
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete",
+            "priority": "low",
+            "description": "Unanswered item(s): annoyed, eye-opener — no total or negative result is given until every item is answered",
+            "suggestedAction": "Complete the questionnaire and re-score."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-undecided",
+      "description": "Partly answered: three items no, eye-opener blank. The dependence question is unanswered, so no negative result is given.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "nurse",
+          "assessedAt": "",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "40-59",
+          "sex": "female"
+        },
+        "criteria": {
+          "cutDown": "no",
+          "annoyed": "no",
+          "guilty": "no",
+          "eyeOpener": ""
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "cutDownPoint": 0,
+        "annoyedPoint": 0,
+        "guiltyPoint": 0,
+        "eyeOpenerPoint": null,
+        "cageScore": null,
+        "minimumScore": 0,
+        "resultBand": "",
+        "provisional": false,
+        "thresholdMet": "",
+        "firedCriteria": [
+          {
+            "id": "R-TOTAL-BAND-01",
+            "criterion": "total",
+            "points": 0,
+            "category": "total-band",
+            "description": "CAGE incomplete — 1 of 4 items unanswered, 0 positive so far"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete",
+            "priority": "low",
+            "description": "Unanswered item(s): eye-opener — no total or negative result is given until every item is answered",
+            "suggestedAction": "Complete the questionnaire and re-score."
           }
         ]
       }

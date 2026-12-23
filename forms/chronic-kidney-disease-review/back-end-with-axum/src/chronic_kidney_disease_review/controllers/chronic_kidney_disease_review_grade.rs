@@ -10,9 +10,9 @@ use crate::models::chronic_kidney_disease_review_grades::Model;
 #[serde(rename_all = "camelCase")]
 pub struct Params {
     pub chronic_kidney_disease_review_id: Uuid,
-    pub gfr_category: String,
-    pub albuminuria_category: String,
-    pub kdigo_risk_zone: String,
+    pub gfr_category: Option<String>,
+    pub albuminuria_category: Option<String>,
+    pub kdigo_risk_zone: Option<String>,
     pub review_status: String,
     pub blood_pressure_target_systolic: Option<i32>,
     pub blood_pressure_target_diastolic: Option<i32>,

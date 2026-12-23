@@ -1,0 +1,341 @@
+#!/usr/bin/env -S node --no-warnings
+/*
+ * bin/test-engine-parity — check that each form's HTML and Svelte scoring engines
+ * give the same result for the same answers.
+ *
+ * Per spec/scoring-engine-parity/. Both engines grade every persona in
+ * examples/personas.json, the blank form, and generated answers made by changing
+ * those (seeded, so every run makes the same ones). It compares scores, bands and
+ * statuses, rule IDs with their points, and flag IDs with their priorities. It
+ * does not compare wording or time stamps. bin/lib/parity-adapters.js translates for
+ * the few forms whose two engines lay out the same answers differently.
+ *
+ * Known exceptions are in etc/engine-parity-baseline.tsv: one form per line, with
+ * its status and the reason. The list may only shrink: a listed form that now
+ * matches must be taken off it.
+ *
+ * Usage:
+ *   bin/test-engine-parity [--generated N] [--verbose] [<slug>...]
+ *   bin/test-engine-parity --update-baseline      # rewrite the exceptions; keeps
+ *                                                 # the reasons already recorded
+ *
+ *   --generated N   generated answer sets per form (default 300)
+ *   --verbose       show every difference, not the first five
+ *
+ * Exits 1 if a form differs, or cannot be compared, and is not a listed exception.
+ */
+
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+const { loadEngine } = require('./lib/engine-loader.js');
+const { loadSvelteEngine } = require('./lib/svelte-engine-loader.js');
+const ADAPTERS = require('./lib/parity-adapters.js');
+
+const ROOT = path.resolve(__dirname, '..');
+const BASELINE = path.join(ROOT, 'etc', 'engine-parity-baseline.tsv');
+const CLOCK = '2026-09-03T12:00:00Z'; // the one bin/test-personas uses
+const FLAG_KEY = /flag|issue/i;
+// Keys that hold wording or a time stamp, not substance.
+const TEXT_KEY = /^(message|description|label|title|text|suggestedAction|action|recommendation|summary|interpretation|rationale|notes?|details?|category|name|reason|advice|guidance|explanation|displayLabel|categoryLabel)$|Label$|Text$|Description$|Message$|Note$|At$|timestamp/i;
+
+const RealDate = Date;
+function withFrozenClock(iso, fn) {
+  const fixed = new RealDate(iso).getTime();
+  class FrozenDate extends RealDate {
+    constructor(...args) { if (args.length === 0) super(fixed); else super(...args); }
+    static now() { return fixed; }
+  }
+  globalThis.Date = FrozenDate;
+  try { return fn(); } finally { globalThis.Date = RealDate; }
+}
+
+const clone = (v) => (v === undefined ? undefined : JSON.parse(JSON.stringify(v)));
+const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+
+function random(seed) {
+  let s = seed;
+  return () => {
+    s = (s + 0x6D2B79F5) | 0;
+    let t = Math.imul(s ^ (s >>> 15), 1 | s);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+// ---------- generated answers ----------
+
+// Field name -> the literal values its type allows, read from the engine's types.
+function typeValues(src) {
+  const code = src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
+  const aliases = {};
+  for (const m of code.matchAll(/type\s+(\w+)\s*=\s*([^;]+);/g)) aliases[m[1]] = m[2];
+  const literals = (t, depth) => {
+    const out = [];
+    for (const m of t.matchAll(/'([^']*)'|\b(\d+(?:\.\d+)?)\b/g)) out.push(m[1] !== undefined ? m[1] : Number(m[2]));
+    if (depth < 4) for (const m of t.matchAll(/\b([A-Z]\w+)\b/g)) if (aliases[m[1]]) out.push(...literals(aliases[m[1]], depth + 1));
+    if (/\bboolean\b/.test(t)) out.push(true, false);
+    if (/\bnull\b/.test(t)) out.push(null);
+    return out;
+  };
+  const values = {};
+  for (const m of code.matchAll(/(\w+)\??\s*:\s*([^;{}]+);/g)) (values[m[1]] ||= []).push(...literals(m[2], 0));
+  return values;
+}
+
+function leaves(v, at = [], out = []) {
+  if (Array.isArray(v)) v.forEach((x, i) => leaves(x, [...at, i], out));
+  else if (isObject(v)) for (const k of Object.keys(v)) leaves(v[k], [...at, k], out);
+  else out.push(at);
+  return out;
+}
+const read = (o, at) => at.reduce((v, k) => (v == null ? undefined : v[k]), o);
+const fieldOf = (at) => at.filter((k) => typeof k === 'string').pop();
+
+function generator(bases, values, rnd) {
+  const seen = {};
+  for (const { state } of bases) for (const at of leaves(state)) (seen[fieldOf(at)] ||= []).push(read(state, at));
+  const pick = (list) => list[Math.floor(rnd() * list.length)];
+  const answer = (field, current) => {
+    const known = seen[field] || [];
+    // A text field with no null in any real answer has none: the null is another type's.
+    const text = known.some((v) => typeof v === 'string') && !known.includes(null);
+    const pool = [...(values[field] || []), ...known].filter((v) => !(text && v === null));
+    const numbers = known.filter((v) => typeof v === 'number');
+    const measured = numbers.length > 0 || (current === null && !pool.some((v) => typeof v === 'string' && v !== ''));
+    if (!measured) return pool.length ? pick(pool) : current;
+    if (rnd() < 0.1 || (!numbers.length && /date|time/i.test(field))) return null;
+    const n = (numbers.length ? pick(numbers) : pick([1, 5, 10, 50, 100])) * pick([0, 0.5, 0.8, 0.95, 1, 1.05, 1.2, 1.5, 2]);
+    return numbers.every(Number.isInteger) ? Math.round(n) : Math.round(n * 10) / 10;
+  };
+  return () => {
+    const base = pick(bases);
+    const state = clone(base.state);
+    const all = leaves(state);
+    if (!all.length) return { ...base, state };
+    // Half the sets change a few answers, half change most of them.
+    const changed = rnd() < 0.5 ? all.filter(() => rnd() < 0.7) : Array.from({ length: 1 + Math.floor(rnd() * 6) }, () => pick(all));
+    for (const at of changed) {
+      const parent = read(state, at.slice(0, -1));
+      const value = answer(fieldOf(at), read(state, at));
+      if (value !== undefined && parent !== null && typeof parent === 'object') parent[at[at.length - 1]] = value;
+    }
+    return { ...base, state };
+  };
+}
+
+// ---------- grading and comparing ----------
+
+function flagArgument(spec, state, result, options) {
+  if (spec === 'state') return clone(state);
+  if (spec === 'options') return clone(options);
+  if (spec === 'result') return result;
+  return spec.slice('result.'.length).split('.').reduce((v, k) => (v == null ? undefined : v[k]), result);
+}
+
+function grade(engine, doc, { state, options, clock }) {
+  return withFrozenClock(clock || CLOCK, () => {
+    const result = engine.ns[engine.entry](clone(state), clone(options));
+    const raised = isObject(result) && Object.keys(result).some((k) => FLAG_KEY.test(k) && Array.isArray(result[k]) && result[k].length);
+    if (raised || !engine.detector) return { result };
+    const args = Array.isArray(doc.flagsArgs) ? doc.flagsArgs : ['state', 'result'];
+    try {
+      const flags = engine.ns[engine.detector](...args.map((a) => flagArgument(a, state, result, options)));
+      return Array.isArray(flags) ? { result, flags } : { result };
+    } catch {
+      return { result }; // the grader calls the detector itself, another way
+    }
+  });
+}
+
+function substance({ result, flags }) {
+  const out = { flags: {}, rules: {}, values: {} };
+  const walk = (v, key, at) => {
+    if (Array.isArray(v)) {
+      if (v.some((e) => isObject(e) && (e.id || e.ruleId || e.code || e.flagId))) {
+        for (const e of v) {
+          if (!isObject(e)) continue;
+          const id = e.id || e.flagId || e.ruleId || e.code;
+          if (FLAG_KEY.test(key)) out.flags[id] = String(e.priority ?? e.severity ?? '');
+          else out.rules[id] = String(e.points ?? e.score ?? e.grade ?? e.weight ?? '');
+        }
+      } else if (v.every((e) => e === null || typeof e !== 'object')) {
+        if (!TEXT_KEY.test(key)) out.values[at] = JSON.stringify(v);
+      } else v.forEach((e, i) => walk(e, key, `${at}[${i}]`));
+    } else if (isObject(v)) {
+      for (const k of Object.keys(v)) walk(v[k], k, at ? `${at}.${k}` : k);
+    } else if (!TEXT_KEY.test(key)) out.values[at || 'result'] = JSON.stringify(v ?? null);
+  };
+  walk(result, Array.isArray(result) ? 'flags' : '', '');
+  if (flags) walk(flags, 'flags', 'flags');
+  return out;
+}
+
+function differences(a, b) {
+  const out = [];
+  for (const [kind, name] of [['flags', 'flag'], ['rules', 'rule']]) {
+    for (const id of new Set([...Object.keys(a[kind]), ...Object.keys(b[kind])])) {
+      if (!(id in a[kind])) out.push(`${name} ${id}: only in Svelte`);
+      else if (!(id in b[kind])) out.push(`${name} ${id}: only in HTML`);
+      else if (a[kind][id] !== b[kind][id]) out.push(`${name} ${id}: ${a[kind][id] || "''"} in HTML, ${b[kind][id] || "''"} in Svelte`);
+    }
+  }
+  for (const k of Object.keys(a.values)) if (k in b.values && a.values[k] !== b.values[k]) out.push(`${k.replace(/\[\d+\]/g, '[]')} differs`);
+  return [...new Set(out)];
+}
+
+// ---------- one form ----------
+
+// The Svelte entry point: the same name as in HTML, else what probing finds.
+function svelteEntry(svelte, name, sample) {
+  if (typeof svelte.ns[name] === 'function') return name;
+  if (svelte.grader && svelte.factory) return svelte.grader;
+  let best = null;
+  let most = -1;
+  for (const fn of svelte.fns.filter((n) => /^(grade|calculate|evaluate|assess|validate|compute|classify|run|derive|score)/i.test(n))) {
+    try {
+      const r = svelte.ns[fn](clone(sample));
+      const size = isObject(r) ? Object.keys(r).length + 3 * Object.values(r).filter(Array.isArray).length : -1;
+      if (size > most) { best = fn; most = size; }
+    } catch { /* not the entry point */ }
+  }
+  return best || svelte.grader || null;
+}
+
+async function compareForm(slug, count) {
+  const html = await loadEngine(ROOT, slug);
+  if (html.error || !html.ns) return { status: 'not-comparable', why: `HTML engine: ${html.error || 'none'}` };
+  const svelte = await loadSvelteEngine(ROOT, slug);
+  if (svelte.error) return { status: 'not-comparable', why: `Svelte engine: ${svelte.error}` };
+
+  const file = path.join(ROOT, 'forms', slug, 'examples', 'personas.json');
+  const { blank = (s) => s, state: toSvelte = (s) => s, result: toResult = (r) => r } = ADAPTERS[slug] || {};
+  const doc = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : { personas: [] };
+  const bases = doc.personas.map((p) => ({ state: p.state, options: p.options, clock: p.clock || doc.clock }));
+  if (html.factory) {
+    try { bases.push({ state: blank(clone(html.ns[html.factory]())), options: doc.personas[0]?.options, clock: doc.clock }); } catch { /* no blank form */ }
+  }
+  if (!bases.length) return { status: 'not-comparable', why: 'no personas and no blank form' };
+
+  html.entry = doc.graderHint || html.grader;
+  if (typeof html.ns[html.entry] !== 'function') return { status: 'not-comparable', why: 'no HTML grader found' };
+  html.detector = doc.flagsHint === false ? null : doc.flagsHint || html.flags || null;
+    svelte.entry = svelteEntry(svelte, html.entry, toSvelte(clone(bases[0].state)));
+  if (!svelte.entry) return { status: 'not-comparable', why: 'no Svelte grader found' };
+  svelte.detector = html.detector && (typeof svelte.ns[html.detector] === 'function' ? html.detector : svelte.flags || null);
+  if (html.detector === html.entry) html.detector = null;
+  if (svelte.detector === svelte.entry) svelte.detector = null;
+
+  const rnd = random(12345);
+  const make = generator(bases, typeValues(svelte.src), rnd);
+  const cases = [...bases, ...Array.from({ length: count }, make)];
+  // An engine that raises flags itself needs no separate call to the detector.
+  const raises = (engine, state) => cases.some((c) => {
+    try {
+      const r = withFrozenClock(c.clock || CLOCK, () => engine.ns[engine.entry](state(clone(c.state)), clone(c.options)));
+      return isObject(r) && Object.keys(r).some((k) => FLAG_KEY.test(k) && Array.isArray(r[k]) && r[k].some((f) => f && f.priority));
+    } catch { return false; }
+  });
+  if (html.detector && raises(html, (s) => s)) html.detector = null;
+  if (svelte.detector && raises(svelte, toSvelte)) svelte.detector = null;
+
+  const found = new Map();
+  let compared = 0;
+  let differing = 0;
+  let shared = 0;
+  const note = (d) => found.set(d, (found.get(d) || 0) + 1);
+  cases.forEach((c, i) => {
+    let a;
+    let b;
+    let htmlError;
+    let svelteError;
+    try { const g = grade(html, doc, c); a = substance({ ...g, result: toResult(g.result) }); } catch (e) { htmlError = String(e.message).split('\n')[0]; }
+    try { b = substance(grade(svelte, doc, { ...c, state: toSvelte(clone(c.state)) })); } catch (e) { svelteError = String(e.message).split('\n')[0]; }
+    if (htmlError && svelteError) return; // an impossible answer to both
+    compared++;
+    if (htmlError || svelteError) {
+      differing++;
+      note(htmlError ? `HTML engine throws: ${htmlError}` : `Svelte engine throws: ${svelteError}`);
+      return;
+    }
+    shared = Math.max(shared, Object.keys(a.values).filter((k) => k in b.values).length
+      + Object.keys(a.rules).length + Object.keys(a.flags).length);
+    const d = differences(a, b);
+    if (d.length) { differing++; d.forEach(note); }
+    if (i < bases.length && d.length) found.persona = true;
+  });
+  if (!compared) return { status: 'not-comparable', why: 'both engines throw on every case' };
+  if (!shared) return { status: 'not-comparable', why: 'the results have no field in common' };
+  if (!differing) return { status: 'same', compared };
+  const list = [...found].sort((x, y) => y[1] - x[1]).map(([d, n]) => `${d} (${n})`);
+  return { status: 'different', compared, differing, list, why: `${differing} of ${compared} cases differ` };
+}
+
+// ---------- baseline and main ----------
+
+function readBaseline() {
+  const map = new Map();
+  if (!fs.existsSync(BASELINE)) return map;
+  for (const line of fs.readFileSync(BASELINE, 'utf8').split('\n')) {
+    if (!line || line.startsWith('#')) continue;
+    const [slug, status, reason] = line.split('\t');
+    map.set(slug, { status, reason: reason || '' });
+  }
+  return map;
+}
+
+async function main() {
+  const args = process.argv.slice(2);
+  if (args.includes('--help') || args.includes('-h')) {
+    console.log(fs.readFileSync(__filename, 'utf8').split('*/')[0].split('\n').slice(2).map((l) => l.replace(/^ \* ?/, '')).join('\n'));
+    return 0;
+  }
+  const update = args.includes('--update-baseline');
+  const verbose = args.includes('--verbose');
+  const at = args.indexOf('--generated');
+  const count = at >= 0 ? Number(args[at + 1]) : 300;
+  if (!Number.isInteger(count) || count < 0) { console.error('error: --generated needs a whole number'); return 2; }
+  const named = args.filter((a, i) => !a.startsWith('--') && !(at >= 0 && i === at + 1));
+  if (update && named.length) { console.error('error: --update-baseline covers every form'); return 2; }
+  const slugs = named.length ? named : fs.readdirSync(path.join(ROOT, 'forms')).filter((s) => fs.existsSync(path.join(ROOT, 'forms', s, 'front-end-with-html'))).sort();
+
+  const baseline = readBaseline();
+  const rows = [];
+  let same = 0;
+  let excepted = 0;
+  let failed = 0;
+  const write = console.log;
+  for (const slug of slugs) {
+    // Engines may log about odd answers.
+    console.log = console.warn = console.error = () => {};
+    let r;
+    try { r = await compareForm(slug, count); } catch (e) { r = { status: 'not-comparable', why: String(e.message).split('\n')[0] }; }
+    console.log = console.warn = console.error = write;
+    const known = baseline.get(slug);
+    if (r.status !== 'same') rows.push([slug, r.status, (known && known.reason) || r.why]);
+    if (r.status === 'same') {
+      if (known && !update) { failed++; write(`FAIL ${slug}: matches now; take it off ${path.relative(ROOT, BASELINE)}`); } else same++;
+    } else if (known && known.status === r.status && !verbose) excepted++;
+    else {
+      if (known && known.status === r.status) excepted++;
+      else if (!update) failed++;
+      write(`${known ? 'KNOWN' : 'FAIL'} ${slug}: ${r.status}: ${r.why}`);
+      for (const d of (r.list || []).slice(0, verbose ? Infinity : 5)) write(`       ${d}`);
+    }
+  }
+  if (update) {
+    fs.writeFileSync(BASELINE, [
+      '# Forms whose HTML and Svelte engines are allowed to differ, or cannot be compared.',
+      '# Read by bin/test-engine-parity. This list may only shrink. Columns: slug, status, reason.',
+      ...rows.map((r) => r.join('\t')),
+    ].join('\n') + '\n');
+    write(`wrote ${path.relative(ROOT, BASELINE)}: ${rows.length} form(s)`);
+  }
+  write(`test-engine-parity: ${same} the same, ${update ? rows.length : excepted} known exception(s), ${update ? 0 : failed} failed, of ${slugs.length} form(s)`);
+  return failed && !update ? 1 : 0;
+}
+
+// bin/test-engine-sql-values reuses these to grade the same answers.
+module.exports = { ROOT, FLAG_KEY, clone, isObject, random, typeValues, generator, grade, svelteEntry };
+if (require.main === module) main().then((code) => process.exit(code));

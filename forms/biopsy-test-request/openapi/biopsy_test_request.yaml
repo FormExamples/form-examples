@@ -444,6 +444,9 @@ components:
         immunosuppressed:
           type: boolean
           description: Whether the patient is immunosuppressed.
+        screen_complete:
+          type: boolean
+          description: Every question behind the bleeding-risk band was asked; unticked ones do not apply.
         urgency:
           type: string
           enum:
@@ -487,6 +490,7 @@ components:
         - antiplatelet_agent
         - bleeding_disorder
         - immunosuppressed
+        - screen_complete
         - urgency
         - supervising_consultant
         - requester_contact

@@ -34,7 +34,7 @@ export function buildPdfDocument(
     }),
     content: [
       {
-        text: `Eligibility: ${eligibilityLabel(result.eligibilityStatus)}`,
+        text: `Eligibility: ${result.provisional ? 'At least: ' : ''}${eligibilityLabel(result.eligibilityStatus)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
@@ -95,7 +95,7 @@ export function buildPdfDocument(
               ul: result.additionalFlags.map((f) => ({
                 text: `[${f.priority.toUpperCase()}] ${f.category}: ${f.message}`,
                 color:
-                  f.priority === 'urgent'
+                  f.priority === 'critical'
                     ? '#dc2626'
                     : f.priority === 'high'
                       ? '#d97706'

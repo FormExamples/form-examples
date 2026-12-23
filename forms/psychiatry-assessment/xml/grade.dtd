@@ -1,4 +1,4 @@
-<!ELEMENT grade (id,created_at,updated_at,deleted_at,assessment_id,gaf_score,gaf_category,symptom_severity,functional_impairment,risk_classification,graded_at)>
+<!ELEMENT grade (id,created_at,updated_at,deleted_at,assessment_id,gaf_score,gaf_rationale,gaf_category,symptom_severity,functional_impairment,risk_classification,graded_at)>
 <!ATTLIST grade xmlns CDATA #FIXED "https://formexamples.github.io/psychiatry-assessment/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
@@ -6,6 +6,7 @@
 <!ELEMENT deleted_at (#PCDATA)>
 <!ELEMENT assessment_id (#PCDATA)>
 <!ELEMENT gaf_score (#PCDATA)>
+<!ELEMENT gaf_rationale (#PCDATA)>
 <!ELEMENT gaf_category (#PCDATA)>
 <!ELEMENT symptom_severity (#PCDATA)>
 <!ELEMENT functional_impairment (#PCDATA)>

@@ -1,5 +1,6 @@
 import { detectFlags } from './flags.js';
 import { scoreAppropriateness, scoreCompleteness, scoreRisk, scoreUrgency } from './rules.js';
+import { screenAction, screenBand, unansweredFlag, unansweredQuestions } from './unanswered.js';
 
 // Four-axis grader for the Endoscopy Test Request.
 //
@@ -38,8 +39,8 @@ const RECOMMENDATION_LABELS = {
  *   twoWeekWaitEligible:boolean,
  *   twoWeekWaitRationale:string,
  *   completenessPercent:number,
- *   glasgowBlatchfordScore:number,
- *   rockallScore:number,
+ *   bleedingPoints:number,
+ *   comorbidityPoints:number,
  *   riskBand:string,
  *   anticoagulantAction:string,
  *   recommendation:string,
@@ -68,19 +69,27 @@ function calculateGrade(data) {
 
   // Axis D — pre-procedure risk.
   const risk = scoreRisk(data);
-  for (const r of risk.firedRules) firedRules.push(r);
+  const missing = unansweredQuestions(data);
+  const screen = screenBand(risk.riskBand, risk.firedRules, missing);
+  for (const r of screen.firedRules) firedRules.push(r);
 
-  const recommendation = deriveRecommendation(
+  const derived = deriveRecommendation(
     appr.band,
     completeness.percent,
-    risk.riskBand
+    screen.band
   );
+  // An unanswered question is the referrer's to answer, so nothing open is accepted.
+  const open = screen.band === '' && missing.length > 0;
+  const unscored = appr.band === '';
+  const recommendation =
+    derived === 'accept' && (open || screen.provisional || unscored) ? 'query-referrer' : derived;
 
   const flags = detectFlags(data, {
     twoWeekWaitEligible: urgency.twoWeekWaitEligible,
     twoWeekWaitRationale: urgency.twoWeekWaitRationale,
-    riskBand: risk.riskBand
+    riskBand: screen.band
   });
+  if (missing.length > 0) flags.push(unansweredFlag(missing));
 
   return {
     appropriatenessScore: appr.score,
@@ -90,10 +99,11 @@ function calculateGrade(data) {
     twoWeekWaitEligible: urgency.twoWeekWaitEligible,
     twoWeekWaitRationale: urgency.twoWeekWaitRationale,
     completenessPercent: completeness.percent,
-    glasgowBlatchfordScore: risk.glasgowBlatchfordScore,
-    rockallScore: risk.rockallScore,
-    riskBand: risk.riskBand,
-    anticoagulantAction: risk.anticoagulantAction,
+    bleedingPoints: risk.bleedingPoints,
+    comorbidityPoints: risk.comorbidityPoints,
+    riskBand: screen.band,
+    provisional: screen.provisional,
+    anticoagulantAction: screenAction(data, risk.anticoagulantAction, missing),
     recommendation,
     recommendationLabel: RECOMMENDATION_LABELS[recommendation] || recommendation,
     firedRules,

@@ -59,11 +59,10 @@ than the clinic target.
 
 | Patient group | Clinic target | HBPM / ABPM target |
 | --- | --- | --- |
-| Age < 80, no qualifying comorbidity | < 140/90 | < 135/85 |
-| Age ≥ 80 | < 150/90 | < 145/85 |
-| Type 2 diabetes | < 140/90 | < 135/85 |
-| CKD with ACR < 70 mg/mmol (no diabetes) | < 140/90 | < 135/85 |
-| CKD with diabetes, or ACR ≥ 70 mg/mmol | < 130/80 | < 125/75 |
+| Age < 80, with or without type 2 diabetes | < 140/90 | < 135/85 |
+| Age ≥ 80, with or without type 2 diabetes | < 150/90 | < 145/85 |
+| CKD with ACR < 70 mg/mmol, any age | < 140/90 | < 135/85 |
+| CKD with ACR ≥ 70 mg/mmol, any age | < 130/80 | < 125/75 |
 
 When both a clinic and a home/ambulatory reading are present, the home/ambulatory
 reading is the primary basis for control classification (it is less affected by
@@ -73,11 +72,13 @@ white-coat effect); the clinic reading still drives the severe-hypertension flag
 
 The engine classifies control against the selected target:
 
-- **Controlled** — measured BP at or below the applicable target, and not severe.
-- **Uncontrolled** — measured BP above target (systolic or diastolic), and not
-  severe.
+- **Controlled** — both values below the applicable target, and not severe.
+- **Uncontrolled** — either value at or above the target (NICE targets mean
+  "below"), and not severe.
 - **Severe uncontrolled** — clinic BP **≥ 180/120 mmHg** (systolic ≥ 180 *or*
-  diastolic ≥ 120). Prompts same-day clinical assessment.
+  diastolic ≥ 120; one value is enough). Prompts same-day clinical assessment.
+- **Incomplete** — a value, or an answer that sets the target, is missing and could
+  change the class, so no class is given.
 
 ### Hypertension stage (from raw readings, NICE NG136)
 

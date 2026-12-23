@@ -47,18 +47,21 @@ scoring tables, and [`spec/index.md`](./spec/index.md) for the living domain spe
     neurologicalDeficitPoints: number;
     majorSurgeryTraumaPoints: number;
     medicationPoints: number;
-    waterlowScore: number;
-    riskBand: 'low' | 'at-risk' | 'high' | 'very-high';
+    nutritionPoints: number;
+    answeredPoints: number;
+    waterlowScore: number | null;
+    riskBand: 'low' | 'at-risk' | 'high' | 'very-high' | '';
+    provisional: boolean;
+    unansweredCategories: string[];
     contributingCategories: ContributingCategory[];
     flaggedIssues: FlaggedIssue[];
   }
   ```
-- **Algorithm:** additive weighted sum — each core category maps its selected
-  enum to points; sex-and-age adds `sexPoints + agePoints`; each special-risk
-  group maps its highest applicable enum to points. All contributions are summed
-  into `waterlowScore`, which selects the band via `≥ 20 → very-high`,
-  `≥ 15 → high`, `≥ 10 → at-risk`, else `low`. See spec §4. A missing enum
-  contributes 0 and raises a data-completeness flag.
+- **Algorithm:** additive weighted sum. Each category adds the points of its chosen
+  options; skin, mobility, tissue malnutrition, and surgery accept several. The
+  malnutrition screening score is part of the total, which selects the band via
+  `≥ 20 → very-high`, `≥ 15 → high`, `≥ 10 → at-risk`, else `low`. With a category
+  blank there is no total and `low` is withheld. See spec §4.
 - **Engine files:** `types.ts`, `utils.ts`, `waterlow-rules.ts`,
   `waterlow-grader.ts`, `flagged-issues.ts`.
 - **Tests:** `waterlow-grader.test.ts`, `waterlow-rules.test.ts` — cover each
@@ -70,8 +73,9 @@ Computed independently of the total (see spec §5): very high risk
 (`waterlowScore >= 20`, high), high risk (`15–19`, high), at risk (`10–14`,
 medium), existing pressure damage (`existingPressureDamage == 'yes'` or skin
 `discoloured` / `broken`, high), multiple special risk factors (two or more
-special-risk groups contribute points, medium), incomplete assessment (any core
-category input missing, low).
+special-risk groups contribute points, medium), nutrition referral
+(`nutritionPoints > 2`, medium), incomplete assessment (any scored category blank,
+low).
 
 ## Conventions
 

@@ -4,7 +4,7 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
-    devScreenLabel,
+    devScreenDisplay,
     devScreenColor,
     domainResultLabel,
     domainResultColor,
@@ -74,7 +74,7 @@
   <main class="mx-16 px-4 py-6">
     <!-- Overall result banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {devScreenColor(result.overallResult)}">
-      <div class="text-3xl font-bold">{devScreenLabel(result.overallResult)}</div>
+      <div class="text-3xl font-bold">{devScreenDisplay(result)}</div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>

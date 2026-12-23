@@ -46,6 +46,7 @@
       id: 'asaGrade',
       header: 'ASA grade',
       sortable: true,
+      emptyValue: 'Incomplete',
       format: fmt((v: number) => `ASA ${roman[v - 1] ?? v}`)
     },
     {

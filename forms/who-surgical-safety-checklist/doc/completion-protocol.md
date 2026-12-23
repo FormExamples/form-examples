@@ -34,8 +34,9 @@ is captured.
 | 9 | Nursing: any equipment issues or concerns | free text | nurse |
 | 10 | Essential imaging displayed | `yes` or `not-applicable` | surgeon |
 
-Time Out is complete when items 1–10 are answered, the coordinator is
-recorded, and a sign-off timestamp is captured.
+Time Out is complete when items 1–3, 8, and 10 are answered, the coordinator is
+recorded, and a sign-off timestamp is captured. Items 4–7 and 9 are prompts for the
+team to discuss, and may be blank.
 
 ## Phase 3 — Sign Out (before patient leaves the OR)
 
@@ -47,41 +48,26 @@ recorded, and a sign-off timestamp is captured.
 | 4 | Any equipment problems to be addressed | free text |
 | 5 | To surgeon, anaesthetist, and nurse: key concerns for recovery and management of this patient | free text |
 
-Sign Out is complete when items 1–5 are answered, the coordinator is
-recorded, and a sign-off timestamp is captured.
+Sign Out is complete when items 1–3 are answered, the coordinator is
+recorded, and a sign-off timestamp is captured. Items 4 and 5 may be blank.
 
 ## Case-level completion
 
 | Case status | Driver |
 | --- | --- |
-| `not-started` | No phase items answered. |
+| `not-started` | Sign In is not signed off. |
 | `sign-in-complete` | Sign In items answered + sign-off timestamp. |
 | `time-out-complete` | Sign In + Time Out items answered + sign-off timestamps. |
-| `sign-out-complete` | All three phases items answered + sign-off timestamps. |
-| `completed` | Synonym for `sign-out-complete`; emitted after a final attestation. |
+| `completed` | All three phases items answered + sign-off timestamps. |
+| `sign-out-complete` | Allowed by the schema, but not worked out: see `completed`. |
 | `abandoned` | Case cancelled before sign-out. Requires a free-text reason. |
 
 ## Safety flag computation
 
-Flags are computed continuously from the captured answers. Each flag
-carries a priority (high / medium / low) and surfaces on the dashboard
-banner.
-
-| Flag | Trigger | Priority |
-| --- | --- | --- |
-| `identity_not_confirmed` | Sign In item 1 unanswered or "no" | high |
-| `site_not_marked` | Sign In item 2 = "no" (and not bilateral/midline) | high |
-| `anaesthesia_check_incomplete` | Sign In item 3 = "no" | high |
-| `pulse_oximeter_not_functioning` | Sign In item 4 = "no" | high |
-| `known_allergy_flagged` | Sign In item 5 = "yes" | medium |
-| `difficult_airway_risk` | Sign In item 6 = "yes" | medium |
-| `high_blood_loss_risk` | Sign In item 7 = "yes" | medium |
-| `antibiotic_prophylaxis_missed` | Time Out item 3 = "no" | high |
-| `sterility_not_confirmed` | Time Out item 8 = "no" | high |
-| `imaging_missing` | Time Out item 10 = "no" (and not n/a) | medium |
-| `count_discrepancy` | Sign Out item 2 = "no" | high |
-| `specimen_labelling_missed` | Sign Out item 3 = "no" | high |
-| `equipment_problem` | Sign Out item 4 has content | medium |
+Flags are computed continuously from the captured answers and surface on the
+dashboard. [`../index.md`](../index.md) "Safety flags" gives each flag's ID, priority,
+and trigger, and [`../spec/index.md`](../spec/index.md) §3 gives when a phase counts as
+started.
 
 ## Coordinator role
 

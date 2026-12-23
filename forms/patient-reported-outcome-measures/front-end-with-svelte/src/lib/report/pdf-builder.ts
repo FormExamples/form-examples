@@ -1,4 +1,6 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
+import { mjoaBandLabel } from '#lib/engine/mjoa-rules.js';
+import { ndiBandLabel } from '#lib/engine/ndi-rules.js';
 import type { AllScoresResult, PatientReportedOutcomeMeasures } from '#lib/engine/types.js';
 
 function fmt(v: number | null | undefined, digits = 1): string {
@@ -45,6 +47,18 @@ export function buildPdfDocument(
         margin: [0, 0, 0, 20] as [number, number, number, number]
       },
 
+      ...(result.flaggedIssues.length > 0
+        ? [
+            sectionHeader('Flagged issues'),
+            {
+              ul: result.flaggedIssues.map(
+                (f) => `${f.category}: ${f.description} ${f.suggestedAction}`
+              ),
+              margin: [0, 0, 0, 16] as [number, number, number, number]
+            }
+          ]
+        : []),
+
       sectionHeader('SF-36v2 domain scores (0-100, higher = better)'),
       {
         table: {
@@ -84,17 +98,14 @@ export function buildPdfDocument(
 
       sectionHeader('Neck Disability Index (NDI)'),
       {
-        text: `${result.ndi.percentageScore === null ? 'N/A' : fmt(result.ndi.percentageScore) + '%'}  (${result.ndi.band || 'not scored'})  — raw ${result.ndi.rawScore} / ${result.ndi.answeredSections} sections answered`,
+        text: `${result.ndi.percentageScore === null ? 'N/A' : fmt(result.ndi.percentageScore) + '%'}  (${ndiBandLabel(result.ndi)})  — raw ${result.ndi.rawScore} / ${result.ndi.answeredSections} sections answered`,
         fontSize: 10,
         margin: [0, 0, 0, 16] as [number, number, number, number]
       },
 
       sectionHeader('modified JOA (mJOA)'),
       {
-        text:
-          result.mjoa.totalScore === null
-            ? 'N/A'
-            : `${result.mjoa.totalScore} of 17 (${result.mjoa.band})`,
+        text: `${result.mjoa.totalScore === null ? 'N/A' : `${result.mjoa.totalScore} of 17`} (${mjoaBandLabel(result.mjoa)})`,
         fontSize: 10,
         margin: [0, 0, 0, 16] as [number, number, number, number]
       },

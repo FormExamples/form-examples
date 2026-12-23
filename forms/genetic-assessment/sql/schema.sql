@@ -582,9 +582,9 @@ CREATE TABLE genetic_assessment.grade (
     deleted_at TIMESTAMPTZ DEFAULT NULL,
     assessment_id UUID NOT NULL UNIQUE
         REFERENCES genetic_assessment.assessment(id) ON DELETE CASCADE,
-    risk_level VARCHAR(10) NOT NULL DEFAULT 'low'
-        CHECK (risk_level IN ('low', 'moderate', 'high')),
-    total_risk_score INTEGER NOT NULL DEFAULT 0
+    risk_level VARCHAR(10) NOT NULL DEFAULT ''
+        CHECK (risk_level IN ('Low', 'Moderate', 'High', '')),
+    total_risk_score INTEGER
         CHECK (total_risk_score >= 0),
     cancer_genetics_score INTEGER NOT NULL DEFAULT 0
         CHECK (cancer_genetics_score >= 0),
@@ -605,9 +605,9 @@ CREATE TRIGGER trigger_grade_updated_at
 COMMENT ON TABLE genetic_assessment.grade IS
     'Computed genetic risk stratification result. 0-2 = Low, 3-5 = Moderate, 6+ = High. One-to-one child of assessment.';
 COMMENT ON COLUMN genetic_assessment.grade.risk_level IS
-    'Overall risk classification: low, moderate, or high.';
+    'Overall risk classification: Low, Moderate, or High. Empty while an answer it needs is missing.';
 COMMENT ON COLUMN genetic_assessment.grade.total_risk_score IS
-    'Total weighted risk score across all genetics domains (0-6+).';
+    'Total weighted risk score across all genetics domains (0-6+). Null while an answer it needs is missing.';
 COMMENT ON COLUMN genetic_assessment.grade.cancer_genetics_score IS
     'Risk sub-score for cancer genetics domain.';
 COMMENT ON COLUMN genetic_assessment.grade.cardiovascular_genetics_score IS

@@ -12,7 +12,12 @@ enum CentorScoreForStreptococcalPharyngitisGradeFlagCategoryEnum {
   CATEGORY_TEST_OR_ANTIBIOTIC = 3;  // test-or-antibiotic
   CATEGORY_STEWARDSHIP = 4;  // stewardship
   CATEGORY_INCOMPLETE = 5;  // incomplete
-  CATEGORY_OTHER = 6;  // other
+  CATEGORY_ANTIBIOTIC_CONSIDERATION = 6;  // antibiotic-consideration
+  CATEGORY_TESTING_CONSIDERATION = 7;  // testing-consideration
+  CATEGORY_ANTIMICROBIAL_STEWARDSHIP = 8;  // antimicrobial-stewardship
+  CATEGORY_INCOMPLETE_ASSESSMENT = 9;  // incomplete-assessment
+  CATEGORY_OUT_OF_SCOPE = 10;  // out-of-scope
+  CATEGORY_OTHER = 11;  // other
 }
 
 enum CentorScoreForStreptococcalPharyngitisGradeFlagPriorityEnum {

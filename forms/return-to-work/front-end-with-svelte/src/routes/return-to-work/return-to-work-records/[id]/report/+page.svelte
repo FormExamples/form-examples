@@ -6,7 +6,7 @@
   import {
     fitnessStatementLabel,
     fitnessStatementColor,
-    restrictionPriorityLabel,
+    restrictionPriorityDisplay,
     restrictionPriorityColor,
     clinicianRoleLabel,
     mechanismLabel,
@@ -88,7 +88,7 @@
             result.restrictionPriority
           )}"
         >
-          Restriction priority: {restrictionPriorityLabel(result.restrictionPriority)}
+          Restriction priority: {restrictionPriorityDisplay(result)}
         </span>
       </div>
       {#if result.overridden}

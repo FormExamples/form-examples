@@ -350,14 +350,14 @@ components:
           type: [integer, 'null']
           format: int32
           description: Request completeness as a percentage of mandatory fields (0-100).
-        glasgow_blatchford_score:
+        bleeding_points:
           type: [integer, 'null']
           format: int32
-          description: Glasgow-Blatchford bleeding score (0-23); 0 indicates very low risk suitable for outpatient management.
-        rockall_score:
+          description: Local bleeding points from haemoglobin, GI bleeding, anaemia, and cardiac or renal disease (0-13). Not the Glasgow-Blatchford score.
+        comorbidity_points:
           type: [integer, 'null']
           format: int32
-          description: Pre-endoscopy Rockall score (0-11) for upper-GI-bleed mortality / rebleed risk.
+          description: Local comorbidity points from the age flag, GI bleeding, cardiac or renal disease, and ASA grade (0-9). Not the Rockall score.
         risk_band:
           type: string
           enum:

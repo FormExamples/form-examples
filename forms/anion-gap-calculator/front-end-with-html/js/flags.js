@@ -10,6 +10,7 @@ import { VERY_HIGH } from './rules.js';
 //   - Hypoalbuminaemia masking (high)       — anionGap <= normalHigh but correctedAnionGap > normalHigh
 //   - Low anion gap (medium)                — classificationValue < normalLow (8)
 //   - Incomplete calculation (low)          — sodium, chloride, or bicarbonate missing
+//   - Albumin not recorded (low)            — normal gap with no albumin to correct it
 //
 // Rows here mirror the `anion_gap_calculator_grade_flag` SQL table
 // (flag_id, category, priority, description, suggested_action).
@@ -110,6 +111,18 @@ function detectFlaggedIssues(data, grade) {
         `The ${basis} ${shown} is below the ${normalLow} mmol/L lower reference limit`,
       suggestedAction:
         'Consider hypoalbuminaemia (if uncorrected), laboratory error, paraproteinaemia, or lithium / bromide toxicity.'
+    });
+  }
+
+  // ─── Normal, but not corrected for albumin (LOW) ────────────
+  if (!usingCorrected && classificationValue >= normalLow && classificationValue <= normalHigh) {
+    flags.push({
+      id: 'F-ALBUMIN-NOT-RECORDED-001',
+      category: 'incomplete',
+      priority: 'low',
+      description:
+        'Serum albumin not recorded — a low albumin can hide a raised anion gap behind a normal value',
+      suggestedAction: 'Record the serum albumin, then re-calculate.'
     });
   }
 

@@ -109,7 +109,7 @@ function matchesFilters(row) {
       row.patientName.toLowerCase().includes(term);
     if (!matches) return false;
   }
-  if (filters.mec && row.mecCategory !== filters.mec) {
+  if (filters.mec && (row.mecCategory || 'Incomplete') !== filters.mec) {
     return false;
   }
   if (filters.dvt && row.dvtRisk !== filters.dvt) {
@@ -221,7 +221,7 @@ function renderTableBody() {
     tr.innerHTML = `
       <td>${esc(row.nhsNumber)}</td>
       <td>${esc(row.patientName)}</td>
-      <td><span class="mec-badge ${mecClass(row.mecCategory)}">${esc(row.mecCategory)}</span></td>
+      <td><span class="mec-badge ${mecClass(row.mecCategory)}">${esc(row.mecCategory || 'Incomplete')}</span></td>
       <td><span class="method-recommended">${esc(row.methodRecommended)}</span></td>
       <td><span class="risk-badge ${riskClass(row.dvtRisk)}">${esc(row.dvtRisk)}</span></td>
       <td><span class="risk-badge ${riskClass(row.cvdRisk)}">${esc(row.cvdRisk)}</span></td>

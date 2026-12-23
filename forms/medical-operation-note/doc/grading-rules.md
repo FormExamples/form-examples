@@ -46,7 +46,7 @@ Sign-out items recorded in this form:
 ## ASA Physical Status (context)
 
 ASA grade is carried forward from the pre-operative assessment and used as
-a context modifier (ASA IV escalates to High; ASA V/VI to Critical).
+a context modifier (ASA III gives Complicated, ASA IV High-risk, ASA V/VI Critical).
 Source: American Society of Anesthesiologists,
 https://www.asahq.org/standards-and-practice-parameters/statement-on-asa-physical-status-classification-system
 
@@ -72,9 +72,9 @@ England *Never Events list* (most recent edition).
 | Band | Drivers |
 | --- | --- |
 | Routine | EBL ≤ 500 mL, no complications, counts correct, no conversion, planned disposition, Clavien–Dindo 0, ASA I–II |
-| Complicated | EBL 500–1500 mL, Clavien–Dindo I–II, minor anaesthetic event, planned step-up to enhanced care |
-| High-risk | EBL 1500–3000 mL, Clavien–Dindo IIIa–IIIb, transfusion required, conversion to open, unplanned HDU/ICU admission, ASA IV |
-| Critical | EBL > 3000 mL, Clavien–Dindo IVa–V, count discrepancy unresolved, retained foreign body suspected, never-event suspicion, intra-operative arrest, ASA V–VI |
+| Complicated | EBL 501–1500 mL, Clavien–Dindo I–II or a complication with no grade, minor anaesthetic event, planned step-up to enhanced care, ASA III |
+| High-risk | EBL 1501–3000 mL, Clavien–Dindo IIIa–IIIb, transfusion required, conversion to open, unplanned step-up (HDU or ICU), major anaesthetic event, count discrepancy explained, ASA IV |
+| Critical | EBL > 3000 mL, Clavien–Dindo IVa–V, count discrepancy unresolved, retained foreign body suspected, never-event suspicion, intra-operative arrest, malignant hyperthermia, ASA V–VI |
 
 The mapping is the form's editorial composite; the drivers (Clavien–Dindo,
 EBL, ASA) are the cited instruments.

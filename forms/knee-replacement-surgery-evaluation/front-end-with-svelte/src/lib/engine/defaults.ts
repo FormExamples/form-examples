@@ -50,7 +50,7 @@ export function createDefaultEvaluation(): KneeReplacementSurgeryEvaluation {
       oksWashingAndDrying: null,
       oksTransport: null,
       oksWalkingDistance: null,
-      oksPainSittingOrLying: null,
+      oksStandingFromChair: null,
       oksLimping: null,
       oksKneeling: null,
       oksNightPainFrequency: null,

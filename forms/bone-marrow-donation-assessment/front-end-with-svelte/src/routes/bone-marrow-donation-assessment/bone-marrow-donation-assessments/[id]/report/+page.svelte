@@ -6,7 +6,9 @@
   import {
     eligibilityLabel,
     eligibilityColor,
-    riskLevelLabel,
+    riskLevelText,
+    hlaMatchLabel,
+    collectionMethodLabel,
     bmiCategory,
     calculateAge
   } from '#lib/engine/utils.js';
@@ -78,13 +80,20 @@
     <div class="mb-6 rounded-xl border-2 p-6 text-center {eligibilityColor(result.eligibility)}">
       <div class="text-3xl font-bold">{eligibilityLabel(result.eligibility)}</div>
       <div class="mt-2 flex flex-wrap justify-center gap-6 text-sm">
-        <span>{riskLevelLabel(result.overallRisk)}</span>
-        <span>HLA {result.hlaMatchLevel}</span>
-        <span>{result.collectionMethod}</span>
+        <span>{riskLevelText(result.overallRisk, result.provisional)}</span>
+        <span>HLA {hlaMatchLabel(result.hlaMatchLevel)}</span>
+        <span>{collectionMethodLabel(result.collectionMethod)}</span>
       </div>
-      <div class="mt-2 text-sm opacity-75">
-        Generated {new Date(result.timestamp).toLocaleString()}
-      </div>
+      {#if result.eligibility !== result.suggestedEligibility}
+        <div class="mt-2 text-sm">
+          Assessor's decision. The findings suggest: {eligibilityLabel(
+            result.suggestedEligibility
+          )}.
+        </div>
+      {/if}
+      {#if result.missingItems.length > 0}
+        <div class="mt-2 text-sm">Missing or pending: {result.missingItems.join(', ')}.</div>
+      {/if}
     </div>
 
     <!-- Flagged issues -->

@@ -1,7 +1,7 @@
 {
   "engine": "front-end-with-html",
   "graderHint": "calculateMECGrade",
-  "note": "Realistic filled-in states in the scoring engine's shape. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`. Overall risk maps the worst UK MEC category across methods: MEC 1 low, MEC 2 moderate, MEC 3 high, MEC 4 critical.",
+  "note": "Realistic filled-in states in the scoring engine's shape. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`. Categories: FSRH UKMEC 2016, amended September 2019; `coc` covers the pill, patch and ring. Overall risk maps the worst UK MEC category across methods: MEC 1 low, MEC 2 moderate, MEC 3 high, MEC 4 critical.",
   "personas": [
     {
       "name": "no-restriction-low",
@@ -147,14 +147,24 @@
           "iud": 1,
           "ius": 1
         },
+        "methodStatus": {
+          "coc": "final",
+          "pop": "final",
+          "implant": "final",
+          "injection": "final",
+          "iud": "final",
+          "ius": "final"
+        },
         "overallRisk": "low",
+        "provisional": false,
+        "missingItems": [],
         "firedRules": [],
         "additionalFlags": []
       }
     },
     {
       "name": "family-vte-high",
-      "description": "38-year-old with a first-degree family history of venous thromboembolism — combined oral contraceptive reaches UK MEC 3, high risk.",
+      "description": "38-year-old with a first-degree family history of venous thromboembolism — combined hormonal contraception reaches UK MEC 3, high risk.",
       "state": {
         "demographics": {
           "firstName": "Laura",
@@ -296,12 +306,22 @@
           "iud": 1,
           "ius": 1
         },
+        "methodStatus": {
+          "coc": "final",
+          "pop": "final",
+          "implant": "final",
+          "injection": "final",
+          "iud": "final",
+          "ius": "final"
+        },
         "overallRisk": "high",
+        "provisional": false,
+        "missingItems": [],
         "firedRules": [
           {
-            "id": "VTE-006",
+            "id": "MEC-FAMVTE-3",
             "category": "Thromboembolism",
-            "description": "Family history of VTE in first-degree relative (UK MEC 3 for COC)",
+            "description": "Venous thromboembolism in a first-degree relative (UK MEC 2 if the relative was aged 45 or over)",
             "mecCategory": 3,
             "affectedMethods": [
               "coc"
@@ -313,7 +333,7 @@
     },
     {
       "name": "migraine-aura-critical",
-      "description": "32-year-old with migraine with aura — combined oral contraceptive is UK MEC 4 (unacceptable risk), critical.",
+      "description": "32-year-old with migraine with aura — combined hormonal contraception is UK MEC 4 (unacceptable risk), critical.",
       "state": {
         "demographics": {
           "firstName": "Zara",
@@ -453,28 +473,39 @@
           "implant": 2,
           "injection": 2,
           "iud": 1,
-          "ius": 1
+          "ius": 2
+        },
+        "methodStatus": {
+          "coc": "final",
+          "pop": "final",
+          "implant": "final",
+          "injection": "final",
+          "iud": "final",
+          "ius": "final"
         },
         "overallRisk": "critical",
+        "provisional": false,
+        "missingItems": [],
         "firedRules": [
           {
-            "id": "MIG-001",
+            "id": "MEC-MIGAURA-4",
             "category": "Migraine",
-            "description": "Migraine with aura at any age (UK MEC 4 for COC)",
+            "description": "Migraine with aura, at any age",
             "mecCategory": 4,
             "affectedMethods": [
               "coc"
             ]
           },
           {
-            "id": "MIG-002",
+            "id": "MEC-MIGAURA-2",
             "category": "Migraine",
-            "description": "Migraine with aura (UK MEC 2 for POP/implant/injection)",
+            "description": "Migraine with aura, at any age",
             "mecCategory": 2,
             "affectedMethods": [
               "pop",
               "implant",
-              "injection"
+              "injection",
+              "ius"
             ]
           }
         ],
@@ -482,8 +513,778 @@
           {
             "id": "FLAG-MIGRAINE-001",
             "category": "Migraine",
-            "message": "Migraine with aura - COC CONTRAINDICATED (UK MEC 4)",
+            "message": "Migraine with aura - CHC CONTRAINDICATED (UK MEC 4)",
             "priority": "high"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ukmec-past-breast-cancer",
+      "description": "UKMEC 2016 table row \"breast cancer, past\": breast cancer 8 years ago is category 3 for every hormonal method and 1 for the copper IUD.",
+      "state": {
+        "demographics": {
+          "firstName": "Moira",
+          "lastName": "Dunn",
+          "dateOfBirth": "1987-02-11",
+          "sex": "female",
+          "weight": 68,
+          "height": 165,
+          "bmi": 25
+        },
+        "menstrualHistory": {
+          "menarcheAge": 12,
+          "cycleRegularity": "regular",
+          "cycleLengthDays": 30,
+          "periodDurationDays": 5,
+          "flowHeaviness": "moderate",
+          "intermenstrualBleeding": "no",
+          "postcoitalBleeding": "no",
+          "dysmenorrhoea": "moderate",
+          "lastMenstrualPeriod": "2025-05-15",
+          "amenorrhoea": "no",
+          "amenorrhoeaDurationMonths": null
+        },
+        "contraceptiveHistory": {
+          "previousContraception": "yes",
+          "previousCOC": "yes",
+          "cocDetails": "",
+          "previousPOP": "no",
+          "popDetails": "",
+          "previousImplant": "no",
+          "implantDetails": "",
+          "previousInjection": "no",
+          "injectionDetails": "",
+          "previousIUD": "no",
+          "iudDetails": "",
+          "previousIUS": "no",
+          "iusDetails": "",
+          "previousPatchRing": "no",
+          "reasonForChange": "",
+          "adverseEffects": ""
+        },
+        "medicalHistory": {
+          "migraine": "no",
+          "migraineWithAura": "",
+          "migraineFrequency": "",
+          "breastCancer": "past-over-5-years",
+          "cervicalCancer": "no",
+          "liverDisease": "no",
+          "gallbladderDisease": "no",
+          "inflammatoryBowelDisease": "no",
+          "sle": "no",
+          "sleAntiphospholipid": "",
+          "epilepsy": "no",
+          "diabetes": "no",
+          "diabetesComplications": "",
+          "sti": "no",
+          "stiDetails": "",
+          "pid": "no"
+        },
+        "cardiovascularRisk": {
+          "hypertension": "no",
+          "systolicBP": 122,
+          "diastolicBP": 78,
+          "bpControlled": "",
+          "ischaemicHeartDisease": "no",
+          "strokeHistory": "no",
+          "valvularHeartDisease": "no",
+          "valvularComplications": "",
+          "hyperlipidaemia": "no",
+          "familyHistoryVTE": "no",
+          "familyHistoryCVD": "no",
+          "familyCVDDetails": ""
+        },
+        "thromboembolismRisk": {
+          "previousDVT": "no",
+          "dvtDetails": "",
+          "previousPE": "no",
+          "peDetails": "",
+          "knownThrombophilia": "no",
+          "thrombophiliaType": "",
+          "immobilityRisk": "no",
+          "immobilityDetails": "",
+          "recentMajorSurgery": "no",
+          "surgeryDetails": "",
+          "longHaulTravel": "no"
+        },
+        "currentMedications": {
+          "enzymeInducingDrugs": "no",
+          "enzymeInducingDetails": "",
+          "anticoagulants": "no",
+          "anticoagulantDetails": "",
+          "antiepileptics": "no",
+          "antiepilepticDetails": "",
+          "antiretrovirals": "no",
+          "antiretroviralDetails": "",
+          "antibiotics": "no",
+          "antibioticDetails": "",
+          "ssriSnri": "no",
+          "ssriSnriDetails": "",
+          "herbalRemedies": "no",
+          "herbalDetails": "",
+          "otherMedications": "",
+          "drugAllergies": "no",
+          "drugAllergyDetails": ""
+        },
+        "lifestyleAssessment": {
+          "smoking": "never",
+          "cigarettesPerDay": null,
+          "ageOver35Smoker": "no",
+          "alcohol": "occasional",
+          "alcoholUnitsPerWeek": 6,
+          "recreationalDrugUse": "no",
+          "recreationalDrugDetails": "",
+          "exerciseFrequency": "occasional",
+          "sexualActivity": "yes",
+          "numberOfPartners": "1"
+        },
+        "contraceptivePreferences": {
+          "preferredMethod": "undecided",
+          "hormonalAcceptable": "yes",
+          "longActingAcceptable": "yes",
+          "dailyPillAcceptable": "yes",
+          "intrauterineAcceptable": "yes",
+          "fertilityPlans": "not-now",
+          "breastfeeding": "no",
+          "postpartumWeeks": null,
+          "concerns": ""
+        },
+        "clinicalRecommendation": {
+          "clinicalNotes": ""
+        }
+      },
+      "expected": {
+        "methodMEC": {
+          "coc": 3,
+          "pop": 3,
+          "implant": 3,
+          "injection": 3,
+          "iud": 1,
+          "ius": 3
+        },
+        "methodStatus": {
+          "coc": "final",
+          "pop": "final",
+          "implant": "final",
+          "injection": "final",
+          "iud": "final",
+          "ius": "final"
+        },
+        "overallRisk": "high",
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "MEC-BRCAPAST-3",
+            "category": "Breast cancer",
+            "description": "Past breast cancer, however long ago",
+            "mecCategory": 3,
+            "affectedMethods": [
+              "coc",
+              "pop",
+              "implant",
+              "injection",
+              "ius"
+            ]
+          }
+        ],
+        "additionalFlags": []
+      }
+    },
+    {
+      "name": "ukmec-controlled-hypertension",
+      "description": "UKMEC 2016 table row \"adequately controlled hypertension\": category 3 for combined hormonal contraception, 2 for the injection, 1 for the rest.",
+      "state": {
+        "demographics": {
+          "firstName": "Asha",
+          "lastName": "Verma",
+          "dateOfBirth": "1996-10-02",
+          "sex": "female",
+          "weight": 62,
+          "height": 167,
+          "bmi": 22.2
+        },
+        "menstrualHistory": {
+          "menarcheAge": 13,
+          "cycleRegularity": "regular",
+          "cycleLengthDays": 28,
+          "periodDurationDays": 5,
+          "flowHeaviness": "moderate",
+          "intermenstrualBleeding": "no",
+          "postcoitalBleeding": "no",
+          "dysmenorrhoea": "mild",
+          "lastMenstrualPeriod": "2025-05-20",
+          "amenorrhoea": "no",
+          "amenorrhoeaDurationMonths": null
+        },
+        "contraceptiveHistory": {
+          "previousContraception": "yes",
+          "previousCOC": "yes",
+          "cocDetails": "",
+          "previousPOP": "no",
+          "popDetails": "",
+          "previousImplant": "no",
+          "implantDetails": "",
+          "previousInjection": "no",
+          "injectionDetails": "",
+          "previousIUD": "no",
+          "iudDetails": "",
+          "previousIUS": "no",
+          "iusDetails": "",
+          "previousPatchRing": "no",
+          "reasonForChange": "",
+          "adverseEffects": ""
+        },
+        "medicalHistory": {
+          "migraine": "no",
+          "migraineWithAura": "",
+          "migraineFrequency": "",
+          "breastCancer": "no",
+          "cervicalCancer": "no",
+          "liverDisease": "no",
+          "gallbladderDisease": "no",
+          "inflammatoryBowelDisease": "no",
+          "sle": "no",
+          "sleAntiphospholipid": "",
+          "epilepsy": "no",
+          "diabetes": "no",
+          "diabetesComplications": "",
+          "sti": "no",
+          "stiDetails": "",
+          "pid": "no"
+        },
+        "cardiovascularRisk": {
+          "hypertension": "yes",
+          "systolicBP": 128,
+          "diastolicBP": 78,
+          "bpControlled": "yes",
+          "ischaemicHeartDisease": "no",
+          "strokeHistory": "no",
+          "valvularHeartDisease": "no",
+          "valvularComplications": "",
+          "hyperlipidaemia": "no",
+          "familyHistoryVTE": "no",
+          "familyHistoryCVD": "no",
+          "familyCVDDetails": ""
+        },
+        "thromboembolismRisk": {
+          "previousDVT": "no",
+          "dvtDetails": "",
+          "previousPE": "no",
+          "peDetails": "",
+          "knownThrombophilia": "no",
+          "thrombophiliaType": "",
+          "immobilityRisk": "no",
+          "immobilityDetails": "",
+          "recentMajorSurgery": "no",
+          "surgeryDetails": "",
+          "longHaulTravel": "no"
+        },
+        "currentMedications": {
+          "enzymeInducingDrugs": "no",
+          "enzymeInducingDetails": "",
+          "anticoagulants": "no",
+          "anticoagulantDetails": "",
+          "antiepileptics": "no",
+          "antiepilepticDetails": "",
+          "antiretrovirals": "no",
+          "antiretroviralDetails": "",
+          "antibiotics": "no",
+          "antibioticDetails": "",
+          "ssriSnri": "no",
+          "ssriSnriDetails": "",
+          "herbalRemedies": "no",
+          "herbalDetails": "",
+          "otherMedications": "",
+          "drugAllergies": "no",
+          "drugAllergyDetails": ""
+        },
+        "lifestyleAssessment": {
+          "smoking": "never",
+          "cigarettesPerDay": null,
+          "ageOver35Smoker": "no",
+          "alcohol": "occasional",
+          "alcoholUnitsPerWeek": 4,
+          "recreationalDrugUse": "no",
+          "recreationalDrugDetails": "",
+          "exerciseFrequency": "regular",
+          "sexualActivity": "yes",
+          "numberOfPartners": "1"
+        },
+        "contraceptivePreferences": {
+          "preferredMethod": "coc",
+          "hormonalAcceptable": "yes",
+          "longActingAcceptable": "yes",
+          "dailyPillAcceptable": "yes",
+          "intrauterineAcceptable": "yes",
+          "fertilityPlans": "not-now",
+          "breastfeeding": "no",
+          "postpartumWeeks": null,
+          "concerns": ""
+        },
+        "clinicalRecommendation": {
+          "clinicalNotes": ""
+        }
+      },
+      "expected": {
+        "methodMEC": {
+          "coc": 3,
+          "pop": 1,
+          "implant": 1,
+          "injection": 2,
+          "iud": 1,
+          "ius": 1
+        },
+        "methodStatus": {
+          "coc": "final",
+          "pop": "final",
+          "implant": "final",
+          "injection": "final",
+          "iud": "final",
+          "ius": "final"
+        },
+        "overallRisk": "high",
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "MEC-HTNCTRL-3",
+            "category": "Cardiovascular",
+            "description": "Hypertension, blood pressure below 140/90 or not recorded",
+            "mecCategory": 3,
+            "affectedMethods": [
+              "coc"
+            ]
+          },
+          {
+            "id": "MEC-HTNCTRL-2",
+            "category": "Cardiovascular",
+            "description": "Hypertension, blood pressure below 140/90 or not recorded",
+            "mecCategory": 2,
+            "affectedMethods": [
+              "injection"
+            ]
+          }
+        ],
+        "additionalFlags": []
+      }
+    },
+    {
+      "name": "heavy-smoker-obesity-40",
+      "description": "40-year-old smoking 20 a day with BMI 36.2. UKMEC 2016: heavy smoker aged 35 or over is category 4 for combined hormonal contraception; two cardiovascular risk factors make the injection 3 and the other progestogen methods 2.",
+      "state": {
+        "demographics": {
+          "firstName": "Carol",
+          "lastName": "Reid",
+          "dateOfBirth": "1986-01-10",
+          "sex": "female",
+          "weight": 98.5,
+          "height": 165,
+          "bmi": 36.2
+        },
+        "menstrualHistory": {
+          "menarcheAge": 13,
+          "cycleRegularity": "regular",
+          "cycleLengthDays": 28,
+          "periodDurationDays": 5,
+          "flowHeaviness": "moderate",
+          "intermenstrualBleeding": "no",
+          "postcoitalBleeding": "no",
+          "dysmenorrhoea": "mild",
+          "lastMenstrualPeriod": "2025-05-20",
+          "amenorrhoea": "no",
+          "amenorrhoeaDurationMonths": null
+        },
+        "contraceptiveHistory": {
+          "previousContraception": "yes",
+          "previousCOC": "yes",
+          "cocDetails": "",
+          "previousPOP": "no",
+          "popDetails": "",
+          "previousImplant": "no",
+          "implantDetails": "",
+          "previousInjection": "no",
+          "injectionDetails": "",
+          "previousIUD": "no",
+          "iudDetails": "",
+          "previousIUS": "no",
+          "iusDetails": "",
+          "previousPatchRing": "no",
+          "reasonForChange": "",
+          "adverseEffects": ""
+        },
+        "medicalHistory": {
+          "migraine": "no",
+          "migraineWithAura": "",
+          "migraineFrequency": "",
+          "breastCancer": "no",
+          "cervicalCancer": "no",
+          "liverDisease": "no",
+          "gallbladderDisease": "no",
+          "inflammatoryBowelDisease": "no",
+          "sle": "no",
+          "sleAntiphospholipid": "",
+          "epilepsy": "no",
+          "diabetes": "no",
+          "diabetesComplications": "",
+          "sti": "no",
+          "stiDetails": "",
+          "pid": "no"
+        },
+        "cardiovascularRisk": {
+          "hypertension": "no",
+          "systolicBP": 116,
+          "diastolicBP": 72,
+          "bpControlled": "",
+          "ischaemicHeartDisease": "no",
+          "strokeHistory": "no",
+          "valvularHeartDisease": "no",
+          "valvularComplications": "",
+          "hyperlipidaemia": "no",
+          "familyHistoryVTE": "no",
+          "familyHistoryCVD": "no",
+          "familyCVDDetails": ""
+        },
+        "thromboembolismRisk": {
+          "previousDVT": "no",
+          "dvtDetails": "",
+          "previousPE": "no",
+          "peDetails": "",
+          "knownThrombophilia": "no",
+          "thrombophiliaType": "",
+          "immobilityRisk": "no",
+          "immobilityDetails": "",
+          "recentMajorSurgery": "no",
+          "surgeryDetails": "",
+          "longHaulTravel": "no"
+        },
+        "currentMedications": {
+          "enzymeInducingDrugs": "no",
+          "enzymeInducingDetails": "",
+          "anticoagulants": "no",
+          "anticoagulantDetails": "",
+          "antiepileptics": "no",
+          "antiepilepticDetails": "",
+          "antiretrovirals": "no",
+          "antiretroviralDetails": "",
+          "antibiotics": "no",
+          "antibioticDetails": "",
+          "ssriSnri": "no",
+          "ssriSnriDetails": "",
+          "herbalRemedies": "no",
+          "herbalDetails": "",
+          "otherMedications": "",
+          "drugAllergies": "no",
+          "drugAllergyDetails": ""
+        },
+        "lifestyleAssessment": {
+          "smoking": "current",
+          "cigarettesPerDay": 20,
+          "ageOver35Smoker": "yes",
+          "alcohol": "occasional",
+          "alcoholUnitsPerWeek": 4,
+          "recreationalDrugUse": "no",
+          "recreationalDrugDetails": "",
+          "exerciseFrequency": "regular",
+          "sexualActivity": "yes",
+          "numberOfPartners": "1"
+        },
+        "contraceptivePreferences": {
+          "preferredMethod": "coc",
+          "hormonalAcceptable": "yes",
+          "longActingAcceptable": "yes",
+          "dailyPillAcceptable": "yes",
+          "intrauterineAcceptable": "yes",
+          "fertilityPlans": "not-now",
+          "breastfeeding": "no",
+          "postpartumWeeks": null,
+          "concerns": ""
+        },
+        "clinicalRecommendation": {
+          "clinicalNotes": ""
+        }
+      },
+      "expected": {
+        "methodMEC": {
+          "coc": 4,
+          "pop": 2,
+          "implant": 2,
+          "injection": 3,
+          "iud": 1,
+          "ius": 2
+        },
+        "methodStatus": {
+          "coc": "final",
+          "pop": "final",
+          "implant": "final",
+          "injection": "final",
+          "iud": "final",
+          "ius": "final"
+        },
+        "overallRisk": "critical",
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "MEC-AGE40-2",
+            "category": "Age",
+            "description": "Aged 40 to 45",
+            "mecCategory": 2,
+            "affectedMethods": [
+              "coc"
+            ]
+          },
+          {
+            "id": "MEC-SMK35HV-4",
+            "category": "Smoking",
+            "description": "Aged 35 or over, smoking 15 or more cigarettes a day",
+            "mecCategory": 4,
+            "affectedMethods": [
+              "coc"
+            ]
+          },
+          {
+            "id": "MEC-BMI35-3",
+            "category": "BMI",
+            "description": "BMI 35 or over",
+            "mecCategory": 3,
+            "affectedMethods": [
+              "coc"
+            ]
+          },
+          {
+            "id": "MEC-CVDMULT-3",
+            "category": "Cardiovascular",
+            "description": "More than one risk factor for cardiovascular disease (smoking, diabetes, hypertension, obesity, high cholesterol)",
+            "mecCategory": 3,
+            "affectedMethods": [
+              "coc",
+              "injection"
+            ]
+          },
+          {
+            "id": "MEC-CVDMULT-2",
+            "category": "Cardiovascular",
+            "description": "More than one risk factor for cardiovascular disease (smoking, diabetes, hypertension, obesity, high cholesterol)",
+            "mecCategory": 2,
+            "affectedMethods": [
+              "pop",
+              "implant",
+              "ius"
+            ]
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-SMOKE-001",
+            "category": "Smoking",
+            "message": "Age 40, heavy smoker (20 cigs/day) - CHC CONTRAINDICATED",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-BMI-001",
+            "category": "BMI",
+            "message": "BMI 36.2 - CHC is UK MEC 3",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered",
+      "description": "Medical, heart and clot history not answered. BMI 31 makes combined hormonal contraception at least category 2; every category 1 is withheld.",
+      "state": {
+        "demographics": {
+          "firstName": "Nina",
+          "lastName": "Osei",
+          "dateOfBirth": "1998-04-21",
+          "sex": "female",
+          "weight": 84,
+          "height": 164.5,
+          "bmi": 31
+        },
+        "menstrualHistory": {
+          "menarcheAge": 13,
+          "cycleRegularity": "regular",
+          "cycleLengthDays": 28,
+          "periodDurationDays": 5,
+          "flowHeaviness": "moderate",
+          "intermenstrualBleeding": "no",
+          "postcoitalBleeding": "no",
+          "dysmenorrhoea": "mild",
+          "lastMenstrualPeriod": "2025-05-20",
+          "amenorrhoea": "no",
+          "amenorrhoeaDurationMonths": null
+        },
+        "contraceptiveHistory": {
+          "previousContraception": "yes",
+          "previousCOC": "yes",
+          "cocDetails": "",
+          "previousPOP": "no",
+          "popDetails": "",
+          "previousImplant": "no",
+          "implantDetails": "",
+          "previousInjection": "no",
+          "injectionDetails": "",
+          "previousIUD": "no",
+          "iudDetails": "",
+          "previousIUS": "no",
+          "iusDetails": "",
+          "previousPatchRing": "no",
+          "reasonForChange": "",
+          "adverseEffects": ""
+        },
+        "medicalHistory": {
+          "migraine": "",
+          "migraineWithAura": "",
+          "migraineFrequency": "",
+          "breastCancer": "",
+          "cervicalCancer": "",
+          "liverDisease": "",
+          "gallbladderDisease": "",
+          "inflammatoryBowelDisease": "",
+          "sle": "",
+          "sleAntiphospholipid": "",
+          "epilepsy": "",
+          "diabetes": "",
+          "diabetesComplications": "",
+          "sti": "",
+          "stiDetails": "",
+          "pid": ""
+        },
+        "cardiovascularRisk": {
+          "hypertension": "",
+          "systolicBP": null,
+          "diastolicBP": null,
+          "bpControlled": "",
+          "ischaemicHeartDisease": "",
+          "strokeHistory": "",
+          "valvularHeartDisease": "",
+          "valvularComplications": "",
+          "hyperlipidaemia": "",
+          "familyHistoryVTE": "",
+          "familyHistoryCVD": "",
+          "familyCVDDetails": ""
+        },
+        "thromboembolismRisk": {
+          "previousDVT": "",
+          "dvtDetails": "",
+          "previousPE": "",
+          "peDetails": "",
+          "knownThrombophilia": "",
+          "thrombophiliaType": "",
+          "immobilityRisk": "",
+          "immobilityDetails": "",
+          "recentMajorSurgery": "",
+          "surgeryDetails": "",
+          "longHaulTravel": ""
+        },
+        "currentMedications": {
+          "enzymeInducingDrugs": "no",
+          "enzymeInducingDetails": "",
+          "anticoagulants": "no",
+          "anticoagulantDetails": "",
+          "antiepileptics": "no",
+          "antiepilepticDetails": "",
+          "antiretrovirals": "no",
+          "antiretroviralDetails": "",
+          "antibiotics": "no",
+          "antibioticDetails": "",
+          "ssriSnri": "no",
+          "ssriSnriDetails": "",
+          "herbalRemedies": "no",
+          "herbalDetails": "",
+          "otherMedications": "",
+          "drugAllergies": "no",
+          "drugAllergyDetails": ""
+        },
+        "lifestyleAssessment": {
+          "smoking": "never",
+          "cigarettesPerDay": null,
+          "ageOver35Smoker": "no",
+          "alcohol": "occasional",
+          "alcoholUnitsPerWeek": 4,
+          "recreationalDrugUse": "no",
+          "recreationalDrugDetails": "",
+          "exerciseFrequency": "regular",
+          "sexualActivity": "yes",
+          "numberOfPartners": "1"
+        },
+        "contraceptivePreferences": {
+          "preferredMethod": "coc",
+          "hormonalAcceptable": "yes",
+          "longActingAcceptable": "yes",
+          "dailyPillAcceptable": "yes",
+          "intrauterineAcceptable": "yes",
+          "fertilityPlans": "not-now",
+          "breastfeeding": "no",
+          "postpartumWeeks": null,
+          "concerns": ""
+        },
+        "clinicalRecommendation": {
+          "clinicalNotes": ""
+        }
+      },
+      "expected": {
+        "methodMEC": {
+          "coc": 2,
+          "pop": null,
+          "implant": null,
+          "injection": null,
+          "iud": null,
+          "ius": null
+        },
+        "methodStatus": {
+          "coc": "at-least",
+          "pop": "incomplete",
+          "implant": "incomplete",
+          "injection": "incomplete",
+          "iud": "incomplete",
+          "ius": "incomplete"
+        },
+        "overallRisk": "moderate",
+        "provisional": true,
+        "missingItems": [
+          "Migraine",
+          "Breast cancer",
+          "Cervical cancer",
+          "Liver disease",
+          "Gallbladder disease",
+          "Inflammatory bowel disease",
+          "Systemic lupus erythematosus",
+          "Diabetes",
+          "Sexually transmitted infection",
+          "Hypertension",
+          "Blood pressure",
+          "Ischaemic heart disease",
+          "Stroke or TIA",
+          "Valvular heart disease",
+          "High cholesterol",
+          "Family history of venous thromboembolism",
+          "Previous deep vein thrombosis",
+          "Previous pulmonary embolism",
+          "Thrombophilia",
+          "Prolonged immobility",
+          "Recent major surgery"
+        ],
+        "firedRules": [
+          {
+            "id": "MEC-BMI30-2",
+            "category": "BMI",
+            "description": "BMI 30 to 34.9",
+            "mecCategory": 2,
+            "affectedMethods": [
+              "coc"
+            ]
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete assessment",
+            "message": "UK MEC categories not final. Not answered (21): Migraine; Breast cancer; Cervical cancer; Liver disease; Gallbladder disease; Inflammatory bowel disease; Systemic lupus erythematosus; Diabetes; Sexually transmitted infection; Hypertension; Blood pressure; Ischaemic heart disease; Stroke or TIA; Valvular heart disease; High cholesterol; Family history of venous thromboembolism; Previous deep vein thrombosis; Previous pulmonary embolism; Thrombophilia; Prolonged immobility; Recent major surgery",
+            "priority": "medium"
           }
         ]
       }

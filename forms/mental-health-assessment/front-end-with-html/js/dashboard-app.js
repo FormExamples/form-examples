@@ -19,7 +19,7 @@ let patients = [];
 const filters = {
   search: '',
   risk: '',
-  phq9: '',     // '', 'minimal', 'mild', 'moderate', 'moderately-severe', 'severe'
+  phq9: '',     // '', 'minimal', 'mild', 'moderate', 'moderately-severe', 'severe', 'incomplete'
   allergy: '',  // '', 'yes', 'no'
   incident: ''  // '', 'yes', 'no'
 };
@@ -70,6 +70,7 @@ function esc(s) {
  * dashboard's `phq9Severity()` helper exactly.
  */
 function phq9Severity(score) {
+  if (score === null) return 'incomplete';
   if (score <= 4) return 'minimal';
   if (score <= 9) return 'mild';
   if (score <= 14) return 'moderate';
@@ -85,7 +86,7 @@ function phq9SeverityLabel(severity) {
     case 'moderate':          return 'Moderate';
     case 'moderately-severe': return 'Mod. Severe';
     case 'severe':            return 'Severe';
-    default:                  return '';
+    default:                  return 'Incomplete';
   }
 }
 
@@ -165,7 +166,7 @@ function compareRows(a, b) {
   }
 
   if (key === 'phq9Score' || key === 'gad7Score') {
-    return ((av ?? 0) - (bv ?? 0)) * dir;
+    return ((av ?? -1) - (bv ?? -1)) * dir;
   }
 
   // Default: string compare (nhsNumber, patientName)
@@ -247,10 +248,10 @@ function renderTableBody() {
       <td>${esc(row.nhsNumber)}</td>
       <td>${esc(row.patientName)}</td>
       <td>
-        <span class="score-cell severity-${esc(severity)}">${esc(row.phq9Score)}/27</span>
+        <span class="score-cell severity-${esc(severity)}">${row.phq9Score === null ? 'No total' : `${esc(row.phq9Score)}/27`}</span>
         <span class="score-severity">${esc(severityLabel)}</span>
       </td>
-      <td><span class="score-cell">${esc(row.gad7Score)}/21</span></td>
+      <td><span class="score-cell">${row.gad7Score === null ? 'No total' : `${esc(row.gad7Score)}/21`}</span></td>
       <td><span class="risk-badge ${riskClass(row.riskLevel)}">${esc(row.riskLevel)}</span></td>
       <td>
         <span class="flag-badge ${row.allergyFlag ? 'flag-yes' : 'flag-no'}">

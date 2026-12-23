@@ -1,3 +1,5 @@
+import type { RebaResult, RebaRiskLevel } from './types';
+
 /** Calculate age from date of birth string. */
 export function calculateAge(dob: string): number | null {
   if (!dob) return null;
@@ -13,7 +15,7 @@ export function calculateAge(dob: string): number | null {
 }
 
 /** REBA risk level label. */
-export function rebaRiskLevel(score: number): string {
+export function rebaRiskLevel(score: number): RebaRiskLevel {
   if (score <= 1) return 'Negligible risk';
   if (score <= 3) return 'Low risk';
   if (score <= 7) return 'Medium risk';
@@ -21,26 +23,52 @@ export function rebaRiskLevel(score: number): string {
   return 'Very high risk';
 }
 
-/** REBA score label with risk level. */
-export function rebaScoreLabel(score: number): string {
-  const risk = rebaRiskLevel(score);
-  return `REBA ${score} - ${risk}`;
+/** Heading for a result: the score and level, "At least" while provisional, or "Incomplete". */
+export function rebaResultLabel(result: RebaResult): string {
+  if (result.riskLevel === '') return 'Incomplete';
+  if (result.provisional) return `At least REBA ${result.minimumScore} - ${result.riskLevel}`;
+  return `REBA ${result.rebaScore} - ${result.riskLevel}`;
 }
 
-/** REBA score colour class (Lily token utilities). */
-export function rebaScoreColor(score: number): string {
-  if (score <= 1) return 'bg-success text-success-content border-success';
-  if (score <= 3) return 'bg-info text-info-content border-info';
-  if (score <= 7) return 'bg-warning text-warning-content border-warning';
-  if (score <= 10) return 'bg-warning text-warning-content border-warning';
-  return 'bg-error text-error-content border-error';
+/** What the result asks for, in the published action levels. */
+export function rebaResultAction(result: RebaResult): string {
+  const missing = `REBA inputs not recorded: ${result.missingItems.length} of 12`;
+  if (result.riskLevel === '') return `No risk level yet. ${missing}`;
+  const action = rebaActionLevel(result.riskLevel);
+  return result.provisional ? `${action}. Provisional. ${missing}` : action;
 }
 
-/** Action level description for a given REBA score. */
-export function rebaActionLevel(score: number): string {
-  if (score <= 1) return 'No action required';
-  if (score <= 3) return 'Action may be necessary';
-  if (score <= 7) return 'Action necessary';
-  if (score <= 10) return 'Action necessary soon';
-  return 'Immediate action required';
+/** Action level description for a given REBA risk level. */
+export function rebaActionLevel(riskLevel: string): string {
+  switch (riskLevel) {
+    case 'Negligible risk':
+      return 'No action required';
+    case 'Low risk':
+      return 'Action may be necessary';
+    case 'Medium risk':
+      return 'Action necessary';
+    case 'High risk':
+      return 'Action necessary soon';
+    case 'Very high risk':
+      return 'Immediate action required';
+    default:
+      return 'Incomplete';
+  }
+}
+
+/** REBA risk level colour class (Lily token utilities). */
+export function rebaRiskColor(riskLevel: string): string {
+  switch (riskLevel) {
+    case 'Negligible risk':
+      return 'bg-success text-success-content border-success';
+    case 'Low risk':
+      return 'bg-info text-info-content border-info';
+    case 'Medium risk':
+    case 'High risk':
+      return 'bg-warning text-warning-content border-warning';
+    case 'Very high risk':
+      return 'bg-error text-error-content border-error';
+    default:
+      return 'bg-base-200 text-base-content border-base-300';
+  }
 }

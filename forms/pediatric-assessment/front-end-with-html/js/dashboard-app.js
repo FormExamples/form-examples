@@ -230,7 +230,7 @@ function renderTableBody() {
       tr.classList.add('row-developmental-delay');
     }
 
-    const devLabel = devScreenLabels[row.devScreenResult] || row.devScreenResult;
+    const devLabel = devScreenLabels[row.devScreenResult] || row.devScreenResult || 'Incomplete';
 
     tr.innerHTML = `
       <td>${esc(row.nhsNumber)}</td>

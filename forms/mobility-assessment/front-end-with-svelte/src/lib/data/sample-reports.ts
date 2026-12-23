@@ -15,7 +15,7 @@ export interface DashboardRow {
   id: string;
   patientName: string;
   assessedDate: string;
-  tinettiTotal: number;
+  tinettiTotal: number | null;
   fallRisk: string;
   tugSeconds: number | null;
   fallsLastYear: number | null;
@@ -57,7 +57,9 @@ function lowRisk(): AssessmentData {
   d.gaitAssessment = {
     initiationOfGait: 1,
     stepLength: 1,
+    leftStepLength: 1,
     stepHeight: 1,
+    leftStepHeight: 1,
     stepSymmetry: 1,
     stepContinuity: 1,
     path: 2,
@@ -124,7 +126,9 @@ function moderateRisk(): AssessmentData {
   d.gaitAssessment = {
     initiationOfGait: 1,
     stepLength: 1,
+    leftStepLength: 1,
     stepHeight: 1,
+    leftStepHeight: 1,
     stepSymmetry: 1,
     stepContinuity: 1,
     path: 1,
@@ -209,7 +213,9 @@ function highRisk(): AssessmentData {
   d.gaitAssessment = {
     initiationOfGait: 0,
     stepLength: 0,
+    leftStepLength: 0,
     stepHeight: 0,
+    leftStepHeight: 0,
     stepSymmetry: 1,
     stepContinuity: 0,
     path: 1,
@@ -297,7 +303,9 @@ function severe(): AssessmentData {
   d.gaitAssessment = {
     initiationOfGait: 0,
     stepLength: 0,
+    leftStepLength: 0,
     stepHeight: 0,
+    leftStepHeight: 0,
     stepSymmetry: 0,
     stepContinuity: 0,
     path: 0,

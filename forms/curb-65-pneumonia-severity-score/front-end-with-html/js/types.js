@@ -15,10 +15,10 @@
  * @typedef {'primary-care' | 'emergency-department' | 'acute-medical-unit' | 'ward' | 'community' | 'other' | ''} CareSetting
  * @typedef {'female' | 'male' | 'intersex' | 'unknown' | ''} Sex
  * @typedef {'yes' | 'no' | ''} YesNo
- * @typedef {'low' | 'intermediate' | 'high'} RiskBand
+ * @typedef {'low' | 'intermediate' | 'high' | ''} RiskBand
  * @typedef {'low' | 'intermediate' | 'high' | ''} OverrideBand
  * @typedef {'curb-65' | 'crb-65'} ScoreVariant
- * @typedef {'home-outpatient' | 'short-stay-supervised' | 'hospital-admission'} Disposition
+ * @typedef {'home-outpatient' | 'short-stay-supervised' | 'hospital-admission' | ''} Disposition
  * @typedef {'high' | 'medium' | 'low'} Priority
  */
 
@@ -121,18 +121,19 @@
 
 /**
  * @typedef {Object} GradingResult
- * @property {0 | 1} confusionScore
- * @property {0 | 1} ureaScore
- * @property {0 | 1} respiratoryRateScore
- * @property {0 | 1} bloodPressureScore
- * @property {0 | 1} ageScore
- * @property {0 | 1 | 2 | 3 | 4 | 5} curb65Score
+ * @property {0 | 1 | null} confusionScore  - null when not recorded, as for the other points
+ * @property {0 | 1 | null} ureaScore
+ * @property {0 | 1 | null} respiratoryRateScore
+ * @property {0 | 1 | null} bloodPressureScore
+ * @property {0 | 1 | null} ageScore
+ * @property {0 | 1 | 2 | 3 | 4 | 5 | null} curb65Score
  * @property {0 | 1 | 2 | 3 | 4 | null} crb65Score
- * @property {number} totalScore
+ * @property {number | null} totalScore  - null while withheld; a lower bound when `complete` is false
  * @property {ScoreVariant} scoreVariant
  * @property {RiskBand} riskBand
  * @property {Disposition} recommendedDisposition
  * @property {string} recommendedSetting
+ * @property {boolean} complete
  * @property {{confusion: boolean, urea: boolean, respiratoryRate: boolean, bloodPressure: boolean, ageOver65: boolean}} criteria
  * @property {FiredCriterion[]} firedCriteria
  * @property {FlaggedIssue[]} flaggedIssues
@@ -194,8 +195,23 @@ function riskBandLabel(band) {
     case 'low': return 'Low risk';
     case 'intermediate': return 'Intermediate risk';
     case 'high': return 'High risk';
-    default: return '';
+    default: return 'Incomplete';
   }
+}
+
+/** Total for display. While items are unanswered it is a lower bound, not a result. */
+function totalLabel(total, complete) {
+  if (total === null || total === undefined) return '—';
+  return complete ? String(total) : `At least ${total}`;
+}
+
+/** Band for display, marked provisional while items are unanswered. */
+function gradedBandLabel(band, complete) {
+  const label = riskBandLabel(band);
+  if (band === '' || complete) return label;
+  return band === 'high'
+    ? `${label} (provisional)`
+    : `At least ${label.charAt(0).toLowerCase()}${label.slice(1)} (provisional)`;
 }
 
 /** CSS class hint for the risk-band badge (reuses the shared risk palette). */
@@ -223,7 +239,7 @@ function dispositionLabel(disposition) {
     case 'home-outpatient': return 'Home / outpatient management';
     case 'short-stay-supervised': return 'Short-stay / hospital-supervised';
     case 'hospital-admission': return 'Hospital admission';
-    default: return '';
+    default: return 'Incomplete';
   }
 }
 
@@ -275,4 +291,4 @@ function priorityLabel(priority) {
   }
 }
 
-export { emptyAssessment, riskBandLabel, riskBandClass, scoreVariantLabel, dispositionLabel, clinicianRoleLabel, careSettingLabel, sexLabel, priorityLabel };
+export { emptyAssessment, riskBandLabel, totalLabel, gradedBandLabel, riskBandClass, scoreVariantLabel, dispositionLabel, clinicianRoleLabel, careSettingLabel, sexLabel, priorityLabel };

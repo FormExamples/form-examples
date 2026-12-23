@@ -369,17 +369,17 @@ COMMENT ON COLUMN parkland_formula_for_burns.parkland_formula_for_burns_grade.fi
 COMMENT ON COLUMN parkland_formula_for_burns.parkland_formula_for_burns_grade.next_16h_volume_ml IS
     'Next-16-hour phase volume in mL: half of the total 24-hour volume (null when the total is null).';
 COMMENT ON COLUMN parkland_formula_for_burns.parkland_formula_for_burns_grade.hours_since_injury IS
-    'Hours elapsed from time of injury to assessment, clamped at >= 0 (null when injury_at or assessed_at is missing).';
+    'Hours elapsed from time of injury to assessment (null when injury_at or assessed_at is missing, or the assessment is before the injury).';
 COMMENT ON COLUMN parkland_formula_for_burns.parkland_formula_for_burns_grade.remaining_first_8h_hours IS
-    'Hours remaining in the first-8-hour window from injury: max(8 - hours_since_injury, 0); defaults to 8 when hours_since_injury is unknown.';
+    'Hours remaining in the first-8-hour window from injury: max(8 - hours_since_injury, 0) (null when hours_since_injury is unknown).';
 COMMENT ON COLUMN parkland_formula_for_burns.parkland_formula_for_burns_grade.first_8h_rate_ml_h IS
-    'First-phase infusion rate in mL/hour: first_8h_volume_ml / remaining_first_8h_hours (null when overdue, i.e. the first-8-hour window has passed).';
+    'First-phase infusion rate in mL/hour: first_8h_volume_ml / remaining_first_8h_hours (null when the first-8-hour window has passed, or the time since injury is unknown).';
 COMMENT ON COLUMN parkland_formula_for_burns.parkland_formula_for_burns_grade.next_16h_rate_ml_h IS
     'Second-phase infusion rate in mL/hour: next_16h_volume_ml / 16 (null when the next-16-hour volume is null).';
 COMMENT ON COLUMN parkland_formula_for_burns.parkland_formula_for_burns_grade.urine_output_target_min_ml_h IS
-    'Lower urine-output titration target in mL/hour: 0.5 x weight_kg (null when weight is missing).';
+    'Lower urine-output titration target in mL/hour: adult 0.5 x weight_kg, child 1.0 x weight_kg (null when weight or age band is missing).';
 COMMENT ON COLUMN parkland_formula_for_burns.parkland_formula_for_burns_grade.urine_output_target_max_ml_h IS
-    'Upper urine-output titration target in mL/hour: 1.0 x weight_kg (null when weight is missing).';
+    'Upper urine-output titration target in mL/hour: 1.0 x weight_kg (null when weight or age band is missing).';
 COMMENT ON COLUMN parkland_formula_for_burns.parkland_formula_for_burns_grade.graded_at IS
     'Timestamp when the engine last computed the result.';
 

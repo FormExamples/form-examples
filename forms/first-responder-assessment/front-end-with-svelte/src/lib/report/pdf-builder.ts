@@ -1,12 +1,6 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
-import {
-  competencyLabel,
-  fitnessDecisionLabel,
-  riskLevelLabel,
-  bmiCategory,
-  calculateAge
-} from '#lib/engine/utils.js';
+import { competencyLabel, overallDisplay, bmiCategory, calculateAge } from '#lib/engine/utils.js';
 
 const DOMAIN_NAMES: Record<string, string> = {
   physicalFitness: 'Physical fitness',
@@ -44,14 +38,14 @@ export function buildPdfDocument(
     content: [
       // Title & fitness decision
       {
-        text: `Fitness decision: ${fitnessDecisionLabel(result.overallFitness)}`,
+        text: `Fitness decision: ${overallDisplay(result).fitness}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: `Overall competency: ${competencyLabel(result.overallCompetency)}  ·  ${riskLevelLabel(result.overallRisk)}`,
+        text: `Overall competency: ${overallDisplay(result).competency}  ·  Risk: ${overallDisplay(result).risk}`,
         fontSize: 12,
         alignment: 'center',
         color: '#4b5563',

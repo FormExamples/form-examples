@@ -79,6 +79,7 @@
       "expected": {
         "status": "complete",
         "riskLevel": "none",
+        "provisional": false,
         "completenessPercent": 100,
         "domainStatuses": [
           {
@@ -252,6 +253,7 @@
       "expected": {
         "status": "complete",
         "riskLevel": "moderate",
+        "provisional": false,
         "completenessPercent": 100,
         "domainStatuses": [
           {
@@ -433,6 +435,7 @@
       "expected": {
         "status": "complete",
         "riskLevel": "high",
+        "provisional": false,
         "completenessPercent": 100,
         "domainStatuses": [
           {
@@ -548,6 +551,188 @@
             "priority": "low",
             "description": "Psychomotor agitation observed",
             "suggestedAction": "Use de-escalation, ensure staff and patient safety, and monitor for escalation."
+          }
+        ]
+      }
+    },
+    {
+      "name": "risk-questions-not-asked",
+      "description": "Every ASEPTIC domain has a finding, but suicidal ideation, homicidal ideation, self-harm and command hallucinations were not asked — expect the risk level withheld, not none.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr A Fielding",
+          "clinicianRole": "psychiatrist",
+          "assessedAt": "2025-06-03T10:00",
+          "careSetting": "liaison",
+          "assessmentReason": "Seen briefly on the ward; interview ended early."
+        },
+        "identification": {
+          "patientIdentifier": "MSE-1004",
+          "ageBand": "40-64",
+          "sex": "female"
+        },
+        "appearance": {
+          "appearanceGrooming": "well-groomed",
+          "appearanceEyeContact": "appropriate",
+          "appearanceRapport": "good",
+          "appearancePsychomotor": "normal",
+          "appearanceAbnormalMovements": "none",
+          "appearanceNotes": "Calm and cooperative."
+        },
+        "speech": {
+          "speechRate": "normal",
+          "speechVolume": "normal",
+          "speechQuantity": "normal",
+          "speechFluency": "fluent",
+          "speechNotes": ""
+        },
+        "emotion": {
+          "moodSubjective": "\"pretty good\"",
+          "moodDescriptor": "euthymic",
+          "affectRange": "full",
+          "affectCongruence": "congruent",
+          "affectReactivity": "reactive",
+          "emotionNotes": ""
+        },
+        "perception": {
+          "hallucinationsPresent": "",
+          "commandHallucinations": "",
+          "illusions": "no",
+          "depersonalisation": "no",
+          "derealisation": "no",
+          "perceptionNotes": ""
+        },
+        "thought": {
+          "thoughtForm": "linear",
+          "delusions": "none",
+          "obsessions": "no",
+          "suicidalIdeation": "",
+          "homicidalIdeation": "",
+          "selfHarmThoughts": "",
+          "thoughtNotes": "Interview ended before risk questions were asked."
+        },
+        "insight": {
+          "insightLevel": "good",
+          "treatmentUnderstanding": "understands",
+          "judgement": "intact",
+          "insightNotes": ""
+        },
+        "cognition": {
+          "orientation": "oriented",
+          "attention": "intact",
+          "memory": "intact",
+          "cognitiveImpression": "normal",
+          "cognitionNotes": ""
+        },
+        "summary": {
+          "clinicalFormulation": ""
+        }
+      },
+      "expected": {
+        "status": "complete",
+        "riskLevel": "",
+        "provisional": false,
+        "completenessPercent": 100,
+        "domainStatuses": [
+          {
+            "domain": "appearance-behaviour",
+            "label": "Appearance and behaviour",
+            "documented": true
+          },
+          {
+            "domain": "speech",
+            "label": "Speech",
+            "documented": true
+          },
+          {
+            "domain": "emotion",
+            "label": "Emotion (mood and affect)",
+            "documented": true
+          },
+          {
+            "domain": "perception",
+            "label": "Perception",
+            "documented": true
+          },
+          {
+            "domain": "thought",
+            "label": "Thought (form and content)",
+            "documented": true
+          },
+          {
+            "domain": "insight",
+            "label": "Insight and judgement",
+            "documented": true
+          },
+          {
+            "domain": "cognition",
+            "label": "Cognition",
+            "documented": true
+          }
+        ],
+        "firedRules": [
+          {
+            "id": "R-DOMAIN-01-APPEARANCE-BEHAVIOUR",
+            "domain": "appearance-behaviour",
+            "category": "domain-documentation",
+            "description": "Appearance and behaviour domain documented (at least one finding recorded)"
+          },
+          {
+            "id": "R-DOMAIN-02-SPEECH",
+            "domain": "speech",
+            "category": "domain-documentation",
+            "description": "Speech domain documented (at least one finding recorded)"
+          },
+          {
+            "id": "R-DOMAIN-03-EMOTION",
+            "domain": "emotion",
+            "category": "domain-documentation",
+            "description": "Emotion (mood and affect) domain documented (at least one finding recorded)"
+          },
+          {
+            "id": "R-DOMAIN-04-PERCEPTION",
+            "domain": "perception",
+            "category": "domain-documentation",
+            "description": "Perception domain documented (at least one finding recorded)"
+          },
+          {
+            "id": "R-DOMAIN-05-THOUGHT",
+            "domain": "thought",
+            "category": "domain-documentation",
+            "description": "Thought (form and content) domain documented (at least one finding recorded)"
+          },
+          {
+            "id": "R-DOMAIN-06-INSIGHT",
+            "domain": "insight",
+            "category": "domain-documentation",
+            "description": "Insight and judgement domain documented (at least one finding recorded)"
+          },
+          {
+            "id": "R-DOMAIN-07-COGNITION",
+            "domain": "cognition",
+            "category": "domain-documentation",
+            "description": "Cognition domain documented (at least one finding recorded)"
+          },
+          {
+            "id": "R-COMPLETENESS-01",
+            "domain": "completeness",
+            "category": "completeness",
+            "description": "All 7 ASEPTIC domains documented — examination complete (100%)"
+          },
+          {
+            "id": "R-RISK-01",
+            "domain": "risk",
+            "category": "risk",
+            "description": "Risk level withheld — the examination has unanswered safety questions or domains"
+          }
+        ],
+        "flags": [
+          {
+            "id": "F-INCOMPLETE-002",
+            "category": "incomplete",
+            "priority": "moderate",
+            "description": "Safety questions not answered: suicidal ideation, homicidal ideation, self-harm thoughts, command hallucinations",
+            "suggestedAction": "Ask and record these before relying on the risk indicator; no reassuring level is given until then."
           }
         ]
       }

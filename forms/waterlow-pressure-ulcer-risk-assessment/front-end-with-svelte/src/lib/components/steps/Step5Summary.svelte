@@ -1,7 +1,12 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateWaterlowGrade } from '#lib/engine/waterlow-grader.js';
-  import { riskBandLabel, riskBandColor, preventionActionLabel } from '#lib/engine/utils.js';
+  import {
+    riskBandLabel,
+    riskBandColor,
+    preventionActionLabel,
+    scoreLabel
+  } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -18,13 +23,13 @@
 
   <Field label="Live Waterlow score">
     <span class="inline-flex flex-wrap items-center gap-3">
-      <strong class="text-lg text-base-content">{grade.waterlowScore}</strong>
+      <strong class="text-lg text-base-content">{scoreLabel(grade)}</strong>
       <span
         class="inline-block rounded-full border px-3 py-1 text-sm font-bold {riskBandColor(
           grade.riskBand
         )}"
       >
-        {riskBandLabel(grade.riskBand)}
+        {riskBandLabel(grade.riskBand, grade.provisional)}
       </span>
     </span>
   </Field>

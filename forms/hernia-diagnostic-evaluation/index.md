@@ -45,7 +45,7 @@ referral trigger into the pre-operative assessment forms.
   / umbilical / epigastric / incisional / paraumbilical / spigelian / other);
   for inguinal hernias, the European Hernia Society (EHS) subtype (direct /
   indirect / pantaloon / uncertain); laterality (left / right / bilateral);
-  EHS size grade (1 for less than 2 cm, 2 for 2–4 cm, 3 for more than 4 cm);
+  size grade (1 for less than 2 cm, 2 for 2–4 cm, 3 for more than 4 cm);
   reducibility status (reducible / irreducible / incarcerated).
 
 - **Primary output — urgency band.** No single validated numeric instrument
@@ -56,7 +56,7 @@ referral trigger into the pre-operative assessment forms.
   | Urgency band | Condition |
   | --- | --- |
   | `routine` | Reducible and asymptomatic, or mildly symptomatic, with a normal examination |
-  | `soon` | Reducible but symptomatic (pain score above 4/10), or European Hernia Society size grade 3 |
+  | `soon` | Reducible but symptomatic (pain score above 4/10), or size grade 3 |
   | `urgent` | Irreducible or incarcerated, with no red-flag symptoms |
   | `emergency` | Any red-flag symptom is positive, or an incarcerated hernia with any red flag |
 
@@ -79,7 +79,7 @@ Completed in order on a single continuous single-page wizard.
 | 6 | Palpation & cough impulse | palpable mass, cough impulse positive, tenderness, size in cm |
 | 7 | Reducibility assessment | reducible / irreducible / incarcerated, and whether it reduces spontaneously, with manual pressure, or not at all |
 | 8 | Red-flag / emergency symptom screen | severe pain, vomiting, fever, absolute constipation, erythema or discolouration, a previously reducible hernia now irreducible, tachycardia — **drives the computed urgency band** |
-| 9 | Clinical classification | hernia type; for inguinal, the EHS subtype (direct / indirect / pantaloon / uncertain); laterality; EHS size grade |
+| 9 | Clinical classification | hernia type; for inguinal, the EHS subtype (direct / indirect / pantaloon / uncertain); laterality; size grade |
 | 10 | Imaging | ultrasound, CT, and MRI performed and findings; imaging indication |
 | 11 | Differential diagnosis considered | lipoma, lymphadenopathy, hydrocele, undescended testis, femoral aneurysm, abscess, other |
 | 12 | Functional impact | pain interfering with work or activity, functional impact scale 0–10, activity limitation |

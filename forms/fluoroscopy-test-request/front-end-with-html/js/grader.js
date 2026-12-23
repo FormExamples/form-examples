@@ -1,6 +1,7 @@
 import { detectFlags } from './flags.js';
 import { scoreAppropriateness, scoreCompleteness, scoreRadiationDose, scoreSafety, scoreTriage } from './rules.js';
 import { isBariumStudy } from './types.js';
+import { screenBand, unansweredFlag, unansweredQuestions } from './unanswered.js';
 
 // Four-axis grader for the Fluoroscopy Test Request.
 //
@@ -65,7 +66,9 @@ function calculateGrade(data) {
 
   // Axis B — safety band.
   const safety = scoreSafety(data);
-  for (const r of safety.firedRules) firedRules.push(r);
+  const missing = unansweredQuestions(data);
+  const screen = screenBand(safety.band, safety.firedRules, missing);
+  for (const r of screen.firedRules) firedRules.push(r);
 
   // Axis C — completeness.
   const completeness = scoreCompleteness(data);
@@ -79,21 +82,28 @@ function calculateGrade(data) {
     data.request.primaryIndication === 'suspected-perforation' &&
     isBariumStudy(data.request.studyType);
 
-  const recommendation = deriveRecommendation(
+  const derived = deriveRecommendation(
     appr.band,
-    safety.band,
+    screen.band,
     completeness.percent,
     suspectedPerforationBarium
   );
+  // An unanswered question is the referrer's to answer, so nothing open is accepted.
+  const open = screen.band === '' && missing.length > 0;
+  const unscored = appr.band === '';
+  const recommendation =
+    derived === 'accept' && (open || screen.provisional || unscored) ? 'query-referrer' : derived;
 
   const flags = detectFlags(data, {
     radiationDoseBand: dose.band
   });
+  if (missing.length > 0) flags.push(unansweredFlag(missing));
 
   return {
     appropriatenessScore: appr.score,
     appropriatenessBand: appr.band,
-    safetyBand: safety.band,
+    safetyBand: screen.band,
+    provisional: screen.provisional,
     radiationDoseBand: dose.band,
     completenessPercent: completeness.percent,
     triageTier: triage.tier,

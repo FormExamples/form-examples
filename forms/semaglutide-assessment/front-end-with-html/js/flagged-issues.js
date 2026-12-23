@@ -1,3 +1,4 @@
+import { unansweredEligibilityItems } from './eligibility-rules.js';
 import { calculateAge, calculateBMI } from './types.js';
 
 // Flagged-issue detection. Independent of eligibility status, this module
@@ -211,6 +212,16 @@ function detectAdditionalFlags(data) {
       id: 'FLAG-BARI-001',
       category: 'Surgical History',
       message: 'Previous bariatric surgery - altered GI anatomy may affect semaglutide absorption and tolerability',
+      priority: 'medium'
+    });
+  }
+
+  const unanswered = unansweredEligibilityItems(data);
+  if (unanswered.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Completeness',
+      message: `Not yet answered: ${unanswered.join(', ')}. "Eligible" is not given until these are answered.`,
       priority: 'medium'
     });
   }

@@ -53,7 +53,8 @@ and [`spec/index.md`](./spec/index.md) for the living domain spec.
   gradeNote(note: InpatientClinicalNote): {
     status: 'complete' | 'partial' | 'incomplete';
     completenessPercent: number;        // 0..100 over required components
-    acuityBand: 'stable' | 'watch' | 'escalate' | 'critical';
+    acuityBand: 'stable' | 'watch' | 'escalate' | 'critical' | ''; // '' = incomplete
+    acuityProvisional: boolean;         // the band could still rise
     news2Total: number | null;
     documentedComponents: ComponentKey[];
     requiredComponents: ComponentKey[]; // varies by note type
@@ -76,8 +77,8 @@ and [`spec/index.md`](./spec/index.md) for the living domain spec.
 
 ## Acuity engine
 
-- **Algorithm:** max-band — the worst finding sets the band; `stable` is the
-  default when no rule fires. The band never falls below a fired rule's band.
+- **Algorithm:** max-band — the worst finding sets the band; `stable` is
+  withheld until every scored item is recorded (spec §5.3). The band never falls below a fired rule's band.
 - **NEWS2:** entered directly, or derived from the seven RCP 2017 parameters
   when all are present. A derived total never silently overwrites an entered
   one; the entered value wins and the derived value is reported alongside it.

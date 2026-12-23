@@ -40,6 +40,7 @@ function routineRequest(): BronchoscopyRequest {
   r.procedural.sedation = 'conscious';
   r.triage.urgency = 'routine';
   r.triage.setting = 'day-case';
+  r.procedural.screenComplete = true;
   return r;
 }
 
@@ -77,6 +78,7 @@ function cancerPathwayRequest(): BronchoscopyRequest {
   r.procedural.sedation = 'conscious';
   r.triage.urgency = 'two-week-wait';
   r.triage.setting = 'outpatient';
+  r.procedural.screenComplete = true;
   return r;
 }
 
@@ -118,6 +120,7 @@ function emergencyHaemoptysisRequest(): BronchoscopyRequest {
   r.procedural.haemodynamicallyUnstable = true;
   r.triage.urgency = 'urgent';
   r.triage.setting = 'inpatient';
+  r.procedural.screenComplete = true;
   return r;
 }
 

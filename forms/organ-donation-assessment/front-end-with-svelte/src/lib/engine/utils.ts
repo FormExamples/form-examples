@@ -54,8 +54,18 @@ export function eligibilityLabel(eligibility: Eligibility): string {
     case 'unsuitable':
       return 'Unsuitable';
     default:
-      return 'Not classified';
+      return 'Incomplete';
   }
+}
+
+/** Eligibility for display; "At best" while an unanswered question could lower it. */
+export function eligibilityDisplay(result: {
+  eligibility: Eligibility;
+  suggestedEligibility: Eligibility;
+  provisional: boolean;
+}): string {
+  const atBest = result.provisional && result.eligibility === result.suggestedEligibility;
+  return `${atBest ? 'At best ' : ''}${eligibilityLabel(result.eligibility)}`;
 }
 
 /** Eligibility colour class (Lily tokens). */
@@ -83,7 +93,14 @@ export function riskLevelLabel(risk: RiskLevel): string {
       return 'High Risk';
     case 'critical':
       return 'Critical Risk';
+    default:
+      return 'Incomplete';
   }
+}
+
+/** Risk level for display; "At least" while an unanswered question could raise it. */
+export function riskLevelDisplay(result: { riskLevel: RiskLevel; provisional: boolean }): string {
+  return `${result.provisional ? 'At least ' : ''}${riskLevelLabel(result.riskLevel)}`;
 }
 
 /** Risk level colour class (Lily tokens). */
@@ -97,6 +114,8 @@ export function riskLevelColor(risk: RiskLevel): string {
       return 'bg-warning text-warning-content border-warning';
     case 'critical':
       return 'bg-error text-error-content border-error';
+    default:
+      return 'bg-base-300 text-base-content border-base-300';
   }
 }
 

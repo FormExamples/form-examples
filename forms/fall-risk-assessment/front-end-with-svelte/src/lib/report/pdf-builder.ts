@@ -1,6 +1,6 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
-import { severityLabel, careSettingLabel, calculateAge } from '#lib/engine/utils.js';
+import { severityLabel, mfsScoreText, careSettingLabel, calculateAge } from '#lib/engine/utils.js';
 
 export function buildPdfDocument(
   data: AssessmentData,
@@ -29,14 +29,14 @@ export function buildPdfDocument(
     content: [
       // Title & severity
       {
-        text: `Morse Fall Scale: ${result.mfsScore} / 125`,
+        text: `Morse Fall Scale: ${mfsScoreText(result.mfsScore, result.partialScore)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: severityLabel(result.severity),
+        text: severityLabel(result.severity, result.provisional),
         fontSize: 14,
         alignment: 'center',
         color: '#4b5563',
@@ -128,7 +128,11 @@ export function buildPdfDocument(
                     { text: '', fontSize: 9 },
                     { text: '', fontSize: 9 },
                     { text: 'Total MFS', fontSize: 9, bold: true },
-                    { text: `${result.mfsScore} / 125`, fontSize: 9, bold: true }
+                    {
+                      text: `${mfsScoreText(result.mfsScore, result.partialScore)}`,
+                      fontSize: 9,
+                      bold: true
+                    }
                   ]
                 ]
               },

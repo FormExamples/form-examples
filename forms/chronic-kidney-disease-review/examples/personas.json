@@ -63,6 +63,7 @@
         "gfrCategory": "G2",
         "albuminuriaCategory": "A1",
         "kdigoRiskZone": "low",
+        "kdigoRiskZoneProvisional": false,
         "bloodPressureTarget": {
           "systolic": 140,
           "diastolic": 90
@@ -120,7 +121,7 @@
             "id": "R-BP-TARGET-01",
             "section": "bp-target",
             "category": "target-selection",
-            "description": "Blood-pressure target 140/90 mmHg (No qualifying comorbidity) — recorded blood pressure at target"
+            "description": "Blood-pressure target 140/90 mmHg (ACR below 70 mg/mmol) — recorded blood pressure at target"
           },
           {
             "id": "R-COMPLETENESS-01",
@@ -192,6 +193,7 @@
         "gfrCategory": "G3a",
         "albuminuriaCategory": "A1",
         "kdigoRiskZone": "moderate",
+        "kdigoRiskZoneProvisional": false,
         "bloodPressureTarget": {
           "systolic": 140,
           "diastolic": 90
@@ -249,7 +251,7 @@
             "id": "R-BP-TARGET-01",
             "section": "bp-target",
             "category": "target-selection",
-            "description": "Blood-pressure target 140/90 mmHg (No qualifying comorbidity) — recorded blood pressure at target"
+            "description": "Blood-pressure target 140/90 mmHg (ACR below 70 mg/mmol) — recorded blood pressure at target"
           },
           {
             "id": "R-COMPLETENESS-01",
@@ -262,8 +264,8 @@
       }
     },
     {
-      "name": "high-risk-diabetic-above-target",
-      "description": "G3a/A2 with type 2 diabetes — KDIGO high risk zone; the tighter 130/80 target applies because of diabetes, and the recorded blood pressure (135/85) is above it — uncontrolled blood pressure flag.",
+      "name": "high-risk-diabetic-at-target",
+      "description": "G3a/A2 with type 2 diabetes — KDIGO high risk zone. With an ACR below 70 the target is 140/90, diabetes or not (NICE NG203), so 135/85 is at target.",
       "state": {
         "context": {
           "clinicianName": "Dr Priya Nair",
@@ -321,11 +323,12 @@
         "gfrCategory": "G3a",
         "albuminuriaCategory": "A2",
         "kdigoRiskZone": "high",
+        "kdigoRiskZoneProvisional": false,
         "bloodPressureTarget": {
-          "systolic": 130,
-          "diastolic": 80
+          "systolic": 140,
+          "diastolic": 90
         },
-        "bloodPressureAtTarget": false,
+        "bloodPressureAtTarget": true,
         "reviewStatus": "complete",
         "completenessScore": 5,
         "componentStatuses": [
@@ -378,7 +381,7 @@
             "id": "R-BP-TARGET-01",
             "section": "bp-target",
             "category": "target-selection",
-            "description": "Blood-pressure target 130/80 mmHg (Diabetes with CKD) — recorded blood pressure above target"
+            "description": "Blood-pressure target 140/90 mmHg (ACR below 70 mg/mmol) — recorded blood pressure at target"
           },
           {
             "id": "R-COMPLETENESS-01",
@@ -387,15 +390,7 @@
             "description": "All 5 review bundle items documented — review complete"
           }
         ],
-        "flaggedIssues": [
-          {
-            "id": "F-UNCONTROLLED-BP-001",
-            "category": "uncontrolled-bp",
-            "priority": "medium",
-            "description": "Blood pressure is above the applicable CKD target",
-            "suggestedAction": "Optimise antihypertensive therapy (ACEi/ARB first line in CKD) and arrange follow-up per NICE NG203."
-          }
-        ]
+        "flaggedIssues": []
       }
     },
     {
@@ -458,9 +453,10 @@
         "gfrCategory": "G4",
         "albuminuriaCategory": "A2",
         "kdigoRiskZone": "very-high",
+        "kdigoRiskZoneProvisional": false,
         "bloodPressureTarget": {
-          "systolic": 130,
-          "diastolic": 80
+          "systolic": 140,
+          "diastolic": 90
         },
         "bloodPressureAtTarget": true,
         "reviewStatus": "complete",
@@ -515,7 +511,7 @@
             "id": "R-BP-TARGET-01",
             "section": "bp-target",
             "category": "target-selection",
-            "description": "Blood-pressure target 130/80 mmHg (Diabetes with CKD) — recorded blood pressure at target"
+            "description": "Blood-pressure target 140/90 mmHg (ACR below 70 mg/mmol) — recorded blood pressure at target"
           },
           {
             "id": "R-COMPLETENESS-01",
@@ -530,7 +526,7 @@
             "category": "very-high-risk-referral",
             "priority": "high",
             "description": "KDIGO risk zone is very high",
-            "suggestedAction": "Consider or arrange nephrology referral and increase monitoring frequency per NICE NG203."
+            "suggestedAction": "Consider or arrange nephrology referral and increase monitoring frequency."
           },
           {
             "id": "F-EGFR-REFERRAL-001",
@@ -543,7 +539,7 @@
             "id": "F-ANAEMIA-001",
             "category": "anaemia",
             "priority": "medium",
-            "description": "Haemoglobin 108 g/L is < 110",
+            "description": "Haemoglobin 108 g/L is 110 or below",
             "suggestedAction": "Assess iron status and exclude other causes; consider ESA therapy or renal referral for anaemia of CKD."
           }
         ]
@@ -609,6 +605,7 @@
         "gfrCategory": "G2",
         "albuminuriaCategory": "A3",
         "kdigoRiskZone": "high",
+        "kdigoRiskZoneProvisional": false,
         "bloodPressureTarget": {
           "systolic": 130,
           "diastolic": 80
@@ -666,7 +663,7 @@
             "id": "R-BP-TARGET-01",
             "section": "bp-target",
             "category": "target-selection",
-            "description": "Blood-pressure target 130/80 mmHg (ACR >= 70 mg/mmol) — recorded blood pressure at target"
+            "description": "Blood-pressure target 130/80 mmHg (ACR ≥ 70 mg/mmol) — recorded blood pressure at target"
           },
           {
             "id": "R-COMPLETENESS-01",
@@ -680,8 +677,8 @@
             "id": "F-ACR-REFERRAL-001",
             "category": "acr-referral",
             "priority": "high",
-            "description": "Urine ACR 80 mg/mmol is >= 70 (severe albuminuria)",
-            "suggestedAction": "Refer to nephrology for severe albuminuria (ACR >= 70) per NICE NG203."
+            "description": "Urine ACR 80 mg/mmol is ≥ 70 (severe albuminuria)",
+            "suggestedAction": "Refer to nephrology for severe albuminuria (ACR ≥ 70) per NICE NG203."
           }
         ]
       }
@@ -746,6 +743,7 @@
         "gfrCategory": "G3b",
         "albuminuriaCategory": "A2",
         "kdigoRiskZone": "very-high",
+        "kdigoRiskZoneProvisional": false,
         "bloodPressureTarget": {
           "systolic": 140,
           "diastolic": 90
@@ -803,7 +801,7 @@
             "id": "R-BP-TARGET-01",
             "section": "bp-target",
             "category": "target-selection",
-            "description": "Blood-pressure target 140/90 mmHg (No qualifying comorbidity) — recorded blood pressure at target"
+            "description": "Blood-pressure target 140/90 mmHg (ACR below 70 mg/mmol) — recorded blood pressure at target"
           },
           {
             "id": "R-COMPLETENESS-01",
@@ -818,7 +816,7 @@
             "category": "very-high-risk-referral",
             "priority": "high",
             "description": "KDIGO risk zone is very high",
-            "suggestedAction": "Consider or arrange nephrology referral and increase monitoring frequency per NICE NG203."
+            "suggestedAction": "Consider or arrange nephrology referral and increase monitoring frequency."
           },
           {
             "id": "F-RAPID-DECLINE-001",
@@ -897,9 +895,10 @@
         "gfrCategory": "G3b",
         "albuminuriaCategory": "A2",
         "kdigoRiskZone": "very-high",
+        "kdigoRiskZoneProvisional": false,
         "bloodPressureTarget": {
-          "systolic": 130,
-          "diastolic": 80
+          "systolic": 140,
+          "diastolic": 90
         },
         "bloodPressureAtTarget": true,
         "reviewStatus": "complete",
@@ -954,7 +953,7 @@
             "id": "R-BP-TARGET-01",
             "section": "bp-target",
             "category": "target-selection",
-            "description": "Blood-pressure target 130/80 mmHg (Diabetes with CKD) — recorded blood pressure at target"
+            "description": "Blood-pressure target 140/90 mmHg (ACR below 70 mg/mmol) — recorded blood pressure at target"
           },
           {
             "id": "R-COMPLETENESS-01",
@@ -969,13 +968,13 @@
             "category": "very-high-risk-referral",
             "priority": "high",
             "description": "KDIGO risk zone is very high",
-            "suggestedAction": "Consider or arrange nephrology referral and increase monitoring frequency per NICE NG203."
+            "suggestedAction": "Consider or arrange nephrology referral and increase monitoring frequency."
           },
           {
             "id": "F-HYPERKALAEMIA-001",
             "category": "hyperkalaemia",
             "priority": "high",
-            "description": "Serum potassium 6.5 mmol/L is >= 6.0",
+            "description": "Serum potassium 6.5 mmol/L is ≥ 6.0",
             "suggestedAction": "Assess urgently for the cause; recheck potassium, review RAAS blockade and diet, and treat per local protocol."
           }
         ]
@@ -983,7 +982,7 @@
     },
     {
       "name": "partial-review-acr-not-measured",
-      "description": "eGFR and blood pressure recorded, but ACR was not measured this visit — reviewStatus 'partial' (eGFR and BP present, one bundle item missing), and kdigoRiskZone stays null since the A-stage cannot be determined.",
+      "description": "eGFR and blood pressure recorded, but ACR was not measured this visit — reviewStatus 'partial' (eGFR and BP present, one bundle item missing), and kdigoRiskZone stays null: G2 alone could be low, moderate or high.",
       "state": {
         "context": {
           "clinicianName": "Dr Miriam Solheim",
@@ -1041,11 +1040,9 @@
         "gfrCategory": "G2",
         "albuminuriaCategory": null,
         "kdigoRiskZone": null,
-        "bloodPressureTarget": {
-          "systolic": 140,
-          "diastolic": 90
-        },
-        "bloodPressureAtTarget": true,
+        "kdigoRiskZoneProvisional": false,
+        "bloodPressureTarget": null,
+        "bloodPressureAtTarget": null,
         "reviewStatus": "partial",
         "completenessScore": 4,
         "componentStatuses": [
@@ -1098,7 +1095,7 @@
             "id": "R-BP-TARGET-01",
             "section": "bp-target",
             "category": "target-selection",
-            "description": "Blood-pressure target 140/90 mmHg (No qualifying comorbidity) — recorded blood pressure at target"
+            "description": "Blood-pressure target 140/90 mmHg, or 130/80 mmHg if the ACR is 70 mg/mmol or more (ACR not recorded) — not known whether blood pressure is at target"
           },
           {
             "id": "R-COMPLETENESS-01",
@@ -1177,7 +1174,8 @@
       "expected": {
         "gfrCategory": null,
         "albuminuriaCategory": "A2",
-        "kdigoRiskZone": null,
+        "kdigoRiskZone": "moderate",
+        "kdigoRiskZoneProvisional": true,
         "bloodPressureTarget": {
           "systolic": 140,
           "diastolic": 90
@@ -1229,13 +1227,13 @@
             "id": "R-RISK-ZONE-01",
             "section": "risk-zone",
             "category": "heat-map",
-            "description": "KDIGO risk zone not determined (eGFR and/or ACR missing)"
+            "description": "G-stage unknown × A2 → KDIGO At least moderate risk"
           },
           {
             "id": "R-BP-TARGET-01",
             "section": "bp-target",
             "category": "target-selection",
-            "description": "Blood-pressure target 140/90 mmHg (No qualifying comorbidity) — recorded blood pressure at target"
+            "description": "Blood-pressure target 140/90 mmHg (ACR below 70 mg/mmol) — recorded blood pressure at target"
           },
           {
             "id": "R-COMPLETENESS-01",
@@ -1253,6 +1251,271 @@
             "suggestedAction": "Re-book to complete the outstanding review components (eGFR, ACR, BP, medication review, core bloods)."
           }
         ]
+      }
+    },
+    {
+      "name": "partly-answered-at-least-high",
+      "description": "eGFR 38 (G3b) with no ACR: G3b is at least high risk. The pressure (134/78) is below 140/90 but not below 130/80, so it cannot be judged until the ACR is known.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr Miriam Solheim",
+          "clinicianRole": "nurse",
+          "reviewedAt": "2026-07-01",
+          "careSetting": "general-practice",
+          "reviewType": "annual"
+        },
+        "patient": {
+          "patientIdentifier": "GP-101004",
+          "ageBand": "40-64",
+          "sex": "female",
+          "diabetesStatus": "none",
+          "primaryCause": "unknown",
+          "monthsSinceDiagnosis": 12
+        },
+        "renal": {
+          "egfr": 38,
+          "egfrSampleDate": "2026-06-29",
+          "previousEgfr": null,
+          "previousEgfrDate": ""
+        },
+        "albuminuria": {
+          "acr": null,
+          "acrSampleDate": "",
+          "acrMeasured": "no"
+        },
+        "bloodPressure": {
+          "systolicBloodPressure": 134,
+          "diastolicBloodPressure": 78
+        },
+        "medication": {
+          "aceiOrArbPrescribed": "yes",
+          "sglt2iPrescribed": "not-indicated",
+          "statinPrescribed": "yes",
+          "nephrotoxicDrugPresent": "no",
+          "nephrotoxicDoseAdjusted": "not-applicable",
+          "medicationReviewCompleted": "yes"
+        },
+        "bloods": {
+          "hba1c": null,
+          "potassium": 4.4,
+          "bicarbonate": 25,
+          "calcium": 2.3,
+          "phosphate": 1,
+          "pth": 5,
+          "haemoglobin": 135
+        },
+        "summary": {
+          "referralDecision": "monitor",
+          "clinicalNote": "Urine sample not brought to appointment, will send kit"
+        }
+      },
+      "expected": {
+        "gfrCategory": "G3b",
+        "albuminuriaCategory": null,
+        "kdigoRiskZone": "high",
+        "kdigoRiskZoneProvisional": true,
+        "bloodPressureTarget": null,
+        "bloodPressureAtTarget": null,
+        "reviewStatus": "partial",
+        "completenessScore": 4,
+        "componentStatuses": [
+          {
+            "component": "egfr",
+            "label": "Renal function (eGFR)",
+            "documented": true
+          },
+          {
+            "component": "acr",
+            "label": "Albuminuria (urine ACR)",
+            "documented": false
+          },
+          {
+            "component": "blood-pressure",
+            "label": "Blood pressure (systolic and diastolic)",
+            "documented": true
+          },
+          {
+            "component": "medication-review",
+            "label": "Structured medication review",
+            "documented": true
+          },
+          {
+            "component": "core-bloods",
+            "label": "Core CKD bloods (potassium and haemoglobin)",
+            "documented": true
+          }
+        ],
+        "firedCriteria": [
+          {
+            "id": "R-GFR-STAGE-01",
+            "section": "gfr-stage",
+            "category": "staging",
+            "description": "eGFR 38 mL/min/1.73 m² → G3b (moderate–severe)"
+          },
+          {
+            "id": "R-ALBUMINURIA-STAGE-01",
+            "section": "albuminuria-stage",
+            "category": "staging",
+            "description": "No urine ACR recorded — albuminuria stage not determined"
+          },
+          {
+            "id": "R-RISK-ZONE-01",
+            "section": "risk-zone",
+            "category": "heat-map",
+            "description": "G3b × A-stage unknown → KDIGO At least high risk"
+          },
+          {
+            "id": "R-BP-TARGET-01",
+            "section": "bp-target",
+            "category": "target-selection",
+            "description": "Blood-pressure target 140/90 mmHg, or 130/80 mmHg if the ACR is 70 mg/mmol or more (ACR not recorded) — not known whether blood pressure is at target"
+          },
+          {
+            "id": "R-COMPLETENESS-01",
+            "section": "completeness",
+            "category": "required-component",
+            "description": "4 of 5 bundle items documented — review partial"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-MISSING-ACR-001",
+            "category": "missing-acr",
+            "priority": "medium",
+            "description": "Urine albumin:creatinine ratio not measured this review — KDIGO zone cannot be fully determined",
+            "suggestedAction": "Send a urine ACR to complete KDIGO staging and confirm the applicable BP target."
+          }
+        ]
+      }
+    },
+    {
+      "name": "slow-decline-over-three-years",
+      "description": "Worked by hand: eGFR 60 to 44 is a 27% fall with a new G-stage, but over three years (5.3 a year), so it is not accelerated progression.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr Tobias Lindqvist",
+          "clinicianRole": "gp",
+          "reviewedAt": "2026-06-25",
+          "careSetting": "general-practice",
+          "reviewType": "annual"
+        },
+        "patient": {
+          "patientIdentifier": "GP-100355",
+          "ageBand": "65-74",
+          "sex": "male",
+          "diabetesStatus": "none",
+          "primaryCause": "unknown",
+          "monthsSinceDiagnosis": 48
+        },
+        "renal": {
+          "egfr": 44,
+          "egfrSampleDate": "2026-06-22",
+          "previousEgfr": 60,
+          "previousEgfrDate": "2023-06-20"
+        },
+        "albuminuria": {
+          "acr": 2,
+          "acrSampleDate": "2026-06-22",
+          "acrMeasured": "yes"
+        },
+        "bloodPressure": {
+          "systolicBloodPressure": 135,
+          "diastolicBloodPressure": 82
+        },
+        "medication": {
+          "aceiOrArbPrescribed": "yes",
+          "sglt2iPrescribed": "not-indicated",
+          "statinPrescribed": "yes",
+          "nephrotoxicDrugPresent": "no",
+          "nephrotoxicDoseAdjusted": "not-applicable",
+          "medicationReviewCompleted": "yes"
+        },
+        "bloods": {
+          "hba1c": null,
+          "potassium": 4.8,
+          "bicarbonate": 24,
+          "calcium": 2.3,
+          "phosphate": 1.2,
+          "pth": 6.2,
+          "haemoglobin": 130
+        },
+        "summary": {
+          "referralDecision": "monitor",
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "gfrCategory": "G3b",
+        "albuminuriaCategory": "A1",
+        "kdigoRiskZone": "high",
+        "kdigoRiskZoneProvisional": false,
+        "bloodPressureTarget": {
+          "systolic": 140,
+          "diastolic": 90
+        },
+        "bloodPressureAtTarget": true,
+        "reviewStatus": "complete",
+        "completenessScore": 5,
+        "componentStatuses": [
+          {
+            "component": "egfr",
+            "label": "Renal function (eGFR)",
+            "documented": true
+          },
+          {
+            "component": "acr",
+            "label": "Albuminuria (urine ACR)",
+            "documented": true
+          },
+          {
+            "component": "blood-pressure",
+            "label": "Blood pressure (systolic and diastolic)",
+            "documented": true
+          },
+          {
+            "component": "medication-review",
+            "label": "Structured medication review",
+            "documented": true
+          },
+          {
+            "component": "core-bloods",
+            "label": "Core CKD bloods (potassium and haemoglobin)",
+            "documented": true
+          }
+        ],
+        "firedCriteria": [
+          {
+            "id": "R-GFR-STAGE-01",
+            "section": "gfr-stage",
+            "category": "staging",
+            "description": "eGFR 44 mL/min/1.73 m² → G3b (moderate–severe)"
+          },
+          {
+            "id": "R-ALBUMINURIA-STAGE-01",
+            "section": "albuminuria-stage",
+            "category": "staging",
+            "description": "Urine ACR 2 mg/mmol → A1 (normal–mild)"
+          },
+          {
+            "id": "R-RISK-ZONE-01",
+            "section": "risk-zone",
+            "category": "heat-map",
+            "description": "G3b × A1 → KDIGO High risk"
+          },
+          {
+            "id": "R-BP-TARGET-01",
+            "section": "bp-target",
+            "category": "target-selection",
+            "description": "Blood-pressure target 140/90 mmHg (ACR below 70 mg/mmol) — recorded blood pressure at target"
+          },
+          {
+            "id": "R-COMPLETENESS-01",
+            "section": "completeness",
+            "category": "required-component",
+            "description": "All 5 review bundle items documented — review complete"
+          }
+        ],
+        "flaggedIssues": []
       }
     }
   ]

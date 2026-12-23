@@ -61,6 +61,7 @@ function routineSurveillanceRequest(): EchoRequest {
     onCardiotoxicChemotherapy: false
   };
   d.triage = { urgency: 'routine', requestedByDate: '', setting: 'community', notes: '' };
+  d.redFlags.screenComplete = true;
   return d;
 }
 
@@ -117,6 +118,7 @@ function urgentHeartFailureRequest(): EchoRequest {
     onCardiotoxicChemotherapy: false
   };
   d.triage = { urgency: 'urgent', requestedByDate: '2026-06-26', setting: 'community', notes: '' };
+  d.redFlags.screenComplete = true;
   return d;
 }
 
@@ -174,7 +176,8 @@ function emergencyEndocarditisRequest(): EchoRequest {
   d.redFlags = {
     suspectedEndocarditis: true,
     severeSymptomaticValve: false,
-    acuteHeartFailure: false
+    acuteHeartFailure: false,
+    screenComplete: true
   };
   d.triage = {
     urgency: 'urgent',
@@ -236,6 +239,7 @@ function rarelyAppropriateRequest(): EchoRequest {
     onCardiotoxicChemotherapy: false
   };
   d.triage = { urgency: 'routine', requestedByDate: '', setting: 'community', notes: '' };
+  d.redFlags.screenComplete = true;
   return d;
 }
 

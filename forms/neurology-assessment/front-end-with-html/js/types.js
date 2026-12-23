@@ -187,8 +187,10 @@
 
 /**
  * @typedef {Object} GradingResult
- * @property {number} nihssScore
- * @property {string} nihssSeverity
+ * @property {number | null} nihssScore  - null until all 15 items are scored
+ * @property {number} minimumScore       - points from the scored items
+ * @property {string} nihssSeverity      - '' when withheld
+ * @property {boolean} provisional       - an unscored item could raise the severity
  * @property {FiredRule[]} firedRules
  * @property {AdditionalFlag[]} additionalFlags
  * @property {string} timestamp

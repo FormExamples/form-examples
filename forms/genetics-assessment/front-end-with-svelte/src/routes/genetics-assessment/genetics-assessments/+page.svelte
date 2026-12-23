@@ -46,20 +46,21 @@
       id: 'riskLevel',
       header: 'Genetic risk',
       sortable: true,
-      format: fmt((v: string) => riskLevelLabel(v as never))
+      format: (v) => riskLevelLabel(v as never)
     },
 
     {
       id: 'manchesterScore',
       header: 'Manchester',
-      sortable: true
+      sortable: true,
+      format: (v) => (typeof v === 'number' ? String(v) : 'Incomplete')
     },
 
     {
       id: 'bethesdaMet',
       header: 'Bethesda',
       sortable: true,
-      format: fmt((v: number) => `${v} / 5`)
+      format: (v) => (typeof v === 'number' ? `${v} / 5` : 'Incomplete')
     },
     {
       id: 'premm5',

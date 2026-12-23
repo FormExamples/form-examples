@@ -12,8 +12,13 @@ export function outcomeLabel(outcome: Outcome): string {
     case 'critical':
       return 'Critical Findings';
     default:
-      return '';
+      return 'Incomplete';
   }
+}
+
+/** Outcome for display; "At least" while an unanswered item could raise it. */
+export function outcomeDisplay(result: { outcome: Outcome; provisional: boolean }): string {
+  return `${result.provisional ? 'At least ' : ''}${outcomeLabel(result.outcome)}`;
 }
 
 /** Lily token colour triple for an overall audit outcome (used by banners/badges). */
@@ -44,7 +49,7 @@ export function actionTimeframe(outcome: Outcome): string {
     case 'compliant':
       return 'No action required';
     default:
-      return '';
+      return 'Answer every checklist item to get an outcome';
   }
 }
 
@@ -91,8 +96,8 @@ export function gradeColor(grade: number): string {
 /** Friendly label for a flag priority. */
 export function flagPriorityLabel(priority: string): string {
   switch (priority) {
-    case 'urgent':
-      return 'Urgent';
+    case 'critical':
+      return 'Critical';
     case 'high':
       return 'High';
     case 'medium':

@@ -85,6 +85,8 @@ function hasActiveFilters() {
  * Mirrors `dlqiInRange()` in the SvelteKit dashboard.
  */
 function dlqiInRange(score, range) {
+  // An assessment with no total belongs to no range.
+  if (score === null) return false;
   switch (range) {
     case '0-1':   return score >= 0  && score <= 1;
     case '2-5':   return score >= 2  && score <= 5;
@@ -145,7 +147,7 @@ function compareRows(a, b) {
   }
 
   if (key === 'dlqiScore') {
-    return ((av ?? 0) - (bv ?? 0)) * dir;
+    return ((av ?? -1) - (bv ?? -1)) * dir;
   }
 
   // Default: string compare (nhsNumber, patientName, primaryCondition)
@@ -219,9 +221,9 @@ function renderTableBody() {
     tr.innerHTML = `
       <td>${esc(row.nhsNumber)}</td>
       <td>${esc(row.patientName)}</td>
-      <td><span class="dlqi-score">${esc(row.dlqiScore)}/30</span></td>
+      <td><span class="dlqi-score">${row.dlqiScore === null ? 'No total' : `${esc(row.dlqiScore)}/30`}</span></td>
       <td class="condition-cell">${esc(row.primaryCondition)}</td>
-      <td><span class="severity-badge ${severityClass(row.severity)}">${esc(row.severity)}</span></td>
+      <td><span class="severity-badge ${severityClass(row.severity)}">${esc(row.severity || 'Incomplete')}</span></td>
       <td>
         <span class="allergy-badge ${row.allergyFlag ? 'allergy-yes' : 'allergy-no'}">
           ${row.allergyFlag ? 'Yes' : 'No'}

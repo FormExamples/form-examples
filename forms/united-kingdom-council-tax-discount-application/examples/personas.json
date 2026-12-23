@@ -1039,6 +1039,71 @@
           }
         ]
       }
+    },
+    {
+      "name": "No claim type chosen",
+      "description": "A complete application apart from the claim type: the class is incomplete and no outcome is indicated yet.",
+      "state": {
+        "claim": {
+          "claimType": "",
+          "billingAuthority": "Leeds City Council",
+          "accountReference": "CT-100234",
+          "applicationDate": "2026-09-02",
+          "effectiveDate": "2026-09-02"
+        },
+        "applicant": {
+          "name": "Adaeze Okonkwo",
+          "birthDate": "1985-04-12",
+          "email": "adaeze.okonkwo@example.com",
+          "phone": "07700 900123",
+          "status": "counted-adult"
+        },
+        "property": {
+          "addressAsFullText": "14 Mill Lane, Leeds",
+          "postcode": "LS6 2AB",
+          "band": "C",
+          "mainResidence": "yes",
+          "liableRole": "owner-occupier"
+        },
+        "household": {
+          "othersLive": "no",
+          "occupants": []
+        },
+        "evidence": {
+          "smiCertificate": "",
+          "qualifyingBenefit": "",
+          "studentCertificate": "",
+          "studentCourseMonths": null,
+          "studentHoursPerWeek": null,
+          "disabilityAdaptation": "",
+          "disabledPersonMainHome": "",
+          "apprenticeDeclaration": "",
+          "careLeaverProof": "",
+          "careLeaverAgeYears": null,
+          "notes": ""
+        },
+        "declaration": {
+          "declaredTrue": "yes",
+          "agreesToReportChanges": "yes",
+          "fraudWarningAcknowledged": "yes",
+          "declarantName": "Adaeze Okonkwo",
+          "declarationDate": "2026-09-02"
+        }
+      },
+      "expected": {
+        "eligibilityClass": "incomplete",
+        "countedAdults": 1,
+        "indicativeOutcome": "",
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-APPLICATION-001",
+            "category": "incomplete-application",
+            "priority": "low",
+            "description": "Application details are missing: Choose the claim type.",
+            "suggestedAction": "Complete the claim, applicant and property sections."
+          }
+        ]
+      }
     }
   ]
 }

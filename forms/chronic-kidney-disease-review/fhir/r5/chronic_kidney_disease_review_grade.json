@@ -17,5 +17,5 @@
   "effectiveDateTime": "2026-04-09T10:00:00+00:00",
   "date": "2026-04-09T10:00:00+00:00",
   "description": "Chronic Kidney Disease Review grading result",
-  "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Gfr Category: G1; Albuminuria Category: A1; Kdigo Risk Zone: low; Review Status: complete; Blood Pressure Target Systolic: 1; Blood Pressure Target Diastolic: 1; Blood Pressure At Target: True; Completeness Score: 5"
+  "summary": "Gfr Category: G1; Albuminuria Category: A1; Kdigo Risk Zone: low; Review Status: complete; Blood Pressure Target Systolic: 1; Blood Pressure Target Diastolic: 1; Blood Pressure At Target: True; Completeness Score: 5"
 }

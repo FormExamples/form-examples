@@ -1,6 +1,6 @@
-import { detectFlaggedIssues } from './flags.js';
 import { gradeOttawaKnee } from './grader.js';
-import { criterionLabel, decisionClass, decisionLabel, emptyAssessment, priorityLabel, yesNoLabel } from './types.js';
+import { criterionStateLabel, decisionLabel, decisionReason, recommendedAction } from './result-text.js';
+import { criterionLabel, decisionClass, emptyAssessment, priorityLabel } from './types.js';
 
 // Ottawa Knee Rule — bedside wizard (vanilla JavaScript, no build).
 //
@@ -587,8 +587,8 @@ const CRITERION_TO_FLAG = {
 function renderCriterionReadout(criterion) {
   const grade = gradeOttawaKnee(state);
   const fired = grade[CRITERION_TO_FLAG[criterion]];
-  const cls = fired ? 'warn' : 'ok';
-  const value = fired ? 'Present' : 'Absent';
+  const cls = fired === null ? 'muted' : fired ? 'warn' : 'ok';
+  const value = criterionStateLabel(fired);
   return `<strong class="${cls}">${value}</strong> <span class="muted">${esc(criterionLabel(criterion))}</span>`;
 }
 
@@ -710,14 +710,14 @@ function renderReport() {
   const out = document.getElementById('report');
   if (!out) return;
 
-  const { decision, xrayIndicated, flaggedIssues, timestamp } = lastResult;
+  const { decision, flaggedIssues, timestamp } = lastResult;
 
   const criteriaRows = REPORT_CRITERIA.map(([name, flag]) => {
     const present = lastResult[flag];
     return `
       <tr>
         <th scope="row">${esc(name)}</th>
-        <td><span class="grade-pill">${present ? 'Present' : 'Absent'}</span></td>
+        <td><span class="grade-pill">${esc(criterionStateLabel(present))}</span></td>
       </tr>
     `;
   }).join('');
@@ -736,9 +736,8 @@ function renderReport() {
       </ul>
     `;
 
-  const pathway = xrayIndicated
-    ? `<p><strong>X-ray indicated.</strong> One or more Ottawa Knee Rule criteria are present. Obtain a <strong>knee radiograph series</strong> per local protocol and manage the findings accordingly.</p>`
-    : `<p><strong>X-ray not indicated.</strong> All five criteria are absent, so a knee radiograph is not required by the rule. Provide symptomatic treatment, safety-netting, and follow-up advice; re-assess if symptoms fail to settle.</p>`;
+  const action = recommendedAction(decision);
+  const pathway = `<p><strong>${esc(action.lead)}</strong> ${esc(action.text)}</p>`;
 
   out.innerHTML = `
     <div class="report-card">
@@ -755,6 +754,7 @@ function renderReport() {
         <span class="risk-badge ${decisionClass(decision)}">${esc(decisionLabel(decision))}</span>
       </div>
 
+      <p>${esc(decisionReason(decision))}</p>
       <p class="muted">
         The Ottawa Knee Rule is a decision rule (ANY-of), not a score: a knee
         radiograph is indicated when at least one criterion is present. The
@@ -791,20 +791,7 @@ function renderReport() {
 function submitForm() {
   const _errors = validateForm();
   if (_errors.length > 0) return;
-  const grade = gradeOttawaKnee(state);
-  const flaggedIssues = detectFlaggedIssues(state, grade.xrayIndicated);
-  lastResult = {
-    ageCriterion: grade.ageCriterion,
-    isolatedPatellarCriterion: grade.isolatedPatellarCriterion,
-    fibularHeadCriterion: grade.fibularHeadCriterion,
-    flexionCriterion: grade.flexionCriterion,
-    weightBearingCriterion: grade.weightBearingCriterion,
-    xrayIndicated: grade.xrayIndicated,
-    decision: grade.decision,
-    firedCriteria: grade.firedCriteria,
-    flaggedIssues,
-    timestamp: new Date().toISOString()
-  };
+  lastResult = gradeOttawaKnee(state);
   renderReport();
 }
 

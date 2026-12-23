@@ -21,7 +21,7 @@
     sampleAssessmentRows.filter(
       (r) =>
         (settingFilter === '' || r.careSetting === settingFilter) &&
-        (classificationFilter === '' || r.classification === classificationFilter)
+        (classificationFilter === '' || (r.classification || 'incomplete') === classificationFilter)
     )
   );
 
@@ -64,6 +64,7 @@
       id: 'classification',
       header: 'Classification',
       sortable: true,
+      emptyValue: 'Incomplete',
       format: fmt((v: string) => classificationLabel(v as never))
     },
     {
@@ -123,7 +124,7 @@
         <option value="hypocalcaemia">Hypocalcaemia</option>
         <option value="normal">Normal</option>
         <option value="hypercalcaemia">Hypercalcaemia</option>
-        <option value="unknown">Unknown</option>
+        <option value="incomplete">Incomplete</option>
       </select>
     </label>
   </div>

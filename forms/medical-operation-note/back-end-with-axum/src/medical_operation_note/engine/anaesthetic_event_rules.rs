@@ -1,71 +1,88 @@
 //! Anaesthetic-event rules.
-//!
-//! Failed intubation, awareness, anaphylaxis, malignant hyperthermia and
-//! suxamethonium apnoea are all high-priority. Minor events keep the
-//! composite at Complicated.
 
-use super::types::{CompositeRisk, FiredRule};
+use super::types::{CompositeRisk, FiredRule, OperationNote};
 
-const HIGH_SEVERITY: [&str; 5] = [
-    "failed-intubation",
-    "awareness",
-    "anaphylaxis",
-    "malignant-hyperthermia",
-    "suxamethonium-apnoea",
-];
-
-/// Evaluate.
+/// The recorded event's name and band; one not on the list is treated as "other".
 #[must_use]
-pub fn evaluate(event: &str) -> (CompositeRisk, Option<FiredRule>) {
-    if event.is_empty() || event == "none" {
-        return (CompositeRisk::Routine, None);
+pub fn anaesthetic_event(note: &OperationNote) -> Option<(&str, CompositeRisk)> {
+    Some(match note.anaesthesia.anaesthetic_event.as_str() {
+        "" | "none" => return None,
+        "failed-intubation" => ("Failed intubation", CompositeRisk::HighRisk),
+        "awareness" => ("Awareness under anaesthesia", CompositeRisk::HighRisk),
+        "anaphylaxis" => ("Anaphylaxis", CompositeRisk::HighRisk),
+        "malignant-hyperthermia" => ("Malignant hyperthermia", CompositeRisk::Critical),
+        "sux-apnoea" => ("Suxamethonium apnoea", CompositeRisk::HighRisk),
+        "aspiration" => ("Pulmonary aspiration", CompositeRisk::HighRisk),
+        "cardiac-arrest" => ("Cardiac arrest", CompositeRisk::Critical),
+        "dental-injury" => ("Dental injury", CompositeRisk::Complicated),
+        "hypotension" => (
+            "Sustained intra-operative hypotension",
+            CompositeRisk::Complicated,
+        ),
+        "other" => ("Other anaesthetic event", CompositeRisk::Complicated),
+        unlisted => (unlisted, CompositeRisk::Complicated),
+    })
+}
+
+/// The recorded anaesthetic event, and an arrest in theatre.
+#[must_use]
+pub fn apply(note: &OperationNote) -> Vec<FiredRule> {
+    let mut fired = Vec::new();
+    let mut fire = |id: &str, band: CompositeRisk, description: &str| {
+        fired.push(FiredRule {
+            rule_id: format!("R-AE-{id}"),
+            instrument: "anaesthetic-event".into(),
+            grade: if band == CompositeRisk::Complicated {
+                "minor".into()
+            } else {
+                "major".into()
+            },
+            band,
+            category: "anaesthetic-event".into(),
+            description: description.into(),
+        });
+    };
+    if let Some((name, band)) = anaesthetic_event(note) {
+        fire(&note.anaesthesia.anaesthetic_event, band, name);
     }
-    if HIGH_SEVERITY.contains(&event) {
-        return (
-            CompositeRisk::HighRisk,
-            Some(FiredRule {
-                rule_id: format!("anaesthetic.{event}"),
-                instrument: "anaesthetic".into(),
-                band: "high-risk".into(),
-                category: "anaesthetic-incident".into(),
-                description: format!("Anaesthetic incident: {event}"),
-            }),
+    if note.safety.intra_op_arrest == "yes" {
+        fire(
+            "intra-op-arrest",
+            CompositeRisk::Critical,
+            "Intra-operative cardiac or respiratory arrest",
         );
     }
-    (
-        CompositeRisk::Complicated,
-        Some(FiredRule {
-            rule_id: format!("anaesthetic.{event}"),
-            instrument: "anaesthetic".into(),
-            band: "complicated".into(),
-            category: "anaesthetic-event".into(),
-            description: format!("Minor anaesthetic event: {event}"),
-        }),
-    )
+    fired
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
 
-    #[test]
-    fn empty_routine() {
-        assert_eq!(evaluate("").0, CompositeRisk::Routine);
-        assert_eq!(evaluate("none").0, CompositeRisk::Routine);
+    fn band(event: &str) -> Option<CompositeRisk> {
+        let mut note = OperationNote::default();
+        note.anaesthesia.anaesthetic_event = event.into();
+        apply(&note).first().map(|r| r.band)
     }
 
     #[test]
-    fn minor_complicated() {
-        assert_eq!(evaluate("hypotension").0, CompositeRisk::Complicated);
-    }
-
-    #[test]
-    fn major_high_risk() {
-        assert_eq!(evaluate("failed-intubation").0, CompositeRisk::HighRisk);
-        assert_eq!(evaluate("anaphylaxis").0, CompositeRisk::HighRisk);
+    fn bands() {
+        assert_eq!(band(""), None);
+        assert_eq!(band("none"), None);
+        assert_eq!(band("hypotension"), Some(CompositeRisk::Complicated));
+        assert_eq!(band("unlisted"), Some(CompositeRisk::Complicated));
+        assert_eq!(band("anaphylaxis"), Some(CompositeRisk::HighRisk));
         assert_eq!(
-            evaluate("malignant-hyperthermia").0,
-            CompositeRisk::HighRisk
+            band("malignant-hyperthermia"),
+            Some(CompositeRisk::Critical)
         );
+    }
+
+    #[test]
+    fn an_arrest_is_critical() {
+        let mut note = OperationNote::default();
+        note.safety.intra_op_arrest = "yes".into();
+        assert_eq!(apply(&note)[0].rule_id, "R-AE-intra-op-arrest");
+        assert_eq!(apply(&note)[0].band, CompositeRisk::Critical);
     }
 }

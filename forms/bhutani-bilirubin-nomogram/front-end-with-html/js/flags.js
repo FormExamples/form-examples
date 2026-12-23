@@ -1,53 +1,33 @@
-import { roundOne } from './rules.js';
+// Flagged-issue detection. Independent of the risk zone, this module raises
+// clinician-facing safety flags (spec §5). Rows mirror the
+// `bhutani_bilirubin_nomogram_grade_flag` SQL table.
 
-// Flagged-issue detection (red flags). Independent of the risk zone (which the
-// grader produces), this module raises clinician-facing safety flags per
-// spec §5:
-//
-//   - Above exchange-transfusion threshold (high, urgent) — aboveExchange
-//   - Above phototherapy threshold (high)                 — abovePhototherapy
-//   - High-risk zone (high)                               — riskZone == 'high'
-//   - Rapid rise (high)                                   — prior TSB available
-//                                                            and rising fast
-//   - Early jaundice (high)                               — onset < 24 hours
-//   - Risk factors present (medium)                       — any risk-factor flag
-//   - High-intermediate zone (medium)                     — riskZone == 'high-intermediate'
-//   - Out-of-range age (low)                              — age outside domain
-//   - Incomplete assessment (low)                         — age or TSB missing
-//
-// Rows here mirror the `bhutani_bilirubin_nomogram_grade_flag` SQL table
-// (flag_id, category, priority, description, suggested_action).
+import {
+  NICE_MAX_HOURS,
+  NICE_MIN_WEEKS,
+  NOMOGRAM_MAX_HOURS,
+  NOMOGRAM_MIN_HOURS,
+  NOMOGRAM_MIN_WEEKS,
+  roundOne
+} from './rules.js';
 
-/**
- * @typedef {import('./types.js').AssessmentData} AssessmentData
- * @typedef {import('./types.js').GradingResult} GradingResult
- * @typedef {import('./types.js').FlaggedIssue} FlaggedIssue
- */
-
-/**
- * @param {AssessmentData} data
- * @param {GradingResult} grade
- * @returns {FlaggedIssue[]}
- */
-function detectFlaggedIssues(data, grade) {
-  /** @type {FlaggedIssue[]} */
+export function detectFlaggedIssues(data, grade) {
   const flags = [];
 
-  const tsb = data.measurement.totalSerumBilirubinUmolL;
-  const age = data.measurement.ageHours;
-  const hasAge = age !== null && age !== undefined && !Number.isNaN(age);
-  const hasTsb = tsb !== null && tsb !== undefined && !Number.isNaN(tsb);
-  const rf = data.riskFactors;
+  const tsb = roundOne(data.measurement.totalSerumBilirubinUmolL);
+  const age = roundOne(data.measurement.ageHours);
+  const weeks = data.identification.gestationalAgeWeeks;
+  const thresholdFor = grade.provisional
+    ? 'the highest line for any gestation and age still possible'
+    : 'for this gestation and age';
 
-  // ─── Above exchange-transfusion threshold (HIGH, urgent) ────
+  // ─── Above exchange-transfusion threshold (HIGH) ────────────
   if (grade.aboveExchange) {
     flags.push({
       id: 'F-ABOVE-EXCHANGE-001',
       category: 'above-exchange',
       priority: 'high',
-      description:
-        `TSB ${roundOne(tsb)} µmol/L is at or above the exchange-transfusion ` +
-        `threshold (${grade.exchangeThreshold} µmol/L) for this gestation and age — medical emergency`,
+      description: `TSB ${tsb} µmol/L is at or above the exchange-transfusion threshold (${grade.exchangeThreshold} µmol/L, ${thresholdFor}) — medical emergency`,
       suggestedAction:
         'Urgent senior / neonatal review; start intensive phototherapy immediately and prepare for exchange transfusion per local protocol.'
     });
@@ -59,9 +39,7 @@ function detectFlaggedIssues(data, grade) {
       id: 'F-ABOVE-PHOTOTHERAPY-001',
       category: 'above-phototherapy',
       priority: 'high',
-      description:
-        `TSB ${roundOne(tsb)} µmol/L is at or above the phototherapy ` +
-        `threshold (${grade.phototherapyThreshold} µmol/L) for this gestation and age`,
+      description: `TSB ${tsb} µmol/L is at or above the phototherapy threshold (${grade.phototherapyThreshold} µmol/L, ${thresholdFor})`,
       suggestedAction:
         'Start phototherapy per the gestation-specific NICE chart and repeat the TSB within 4–6 hours.'
     });
@@ -74,48 +52,19 @@ function detectFlaggedIssues(data, grade) {
       category: 'high-risk-zone',
       priority: 'high',
       description:
-        `TSB is at or above the 95th percentile for age (high-risk zone) — highest ` +
-        `probability of subsequent significant hyperbilirubinaemia`,
+        'TSB is at or above the 95th percentile for age (high-risk zone) — highest probability of subsequent significant hyperbilirubinaemia',
       suggestedAction:
         'Ensure timely re-testing, review against the treatment thresholds, and arrange close follow-up.'
     });
   }
 
-  // ─── Rapid rise (HIGH) ──────────────────────────────────────
-  // Requires a documented prior TSB and age, which this form version does not
-  // collect; the branch is retained for parity with the SQL flag category and
-  // will fire when a prior measurement is supplied by an upstream record.
-  const priorTsb = data.measurement.priorTotalSerumBilirubinUmolL;
-  const priorAge = data.measurement.priorAgeHours;
-  if (
-    hasTsb && hasAge &&
-    priorTsb !== null && priorTsb !== undefined &&
-    priorAge !== null && priorAge !== undefined &&
-    age > priorAge
-  ) {
-    const rate = (tsb - priorTsb) / (age - priorAge);
-    if (rate >= 8.5) {
-      flags.push({
-        id: 'F-RAPID-RISE-001',
-        category: 'rapid-rise',
-        priority: 'high',
-        description:
-          `TSB rising at ${roundOne(rate)} µmol/L per hour — a rate above the ` +
-          `age-appropriate concern suggests haemolysis`,
-        suggestedAction:
-          'Investigate for haemolysis (blood group, DAT, blood film, G6PD) and re-test TSB urgently.'
-      });
-    }
-  }
-
   // ─── Early jaundice (HIGH) ──────────────────────────────────
-  if (rf.earlyOnsetUnder24h === 'yes') {
+  if (data.riskFactors.earlyOnsetUnder24h === 'yes') {
     flags.push({
       id: 'F-EARLY-JAUNDICE-001',
       category: 'early-jaundice',
       priority: 'high',
-      description:
-        'Jaundice onset before 24 hours of age — pathological until proven otherwise',
+      description: 'Jaundice onset before 24 hours of age — pathological until proven otherwise',
       suggestedAction:
         'Urgent investigation: measure TSB now and repeat, check blood group / DAT and full blood count, and seek senior review.'
     });
@@ -128,8 +77,7 @@ function detectFlaggedIssues(data, grade) {
       id: 'F-RISK-FACTORS-001',
       category: 'risk-factors',
       priority: 'medium',
-      description:
-        `${grade.firedRiskFactors.length} recognised risk factor(s) present: ${names}`,
+      description: `${grade.firedRiskFactors.length} recognised risk factor(s) present: ${names}`,
       suggestedAction:
         'Lower the effective threshold for concern and reassess sooner; correlate with the treatment thresholds.'
     });
@@ -143,8 +91,31 @@ function detectFlaggedIssues(data, grade) {
       priority: 'medium',
       description:
         'TSB in the 75th–95th percentile band (high-intermediate zone) — increased probability of subsequent significant hyperbilirubinaemia',
+      suggestedAction: 'Closer surveillance and earlier re-measurement of TSB.'
+    });
+  }
+
+  // ─── No NICE threshold (MEDIUM) ─────────────────────────────
+  const beyondNice = age !== null && (age < 0 || age >= NICE_MAX_HOURS);
+  if (grade.gestationBand === 'under23' || beyondNice) {
+    flags.push({
+      id: 'F-NO-NICE-THRESHOLD-001',
+      category: 'other',
+      priority: 'medium',
+      description: `NICE CG98 has thresholds only from ${NICE_MIN_WEEKS} weeks' gestation and for age 0 to under ${NICE_MAX_HOURS} h (28 days) — none applies to this baby`,
       suggestedAction:
-        'Closer surveillance and earlier re-measurement of TSB.'
+        'Re-check the recorded gestational age and age in hours; if they are right, seek specialist neonatal advice.'
+    });
+  }
+
+  // ─── Gestation below the nomogram (LOW) ─────────────────────
+  if (weeks !== null && weeks < NOMOGRAM_MIN_WEEKS) {
+    flags.push({
+      id: 'F-GESTATION-OUTSIDE-NOMOGRAM-001',
+      category: 'other',
+      priority: 'low',
+      description: `The nomogram covers babies born at ${NOMOGRAM_MIN_WEEKS} weeks or more — no risk zone is assigned at ${weeks} weeks`,
+      suggestedAction: 'Use the gestation-specific treatment thresholds, not a risk zone.'
     });
   }
 
@@ -154,27 +125,20 @@ function detectFlaggedIssues(data, grade) {
       id: 'F-OUT-OF-RANGE-AGE-001',
       category: 'other',
       priority: 'low',
-      description:
-        `Age ${roundOne(age)} h is outside the nomogram domain (0–168 h) — the ` +
-        `result was computed at the nearest defined age`,
+      description: `Age ${age} h is outside the nomogram (${NOMOGRAM_MIN_HOURS}–${NOMOGRAM_MAX_HOURS} h) — no risk zone is assigned`,
       suggestedAction:
-        'Re-check the recorded age at measurement; interpret the zone with caution.'
+        'Re-check the recorded age at measurement; use the treatment thresholds, not a risk zone.'
     });
   }
 
   // ─── Incomplete assessment (LOW) ────────────────────────────
-  if (!hasAge || !hasTsb) {
-    const missing = [];
-    if (!hasAge) missing.push('age at measurement (hours)');
-    if (!hasTsb) missing.push('total serum bilirubin (µmol/L)');
+  if (grade.missingItems.length > 0) {
     flags.push({
       id: 'F-INCOMPLETE-001',
       category: 'incomplete',
       priority: 'low',
-      description:
-        `Missing input(s): ${missing.join(', ')} — no risk zone can be assigned`,
-      suggestedAction:
-        'Record the missing measurement(s) and re-classify.'
+      description: `Missing input(s): ${grade.missingItems.join(', ')} — the result is incomplete`,
+      suggestedAction: 'Record the missing input(s) and re-classify.'
     });
   }
 
@@ -184,5 +148,3 @@ function detectFlaggedIssues(data, grade) {
 
   return flags;
 }
-
-export { detectFlaggedIssues };

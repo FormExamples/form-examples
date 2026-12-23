@@ -36,7 +36,7 @@
       id: 'outcome',
       header: 'Outcome',
       sortable: true,
-      format: fmt((v: string) => outcomeLabel(v as never))
+      format: (v) => outcomeLabel(v as never)
     },
 
     {

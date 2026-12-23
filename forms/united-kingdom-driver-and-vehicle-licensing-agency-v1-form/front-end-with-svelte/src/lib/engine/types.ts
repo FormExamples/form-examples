@@ -250,7 +250,7 @@ export interface FlaggedIssue {
   id: string;
   category: string;
   message: string;
-  priority: 'urgent' | 'high' | 'medium' | 'low';
+  priority: 'critical' | 'high' | 'medium' | 'low';
 }
 
 export interface ValidationResult {

@@ -66,6 +66,14 @@ criteria (Confusion, Respiratory rate, Blood pressure, age ≥ 65), scoring 0–
 | 1–2 | Intermediate (~ 5–12%) | Consider hospital assessment / referral |
 | 3–4 | High (~ > 10%) | Urgent hospital admission |
 
+### Incomplete assessments
+
+A criterion that has not been recorded is not a negative one. A low band, and the
+home or outpatient disposition that goes with it, is given only when every
+criterion of the chosen score is recorded; until then the result reads
+"Incomplete". A higher band already reached is shown, marked provisional. CRB-65
+is used only when the answer to "was serum urea measured?" is no.
+
 ## Assessment steps
 
 Completed in order on a single continuous single-page wizard.

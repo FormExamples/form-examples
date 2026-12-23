@@ -24,41 +24,45 @@ still open stay in Phase 15 and are only named here.
 
 ### S1 — Correct the outputs
 
-- [ ] **A1 `pre-operative-assessment-by-patient`**: add `FLAG-VTE-001`,
+- [x] **A1 `pre-operative-assessment-by-patient`**: add `FLAG-VTE-001`,
   `FLAG-VTE-002` and `FLAG-INFECTION-001` to the HTML engine, as in Svelte. Compare
   the two flag files in full: only the flags that personas reach were checked.
-- [ ] **A1 `stroke-assessment`**: add `FLAG-LIPIDS-001` and `FLAG-SMOKE-001` to the
+- [x] **A1 `stroke-assessment`**: add `FLAG-LIPIDS-001` and `FLAG-SMOKE-001` to the
   Svelte engine, and compare the two flag files in full.
-- [ ] **A1/A6 `ergonomic-assessment`**: maintainer decides on REBA (plan Round 3,
+- [x] **A1/A6 `ergonomic-assessment`**: maintainer decides on REBA (plan Round 3,
   decision 1). Record it in the form's `spec/index.md`, then make both engines
-  match, including `TRUNK-001`, and add a published reference case.
-- [ ] **A1** Align `agile-consulting-scorecard-for-hiring-help` (rule IDs, flag shape,
+  match, including `TRUNK-001`, and add a published reference case. Done with the published
+  tables.
+- [x] **A1** Align `agile-consulting-scorecard-for-hiring-help` (rule IDs, flag shape,
   recommendation values) and `dermatology-assessment` (rules that score 0).
-- [ ] **A2** Change flag priority `urgent` to `high` in 33 HTML and 26 Svelte engines,
-  with their types, styles and personas (plan Round 3, decision 2).
-- [ ] **A3** Close Phase 15 P0-01 (QRISK3): no treatment advice from illustrative
-  coefficients, and none for an ineligible patient.
-- [ ] **A3** Close Phase 15 P0-02 (persona Bundles). The audit counted 26 invented
+- [x] **A2** Change flag priority `urgent` to `high` in 33 HTML and 26 Svelte engines,
+  with their types, styles and personas (plan Round 3, decision 2). Done as `critical` in the 26 forms whose
+  SQL lists it, and `high` in the other 15.
+- [x] **A3** Close Phase 15 P0-01 (QRISK3): no treatment advice from illustrative
+  coefficients, and none for an ineligible patient. Two forms now collect the inputs,
+  give no percentage and link to the official calculator.
+- [x] **A3** Close Phase 15 P0-02 (persona Bundles). The audit counted 26 invented
   values in 4 forms; match persona fields without the `ca19_9` / `ca199` error.
-- [ ] **A3** Stop writing `deleted_at` into generated FHIR samples: 189 persona
+- [x] **A3** Stop writing `deleted_at` into generated FHIR samples: 189 persona
   Bundles and 382 `examples/fhir-bundle.json` files.
-- [ ] **A1** Correct `docs/scoring-engines.md` (three engines, "a divergence fails a
+- [x] **A1** Correct `docs/scoring-engines.md` (three engines, "a divergence fails a
   gate") and `AI_STATEMENT.md` §5 ("cross-checked") to say what is true today.
 
 ### S2 — Add the missing gates
 
-- [ ] **A1** Build `bin/test-engine-parity` per
+- [x] **A1** Build `bin/test-engine-parity` per
   [`spec/scoring-engine-parity/`](spec/scoring-engine-parity/index.md), with a
   baseline that may only shrink. Add it to CI and to `AGENTS.md` "Verify".
-- [ ] **A1** Give the 35 forms that could not be compared the same entry function name
-  and state shape in both engines, then compare them.
-- [ ] **A4** Make `bin/test-personas` call the flag detector when the grader returns
+- [x] **A1** Give the 35 forms that could not be compared the same entry function name
+  and state shape in both engines, then compare them. Done with `bin/lib/parity-adapters.js`.
+  Three forms have no HTML engine and are listed in `etc/engine-parity-baseline.tsv`.
+- [x] **A4** Make `bin/test-personas` call the flag detector when the grader returns
   only a placeholder. Run `--update` on the 6 affected forms and review the 69 flags.
-- [ ] **A4** Add a persona that triggers a flag in `consent-to-treatment`,
+- [x] **A4** Add a persona that triggers a flag in `consent-to-treatment`,
   `fall-risk-assessment`, `mental-health-act-assessment`,
-  `ophthalmology-assessment` and `return-to-work`. Then fail any form whose detector
-  no persona triggers.
-- [ ] **A2** Build `bin/test-flag-priority` per
+  `ophthalmology-assessment` and `return-to-work`.
+- [ ] **A4** Fail any form whose flag detector no persona triggers.
+- [x] **A2** Build `bin/test-flag-priority` per
   [`spec/flag-priority/`](spec/flag-priority/index.md) and add it to CI.
 - [ ] **A6** List the forms named after a published instrument, and check each against
   a published reference case.
@@ -73,32 +77,59 @@ still open stay in Phase 15 and are only named here.
 - [ ] **A8** Raise the lowest Svelte engines: `endocrinology-assessment`,
   `blood-donation-assessment`, `renal-assessment`, `genetic-assessment`,
   `vaccinations-assessment`. Then work up the list to 99%.
-- [ ] **A8** Add the forms missing from `etc/mutation-baseline.tsv` (357 rows, 383
-  forms), or record why a form has no row.
+- [x] **A8** Add the forms missing from `etc/mutation-baseline.tsv`. It has 380 rows;
+  the other three forms have no engine.
+- [ ] **A8** Add personas for the 18 forms whose mutation score fell when their engine was
+  corrected (new rules that no persona reaches). Their baseline was lowered on
+  2026-12-23, the one time the ratchet went down: `agile-consulting-scorecard-for-hiring-help`, `ergonomic-assessment`, `pulmonology-assessment`, `cognitive-assessment`, `psychiatry-assessment`, `cardiology-request`, `cardiology-response`, `cage-alcohol-questionnaire`, `international-certificate-of-vaccination-or-prophylaxis`, `medical-information-form-for-air-travel`, `cardiac-stress-test-result`, `genetic-test-result`, `oncology-assessment`, `parkland-formula-for-burns`, `mobility-assessment`, `patient-reported-outcome-measures`, `pediatric-assessment`, `electroencephalogram-test-result`.
 - [ ] **A8** Generate create, update, list and delete request tests for every table in
   every crate. Pilot on `apgar-score` (46.9% of lines today).
-- [ ] **A9** Make `bin/test-coverage` find `llvm-profdata` and `llvm-cov` in the rustup
+- [x] **A9** Make `bin/test-coverage` find `llvm-profdata` and `llvm-cov` in the rustup
   toolchain, or stop before the build with a clear message.
 
 ### S4 — Settings, CI and tools
 
 - [ ] **A5** Maintainer: protect `main` as `GOVERNANCE.md` "Repository settings"
   describes, and turn on secret scanning, push protection and code scanning.
-- [ ] **A10** Retry crate downloads in the Rust jobs (`CARGO_NET_RETRY`, then
+- [x] **A10** Retry crate downloads in the Rust jobs (`CARGO_NET_RETRY`, then
   `cargo fetch --locked`), and skip the full fleet when only the site changes.
 - [ ] **A10** Maintainer: decide on Dependabot PR #109 (TypeScript 7 on the site; the
   fleet is held at 6).
-- [ ] **A11** Correct `docs/verification.md` (MSRV 1.96, five vendored helpers) and
+- [x] **A11** Correct `docs/verification.md` (MSRV 1.96, five vendored helpers) and
   `spec.md` §9 (`bin/svelte-helpers-picker-rename`).
-- [ ] **A12** Remove the hard-coded session path from `bin/svelte-lily-pnpm-migrate`.
+- [x] **A12** Remove the hard-coded session path from `bin/svelte-lily-pnpm-migrate`.
   Make `bin/lily-sync` and `bin/lily-svelte-sync` read the pinned commit, not the
   working tree.
-- [ ] **A13** Make `bin/test-e2e --svelte` stop only the server it started, and
+- [x] **A13** Make `bin/test-e2e --svelte` stop only the server it started, and
   install with `--frozen-lockfile`.
-- [ ] **A14** Fix the ShellCheck error in `bin/test-axum-project`, clear the warnings,
+- [x] **A14** Fix the ShellCheck error in `bin/test-axum-project`, clear the warnings,
   and run ShellCheck in CI.
-- [ ] **A15** Pin CI actions to commit hashes and declare `permissions: contents: read`
+- [x] **A15** Pin CI actions to commit hashes and declare `permissions: contents: read`
   in `ci.yml`.
+
+### S5 — Clinical instruments and the public site (A16 to A23)
+
+- [x] **A16, A17** Correct the scores that did not follow their published method, each
+  with a reference case in its personas. Where no method could be confirmed, withhold
+  the score or label it as the form's own.
+- [x] **A18** Withhold a reassuring result while a scored item is blank, per
+  [`spec/incomplete-assessment/`](spec/incomplete-assessment/index.md), with
+  `bin/test-blank-assessment` and `bin/test-engine-sql-values` in CI.
+- [x] **A18** Let each form's SQL and crate store a withheld result
+  (`bin/axum-sql-constraints`).
+- [x] **A19** Put a "not for clinical use" notice on every page and PDF, per
+  [`spec/clinical-use-notice/`](spec/clinical-use-notice/index.md).
+- [x] Make the seven Rust engines match the front ends, with a personas test in each crate.
+- [x] Correct the back-end specs, READMEs and guides that described the old one-table
+  design (`generate-axum-agents.py`).
+- [x] Fix hidden alerts and overflowing labels in the HTML forms, and check for both in
+  `bin/test-e2e --html`.
+- [ ] A clinician decides the open questions in
+  [`docs/clinical-review.md`](docs/clinical-review.md), the Parkland rate first.
+- [ ] **A20** Maintainer: DNS, TLS and the custom domain for the public site.
+- [ ] Store `provisional` and the missing items with a saved grade: no column holds them,
+  so a reader of the database sees only the flag.
+- [ ] Stop writing `deleted_at` into the generated XML samples.
 
 ## Phase 15 — Audit backlog (2026-12-10), priority order
 
@@ -131,7 +162,7 @@ works. Both still need the fatal-setup fix in P1-06.
 
 ### P0 — outputs that can mislead a clinical user
 
-- [ ] **P0-01 QRISK3 must not recommend treatment from illustrative
+- [x] **P0-01 QRISK3 must not recommend treatment from illustrative
   coefficients.** With the `raised` persona and `hasEstablishedCvd: 'yes'`
   the engine returns `computable: true`, 14.7 %, and both
   `F-STATIN-OFFER-001` and `F-NOT-ELIGIBLE-001`. Update
@@ -142,7 +173,7 @@ works. Both still need the fatal-setup fix in P1-06.
   scoring engine" (`formexamples.github.io/src/routes/+page.svelte:14`, and the
   same phrase in `AGENTS.md`, `README.md`, `index.md`) to match
   `AI_STATEMENT.md` (no clinical validation).
-- [ ] **P0-02 Persona FHIR Bundles must not turn a missing measurement into
+- [x] **P0-02 Persona FHIR Bundles must not turn a missing measurement into
   zero.** `bin/generate-persona-fhir-bundles.py` (around line 149) misses the
   persona key and falls back to `guess_fhir_value`, so `ca19_9: null` in
   `tumor-marker-test-result` becomes `valueQuantity.value: 0.0`. Resolve

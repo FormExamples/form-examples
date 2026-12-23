@@ -1,6 +1,12 @@
 import { detectAdditionalFlags } from './flagged-issues.js';
 import { calculatePSQI } from './psqi-grader.js';
-import { emptyAssessment, psqiCategoryClass, sleepEfficiencyCalc } from './types.js';
+import {
+  emptyAssessment,
+  psqiCategoryClass,
+  psqiCategoryText,
+  psqiScoreText,
+  sleepEfficiencyCalc
+} from './types.js';
 
 // Sleep Quality Assessment - patient wizard (vanilla JavaScript, no build).
 //
@@ -412,6 +418,17 @@ function renderStep2() {
       { value: 'poor', label: 'Poor — significant issues affecting sleep' }
     ]
   }));
+  card.appendChild(selectInput({
+    label: 'During the past month, how would you rate your sleep quality overall?',
+    section: 'sleepHabits', field: 'overallSleepQuality',
+    required: true,
+    options: [
+      { value: 'very-good', label: 'Very good' },
+      { value: 'fairly-good', label: 'Fairly good' },
+      { value: 'fairly-bad', label: 'Fairly bad' },
+      { value: 'very-bad', label: 'Very bad' }
+    ]
+  }));
   return card;
 }
 
@@ -515,6 +532,11 @@ function renderStep6() {
     placeholder: 'Describe any other reasons that have disturbed your sleep…',
     rows: 3
   }));
+  card.appendChild(radioGroup({
+    label: 'How often have these other reasons disturbed your sleep?',
+    section: 'sleepDisturbances', field: 'otherDisturbancesFrequency',
+    options: frequencyOptions
+  }));
   return card;
 }
 
@@ -536,7 +558,12 @@ function renderStep7() {
       'During the past month, how much of a problem has it been for you to keep up ' +
       'enough enthusiasm to get things done?',
     section: 'daytimeDysfunction', field: 'enthusiasmProblem',
-    options: frequencyOptions, required: true
+    options: [
+      { value: 'no-problem', label: 'No problem at all' },
+      { value: 'slight-problem', label: 'Only a very slight problem' },
+      { value: 'somewhat-problem', label: 'Somewhat of a problem' },
+      { value: 'big-problem', label: 'A very big problem' }
+    ], required: true
   }));
   card.appendChild(radioGroup({
     label: 'Have you experienced drowsiness while driving in the past month?',
@@ -687,6 +714,7 @@ const TRACKED_FIELDS = [
   ['sleepHabits', 'minutesToFallAsleep'],
   ['sleepHabits', 'hoursOfSleep'],
   ['sleepHabits', 'sleepEnvironment'],
+  ['sleepHabits', 'overallSleepQuality'],
   // Sleep latency
   ['sleepLatency', 'timeToFallAsleep'],
   ['sleepLatency', 'wakeUpDuringNight'],
@@ -909,7 +937,8 @@ function renderReport() {
   if (!out) return;
 
   const {
-    psqiScore, psqiCategoryLabel, firedRules, additionalFlags, timestamp
+    psqiScore, psqiCategoryLabel, provisional, answeredPoints, firedRules,
+    additionalFlags, timestamp
   } = lastResult;
 
   const flagsList = additionalFlags.length === 0
@@ -936,7 +965,7 @@ function renderReport() {
   `).join('');
 
   const firedTable = firedRules.length === 0
-    ? `<p class="muted">All seven PSQI components scored 0 — excellent sleep quality.</p>`
+    ? `<p class="muted">${psqiScore === null ? 'No answered question scored above 0.' : 'All seven PSQI components scored 0.'}</p>`
     : `
       <table class="subscales">
         <thead>
@@ -960,11 +989,11 @@ function renderReport() {
 
       <h3>PSQI Global Score</h3>
       <p class="psqi-summary">
-        <span class="psqi-score-badge ${psqiCategoryClass(psqiScore)}">${psqiScore} / 21</span>
-        <span class="psqi-category">${esc(psqiCategoryLabel)}</span>
+        <span class="psqi-score-badge ${psqiCategoryClass(psqiCategoryLabel)}">${esc(psqiScoreText(psqiScore, answeredPoints))}</span>
+        <span class="psqi-category">${esc(psqiCategoryText(psqiCategoryLabel, provisional))}</span>
       </p>
       <p class="muted">
-        Categories: 0–5 Good · 6–10 Poor · 11–15 Sleep disorder likely · 16–21 Severe sleep disturbance.
+        Categories: 0–5 good sleep quality · 6–21 poor sleep quality (Buysse 1989).
       </p>
 
       <h3>Component scores</h3>
@@ -986,12 +1015,10 @@ function renderReport() {
 function submitForm() {
   const errors = validateForm();
   if (errors.length > 0) return;
-  const { psqiScore, psqiCategoryLabel, firedRules } = calculatePSQI(state);
+  const grade = calculatePSQI(state);
   const additionalFlags = detectAdditionalFlags(state);
   lastResult = {
-    psqiScore,
-    psqiCategoryLabel,
-    firedRules,
+    ...grade,
     additionalFlags,
     timestamp: new Date().toISOString()
   };

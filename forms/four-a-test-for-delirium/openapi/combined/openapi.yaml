@@ -1844,12 +1844,12 @@ components:
         interpretation:
           type: string
           enum:
-          - delirium-unlikely
-          - possible-cognitive-impairment
-          - possible-delirium
+          - unlikely
+          - possibleCognitiveImpairment
+          - possibleDelirium
           - ''
-          description: 'Derived interpretation band: delirium-unlikely (0), possible-cognitive-impairment
-            (1-3), or possible-delirium (>= 4).'
+          description: 'Derived interpretation band: unlikely (0), possibleCognitiveImpairment (1-3),
+            or possibleDelirium (>= 4). Empty while an answer it needs is missing.'
         gradedAt:
           type: string
           format: date-time

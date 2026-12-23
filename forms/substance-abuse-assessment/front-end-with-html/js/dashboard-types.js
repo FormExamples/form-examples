@@ -36,9 +36,9 @@
  * @property {string} id                       - UUID of the assessment record
  * @property {string} nhsNumber                - NHS number, formatted "NNN NNN NNNN"
  * @property {string} patientName              - "Surname, Given" display name
- * @property {number} auditScore               - AUDIT total score, 0-40
+ * @property {number | null} auditScore        - AUDIT total score, 0-40; null while incomplete
  * @property {AuditCategory} auditCategory     - AUDIT risk category
- * @property {number} dastScore                - DAST-10 total score, 0-10
+ * @property {number | null} dastScore         - DAST-10 total score, 0-10; null while incomplete
  * @property {DastCategory} dastCategory       - DAST-10 problem level
  * @property {CombinedSeverity} combinedSeverity - Overall combined severity
  * @property {boolean} withdrawalRisk          - True when withdrawal/overdose risk present

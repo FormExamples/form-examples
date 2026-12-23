@@ -1,131 +1,223 @@
-//! Safety flags. Independent of the composite grade.
-//!
-//! Priority ordering: high / medium / low. The set returned is used for
-//! the “Safety flags” section of the report and as `medical_operation_note_grade_flag`
-//! rows in the database.
+//! Safety flags, independent of the composite band.
 
-use super::types::{AdditionalFlag, FlagPriority, OperationNote};
+use super::{
+    anaesthetic_event_rules::anaesthetic_event,
+    blood_loss_rules::is_massive_transfusion,
+    completeness::{list_items, unanswered_items},
+    context_rules::is_unplanned_step_up,
+    count_rules::counts_agreed,
+    never_event_rules::{never_event_declared, never_event_name, never_event_type},
+    types::{AdditionalFlag, CompositeRisk, FlagPriority, OperationNote},
+};
 
-/// Collect.
+/// Every safety flag the note raises, in the order the front ends list them.
 #[must_use]
 #[allow(clippy::too_many_lines)] // linear clinical rule list; splitting adds indirection, not clarity
-pub fn collect(note: &OperationNote) -> Vec<AdditionalFlag> {
+pub fn detect(note: &OperationNote) -> Vec<AdditionalFlag> {
     let mut flags: Vec<AdditionalFlag> = Vec::new();
-
-    let counts_ok =
-        note.swab_count_agreed && note.needle_count_agreed && note.instrument_count_agreed;
-
-    if !counts_ok {
+    let mut flag = |id: &str, category: &str, priority, description: String, action: &str| {
         flags.push(AdditionalFlag {
-            flag_id: "incorrect-count".into(),
-            category: "count-discrepancy".into(),
-            priority: FlagPriority::High,
-            description: "Swab / needle / instrument count not agreed at sign-out".into(),
-            suggested_action: "Reconcile count immediately; do not allow patient to leave theatre until resolved or imaging excludes retained item".into(),
+            flag_id: id.into(),
+            category: category.into(),
+            priority,
+            description,
+            suggested_action: action.into(),
         });
+    };
+    let safety = &note.safety;
+
+    if counts_agreed(note) == "no" {
+        flag(
+            "F-INCORRECT-COUNT",
+            "incorrect-count",
+            FlagPriority::High,
+            "Swab / needle / instrument count discrepancy at sign-out".into(),
+            "Recount; perform intra-op imaging; do not close until resolved.",
+        );
     }
 
-    if note.retained_foreign_body {
-        flags.push(AdditionalFlag {
-            flag_id: "retained-foreign-body".into(),
-            category: "retained-foreign-body".into(),
-            priority: FlagPriority::High,
-            description: "Retained foreign body declared (never-event candidate)".into(),
-            suggested_action: "Notify governance lead; obtain imaging; complete Datix; report to NHS England as Never Event".into(),
-        });
+    if safety.retained_item_suspected == "yes" {
+        flag(
+            "F-RETAINED-ITEM",
+            "retained-foreign-body",
+            FlagPriority::High,
+            "Retained foreign object suspected".into(),
+            "NHS England Never Event protocol; statutory notification within 48 h.",
+        );
     }
 
-    if note.never_event_flagged {
-        flags.push(AdditionalFlag {
-            flag_id: "never-event".into(),
-            category: "never-event".into(),
-            priority: FlagPriority::High,
-            description: format!(
-                "Never-event candidate flagged{}",
-                if note.never_event_kind.is_empty() {
-                    String::new()
-                } else {
-                    format!(": {}", note.never_event_kind)
-                }
+    if never_event_declared(note) {
+        flag(
+            "F-NEVER-EVENT",
+            "never-event",
+            FlagPriority::High,
+            format!(
+                "Never-event candidate: {}",
+                never_event_name(&never_event_type(note)).unwrap_or("type not specified")
             ),
-            suggested_action:
-                "Statutory NHS England Never Event notification within 2 working days".into(),
-        });
+            "StEIS reporting; Duty of Candour disclosure; root-cause analysis.",
+        );
     }
 
-    if let Some(ebl) = note.estimated_blood_loss_ml {
-        if ebl > 1500 {
-            flags.push(AdditionalFlag {
-                flag_id: "massive-haemorrhage".into(),
-                category: "haemorrhage".into(),
-                priority: FlagPriority::High,
-                description: format!("Massive haemorrhage (EBL {ebl} mL)"),
-                suggested_action:
-                    "Activate massive haemorrhage protocol; transfusion lab support; ITU referral"
-                        .into(),
-            });
+    if is_unplanned_step_up(note) {
+        let planned = match note.post_op.pre_op_planned_destination.as_str() {
+            "" => "no recorded plan",
+            planned => planned,
+        };
+        flag(
+            "F-UNPLANNED-ICU",
+            "unplanned-icu-admission",
+            FlagPriority::High,
+            format!(
+                "Recovery destination escalated from {planned} to {}",
+                note.post_op.recovery_destination
+            ),
+            "Critical-care handover; document indication for escalation.",
+        );
+    }
+
+    if let Some(ml) = safety.estimated_blood_loss_ml.filter(|ml| *ml > 1500) {
+        flag(
+            "F-MASSIVE-HAEMORRHAGE",
+            "massive-haemorrhage",
+            FlagPriority::High,
+            format!("Estimated blood loss {ml} mL"),
+            "Activate massive haemorrhage protocol; transfusion lab liaison.",
+        );
+    }
+
+    if is_massive_transfusion(note) {
+        let units = safety
+            .transfusion_prbc_units
+            .map_or_else(|| "Unrecorded".to_owned(), |n| n.to_string());
+        let protocol = if safety.massive_haemorrhage_protocol_activated == "yes" {
+            "; MHP activated"
+        } else {
+            ""
+        };
+        flag(
+            "F-MASSIVE-TRANSFUSION",
+            "massive-transfusion",
+            FlagPriority::High,
+            format!("{units} units PRBC transfused{protocol}"),
+            "Post-op coagulation panel; transfusion reaction surveillance.",
+        );
+    }
+
+    if safety.conversion_to_open == "yes" {
+        flag(
+            "F-CONVERSION-TO-OPEN",
+            "conversion-to-open",
+            FlagPriority::Medium,
+            "Planned minimally-invasive case converted to open".into(),
+            "Document indication for conversion in operative findings.",
+        );
+    }
+
+    if safety.intra_op_arrest == "yes" {
+        flag(
+            "F-INTRA-OP-ARREST",
+            "intra-operative-arrest",
+            FlagPriority::High,
+            "Cardiac or respiratory arrest in theatre".into(),
+            "NAP7 reporting; debrief; M&M presentation.",
+        );
+    }
+
+    if let Some((name, band)) = anaesthetic_event(note) {
+        if band > CompositeRisk::Complicated {
+            flag(
+                "F-ANAESTHETIC-INCIDENT",
+                "anaesthetic-incident",
+                FlagPriority::High,
+                format!("Anaesthetic event: {name}"),
+                "Anaesthetist debrief; consider NAP / Datix report.",
+            );
         }
     }
 
-    if note.massive_haemorrhage_protocol_activated || note.transfusion_prbc_units.unwrap_or(0) >= 4
-    {
-        flags.push(AdditionalFlag {
-            flag_id: "massive-transfusion".into(),
-            category: "transfusion".into(),
-            priority: FlagPriority::High,
-            description: "Massive transfusion (≥ 4 units PRBC or massive haemorrhage protocol activated)".into(),
-            suggested_action: "Continue ratio-based transfusion; consider TEG/ROTEM; transfusion-reaction surveillance".into(),
-        });
+    let materials = &note.materials;
+    let implant_placed = materials.prosthetic_joint == "yes"
+        || materials.mesh_used == "yes"
+        || materials.vascular_graft == "yes"
+        || !materials.implant_lot.trim().is_empty()
+        || !materials.implant_serial.trim().is_empty();
+    if implant_placed && materials.registry_submitted != "yes" {
+        flag(
+            "F-IMPLANT-REGISTRY-PENDING",
+            "implant-registry-pending",
+            FlagPriority::Medium,
+            "Implant placed but registry submission not yet confirmed".into(),
+            "Submit to NJR / Breast & Cosmetic Implant Registry within 24 h.",
+        );
     }
 
-    if note.converted_to_open {
-        flags.push(AdditionalFlag {
-            flag_id: "conversion-to-open".into(),
-            category: "conversion".into(),
-            priority: FlagPriority::Medium,
-            description: "Planned minimally-invasive case converted to open".into(),
-            suggested_action:
-                "Document conversion reason; review with surgical lead; audit for M&M".into(),
-        });
+    let drains = &note.drains;
+    let specimen_unlabelled = [
+        &drains.specimen_label,
+        &drains.specimen_container,
+        &drains.specimen_destination,
+    ]
+    .iter()
+    .any(|field| field.trim().is_empty());
+    if drains.specimens_sent == "yes" && specimen_unlabelled {
+        flag(
+            "F-SPECIMEN-LABELLING",
+            "specimen-labelling-issue",
+            FlagPriority::Medium,
+            "Specimen sent without complete labelling or chain-of-custody".into(),
+            "Re-label before specimen leaves theatre; document chain of custody.",
+        );
     }
 
-    if note.intra_operative_arrest {
-        flags.push(AdditionalFlag {
-            flag_id: "intra-operative-arrest".into(),
-            category: "anaesthetic".into(),
-            priority: FlagPriority::High,
-            description: "Cardiac or respiratory arrest in theatre".into(),
-            suggested_action:
-                "Post-arrest care bundle; ICU admission; family notification; debrief and SI report"
-                    .into(),
-        });
+    if safety.equipment_problem == "yes" || safety.sterility_breach == "yes" {
+        flag(
+            "F-EQUIPMENT-PROBLEM",
+            "equipment-problem",
+            FlagPriority::Medium,
+            "Equipment failure or sterility breach reported".into(),
+            "Quarantine item; MHRA Yellow Card / Datix as appropriate.",
+        );
     }
 
-    if !note.anaesthetic_event.is_empty() && note.anaesthetic_event != "none" {
-        flags.push(AdditionalFlag {
-            flag_id: "anaesthetic-incident".into(),
-            category: "anaesthetic".into(),
-            priority: FlagPriority::High,
-            description: format!("Anaesthetic incident: {}", note.anaesthetic_event),
-            suggested_action: "Anaesthetic incident reporting; consider RCoA SALG submission"
-                .into(),
-        });
+    let gaps: Vec<&str> = [
+        ("hospital", &note.operation.hospital),
+        ("lead surgeon", &note.team.lead_surgeon_name),
+        ("procedure performed", &note.diagnoses.procedure_performed),
+        ("final attestation", &note.summary.final_attestation),
+    ]
+    .into_iter()
+    .filter(|(_, value)| value.trim().is_empty())
+    .map(|(name, _)| name)
+    .collect();
+    if !gaps.is_empty() {
+        flag(
+            "F-DOCUMENTATION-GAP",
+            "documentation-gap",
+            FlagPriority::Low,
+            format!("Required field missing at sign-off: {}", gaps.join(", ")),
+            "Complete before electronic signature.",
+        );
     }
 
-    if !note.recovery_destination.is_empty()
-        && !note.planned_recovery_destination.is_empty()
-        && note.recovery_destination != note.planned_recovery_destination
-    {
-        flags.push(AdditionalFlag {
-            flag_id: "unplanned-disposition".into(),
-            category: "disposition".into(),
-            priority: FlagPriority::High,
-            description: format!(
-                "Unplanned step-up: planned {} → actual {}",
-                note.planned_recovery_destination, note.recovery_destination
+    let missing = unanswered_items(note);
+    if !missing.is_empty() {
+        let questions = if missing.len() == 1 {
+            "question"
+        } else {
+            "questions"
+        };
+        flag(
+            "F-INCOMPLETE",
+            "documentation-gap",
+            FlagPriority::Medium,
+            format!(
+                "{} {questions} that can raise the risk not answered: {}",
+                missing.len(),
+                list_items(&missing)
             ),
-            suggested_action: "Document escalation reason; review with consultant on-call; communicate to next-of-kin".into(),
-        });
+            "Answer them before relying on the composite risk.",
+        );
     }
 
     flags
@@ -135,42 +227,34 @@ pub fn collect(note: &OperationNote) -> Vec<AdditionalFlag> {
 mod tests {
     use super::*;
 
-    fn base_note() -> OperationNote {
-        OperationNote {
-            swab_count_agreed: true,
-            needle_count_agreed: true,
-            instrument_count_agreed: true,
-            ..OperationNote::default()
-        }
+    fn ids(note: &OperationNote) -> Vec<String> {
+        detect(note).into_iter().map(|f| f.flag_id).collect()
     }
 
     #[test]
-    fn clean_note_no_flags() {
-        assert_eq!(collect(&base_note()).len(), 0);
+    fn a_minor_anaesthetic_event_is_not_an_incident() {
+        let mut note = OperationNote::default();
+        note.anaesthesia.anaesthetic_event = "hypotension".into();
+        assert!(!ids(&note).contains(&"F-ANAESTHETIC-INCIDENT".to_owned()));
+        note.anaesthesia.anaesthetic_event = "awareness".into();
+        assert!(ids(&note).contains(&"F-ANAESTHETIC-INCIDENT".to_owned()));
     }
 
     #[test]
-    fn count_disagreed_flag() {
-        let mut n = base_note();
-        n.needle_count_agreed = false;
-        let flags = collect(&n);
-        assert_eq!(flags.len(), 1);
-        assert_eq!(flags[0].flag_id, "incorrect-count");
+    fn haemorrhage_starts_above_1500_ml() {
+        let mut note = OperationNote::default();
+        note.safety.estimated_blood_loss_ml = Some(1500);
+        assert!(!ids(&note).contains(&"F-MASSIVE-HAEMORRHAGE".to_owned()));
+        note.safety.estimated_blood_loss_ml = Some(1501);
+        assert!(ids(&note).contains(&"F-MASSIVE-HAEMORRHAGE".to_owned()));
     }
 
     #[test]
-    fn massive_haemorrhage_flag() {
-        let mut n = base_note();
-        n.estimated_blood_loss_ml = Some(2000);
-        let flags = collect(&n);
-        assert!(flags.iter().any(|f| f.flag_id == "massive-haemorrhage"));
-    }
-
-    #[test]
-    fn massive_transfusion_flag() {
-        let mut n = base_note();
-        n.transfusion_prbc_units = Some(6);
-        let flags = collect(&n);
-        assert!(flags.iter().any(|f| f.flag_id == "massive-transfusion"));
+    fn an_implant_waits_for_its_registry() {
+        let mut note = OperationNote::default();
+        note.materials.implant_lot = "LOT1".into();
+        assert!(ids(&note).contains(&"F-IMPLANT-REGISTRY-PENDING".to_owned()));
+        note.materials.registry_submitted = "yes".into();
+        assert!(!ids(&note).contains(&"F-IMPLANT-REGISTRY-PENDING".to_owned()));
     }
 }

@@ -48,8 +48,8 @@ message EndoscopyTestRequestGrade {
   bool two_week_wait_eligible = 10;  // BOOLEAN
   string two_week_wait_rationale = 11;  // VARCHAR(500) — max 500 chars
   int32 completeness_percent = 12;  // INTEGER
-  int32 glasgow_blatchford_score = 13;  // INTEGER
-  int32 rockall_score = 14;  // INTEGER
+  int32 bleeding_points = 13;  // INTEGER
+  int32 comorbidity_points = 14;  // INTEGER
   EndoscopyTestRequestGradeRiskBandEnum risk_band = 15;  // VARCHAR(10)
   string anticoagulant_action = 16;  // VARCHAR(500) — max 500 chars
   EndoscopyTestRequestGradeRecommendationEnum recommendation = 17;  // VARCHAR(20)

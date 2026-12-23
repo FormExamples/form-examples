@@ -86,8 +86,13 @@ export function fluidStatusLabel(status: FluidStatus): string {
     case 'oliguria':
       return 'Oliguria';
     default:
-      return '';
+      return 'Incomplete';
   }
+}
+
+/** The status as shown, marked when more recording could change it. */
+export function fluidStatusText(status: FluidStatus, provisional: boolean): string {
+  return `${fluidStatusLabel(status)}${provisional ? ' (provisional)' : ''}`;
 }
 
 /**

@@ -15,7 +15,7 @@
     //   totalSteps — number, optional. Total number of steps in the tour.
     //   stepTemplate — string, optional. The step's whole name, e.g. "{label} (Step {step} of {total})".
     //   children — Snippet, required. Step content.
-    //   ...restProps — additional HTML attributes spread onto the <li>.
+    //   ...restProps — additional HTML attributes spread onto the <div>.
     //
     // Syntax:
     //   <TourListItem label="Welcome" current={step === 0} stepNumber={1} totalSteps={3}>...</TourListItem>
@@ -86,13 +86,13 @@
         "label" | "current" | "stepNumber" | "totalSteps" | "stepTemplate" | "children"
     > = $props();
 
-    // Substitute once. Dollar signs and placeholder text in a translated
-    // label are literal, and a template can repeat any placeholder.
+    // Build the full accessible label including step progress when available
     let fullLabel = $derived(
         stepTemplate && stepNumber != null && totalSteps != null
-            ? stepTemplate.replace(/\{(label|step|total)\}/g, (_, key) =>
-                  key === "label" ? label : String(key === "step" ? stepNumber : totalSteps),
-              )
+            ? stepTemplate
+                  .replace("{label}", label)
+                  .replace("{step}", String(stepNumber))
+                  .replace("{total}", String(totalSteps))
             : label,
     );
 </script>

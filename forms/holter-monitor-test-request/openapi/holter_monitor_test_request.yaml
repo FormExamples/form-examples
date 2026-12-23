@@ -418,6 +418,9 @@ components:
         recent_stroke_tia:
           type: boolean
           description: Whether the patient has had a recent stroke or TIA (AF-detection driver).
+        screen_complete:
+          type: boolean
+          description: Every question behind the clinical-priority band was asked; unticked ones do not apply.
         relevant_medications:
           type: string
           maxLength: 1000
@@ -460,6 +463,7 @@ components:
         - symptom_frequency
         - known_arrhythmia
         - recent_stroke_tia
+        - screen_complete
         - relevant_medications
         - urgency
         - supervising_consultant

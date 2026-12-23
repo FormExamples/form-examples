@@ -3,7 +3,7 @@
 //! Risk ladder `ok < caution < high-risk`. Every rule whose condition holds is
 //! collected into the audit trail; the band is the highest-ranked one among the
 //! rules that fired. If no rule fires, the response is `ok` and `R-LEGAL-OK`
-//! is emitted.
+//! is emitted; without an overall decision the band is withheld instead.
 //!
 //! Declining adjustments for a worker likely covered by the Equality Act 2010
 //! without an adequate reasonableness justification or any alternative is the
@@ -20,10 +20,22 @@ fn band_rank(band: &str) -> u8 {
     }
 }
 
+/// The Axis-B outcome: band, whether it is provisional, and fired rules.
+pub struct LegalRisk {
+    /// Legal / discrimination-risk band; empty while no decision is recorded and no
+    /// rule fires.
+    pub legal_risk_band: LegalRiskBand,
+    /// Whether the missing decision could still raise the band ("at least").
+    pub provisional: bool,
+    /// Fired rules for the audit trail.
+    pub fired_rules: Vec<FiredRule>,
+}
+
 /// Grade the legal / discrimination-risk band, returning the band plus every
 /// rule that fired.
 #[must_use]
-pub fn grade_legal_risk(r: &NeurodiversityAdjustmentResponse) -> (LegalRiskBand, Vec<FiredRule>) {
+#[allow(clippy::too_many_lines)] // linear rule list; splitting adds indirection, not clarity
+pub fn grade_legal_risk(r: &NeurodiversityAdjustmentResponse) -> LegalRisk {
     let mut fired_rules: Vec<FiredRule> = Vec::new();
     let mut band = "ok".to_string();
 
@@ -36,7 +48,6 @@ pub fn grade_legal_risk(r: &NeurodiversityAdjustmentResponse) -> (LegalRiskBand,
     let fire = |band_ref: &mut String,
                 rule_band: &str,
                 rule_id: &str,
-                category: &str,
                 description: &str,
                 list: &mut Vec<FiredRule>| {
         if band_rank(rule_band) > band_rank(band_ref) {
@@ -45,7 +56,7 @@ pub fn grade_legal_risk(r: &NeurodiversityAdjustmentResponse) -> (LegalRiskBand,
         list.push(FiredRule {
             rule_id: rule_id.to_string(),
             axis: "legal-risk".to_string(),
-            category: category.to_string(),
+            category: rule_band.to_string(),
             description: description.to_string(),
         });
     };
@@ -55,7 +66,6 @@ pub fn grade_legal_risk(r: &NeurodiversityAdjustmentResponse) -> (LegalRiskBand,
             &mut band,
             "high-risk",
             "R-LEGAL-DECLINE-NO-RATIONALE",
-            "decline-no-rationale",
             "Adjustments declined with no rationale recorded — high failure-to-make-reasonable-adjustments risk.",
             &mut fired_rules,
         );
@@ -66,7 +76,6 @@ pub fn grade_legal_risk(r: &NeurodiversityAdjustmentResponse) -> (LegalRiskBand,
             &mut band,
             "high-risk",
             "R-LEGAL-DECLINE-NO-ALTERNATIVE",
-            "decline-no-alternative",
             "Adjustments declined without a reasonableness justification or any alternative offered.",
             &mut fired_rules,
         );
@@ -77,7 +86,6 @@ pub fn grade_legal_risk(r: &NeurodiversityAdjustmentResponse) -> (LegalRiskBand,
             &mut band,
             "high-risk",
             "R-LEGAL-ESCALATED-DECLINE",
-            "escalated-decline",
             "Declined adjustment has been escalated — treat as a live discrimination-risk dispute.",
             &mut fired_rules,
         );
@@ -88,7 +96,6 @@ pub fn grade_legal_risk(r: &NeurodiversityAdjustmentResponse) -> (LegalRiskBand,
             &mut band,
             "caution",
             "R-LEGAL-DECLINE-JUSTIFIED",
-            "decline-justified",
             "Adjustments declined but a reasonableness justification is recorded — retain evidence.",
             &mut fired_rules,
         );
@@ -102,7 +109,6 @@ pub fn grade_legal_risk(r: &NeurodiversityAdjustmentResponse) -> (LegalRiskBand,
             &mut band,
             "caution",
             "R-LEGAL-PARTIAL-UNEXPLAINED",
-            "partial-unexplained",
             "Only part of the request agreed with no explanation for the remainder.",
             &mut fired_rules,
         );
@@ -113,10 +119,25 @@ pub fn grade_legal_risk(r: &NeurodiversityAdjustmentResponse) -> (LegalRiskBand,
             &mut band,
             "caution",
             "R-LEGAL-ESCALATED",
-            "escalated",
             "Matter escalated (dispute / grievance / appeal).",
             &mut fired_rules,
         );
+    }
+
+    let undecided = r.overall_decision.is_empty();
+    if fired_rules.is_empty() && undecided {
+        return LegalRisk {
+            legal_risk_band: String::new(),
+            provisional: false,
+            fired_rules: vec![FiredRule {
+                rule_id: "R-LEGAL-UNDECIDED".to_string(),
+                axis: "legal-risk".to_string(),
+                category: "unspecified".to_string(),
+                description:
+                    "No overall decision recorded, so the discrimination risk is not judged."
+                        .to_string(),
+            }],
+        };
     }
 
     if fired_rules.is_empty() {
@@ -128,5 +149,11 @@ pub fn grade_legal_risk(r: &NeurodiversityAdjustmentResponse) -> (LegalRiskBand,
         });
     }
 
-    (band, fired_rules)
+    // Without a decision, a caution could still become a high risk.
+    let provisional = undecided && band == "caution";
+    LegalRisk {
+        legal_risk_band: band,
+        provisional,
+        fired_rules,
+    }
 }

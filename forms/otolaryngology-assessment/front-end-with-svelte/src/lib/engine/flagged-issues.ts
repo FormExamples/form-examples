@@ -1,4 +1,5 @@
 import type { AssessmentData, AdditionalFlag } from './types';
+import { SNOT22_ITEMS } from './types';
 
 function capitalize(s: string): string {
   return s.charAt(0).toUpperCase() + s.slice(1);
@@ -24,7 +25,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       id: 'FLAG-NECK-001',
       category: 'Neck Examination',
       message: `Neck mass identified${data.oropharyngealNeckExamination.neckMassDetails ? ': ' + data.oropharyngealNeckExamination.neckMassDetails : ''} — 2-week-wait head & neck referral indicated.`,
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -78,7 +79,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       category: 'Audiology',
       message:
         'Sudden-onset hearing loss reported — urgent ENT/audiology referral recommended within 24-48 hours.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -202,6 +203,21 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
     });
   }
 
+  // ─── Incomplete questionnaire ─────────────────────────────
+  const missing = SNOT22_ITEMS.filter(({ key }) => {
+    const v = data.snot22[key];
+    return v === null || v === undefined;
+  });
+  if (missing.length > 0) {
+    const names = missing.length <= 5 ? `: ${missing.map((m) => m.label).join('; ')}` : '';
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'SNOT-22',
+      message: `SNOT-22 incomplete — ${missing.length} of 22 items unanswered${names}. No final total or band.`,
+      priority: 'medium'
+    });
+  }
+
   // ─── SNOT-22 domain hot-spots ─────────────────────────────
   const snot = data.snot22;
   // Sleep domain (4 items)
@@ -230,8 +246,8 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
     });
   }
 
-  // Sort: urgent > high > medium > low
-  const priorityOrder = { urgent: 0, high: 1, medium: 2, low: 3 };
+  // Sort: critical > high > medium > low
+  const priorityOrder = { critical: 0, high: 1, medium: 2, low: 3 };
   flags.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
   return flags;
 }

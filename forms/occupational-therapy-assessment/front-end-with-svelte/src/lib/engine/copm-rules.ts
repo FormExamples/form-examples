@@ -1,4 +1,4 @@
-import type { COPMRuleDefinition } from './types';
+import type { AssessmentData, COPMRuleDefinition } from './types';
 
 /**
  * The COPM (Canadian Occupational Performance Measure) scoring definitions.
@@ -94,3 +94,34 @@ export const copmImportanceOptions = [
   { value: 9, label: '9' },
   { value: 10, label: '10 - Extremely important' }
 ];
+
+const activityKeys = ['activity1', 'activity2', 'activity3', 'activity4', 'activity5'] as const;
+const filled = (value: string | number | null) =>
+  value !== '' && value !== null && value !== undefined;
+
+/**
+ * For each of the five activities, whether the patient has listed it: it has a name, an
+ * importance or a rating. COPM allows fewer than five problems, so a blank one is not missing.
+ */
+export function listedActivities(data: AssessmentData): boolean[] {
+  return activityKeys.map((key) => {
+    const p = data.performanceRatings[key];
+    const s = data.satisfactionRatings[key];
+    return [p.name, p.importance, p.performanceScore, s.name, s.satisfactionScore].some(filled);
+  });
+}
+
+/** Ratings that a listed activity still needs, as text. */
+export function missingRatings(data: AssessmentData): string[] {
+  return listedActivities(data).flatMap((listed, i) => {
+    if (!listed) return [];
+    const missing = [];
+    if (!filled(data.performanceRatings[activityKeys[i]].performanceScore)) {
+      missing.push(`Activity ${i + 1} performance`);
+    }
+    if (!filled(data.satisfactionRatings[activityKeys[i]].satisfactionScore)) {
+      missing.push(`Activity ${i + 1} satisfaction`);
+    }
+    return missing;
+  });
+}

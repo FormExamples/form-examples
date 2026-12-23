@@ -100,13 +100,31 @@ Pure function, no I/O.
 4. **Apply override triggers** (do not change `aggregateScore`, but raise the
    effective escalation and emit flags):
    - `maxParameterScore == 3` → at least `medium` escalation (urgent review).
-   - `nurseConcern == 'yes'` → escalation trigger.
-   - `parentConcern == 'yes'` → escalation trigger.
+   - `nurseConcern == 'yes'` → at least `medium` escalation (urgent review).
+   - `parentConcern == 'yes'` → at least `medium` escalation (urgent review).
 
-- A missing numeric input contributes 0 for its parameter (absent, not
-  abnormal) and raises a data-completeness flag — the score can understate risk.
-- If `ageBand` is unset, rate parameters cannot be scored: they contribute 0 and
-  raise a data-completeness flag.
+   The monitoring frequency and recommendation follow the raised band.
+5. **Incomplete sets** follow
+   [`spec/incomplete-assessment`](../../../spec/incomplete-assessment/index.md).
+   The scored items are `ageBand` and the seven parameters. An unrecorded
+   parameter scores `null`, and so do both rates while `ageBand` is unset. The sum
+   is then the lowest total still possible:
+   - if the band would be `routine`, it is withheld: `escalationBand` is `''`,
+     `aggregateScore` is `null`, `R-AGGREGATE-01` is not written, and both UIs
+     show "Incomplete";
+   - otherwise the band and total already reached are given and shown as
+     provisional ("At least 4", "At least medium escalation (provisional)").
+
+**Why a concern gives at least medium.** The national system treats staff and
+parent or carer concern as reasons to escalate whatever the observations show
+([RCPCH](https://www.rcpch.ac.uk/resources/UK-paediatric-early-warning-systems)).
+The form records concern as yes or no only, so it uses its urgent-review band, the
+same as for a single parameter of 3. This mapping is the form's own.
+
+**These are not the national chart's scores.** The bands, age ranges and
+thresholds here are this form's own. The NHS England PEWS observation charts use
+different age bands, score some items up to 4, and have four escalation levels.
+Both reports say so. Do not compare a total from this form with a national PEWS.
 
 ## 5. Flagged issues (red flags)
 
@@ -125,7 +143,9 @@ Emitted independently of the aggregate, each with a priority:
 - **Deteriorating trend** (medium) — `aggregateScore` 2–3: increase observation
   frequency and review within 1 hour; compare against the previous score.
 - **Incomplete assessment** (low) — any parameter input (or `ageBand`) missing:
-  score may understate risk; re-assess.
+  names each missing input; re-assess.
+
+Flags do not wait for a complete set.
 
 ## 6. Inputs and outputs
 
@@ -144,9 +164,10 @@ and time fields default to `null`.
   heartRateScore: 0 | 1 | 2 | 3;
   capillaryRefillScore: 0 | 1 | 2 | 3;
   consciousnessScore: 0 | 1 | 2 | 3;
-  aggregateScore: number;                 // 0..21
+  aggregateScore: number | null;          // 0..21; null while the band is withheld
   maxParameterScore: 0 | 1 | 2 | 3;
-  escalationBand: 'routine' | 'low' | 'medium' | 'high';
+  escalationBand: 'routine' | 'low' | 'medium' | 'high' | '';
+  complete: boolean;
   firedTriggers: FiredTrigger[];
   flaggedIssues: FlaggedIssue[];
 }

@@ -46,7 +46,7 @@
   }
 
   const priorityColor: Record<string, string> = {
-    urgent: 'bg-error text-error-content border-error',
+    critical: 'bg-error text-error-content border-error',
     high: 'bg-error text-error-content border-error',
     medium: 'bg-warning text-warning-content border-warning',
     low: 'bg-base-300 text-base-content border-base-300'
@@ -76,7 +76,7 @@
   <main class="mx-16 px-4 py-6">
     <!-- Overall risk banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {riskLevelColor(result.riskLevel)}">
-      <div class="text-3xl font-bold">{riskLevelLabel(result.riskLevel)}</div>
+      <div class="text-3xl font-bold">{riskLevelLabel(result.riskLevel, result.provisional)}</div>
       <div class="mt-2 text-sm">
         Recommended care pathway: <span class="font-semibold">
           {carePathwayLabel(result.riskLevel)}

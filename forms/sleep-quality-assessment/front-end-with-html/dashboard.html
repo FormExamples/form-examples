@@ -110,6 +110,12 @@
     </div>
   </header>
 
+  <aside class="clinical-use-notice" aria-label="Important notice">
+    <strong>Example only. Not for clinical or official use.</strong>
+    Results have not been validated. Do not use them to make decisions, and do not
+    enter real patient or personal data.
+  </aside>
+
   <main>
     <!-- Status banner: shown when backend fetch fails and we fall back -->
     <div
@@ -144,9 +150,7 @@
           <select id="filter-psqi" class="select">
             <option value="">All PSQI scores</option>
             <option value="0-5">Good sleep quality (0-5)</option>
-            <option value="6-10">Poor sleep quality (6-10)</option>
-            <option value="11-15">Sleep disorder likely (11-15)</option>
-            <option value="16-21">Severe sleep disturbance (16-21)</option>
+            <option value="6-21">Poor sleep quality (6-21)</option>
           </select>
         </div>
 
@@ -156,8 +160,6 @@
             <option value="">All categories</option>
             <option value="Good sleep quality">Good sleep quality</option>
             <option value="Poor sleep quality">Poor sleep quality</option>
-            <option value="Sleep disorder likely">Sleep disorder likely</option>
-            <option value="Severe sleep disturbance">Severe sleep disturbance</option>
           </select>
         </div>
 

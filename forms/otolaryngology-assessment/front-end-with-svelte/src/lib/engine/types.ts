@@ -164,7 +164,8 @@ export interface AssessmentData {
 // SNOT-22 grading types
 // ──────────────────────────────────────────────
 
-export type SeverityLevel = 'mild' | 'moderate' | 'severe';
+/** '' = withheld: an item is unanswered and the answers do not prove a raised band. */
+export type SeverityLevel = 'normal' | 'mild' | 'moderate' | 'severe' | '';
 
 export interface Snot22Rule {
   id: string;
@@ -185,12 +186,17 @@ export interface AdditionalFlag {
   id: string;
   category: string;
   message: string;
-  priority: 'urgent' | 'high' | 'medium' | 'low';
+  priority: 'critical' | 'high' | 'medium' | 'low';
 }
 
 export interface GradingResult {
-  totalScore: number;
+  /** Null until all 22 items are answered. */
+  totalScore: number | null;
+  /** Sum of the items answered so far. */
+  partialScore: number;
   severityLevel: SeverityLevel;
+  /** The band is a minimum because items are unanswered. */
+  provisional: boolean;
   answeredCount: number;
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];

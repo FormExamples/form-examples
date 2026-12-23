@@ -2,8 +2,9 @@
 
 Formula calculator that estimates the glomerular filtration rate from a single
 serum creatinine plus age and sex, via a single continuous single-page wizard.
-The primary engine is the **CKD-EPI 2021 creatinine equation (race-free)** — the
-UK standard. It returns an **eGFR in mL/min/1.73 m²** and classifies it into a
+The primary engine is the **CKD-EPI 2021 creatinine equation (race-free)**. UK
+advice (NICE NG203, UK Kidney Association) is still CKD-EPI 2009 without an
+ethnicity adjustment; every result says so. It returns an **eGFR in mL/min/1.73 m²** and classifies it into a
 **CKD G-stage** (G1 ≥ 90, G2 60–89, G3a 45–59, G3b 30–44, G4 15–29, G5 < 15).
 CKD-EPI 2021 cystatin C and the older MDRD equation are named for context only.
 
@@ -49,7 +50,7 @@ and [`spec/index.md`](./spec/index.md) for the living domain spec.
   ```
   with κ = 0.7 (female) / 0.9 (male) and α = −0.241 (female) / −0.302 (male).
   Band the unrounded eGFR into a G-stage (≥ 90 G1, ≥ 60 G2, ≥ 45 G3a, ≥ 30 G3b,
-  ≥ 15 G4, else G5). Missing any required input → `egfr = null`, no stage, plus a
+  ≥ 15 G4, else G5). Missing any required input, or age under 18 → `egfr = null`, no stage, plus a
   data-completeness flag.
 - **Engine files:** `types.ts`, `utils.ts`, `egfr-rules.ts`,
   `egfr-calculator.ts`, `flagged-issues.ts`.

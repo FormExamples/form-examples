@@ -6,13 +6,13 @@
 // canonical shape of the dashboard data in one place.
 
 /**
- * Computed fitness statement (engine output; never blank).
- * @typedef {'fit' | 'may-be-fit' | 'not-fit'} FitnessStatement
+ * Computed fitness statement (engine output; '' when no outcome is recorded).
+ * @typedef {'fit' | 'may-be-fit' | 'not-fit' | ''} FitnessStatement
  */
 
 /**
  * Computed restriction-priority grade (engine output).
- * @typedef {'routine' | 'standard' | 'restricted' | 'high-risk'} RestrictionPriority
+ * @typedef {'routine' | 'standard' | 'restricted' | 'high-risk' | ''} RestrictionPriority
  */
 
 /**

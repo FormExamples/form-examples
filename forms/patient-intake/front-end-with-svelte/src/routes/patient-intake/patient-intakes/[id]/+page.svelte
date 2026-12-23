@@ -61,10 +61,11 @@
       document.querySelector('.error-summary')?.scrollIntoView({ behavior: 'smooth' });
       return;
     }
-    const { riskLevel, firedRules } = calculateRiskLevel(assessment.data);
+    const { riskLevel, provisional, firedRules } = calculateRiskLevel(assessment.data);
     const additionalFlags = detectAdditionalFlags(assessment.data);
     assessment.result = {
       riskLevel,
+      provisional,
       firedRules,
       additionalFlags,
       timestamp: new Date().toISOString()

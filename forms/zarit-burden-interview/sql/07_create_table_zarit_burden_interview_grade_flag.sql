@@ -17,6 +17,8 @@ CREATE TABLE zarit_burden_interview.zarit_burden_interview_grade_flag (
             'carer-support-respite',
             'carer-mental-health-screen',
             'incomplete',
+            'moderate-to-severe-burden',
+            'high-global-burden',
             'other',
             ''
         )),
@@ -49,7 +51,7 @@ COMMENT ON COLUMN zarit_burden_interview.zarit_burden_interview_grade_flag.zarit
 COMMENT ON COLUMN zarit_burden_interview.zarit_burden_interview_grade_flag.flag_id IS
     'Stable flag identifier (e.g. F-SEVERE-BURDEN-001).';
 COMMENT ON COLUMN zarit_burden_interview.zarit_burden_interview_grade_flag.category IS
-    'Flag category: severe-burden, carer-support-respite, carer-mental-health-screen, incomplete, or other.';
+    'Flag category: severe-burden, carer-support-respite, carer-mental-health-screen, incomplete, moderate-to-severe-burden, high-global-burden, or other.';
 COMMENT ON COLUMN zarit_burden_interview.zarit_burden_interview_grade_flag.priority IS
     'Priority: low, medium, high.';
 COMMENT ON COLUMN zarit_burden_interview.zarit_burden_interview_grade_flag.description IS

@@ -18,7 +18,8 @@ export type Comorbidity = 'none' | 'major' | 'severe' | '';
 export type YesNo = 'yes' | 'no' | '';
 export type Diagnosis = 'mallory-weiss-or-none' | 'all-other' | 'upper-gi-malignancy' | '';
 export type Stigmata = 'none-or-dark-spot' | 'high-risk' | '';
-export type RiskBand = 'low' | 'intermediate' | 'high' | 'clinical-only';
+/** '' = withheld: not enough answers to rule out a higher band. */
+export type RiskBand = '' | 'low' | 'intermediate' | 'high' | 'clinical-only';
 export type Priority = 'high' | 'medium' | 'low';
 
 /** Step 1 — assessment context. */
@@ -119,15 +120,23 @@ export interface GradingResult {
   agePoints: 0 | 1 | 2;
   shockPoints: 0 | 1 | 2;
   comorbidityPoints: 0 | 2 | 3;
-  /** 0..7 clinical (pre-endoscopy) score. */
-  clinicalRockallScore: number;
+  /** 0..7 clinical (pre-endoscopy) score, or null until its items are answered. */
+  clinicalRockallScore: number | null;
+  /** The clinical score with every unanswered item counted as 0. */
+  minimumClinicalScore: number;
   diagnosisPoints: 0 | 1 | 2;
   stigmataPoints: 0 | 2;
-  /** 0..11 full (post-endoscopy) score, or null when no endoscopy. */
+  /** 0..11 full (post-endoscopy) score, or null when no endoscopy or incomplete. */
   fullRockallScore: number | null;
+  /** The deciding score with every unanswered item counted as 0. */
+  minimumScore: number;
   riskBand: RiskBand;
-  /** fullRockallScore ?? clinicalRockallScore. */
-  score: number;
+  /** The full score once endoscopy is done, otherwise the clinical score. */
+  score: number | null;
+  /** Every scored item is answered. */
+  complete: boolean;
+  /** Incomplete, but the answers so far already rule out a low band. */
+  provisional: boolean;
   /** True when endoscopy has been performed (full score available). */
   endoscopyDone: boolean;
   firedRules: FiredRule[];

@@ -1,6 +1,6 @@
-import { detectFlaggedIssues } from './flags.js';
 import { calculateSofaGrade } from './grader.js';
-import { emptyAssessment, mortalityBandClass, mortalityBandLabel, priorityLabel, respiratorySupportLabel, systemLabel, vasopressorLabel } from './types.js';
+import { bandText, completenessNote, deltaText, sepsisText, systemLabel, totalText } from './result-text.js';
+import { emptyAssessment, mortalityBandClass, priorityLabel, respiratorySupportLabel, vasopressorLabel } from './types.js';
 
 // Sequential Organ Failure Assessment (SOFA) — clinician wizard
 // (vanilla JavaScript, no build).
@@ -467,7 +467,7 @@ function renderStep2() {
     label: 'Baseline (prior) total SOFA',
     section: 'baseline', field: 'baselineSofaTotal',
     type: 'number', min: 0, max: 24, step: 1,
-    hint: 'Assumed 0 when there is no known pre-existing organ dysfunction. Leave blank to omit the delta-SOFA.'
+    hint: 'If left blank, 0 is assumed (no known earlier organ dysfunction) and the report says so.'
   }));
   return card;
 }
@@ -670,17 +670,15 @@ function renderSubScoreReadout(system) {
 function renderLiveScore() {
   const grade = calculateSofaGrade(state);
   const badge =
-    `<span class="risk-badge ${mortalityBandClass(grade.mortalityBand)}">${esc(mortalityBandLabel(grade.mortalityBand))}</span>`;
-  let delta = '';
-  if (grade.deltaSofa !== null) {
-    const d = grade.deltaSofa;
-    delta = ` <span class="muted">Δ ${d > 0 ? '+' : ''}${d}</span>`;
-  }
-  const incomplete = grade.complete ? '' : ` <span class="muted">(incomplete)</span>`;
+    `<span class="risk-badge ${mortalityBandClass(grade.mortalityBand)}">${esc(bandText(grade))}</span>`;
+  const delta =
+    ` <span class="muted">Delta-SOFA: ${esc(deltaText(grade, state.baseline.baselineSofaTotal))}</span>`;
+  const note = completenessNote(grade);
+  const incomplete = note ? `<br><span class="muted">${esc(note)}</span>` : '';
   const sepsis = grade.sepsis3
     ? ` <span class="risk-badge risk-high">Sepsis-3</span>`
     : '';
-  return `<strong>${grade.totalSofa} of 24</strong> ${badge}${delta}${incomplete}${sepsis}`;
+  return `<strong>${esc(totalText(grade))}</strong> ${badge}${sepsis}${delta}${incomplete}`;
 }
 
 const READOUT_SYSTEMS = ['respiration', 'coagulation', 'liver', 'cardiovascular', 'cns', 'renal'];
@@ -818,10 +816,7 @@ function renderReport() {
   const out = document.getElementById('report');
   if (!out) return;
 
-  const {
-    subScores, totalSofa, complete, deltaSofa, mortalityBand,
-    sepsis3, flaggedIssues, timestamp
-  } = lastResult;
+  const { subScores, mortalityBand, flaggedIssues, timestamp } = lastResult;
 
   const subscaleRows = READOUT_SYSTEMS.map((system) => {
     const score = subScores[system];
@@ -834,10 +829,6 @@ function renderReport() {
       </tr>
     `;
   }).join('');
-
-  const deltaText = deltaSofa === null
-    ? 'Not calculated (no baseline recorded)'
-    : `${deltaSofa > 0 ? '+' : ''}${deltaSofa} versus baseline ${state.baseline.baselineSofaTotal}`;
 
   const flagsList = flaggedIssues.length === 0
     ? `<p class="muted">No red-flag issues raised.</p>`
@@ -853,13 +844,8 @@ function renderReport() {
       </ul>
     `;
 
-  const sepsisNote = sepsis3
-    ? `<p>Infection is suspected and delta-SOFA is 2 or more: this <strong>meets the Sepsis-3 operational criterion</strong>. Commence the sepsis six and escalate to critical care per local policy.</p>`
-    : `<p>The Sepsis-3 criterion (suspected infection with delta-SOFA ≥ 2) is not met. Re-score if the patient deteriorates.</p>`;
-
-  const completeNote = complete
-    ? ''
-    : `<p class="muted">One or more organ systems were not scored; the total may understate true organ dysfunction.</p>`;
+  const note = completenessNote(lastResult);
+  const completeNote = note ? `<p><strong>${esc(note)}</strong></p>` : '';
 
   out.innerHTML = `
     <div class="report-card">
@@ -871,9 +857,9 @@ function renderReport() {
       <div class="risk-banner ${mortalityBandClass(mortalityBand)}">
         <div>
           <span class="risk-banner-label">Total SOFA score</span>
-          <span class="risk-banner-value">${totalSofa} of 24</span>
+          <span class="risk-banner-value">${esc(totalText(lastResult))}</span>
         </div>
-        <span class="risk-badge ${mortalityBandClass(mortalityBand)}">${esc(mortalityBandLabel(mortalityBand))}</span>
+        <span class="risk-badge ${mortalityBandClass(mortalityBand)}">${esc(bandText(lastResult))}</span>
       </div>
 
       <h3>Organ-system sub-scores</h3>
@@ -890,10 +876,10 @@ function renderReport() {
       ${completeNote}
 
       <h3>Delta-SOFA</h3>
-      <p>${esc(deltaText)}</p>
+      <p>${esc(deltaText(lastResult, state.baseline.baselineSofaTotal))}</p>
 
       <h3>Sepsis-3</h3>
-      ${sepsisNote}
+      <p>${esc(sepsisText(lastResult))}</p>
 
       <h3>Flagged issues (${flaggedIssues.length})</h3>
       ${flagsList}
@@ -911,19 +897,7 @@ function renderReport() {
 function submitForm() {
   const _errors = validateForm();
   if (_errors.length > 0) return;
-  const grade = calculateSofaGrade(state);
-  const flaggedIssues = detectFlaggedIssues(state, grade);
-  lastResult = {
-    subScores: grade.subScores,
-    totalSofa: grade.totalSofa,
-    complete: grade.complete,
-    deltaSofa: grade.deltaSofa,
-    mortalityBand: grade.mortalityBand,
-    sepsis3: grade.sepsis3,
-    firedRules: grade.firedRules,
-    flaggedIssues,
-    timestamp: new Date().toISOString()
-  };
+  lastResult = calculateSofaGrade(state);
   renderReport();
 }
 

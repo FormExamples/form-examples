@@ -78,7 +78,7 @@ normalHigh = includesPotassium ? 16 : 12
 
 classificationValue = correctedAnionGap != null ? correctedAnionGap : anionGap
 
-classificationBand =
+classification =
     classificationValue >= 20            ? 'very-high'
   : classificationValue >  normalHigh    ? 'high'
   : classificationValue <  normalLow     ? 'low'
@@ -86,8 +86,11 @@ classificationBand =
 ```
 
 - `anionGap` is `null` when any required input (`sodium`, `chloride`,
-  `bicarbonate`) is missing; classification and flags are then suppressed and an
-  incomplete-assessment flag is raised.
+  `bicarbonate`) is missing; the classification is then `''`, shown as
+  "Incomplete", and an incomplete-assessment flag is raised
+  ([`/spec/incomplete-assessment`](../../../spec/incomplete-assessment/index.md)).
+- Floating-point noise is removed (six decimal places) before anything is
+  compared, so a gap of exactly 12 or 16 is `normal`.
 - The classification uses the **corrected** gap when an albumin is available,
   otherwise the raw gap, so hypoalbuminaemia does not mask a raised gap.
 - The `very-high` band (`>= 20 mmol/L`) is a subset of `high` for escalation
@@ -110,6 +113,8 @@ Emitted independently, each with a priority:
   lithium / bromide toxicity.
 - **Incomplete calculation** (low) — any of `sodium`, `chloride`, `bicarbonate`
   missing: the anion gap cannot be computed; complete the panel.
+- **Albumin not recorded** (low, category `incomplete`) — a `normal` gap with no
+  `albumin`: albumin is optional, but a low one can hide a raised gap.
 
 ## 6. Inputs and outputs
 
@@ -127,7 +132,7 @@ and time fields default to `null`.
   normalLow: number;
   normalHigh: number;
   classificationValue: number | null;
-  classificationBand: 'low' | 'normal' | 'high' | 'very-high' | null;
+  classification: 'low' | 'normal' | 'high' | 'very-high' | '';
   flaggedIssues: FlaggedIssue[];
 }
 ```

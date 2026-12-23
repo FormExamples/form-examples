@@ -8,7 +8,7 @@ CREATE TABLE pre_anaesthesia_assessment.pre_anaesthesia_assessment_grade_rule (
     rule_id VARCHAR(30) NOT NULL,
     instrument VARCHAR(20) NOT NULL
         CHECK (instrument IN ('asa', 'mallampati', 'rcri', 'stopbang', 'frailty')),
-    grade VARCHAR(5) NOT NULL DEFAULT '',
+    grade VARCHAR(20) NOT NULL DEFAULT '',
     category VARCHAR(50) NOT NULL DEFAULT '',
     description VARCHAR(500) NOT NULL DEFAULT ''
 );

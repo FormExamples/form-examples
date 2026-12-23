@@ -80,7 +80,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Apgar Score grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Total One Minute: 5; Total Five Minute: 5; Total Ten Minute: 5; Band One Minute: reassuring; Band Five Minute: reassuring; Band Ten Minute: reassuring; Summary Band: reassuring; Trend: improving"
+        "summary": "Total One Minute: 5; Total Five Minute: 5; Total Ten Minute: 5; Band One Minute: reassuring; Band Five Minute: reassuring; Band Ten Minute: reassuring; Summary Band: reassuring; Trend: improving"
       }
     },
     {
@@ -203,18 +203,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:apgar-score",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [
@@ -402,18 +390,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:apgar-score",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [

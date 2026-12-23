@@ -396,6 +396,473 @@
           }
         ]
       }
+    },
+    {
+      "name": "published-case-score-13",
+      "description": "Published worked case: an 82-year-old woman, tachycardic (109), hypotensive (systolic 95), breathing 26/min on supplemental oxygen with SpO2 95%, temperature 39.0 C, newly confused. NEWS2 = 3+1+2+2+1+3+1 = 13. Source: clinical trial protocol for NCT04320615, NEWS2 appendix.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "",
+          "observationAt": "",
+          "wardOrLocation": "",
+          "spo2Scale": "scale-1",
+          "spo2Scale2Endorsed": "no"
+        },
+        "identification": {
+          "patientName": "",
+          "nhsNumber": "",
+          "birthDate": null,
+          "isUnder16": "no",
+          "isPregnant": "no",
+          "hasSpinalCordInjury": "no"
+        },
+        "respiration": {
+          "respiratoryRate": 26
+        },
+        "oxygenSaturation": {
+          "spo2": 95
+        },
+        "oxygenSupport": {
+          "onOxygen": "oxygen",
+          "oxygenDevice": "",
+          "oxygenFlowRateLMin": null,
+          "inspiredOxygenFractionPercent": null
+        },
+        "bloodPressure": {
+          "systolicBloodPressure": 95,
+          "diastolicBloodPressure": null
+        },
+        "pulse": {
+          "pulse": 109
+        },
+        "consciousness": {
+          "consciousnessAcvpu": "C"
+        },
+        "temperature": {
+          "temperature": 39
+        },
+        "note": {
+          "clinicalNotes": ""
+        }
+      },
+      "expected": {
+        "subscores": {
+          "respiratoryRate": 3,
+          "spo2": 1,
+          "oxygen": 2,
+          "systolicBp": 2,
+          "pulse": 1,
+          "consciousness": 3,
+          "temperature": 1
+        },
+        "aggregate": 13,
+        "redScore": true,
+        "riskBand": "high",
+        "monitoringFrequency": "Continuous monitoring of vital signs",
+        "recommendation": "Emergency assessment by a team with critical-care competencies, usually including a clinician able to manage the airway; consider transfer to a higher level of care.",
+        "complete": true,
+        "firedRules": [
+          {
+            "id": "R-RESP-RATE-3-01",
+            "instrument": "respiratory-rate",
+            "band": "low-medium",
+            "points": 3,
+            "category": "respiration",
+            "description": "respiratory-rate scored 3"
+          },
+          {
+            "id": "R-SPO2-1-01",
+            "instrument": "spo2",
+            "band": "",
+            "points": 1,
+            "category": "oxygen-saturation",
+            "description": "spo2 scored 1"
+          },
+          {
+            "id": "R-OXYGEN-2-01",
+            "instrument": "oxygen",
+            "band": "",
+            "points": 2,
+            "category": "supplemental-oxygen",
+            "description": "oxygen scored 2"
+          },
+          {
+            "id": "R-BLOOD-PRESSURE-2-01",
+            "instrument": "blood-pressure",
+            "band": "",
+            "points": 2,
+            "category": "blood-pressure",
+            "description": "blood-pressure scored 2"
+          },
+          {
+            "id": "R-PULSE-1-01",
+            "instrument": "pulse",
+            "band": "",
+            "points": 1,
+            "category": "pulse",
+            "description": "pulse scored 1"
+          },
+          {
+            "id": "R-CONSCIOUSNESS-3-01",
+            "instrument": "consciousness",
+            "band": "low-medium",
+            "points": 3,
+            "category": "consciousness",
+            "description": "consciousness scored 3"
+          },
+          {
+            "id": "R-TEMPERATURE-1-01",
+            "instrument": "temperature",
+            "band": "",
+            "points": 1,
+            "category": "temperature",
+            "description": "temperature scored 1"
+          },
+          {
+            "id": "R-RED-SCORE-01",
+            "instrument": "red-score",
+            "band": "low-medium",
+            "points": 3,
+            "category": "single-parameter-3",
+            "description": "A single parameter scored 3 (red score) — escalate to at least low-medium."
+          },
+          {
+            "id": "R-AGGREGATE-01",
+            "instrument": "aggregate",
+            "band": "high",
+            "points": 13,
+            "category": "aggregate",
+            "description": "Aggregate NEWS2 total 13 — high band."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-SINGLE-PARAMETER-3-001",
+            "category": "red-score",
+            "priority": "high",
+            "description": "Red score: respiration rate, consciousness scored 3 — an extreme single-parameter derangement the aggregate can mask.",
+            "suggestedAction": "Urgent review by a ward-based clinician to decide whether escalation of care is needed; monitor at least 1-hourly."
+          },
+          {
+            "id": "F-HIGH-SCORE-ESCALATE-001",
+            "category": "aggregate-high",
+            "priority": "high",
+            "description": "Aggregate NEWS2 total 13 (≥ 7) — high clinical risk.",
+            "suggestedAction": "Emergency assessment by a critical-care-competent team; continuous vital-sign monitoring; consider transfer to a higher level of care."
+          },
+          {
+            "id": "F-NEW-CONFUSION-001",
+            "category": "new-confusion",
+            "priority": "high",
+            "description": "New confusion or reduced consciousness on ACVPU (not \"Alert\").",
+            "suggestedAction": "Consider sepsis, hypoxia, hypoglycaemia, and other acute causes; assess airway and neurology."
+          },
+          {
+            "id": "F-ON-OXYGEN-001",
+            "category": "on-oxygen",
+            "priority": "medium",
+            "description": "Patient receiving supplemental oxygen (scores 2 for the air-or-oxygen item).",
+            "suggestedAction": "Interpret saturations against the prescribed target; review whether oxygen can be weaned."
+          }
+        ]
+      }
+    },
+    {
+      "name": "scale-2-above-target-on-air",
+      "description": "SpO2 95% on Scale 2 while breathing air, all else normal. The RCP chart scores 0 for \"93 or more on air\": NEWS2 = 0.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "",
+          "observationAt": "",
+          "wardOrLocation": "",
+          "spo2Scale": "scale-2",
+          "spo2Scale2Endorsed": "yes"
+        },
+        "identification": {
+          "patientName": "",
+          "nhsNumber": "",
+          "birthDate": null,
+          "isUnder16": "no",
+          "isPregnant": "no",
+          "hasSpinalCordInjury": "no"
+        },
+        "respiration": {
+          "respiratoryRate": 16
+        },
+        "oxygenSaturation": {
+          "spo2": 95
+        },
+        "oxygenSupport": {
+          "onOxygen": "air",
+          "oxygenDevice": "",
+          "oxygenFlowRateLMin": null,
+          "inspiredOxygenFractionPercent": null
+        },
+        "bloodPressure": {
+          "systolicBloodPressure": 122,
+          "diastolicBloodPressure": 78
+        },
+        "pulse": {
+          "pulse": 72
+        },
+        "consciousness": {
+          "consciousnessAcvpu": "A"
+        },
+        "temperature": {
+          "temperature": 36.8
+        },
+        "note": {
+          "clinicalNotes": ""
+        }
+      },
+      "expected": {
+        "subscores": {
+          "respiratoryRate": 0,
+          "spo2": 0,
+          "oxygen": 0,
+          "systolicBp": 0,
+          "pulse": 0,
+          "consciousness": 0,
+          "temperature": 0
+        },
+        "aggregate": 0,
+        "redScore": false,
+        "riskBand": "low",
+        "monitoringFrequency": "Minimum 12-hourly",
+        "recommendation": "Continue routine NEWS2 monitoring.",
+        "complete": true,
+        "firedRules": [
+          {
+            "id": "R-AGGREGATE-01",
+            "instrument": "aggregate",
+            "band": "low",
+            "points": 0,
+            "category": "aggregate",
+            "description": "Aggregate NEWS2 total 0 — low band."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "incomplete-low-band-withheld",
+      "description": "Only respiration rate (22, scores 2) and pulse (96, scores 1) recorded. The partial total of 3 would read as low risk, so no band or total is given.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "",
+          "observationAt": "",
+          "wardOrLocation": "",
+          "spo2Scale": "",
+          "spo2Scale2Endorsed": "no"
+        },
+        "identification": {
+          "patientName": "",
+          "nhsNumber": "",
+          "birthDate": null,
+          "isUnder16": "no",
+          "isPregnant": "no",
+          "hasSpinalCordInjury": "no"
+        },
+        "respiration": {
+          "respiratoryRate": 22
+        },
+        "oxygenSaturation": {
+          "spo2": null
+        },
+        "oxygenSupport": {
+          "onOxygen": "",
+          "oxygenDevice": "",
+          "oxygenFlowRateLMin": null,
+          "inspiredOxygenFractionPercent": null
+        },
+        "bloodPressure": {
+          "systolicBloodPressure": null,
+          "diastolicBloodPressure": null
+        },
+        "pulse": {
+          "pulse": 96
+        },
+        "consciousness": {
+          "consciousnessAcvpu": ""
+        },
+        "temperature": {
+          "temperature": null
+        },
+        "note": {
+          "clinicalNotes": ""
+        }
+      },
+      "expected": {
+        "subscores": {
+          "respiratoryRate": 2,
+          "spo2": null,
+          "oxygen": null,
+          "systolicBp": null,
+          "pulse": 1,
+          "consciousness": null,
+          "temperature": null
+        },
+        "aggregate": null,
+        "redScore": false,
+        "riskBand": "",
+        "monitoringFrequency": "Incomplete",
+        "recommendation": "Record the missing observations and re-score. Do not use the partial score to continue routine monitoring or to reduce it.",
+        "complete": false,
+        "firedRules": [
+          {
+            "id": "R-RESP-RATE-2-01",
+            "instrument": "respiratory-rate",
+            "band": "",
+            "points": 2,
+            "category": "respiration",
+            "description": "respiratory-rate scored 2"
+          },
+          {
+            "id": "R-PULSE-1-01",
+            "instrument": "pulse",
+            "band": "",
+            "points": 1,
+            "category": "pulse",
+            "description": "pulse scored 1"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-OBSERVATION-001",
+            "category": "incomplete-observation",
+            "priority": "low",
+            "description": "Missing observation(s): oxygen saturation, air or oxygen, systolic blood pressure, consciousness (ACVPU), temperature — the aggregate may understate risk.",
+            "suggestedAction": "Record the missing bedside observation(s) and re-score."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-provisional-medium",
+      "description": "Temperature and oxygen use not recorded. Respiration 22 (2), SpO2 93% (2) and pulse 96 (1) already total 5: at least medium risk, provisional.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "",
+          "observationAt": "",
+          "wardOrLocation": "",
+          "spo2Scale": "scale-1",
+          "spo2Scale2Endorsed": "no"
+        },
+        "identification": {
+          "patientName": "",
+          "nhsNumber": "",
+          "birthDate": null,
+          "isUnder16": "no",
+          "isPregnant": "no",
+          "hasSpinalCordInjury": "no"
+        },
+        "respiration": {
+          "respiratoryRate": 22
+        },
+        "oxygenSaturation": {
+          "spo2": 93
+        },
+        "oxygenSupport": {
+          "onOxygen": "",
+          "oxygenDevice": "",
+          "oxygenFlowRateLMin": null,
+          "inspiredOxygenFractionPercent": null
+        },
+        "bloodPressure": {
+          "systolicBloodPressure": 122,
+          "diastolicBloodPressure": 78
+        },
+        "pulse": {
+          "pulse": 96
+        },
+        "consciousness": {
+          "consciousnessAcvpu": "A"
+        },
+        "temperature": {
+          "temperature": null
+        },
+        "note": {
+          "clinicalNotes": ""
+        }
+      },
+      "expected": {
+        "subscores": {
+          "respiratoryRate": 2,
+          "spo2": 2,
+          "oxygen": null,
+          "systolicBp": 0,
+          "pulse": 1,
+          "consciousness": 0,
+          "temperature": null
+        },
+        "aggregate": 5,
+        "redScore": false,
+        "riskBand": "medium",
+        "monitoringFrequency": "Minimum 1-hourly",
+        "recommendation": "Urgent review by a clinician or team competent in the management of acute illness; consider higher-dependency care.",
+        "complete": false,
+        "firedRules": [
+          {
+            "id": "R-RESP-RATE-2-01",
+            "instrument": "respiratory-rate",
+            "band": "",
+            "points": 2,
+            "category": "respiration",
+            "description": "respiratory-rate scored 2"
+          },
+          {
+            "id": "R-SPO2-2-01",
+            "instrument": "spo2",
+            "band": "",
+            "points": 2,
+            "category": "oxygen-saturation",
+            "description": "spo2 scored 2"
+          },
+          {
+            "id": "R-PULSE-1-01",
+            "instrument": "pulse",
+            "band": "",
+            "points": 1,
+            "category": "pulse",
+            "description": "pulse scored 1"
+          },
+          {
+            "id": "R-AGGREGATE-01",
+            "instrument": "aggregate",
+            "band": "medium",
+            "points": 5,
+            "category": "aggregate",
+            "description": "Aggregate NEWS2 total at least 5 — medium band."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-HYPOXIA-001",
+            "category": "hypoxia",
+            "priority": "high",
+            "description": "Oxygen saturation 93% below the target range for Scale 1 (≥ 96%).",
+            "suggestedAction": "Assess airway and breathing, titrate oxygen to the prescribed target range, and reassess."
+          },
+          {
+            "id": "F-HIGH-SCORE-ESCALATE-002",
+            "category": "aggregate-medium",
+            "priority": "medium",
+            "description": "Aggregate NEWS2 total at least 5 (5–6) — medium clinical risk.",
+            "suggestedAction": "Urgent review by a clinician or team competent in acute illness; monitor at least 1-hourly."
+          },
+          {
+            "id": "F-INCOMPLETE-OBSERVATION-001",
+            "category": "incomplete-observation",
+            "priority": "low",
+            "description": "Missing observation(s): air or oxygen, temperature — the aggregate may understate risk.",
+            "suggestedAction": "Record the missing bedside observation(s) and re-score."
+          }
+        ]
+      }
     }
   ]
 }

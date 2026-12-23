@@ -5,21 +5,24 @@ use crate::support::prelude::*;
 use serde::{Deserialize, Serialize};
 
 use crate::models::patients::Model;
-use crate::support::validation::unprocessable;
+use crate::support::validation::{TEXT_MAX, plausible_date, unprocessable};
 
 #[derive(Clone, Debug, Serialize, Deserialize, Validate)]
 #[serde(rename_all = "camelCase")]
 pub struct Params {
     pub name: String,
     #[serde(default)]
+    #[validate(custom(function = "plausible_date"))]
     pub birth_date: Option<Date>,
     #[serde(default)]
     pub sex: Option<String>,
     #[serde(default)]
+    #[validate(length(max = TEXT_MAX))]
     pub postal_address_as_full_text: Option<String>,
     #[serde(default)]
     pub country_as_iso_3166_1_alpha_2: Option<String>,
     #[serde(default)]
+    #[validate(length(max = TEXT_MAX))]
     pub postcode: Option<String>,
     #[serde(default)]
     pub united_kingdom_nhs_number: Option<String>,

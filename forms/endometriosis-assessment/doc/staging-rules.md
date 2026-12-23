@@ -61,11 +61,7 @@ Primary reference:
 The form combines rASRM stage and symptom impact to derive an overall
 severity band:
 
-- Mild — Stage I-II with manageable symptoms (EHP-30 pain domain < 40)
-- Moderate — Stage II-III or significant symptoms impacting daily life
-- Severe — Stage III-IV or debilitating symptoms (EHP-30 pain domain ≥ 70)
-- Critical — Bowel or urinary obstruction, ureteric involvement, severe
-  diaphragmatic disease, or fertility crisis
+The rules are in [`spec/index.md`](../spec/index.md) §3.
 
 These severity bands are a presentational aid; they are not part of the
 official rASRM classification.

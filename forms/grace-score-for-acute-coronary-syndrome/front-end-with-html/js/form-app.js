@@ -1,6 +1,6 @@
 import { detectFlaggedIssues } from './flags.js';
 import { calculateGraceGrade } from './grader.js';
-import { bandLabel, emptyAssessment, priorityLabel, riskCategoryClass, riskCategoryLabel } from './types.js';
+import { bandLabel, emptyAssessment, priorityLabel, riskCategoryClass, riskText, scoreText } from './types.js';
 
 // GRACE Score for Acute Coronary Syndrome — admission wizard
 // (vanilla JavaScript, no build).
@@ -10,7 +10,7 @@ import { bandLabel, emptyAssessment, priorityLabel, riskCategoryClass, riskCateg
 // progress summary reflects how many fields have been answered and a live GRACE
 // total updates as the eight variables are entered. Submission runs the pure
 // scoring engine (per-variable weighted points, GRACE total, in-hospital and
-// 6-month mortality bands, overall risk category, invasive-strategy guidance,
+// mortality band, risk category, invasive-strategy guidance,
 // flagged issues) and renders an inline report. State is persisted to
 // localStorage so a partial fill survives a page reload.
 
@@ -605,10 +605,8 @@ function renderFeaturesReadout() {
 function renderLiveScore() {
   const grade = calculateGraceGrade(state);
   const badge =
-    `<span class="risk-badge ${riskCategoryClass(grade.riskCategory)}">${esc(riskCategoryLabel(grade.riskCategory))}</span>`;
-  return `<strong>${grade.gracePoints} points</strong> ${badge} ` +
-    `<span class="muted">in-hospital ${esc(bandLabel(grade.inHospitalMortalityBand))}, ` +
-    `6-month ${esc(bandLabel(grade.sixMonthMortalityBand))}</span>`;
+    `<span class="risk-badge ${riskCategoryClass(grade.riskCategory)}">${esc(riskText(grade))}</span>`;
+  return `<strong>${esc(scoreText(grade))}</strong> ${badge}`;
 }
 
 function refreshLiveScore() {
@@ -715,8 +713,7 @@ function renderReport() {
 
   const {
     agePoints, heartRatePoints, sbpPoints, creatininePoints, killipPoints,
-    arrestPoints, stPoints, enzymePoints, gracePoints,
-    inHospitalMortalityBand, sixMonthMortalityBand, riskCategory,
+    arrestPoints, stPoints, enzymePoints, inHospitalMortalityBand, riskCategory,
     invasiveStrategy, flaggedIssues, timestamp
   } = lastResult;
 
@@ -771,12 +768,12 @@ function renderReport() {
       <div class="risk-banner ${riskCategoryClass(riskCategory)}">
         <div>
           <span class="risk-banner-label">GRACE score</span>
-          <span class="risk-banner-value">${gracePoints} points</span>
+          <span class="risk-banner-value">${esc(scoreText(lastResult))}</span>
         </div>
-        <span class="risk-badge ${riskCategoryClass(riskCategory)}">${esc(riskCategoryLabel(riskCategory))}</span>
+        <span class="risk-badge ${riskCategoryClass(riskCategory)}">${esc(riskText(lastResult))}</span>
       </div>
 
-      <h3>Mortality bands</h3>
+      <h3>Mortality band</h3>
       <table class="subscales">
         <thead>
           <tr>
@@ -786,10 +783,9 @@ function renderReport() {
         </thead>
         <tbody>
           <tr><th scope="row">In-hospital mortality</th><td><span class="risk-badge ${riskCategoryClass(inHospitalMortalityBand)}">${esc(bandLabel(inHospitalMortalityBand))}</span></td></tr>
-          <tr><th scope="row">6-month mortality</th><td><span class="risk-badge ${riskCategoryClass(sixMonthMortalityBand)}">${esc(bandLabel(sixMonthMortalityBand))}</span></td></tr>
-          <tr><th scope="row">Overall (worse band)</th><td><span class="risk-badge ${riskCategoryClass(riskCategory)}">${esc(riskCategoryLabel(riskCategory))}</span></td></tr>
         </tbody>
       </table>
+      <p class="muted">Limits: 108 or less low, 109 to 140 intermediate, more than 140 high. This form does not estimate 6-month mortality, which needs the separate GRACE discharge model.</p>
 
       <h3>Weighted contributors</h3>
       <table class="subscales">
@@ -804,7 +800,7 @@ function renderReport() {
       </table>
 
       <h3>Recommended invasive strategy</h3>
-      <p>${esc(invasiveStrategy)}</p>
+      <p>${esc(invasiveStrategy || 'Not available until every GRACE variable is recorded.')}</p>
 
       <h3>Flagged issues (${flaggedIssues.length})</h3>
       ${flagsList}

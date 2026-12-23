@@ -133,8 +133,10 @@ export interface AdditionalFlag {
 }
 
 export interface GradingResult {
-  ipssScore: number;
+  ipssScore: number | null;
   ipssCategory: string;
+  provisional: boolean;
+  answeredTotal: number;
   qolScore: number | null;
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];

@@ -315,9 +315,9 @@ components:
           format: uuid
           description: Foreign key to the assessment table.
         reba_score:
-          type: integer
+          type: [integer, 'null']
           format: int32
-          description: Computed REBA score (1-15), sum of fired rule scores clamped to range.
+          description: Computed REBA score (1-15) from REBA tables A, B and C. Null while an answer it needs is missing.
         risk_level:
           type: string
           enum:
@@ -326,7 +326,8 @@ components:
             - Medium risk
             - High risk
             - Very high risk
-          description: "Risk level derived from REBA score: Negligible, Low, Medium, High, or Very high risk."
+            - ""
+          description: "Risk level derived from REBA score: Negligible, Low, Medium, High, or Very high risk. Empty while an answer it needs is missing."
         reba_score_override:
           type: [integer, 'null']
           format: int32
@@ -342,7 +343,6 @@ components:
         - created_at
         - updated_at
         - assessment_id
-        - reba_score
         - risk_level
         - override_reason
         - graded_at

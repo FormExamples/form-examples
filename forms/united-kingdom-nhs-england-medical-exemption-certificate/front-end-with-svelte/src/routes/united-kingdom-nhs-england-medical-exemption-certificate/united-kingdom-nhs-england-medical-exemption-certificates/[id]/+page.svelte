@@ -44,19 +44,19 @@
   function validate(): boolean {
     const d = application.data;
     const found: { id: string; message: string }[] = [];
-    if (!isFilled(d.practitioner.name)) {
+    if (!isFilled(d.practitionerName)) {
       found.push({ id: 'practitionerName', message: "Practitioner's full name is required." });
     }
-    if (!isFilled(d.patient.surname)) {
+    if (!isFilled(d.patientSurname)) {
       found.push({ id: 'patientSurname', message: 'Patient surname is required.' });
     }
-    if (!isFilled(d.patient.forenames)) {
+    if (!isFilled(d.patientForenames)) {
       found.push({ id: 'patientForenames', message: 'Patient forenames are required.' });
     }
-    if (!isFilled(d.patient.birthDate)) {
+    if (!isFilled(d.patientBirthDate)) {
       found.push({ id: 'patientBirthDate', message: 'Patient date of birth is required.' });
     }
-    if (!looksLikeNhsNumber(d.patient.unitedKingdomNhsNumber)) {
+    if (!looksLikeNhsNumber(d.patientNhsNumber)) {
       found.push({ id: 'nhsNumber', message: 'A 10-digit NHS number is required.' });
     }
     errors = found;

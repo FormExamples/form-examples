@@ -40,16 +40,19 @@ Generated artefacts (`xml`, `fhir`, `protobuf`, `openapi`, the Axum setup script
     syncopePoint: 0 | 2;
     hepaticDiseasePoint: 0 | 2;
     cardiacFailurePoint: 0 | 2;
-    gbsScore: number; // 0..23
-    riskBand: 'very-low' | 'low-moderate' | 'high';
+    gbsScore: number | null; // 0..23; null until every parameter is answered
+    minimumScore: number; // unanswered parameters counted as 0
+    complete: boolean;
+    provisional: boolean; // incomplete, band already above very low
+    riskBand: '' | 'very-low' | 'low-moderate' | 'high'; // '' = withheld
     flaggedIssues: FlaggedIssue[];
   }
   ```
 - **Algorithm:** weighted additive — each parameter contributes points by band
   (see spec §4); the total 0–23 determines the risk band (`0` → `very-low`,
   `1–5` → `low-moderate`, `≥ 6` → `high`). Haemoglobin uses sex-specific bands.
-  A missing numeric input contributes 0 points and raises a data-completeness
-  flag; unknown sex falls back to the female haemoglobin table.
+  Unanswered parameters count 0 and unknown sex uses the female haemoglobin
+  table; a very-low band is withheld until every parameter is answered (spec §4).
   - blood urea: <6.5→0, 6.5–7.9→2, 8.0–9.9→3, 10.0–24.9→4, ≥25.0→6
   - haemoglobin (men): ≥130→0, 120–129→1, 100–119→3, <100→6
   - haemoglobin (women): ≥120→0, 100–119→1, <100→6

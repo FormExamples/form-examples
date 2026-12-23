@@ -66,6 +66,8 @@
         "rawTotal": 39,
         "scaledScore": 500,
         "grade": "A",
+        "provisional": false,
+        "missingItems": [],
         "perCriterionScores": [
           {
             "id": "LING-INT",
@@ -266,6 +268,8 @@
         "rawTotal": 20,
         "scaledScore": 256,
         "grade": "C",
+        "provisional": false,
+        "missingItems": [],
         "perCriterionScores": [
           {
             "id": "LING-INT",
@@ -409,8 +413,8 @@
           {
             "id": "FLAG-GRADE-002",
             "category": "Overall Grade",
-            "message": "Grade C (256/500) — below typical clinical registration threshold (Grade B); targeted preparation recommended.",
-            "priority": "medium"
+            "message": "Grade C (256/500) — below Grade B, which most UK regulators ask for; targeted preparation recommended.",
+            "priority": "high"
           },
           {
             "id": "FLAG-LING-FLU-001",
@@ -509,6 +513,8 @@
         "rawTotal": 4,
         "scaledScore": 51,
         "grade": "E",
+        "provisional": false,
+        "missingItems": [],
         "perCriterionScores": [
           {
             "id": "LING-INT",
@@ -652,13 +658,25 @@
           {
             "id": "FLAG-GRADE-001",
             "category": "Overall Grade",
-            "message": "Grade E (51/500) — well below typical clinical registration threshold; remediation required before clinical practice.",
+            "message": "Grade E (51/500) — well below Grade B, which most UK regulators ask for; remediation required before clinical practice.",
             "priority": "high"
           },
           {
             "id": "FLAG-LING-INT-001",
             "category": "Intelligibility",
             "message": "Intelligibility rated 1/6 in at least one role-play — patient comprehension at risk; intelligibility is a clinical-safety concern.",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-CLIN-informationGathering-0",
+            "category": "Clinical Communication",
+            "message": "Information-gathering rated 0/3 — indicator not demonstrated; this is a patient-safety concern.",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-CLIN-informationGiving-0",
+            "category": "Clinical Communication",
+            "message": "Information-giving rated 0/3 — indicator not demonstrated; this is a patient-safety concern.",
             "priority": "high"
           },
           {
@@ -696,17 +714,906 @@
             "category": "Clinical Communication",
             "message": "Providing structure rated 0/3 — indicator not demonstrated.",
             "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "published-grade-b-profile",
+      "description": "The profile OET describes for grade B in its speaking guide, mostly 5 of 6 on each linguistic criterion and 2 of 3 on each clinical one: raw 20 + 10 = 30/39, scaled 385, grade B.",
+      "state": {
+        "candidate": {
+          "candidateId": "",
+          "candidateName": "",
+          "examinerName": "",
+          "testCentre": "",
+          "testDate": "",
+          "profession": "medicine",
+          "firstLanguage": "Hindi",
+          "countryOfTraining": "",
+          "yearsOfExperience": ""
+        },
+        "rolePlay1": {
+          "scenarioTitle": "",
+          "scenarioSummary": "",
+          "patientRole": "",
+          "setting": "",
+          "safetyCriticality": "",
+          "examinerNotes": ""
+        },
+        "rolePlay2": {
+          "scenarioTitle": "",
+          "scenarioSummary": "",
+          "patientRole": "",
+          "setting": "",
+          "safetyCriticality": "",
+          "examinerNotes": ""
+        },
+        "linguisticRolePlay1": {
+          "intelligibility": 5,
+          "fluency": 5,
+          "appropriatenessOfLanguage": 5,
+          "resourcesOfGrammarAndExpression": 5
+        },
+        "linguisticRolePlay2": {
+          "intelligibility": 5,
+          "fluency": 5,
+          "appropriatenessOfLanguage": 5,
+          "resourcesOfGrammarAndExpression": 5
+        },
+        "clinicalIndicators": {
+          "relationshipBuilding": 2,
+          "understandingPatientPerspective": 2,
+          "providingStructure": 2,
+          "informationGathering": 2,
+          "informationGiving": 2,
+          "examinerNotes": ""
+        }
+      },
+      "expected": {
+        "linguisticTotal": 20,
+        "clinicalTotal": 10,
+        "rawTotal": 30,
+        "scaledScore": 385,
+        "grade": "B",
+        "provisional": false,
+        "missingItems": [],
+        "perCriterionScores": [
+          {
+            "id": "LING-INT",
+            "domain": "linguistic",
+            "label": "Intelligibility",
+            "maxScore": 6,
+            "rolePlay1Score": 5,
+            "rolePlay2Score": 5,
+            "meanScore": 5
           },
           {
-            "id": "FLAG-CLIN-informationGathering-0",
+            "id": "LING-FLU",
+            "domain": "linguistic",
+            "label": "Fluency",
+            "maxScore": 6,
+            "rolePlay1Score": 5,
+            "rolePlay2Score": 5,
+            "meanScore": 5
+          },
+          {
+            "id": "LING-APP",
+            "domain": "linguistic",
+            "label": "Appropriateness of Language",
+            "maxScore": 6,
+            "rolePlay1Score": 5,
+            "rolePlay2Score": 5,
+            "meanScore": 5
+          },
+          {
+            "id": "LING-GRM",
+            "domain": "linguistic",
+            "label": "Resources of Grammar & Expression",
+            "maxScore": 6,
+            "rolePlay1Score": 5,
+            "rolePlay2Score": 5,
+            "meanScore": 5
+          },
+          {
+            "id": "CLIN-REL",
+            "domain": "clinical",
+            "label": "Relationship-building",
+            "maxScore": 3,
+            "rolePlay1Score": null,
+            "rolePlay2Score": null,
+            "meanScore": 2
+          },
+          {
+            "id": "CLIN-UPP",
+            "domain": "clinical",
+            "label": "Understanding Patient’s Perspective",
+            "maxScore": 3,
+            "rolePlay1Score": null,
+            "rolePlay2Score": null,
+            "meanScore": 2
+          },
+          {
+            "id": "CLIN-STR",
+            "domain": "clinical",
+            "label": "Providing Structure",
+            "maxScore": 3,
+            "rolePlay1Score": null,
+            "rolePlay2Score": null,
+            "meanScore": 2
+          },
+          {
+            "id": "CLIN-IGT",
+            "domain": "clinical",
+            "label": "Information-gathering",
+            "maxScore": 3,
+            "rolePlay1Score": null,
+            "rolePlay2Score": null,
+            "meanScore": 2
+          },
+          {
+            "id": "CLIN-IGV",
+            "domain": "clinical",
+            "label": "Information-giving",
+            "maxScore": 3,
+            "rolePlay1Score": null,
+            "rolePlay2Score": null,
+            "meanScore": 2
+          }
+        ],
+        "firedRules": [
+          {
+            "id": "LING-INT",
+            "category": "Linguistic",
+            "description": "Intelligibility",
+            "score": 5
+          },
+          {
+            "id": "LING-FLU",
+            "category": "Linguistic",
+            "description": "Fluency",
+            "score": 5
+          },
+          {
+            "id": "LING-APP",
+            "category": "Linguistic",
+            "description": "Appropriateness of Language",
+            "score": 5
+          },
+          {
+            "id": "LING-GRM",
+            "category": "Linguistic",
+            "description": "Resources of Grammar & Expression",
+            "score": 5
+          },
+          {
+            "id": "CLIN-REL",
             "category": "Clinical Communication",
-            "message": "Information-gathering rated 0/3 — indicator not demonstrated.",
+            "description": "Relationship-building",
+            "score": 2
+          },
+          {
+            "id": "CLIN-UPP",
+            "category": "Clinical Communication",
+            "description": "Understanding Patient’s Perspective",
+            "score": 2
+          },
+          {
+            "id": "CLIN-STR",
+            "category": "Clinical Communication",
+            "description": "Providing Structure",
+            "score": 2
+          },
+          {
+            "id": "CLIN-IGT",
+            "category": "Clinical Communication",
+            "description": "Information-gathering",
+            "score": 2
+          },
+          {
+            "id": "CLIN-IGV",
+            "category": "Clinical Communication",
+            "description": "Information-giving",
+            "score": 2
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-CLIN-relationshipBuilding-2",
+            "category": "Clinical Communication",
+            "message": "Relationship-building rated 2/3 — satisfactory with room to improve.",
+            "priority": "low"
+          },
+          {
+            "id": "FLAG-CLIN-understandingPatientPerspective-2",
+            "category": "Clinical Communication",
+            "message": "Understanding patient’s perspective rated 2/3 — satisfactory with room to improve.",
+            "priority": "low"
+          },
+          {
+            "id": "FLAG-CLIN-providingStructure-2",
+            "category": "Clinical Communication",
+            "message": "Providing structure rated 2/3 — satisfactory with room to improve.",
+            "priority": "low"
+          },
+          {
+            "id": "FLAG-CLIN-informationGathering-2",
+            "category": "Clinical Communication",
+            "message": "Information-gathering rated 2/3 — satisfactory with room to improve.",
+            "priority": "low"
+          },
+          {
+            "id": "FLAG-CLIN-informationGiving-2",
+            "category": "Clinical Communication",
+            "message": "Information-giving rated 2/3 — satisfactory with room to improve.",
+            "priority": "low"
+          }
+        ]
+      }
+    },
+    {
+      "name": "borderline-b-second-examiner",
+      "description": "Just over the boundary: linguistic 4.5 + 4 + 4 + 4 = 16.5, clinical 11, raw 27.5/39, scaled 353, grade B with a second examiner asked for.",
+      "state": {
+        "candidate": {
+          "candidateId": "",
+          "candidateName": "",
+          "examinerName": "",
+          "testCentre": "",
+          "testDate": "",
+          "profession": "medicine",
+          "firstLanguage": "Hindi",
+          "countryOfTraining": "",
+          "yearsOfExperience": ""
+        },
+        "rolePlay1": {
+          "scenarioTitle": "",
+          "scenarioSummary": "",
+          "patientRole": "",
+          "setting": "",
+          "safetyCriticality": "",
+          "examinerNotes": ""
+        },
+        "rolePlay2": {
+          "scenarioTitle": "",
+          "scenarioSummary": "",
+          "patientRole": "",
+          "setting": "",
+          "safetyCriticality": "high",
+          "examinerNotes": ""
+        },
+        "linguisticRolePlay1": {
+          "intelligibility": 5,
+          "fluency": 4,
+          "appropriatenessOfLanguage": 4,
+          "resourcesOfGrammarAndExpression": 4
+        },
+        "linguisticRolePlay2": {
+          "intelligibility": 4,
+          "fluency": 4,
+          "appropriatenessOfLanguage": 4,
+          "resourcesOfGrammarAndExpression": 4
+        },
+        "clinicalIndicators": {
+          "relationshipBuilding": 3,
+          "understandingPatientPerspective": 2,
+          "providingStructure": 2,
+          "informationGathering": 2,
+          "informationGiving": 2,
+          "examinerNotes": ""
+        }
+      },
+      "expected": {
+        "linguisticTotal": 16.5,
+        "clinicalTotal": 11,
+        "rawTotal": 27.5,
+        "scaledScore": 353,
+        "grade": "B",
+        "provisional": false,
+        "missingItems": [],
+        "perCriterionScores": [
+          {
+            "id": "LING-INT",
+            "domain": "linguistic",
+            "label": "Intelligibility",
+            "maxScore": 6,
+            "rolePlay1Score": 5,
+            "rolePlay2Score": 4,
+            "meanScore": 4.5
+          },
+          {
+            "id": "LING-FLU",
+            "domain": "linguistic",
+            "label": "Fluency",
+            "maxScore": 6,
+            "rolePlay1Score": 4,
+            "rolePlay2Score": 4,
+            "meanScore": 4
+          },
+          {
+            "id": "LING-APP",
+            "domain": "linguistic",
+            "label": "Appropriateness of Language",
+            "maxScore": 6,
+            "rolePlay1Score": 4,
+            "rolePlay2Score": 4,
+            "meanScore": 4
+          },
+          {
+            "id": "LING-GRM",
+            "domain": "linguistic",
+            "label": "Resources of Grammar & Expression",
+            "maxScore": 6,
+            "rolePlay1Score": 4,
+            "rolePlay2Score": 4,
+            "meanScore": 4
+          },
+          {
+            "id": "CLIN-REL",
+            "domain": "clinical",
+            "label": "Relationship-building",
+            "maxScore": 3,
+            "rolePlay1Score": null,
+            "rolePlay2Score": null,
+            "meanScore": 3
+          },
+          {
+            "id": "CLIN-UPP",
+            "domain": "clinical",
+            "label": "Understanding Patient’s Perspective",
+            "maxScore": 3,
+            "rolePlay1Score": null,
+            "rolePlay2Score": null,
+            "meanScore": 2
+          },
+          {
+            "id": "CLIN-STR",
+            "domain": "clinical",
+            "label": "Providing Structure",
+            "maxScore": 3,
+            "rolePlay1Score": null,
+            "rolePlay2Score": null,
+            "meanScore": 2
+          },
+          {
+            "id": "CLIN-IGT",
+            "domain": "clinical",
+            "label": "Information-gathering",
+            "maxScore": 3,
+            "rolePlay1Score": null,
+            "rolePlay2Score": null,
+            "meanScore": 2
+          },
+          {
+            "id": "CLIN-IGV",
+            "domain": "clinical",
+            "label": "Information-giving",
+            "maxScore": 3,
+            "rolePlay1Score": null,
+            "rolePlay2Score": null,
+            "meanScore": 2
+          }
+        ],
+        "firedRules": [
+          {
+            "id": "LING-INT",
+            "category": "Linguistic",
+            "description": "Intelligibility",
+            "score": 4.5
+          },
+          {
+            "id": "LING-FLU",
+            "category": "Linguistic",
+            "description": "Fluency",
+            "score": 4
+          },
+          {
+            "id": "LING-APP",
+            "category": "Linguistic",
+            "description": "Appropriateness of Language",
+            "score": 4
+          },
+          {
+            "id": "LING-GRM",
+            "category": "Linguistic",
+            "description": "Resources of Grammar & Expression",
+            "score": 4
+          },
+          {
+            "id": "CLIN-REL",
+            "category": "Clinical Communication",
+            "description": "Relationship-building",
+            "score": 3
+          },
+          {
+            "id": "CLIN-UPP",
+            "category": "Clinical Communication",
+            "description": "Understanding Patient’s Perspective",
+            "score": 2
+          },
+          {
+            "id": "CLIN-STR",
+            "category": "Clinical Communication",
+            "description": "Providing Structure",
+            "score": 2
+          },
+          {
+            "id": "CLIN-IGT",
+            "category": "Clinical Communication",
+            "description": "Information-gathering",
+            "score": 2
+          },
+          {
+            "id": "CLIN-IGV",
+            "category": "Clinical Communication",
+            "description": "Information-giving",
+            "score": 2
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-GRADE-004",
+            "category": "Overall Grade",
+            "message": "Score 353/500 is close to the Grade B boundary (350) — a second examiner should mark it.",
             "priority": "medium"
           },
           {
-            "id": "FLAG-CLIN-informationGiving-0",
+            "id": "FLAG-CLIN-understandingPatientPerspective-2",
             "category": "Clinical Communication",
-            "message": "Information-giving rated 0/3 — indicator not demonstrated.",
+            "message": "Understanding patient’s perspective rated 2/3 — satisfactory with room to improve.",
+            "priority": "low"
+          },
+          {
+            "id": "FLAG-CLIN-providingStructure-2",
+            "category": "Clinical Communication",
+            "message": "Providing structure rated 2/3 — satisfactory with room to improve.",
+            "priority": "low"
+          },
+          {
+            "id": "FLAG-CLIN-informationGathering-2",
+            "category": "Clinical Communication",
+            "message": "Information-gathering rated 2/3 — satisfactory with room to improve.",
+            "priority": "low"
+          },
+          {
+            "id": "FLAG-CLIN-informationGiving-2",
+            "category": "Clinical Communication",
+            "message": "Information-giving rated 2/3 — satisfactory with room to improve.",
+            "priority": "low"
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-role-play-2-missing",
+      "description": "Role-play 2 and information-giving are not rated. The best still possible is 22 + 15 = 37/39, grade A, so the grade is withheld.",
+      "state": {
+        "candidate": {
+          "candidateId": "",
+          "candidateName": "",
+          "examinerName": "",
+          "testCentre": "",
+          "testDate": "",
+          "profession": "medicine",
+          "firstLanguage": "Hindi",
+          "countryOfTraining": "",
+          "yearsOfExperience": ""
+        },
+        "rolePlay1": {
+          "scenarioTitle": "",
+          "scenarioSummary": "",
+          "patientRole": "",
+          "setting": "",
+          "safetyCriticality": "",
+          "examinerNotes": ""
+        },
+        "rolePlay2": {
+          "scenarioTitle": "",
+          "scenarioSummary": "",
+          "patientRole": "",
+          "setting": "",
+          "safetyCriticality": "",
+          "examinerNotes": ""
+        },
+        "linguisticRolePlay1": {
+          "intelligibility": 5,
+          "fluency": 5,
+          "appropriatenessOfLanguage": 5,
+          "resourcesOfGrammarAndExpression": 5
+        },
+        "linguisticRolePlay2": {
+          "intelligibility": null,
+          "fluency": null,
+          "appropriatenessOfLanguage": null,
+          "resourcesOfGrammarAndExpression": null
+        },
+        "clinicalIndicators": {
+          "relationshipBuilding": 3,
+          "understandingPatientPerspective": 3,
+          "providingStructure": 3,
+          "informationGathering": 3,
+          "informationGiving": null,
+          "examinerNotes": ""
+        }
+      },
+      "expected": {
+        "linguisticTotal": null,
+        "clinicalTotal": null,
+        "rawTotal": null,
+        "scaledScore": null,
+        "grade": "",
+        "provisional": false,
+        "missingItems": [
+          "Intelligibility (role-play 2)",
+          "Fluency (role-play 2)",
+          "Appropriateness of Language (role-play 2)",
+          "Resources of Grammar & Expression (role-play 2)",
+          "Information-giving"
+        ],
+        "perCriterionScores": [
+          {
+            "id": "LING-INT",
+            "domain": "linguistic",
+            "label": "Intelligibility",
+            "maxScore": 6,
+            "rolePlay1Score": 5,
+            "rolePlay2Score": null,
+            "meanScore": null
+          },
+          {
+            "id": "LING-FLU",
+            "domain": "linguistic",
+            "label": "Fluency",
+            "maxScore": 6,
+            "rolePlay1Score": 5,
+            "rolePlay2Score": null,
+            "meanScore": null
+          },
+          {
+            "id": "LING-APP",
+            "domain": "linguistic",
+            "label": "Appropriateness of Language",
+            "maxScore": 6,
+            "rolePlay1Score": 5,
+            "rolePlay2Score": null,
+            "meanScore": null
+          },
+          {
+            "id": "LING-GRM",
+            "domain": "linguistic",
+            "label": "Resources of Grammar & Expression",
+            "maxScore": 6,
+            "rolePlay1Score": 5,
+            "rolePlay2Score": null,
+            "meanScore": null
+          },
+          {
+            "id": "CLIN-REL",
+            "domain": "clinical",
+            "label": "Relationship-building",
+            "maxScore": 3,
+            "rolePlay1Score": null,
+            "rolePlay2Score": null,
+            "meanScore": 3
+          },
+          {
+            "id": "CLIN-UPP",
+            "domain": "clinical",
+            "label": "Understanding Patient’s Perspective",
+            "maxScore": 3,
+            "rolePlay1Score": null,
+            "rolePlay2Score": null,
+            "meanScore": 3
+          },
+          {
+            "id": "CLIN-STR",
+            "domain": "clinical",
+            "label": "Providing Structure",
+            "maxScore": 3,
+            "rolePlay1Score": null,
+            "rolePlay2Score": null,
+            "meanScore": 3
+          },
+          {
+            "id": "CLIN-IGT",
+            "domain": "clinical",
+            "label": "Information-gathering",
+            "maxScore": 3,
+            "rolePlay1Score": null,
+            "rolePlay2Score": null,
+            "meanScore": 3
+          },
+          {
+            "id": "CLIN-IGV",
+            "domain": "clinical",
+            "label": "Information-giving",
+            "maxScore": 3,
+            "rolePlay1Score": null,
+            "rolePlay2Score": null,
+            "meanScore": null
+          }
+        ],
+        "firedRules": [
+          {
+            "id": "CLIN-REL",
+            "category": "Clinical Communication",
+            "description": "Relationship-building",
+            "score": 3
+          },
+          {
+            "id": "CLIN-UPP",
+            "category": "Clinical Communication",
+            "description": "Understanding Patient’s Perspective",
+            "score": 3
+          },
+          {
+            "id": "CLIN-STR",
+            "category": "Clinical Communication",
+            "description": "Providing Structure",
+            "score": 3
+          },
+          {
+            "id": "CLIN-IGT",
+            "category": "Clinical Communication",
+            "description": "Information-gathering",
+            "score": 3
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Completeness",
+            "message": "Not rated: Intelligibility (role-play 2), Fluency (role-play 2), Appropriateness of Language (role-play 2), Resources of Grammar & Expression (role-play 2), Information-giving. The grade is not final until every criterion is rated.",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-below-grade-b",
+      "description": "Role-play 2 is not rated, but the best still possible is 16 + 5 = 21/39, scaled 269, so the result already shows grade C or lower.",
+      "state": {
+        "candidate": {
+          "candidateId": "",
+          "candidateName": "",
+          "examinerName": "",
+          "testCentre": "",
+          "testDate": "",
+          "profession": "medicine",
+          "firstLanguage": "Hindi",
+          "countryOfTraining": "",
+          "yearsOfExperience": ""
+        },
+        "rolePlay1": {
+          "scenarioTitle": "",
+          "scenarioSummary": "",
+          "patientRole": "",
+          "setting": "",
+          "safetyCriticality": "",
+          "examinerNotes": ""
+        },
+        "rolePlay2": {
+          "scenarioTitle": "",
+          "scenarioSummary": "",
+          "patientRole": "",
+          "setting": "",
+          "safetyCriticality": "",
+          "examinerNotes": ""
+        },
+        "linguisticRolePlay1": {
+          "intelligibility": 2,
+          "fluency": 2,
+          "appropriatenessOfLanguage": 2,
+          "resourcesOfGrammarAndExpression": 2
+        },
+        "linguisticRolePlay2": {
+          "intelligibility": null,
+          "fluency": null,
+          "appropriatenessOfLanguage": null,
+          "resourcesOfGrammarAndExpression": null
+        },
+        "clinicalIndicators": {
+          "relationshipBuilding": 1,
+          "understandingPatientPerspective": 1,
+          "providingStructure": 1,
+          "informationGathering": 1,
+          "informationGiving": 1,
+          "examinerNotes": ""
+        }
+      },
+      "expected": {
+        "linguisticTotal": null,
+        "clinicalTotal": 5,
+        "rawTotal": null,
+        "scaledScore": null,
+        "grade": "C",
+        "provisional": true,
+        "missingItems": [
+          "Intelligibility (role-play 2)",
+          "Fluency (role-play 2)",
+          "Appropriateness of Language (role-play 2)",
+          "Resources of Grammar & Expression (role-play 2)"
+        ],
+        "perCriterionScores": [
+          {
+            "id": "LING-INT",
+            "domain": "linguistic",
+            "label": "Intelligibility",
+            "maxScore": 6,
+            "rolePlay1Score": 2,
+            "rolePlay2Score": null,
+            "meanScore": null
+          },
+          {
+            "id": "LING-FLU",
+            "domain": "linguistic",
+            "label": "Fluency",
+            "maxScore": 6,
+            "rolePlay1Score": 2,
+            "rolePlay2Score": null,
+            "meanScore": null
+          },
+          {
+            "id": "LING-APP",
+            "domain": "linguistic",
+            "label": "Appropriateness of Language",
+            "maxScore": 6,
+            "rolePlay1Score": 2,
+            "rolePlay2Score": null,
+            "meanScore": null
+          },
+          {
+            "id": "LING-GRM",
+            "domain": "linguistic",
+            "label": "Resources of Grammar & Expression",
+            "maxScore": 6,
+            "rolePlay1Score": 2,
+            "rolePlay2Score": null,
+            "meanScore": null
+          },
+          {
+            "id": "CLIN-REL",
+            "domain": "clinical",
+            "label": "Relationship-building",
+            "maxScore": 3,
+            "rolePlay1Score": null,
+            "rolePlay2Score": null,
+            "meanScore": 1
+          },
+          {
+            "id": "CLIN-UPP",
+            "domain": "clinical",
+            "label": "Understanding Patient’s Perspective",
+            "maxScore": 3,
+            "rolePlay1Score": null,
+            "rolePlay2Score": null,
+            "meanScore": 1
+          },
+          {
+            "id": "CLIN-STR",
+            "domain": "clinical",
+            "label": "Providing Structure",
+            "maxScore": 3,
+            "rolePlay1Score": null,
+            "rolePlay2Score": null,
+            "meanScore": 1
+          },
+          {
+            "id": "CLIN-IGT",
+            "domain": "clinical",
+            "label": "Information-gathering",
+            "maxScore": 3,
+            "rolePlay1Score": null,
+            "rolePlay2Score": null,
+            "meanScore": 1
+          },
+          {
+            "id": "CLIN-IGV",
+            "domain": "clinical",
+            "label": "Information-giving",
+            "maxScore": 3,
+            "rolePlay1Score": null,
+            "rolePlay2Score": null,
+            "meanScore": 1
+          }
+        ],
+        "firedRules": [
+          {
+            "id": "CLIN-REL",
+            "category": "Clinical Communication",
+            "description": "Relationship-building",
+            "score": 1
+          },
+          {
+            "id": "CLIN-UPP",
+            "category": "Clinical Communication",
+            "description": "Understanding Patient’s Perspective",
+            "score": 1
+          },
+          {
+            "id": "CLIN-STR",
+            "category": "Clinical Communication",
+            "description": "Providing Structure",
+            "score": 1
+          },
+          {
+            "id": "CLIN-IGT",
+            "category": "Clinical Communication",
+            "description": "Information-gathering",
+            "score": 1
+          },
+          {
+            "id": "CLIN-IGV",
+            "category": "Clinical Communication",
+            "description": "Information-giving",
+            "score": 1
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-GRADE-002",
+            "category": "Overall Grade",
+            "message": "Grade C or lower — below Grade B, which most UK regulators ask for; targeted preparation recommended.",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-LING-INT-001",
+            "category": "Intelligibility",
+            "message": "Intelligibility rated 2/6 in at least one role-play — patient comprehension at risk; intelligibility is a clinical-safety concern.",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Completeness",
+            "message": "Not rated: Intelligibility (role-play 2), Fluency (role-play 2), Appropriateness of Language (role-play 2), Resources of Grammar & Expression (role-play 2). The grade is not final until every criterion is rated.",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-LING-FLU-001",
+            "category": "Fluency",
+            "message": "Fluency rated 2/6 in at least one role-play — hesitation likely to disrupt the consultation flow.",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-LING-APP-001",
+            "category": "Appropriateness of Language",
+            "message": "Appropriateness of Language rated 2/6 — register or jargon unsuitable for patient-facing communication.",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-LING-GRM-001",
+            "category": "Resources of Grammar & Expression",
+            "message": "Grammar & Expression rated 2/6 — limited range may compromise the precision of clinical questions.",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-CLIN-relationshipBuilding-1",
+            "category": "Clinical Communication",
+            "message": "Relationship-building rated 1/3 — only partially demonstrated; targeted coaching recommended.",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-CLIN-understandingPatientPerspective-1",
+            "category": "Clinical Communication",
+            "message": "Understanding patient’s perspective rated 1/3 — only partially demonstrated; targeted coaching recommended.",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-CLIN-providingStructure-1",
+            "category": "Clinical Communication",
+            "message": "Providing structure rated 1/3 — only partially demonstrated; targeted coaching recommended.",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-CLIN-informationGathering-1",
+            "category": "Clinical Communication",
+            "message": "Information-gathering rated 1/3 — only partially demonstrated; targeted coaching recommended.",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-CLIN-informationGiving-1",
+            "category": "Clinical Communication",
+            "message": "Information-giving rated 1/3 — only partially demonstrated; targeted coaching recommended.",
             "priority": "medium"
           }
         ]

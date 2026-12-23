@@ -47,7 +47,8 @@ A **critical finding** (severe / very-severe obstruction or restriction, marked
 decline in FEV1 versus a previous study, or another unexpected significant
 abnormality) **auto-escalates** Axis D to *critical-alert*, raises the
 `critical-result-alert` flag, and recommends urgent respiratory review regardless
-of the other axes. Choose the least-urgent band only when no rule fires.
+of the other axes. Choose the least-urgent band only when no rule fires
+and the report is complete ([rule](spec/index.md)).
 
 ## Conventions
 

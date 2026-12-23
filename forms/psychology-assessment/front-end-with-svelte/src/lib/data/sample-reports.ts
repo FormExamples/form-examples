@@ -27,6 +27,8 @@ export interface DashboardRow {
 /** Severity rank used to derive the highest subscale band for a record. */
 const SEVERITY_RANK: Record<DassSeverity, number> = {
   normal: 0,
+  // A withheld subscale outranks normal, so the highest is not shown as normal.
+  '': 0.5,
   mild: 1,
   moderate: 2,
   severe: 3,

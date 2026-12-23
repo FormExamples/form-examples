@@ -57,7 +57,7 @@
   const visible = $derived.by(() => {
     const needle = search.trim().toLowerCase();
     const filtered = rows.filter((row) => {
-      if (readinessFilter && row.readiness !== readinessFilter) return false;
+      if (readinessFilter && (row.readiness || 'incomplete') !== readinessFilter) return false;
       if (decisionFilter && row.gateDecision !== decisionFilter) return false;
       if (domainFilter && !row.domainsShortOnTime.includes(domainFilter)) return false;
       if (weeksFilter) {
@@ -162,6 +162,7 @@
         <option value="optimization-in-progress">Optimization in progress</option>
         <option value="optimization-required">Optimization required</option>
         <option value="defer-surgery">Defer surgery</option>
+        <option value="incomplete">Incomplete</option>
       </Select>
     </Field>
     <Field label="Domain short on time" inputId="filter-domain">

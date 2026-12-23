@@ -37,8 +37,8 @@ setup script); both consolidated front-ends (`front-end-with-html` and
   **≥ 4**. The wizard groups the factors into themed steps but remains one
   continuous single-page wizard (8 steps).
 - Two factors derive from numeric inputs: age ≥ 70 (from `ageYears`) and obesity
-  BMI ≥ 30 (from `bodyMassIndex`). A missing numeric input scores 0 for that
-  factor and raises a data-completeness flag — the score can understate risk.
+  BMI ≥ 30 (from `bodyMassIndex`). Unanswered factors count 0 in
+  `minimumScore`; the total and a low band are withheld until all are answered.
 - The bleeding-risk check (active bleeding, high bleeding-risk factors) does not
   change the Padua score; it gates the prophylaxis recommendation so a high-risk
   patient with a contraindication is steered to mechanical prophylaxis.

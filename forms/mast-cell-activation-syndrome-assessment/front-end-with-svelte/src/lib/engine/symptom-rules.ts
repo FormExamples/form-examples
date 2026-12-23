@@ -1,13 +1,9 @@
-import type { SymptomDomainDefinition } from './types';
+import type { AssessmentData, SymptomDomainDefinition } from './types';
 
 /**
  * MCAS symptom domains grouped by organ system.
  * Each domain contains symptoms scored 0-3 for severity.
- * The maximum severity per domain contributes to the total score.
- *
- * Scoring: Sum of max severity per organ system (5 systems x max 4 symptoms x 0-3)
- * Practical max: Each system contributes max severity across its 4 symptoms,
- * then we sum all individual symptom severities for total score (0-40 range).
+ * The score is the sum of all 20 severities, capped at 40.
  */
 export const symptomDomains: SymptomDomainDefinition[] = [
   {
@@ -62,3 +58,19 @@ export const frequencyOptions = [
   { value: 'often', label: 'Often (weekly)' },
   { value: 'daily', label: 'Daily' }
 ];
+
+/** The five sections whose symptom severities are summed. */
+const SCORED_SECTIONS = [
+  'dermatologicalSymptoms',
+  'gastrointestinalSymptoms',
+  'cardiovascularSymptoms',
+  'respiratorySymptoms',
+  'neurologicalSymptoms'
+] as const;
+
+/** How many of the 20 severities are unanswered. "None" is an answer and scores 0. */
+export function unansweredSeverityCount(data: AssessmentData): number {
+  return SCORED_SECTIONS.flatMap((section) => Object.values(data[section])).filter(
+    (symptom) => typeof symptom.severity !== 'number'
+  ).length;
+}

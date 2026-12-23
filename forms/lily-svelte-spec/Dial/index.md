@@ -2,8 +2,6 @@
 
 A rotary dial or knob control for selecting a numeric value along a range, exposed as a `<div role="slider">` with full keyboard support.
 
-With a step of `0.1`, three ArrowUp presses take `1.1` to `1.4`. Shift applies ten steps. At a limit, another press in the same direction leaves the value unchanged and sends no update.
-
 ## What it is
 
 `Dial` is an accessible, headless primitive that provides the ARIA semantics and keyboard behaviour of a slider without rendering any visual track, knob, or pointer. The consumer draws the dial appearance via CSS or nested markup; the component handles range bounds, key handling, and accessibility.
@@ -79,11 +77,6 @@ Bind a numeric value, define `min`/`max`/`step`, and provide an accessible `labe
 ### 2. Custom range and step
 
 ```svelte
-<script lang="ts">
-  import Dial from "./Dial.svelte";
-  let temp = $state(20);
-</script>
-
 <Dial
   label="Temperature"
   bind:value={temp}
@@ -96,10 +89,6 @@ Bind a numeric value, define `min`/`max`/`step`, and provide an accessible `labe
 ### 3. Disabled dial
 
 ```svelte
-<script lang="ts">
-  import Dial from "./Dial.svelte";
-</script>
-
 <Dial
   label="Locked control"
   value={30}
@@ -143,11 +132,6 @@ Bind a numeric value, define `min`/`max`/`step`, and provide an accessible `labe
 ### 5. Keyboard shortcut with Shift
 
 ```svelte
-<script lang="ts">
-  import Dial from "./Dial.svelte";
-  let volume = $state(50);
-</script>
-
 <Dial
   label="Volume"
   bind:value={volume}
@@ -159,8 +143,6 @@ Bind a numeric value, define `min`/`max`/`step`, and provide an accessible `labe
 ```
 
 ## Accessibility
-
-- An `onkeydown` handler runs before the dial adjusts its value. Call `event.preventDefault()` to handle a key yourself. The dial ignores composition keys and stays out of the tab order when disabled.
 
 - `role="slider"` with `aria-valuenow`, `aria-valuemin`, `aria-valuemax`.
 - Keyboard: Arrow keys step by `step`; Shift+Arrow steps by `step * 10`; Home/End jump to bounds.

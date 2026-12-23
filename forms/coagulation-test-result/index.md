@@ -69,7 +69,8 @@ still describe a critical value.
 A **critical value** (e.g. INR > 8, fibrinogen < 1.0 g/L, or a DIC picture)
 **auto-escalates** Axis D to *critical-alert* and raises the
 `critical-result-alert` flag regardless of the other axes. Choose the
-least-urgent band only when no rule fires.
+least-urgent band only when no rule fires
+and the report is complete ([rule](spec/index.md)).
 
 ### Critical-value thresholds (examples)
 

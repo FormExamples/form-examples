@@ -61,18 +61,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:wells-score-for-pulmonary-embolism",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:wells-score-for-pulmonary-embolism",
                   "code": "name",
                   "display": "Name"
                 }
@@ -298,7 +286,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Wells Score For Pulmonary Embolism grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Wells Score: 5.0; Two Level Band: likely; Three Level Band: low; Recommended Pathway: Example Recommended Pathway"
+        "summary": "Wells Score: 5.0; Two Level Band: likely; Three Level Band: low; Recommended Pathway: Example Recommended Pathway"
       }
     },
     {

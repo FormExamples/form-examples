@@ -97,18 +97,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:bronchoscopy-test-result",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:bronchoscopy-test-result",
                   "code": "name",
                   "display": "Name"
                 }
@@ -953,10 +941,57 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:8e7409b3-0b77-597e-a37a-7bbd03d972bb",
+      "fullUrl": "urn:uuid:00c59a44-561c-527a-8d6a-b1f144ddef8e",
       "resource": {
         "resourceType": "DetectedIssue",
-        "id": "8e7409b3-0b77-597e-a37a-7bbd03d972bb",
+        "id": "00c59a44-561c-527a-8d6a-b1f144ddef8e",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+          ],
+          "lastUpdated": "2026-04-09T10:00:00+00:00"
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "urn:form-examples:bronchoscopy-test-result",
+                "code": "grading-additional-flag",
+                "display": "other"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "urn:form-examples:bronchoscopy-test-result:flags",
+              "code": "F-INCOMPLETE-REPORT-001",
+              "display": "other"
+            }
+          ]
+        },
+        "severity": "moderate",
+        "subject": {
+          "reference": "urn:uuid:3921573b-967b-5e1f-a025-e13435602523"
+        },
+        "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+        "detail": "Report incomplete. Not recorded: extent examined; impression.",
+        "mitigation": [
+          {
+            "action": {
+              "text": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:1cdb127a-c469-51d7-9846-03c8d825ccf0",
+      "resource": {
+        "resourceType": "DetectedIssue",
+        "id": "1cdb127a-c469-51d7-9846-03c8d825ccf0",
         "meta": {
           "profile": [
             "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
@@ -1000,10 +1035,10 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:2a9fa61c-c24a-5bf6-8745-85586177fe5a",
+      "fullUrl": "urn:uuid:37f78862-acbb-53a4-97e7-8d5f3fb00018",
       "resource": {
         "resourceType": "DetectedIssue",
-        "id": "2a9fa61c-c24a-5bf6-8745-85586177fe5a",
+        "id": "37f78862-acbb-53a4-97e7-8d5f3fb00018",
         "meta": {
           "profile": [
             "http://hl7.org/fhir/StructureDefinition/DetectedIssue"

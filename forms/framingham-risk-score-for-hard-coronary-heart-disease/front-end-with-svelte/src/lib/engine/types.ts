@@ -110,7 +110,8 @@ export interface AssessmentData {
 // Grading result types
 // ──────────────────────────────────────────────
 
-export type RiskLevel = 'draft' | 'low' | 'intermediate' | 'high';
+/** `''` while the assessment is too incomplete to place in a category. */
+export type RiskCategory = '' | 'low' | 'intermediate' | 'high';
 
 export interface FiredRule {
   id: string;
@@ -127,8 +128,11 @@ export interface AdditionalFlag {
 }
 
 export interface GradingResult {
-  riskCategory: string;
-  tenYearRiskPercent: number;
+  riskCategory: RiskCategory;
+  /** The category is the lowest still possible: the score has unanswered items. */
+  provisional: boolean;
+  tenYearRiskPercent: number | null;
+  missingItems: string[];
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
   timestamp: string;

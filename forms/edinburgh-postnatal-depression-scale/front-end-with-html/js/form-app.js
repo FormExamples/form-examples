@@ -1,7 +1,7 @@
 import { detectFlaggedIssues } from './flags.js';
 import { calculateEpdsGrade } from './grader.js';
 import { epdsItems, itemByNumber, scoreForOption } from './rules.js';
-import { bandClass, bandLabel, emptyAssessment, priorityLabel } from './types.js';
+import { bandClass, bandDisplay, emptyAssessment, priorityLabel, scoreDisplay } from './types.js';
 
 // Edinburgh Postnatal Depression Scale (EPDS) — self-report wizard
 // (vanilla JavaScript, no build).
@@ -517,12 +517,12 @@ function renderStep6() {
 function renderLiveScore() {
   const grade = calculateEpdsGrade(state);
   const badge =
-    `<span class="risk-badge ${bandClass(grade.band)}">${esc(bandLabel(grade.band))}</span>`;
+    `<span class="risk-badge ${bandClass(grade.band)}">${esc(bandDisplay(grade))}</span>`;
   const missing = countMissingItems();
   const caveat = missing > 0
     ? ` <span class="muted">(${missing} item${missing === 1 ? '' : 's'} still unanswered)</span>`
     : '';
-  return `<strong>${grade.totalScore} of 30</strong> ${badge}${caveat}`;
+  return `<strong>${esc(scoreDisplay(grade))}</strong> ${badge}${caveat}`;
 }
 
 /** Render the current item-10 self-harm safety status. */
@@ -658,7 +658,7 @@ function renderReport() {
   if (!out) return;
 
   const {
-    itemScores, totalScore, band, item10Score, selfHarmFlag,
+    itemScores, band, item10Score, selfHarmFlag,
     flaggedIssues, timestamp
   } = lastResult;
 
@@ -698,14 +698,21 @@ function renderReport() {
          risk assessment</strong> and take appropriate safeguarding action now —
          this is required regardless of the total score.
        </div>`
-    : '';
+    : selfHarmFlag === null
+      ? `<div class="alert" data-type="warning" role="alert">
+           <strong>Item 10 (self-harm) is unanswered.</strong> The self-harm risk is not known:
+           ask it now, in person, whatever the total score.
+         </div>`
+      : '';
 
   const bandAction =
     band === 'likely'
-      ? `<p>Total <strong>${totalScore} of 30</strong> is at or above the specific threshold (<strong>&ge; 13</strong>) — <strong>likely depression</strong>. Arrange assessment by an appropriately qualified clinician and refer per the local perinatal mental-health pathway. The EPDS is a screen, not a diagnosis.</p>`
+      ? `<p>Total <strong>${esc(scoreDisplay(lastResult))}</strong> is at or above the specific threshold (<strong>&ge; 13</strong>) — <strong>likely depression</strong>. Arrange assessment by an appropriately qualified clinician and refer per the local perinatal mental-health pathway. The EPDS is a screen, not a diagnosis.</p>`
       : band === 'possible'
-        ? `<p>Total <strong>${totalScore} of 30</strong> is at or above the sensitive threshold (<strong>&ge; 10</strong>) — <strong>possible depression</strong>. Arrange further assessment / clinical review and repeat the EPDS in 2-4 weeks, or refer per the local pathway.</p>`
-        : `<p>Total <strong>${totalScore} of 30</strong> is below the screening threshold — <strong>lower likelihood</strong>. Continue routine care and re-screen at the next scheduled contact. A low score does not exclude depression, and item 10 must always be reviewed regardless of the total.</p>`;
+        ? `<p>Total <strong>${esc(scoreDisplay(lastResult))}</strong> is at or above the sensitive threshold (<strong>&ge; 10</strong>) — <strong>possible depression</strong>. Arrange further assessment / clinical review and repeat the EPDS in 2-4 weeks, or refer per the local pathway.</p>`
+        : band === ''
+          ? `<p>Not every item is answered, so depression is <strong>not ruled out</strong> and no total is given. Complete the missing items; ask item 10 now if it is one of them.</p>`
+        : `<p>Total <strong>${esc(scoreDisplay(lastResult))}</strong> is below the screening threshold — <strong>lower likelihood</strong>. Continue routine care and re-screen at the next scheduled contact. A low score does not exclude depression, and item 10 must always be reviewed regardless of the total.</p>`;
 
   out.innerHTML = `
     <div class="report-card">
@@ -719,9 +726,9 @@ function renderReport() {
       <div class="risk-banner ${bandClass(band)}">
         <div>
           <span class="risk-banner-label">EPDS total</span>
-          <span class="risk-banner-value">${totalScore} of 30</span>
+          <span class="risk-banner-value">${esc(scoreDisplay(lastResult))}</span>
         </div>
-        <span class="risk-badge ${bandClass(band)}">${esc(bandLabel(band))}</span>
+        <span class="risk-badge ${bandClass(band)}">${esc(bandDisplay(lastResult))}</span>
       </div>
 
       <h3>Item responses</h3>
@@ -760,6 +767,9 @@ function submitForm() {
   lastResult = {
     itemScores: grade.itemScores,
     totalScore: grade.totalScore,
+    minimumScore: grade.minimumScore,
+    provisional: grade.provisional,
+    anxietySubscale: grade.anxietySubscale,
     band: grade.band,
     item10Score: grade.item10Score,
     selfHarmFlag: grade.selfHarmFlag,

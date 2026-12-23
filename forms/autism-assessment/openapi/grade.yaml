@@ -315,9 +315,9 @@ components:
           format: uuid
           description: Foreign key to the parent assessment (unique, enforcing 1:1).
         aq10_score:
-          type: integer
+          type: [integer, 'null']
           format: int32
-          description: Total AQ-10 score, range 0 to 10.
+          description: Total AQ-10 score, range 0 to 10. Null while an answer it needs is missing.
         threshold_category:
           type: string
           enum:
@@ -333,7 +333,6 @@ components:
         - created_at
         - updated_at
         - assessment_id
-        - aq10_score
         - threshold_category
         - graded_at
       description: Computed AQ-10 grading result. Score 0-5 is below threshold; score 6-10 indicates referral for diagnostic assessment is recommended. One-to-one child of assessment.

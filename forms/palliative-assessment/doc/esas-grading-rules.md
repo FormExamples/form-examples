@@ -36,24 +36,23 @@ ESAS-r has 10 symptoms, each rated 0-10:
 | 9 | Wellbeing |
 | 10 | Other symptom (patient-specified) |
 
-Each symptom is rated 0 (no symptom) to 10 (worst possible). Total
-score range: 0-100.
+Each symptom is rated 0 (no symptom) to 10 (worst possible). The total
+adds the nine named symptoms, range 0-90. The tenth is optional: it is
+rated and flagged, but not added.
 
 ## Severity bands
 
-Banding follows widely used cut-offs in the palliative literature
-(Selby D et al. 2010; Hui & Bruera 2017 reviews):
+The bands of the total are this form's own:
 
 | Total | Band |
 | --- | --- |
 | 0-10 | None |
 | 11-30 | Mild |
 | 31-60 | Moderate |
-| 61-100 | Severe |
+| 61-90 | Severe |
 
-ESAS does not have a single universally published total cut-off; the
-above bands are derived from the four-tier convention used by Alberta
-Health Services and reproduced in many UK hospices.
+No total cut-offs are published. The published cut-points are for single
+symptoms: 4 (moderate) and 7 (severe).
 
 ## Individual-symptom alert
 
@@ -81,8 +80,8 @@ between them.
 
 | Rule ID | Behaviour |
 | --- | --- |
-| R-ESAS-MISS | Any of 10 symptoms unanswered → total = null, band = "Incomplete". |
-| R-ESAS-BAND | Banding per Selby 2010 cut-offs. |
+| R-ESAS-MISS | Any of the nine named symptoms unanswered → total = null. Band "Incomplete", or "At least …" if already above None. |
+| R-ESAS-BAND | Banding of the total by this form's own cut-offs. |
 | R-ESAS-ANY7 | Any single symptom ≥ 7 → urgent-review flag (independent of total). |
 | R-ESAS-PAIN | Pain ≥ 7 → analgesic-review flag. |
 | R-ESAS-DEPR | Depression ≥ 7 → psychosocial / spiritual review flag. |

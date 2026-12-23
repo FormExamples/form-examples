@@ -6,11 +6,11 @@
     "state",
     "result.ukmecResults"
   ],
-  "note": "Realistic filled-in states in the UKMEC scoring engine's shape. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`. Flags: this is a split engine, so the detector is pinned as expected.additionalFlags via flagsHint \"detectAdditionalFlags\" with flagsArgs [\"state\",\"result.ukmecResults\"], mirroring form-app.js's call detectAdditionalFlags(state, ukmecResults); the wall clock is frozen at the oracle's default while grading.",
+  "note": "Realistic filled-in states in the UKMEC engine's shape. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`; the categories in each description were read by hand from the UKMEC 2016 (amended 2019) summary table first. The flags come from detectAdditionalFlags(state, ukmecResults), as form-app.js calls it; the wall clock is frozen at the oracle's default while grading.",
   "personas": [
     {
       "name": "no-restriction",
-      "description": "Healthy 24-year-old non-smoker with no medical risk factors: every contraceptive method scores UKMEC 1 (no restriction).",
+      "description": "Healthy 25-year-old non-smoker with no medical risk factors: every method UKMEC classifies is UKMEC 1. Barrier methods, fertility awareness and sterilisation are not covered by UKMEC.",
       "state": {
         "demographics": {
           "firstName": "",
@@ -89,76 +89,91 @@
             "method": "combined-oral",
             "methodLabel": "Combined Oral Contraceptive (COC)",
             "category": 1,
+            "status": "final",
             "reasons": []
           },
           {
             "method": "progestogen-only-pill",
             "methodLabel": "Progestogen-Only Pill (POP)",
             "category": 1,
+            "status": "final",
             "reasons": []
           },
           {
             "method": "injectable",
             "methodLabel": "Injectable (DMPA)",
             "category": 1,
+            "status": "final",
             "reasons": []
           },
           {
             "method": "implant",
             "methodLabel": "Subdermal Implant",
             "category": 1,
+            "status": "final",
             "reasons": []
           },
           {
             "method": "copper-iud",
             "methodLabel": "Copper IUD",
             "category": 1,
+            "status": "final",
             "reasons": []
           },
           {
             "method": "lng-ius",
             "methodLabel": "LNG-IUS (Hormonal Coil)",
             "category": 1,
+            "status": "final",
             "reasons": []
           },
           {
             "method": "patch",
             "methodLabel": "Contraceptive Patch",
             "category": 1,
+            "status": "final",
             "reasons": []
           },
           {
             "method": "vaginal-ring",
             "methodLabel": "Vaginal Ring",
             "category": 1,
+            "status": "final",
             "reasons": []
           },
           {
             "method": "barrier",
             "methodLabel": "Barrier Methods",
-            "category": 1,
+            "category": null,
+            "status": "not-covered",
             "reasons": []
           },
           {
             "method": "natural-methods",
             "methodLabel": "Natural Family Planning",
-            "category": 1,
+            "category": null,
+            "status": "not-covered",
             "reasons": []
           },
           {
             "method": "sterilisation",
             "methodLabel": "Sterilisation",
-            "category": 1,
+            "category": null,
+            "status": "not-covered",
             "reasons": []
           }
         ],
+        "overallHighestCategory": 1,
+        "provisional": false,
+        "preferredMethodCategory": 1,
+        "missingItems": [],
         "firedRules": [],
         "additionalFlags": []
       }
     },
     {
       "name": "chc-risks-outweigh",
-      "description": "Stage-1 hypertension (systolic 148) with type-2 diabetes: combined oral contraception reaches UKMEC 3 (risks outweigh advantages) while progestogen-only and intrauterine methods stay UKMEC 1.",
+      "description": "Aged 41 with diabetes, blood pressure 148/92 and heavy periods. Diabetes and hypertension together are more than one cardiovascular risk factor: CHC (pill, patch and ring) and the injection are UKMEC 3; the implant, progestogen-only pill, LNG-IUS and copper IUD are UKMEC 2.",
       "state": {
         "demographics": {
           "firstName": "",
@@ -237,83 +252,259 @@
             "method": "combined-oral",
             "methodLabel": "Combined Oral Contraceptive (COC)",
             "category": 3,
+            "status": "final",
             "reasons": [
-              "Hypertension (systolic 140-159) - risks of CHC outweigh advantages",
-              "Diabetes - risks of CHC may outweigh advantages depending on complications"
+              "Aged 40 to 45: UKMEC 2",
+              "Blood pressure 140 to 159 systolic, or 90 to 99 diastolic: UKMEC 3",
+              "More than one risk factor for cardiovascular disease (smoking, diabetes, hypertension, obesity, dyslipidaemia): UKMEC 3",
+              "Diabetes (CHC is UKMEC 2 if there is no vascular disease): UKMEC 3"
             ]
           },
           {
             "method": "progestogen-only-pill",
             "methodLabel": "Progestogen-Only Pill (POP)",
-            "category": 1,
-            "reasons": []
+            "category": 2,
+            "status": "final",
+            "reasons": [
+              "More than one risk factor for cardiovascular disease (smoking, diabetes, hypertension, obesity, dyslipidaemia): UKMEC 2",
+              "Diabetes (CHC is UKMEC 2 if there is no vascular disease): UKMEC 2",
+              "Heavy menstrual bleeding: UKMEC 2"
+            ]
           },
           {
             "method": "injectable",
             "methodLabel": "Injectable (DMPA)",
-            "category": 1,
-            "reasons": []
+            "category": 3,
+            "status": "final",
+            "reasons": [
+              "More than one risk factor for cardiovascular disease (smoking, diabetes, hypertension, obesity, dyslipidaemia): UKMEC 3",
+              "Diabetes (CHC is UKMEC 2 if there is no vascular disease): UKMEC 2",
+              "Heavy menstrual bleeding: UKMEC 2"
+            ]
           },
           {
             "method": "implant",
             "methodLabel": "Subdermal Implant",
-            "category": 1,
-            "reasons": []
+            "category": 2,
+            "status": "final",
+            "reasons": [
+              "More than one risk factor for cardiovascular disease (smoking, diabetes, hypertension, obesity, dyslipidaemia): UKMEC 2",
+              "Diabetes (CHC is UKMEC 2 if there is no vascular disease): UKMEC 2",
+              "Heavy menstrual bleeding: UKMEC 2"
+            ]
           },
           {
             "method": "copper-iud",
             "methodLabel": "Copper IUD",
-            "category": 1,
-            "reasons": []
+            "category": 2,
+            "status": "final",
+            "reasons": [
+              "Heavy menstrual bleeding: UKMEC 2"
+            ]
           },
           {
             "method": "lng-ius",
             "methodLabel": "LNG-IUS (Hormonal Coil)",
-            "category": 1,
-            "reasons": []
+            "category": 2,
+            "status": "final",
+            "reasons": [
+              "More than one risk factor for cardiovascular disease (smoking, diabetes, hypertension, obesity, dyslipidaemia): UKMEC 2",
+              "Diabetes (CHC is UKMEC 2 if there is no vascular disease): UKMEC 2"
+            ]
           },
           {
             "method": "patch",
             "methodLabel": "Contraceptive Patch",
-            "category": 1,
-            "reasons": []
+            "category": 3,
+            "status": "final",
+            "reasons": [
+              "Aged 40 to 45: UKMEC 2",
+              "Blood pressure 140 to 159 systolic, or 90 to 99 diastolic: UKMEC 3",
+              "More than one risk factor for cardiovascular disease (smoking, diabetes, hypertension, obesity, dyslipidaemia): UKMEC 3",
+              "Diabetes (CHC is UKMEC 2 if there is no vascular disease): UKMEC 3"
+            ]
           },
           {
             "method": "vaginal-ring",
             "methodLabel": "Vaginal Ring",
-            "category": 1,
-            "reasons": []
+            "category": 3,
+            "status": "final",
+            "reasons": [
+              "Aged 40 to 45: UKMEC 2",
+              "Blood pressure 140 to 159 systolic, or 90 to 99 diastolic: UKMEC 3",
+              "More than one risk factor for cardiovascular disease (smoking, diabetes, hypertension, obesity, dyslipidaemia): UKMEC 3",
+              "Diabetes (CHC is UKMEC 2 if there is no vascular disease): UKMEC 3"
+            ]
           },
           {
             "method": "barrier",
             "methodLabel": "Barrier Methods",
-            "category": 1,
+            "category": null,
+            "status": "not-covered",
             "reasons": []
           },
           {
             "method": "natural-methods",
             "methodLabel": "Natural Family Planning",
-            "category": 1,
+            "category": null,
+            "status": "not-covered",
             "reasons": []
           },
           {
             "method": "sterilisation",
             "methodLabel": "Sterilisation",
-            "category": 1,
+            "category": null,
+            "status": "not-covered",
             "reasons": []
           }
         ],
+        "overallHighestCategory": 3,
+        "provisional": false,
+        "preferredMethodCategory": 2,
+        "missingItems": [],
         "firedRules": [
           {
-            "id": "UKMEC-CHC-HYPERTENSION-MODERATE",
-            "domain": "hypertension-moderate",
-            "description": "Hypertension (systolic 140-159) - risks of CHC outweigh advantages",
+            "id": "UKMEC-AGE40-COC",
+            "domain": "Age",
+            "description": "Aged 40 to 45: UKMEC 2",
+            "score": 2
+          },
+          {
+            "id": "UKMEC-HTN140-COC",
+            "domain": "Hypertension",
+            "description": "Blood pressure 140 to 159 systolic, or 90 to 99 diastolic: UKMEC 3",
             "score": 3
           },
           {
-            "id": "UKMEC-CHC-DIABETES",
-            "domain": "diabetes",
-            "description": "Diabetes - risks of CHC may outweigh advantages depending on complications",
+            "id": "UKMEC-CVDMULT-COC",
+            "domain": "Cardiovascular",
+            "description": "More than one risk factor for cardiovascular disease (smoking, diabetes, hypertension, obesity, dyslipidaemia): UKMEC 3",
+            "score": 3
+          },
+          {
+            "id": "UKMEC-DIAB-COC",
+            "domain": "Diabetes",
+            "description": "Diabetes (CHC is UKMEC 2 if there is no vascular disease): UKMEC 3",
+            "score": 3
+          },
+          {
+            "id": "UKMEC-CVDMULT-POP",
+            "domain": "Cardiovascular",
+            "description": "More than one risk factor for cardiovascular disease (smoking, diabetes, hypertension, obesity, dyslipidaemia): UKMEC 2",
+            "score": 2
+          },
+          {
+            "id": "UKMEC-DIAB-POP",
+            "domain": "Diabetes",
+            "description": "Diabetes (CHC is UKMEC 2 if there is no vascular disease): UKMEC 2",
+            "score": 2
+          },
+          {
+            "id": "UKMEC-BLEED-POP",
+            "domain": "Menstrual",
+            "description": "Heavy menstrual bleeding: UKMEC 2",
+            "score": 2
+          },
+          {
+            "id": "UKMEC-CVDMULT-DMPA",
+            "domain": "Cardiovascular",
+            "description": "More than one risk factor for cardiovascular disease (smoking, diabetes, hypertension, obesity, dyslipidaemia): UKMEC 3",
+            "score": 3
+          },
+          {
+            "id": "UKMEC-DIAB-DMPA",
+            "domain": "Diabetes",
+            "description": "Diabetes (CHC is UKMEC 2 if there is no vascular disease): UKMEC 2",
+            "score": 2
+          },
+          {
+            "id": "UKMEC-BLEED-DMPA",
+            "domain": "Menstrual",
+            "description": "Heavy menstrual bleeding: UKMEC 2",
+            "score": 2
+          },
+          {
+            "id": "UKMEC-CVDMULT-IMP",
+            "domain": "Cardiovascular",
+            "description": "More than one risk factor for cardiovascular disease (smoking, diabetes, hypertension, obesity, dyslipidaemia): UKMEC 2",
+            "score": 2
+          },
+          {
+            "id": "UKMEC-DIAB-IMP",
+            "domain": "Diabetes",
+            "description": "Diabetes (CHC is UKMEC 2 if there is no vascular disease): UKMEC 2",
+            "score": 2
+          },
+          {
+            "id": "UKMEC-BLEED-IMP",
+            "domain": "Menstrual",
+            "description": "Heavy menstrual bleeding: UKMEC 2",
+            "score": 2
+          },
+          {
+            "id": "UKMEC-BLEED-CUIUD",
+            "domain": "Menstrual",
+            "description": "Heavy menstrual bleeding: UKMEC 2",
+            "score": 2
+          },
+          {
+            "id": "UKMEC-CVDMULT-LNG",
+            "domain": "Cardiovascular",
+            "description": "More than one risk factor for cardiovascular disease (smoking, diabetes, hypertension, obesity, dyslipidaemia): UKMEC 2",
+            "score": 2
+          },
+          {
+            "id": "UKMEC-DIAB-LNG",
+            "domain": "Diabetes",
+            "description": "Diabetes (CHC is UKMEC 2 if there is no vascular disease): UKMEC 2",
+            "score": 2
+          },
+          {
+            "id": "UKMEC-AGE40-PATCH",
+            "domain": "Age",
+            "description": "Aged 40 to 45: UKMEC 2",
+            "score": 2
+          },
+          {
+            "id": "UKMEC-HTN140-PATCH",
+            "domain": "Hypertension",
+            "description": "Blood pressure 140 to 159 systolic, or 90 to 99 diastolic: UKMEC 3",
+            "score": 3
+          },
+          {
+            "id": "UKMEC-CVDMULT-PATCH",
+            "domain": "Cardiovascular",
+            "description": "More than one risk factor for cardiovascular disease (smoking, diabetes, hypertension, obesity, dyslipidaemia): UKMEC 3",
+            "score": 3
+          },
+          {
+            "id": "UKMEC-DIAB-PATCH",
+            "domain": "Diabetes",
+            "description": "Diabetes (CHC is UKMEC 2 if there is no vascular disease): UKMEC 3",
+            "score": 3
+          },
+          {
+            "id": "UKMEC-AGE40-RING",
+            "domain": "Age",
+            "description": "Aged 40 to 45: UKMEC 2",
+            "score": 2
+          },
+          {
+            "id": "UKMEC-HTN140-RING",
+            "domain": "Hypertension",
+            "description": "Blood pressure 140 to 159 systolic, or 90 to 99 diastolic: UKMEC 3",
+            "score": 3
+          },
+          {
+            "id": "UKMEC-CVDMULT-RING",
+            "domain": "Cardiovascular",
+            "description": "More than one risk factor for cardiovascular disease (smoking, diabetes, hypertension, obesity, dyslipidaemia): UKMEC 3",
+            "score": 3
+          },
+          {
+            "id": "UKMEC-DIAB-RING",
+            "domain": "Diabetes",
+            "description": "Diabetes (CHC is UKMEC 2 if there is no vascular disease): UKMEC 3",
             "score": 3
           }
         ],
@@ -329,7 +520,7 @@
     },
     {
       "name": "chc-contraindicated",
-      "description": "Migraine with aura plus prior deep-vein thrombosis: all combined hormonal methods (pill, patch, ring) are UKMEC 4 (unacceptable health risk / contraindicated).",
+      "description": "Migraine with aura plus prior deep vein thrombosis: the pill, patch and ring are UKMEC 4, the other hormonal methods UKMEC 2 and the copper IUD UKMEC 1.",
       "state": {
         "demographics": {
           "firstName": "",
@@ -408,113 +599,188 @@
             "method": "combined-oral",
             "methodLabel": "Combined Oral Contraceptive (COC)",
             "category": 4,
+            "status": "final",
             "reasons": [
-              "Migraine with aura - CHC is contraindicated due to increased stroke risk",
-              "History of DVT/VTE - CHC is contraindicated"
+              "History of deep vein thrombosis or other venous thromboembolism: UKMEC 4",
+              "Migraine with aura: UKMEC 4"
             ]
           },
           {
             "method": "progestogen-only-pill",
             "methodLabel": "Progestogen-Only Pill (POP)",
-            "category": 1,
-            "reasons": []
+            "category": 2,
+            "status": "final",
+            "reasons": [
+              "History of deep vein thrombosis or other venous thromboembolism: UKMEC 2",
+              "Migraine with aura: UKMEC 2"
+            ]
           },
           {
             "method": "injectable",
             "methodLabel": "Injectable (DMPA)",
-            "category": 1,
-            "reasons": []
+            "category": 2,
+            "status": "final",
+            "reasons": [
+              "History of deep vein thrombosis or other venous thromboembolism: UKMEC 2",
+              "Migraine with aura: UKMEC 2"
+            ]
           },
           {
             "method": "implant",
             "methodLabel": "Subdermal Implant",
-            "category": 1,
-            "reasons": []
+            "category": 2,
+            "status": "final",
+            "reasons": [
+              "History of deep vein thrombosis or other venous thromboembolism: UKMEC 2",
+              "Migraine with aura: UKMEC 2"
+            ]
           },
           {
             "method": "copper-iud",
             "methodLabel": "Copper IUD",
             "category": 1,
+            "status": "final",
             "reasons": []
           },
           {
             "method": "lng-ius",
             "methodLabel": "LNG-IUS (Hormonal Coil)",
-            "category": 1,
-            "reasons": []
+            "category": 2,
+            "status": "final",
+            "reasons": [
+              "History of deep vein thrombosis or other venous thromboembolism: UKMEC 2",
+              "Migraine with aura: UKMEC 2"
+            ]
           },
           {
             "method": "patch",
             "methodLabel": "Contraceptive Patch",
             "category": 4,
+            "status": "final",
             "reasons": [
-              "Migraine with aura - patch is contraindicated due to increased stroke risk",
-              "History of DVT/VTE - patch is contraindicated"
+              "History of deep vein thrombosis or other venous thromboembolism: UKMEC 4",
+              "Migraine with aura: UKMEC 4"
             ]
           },
           {
             "method": "vaginal-ring",
             "methodLabel": "Vaginal Ring",
             "category": 4,
+            "status": "final",
             "reasons": [
-              "Migraine with aura - vaginal ring is contraindicated due to increased stroke risk",
-              "History of DVT/VTE - vaginal ring is contraindicated"
+              "History of deep vein thrombosis or other venous thromboembolism: UKMEC 4",
+              "Migraine with aura: UKMEC 4"
             ]
           },
           {
             "method": "barrier",
             "methodLabel": "Barrier Methods",
-            "category": 1,
+            "category": null,
+            "status": "not-covered",
             "reasons": []
           },
           {
             "method": "natural-methods",
             "methodLabel": "Natural Family Planning",
-            "category": 1,
+            "category": null,
+            "status": "not-covered",
             "reasons": []
           },
           {
             "method": "sterilisation",
             "methodLabel": "Sterilisation",
-            "category": 1,
+            "category": null,
+            "status": "not-covered",
             "reasons": []
           }
         ],
+        "overallHighestCategory": 4,
+        "provisional": false,
+        "preferredMethodCategory": 1,
+        "missingItems": [],
         "firedRules": [
           {
-            "id": "UKMEC-CHC-MIGRAINE-AURA",
-            "domain": "migraineWithAura",
-            "description": "Migraine with aura - CHC is contraindicated due to increased stroke risk",
+            "id": "UKMEC-VTE-COC",
+            "domain": "Thromboembolism",
+            "description": "History of deep vein thrombosis or other venous thromboembolism: UKMEC 4",
             "score": 4
           },
           {
-            "id": "UKMEC-PATCH-MIGRAINE-AURA",
-            "domain": "migraineWithAura",
-            "description": "Migraine with aura - patch is contraindicated due to increased stroke risk",
+            "id": "UKMEC-MIGAURA-COC",
+            "domain": "Migraine",
+            "description": "Migraine with aura: UKMEC 4",
             "score": 4
           },
           {
-            "id": "UKMEC-RING-MIGRAINE-AURA",
-            "domain": "migraineWithAura",
-            "description": "Migraine with aura - vaginal ring is contraindicated due to increased stroke risk",
+            "id": "UKMEC-VTE-POP",
+            "domain": "Thromboembolism",
+            "description": "History of deep vein thrombosis or other venous thromboembolism: UKMEC 2",
+            "score": 2
+          },
+          {
+            "id": "UKMEC-MIGAURA-POP",
+            "domain": "Migraine",
+            "description": "Migraine with aura: UKMEC 2",
+            "score": 2
+          },
+          {
+            "id": "UKMEC-VTE-DMPA",
+            "domain": "Thromboembolism",
+            "description": "History of deep vein thrombosis or other venous thromboembolism: UKMEC 2",
+            "score": 2
+          },
+          {
+            "id": "UKMEC-MIGAURA-DMPA",
+            "domain": "Migraine",
+            "description": "Migraine with aura: UKMEC 2",
+            "score": 2
+          },
+          {
+            "id": "UKMEC-VTE-IMP",
+            "domain": "Thromboembolism",
+            "description": "History of deep vein thrombosis or other venous thromboembolism: UKMEC 2",
+            "score": 2
+          },
+          {
+            "id": "UKMEC-MIGAURA-IMP",
+            "domain": "Migraine",
+            "description": "Migraine with aura: UKMEC 2",
+            "score": 2
+          },
+          {
+            "id": "UKMEC-VTE-LNG",
+            "domain": "Thromboembolism",
+            "description": "History of deep vein thrombosis or other venous thromboembolism: UKMEC 2",
+            "score": 2
+          },
+          {
+            "id": "UKMEC-MIGAURA-LNG",
+            "domain": "Migraine",
+            "description": "Migraine with aura: UKMEC 2",
+            "score": 2
+          },
+          {
+            "id": "UKMEC-VTE-PATCH",
+            "domain": "Thromboembolism",
+            "description": "History of deep vein thrombosis or other venous thromboembolism: UKMEC 4",
             "score": 4
           },
           {
-            "id": "UKMEC-CHC-DVT",
-            "domain": "dvtHistory",
-            "description": "History of DVT/VTE - CHC is contraindicated",
+            "id": "UKMEC-MIGAURA-PATCH",
+            "domain": "Migraine",
+            "description": "Migraine with aura: UKMEC 4",
             "score": 4
           },
           {
-            "id": "UKMEC-PATCH-DVT",
-            "domain": "dvtHistory",
-            "description": "History of DVT/VTE - patch is contraindicated",
+            "id": "UKMEC-VTE-RING",
+            "domain": "Thromboembolism",
+            "description": "History of deep vein thrombosis or other venous thromboembolism: UKMEC 4",
             "score": 4
           },
           {
-            "id": "UKMEC-RING-DVT",
-            "domain": "dvtHistory",
-            "description": "History of DVT/VTE - vaginal ring is contraindicated",
+            "id": "UKMEC-MIGAURA-RING",
+            "domain": "Migraine",
+            "description": "Migraine with aura: UKMEC 4",
             "score": 4
           }
         ],
@@ -530,6 +796,877 @@
             "category": "Thromboembolism Risk",
             "message": "History of DVT/VTE - all combined hormonal contraception is UKMEC 4",
             "priority": "high"
+          }
+        ]
+      }
+    },
+    {
+      "name": "reference-smoker-over-35",
+      "description": "UKMEC summary table, smoking, aged 35 or over and 15 or more cigarettes a day: CHC is UKMEC 4 for the pill, the patch and the ring alike, and every other method is UKMEC 1.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "1986-02-11",
+          "sex": "female"
+        },
+        "reproductiveHistory": {
+          "gravida": 0,
+          "para": 0,
+          "lastDeliveryDate": "",
+          "breastfeeding": "no",
+          "pregnancyIntention": "not-now"
+        },
+        "menstrualHistory": {
+          "cycleLength": 28,
+          "cycleDuration": 5,
+          "flowHeaviness": "moderate",
+          "dysmenorrhea": "mild",
+          "lastMenstrualPeriod": ""
+        },
+        "currentContraception": {
+          "currentMethod": "barrier",
+          "durationOfUse": "2 years",
+          "reasonForChange": "wants more reliable method",
+          "sideEffects": ""
+        },
+        "medicalHistory": {
+          "hypertension": "no",
+          "migraineWithAura": "no",
+          "dvtHistory": "no",
+          "breastCancer": "no",
+          "liverDisease": "no",
+          "diabetes": "no",
+          "epilepsy": "no",
+          "hiv": "no",
+          "stiHistory": "no"
+        },
+        "cardiovascularRisk": {
+          "bmi": 23,
+          "smoking": "current-heavy",
+          "bloodPressureSystolic": 118,
+          "bloodPressureDiastolic": 74,
+          "familyHistoryCVD": "no",
+          "lipidDisorders": "no"
+        },
+        "lifestyleFactors": {
+          "smokingStatus": "current-heavy",
+          "alcoholUse": "occasional",
+          "drugUse": "none",
+          "occupation": "teacher",
+          "travelPlans": ""
+        },
+        "preferencesPriorities": {
+          "preferredMethod": "patch",
+          "efficacyPriority": "high",
+          "conveniencePriority": "high",
+          "periodControlPriority": "moderate",
+          "fertilityReturnPriority": "moderate",
+          "hormoneFreePreference": "no-preference"
+        },
+        "breastCervicalScreening": {
+          "lastBreastScreening": "",
+          "lastCervicalScreening": "2024-01-10",
+          "hpvVaccination": "completed"
+        },
+        "familyPlanningGoals": {
+          "desireForChildren": "yes-future",
+          "timeframe": "3-5-years",
+          "partnerInvolvement": "involved"
+        }
+      },
+      "expected": {
+        "ukmecResults": [
+          {
+            "method": "combined-oral",
+            "methodLabel": "Combined Oral Contraceptive (COC)",
+            "category": 4,
+            "status": "final",
+            "reasons": [
+              "Aged 40 to 45: UKMEC 2",
+              "Aged 35 or over, smoking 15 or more cigarettes a day: UKMEC 4"
+            ]
+          },
+          {
+            "method": "progestogen-only-pill",
+            "methodLabel": "Progestogen-Only Pill (POP)",
+            "category": 1,
+            "status": "final",
+            "reasons": []
+          },
+          {
+            "method": "injectable",
+            "methodLabel": "Injectable (DMPA)",
+            "category": 1,
+            "status": "final",
+            "reasons": []
+          },
+          {
+            "method": "implant",
+            "methodLabel": "Subdermal Implant",
+            "category": 1,
+            "status": "final",
+            "reasons": []
+          },
+          {
+            "method": "copper-iud",
+            "methodLabel": "Copper IUD",
+            "category": 1,
+            "status": "final",
+            "reasons": []
+          },
+          {
+            "method": "lng-ius",
+            "methodLabel": "LNG-IUS (Hormonal Coil)",
+            "category": 1,
+            "status": "final",
+            "reasons": []
+          },
+          {
+            "method": "patch",
+            "methodLabel": "Contraceptive Patch",
+            "category": 4,
+            "status": "final",
+            "reasons": [
+              "Aged 40 to 45: UKMEC 2",
+              "Aged 35 or over, smoking 15 or more cigarettes a day: UKMEC 4"
+            ]
+          },
+          {
+            "method": "vaginal-ring",
+            "methodLabel": "Vaginal Ring",
+            "category": 4,
+            "status": "final",
+            "reasons": [
+              "Aged 40 to 45: UKMEC 2",
+              "Aged 35 or over, smoking 15 or more cigarettes a day: UKMEC 4"
+            ]
+          },
+          {
+            "method": "barrier",
+            "methodLabel": "Barrier Methods",
+            "category": null,
+            "status": "not-covered",
+            "reasons": []
+          },
+          {
+            "method": "natural-methods",
+            "methodLabel": "Natural Family Planning",
+            "category": null,
+            "status": "not-covered",
+            "reasons": []
+          },
+          {
+            "method": "sterilisation",
+            "methodLabel": "Sterilisation",
+            "category": null,
+            "status": "not-covered",
+            "reasons": []
+          }
+        ],
+        "overallHighestCategory": 4,
+        "provisional": false,
+        "preferredMethodCategory": 4,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "UKMEC-AGE40-COC",
+            "domain": "Age",
+            "description": "Aged 40 to 45: UKMEC 2",
+            "score": 2
+          },
+          {
+            "id": "UKMEC-SMK35HV-COC",
+            "domain": "Smoking",
+            "description": "Aged 35 or over, smoking 15 or more cigarettes a day: UKMEC 4",
+            "score": 4
+          },
+          {
+            "id": "UKMEC-AGE40-PATCH",
+            "domain": "Age",
+            "description": "Aged 40 to 45: UKMEC 2",
+            "score": 2
+          },
+          {
+            "id": "UKMEC-SMK35HV-PATCH",
+            "domain": "Smoking",
+            "description": "Aged 35 or over, smoking 15 or more cigarettes a day: UKMEC 4",
+            "score": 4
+          },
+          {
+            "id": "UKMEC-AGE40-RING",
+            "domain": "Age",
+            "description": "Aged 40 to 45: UKMEC 2",
+            "score": 2
+          },
+          {
+            "id": "UKMEC-SMK35HV-RING",
+            "domain": "Smoking",
+            "description": "Aged 35 or over, smoking 15 or more cigarettes a day: UKMEC 4",
+            "score": 4
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-PREFERRED-UKMEC",
+            "category": "Preferred Method Contraindication",
+            "message": "Patient's preferred method (Contraceptive Patch) has UKMEC category 4 - Aged 40 to 45: UKMEC 2; Aged 35 or over, smoking 15 or more cigarettes a day: UKMEC 4",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-SMOKER-35",
+            "category": "Cardiovascular Risk",
+            "message": "Smoker aged 40 (>= 35) - combined hormonal contraception carries increased cardiovascular risk",
+            "priority": "high"
+          }
+        ]
+      }
+    },
+    {
+      "name": "reference-blood-pressure-160",
+      "description": "UKMEC summary table, hypertension, systolic 160 or over or diastolic 100 or over: reading 170/110 with the hypertension question unanswered. CHC is UKMEC 4, the injection UKMEC 2 and the rest UKMEC 1.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "2001-05-14",
+          "sex": "female"
+        },
+        "reproductiveHistory": {
+          "gravida": 0,
+          "para": 0,
+          "lastDeliveryDate": "",
+          "breastfeeding": "no",
+          "pregnancyIntention": "not-now"
+        },
+        "menstrualHistory": {
+          "cycleLength": 28,
+          "cycleDuration": 5,
+          "flowHeaviness": "moderate",
+          "dysmenorrhea": "mild",
+          "lastMenstrualPeriod": ""
+        },
+        "currentContraception": {
+          "currentMethod": "barrier",
+          "durationOfUse": "2 years",
+          "reasonForChange": "wants more reliable method",
+          "sideEffects": ""
+        },
+        "medicalHistory": {
+          "hypertension": "",
+          "migraineWithAura": "no",
+          "dvtHistory": "no",
+          "breastCancer": "no",
+          "liverDisease": "no",
+          "diabetes": "no",
+          "epilepsy": "no",
+          "hiv": "no",
+          "stiHistory": "no"
+        },
+        "cardiovascularRisk": {
+          "bmi": 23,
+          "smoking": "never",
+          "bloodPressureSystolic": 170,
+          "bloodPressureDiastolic": 110,
+          "familyHistoryCVD": "no",
+          "lipidDisorders": "no"
+        },
+        "lifestyleFactors": {
+          "smokingStatus": "never",
+          "alcoholUse": "occasional",
+          "drugUse": "none",
+          "occupation": "teacher",
+          "travelPlans": ""
+        },
+        "preferencesPriorities": {
+          "preferredMethod": "combined-oral",
+          "efficacyPriority": "high",
+          "conveniencePriority": "high",
+          "periodControlPriority": "moderate",
+          "fertilityReturnPriority": "moderate",
+          "hormoneFreePreference": "no-preference"
+        },
+        "breastCervicalScreening": {
+          "lastBreastScreening": "",
+          "lastCervicalScreening": "2024-01-10",
+          "hpvVaccination": "completed"
+        },
+        "familyPlanningGoals": {
+          "desireForChildren": "yes-future",
+          "timeframe": "3-5-years",
+          "partnerInvolvement": "involved"
+        }
+      },
+      "expected": {
+        "ukmecResults": [
+          {
+            "method": "combined-oral",
+            "methodLabel": "Combined Oral Contraceptive (COC)",
+            "category": 4,
+            "status": "final",
+            "reasons": [
+              "Blood pressure 160 or over systolic, or 100 or over diastolic: UKMEC 4"
+            ]
+          },
+          {
+            "method": "progestogen-only-pill",
+            "methodLabel": "Progestogen-Only Pill (POP)",
+            "category": 1,
+            "status": "final",
+            "reasons": []
+          },
+          {
+            "method": "injectable",
+            "methodLabel": "Injectable (DMPA)",
+            "category": 2,
+            "status": "final",
+            "reasons": [
+              "Blood pressure 160 or over systolic, or 100 or over diastolic: UKMEC 2"
+            ]
+          },
+          {
+            "method": "implant",
+            "methodLabel": "Subdermal Implant",
+            "category": 1,
+            "status": "final",
+            "reasons": []
+          },
+          {
+            "method": "copper-iud",
+            "methodLabel": "Copper IUD",
+            "category": 1,
+            "status": "final",
+            "reasons": []
+          },
+          {
+            "method": "lng-ius",
+            "methodLabel": "LNG-IUS (Hormonal Coil)",
+            "category": 1,
+            "status": "final",
+            "reasons": []
+          },
+          {
+            "method": "patch",
+            "methodLabel": "Contraceptive Patch",
+            "category": 4,
+            "status": "final",
+            "reasons": [
+              "Blood pressure 160 or over systolic, or 100 or over diastolic: UKMEC 4"
+            ]
+          },
+          {
+            "method": "vaginal-ring",
+            "methodLabel": "Vaginal Ring",
+            "category": 4,
+            "status": "final",
+            "reasons": [
+              "Blood pressure 160 or over systolic, or 100 or over diastolic: UKMEC 4"
+            ]
+          },
+          {
+            "method": "barrier",
+            "methodLabel": "Barrier Methods",
+            "category": null,
+            "status": "not-covered",
+            "reasons": []
+          },
+          {
+            "method": "natural-methods",
+            "methodLabel": "Natural Family Planning",
+            "category": null,
+            "status": "not-covered",
+            "reasons": []
+          },
+          {
+            "method": "sterilisation",
+            "methodLabel": "Sterilisation",
+            "category": null,
+            "status": "not-covered",
+            "reasons": []
+          }
+        ],
+        "overallHighestCategory": 4,
+        "provisional": false,
+        "preferredMethodCategory": 4,
+        "missingItems": [
+          "Hypertension"
+        ],
+        "firedRules": [
+          {
+            "id": "UKMEC-HTN160-COC",
+            "domain": "Hypertension",
+            "description": "Blood pressure 160 or over systolic, or 100 or over diastolic: UKMEC 4",
+            "score": 4
+          },
+          {
+            "id": "UKMEC-HTN160-DMPA",
+            "domain": "Hypertension",
+            "description": "Blood pressure 160 or over systolic, or 100 or over diastolic: UKMEC 2",
+            "score": 2
+          },
+          {
+            "id": "UKMEC-HTN160-PATCH",
+            "domain": "Hypertension",
+            "description": "Blood pressure 160 or over systolic, or 100 or over diastolic: UKMEC 4",
+            "score": 4
+          },
+          {
+            "id": "UKMEC-HTN160-RING",
+            "domain": "Hypertension",
+            "description": "Blood pressure 160 or over systolic, or 100 or over diastolic: UKMEC 4",
+            "score": 4
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-PREFERRED-UKMEC",
+            "category": "Preferred Method Contraindication",
+            "message": "Patient's preferred method (Combined Oral Contraceptive (COC)) has UKMEC category 4 - Blood pressure 160 or over systolic, or 100 or over diastolic: UKMEC 4",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-HYPERTENSION",
+            "category": "Hypertension",
+            "message": "Severe hypertension (170/110 mmHg) - CHC is UKMEC 4",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete assessment",
+            "message": "UKMEC categories not final. Not answered (1): Hypertension",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-raised",
+      "description": "Only the date of birth and migraine with aura are answered. CHC is already UKMEC 4. The other hormonal methods are at least UKMEC 2, and the copper IUD is withheld because UKMEC 1 is not yet certain.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "1998-04-20",
+          "sex": ""
+        },
+        "reproductiveHistory": {
+          "gravida": null,
+          "para": null,
+          "lastDeliveryDate": "",
+          "breastfeeding": "",
+          "pregnancyIntention": ""
+        },
+        "menstrualHistory": {
+          "cycleLength": null,
+          "cycleDuration": null,
+          "flowHeaviness": "",
+          "dysmenorrhea": "",
+          "lastMenstrualPeriod": ""
+        },
+        "currentContraception": {
+          "currentMethod": "",
+          "durationOfUse": "",
+          "reasonForChange": "",
+          "sideEffects": ""
+        },
+        "medicalHistory": {
+          "hypertension": "",
+          "migraineWithAura": "yes",
+          "dvtHistory": "",
+          "breastCancer": "",
+          "liverDisease": "",
+          "diabetes": "",
+          "epilepsy": "",
+          "hiv": "",
+          "stiHistory": ""
+        },
+        "cardiovascularRisk": {
+          "bmi": null,
+          "smoking": "",
+          "bloodPressureSystolic": null,
+          "bloodPressureDiastolic": null,
+          "familyHistoryCVD": "",
+          "lipidDisorders": ""
+        },
+        "lifestyleFactors": {
+          "smokingStatus": "",
+          "alcoholUse": "",
+          "drugUse": "",
+          "occupation": "",
+          "travelPlans": ""
+        },
+        "preferencesPriorities": {
+          "preferredMethod": "",
+          "efficacyPriority": "",
+          "conveniencePriority": "",
+          "periodControlPriority": "",
+          "fertilityReturnPriority": "",
+          "hormoneFreePreference": ""
+        },
+        "breastCervicalScreening": {
+          "lastBreastScreening": "",
+          "lastCervicalScreening": "",
+          "hpvVaccination": ""
+        },
+        "familyPlanningGoals": {
+          "desireForChildren": "",
+          "timeframe": "",
+          "partnerInvolvement": ""
+        }
+      },
+      "expected": {
+        "ukmecResults": [
+          {
+            "method": "combined-oral",
+            "methodLabel": "Combined Oral Contraceptive (COC)",
+            "category": 4,
+            "status": "final",
+            "reasons": [
+              "Migraine with aura: UKMEC 4"
+            ]
+          },
+          {
+            "method": "progestogen-only-pill",
+            "methodLabel": "Progestogen-Only Pill (POP)",
+            "category": 2,
+            "status": "at-least",
+            "reasons": [
+              "Migraine with aura: UKMEC 2"
+            ]
+          },
+          {
+            "method": "injectable",
+            "methodLabel": "Injectable (DMPA)",
+            "category": 2,
+            "status": "at-least",
+            "reasons": [
+              "Migraine with aura: UKMEC 2"
+            ]
+          },
+          {
+            "method": "implant",
+            "methodLabel": "Subdermal Implant",
+            "category": 2,
+            "status": "at-least",
+            "reasons": [
+              "Migraine with aura: UKMEC 2"
+            ]
+          },
+          {
+            "method": "copper-iud",
+            "methodLabel": "Copper IUD",
+            "category": null,
+            "status": "incomplete",
+            "reasons": []
+          },
+          {
+            "method": "lng-ius",
+            "methodLabel": "LNG-IUS (Hormonal Coil)",
+            "category": 2,
+            "status": "at-least",
+            "reasons": [
+              "Migraine with aura: UKMEC 2"
+            ]
+          },
+          {
+            "method": "patch",
+            "methodLabel": "Contraceptive Patch",
+            "category": 4,
+            "status": "final",
+            "reasons": [
+              "Migraine with aura: UKMEC 4"
+            ]
+          },
+          {
+            "method": "vaginal-ring",
+            "methodLabel": "Vaginal Ring",
+            "category": 4,
+            "status": "final",
+            "reasons": [
+              "Migraine with aura: UKMEC 4"
+            ]
+          },
+          {
+            "method": "barrier",
+            "methodLabel": "Barrier Methods",
+            "category": null,
+            "status": "not-covered",
+            "reasons": []
+          },
+          {
+            "method": "natural-methods",
+            "methodLabel": "Natural Family Planning",
+            "category": null,
+            "status": "not-covered",
+            "reasons": []
+          },
+          {
+            "method": "sterilisation",
+            "methodLabel": "Sterilisation",
+            "category": null,
+            "status": "not-covered",
+            "reasons": []
+          }
+        ],
+        "overallHighestCategory": 4,
+        "provisional": false,
+        "preferredMethodCategory": null,
+        "missingItems": [
+          "Number of births",
+          "Menstrual flow",
+          "Dysmenorrhoea",
+          "Hypertension",
+          "Venous thromboembolism",
+          "Breast cancer",
+          "Liver disease",
+          "Diabetes",
+          "HIV",
+          "BMI",
+          "Smoking",
+          "Blood pressure",
+          "Lipid disorders"
+        ],
+        "firedRules": [
+          {
+            "id": "UKMEC-MIGAURA-COC",
+            "domain": "Migraine",
+            "description": "Migraine with aura: UKMEC 4",
+            "score": 4
+          },
+          {
+            "id": "UKMEC-MIGAURA-POP",
+            "domain": "Migraine",
+            "description": "Migraine with aura: UKMEC 2",
+            "score": 2
+          },
+          {
+            "id": "UKMEC-MIGAURA-DMPA",
+            "domain": "Migraine",
+            "description": "Migraine with aura: UKMEC 2",
+            "score": 2
+          },
+          {
+            "id": "UKMEC-MIGAURA-IMP",
+            "domain": "Migraine",
+            "description": "Migraine with aura: UKMEC 2",
+            "score": 2
+          },
+          {
+            "id": "UKMEC-MIGAURA-LNG",
+            "domain": "Migraine",
+            "description": "Migraine with aura: UKMEC 2",
+            "score": 2
+          },
+          {
+            "id": "UKMEC-MIGAURA-PATCH",
+            "domain": "Migraine",
+            "description": "Migraine with aura: UKMEC 4",
+            "score": 4
+          },
+          {
+            "id": "UKMEC-MIGAURA-RING",
+            "domain": "Migraine",
+            "description": "Migraine with aura: UKMEC 4",
+            "score": 4
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-MIGRAINE-AURA",
+            "category": "Stroke Risk",
+            "message": "Migraine with aura - all combined hormonal contraception (COC, patch, ring) is UKMEC 4 due to increased stroke risk",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete assessment",
+            "message": "UKMEC categories not final. Not answered (13): Number of births; Menstrual flow; Dysmenorrhoea; Hypertension; Venous thromboembolism; Breast cancer; Liver disease; Diabetes; HIV; BMI; Smoking; Blood pressure; Lipid disorders",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-withheld",
+      "description": "Only the date of birth and the preferred method are answered: no category is shown for any method.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "2001-05-14",
+          "sex": ""
+        },
+        "reproductiveHistory": {
+          "gravida": null,
+          "para": null,
+          "lastDeliveryDate": "",
+          "breastfeeding": "",
+          "pregnancyIntention": ""
+        },
+        "menstrualHistory": {
+          "cycleLength": null,
+          "cycleDuration": null,
+          "flowHeaviness": "",
+          "dysmenorrhea": "",
+          "lastMenstrualPeriod": ""
+        },
+        "currentContraception": {
+          "currentMethod": "",
+          "durationOfUse": "",
+          "reasonForChange": "",
+          "sideEffects": ""
+        },
+        "medicalHistory": {
+          "hypertension": "",
+          "migraineWithAura": "",
+          "dvtHistory": "",
+          "breastCancer": "",
+          "liverDisease": "",
+          "diabetes": "",
+          "epilepsy": "",
+          "hiv": "",
+          "stiHistory": ""
+        },
+        "cardiovascularRisk": {
+          "bmi": null,
+          "smoking": "",
+          "bloodPressureSystolic": null,
+          "bloodPressureDiastolic": null,
+          "familyHistoryCVD": "",
+          "lipidDisorders": ""
+        },
+        "lifestyleFactors": {
+          "smokingStatus": "",
+          "alcoholUse": "",
+          "drugUse": "",
+          "occupation": "",
+          "travelPlans": ""
+        },
+        "preferencesPriorities": {
+          "preferredMethod": "combined-oral",
+          "efficacyPriority": "",
+          "conveniencePriority": "",
+          "periodControlPriority": "",
+          "fertilityReturnPriority": "",
+          "hormoneFreePreference": ""
+        },
+        "breastCervicalScreening": {
+          "lastBreastScreening": "",
+          "lastCervicalScreening": "",
+          "hpvVaccination": ""
+        },
+        "familyPlanningGoals": {
+          "desireForChildren": "",
+          "timeframe": "",
+          "partnerInvolvement": ""
+        }
+      },
+      "expected": {
+        "ukmecResults": [
+          {
+            "method": "combined-oral",
+            "methodLabel": "Combined Oral Contraceptive (COC)",
+            "category": null,
+            "status": "incomplete",
+            "reasons": []
+          },
+          {
+            "method": "progestogen-only-pill",
+            "methodLabel": "Progestogen-Only Pill (POP)",
+            "category": null,
+            "status": "incomplete",
+            "reasons": []
+          },
+          {
+            "method": "injectable",
+            "methodLabel": "Injectable (DMPA)",
+            "category": null,
+            "status": "incomplete",
+            "reasons": []
+          },
+          {
+            "method": "implant",
+            "methodLabel": "Subdermal Implant",
+            "category": null,
+            "status": "incomplete",
+            "reasons": []
+          },
+          {
+            "method": "copper-iud",
+            "methodLabel": "Copper IUD",
+            "category": null,
+            "status": "incomplete",
+            "reasons": []
+          },
+          {
+            "method": "lng-ius",
+            "methodLabel": "LNG-IUS (Hormonal Coil)",
+            "category": null,
+            "status": "incomplete",
+            "reasons": []
+          },
+          {
+            "method": "patch",
+            "methodLabel": "Contraceptive Patch",
+            "category": null,
+            "status": "incomplete",
+            "reasons": []
+          },
+          {
+            "method": "vaginal-ring",
+            "methodLabel": "Vaginal Ring",
+            "category": null,
+            "status": "incomplete",
+            "reasons": []
+          },
+          {
+            "method": "barrier",
+            "methodLabel": "Barrier Methods",
+            "category": null,
+            "status": "not-covered",
+            "reasons": []
+          },
+          {
+            "method": "natural-methods",
+            "methodLabel": "Natural Family Planning",
+            "category": null,
+            "status": "not-covered",
+            "reasons": []
+          },
+          {
+            "method": "sterilisation",
+            "methodLabel": "Sterilisation",
+            "category": null,
+            "status": "not-covered",
+            "reasons": []
+          }
+        ],
+        "overallHighestCategory": null,
+        "provisional": false,
+        "preferredMethodCategory": null,
+        "missingItems": [
+          "Number of births",
+          "Menstrual flow",
+          "Dysmenorrhoea",
+          "Hypertension",
+          "Migraine with aura",
+          "Venous thromboembolism",
+          "Breast cancer",
+          "Liver disease",
+          "Diabetes",
+          "HIV",
+          "BMI",
+          "Smoking",
+          "Blood pressure",
+          "Lipid disorders"
+        ],
+        "firedRules": [],
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete assessment",
+            "message": "UKMEC categories not final. Not answered (14): Number of births; Menstrual flow; Dysmenorrhoea; Hypertension; Migraine with aura; Venous thromboembolism; Breast cancer; Liver disease; Diabetes; HIV; BMI; Smoking; Blood pressure; Lipid disorders",
+            "priority": "medium"
           }
         ]
       }

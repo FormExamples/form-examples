@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Sundowner Syndrome Assessment — clinician dashboard</title>
-  <meta name="description" content="Sundowner syndrome (sundowning) clinician dashboard: review patient assessments with CMAI total, NPI total, severity category, dementia type, and residential setting.">
+  <meta name="description" content="Sundowner syndrome (sundowning) clinician dashboard: review patient assessments with CMAI total, NPI total, CMAI band, dementia type, and residential setting.">
   <link rel="stylesheet" href="css/dashboard.css">
   <link rel="stylesheet" id="theme-stylesheet" href="css/themes/light.css">
   <script>
@@ -28,7 +28,7 @@
           <h1>Sundowner Syndrome Assessment — Clinician Dashboard</h1>
           <p class="subtitle">
         Cohen-Mansfield Agitation Inventory (CMAI) and Neuropsychiatric
-        Inventory (NPI) patient list with severity category, dementia
+        Inventory (NPI) patient list with CMAI band, dementia
         type, and residential setting.
       </p>
         </div>
@@ -111,6 +111,12 @@
     </div>
   </header>
 
+  <aside class="clinical-use-notice" aria-label="Important notice">
+    <strong>Example only. Not for clinical or official use.</strong>
+    Results have not been validated. Do not use them to make decisions, and do not
+    enter real patient or personal data.
+  </aside>
+
   <main>
     <!-- Status banner: shown when backend fetch fails and we fall back -->
     <div
@@ -141,13 +147,14 @@
         </div>
 
         <div class="filter-field">
-          <label for="filter-severity">Severity</label>
+          <label for="filter-severity">CMAI band</label>
           <select id="filter-severity" class="select">
-            <option value="">All severities</option>
+            <option value="">All bands</option>
             <option value="Mild">Mild</option>
             <option value="Moderate">Moderate</option>
             <option value="Severe">Severe</option>
             <option value="Critical">Critical</option>
+            <option value="incomplete">Incomplete</option>
           </select>
         </div>
 

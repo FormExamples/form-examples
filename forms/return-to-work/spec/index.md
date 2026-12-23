@@ -30,6 +30,23 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 ## 3. Scoring system
 
 See [`index.md`](../index.md) for the scoring instrument, ranges, and categories applicable to this form.
+The restriction priority is this form's own summary, not a published grade. The fitness
+statement is the clinician's own choice from the Med 3; the engine never chooses one.
+
+### Unanswered questions
+
+See [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md).
+
+- With no fitness outcome (and no override), `fitnessStatement` and `computedFitness` are
+  `''`, shown as "Incomplete". They are never "Not fit" by default.
+- "Routine" needs the fitness outcome and, unless the outcome is "Not fit", an answer about
+  a phased return. An unticked adjustment is not an answer, so "May be fit" also needs at
+  least one adjustment or a phased return. Until then `restrictionPriority` is `''`.
+- If an adjustment is ticked, the safety-critical question must be answered, because it can
+  raise the priority to "High-risk".
+- "Standard" and "Restricted" have `provisional: true` while one of these is missing, shown
+  as "At least …"; "High-risk" is final.
+- `FLAG-INCOMPLETE-001` (medium) names the unanswered questions.
 
 ## 4. Inputs and outputs
 

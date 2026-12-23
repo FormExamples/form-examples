@@ -97,18 +97,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:mammography-test-result",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:mammography-test-result",
                   "code": "name",
                   "display": "Name"
                 }
@@ -1181,10 +1169,57 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:0c9174ef-4203-5228-a701-77201d8cebc7",
+      "fullUrl": "urn:uuid:6ca288bf-0379-5262-8366-38f71389047d",
       "resource": {
         "resourceType": "DetectedIssue",
-        "id": "0c9174ef-4203-5228-a701-77201d8cebc7",
+        "id": "6ca288bf-0379-5262-8366-38f71389047d",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+          ],
+          "lastUpdated": "2026-04-09T10:00:00+00:00"
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "urn:form-examples:mammography-test-result",
+                "code": "grading-additional-flag",
+                "display": "other"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "urn:form-examples:mammography-test-result:flags",
+              "code": "F-INCOMPLETE-REPORT-001",
+              "display": "other"
+            }
+          ]
+        },
+        "severity": "moderate",
+        "subject": {
+          "reference": "urn:uuid:37c87ad3-6f2d-52a7-bfc4-89cdc1f87472"
+        },
+        "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+        "detail": "Report incomplete. Not recorded: impression.",
+        "mitigation": [
+          {
+            "action": {
+              "text": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:f2a096af-b658-574d-b095-f681c55624d6",
+      "resource": {
+        "resourceType": "DetectedIssue",
+        "id": "f2a096af-b658-574d-b095-f681c55624d6",
         "meta": {
           "profile": [
             "http://hl7.org/fhir/StructureDefinition/DetectedIssue"

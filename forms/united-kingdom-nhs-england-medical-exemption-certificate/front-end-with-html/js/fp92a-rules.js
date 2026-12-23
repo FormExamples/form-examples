@@ -1,177 +1,191 @@
-/**
- * FP92A — eligibility rule set.
- *
- * Each rule has an id, a category, a severity, and a `fires(data)` predicate
- * that consumes the form data and returns true when the rule should fire.
- */
+import { REQUIRED_ITEMS } from './completeness.js';
+import { conditionStatus } from './condition-status.js';
+import { ageInYears, todayIso } from './utils.js';
 
-  
+/** The rule fires when the condition is selected and has this status. */
+function selectedAs(code, status) {
+  return (d) => d.conditions.includes(code) && conditionStatus(code, d) === status;
+}
 
-  /** Calculate age in whole years from an ISO yyyy-mm-dd birth date. */
-  function ageYears(birthDateIso) {
-    if (!birthDateIso) return null;
-    const dob = new Date(birthDateIso);
-    if (Number.isNaN(dob.valueOf())) return null;
-    const today = new Date();
-    let age = today.getFullYear() - dob.getFullYear();
-    const m = today.getMonth() - dob.getMonth();
-    if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
-    return age;
+const ELIGIBLE = [
+  {
+    id: 'PERMANENT-FISTULA',
+    code: 'permanent-fistula',
+    message: 'Permanent fistula needing continuous surgical dressing or an appliance.'
+  },
+  {
+    id: 'HYPOADRENALISM',
+    code: 'hypoadrenalism',
+    message: 'Hypoadrenalism for which specific substitution therapy is essential.'
+  },
+  {
+    id: 'DI-OR-HYPOPIT',
+    code: 'diabetes-insipidus-or-hypopituitarism',
+    message: 'Diabetes insipidus or another form of hypopituitarism.'
+  },
+  {
+    id: 'DIABETES',
+    code: 'diabetes-mellitus-not-diet-only',
+    message: 'Diabetes mellitus treated with more than diet alone.'
+  },
+  { id: 'HYPOPARA', code: 'hypoparathyroidism', message: 'Hypoparathyroidism.' },
+  { id: 'MYASTHENIA', code: 'myasthenia-gravis', message: 'Myasthenia gravis.' },
+  {
+    id: 'MYXOEDEMA',
+    code: 'myxoedema',
+    message: 'Myxoedema: hypothyroidism needing thyroid hormone replacement.'
+  },
+  {
+    id: 'EPILEPSY',
+    code: 'epilepsy-on-anticonvulsant',
+    message: 'Epilepsy needing continuous anticonvulsive therapy.'
+  },
+  {
+    id: 'DISABILITY',
+    code: 'continuing-physical-disability',
+    message: 'Continuing physical disability: cannot go out without the help of another person.'
+  },
+  {
+    id: 'CANCER',
+    code: 'cancer-or-effects',
+    message: 'Treatment for cancer, the effects of cancer, or the effects of cancer treatment.'
   }
-  
+];
 
-  export const RULES = [
-    {
-      id: "fp92a.rule.condition.permanent-fistula",
-      category: "eligible-condition",
-      severity: "info",
-      description: "Permanent fistula declared.",
-      fires: (d) => d.conditions.includes("permanent-fistula"),
-    },
-    {
-      id: "fp92a.rule.condition.hypoadrenalism",
-      category: "eligible-condition",
-      severity: "info",
-      description: "Hypoadrenalism declared.",
-      fires: (d) => d.conditions.includes("hypoadrenalism"),
-    },
-    {
-      id: "fp92a.rule.condition.diabetes-insipidus-or-hypopituitarism",
-      category: "eligible-condition",
-      severity: "info",
-      description: "Diabetes insipidus / hypopituitarism declared.",
-      fires: (d) => d.conditions.includes("diabetes-insipidus-or-hypopituitarism"),
-    },
-    {
-      id: "fp92a.rule.condition.diabetes-mellitus",
-      category: "eligible-condition",
-      severity: "info",
-      description: "Diabetes mellitus (not diet-only) declared.",
-      fires: (d) =>
-        d.conditions.includes("diabetes-mellitus-not-diet-only") &&
-        d.diabetesTreatmentMode !== "diet-only",
-    },
-    {
-      id: "fp92a.rule.condition.hypoparathyroidism",
-      category: "eligible-condition",
-      severity: "info",
-      description: "Hypoparathyroidism declared.",
-      fires: (d) => d.conditions.includes("hypoparathyroidism"),
-    },
-    {
-      id: "fp92a.rule.condition.myasthenia-gravis",
-      category: "eligible-condition",
-      severity: "info",
-      description: "Myasthenia gravis declared.",
-      fires: (d) => d.conditions.includes("myasthenia-gravis"),
-    },
-    {
-      id: "fp92a.rule.condition.myxoedema",
-      category: "eligible-condition",
-      severity: "info",
-      description: "Myxoedema (hypothyroidism on thyroid hormone replacement) declared.",
-      fires: (d) => d.conditions.includes("myxoedema"),
-    },
-    {
-      id: "fp92a.rule.condition.epilepsy-on-anticonvulsant",
-      category: "eligible-condition",
-      severity: "info",
-      description: "Epilepsy on continuous anticonvulsant therapy declared.",
-      fires: (d) => d.conditions.includes("epilepsy-on-anticonvulsant"),
-    },
-    {
-      id: "fp92a.rule.condition.continuing-physical-disability",
-      category: "eligible-condition",
-      severity: "info",
-      description: "Continuing physical disability declared and home-care attested.",
-      fires: (d) =>
-        d.conditions.includes("continuing-physical-disability") &&
-        d.cannotLeaveHomeUnaided === "yes" &&
-        d.disabilityPermanent === "yes",
-    },
-    {
-      id: "fp92a.rule.condition.cancer-or-effects",
-      category: "eligible-condition",
-      severity: "info",
-      description: "Cancer-related qualifying condition declared.",
-      fires: (d) => d.conditions.includes("cancer-or-effects"),
-    },
+/** The eligibility rules of spec/index.md section 3. */
+export const fp92aRules = [
+  ...REQUIRED_ITEMS.map((item) => ({
+    id: `FP92A-COMP-${item.id}`,
+    category: 'completeness',
+    priority: 'high',
+    message: `Missing: ${item.label}.`,
+    evaluate: item.isMissing
+  })),
+  {
+    id: 'FP92A-COMP-CONDITION-SELECTED',
+    category: 'completeness',
+    priority: 'high',
+    message: 'No qualifying condition is selected.',
+    evaluate: (d) => d.conditions.length === 0
+  },
 
-                                     
-    {
-      id: "fp92a.rule.disqualifying.diet-only-diabetes",
-      category: "disqualifying",
-      severity: "high",
-      description: "Diabetes treated by diet alone — not eligible for FP92A.",
-      fires: (d) =>
-        d.conditions.includes("diabetes-mellitus-not-diet-only") &&
-        d.diabetesTreatmentMode === "diet-only",
-    },
-    {
-      id: "fp92a.rule.disqualifying.temporary-disability",
-      category: "disqualifying",
-      severity: "high",
-      description: "Disability marked as non-permanent — temporary disability is not eligible.",
-      fires: (d) =>
-        d.conditions.includes("continuing-physical-disability") &&
-        d.disabilityPermanent === "no",
-    },
-    {
-      id: "fp92a.rule.redirect.fw8-pregnancy",
-      category: "redirect",
-      severity: "medium",
-      description: "Pregnant or recently post-partum — redirect to FW8 maternity exemption.",
-      fires: (d) =>
-        d.pregnancyStatus === "pregnant" ||
-        d.pregnancyStatus === "post-partum-within-12-months",
-    },
-    {
-      id: "fp92a.rule.redirect.age-exemption",
-      category: "redirect",
-      severity: "medium",
-      description: "Patient is automatically entitled on age grounds — FP92A not required.",
-      fires: (d) => {
-        const age = ageYears(d.patientBirthDate);
-        if (age == null) return false;
-        if (age >= 60) return true;
-        if (age < 16) return true;
-        if (age >= 16 && age <= 18 && d.fullTimeEducation === "yes") return true;
-        return false;
-      },
-    },
-    {
-      id: "fp92a.rule.completeness.missing-signature",
-      category: "completeness",
-      severity: "high",
-      description: "Practitioner signature missing — application incomplete.",
-      fires: (d) => d.signaturePresent !== "yes",
-    },
-    {
-      id: "fp92a.rule.completeness.missing-nhs-number",
-      category: "completeness",
-      severity: "medium",
-      description: "NHS number missing — NHSBSA cannot match the application.",
-      fires: (d) => !d.patientNhsNumber || d.patientNhsNumber.replace(/\D/g, "").length !== 10,
-    },
-    {
-      id: "fp92a.rule.renewal.active-certificate",
-      category: "renewal",
-      severity: "low",
-      description: "An active certificate is already on file — this should be marked as a renewal.",
-      fires: (d) =>
-        d.previousCertificateExpiry &&
-        new Date(d.previousCertificateExpiry) > new Date() &&
-        d.applicationKind !== "renewal",
-    },
-    {
-      id: "fp92a.rule.clarification.cancer-histology",
-      category: "completeness",
-      severity: "medium",
-      description: "Cancer declared but histology not confirmed — clarification required.",
-      fires: (d) =>
-        d.conditions.includes("cancer-or-effects") &&
-        d.cancerTreatmentPhase === "" ,
-    },
-  ];
+  ...ELIGIBLE.map((rule) => ({
+    id: `FP92A-ELIG-${rule.id}`,
+    category: 'eligible-condition',
+    priority: 'low',
+    message: rule.message,
+    evaluate: selectedAs(rule.code, 'confirmed')
+  })),
+  ...ELIGIBLE.map((rule) => ({
+    id: `FP92A-DETAIL-${rule.id}`,
+    category: 'completeness',
+    priority: 'medium',
+    message: `Condition selected but its detail is not complete. The published wording is: ${rule.message}`,
+    evaluate: selectedAs(rule.code, 'needs-detail')
+  })),
 
-export { ageYears };
+  {
+    id: 'FP92A-DISQ-DIET-ONLY-DIABETES',
+    category: 'disqualifying',
+    priority: 'high',
+    message: 'Diabetes treated by diet alone does not qualify.',
+    evaluate: selectedAs('diabetes-mellitus-not-diet-only', 'excluded')
+  },
+  {
+    id: 'FP92A-DISQ-TEMP-DISABILITY',
+    category: 'disqualifying',
+    priority: 'high',
+    message: 'A temporary disability, such as a broken leg, does not qualify.',
+    evaluate: (d) =>
+      d.conditions.includes('continuing-physical-disability') && d.disabilityPermanent === 'no'
+  },
+  {
+    id: 'FP92A-DISQ-CAN-GO-OUT-UNAIDED',
+    category: 'disqualifying',
+    priority: 'high',
+    message:
+      'A disability qualifies only when the patient cannot go out without the help of another person.',
+    evaluate: (d) =>
+      d.conditions.includes('continuing-physical-disability') && d.cannotLeaveHomeUnaided === 'no'
+  },
+  {
+    id: 'FP92A-DISQ-NO-SUBSTITUTION-THERAPY',
+    category: 'disqualifying',
+    priority: 'high',
+    message: 'Hypoadrenalism qualifies only when specific substitution therapy is essential.',
+    evaluate: selectedAs('hypoadrenalism', 'excluded')
+  },
+  {
+    id: 'FP92A-DISQ-NO-THYROID-REPLACEMENT',
+    category: 'disqualifying',
+    priority: 'high',
+    message: 'Hypothyroidism qualifies only when it needs thyroid hormone replacement.',
+    evaluate: selectedAs('myxoedema', 'excluded')
+  },
+  {
+    id: 'FP92A-DISQ-NO-ANTICONVULSANT',
+    category: 'disqualifying',
+    priority: 'high',
+    message: 'Epilepsy qualifies only when it needs continuous anticonvulsive therapy.',
+    evaluate: selectedAs('epilepsy-on-anticonvulsant', 'excluded')
+  },
+
+  {
+    id: 'FP92A-REDIRECT-PREGNANCY',
+    category: 'redirect',
+    priority: 'high',
+    message:
+      'Patient is pregnant or gave birth in the last 12 months: apply for the FW8 maternity exemption instead.',
+    evaluate: (d) =>
+      d.pregnancyStatus === 'pregnant' || d.pregnancyStatus === 'post-partum-within-12-months'
+  },
+  {
+    id: 'FP92A-REDIRECT-AGE-60-PLUS',
+    category: 'redirect',
+    priority: 'medium',
+    message: 'Patient is aged 60 or over: prescriptions are already free on age grounds.',
+    evaluate: (d) => {
+      const age = ageInYears(d.patientBirthDate);
+      return age !== null && age >= 60;
+    }
+  },
+  {
+    id: 'FP92A-REDIRECT-AGE-UNDER-16',
+    category: 'redirect',
+    priority: 'medium',
+    message: 'Patient is aged under 16: prescriptions are already free on age grounds.',
+    evaluate: (d) => {
+      const age = ageInYears(d.patientBirthDate);
+      return age !== null && age < 16;
+    }
+  },
+  {
+    id: 'FP92A-REDIRECT-AGE-16-18-EDUCATION',
+    category: 'redirect',
+    priority: 'medium',
+    message:
+      'Patient is aged 16 to 18 in full-time education: prescriptions are already free on age grounds.',
+    evaluate: (d) => {
+      const age = ageInYears(d.patientBirthDate);
+      return age !== null && age >= 16 && age <= 18 && d.fullTimeEducation === 'yes';
+    }
+  },
+
+  {
+    id: 'FP92A-RENEWAL-ACTIVE-CERT',
+    category: 'renewal',
+    priority: 'medium',
+    message: 'The previous certificate has not expired yet: time the renewal to follow it.',
+    evaluate: (d) => d.previousCertificateExpiry > todayIso()
+  },
+  {
+    id: 'FP92A-RENEWAL-KIND',
+    category: 'renewal',
+    priority: 'medium',
+    message:
+      'A previous certificate is recorded but the application is marked as new: choose renewal or replacement.',
+    evaluate: (d) =>
+      d.applicationKind === 'new' &&
+      (d.previousCertificateNumber !== '' || d.previousCertificateExpiry !== '')
+  }
+];

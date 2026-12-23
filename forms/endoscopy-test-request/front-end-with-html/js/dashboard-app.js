@@ -252,9 +252,9 @@ function renderTableBody() {
       <td class="data-table-td"><strong>${esc(row.patient)}</strong></td>
       <td class="data-table-td">${esc(titleCase(row.procedure))}</td>
       <td class="data-table-td">${esc(titleCase(row.indication))}</td>
-      <td class="data-table-td"><span class="band-badge ${bandClass(row.appropriatenessBand)}">${esc(titleCase(row.appropriatenessBand))}</span></td>
+      <td class="data-table-td"><span class="band-badge ${bandClass(row.appropriatenessBand)}">${esc(titleCase(row.appropriatenessBand) || 'Incomplete')}</span></td>
       <td class="data-table-td">${renderTriageCell(row)}</td>
-      <td class="data-table-td"><span class="risk-badge ${riskClass(row.riskBand)}">${esc(titleCase(row.riskBand))}</span></td>
+      <td class="data-table-td"><span class="risk-badge ${riskClass(row.riskBand)}">${esc(titleCase(row.riskBand) || 'Incomplete')}</span></td>
       <td class="data-table-td"><span class="numeric-cell">${esc(row.completenessPercent)}%</span></td>
       <td class="data-table-td">${esc(row.clinician)}</td>
       <td class="data-table-td"><span class="date-cell">${esc(row.referralDate)}</span></td>

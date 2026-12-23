@@ -46,7 +46,8 @@ Clinically relevant **sensitization** classifies the result as *abnormal*.
 **Anaphylaxis during the test** classifies it as *critical*, **auto-escalates**
 Axis D to *critical-alert*, and raises the `critical-result-alert` flag
 regardless of the other axes. Choose the least-urgent band only when no rule
-fires.
+fires
+and the report is complete ([rule](spec/index.md)).
 
 ## Conventions
 

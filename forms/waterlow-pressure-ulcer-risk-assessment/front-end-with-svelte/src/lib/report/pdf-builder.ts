@@ -2,6 +2,7 @@ import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 import {
   riskBandLabel,
+  scoreLabel,
   preventionActionLabel,
   priorityLabel,
   careSettingLabel,
@@ -35,14 +36,14 @@ export function buildPdfDocument(
     }),
     content: [
       {
-        text: `Waterlow score: ${result.waterlowScore}`,
+        text: `Waterlow score: ${scoreLabel(result)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: riskBandLabel(result.riskBand),
+        text: riskBandLabel(result.riskBand, result.provisional),
         fontSize: 12,
         alignment: 'center' as const,
         color: '#4b5563',

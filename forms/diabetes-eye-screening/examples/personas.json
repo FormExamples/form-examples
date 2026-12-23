@@ -66,6 +66,7 @@
         "recallPathway": "routine-24-month",
         "recallIntervalMonths": 24,
         "referral": "none",
+        "provisional": false,
         "status": "complete",
         "firedRules": [
           {
@@ -136,6 +137,7 @@
         "recallPathway": "surveillance-6-month",
         "recallIntervalMonths": 6,
         "referral": "none",
+        "provisional": false,
         "status": "complete",
         "firedRules": [
           {
@@ -214,6 +216,7 @@
         "recallPathway": "refer-hes-urgent",
         "recallIntervalMonths": null,
         "referral": "hes-urgent",
+        "provisional": false,
         "status": "complete",
         "firedRules": [
           {
@@ -244,6 +247,78 @@
             "priority": "medium",
             "description": "Pre-proliferative diabetic retinopathy (R2) in at least one eye.",
             "suggestedAction": "Place on 6-monthly digital surveillance and monitor for progression."
+          }
+        ]
+      }
+    },
+    {
+      "name": "left-eye-not-graded",
+      "description": "Right eye R0/M0 and a clear previous screen, but the left eye has no grades: the recall outcome is withheld.",
+      "state": {
+        "context": {
+          "graderName": "",
+          "graderRole": "primary-grader",
+          "gradedAt": "",
+          "imageCapturedAt": "",
+          "imagingMedia": "digital-fundus"
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "18-64",
+          "diabetesType": "type-2",
+          "yearsSinceDiagnosis": 4,
+          "previousScreenDate": "",
+          "previousScreenResult": "r0m0"
+        },
+        "rightEye": {
+          "retinopathy": "R0",
+          "maculopathy": "M0",
+          "photocoagulation": "no",
+          "ungradable": "no",
+          "visualAcuity": "6/6"
+        },
+        "leftEye": {
+          "retinopathy": "",
+          "maculopathy": "",
+          "photocoagulation": "no",
+          "ungradable": "no",
+          "visualAcuity": "6/6"
+        },
+        "note": {
+          "clinicalContext": ""
+        }
+      },
+      "expected": {
+        "rightEyeGrade": {
+          "retinopathy": "R0",
+          "maculopathy": "M0",
+          "photocoagulation": "no",
+          "ungradable": "no",
+          "visualAcuity": "6/6"
+        },
+        "leftEyeGrade": {
+          "retinopathy": "",
+          "maculopathy": "",
+          "photocoagulation": "no",
+          "ungradable": "no",
+          "visualAcuity": "6/6"
+        },
+        "worstRetinopathy": "",
+        "worstMaculopathy": "",
+        "anyUngradable": false,
+        "recallPathway": "",
+        "recallIntervalMonths": null,
+        "referral": "",
+        "provisional": false,
+        "status": "incomplete",
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete",
+            "priority": "low",
+            "description": "An eye is missing an R or M grade and is not marked ungradable — a routine outcome is withheld until it is.",
+            "suggestedAction": "Complete the retinopathy and maculopathy grade for each eye, or mark it ungradable."
           }
         ]
       }

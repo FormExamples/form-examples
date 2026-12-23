@@ -16,11 +16,29 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 
 ## 3. Scoring system
 
-- **Instrument**: Completeness Validation
-- **Range**: Complete / Incomplete
-- **Categories**:
-  - Complete: Checkbox checked, name provided, date provided
-  - Incomplete: One or more required acknowledgment fields missing
+- **Instrument**: Completeness validation. It says whether the record is complete, nothing about the patient's health.
+- **Engine**: `grade` gives `overallStatus`, `completenessPercent`, `firedRules` and `additionalFlags`. Both front-ends have the same engine and the same state shape.
+- **Status**: `complete` only when all seven answers below are given; otherwise `incomplete`. Text of spaces only counts as missing.
+
+| Rule | Missing answer |
+| --- | --- |
+| `REQ-PC-001` | Practice name |
+| `REQ-PC-002` | Practice address |
+| `REQ-PC-003` | Data Protection Officer name |
+| `REQ-PC-004` | Data Protection Officer contact details |
+| `REQ-AK-001` | The patient's tick in the acknowledgment box |
+| `REQ-AK-002` | The patient's full name |
+| `REQ-AK-003` | The date of acknowledgment |
+
+The practice details count because [UK GDPR Article 13(1)(a) and (b)](https://www.legislation.gov.uk/eur/2016/679/article/13) say a notice must give the identity and contact details of the controller and the contact details of the data protection officer. A signature on a notice without them does not show that the patient was informed. (The DPO's **name** is this form's own requirement.)
+
+| Flag | When | Priority |
+| --- | --- | --- |
+| `FLAG-NOACK-001` | The box is not ticked | high |
+| `FLAG-CONFIG-001` | The notice lacks the practice name, the DPO name or the DPO contact details | high |
+| `FLAG-NAME-001` | The typed name has one or two letters | medium |
+
+An imported record keeps the date the patient gave.
 
 ## 4. Inputs and outputs
 
@@ -39,8 +57,8 @@ Required artefacts and their current status:
 | `fhir` | generated |
 | `protobuf` | generated |
 | `openapi` | generated |
-| `front-end-with-html` | HTML + Lily (wizard + dashboard) — not implemented |
-| `front-end-with-svelte` | SvelteKit (wizard + dashboard) — not implemented |
+| `front-end-with-html` | HTML + Lily (wizard + dashboard) |
+| `front-end-with-svelte` | SvelteKit (wizard + dashboard) |
 | `back-end-with-axum` | Rust + Axum JSON API |
 | `back-end-with-axum-setup` | generated scaffold script |
 
@@ -59,7 +77,7 @@ Generated artefacts (XML, FHIR R5, Protocol Buffers, OpenAPI, Axum setup script)
 - `bin/lily-html-refactor --check care-privacy-notice` reports no drift.
 - LocalStorage keys preserve draft state across reloads:
   - `care-privacy-notice.front-end-with-html.v1` (HTML)
-  - `care-privacy-notice.front-end-with-svelte.v1` (SvelteKit)
+  - `care-privacy-notice.front-end-with-svelte.<id>.v2` (SvelteKit; v2 since the state took the HTML form's shape)
 
 ## 7. Compliance
 

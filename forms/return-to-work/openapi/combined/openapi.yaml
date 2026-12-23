@@ -2899,7 +2899,9 @@ components:
           - fit
           - may-be-fit
           - not-fit
-          description: 'Engine-computed fitness statement: fit, may-be-fit, or not-fit.'
+          - ''
+          description: 'Engine-computed fitness statement: fit, may-be-fit, or not-fit. Empty while an
+            answer it needs is missing.'
         restrictionPriority:
           type: string
           enum:
@@ -2907,7 +2909,9 @@ components:
           - standard
           - restricted
           - high-risk
-          description: 'Composite restriction-priority grade: routine, standard, restricted, or high-risk.'
+          - ''
+          description: 'Composite restriction-priority grade: routine, standard, restricted, or high-risk.
+            Empty while an answer it needs is missing.'
         ruleCount:
           type: integer
           format: int32
@@ -2961,7 +2965,6 @@ components:
         flagCategory:
           type: string
           enum:
-          - safety-critical-role
           - dvla-notifiable
           - riddor-reportable
           - phased-return-incomplete
@@ -2971,11 +2974,22 @@ components:
           - pregnancy-no-mat-b1
           - clinician-low-confidence
           - equality-act-adjustment
+          - Safety-critical role
+          - DVLA
+          - RIDDOR
+          - Mental health
+          - Phased return
+          - Risk assessment
+          - Occupational health
+          - Maternity
+          - Clinician confidence
+          - Completeness
           - other
           - ''
-          description: 'Flag category: safety-critical-role, dvla-notifiable, riddor-reportable, phased-return-incomplete,
-            risk-assessment-required, long-term-absence, mental-health-no-followup, pregnancy-no-mat-b1,
-            clinician-low-confidence, equality-act-adjustment, or other.'
+          description: 'Flag category: dvla-notifiable, riddor-reportable, phased-return-incomplete, risk-assessment-required,
+            long-term-absence, mental-health-no-followup, pregnancy-no-mat-b1, clinician-low-confidence,
+            equality-act-adjustment, Safety-critical role, DVLA, RIDDOR, Mental health, Phased return,
+            Risk assessment, Occupational health, Maternity, Clinician confidence, Completeness, or other.'
         flagPriority:
           type: string
           enum:

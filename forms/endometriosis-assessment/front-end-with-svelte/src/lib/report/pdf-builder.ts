@@ -3,7 +3,7 @@ import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 import {
   asrmStageLabel,
   ehp30Label,
-  severityLabel,
+  severityDisplay,
   bmiCategory,
   calculateAge
 } from '#lib/engine/utils.js';
@@ -36,14 +36,14 @@ export function buildPdfDocument(
     content: [
       // Title & Severity
       {
-        text: `Overall Severity: ${severityLabel(result.overallSeverity)}`,
+        text: `Overall Severity: ${severityDisplay(result)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: asrmStageLabel(result.asrmStage),
+        text: `ASRM stage at surgery: ${asrmStageLabel(result.asrmStage)}`,
         fontSize: 12,
         alignment: 'center' as const,
         color: '#4b5563',
@@ -52,8 +52,8 @@ export function buildPdfDocument(
       {
         text:
           result.ehp30Score !== null
-            ? `EHP-30 score: ${result.ehp30Score} (${ehp30Label(result.ehp30Score)})  ·  ASRM points: ${result.asrmPoints}`
-            : `ASRM points: ${result.asrmPoints}`,
+            ? `EHP-30 mean of five domains: ${result.ehp30Score} (${ehp30Label(result.ehp30Score)})`
+            : 'EHP-30 mean of five domains: Incomplete',
         fontSize: 12,
         alignment: 'center' as const,
         color: '#4b5563',

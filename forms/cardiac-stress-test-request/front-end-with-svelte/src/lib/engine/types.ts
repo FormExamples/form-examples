@@ -108,6 +108,8 @@ export interface Safety {
   aorticStenosis: AorticStenosis;
   uncontrolledHypertension: boolean;
   betaBlocker: boolean;
+  /** Every question behind the contraindication band was asked; unticked ones do not apply. */
+  screenComplete: boolean;
 }
 
 /** Triage section. */
@@ -171,10 +173,12 @@ export interface Flag {
  */
 export interface GradingResult {
   // Axis A
-  appropriatenessScore: number;
+  appropriatenessScore: number | null;
   appropriatenessBand: AppropriatenessBand;
   // Axis B
   contraindicationBand: ContraindicationBand;
+  /** True while an unanswered question could still raise the band. */
+  provisional: boolean;
   // Axis C
   completenessPercent: number;
   // Axis D
@@ -204,7 +208,7 @@ export interface RequestRow {
   patientName: string;
   testType: TestType;
   primaryIndication: Indication;
-  appropriatenessScore: number;
+  appropriatenessScore: number | null;
   appropriatenessBand: AppropriatenessBand;
   contraindicationBand: ContraindicationBand;
   completenessPercent: number;

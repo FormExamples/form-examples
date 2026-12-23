@@ -168,20 +168,6 @@ describe('Lumbar puncture four-axis grading engine', () => {
     expect(g.firedRules.some((rule) => rule.ruleId === 'R-SEV-MODERATE-01')).toBe(true);
   });
 
-  it('classifies a sparse dataset as inconclusive', () => {
-    const r = createNormalResult();
-    r.csfAppearance = '';
-    r.csfWhiteCellCount = null;
-    r.csfRedCellCount = null;
-    r.csfProteinGL = null;
-    r.csfGlucoseMmolL = null;
-    r.normalCsf = false;
-    const g = calculateGrade(r);
-    expect(g.resultClassification).toBe('inconclusive');
-    expect(g.followUpUrgency).toBe('recommended');
-    expect(g.recommendation).toBe('further-imaging');
-  });
-
   it('computes partial completeness when sections are missing', () => {
     const r = createNormalResult();
     r.clinicalHistory = '';
@@ -230,5 +216,56 @@ describe('Lumbar puncture flag detection', () => {
   it('returns no flags for a normal complete report', () => {
     const flags = detectFlags(createNormalResult());
     expect(flags).toHaveLength(0);
+  });
+});
+
+describe('while the report is incomplete', () => {
+  // Every answer blank, as when the form opens.
+  const blankOf = (value: unknown) =>
+    typeof value === 'boolean' ? false : typeof value === 'string' ? '' : null;
+  const blank = Object.fromEntries(
+    Object.entries(createNormalResult()).map(([key, value]) => [key, blankOf(value)])
+  ) as unknown as LumbarPunctureResult;
+  const incompleteFlag = (r: LumbarPunctureResult) =>
+    detectFlags(r).find((f) => f.flagId === 'F-INCOMPLETE-REPORT-001');
+
+  it('gives a blank report no result on any axis', () => {
+    const g = calculateGrade(blank);
+    expect(g.resultClassification).toBe('');
+    expect(g.abnormalitySeverity).toBe('');
+    expect(g.reportingCategory).toBe('');
+    expect(g.followUpUrgency).toBe('');
+    expect(g.targetTimeframe).toBe('');
+    expect(g.recommendedAction).toBe('');
+    expect(g.recommendation).toBe('');
+    expect(incompleteFlag(blank)?.priority).toBe('medium');
+  });
+
+  it.each<[string, Partial<LumbarPunctureResult>]>([
+    ['CSF appearance', { csfAppearance: '' }],
+    ['CSF white cell count', { csfWhiteCellCount: null }],
+    ['CSF protein and glucose', { csfProteinGL: null, csfGlucoseMmolL: null }],
+    ['impression', { impression: '' }]
+  ])('withholds a normal result without: %s', (item, change) => {
+    const r = { ...createNormalResult(), ...change };
+    const g = calculateGrade(r);
+    expect(g.resultClassification).toBe('');
+    expect(g.followUpUrgency).toBe('');
+    expect(g.recommendation).toBe('');
+    expect(incompleteFlag(r)?.description).toBe(`Report incomplete. Not recorded: ${item}.`);
+  });
+
+  it('still reports an abnormal finding, and flags the missing impression', () => {
+    const r = { ...createAbnormalResult(), impression: '' };
+    const g = calculateGrade(r);
+    expect(g.resultClassification).toBe('abnormal');
+    expect(g.abnormalitySeverity).toMatch(/minor|moderate|major/);
+    expect(g.recommendation).not.toBe('');
+    expect(incompleteFlag(r)?.description).toContain('impression');
+  });
+
+  it('raises no incomplete flag on a complete normal report', () => {
+    expect(calculateGrade(createNormalResult()).resultClassification).toBe('normal');
+    expect(incompleteFlag(createNormalResult())).toBeUndefined();
   });
 });

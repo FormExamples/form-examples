@@ -19,8 +19,8 @@
  * @typedef {'female' | 'male' | 'intersex' | 'unknown' | ''} Sex
  * @typedef {'none' | 'mild' | 'moderate-severe' | ''} Ascites
  * @typedef {'none' | 'grade-1-2' | 'grade-3-4' | ''} Encephalopathy
- * @typedef {'A' | 'B' | 'C'} ChildPughClass
- * @typedef {'low' | 'moderate' | 'high'} SurgicalRisk
+ * @typedef {'' | 'A' | 'B' | 'C'} ChildPughClass  - '' = withheld, not enough answers
+ * @typedef {'' | 'low' | 'moderate' | 'high'} SurgicalRisk
  * @typedef {'high' | 'medium' | 'low'} Priority
  */
 
@@ -117,12 +117,14 @@
  * @property {1 | 2 | 3 | null} coagulationPoint
  * @property {1 | 2 | 3 | null} ascitesPoint
  * @property {1 | 2 | 3 | null} encephalopathyPoint
- * @property {number} childPughScore          - 5..15 when complete; partial otherwise
+ * @property {number | null} childPughScore   - 5..15; null until all five are answered
+ * @property {number} minimumScore            - unanswered parameters counted as 1
  * @property {ChildPughClass} childPughClass
  * @property {string} oneYearSurvival
  * @property {string} twoYearSurvival
  * @property {SurgicalRisk} surgicalRisk
  * @property {boolean} complete               - true when all five parameters answered
+ * @property {boolean} provisional            - incomplete, but already Class B or C
  * @property {FiredRule[]} firedRules
  * @property {FlaggedIssue[]} flaggedIssues
  * @property {string} timestamp
@@ -175,7 +177,7 @@ function childPughClassLabel(cls) {
     case 'A': return 'Class A (well-compensated)';
     case 'B': return 'Class B (significant compromise)';
     case 'C': return 'Class C (decompensated)';
-    default: return '';
+    default: return 'Incomplete';
   }
 }
 
@@ -195,8 +197,33 @@ function surgicalRiskLabel(risk) {
     case 'low': return 'Low (~10%)';
     case 'moderate': return 'Moderate (~30%)';
     case 'high': return 'High (~80%)';
-    default: return '';
+    default: return 'Incomplete';
   }
+}
+
+/** The total as shown: final, a lower limit, or not yet available. */
+function scoreText(grade) {
+  if (grade.complete) return `${grade.childPughScore} of 15`;
+  return grade.provisional ? `At least ${grade.minimumScore} of 15` : 'No total yet';
+}
+
+/** The class as shown. One that unanswered parameters can still raise is "at least". */
+function classText(grade) {
+  const label = childPughClassLabel(grade.childPughClass);
+  return grade.provisional && grade.childPughClass !== 'C'
+    ? `At least ${label}`
+    : label;
+}
+
+/** Survival and surgical risk in one line, saying which of them is not yet known. */
+function prognosisText(grade) {
+  if (grade.childPughClass === '') {
+    return 'Prognosis not available until all five parameters are answered';
+  }
+  if (grade.oneYearSurvival === '') {
+    return `Peri-operative risk at least ${surgicalRiskLabel(grade.surgicalRisk).toLowerCase()} · survival estimate not available until all five parameters are answered`;
+  }
+  return `~1-year survival ${grade.oneYearSurvival} · ~2-year survival ${grade.twoYearSurvival} · peri-operative risk ${surgicalRiskLabel(grade.surgicalRisk)}`;
 }
 
 /** Assessing-clinician role label. */
@@ -289,4 +316,4 @@ function priorityLabel(priority) {
   }
 }
 
-export { emptyAssessment, childPughClassLabel, childPughClassCss, surgicalRiskLabel, clinicianRoleLabel, careSettingLabel, aetiologyLabel, sexLabel, ageBandLabel, ascitesLabel, encephalopathyLabel, priorityLabel };
+export { emptyAssessment, childPughClassLabel, scoreText, classText, prognosisText, childPughClassCss, surgicalRiskLabel, clinicianRoleLabel, careSettingLabel, aetiologyLabel, sexLabel, ageBandLabel, ascitesLabel, encephalopathyLabel, priorityLabel };

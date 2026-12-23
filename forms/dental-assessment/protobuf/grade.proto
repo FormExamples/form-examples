@@ -7,11 +7,12 @@ package form_examples.dental_assessment;
 
 enum GradeSeverityLevelEnum {
   SEVERITYLEVEL_UNSPECIFIED = 0;
-  SEVERITYLEVEL_VERY_LOW = 1;  // very_low
-  SEVERITYLEVEL_LOW = 2;  // low
-  SEVERITYLEVEL_MODERATE = 3;  // moderate
-  SEVERITYLEVEL_HIGH = 4;  // high
-  SEVERITYLEVEL_VERY_HIGH = 5;  // very_high
+  SEVERITYLEVEL_CARIES_FREE = 1;  // caries-free
+  SEVERITYLEVEL_VERY_LOW = 2;  // very-low
+  SEVERITYLEVEL_LOW = 3;  // low
+  SEVERITYLEVEL_MODERATE = 4;  // moderate
+  SEVERITYLEVEL_HIGH = 5;  // high
+  SEVERITYLEVEL_VERY_HIGH = 6;  // very-high
 }
 
 enum GradePeriodontalRiskEnum {

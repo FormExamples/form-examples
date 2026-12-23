@@ -40,8 +40,9 @@ the exact scoring algorithm for each instrument.
   method, plus simplified (non-licensed) `pcsApprox`/`mcsApprox`
   summary scores — **not** the trademarked QualityMetric norm-based
   SF-36v2 PCS/MCS.
-- **NDI:** 10 sections, each 0–5. Scored as a percentage
-  (0–100%, adjusted for any unanswered sections).
+- **NDI:** 10 sections, each 0–5. The published bands apply to the 0–50
+  score. The percentage is also shown. Up to two unanswered sections are
+  allowed, and the score is then scaled.
 - **mJOA:** 6 subscales, each with its own point range. Summed to a
   0–17 total.
 - **EQ-5D-3L:** 5 dimensions (1–3 each) → a 5-digit health-state

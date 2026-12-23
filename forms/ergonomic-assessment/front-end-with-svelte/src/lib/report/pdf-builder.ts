@@ -1,6 +1,6 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
-import { rebaScoreLabel, rebaActionLevel, calculateAge } from '#lib/engine/utils.js';
+import { rebaResultLabel, rebaResultAction, calculateAge } from '#lib/engine/utils.js';
 
 export function buildPdfDocument(
   data: AssessmentData,
@@ -29,14 +29,14 @@ export function buildPdfDocument(
     content: [
       // Title & REBA score
       {
-        text: rebaScoreLabel(result.rebaScore),
+        text: rebaResultLabel(result),
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: rebaActionLevel(result.rebaScore),
+        text: rebaResultAction(result),
         fontSize: 12,
         alignment: 'center',
         color: '#4b5563',
@@ -106,7 +106,7 @@ export function buildPdfDocument(
                     { text: r.id, fontSize: 8, color: '#6b7280' },
                     { text: r.system, fontSize: 9 },
                     { text: r.description, fontSize: 9 },
-                    { text: `+${r.score}`, fontSize: 9, bold: true }
+                    { text: `${r.score}`, fontSize: 9, bold: true }
                   ])
                 ]
               },

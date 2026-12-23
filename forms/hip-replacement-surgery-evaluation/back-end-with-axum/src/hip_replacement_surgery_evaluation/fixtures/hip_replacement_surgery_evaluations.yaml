@@ -22,10 +22,10 @@
   ohsShopping: 1
   ohsWalkingPain: 1
   ohsLimping: 1
-  ohsKneeling: 1
+  ohsStandingFromChair: 1
   ohsNightPain: 1
   ohsWorkInterference: 1
-  ohsGivingWay: 1
+  ohsSuddenPain: 1
   ohsStairs: 1
   walkingDistanceBeforePain: "unlimited"
   shoesAndSocksDifficulty: "none"

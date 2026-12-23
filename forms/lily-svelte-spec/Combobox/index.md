@@ -2,14 +2,12 @@
 
 A headless combobox that combines a text input with a dropdown listbox for autocomplete or type-ahead experiences. The `value` (input text) and `open` (dropdown visibility) are both bindable. Escape closes the dropdown.
 
-Use `name` to submit the selected option’s value. Typing clears that selection. When you pass `form`, both the text input and the hidden field belong to that form. Resetting it restores the initial text and selection and closes the list.
-
 ## What it is
 
 Combobox renders a wrapper `<div>` containing:
 
 - `<input type="text" role="combobox" aria-label aria-expanded aria-controls aria-autocomplete="list">`, and
-- a persistent `<div role="listbox" id={listboxId} aria-label>` containing the consumer's options.
+- a conditionally rendered `<div role="listbox" id={listboxId} aria-label>` containing the consumer's options.
 
 A unique `listboxId` is generated for the `aria-controls` relationship. Consumers implement filtering and option rendering themselves.
 
@@ -34,29 +32,18 @@ A unique `listboxId` is generated for the `aria-controls` relationship. Consumer
 
 ## How to use it
 
-Bind `value` for filtering. Bind `open` to control visibility. Render each result with `role="option"` and `aria-selected="false"`. The component handles clicks and keyboard selection. It uses `data-value` when present and otherwise uses the option text.
+Bind `value` for filtering. Bind `open` to control visibility. Provide `role="option"` descendants as children; set `tabindex="-1"` on options and manage selection on click.
 
 ## Props
 
-| Prop             | Type                        | Default            | Description                                                                                         |
-| ---------------- | --------------------------- | ------------------ | --------------------------------------------------------------------------------------------------- |
-| `class`          | `string`                    | `""`               | CSS class name appended to the base class.                                                          |
-| `label`          | `string`                    | optional           | `aria-label` for both input and listbox.                                                            |
-| `value`          | `string`                    | `""` (bindable)    | Current text input value.                                                                           |
-| `open`           | `boolean`                   | `false` (bindable) | Whether the listbox is visible.                                                                     |
-| `inputId`        | `string`                    | optional           | Links a visible label to the input.                                                                 |
-| `labelledBy`     | `string`                    | optional           | IDs of visible text naming the input and list.                                                      |
-| `describedBy`    | `string`                    | optional           | Description IDs, followed by any additional IDs in `aria-describedby`.                              |
-| `invalid`        | `boolean`                   | `false`            | Marks the input as invalid.                                                                         |
-| `selected`       | `string`                    | `""` (bindable)    | Chosen value, cleared by typing.                                                                    |
-| `name`, `form`   | `string`                    | optional           | Submission name and form ID for the choice.                                                         |
-| `onSelect`       | `(value: string) => void`   | optional           | Called when an option is chosen.                                                                    |
-| `resultCount`    | `number`                    | optional           | Number of matches after filtering.                                                                  |
-| `resultsLabel`   | `(count: number) => string` | optional           | Localized result count.                                                                             |
-| `noResultsLabel` | `string`                    | optional           | Message for an empty result set.                                                                    |
-| `statusDelay`    | `number`                    | `500`              | Milliseconds to wait before announcing results.                                                     |
-| `children`       | `Snippet`                   | required           | Option elements rendered in the listbox.                                                            |
-| `...restProps`   | `unknown`                   | —                  | Additional wrapper attributes. Field names, descriptions and validation attributes reach the input. |
+| Prop           | Type      | Default            | Description                                            |
+| -------------- | --------- | ------------------ | ------------------------------------------------------ |
+| `class`        | `string`  | `""`               | CSS class name appended to the base class.             |
+| `label`        | `string`  | required           | `aria-label` for both input and listbox.               |
+| `value`        | `string`  | `""` (bindable)    | Current text input value.                              |
+| `open`         | `boolean` | `false` (bindable) | Whether the listbox is visible.                        |
+| `children`     | `Snippet` | required           | Option elements rendered in the listbox.               |
+| `...restProps` | `unknown` | —                  | Additional attributes spread onto the wrapper `<div>`. |
 
 ## Usage
 
@@ -78,7 +65,11 @@ Bind `value` for filtering. Bind `open` to control visibility. Render each resul
   {#each filtered as option}
     <div
       role="option"
-      aria-selected="false"
+      tabindex="-1"
+      onclick={() => {
+        value = option;
+        open = false;
+      }}
     >
       {option}
     </div>
@@ -90,26 +81,30 @@ Bind `value` for filtering. Bind `open` to control visibility. Render each resul
 <script lang="ts">
   import Combobox from "./Combobox.svelte";
 
-  const cities = ["London", "Lyon", "Lisbon"];
   let q = $state("");
-  const matches = $derived(cities.filter((city) => city.toLowerCase().includes(q.toLowerCase())));
+  let open = $state(false);
 </script>
 
 <Combobox
-  aria-label="City"
+  label="Search users"
   bind:value={q}
-  resultCount={matches.length}
-  resultsLabel={(count) => (count === 1 ? "1 city" : count + " cities")}
-  noResultsLabel="No matching cities"
+  bind:open
 >
-  {#each matches as city}
+  {#if q.trim().length === 0}
     <div
       role="option"
-      aria-selected="false"
+      tabindex="-1"
     >
-      {city}
+      Start typing to search...
     </div>
-  {/each}
+  {:else}
+    <div
+      role="option"
+      tabindex="-1"
+    >
+      No results for "{q}"
+    </div>
+  {/if}
 </Combobox>
 ```
 
@@ -128,19 +123,19 @@ Bind `value` for filtering. Bind `open` to control visibility. Render each resul
 >
   <div
     role="option"
-    aria-selected="false"
+    tabindex="-1"
   >
     design
   </div>
   <div
     role="option"
-    aria-selected="false"
+    tabindex="-1"
   >
     svelte
   </div>
   <div
     role="option"
-    aria-selected="false"
+    tabindex="-1"
   >
     accessibility
   </div>
@@ -169,7 +164,7 @@ Bind `value` for filtering. Bind `open` to control visibility. Render each resul
   {#each items as item}
     <div
       role="option"
-      aria-selected="false"
+      tabindex="-1"
     >
       {item}
     </div>
@@ -182,8 +177,7 @@ Bind `value` for filtering. Bind `open` to control visibility. Render each resul
 - `role="combobox"` on the input, `role="listbox"` on the dropdown, linked by `aria-controls`.
 - `aria-expanded` reflects `open`.
 - `aria-autocomplete="list"` tells assistive tech that suggestions come via a list.
-- Give the input an accessible name. If `inputId`, `label` and `labelledBy` are absent, the field and list use `aria-label` or `aria-labelledby`.
-- Focus stays in the input. Arrow keys highlight available options, Enter selects one, and Escape closes the dropdown. Keep empty-state messages outside the option list so they cannot be chosen.
+- Escape closes the dropdown. Consider adding Arrow key navigation to options in your implementation.
 
 ## Related components
 

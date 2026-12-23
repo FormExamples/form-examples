@@ -1,5 +1,5 @@
 import type { AssessmentData, Clearance, FiredRule, GradingResult } from './types';
-import { ppeRules } from './ppe-rules';
+import { ppeRules, unansweredScreeningItems } from './ppe-rules';
 import { detectAdditionalFlags } from './flagged-issues';
 
 // PPE clearance grader. Pure functions: take an `AssessmentData` object, run
@@ -132,8 +132,15 @@ export function gradePPE(data: AssessmentData): GradingResult {
   // Sort highest grade first so the report reads worst-first.
   firedRules.sort((a, b) => b.grade - a.grade);
 
+  const worst = aggregateClearance(firedRules);
+  const incomplete = unansweredScreeningItems(data).length > 0;
+  const clearance: Clearance = incomplete && worst === 'cleared' ? '' : worst;
+  // An unanswered question could still stop clearance.
+  const provisional = incomplete && worst !== 'cleared' && worst !== 'not-cleared';
+
   return {
-    clearance: aggregateClearance(firedRules),
+    clearance,
+    provisional,
     answeredCount: countAnswered(data),
     firedRules,
     additionalFlags: detectAdditionalFlags(data),

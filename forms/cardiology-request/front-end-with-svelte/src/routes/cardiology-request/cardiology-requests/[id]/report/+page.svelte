@@ -10,6 +10,7 @@
     appropriatenessLabel,
     appropriatenessColor,
     safetyLabel,
+    bandText,
     safetyColor,
     triageTierLabel,
     triageTierColor,
@@ -17,8 +18,7 @@
     recommendationColor,
     priorityColor,
     requestedServiceLabel,
-    referralReasonLabel,
-    statusLabel
+    referralReasonLabel
   } from '#lib/engine/utils.js';
 
   const id = $derived(page.params.id ?? 'new');
@@ -55,23 +55,23 @@
 
   function symptomList() {
     const list: string[] = [];
-    if (data.symptomChestPain) list.push('Chest pain');
-    if (data.symptomBreathlessness) list.push('Breathlessness');
-    if (data.symptomPalpitations) list.push('Palpitations');
-    if (data.symptomSyncope) list.push('Syncope / blackout');
-    if (data.symptomOedema) list.push('Peripheral oedema');
+    if (data.symptoms.symptomChestPain) list.push('Chest pain');
+    if (data.symptoms.symptomBreathlessness) list.push('Breathlessness');
+    if (data.symptoms.symptomPalpitations) list.push('Palpitations');
+    if (data.symptoms.symptomSyncope) list.push('Syncope / blackout');
+    if (data.symptoms.symptomOedema) list.push('Peripheral oedema');
     return list;
   }
 
   function historyList() {
     const list: string[] = [];
-    if (data.knownCoronaryArteryDisease) list.push('Known coronary artery disease');
-    if (data.previousMi) list.push('Previous myocardial infarction');
-    if (data.heartFailure) list.push('Established heart failure');
-    if (data.valveDisease) list.push('Valve disease');
-    if (data.arrhythmia) list.push('Arrhythmia');
-    if (data.hypertension) list.push('Hypertension');
-    if (data.diabetes) list.push('Diabetes');
+    if (data.history.knownCoronaryArteryDisease) list.push('Known coronary artery disease');
+    if (data.history.previousMi) list.push('Previous myocardial infarction');
+    if (data.history.heartFailure) list.push('Established heart failure');
+    if (data.history.valveDisease) list.push('Valve disease');
+    if (data.history.arrhythmia) list.push('Arrhythmia');
+    if (data.history.hypertension) list.push('Hypertension');
+    if (data.history.diabetes) list.push('Diabetes');
     return list;
   }
 </script>
@@ -119,7 +119,10 @@
       </div>
       <div class="rounded-xl border border-base-300 bg-base-100 p-4 text-center">
         <div class="mb-2 text-xs font-semibold uppercase text-base-content/60">Safety</div>
-        <Badge label={safetyLabel(result.safetyBand)} color={safetyColor(result.safetyBand)} />
+        <Badge
+          label={bandText(safetyLabel(result.safetyBand), result.safetyBand, result.provisional)}
+          color={safetyColor(result.safetyBand)}
+        />
       </div>
       <div class="rounded-xl border border-base-300 bg-base-100 p-4 text-center">
         <div class="mb-2 text-xs font-semibold uppercase text-base-content/60">Completeness</div>
@@ -128,7 +131,11 @@
       <div class="rounded-xl border border-base-300 bg-base-100 p-4 text-center">
         <div class="mb-2 text-xs font-semibold uppercase text-base-content/60">Triage priority</div>
         <Badge
-          label={triageTierLabel(result.triageTier)}
+          label={bandText(
+            triageTierLabel(result.triageTier),
+            result.triageTier,
+            result.provisional
+          )}
           color={triageTierColor(result.triageTier)}
         />
         <div class="mt-1 text-xs text-base-content/60">{result.targetTimeframe}</div>
@@ -141,9 +148,11 @@
         label={recommendationLabel(result.recommendation)}
         color={recommendationColor(result.recommendation)}
       />
-      <p class="mt-2 text-xs text-base-content/60">
-        Graded {new Date(result.gradedAt).toLocaleString()}
-      </p>
+      {#if result.missingItems.length > 0}
+        <p class="mt-2 text-sm text-base-content/80">
+          Safety screen not answered: {result.missingItems.join(', ')}.
+        </p>
+      {/if}
     </div>
 
     <!-- Safety flags -->
@@ -179,47 +188,43 @@
       <dl class="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
         <div>
           <dt class="font-medium text-base-content/70">Patient</dt>
-          <dd>{data.patientName || 'N/A'}</dd>
+          <dd>{`${data.patient.firstName} ${data.patient.lastName}`.trim() || 'N/A'}</dd>
         </div>
         <div>
           <dt class="font-medium text-base-content/70">NHS number</dt>
-          <dd>{data.nhsNumber || 'N/A'}</dd>
+          <dd>{data.patient.nhsNumber || 'N/A'}</dd>
         </div>
         <div>
           <dt class="font-medium text-base-content/70">Referring clinician</dt>
-          <dd>{data.referringClinician || 'N/A'}</dd>
-        </div>
-        <div>
-          <dt class="font-medium text-base-content/70">Status</dt>
-          <dd>{statusLabel(data.status)}</dd>
+          <dd>{data.clinician.clinicianName || 'N/A'}</dd>
         </div>
         <div>
           <dt class="font-medium text-base-content/70">Requested service</dt>
-          <dd>{requestedServiceLabel(data.requestedService)}</dd>
+          <dd>{requestedServiceLabel(data.request.requestedService)}</dd>
         </div>
         <div>
           <dt class="font-medium text-base-content/70">Referral reason</dt>
-          <dd>{referralReasonLabel(data.referralReason)}</dd>
+          <dd>{referralReasonLabel(data.request.referralReason)}</dd>
         </div>
         <div>
           <dt class="font-medium text-base-content/70">Requested urgency</dt>
-          <dd>{data.urgency || 'N/A'}</dd>
+          <dd>{data.triage.urgency || 'N/A'}</dd>
         </div>
         <div>
           <dt class="font-medium text-base-content/70">Troponin</dt>
-          <dd>{data.troponinStatus || 'N/A'}</dd>
+          <dd>{data.redFlags.troponinStatus || 'N/A'}</dd>
         </div>
         <div>
           <dt class="font-medium text-base-content/70">BNP</dt>
-          <dd>{data.bnpStatus || 'N/A'}</dd>
+          <dd>{data.redFlags.bnpStatus || 'N/A'}</dd>
         </div>
       </dl>
 
       <h3 class="mt-4 mb-1 font-semibold text-base-content/80">Clinical question</h3>
-      <p class="text-sm text-base-content/80">{data.clinicalQuestion || 'Not specified'}</p>
+      <p class="text-sm text-base-content/80">{data.request.clinicalQuestion || 'Not specified'}</p>
 
       <h3 class="mt-4 mb-1 font-semibold text-base-content/80">Relevant history</h3>
-      <p class="text-sm text-base-content/80">{data.relevantHistory || 'Not specified'}</p>
+      <p class="text-sm text-base-content/80">{data.request.relevantHistory || 'Not specified'}</p>
 
       <h3 class="mt-4 mb-1 font-semibold text-base-content/80">Symptoms</h3>
       {#if symptomList().length > 0}
@@ -244,7 +249,7 @@
       {/if}
 
       <h3 class="mt-4 mb-1 font-semibold text-base-content/80">Notes</h3>
-      <p class="text-sm text-base-content/80">{data.notes || 'None'}</p>
+      <p class="text-sm text-base-content/80">{data.triage.notes || 'None'}</p>
     </div>
 
     <!-- Fired rules -->

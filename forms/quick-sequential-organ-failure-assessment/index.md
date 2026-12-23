@@ -46,6 +46,11 @@ present and 0 when absent. Total score 0–3.
 | 0–1 | Lower risk | Continue standard monitoring and clinical assessment; a low score does not rule out sepsis, so re-score if the patient deteriorates. |
 | 2–3 | Higher risk | Positive screen. Consider possible sepsis or organ dysfunction: obtain senior/critical-care review, calculate a full SOFA score, and initiate a sepsis workup and management bundle (cultures, lactate, fluids, antibiotics per local policy). |
 
+**Incomplete assessments.** A criterion that has not been recorded is not a
+negative one. A negative screen is given only when all three are recorded; until
+then the result reads "Incomplete". Two positive criteria already make the screen
+positive, so that result is shown, marked provisional.
+
 The threshold for a positive screen is **qSOFA ≥ 2**, associated in the
 derivation cohorts with a markedly increased risk of in-hospital mortality and
 prolonged intensive-care stay among patients with suspected infection outside

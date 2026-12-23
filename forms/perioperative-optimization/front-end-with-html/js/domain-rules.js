@@ -52,6 +52,10 @@ const DOMAIN_LABELS = {
 // Derived instrument scores
 // ----------------------------------------------------------------------
 
+function sum(parts) {
+  return parts.reduce((total, part) => total + (part ?? 0), 0);
+}
+
 /** Body mass index from height and weight, or null. */
 function computeBmi(data) {
   const h = num(data.nutrition.heightAsCm);
@@ -69,32 +73,49 @@ function computeWeightLossPercent(data) {
   return round1(((usual - current) / usual) * 100);
 }
 
+/** The three MUST component scores: null when the answers they need are missing. */
+function mustComponents(data) {
+  const bmi = computeBmi(data);
+  const pct = computeWeightLossPercent(data);
+  const { weightLossIsIntentional, acutelyIll, noNutritionalIntakeOver5Days } = data.nutrition;
+
+  const bmiScore = bmi === null ? null : bmi < 18.5 ? 2 : bmi <= 20.0 ? 1 : 0;
+  const lossScore =
+    pct === null
+      ? null
+      : weightLossIsIntentional === 'yes'
+        ? 0
+        : pct > 10
+          ? 2
+          : pct >= 5
+            ? 1
+            : 0;
+  // Both must be "yes" to score, so one "no" settles it.
+  const acuteScore =
+    acutelyIll === 'yes' && noNutritionalIntakeOver5Days === 'yes'
+      ? 2
+      : acutelyIll === 'no' || noNutritionalIntakeOver5Days === 'no'
+        ? 0
+        : null;
+  return [bmiScore, lossScore, acuteScore];
+}
+
 /**
  * MUST total, 0 to 6, exactly as in the sibling nutrition forms:
  * BMI score + unplanned weight-loss score + acute disease effect.
+ *
+ * While a component is missing the sum is the lowest total still possible. It is
+ * given only when it is already high risk (2 or more); otherwise the total is null.
  */
 function computeMustScore(data) {
-  const bmi = computeBmi(data);
-  const pct = computeWeightLossPercent(data);
+  const parts = mustComponents(data);
+  const total = sum(parts);
+  return parts.includes(null) && total < 2 ? null : total;
+}
 
-  let bmiScore = null;
-  if (bmi !== null) bmiScore = bmi < 18.5 ? 2 : bmi <= 20.0 ? 1 : 0;
-
-  let lossScore = null;
-  if (pct !== null) {
-    lossScore = data.nutrition.weightLossIsIntentional === 'yes'
-      ? 0
-      : pct > 10 ? 2 : pct >= 5 ? 1 : 0;
-  }
-
-  const acuteScore =
-    data.nutrition.acutelyIll === 'yes' &&
-    data.nutrition.noNutritionalIntakeOver5Days === 'yes'
-      ? 2
-      : 0;
-
-  if (bmiScore === null && lossScore === null && acuteScore === 0) return null;
-  return (bmiScore ?? 0) + (lossScore ?? 0) + acuteScore;
+/** True when the MUST total is given but could still rise. */
+function isMustProvisional(data) {
+  return computeMustScore(data) !== null && mustComponents(data).includes(null);
 }
 
 /** MUST risk category from the total. */
@@ -105,21 +126,43 @@ function mustRisk(total) {
   return 'high';
 }
 
-/** AUDIT-C total, 0 to 12, or null when no component is answered. */
-function computeAuditCScore(data) {
-  const parts = [
-    num(data.alcohol.auditCFrequency),
-    num(data.alcohol.auditCTypicalQuantity),
-    num(data.alcohol.auditCBingeFrequency)
+/** The three AUDIT-C answers. "Never drinks" settles the other two at 0. */
+function auditCParts(data) {
+  const frequency = num(data.alcohol.auditCFrequency);
+  const unasked = frequency === 0 ? 0 : null;
+  return [
+    frequency,
+    num(data.alcohol.auditCTypicalQuantity) ?? unasked,
+    num(data.alcohol.auditCBingeFrequency) ?? unasked
   ];
-  if (parts.every((p) => p === null)) return null;
-  return parts.reduce((sum, p) => sum + (p ?? 0), 0);
+}
+
+/**
+ * AUDIT-C total, 0 to 12. While a component is missing the sum is the lowest total
+ * still possible: it is given only when it is already positive (5 for men, else 4).
+ */
+function computeAuditCScore(data) {
+  const parts = auditCParts(data);
+  const total = sum(parts);
+  const positive = data.patient.sex === 'male' ? 5 : 4;
+  return parts.includes(null) && total < positive ? null : total;
+}
+
+/** True when the AUDIT-C total is given but could still rise. */
+function isAuditCProvisional(data) {
+  return computeAuditCScore(data) !== null && auditCParts(data).includes(null);
+}
+
+/** A total inside a sentence: "of at least 5" when it could still rise. */
+function scorePhrase(total, provisional) {
+  return provisional ? `of at least ${total}` : String(total);
 }
 
 /**
  * Fried Frailty Phenotype (Fried et al. 2001). Five yes/no criteria; score =
- * count met. 0 = robust, 1-2 = pre-frail, 3-5 = frail. Returns
- * { score: null, category: '' } when no criterion has been answered.
+ * count met. 0 = robust, 1-2 = pre-frail, 3-5 = frail. While a criterion is
+ * unanswered, "robust" is withheld ({ score: null, category: '' }) and a higher
+ * category is provisional, except that "frail" is already the highest.
  */
 function computeFriedPhenotypeScore(data) {
   const f = data.frailty;
@@ -130,18 +173,21 @@ function computeFriedPhenotypeScore(data) {
     f.friedExhaustion,
     f.friedUnintentionalWeightLoss
   ];
-  if (criteria.every((c) => c === '')) return { score: null, category: '' };
-
+  const incomplete = criteria.includes('');
   const score = criteria.filter((c) => c === 'yes').length;
+  if (incomplete && score === 0) return { score: null, category: '', provisional: false };
   const category = score === 0 ? 'robust' : score <= 2 ? 'pre-frail' : 'frail';
-  return { score, category };
+  return { score, category, provisional: incomplete };
 }
 
 // ----------------------------------------------------------------------
 // Domain evaluators
 //
 // Each returns { triggered, leadTimeWeeks, started, ruleId, finding,
-// intervention, applicable }.
+// intervention, applicable, assessed }.
+//
+// `assessed` says whether enough is answered to rule the triggers out (spec §4). It
+// matters only when nothing triggered: a triggered domain has been assessed.
 // ----------------------------------------------------------------------
 
 function evaluateAnaemia(data) {
@@ -153,14 +199,16 @@ function evaluateAnaemia(data) {
   // Intravenous iron works in 4 weeks; oral needs 8.
   const leadTimeWeeks = data.anaemia.anaemiaTreatmentRoute === 'intravenous' ? 4 : 8;
   const started = data.anaemia.anaemiaTreatmentStarted === 'yes';
-  // The domain applies only once at least one of its own lab values has
-  // actually been recorded — an entirely blank domain has nothing to say
-  // "optimized" about and must report 'not-applicable' instead.
-  const applicable = hb !== null || ferritin !== null || tsat !== null;
+  const thresholdKnown = sex === 'male' || sex === 'female' || (hb !== null && hb >= 130);
+  const assessed =
+    hb !== null &&
+    thresholdKnown &&
+    ferritin !== null &&
+    (ferritin > 100 || tsat !== null);
 
   if (hb !== null && hb < 80) {
     return {
-      triggered: true, applicable: true, leadTimeWeeks, started,
+      triggered: true, applicable: true, assessed: true, leadTimeWeeks, started,
       ruleId: 'R-ANAEMIA-5',
       finding: `Haemoglobin ${hb} g/L is below 80 — severe anaemia.`,
       intervention: 'Urgent haematology review and iron replacement; consider transfusion. Surgery is normally deferred.'
@@ -168,7 +216,7 @@ function evaluateAnaemia(data) {
   }
   if (sex === 'male' && hb !== null && hb < 130) {
     return {
-      triggered: true, applicable: true, leadTimeWeeks, started,
+      triggered: true, applicable: true, assessed: true, leadTimeWeeks, started,
       ruleId: 'R-ANAEMIA-1',
       finding: `Haemoglobin ${hb} g/L is below the WHO threshold of 130 g/L for men.`,
       intervention: 'Investigate the cause and start iron replacement.'
@@ -176,7 +224,7 @@ function evaluateAnaemia(data) {
   }
   if (sex === 'female' && hb !== null && hb < 120) {
     return {
-      triggered: true, applicable: true, leadTimeWeeks, started,
+      triggered: true, applicable: true, assessed: true, leadTimeWeeks, started,
       ruleId: 'R-ANAEMIA-2',
       finding: `Haemoglobin ${hb} g/L is below the WHO threshold of 120 g/L for women.`,
       intervention: 'Investigate the cause and start iron replacement.'
@@ -184,7 +232,7 @@ function evaluateAnaemia(data) {
   }
   if (ferritin !== null && ferritin < 30) {
     return {
-      triggered: true, applicable: true, leadTimeWeeks, started,
+      triggered: true, applicable: true, assessed: true, leadTimeWeeks, started,
       ruleId: 'R-ANAEMIA-3',
       finding: `Ferritin ${ferritin} µg/L is below 30 — absolute iron deficiency.`,
       intervention: 'Start iron replacement and investigate the cause; iron deficiency in an adult may indicate gastrointestinal blood loss.'
@@ -192,13 +240,13 @@ function evaluateAnaemia(data) {
   }
   if (ferritin !== null && ferritin >= 30 && ferritin <= 100 && tsat !== null && tsat < 20) {
     return {
-      triggered: true, applicable: true, leadTimeWeeks, started,
+      triggered: true, applicable: true, assessed: true, leadTimeWeeks, started,
       ruleId: 'R-ANAEMIA-4',
       finding: `Ferritin ${ferritin} µg/L with transferrin saturation ${tsat}% — functional iron deficiency.`,
       intervention: 'Start iron replacement; consider the intravenous route where absorption is impaired.'
     };
   }
-  return { triggered: false, applicable, leadTimeWeeks, started, ruleId: '', finding: '', intervention: '' };
+  return { triggered: false, applicable: true, assessed, leadTimeWeeks, started, ruleId: '', finding: '', intervention: '' };
 }
 
 function evaluateGlycaemicControl(data) {
@@ -206,13 +254,13 @@ function evaluateGlycaemicControl(data) {
   const leadTimeWeeks = 12;
   const started = data.glycaemic.diabetesTeamReview === 'yes';
 
-  // The domain applies when the patient has diabetes or a raised HbA1c.
-  const hasDiabetes = data.glycaemic.diabetesType !== '' && data.glycaemic.diabetesType !== 'none';
-  const applicable = hasDiabetes || hba1c !== null;
+  // Without diabetes, HbA1c need not be measured.
+  const applicable = data.glycaemic.diabetesType !== 'none' || hba1c !== null;
+  const assessed = data.glycaemic.diabetesType === 'none' || hba1c !== null;
 
   if (hba1c !== null && hba1c >= 69) {
     return {
-      triggered: true, applicable: true, leadTimeWeeks, started,
+      triggered: true, applicable: true, assessed: true, leadTimeWeeks, started,
       ruleId: 'R-GLYC-2',
       finding: `HbA1c ${hba1c} mmol/mol is at or above the CPOC deferral threshold of 69 mmol/mol (8.5%).`,
       intervention: 'Diabetes-team review and medication adjustment. Surgery is normally deferred until glycaemia improves.'
@@ -220,29 +268,30 @@ function evaluateGlycaemicControl(data) {
   }
   if (hba1c !== null && hba1c >= 48) {
     return {
-      triggered: true, applicable: true, leadTimeWeeks, started,
+      triggered: true, applicable: true, assessed: true, leadTimeWeeks, started,
       ruleId: 'R-GLYC-1',
       finding: `HbA1c ${hba1c} mmol/mol is at or above the optimization threshold of 48 mmol/mol.`,
       intervention: 'Diabetes-team review, medication adjustment, and structured education.'
     };
   }
-  return { triggered: false, applicable, leadTimeWeeks, started, ruleId: '', finding: '', intervention: '' };
+  return { triggered: false, applicable, assessed, leadTimeWeeks, started, ruleId: '', finding: '', intervention: '' };
 }
 
 function evaluateSmoking(data) {
   const leadTimeWeeks = 4;
   const started = data.smoking.smokingCessationAccepted === 'yes';
-  const applicable = data.smoking.smokingStatus !== '' && data.smoking.smokingStatus !== 'never';
+  const applicable = data.smoking.smokingStatus !== 'never';
+  const assessed = data.smoking.smokingStatus !== '';
 
   if (data.smoking.smokingStatus === 'current') {
     return {
-      triggered: true, applicable: true, leadTimeWeeks, started,
+      triggered: true, applicable: true, assessed: true, leadTimeWeeks, started,
       ruleId: 'R-SMOKE-1',
       finding: 'The patient currently smokes.',
       intervention: 'Very brief advice, referral to a stop-smoking service, and nicotine replacement therapy. Four weeks of abstinence measurably reduces respiratory complications.'
     };
   }
-  return { triggered: false, applicable, leadTimeWeeks, started, ruleId: '', finding: '', intervention: '' };
+  return { triggered: false, applicable, assessed, leadTimeWeeks, started, ruleId: '', finding: '', intervention: '' };
 }
 
 function evaluateAlcohol(data) {
@@ -251,22 +300,25 @@ function evaluateAlcohol(data) {
   const sex = data.patient.sex;
   const leadTimeWeeks = 4;
   const started = data.alcohol.alcoholReductionPlanAgreed === 'yes';
-  // The domain applies only once at least one of its own measures has
-  // actually been recorded — an entirely blank domain must report
-  // 'not-applicable', not a falsely-reassuring 'optimized'.
-  const applicable = units !== null || auditC !== null;
+  const answers = auditCParts(data);
+  const auditCStarted = answers.some((part) => part !== null);
+  const auditCComplete = !answers.includes(null);
+  // The AUDIT-C threshold depends on sex, so 4 or more cannot be cleared without it.
+  const thresholdKnown = sex === 'male' || sex === 'female' || auditC === null || auditC < 4;
+  const assessed =
+    (auditCComplete || (units !== null && !auditCStarted)) && thresholdKnown;
 
   if (auditC !== null && auditC >= 8) {
     return {
-      triggered: true, applicable: true, leadTimeWeeks, started,
+      triggered: true, applicable: true, assessed: true, leadTimeWeeks, started,
       ruleId: 'R-ALCOHOL-4',
-      finding: `AUDIT-C score ${auditC} indicates a high level of drinking, with a risk of withdrawal in hospital.`,
+      finding: `AUDIT-C score ${scorePhrase(auditC, isAuditCProvisional(data))} indicates a high level of drinking, with a risk of withdrawal in hospital.`,
       intervention: 'Referral to alcohol services and a withdrawal-prevention plan for the admission.'
     };
   }
   if (units !== null && units > 14) {
     return {
-      triggered: true, applicable: true, leadTimeWeeks, started,
+      triggered: true, applicable: true, assessed: true, leadTimeWeeks, started,
       ruleId: 'R-ALCOHOL-1',
       finding: `Alcohol intake of ${units} units per week is above the United Kingdom low-risk guideline of 14.`,
       intervention: 'Brief intervention and a reduction plan. Four weeks of abstinence improves immune and haemostatic function.'
@@ -274,21 +326,21 @@ function evaluateAlcohol(data) {
   }
   if (sex === 'male' && auditC !== null && auditC >= 5) {
     return {
-      triggered: true, applicable: true, leadTimeWeeks, started,
+      triggered: true, applicable: true, assessed: true, leadTimeWeeks, started,
       ruleId: 'R-ALCOHOL-2',
-      finding: `AUDIT-C score ${auditC} is at or above the threshold of 5 for men.`,
+      finding: `AUDIT-C score ${scorePhrase(auditC, isAuditCProvisional(data))} is at or above the threshold of 5 for men.`,
       intervention: 'Brief intervention and a reduction plan.'
     };
   }
   if (sex === 'female' && auditC !== null && auditC >= 4) {
     return {
-      triggered: true, applicable: true, leadTimeWeeks, started,
+      triggered: true, applicable: true, assessed: true, leadTimeWeeks, started,
       ruleId: 'R-ALCOHOL-3',
-      finding: `AUDIT-C score ${auditC} is at or above the threshold of 4 for women.`,
+      finding: `AUDIT-C score ${scorePhrase(auditC, isAuditCProvisional(data))} is at or above the threshold of 4 for women.`,
       intervention: 'Brief intervention and a reduction plan.'
     };
   }
-  return { triggered: false, applicable, leadTimeWeeks, started, ruleId: '', finding: '', intervention: '' };
+  return { triggered: false, applicable: true, assessed, leadTimeWeeks, started, ruleId: '', finding: '', intervention: '' };
 }
 
 function evaluateNutrition(data) {
@@ -298,28 +350,25 @@ function evaluateNutrition(data) {
   const started =
     data.nutrition.oralNutritionalSupplements === 'yes' ||
     data.nutrition.dietitianReferral === 'yes';
-  // The domain applies only once at least one of its own measures has
-  // actually been recorded — an entirely blank domain must report
-  // 'not-applicable', not a falsely-reassuring 'optimized'.
-  const applicable = must !== null || pct !== null;
+  const assessed = must !== null;
 
   if (must !== null && must >= 2) {
     return {
-      triggered: true, applicable: true, leadTimeWeeks, started,
+      triggered: true, applicable: true, assessed: true, leadTimeWeeks, started,
       ruleId: 'R-NUTRITION-1',
-      finding: `MUST score ${must} indicates high malnutrition risk.`,
+      finding: `MUST score ${scorePhrase(must, isMustProvisional(data))} indicates high malnutrition risk.`,
       intervention: 'Dietitian referral, food fortification, and oral nutritional supplements; immunonutrition where indicated.'
     };
   }
   if (pct !== null && pct > 10 && data.nutrition.weightLossIsIntentional !== 'yes') {
     return {
-      triggered: true, applicable: true, leadTimeWeeks, started,
+      triggered: true, applicable: true, assessed: true, leadTimeWeeks, started,
       ruleId: 'R-NUTRITION-2',
       finding: `Unintentional weight loss of ${pct}% exceeds 10%.`,
       intervention: 'Dietitian referral and nutritional support; investigate the cause of the weight loss.'
     };
   }
-  return { triggered: false, applicable, leadTimeWeeks, started, ruleId: '', finding: '', intervention: '' };
+  return { triggered: false, applicable: true, assessed, leadTimeWeeks, started, ruleId: '', finding: '', intervention: '' };
 }
 
 function evaluatePhysicalFitness(data) {
@@ -329,17 +378,14 @@ function evaluatePhysicalFitness(data) {
   const at = num(data.fitness.cpetAnaerobicThreshold);
   const leadTimeWeeks = 6;
   const started = data.fitness.prehabilitationEnrolled === 'yes';
-  // The domain applies only once at least one of its own measures has
-  // actually been recorded — an entirely blank domain must report
-  // 'not-applicable', not a falsely-reassuring 'optimized'.
-  const applicable = mets !== null || dasi !== null || walk !== null || at !== null;
+  const assessed = mets !== null || dasi !== null || walk !== null || at !== null;
 
   const intervention =
     'A tailored prehabilitation programme combining aerobic and resistance exercise, ideally multimodal alongside the nutrition and psychological domains.';
 
   if (at !== null && at < 11) {
     return {
-      triggered: true, applicable: true, leadTimeWeeks, started,
+      triggered: true, applicable: true, assessed: true, leadTimeWeeks, started,
       ruleId: 'R-FITNESS-4',
       finding: `CPET anaerobic threshold ${at} ml/kg/min is below 11.`,
       intervention
@@ -347,7 +393,7 @@ function evaluatePhysicalFitness(data) {
   }
   if (mets !== null && mets < 4) {
     return {
-      triggered: true, applicable: true, leadTimeWeeks, started,
+      triggered: true, applicable: true, assessed: true, leadTimeWeeks, started,
       ruleId: 'R-FITNESS-1',
       finding: `Estimated ${mets} metabolic equivalents is below the threshold of 4.`,
       intervention
@@ -355,7 +401,7 @@ function evaluatePhysicalFitness(data) {
   }
   if (dasi !== null && dasi < 34) {
     return {
-      triggered: true, applicable: true, leadTimeWeeks, started,
+      triggered: true, applicable: true, assessed: true, leadTimeWeeks, started,
       ruleId: 'R-FITNESS-2',
       finding: `Duke Activity Status Index ${dasi} is below 34.`,
       intervention
@@ -363,13 +409,13 @@ function evaluatePhysicalFitness(data) {
   }
   if (walk !== null && walk < 400) {
     return {
-      triggered: true, applicable: true, leadTimeWeeks, started,
+      triggered: true, applicable: true, assessed: true, leadTimeWeeks, started,
       ruleId: 'R-FITNESS-3',
       finding: `Six-minute walk distance ${walk} m is below 400 m.`,
       intervention
     };
   }
-  return { triggered: false, applicable, leadTimeWeeks, started, ruleId: '', finding: '', intervention: '' };
+  return { triggered: false, applicable: true, assessed, leadTimeWeeks, started, ruleId: '', finding: '', intervention: '' };
 }
 
 /** The medicine classes that need a perioperative hold-and-restart plan. */
@@ -389,17 +435,18 @@ function evaluateMedication(data) {
   const planAgreed = data.medication.medicationHoldPlanAgreed === 'yes';
   const inUse = HOLD_REQUIRING.filter(([field]) => data.medication[field] === 'yes');
   const applicable = inUse.length > 0;
+  const assessed = HOLD_REQUIRING.every(([field]) => data.medication[field] !== '');
 
   if (inUse.length > 0 && !planAgreed) {
     const names = inUse.map(([, label]) => label).join(', ');
     return {
-      triggered: true, applicable: true, leadTimeWeeks, started: false,
+      triggered: true, applicable: true, assessed: true, leadTimeWeeks, started: false,
       ruleId: 'R-MEDICATION-1',
       finding: `In use without an agreed hold-and-restart plan: ${names}.`,
       intervention: 'Agree a hold-and-restart plan with the prescriber and record it before admission.'
     };
   }
-  return { triggered: false, applicable, leadTimeWeeks, started: planAgreed, ruleId: '', finding: '', intervention: '' };
+  return { triggered: false, applicable, assessed, leadTimeWeeks, started: planAgreed, ruleId: '', finding: '', intervention: '' };
 }
 
 function evaluateCardiorespiratory(data) {
@@ -412,21 +459,14 @@ function evaluateCardiorespiratory(data) {
   const started =
     data.cardioresp.inhalerTechniqueChecked === 'yes' ||
     data.plan.referralCardiorespiratory === 'yes';
-  // The domain applies only once at least one of its own measures has
-  // actually been recorded — an entirely blank domain must report
-  // 'not-applicable', not a falsely-reassuring 'optimized'.
-  const applicable =
-    sbp !== null ||
-    dbp !== null ||
-    ef !== null ||
-    stopBang !== null ||
-    spo2 !== null ||
-    data.cardioresp.asthmaControl !== '' ||
-    data.cardioresp.copdControl !== '';
+  const airwaysAnswered =
+    data.history.conditionRespiratory === 'no' ||
+    (data.cardioresp.asthmaControl !== '' && data.cardioresp.copdControl !== '');
+  const assessed = sbp !== null && dbp !== null && airwaysAnswered;
 
   if (ef !== null && ef < 40) {
     return {
-      triggered: true, applicable: true, leadTimeWeeks, started,
+      triggered: true, applicable: true, assessed: true, leadTimeWeeks, started,
       ruleId: 'R-CARDIORESP-3',
       finding: `Ejection fraction ${ef}% is below 40% — impaired left ventricular function.`,
       intervention: 'Cardiology review before surgery; consider enhanced perioperative care.'
@@ -434,7 +474,7 @@ function evaluateCardiorespiratory(data) {
   }
   if ((sbp !== null && sbp >= 180) || (dbp !== null && dbp >= 110)) {
     return {
-      triggered: true, applicable: true, leadTimeWeeks, started,
+      triggered: true, applicable: true, assessed: true, leadTimeWeeks, started,
       ruleId: 'R-CARDIORESP-1',
       finding: `Blood pressure ${sbp ?? '—'}/${dbp ?? '—'} mmHg meets the deferral threshold of 180/110.`,
       intervention: 'Antihypertensive review and repeat measurement before surgery.'
@@ -443,7 +483,7 @@ function evaluateCardiorespiratory(data) {
   if (data.cardioresp.asthmaControl === 'uncontrolled' || data.cardioresp.copdControl === 'uncontrolled') {
     const which = data.cardioresp.asthmaControl === 'uncontrolled' ? 'Asthma' : 'COPD';
     return {
-      triggered: true, applicable: true, leadTimeWeeks, started,
+      triggered: true, applicable: true, assessed: true, leadTimeWeeks, started,
       ruleId: 'R-CARDIORESP-2',
       finding: `${which} is uncontrolled.`,
       intervention: 'Respiratory review, inhaler technique and adherence check, and a rescue plan.'
@@ -451,7 +491,7 @@ function evaluateCardiorespiratory(data) {
   }
   if (spo2 !== null && spo2 < 92) {
     return {
-      triggered: true, applicable: true, leadTimeWeeks, started,
+      triggered: true, applicable: true, assessed: true, leadTimeWeeks, started,
       ruleId: 'R-CARDIORESP-5',
       finding: `Oxygen saturation ${spo2}% on room air is below 92%.`,
       intervention: 'Respiratory review and investigation of the cause before surgery.'
@@ -459,13 +499,13 @@ function evaluateCardiorespiratory(data) {
   }
   if (stopBang !== null && stopBang >= 5 && data.cardioresp.sleepApnoeaDiagnosis !== 'yes') {
     return {
-      triggered: true, applicable: true, leadTimeWeeks, started,
+      triggered: true, applicable: true, assessed: true, leadTimeWeeks, started,
       ruleId: 'R-CARDIORESP-4',
       finding: `STOP-BANG score ${stopBang} indicates a high probability of obstructive sleep apnoea, which has not been assessed.`,
       intervention: 'Refer for a sleep study; plan for postoperative monitoring and opioid caution.'
     };
   }
-  return { triggered: false, applicable, leadTimeWeeks, started, ruleId: '', finding: '', intervention: '' };
+  return { triggered: false, applicable: true, assessed, leadTimeWeeks, started, ruleId: '', finding: '', intervention: '' };
 }
 
 /** The evaluator for each domain, keyed by domain. */
@@ -488,7 +528,10 @@ export {
   computeBmi,
   computeWeightLossPercent,
   computeMustScore,
+  isMustProvisional,
   computeAuditCScore,
+  isAuditCProvisional,
+  scorePhrase,
   computeFriedPhenotypeScore,
   mustRisk,
   num,

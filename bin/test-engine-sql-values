@@ -1,0 +1,286 @@
+#!/usr/bin/env -S node --no-warnings
+/*
+ * bin/test-engine-sql-values — check that each form's SQL can store what its
+ * scoring engines return.
+ *
+ * Per spec/incomplete-assessment/. An engine withholds a result as null or '', so
+ * the grade table must allow both, in the engine's own words. This grades every
+ * persona, the blank form and generated answers (the ones bin/test-engine-parity
+ * makes) with the HTML and Svelte engines, and compares each result with the
+ * column of the same name (camelCase to snake_case) in the form's sql/:
+ *
+ *   scores and bands   the grade tables (grade, grading, else *_result, *_score)
+ *   flags              the flag tables
+ *   fired rules        the rule tables
+ *
+ * It reports null for a NOT NULL column, a string the column's CHECK ... IN list
+ * refuses, and a string longer than its VARCHAR(n). A field whose column has
+ * another name is checked when etc/engine-sql-values-names.tsv pairs them (form,
+ * field, column). Any other is not: --unmatched lists the CHECKed or numeric grade
+ * columns that no field reached, and the fields that reached none.
+ *
+ * Known exceptions are in etc/engine-sql-values-allowed.tsv: form, column, value,
+ * reason. The list may only shrink: an exception no longer needed must be removed.
+ *
+ * Usage:
+ *   bin/test-engine-sql-values [--generated N] [--unmatched] [<slug>...]
+ *
+ *   --generated N   generated answer sets per form (default 300)
+ *
+ * Exits 1 if a value would be refused and is not a listed exception.
+ */
+
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+const { loadEngine } = require('./lib/engine-loader.js');
+const { loadSvelteEngine } = require('./lib/svelte-engine-loader.js');
+const { ROOT, FLAG_KEY, clone, isObject, random, typeValues, generator, grade, svelteEntry } = require('./test-engine-parity');
+
+const ALLOWED = path.join(ROOT, 'etc', 'engine-sql-values-allowed.tsv');
+const NAMES = path.join(ROOT, 'etc', 'engine-sql-values-names.tsv');
+const RULE_KEY = /rule|reason|contribut|fired|blocker|finding|deficienc/i;
+const snake = (s) => String(s).replace(/([a-z0-9])([A-Z])/g, '$1_$2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1_$2').replace(/[\s-]+/g, '_').toLowerCase();
+
+// ---------- sql/ ----------
+
+// Split at top-level commas, outside quotes and parens; stop at the closing paren.
+function parts(text, start) {
+  const out = [];
+  let depth = 0;
+  let quoted = false;
+  let begin = start;
+  for (let i = start; i < text.length; i++) {
+    const c = text[i];
+    if (c === "'") quoted = !quoted;
+    else if (quoted) continue;
+    else if (c === '(') depth++;
+    else if (c === ')' && depth-- === 0) { out.push(text.slice(begin, i)); return out; }
+    else if (c === ',' && depth === 0) { out.push(text.slice(begin, i)); begin = i + 1; }
+  }
+  return out;
+}
+
+const listed = (column, sql) => {
+  const m = sql.match(new RegExp('\\b' + column + '\\s+IN\\s*\\(((?:[^\')]|\'(?:[^\']|\'\')*\')*)\\)', 'i'));
+  return m && /'/.test(m[1]) ? [...m[1].matchAll(/'((?:[^']|'')*)'/g)].map((x) => x[1].replace(/''/g, "'")) : null;
+};
+
+function readTables(slug) {
+  const dir = path.join(ROOT, 'forms', slug, 'sql');
+  const tables = [];
+  if (!fs.existsSync(dir)) return tables;
+  for (const f of fs.readdirSync(dir).filter((n) => /^\d.*\.sql$/.test(n)).sort()) {
+    const text = fs.readFileSync(path.join(dir, f), 'utf8').replace(/--[^\n]*/g, '');
+    for (const m of text.matchAll(/CREATE TABLE(?: IF NOT EXISTS)?\s+(?:\w+\.)?"?(\w+)"?\s*\(/gi)) {
+      const table = { name: m[1], columns: {} };
+      const extra = [];
+      for (const part of parts(text, m.index + m[0].length)) {
+        const c = part.trim().match(/^"?(\w+)"?\s+([\s\S]*)$/);
+        if (!c) continue;
+        if (/^(CONSTRAINT|PRIMARY|UNIQUE|FOREIGN|CHECK|EXCLUDE)$/i.test(c[1])) { extra.push(part); continue; }
+        const bare = c[2].replace(/\bCHECK\s*\([\s\S]*\)/i, ' ');
+        const size = c[2].match(/^(?:VARCHAR|CHARACTER VARYING|CHAR)\s*\(\s*(\d+)\s*\)/i);
+        table.columns[c[1]] = {
+          required: /\bNOT\s+NULL\b/i.test(bare),
+          text: /^(VARCHAR|CHAR|TEXT)/i.test(c[2]),
+          number: /^(INT|SMALLINT|BIGINT|NUMERIC|DECIMAL|REAL|DOUBLE)/i.test(c[2]),
+          length: size ? Number(size[1]) : null,
+          values: listed(c[1], c[2]),
+        };
+      }
+      for (const part of extra) for (const name of Object.keys(table.columns)) table.columns[name].values ||= listed(name, part);
+      tables.push(table);
+    }
+  }
+  return tables;
+}
+
+function kinds(tables) {
+  const flags = tables.filter((t) => /flag|issue/i.test(t.name) && !/^(issue|flagged)?_?tracker/i.test(t.name));
+  const rules = tables.filter((t) => /rule/i.test(t.name) && !flags.includes(t));
+  const rest = tables.filter((t) => !flags.includes(t) && !rules.includes(t));
+  const grades = rest.filter((t) => /grade|grading/i.test(t.name));
+  return { flags, rules, grades: grades.length ? grades : rest.filter((t) => /(result|score|scoring)s?$/i.test(t.name)) };
+}
+
+// ---------- comparing ----------
+
+// Some text columns hold a boolean or a number: yes and no, '1' to '4', I to IV.
+// In those, no answer is ''.
+function stored(column, value) {
+  const list = (column.values || []).filter((v) => v !== '');
+  if (!list.length || list.length === column.values.length) return value;
+  const all = (re) => list.every((v) => re.test(v));
+  if (all(/^(yes|no)$/) && typeof value !== 'string') return value === null ? '' : value ? 'yes' : 'no';
+  if (all(/^\d$/) && typeof value !== 'string') return value === null ? '' : String(value);
+  if (all(/^[IV]+$/) && typeof value !== 'string') return value === null ? '' : ['I', 'II', 'III', 'IV', 'V', 'VI'][value - 1] || String(value);
+  return value;
+}
+
+function problem(column, given) {
+  const value = stored(column, given);
+  if (value === null) return column.required ? 'null' : null;
+  if (typeof value !== 'string') return null;
+  if (column.values && !column.values.includes(value)) return JSON.stringify(value);
+  if (column.length && value.length > column.length) return `longer than ${column.length}`;
+  return null;
+}
+
+// Visit every result value with the kind of table it belongs to and its path.
+function visit(v, at, kind, see) {
+  if (Array.isArray(v)) {
+    const key = at[at.length - 1] || '';
+    const next = FLAG_KEY.test(key) ? 'flags' : RULE_KEY.test(key) || v.some((e) => isObject(e) && (e.ruleId || (e.id && ('points' in e || 'grade' in e)))) ? 'rules' : null;
+    if (next) for (const e of v) if (isObject(e)) for (const k of Object.keys(e)) see(next, [k], e[k]);
+    return;
+  }
+  if (isObject(v)) { for (const k of Object.keys(v)) visit(v[k], [...at, k], kind, see); return; }
+  see(kind, at, v);
+}
+
+function matchColumns(tables, at, names, kind) {
+  const paired = names.get(at.join('.'));
+  if (paired) return tables.filter((t) => paired.startsWith(t.name + '.')).map((t) => [t, paired.slice(t.name.length + 1)]);
+  // The longest name first: gcs.totalScore is gcs_total_score before total_score.
+  for (let i = 0; i < at.length; i++) {
+    const name = at.slice(i).map(snake).join('_');
+    const names = i === at.length - 1 && name === 'id' ? ['rule_id', 'flag_id'] : kind === 'flags' ? [name, `flag_${name}`] : [name];
+    const hits = tables.filter((t) => names.some((n) => t.columns[n])).map((t) => [t, names.find((n) => t.columns[n])]);
+    if (hits.length) return hits;
+  }
+  return [];
+}
+
+async function checkForm(slug, count) {
+  const tables = kinds(readTables(slug));
+  const names = new Map(rows(NAMES).filter((r) => r[0] === slug).map((r) => [r[1], r[2]]));
+  for (const [field, column] of names) {
+    const [table, name] = column.split('.');
+    if (!tables.grades.some((t) => t.name === table && t.columns[name])) return { error: `${path.relative(ROOT, NAMES)}: ${field}: no grade column ${column}` };
+  }
+  if (!tables.grades.length && !tables.flags.length && !tables.rules.length) return { skip: 'no grade table' };
+  const html = await loadEngine(ROOT, slug);
+  if (html.error || !html.ns) return { skip: `HTML engine: ${html.error || 'none'}` };
+  const svelte = await loadSvelteEngine(ROOT, slug);
+
+  const file = path.join(ROOT, 'forms', slug, 'examples', 'personas.json');
+  const doc = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : { personas: [] };
+  const bases = doc.personas.map((p) => ({ state: p.state, options: p.options, clock: p.clock || doc.clock }));
+  if (html.factory) {
+    try { bases.push({ state: clone(html.ns[html.factory]()), options: doc.personas[0]?.options, clock: doc.clock }); } catch { /* no blank form */ }
+  }
+  if (!bases.length) return { skip: 'no personas and no blank form' };
+  html.entry = doc.graderHint || html.grader;
+  if (typeof html.ns[html.entry] !== 'function') return { skip: 'no grader found' };
+  html.detector = doc.flagsHint === false ? null : doc.flagsHint || html.flags || null;
+  if (html.detector === html.entry) html.detector = null;
+  const engines = [html];
+  if (!svelte.error) {
+    svelte.entry = svelteEntry(svelte, html.entry, bases[0].state);
+    svelte.detector = html.detector && typeof svelte.ns[html.detector] === 'function' ? html.detector : null;
+    if (svelte.entry) engines.push(svelte);
+  }
+
+  const cases = [...bases, ...Array.from({ length: count }, generator(bases, svelte.error ? {} : typeValues(svelte.src), random(12345)))];
+  const found = new Map();
+  const reached = new Set();
+  const loose = new Map(); // fields with no column -> what they held
+  const see = (kind, at, value) => {
+    const hits = matchColumns(tables[kind], at, names, kind);
+    if (!hits.length && kind === 'grades') {
+      const field = at.join('.');
+      if (!loose.has(field)) loose.set(field, new Set());
+      loose.get(field).add(typeof value === 'number' ? '#' : JSON.stringify(value));
+    }
+    for (const [table, name] of hits) {
+      const where = `${table.name}.${name}`;
+      reached.add(where);
+      const p = problem(table.columns[name], value);
+      if (p) found.set(`${where}\t${p}`, at.join('.'));
+    }
+  };
+  for (const c of cases) {
+    for (const engine of engines) {
+      let r;
+      try { r = grade(engine, doc, c); } catch { continue; } // an impossible answer
+      visit(r.result, [], 'grades', see);
+      if (Array.isArray(r.result)) visit(r.result, ['flags'], 'flags', see);
+      if (r.flags) visit(r.flags, ['flags'], 'flags', see);
+    }
+  }
+  const unmatched = [];
+  for (const table of tables.grades) for (const [name, c] of Object.entries(table.columns)) {
+    if ((c.values || c.number) && !reached.has(`${table.name}.${name}`)) unmatched.push(`${table.name}.${name}`);
+  }
+  for (const field of names.keys()) if (loose.has(field) || !reached.has(names.get(field))) return { error: `${path.relative(ROOT, NAMES)}: no result has the field ${field}` };
+  return { found, unmatched, loose, matched: reached.size, cases: cases.length };
+}
+
+function rows(file) {
+  if (!fs.existsSync(file)) return [];
+  return fs.readFileSync(file, 'utf8').split('\n').filter((l) => l && !l.startsWith('#')).map((l) => l.split('\t'));
+}
+
+function readAllowed() {
+  const map = new Map();
+  for (const [slug, column, value, reason] of rows(ALLOWED)) {
+    if (!reason) throw new Error(`${path.relative(ROOT, ALLOWED)}: no reason given: ${slug} ${column}`);
+    map.set(`${slug}\t${column}\t${value}`, false);
+  }
+  return map;
+}
+
+async function main() {
+  const args = process.argv.slice(2);
+  if (args.includes('--help') || args.includes('-h')) {
+    console.log(fs.readFileSync(__filename, 'utf8').split('*/')[0].split('\n').slice(2).map((l) => l.replace(/^ \* ?/, '')).join('\n'));
+    return 0;
+  }
+  const at = args.indexOf('--generated');
+  const count = at >= 0 ? Number(args[at + 1]) : 300;
+  if (!Number.isInteger(count) || count < 0) { console.error('error: --generated needs a whole number'); return 2; }
+  const slugs = args.filter((a, i) => !a.startsWith('--') && !(at >= 0 && i === at + 1));
+  const forms = slugs.length ? slugs : fs.readdirSync(path.join(ROOT, 'forms')).filter((s) => fs.existsSync(path.join(ROOT, 'forms', s, 'front-end-with-html'))).sort();
+  const allowed = readAllowed();
+  const write = console.log;
+  let bad = 0;
+  let checked = 0;
+  let excepted = 0;
+  const badForms = new Set();
+  const skipped = {};
+  for (const slug of forms) {
+    // Engines may log about odd answers.
+    console.log = console.warn = console.error = () => {};
+    let r;
+    try { r = await checkForm(slug, count); } catch (e) { r = { skip: String(e.message).split('\n')[0] }; }
+    console.log = console.warn = console.error = write;
+    if (r.error) { write(`FAIL ${slug}: ${r.error}`); bad++; badForms.add(slug); continue; }
+    if (r.skip) { (skipped[r.skip] ||= []).push(slug); continue; }
+    if (!r.matched) (skipped['no result field shares a column name'] ||= []).push(slug);
+    else checked++;
+    for (const [key, field] of r.found) {
+      const id = `${slug}\t${key}`;
+      if (allowed.has(id)) { allowed.set(id, true); excepted++; continue; }
+      const [column, value] = key.split('\t');
+      write(`FAIL ${slug}: ${column} refuses ${value} (${field})`);
+      bad++;
+      badForms.add(slug);
+    }
+    if (args.includes('--unmatched') && r.unmatched.length) {
+      write(`UNMATCHED ${slug}: ${r.unmatched.join(' ')}`);
+      for (const [field, held] of r.loose) write(`    ${field}: ${[...held].slice(0, 9).join(' ').slice(0, 160)}`);
+    }
+  }
+  for (const [id, used] of allowed) {
+    if (used || !forms.includes(id.split('\t')[0])) continue;
+    write(`FAIL ${id.replace(/\t/g, ' ')}: no longer needed; take it off ${path.relative(ROOT, ALLOWED)}`);
+    bad++;
+  }
+  for (const [why, list] of Object.entries(skipped)) write(`SKIP ${list.length} (${why})${slugs.length || args.includes('--unmatched') ? ': ' + list.join(' ') : ''}`);
+  write(`test-engine-sql-values: ${checked} form(s) checked, ${badForms.size} with a refused value, ${excepted} known exception(s)`);
+  return bad ? 1 : 0;
+}
+
+main().then((code) => process.exit(code));

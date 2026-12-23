@@ -1,6 +1,6 @@
 import type { Content, TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
-import { calculateAge, qolLabel } from '#lib/engine/utils.js';
+import { calculateAge, qolLabel, ipssCategoryText, ipssScoreText } from '#lib/engine/utils.js';
 
 export function buildPdfDocument(
   data: AssessmentData,
@@ -29,14 +29,14 @@ export function buildPdfDocument(
     content: [
       // Title & IPSS Score
       {
-        text: `IPSS Score: ${result.ipssScore}/35`,
+        text: `IPSS Score: ${ipssScoreText(result.ipssScore, result.answeredTotal)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: result.ipssCategory,
+        text: ipssCategoryText(result.ipssCategory, result.provisional),
         fontSize: 14,
         alignment: 'center',
         color: '#4b5563',

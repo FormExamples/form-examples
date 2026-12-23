@@ -61,7 +61,7 @@
     {
       id: 'contrastSafetyBand',
       header: 'Contrast',
-      format: fmt((v: string) => contrastSafetyLabel(v as never))
+      format: (v: unknown) => contrastSafetyLabel((v ?? '') as never)
     },
     {
       id: 'estimatedDoseBand',

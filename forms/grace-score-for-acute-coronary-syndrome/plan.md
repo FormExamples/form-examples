@@ -20,8 +20,8 @@ JSON-API back-end — plus `CHANGELOG.md` and `examples/`.
    Axum setup generators.
 4. **Scoring engine** — `types.ts`, `utils.ts`, `grace-rules.ts`,
    `grace-grader.ts`, `flagged-issues.ts` with Vitest tests covering band
-   boundaries, mortality-band thresholds, creatinine unit normalization, and the
-   max-band rule.
+   boundaries, mortality-band thresholds, creatinine unit normalization, and
+   partly answered forms.
 5. **Front-ends** — consolidated `front-end-with-html` (Lily wizard + dashboard)
    and `front-end-with-svelte` (Lily; RESTful `/<plural>/` list +
    `/<plural>/[id]` form).
@@ -40,10 +40,10 @@ JSON-API back-end — plus `CHANGELOG.md` and `examples/`.
 - Serum creatinine may be entered in mg/dL or µmol/L; normalize to mg/dL
   (µmol/L ÷ 88.4) before banding and store the entered unit alongside the raw
   value.
-- Two mortality horizons (in-hospital, 6-month) have different thresholds; the
-  overall risk category is the worse of the two (max-band rule).
+- The point table is the in-hospital model, so the risk category uses only the
+  in-hospital limits. 6-month mortality needs the separate discharge model.
 - The `invasiveStrategy` recommendation is derived from the risk category (Low →
   selective; Intermediate → angiography within 72 h; High → early angiography
   within 24 h) and is advisory — final timing is a clinical decision.
-- A missing numeric input scores 0 for that variable and raises a
-  data-completeness flag — the score can understate risk.
+- An unanswered variable counts at its fewest points; a Low category is withheld
+  until all eight variables are answered.

@@ -16,7 +16,6 @@ export interface DashboardRow {
   patientName: string;
   assessedDate: string;
   asrmStage: ASRMStage | null;
-  asrmPoints: number;
   ehp30Score: number | null;
   overallSeverity: SeverityLevel;
   infertilityFlag: boolean;
@@ -346,7 +345,6 @@ export const sampleAssessmentRows: DashboardRow[] = sampleAssessments.map((s) =>
     patientName: s.patientName,
     assessedDate: s.assessedDate,
     asrmStage: g.asrmStage,
-    asrmPoints: g.asrmPoints,
     ehp30Score: g.ehp30Score,
     overallSeverity: g.overallSeverity,
     infertilityFlag,

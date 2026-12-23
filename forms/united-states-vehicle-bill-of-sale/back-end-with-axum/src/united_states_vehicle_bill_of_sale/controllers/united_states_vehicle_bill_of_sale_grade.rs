@@ -7,7 +7,7 @@ use crate::support::prelude::*;
 use serde::{Deserialize, Serialize};
 
 use crate::models::united_states_vehicle_bill_of_sale_grades::Model;
-use crate::support::validation::unprocessable;
+use crate::support::validation::{TEXT_MAX, unprocessable};
 
 /// Params.
 #[derive(Clone, Debug, Serialize, Deserialize, Validate)]
@@ -18,6 +18,7 @@ pub struct Params {
     /// Completeness class.
     pub completeness_class: String,
     /// Odometer disclosure exempt.
+    #[validate(length(max = TEXT_MAX))]
     pub odometer_disclosure_exempt: String,
     /// State rule known.
     pub state_rule_known: String,

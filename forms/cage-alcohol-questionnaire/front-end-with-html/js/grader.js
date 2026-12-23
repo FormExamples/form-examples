@@ -5,15 +5,15 @@ import { cageRules } from './rules.js';
 // (0-4), and derive the result band against the >= 2 positive-screen cut-off.
 //
 // Grading algorithm (spec §4):
-//   cutDownPoint   = cutDown   == 'yes' ? 1 : 0
-//   annoyedPoint   = annoyed   == 'yes' ? 1 : 0
-//   guiltyPoint    = guilty    == 'yes' ? 1 : 0
-//   eyeOpenerPoint = eyeOpener == 'yes' ? 1 : 0
-//   cageScore  = sum (0..4)
-//   resultBand = cageScore >= 2 ? 'positive' : cageScore == 1 ? 'low' : 'negative'
+//   each item point = 1 for "yes", 0 for "no", null when unanswered
+//   minimumScore = number of "yes" answers
+//   cageScore    = minimumScore when every item is answered, else null
+//   resultBand   = minimumScore >= 2 ? 'positive' : minimumScore == 1 ? 'low'
+//                : an item is unanswered ? '' : 'negative'
+//   provisional  = 'low' while an unanswered item could make it 'positive'
+//   thresholdMet = 'yes' at minimumScore >= 2; '' while undecided; else 'no'
 //
-// An unanswered item ('') contributes 0 points (treated as "no" for scoring);
-// `flags.js` raises a data-completeness flag separately.
+// `flags.js` names the unanswered items separately.
 
 /**
  * @typedef {import('./types.js').AssessmentData} AssessmentData
@@ -50,40 +50,55 @@ function evaluateCriteria(data) {
 /**
  * Compute the full CAGE grade for the supplied assessment data.
  * @param {AssessmentData} data
- * @returns {{ cutDownPoint: 0|1, annoyedPoint: 0|1, guiltyPoint: 0|1,
- *             eyeOpenerPoint: 0|1, cageScore: 0|1|2|3|4,
- *             resultBand: ResultBand, firedCriteria: FiredCriterion[] }}
+ * @returns {{ cutDownPoint: 0|1|null, annoyedPoint: 0|1|null,
+ *             guiltyPoint: 0|1|null, eyeOpenerPoint: 0|1|null,
+ *             cageScore: number|null, minimumScore: number,
+ *             resultBand: ResultBand|'', provisional: boolean,
+ *             thresholdMet: 'yes'|'no'|'', firedCriteria: FiredCriterion[] }}
  */
 function calculateCageGrade(data) {
   const firedCriteria = evaluateCriteria(data);
-  const has = (criterion) =>
-    firedCriteria.some((f) => f.criterion === criterion);
+  // null marks an unanswered item: it is not a "no".
+  const pointFor = (criterion, answer) =>
+    answer === '' ? null : firedCriteria.some((f) => f.criterion === criterion) ? 1 : 0;
 
-  const cutDownPoint = has('cut-down') ? 1 : 0;
-  const annoyedPoint = has('annoyed') ? 1 : 0;
-  const guiltyPoint = has('guilty') ? 1 : 0;
-  const eyeOpenerPoint = has('eye-opener') ? 1 : 0;
+  const { cutDown, annoyed, guilty, eyeOpener } = data.criteria;
+  const cutDownPoint = pointFor('cut-down', cutDown);
+  const annoyedPoint = pointFor('annoyed', annoyed);
+  const guiltyPoint = pointFor('guilty', guilty);
+  const eyeOpenerPoint = pointFor('eye-opener', eyeOpener);
 
-  const cageScore =
-    cutDownPoint + annoyedPoint + guiltyPoint + eyeOpenerPoint;
+  const points = [cutDownPoint, annoyedPoint, guiltyPoint, eyeOpenerPoint];
+  const unanswered = points.filter((p) => p === null).length;
+  // The lowest total still possible, given the unanswered items.
+  const minimumScore = points.filter((p) => p === 1).length;
+  const cageScore = unanswered === 0 ? minimumScore : null;
 
-  /** @type {ResultBand} */
+  // An incomplete screen never reports "negative", and never hides a raised
+  // result: it reports the least severe band still possible.
+  /** @type {ResultBand | ''} */
   const resultBand =
-    cageScore >= 2 ? 'positive' : cageScore === 1 ? 'low' : 'negative';
+    minimumScore >= 2 ? 'positive' : minimumScore === 1 ? 'low' : unanswered > 0 ? '' : 'negative';
+  const provisional = resultBand === 'low' && unanswered > 0;
+  /** @type {'yes' | 'no' | ''} */
+  const thresholdMet = minimumScore >= 2 ? 'yes' : unanswered > 0 ? '' : 'no';
 
   // Record the derived result-band decision as a `total` audit row, mirroring
   // the grade_rule table's `total` parameter.
+  const atLeast = unanswered > 0 ? 'at least ' : '';
   firedCriteria.push({
     id: 'R-TOTAL-BAND-01',
     criterion: 'total',
     points: 0,
     category: 'total-band',
     description:
-      cageScore >= 2
-        ? `CAGE ${cageScore} of 4 (>= 2) — positive screen`
-        : cageScore === 1
-        ? 'CAGE 1 of 4 — one positive item; below the standard cut-off'
-        : 'CAGE 0 of 4 — no positive items'
+      minimumScore >= 2
+        ? `CAGE ${atLeast}${minimumScore} of 4 (>= 2) — positive screen`
+        : unanswered > 0
+          ? `CAGE incomplete — ${unanswered} of 4 items unanswered, ${minimumScore} positive so far`
+          : minimumScore === 1
+            ? 'CAGE 1 of 4 — one positive item; below the standard cut-off'
+            : 'CAGE 0 of 4 — no positive items'
   });
 
   return {
@@ -92,7 +107,10 @@ function calculateCageGrade(data) {
     guiltyPoint,
     eyeOpenerPoint,
     cageScore,
+    minimumScore,
     resultBand,
+    provisional,
+    thresholdMet,
     firedCriteria
   };
 }

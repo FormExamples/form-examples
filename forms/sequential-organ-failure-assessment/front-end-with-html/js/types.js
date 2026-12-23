@@ -7,9 +7,9 @@
 // builds and exports the canonical empty AssessmentData shape used by the
 // wizard, so that newly-added fields automatically default correctly when
 // older saved state is rehydrated from localStorage. It also exports display
-// helpers (mortalityBandLabel, mortalityBandClass, systemLabel, roleLabel,
+// helpers (mortalityBandClass, roleLabel,
 // careLocationLabel, sexLabel, suspectedInfectionLabel, respiratorySupportLabel,
-// vasopressorLabel, priorityLabel).
+// vasopressorLabel, priorityLabel). Result wording is in `result-text.js`.
 
 /**
  * @typedef {'intensivist' | 'critical-care-physician' | 'acute-physician' | 'resident' | 'nurse' | 'outreach-practitioner' | 'other' | ''} AssessorRole
@@ -139,11 +139,13 @@
 /**
  * @typedef {Object} GradingResult
  * @property {SubScores} subScores
- * @property {number} totalSofa       - sum of the non-null sub-scores, 0..24
- * @property {boolean} complete       - true when all six sub-scores are non-null
- * @property {number | null} deltaSofa - totalSofa - baselineSofaTotal, or null
- * @property {MortalityBand} mortalityBand
- * @property {boolean} sepsis3
+ * @property {number | null} totalSofa - sum of the sub-scores, 0..24; a minimum when incomplete, null = withheld
+ * @property {boolean} complete       - true when nothing missing could raise a sub-score
+ * @property {string[]} missingItems
+ * @property {number | null} deltaSofa - total minus baseline; a minimum when incomplete, null = withheld
+ * @property {boolean} baselineAssumed - no baseline recorded, so 0 was assumed
+ * @property {MortalityBand | ''} mortalityBand - '' = withheld (Incomplete)
+ * @property {boolean | null} sepsis3 - null = cannot be judged yet
  * @property {FiredRule[]} firedRules
  * @property {FlaggedIssue[]} flaggedIssues
  * @property {string} timestamp
@@ -203,18 +205,6 @@ function emptyAssessment() {
   };
 }
 
-/** Mortality-band label for display. */
-function mortalityBandLabel(band) {
-  switch (band) {
-    case 'low': return 'Low (< 10%)';
-    case 'moderate': return 'Moderate (~15-20%)';
-    case 'high': return 'High (~40-50%)';
-    case 'veryHigh': return 'Very high (~50-60%)';
-    case 'extreme': return 'Extreme (> 80%)';
-    default: return '';
-  }
-}
-
 /** CSS class hint for the mortality-band badge (reuses the shared risk palette). */
 function mortalityBandClass(band) {
   switch (band) {
@@ -224,19 +214,6 @@ function mortalityBandClass(band) {
     case 'veryHigh': return 'risk-high';
     case 'extreme': return 'risk-critical';
     default: return '';
-  }
-}
-
-/** Organ-system label for display. */
-function systemLabel(system) {
-  switch (system) {
-    case 'respiration': return 'Respiration';
-    case 'coagulation': return 'Coagulation';
-    case 'liver': return 'Liver';
-    case 'cardiovascular': return 'Cardiovascular';
-    case 'cns': return 'Central nervous system';
-    case 'renal': return 'Renal';
-    default: return system;
   }
 }
 
@@ -321,4 +298,4 @@ function priorityLabel(priority) {
   }
 }
 
-export { emptyAssessment, mortalityBandLabel, mortalityBandClass, systemLabel, roleLabel, careLocationLabel, sexLabel, suspectedInfectionLabel, respiratorySupportLabel, vasopressorLabel, priorityLabel };
+export { emptyAssessment, mortalityBandClass, roleLabel, careLocationLabel, sexLabel, suspectedInfectionLabel, respiratorySupportLabel, vasopressorLabel, priorityLabel };

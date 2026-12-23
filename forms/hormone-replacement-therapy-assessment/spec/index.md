@@ -16,9 +16,36 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 
 ## 3. Scoring system
 
-- **Instrument**: MRS (Menopause Rating Scale)
-- **Range**: Composite score across somatic, psychological, and urogenital subscales
-- **Categories**: Based on subscale and total severity ratings
+- **Instrument**: MRS (Menopause Rating Scale), 11 items scored 0-4
+- **Range**: 0-44, from three subscales: somatic 0-16, psychological 0-16, urogenital 0-12
+- **Categories** (Heinemann et al. 2004, table 6): 0-4 no/minimal, 5-8 mild, 9-16 moderate,
+  17-44 severe
+- **HRT risk classification**: Favourable, Acceptable, Cautious or Contraindicated. This is
+  the form's own rule for contraindications and caution factors, not a published instrument
+
+Source of the bands: Heinemann K, et al. *The Menopause Rating Scale (MRS) scale: a
+methodological review.* Health Qual Life Outcomes 2004;2:45, table 6
+(<https://www.ncbi.nlm.nih.gov/pmc/articles/PMC516787/>). Some secondary sources start the
+severe band at 16; the paper starts it at 17.
+
+HRT risk classification:
+
+- **Contraindicated**: breast cancer history, undiagnosed vaginal bleeding, active
+  cardiovascular disease, pregnancy, or active liver disease.
+- **Caution factors**: VTE history, BRCA positive, family history of breast cancer, family
+  history of ovarian cancer, more than 10 years after menopause, QRISK above 10%. Two or more
+  give Cautious; one gives Acceptable.
+- **Favourable**: none of these.
+
+**Unanswered questions** follow [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md):
+
+- The MRS total and a subscale are `null` while one of their items is unanswered. The report
+  shows the sum so far as "At least n/44".
+- No/Minimal is withheld (`''`, shown as "Incomplete"). Mild and Moderate show as "At least".
+  Severe is final.
+- Favourable is withheld until every contraindication and caution question is answered.
+  Acceptable and Cautious show as "At least" while an answer could still raise them.
+- `FLAG-INCOMPLETE-001` lists the unanswered items and questions. Safety flags do not wait.
 
 ## 4. Inputs and outputs
 

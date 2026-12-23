@@ -108,6 +108,12 @@
     </div>
   </header>
 
+  <aside class="clinical-use-notice" aria-label="Important notice">
+    <strong>Example only. Not for clinical or official use.</strong>
+    Results have not been validated. Do not use them to make decisions, and do not
+    enter real patient or personal data.
+  </aside>
+
   <section class="panel preview" aria-live="polite" role="region" aria-label="Score preview">
     <div class="preview-row">
       <strong>Total</strong>
@@ -123,11 +129,11 @@
     </div>
     <div class="preview-row">
       <strong>Band</strong>
-      <span class="preview-band band-low" id="preview-band">low</span>
+      <span class="preview-band band-incomplete" id="preview-band">Incomplete</span>
     </div>
     <div class="preview-row">
       <span>Recommendation</span>
-      <span id="preview-recommendation">Don't hire agile help yet — focus on internal operations first.</span>
+      <span id="preview-recommendation">No recommendation yet — answer the remaining items first.</span>
     </div>
     <ul class="flags-list" id="preview-flags" hidden></ul>
   </section>
@@ -239,6 +245,7 @@
       <div class="field">
         <label class="label" for="override-reason">Override reason (required if overriding)</label>
         <textarea id="override-reason" class="text-area-input" rows="2"></textarea>
+        <p id="override-hint" hidden>The override is not used until it has a reason and a name.</p>
       </div>
       <div class="field">
         <label class="label" for="signed-by">Signed by</label>
@@ -253,7 +260,8 @@
   </form>
 
   <script type="module">
-    import { ITEMS, MANIFESTO_KEYS, PRINCIPLE_KEYS, RECOMMENDATION, answerToPoints, totalToBand, computeFlags } from './js/engine.js';
+    import { ITEMS, MANIFESTO_KEYS, PRINCIPLE_KEYS, emptyScorecard, gradeScorecard } from './js/engine.js';
+    import { bandText, recommendationCopy, scoreText } from './js/utils.js';
 
     function renderItems() {
       const html = (k, prompt) => `
@@ -275,30 +283,51 @@
       }
     }
 
-    // Pure scoring engine — JavaScript port of
-    // front-end-form-with-svelte/src/lib/engine/score-grader.ts.
     function readAnswer(key) {
       const v = document.querySelector(`input[name="${key}-done"]:checked`)?.value;
       if (v === 'true')  return true;
       if (v === 'false') return false;
       return null;
     }
-    function recompute() {
-      const answers = {};
-      for (const item of ITEMS) answers[item.key] = readAnswer(item.key);
-      const manifestoTotal = MANIFESTO_KEYS.reduce((s, k) => s + answerToPoints(answers[k]), 0);
-      const principlesTotal = PRINCIPLE_KEYS.reduce((s, k) => s + answerToPoints(answers[k]), 0);
-      const total = manifestoTotal + principlesTotal;
-      const band = totalToBand(total);
-      const flags = computeFlags(answers);
+    // The scorecard as filled in: the record that is graded and exported.
+    function readScorecard() {
+      const value = (id) => document.getElementById(id).value;
+      const data = emptyScorecard();
+      data.organization.organizationName = value('org-name');
+      data.organization.sector = value('org-sector');
+      data.organization.sizeBand = value('org-size');
+      data.respondent.respondentName = value('resp-name');
+      data.respondent.respondentEmail = value('resp-email');
+      data.respondent.role = value('resp-role');
+      data.assessment.assessmentDate = value('assessment-date');
+      const read = (key) => ({ done: readAnswer(key), evidence: value(key + '-evidence') });
+      for (const key of MANIFESTO_KEYS) data.manifesto[key] = read(key);
+      for (const key of PRINCIPLE_KEYS) data.principles[key] = read(key);
+      data.signoff = {
+        override: value('reviewer-override'),
+        overrideReason: value('override-reason'),
+        signedBy: value('signed-by'),
+      };
+      return data;
+    }
 
-      document.getElementById('preview-total').textContent = total;
-      document.getElementById('preview-manifesto').textContent = manifestoTotal;
-      document.getElementById('preview-principles').textContent = principlesTotal;
+    function recompute() {
+      const data = readScorecard();
+      const grade = gradeScorecard(data);
+      const flags = grade.additionalFlags;
+
+      document.getElementById('preview-total').textContent = scoreText(grade.scoreTotal, grade.missingItems);
+      document.getElementById('preview-manifesto').textContent = grade.manifestoSubtotal;
+      document.getElementById('preview-principles').textContent = grade.principlesSubtotal;
       const bandEl = document.getElementById('preview-band');
-      bandEl.textContent = band;
-      bandEl.className = 'preview-band band-' + band;
-      document.getElementById('preview-recommendation').textContent = RECOMMENDATION[band];
+      bandEl.textContent = bandText(grade.computedBand, grade.provisional);
+      bandEl.className = 'preview-band band-' + (grade.computedBand || 'incomplete');
+      document.getElementById('preview-recommendation').textContent =
+        recommendationCopy(grade.computedBand, grade.recommendation);
+
+      const { override, overrideReason, signedBy } = data.signoff;
+      document.getElementById('override-hint').hidden =
+        override === '' || (overrideReason.trim() !== '' && signedBy.trim() !== '');
 
       const flagsList = document.getElementById('preview-flags');
       flagsList.innerHTML = '';
@@ -308,48 +337,16 @@
         flagsList.hidden = false;
         for (const f of flags) {
           const li = document.createElement('li');
-          li.className = 'flag-priority-' + f.p;
-          li.innerHTML = `<strong>${f.cat}</strong> — ${f.text}`;
+          li.className = 'flag-priority-' + f.priority;
+          li.innerHTML = `<strong>${f.category}</strong> — ${f.description}`;
           flagsList.appendChild(li);
         }
       }
     }
 
     function exportJson() {
-      const items = {};
-      for (const item of ITEMS) {
-        items[item.key] = {
-          done: readAnswer(item.key),
-          evidence: document.getElementById(item.key + '-evidence')?.value || '',
-        };
-      }
-      const data = {
-        organization: {
-          organizationName: document.getElementById('org-name').value,
-          sector: document.getElementById('org-sector').value,
-          sizeBand: document.getElementById('org-size').value,
-        },
-        respondent: {
-          respondentName: document.getElementById('resp-name').value,
-          respondentEmail: document.getElementById('resp-email').value,
-          role: document.getElementById('resp-role').value,
-        },
-        assessment: {
-          assessmentDate: document.getElementById('assessment-date').value,
-          status: 'submitted',
-        },
-        manifesto: { m1: items.m1, m2: items.m2, m3: items.m3, m4: items.m4 },
-        principles: {
-          p1: items.p1, p2: items.p2, p3: items.p3, p4: items.p4,
-          p5: items.p5, p6: items.p6, p7: items.p7, p8: items.p8,
-          p9: items.p9, p10: items.p10, p11: items.p11, p12: items.p12,
-        },
-        signoff: {
-          override: document.getElementById('reviewer-override').value,
-          overrideReason: document.getElementById('override-reason').value,
-          signedBy: document.getElementById('signed-by').value,
-        },
-      };
+      const data = readScorecard();
+      data.assessment.status = 'submitted';
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');

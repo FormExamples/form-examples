@@ -35,7 +35,7 @@
         },
         "sampleQuality": {
           "sampleAdequacy": "adequate",
-          "spotQualityIssue": "no",
+          "spotQualityIssue": "none",
           "isRepeat": "no",
           "repeatReason": "not-applicable"
         },
@@ -147,14 +147,7 @@
           "withinWindow": true,
           "avoidableRepeat": false
         },
-        "flaggedIssues": [
-          {
-            "id": "FLAG-SAMPLE-001",
-            "category": "Sample quality",
-            "message": "Inadequate blood spot sample — cannot be reliably screened; a repeat sample is required.",
-            "priority": "high"
-          }
-        ]
+        "flaggedIssues": []
       }
     },
     {
@@ -189,7 +182,7 @@
         },
         "sampleQuality": {
           "sampleAdequacy": "adequate",
-          "spotQualityIssue": "no",
+          "spotQualityIssue": "none",
           "isRepeat": "no",
           "repeatReason": "not-applicable"
         },
@@ -313,12 +306,6 @@
             "category": "Referral",
             "message": "Suspected screen positive (CF) — refer urgently to each named specialist service without waiting for the other results.",
             "priority": "high"
-          },
-          {
-            "id": "FLAG-SAMPLE-001",
-            "category": "Sample quality",
-            "message": "Inadequate blood spot sample — cannot be reliably screened; a repeat sample is required.",
-            "priority": "high"
           }
         ]
       }
@@ -355,7 +342,7 @@
         },
         "sampleQuality": {
           "sampleAdequacy": "adequate",
-          "spotQualityIssue": "no",
+          "spotQualityIssue": "none",
           "isRepeat": "no",
           "repeatReason": "not-applicable"
         },
@@ -467,12 +454,159 @@
           "withinWindow": true,
           "avoidableRepeat": false
         },
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "two-results-outstanding",
+      "description": "Seven conditions not suspected, cystic fibrosis pending and homocystinuria blank — expect an incomplete outcome with no referral status, never \"no referral\".",
+      "state": {
+        "sampleTaker": {
+          "sampleTakerName": "J Morgan",
+          "sampleTakerRole": "midwife",
+          "careSetting": "home",
+          "recordDate": "2025-01-06"
+        },
+        "babyId": {
+          "nhsNumber": "9990000011",
+          "babyName": "Baby Grace Miller",
+          "dateOfBirth": "2025-01-01",
+          "timeOfBirth": "08:15",
+          "sex": "female",
+          "gestationWeeks": 40
+        },
+        "eligibility": {
+          "previouslyScreened": "no",
+          "consentGiven": "yes",
+          "declineReason": ""
+        },
+        "sampleEvent": {
+          "sampleDate": "2025-01-06",
+          "sampleTime": "10:30",
+          "ageAtSampleDays": 5,
+          "samplingSite": "heel",
+          "sampleNotes": "Four good spots obtained."
+        },
+        "sampleQuality": {
+          "sampleAdequacy": "adequate",
+          "spotQualityIssue": "none",
+          "isRepeat": "no",
+          "repeatReason": "not-applicable"
+        },
+        "conditions": {
+          "scdResult": "not-suspected",
+          "cfResult": "pending",
+          "chtResult": "not-suspected",
+          "pkuResult": "not-suspected",
+          "mcaddResult": "not-suspected",
+          "msudResult": "not-suspected",
+          "ivaResult": "not-suspected",
+          "ga1Result": "not-suspected",
+          "hcuResult": ""
+        },
+        "summary": {
+          "clinicalContext": "Well term baby, feeding well."
+        }
+      },
+      "expected": {
+        "ageAtSampleDays": 5,
+        "conditionResults": [
+          {
+            "code": "scd",
+            "label": "Sickle cell disease",
+            "short": "SCD",
+            "result": "not-suspected",
+            "effectiveResult": "not-suspected",
+            "referralTarget": "Haemoglobinopathy / haematology service",
+            "invalidCarrier": false
+          },
+          {
+            "code": "cf",
+            "label": "Cystic fibrosis",
+            "short": "CF",
+            "result": "pending",
+            "effectiveResult": "pending",
+            "referralTarget": "Cystic fibrosis centre",
+            "invalidCarrier": false
+          },
+          {
+            "code": "cht",
+            "label": "Congenital hypothyroidism",
+            "short": "CHT",
+            "result": "not-suspected",
+            "effectiveResult": "not-suspected",
+            "referralTarget": "Paediatric endocrinology",
+            "invalidCarrier": false
+          },
+          {
+            "code": "pku",
+            "label": "Phenylketonuria",
+            "short": "PKU",
+            "result": "not-suspected",
+            "effectiveResult": "not-suspected",
+            "referralTarget": "Inherited metabolic disease centre",
+            "invalidCarrier": false
+          },
+          {
+            "code": "mcadd",
+            "label": "Medium-chain acyl-CoA dehydrogenase deficiency",
+            "short": "MCADD",
+            "result": "not-suspected",
+            "effectiveResult": "not-suspected",
+            "referralTarget": "Inherited metabolic disease centre",
+            "invalidCarrier": false
+          },
+          {
+            "code": "msud",
+            "label": "Maple syrup urine disease",
+            "short": "MSUD",
+            "result": "not-suspected",
+            "effectiveResult": "not-suspected",
+            "referralTarget": "Inherited metabolic disease centre",
+            "invalidCarrier": false
+          },
+          {
+            "code": "iva",
+            "label": "Isovaleric acidaemia",
+            "short": "IVA",
+            "result": "not-suspected",
+            "effectiveResult": "not-suspected",
+            "referralTarget": "Inherited metabolic disease centre",
+            "invalidCarrier": false
+          },
+          {
+            "code": "ga1",
+            "label": "Glutaric aciduria type 1",
+            "short": "GA1",
+            "result": "not-suspected",
+            "effectiveResult": "not-suspected",
+            "referralTarget": "Inherited metabolic disease centre",
+            "invalidCarrier": false
+          },
+          {
+            "code": "hcu",
+            "label": "Homocystinuria (pyridoxine unresponsive)",
+            "short": "HCU",
+            "result": "",
+            "effectiveResult": "pending",
+            "referralTarget": "Inherited metabolic disease centre",
+            "invalidCarrier": false
+          }
+        ],
+        "referrals": [],
+        "overallOutcome": "incomplete",
+        "referralStatus": "",
+        "sampleQuality": {
+          "adequate": true,
+          "withinWindow": true,
+          "avoidableRepeat": false
+        },
         "flaggedIssues": [
           {
-            "id": "FLAG-SAMPLE-001",
-            "category": "Sample quality",
-            "message": "Inadequate blood spot sample — cannot be reliably screened; a repeat sample is required.",
-            "priority": "high"
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Follow-up",
+            "message": "Results outstanding for CF, HCU — screening incomplete; follow up.",
+            "priority": "low"
           }
         ]
       }

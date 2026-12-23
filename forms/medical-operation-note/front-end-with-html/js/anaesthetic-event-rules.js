@@ -1,82 +1,45 @@
-// Anaesthetic-event rules. Mirrors the SvelteKit
-// `src/lib/engine/anaesthetic-event-rules.ts`. Pure functions.
-//
-// The anaesthetist selects an event type (or 'none') on step 5; this
-// catalogue surfaces it as a FiredRule. Severe events (failed
-// intubation, anaphylaxis, malignant hyperthermia, suxamethonium
-// apnoea, intra-op cardiac/respiratory arrest, awareness under
-// anaesthesia) raise composite risk to at least High-risk, and arrest
-// pushes it to Critical.
-
-const ANAESTHETIC_EVENTS = {
-  'none': {
-    label: 'No anaesthetic event',
-    severity: 'none'
-  },
-  'failed-intubation': {
-    label: 'Failed intubation',
-    severity: 'high'
-  },
-  'awareness': {
-    label: 'Awareness under anaesthesia',
-    severity: 'high'
-  },
-  'anaphylaxis': {
-    label: 'Anaphylaxis',
-    severity: 'high'
-  },
-  'malignant-hyperthermia': {
-    label: 'Malignant hyperthermia',
-    severity: 'critical'
-  },
-  'sux-apnoea': {
-    label: 'Suxamethonium apnoea',
-    severity: 'high'
-  },
-  'aspiration': {
-    label: 'Pulmonary aspiration',
-    severity: 'high'
-  },
-  'dental-injury': {
-    label: 'Dental injury',
-    severity: 'low'
-  },
-  'hypotension': {
-    label: 'Sustained intra-op hypotension',
-    severity: 'low'
-  },
-  'other': {
-    label: 'Other anaesthetic event',
-    severity: 'low'
-  }
+export const ANAESTHETIC_EVENTS = {
+  'failed-intubation': { label: 'Failed intubation', band: 'high-risk' },
+  awareness: { label: 'Awareness under anaesthesia', band: 'high-risk' },
+  anaphylaxis: { label: 'Anaphylaxis', band: 'high-risk' },
+  'malignant-hyperthermia': { label: 'Malignant hyperthermia', band: 'critical' },
+  'sux-apnoea': { label: 'Suxamethonium apnoea', band: 'high-risk' },
+  aspiration: { label: 'Pulmonary aspiration', band: 'high-risk' },
+  'cardiac-arrest': { label: 'Cardiac arrest', band: 'critical' },
+  'dental-injury': { label: 'Dental injury', band: 'complicated' },
+  hypotension: { label: 'Sustained intra-operative hypotension', band: 'complicated' },
+  other: { label: 'Other anaesthetic event', band: 'complicated' }
 };
 
-/** Compose anaesthetic-event FiredRules. */
-function applyAnaestheticEventRules(data) {
+/** The recorded event; one that is not on the list is treated as "other". */
+export function anaestheticEvent(d) {
+  const event = d.anaesthesia.anaestheticEvent;
+  if (event === '' || event === 'none') return null;
+  return ANAESTHETIC_EVENTS[event] ?? { label: event, band: 'complicated' };
+}
+
+export function applyAnaestheticEventRules(d) {
   const fired = [];
-  const event = data.anaesthesia.anaestheticEvent;
-  if (event && event !== 'none') {
-    const meta = ANAESTHETIC_EVENTS[event] || { label: event, severity: 'low' };
+  const event = anaestheticEvent(d);
+  if (event) {
     fired.push({
-      ruleId: `R-AE-${event}`,
+      ruleId: `R-AE-${d.anaesthesia.anaestheticEvent}`,
       instrument: 'anaesthetic-event',
-      grade: meta.severity,
+      grade: event.band === 'complicated' ? 'minor' : 'major',
+      band: event.band,
       category: 'anaesthetic-event',
-      description: meta.label
+      description: event.label
     });
   }
-
-  if (data.safety.intraOpArrest === 'yes') {
+  if (d.safety.intraOpArrest === 'yes') {
     fired.push({
       ruleId: 'R-AE-intra-op-arrest',
       instrument: 'anaesthetic-event',
-      grade: 'critical',
+      grade: 'major',
+      band: 'critical',
       category: 'anaesthetic-event',
       description: 'Intra-operative cardiac or respiratory arrest'
     });
   }
-
   return fired;
 }
-
-export { ANAESTHETIC_EVENTS, applyAnaestheticEventRules };

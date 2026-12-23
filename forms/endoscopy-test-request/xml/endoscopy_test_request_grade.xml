@@ -13,8 +13,8 @@
 <two_week_wait_eligible>true</two_week_wait_eligible>
 <two_week_wait_rationale></two_week_wait_rationale>
 <completeness_percent>1</completeness_percent>
-<glasgow_blatchford_score>5</glasgow_blatchford_score>
-<rockall_score>5</rockall_score>
+<bleeding_points>1</bleeding_points>
+<comorbidity_points>1</comorbidity_points>
 <risk_band>low</risk_band>
 <anticoagulant_action></anticoagulant_action>
 <recommendation>accept</recommendation>

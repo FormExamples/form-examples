@@ -43,6 +43,8 @@ function routineMonitoring(): BloodTestRequest {
   };
   d.triage.urgency = 'routine';
   d.triage.setting = 'gp-surgery';
+  d.safety.screenComplete = true;
+  d.preanalytical.specimenCollected = 'no';
   return d;
 }
 
@@ -84,6 +86,7 @@ function fastingViolation(): BloodTestRequest {
   };
   d.triage.urgency = 'routine';
   d.triage.setting = 'community';
+  d.safety.screenComplete = true;
   return d;
 }
 
@@ -126,6 +129,7 @@ function statCritical(): BloodTestRequest {
   };
   d.triage.urgency = 'stat';
   d.triage.setting = 'emergency';
+  d.safety.screenComplete = true;
   return d;
 }
 
@@ -151,6 +155,7 @@ function noTestSelected(): BloodTestRequest {
   };
   d.triage.urgency = 'routine';
   d.triage.setting = 'gp-surgery';
+  d.safety.screenComplete = true;
   return d;
 }
 

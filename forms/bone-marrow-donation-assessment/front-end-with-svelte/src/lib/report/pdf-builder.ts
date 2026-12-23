@@ -1,6 +1,13 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
-import { eligibilityLabel, riskLevelLabel, bmiCategory, calculateAge } from '#lib/engine/utils.js';
+import {
+  collectionMethodLabel,
+  eligibilityLabel,
+  hlaMatchLabel,
+  riskLevelText,
+  bmiCategory,
+  calculateAge
+} from '#lib/engine/utils.js';
 
 export function buildPdfDocument(
   data: AssessmentData,
@@ -21,7 +28,7 @@ export function buildPdfDocument(
       bold: true
     },
     footer: (currentPage: number, pageCount: number) => ({
-      text: `Page ${currentPage} of ${pageCount} | Generated ${new Date(result.timestamp).toLocaleString()}`,
+      text: `Page ${currentPage} of ${pageCount} | Generated ${new Date().toLocaleString()}`,
       alignment: 'center',
       margin: [0, 20, 0, 0],
       fontSize: 8,
@@ -36,12 +43,29 @@ export function buildPdfDocument(
         margin: [0, 0, 0, 4]
       },
       {
-        text: `${riskLevelLabel(result.overallRisk)} · HLA ${result.hlaMatchLevel} · ${result.collectionMethod}`,
+        text: `${riskLevelText(result.overallRisk, result.provisional)} · HLA ${hlaMatchLabel(result.hlaMatchLevel)} · ${collectionMethodLabel(result.collectionMethod)}`,
         fontSize: 12,
         alignment: 'center',
         color: '#4b5563',
         margin: [0, 0, 0, 20]
       },
+
+      ...(result.eligibility !== result.suggestedEligibility
+        ? [
+            {
+              text: `Assessor's decision. The findings suggest: ${eligibilityLabel(result.suggestedEligibility)}`,
+              margin: [0, 0, 0, 8] as [number, number, number, number]
+            }
+          ]
+        : []),
+      ...(result.missingItems.length > 0
+        ? [
+            {
+              text: `Missing or pending: ${result.missingItems.join(', ')}`,
+              margin: [0, 0, 0, 16] as [number, number, number, number]
+            }
+          ]
+        : []),
 
       sectionHeader('Donor Details'),
       {

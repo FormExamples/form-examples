@@ -215,6 +215,71 @@
           }
         ]
       }
+    },
+    {
+      "name": "normal-reading-symptom-question-blank",
+      "description": "Normal reading, but the breast symptom question and image adequacy are unanswered: eligibility and routine recall are withheld.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "breast-radiologist",
+          "reportedAt": "",
+          "screeningUnit": "City static unit",
+          "episodeType": "routine-recall"
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageYears": 58,
+          "lastScreenedDate": "",
+          "higherRiskSurveillance": "no"
+        },
+        "eligibility": {
+          "symptomatic": "",
+          "consentGiven": "yes"
+        },
+        "mammogram": {
+          "viewsTaken": "standard-four-view",
+          "imageAdequacy": ""
+        },
+        "reading": {
+          "firstReadOpinion": "normal",
+          "secondReadOpinion": "normal",
+          "arbitrationOutcome": "not-required",
+          "readingOutcome": "normal-routine-recall"
+        },
+        "assessment": {
+          "assessmentPerformed": "no",
+          "assessmentModalities": [],
+          "imagingClassification": null
+        },
+        "note": {
+          "clinicalContext": ""
+        }
+      },
+      "expected": {
+        "eligibilityStatus": "",
+        "readingOutcome": "normal-routine-recall",
+        "imagingClassification": null,
+        "screeningOutcome": "",
+        "outcomeBand": "incomplete",
+        "status": "incomplete",
+        "firedRules": [
+          {
+            "id": "R-ELIGIBILITY-01",
+            "category": "eligibility",
+            "description": "Eligibility status not derived: a required answer is missing"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-RECORD-001",
+            "category": "incomplete-record",
+            "priority": "low",
+            "description": "Required answers missing: breast symptom, image adequacy",
+            "suggestedAction": "Complete the record; a routine outcome is withheld until then."
+          }
+        ]
+      }
     }
   ]
 }

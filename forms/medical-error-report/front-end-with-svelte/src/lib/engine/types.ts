@@ -233,7 +233,8 @@ export interface AssessmentData {
 // Error grading types
 // ──────────────────────────────────────────────
 
-export type RiskLevel = 'low' | 'moderate' | 'high' | 'critical';
+/** '' while unanswered questions leave a low risk unproven. */
+export type RiskLevel = 'low' | 'moderate' | 'high' | 'critical' | '';
 
 export interface ErrorRule {
   id: string;
@@ -261,6 +262,8 @@ export interface GradingResult {
   whoSeverity: WHOSeverity;
   nccMerpCategory: NCCMERPCategory;
   overallRisk: RiskLevel;
+  /** True while an unanswered question could still raise the overall risk. */
+  provisional: boolean;
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
   timestamp: string;

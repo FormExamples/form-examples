@@ -107,6 +107,12 @@
     </div>
   </header>
 
+  <aside class="clinical-use-notice" aria-label="Important notice">
+    <strong>Example only. Not for clinical or official use.</strong>
+    Results have not been validated. Do not use them to make decisions, and do not
+    enter real patient or personal data.
+  </aside>
+
   <div class="filters">
     <label>Band
       <select id="filter-band">
@@ -115,6 +121,7 @@
         <option value="borderline">borderline</option>
         <option value="medium">medium</option>
         <option value="high">high</option>
+        <option value="incomplete">Incomplete</option>
       </select>
     </label>
     <label>Sector
@@ -155,33 +162,39 @@
     <tbody id="scorecard-body"></tbody>
   </table>
 
-  <script>
-    'use strict';
+  <script type="module">
+    import { MANIFESTO_KEYS, PRINCIPLE_KEYS, emptyScorecard, gradeScorecard } from './js/engine.js';
+    import { bandText, scoreText } from './js/utils.js';
 
     // Inline sample data — twelve representative scorecards spanning all
     // four bands. Substituted for the backend API call when running the
     // dashboard standalone.
     const SAMPLE = [
-      { id: 's-001', organizationName: 'NHS Acute Trust', sector: 'healthcare',         sizeBand: 'enterprise', respondentName: 'Asha Patel',        assessmentDate: '2026-04-12', scoreTotal: 14, manifestoSubtotal: 4, principlesSubtotal: 10, computedBand: 'high',       flags: [] },
-      { id: 's-002', organizationName: 'Ada Insurance',   sector: 'insurance',          sizeBand: 'large',      respondentName: 'Ben Okafor',        assessmentDate: '2026-04-15', scoreTotal: 12, manifestoSubtotal: 4, principlesSubtotal:  8, computedBand: 'high',       flags: [{ category: 'no-self-organization', priority: 'medium' }] },
-      { id: 's-003', organizationName: 'Pharos Pharma',   sector: 'pharmaceuticals',    sizeBand: 'enterprise', respondentName: 'Chiara Rossi',      assessmentDate: '2026-04-18', scoreTotal:  9, manifestoSubtotal: 3, principlesSubtotal:  6, computedBand: 'medium',     flags: [{ category: 'no-customer-contact', priority: 'high' }] },
-      { id: 's-004', organizationName: 'Helix Medtech',   sector: 'medtech',            sizeBand: 'medium',     respondentName: 'David Kim',         assessmentDate: '2026-04-19', scoreTotal:  8, manifestoSubtotal: 2, principlesSubtotal:  6, computedBand: 'medium',     flags: [] },
-      { id: 's-005', organizationName: 'Fjord Energy',    sector: 'energy',             sizeBand: 'large',      respondentName: 'Eira Jones',        assessmentDate: '2026-04-22', scoreTotal:  7, manifestoSubtotal: 2, principlesSubtotal:  5, computedBand: 'medium',     flags: [{ category: 'no-sustainable-budget', priority: 'medium' }] },
-      { id: 's-006', organizationName: 'Tenby Council',   sector: 'public-sector',      sizeBand: 'large',      respondentName: 'Ffion Davies',      assessmentDate: '2026-04-23', scoreTotal:  6, manifestoSubtotal: 2, principlesSubtotal:  4, computedBand: 'medium',     flags: [{ category: 'no-reflection-culture', priority: 'medium' }] },
-      { id: 's-007', organizationName: 'Mainline Retail', sector: 'retail',             sizeBand: 'enterprise', respondentName: 'Grace Hofstadter',  assessmentDate: '2026-04-24', scoreTotal:  5, manifestoSubtotal: 2, principlesSubtotal:  3, computedBand: 'borderline', flags: [{ category: 'no-self-organization', priority: 'medium' }, { category: 'no-reflection-culture', priority: 'medium' }] },
-      { id: 's-008', organizationName: 'Crescent Charity', sector: 'charity',            sizeBand: 'small',      respondentName: 'Hari Singh',        assessmentDate: '2026-04-25', scoreTotal:  4, manifestoSubtotal: 1, principlesSubtotal:  3, computedBand: 'low',        flags: [{ category: 'no-senior-leadership-buyin', priority: 'high' }] },
-      { id: 's-009', organizationName: 'Apex Logistics',  sector: 'logistics',          sizeBand: 'medium',     respondentName: 'Iris Larsson',      assessmentDate: '2026-04-26', scoreTotal:  3, manifestoSubtotal: 1, principlesSubtotal:  2, computedBand: 'low',        flags: [{ category: 'no-customer-contact', priority: 'high' }, { category: 'no-working-software', priority: 'high' }] },
-      { id: 's-010', organizationName: 'Lyceum School',   sector: 'education',          sizeBand: 'small',      respondentName: 'Joon Park',         assessmentDate: '2026-04-27', scoreTotal:  2, manifestoSubtotal: 0, principlesSubtotal:  2, computedBand: 'low',        flags: [{ category: 'no-senior-leadership-buyin', priority: 'high' }, { category: 'no-customer-contact', priority: 'high' }] },
-      { id: 's-011', organizationName: 'Gala Telecom',    sector: 'telecommunications', sizeBand: 'enterprise', respondentName: 'Kemi Adeyemi',      assessmentDate: '2026-04-28', scoreTotal: 11, manifestoSubtotal: 4, principlesSubtotal:  7, computedBand: 'high',       flags: [] },
-      { id: 's-012', organizationName: 'Northwood Bank',  sector: 'finance',            sizeBand: 'enterprise', respondentName: 'Lior Stein',        assessmentDate: '2026-04-29', scoreTotal: 10, manifestoSubtotal: 3, principlesSubtotal:  7, computedBand: 'medium',     flags: [{ category: 'no-self-organization', priority: 'medium' }] },
+      { id: 's-001', organizationName: 'NHS Acute Trust', sector: 'healthcare',         sizeBand: 'enterprise', respondentName: 'Asha Patel',        assessmentDate: '2026-04-12', no: 'p2 p5' },
+      { id: 's-002', organizationName: 'Ada Insurance',   sector: 'insurance',          sizeBand: 'large',      respondentName: 'Ben Okafor',        assessmentDate: '2026-04-15', no: 'p11 p2 p5 p9' },
+      { id: 's-003', organizationName: 'Pharos Pharma',   sector: 'pharmaceuticals',    sizeBand: 'enterprise', respondentName: 'Chiara Rossi',      assessmentDate: '2026-04-18', no: 'm3 p1 p2 p4 p5 p6 p9' },
+      { id: 's-004', organizationName: 'Helix Medtech',   sector: 'medtech',            sizeBand: 'medium',     respondentName: 'David Kim',         assessmentDate: '2026-04-19', no: 'm2 m3 p2 p3 p4 p5 p6 p9' },
+      { id: 's-005', organizationName: 'Fjord Energy',    sector: 'energy',             sizeBand: 'large',      respondentName: 'Eira Jones',        assessmentDate: '2026-04-22', no: 'm2 m3 p2 p3 p4 p5 p6 p8 p9' },
+      { id: 's-006', organizationName: 'Tenby Council',   sector: 'public-sector',      sizeBand: 'large',      respondentName: 'Ffion Davies',      assessmentDate: '2026-04-23', no: 'm2 m3 p2 p3 p4 p5 p6 p9 p10 p12' },
+      { id: 's-007', organizationName: 'Mainline Retail', sector: 'retail',             sizeBand: 'enterprise', respondentName: 'Grace Hofstadter',  assessmentDate: '2026-04-24', no: 'm2 m3 p2 p3 p4 p5 p6 p9 p10 p11 p12' },
+      { id: 's-008', organizationName: 'Crescent Charity', sector: 'charity',            sizeBand: 'small',      respondentName: 'Hari Singh',        assessmentDate: '2026-04-25', no: 'm2 m3 m4 p2 p3 p4 p5 p6 p9 p10 p11 p12' },
+      { id: 's-009', organizationName: 'Apex Logistics',  sector: 'logistics',          sizeBand: 'medium',     respondentName: 'Iris Larsson',      assessmentDate: '2026-04-26', no: 'm1 m2 m3 p1 p2 p3 p4 p5 p6 p7 p9 p10 p11' },
+      { id: 's-010', organizationName: 'Lyceum School',   sector: 'education',          sizeBand: 'small',      respondentName: 'Joon Park',         assessmentDate: '2026-04-27', no: 'm1 m2 m3 m4 p1 p2 p3 p4 p5 p6 p7 p9 p10 p11' },
+      { id: 's-011', organizationName: 'Gala Telecom',    sector: 'telecommunications', sizeBand: 'enterprise', respondentName: 'Kemi Adeyemi',      assessmentDate: '2026-04-28', no: 'p2 p3 p5 p6 p9' },
+      { id: 's-012', organizationName: 'Northwood Bank',  sector: 'finance',            sizeBand: 'enterprise', respondentName: 'Lior Stein',        assessmentDate: '2026-04-29', no: 'm3 p2 p3 p5 p6 p11' },
+      { id: 's-013', organizationName: 'Harbour Media',   sector: 'media',              sizeBand: 'small',      respondentName: 'Mina Okoro',        assessmentDate: '2026-04-30', no: 'm3 p9', blank: 'p4 p5 p6 p7 p8 p10 p11 p12' },
     ];
 
-    const RECOMMENDATION = {
-      low:        "do-not-hire-yet",
-      borderline: "do-homework-first",
-      medium:     "do-homework-first",
-      high:       "trial-engagement",
-    };
+    // The items not listed as "no" or "blank" are "yes".
+    function grade(row) {
+      const data = emptyScorecard();
+      const no = row.no.split(' ');
+      const blank = (row.blank || '').split(' ');
+      const answer = (key) => (blank.includes(key) ? null : !no.includes(key));
+      for (const key of MANIFESTO_KEYS) data.manifesto[key].done = answer(key);
+      for (const key of PRINCIPLE_KEYS) data.principles[key].done = answer(key);
+      return gradeScorecard(data);
+    }
 
     const tableBody = document.getElementById('scorecard-body');
     const sectorFilter = document.getElementById('filter-sector');
@@ -203,11 +216,18 @@
     }
 
     function annotate(row) {
+      const g = grade(row);
       return {
         ...row,
-        flagsCount: row.flags.length,
-        band: row.computedBand,
-        recommendation: RECOMMENDATION[row.computedBand] || '',
+        scoreTotal: g.scoreTotal,
+        scoreText: scoreText(g.scoreTotal, g.missingItems),
+        manifestoSubtotal: g.manifestoSubtotal,
+        principlesSubtotal: g.principlesSubtotal,
+        flags: g.additionalFlags,
+        flagsCount: g.additionalFlags.length,
+        band: g.computedBand || 'incomplete',
+        bandText: bandText(g.computedBand, g.provisional),
+        recommendation: g.recommendation || '—',
       };
     }
 
@@ -244,10 +264,10 @@
           <td>${escape(r.sizeBand)}</td>
           <td>${escape(r.respondentName)}</td>
           <td>${escape(r.assessmentDate)}</td>
-          <td class="num">${r.scoreTotal} / 16</td>
+          <td class="num">${escape(r.scoreText)} / 16</td>
           <td class="num">${r.manifestoSubtotal} / 4</td>
           <td class="num">${r.principlesSubtotal} / 12</td>
-          <td><span class="band band-${r.band}">${r.band}</span></td>
+          <td><span class="band band-${r.band}">${escape(r.bandText)}</span></td>
           <td class="num"><span class="flag-pill ${r.flagsCount === 0 ? 'zero' : ''}">${r.flagsCount}</span></td>
           <td>${escape(r.recommendation)}</td>`;
         tr.addEventListener('click', () => toggleRowDetails(tr, r));

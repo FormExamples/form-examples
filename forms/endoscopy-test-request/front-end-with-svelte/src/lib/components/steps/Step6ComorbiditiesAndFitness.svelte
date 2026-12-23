@@ -82,4 +82,16 @@
       <label><CheckboxInput label="Neutropenia" bind:checked={d.neutropenia} /> Neutropenia</label>
     </CheckboxGroup>
   </Field>
+
+  <Field label="Questions asked">
+    <CheckboxGroup label="Questions asked">
+      <label>
+        <CheckboxInput
+          label="All red-flag, medicine and condition questions asked: anything not ticked does not apply"
+          bind:checked={d.screenComplete}
+        />
+        All red-flag, medicine and condition questions asked: anything not ticked does not apply
+      </label>
+    </CheckboxGroup>
+  </Field>
 </Fieldset>

@@ -8,7 +8,7 @@ export type AlcoholFrequency = 'none' | 'occasional' | 'moderate' | 'heavy' | ''
 export type SmokingStatus = 'current' | 'ex' | 'never' | '';
 export type BristolStoolType = '1' | '2' | '3' | '4' | '5' | '6' | '7' | '';
 export type PainCharacter = 'cramping' | 'burning' | 'sharp' | 'dull' | 'colicky' | '';
-export type PainFrequency = 'constant' | 'intermittent' | 'episodic' | '';
+export type PainFrequency = 'none' | 'constant' | 'intermittent' | 'episodic' | '';
 export type AbdominalLocation =
   | 'epigastric'
   | 'right-upper-quadrant'
@@ -193,8 +193,13 @@ export interface AdditionalFlag {
 }
 
 export interface GradingResult {
-  severityScore: number;
-  severityLevel: SeverityLevel;
+  /** `null` until every scored question is answered. */
+  severityScore: number | null;
+  partialScore: number;
+  /** `''` when withheld. */
+  severityLevel: SeverityLevel | '';
+  /** The level is a minimum, because questions are unanswered. */
+  provisional: boolean;
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
   timestamp: string;

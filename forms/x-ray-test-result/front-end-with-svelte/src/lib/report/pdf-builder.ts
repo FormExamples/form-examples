@@ -22,6 +22,8 @@ export function buildPdfDocument(data: XRayResult, result: GradingResult): TDocu
           ? '#d97706'
           : '#4b5563';
 
+  const incomplete = result.flags.find((f) => f.flagId === 'F-INCOMPLETE-REPORT-001');
+
   return {
     pageSize: 'A4',
     pageMargins: [40, 60, 40, 60],
@@ -64,6 +66,16 @@ export function buildPdfDocument(data: XRayResult, result: GradingResult): TDocu
         margin: [0, 0, 0, 16] as Margin
       },
 
+      ...(incomplete
+        ? [
+            {
+              text: `${incomplete.description} Any result shown is provisional ("at least").`,
+              bold: true,
+              margin: [0, 0, 0, 16] as Margin
+            }
+          ]
+        : []),
+
       // Four-axis interpretation grade
       sectionHeader('Interpretation grade (four axes)'),
       {
@@ -85,8 +97,8 @@ export function buildPdfDocument(data: XRayResult, result: GradingResult): TDocu
               field('D. Follow-up urgency', followUpUrgencyLabel(result.followUpUrgency))
             ],
             [
-              field('Target timeframe', result.targetTimeframe || 'N/A'),
-              field('Recommendation', result.recommendation || 'N/A')
+              field('Target timeframe', result.targetTimeframe || 'Incomplete'),
+              field('Recommendation', result.recommendation || 'Incomplete')
             ]
           ]
         },
@@ -94,7 +106,7 @@ export function buildPdfDocument(data: XRayResult, result: GradingResult): TDocu
         margin: [0, 0, 0, 8] as Margin
       },
       {
-        text: `Recommended action: ${result.recommendedAction || 'N/A'}`,
+        text: `Recommended action: ${result.recommendedAction || 'Incomplete'}`,
         margin: [0, 0, 0, 16] as Margin
       },
 

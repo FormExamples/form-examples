@@ -226,7 +226,7 @@ export const matB1Rules: ValidationRule[] = [
   {
     id: 'MATB1-DOC-001',
     category: 'completeness',
-    priority: 'urgent',
+    priority: 'critical',
     description: 'Unique certificate number must be recorded.',
     evaluate: (d) => !isFilled(d.issuer.certificateNumber),
     message:

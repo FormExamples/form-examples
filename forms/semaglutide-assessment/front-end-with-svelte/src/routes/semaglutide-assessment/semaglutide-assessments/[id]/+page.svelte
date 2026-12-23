@@ -62,6 +62,7 @@
     }
     const {
       eligibilityStatus,
+      provisional,
       bmi,
       bmiCategoryLabel,
       absoluteContraindications,
@@ -69,6 +70,7 @@
     } = evaluateEligibility(assessment.data);
     assessment.result = {
       eligibilityStatus,
+      provisional,
       bmi,
       bmiCategory: bmiCategoryLabel,
       absoluteContraindications,

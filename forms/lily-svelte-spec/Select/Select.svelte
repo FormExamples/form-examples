@@ -9,7 +9,7 @@
     // Props:
     //   className — string, optional. CSS class name.
     //   label — string, optional when a visible <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). Accessible name via aria-label.
-    //   value — string, bindable. Omit to use the native option selection.
+    //   value — string, default "". Currently selected value; bindable with bind:value.
     //   required — boolean, default false. Whether the select is required for form submission.
     //   disabled — boolean, default false. Whether the select is disabled.
     //   children — Snippet, required. <option> elements to render inside the select.
@@ -58,15 +58,14 @@
     // References:
     //   - MDN select element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select
 
-    import { untrack, type Snippet } from "svelte";
-    import { syncIsolatedReset } from "../Form/isolated-reset";
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
+    import type { Snippet } from "svelte";
 
     let {
         class: className = "",
         label,
-        value = $bindable(),
+        value = $bindable(""),
         required = false,
         disabled = false,
         children,
@@ -90,15 +89,6 @@
     // A <label for> or a wrapping <label> names it too: element.labels finds both (tasks.md P85-T24).
     let element: HTMLSelectElement | undefined = $state();
 
-    // Leave the options' selected attributes alone when the consumer omits value.
-    const defaults = untrack(() => (value === undefined ? {} : { defaultValue: value }));
-
-    $effect(() => {
-        if (element)
-            return syncIsolatedReset(element, (field) => (value = field.value), restProps.form)
-                ?.destroy;
-    });
-
     $effect(() =>
         warnMissingName(
             "Select",
@@ -116,7 +106,6 @@
     bind:this={element}
     aria-label={label || undefined}
     bind:value
-    {...defaults}
     {required}
     {disabled}
     {...restProps}

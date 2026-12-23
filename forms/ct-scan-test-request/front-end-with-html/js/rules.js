@@ -46,13 +46,13 @@ const INDICATION_REGION_MAP = {
 function scoreAppropriateness(indication, bodyRegion) {
   if (!indication || !bodyRegion) {
     return {
-      score: 5,
-      band: 'may-be-appropriate',
+      score: null,
+      band: '',
       firedRule: {
         ruleId: 'R-APPROP-UNSPECIFIED',
         axis: 'appropriateness',
         category: indication || 'unspecified',
-        description: 'Indication or body region not yet specified — provisional appropriateness.'
+        description: 'Indication or body region not yet specified — appropriateness not scored.'
       }
     };
   }

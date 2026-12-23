@@ -34,6 +34,9 @@ pub struct Model {
     pub clinical_note: String,
     pub patient_id: Uuid,
     pub clinician_id: Option<Uuid>,
+    pub recent_weight_loss: String,
+    pub weight_loss_amount: String,
+    pub eating_poorly: String,
 }
 
 impl Model {

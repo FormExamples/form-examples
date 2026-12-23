@@ -1,7 +1,7 @@
 import { calculateCOPM } from './copm-grader.js';
 import { copmActivities, copmImportanceOptions, copmSatisfactionOptions, copmScoreOptions, difficultyOptions } from './copm-rules.js';
 import { detectAdditionalFlags } from './flagged-issues.js';
-import { copmCategoryClass, copmPerformanceCategory, difficultyLabel, emptyAssessment } from './types.js';
+import { copmCategoryClass, copmScoreText, difficultyLabel, emptyAssessment } from './types.js';
 
 // Occupational Therapy Assessment - patient wizard (vanilla JavaScript,
 // no build).
@@ -996,17 +996,17 @@ function renderReport() {
 
     <h3>COPM Performance Score</h3>
     <p class="copm-summary">
-      <span class="copm-score-badge ${perfClass}">${performanceScore} / 10</span>
+      <span class="copm-score-badge ${perfClass}">${copmScoreText(performanceScore)}</span>
       <span class="copm-category">${esc(performanceCategoryLabel)}</span>
     </p>
-    <p class="muted">Based on ${answeredPerformanceCount} of 5 performance activities rated.</p>
+    <p class="muted">Based on ${answeredPerformanceCount} rated activities.</p>
 
     <h3>COPM Satisfaction Score</h3>
     <p class="copm-summary">
-      <span class="copm-score-badge ${satClass}">${satisfactionScore} / 10</span>
+      <span class="copm-score-badge ${satClass}">${copmScoreText(satisfactionScore)}</span>
       <span class="copm-category">${esc(satisfactionCategoryLabel)}</span>
     </p>
-    <p class="muted">Based on ${answeredSatisfactionCount} of 5 satisfaction activities rated.</p>
+    <p class="muted">Based on ${answeredSatisfactionCount} rated activities.</p>
 
     <h3>Per-activity scores</h3>
     ${firedTable}

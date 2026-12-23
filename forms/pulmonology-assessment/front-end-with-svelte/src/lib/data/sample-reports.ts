@@ -1,4 +1,4 @@
-import type { AssessmentData, GoldStage, AbcdGroup } from '#lib/engine/types.js';
+import type { AssessmentData, GoldStage, GoldStatus, AbcdGroup } from '#lib/engine/types.js';
 import { gradeAssessment } from '#lib/engine/gold-grader.js';
 import { createDefaultAssessment } from '#lib/stores/assessment.svelte.js';
 
@@ -15,8 +15,9 @@ export interface DashboardRow {
   id: string;
   patientName: string;
   assessedDate: string;
-  goldStage: GoldStage;
-  abcdGroup: AbcdGroup;
+  goldStatus: GoldStatus;
+  goldStage: GoldStage | null;
+  abcdGroup: AbcdGroup | '';
   fev1Predicted: number | null;
   smokerFlag: boolean;
   oxygenFlag: boolean;
@@ -318,6 +319,35 @@ function goldIV(): AssessmentData {
   return d;
 }
 
+/** Normal airflow ratio: not COPD, however severe the symptoms. */
+function notCopd(): AssessmentData {
+  const d = goldI();
+  d.demographics = { ...d.demographics, firstName: 'Aisha', lastName: 'Rahman', sex: 'female' };
+  d.spirometry = {
+    ...d.spirometry,
+    fev1: 2.6,
+    fvc: 3.2,
+    fev1FvcRatio: 0.81,
+    fev1PercentPredicted: 92
+  };
+  d.symptomAssessment = { ...d.symptomAssessment, catScore: 18, mmrcDyspnoea: '2' };
+  return d;
+}
+
+/** Spirometry not done yet: no GOLD grade. */
+function noSpirometry(): AssessmentData {
+  const d = goldII();
+  d.demographics = { ...d.demographics, firstName: 'Tomasz', lastName: 'Nowak', sex: 'male' };
+  d.spirometry = {
+    ...d.spirometry,
+    fev1: null,
+    fvc: null,
+    fev1FvcRatio: null,
+    fev1PercentPredicted: null
+  };
+  return d;
+}
+
 /** The sample assessments, keyed by stable id (used to seed the wizard). */
 export const sampleAssessments: SampleAssessment[] = [
   { id: 'PA-2026-0001', patientName: 'Smith, John', assessedDate: '2026-06-10', data: goldI() },
@@ -328,7 +358,19 @@ export const sampleAssessments: SampleAssessment[] = [
     assessedDate: '2026-06-15',
     data: goldIII()
   },
-  { id: 'PA-2026-0004', patientName: 'Williams, David', assessedDate: '2026-06-18', data: goldIV() }
+  {
+    id: 'PA-2026-0004',
+    patientName: 'Williams, David',
+    assessedDate: '2026-06-18',
+    data: goldIV()
+  },
+  { id: 'PA-2026-0005', patientName: 'Rahman, Aisha', assessedDate: '2026-06-20', data: notCopd() },
+  {
+    id: 'PA-2026-0006',
+    patientName: 'Nowak, Tomasz',
+    assessedDate: '2026-06-22',
+    data: noSpirometry()
+  }
 ];
 
 /** Dashboard rows derived by running the shared engine over each sample. */
@@ -338,6 +380,7 @@ export const sampleAssessmentRows: DashboardRow[] = sampleAssessments.map((s) =>
     id: s.id,
     patientName: s.patientName,
     assessedDate: s.assessedDate,
+    goldStatus: g.goldStatus,
     goldStage: g.goldStage,
     abcdGroup: g.abcdGroup,
     fev1Predicted: s.data.spirometry.fev1PercentPredicted,

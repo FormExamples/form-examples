@@ -43,6 +43,7 @@ function emptyRequest() {
       symptomDizziness: false,
       currentlySymptomatic: false,
       suspectedAcs: false,
+      screenComplete: false,
       knownArrhythmia: ''
     },
     medications: {

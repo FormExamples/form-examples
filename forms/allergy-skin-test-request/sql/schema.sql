@@ -266,6 +266,7 @@ CREATE TABLE allergy_skin_test_request.allergy_skin_test_request (
     on_antihistamines BOOLEAN NOT NULL DEFAULT FALSE,
     on_beta_blocker BOOLEAN NOT NULL DEFAULT FALSE,
     current_skin_disease BOOLEAN NOT NULL DEFAULT FALSE,
+    screen_complete BOOLEAN NOT NULL DEFAULT FALSE,
 
     -- Requester / triage
     urgency VARCHAR(15) NOT NULL DEFAULT 'routine'
@@ -343,6 +344,8 @@ COMMENT ON COLUMN allergy_skin_test_request.allergy_skin_test_request.on_beta_bl
     'Whether the patient is taking a beta-blocker (impairs adrenaline response in anaphylaxis).';
 COMMENT ON COLUMN allergy_skin_test_request.allergy_skin_test_request.current_skin_disease IS
     'Whether the patient has active skin disease at the test site (e.g. eczema, dermographism).';
+COMMENT ON COLUMN allergy_skin_test_request.allergy_skin_test_request.screen_complete IS
+    'Every question behind the validity and safety band was asked; unticked ones do not apply.';
 COMMENT ON COLUMN allergy_skin_test_request.allergy_skin_test_request.urgency IS
     'Requested triage urgency: routine, urgent.';
 COMMENT ON COLUMN allergy_skin_test_request.allergy_skin_test_request.supervising_consultant IS
@@ -453,7 +456,7 @@ CREATE TABLE allergy_skin_test_request.allergy_skin_test_request_grade_rule (
 
     allergy_skin_test_request_grade_id UUID NOT NULL
         REFERENCES allergy_skin_test_request.allergy_skin_test_request_grade(id) ON DELETE CASCADE,
-    rule_id VARCHAR(40) NOT NULL,
+    rule_id VARCHAR(80) NOT NULL,
     axis VARCHAR(20) NOT NULL DEFAULT ''
         CHECK (axis IN ('appropriateness', 'validity', 'completeness', 'triage', '')),
     category VARCHAR(50) NOT NULL DEFAULT '',

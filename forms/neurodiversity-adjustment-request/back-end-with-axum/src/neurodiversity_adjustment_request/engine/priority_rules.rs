@@ -51,7 +51,7 @@ pub fn grade_priority(r: &NeurodiversityAdjustmentRequest) -> Priority {
             FiredRule::new(
                 "R-PRIORITY-ABSENCE-RISK",
                 "priority",
-                "absence-risk",
+                "escalation",
                 "Absence / burnout risk — respond urgently and without unreasonable delay.",
             ),
         ));
@@ -62,7 +62,7 @@ pub fn grade_priority(r: &NeurodiversityAdjustmentRequest) -> Priority {
             FiredRule::new(
                 "R-PRIORITY-SEVERE",
                 "priority",
-                "severe",
+                "escalation",
                 "Severe impact — respond urgently.",
             ),
         ));
@@ -73,7 +73,7 @@ pub fn grade_priority(r: &NeurodiversityAdjustmentRequest) -> Priority {
             FiredRule::new(
                 "R-PRIORITY-HIGH",
                 "priority",
-                "high",
+                "escalation",
                 "High impact — respond soon.",
             ),
         ));
@@ -84,7 +84,7 @@ pub fn grade_priority(r: &NeurodiversityAdjustmentRequest) -> Priority {
             FiredRule::new(
                 "R-PRIORITY-BURNOUT",
                 "priority",
-                "burnout",
+                "escalation",
                 "Burnout difficulty — respond soon.",
             ),
         ));

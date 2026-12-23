@@ -413,6 +413,12 @@ components:
         suspected_active_tuberculosis:
           type: boolean
           description: Whether active tuberculosis is suspected (infection-control contraindication for shared equipment).
+        haemoptysis:
+          type: boolean
+          description: Whether the patient has haemoptysis (coughing up blood).
+        screen_complete:
+          type: boolean
+          description: Every question behind the contraindication band was asked; unticked ones do not apply.
         urgency:
           type: string
           enum:
@@ -452,6 +458,8 @@ components:
         - recent_respiratory_infection
         - recent_mi_or_eye_abdominal_surgery
         - suspected_active_tuberculosis
+        - haemoptysis
+        - screen_complete
         - urgency
         - supervising_consultant
         - requester_contact

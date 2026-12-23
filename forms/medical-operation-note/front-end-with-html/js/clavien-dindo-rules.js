@@ -1,36 +1,48 @@
-// Clavien-Dindo classification rules. Mirrors the SvelteKit
-// `src/lib/engine/clavien-dindo-rules.ts`. Pure functions.
-//
-// The lead surgeon selects the Clavien-Dindo grade directly (step 10);
-// this catalogue surfaces it as a FiredRule so the composite-grader can
-// fold it into the overall risk band.
-
-const CLAVIEN_DINDO_DESCRIPTIONS = {
-  '0':    'No deviation from normal post-operative course',
-  'I':    'Any deviation managed without pharmacological / surgical / endoscopic / radiological intervention',
-  'II':   'Pharmacological intervention required (including transfusion / TPN)',
-  'IIIa': 'Intervention required, NOT under general anaesthesia',
-  'IIIb': 'Intervention required, UNDER general anaesthesia',
-  'IVa':  'Life-threatening — single-organ dysfunction',
-  'IVb':  'Life-threatening — multi-organ dysfunction',
-  'V':    'Death of the patient'
+/** Dindo D, Demartines N, Clavien PA. Ann Surg 2004;240(2):205-213. */
+export const CLAVIEN_DINDO = {
+  0: { band: 'routine', description: 'No complication' },
+  I: {
+    band: 'complicated',
+    description:
+      'Deviation from the normal course needing at most simple drugs such as antiemetics or analgesics'
+  },
+  II: {
+    band: 'complicated',
+    description: 'Drug treatment required, including blood transfusion and parenteral nutrition'
+  },
+  IIIa: { band: 'high-risk', description: 'Intervention not under general anaesthesia' },
+  IIIb: { band: 'high-risk', description: 'Intervention under general anaesthesia' },
+  IVa: { band: 'critical', description: 'Life-threatening: single-organ dysfunction' },
+  IVb: { band: 'critical', description: 'Life-threatening: multi-organ dysfunction' },
+  V: { band: 'critical', description: 'Death of the patient' }
 };
 
-/**
- * Surface the Clavien-Dindo grade (if any) as a fired rule. The grade
- * itself drives the composite risk via `clavienToCompositeRisk`.
- */
-function applyClavienDindoRules(data) {
-  const grade = data.safety.clavienDindoGrade;
-  if (!grade) return [];
-  const description = CLAVIEN_DINDO_DESCRIPTIONS[grade] || `Clavien-Dindo ${grade}`;
-  return [{
-    ruleId: `R-CD-${grade}`,
-    instrument: 'clavien-dindo',
-    grade,
-    category: 'complication',
-    description
-  }];
+/** The recorded grade; a complication with no grade is at least "complicated". */
+export function applyClavienDindoRules(d) {
+  const grade = d.safety.clavienDindoGrade;
+  if (grade !== '' && grade !== '0') {
+    return [
+      {
+        ruleId: `R-CD-${grade}`,
+        instrument: 'clavien-dindo',
+        grade,
+        band: CLAVIEN_DINDO[grade].band,
+        category: 'complication',
+        description: `Clavien–Dindo ${grade}: ${CLAVIEN_DINDO[grade].description}`
+      }
+    ];
+  }
+  if (d.safety.intraOpComplication === 'yes') {
+    return [
+      {
+        ruleId: 'R-CD-ungraded',
+        instrument: 'clavien-dindo',
+        grade: 'ungraded',
+        band: 'complicated',
+        category: 'complication',
+        description: 'Intra-operative complication with no Clavien–Dindo grade'
+      }
+    ];
+  }
+  return [];
 }
-
-export { CLAVIEN_DINDO_DESCRIPTIONS, applyClavienDindoRules };

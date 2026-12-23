@@ -53,7 +53,8 @@ export function createDefaultRequest(): BronchoscopyRequest {
       oxygenDependent: false,
       asaGrade: '',
       sedation: '',
-      haemodynamicallyUnstable: false
+      haemodynamicallyUnstable: false,
+      screenComplete: false
     },
     triage: {
       urgency: '',

@@ -8,7 +8,7 @@ CREATE TABLE toxicology_test_request.toxicology_test_request_grade_rule (
 
     toxicology_test_request_grade_id UUID NOT NULL
         REFERENCES toxicology_test_request.toxicology_test_request_grade(id) ON DELETE CASCADE,
-    rule_id VARCHAR(40) NOT NULL,
+    rule_id VARCHAR(80) NOT NULL,
     axis VARCHAR(20) NOT NULL DEFAULT ''
         CHECK (axis IN ('appropriateness', 'timing', 'completeness', 'triage', '')),
     category VARCHAR(50) NOT NULL DEFAULT '',

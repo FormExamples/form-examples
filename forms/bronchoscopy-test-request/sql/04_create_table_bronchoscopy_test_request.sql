@@ -45,6 +45,8 @@ CREATE TABLE bronchoscopy_test_request.bronchoscopy_test_request (
         CHECK (asa_grade IN ('I', 'II', 'III', 'IV', 'V', '')),
     sedation VARCHAR(15) NOT NULL DEFAULT ''
         CHECK (sedation IN ('conscious', 'deep', 'general', '')),
+    haemodynamically_unstable BOOLEAN NOT NULL DEFAULT FALSE,
+    screen_complete BOOLEAN NOT NULL DEFAULT FALSE,
 
     -- Requester / triage
     urgency VARCHAR(15) NOT NULL DEFAULT 'routine'
@@ -122,6 +124,10 @@ COMMENT ON COLUMN bronchoscopy_test_request.bronchoscopy_test_request.asa_grade 
     'American Society of Anesthesiologists physical status grade: I, II, III, IV, V.';
 COMMENT ON COLUMN bronchoscopy_test_request.bronchoscopy_test_request.sedation IS
     'Planned sedation level: conscious, deep, general.';
+COMMENT ON COLUMN bronchoscopy_test_request.bronchoscopy_test_request.haemodynamically_unstable IS
+    'Whether the patient is haemodynamically unstable.';
+COMMENT ON COLUMN bronchoscopy_test_request.bronchoscopy_test_request.screen_complete IS
+    'Every question behind the pre-procedure risk band was asked; unticked ones do not apply.';
 COMMENT ON COLUMN bronchoscopy_test_request.bronchoscopy_test_request.urgency IS
     'Requested triage urgency: routine, urgent, two-week-wait, emergency.';
 COMMENT ON COLUMN bronchoscopy_test_request.bronchoscopy_test_request.supervising_consultant IS

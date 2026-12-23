@@ -12,7 +12,7 @@
     (value: unknown, row: DataGridRow): string =>
       value === null || value === undefined || value === '' ? '' : template(value as T, row);
   import { sampleAssessmentRows } from '#lib/data/sample-reports.js';
-  import { clearanceLabel } from '#lib/engine/utils.js';
+  import { clearanceDisplay } from '#lib/engine/utils.js';
 
   let clearanceFilter = $state('');
   let contactFilter = $state('');
@@ -49,7 +49,7 @@
       id: 'clearance',
       header: 'Clearance',
       sortable: true,
-      format: fmt((v: string) => clearanceLabel(v as never))
+      format: (v) => clearanceDisplay({ clearance: v as never, provisional: false })
     },
     {
       id: 'concussionFlag',

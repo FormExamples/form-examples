@@ -107,7 +107,7 @@ The status is **not** overridable. It is a mechanical property of the record.
 
 ## 5. Acuity engine
 
-Max-band over the rules below. Default `stable`. Bands order
+Max-band over the rules below. `stable` needs every scored item (§5.3). Bands order
 `stable < watch < escalate < critical`.
 
 ### 5.1 NEWS2
@@ -147,7 +147,45 @@ RCP scale-2 table when selected.
 | `A-CRITICAL-CARE` | `criticalCareReferral == 'yes'` | critical |
 | `A-ORGAN-SUPPORT` | `newOrganSupport != ''` and `!= 'none'` | critical |
 
-### 5.3 Override
+Without a total, the sum of the recorded parameters is the lowest NEWS2 can be. The
+medium, high, and critical rules use it, and their text says "NEWS2 at least N".
+`A-NEWS2-SINGLE-3` needs only the one parameter: the RCP asks for an urgent ward review
+on a single 3 whatever the aggregate is. `A-NEWS2-LOW` needs a total, and does not fire
+when `news2Applicable == 'no'`.
+
+The parameter table and the 5, 7, and single-3 thresholds are from the Royal College of
+Physicians,
+[*National Early Warning Score (NEWS) 2*](https://www.rcp.ac.uk/media/a4ibkkbf/news2-final-report_0_0.pdf)
+(2017). `A-NEWS2-CRITICAL` at 9 is this form's own.
+
+### 5.3 Unanswered questions
+
+The rule is the fleet's
+[`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md). An item is
+missing when:
+
+| Item | Missing when |
+| --- | --- |
+| NEWS2 total | none entered, and a parameter is blank |
+| NEWS2 trend | blank ("unknown" is an answer) |
+| NEWS2 (recorded as not applicable) | `news2Applicable == 'no'`; replaces the two rows above |
+| whether each investigation result is abnormal | a row has a result date or summary, and `abnormal` is blank |
+| new oxygen requirement, new confusion, sepsis screen, arrest call, critical-care referral, new organ support | blank ("none" and "not done" are answers) |
+| level of consciousness (ACVPU) | `newConfusion == 'yes'` and `acvpu` is blank |
+
+- While an item is missing, a computed band of `stable` is withheld: `computedAcuityBand`
+  is `''`, shown as "Incomplete".
+- `watch` and `escalate` stand, with `acuityProvisional` true, shown as "At least Watch".
+  `critical` is final.
+- `F-ACUITY-INCOMPLETE-001` (§6) names the missing items, unless the computed band is
+  `critical`. An override does not remove it.
+- When NEWS2 does not apply to the patient, only the author can set `stable`, by an
+  override with a reason.
+
+Worked example: a respiratory rate of 26 with nothing else recorded scores 3. NEWS2 is at
+least 3, `A-NEWS2-SINGLE-3` fires, and the band is "At least Watch".
+
+### 5.4 Override
 
 The author may set `authorOverrideAcuity` with `authorOverrideReason`. The
 computed band is retained in `computed_acuity_band`; the final band is stored in
@@ -173,6 +211,7 @@ action. Flags fire independently of both grades.
 | `no-capacity-assessment` | `consentStatus` in (`lacks-capacity`, `best-interests`) and `capacityAssessed != 'yes'` | medium |
 | `long-stay-no-discharge-plan` | `lengthOfStayDays > 7` and `estimatedDischargeDate == null` | low |
 | `incomplete-entry` | any required component absent | low |
+| `other` (`F-ACUITY-INCOMPLETE-001`) | an item the acuity band needs is not recorded (§5.3), and the computed band is not critical | medium |
 
 ## 7. Field conventions
 

@@ -15,7 +15,7 @@
       id="referringClinician"
       label="Referring clinician"
       placeholder="e.g. Dr Sarah Owen"
-      bind:value={d.referringClinician}
+      bind:value={d.clinician.clinicianName}
       required
     />
   </Field>
@@ -25,7 +25,7 @@
       id="referrerRole"
       label="Role"
       placeholder="e.g. GP, hospital doctor, specialist nurse"
-      bind:value={d.referrerRole}
+      bind:value={d.clinician.clinicianRole}
     />
   </Field>
 
@@ -34,7 +34,7 @@
       id="registrationBody"
       label="Registration body"
       placeholder="e.g. GMC, NMC"
-      bind:value={d.registrationBody}
+      bind:value={d.clinician.registrationBody}
     />
   </Field>
 
@@ -43,7 +43,7 @@
       id="registrationNumber"
       label="Registration number"
       placeholder="e.g. 7012345"
-      bind:value={d.registrationNumber}
+      bind:value={d.clinician.registrationNumber}
     />
   </Field>
 
@@ -56,7 +56,7 @@
       id="supervisingConsultant"
       aria-describedby="supervisingConsultant-desc"
       label="Supervising consultant"
-      bind:value={d.supervisingConsultant}
+      bind:value={d.clinician.supervisingConsultant}
     />
   </Field>
 
@@ -66,11 +66,11 @@
       aria-describedby="requesterContact-desc"
       label="Referrer contact"
       placeholder="e.g. email or bleep"
-      bind:value={d.requesterContact}
+      bind:value={d.clinician.requesterContact}
     />
   </Field>
 
   <Field label="Referral date" inputId="referralDate">
-    <DateInput id="referralDate" label="Referral date" bind:value={d.referralDate} />
+    <DateInput id="referralDate" label="Referral date" bind:value={d.clinician.referralDate} />
   </Field>
 </Fieldset>

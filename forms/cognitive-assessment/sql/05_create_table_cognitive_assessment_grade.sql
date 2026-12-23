@@ -5,7 +5,7 @@ CREATE TABLE cognitive_assessment.grade (
     deleted_at TIMESTAMPTZ DEFAULT NULL,
     assessment_id UUID NOT NULL UNIQUE
         REFERENCES cognitive_assessment.assessment(id) ON DELETE CASCADE,
-    mmse_total_score INTEGER NOT NULL DEFAULT 0
+    mmse_total_score INTEGER
         CHECK (mmse_total_score >= 0 AND mmse_total_score <= 30),
     cognitive_category VARCHAR(30) NOT NULL DEFAULT ''
         CHECK (cognitive_category IN ('normal', 'mild_impairment', 'severe_impairment', '')),
@@ -22,7 +22,7 @@ COMMENT ON TABLE cognitive_assessment.grade IS
 COMMENT ON COLUMN cognitive_assessment.grade.assessment_id IS
     'Foreign key to the parent assessment (unique, enforcing 1:1).';
 COMMENT ON COLUMN cognitive_assessment.grade.mmse_total_score IS
-    'Total MMSE score, range 0 to 30.';
+    'Total MMSE score, range 0 to 30. Null while an answer it needs is missing.';
 COMMENT ON COLUMN cognitive_assessment.grade.cognitive_category IS
     'Classification: normal (24-30), mild_impairment (18-23), or severe_impairment (0-17).';
 COMMENT ON COLUMN cognitive_assessment.grade.graded_at IS

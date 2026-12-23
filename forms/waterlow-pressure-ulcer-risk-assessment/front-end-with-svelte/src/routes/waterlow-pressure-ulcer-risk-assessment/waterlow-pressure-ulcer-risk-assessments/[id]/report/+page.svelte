@@ -5,6 +5,7 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
     riskBandLabel,
+    scoreLabel,
     riskBandColor,
     preventionActionLabel,
     priorityLabel,
@@ -76,8 +77,10 @@
   <main class="mx-16 px-4 py-6">
     <!-- Score banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {riskBandColor(result.riskBand)}">
-      <div class="text-3xl font-bold">Waterlow {result.waterlowScore}</div>
-      <div class="mt-2 text-sm font-semibold">{riskBandLabel(result.riskBand)}</div>
+      <div class="text-3xl font-bold">Waterlow: {scoreLabel(result)}</div>
+      <div class="mt-2 text-sm font-semibold">
+        {riskBandLabel(result.riskBand, result.provisional)}
+      </div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>

@@ -1,105 +1,87 @@
-import type { CardiologyRequest, FiredRule } from './types';
+import type { CardiologyRequest, FiredRule } from './types.js';
 
-/** A mandatory request field, used to compute Axis C completeness. */
-interface FieldCheck {
+interface TrackedField {
   ruleId: string;
-  category: string;
   label: string;
   weight: number;
-  present: (r: CardiologyRequest) => boolean;
+  present: (d: CardiologyRequest) => boolean;
 }
 
-/**
- * The mandatory request fields, with the referral reason and clinical question
- * weighted highest (they are essential to vet a referral). Completeness is the
- * weighted percentage of fields supplied.
- */
-const fields: FieldCheck[] = [
+const filled = (value: string) => value.trim() !== '';
+
+/** The reason and the clinical question weigh most: every other axis needs them. */
+const FIELDS: TrackedField[] = [
   {
-    ruleId: 'R-COMP-REASON-01',
-    category: 'reason',
+    ruleId: 'R-COMPLETE-REASON',
     label: 'referral reason',
     weight: 3,
-    present: (r) => r.referralReason !== ''
+    present: (d) => filled(d.request.referralReason)
   },
   {
-    ruleId: 'R-COMP-QUESTION-01',
-    category: 'clinical-question',
+    ruleId: 'R-COMPLETE-CLINICAL-QUESTION',
     label: 'clinical question',
     weight: 3,
-    present: (r) => r.clinicalQuestion.trim() !== ''
+    present: (d) => filled(d.request.clinicalQuestion)
   },
   {
-    ruleId: 'R-COMP-SERVICE-01',
-    category: 'requested-service',
+    ruleId: 'R-COMPLETE-SERVICE',
     label: 'requested service',
     weight: 2,
-    present: (r) => r.requestedService !== ''
+    present: (d) => filled(d.request.requestedService)
   },
   {
-    ruleId: 'R-COMP-PATIENT-01',
-    category: 'patient-identification',
-    label: 'patient identification (NHS number)',
-    weight: 2,
-    present: (r) => r.nhsNumber.trim() !== ''
+    ruleId: 'R-COMPLETE-PATIENT-NAME',
+    label: 'patient name',
+    weight: 1,
+    present: (d) => filled(d.patient.firstName) && filled(d.patient.lastName)
   },
   {
-    ruleId: 'R-COMP-CLINICIAN-01',
-    category: 'referring-clinician',
+    ruleId: 'R-COMPLETE-NHS-NUMBER',
+    label: 'NHS number',
+    weight: 1,
+    present: (d) => filled(d.patient.nhsNumber)
+  },
+  {
+    ruleId: 'R-COMPLETE-DOB',
+    label: 'date of birth',
+    weight: 1,
+    present: (d) => filled(d.patient.dateOfBirth)
+  },
+  {
+    ruleId: 'R-COMPLETE-CLINICIAN',
     label: 'referring clinician',
     weight: 1,
-    present: (r) => r.referringClinician.trim() !== ''
+    present: (d) => filled(d.clinician.clinicianName)
   },
   {
-    ruleId: 'R-COMP-HISTORY-01',
-    category: 'relevant-history',
-    label: 'relevant history',
+    ruleId: 'R-COMPLETE-REFERRAL-DATE',
+    label: 'referral date',
     weight: 1,
-    present: (r) => r.relevantHistory.trim() !== ''
+    present: (d) => filled(d.clinician.referralDate)
   },
   {
-    ruleId: 'R-COMP-ECG-01',
-    category: 'investigations',
-    label: 'resting ECG',
+    ruleId: 'R-COMPLETE-URGENCY',
+    label: 'requested urgency',
     weight: 1,
-    present: (r) => r.ecgDone
-  },
-  {
-    ruleId: 'R-COMP-CONTACT-01',
-    category: 'referrer-contact',
-    label: 'referrer contact details',
-    weight: 1,
-    present: (r) => r.requesterContact.trim() !== ''
+    present: (d) => filled(d.triage.urgency)
   }
 ];
 
-/**
- * Axis C — request completeness.
- *
- * Returns the weighted percentage (0–100, rounded) of mandatory request fields
- * that are present, plus an audit-trail rule for each missing field.
- */
-export function gradeCompleteness(r: CardiologyRequest): {
-  completenessPercent: number;
+/** Axis C: weighted percentage of the mandatory fields present, 0 to 100. */
+export function gradeCompleteness(d: CardiologyRequest): {
+  percent: number;
   firedRules: FiredRule[];
 } {
-  const firedRules: FiredRule[] = [];
-  const totalWeight = fields.reduce((sum, f) => sum + f.weight, 0);
-  let presentWeight = 0;
-
-  for (const field of fields) {
-    if (field.present(r)) {
-      presentWeight += field.weight;
-    } else {
-      firedRules.push({
-        ruleId: field.ruleId,
-        axis: 'completeness',
-        category: field.category,
-        description: `Mandatory field missing: ${field.label}.`
-      });
-    }
-  }
-
-  const completenessPercent = Math.round((presentWeight / totalWeight) * 100);
-  return { completenessPercent, firedRules };
+  const total = FIELDS.reduce((sum, f) => sum + f.weight, 0);
+  const missing = FIELDS.filter((f) => !f.present(d));
+  const lost = missing.reduce((sum, f) => sum + f.weight, 0);
+  return {
+    percent: Math.round(((total - lost) / total) * 100),
+    firedRules: missing.map((f) => ({
+      ruleId: f.ruleId,
+      axis: 'completeness',
+      category: 'missing-field',
+      description: `Missing ${f.label}.`
+    }))
+  };
 }

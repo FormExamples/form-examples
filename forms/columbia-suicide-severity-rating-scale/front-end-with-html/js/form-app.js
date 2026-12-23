@@ -1,6 +1,6 @@
 import { detectFlaggedIssues } from './flags.js';
 import { calculateCssrsGrade } from './grader.js';
-import { emptyAssessment, ideationLevelLabel, priorityLabel, riskTierClass, riskTierLabel } from './types.js';
+import { behaviourSummary, emptyAssessment, ideationLevelLabel, priorityLabel, riskTierClass, riskTierDisplay } from './types.js';
 
 // Columbia Suicide Severity Rating Scale (C-SSRS) — clinician wizard
 // (vanilla JavaScript, no build).
@@ -692,6 +692,7 @@ function renderStep8() {
 /** Render the current ideation level pill. */
 function renderIdeationReadout() {
   const grade = calculateCssrsGrade(state);
+  if (grade.ideationLevel === null) return '<span class="muted">Incomplete — answer the ideation items</span>';
   const cls = grade.ideationLevel >= 4 ? 'warn' : grade.ideationLevel >= 1 ? '' : 'ok';
   return `<strong class="${cls}">Level ${grade.ideationLevel}</strong> <span class="muted">${esc(ideationLevelLabel(grade.ideationLevel))}</span>`;
 }
@@ -700,11 +701,12 @@ function renderIdeationReadout() {
 function renderLiveScore() {
   const grade = calculateCssrsGrade(state);
   const badge =
-    `<span class="risk-badge ${riskTierClass(grade.riskTier)}">${esc(riskTierLabel(grade.riskTier))}</span>`;
+    `<span class="risk-badge ${riskTierClass(grade.riskTier)}">${esc(riskTierDisplay(grade))}</span>`;
   const urgent = grade.riskTier === 'high'
     ? ` <strong class="warn">Urgent response indicated</strong>`
     : '';
-  return `<strong>Ideation level ${grade.ideationLevel} of 5</strong> ${badge}${urgent}`;
+  const level = grade.ideationLevel === null ? 'incomplete' : `${grade.ideationLevel} of 5`;
+  return `<strong>Ideation level ${level}</strong> ${badge}${urgent}`;
 }
 
 function refreshLiveScore() {
@@ -806,7 +808,7 @@ function renderReport() {
   if (!out) return;
 
   const {
-    ideationLevel, suicidalBehaviourPresent, recentBehaviour, riskTier,
+    ideationLevel, riskTier,
     flaggedIssues, managementRecommendation, timestamp
   } = lastResult;
 
@@ -879,9 +881,9 @@ function renderReport() {
       <div class="risk-banner ${riskTierClass(riskTier)}">
         <div>
           <span class="risk-banner-label">Ideation level</span>
-          <span class="risk-banner-value">${ideationLevel} of 5</span>
+          <span class="risk-banner-value">${ideationLevel === null ? 'Incomplete' : `${ideationLevel} of 5`}</span>
         </div>
-        <span class="risk-badge ${riskTierClass(riskTier)}">${esc(riskTierLabel(riskTier))}</span>
+        <span class="risk-badge ${riskTierClass(riskTier)}">${esc(riskTierDisplay(lastResult))}</span>
       </div>
 
       <h3>Suicidal ideation</h3>
@@ -894,8 +896,7 @@ function renderReport() {
 
       <h3>Suicidal behaviour</h3>
       <p class="muted">
-        Suicidal behaviour present: <strong>${suicidalBehaviourPresent ? 'Yes' : 'No'}</strong>
-        ${suicidalBehaviourPresent ? ` (${recentBehaviour ? 'within the past 3 months' : 'more than 3 months ago / lifetime'})` : ''}.
+        <strong>${esc(behaviourSummary(lastResult))}</strong>
         Lethality: ${esc(lethalityText)}.
       </p>
       <table class="subscales">
@@ -937,6 +938,7 @@ function submitForm() {
     suicidalBehaviourPresent: grade.suicidalBehaviourPresent,
     recentBehaviour: grade.recentBehaviour,
     riskTier: grade.riskTier,
+    provisional: grade.provisional,
     firedCriteria: grade.firedCriteria,
     flaggedIssues,
     managementRecommendation: grade.managementRecommendation,

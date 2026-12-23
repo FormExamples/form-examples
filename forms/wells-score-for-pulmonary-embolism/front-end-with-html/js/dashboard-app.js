@@ -80,7 +80,7 @@ function bandClass(band) {
 function bandLabel(band) {
   if (band === 'likely') return 'Likely';
   if (band === 'unlikely') return 'Unlikely';
-  return 'N/A';
+  return 'Incomplete';
 }
 
 function settingLabel(setting) {
@@ -88,7 +88,7 @@ function settingLabel(setting) {
 }
 
 function pathwayLabel(pathway) {
-  return pathwayLabels[pathway] || pathway || 'N/A';
+  return pathwayLabels[pathway] || pathway || 'Incomplete';
 }
 
 function scoreLabel(score) {

@@ -6,7 +6,7 @@
   import {
     ccsClassLabel,
     nyhaClassLabel,
-    riskLevelLabel,
+    riskText,
     riskLevelColor,
     bmiCategory,
     calculateAge
@@ -76,7 +76,15 @@
   <main class="mx-16 px-4 py-6">
     <!-- Overall risk banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {riskLevelColor(result.overallRisk)}">
-      <div class="text-3xl font-bold">{riskLevelLabel(result.overallRisk)}</div>
+      <div class="text-3xl font-bold">{riskText(result)}</div>
+      {#if result.overallRisk === ''}
+        <p class="mt-2 text-sm">
+          Not available until every item that could raise the risk is answered; see the flagged
+          issues.
+        </p>
+      {:else if result.provisional && result.overallRisk !== 'critical'}
+        <p class="mt-2 text-sm">Some items are unanswered, so the risk may be higher.</p>
+      {/if}
       <div class="mt-2 flex justify-center gap-6 text-sm">
         {#if result.ccsClass}<span>{ccsClassLabel(result.ccsClass)}</span>{/if}
         {#if result.nyhaClass}<span>{nyhaClassLabel(result.nyhaClass)}</span>{/if}

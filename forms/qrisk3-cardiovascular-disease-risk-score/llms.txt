@@ -1,6 +1,6 @@
 # QRISK3 Cardiovascular Disease Risk Score
 
-> A primary-prevention risk calculator that estimates an adult's **10-year risk of a first cardiovascular disease (CVD) event** — coronary heart disease, stroke, or transient ischaemic attack — from routinely available clinical data. It records demographic, lifestyle, comorbidity, and measurement inputs on a single continuous single-page wizard, applies the published **QRISK3 Cox proportional-hazards model**, and returns a **10-year CVD risk percentage**, a risk band, and a **heart age**. A result of **≥ 10 %** meets the NICE threshold at which a lipid-lowering statin (atorvastatin 20 mg) should be offered alongside lifestyle advice.
+> A record of the inputs of **QRISK3**, the calculator that estimates an adult's **10-year risk of a first cardiovascular disease (CVD) event** — coronary heart disease, stroke, or transient ischaemic attack. The form collects demographic, lifestyle, comorbidity, and measurement inputs on a single continuous single-page wizard, checks that QRISK3 is valid for the patient, lists what is missing, and raises safety flags.
 
 ## Docs
 

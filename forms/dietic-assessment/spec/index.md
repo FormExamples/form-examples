@@ -58,6 +58,26 @@ result is marked `estimated`.
 - **Refeeding-syndrome risk** — NICE CG32 high-risk / highest-risk criteria.
 - **Bristol Stool Form Scale** 1–7; **IDDSI** levels 0–7.
 
+**Incomplete assessments.** Per [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md), an unanswered item is not a normal answer.
+
+- Each MUST step is `null` until it is answered: body mass index or mid-upper arm
+  circumference; a percentage weight loss, or an answer on looser clothing or jewellery;
+  and acute illness with intake, where one "no" is enough. The MUST total is `null` until
+  all three are scored, with `mustMinimumScore` beside it. "Low" is withheld; "medium" and
+  "high" are reported as soon as the minimum reaches them.
+- GLIM "none" needs body mass index and weight loss (and age when the index is below 22),
+  or usual intake and acute illness, to be answered without meeting a criterion.
+- Refeeding risk "none" needs body mass index, weight loss and days of little intake, and
+  alcohol intake when one minor criterion is already met. Potassium, magnesium and
+  phosphate are not required, because they are checked when feeding is planned.
+- SARC-F and SCOFF totals are `null` until every question is answered; a minimum at the
+  threshold still counts. NRS-2002, SARC-F and SCOFF are optional.
+- A "low" composite risk also needs usual intake and a swallowing answer. A moderate or
+  high composite risk is marked "at least" (`compositeProvisional`) while an answer is
+  missing. The recommendation follows the composite risk.
+- An override by the dietitian stands. The low-priority flag `F-INCOMPLETE-ASSESSMENT-001`
+  names the missing answers.
+
 **Composite nutrition risk** — Low / Moderate / High / Critical by max-grade:
 the worst band across instruments wins.
 
@@ -80,6 +100,9 @@ risk, estimated energy and protein requirements, composite risk, `firedRules[]`,
 `additionalFlags[]`, and a clinical report. Rendered as HTML in the browser,
 exported as PDF via the SvelteKit endpoint, and convertible to FHIR R5 Bundle,
 XML, JSON, CSV, or TSV.
+
+`mustScore`, its three steps, `sarcfScore` and `scoffScore` are `null`, and a band is `''`
+(shown as "Incomplete"), while withheld.
 
 ## 5. Artefacts
 

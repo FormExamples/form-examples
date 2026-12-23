@@ -8,21 +8,14 @@ import type {
   Sex
 } from './types';
 
-/** Risk-zone label for display. */
-export function riskZoneLabel(zone: RiskZone): string {
-  switch (zone) {
-    case 'low':
-      return 'Low risk (< 40th centile)';
-    case 'low-intermediate':
-      return 'Low-intermediate risk (40th–75th)';
-    case 'high-intermediate':
-      return 'High-intermediate risk (75th–95th)';
-    case 'high':
-      return 'High risk (≥ 95th centile)';
-    default:
-      return 'Not classified';
-  }
-}
+export {
+  gestationBandLabel,
+  recommendedAction,
+  riskZoneLabel,
+  riskZoneText,
+  thresholdStatus,
+  thresholdText
+} from './result-text';
 
 /**
  * Lily-token colour utility classes for the risk-zone badge/banner.
@@ -57,24 +50,6 @@ export function percentileBandLabel(band: PercentileBand): string {
       return '≥ 95th percentile';
     default:
       return 'N/A';
-  }
-}
-
-/** Gestation-band label for display. */
-export function gestationBandLabel(band: string): string {
-  switch (band) {
-    case 'term':
-      return 'Term (≥ 38 weeks)';
-    case '37':
-      return '37 weeks';
-    case '36':
-      return '36 weeks';
-    case '35':
-      return '35 weeks';
-    case 'under35':
-      return 'Below 35 weeks';
-    default:
-      return band;
   }
 }
 

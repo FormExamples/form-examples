@@ -7,6 +7,7 @@ Neurological evaluation using the NIHSS (National Institutes of Health Stroke Sc
 - **Instrument**: NIHSS (National Institutes of Health Stroke Scale)
 - **Range**: 0-42
 - **Categories**: 0 = No stroke symptoms, 1-4 = Minor, 5-15 = Moderate, 16-20 = Moderate to severe, 21-42 = Severe
+- **Incomplete**: no total, and no "no stroke symptoms" result, until all 15 items are scored
 
 ## Steps
 

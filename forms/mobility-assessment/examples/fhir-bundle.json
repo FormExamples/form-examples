@@ -104,18 +104,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:mobility-assessment",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:mobility-assessment",
                   "code": "name",
                   "display": "Name"
                 }
@@ -271,7 +259,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Mobility Assessment grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Balance Score: 5; Gait Score: 5; Total Tinetti Score: 5; Fall Risk Category: high_fall_risk; Tug Time Seconds: 0.0; Tug Risk Category: normal"
+        "summary": "Balance Score: 5; Gait Score: 5; Total Tinetti Score: 5; Fall Risk Category: high_fall_risk; Tug Time Seconds: 0.0; Tug Risk Category: normal"
       }
     },
     {

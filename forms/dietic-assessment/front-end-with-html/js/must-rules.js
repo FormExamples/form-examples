@@ -108,7 +108,7 @@ function scoreMustBmi(anthropometry, bmi) {
   // MUAC fallback per the BAPEN 'MUST' Explanatory Booklet.
   const muac = num(anthropometry.midUpperArmCircumferenceAsCm);
   if (muac === null) {
-    return { score: 0, estimated: true, rule: null };
+    return { score: null, estimated: false, rule: null };
   }
   if (muac < 20.0) {
     return {
@@ -147,7 +147,10 @@ function scoreMustWeightLoss(anthropometry, weightLoss) {
           'No baseline weight available; clothes or jewellery reported as looser, so the MUST subjective criterion is applied.')
       };
     }
-    return { score: 0, estimated: true, rule: null };
+    // Clothes or jewellery no looser is the MUST subjective criterion for no loss.
+    return anthropometry.clothesOrJewelleryLooser === 'no'
+      ? { score: 0, estimated: true, rule: null }
+      : { score: null, estimated: false, rule: null };
   }
 
   if (anthropometry.weightLossIsIntentional === 'yes') {
@@ -195,7 +198,9 @@ function scoreMustAcuteDisease(screening) {
         'Acutely ill with no nutritional intake, or unlikely intake, for more than five days.')
     };
   }
-  return { score: 0, rule: null };
+  // One "no" settles this step; otherwise an answer is still missing.
+  const answered = screening.acutelyIll === 'no' || screening.noNutritionalIntakeOver5Days === 'no';
+  return { score: answered ? 0 : null, rule: null };
 }
 
 /** Map a MUST total to its BAPEN risk category. */
@@ -206,6 +211,20 @@ function mustRiskCategory(total) {
 }
 
 /**
+ * Whether body mass index is settled for the other instruments: measured, or a
+ * mid-upper-arm circumference of 23.5 cm or more, which suggests it is above 20.
+ */
+function bmiSettled(a, must) {
+  const muac = num(a.midUpperArmCircumferenceAsCm);
+  return must.bmi !== null || (muac !== null && muac >= 23.5);
+}
+
+/** Whether weight loss is settled: measured, or clothes and jewellery are no looser. */
+function weightLossSettled(a, must) {
+  return must.weightLossPercent !== null || a.clothesOrJewelleryLooser === 'no';
+}
+
+/**
  * Compute the whole MUST result for an assessment.
  *
  * @param {object} data - the assessment data model from emptyAssessment()
@@ -213,11 +232,12 @@ function mustRiskCategory(total) {
  *   bmi: number|null,
  *   adjustedWeightKg: number|null,
  *   weightLossPercent: number|null,
- *   bmiScore: number,
- *   weightLossScore: number,
- *   acuteDiseaseScore: number,
- *   total: number,
- *   risk: 'low'|'medium'|'high',
+ *   bmiScore: number|null,
+ *   weightLossScore: number|null,
+ *   acuteDiseaseScore: number|null,
+ *   total: number|null,
+ *   minimumTotal: number,
+ *   risk: 'low'|'medium'|'high'|'',
  *   estimated: boolean,
  *   firedRules: object[]
  * }}
@@ -241,7 +261,9 @@ function scoreMust(data) {
       'Amputation recorded; body mass index is interpreted against the residual-limb adjustment and the score is marked estimated.'));
   }
 
-  const total = bmiPart.score + weightLossPart.score + acutePart.score;
+  const scores = [bmiPart.score, weightLossPart.score, acutePart.score];
+  const minimumTotal = scores.reduce((sum, score) => sum + (score ?? 0), 0);
+  const total = scores.includes(null) ? null : minimumTotal;
   const estimated = bmiPart.estimated
     || weightLossPart.estimated
     || data.anthropometry.measurementMethod === 'declined'
@@ -256,7 +278,9 @@ function scoreMust(data) {
     weightLossScore: weightLossPart.score,
     acuteDiseaseScore: acutePart.score,
     total,
-    risk: mustRiskCategory(total),
+    minimumTotal,
+    // The answers so far can already show a raised risk, but not a low one.
+    risk: total === null && minimumTotal === 0 ? '' : mustRiskCategory(minimumTotal),
     estimated,
     firedRules
   };
@@ -269,6 +293,8 @@ function rule(ruleId, instrument, component, score, band, category, description)
 
 export {
   scoreMust,
+  bmiSettled,
+  weightLossSettled,
   scoreMustBmi,
   scoreMustWeightLoss,
   scoreMustAcuteDisease,

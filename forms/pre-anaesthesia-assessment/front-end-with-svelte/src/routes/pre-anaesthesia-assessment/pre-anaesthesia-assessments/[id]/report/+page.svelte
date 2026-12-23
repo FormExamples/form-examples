@@ -3,6 +3,7 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { store } from '#lib/stores/assessment.svelte.js';
+  import { resultText } from '#lib/engine/completeness.js';
   import FlagBanner from '#lib/components/ui/FlagBanner.svelte';
   import { Button, Panel } from '@lilydesignsystem/svelte-headless';
   import Alert from '#lib/components/ui/Alert.svelte';
@@ -26,7 +27,9 @@
         ? 'warning'
         : r.compositeRisk === 'moderate'
           ? 'warning'
-          : 'success'
+          : r.compositeRisk === 'low'
+            ? 'success'
+            : 'info'
   );
 
   let pdfError = $state('');
@@ -99,22 +102,32 @@
         </section>
       </div>
 
-      <Alert type={compositeAlertType} heading={`Composite risk: ${r.compositeRisk.toUpperCase()}`}>
+      <Alert
+        type={compositeAlertType}
+        heading={`Composite risk: ${resultText(r.compositeRisk.toUpperCase(), r.provisional.compositeRisk)}`}
+      >
         <p>
           <strong>Computed ASA:</strong>
-          {r.computedAsaGrade}{r.asaEmergencySuffix}
+          {r.computedAsaGrade
+            ? resultText(`${r.computedAsaGrade}${r.asaEmergencySuffix}`, r.provisional.asa)
+            : 'Incomplete'}
           {#if d.summary.finalAsaGrade && d.summary.finalAsaGrade !== r.computedAsaGrade}
             <span class="override">→ Clinician final: {d.summary.finalAsaGrade}</span>
           {/if}
         </p>
         <p>
-          Mallampati {r.mallampatiClass || '—'} · RCRI {r.rcriScore} · STOP-BANG {r.stopbangScore} · CFS
+          Mallampati {r.mallampatiClass || '—'} · RCRI {resultText(r.rcriScore, r.provisional.rcri)} ·
+          STOP-BANG {resultText(r.stopbangScore, r.provisional.stopbang)} · CFS
           {r.frailtyScale ?? '—'}
         </p>
         <p><strong>Recommendation:</strong> {d.summary.recommendation || '—'}</p>
       </Alert>
 
-      <FlagBanner flags={r.additionalFlags} risk={r.compositeRisk} />
+      <FlagBanner
+        flags={r.additionalFlags}
+        risk={r.compositeRisk}
+        provisional={r.provisional.compositeRisk}
+      />
 
       <h3>Anaesthesia plan</h3>
       <p>Technique: {d.anaesthesiaPlan.technique || '—'}</p>

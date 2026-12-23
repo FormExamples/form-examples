@@ -5,17 +5,17 @@ Endometriosis evaluation using revised ASRM (American Society for Reproductive M
 ## Scoring system
 
 - **Instrument**: Revised ASRM Staging + EHP-30 Quality of Life
-- **Range**: ASRM Stage I-IV (points-based), EHP-30 0-100 per domain
+- **Range**: ASRM Stage I-IV as recorded at surgery, EHP-30 0-100 per domain
 - **Categories**:
   - Stage I (Minimal): 1-5 points
   - Stage II (Mild): 6-15 points
   - Stage III (Moderate): 16-40 points
   - Stage IV (Severe): >40 points
 - **Severity**:
-  - Mild: Stage I-II, manageable symptoms
-  - Moderate: Stage II-III, significant impact
-  - Severe: Stage III-IV, debilitating
-  - Critical: Bowel/urinary obstruction, fertility crisis
+  - Mild: Stage I or not staged, manageable symptoms, all required answers given
+  - Moderate: Stage II, significant impact
+  - Severe: Stage III, debilitating
+  - Critical: Stage IV, bowel/urinary obstruction
 
 ## Steps
 

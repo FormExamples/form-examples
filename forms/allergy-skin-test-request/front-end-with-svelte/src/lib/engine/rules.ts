@@ -109,16 +109,16 @@ export const INDICATION_TEST_MAP: Record<string, { ideal: string[]; plausible: s
 export function scoreAppropriateness(
   indication: string,
   testType: string
-): { score: number; band: AppropriatenessBand; firedRule: FiredRule | null } {
+): { score: number | null; band: AppropriatenessBand; firedRule: FiredRule | null } {
   if (!indication || !testType) {
     return {
-      score: 5,
-      band: 'may-be-appropriate',
+      score: null,
+      band: '',
       firedRule: {
         ruleId: 'R-APPROP-UNSPECIFIED',
         axis: 'appropriateness',
         category: indication || 'unspecified',
-        description: 'Indication or test type not yet specified — provisional appropriateness.'
+        description: 'Indication or test type not yet specified — appropriateness not scored.'
       }
     };
   }

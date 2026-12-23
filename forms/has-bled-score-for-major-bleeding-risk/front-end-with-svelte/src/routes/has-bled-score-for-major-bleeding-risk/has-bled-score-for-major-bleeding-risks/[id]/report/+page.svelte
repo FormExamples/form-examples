@@ -4,7 +4,8 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
-    riskBandLabel,
+    bandText,
+    scoreText,
     riskBandColor,
     priorityLabel,
     priorityColor,
@@ -88,8 +89,8 @@
   <main class="mx-16 px-4 py-6">
     <!-- Score banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {riskBandColor(result.riskBand)}">
-      <div class="text-3xl font-bold">HAS-BLED {result.hasBledScore} of 9</div>
-      <div class="mt-2 text-sm font-semibold">{riskBandLabel(result.riskBand)}</div>
+      <div class="text-3xl font-bold">HAS-BLED score: {scoreText(result)}</div>
+      <div class="mt-2 text-sm font-semibold">{bandText(result)}</div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
@@ -98,17 +99,32 @@
     <!-- Recommended action -->
     <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
       <h2 class="mb-2 text-lg font-bold text-base-content">Recommended action</h2>
-      {#if result.hasBledScore >= 3}
+      {#if result.riskBand === 'high'}
         <p class="text-sm text-base-content/80">
           This is a <strong>high bleeding-risk score (&ge; 3)</strong>. This is
           <strong>not</strong> a contraindication to anticoagulation: exercise caution, review more frequently,
           and correct modifiable factors. Weigh the bleeding risk against the CHA&#8322;DS&#8322;-VASc
           stroke risk.
         </p>
+      {:else if result.riskBand === 'moderate'}
+        <p class="text-sm text-base-content/80">
+          This is a <strong>moderate estimated bleeding risk (HAS-BLED 1-2)</strong>. Anticoagulate
+          where the stroke risk warrants; address any modifiable factors and review periodically.
+        </p>
+      {:else if result.riskBand === 'low'}
+        <p class="text-sm text-base-content/80">
+          This is a <strong>low estimated major-bleeding risk (HAS-BLED 0)</strong>. Anticoagulate
+          per the stroke-risk score (CHA&#8322;DS&#8322;-VASc); routine review. A low score does not
+          guarantee the absence of bleeding.
+        </p>
       {:else}
         <p class="text-sm text-base-content/80">
-          This is a <strong>lower bleeding-risk score (&lt; 3)</strong>. Continue standard review
-          and address any modifiable factors. Re-score if the clinical picture changes.
+          Not available until all nine criteria are answered.
+        </p>
+      {/if}
+      {#if result.provisional && result.riskBand === 'moderate'}
+        <p class="mt-2 text-sm text-base-content/80">
+          Some criteria are unanswered, so the score and risk band may be higher.
         </p>
       {/if}
       {#if result.modifiableFactors}

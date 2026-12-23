@@ -5,7 +5,8 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { epdsItems } from '#lib/engine/epds-rules.js';
   import {
-    bandLabel,
+    bandDisplay,
+    scoreDisplay,
     bandColor,
     priorityLabel,
     priorityColor,
@@ -77,8 +78,8 @@
   <main class="mx-16 px-4 py-6">
     <!-- Score banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {bandColor(result.band)}">
-      <div class="text-3xl font-bold">EPDS {result.totalScore} of 30</div>
-      <div class="mt-2 text-sm font-semibold">{bandLabel(result.band)}</div>
+      <div class="text-3xl font-bold">EPDS: {scoreDisplay(result)}</div>
+      <div class="mt-2 text-sm font-semibold">{bandDisplay(result)}</div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
@@ -92,6 +93,13 @@
           Item 10 (thoughts of self-harm) scored {result.item10Score} of 3. Any response other than "Never"
           is a mandatory red flag, regardless of the total score. Perform an immediate suicide / self-harm
           risk assessment and take appropriate safeguarding action.
+        </p>
+      </div>
+    {:else if result.selfHarmFlag === null}
+      <div class="mb-6 rounded-xl border-2 border-warning bg-warning/10 p-6">
+        <h2 class="mb-2 text-lg font-bold text-base-content">Item 10 (self-harm) is unanswered</h2>
+        <p class="text-sm text-base-content/80">
+          The self-harm risk is not known. Ask item 10 now, in person, whatever the total score.
         </p>
       </div>
     {/if}
@@ -112,6 +120,11 @@
             possible depression
           </strong>. Arrange further assessment / clinical review and repeat the EPDS in 2-4 weeks,
           or refer per the local pathway.
+        </p>
+      {:else if result.band === ''}
+        <p class="text-sm text-base-content/80">
+          Not every item is answered, so depression is <strong>not ruled out</strong> and no total is
+          given. Complete the missing items; ask item 10 now if it is one of them.
         </p>
       {:else}
         <p class="text-sm text-base-content/80">
@@ -143,7 +156,7 @@
                     result.itemScores[i]
                   )}"
                 >
-                  {result.itemScores[i]} / 3
+                  {result.itemScores[i] ?? '—'} / 3
                 </span>
               </td>
             </tr>
@@ -151,7 +164,9 @@
         </tbody>
       </table>
       <p class="mt-3 text-sm text-base-content/70">
-        Anxiety subscale (EPDS-3A: items 3, 4, 5): {result.anxietySubscale} of 9.
+        Anxiety subscale (EPDS-3A: items 3, 4, 5): {result.anxietySubscale === null
+          ? 'incomplete'
+          : `${result.anxietySubscale} of 9`}.
       </p>
     </div>
 

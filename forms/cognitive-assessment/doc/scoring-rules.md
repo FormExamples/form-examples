@@ -70,7 +70,8 @@ five-sided figures whose intersection forms a four-sided figure.
 | 18–23    | Mild cognitive impairment             |
 | 0–17     | Severe cognitive impairment           |
 
-These bands follow Folstein's original cut-offs. Some literature uses
+These bands are those of Tombaugh and McIntyre (1992, *J Am Geriatr Soc*
+40(9) 922-35). A total is given only when all 30 items are answered. Some literature uses
 27/30 as a more sensitive cut-off for mild cognitive impairment; this form
 adopts the conservative 24/30 NICE-aligned cut-off.
 
@@ -78,9 +79,9 @@ adopts the conservative 24/30 NICE-aligned cut-off.
 
 The grading engine produces:
 
-- `mmseTotal` — integer 0–30.
-- `severityBand` — `normal` (24–30), `mild` (18–23), `severe` (0–17).
-- `domainScores` — sub-scores for orientation, registration, attention,
+- `mmseScore` — integer 0–30, or `null` until all 30 items are answered.
+- `mmseCategoryLabel` — normal (24–30), mild (18–23), severe (0–17), or empty.
+- `domainBreakdown` — sub-scores for orientation, registration, attention,
   recall, language, visuospatial.
 
 ## Important limitations

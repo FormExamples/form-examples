@@ -24,7 +24,7 @@ import { ALBUMIN_FACTOR, NORMAL_HIGH_WITHOUT_K, NORMAL_HIGH_WITH_K, NORMAL_LOW, 
 // The unrounded values drive classification and every flag threshold; values
 // are rounded to one decimal place for display only. `anionGap` is null when
 // any required electrolyte (sodium, chloride, bicarbonate) is missing; the
-// classification is then 'unknown' and `flags.js` raises an incomplete flag.
+// classification is then '' and `flags.js` raises an incomplete flag.
 
 /**
  * @typedef {import('./types.js').AssessmentData} AssessmentData
@@ -35,6 +35,11 @@ import { ALBUMIN_FACTOR, NORMAL_HIGH_WITHOUT_K, NORMAL_HIGH_WITH_K, NORMAL_LOW, 
 /** True when a numeric value is present (not null/undefined/NaN). */
 function present(n) {
   return n !== null && n !== undefined && !Number.isNaN(n);
+}
+
+/** Remove floating-point noise, so that a gap of exactly 12 or 16 is not "high". */
+function dropFloatNoise(n) {
+  return Math.round(n * 1e6) / 1e6;
 }
 
 /** Round a number to one decimal place (returns null unchanged). */
@@ -66,9 +71,11 @@ function calculateAnionGap(data) {
   // ─── Raw anion gap ─────────────────────────────────────────────
   let anionGapRaw = null;
   if (present(sodium) && present(chloride) && present(bicarbonate)) {
-    anionGapRaw = includesPotassium
-      ? (sodium + potassium) - (chloride + bicarbonate)
-      : sodium - (chloride + bicarbonate);
+    anionGapRaw = dropFloatNoise(
+      includesPotassium
+        ? (sodium + potassium) - (chloride + bicarbonate)
+        : sodium - (chloride + bicarbonate)
+    );
   }
 
   if (anionGapRaw === null) {
@@ -89,7 +96,7 @@ function calculateAnionGap(data) {
       normalLow,
       normalHigh,
       classificationValue: null,
-      classification: 'unknown',
+      classification: '',
       firedRules
     };
   }
@@ -109,7 +116,7 @@ function calculateAnionGap(data) {
   // ─── Albumin correction ────────────────────────────────────────
   let correctedAnionGapRaw = null;
   if (present(albumin)) {
-    correctedAnionGapRaw = anionGapRaw + ALBUMIN_FACTOR * (REF_ALBUMIN - albumin);
+    correctedAnionGapRaw = dropFloatNoise(anionGapRaw + ALBUMIN_FACTOR * (REF_ALBUMIN - albumin));
     firedRules.push({
       id: 'R-CORRECTION-01',
       instrument: 'correction',
@@ -127,7 +134,7 @@ function calculateAnionGap(data) {
     : anionGapRaw;
 
   /** @type {Classification} */
-  let classification = 'unknown';
+  let classification = '';
   for (const rule of classificationRules) {
     try {
       if (rule.evaluate(classificationValue, normalLow, normalHigh)) {

@@ -38,7 +38,8 @@
         },
         "redFlags": {
           "recentSeizure": false,
-          "suspectedStatusEpilepticus": false
+          "suspectedStatusEpilepticus": false,
+          "screenComplete": true
         },
         "triage": {
           "urgency": "routine",
@@ -54,6 +55,7 @@
         "targetTimeframe": "Within 4-6 weeks",
         "completenessPercent": 100,
         "priorityBand": "low",
+        "provisional": false,
         "recommendation": "accept",
         "recommendationLabel": "Accept and book",
         "firedRules": [
@@ -114,7 +116,8 @@
         },
         "redFlags": {
           "recentSeizure": true,
-          "suspectedStatusEpilepticus": false
+          "suspectedStatusEpilepticus": false,
+          "screenComplete": true
         },
         "triage": {
           "urgency": "routine",
@@ -130,6 +133,7 @@
         "targetTimeframe": "Within 24-72 hours",
         "completenessPercent": 100,
         "priorityBand": "moderate",
+        "provisional": false,
         "recommendation": "accept",
         "recommendationLabel": "Accept and book",
         "firedRules": [
@@ -204,7 +208,8 @@
         },
         "redFlags": {
           "recentSeizure": false,
-          "suspectedStatusEpilepticus": false
+          "suspectedStatusEpilepticus": false,
+          "screenComplete": true
         },
         "triage": {
           "urgency": "",
@@ -220,6 +225,7 @@
         "targetTimeframe": "Within 4-6 weeks",
         "completenessPercent": 80,
         "priorityBand": "low",
+        "provisional": false,
         "recommendation": "query-referrer",
         "recommendationLabel": "Query the referrer",
         "firedRules": [
@@ -267,6 +273,92 @@
             "priority": "medium",
             "description": "Clinical question implies the EEG is being used to exclude epilepsy.",
             "suggestedAction": "Per NICE NG217, EEG must not be used to exclude a diagnosis of epilepsy nor in isolation; query the referrer."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-routine-suspected-epilepsy-routine-awake",
+      "description": "The same request as \"routine-suspected-epilepsy-routine-awake-complete\", but nobody has confirmed that the seizure and red-flag questions were asked. An unanswered safety question is not a pass, so the clinical-priority band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer.",
+      "state": {
+        "clinician": {
+          "clinicianName": "Dr Priya Anand",
+          "clinicianRole": "gp",
+          "registrationBody": "GMC",
+          "registrationNumber": "7123456",
+          "requesterContact": "p.anand@example.nhs.uk",
+          "supervisingConsultant": "",
+          "siteName": "Riverbank Medical Practice",
+          "referralDate": "2026-08-20"
+        },
+        "patient": {
+          "firstName": "Harold",
+          "lastName": "Fenwick",
+          "dateOfBirth": "1985-03-14",
+          "nhsNumber": "943 476 5922",
+          "interpreterRequired": false
+        },
+        "request": {
+          "eegType": "routine-awake",
+          "primaryIndication": "suspected-epilepsy",
+          "clinicalQuestion": "Two episodes of transient loss of awareness with post-ictal confusion — assess for epileptiform activity.",
+          "relevantHistory": "No significant past medical history. Not on antiepileptics."
+        },
+        "context": {
+          "seizureFrequency": "2 episodes in the last 3 months",
+          "currentAntiepileptics": "",
+          "firstSeizure": false,
+          "knownEpilepsy": false
+        },
+        "redFlags": {
+          "recentSeizure": false,
+          "suspectedStatusEpilepticus": false,
+          "screenComplete": false
+        },
+        "triage": {
+          "urgency": "routine",
+          "requestedByDate": "2026-09-20",
+          "setting": "outpatient",
+          "notes": "Patient safe to drive pending outcome per DVLA guidance."
+        }
+      },
+      "expected": {
+        "appropriatenessScore": 8,
+        "appropriatenessBand": "usually-appropriate",
+        "triageTier": "routine",
+        "targetTimeframe": "Within 4-6 weeks",
+        "completenessPercent": 100,
+        "priorityBand": "",
+        "provisional": false,
+        "recommendation": "query-referrer",
+        "recommendationLabel": "Query the referrer",
+        "firedRules": [
+          {
+            "ruleId": "R-APPROP-SUSPECTED-EPILEPSY-IDEAL",
+            "axis": "appropriateness",
+            "category": "suspected-epilepsy",
+            "description": "Requested routine-awake EEG is the recommended study for \"suspected-epilepsy\"."
+          },
+          {
+            "ruleId": "R-URGENCY-REQUESTED",
+            "axis": "urgency",
+            "category": "requested",
+            "description": "No red flags; urgency follows the requested tier (routine)."
+          },
+          {
+            "ruleId": "R-PRIORITY-INCOMPLETE",
+            "axis": "priority",
+            "category": "unanswered",
+            "description": "Clinical-priority band withheld. Not answered: confirmation that the seizure and red-flag questions were all asked."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-UNANSWERED-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "The clinical-priority band depends on questions not yet answered: confirmation that the seizure and red-flag questions were all asked.",
+            "suggestedAction": "Answer these questions before the request is accepted."
           }
         ]
       }

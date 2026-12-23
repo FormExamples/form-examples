@@ -2,14 +2,14 @@ import { rules } from './rules.js';
 import { ESAS_ITEMS, classifyESASTotal } from './types.js';
 
 // ESAS-r grader. Pure functions: take an `AssessmentData` object, return
-// the total ESAS-r score (0-100), the SeverityBand, the list of fired
+// the total ESAS-r score (0-90, null until complete), the SeverityBand, the list of fired
 // rules, and the per-symptom individual flags (any symptom >= 7).
 //
-// Banding (ESAS-r total 0-100):
+// Banding (total of the nine named symptoms, 0-90; bands are this form's own):
 //   0-10    -> none
 //   11-30   -> mild
 //   31-60   -> moderate
-//   61-100  -> severe
+//   61-90  -> severe
 //
 // Items the patient has not answered (null) are excluded from the total
 // and from the answered count.
@@ -29,8 +29,10 @@ import { ESAS_ITEMS, classifyESASTotal } from './types.js';
  *
  * @param {AssessmentData} data
  * @returns {{
- *   esasTotal: number,
- *   severityBand: SeverityBand,
+ *   esasTotal: number | null,
+ *   partialTotal: number,
+ *   severityBand: SeverityBand | '',
+ *   provisional: boolean,
  *   answeredCount: number,
  *   firedRules: FiredRule[],
  *   individualFlags: IndividualFlag[]
@@ -65,8 +67,11 @@ function gradeESAS(data) {
       const raw = data.esasrSymptoms[rule.symptomKey];
       const answered = raw !== null && raw !== undefined;
       if (answered) {
-        answeredCount += 1;
-        total += score;
+        // The total is the nine named symptoms. "Other" is optional and not part of it.
+        if (rule.symptomKey !== 'other') {
+          answeredCount += 1;
+          total += score;
+        }
         firedRules.push({
           id: rule.id,
           category: rule.category,
@@ -93,11 +98,17 @@ function gradeESAS(data) {
     }
   }
 
-  const severityBand = classifyESASTotal(total);
+  // A missing symptom can only add to the total: severe is final, mild and moderate are
+  // minimums, and none is withheld.
+  const complete = answeredCount === ESAS_ITEMS.length - 1;
+  const band = classifyESASTotal(total);
+  const severityBand = !complete && band === 'none' ? '' : band;
 
   return {
-    esasTotal: total,
+    esasTotal: complete ? total : null,
+    partialTotal: total,
     severityBand,
+    provisional: !complete && (severityBand === 'mild' || severityBand === 'moderate'),
     answeredCount,
     firedRules,
     individualFlags

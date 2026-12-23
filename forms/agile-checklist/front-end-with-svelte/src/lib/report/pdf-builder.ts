@@ -1,7 +1,7 @@
 import type { TDocumentDefinitions, Content } from 'pdfmake/interfaces';
 import type { AgileChecklist, GradingResult } from '#lib/engine/types.js';
 import { ALL_ITEMS, SECTION_LABEL } from '#lib/config/items.js';
-import { maturityLabel, pctOrDash } from '#lib/engine/utils.js';
+import { bandText, maturityText, percentText } from '#lib/engine/utils.js';
 
 /**
  * Build the pdfmake document definition for an agile checklist report. Pure —
@@ -65,14 +65,15 @@ export function buildPdfDocument(
       { text: ' ' },
       { text: 'Composite maturity', style: 'h2' },
       {
-        text: `${maturityLabel(result.maturity).toUpperCase()} — overall ${pctOrDash(
-          result.overallPercent
-        )} (${result.answeredCount} of 57 answered)`
+        text: `${maturityText(result.maturity, result.provisional).toUpperCase()} — overall ${percentText(result.overallPercent, result.missingItems.length)} (${result.answeredCount} of 57 answered)`
       },
       {
-        text: `Teams: ${pctOrDash(result.teams.percent)} (${result.teams.band})  ·  Stakeholders: ${pctOrDash(
-          result.stakeholders.percent
-        )} (${result.stakeholders.band})  ·  Practices: ${pctOrDash(result.practices.percent)} (${result.practices.band})`
+        text: [result.teams, result.stakeholders, result.practices]
+          .map(
+            (s) =>
+              `${SECTION_LABEL[s.section]}: ${percentText(s.percent, s.unansweredCount)} (${bandText(s.band, s.provisional)})`
+          )
+          .join('  ·  ')
       },
       { text: ' ' },
       { text: 'Operational flags', style: 'h2' },

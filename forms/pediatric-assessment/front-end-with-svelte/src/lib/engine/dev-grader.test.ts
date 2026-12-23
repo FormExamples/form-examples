@@ -230,3 +230,24 @@ describe('Additional Flags Detection', () => {
     expect(priorities).toEqual(sortedPriorities);
   });
 });
+
+describe('unanswered questions', () => {
+  it('reports an unassessed domain as not assessed, never as a pass', () => {
+    const data = createHealthyChild();
+    data.developmentalMilestones.language = '';
+    const result = calculateDevelopmentalScreen(data);
+    expect(result.domainResults.Language).toBe('');
+    expect(result.overallResult).toBe('');
+    const flag = detectAdditionalFlags(data).find((f) => f.id === 'FLAG-INCOMPLETE-001');
+    expect(flag?.message).toContain('Not yet answered: language.');
+  });
+
+  it('shows a concern at once, marked provisional', () => {
+    const data = createHealthyChild();
+    data.developmentalMilestones.grossMotor = 'concern';
+    data.developmentalMilestones.language = '';
+    const result = calculateDevelopmentalScreen(data);
+    expect(result.overallResult).toBe('developmental-concern');
+    expect(result.provisional).toBe(true);
+  });
+});

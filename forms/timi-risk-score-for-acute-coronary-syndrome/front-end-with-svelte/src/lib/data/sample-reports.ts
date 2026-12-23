@@ -17,9 +17,9 @@ export interface DashboardRow {
   patientName: string;
   assessedDate: string;
   careSetting: CareSetting;
-  timiScore: number;
+  timiScore: number | null;
   riskBand: RiskBand;
-  fourteenDayRiskPercent: number;
+  fourteenDayRiskPercent: number | null;
   markerPositive: boolean;
   flagCount: number;
 }

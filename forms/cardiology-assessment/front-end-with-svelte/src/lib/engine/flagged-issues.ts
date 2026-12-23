@@ -1,4 +1,5 @@
 import type { AssessmentData, AdditionalFlag } from './types';
+import { missingInputs } from './cardio-rules';
 
 /**
  * Detects additional flags that should be highlighted for the cardiologist,
@@ -173,6 +174,17 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       category: 'Cardiac History',
       message: `Cardiomyopathy (${data.cardiacHistory.cardiomyopathyType || 'type not specified'})`,
       priority: 'medium'
+    });
+  }
+
+  // ─── Unanswered items (LOW) ─────────────────────────────────
+  const missing = missingInputs(data);
+  if (missing.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Completeness',
+      message: `Unanswered items that could raise the overall risk (${missing.length}): ${missing.join(', ')}`,
+      priority: 'low'
     });
   }
 

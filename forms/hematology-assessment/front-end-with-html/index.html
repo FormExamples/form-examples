@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Hematology Assessment — clinician questionnaire</title>
-  <meta name="description" content="Complete blood count, coagulation, peripheral film, iron studies, hemoglobinopathy, bone marrow, transfusion, treatment, and clinical review with composite abnormality scoring.">
+  <meta name="description" content="Complete blood count, coagulation, peripheral film, iron studies, hemoglobinopathy, bone marrow, transfusion, treatment, and clinical review, graded by the worst laboratory result.">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" id="theme-stylesheet" href="css/themes/light.css">
   <script>
@@ -26,7 +26,7 @@
       <div class="page-header-bar">
         <div class="page-header-title">
           <h1>Hematology Assessment</h1>
-          <p class="subtitle">CBC interpretation, coagulation review, iron studies, and composite abnormality grading.</p>
+          <p class="subtitle">CBC interpretation, coagulation review, iron studies, graded by the worst result.</p>
         </div>
         <div class="page-header-controls no-print">
                 <label class="visually-hidden" for="locale-select">Language</label>
@@ -122,14 +122,20 @@
     </div>
   </header>
 
+  <aside class="clinical-use-notice" aria-label="Important notice">
+    <strong>Example only. Not for clinical or official use.</strong>
+    Results have not been validated. Do not use them to make decisions, and do not
+    enter real patient or personal data.
+  </aside>
+
   <main>
     <div class="intro">
       <p>
         Enter the patient's haematological data section by section. The
         scoring engine reviews complete blood count, coagulation, iron
         studies, blood film, hemoglobinopathy screening, bone marrow,
-        transfusion history, and treatment to generate a composite
-        abnormality grade and clinician-facing flags.
+        transfusion history, and treatment to grade the results
+        by the worst one and raise clinician-facing flags.
       </p>
       <p>
         Numeric fields may be left blank where results are unavailable.
@@ -186,8 +192,8 @@
 
     <footer class="page-footer">
       <p>
-        The composite abnormality score combines deviations of CBC,
-        coagulation, and iron-study values from their reference ranges and
+        The abnormality level follows the CBC, coagulation, or iron-study
+        result furthest from its reference range and
         is an aid to clinical decision-making, not a stand-alone diagnosis.
         Always interpret in clinical context and consult a haematologist
         when results are abnormal.

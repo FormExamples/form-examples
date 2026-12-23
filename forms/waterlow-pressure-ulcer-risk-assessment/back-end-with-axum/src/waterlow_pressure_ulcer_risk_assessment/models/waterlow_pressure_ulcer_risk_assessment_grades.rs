@@ -29,6 +29,7 @@ pub struct Model {
     pub prevention_actions: String,
     pub graded_at: DateTimeWithTimeZone,
     pub waterlow_pressure_ulcer_risk_assessment_id: Uuid,
+    pub nutrition_points: Option<i32>,
 }
 
 impl Model {

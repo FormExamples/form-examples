@@ -54,17 +54,22 @@
       sortable: true,
       format: fmt((v: string) => settingLabel(v as never) || '—')
     },
-    { id: 'totalScore', header: '4AT', sortable: true },
+    {
+      id: 'totalScore',
+      header: '4AT',
+      sortable: true,
+      format: (v) => (v === null ? 'Incomplete' : String(v))
+    },
     {
       id: 'interpretationBand',
       header: 'Interpretation',
       sortable: true,
-      format: fmt((v: string) => interpretationBandLabel(v as never))
+      format: (v) => interpretationBandLabel(v as never)
     },
     {
       id: 'deliriumFlag',
       header: 'Delirium flag',
-      format: fmt((v: boolean) => (v ? 'Yes' : 'No'))
+      format: (v) => (v === null ? 'Not known' : v ? 'Yes' : 'No')
     },
     { id: 'flagCount', header: 'Flags', sortable: true }
   ];

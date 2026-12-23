@@ -1,4 +1,5 @@
 import type { AssessmentData, SeverityLevel } from '#lib/engine/types.js';
+import { SNOT22_ITEMS } from '#lib/engine/types.js';
 import { calculateSnot22 } from '#lib/engine/snot22-grader.js';
 import { createDefaultAssessment } from '#lib/stores/assessment.svelte.js';
 
@@ -15,15 +16,22 @@ export interface DashboardRow {
   id: string;
   patientName: string;
   assessedDate: string;
-  totalScore: number;
+  totalScore: number | null;
   severity: SeverityLevel;
   answeredCount: number;
   redFlag: boolean;
   flagCount: number;
 }
 
-/** A mild assessment: low SNOT-22 burden, unremarkable examination. */
-function mild(): AssessmentData {
+/** Every SNOT-22 item answered "No problem", for a sample to raise from. */
+function noSymptoms(): AssessmentData['snot22'] {
+  const items = createDefaultAssessment().snot22;
+  for (const { key } of SNOT22_ITEMS) items[key] = 0;
+  return items;
+}
+
+/** A normal-range assessment: low SNOT-22 burden, unremarkable examination. */
+function normalRange(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     firstName: 'John',
@@ -48,7 +56,7 @@ function mild(): AssessmentData {
   };
   d.pastEntHistory = { ...d.pastEntHistory, allergicRhinitis: 'yes' };
   d.snot22 = {
-    ...d.snot22,
+    ...noSymptoms(),
     needToBlowNose: 1,
     sneezing: 1,
     runnyNose: 1,
@@ -80,8 +88,8 @@ function mild(): AssessmentData {
   return d;
 }
 
-/** A moderate assessment: middling SNOT-22 burden, effusion. */
-function moderate(): AssessmentData {
+/** A mild assessment: SNOT-22 total 16, effusion. */
+function mild(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     firstName: 'Priya',
@@ -106,7 +114,7 @@ function moderate(): AssessmentData {
   };
   d.pastEntHistory = { ...d.pastEntHistory, chronicSinusitis: 'yes', allergicRhinitis: 'yes' };
   d.snot22 = {
-    ...d.snot22,
+    ...noSymptoms(),
     needToBlowNose: 3,
     sneezing: 2,
     runnyNose: 2,
@@ -212,8 +220,8 @@ function severe(): AssessmentData {
   return d;
 }
 
-/** A severe assessment with an urgent red flag: neck mass + sudden hearing loss. */
-function urgent(): AssessmentData {
+/** A part-answered SNOT-22 with an urgent red flag: neck mass + sudden hearing loss. */
+function partlyAnswered(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     firstName: 'David',
@@ -285,15 +293,25 @@ function urgent(): AssessmentData {
 
 /** The sample assessments, keyed by stable id (used to seed the wizard). */
 export const sampleAssessments: SampleAssessment[] = [
-  { id: 'OA-2026-0001', patientName: 'Smith, John', assessedDate: '2026-06-10', data: mild() },
-  { id: 'OA-2026-0002', patientName: 'Patel, Priya', assessedDate: '2026-06-12', data: moderate() },
+  {
+    id: 'OA-2026-0001',
+    patientName: 'Smith, John',
+    assessedDate: '2026-06-10',
+    data: normalRange()
+  },
+  { id: 'OA-2026-0002', patientName: 'Patel, Priya', assessedDate: '2026-06-12', data: mild() },
   {
     id: 'OA-2026-0003',
     patientName: 'Jones, Margaret',
     assessedDate: '2026-06-15',
     data: severe()
   },
-  { id: 'OA-2026-0004', patientName: 'Williams, David', assessedDate: '2026-06-18', data: urgent() }
+  {
+    id: 'OA-2026-0004',
+    patientName: 'Williams, David',
+    assessedDate: '2026-06-18',
+    data: partlyAnswered()
+  }
 ];
 
 /** Dashboard rows derived by running the shared engine over each sample. */
@@ -306,7 +324,7 @@ export const sampleAssessmentRows: DashboardRow[] = sampleAssessments.map((s) =>
     totalScore: g.totalScore,
     severity: g.severityLevel,
     answeredCount: g.answeredCount,
-    redFlag: g.additionalFlags.some((f) => f.priority === 'urgent' || f.priority === 'high'),
+    redFlag: g.additionalFlags.some((f) => f.priority === 'critical' || f.priority === 'high'),
     flagCount: g.additionalFlags.length
   };
 });

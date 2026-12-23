@@ -310,13 +310,17 @@
       "types": "./package/engine/asa-rules.d.ts",
       "default": "./package/engine/asa-rules.js"
     },
-    "./engine/composite-grader.test": {
-      "types": "./package/engine/composite-grader.test.d.ts",
-      "default": "./package/engine/composite-grader.test.js"
+    "./engine/completeness": {
+      "types": "./package/engine/completeness.d.ts",
+      "default": "./package/engine/completeness.js"
     },
     "./engine/composite-grader": {
       "types": "./package/engine/composite-grader.d.ts",
       "default": "./package/engine/composite-grader.js"
+    },
+    "./engine/composite-grader.test": {
+      "types": "./package/engine/composite-grader.test.d.ts",
+      "default": "./package/engine/composite-grader.test.js"
     },
     "./engine/factory": {
       "types": "./package/engine/factory.d.ts",

@@ -22,7 +22,7 @@
  * @typedef {'completed' | 'referred' | 'eligible-not-referred' | 'not-indicated' | ''} PulmonaryRehabStatus
  * @typedef {'none' | 'long-term' | 'ambulatory' | ''} OxygenUse
  * @typedef {1 | 2 | 3 | 4 | null} GoldGrade
- * @typedef {'low' | 'high'} Axis
+ * @typedef {'low' | 'high' | ''} Axis
  * @typedef {'A' | 'B' | 'E' | null} AbeGroup
  * @typedef {'complete' | 'partial' | 'incomplete'} ReviewStatus
  * @typedef {'high' | 'medium' | 'low'} Priority
@@ -162,6 +162,7 @@
  * @property {Axis} symptomBurden
  * @property {Axis} exacerbationRisk
  * @property {AbeGroup} abeGroup
+ * @property {boolean} abeProvisional
  * @property {ReviewStatus} reviewStatus
  * @property {FiredRule[]} firedRules
  * @property {FlaggedIssue[]} flaggedIssues
@@ -254,7 +255,7 @@ function goldGradeLabel(grade) {
 
 /** Short GOLD grade label for badges / dashboards. */
 function goldGradeShort(grade) {
-  return (grade === null || grade === undefined) ? 'N/A' : `GOLD ${grade}`;
+  return (grade === null || grade === undefined) ? 'Incomplete' : `GOLD ${grade}`;
 }
 
 /** CSS class hint for the GOLD-grade badge (reuses the shared risk palette). */
@@ -274,13 +275,20 @@ function abeGroupLabel(group) {
     case 'A': return 'Group A — low symptoms, low exacerbation risk';
     case 'B': return 'Group B — high symptoms, low exacerbation risk';
     case 'E': return 'Group E — high exacerbation risk';
-    default: return 'ABE group not assigned';
+    default: return 'ABE group incomplete';
   }
+}
+
+/** ABE group as shown, marked "at least" while missing exacerbation counts could raise it. */
+function abeGroupDisplay(result) {
+  return result.abeProvisional
+    ? `At least group ${result.abeGroup} — exacerbation counts not complete`
+    : abeGroupLabel(result.abeGroup);
 }
 
 /** Short ABE label for badges / dashboards. */
 function abeGroupShort(group) {
-  return group ? `Group ${group}` : 'N/A';
+  return group ? `Group ${group}` : 'Incomplete';
 }
 
 /** CSS class hint for the ABE-group badge. */
@@ -318,12 +326,13 @@ function axisLabel(axis) {
   switch (axis) {
     case 'high': return 'High';
     case 'low': return 'Low';
-    default: return '';
+    default: return 'Incomplete';
   }
 }
 
 /** CSS class hint for an axis badge. */
 function axisClass(axis) {
+  if (axis === '') return '';
   return axis === 'high' ? 'risk-high' : 'risk-low';
 }
 
@@ -381,4 +390,4 @@ function priorityLabel(priority) {
   }
 }
 
-export { emptyAssessment, goldGradeLabel, goldGradeShort, goldGradeClass, abeGroupLabel, abeGroupShort, abeGroupClass, reviewStatusLabel, reviewStatusClass, axisLabel, axisClass, clinicianRoleLabel, reviewTypeLabel, sexLabel, ageBandLabel, priorityLabel };
+export { emptyAssessment, goldGradeLabel, goldGradeShort, goldGradeClass, abeGroupLabel, abeGroupDisplay, abeGroupShort, abeGroupClass, reviewStatusLabel, reviewStatusClass, axisLabel, axisClass, clinicianRoleLabel, reviewTypeLabel, sexLabel, ageBandLabel, priorityLabel };

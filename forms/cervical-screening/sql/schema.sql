@@ -499,6 +499,7 @@ CREATE TABLE cervical_screening.cervical_screening_grade_flag (
             'patient-overdue',
             'age-outside-range',
             'incomplete',
+            'cytology-outstanding',
             'other',
             ''
         )),
@@ -531,7 +532,7 @@ COMMENT ON COLUMN cervical_screening.cervical_screening_grade_flag.cervical_scre
 COMMENT ON COLUMN cervical_screening.cervical_screening_grade_flag.flag_id IS
     'Stable flag identifier (e.g. F-URGENT-COLPOSCOPY-001).';
 COMMENT ON COLUMN cervical_screening.cervical_screening_grade_flag.category IS
-    'Flag category: urgent-colposcopy, symptomatic-refer-regardless, missing-consent, inadequate-sample, patient-overdue, age-outside-range, incomplete, or other.';
+    'Flag category: urgent-colposcopy, symptomatic-refer-regardless, missing-consent, inadequate-sample, patient-overdue, age-outside-range, incomplete, cytology-outstanding, or other.';
 COMMENT ON COLUMN cervical_screening.cervical_screening_grade_flag.priority IS
     'Priority: low, medium, high.';
 COMMENT ON COLUMN cervical_screening.cervical_screening_grade_flag.description IS

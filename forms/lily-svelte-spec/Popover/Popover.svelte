@@ -67,7 +67,6 @@
         label,
         open = $bindable(false),
         children,
-        ontoggle,
         ...restProps
     }: {
         label: string;
@@ -90,10 +89,7 @@
     aria-label={label}
     popover="auto"
     use:popoverState={open}
-    ontoggle={(event) => {
-        open = toggleOpened(event);
-        ontoggle?.(event);
-    }}
+    ontoggle={(event) => (open = toggleOpened(event))}
     {...restProps}
 >
     {@render children?.()}

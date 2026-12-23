@@ -17,5 +17,5 @@
   "effectiveDateTime": "2026-04-09T10:00:00+00:00",
   "date": "2026-04-09T10:00:00+00:00",
   "description": "Heart Health Check grading result",
-  "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Risk Category: draft; Ten Year Risk Percent: 0.0; Heart Age: 45"
+  "summary": "Risk Category: low; Ten Year Risk Percent: 0.0; Heart Age: 45"
 }

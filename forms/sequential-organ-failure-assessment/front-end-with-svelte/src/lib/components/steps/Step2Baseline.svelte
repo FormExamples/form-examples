@@ -71,7 +71,7 @@
 
   <Field
     label="Baseline (prior) total SOFA"
-    description="The previous total SOFA (0-24) for the delta-SOFA calculation. Assume 0 if no known pre-existing organ dysfunction."
+    description="The previous total SOFA (0-24) for the delta-SOFA calculation. If left blank, 0 is assumed (no known earlier organ dysfunction) and the report says so."
     inputId="baseline-baselineSofaTotal"
   >
     <NumberInput

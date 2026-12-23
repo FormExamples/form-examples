@@ -3,6 +3,7 @@ import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 import { zaritItems, activeItemNumbers, normalizeInstrumentForm } from '#lib/engine/zarit-rules.js';
 import {
   bandLabel,
+  totalLabel,
   priorityLabel,
   careSettingLabel,
   practitionerRoleLabel,
@@ -39,14 +40,14 @@ export function buildPdfDocument(
     }),
     content: [
       {
-        text: `ZBI total: ${result.totalScore} of ${result.maxScore}`,
+        text: `ZBI total: ${totalLabel(result)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: `${instrumentFormLabel(instrumentForm)} — ${bandLabel(result.burdenBand)}`,
+        text: `${instrumentFormLabel(instrumentForm)} — ${bandLabel(result.burdenBand, result.provisional)}`,
         fontSize: 12,
         alignment: 'center' as const,
         color: '#4b5563',
@@ -149,7 +150,7 @@ export function buildPdfDocument(
               ul: result.flaggedIssues.map((f) => ({
                 text: `[${priorityLabel(f.priority)}] ${f.category}: ${f.description} — ${f.suggestedAction}`,
                 color:
-                  f.priority === 'urgent' || f.priority === 'high'
+                  f.priority === 'high'
                     ? '#dc2626'
                     : f.priority === 'medium'
                       ? '#d97706'

@@ -4,6 +4,10 @@
 // hypertension, hypoxia, obesity, smoking, and so on.
 
 import type { AssessmentData, AdditionalFlag } from './types';
+import { evaluateAsa } from './asa-rules';
+import { evaluateAirway } from './mallampati-rules';
+import { evaluateRcri } from './rcri-rules';
+import { evaluateStopbang } from './stopbang-rules';
 
 export function detectAdditionalFlags(d: AssessmentData): AdditionalFlag[] {
   const flags: AdditionalFlag[] = [];
@@ -26,7 +30,7 @@ export function detectAdditionalFlags(d: AssessmentData): AdditionalFlag[] {
         id: `FLAG-ANAPH-${i}`,
         category: 'Allergy',
         message: `Anaphylaxis history: ${a.allergen || '(allergen not specified)'} — ensure emergency drugs available.`,
-        priority: 'urgent'
+        priority: 'critical'
       });
     }
   }
@@ -192,8 +196,24 @@ export function detectAdditionalFlags(d: AssessmentData): AdditionalFlag[] {
     });
   }
 
-  // Sort: urgent > high > medium > low
-  const order = { urgent: 0, high: 1, medium: 2, low: 3 };
+  // ─── Incomplete instruments ─────────────────────────────────
+  const incomplete = [
+    ['ASA', evaluateAsa(d).riskLevel ? [] : ['class']],
+    ['Airway', evaluateAirway(d).missing],
+    ['RCRI', evaluateRcri(d).missing],
+    ['STOP-BANG', evaluateStopbang(d).missing]
+  ].filter(([, missing]) => missing.length > 0);
+  if (incomplete.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE',
+      category: 'Incomplete',
+      message: `Not recorded — ${incomplete.map(([name, missing]) => `${name}: ${(missing as string[]).join(', ')}`).join('; ')}.`,
+      priority: 'medium'
+    });
+  }
+
+  // Sort: critical > high > medium > low
+  const order = { critical: 0, high: 1, medium: 2, low: 3 };
   flags.sort((a, b) => order[a.priority] - order[b.priority]);
   return flags;
 }

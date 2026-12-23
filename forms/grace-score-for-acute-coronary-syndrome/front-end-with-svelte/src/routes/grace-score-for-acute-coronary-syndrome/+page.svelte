@@ -6,6 +6,7 @@
 </script>
 
 <main class="mx-16 px-4 py-12">
+  <h1 class="mb-6 text-2xl font-bold text-base-content">GRACE Score for Acute Coronary Syndrome</h1>
   <div class="grid gap-4 sm:grid-cols-2">
     <a
       href="/grace-score-for-acute-coronary-syndrome/{plural}/new"
@@ -39,10 +40,9 @@
         <dd class="mt-1 text-base-content/70">
           Capture the eight GRACE variables — age, heart rate, systolic blood pressure, serum
           creatinine, Killip class, cardiac arrest at admission, ST-segment deviation, and elevated
-          cardiac enzymes — and produce a graded report: point total, in-hospital (&le; 108 /
-          109&ndash;140 / &gt; 140) and 6-month (&le; 88 / 89&ndash;118 / &gt; 118) mortality bands,
-          the overall risk category (the worse of the two), an invasive-strategy recommendation, and
-          flagged issues, to support timely risk-based management of acute coronary syndrome.
+          cardiac enzymes — and produce a graded report: point total, in-hospital mortality band
+          (&le; 108 / 109&ndash;140 / &gt; 140), an invasive-strategy recommendation, and flagged
+          issues, to support timely risk-based management of acute coronary syndrome.
         </dd>
       </div>
       <div>

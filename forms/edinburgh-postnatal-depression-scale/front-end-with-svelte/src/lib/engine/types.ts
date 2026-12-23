@@ -110,17 +110,22 @@ export interface EpdsItem {
 
 /** The full grading result for one assessment. */
 export interface GradingResult {
-  /** Ten entries, each 0..3 (reverse-corrected; missing → 0). */
-  itemScores: number[];
-  /** 0..30 */
-  totalScore: number;
-  band: Band;
-  /** Item 10 reverse-corrected score 0..3. */
-  item10Score: number;
-  /** Item 10 score > 0 (independent of the total). */
-  selfHarmFlag: boolean;
-  /** Anxiety subscale (EPDS-3A): items 3, 4 and 5, 0..9. */
-  anxietySubscale: number;
+  /** Ten entries, each 0..3 (reverse-corrected); null when unanswered. */
+  itemScores: (number | null)[];
+  /** 0..30; null until all ten items are answered. */
+  totalScore: number | null;
+  /** Points from the answered items. */
+  minimumScore: number;
+  /** '' when withheld. */
+  band: Band | '';
+  /** An unanswered item could still raise the band. */
+  provisional: boolean;
+  /** Item 10 reverse-corrected score 0..3; null when unanswered. */
+  item10Score: number | null;
+  /** Item 10 score > 0 (independent of the total); null when unanswered. */
+  selfHarmFlag: boolean | null;
+  /** Anxiety subscale (EPDS-3A): items 3, 4 and 5, 0..9; null until all three are answered. */
+  anxietySubscale: number | null;
   firedItems: FiredItem[];
   flaggedIssues: FlaggedIssue[];
   timestamp: string;

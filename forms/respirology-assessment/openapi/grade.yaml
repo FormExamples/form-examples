@@ -315,9 +315,9 @@ components:
           format: uuid
           description: Foreign key to the parent assessment (unique, enforcing 1:1).
         mrc_grade:
-          type: integer
+          type: [integer, 'null']
           format: int32
-          description: "MRC dyspnoea grade: 1=strenuous exercise only, 2=hurrying on flat, 3=slower than peers, 4=stops after 100m, 5=too breathless to leave house."
+          description: "MRC dyspnoea grade: 1=strenuous exercise only, 2=hurrying on flat, 3=slower than peers, 4=stops after 100m, 5=too breathless to leave house. Null while an answer it needs is missing."
         mrc_description:
           type: string
           maxLength: 100
@@ -352,7 +352,6 @@ components:
         - created_at
         - updated_at
         - assessment_id
-        - mrc_grade
         - mrc_description
         - overall_severity
         - functional_impairment

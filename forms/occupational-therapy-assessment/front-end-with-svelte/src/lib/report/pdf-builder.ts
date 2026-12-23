@@ -1,6 +1,6 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
-import { calculateAge, difficultyLabel } from '#lib/engine/utils.js';
+import { calculateAge, copmScoreText, difficultyLabel } from '#lib/engine/utils.js';
 
 export function buildPdfDocument(
   data: AssessmentData,
@@ -29,7 +29,7 @@ export function buildPdfDocument(
     content: [
       // Title & COPM Scores
       {
-        text: `COPM Performance Score: ${result.performanceScore}/10`,
+        text: `COPM Performance Score: ${copmScoreText(result.performanceScore)}`,
         fontSize: 20,
         bold: true,
         alignment: 'center',
@@ -43,7 +43,7 @@ export function buildPdfDocument(
         margin: [0, 0, 0, 8]
       },
       {
-        text: `COPM Satisfaction Score: ${result.satisfactionScore}/10`,
+        text: `COPM Satisfaction Score: ${copmScoreText(result.satisfactionScore)}`,
         fontSize: 20,
         bold: true,
         alignment: 'center',

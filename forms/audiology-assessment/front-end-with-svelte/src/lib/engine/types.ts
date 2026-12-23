@@ -134,7 +134,8 @@ export interface AssessmentData {
 // Hearing grading types (WHO Classification)
 // ──────────────────────────────────────────────
 
-export type HearingGrade = 'normal' | 'mild' | 'moderate' | 'severe' | 'profound';
+/** '' means the grade is withheld because an ear has not been measured. */
+export type HearingGrade = 'normal' | 'mild' | 'moderate' | 'severe' | 'profound' | '';
 
 export interface HearingRule {
   id: string;
@@ -160,6 +161,8 @@ export interface AdditionalFlag {
 
 export interface GradingResult {
   hearingGrade: HearingGrade;
+  /** True while an unmeasured ear could make the grade worse. */
+  provisional: boolean;
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
   timestamp: string;

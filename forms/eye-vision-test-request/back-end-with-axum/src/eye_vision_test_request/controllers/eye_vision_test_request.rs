@@ -35,6 +35,8 @@ pub struct Params {
     pub supervising_consultant: String,
     pub requester_contact: String,
     pub notes: String,
+    #[serde(default)]
+    pub screen_complete: Option<bool>,
 }
 
 impl Params {
@@ -46,9 +48,9 @@ impl Params {
             primary_indication, clinical_question, relevant_history, \
             symptom_reduced_vision, symptom_sudden_loss, symptom_flashes_floaters, \
             symptom_eye_pain, symptom_red_eye, diabetes, known_glaucoma, urgency, \
-            supervising_consultant, requester_contact, notes) VALUES ($1, $2, $3, $4, \
-            $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, \
-            $21, $22, $23) RETURNING *",
+            supervising_consultant, requester_contact, notes, screen_complete) VALUES \
+            ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, \
+            $18, $19, $20, $21, $22, $23, COALESCE($24, FALSE)) RETURNING *",
         )
         .bind(self.patient_id)
         .bind(self.clinician_id)
@@ -73,6 +75,7 @@ impl Params {
         .bind(&self.supervising_consultant)
         .bind(&self.requester_contact)
         .bind(&self.notes)
+        .bind(self.screen_complete)
         .fetch_one(db)
         .await
     }
@@ -88,7 +91,8 @@ impl Params {
             symptom_flashes_floaters = $16, symptom_eye_pain = $17, symptom_red_eye = \
             $18, diabetes = $19, known_glaucoma = $20, urgency = $21, \
             supervising_consultant = $22, requester_contact = $23, notes = $24, \
-            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            screen_complete = COALESCE($25, screen_complete), updated_at = now() WHERE \
+            id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.patient_id)
@@ -114,6 +118,7 @@ impl Params {
         .bind(&self.supervising_consultant)
         .bind(&self.requester_contact)
         .bind(&self.notes)
+        .bind(self.screen_complete)
         .fetch_optional(db)
         .await
     }

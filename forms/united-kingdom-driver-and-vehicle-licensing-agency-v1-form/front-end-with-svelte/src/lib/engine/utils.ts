@@ -209,9 +209,9 @@ export function severityLabel(severity: ValidationSeverity | ''): string {
 }
 
 /** Lily token colour classes for a flag priority badge. */
-export function priorityColor(priority: 'urgent' | 'high' | 'medium' | 'low' | ''): string {
+export function priorityColor(priority: 'critical' | 'high' | 'medium' | 'low' | ''): string {
   switch (priority) {
-    case 'urgent':
+    case 'critical':
       return 'bg-error text-error-content border-error';
     case 'high':
       return 'bg-error text-error-content border-error';
@@ -224,10 +224,10 @@ export function priorityColor(priority: 'urgent' | 'high' | 'medium' | 'low' | '
   }
 }
 
-export function priorityLabel(priority: 'urgent' | 'high' | 'medium' | 'low' | ''): string {
+export function priorityLabel(priority: 'critical' | 'high' | 'medium' | 'low' | ''): string {
   switch (priority) {
-    case 'urgent':
-      return 'Urgent';
+    case 'critical':
+      return 'Critical';
     case 'high':
       return 'High';
     case 'medium':

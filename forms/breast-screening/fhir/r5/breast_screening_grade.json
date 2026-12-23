@@ -17,5 +17,5 @@
   "effectiveDateTime": "2026-04-09T10:00:00+00:00",
   "date": "2026-04-09T10:00:00+00:00",
   "description": "Breast Screening grading result",
-  "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Eligibility Status: eligible; Result Class: routine; Management Action: routine-recall; Status: complete"
+  "summary": "Eligibility Status: eligible; Result Class: routine; Management Action: routine-recall; Status: complete"
 }

@@ -28,7 +28,7 @@
           <h1>Hematology Assessment — Clinician Dashboard</h1>
           <p class="subtitle">
         Haematology patient list with CBC interpretation, abnormality level,
-        composite risk score, diagnosis, and flagged-issue count.
+        worst deviation, diagnosis, and flagged-issue count.
       </p>
         </div>
         <div class="page-header-controls no-print">
@@ -110,6 +110,12 @@
     </div>
   </header>
 
+  <aside class="clinical-use-notice" aria-label="Important notice">
+    <strong>Example only. Not for clinical or official use.</strong>
+    Results have not been validated. Do not use them to make decisions, and do not
+    enter real patient or personal data.
+  </aside>
+
   <main>
     <!-- Status banner: shown when backend fetch fails and we fall back -->
     <div
@@ -148,6 +154,7 @@
             <option value="moderateAbnormality">Moderate Abnormality</option>
             <option value="severeAbnormality">Severe Abnormality</option>
             <option value="critical">Critical</option>
+            <option value="draft">Incomplete</option>
           </select>
         </div>
 
@@ -155,11 +162,11 @@
           <label for="filter-score">Score Range</label>
           <select id="filter-score" class="select">
             <option value="">All scores</option>
-            <option value="0">Normal (0%)</option>
-            <option value="1-20">Mild (1-20%)</option>
-            <option value="21-50">Moderate (21-50%)</option>
-            <option value="51-75">Severe (51-75%)</option>
-            <option value="76-100">Critical (76-100%)</option>
+            <option value="0">0%</option>
+            <option value="1-20">1-20%</option>
+            <option value="21-50">21-50%</option>
+            <option value="51-75">51-75%</option>
+            <option value="76-100">76-100%</option>
           </select>
         </div>
 
@@ -215,8 +222,8 @@
       <p>
         Hematology Assessment combines complete blood count, coagulation,
         peripheral film, iron studies, haemoglobinopathy screening, bone
-        marrow review, transfusion history, and treatment into a composite
-        haematological risk classification. This dashboard is a
+        marrow review, transfusion history, and treatment. The level follows
+        the worst laboratory result. This dashboard is a
         clinical-review tool and is not a diagnosis.
       </p>
     </footer>

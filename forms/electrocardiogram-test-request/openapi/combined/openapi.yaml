@@ -1779,6 +1779,10 @@ components:
         suspectedAcs:
           type: boolean
           description: Whether acute coronary syndrome is suspected (red flag).
+        screenComplete:
+          type: boolean
+          description: Every question behind the clinical-priority band was asked; unticked ones do not
+            apply.
         knownArrhythmia:
           type: string
           enum:
@@ -1833,6 +1837,7 @@ components:
       - symptomDizziness
       - currentlySymptomatic
       - suspectedAcs
+      - screenComplete
       - knownArrhythmia
       - relevantMedications
       - urgency
@@ -2022,7 +2027,7 @@ components:
           description: Foreign key to the parent grade.
         ruleId:
           type: string
-          maxLength: 40
+          maxLength: 80
           description: Stable rule identifier (e.g. R-APPROP-CHEST-PAIN-01).
         axis:
           type: string

@@ -292,6 +292,111 @@
             "priority": "medium",
             "description": "No impression / conclusion has been recorded.",
             "suggestedAction": "Add an impression that answers the clinical question."
+          },
+          {
+            "flagId": "F-INCOMPLETE-REPORT-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Report incomplete. Not recorded: impression.",
+            "suggestedAction": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-result-withheld",
+      "description": "A preliminary report saved part-way: overall result status and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing.",
+      "state": {
+        "reportingClinician": "Dr Priya Anand (Biochemist)",
+        "originatingRequestReference": "REQ-2026-0820-BT",
+        "reportStatus": "preliminary",
+        "performedDate": "2026-08-20",
+        "reportedDate": "2026-08-21",
+        "specimenType": "serum",
+        "specimenCondition": "satisfactory",
+        "clinicalHistory": "Annual health check; no symptoms.",
+        "haemoglobinGL": 142,
+        "whiteCellCount": 6.8,
+        "platelets": 260,
+        "neutrophils": 3.9,
+        "sodiumMmolL": 140,
+        "potassiumMmolL": 4.2,
+        "ureaMmolL": 5.1,
+        "creatinineUmolL": 68,
+        "egfr": 95,
+        "altUL": 22,
+        "alkalinePhosphatase": 70,
+        "bilirubinUmolL": 10,
+        "albuminGL": 44,
+        "cReactiveProtein": 2,
+        "hba1cMmolMol": 34,
+        "glucoseMmolL": 4.9,
+        "tsh": 1.8,
+        "ferritin": 90,
+        "inr": null,
+        "overallResultStatus": "",
+        "abnormalResultsPresent": false,
+        "criticalValuePresent": false,
+        "criticalValueDetail": "",
+        "findingsNarrative": "All measured analytes are within the laboratory reference range.",
+        "comparisonWithPrevious": "No previous results available for comparison; this is a baseline panel.",
+        "impression": "",
+        "reportingCategory": "",
+        "recommendedFollowUp": "Routine annual review.",
+        "criticalResultCommunicated": false,
+        "reportedTo": "",
+        "clinicianNotes": "",
+        "signed": false
+      },
+      "expected": {
+        "resultClassification": "",
+        "abnormalitySeverity": "",
+        "reportingCategory": "",
+        "reportCompletenessPercent": 80,
+        "followUpUrgency": "",
+        "targetTimeframe": "",
+        "recommendedAction": "",
+        "recommendation": "",
+        "firedRules": [
+          {
+            "ruleId": "R-CLASS-INCOMPLETE-01",
+            "axis": "classification",
+            "category": "incomplete-report",
+            "description": "No abnormality is recorded, but the report is incomplete; result classification withheld."
+          },
+          {
+            "ruleId": "R-SEV-INCOMPLETE-01",
+            "axis": "severity",
+            "category": "incomplete-report",
+            "description": "No finding that grades severity is recorded, but the report is incomplete; severity withheld."
+          },
+          {
+            "ruleId": "R-COMP-IMPRESSION-01",
+            "axis": "completeness",
+            "category": "impression",
+            "description": "Mandatory report section missing: impression."
+          },
+          {
+            "ruleId": "R-FU-INCOMPLETE-01",
+            "axis": "follow-up",
+            "category": "incomplete-report",
+            "description": "No escalation rule fired, but the report is incomplete; follow-up advice withheld."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-MISSING-IMPRESSION-001",
+            "category": "missing-impression",
+            "priority": "medium",
+            "description": "No impression / conclusion has been recorded.",
+            "suggestedAction": "Add an impression that answers the clinical question."
+          },
+          {
+            "flagId": "F-INCOMPLETE-REPORT-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Report incomplete. Not recorded: overall result status; impression.",
+            "suggestedAction": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
           }
         ]
       }

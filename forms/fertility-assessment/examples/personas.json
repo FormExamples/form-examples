@@ -25,7 +25,7 @@
         },
         "reproductiveHistory": {
           "durationTryingMonths": 8,
-          "priorPregnancies": null,
+          "priorPregnancies": 0,
           "priorLiveBirths": null,
           "priorMiscarriages": null,
           "priorEctopic": null,
@@ -37,7 +37,7 @@
         },
         "menstrualCycle": {
           "menarcheAge": null,
-          "cycleLengthDays": null,
+          "cycleLengthDays": 28,
           "cycleRegularity": "regular",
           "periodDurationDays": null,
           "heavyBleeding": "",
@@ -47,15 +47,15 @@
           "cycleNotes": ""
         },
         "medicalSurgicalHistory": {
-          "pelvicInflammatoryDisease": "",
-          "endometriosis": "",
-          "polycysticOvarySyndrome": "",
-          "fibroids": "",
+          "pelvicInflammatoryDisease": "no",
+          "endometriosis": "no",
+          "polycysticOvarySyndrome": "no",
+          "fibroids": "no",
           "thyroidDisorder": "",
           "diabetes": "",
           "cancerHistory": "",
           "cancerTreatmentDetails": "",
-          "pelvicSurgery": "",
+          "pelvicSurgery": "no",
           "pelvicSurgeryDetails": "",
           "sexuallyTransmittedInfections": "",
           "stiDetails": "",
@@ -65,12 +65,12 @@
           "weight": null,
           "height": null,
           "bmi": 23,
-          "tobaccoStatus": "",
+          "tobaccoStatus": "never",
           "cigarettesPerDay": null,
-          "alcoholLevel": "",
+          "alcoholLevel": "low",
           "alcoholUnitsPerWeek": null,
           "caffeineLevel": "",
-          "recreationalDrugs": "",
+          "recreationalDrugs": "no",
           "recreationalDrugDetails": "",
           "exerciseFrequency": "",
           "occupationalHazards": "",
@@ -84,8 +84,8 @@
           "otherSupplements": ""
         },
         "partnerSemen": {
-          "partnerAgeYears": null,
-          "partnerSmoking": "",
+          "partnerAgeYears": 32,
+          "partnerSmoking": "never",
           "partnerAlcohol": "",
           "partnerOccupationalHazards": "",
           "partnerMedicalHistory": "",
@@ -131,7 +131,9 @@
       },
       "expected": {
         "concernScore": 0,
+        "minimumScore": 0,
         "concernLevel": "low",
+        "provisional": false,
         "firedRules": [],
         "additionalFlags": [
           {
@@ -272,8 +274,10 @@
         }
       },
       "expected": {
-        "concernScore": 5,
+        "concernScore": null,
+        "minimumScore": 5,
         "concernLevel": "moderate",
+        "provisional": true,
         "firedRules": [
           {
             "id": "FERT-AGE-001",
@@ -323,6 +327,12 @@
             "id": "FLAG-SUPP-001",
             "category": "Supplements",
             "message": "Pre-conception folic acid not confirmed — advise 400 mcg daily (5 mg if higher risk).",
+            "priority": "low"
+          },
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Completeness",
+            "message": "Assessment incomplete - not answered: prior miscarriages, prior ectopic pregnancies, cycle length, pelvic inflammatory disease, endometriosis, fibroids, pelvic surgery, smoking, alcohol, recreational drugs, partner age, partner smoking, semen analysis, an ovarian reserve test (AMH, FSH or antral follicle count)",
             "priority": "low"
           }
         ]
@@ -451,8 +461,10 @@
         }
       },
       "expected": {
-        "concernScore": 13,
+        "concernScore": null,
+        "minimumScore": 13,
         "concernLevel": "high",
+        "provisional": false,
         "firedRules": [
           {
             "id": "FERT-AGE-001",
@@ -493,7 +505,7 @@
           {
             "id": "FERT-OR-001",
             "category": "Ovarian Reserve",
-            "description": "AMH < 5.4 pmol/L — low ovarian reserve (NICE)",
+            "description": "AMH <= 5.4 pmol/L — low ovarian reserve (NICE)",
             "score": 3
           }
         ],
@@ -502,7 +514,7 @@
             "id": "FLAG-AGE-001",
             "category": "Age",
             "message": "Female partner age 42 — significant age-related fertility decline; urgent specialist referral.",
-            "priority": "urgent"
+            "priority": "critical"
           },
           {
             "id": "FLAG-OR-001",
@@ -520,6 +532,162 @@
             "id": "FLAG-SUPP-001",
             "category": "Supplements",
             "message": "Pre-conception folic acid not confirmed — advise 400 mcg daily (5 mg if higher risk).",
+            "priority": "low"
+          },
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Completeness",
+            "message": "Assessment incomplete - not answered: prior miscarriages, prior ectopic pregnancies, cycle length, pelvic inflammatory disease, endometriosis, polycystic ovary syndrome, fibroids, pelvic surgery, smoking, alcohol, recreational drugs, partner age, partner smoking, semen analysis",
+            "priority": "low"
+          }
+        ]
+      }
+    },
+    {
+      "name": "low-concern-endometriosis-and-alcohol-unanswered",
+      "description": "Same couple with the endometriosis and alcohol questions unanswered: \"low\" and the score are withheld.",
+      "state": {
+        "demographics": {
+          "patientFirstName": "",
+          "patientLastName": "",
+          "patientDateOfBirth": "1996-06-01",
+          "patientSex": "female",
+          "partnerFirstName": "",
+          "partnerLastName": "",
+          "partnerDateOfBirth": "",
+          "partnerSex": "",
+          "relationshipDuration": null,
+          "ethnicity": ""
+        },
+        "reproductiveHistory": {
+          "durationTryingMonths": 8,
+          "priorPregnancies": 0,
+          "priorLiveBirths": null,
+          "priorMiscarriages": null,
+          "priorEctopic": null,
+          "priorTerminations": null,
+          "priorFertilityTreatment": "",
+          "priorTreatmentDetails": "",
+          "contraceptionStopped": "",
+          "contraceptionStoppedDate": ""
+        },
+        "menstrualCycle": {
+          "menarcheAge": null,
+          "cycleLengthDays": 28,
+          "cycleRegularity": "regular",
+          "periodDurationDays": null,
+          "heavyBleeding": "",
+          "dysmenorrhoea": "",
+          "intermenstrualBleeding": "",
+          "lastMenstrualPeriod": "",
+          "cycleNotes": ""
+        },
+        "medicalSurgicalHistory": {
+          "pelvicInflammatoryDisease": "no",
+          "endometriosis": "",
+          "polycysticOvarySyndrome": "no",
+          "fibroids": "no",
+          "thyroidDisorder": "",
+          "diabetes": "",
+          "cancerHistory": "",
+          "cancerTreatmentDetails": "",
+          "pelvicSurgery": "no",
+          "pelvicSurgeryDetails": "",
+          "sexuallyTransmittedInfections": "",
+          "stiDetails": "",
+          "otherConditions": ""
+        },
+        "lifestyleFactors": {
+          "weight": null,
+          "height": null,
+          "bmi": 23,
+          "tobaccoStatus": "never",
+          "cigarettesPerDay": null,
+          "alcoholLevel": "",
+          "alcoholUnitsPerWeek": null,
+          "caffeineLevel": "",
+          "recreationalDrugs": "no",
+          "recreationalDrugDetails": "",
+          "exerciseFrequency": "",
+          "occupationalHazards": "",
+          "occupationalHazardDetails": ""
+        },
+        "medicationsSupplements": {
+          "currentMedications": [],
+          "folicAcid": "",
+          "folicAcidDoseMcg": null,
+          "vitaminD": "",
+          "otherSupplements": ""
+        },
+        "partnerSemen": {
+          "partnerAgeYears": 32,
+          "partnerSmoking": "never",
+          "partnerAlcohol": "",
+          "partnerOccupationalHazards": "",
+          "partnerMedicalHistory": "",
+          "semenAnalysisDone": "",
+          "semenAnalysisDate": "",
+          "semenVolumeMl": null,
+          "semenConcentrationMillionPerMl": null,
+          "semenTotalMotilityPercent": null,
+          "semenProgressiveMotilityPercent": null,
+          "semenNormalMorphologyPercent": null,
+          "semenNotes": ""
+        },
+        "hormoneProfile": {
+          "fsh": null,
+          "lh": null,
+          "amh": null,
+          "oestradiol": null,
+          "tsh": null,
+          "prolactin": null,
+          "testosterone": null,
+          "progesteroneDay21": null,
+          "hormoneTestDate": "",
+          "hormoneNotes": ""
+        },
+        "investigations": {
+          "transvaginalUltrasound": "",
+          "antralFollicleCount": null,
+          "hysterosalpingogramDone": "",
+          "hysterosalpingogramResult": "",
+          "hysteroscopyDone": "",
+          "hysteroscopyResult": "",
+          "laparoscopyDone": "",
+          "laparoscopyResult": "",
+          "otherInvestigations": ""
+        },
+        "clinicalRecommendation": {
+          "clinicianName": "",
+          "assessmentDate": "",
+          "recommendation": "",
+          "referralUrgency": "",
+          "additionalNotes": ""
+        }
+      },
+      "expected": {
+        "concernScore": null,
+        "minimumScore": 0,
+        "concernLevel": "",
+        "provisional": false,
+        "firedRules": [],
+        "additionalFlags": [
+          {
+            "id": "FLAG-SEM-000",
+            "category": "Semen Analysis",
+            "message": "Semen analysis not yet completed — arrange WHO 2021 standardised analysis.",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-SUPP-001",
+            "category": "Supplements",
+            "message": "Pre-conception folic acid not confirmed — advise 400 mcg daily (5 mg if higher risk).",
+            "priority": "low"
+          },
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Completeness",
+            "message": "Assessment incomplete - not answered: endometriosis, alcohol",
             "priority": "low"
           }
         ]

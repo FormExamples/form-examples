@@ -21,6 +21,8 @@ export interface News2SubScores {
 export interface News2Derivation {
   /** Null when any of the seven parameters is missing. */
   total: number | null;
+  /** The sum of the recorded parameters: the lowest the total can be. */
+  lowest: number;
   subScores: News2SubScores;
   anyParameterScoresThree: boolean;
   complete: boolean;
@@ -131,9 +133,10 @@ export function deriveNews2(obs: Observations): News2Derivation {
   const subScores = scoreParameters(obs);
   const values = Object.values(subScores);
   const complete = values.every((v) => v !== null);
-  const total = complete ? values.reduce((sum, v) => sum + (v as number), 0) : null;
+  const lowest = values.reduce<number>((sum, v) => sum + (v ?? 0), 0);
+  const total = complete ? lowest : null;
   const anyParameterScoresThree = values.some((v) => v === 3);
-  return { total, subScores, anyParameterScoresThree, complete };
+  return { total, lowest, subScores, anyParameterScoresThree, complete };
 }
 
 export interface EffectiveNews2 {
@@ -141,6 +144,7 @@ export interface EffectiveNews2 {
   effective: number | null;
   entered: number | null;
   derived: number | null;
+  lowest: number;
   anyParameterScoresThree: boolean;
 }
 
@@ -155,6 +159,7 @@ export function effectiveNews2(obs: Observations): EffectiveNews2 {
     effective: entered !== null ? entered : d.total,
     entered,
     derived: d.total,
+    lowest: d.lowest,
     anyParameterScoresThree: d.anyParameterScoresThree
   };
 }

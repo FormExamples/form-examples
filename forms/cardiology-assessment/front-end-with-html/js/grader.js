@@ -1,4 +1,4 @@
-import { cardioRules } from './rules.js';
+import { cardioRules, missingInputs } from './rules.js';
 
 // Cardiology grader. Pure functions: take an `AssessmentData` object,
 // evaluate every rule in `cardioRules`, derive CCS Angina and NYHA Heart
@@ -9,7 +9,8 @@ import { cardioRules } from './rules.js';
 //   maxGrade >= 4 OR CCS IV OR NYHA IV  -> 'critical'
 //   maxGrade >= 3 OR CCS III OR NYHA III -> 'high'
 //   maxGrade >= 2 OR CCS II  OR NYHA II  -> 'moderate'
-//   otherwise (grade 1 or no rules)      -> 'low'
+//   otherwise (grade 1 or no rules)      -> 'low', or '' (withheld) while an
+//                                           item that could raise it is blank
 
 /**
  * @typedef {import('./types.js').AssessmentData} AssessmentData
@@ -71,7 +72,7 @@ function deriveOverallRisk(firedRules, ccsClass, nyhaClass) {
  * Returns CCS class, NYHA class, overall risk level, and per-rule audit.
  * @param {AssessmentData} data
  * @returns {{ ccsClass: CCSClass | null, nyhaClass: NYHAClass | null,
- *             overallRisk: RiskLevel, firedRules: FiredRule[] }}
+ *             overallRisk: RiskLevel, complete: boolean, provisional: boolean, firedRules: FiredRule[] }}
  */
 function calculateCardioGrade(data) {
   /** @type {FiredRule[]} */
@@ -94,9 +95,14 @@ function calculateCardioGrade(data) {
 
   const ccsClass = deriveCCSClass(data);
   const nyhaClass = deriveNYHAClass(data);
-  const overallRisk = deriveOverallRisk(firedRules, ccsClass, nyhaClass);
+  const complete = missingInputs(data).length === 0;
+  // The rules treat a blank as "no", so this is the least severe result still
+  // possible. A low one could turn out higher, so it is not reported.
+  const minimumRisk = deriveOverallRisk(firedRules, ccsClass, nyhaClass);
+  const overallRisk = !complete && minimumRisk === 'low' ? '' : minimumRisk;
+  const provisional = !complete && overallRisk !== '';
 
-  return { ccsClass, nyhaClass, overallRisk, firedRules };
+  return { ccsClass, nyhaClass, overallRisk, complete, provisional, firedRules };
 }
 
 export { deriveCCSClass, deriveNYHAClass, deriveOverallRisk, calculateCardioGrade };

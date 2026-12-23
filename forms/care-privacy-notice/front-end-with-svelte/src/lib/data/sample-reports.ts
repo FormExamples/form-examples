@@ -1,6 +1,7 @@
 import type { AssessmentData } from '#lib/engine/types.js';
-import { gradeForm } from '#lib/engine/grader.js';
-import { createDefaultAssessment } from '#lib/stores/assessment.svelte.js';
+import { grade } from '#lib/engine/grader.js';
+import { createDefaultData } from '#lib/engine/factory.js';
+import { statusLabel } from '#lib/engine/utils.js';
 
 /** A sample acknowledgment: an identifier and the full data the engine grades. */
 export interface SampleAssessment {
@@ -16,7 +17,8 @@ export interface DashboardRow {
   patientName: string;
   practiceName: string;
   acknowledgedDate: string;
-  status: 'Complete' | 'Incomplete';
+  /** As shown: Complete or Incomplete. */
+  status: string;
   completenessPercent: number;
   acknowledged: boolean;
   flagCount: number;
@@ -24,8 +26,8 @@ export interface DashboardRow {
 
 /** A complete acknowledgment: all required fields present, patient agreed. */
 function complete(): AssessmentData {
-  const d = createDefaultAssessment();
-  d.practiceConfiguration = {
+  const d = createDefaultData();
+  d.config = {
     practiceName: 'Riverside Medical Practice',
     practiceAddress: '123 High Street, London, SW1A 1AA',
     dpoName: 'Jane Smith',
@@ -33,18 +35,18 @@ function complete(): AssessmentData {
     researchOrganisations: 'Clinical Practice Research Datalink',
     dataSharingPartners: 'NHS England'
   };
-  d.acknowledgmentSignature = {
-    agreed: true,
-    patientTypedFullName: 'John Smith',
-    patientTypedDate: '2026-06-10'
+  d.acknowledgment = {
+    checked: true,
+    patientName: 'John Smith',
+    date: '2026-06-10'
   };
   return d;
 }
 
 /** A second complete acknowledgment at a different practice. */
 function completeOther(): AssessmentData {
-  const d = createDefaultAssessment();
-  d.practiceConfiguration = {
+  const d = createDefaultData();
+  d.config = {
     practiceName: 'Hillside Surgery',
     practiceAddress: '8 Hill Road, Leeds, LS1 4DY',
     dpoName: 'Robert Allen',
@@ -52,18 +54,18 @@ function completeOther(): AssessmentData {
     researchOrganisations: 'NIHR Clinical Research Network',
     dataSharingPartners: 'NHS England, Leeds Teaching Hospitals'
   };
-  d.acknowledgmentSignature = {
-    agreed: true,
-    patientTypedFullName: 'Priya Patel',
-    patientTypedDate: '2026-06-12'
+  d.acknowledgment = {
+    checked: true,
+    patientName: 'Priya Patel',
+    date: '2026-06-12'
   };
   return d;
 }
 
 /** An incomplete acknowledgment: patient has not agreed and name missing. */
 function incompleteNoAck(): AssessmentData {
-  const d = createDefaultAssessment();
-  d.practiceConfiguration = {
+  const d = createDefaultData();
+  d.config = {
     practiceName: 'The Green Practice',
     practiceAddress: '2 Park Lane, Bristol, BS1 5TR',
     dpoName: 'Helen Carter',
@@ -71,18 +73,18 @@ function incompleteNoAck(): AssessmentData {
     researchOrganisations: '',
     dataSharingPartners: ''
   };
-  d.acknowledgmentSignature = {
-    agreed: false,
-    patientTypedFullName: '',
-    patientTypedDate: ''
+  d.acknowledgment = {
+    checked: false,
+    patientName: '',
+    date: ''
   };
   return d;
 }
 
 /** An incomplete acknowledgment: practice configuration partly missing. */
 function incompleteConfig(): AssessmentData {
-  const d = createDefaultAssessment();
-  d.practiceConfiguration = {
+  const d = createDefaultData();
+  d.config = {
     practiceName: 'Lakeside Health Centre',
     practiceAddress: '',
     dpoName: '',
@@ -90,10 +92,10 @@ function incompleteConfig(): AssessmentData {
     researchOrganisations: '',
     dataSharingPartners: ''
   };
-  d.acknowledgmentSignature = {
-    agreed: true,
-    patientTypedFullName: 'David Williams',
-    patientTypedDate: '2026-06-15'
+  d.acknowledgment = {
+    checked: true,
+    patientName: 'David Williams',
+    date: '2026-06-15'
   };
   return d;
 }
@@ -128,15 +130,15 @@ export const sampleAssessments: SampleAssessment[] = [
 
 /** Dashboard rows derived by running the shared engine over each sample. */
 export const sampleAssessmentRows: DashboardRow[] = sampleAssessments.map((s) => {
-  const g = gradeForm(s.data);
+  const g = grade(s.data);
   return {
     id: s.id,
     patientName: s.patientName,
-    practiceName: s.data.practiceConfiguration.practiceName || '—',
+    practiceName: s.data.config.practiceName || '—',
     acknowledgedDate: s.acknowledgedDate,
-    status: g.status,
+    status: statusLabel(g.overallStatus),
     completenessPercent: g.completenessPercent,
-    acknowledged: s.data.acknowledgmentSignature.agreed,
+    acknowledged: s.data.acknowledgment.checked,
     flagCount: g.additionalFlags.length
   };
 });

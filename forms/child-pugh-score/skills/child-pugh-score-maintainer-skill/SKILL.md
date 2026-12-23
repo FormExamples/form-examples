@@ -36,19 +36,22 @@ Generated artefacts (`xml`, `fhir`, `protobuf`, `openapi`, the Axum setup script
     coagulationPoint: 1 | 2 | 3;
     ascitesPoint: 1 | 2 | 3;
     encephalopathyPoint: 1 | 2 | 3;
-    childPughScore: number;              // 5..15
-    childPughClass: 'A' | 'B' | 'C';
+    childPughScore: number | null;       // 5..15; null until all five are answered
+    minimumScore: number;                // unanswered parameters counted as 1
+    complete: boolean;
+    provisional: boolean;                // incomplete, already Class B or C
+    childPughClass: '' | 'A' | 'B' | 'C';  // '' = withheld
     oneYearSurvival: string;             // banded estimate
     twoYearSurvival: string;             // banded estimate
-    surgicalRisk: 'low' | 'moderate' | 'high';
+    surgicalRisk: '' | 'low' | 'moderate' | 'high';
     flaggedIssues: FlaggedIssue[];
   }
   ```
 - **Algorithm:** additive — each of the five parameters maps to 1, 2, or 3 points
   against the thresholds in spec §4; the total 5-15 bands into class A/B/C. Each
   class carries fixed survival and surgical-risk estimates. See spec §4. A
-  missing parameter cannot be scored, so the engine treats an incomplete
-  parameter set as a partial score and raises a data-completeness flag.
+  missing parameter counts 1, the least it can score; Class A and the prognosis
+  are withheld until all five are answered.
   - bilirubin: `< 34` → 1, `34-50` → 2, `> 50` µmol/L → 3
   - albumin: `> 35` → 1, `28-35` → 2, `< 28` g/L → 3
   - coagulation (INR): `< 1.7` → 1, `1.7-2.3` → 2, `> 2.3` → 3

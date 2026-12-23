@@ -52,7 +52,7 @@ export type AppropriatenessBand =
 export type TriageTier = 'routine' | 'urgent' | 'two-week-wait' | 'emergency';
 
 /** Axis D — clinical priority band. */
-export type PriorityBand = 'low' | 'moderate' | 'high';
+export type PriorityBand = 'low' | 'moderate' | 'high' | '';
 
 /** Overall vetting recommendation. */
 export type Recommendation = 'accept' | 'query-referrer' | 'redirect' | 'reject';
@@ -123,6 +123,8 @@ export interface HistorySection {
   breastImplants: boolean;
   pregnancyOrLactating: PregnancyStatus;
   hormoneReplacementTherapy: boolean;
+  /** Every question behind the clinical-priority band was asked; unticked ones do not apply. */
+  screenComplete: boolean;
 }
 
 /** Triage section. */
@@ -173,7 +175,7 @@ export interface Flag {
  */
 export interface GradingResult {
   // Axis A
-  appropriatenessScore: number;
+  appropriatenessScore: number | null;
   appropriatenessBand: AppropriatenessBand;
   // Axis B
   triageTier: TriageTier;
@@ -184,6 +186,8 @@ export interface GradingResult {
   completenessPercent: number;
   // Axis D
   priorityBand: PriorityBand;
+  /** True while an unanswered question could still raise the band. */
+  provisional: boolean;
   // Overall
   recommendation: Recommendation;
   recommendationLabel: string;
@@ -210,7 +214,7 @@ export interface DashboardRow {
   examType: ExamType;
   indication: Indication;
   referralDate: string;
-  appropriatenessScore: number;
+  appropriatenessScore: number | null;
   appropriatenessBand: AppropriatenessBand;
   triageTier: TriageTier;
   twoWeekWaitEligible: boolean;

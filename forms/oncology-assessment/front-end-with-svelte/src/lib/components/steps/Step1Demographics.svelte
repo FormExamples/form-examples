@@ -68,7 +68,7 @@
     </Field>
   </div>
 
-  <Field label="ECOG Performance Status" required inputId="ecog">
+  <Field label="ECOG Performance Status (graded by the clinician)" required inputId="ecog">
     <Select id="ecog" label="ECOG" required bind:value={d.ecogPerformanceStatus}>
       <option value="">-- Select --</option>
       <option value="0">0 - Fully active, no restrictions</option>

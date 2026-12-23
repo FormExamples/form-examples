@@ -166,7 +166,7 @@
           {
             "id": "MATB1-DOC-001",
             "category": "completeness",
-            "priority": "urgent",
+            "priority": "critical",
             "description": "Unique certificate number must be recorded.",
             "message": "Unique certificate number is missing. Every MAT B1 must use an officially supplied form bearing a unique certificate number."
           },
@@ -211,7 +211,7 @@
             "id": "FLAG-CERT-NUMBER-URGENT-001",
             "category": "Certificate",
             "message": "Unique certificate number is missing - the DWP cannot accept a MAT B1 without an official pre-printed certificate number.",
-            "priority": "urgent"
+            "priority": "critical"
           },
           {
             "id": "FLAG-EWC-WINDOW-HIGH-001",

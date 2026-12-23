@@ -391,7 +391,7 @@ COMMENT ON COLUMN cha2ds2_vasc_score_for_atrial_fibrillation_stroke_risk.cha2ds2
 COMMENT ON COLUMN cha2ds2_vasc_score_for_atrial_fibrillation_stroke_risk.cha2ds2_vasc_grade.risk_band IS
     'Derived risk band: low, intermediate, or high.';
 COMMENT ON COLUMN cha2ds2_vasc_score_for_atrial_fibrillation_stroke_risk.cha2ds2_vasc_grade.annual_stroke_risk_percent IS
-    'Estimated annual ischaemic-stroke rate as a percentage, looked up by total score (Lip et al., Chest 2010 adjusted rates).';
+    'Estimated annual ischaemic-stroke rate as a percentage, looked up by total score (Lip et al., Stroke 2010;41:2731-2738).';
 COMMENT ON COLUMN cha2ds2_vasc_score_for_atrial_fibrillation_stroke_risk.cha2ds2_vasc_grade.anticoagulation_recommendation IS
     'Anticoagulation recommendation mirroring the risk band: none (low), consider (intermediate), or recommended (high).';
 COMMENT ON COLUMN cha2ds2_vasc_score_for_atrial_fibrillation_stroke_risk.cha2ds2_vasc_grade.graded_at IS

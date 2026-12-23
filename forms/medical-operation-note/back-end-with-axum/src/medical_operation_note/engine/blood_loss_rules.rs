@@ -1,62 +1,92 @@
-//! Estimated-blood-loss (EBL) rules.
-//!
-//! Bands and grade contributions are derived from the index.md table:
-//! Routine ≤ 500 mL, Complicated 500–1500, High-risk 1500–3000,
-//! Critical > 3000.
+//! Blood-loss and transfusion rules.
 
-use super::types::{BloodLossBand, CompositeRisk, FiredRule};
+use super::types::{BloodLossBand, CompositeRisk, FiredRule, OperationNote};
 
-/// Classify blood loss.
+/// Blood-loss band for a volume in mL; not recorded when there is no volume.
 #[must_use]
 pub fn classify_blood_loss(ml: Option<i32>) -> BloodLossBand {
     match ml {
-        None => BloodLossBand::Minimal,
-        Some(v) if v <= 100 => BloodLossBand::Minimal,
-        Some(v) if v <= 500 => BloodLossBand::Mild,
-        Some(v) if v <= 1500 => BloodLossBand::Moderate,
-        Some(v) if v <= 3000 => BloodLossBand::Severe,
-        _ => BloodLossBand::Massive,
+        None => BloodLossBand::NotRecorded,
+        Some(..=100) => BloodLossBand::Minimal,
+        Some(..=500) => BloodLossBand::Mild,
+        Some(..=1500) => BloodLossBand::Moderate,
+        Some(..=3000) => BloodLossBand::Severe,
+        Some(_) => BloodLossBand::Massive,
     }
 }
 
-/// Returns (band-contribution to composite risk, optional fired rule).
+/// Units of any blood product given, or blood recorded in the anaesthetic fluids.
 #[must_use]
-pub fn evaluate(ml: Option<i32>) -> (CompositeRisk, Option<FiredRule>) {
-    let band = classify_blood_loss(ml);
-    let (risk, rule) = match band {
-        BloodLossBand::Minimal | BloodLossBand::Mild => (CompositeRisk::Routine, None),
-        BloodLossBand::Moderate => (
-            CompositeRisk::Complicated,
-            Some(FiredRule {
-                rule_id: "ebl.moderate".into(),
-                instrument: "blood-loss".into(),
-                band: "complicated".into(),
-                category: "haemorrhage".into(),
-                description: "EBL 500–1500 mL".into(),
-            }),
-        ),
-        BloodLossBand::Severe => (
-            CompositeRisk::HighRisk,
-            Some(FiredRule {
-                rule_id: "ebl.severe".into(),
-                instrument: "blood-loss".into(),
-                band: "high-risk".into(),
-                category: "haemorrhage".into(),
-                description: "EBL 1500–3000 mL (massive haemorrhage)".into(),
-            }),
-        ),
-        BloodLossBand::Massive => (
-            CompositeRisk::Critical,
-            Some(FiredRule {
-                rule_id: "ebl.massive".into(),
-                instrument: "blood-loss".into(),
-                band: "critical".into(),
-                category: "haemorrhage".into(),
-                description: "EBL > 3000 mL (catastrophic haemorrhage)".into(),
-            }),
-        ),
+pub fn was_transfused(note: &OperationNote) -> bool {
+    let s = &note.safety;
+    [
+        s.transfusion_prbc_units,
+        s.transfusion_ffp_units,
+        s.transfusion_platelets_units,
+        s.transfusion_cryo_units,
+        note.anaesthesia.blood_ml,
+    ]
+    .iter()
+    .any(|n| n.unwrap_or(0) > 0)
+}
+
+/// Four or more red cell units, or the massive haemorrhage protocol.
+#[must_use]
+pub fn is_massive_transfusion(note: &OperationNote) -> bool {
+    note.safety.transfusion_prbc_units.unwrap_or(0) >= 4
+        || note.safety.massive_haemorrhage_protocol_activated == "yes"
+}
+
+/// Blood loss over 500 mL, and any transfusion.
+#[must_use]
+pub fn apply(note: &OperationNote) -> Vec<FiredRule> {
+    let mut fired = Vec::new();
+    let band = classify_blood_loss(note.safety.estimated_blood_loss_ml);
+    let risk = match band {
+        BloodLossBand::NotRecorded | BloodLossBand::Minimal | BloodLossBand::Mild => {
+            CompositeRisk::Routine
+        }
+        BloodLossBand::Moderate => CompositeRisk::Complicated,
+        BloodLossBand::Severe => CompositeRisk::HighRisk,
+        BloodLossBand::Massive => CompositeRisk::Critical,
     };
-    (risk, rule)
+    if risk > CompositeRisk::Routine {
+        let ml = note.safety.estimated_blood_loss_ml.unwrap_or(0);
+        let band = band.as_str();
+        fired.push(FiredRule {
+            rule_id: format!("R-EBL-{band}"),
+            instrument: "blood-loss".into(),
+            grade: band.into(),
+            band: risk,
+            category: "haemorrhage".into(),
+            description: format!("Estimated blood loss {ml} mL ({band})"),
+        });
+    }
+
+    let mut transfusion = |grade: &str, description: String| {
+        fired.push(FiredRule {
+            rule_id: format!("R-TRANSFUSION-{grade}"),
+            instrument: "transfusion".into(),
+            grade: grade.into(),
+            band: CompositeRisk::HighRisk,
+            category: "transfusion".into(),
+            description,
+        });
+    };
+    if is_massive_transfusion(note) {
+        transfusion(
+            "massive",
+            if note.safety.massive_haemorrhage_protocol_activated == "yes" {
+                "Massive haemorrhage protocol activated".into()
+            } else {
+                let units = note.safety.transfusion_prbc_units.unwrap_or(0);
+                format!("{units} units of red cells transfused (4 or more)")
+            },
+        );
+    } else if was_transfused(note) {
+        transfusion("required", "Blood products transfused".into());
+    }
+    fired
 }
 
 #[cfg(test)]
@@ -64,21 +94,30 @@ mod tests {
     use super::*;
 
     #[test]
-    fn classify() {
-        assert_eq!(classify_blood_loss(None), BloodLossBand::Minimal);
-        assert_eq!(classify_blood_loss(Some(0)), BloodLossBand::Minimal);
-        assert_eq!(classify_blood_loss(Some(100)), BloodLossBand::Minimal);
-        assert_eq!(classify_blood_loss(Some(400)), BloodLossBand::Mild);
-        assert_eq!(classify_blood_loss(Some(800)), BloodLossBand::Moderate);
-        assert_eq!(classify_blood_loss(Some(2500)), BloodLossBand::Severe);
-        assert_eq!(classify_blood_loss(Some(4000)), BloodLossBand::Massive);
+    fn band_boundaries() {
+        for (ml, band) in [
+            (None, BloodLossBand::NotRecorded),
+            (Some(0), BloodLossBand::Minimal),
+            (Some(100), BloodLossBand::Minimal),
+            (Some(101), BloodLossBand::Mild),
+            (Some(500), BloodLossBand::Mild),
+            (Some(501), BloodLossBand::Moderate),
+            (Some(1500), BloodLossBand::Moderate),
+            (Some(1501), BloodLossBand::Severe),
+            (Some(3000), BloodLossBand::Severe),
+            (Some(3001), BloodLossBand::Massive),
+        ] {
+            assert_eq!(classify_blood_loss(ml), band, "{ml:?}");
+        }
     }
 
     #[test]
-    fn evaluate_paths() {
-        assert_eq!(evaluate(Some(400)).0, CompositeRisk::Routine);
-        assert_eq!(evaluate(Some(1000)).0, CompositeRisk::Complicated);
-        assert_eq!(evaluate(Some(2000)).0, CompositeRisk::HighRisk);
-        assert_eq!(evaluate(Some(5000)).0, CompositeRisk::Critical);
+    fn any_product_is_high_risk_and_four_red_cell_units_are_massive() {
+        let mut note = OperationNote::default();
+        note.safety.transfusion_ffp_units = Some(1);
+        assert_eq!(apply(&note)[0].rule_id, "R-TRANSFUSION-required");
+        note.safety.transfusion_prbc_units = Some(4);
+        assert_eq!(apply(&note)[0].rule_id, "R-TRANSFUSION-massive");
+        assert_eq!(apply(&note)[0].band, CompositeRisk::HighRisk);
     }
 }

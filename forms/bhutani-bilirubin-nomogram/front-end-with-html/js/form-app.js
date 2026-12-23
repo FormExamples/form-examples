@@ -1,6 +1,6 @@
-import { detectFlaggedIssues } from './flags.js';
 import { gradeBhutani } from './grader.js';
-import { emptyAssessment, measurementMethodLabel, percentileBandLabel, priorityLabel, riskZoneClass, riskZoneLabel, sexLabel } from './types.js';
+import { emptyAssessment, measurementMethodLabel, percentileBandLabel, priorityLabel, riskZoneClass } from './types.js';
+import { gestationBandLabel, recommendedAction, riskZoneText, thresholdStatus, thresholdText } from './result-text.js';
 
 // Bhutani Bilirubin Nomogram — neonatal jaundice risk-zone wizard
 // (vanilla JavaScript, no build).
@@ -416,7 +416,7 @@ function renderStep2() {
     label: 'Gestational age at birth',
     section: 'identification', field: 'gestationalAgeWeeks',
     type: 'number', min: 22, max: 44, step: 0.1, unit: 'weeks', required: true,
-    hint: 'Completed weeks. Thresholds are set lower for lower gestation; the nomogram is validated for ≥ 35 weeks.'
+    hint: 'Selects the NICE threshold line, which is lower for lower gestation. The nomogram covers 35 weeks or more.'
   }));
 
   return card;
@@ -433,7 +433,7 @@ function renderStep3() {
     label: 'Age at measurement',
     section: 'measurement', field: 'ageHours',
     type: 'number', min: 0, max: 168, step: 0.5, unit: 'hours', required: true,
-    hint: 'Hours since birth (0–168 h). The nomogram x-axis.'
+    hint: 'Hours since birth. The nomogram covers 12 to 148 hours; the NICE thresholds apply from birth.'
   }));
   card.appendChild(textInput({
     label: 'Total serum bilirubin (TSB)',
@@ -524,22 +524,17 @@ function renderStep5() {
 /** Render the live risk-zone badge and threshold comparison. */
 function renderLiveReadout() {
   const grade = gradeBhutani(state);
-  if (grade.riskZone === null) {
-    return `<span class="muted">Enter age and TSB to see the risk zone.</span>`;
-  }
-  const badge =
-    `<span class="risk-badge ${riskZoneClass(grade.riskZone)}">${esc(riskZoneLabel(grade.riskZone))}</span>`;
-  const photo = grade.abovePhototherapy
-    ? `<strong class="warn">at/above</strong>`
-    : `<span class="ok">below</span>`;
-  const exch = grade.aboveExchange
-    ? `<strong class="warn">at/above</strong>`
-    : `<span class="ok">below</span>`;
+  const status = (above) =>
+    `<strong class="${above ? 'warn' : 'muted'}">${esc(thresholdStatus(above).toLowerCase())}</strong>`;
+  const missing = grade.missingItems.length > 0
+    ? `<p class="muted">Still needed: ${esc(grade.missingItems.join(', '))}.</p>`
+    : '';
   return `
-    <div>${badge}</div>
+    <div><span class="risk-badge ${riskZoneClass(grade.riskZone)}">${esc(riskZoneText(grade))}</span></div>
+    ${missing}
     <ul class="threshold-list">
-      <li>Phototherapy threshold (${esc(grade.gestationBand)}): <strong>${grade.phototherapyThreshold} µmol/L</strong> — TSB ${photo}</li>
-      <li>Exchange threshold (${esc(grade.gestationBand)}): <strong>${grade.exchangeThreshold} µmol/L</strong> — TSB ${exch}</li>
+      <li>Phototherapy threshold: <strong>${esc(thresholdText(grade.phototherapyThreshold, grade.provisional))}</strong> — TSB ${status(grade.abovePhototherapy)}</li>
+      <li>Exchange threshold: <strong>${esc(thresholdText(grade.exchangeThreshold, grade.provisional))}</strong> — TSB ${status(grade.aboveExchange)}</li>
     </ul>
   `;
 }
@@ -636,18 +631,16 @@ function renderReport() {
   const {
     ageHours, riskZone, percentileBand, p40, p75, p95, gestationBand,
     phototherapyThreshold, exchangeThreshold, abovePhototherapy, aboveExchange,
-    firedRiskFactors, flaggedIssues, timestamp
+    provisional, firedRiskFactors, flaggedIssues, timestamp
   } = lastResult;
 
   const tsb = state.measurement.totalSerumBilirubinUmolL;
 
-  const zoneUnavailable = riskZone === null;
-
-  const trackRows = zoneUnavailable ? '' : [
+  const trackRows = p40 === null ? '' : [
     ['40th percentile track', `${p40} µmol/L`],
     ['75th percentile track', `${p75} µmol/L`],
     ['95th percentile track', `${p95} µmol/L`],
-    ['Measured TSB', `${tsb} µmol/L`]
+    ['Measured TSB', tsb === null ? 'Not recorded' : `${tsb} µmol/L`]
   ].map(([name, value]) => `
     <tr>
       <th scope="row">${esc(name)}</th>
@@ -655,11 +648,11 @@ function renderReport() {
     </tr>
   `).join('');
 
-  const thresholdRows = zoneUnavailable ? '' : [
-    ['Phototherapy threshold', `${phototherapyThreshold} µmol/L`,
-      abovePhototherapy ? 'At or above' : 'Below'],
-    ['Exchange-transfusion threshold', `${exchangeThreshold} µmol/L`,
-      aboveExchange ? 'At or above' : 'Below']
+  const thresholdRows = [
+    ['Phototherapy threshold', thresholdText(phototherapyThreshold, provisional),
+      thresholdStatus(abovePhototherapy)],
+    ['Exchange-transfusion threshold', thresholdText(exchangeThreshold, provisional),
+      thresholdStatus(aboveExchange)]
   ].map(([name, value, status]) => `
     <tr>
       <th scope="row">${esc(name)}</th>
@@ -686,35 +679,17 @@ function renderReport() {
       </ul>
     `;
 
-  let escalation;
-  if (zoneUnavailable) {
-    escalation = `<p>The risk zone could not be computed. Record the age at measurement and the total serum bilirubin, then re-classify.</p>`;
-  } else if (aboveExchange) {
-    escalation = `<p>This TSB is <strong>at or above the exchange-transfusion threshold</strong> — a medical emergency. Obtain urgent senior / neonatal review, start intensive phototherapy, and prepare for exchange transfusion per local protocol.</p>`;
-  } else if (abovePhototherapy) {
-    escalation = `<p>This TSB is <strong>at or above the phototherapy threshold</strong>. Start phototherapy per the gestation-specific NICE chart and repeat the TSB within 4–6 hours.</p>`;
-  } else if (riskZone === 'high') {
-    escalation = `<p>The infant is in the <strong>high-risk zone</strong> (≥ 95th percentile) although below the current treatment thresholds. Ensure timely re-testing and close follow-up.</p>`;
-  } else {
-    escalation = `<p>The infant is below the treatment thresholds. Continue routine surveillance appropriate to age and risk factors. A low zone does not remove the need for follow-up.</p>`;
-  }
+  const escalation = `<p>${esc(recommendedAction(lastResult))}</p>`;
 
-  const zoneBanner = zoneUnavailable
-    ? `<div class="risk-banner">
+  const zoneBanner = `<div class="risk-banner ${riskZoneClass(riskZone)}">
         <div>
-          <span class="risk-banner-label">Risk zone</span>
-          <span class="risk-banner-value">Not classified</span>
+          <span class="risk-banner-label">Risk zone${ageHours === null ? '' : ` at ${esc(String(ageHours))} h`}</span>
+          <span class="risk-banner-value">${esc(riskZone === null ? riskZoneText(lastResult) : percentileBandLabel(percentileBand))}</span>
         </div>
-      </div>`
-    : `<div class="risk-banner ${riskZoneClass(riskZone)}">
-        <div>
-          <span class="risk-banner-label">Risk zone at ${esc(String(ageHours))} h</span>
-          <span class="risk-banner-value">${esc(percentileBandLabel(percentileBand))}</span>
-        </div>
-        <span class="risk-badge ${riskZoneClass(riskZone)}">${esc(riskZoneLabel(riskZone))}</span>
+        <span class="risk-badge ${riskZoneClass(riskZone)}">${esc(riskZoneText(lastResult))}</span>
       </div>`;
 
-  const trackTable = zoneUnavailable ? '' : `
+  const trackTable = `${trackRows === '' ? '' : `
       <h3>Percentile tracks (prediction)</h3>
       <table class="subscales">
         <thead>
@@ -724,9 +699,9 @@ function renderReport() {
           </tr>
         </thead>
         <tbody>${trackRows}</tbody>
-      </table>
+      </table>`}
 
-      <h3>Treatment thresholds (gestation band: ${esc(gestationBand)})</h3>
+      <h3>NICE treatment thresholds (gestation: ${esc(gestationBandLabel(gestationBand))})</h3>
       <table class="subscales">
         <thead>
           <tr>
@@ -771,9 +746,7 @@ function renderReport() {
 function submitForm() {
   const _errors = validateForm();
   if (_errors.length > 0) return;
-  const grade = gradeBhutani(state);
-  grade.flaggedIssues = detectFlaggedIssues(state, grade);
-  lastResult = grade;
+  lastResult = gradeBhutani(state);
   renderReport();
 }
 

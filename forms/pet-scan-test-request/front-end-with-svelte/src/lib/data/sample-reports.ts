@@ -41,6 +41,7 @@ function routineStaging(): PetScanRequest {
     'Staging directly determines curative vs palliative intent; benefit outweighs the dose.';
   r.justification.urgency = 'routine';
   r.triage.requestedByDate = '2026-07-01';
+  r.preparation.screenComplete = true;
   return r;
 }
 
@@ -74,6 +75,7 @@ function urgentRestaging(): PetScanRequest {
   r.justification.irMeRJustification = 'Recurrence localisation guides salvage therapy decision.';
   r.justification.urgency = 'urgent';
   r.triage.requestedByDate = '2026-06-20';
+  r.preparation.screenComplete = true;
   return r;
 }
 
@@ -104,6 +106,7 @@ function pregnantContraindicated(): PetScanRequest {
   r.preparation.pregnancyStatus = 'pregnant';
   r.justification.irMeRJustification = '';
   r.justification.urgency = 'urgent';
+  r.preparation.screenComplete = true;
   return r;
 }
 

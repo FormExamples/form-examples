@@ -315,9 +315,9 @@ components:
           format: uuid
           description: Foreign key to the assessment table.
         ecog_score:
-          type: integer
+          type: [integer, 'null']
           format: int32
-          description: "ECOG Performance Status score: 0 = Fully active, 1 = Restricted, 2 = Ambulatory, 3 = Limited self-care, 4 = Completely disabled, 5 = Dead."
+          description: "ECOG Performance Status score: 0 = Fully active, 1 = Restricted, 2 = Ambulatory, 3 = Limited self-care, 4 = Completely disabled, 5 = Dead. Null while an answer it needs is missing."
         ecog_category:
           type: string
           enum:
@@ -337,7 +337,6 @@ components:
         - created_at
         - updated_at
         - assessment_id
-        - ecog_score
         - ecog_category
         - graded_at
       description: Computed ECOG Performance Status grading result for the oncology assessment. One-to-one child of assessment.

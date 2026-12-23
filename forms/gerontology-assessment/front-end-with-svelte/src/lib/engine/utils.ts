@@ -31,33 +31,38 @@ export function calculateAge(dob: string): number | null {
 }
 
 /** Clinical Frailty Scale score label. */
-export function cfsScoreLabel(score: number): string {
+export function cfsScoreLabel(score: number | null): string {
   switch (score) {
     case 1:
       return 'CFS 1 - Very Fit';
     case 2:
-      return 'CFS 2 - Well';
+      return 'CFS 2 - Fit';
     case 3:
       return 'CFS 3 - Managing Well';
     case 4:
-      return 'CFS 4 - Vulnerable';
+      return 'CFS 4 - Living with Very Mild Frailty';
     case 5:
-      return 'CFS 5 - Mildly Frail';
+      return 'CFS 5 - Living with Mild Frailty';
     case 6:
-      return 'CFS 6 - Moderately Frail';
+      return 'CFS 6 - Living with Moderate Frailty';
     case 7:
-      return 'CFS 7 - Severely Frail';
+      return 'CFS 7 - Living with Severe Frailty';
     case 8:
-      return 'CFS 8 - Very Severely Frail';
+      return 'CFS 8 - Living with Very Severe Frailty';
     case 9:
       return 'CFS 9 - Terminally Ill';
     default:
-      return `CFS ${score}`;
+      return 'Clinical Frailty Scale score not recorded';
   }
 }
 
+/** Short label: "CFS 5" or "Incomplete". */
+export function cfsShortLabel(score: number | null): string {
+  return score === null ? 'Incomplete' : `CFS ${score}`;
+}
+
 /** CFS score colour class (Lily token utilities). */
-export function cfsScoreColor(score: number): string {
+export function cfsScoreColor(score: number | null): string {
   switch (score) {
     case 1:
     case 2:
@@ -77,7 +82,10 @@ export function cfsScoreColor(score: number): string {
 }
 
 /** Frailty severity band for a CFS score (used for dashboard filtering). */
-export function cfsSeverityBand(score: number): 'fit' | 'vulnerable' | 'frail' | 'severe' {
+export function cfsSeverityBand(
+  score: number | null
+): 'fit' | 'vulnerable' | 'frail' | 'severe' | 'incomplete' {
+  if (score === null) return 'incomplete';
   if (score <= 3) return 'fit';
   if (score === 4) return 'vulnerable';
   if (score <= 6) return 'frail';
@@ -90,11 +98,13 @@ export function cfsSeverityBandLabel(band: string): string {
     case 'fit':
       return 'Fit (CFS 1–3)';
     case 'vulnerable':
-      return 'Vulnerable (CFS 4)';
+      return 'Very mild frailty (CFS 4)';
     case 'frail':
-      return 'Frail (CFS 5–6)';
+      return 'Mild or moderate frailty (CFS 5–6)';
     case 'severe':
-      return 'Severely frail (CFS 7–9)';
+      return 'Severe frailty or terminally ill (CFS 7–9)';
+    case 'incomplete':
+      return 'Incomplete';
     default:
       return band;
   }

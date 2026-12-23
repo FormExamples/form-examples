@@ -16,7 +16,7 @@
  * @typedef {'none' | 'mild' | 'moderate' | 'severe' | ''} AnxietyLevel
  * @typedef {'none' | 'light' | 'moderate' | 'vigorous' | ''} ExerciseLevel
  * @typedef {'poor' | 'fair' | 'good' | 'excellent' | ''} DietQuality
- * @typedef {'low' | 'moderate' | 'high' | 'very-high'} RiskLevel
+ * @typedef {'low' | 'moderate' | 'high' | 'very-high' | ''} RiskLevel
  */
 
 /**
@@ -146,7 +146,7 @@ function riskLevelLabel(level) {
     case 'moderate': return 'Moderate Risk';
     case 'high': return 'High Risk';
     case 'very-high': return 'Very High Risk';
-    default: return '';
+    default: return 'Incomplete';
   }
 }
 

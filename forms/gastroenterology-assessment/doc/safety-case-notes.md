@@ -12,7 +12,7 @@ trust deployment. It is not a substitute for a formal safety case.
 
 > A patient-facing gastroenterology questionnaire that records upper-GI,
 > lower-GI, hepatic and pancreatic symptoms, computes a composite
-> severity (Low / Moderate / High / Critical), and emits red-flag alerts
+> severity (Minimal to Very Severe), and emits red-flag alerts
 > aligned to NICE NG12 and BSG / ACG guidance. It supports but does not
 > replace clinical assessment by a registered clinician.
 
@@ -33,7 +33,7 @@ the GP / GI clinicians who review the report.
 | H-06 | Data loss | Browser crash before submit | LocalStorage autosave (future enhancement) |
 | H-07 | Accessibility failure | Patient with vision / cognitive impairment cannot complete | Component library follows WCAG 2.2 AA; carer-completion mode acceptable |
 | H-08 | Evidence drift | NICE FIT or 2-week-wait thresholds updated | Rule catalogue in `symptom-grading-rules.md` reviewed annually |
-| H-09 | False reassurance | Low severity reported despite serious illness | Report explicitly states it is not a diagnosis and recommends GP review |
+| H-09 | False reassurance | Minimal severity reported despite serious illness | Report explicitly states it is not a diagnosis and recommends GP review |
 
 ## Risk level
 
@@ -53,7 +53,7 @@ rests with a registered clinician.
 
 Deploying trust to:
 
-- Audit any Critical or High severity that did not lead to a documented
+- Audit any high-priority flag that did not lead to a documented
   clinician review within the trust's local SLA.
 - Audit any FIT-positive flag that did not trigger a colorectal referral.
 - Report any patient harm via the local incident reporting system and

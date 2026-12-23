@@ -112,6 +112,8 @@ export interface SymptomsSection {
 export interface RiskFactorsSection {
   diabetes: boolean;
   knownGlaucoma: boolean;
+  /** Every question behind the clinical-priority band was asked; unticked ones do not apply. */
+  screenComplete: boolean;
 }
 
 /** Triage details. */
@@ -175,7 +177,7 @@ export interface Flag {
  */
 export interface GradingResult {
   // Axis A — appropriateness
-  appropriatenessScore: number;
+  appropriatenessScore: number | null;
   appropriatenessBand: AppropriatenessBand;
   // Axis B — urgency / triage
   triageTier: TriageTier;
@@ -184,6 +186,8 @@ export interface GradingResult {
   completenessPercent: number;
   // Axis D — clinical priority
   priorityBand: PriorityBand;
+  /** True while an unanswered question could still raise the band. */
+  provisional: boolean;
   // Overall
   recommendation: Recommendation;
   recommendationLabel: string;

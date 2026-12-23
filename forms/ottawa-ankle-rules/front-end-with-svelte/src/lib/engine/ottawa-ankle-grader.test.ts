@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { calculateOttawaDecision, gradeOttawaAnkleRules } from './ottawa-ankle-grader';
 import { detectFlaggedIssues } from './flagged-issues';
 import { unableToBearWeight, ottawaRules } from './ottawa-ankle-rules';
+import { decisionLabel, decisionSummaryLabel } from './result-text';
 import type { AssessmentData } from './types';
 
 /**
@@ -152,6 +153,46 @@ describe('Ottawa Ankle / Foot decision engine', () => {
     expect(weightRows[0].id).toBe('A3/F3');
   });
 
+  it('withholds both decisions for a blank form', () => {
+    const r = calculateOttawaDecision(createDefaultAssessment());
+    expect([r.unableToBearWeight, r.ankleXrayIndicated, r.footXrayIndicated]).toEqual([
+      null,
+      null,
+      null
+    ]);
+    expect(r.missingItems.length).toBe(8);
+    expect(decisionLabel(r.ankleXrayIndicated)).toBe('Incomplete');
+    expect(decisionSummaryLabel(r.ankleXrayIndicated, r.footXrayIndicated)).toBe('Incomplete');
+  });
+
+  it('does not read an unanswered pain zone as "not indicated" when a finding is positive', () => {
+    const d = createDefaultAssessment();
+    d.ankleTenderness.lateralMalleolusTenderness = 'yes';
+    d.weightBearing = { ableToBearWeightImmediately: 'no', ableToBearWeightNow: 'no' };
+    const r = calculateOttawaDecision(d);
+    expect(r.ankleXrayIndicated).toBeNull();
+    expect(r.footXrayIndicated).toBeNull();
+    expect(r.missingItems).toEqual(['malleolar-zone pain', 'midfoot-zone pain']);
+  });
+
+  it('gives a decision early once the remaining answers cannot change it', () => {
+    const d = createDefaultAssessment();
+    d.painZones = { malleolarZonePain: 'yes', midfootZonePain: 'no' };
+    d.ankleTenderness.lateralMalleolusTenderness = 'yes';
+    const r = calculateOttawaDecision(d);
+    expect(r.ankleXrayIndicated).toBe(true);
+    expect(r.footXrayIndicated).toBe(false);
+    expect(r.missingItems).toEqual([]);
+  });
+
+  it('one "able" answer settles weight-bearing; one "unable" answer does not', () => {
+    const d = createDefaultAssessment();
+    d.weightBearing = { ableToBearWeightImmediately: 'yes', ableToBearWeightNow: '' };
+    expect(unableToBearWeight(d)).toBe(false);
+    d.weightBearing = { ableToBearWeightImmediately: 'no', ableToBearWeightNow: '' };
+    expect(unableToBearWeight(d)).toBeNull();
+  });
+
   it('all rule IDs are unique', () => {
     const ids = ottawaRules.map((r) => r.id);
     expect(new Set(ids).size).toBe(ids.length);
@@ -189,11 +230,15 @@ describe('Ottawa flagged-issue detection', () => {
     expect(flags.some((f) => f.id === 'F-UNRELIABLE-ASSESSMENT-001')).toBe(true);
   });
 
-  it('raises the incomplete-assessment flag when a criterion input is missing for a region with zone pain', () => {
-    const d = createDefaultAssessment();
-    d.painZones.malleolarZonePain = 'yes';
-    const flags = detectFlaggedIssues(d, calculateOttawaDecision(d));
-    expect(flags.some((f) => f.id === 'F-INCOMPLETE-ASSESSMENT-001')).toBe(true);
+  it('names the unanswered findings when a decision is withheld', () => {
+    const d = createNegativePatient();
+    d.ankleTenderness.medialMalleolusTenderness = '';
+    const g = gradeOttawaAnkleRules(d);
+    expect(g.ankleXrayIndicated).toBeNull();
+    expect(g.footXrayIndicated).toBe(false);
+    const flag = g.flaggedIssues.find((f) => f.id === 'F-INCOMPLETE-ASSESSMENT-001');
+    expect(flag?.description).toContain('Not answered: medial malleolus tenderness');
+    expect(flag?.description).toContain('the ankle X-ray decision is withheld');
   });
 
   it('sorts flags by priority (high first)', () => {

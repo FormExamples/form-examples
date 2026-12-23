@@ -7,11 +7,11 @@ Workplace stress assessment using the UK HSE Management Standards Indicator Tool
 - **Instrument**: HSE Management Standards Indicator Tool (35 items, 1-5 Likert scale)
 - **Range**: 7 domain scores (1.0-5.0 each); overall risk Low / Moderate / High / Very High
 - **Domains**: Demands, Control, Manager Support, Peer Support, Relationships, Role, Change
-- **Categories**:
-  - Low Risk: Domain scores ≥ 4.0 — performing at or above HSE 80th percentile benchmark
-  - Moderate Risk: Domain scores 3.0-3.9 — performing around HSE 50th percentile
-  - High Risk: Domain scores 2.0-2.9 — below HSE 20th percentile; action required
-  - Very High Risk: Domain scores < 2.0 — urgent organizational intervention
+- **Categories** (cut-offs per domain, HSE Analysis Tool user manual, appendix B, table 2; the full table is in [`spec/index.md`](spec/index.md) §3):
+  - Low concern: at or above the 80th centile of the HSE 2004 national survey
+  - Moderate concern: 50th to 80th centile
+  - High concern: 20th to 50th centile
+  - Very high concern: below the 20th centile
 
 ## Steps
 

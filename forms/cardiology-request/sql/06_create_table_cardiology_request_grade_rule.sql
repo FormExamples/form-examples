@@ -8,7 +8,7 @@ CREATE TABLE cardiology_request.cardiology_request_grade_rule (
 
     cardiology_request_grade_id UUID NOT NULL
         REFERENCES cardiology_request.cardiology_request_grade(id) ON DELETE CASCADE,
-    rule_id VARCHAR(40) NOT NULL,
+    rule_id VARCHAR(60) NOT NULL,
     axis VARCHAR(20) NOT NULL DEFAULT ''
         CHECK (axis IN ('appropriateness', 'safety', 'completeness', 'triage', '')),
     category VARCHAR(50) NOT NULL DEFAULT '',

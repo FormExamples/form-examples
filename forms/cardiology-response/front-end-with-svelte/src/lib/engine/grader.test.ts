@@ -145,13 +145,69 @@ describe('Cardiology response four-axis grading engine', () => {
     expect(g.recommendation).toBe('further-investigation');
   });
 
-  it('classifies a response with no clinical summary as inconclusive', () => {
-    const r = createNoAbnormalityResponse();
-    r.clinicalSummary = '';
-    const g = calculateGrade(r);
+  it('gives a blank response no result on any axis', () => {
+    const blankOf = (value: unknown) =>
+      typeof value === 'boolean' ? false : typeof value === 'string' ? '' : null;
+    const blank = Object.fromEntries(
+      Object.entries(createNoAbnormalityResponse()).map(([key, value]) => [key, blankOf(value)])
+    ) as unknown as CardiologyResponse;
+    const g = calculateGrade(blank);
+    expect(g.responseClassification).toBe('');
+    expect(g.severity).toBe('');
+    expect(g.severityCategory).toBe('');
+    expect(g.followUpUrgency).toBe('');
+    expect(g.targetTimeframe).toBe('');
+    expect(g.recommendedAction).toBe('');
+    expect(g.recommendation).toBe('');
+  });
+
+  it.each<[string, Partial<CardiologyResponse>]>([
+    ['clinical summary', { clinicalSummary: '' }],
+    ['examination findings', { examinationFindings: '' }],
+    ['diagnosis', { primaryDiagnosisCategory: '', diagnosisNarrative: '' }]
+  ])('withholds no abnormality without: %s', (item, change) => {
+    const g = calculateGrade({ ...createNoAbnormalityResponse(), ...change });
+    expect(g.responseClassification).toBe('');
+    expect(g.followUpUrgency).toBe('');
+    expect(g.recommendation).toBe('');
+    expect(g.flags.find((f) => f.flagId === 'F-INCOMPLETE-RESPONSE-001')?.description).toBe(
+      `Response incomplete. Not recorded: ${item}.`
+    );
+  });
+
+  it('still reports a cardiac finding when the clinical summary is missing', () => {
+    const g = calculateGrade({ ...createHfrefResponse(), clinicalSummary: '' });
+    expect(g.responseClassification).toBe('cardiac-condition');
+    expect(g.severity).toBe('major');
+    expect(g.followUpUrgency).toBe('urgent');
+  });
+
+  it('withholds severity and follow-up for a cardiac diagnosis with no finding behind it', () => {
+    const g = calculateGrade({
+      ...createNoAbnormalityResponse(),
+      nonCardiacCause: false,
+      primaryDiagnosisCategory: 'heart-failure'
+    });
+    expect(g.responseClassification).toBe('cardiac-condition');
+    expect(g.severity).toBe('');
+    expect(g.followUpUrgency).toBe('');
+    expect(g.recommendation).toBe('');
+  });
+
+  it('classifies a reduced ejection fraction as cardiac on the measurement alone', () => {
+    const g = calculateGrade({ ...createNoAbnormalityResponse(), lvEjectionFractionPercent: 45 });
+    expect(g.responseClassification).toBe('cardiac-condition');
+    expect(g.severity).toBe('minor');
+  });
+
+  it('classifies a complete response with an "other" diagnosis as inconclusive', () => {
+    const g = calculateGrade({
+      ...createNoAbnormalityResponse(),
+      nonCardiacCause: false,
+      primaryDiagnosisCategory: 'other'
+    });
     expect(g.responseClassification).toBe('inconclusive');
     expect(g.followUpUrgency).toBe('recommended');
-    expect(g.recommendation).toBe('further-investigation');
   });
 
   it('computes partial completeness when sections are missing', () => {

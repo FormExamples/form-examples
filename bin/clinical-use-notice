@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+"""bin/clinical-use-notice -- put the "not for clinical use" notice on every page.
+
+Per spec/clinical-use-notice/index.md. For each form it adds the same notice to:
+
+  front-end-with-html/*.html       an <aside class="clinical-use-notice"> after the
+                                   page header
+  front-end-with-html/css/style.css, css/dashboard.css
+                                   its rules, once
+  front-end-with-svelte/src/routes/<slug>/+layout.svelte
+                                   the same <aside> above every page
+  front-end-with-svelte/src/lib/report/pdf-client.ts
+                                   a short form at the top of every PDF page
+
+Idempotent. The notice is not dismissible and is printed.
+
+Usage:
+  bin/clinical-use-notice --all|<slug>...
+  bin/clinical-use-notice --check --all|<slug>...   # CI drift check (no writes)
+"""
+
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+FORMS_DIR = REPO_ROOT / "forms"
+
+LEAD = "Example only. Not for clinical or official use."
+HTML = (
+    '<aside class="clinical-use-notice" aria-label="Important notice">\n'
+    f"  <strong>{LEAD}</strong>\n"
+    "  Results have not been validated. Do not use them to make decisions, and do not\n"
+    "  enter real patient or personal data.\n"
+    "</aside>\n"
+)
+CSS = """
+/* clinical-use-notice v1 — spec/clinical-use-notice/; printed on purpose. */
+.clinical-use-notice {
+  padding: 0.625rem 1rem; font-size: 0.875rem; line-height: 1.4; text-align: center;
+  color: var(--color-text, #1f2937); background: var(--color-surface, #ffffff);
+  border-bottom: 3px solid var(--color-warning, #976d00);
+}
+"""
+SVELTE = (
+    "  <aside\n"
+    '    aria-label="Important notice"\n'
+    '    class="border-b-4 border-warning bg-base-100 px-4 py-2 text-center text-sm text-base-content"\n'
+    "  >\n"
+    f"    <strong>{LEAD}</strong>\n"
+    "    Results have not been validated. Do not use them to make decisions, and do not enter real patient\n"
+    "    or personal data.\n"
+    "  </aside>\n"
+)
+RENDER = "  {@render children()}\n"
+PDF_OLD = "pdfMake.createPdf(docDefinition);"
+PDF_NEW = """pdfMake.createPdf({
+    ...docDefinition,
+    // spec/clinical-use-notice/: on every page of the PDF.
+    background: {
+      text: 'Example only. Not for clinical or official use. Results have not been validated.',
+      alignment: 'center',
+      fontSize: 8,
+      bold: true,
+      color: '#7a5700',
+      margin: [0, 8, 0, 0]
+    }
+  });"""
+
+
+def edit_html(text: str) -> str | None:
+    if "clinical-use-notice" in text:
+        return text
+    m = re.search(r"^([ \t]*)</header>[ \t]*\n", text, re.M)
+    if not m:
+        return None
+    pad = m.group(1)
+    block = "".join(pad + line + "\n" for line in HTML.rstrip("\n").split("\n"))
+    return text[: m.end()] + "\n" + block + text[m.end():]
+
+
+def edit_css(text: str) -> str:
+    return text if ".clinical-use-notice" in text else text.rstrip("\n") + "\n" + CSS
+
+
+def edit_layout(text: str) -> str | None:
+    if LEAD in text:
+        return text
+    if text.count(RENDER) != 1:
+        return None
+    return text.replace(RENDER, SVELTE + "\n" + RENDER)
+
+
+def edit_pdf(text: str) -> str | None:
+    if "spec/clinical-use-notice/" in text:
+        return text
+    if text.count(PDF_OLD) != 1:
+        return None
+    return text.replace(PDF_OLD, PDF_NEW)
+
+
+def targets(form: Path):
+    html = form / "front-end-with-html"
+    for page in sorted(html.glob("*.html")):
+        yield page, edit_html
+    for name in ("style.css", "dashboard.css"):
+        if (html / "css" / name).exists():
+            yield html / "css" / name, edit_css
+    app = form / "front-end-with-svelte" / "src"
+    if app.exists():
+        yield app / "routes" / form.name / "+layout.svelte", edit_layout
+        pdf = app / "lib" / "report" / "pdf-client.ts"
+        if pdf.exists():
+            yield pdf, edit_pdf
+
+
+def main() -> int:
+    args = sys.argv[1:]
+    if "-h" in args or "--help" in args or not args:
+        print(__doc__)
+        return 0 if args else 2
+    check = "--check" in args
+    slugs = [a for a in args if not a.startswith("-")]
+    if not slugs and "--all" not in args:
+        print("error: name a form, or --all", file=sys.stderr)
+        return 2
+    forms = [FORMS_DIR / s for s in slugs] if slugs else sorted(
+        p.parent for p in FORMS_DIR.glob("*/front-end-with-html"))
+    problems, changed = [], 0
+    for form in forms:
+        for path, edit in targets(form):
+            before = path.read_text(encoding="utf-8")
+            after = edit(before)
+            rel = path.relative_to(REPO_ROOT)
+            if after is None:
+                problems.append(f"{rel}: no place found for the notice")
+            elif after != before:
+                if check:
+                    problems.append(f"{rel}: notice missing")
+                else:
+                    path.write_text(after, encoding="utf-8")
+                    changed += 1
+    for line in problems:
+        print(line)
+    print(f"clinical-use-notice: {len(forms)} form(s), {len(problems)} problem(s)"
+          + ("" if check else f", {changed} file(s) changed"))
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

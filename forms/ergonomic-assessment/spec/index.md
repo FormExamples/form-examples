@@ -24,6 +24,13 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
   - 4-7: Medium risk, further investigation and change soon
   - 8-10: High risk, investigate and implement change
   - 11-15: Very high risk, implement change immediately
+- **Source**: Hignett S, McAtamney L. Applied Ergonomics 2000;31(2):201-205. The tables are in [`doc/scoring-rules.md`](../doc/scoring-rules.md).
+- **Method**: score A is table A (neck, trunk, legs) plus the load and shock score. Score B is table B (upper arm, lower arm, wrist) plus the coupling score. The REBA score is table C (score A, score B) plus the activity score.
+- **Inputs**: twelve. The assessor records the six regional scores; the form asks for the load weight, shock, coupling and the three activity questions.
+- **Not part of the score**: workstation setup, symptoms, vibration, medical history and psychosocial factors. They raise flags.
+- **Incomplete assessment** ([`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md)): a missing input counts as the least it can be, allowing for the recorded neck, trunk and wrist angles. `rebaScore` is then `null` and `minimumScore` holds the least score still possible. `riskLevel` is `''` (shown as "Incomplete") if that is 1, and otherwise is the level reached so far, with `provisional: true`. `FLAG-INCOMPLETE-001` names the missing inputs.
+- **Load weight**: no weight is needed when lifting and push or pull forces are both recorded as none; the load score is then 0.
+- **Consistency**: `FLAG-REBA-CHECK-001` fires when a regional score is lower than the recorded angle allows.
 
 ## 4. Inputs and outputs
 

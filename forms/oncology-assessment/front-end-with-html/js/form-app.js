@@ -1,6 +1,6 @@
 import { calculateECOG } from './ecog-grader.js';
 import { detectAdditionalFlags } from './flagged-issues.js';
-import { bmiCategory, calculateBMI, ecogGradeClass, ecogGradeLabel, emptyAssessment, karnofskyToECOG } from './types.js';
+import { bmiCategory, calculateBMI, ecogGradeClass, ecogGradeLabel, ecogShortLabel, emptyAssessment } from './types.js';
 
 // Oncology Assessment - patient wizard (vanilla JavaScript, no build).
 //
@@ -605,7 +605,7 @@ function renderStep1() {
   card.appendChild(measurements);
 
   card.appendChild(selectInput({
-    label: 'ECOG Performance Status',
+    label: 'ECOG Performance Status (graded by the clinician)',
     section: 'demographics',
     field: 'ecogPerformanceStatus',
     required: true,
@@ -1555,7 +1555,7 @@ function renderReport() {
   `).join('');
 
   const firedTable = firedRules.length === 0
-    ? `<p class="muted">No ECOG-impacting rules fired - patient appears fully active (ECOG 0).</p>`
+    ? `<p class="muted">No ECOG grade recorded.</p>`
     : `
       <table class="subscales">
         <thead>
@@ -1570,25 +1570,18 @@ function renderReport() {
       </table>
     `;
 
-  const kps = state.functionalNutritional.karnofskyScore;
-  const kpsMapped = karnofskyToECOG(kps);
-  const kpsLine = kps == null
-    ? ''
-    : `<p class="muted">Karnofsky ${kps} maps to approximately ECOG ${kpsMapped}.</p>`;
-
   out.innerHTML = `
     <h2>Oncology Assessment Report</h2>
     <p class="muted">Generated ${esc(new Date(timestamp).toLocaleString())}</p>
 
     <h3>ECOG Performance Status</h3>
     <p class="ecog-summary">
-      <span class="ecog-badge ${ecogGradeClass(ecogGrade)}">ECOG ${ecogGrade}</span>
+      <span class="ecog-badge ${ecogGradeClass(ecogGrade)}">${esc(ecogShortLabel(ecogGrade))}</span>
       <span class="ecog-label">${esc(ecogGradeLabel(ecogGrade))}</span>
     </p>
-    <p class="muted">Worst-case grade across ${firedRules.length} fired rule(s); defaults to ECOG 0 if no rules fire.</p>
-    ${kpsLine}
+    <p class="muted">The grade is the one the clinician recorded. Other findings raise flags and do not change it.</p>
 
-    <h3>Fired Rules</h3>
+    <h3>Recorded ECOG Grades</h3>
     ${firedTable}
 
     <h3>Flagged Issues</h3>

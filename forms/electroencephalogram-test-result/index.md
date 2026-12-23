@@ -57,7 +57,8 @@ A **critical finding** — **status epilepticus** (including non-convulsive
 status), a **recorded seizure**, or **frequent epileptiform discharges** —
 **auto-escalates** Axis D to *critical-alert*, classifies the result as
 *critical* on Axis A, and raises the `critical-result-alert` flag regardless of
-the other axes. Choose the least-urgent band only when no rule fires.
+the other axes. Choose the least-urgent band only when no rule fires
+and the report is complete ([rule](spec/index.md)).
 
 ### Structured findings
 

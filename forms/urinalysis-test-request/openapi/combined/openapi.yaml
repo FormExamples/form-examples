@@ -1936,6 +1936,9 @@ components:
         currentAntibiotics:
           type: boolean
           description: Whether the patient is currently taking antibiotics (may suppress culture growth).
+        screenComplete:
+          type: boolean
+          description: Every question behind the pre-analytical band was asked; unticked ones do not apply.
         urgency:
           type: string
           enum:
@@ -1984,6 +1987,7 @@ components:
       - pregnant
       - catheterised
       - currentAntibiotics
+      - screenComplete
       - urgency
       - supervisingConsultant
       - requesterContact

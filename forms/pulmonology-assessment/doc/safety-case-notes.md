@@ -23,8 +23,8 @@ physiotherapist acting within their normal scope of practice.
 
 | Misuse | Mitigation |
 | --- | --- |
-| GOLD grade applied without confirmed COPD diagnosis | Hard gate: form blocks grading if post-BD FEV1/FVC ≥ 0.70 |
-| Spirometry without bronchodilator | Step 3 requires explicit pre/post bronchodilator results |
+| GOLD grade applied without confirmed COPD diagnosis | No GOLD grade or group is given if FEV1/FVC ≥ 0.70 or is not entered |
+| Spirometry without bronchodilator | Step 3 labels every value as post-bronchodilator; the form cannot check it |
 | Triple therapy escalation without ICS responsiveness check | Flag if eosinophils not recorded |
 | Missed α1-antitrypsin deficiency | One-off "α1-AT measured" check across patient lifetime |
 

@@ -17,5 +17,5 @@
   "effectiveDateTime": "2026-04-09T10:00:00+00:00",
   "date": "2026-04-09T10:00:00+00:00",
   "description": "Knee Replacement Surgery Evaluation grading result",
-  "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Oks Total: 5; Computed Oks Category: severe; Final Oks Category: severe; Max Kellgren Lawrence Grade: 1; Computed Candidacy: strong-candidate; Final Candidacy: strong-candidate; Override Reason: Example text.; Clinician Notes: Example text.; Signed By Name: Example; Signed At: 2026-04-09T10:00:00+00:00"
+  "summary": "Oks Total: 5; Computed Oks Category: severe; Final Oks Category: severe; Max Kellgren Lawrence Grade: 1; Computed Candidacy: strong-candidate; Final Candidacy: strong-candidate; Override Reason: Example text.; Clinician Notes: Example text.; Signed By Name: Example; Signed At: 2026-04-09T10:00:00+00:00"
 }

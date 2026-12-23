@@ -5,12 +5,6 @@
     type DataGridRow
   } from '@lilydesignsystem/svelte-data-grid';
 
-  // A column's template, typed as it was written, as a DataGrid format. A missing
-  // value (null, undefined or '') is left to the grid's emptyValue.
-  const fmt =
-    <T,>(template: (value: T, row: DataGridRow) => string) =>
-    (value: unknown, row: DataGridRow): string =>
-      value === null || value === undefined || value === '' ? '' : template(value as T, row);
   import { sampleAssessmentRows } from '#lib/data/sample-reports.js';
 
   let categoryFilter = $state('');
@@ -28,9 +22,14 @@
       id: 'aq10Score',
       header: 'AQ-10',
       sortable: true,
-      format: fmt((v: number) => `${v} / 10`)
+      format: (v) => (v === null ? 'Incomplete' : `${v} / 10`)
     },
-    { id: 'aq10Category', header: 'Category', sortable: true },
+    {
+      id: 'aq10Category',
+      header: 'Category',
+      sortable: true,
+      format: (v) => String(v || 'Incomplete')
+    },
     { id: 'flagCount', header: 'Flags', sortable: true }
   ];
 

@@ -18,7 +18,7 @@ let patients = [];
 
 const filters = {
   search: '',
-  score: '',      // '', '0-5', '6-10', '11-20', '21-30'
+  score: '',      // '', '0-2', '3-6', '7-12', '13-18'
   menopausal: '', // '', 'Pre-menopausal', 'Peri-menopausal', 'Post-menopausal'
   screening: ''   // '', 'Up to date', 'Overdue', 'Abnormal result'
 };
@@ -72,10 +72,10 @@ function esc(s) {
 
 /** Map a raw symptom score to a severity band / CSS class suffix. */
 function severityForScore(score) {
-  const n = Number(score) || 0;
-  if (n <= 5) return 'minimal';
-  if (n <= 10) return 'mild';
-  if (n <= 20) return 'moderate';
+  if (score === null) return '';
+  if (score <= 2) return 'minimal';
+  if (score <= 6) return 'mild';
+  if (score <= 12) return 'moderate';
   return 'severe';
 }
 
@@ -92,10 +92,10 @@ function screeningClass(label) {
 /** Returns true iff `score` falls inside the given range filter id. */
 function scoreInRange(score, range) {
   switch (range) {
-    case '0-5':   return score >= 0  && score <= 5;
-    case '6-10':  return score >= 6  && score <= 10;
-    case '11-20': return score >= 11 && score <= 20;
-    case '21-30': return score >= 21 && score <= 30;
+    case '0-2':   return score !== null && score <= 2;
+    case '3-6':   return score >= 3  && score <= 6;
+    case '7-12':  return score >= 7  && score <= 12;
+    case '13-18': return score >= 13 && score <= 18;
     default:      return true;
   }
 }
@@ -238,8 +238,8 @@ function renderTableBody() {
       <td>${esc(row.nhsNumber)}</td>
       <td>${esc(row.patientName)}</td>
       <td>
-        <span class="symptom-score">${esc(row.symptomScore)}/30</span>
-        <span class="severity-badge severity-${sev}">${sev.charAt(0).toUpperCase() + sev.slice(1)}</span>
+        <span class="symptom-score">${row.symptomScore === null ? '' : `${esc(row.symptomScore)}/18`}</span>
+        <span class="severity-badge severity-${sev}">${sev ? sev.charAt(0).toUpperCase() + sev.slice(1) : 'Incomplete'}</span>
       </td>
       <td class="cell-wrap">${esc(row.primaryConcern)}</td>
       <td><span class="menopausal-badge ${menopausalClass(row.menopausalStatus)}">${esc(row.menopausalStatus)}</span></td>

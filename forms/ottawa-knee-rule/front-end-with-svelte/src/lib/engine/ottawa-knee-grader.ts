@@ -2,84 +2,82 @@ import type { AssessmentData, Decision, FiredCriterion, GradingResult } from './
 import { ottawaRules } from './ottawa-knee-rules';
 import { detectFlaggedIssues } from './flagged-issues';
 
-/**
- * Evaluate the five Ottawa criteria and record each as an audit row (fired
- * true/false), mirroring the `ottawa_knee_rule_grade_rule` table.
- */
-export function evaluateCriteria(data: AssessmentData): FiredCriterion[] {
-  const rows: FiredCriterion[] = [];
-  for (const rule of ottawaRules) {
-    let fired = false;
-    try {
-      fired = Boolean(rule.evaluate(data));
-    } catch (e) {
-      // Rule evaluation failed - log for debugging but continue grading.
-      console.warn(`Ottawa Knee rule ${rule.id} evaluation failed:`, e);
-    }
-    rows.push({
-      id: rule.id,
-      criterion: rule.criterion,
-      fired,
-      category: rule.category,
-      description: rule.description
-    });
-  }
-  return rows;
+/** The unanswered criterion findings, in wizard order. */
+export function missingCriterionInputs(data: AssessmentData): string[] {
+  const missing: string[] = [];
+  if (data.age.ageYears === null) missing.push('age in years');
+  if (data.tenderness.patellarTenderness === '') missing.push('patellar tenderness');
+  if (data.tenderness.otherBonyTenderness === '') missing.push('other bony tenderness');
+  if (data.tenderness.fibularHeadTenderness === '') missing.push('fibular head tenderness');
+  if (data.flexion.unableToFlex90 === '') missing.push('ability to flex the knee to 90 degrees');
+  if (data.weightBearing.unableToBearWeight === '') missing.push('ability to bear weight');
+  return missing;
 }
 
 /**
  * Pure function: compute the full Ottawa Knee Rule grade for the supplied data.
  *
- * Algorithm (spec §4) — DECISION RULE, not a score:
- *   ageCriterion              = ageYears != null && ageYears >= 55
- *   isolatedPatellarCriterion = patellarTenderness == 'yes' && otherBonyTenderness == 'no'
- *   fibularHeadCriterion      = fibularHeadTenderness == 'yes'
- *   flexionCriterion          = unableToFlex90 == 'yes'
- *   weightBearingCriterion    = unableToBearWeight == 'yes'
+ * Algorithm (spec §4) — DECISION RULE, not a score. Each criterion is true
+ * (present), false (absent), or null (not answered):
+ *   ageCriterion              = ageYears >= 55
+ *   isolatedPatellarCriterion = patellarTenderness AND NOT otherBonyTenderness
+ *   fibularHeadCriterion      = fibularHeadTenderness
+ *   flexionCriterion          = unableToFlex90
+ *   weightBearingCriterion    = unableToBearWeight
  *
- *   xrayIndicated = ageCriterion || isolatedPatellarCriterion
- *                || fibularHeadCriterion || flexionCriterion || weightBearingCriterion
- *   decision      = xrayIndicated ? 'xray-indicated' : 'xray-not-indicated'
+ *   xrayIndicated = true if any criterion is true, false if all five are
+ *                   false, otherwise null
+ *   decision      = 'xray-indicated' | 'xray-not-indicated' | '' (Incomplete)
  *
  * ANY-of, not additive: exactly one positive criterion produces the same
- * "X-ray indicated" decision as five. A missing input does not fire its
- * criterion (`flagged-issues.ts` raises a data-completeness flag separately).
+ * "X-ray indicated" decision as five. The rule is used to rule a fracture out,
+ * so "not indicated" needs all five criteria to be known and absent.
  */
 export function gradeOttawaKnee(data: AssessmentData): GradingResult {
-  const auditRows = evaluateCriteria(data);
-  const firedOf = (criterion: string): boolean =>
-    auditRows.some((r) => r.criterion === criterion && r.fired);
+  const state = (criterion: string): boolean | null =>
+    ottawaRules.find((r) => r.criterion === criterion)?.evaluate(data) ?? null;
 
-  const ageCriterion = firedOf('age');
-  const isolatedPatellarCriterion = firedOf('isolated-patellar-tenderness');
-  const fibularHeadCriterion = firedOf('fibular-head-tenderness');
-  const flexionCriterion = firedOf('flexion');
-  const weightBearingCriterion = firedOf('weight-bearing');
+  const ageCriterion = state('age');
+  const isolatedPatellarCriterion = state('isolated-patellar-tenderness');
+  const fibularHeadCriterion = state('fibular-head-tenderness');
+  const flexionCriterion = state('flexion');
+  const weightBearingCriterion = state('weight-bearing');
 
-  const xrayIndicated =
-    ageCriterion ||
-    isolatedPatellarCriterion ||
-    fibularHeadCriterion ||
-    flexionCriterion ||
-    weightBearingCriterion;
+  const all = [
+    ageCriterion,
+    isolatedPatellarCriterion,
+    fibularHeadCriterion,
+    flexionCriterion,
+    weightBearingCriterion
+  ];
+  const xrayIndicated = all.includes(true) ? true : all.includes(null) ? null : false;
+  const decision: Decision =
+    xrayIndicated === null ? '' : xrayIndicated ? 'xray-indicated' : 'xray-not-indicated';
 
-  const decision: Decision = xrayIndicated ? 'xray-indicated' : 'xray-not-indicated';
+  // The criteria that fired, then the composite decision as an audit row
+  // (mirrors the grade_rule table). A withheld decision has no row.
+  const firedCriteria: FiredCriterion[] = ottawaRules
+    .filter((r) => r.evaluate(data) === true)
+    .map((r) => ({
+      id: r.id,
+      criterion: r.criterion,
+      fired: true,
+      category: r.category,
+      description: r.description
+    }));
+  if (xrayIndicated !== null) {
+    firedCriteria.push({
+      id: 'R-DECISION-01',
+      criterion: 'decision',
+      fired: xrayIndicated,
+      category: 'decision',
+      description: xrayIndicated
+        ? 'One or more criteria present — a knee radiograph is indicated (ANY-of)'
+        : 'All five criteria absent — a knee radiograph is not indicated by the rule'
+    });
+  }
 
-  // Keep only the criteria that actually fired, then append the composite
-  // decision as an audit row (mirrors the grade_rule table's `decision`
-  // criterion / `composite` instrument).
-  const firedCriteria = auditRows.filter((r) => r.fired);
-  firedCriteria.push({
-    id: 'R-DECISION-01',
-    criterion: 'decision',
-    fired: xrayIndicated,
-    category: 'decision',
-    description: xrayIndicated
-      ? 'One or more criteria present — a knee radiograph is indicated (ANY-of)'
-      : 'All five criteria absent — a knee radiograph is not indicated by the rule'
-  });
-
-  const flaggedIssues = detectFlaggedIssues(data, xrayIndicated);
+  const missingItems = missingCriterionInputs(data);
 
   return {
     ageCriterion,
@@ -89,8 +87,9 @@ export function gradeOttawaKnee(data: AssessmentData): GradingResult {
     weightBearingCriterion,
     xrayIndicated,
     decision,
+    missingItems,
     firedCriteria,
-    flaggedIssues,
+    flaggedIssues: detectFlaggedIssues(data, xrayIndicated, missingItems),
     timestamp: new Date().toISOString()
   };
 }

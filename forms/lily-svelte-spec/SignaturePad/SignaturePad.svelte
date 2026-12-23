@@ -14,9 +14,7 @@
     // Internationalization: every string is the consumer's; no default text.
     // Headless: no CSS; no drawing logic, no hashing (the consumer's).
     import type { SvelteHTMLElements } from "svelte/elements";
-    import { untrack, type Snippet } from "svelte";
-    import { syncIsolatedReset } from "../Form/isolated-reset";
-    import { descriptionIds } from "../Field/composite-aria";
+    import type { Snippet } from "svelte";
     import { warnMissingName, warnMissingProp } from "../dev-warning";
 
     let {
@@ -59,7 +57,6 @@
         | "children"
     > = $props();
 
-    const initialName = untrack(() => typedName);
     const uid = $props.id();
     const attestationId = `signature-pad-attestation-${uid}`;
     const typedId = `signature-pad-typed-${uid}`;
@@ -89,12 +86,9 @@
     class={["signature-pad", className]}
     role="group"
     aria-label={label}
+    aria-describedby={attestation ? attestationId : undefined}
     data-outcome={outcome}
     {...restProps}
-    aria-describedby={descriptionIds(
-        attestation ? attestationId : undefined,
-        restProps["aria-describedby"],
-    )}
 >
     {#if attestation}<p
             class="signature-pad-attestation"
@@ -110,8 +104,6 @@
                 type="text"
                 autocomplete="name"
                 {name}
-                defaultValue={initialName}
-                use:syncIsolatedReset={(field) => (typedName = field.value)}
                 bind:value={typedName}
             />
         </p>{/if}

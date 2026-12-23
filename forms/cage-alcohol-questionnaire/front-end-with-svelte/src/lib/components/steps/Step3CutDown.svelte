@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateCageGrade } from '#lib/engine/cage-grader.js';
-  import { pointColor } from '#lib/engine/utils.js';
+  import { pointColor, pointDisplay } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup } from '@lilydesignsystem/svelte-headless';
@@ -38,7 +38,7 @@
 
   <Field label="Criterion C point">
     <span class="inline-block rounded-full border px-3 py-1 text-sm font-bold {pointColor(point)}">
-      {point} point {point === 1 ? '(positive)' : '(negative)'}
+      {pointDisplay(point)}
     </span>
   </Field>
 </Fieldset>

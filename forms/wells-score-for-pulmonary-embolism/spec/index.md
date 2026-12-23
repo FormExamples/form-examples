@@ -86,8 +86,22 @@ threeLevelBand =
   :                   'high'
 ```
 
-- A missing numeric heart rate contributes 0 points (absent, not positive) and
-  raises a data-completeness flag.
+- **Source.** Wells PS et al., "Derivation of a simple clinical model to categorize
+  patients probability of pulmonary embolism", *Thromb Haemost* 2000;83:416–420,
+  for the seven items and weights; NICE NG158 for the two-level pathway.
+- **Incomplete assessments.** An unanswered criterion or an unmeasured heart rate
+  has no points (`null`, shown "—"); it is not a "no". No criterion takes points
+  away, so the points scored so far are the lowest total still possible. While
+  anything is missing:
+  - At 4 or less, "PE unlikely" is withheld: `wellsScore = null`,
+    `twoLevelBand = ''`, `recommendedPathway = ''`, shown "Incomplete". The
+    D-dimer flag does not fire either.
+  - Above 4, "PE likely" stands, marked provisional ("At least").
+  - The three-level band follows the same rule on its own scale: low is withheld,
+    moderate or high is provisional.
+
+  `complete` is false in every case. See
+  [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md).
 - Floating-point totals arise only from the 1.5-weighted items; compare against
   thresholds using the exact sum (no rounding before banding).
 
@@ -103,10 +117,12 @@ Emitted independently of the total, each with a priority:
   (`wellsScore > 4`): arrange immediate CTPA; give interim anticoagulation if
   imaging is delayed.
 - **PE unlikely — arrange D-dimer** (medium) — `twoLevelBand == 'unlikely'`
-  (`wellsScore ≤ 4`): arrange a D-dimer; consider the PERC rule to support
+  (a complete `wellsScore ≤ 4`) and the patient is not recorded as unstable, who
+  needs imaging whatever the score: arrange a D-dimer; consider the PERC rule to support
   ruling PE out without D-dimer when gestalt probability is low.
 - **Incomplete assessment** (low) — any criterion input missing (`''` enum or
-  `null` heart rate): the score may understate risk; re-assess.
+  `null` heart rate): names what is missing; the score may understate
+  risk; re-assess.
 
 ## 6. Inputs and outputs
 
@@ -118,17 +134,18 @@ and time fields default to `null`.
 
 ```ts
 {
-  dvtSignsPoints: 0 | 3;
-  peMostLikelyPoints: 0 | 3;
-  heartRatePoints: 0 | 1.5;
-  immobilisationSurgeryPoints: 0 | 1.5;
-  previousDvtPePoints: 0 | 1.5;
-  haemoptysisPoints: 0 | 1;
-  malignancyPoints: 0 | 1;
-  wellsScore: number;            // 0 .. 12.5
-  twoLevelBand: 'unlikely' | 'likely';
-  threeLevelBand: 'low' | 'moderate' | 'high';
-  recommendedPathway: 'd-dimer' | 'ctpa';
+  dvtSignsPoints: 0 | 3 | null;  // null: unanswered
+  peMostLikelyPoints: 0 | 3 | null;
+  heartRatePoints: 0 | 1.5 | null;
+  immobilisationSurgeryPoints: 0 | 1.5 | null;
+  previousDvtPePoints: 0 | 1.5 | null;
+  haemoptysisPoints: 0 | 1 | null;
+  malignancyPoints: 0 | 1 | null;
+  wellsScore: number | null;     // 0 .. 12.5; null while withheld
+  twoLevelBand: 'unlikely' | 'likely' | '';   // '' = "Incomplete"
+  threeLevelBand: 'low' | 'moderate' | 'high' | '';
+  recommendedPathway: 'd-dimer' | 'ctpa' | '';
+  complete: boolean;             // false: any score given is a lower bound
   firedCriteria: FiredCriterion[];
   flaggedIssues: FlaggedIssue[];
 }

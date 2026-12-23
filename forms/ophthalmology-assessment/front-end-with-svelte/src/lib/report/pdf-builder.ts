@@ -1,6 +1,6 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
-import { vaGradeLabel, calculateAge, iopStatusLabel } from '#lib/engine/utils.js';
+import { vaGradeDisplay, calculateAge, iopStatusLabel } from '#lib/engine/utils.js';
 
 export function buildPdfDocument(
   data: AssessmentData,
@@ -29,7 +29,7 @@ export function buildPdfDocument(
     content: [
       // Title & VA Grade
       {
-        text: vaGradeLabel(result.vaGrade),
+        text: `Vision grade: ${vaGradeDisplay(result)}`,
         fontSize: 22,
         bold: true,
         alignment: 'center',

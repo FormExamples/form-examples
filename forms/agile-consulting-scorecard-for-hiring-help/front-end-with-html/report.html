@@ -16,6 +16,10 @@
       background: #f7fafc;
       line-height: 1.5;
     }
+    .clinical-use-notice {
+      padding: 0.625rem 1rem; margin: 0 0 1rem; font-size: 0.875rem; text-align: center;
+      background: white; border-bottom: 3px solid #976d00;
+    }
     h1 { margin: 0 0 0.25rem; font-size: 1.6rem; }
     .subtitle { margin: 0 0 1.5rem; color: #4a5568; }
     .card {
@@ -54,6 +58,7 @@
       text-transform: uppercase;
       letter-spacing: 0.05em;
     }
+    .band-incomplete { background: #e2e8f0; color: #1a202c; }
     .band-low        { background: #fed7d7; color: #742a2a; }
     .band-borderline { background: #fefcbf; color: #744210; }
     .band-medium     { background: #bee3f8; color: #2a4365; }
@@ -129,6 +134,11 @@
   </style>
 </head>
 <body>
+  <aside class="clinical-use-notice" aria-label="Important notice">
+    <strong>Example only. Not for clinical or official use.</strong>
+    Results have not been validated. Do not use them to make decisions, and do not
+    enter real patient or personal data.
+  </aside>
   <h1>Agile Consulting Scorecard — Report</h1>
   <p class="subtitle">
     Load a scorecard JSON (the assessment shape exported by the wizard, or
@@ -154,8 +164,9 @@
 
   <div id="report-output"></div>
 
-  <script>
-    'use strict';
+  <script type="module">
+    import { emptyScorecard, gradeScorecard } from './js/engine.js';
+    import { bandShortLabel, bandText, finalBand, recommendationCopy, scoreText } from './js/utils.js';
 
     const ITEM_LABELS = {
       m1:  'Manifesto 1 — Individuals and interactions: leaders in conversation with customers ≥1 hr/week.',
@@ -174,13 +185,6 @@
       p10: 'Principle 10 — Simplicity: ≥2 process-improvement experts per team.',
       p11: 'Principle 11 — Self-organizing teams: Likert ≥ "Agree".',
       p12: 'Principle 12 — Reflection: leaders shared previous 2 retrospectives.',
-    };
-
-    const RECOMMENDATION = {
-      low:        "Don't hire agile help yet — focus on internal operations first.",
-      borderline: "Borderline — do your agile homework first; revisit in ~3 months.",
-      medium:     "Do your agile homework first; revisit the scorecard in ~3 months.",
-      high:       "Likely ready — trial an engagement and review in ~3 months.",
     };
 
     const SAMPLE = {
@@ -211,31 +215,6 @@
       },
     };
 
-    // Local engine — port of front-end-form-with-svelte/src/lib/engine.
-    function gradeScorecard(a) {
-      const items = [
-        ...['m1','m2','m3','m4'].map((k) => ({ key: k, group: 'manifesto' })),
-        ...['p1','p2','p3','p4','p5','p6','p7','p8','p9','p10','p11','p12'].map((k) => ({ key: k, group: 'principles' })),
-      ];
-      let manifestoSubtotal = 0, principlesSubtotal = 0;
-      for (const it of items) {
-        const v = a[it.group]?.[it.key]?.done;
-        const pts = v === true ? 1 : 0;
-        if (it.group === 'manifesto') manifestoSubtotal += pts; else principlesSubtotal += pts;
-      }
-      const total = manifestoSubtotal + principlesSubtotal;
-      const band = total <= 4 ? 'low' : total === 5 ? 'borderline' : total <= 10 ? 'medium' : 'high';
-      const flags = [];
-      const m = a.manifesto || {}, p = a.principles || {};
-      if (m.m4?.done === false) flags.push({ category: 'no-senior-leadership-buyin', priority: 'high', description: 'No senior leader has read an agile change-management book and shared takeaways.', suggestedAction: 'Have every BoD/CXO/VP/Director read one agile change book and present three takeaways before procurement.' });
-      if (m.m1?.done === false || p.p1?.done === false) flags.push({ category: 'no-customer-contact', priority: 'high', description: 'Customer-contact gap: leaders are not in regular conversation with customers, or NPS is not measured.', suggestedAction: 'Establish weekly customer conversations for every product lead and stand up a basic NPS measurement.' });
-      if (m.m2?.done === false && p.p7?.done === false) flags.push({ category: 'no-working-software', priority: 'high', description: 'Neither "hello world" nor "fizz buzz" has been launched to production.', suggestedAction: 'Run the warm-up exercise: ship "hello world" then "fizz buzz" to production and discuss.' });
-      if (p.p8?.done === false) flags.push({ category: 'no-sustainable-budget', priority: 'medium', description: 'Less than 1 year of staff sustaining budget is secured.', suggestedAction: 'Secure a 1-year sustaining budget before engaging consultants, or scope the engagement to budget.' });
-      if (p.p11?.done === false) flags.push({ category: 'no-self-organization', priority: 'medium', description: 'Self-organization Likert average is below "Agree".', suggestedAction: 'Run a focused self-organization improvement initiative before hiring agile coaches.' });
-      if (p.p12?.done === false) flags.push({ category: 'no-reflection-culture', priority: 'medium', description: 'Leaders are not running or sharing retrospectives.', suggestedAction: 'Establish a regular leader-level retrospective cadence and require sharing the last two with stakeholders.' });
-      return { scoreTotal: total, manifestoSubtotal, principlesSubtotal, computedBand: band, additionalFlags: flags };
-    }
-
     function escape(s) {
       return String(s ?? '').replace(/[&<>"']/g, (c) => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -249,8 +228,12 @@
     }
 
     function renderReport(payload) {
-      const a = payload.assessment || payload;
-      const g = payload.grade || gradeScorecard(a);
+      // A file is either a record or { assessment: record }; both have `assessment`.
+      const record = payload.manifesto ? payload : payload.assessment;
+      const a = { ...emptyScorecard(), ...record };
+      // Always graded here: a grade in an older file may follow older rules.
+      const g = gradeScorecard(a);
+      const final = finalBand(a, g);
 
       const out = document.getElementById('report-output');
       const items = ['m1','m2','m3','m4','p1','p2','p3','p4','p5','p6','p7','p8','p9','p10','p11','p12'];
@@ -294,12 +277,13 @@
         <section class="card">
           <h2>Score &amp; readiness band</h2>
           <div class="summary">
-            <div class="total-box"><div class="total-num">${g.scoreTotal}</div><div class="total-label">/ 16 total</div></div>
+            <div class="total-box"><div class="total-num">${escape(scoreText(g.scoreTotal, g.missingItems))}</div><div class="total-label">/ 16 total</div></div>
             <div class="total-box"><div class="total-num">${g.manifestoSubtotal}</div><div class="total-label">/ 4 manifesto</div></div>
             <div class="total-box"><div class="total-num">${g.principlesSubtotal}</div><div class="total-label">/ 12 principles</div></div>
             <div style="display:flex;flex-direction:column;gap:0.4rem;">
-              <span class="band band-${escape(g.computedBand)}">${escape(g.computedBand)}</span>
-              <span class="recommendation">${escape(RECOMMENDATION[g.computedBand] || '')}</span>
+              <span class="band band-${escape(g.computedBand || 'incomplete')}">${escape(bandText(g.computedBand, g.provisional))}</span>
+              <span class="recommendation">${escape(recommendationCopy(g.computedBand, g.recommendation))}</span>
+              ${final === g.computedBand ? '' : `<span class="recommendation">Final band, set by ${escape(a.signoff.signedBy)}: ${escape(bandShortLabel(final))}. Reason: ${escape(a.signoff.overrideReason)}</span>`}
             </div>
           </div>
         </section>

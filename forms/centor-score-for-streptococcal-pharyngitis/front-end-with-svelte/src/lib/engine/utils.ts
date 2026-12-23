@@ -10,8 +10,29 @@ export function riskBandLabel(band: RiskBand): string {
     case 'high':
       return 'High risk (McIsaac 4–5)';
     default:
-      return '';
+      return 'Incomplete';
   }
+}
+
+/** Band for display, marked provisional while criteria or age are unanswered. */
+export function gradedBandLabel(band: RiskBand, complete: boolean): string {
+  if (band === '') return complete ? 'Not scored (under 3 years)' : 'Incomplete';
+  if (complete) return riskBandLabel(band);
+  return band === 'high'
+    ? 'High risk (McIsaac 4–5, provisional)'
+    : 'At least moderate risk (provisional)';
+}
+
+/** Total for display. While anything is unanswered it is a lower bound, not a result. */
+export function totalLabel(total: number | null, complete: boolean): string {
+  if (total === null) return '—';
+  return complete ? String(total) : `At least ${total}`;
+}
+
+/** One criterion's point for display. */
+export function pointLabel(point: 0 | 1 | null): string {
+  if (point === null) return 'Not recorded';
+  return `${point} point ${point === 1 ? '(positive)' : '(negative)'}`;
 }
 
 /**
@@ -32,7 +53,7 @@ export function riskBandColor(band: RiskBand): string {
 }
 
 /** Lily-token colour utility classes for a criterion point pill (1 = warning). */
-export function pointColor(point: 0 | 1): string {
+export function pointColor(point: 0 | 1 | null): string {
   return point === 1
     ? 'bg-warning text-warning-content border-warning'
     : 'bg-base-300 text-base-content border-base-300';
@@ -67,7 +88,8 @@ export function priorityLabel(priority: Priority): string {
 }
 
 /** Human-readable label for the McIsaac age modifier. */
-export function ageModifierLabel(modifier: -1 | 0 | 1): string {
+export function ageModifierLabel(modifier: -1 | 0 | 1 | null): string {
+  if (modifier === null) return 'None (needs an age of 3 or over)';
   if (modifier > 0) return '+1 (age 3–14)';
   if (modifier < 0) return '−1 (age ≥ 45)';
   return '0 (age 15–44)';

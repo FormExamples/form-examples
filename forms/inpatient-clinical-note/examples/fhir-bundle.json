@@ -61,18 +61,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:inpatient-clinical-note",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:inpatient-clinical-note",
                   "code": "name",
                   "display": "Name"
                 }
@@ -291,7 +279,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Inpatient Clinical Note grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Status: complete; Completeness Percent: 1; Required Component Count: 2; Documented Component Count: 2; Acuity Band: stable; Computed Acuity Band: stable; News2 Total: 5; Header Documented: yes; Interval History Documented: yes; Observations Documented: yes; Examination Documented: yes; Investigations Documented: yes; Problems Documented: yes; Medications Documented: yes; Risk Assessments Documented: yes; Impression Documented: yes; Plan Documented: yes; Escalation Documented: yes; Communication Documented: yes"
+        "summary": "Status: complete; Completeness Percent: 1; Required Component Count: 2; Documented Component Count: 2; Acuity Band: stable; Computed Acuity Band: stable; News2 Total: 5; Header Documented: yes; Interval History Documented: yes; Observations Documented: yes; Examination Documented: yes; Investigations Documented: yes; Problems Documented: yes; Medications Documented: yes; Risk Assessments Documented: yes; Impression Documented: yes; Plan Documented: yes; Escalation Documented: yes; Communication Documented: yes"
       }
     },
     {
@@ -414,18 +402,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:inpatient-clinical-note",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [
@@ -606,18 +582,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:inpatient-clinical-note",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:inpatient-clinical-note",
                   "code": "sort_order",
                   "display": "Sort Order"
                 }
@@ -788,18 +752,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:inpatient-clinical-note",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [
@@ -1011,18 +963,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:inpatient-clinical-note",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [

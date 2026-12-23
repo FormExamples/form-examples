@@ -11,6 +11,7 @@
   import {
     acuityColor,
     acuityLabel,
+    acuityText,
     noteTypeLabel,
     statusColor,
     statusLabel
@@ -107,7 +108,10 @@
     </p>
     <p>
       Acuity
-      <Badge label={acuityLabel(grade.acuityBand)} colorClass={acuityColor(grade.acuityBand)} />
+      <Badge
+        label={acuityText(grade.acuityBand, grade.acuityProvisional)}
+        colorClass={acuityColor(grade.acuityBand)}
+      />
       {#if grade.acuityOverridden}
         <span class="hint">(overridden; computed {acuityLabel(grade.computedAcuityBand)})</span>
       {/if}

@@ -12,7 +12,8 @@
     (value: unknown, row: DataGridRow): string =>
       value === null || value === undefined || value === '' ? '' : template(value as T, row);
   import { sampleAssessmentRows } from '#lib/data/sample-reports.js';
-  import { statusLabel, careSettingLabel, formatVolume, formatRate } from '#lib/engine/utils.js';
+  import { statusLabel, careSettingLabel, firstRateText, formatVolume } from '#lib/engine/utils.js';
+  import type { PlanStatus } from '#lib/engine/types.js';
 
   let settingFilter = $state('');
   let statusFilter = $state('');
@@ -58,12 +59,16 @@
       id: 'total24hVolumeMl',
       header: '24 h volume',
       sortable: true,
-      format: fmt((v: number | null) => formatVolume(v))
+      format: (v: unknown) => formatVolume(v as number | null)
     },
     {
       id: 'first8hRateMlPerHour',
       header: 'First-phase rate',
-      format: fmt((v: number | null) => formatRate(v))
+      format: (v: unknown, row: DataGridRow) =>
+        firstRateText({
+          first8hRateMlPerHour: v as number | null,
+          status: row.status as PlanStatus
+        })
     },
     {
       id: 'status',
@@ -120,8 +125,8 @@
       <select class="select inline-block w-auto" bind:value={statusFilter}>
         <option value="">All</option>
         <option value="planned">Resuscitation planned</option>
-        <option value="overdue">Resuscitation overdue</option>
-        <option value="incomplete">Awaiting inputs</option>
+        <option value="overdue">First phase overdue</option>
+        <option value="incomplete">Incomplete</option>
       </select>
     </label>
   </div>

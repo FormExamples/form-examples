@@ -1,3 +1,5 @@
+import { unansweredRiskItems } from './plastics-rules.js';
+
 // Flagged-issue detection. Independent of ASA/wound/complexity
 // classification, this module raises clinician-facing alerts for
 // safety-critical findings (emergency referral, body dysmorphia, difficult
@@ -239,6 +241,16 @@ function detectAdditionalFlags(data) {
       id: 'FLAG-CONSENT-001',
       category: 'Consent',
       message: 'Consent form not yet signed',
+      priority: 'medium'
+    });
+  }
+
+  const unanswered = unansweredRiskItems(data);
+  if (unanswered.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Completeness',
+      message: `Not yet answered: ${unanswered.join(', ')}. A low overall risk is not given until these are answered.`,
       priority: 'medium'
     });
   }

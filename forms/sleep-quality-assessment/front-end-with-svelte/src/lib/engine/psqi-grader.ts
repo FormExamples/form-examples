@@ -1,5 +1,11 @@
 import type { AssessmentData, FiredRule } from './types';
-import { psqiComponents, frequencyToScore } from './psqi-rules';
+import {
+  psqiComponents,
+  frequencyToScore,
+  overallQualityScores,
+  enthusiasmScores,
+  unansweredPsqiItems
+} from './psqi-rules';
 import { psqiCategory, sleepEfficiencyCalc } from './utils';
 
 /**
@@ -9,39 +15,28 @@ import { psqiCategory, sleepEfficiencyCalc } from './utils';
  *
  * PSQI Scoring (7 components, each 0-3):
  *   0-5   = Good sleep quality
- *   6-10  = Poor sleep quality
- *   11-15 = Sleep disorder likely
- *   16-21 = Severe sleep disturbance
+ *   6-21  = Poor sleep quality
+ * The published method has this one cut-point (Buysse 1989) and no severity
+ * grades above it.
  */
 export function calculatePSQI(data: AssessmentData): {
-  psqiScore: number;
+  psqiScore: number | null;
   psqiCategoryLabel: string;
+  provisional: boolean;
+  answeredPoints: number;
+  unansweredItems: string[];
   firedRules: FiredRule[];
 } {
   const firedRules: FiredRule[] = [];
 
   // ─── Component 1: Subjective sleep quality ──────────
-  // Based on sleep environment rating
-  let c1 = 0;
-  switch (data.sleepHabits.sleepEnvironment) {
-    case 'excellent':
-      c1 = 0;
-      break;
-    case 'good':
-      c1 = 1;
-      break;
-    case 'fair':
-      c1 = 2;
-      break;
-    case 'poor':
-      c1 = 3;
-      break;
-  }
+  // The person's own rating of their sleep, not of the room they sleep in.
+  const c1 = overallQualityScores[data.sleepHabits.overallSleepQuality] ?? 0;
   if (c1 > 0) {
     firedRules.push({
       id: psqiComponents[0].id,
       component: psqiComponents[0].name,
-      description: `Subjective sleep quality rated as ${data.sleepHabits.sleepEnvironment}`,
+      description: `Subjective sleep quality rated as ${data.sleepHabits.overallSleepQuality.replace('-', ' ')}`,
       score: c1
     });
   }
@@ -120,7 +115,8 @@ export function calculatePSQI(data: AssessmentData): {
     frequencyToScore(data.sleepDisturbances.tooHot),
     frequencyToScore(data.sleepDisturbances.tooCold),
     frequencyToScore(data.sleepDisturbances.badDreams),
-    frequencyToScore(data.sleepDisturbances.pain)
+    frequencyToScore(data.sleepDisturbances.pain),
+    frequencyToScore(data.sleepDisturbances.otherDisturbancesFrequency)
   ];
   const disturbanceSum = disturbanceScores.reduce((a, b) => a + b, 0);
   let c5: number;
@@ -150,7 +146,7 @@ export function calculatePSQI(data: AssessmentData): {
 
   // ─── Component 7: Daytime dysfunction ───────────────
   const c7a = frequencyToScore(data.daytimeDysfunction.troubleStayingAwake);
-  const c7b = frequencyToScore(data.daytimeDysfunction.enthusiasmProblem);
+  const c7b = enthusiasmScores[data.daytimeDysfunction.enthusiasmProblem] ?? 0;
   const c7sum = c7a + c7b;
   let c7: number;
   if (c7sum === 0) c7 = 0;
@@ -166,8 +162,18 @@ export function calculatePSQI(data: AssessmentData): {
     });
   }
 
-  const psqiScore = c1 + c2 + c3 + c4 + c5 + c6 + c7;
-  const psqiCategoryLabel = psqiCategory(psqiScore);
-
-  return { psqiScore, psqiCategoryLabel, firedRules };
+  // Unanswered questions add nothing, so this is the lowest score the answers
+  // allow. It is the PSQI global score only when every question is answered.
+  const answeredPoints = c1 + c2 + c3 + c4 + c5 + c6 + c7;
+  const unansweredItems = unansweredPsqiItems(data);
+  const complete = unansweredItems.length === 0;
+  const poor = answeredPoints > 5;
+  return {
+    psqiScore: complete ? answeredPoints : null,
+    psqiCategoryLabel: complete || poor ? psqiCategory(answeredPoints) : '',
+    provisional: !complete && poor,
+    answeredPoints,
+    unansweredItems,
+    firedRules
+  };
 }

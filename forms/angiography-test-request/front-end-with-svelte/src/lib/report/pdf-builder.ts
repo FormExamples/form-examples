@@ -7,7 +7,8 @@ import {
   appropriatenessBandLabel,
   safetyBandLabel,
   triageTierLabel,
-  calculateAge
+  calculateAge,
+  atLeast
 } from '#lib/engine/utils.js';
 
 export function buildPdfDocument(data: RequestData, result: GradingResult): TDocumentDefinitions {
@@ -56,9 +57,12 @@ export function buildPdfDocument(data: RequestData, result: GradingResult): TDoc
             [
               field(
                 'A · Appropriateness',
-                `${result.appropriatenessScore}/9 — ${appropriatenessBandLabel(result.appropriatenessBand)}`
+                `${result.appropriatenessScore ?? '–'}/9 — ${appropriatenessBandLabel(result.appropriatenessBand)}`
               ),
-              field('B · Contrast / radiation safety', safetyBandLabel(result.safetyBand))
+              field(
+                'B · Contrast / radiation safety',
+                atLeast(safetyBandLabel(result.safetyBand), result.provisional)
+              )
             ],
             [
               field('C · Completeness', `${result.completenessPercent}%`),

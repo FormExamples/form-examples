@@ -4,8 +4,6 @@
   import RadioGroup from '#lib/components/ui/RadioGroup.svelte';
 
   const data = application.data;
-  const patient = data.patient;
-  const pregnancyCheck = data.pregnancyCheck;
 
   const pregnancyStatusOptions = [
     { value: 'not-pregnant', label: 'Not pregnant' },
@@ -16,14 +14,8 @@
     }
   ];
 
-  const yesNoOptions = [
-    { value: 'yes', label: 'Yes' },
-    { value: 'no', label: 'No' }
-  ];
-
   const requiresFw8 = $derived(
-    patient.pregnancyStatus === 'pregnant' ||
-      patient.pregnancyStatus === 'post-partum-within-12-months'
+    data.pregnancyStatus === 'pregnant' || data.pregnancyStatus === 'post-partum-within-12-months'
   );
 </script>
 
@@ -35,7 +27,7 @@
     label="Pregnancy status"
     name="pregnancyStatus"
     options={pregnancyStatusOptions}
-    bind:value={patient.pregnancyStatus}
+    bind:value={data.pregnancyStatus}
   />
 
   {#if requiresFw8}
@@ -43,12 +35,5 @@
       Patient should apply for an <strong>FW8 maternity exemption certificate</strong>
       rather than an FP92A.
     </div>
-
-    <RadioGroup
-      label="Practitioner has advised the patient to apply for the FW8 instead"
-      name="practitionerAcknowledgedFw8Redirect"
-      options={yesNoOptions}
-      bind:value={pregnancyCheck.practitionerAcknowledgedFw8Redirect}
-    />
   {/if}
 </Fieldset>

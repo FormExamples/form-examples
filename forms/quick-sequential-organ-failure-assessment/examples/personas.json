@@ -45,6 +45,7 @@
         "qsofaScore": 0,
         "riskBand": "lower",
         "thresholdMet": "no",
+        "complete": true,
         "firedCriteria": [
           {
             "id": "R-BAND-01",
@@ -94,6 +95,7 @@
         "qsofaScore": 2,
         "riskBand": "higher",
         "thresholdMet": "yes",
+        "complete": true,
         "firedCriteria": [
           {
             "id": "R-RESPIRATORY-RATE-01",
@@ -179,6 +181,7 @@
         "qsofaScore": 3,
         "riskBand": "higher",
         "thresholdMet": "yes",
+        "complete": true,
         "firedCriteria": [
           {
             "id": "R-RESPIRATORY-RATE-01",
@@ -237,6 +240,235 @@
             "priority": "medium",
             "description": "Respiratory rate 28 breaths/min at or above the 22/min threshold",
             "suggestedAction": "Check oxygen saturation and work of breathing; consider respiratory support."
+          }
+        ]
+      }
+    },
+    {
+      "name": "hand-worked-sepsis-3-criteria",
+      "description": "Worked by hand from the Sepsis-3 criteria (Singer et al., JAMA 2016;315:801-810): respiratory rate 26 = 1, Glasgow Coma Scale 14 = 1, systolic 110 mmHg = 0. Total 2, a positive screen.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "nurse",
+          "assessedAt": "",
+          "careSetting": "ward",
+          "suspectedSource": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "45-64",
+          "sex": "female"
+        },
+        "respiratory": {
+          "respiratoryRate": 26
+        },
+        "mentation": {
+          "glasgowComaScale": 14,
+          "mentationAltered": ""
+        },
+        "circulation": {
+          "systolicBloodPressure": 110
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "respiratoryRatePoint": 1,
+        "mentationPoint": 1,
+        "systolicBloodPressurePoint": 0,
+        "qsofaScore": 2,
+        "riskBand": "higher",
+        "thresholdMet": "yes",
+        "complete": true,
+        "firedCriteria": [
+          {
+            "id": "R-RESPIRATORY-RATE-01",
+            "criterion": "respiratory-rate",
+            "points": 1,
+            "category": "qsofa-criterion",
+            "description": "Respiratory rate >= 22 breaths per minute"
+          },
+          {
+            "id": "R-MENTATION-01",
+            "criterion": "mentation",
+            "points": 1,
+            "category": "qsofa-criterion",
+            "description": "Altered mentation — Glasgow Coma Scale < 15, or altered from baseline"
+          },
+          {
+            "id": "R-BAND-01",
+            "criterion": "band",
+            "points": 0,
+            "category": "risk-band",
+            "description": "qSOFA >= 2 — positive screen; higher risk band"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-SEPSIS-ESCALATION-001",
+            "category": "sepsis-escalation",
+            "priority": "high",
+            "description": "Positive qSOFA screen (score 2 of 3) — higher risk of a poor outcome",
+            "suggestedAction": "Escalate: obtain senior / critical-care review, calculate a full SOFA score, and initiate a sepsis workup (cultures, lactate, fluids, antibiotics per local policy)."
+          },
+          {
+            "id": "F-ALTERED-MENTATION-001",
+            "category": "altered-mentation",
+            "priority": "high",
+            "description": "Glasgow Coma Scale 14 (below 15) — new confusion or reduced consciousness",
+            "suggestedAction": "Assess airway and neurology, check glucose, and consider causes of encephalopathy."
+          },
+          {
+            "id": "F-TACHYPNOEA-001",
+            "category": "tachypnoea",
+            "priority": "medium",
+            "description": "Respiratory rate 26 breaths/min at or above the 22/min threshold",
+            "suggestedAction": "Check oxygen saturation and work of breathing; consider respiratory support."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-negative-screen-withheld",
+      "description": "Respiratory rate and mentation normal, blood pressure not recorded: the negative screen is withheld and the flag names systolic blood pressure.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "nurse",
+          "assessedAt": "",
+          "careSetting": "ward",
+          "suspectedSource": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "45-64",
+          "sex": "female"
+        },
+        "respiratory": {
+          "respiratoryRate": 16
+        },
+        "mentation": {
+          "glasgowComaScale": 15,
+          "mentationAltered": "no"
+        },
+        "circulation": {
+          "systolicBloodPressure": null
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "respiratoryRatePoint": 0,
+        "mentationPoint": 0,
+        "systolicBloodPressurePoint": null,
+        "qsofaScore": null,
+        "riskBand": "",
+        "thresholdMet": "",
+        "complete": false,
+        "firedCriteria": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-ASSESSMENT-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing criterion input(s): systolic blood pressure — the score may understate risk",
+            "suggestedAction": "Record the missing bedside observation(s) and re-score."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-positive-screen-provisional",
+      "description": "Respiratory rate 24 and systolic 96 mmHg, mentation not recorded: at least 2, so the positive screen stands as provisional.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "nurse",
+          "assessedAt": "",
+          "careSetting": "ward",
+          "suspectedSource": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "45-64",
+          "sex": "female"
+        },
+        "respiratory": {
+          "respiratoryRate": 24
+        },
+        "mentation": {
+          "glasgowComaScale": null,
+          "mentationAltered": ""
+        },
+        "circulation": {
+          "systolicBloodPressure": 96
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "respiratoryRatePoint": 1,
+        "mentationPoint": null,
+        "systolicBloodPressurePoint": 1,
+        "qsofaScore": 2,
+        "riskBand": "higher",
+        "thresholdMet": "yes",
+        "complete": false,
+        "firedCriteria": [
+          {
+            "id": "R-RESPIRATORY-RATE-01",
+            "criterion": "respiratory-rate",
+            "points": 1,
+            "category": "qsofa-criterion",
+            "description": "Respiratory rate >= 22 breaths per minute"
+          },
+          {
+            "id": "R-SYSTOLIC-BLOOD-PRESSURE-01",
+            "criterion": "systolic-blood-pressure",
+            "points": 1,
+            "category": "qsofa-criterion",
+            "description": "Systolic blood pressure <= 100 mmHg"
+          },
+          {
+            "id": "R-BAND-01",
+            "criterion": "band",
+            "points": 0,
+            "category": "risk-band",
+            "description": "qSOFA >= 2 — positive screen; higher risk band"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-SEPSIS-ESCALATION-001",
+            "category": "sepsis-escalation",
+            "priority": "high",
+            "description": "Positive qSOFA screen (score at least 2 of 3) — higher risk of a poor outcome",
+            "suggestedAction": "Escalate: obtain senior / critical-care review, calculate a full SOFA score, and initiate a sepsis workup (cultures, lactate, fluids, antibiotics per local policy)."
+          },
+          {
+            "id": "F-HYPOTENSION-001",
+            "category": "hypotension",
+            "priority": "high",
+            "description": "Systolic blood pressure 96 mmHg at or below the 100 mmHg threshold — risk of shock",
+            "suggestedAction": "Reassess perfusion, consider fluid resuscitation and continuous blood-pressure monitoring."
+          },
+          {
+            "id": "F-TACHYPNOEA-001",
+            "category": "tachypnoea",
+            "priority": "medium",
+            "description": "Respiratory rate 24 breaths/min at or above the 22/min threshold",
+            "suggestedAction": "Check oxygen saturation and work of breathing; consider respiratory support."
+          },
+          {
+            "id": "F-INCOMPLETE-ASSESSMENT-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing criterion input(s): mentation (GCS or altered-mentation flag) — the score may understate risk",
+            "suggestedAction": "Record the missing bedside observation(s) and re-score."
           }
         ]
       }

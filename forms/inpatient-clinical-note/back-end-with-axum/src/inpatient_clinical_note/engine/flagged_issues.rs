@@ -6,6 +6,7 @@
 //! The engine does not decide whether a clinical action was appropriate; it
 //! records whether an action the guidance implies was DOCUMENTED.
 
+use super::acuity::AcuityResult;
 use super::types::{AcuityBand, FlagPriority, FlaggedIssue, InpatientClinicalNote};
 
 fn flag(
@@ -45,12 +46,14 @@ pub fn length_of_stay_days(note: &InpatientClinicalNote) -> Option<i64> {
     Some(i64::from(a.until(n).ok()?.get_days()))
 }
 
-/// Detect every safety flag for a note.
+/// Detect every safety flag for a note. `acuity_band` is the final band, after any
+/// author override; `acuity` holds what the acuity engine computed.
 #[must_use]
 #[allow(clippy::too_many_lines)] // linear clinical rule list; splitting adds indirection, not clarity
 pub fn detect_flagged_issues(
     note: &InpatientClinicalNote,
     acuity_band: AcuityBand,
+    acuity: &AcuityResult,
     documented_required: usize,
     total_required: usize,
 ) -> Vec<FlaggedIssue> {
@@ -106,7 +109,7 @@ pub fn detect_flagged_issues(
         let named: Vec<&str> = unactioned
             .iter()
             .copied()
-            .filter(|n| !n.is_empty())
+            .filter(|n| !n.trim().is_empty())
             .collect();
         let description = if named.is_empty() {
             format!(
@@ -214,6 +217,22 @@ pub fn detect_flagged_issues(
                 "Set an estimated date of discharge and record the outstanding blockers to it.",
             ));
         }
+    }
+
+    // Nothing is worse than critical, so a missing item cannot change it.
+    if !acuity.missing.is_empty() && acuity.band != AcuityBand::Critical {
+        let effect = if acuity.band == AcuityBand::Incomplete {
+            "The acuity band is not given, because \"Stable\" needs every scored item"
+        } else {
+            "The computed acuity band could still rise"
+        };
+        flags.push(flag(
+            "F-ACUITY-INCOMPLETE-001",
+            "other",
+            FlagPriority::Medium,
+            format!("{effect}. Not recorded: {}.", acuity.missing.join(", ")),
+            "Record the missing items, or set the band yourself on step 12 with a reason.",
+        ));
     }
 
     if documented_required < total_required {

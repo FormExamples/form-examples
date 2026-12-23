@@ -62,13 +62,13 @@ describe('anion-gap engine — formula', () => {
     expect(r.classification).toBe('normal');
   });
 
-  it('returns unknown when a required electrolyte is missing', () => {
+  it('withholds the classification when a required electrolyte is missing', () => {
     const d = createNormalPatient();
     d.electrolytes.chloride = null;
     const r = calculateAnionGap(d);
     expect(r.anionGap).toBeNull();
     expect(r.classificationValue).toBeNull();
-    expect(r.classification).toBe('unknown');
+    expect(r.classification).toBe('');
     expect(r.flaggedIssues.some((f) => f.id === 'F-INCOMPLETE-001')).toBe(true);
   });
 });
@@ -133,6 +133,15 @@ describe('anion-gap engine — classification boundaries', () => {
     expect(calculateAnionGap(withoutKGap(20)).classification).toBe('very-high');
   });
 
+  it('classifies a gap of exactly 12 as normal despite floating-point noise', () => {
+    const d = createDefaultAssessment();
+    // Unrounded, 137.8 − (102.3 + 23.5) is 12.000000000000014.
+    d.electrolytes = { sodium: 137.8, potassium: null, chloride: 102.3, bicarbonate: 23.5 };
+    const r = calculateAnionGap(d);
+    expect(r.anionGapRaw).toBe(12);
+    expect(r.classification).toBe('normal');
+  });
+
   it('respects the raised (16) upper bound when potassium is present', () => {
     const d = createDefaultAssessment();
     // (Na + K) − (Cl + HCO3) = 16 → normal with K
@@ -145,7 +154,14 @@ describe('anion-gap engine — classification boundaries', () => {
 
 describe('anion-gap engine — flags', () => {
   it('raises no red flags for a complete normal patient', () => {
-    expect(calculateAnionGap(createNormalPatient()).flaggedIssues).toHaveLength(0);
+    const d = createNormalPatient();
+    d.albumin.albumin = 40;
+    expect(calculateAnionGap(d).flaggedIssues).toHaveLength(0);
+  });
+
+  it('says when a normal gap was not corrected for albumin', () => {
+    const ids = calculateAnionGap(createNormalPatient()).flaggedIssues.map((f) => f.id);
+    expect(ids).toEqual(['F-ALBUMIN-NOT-RECORDED-001']);
   });
 
   it('raises an urgent very-high flag at or above 20', () => {

@@ -1,4 +1,4 @@
-import { present } from './rules.js';
+import { missingTargetAnswers, present } from './rules.js';
 
 // Flagged-issue detection for the hypertension annual review. Independent of the
 // control class and completeness status (which the grader produces), this module
@@ -14,7 +14,7 @@ import { present } from './rules.js';
 //   - High CV risk untreated (medium)     — qriskPercent >= 10 and not on a statin
 //   - Adherence concern (medium)          — adherence == 'poor' or sideEffects == 'yes'
 //   - Postural drop (medium)              — posturalDrop == 'yes'
-//   - Incomplete review (low)             — reviewStatus == 'incomplete' (no BP)
+//   - Incomplete review (medium)             — controlClass == '' (control withheld)
 
 /**
  * @typedef {import('./types.js').AssessmentData} AssessmentData
@@ -39,17 +39,15 @@ function detectFlaggedIssues(data, grade) {
   const cv = data.cardiovascularRisk;
   const m = data.medication;
 
-  const hasClinic =
-    present(c.clinicSystolic) && present(c.clinicDiastolic);
-
   // ─── Severe hypertension (HIGH) ────────────────────────────
-  if (hasClinic && (c.clinicSystolic >= 180 || c.clinicDiastolic >= 120)) {
+  // One value is enough: a missing diastolic must not hide a severe systolic.
+  if ((c.clinicSystolic ?? 0) >= 180 || (c.clinicDiastolic ?? 0) >= 120) {
     flags.push({
       id: 'F-SEVERE-HYPERTENSION-001',
       category: 'severe-hypertension',
       priority: 'high',
       description:
-        `Clinic blood pressure ${c.clinicSystolic}/${c.clinicDiastolic} mmHg is >= 180/120`,
+        `Clinic blood pressure ${c.clinicSystolic ?? '?'}/${c.clinicDiastolic ?? '?'} mmHg is >= 180/120`,
       suggestedAction:
         'Arrange same-day clinical assessment; assess for accelerated hypertension and target-organ damage.'
     });
@@ -61,7 +59,7 @@ function detectFlaggedIssues(data, grade) {
       id: 'F-UNCONTROLLED-BP-001',
       category: 'uncontrolled-bp',
       priority: 'high',
-      description: 'Blood pressure is above the applicable NICE target',
+      description: 'Blood pressure is at or above the applicable NICE target',
       suggestedAction:
         'Review adherence and step up antihypertensive medication per NICE NG136; arrange follow-up.'
     });
@@ -140,16 +138,21 @@ function detectFlaggedIssues(data, grade) {
     });
   }
 
-  // ─── Incomplete review (LOW) ───────────────────────────────
-  if (grade && grade.reviewStatus === 'incomplete') {
+  // ─── Incomplete review (MEDIUM) ───────────────────────────────
+  if (grade && grade.controlClass === '') {
+    const clinicComplete = present(c.clinicSystolic) && present(c.clinicDiastolic);
+    const homeComplete =
+      present(data.homeBp.homeSystolic) && present(data.homeBp.homeDiastolic);
+    const missing = [
+      ...(clinicComplete || homeComplete ? [] : ['a complete blood pressure reading']),
+      ...missingTargetAnswers(data)
+    ];
     flags.push({
       id: 'F-INCOMPLETE-001',
       category: 'incomplete',
-      priority: 'low',
-      description:
-        'No blood-pressure reading recorded — control cannot be classified',
-      suggestedAction:
-        'Record a clinic or home/ambulatory blood pressure to complete the review.'
+      priority: 'medium',
+      description: `Control cannot be classified; not recorded: ${missing.join(', ')}`,
+      suggestedAction: 'Record the missing items to complete the review.'
     });
   }
 

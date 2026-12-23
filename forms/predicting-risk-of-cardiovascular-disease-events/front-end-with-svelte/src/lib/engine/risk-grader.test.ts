@@ -76,67 +76,105 @@ function emptyAssessment(): AssessmentData {
   };
 }
 
+/** The worked example published with the preventr R package. */
+function publishedExample(): AssessmentData {
+  const data = emptyAssessment();
+  data.demographics.age = 50;
+  data.demographics.sex = 'female';
+  data.bloodPressure.systolicBp = 160;
+  data.bloodPressure.onAntihypertensive = 'yes';
+  data.cholesterolLipids.totalCholesterol = 200;
+  data.cholesterolLipids.hdlCholesterol = 45;
+  data.cholesterolLipids.onStatin = 'no';
+  data.metabolicHealth.hasDiabetes = 'yes';
+  data.metabolicHealth.bmi = 35;
+  data.smokingHistory.smokingStatus = 'never';
+  data.renalFunction.egfr = 90;
+  return data;
+}
+
+function flagIds(data: AssessmentData): string[] {
+  return calculateRisk(data).additionalFlags.map((f) => f.id);
+}
+
 describe('calculateRisk', () => {
-  it('should return draft for empty assessment', () => {
+  it('gives the published example for all three outcomes at 10 and 30 years', () => {
+    const result = calculateRisk(publishedExample());
+    expect(result.tenYearRiskPercent).toBe(14.7);
+    expect(result.tenYearAscvdPercent).toBe(9.2);
+    expect(result.tenYearHeartFailurePercent).toBe(8.1);
+    expect(result.thirtyYearRiskPercent).toBe(53);
+    expect(result.thirtyYearAscvdPercent).toBe(35.4);
+    expect(result.thirtyYearHeartFailurePercent).toBe(39);
+    expect(result.riskCategory).toBe('intermediate');
+    expect(result.provisional).toBe(false);
+  });
+
+  it('withholds the result of a blank assessment and names all ten inputs', () => {
     const result = calculateRisk(emptyAssessment());
-    expect(result.riskCategory).toBe('draft');
-    expect(result.tenYearRiskPercent).toBe(0.0);
-    expect(result.thirtyYearRiskPercent).toBe(0.0);
+    expect(result.riskCategory).toBe('');
+    expect(result.tenYearRiskPercent).toBeNull();
+    expect(result.thirtyYearRiskPercent).toBeNull();
+    expect(result.missingItems).toHaveLength(10);
     expect(result.firedRules).toHaveLength(0);
+    expect(result.additionalFlags.map((f) => f.id)).toEqual(['FLAG-INCOMPLETE-001']);
   });
 
-  it('should return low risk for young healthy male', () => {
-    const data = emptyAssessment();
-    data.demographics.age = 35;
-    data.demographics.sex = 'male';
-    data.bloodPressure.systolicBp = 110;
-    data.bloodPressure.diastolicBp = 70;
-    data.cholesterolLipids.totalCholesterol = 180;
-    data.cholesterolLipids.hdlCholesterol = 65;
-    data.metabolicHealth.hasDiabetes = 'no';
-    data.metabolicHealth.bmi = 22;
-    data.smokingHistory.smokingStatus = 'never';
-    data.renalFunction.egfr = 100;
-
+  it('does not replace an unanswered input with a normal value', () => {
+    const data = publishedExample();
+    data.metabolicHealth.hasDiabetes = '';
     const result = calculateRisk(data);
-    expect(result.riskCategory).toBe('low');
-    expect(result.tenYearRiskPercent).toBeLessThan(5.0);
+    expect(result.tenYearRiskPercent).toBeNull();
+    expect(result.missingItems).toEqual(['diabetes']);
   });
 
-  it('should return high risk for patient with many risk factors', () => {
-    const data = emptyAssessment();
+  it('shows a raised category as provisional when the answers already reach it', () => {
+    const data = publishedExample();
     data.demographics.age = 70;
-    data.demographics.sex = 'male';
-    data.bloodPressure.systolicBp = 185;
-    data.bloodPressure.diastolicBp = 100;
-    data.bloodPressure.onAntihypertensive = 'yes';
-    data.cholesterolLipids.totalCholesterol = 290;
-    data.cholesterolLipids.hdlCholesterol = 32;
-    data.cholesterolLipids.onStatin = 'no';
-    data.metabolicHealth.hasDiabetes = 'yes';
-    data.metabolicHealth.bmi = 36;
     data.smokingHistory.smokingStatus = 'current';
-    data.renalFunction.egfr = 25;
-
+    data.renalFunction.egfr = null;
     const result = calculateRisk(data);
     expect(result.riskCategory).toBe('high');
-    expect(result.tenYearRiskPercent).toBeGreaterThanOrEqual(20.0);
+    expect(result.provisional).toBe(true);
+    expect(result.tenYearRiskPercent).toBeNull();
   });
 
-  it('should return 30-year risk exceeding 10-year risk', () => {
-    const data = emptyAssessment();
-    data.demographics.age = 50;
-    data.demographics.sex = 'female';
-    data.bloodPressure.systolicBp = 135;
-    data.bloodPressure.diastolicBp = 85;
-    data.cholesterolLipids.totalCholesterol = 210;
-    data.cholesterolLipids.hdlCholesterol = 50;
-    data.metabolicHealth.hasDiabetes = 'no';
-    data.metabolicHealth.bmi = 26;
-    data.smokingHistory.smokingStatus = 'never';
-    data.renalFunction.egfr = 80;
-
+  it('gives total CVD and ASCVD without BMI, but not heart failure', () => {
+    const data = publishedExample();
+    data.metabolicHealth.bmi = null;
     const result = calculateRisk(data);
-    expect(result.thirtyYearRiskPercent).toBeGreaterThan(result.tenYearRiskPercent);
+    expect(result.tenYearRiskPercent).toBe(14.7);
+    expect(result.tenYearHeartFailurePercent).toBeNull();
+    expect(flagIds(data)).toContain('FLAG-INCOMPLETE-002');
+  });
+
+  it('gives no 30-year risk above age 59', () => {
+    const data = publishedExample();
+    data.demographics.age = 60;
+    const result = calculateRisk(data);
+    expect(result.tenYearRiskPercent).not.toBeNull();
+    expect(result.thirtyYearRiskPercent).toBeNull();
+  });
+
+  it('gives no result where the equations do not apply', () => {
+    const knownCvd = publishedExample();
+    knownCvd.medicalHistory.hasKnownCvd = 'yes';
+    const tooOld = publishedExample();
+    tooOld.demographics.age = 80;
+    const pressureTooHigh = publishedExample();
+    pressureTooHigh.bloodPressure.systolicBp = 201;
+    for (const data of [knownCvd, tooOld, pressureTooHigh]) {
+      const result = calculateRisk(data);
+      expect(result.riskCategory).toBe('');
+      expect(result.tenYearRiskPercent).toBeNull();
+      expect(flagIds(data)).toContain('FLAG-RANGE-001');
+      expect(flagIds(data)).not.toContain('FLAG-MED-001');
+    }
+  });
+
+  it('says that the full model is not calculated', () => {
+    const data = publishedExample();
+    data.reviewCalculate.modelType = 'full';
+    expect(flagIds(data)).toContain('FLAG-MODEL-001');
   });
 });

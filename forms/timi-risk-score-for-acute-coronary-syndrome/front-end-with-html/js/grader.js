@@ -1,4 +1,4 @@
-import { timiRules } from './rules.js';
+import { missingInputs, timiRules } from './rules.js';
 import { FOURTEEN_DAY_RISK_PERCENT } from './types.js';
 
 // TIMI UA/NSTEMI grader. Pure functions: take an `AssessmentData` object,
@@ -18,8 +18,9 @@ import { FOURTEEN_DAY_RISK_PERCENT } from './types.js';
 //   riskBand  = timiScore <= 1 ? 'low' : timiScore <= 4 ? 'intermediate' : 'high'
 //   fourteenDayRiskPercent = lookup(timiScore)
 //
-// A missing enum input ('') counts as absent (0 points) for its criterion;
-// `flags.js` raises a data-completeness flag separately.
+// An unanswered criterion scores 0 in `minimumScore`, the least severe result
+// still possible. The total and event risk are null, and a low band is withheld
+// (''), until all seven are answered.
 
 /**
  * @typedef {import('./types.js').AssessmentData} AssessmentData
@@ -69,8 +70,9 @@ function deriveRiskBand(timiScore) {
  * @param {AssessmentData} data
  * @returns {{ agePoint: 0|1, riskFactorPoint: 0|1, knownCadPoint: 0|1,
  *             aspirinPoint: 0|1, anginaPoint: 0|1, stDeviationPoint: 0|1,
- *             cardiacMarkerPoint: 0|1, timiScore: number, riskBand: RiskBand,
- *             fourteenDayRiskPercent: number, firedCriteria: FiredCriterion[] }}
+ *             cardiacMarkerPoint: 0|1, timiScore: number | null,
+ *             minimumScore: number, complete: boolean, provisional: boolean,
+ *             riskBand: RiskBand, fourteenDayRiskPercent: number | null, firedCriteria: FiredCriterion[] }}
  */
 function calculateTimiGrade(data) {
   const firedCriteria = evaluateCriteria(data);
@@ -85,24 +87,33 @@ function calculateTimiGrade(data) {
   const stDeviationPoint = has('st-deviation') ? 1 : 0;
   const cardiacMarkerPoint = has('cardiac-marker') ? 1 : 0;
 
-  const timiScore =
+  const minimumScore =
     agePoint + riskFactorPoint + knownCadPoint + aspirinPoint +
     anginaPoint + stDeviationPoint + cardiacMarkerPoint;
 
-  const riskBand = deriveRiskBand(timiScore);
-  const fourteenDayRiskPercent = FOURTEEN_DAY_RISK_PERCENT[timiScore];
+  const complete = missingInputs(data).length === 0;
+  const timiScore = complete ? minimumScore : null;
+  const minimumBand = deriveRiskBand(minimumScore);
+  // An unanswered criterion scores 0 above, so a low band is not yet certain.
+  const riskBand = !complete && minimumBand === 'low' ? '' : minimumBand;
+  const provisional = !complete && riskBand !== '';
+  // A rate belongs to one total, so there is none until the total is final.
+  const fourteenDayRiskPercent = timiScore === null ? null : FOURTEEN_DAY_RISK_PERCENT[timiScore];
 
   // Record the derived risk-band decision as a `band` audit row, mirroring the
   // grade_rule table's `band` criterion.
-  firedCriteria.push({
-    id: 'R-BAND-01',
-    criterion: 'band',
-    points: 0,
-    category: 'risk-band',
-    description:
-      `TIMI ${timiScore} of 7 — ${riskBand} risk band; ` +
-      `~${fourteenDayRiskPercent}% 14-day risk of death, MI, or urgent revascularisation`
-  });
+  if (riskBand !== '') {
+    firedCriteria.push({
+      id: 'R-BAND-01',
+      criterion: 'band',
+      points: 0,
+      category: 'risk-band',
+      description: complete
+        ? `TIMI ${timiScore} of 7 — ${riskBand} risk band; ` +
+          `~${fourteenDayRiskPercent}% 14-day risk of death, MI, or urgent revascularisation`
+        : `TIMI at least ${minimumScore} of 7 — at least ${riskBand} risk band`
+    });
+  }
 
   return {
     agePoint,
@@ -113,6 +124,9 @@ function calculateTimiGrade(data) {
     stDeviationPoint,
     cardiacMarkerPoint,
     timiScore,
+    minimumScore,
+    complete,
+    provisional,
     riskBand,
     fourteenDayRiskPercent,
     firedCriteria

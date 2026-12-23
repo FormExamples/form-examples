@@ -3,7 +3,7 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
-  import { calculateMRS, classifyHRTRisk } from '#lib/engine/mrs-grader.js';
+  import { evaluateHRT } from '#lib/engine/mrs-grader.js';
   import { detectAdditionalFlags } from '#lib/engine/flagged-issues.js';
   import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
@@ -58,14 +58,9 @@
       document.querySelector('.error-summary')?.scrollIntoView({ behavior: 'smooth' });
       return;
     }
-    const { mrsResult, firedRules } = calculateMRS(assessment.data);
-    const riskClassification = classifyHRTRisk(assessment.data);
-    const additionalFlags = detectAdditionalFlags(assessment.data);
     assessment.result = {
-      mrsResult,
-      riskClassification,
-      firedRules,
-      additionalFlags,
+      ...evaluateHRT(assessment.data),
+      additionalFlags: detectAdditionalFlags(assessment.data),
       timestamp: new Date().toISOString()
     };
     goto(

@@ -56,12 +56,12 @@
     {
       id: 'appropriatenessBand',
       header: 'Appropriateness',
-      format: fmt((v: string) => appropriatenessLabel(v as never))
+      format: (v: unknown) => appropriatenessLabel((v ?? '') as never)
     },
     {
       id: 'safetyBand',
       header: 'Safety',
-      format: fmt((v: string) => safetyLabel(v as never))
+      format: (v: unknown) => safetyLabel((v ?? '') as never)
     },
     {
       id: 'radiationDoseBand',

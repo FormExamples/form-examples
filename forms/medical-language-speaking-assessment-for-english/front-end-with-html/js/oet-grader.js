@@ -1,44 +1,22 @@
 import { criterionRegistry } from './rules.js';
 
-// OET Speaking Sub-test (Medicine) grader.
+// The speaking grader. Pure: no clock, no storage.
 //
-// Pure function: takes an `AssessmentData` object, returns the linguistic
-// total (0-24), clinical total (0-15), raw total (0-39), scaled score
-// (0-500), grade (A, B, C+, C, D, E), the per-criterion audit trail, and
-// the list of fired rules.
+//   linguistic total = sum of the four means of the two role-plays    0-24
+//   clinical total= sum of the five indicators                     0-15
+//   raw total= linguistic + clinical                          0-39
+//   scaled score= raw / 39 x 500, rounded                        0-500
 //
-// Calculation:
-//   linguisticTotal = sum over the 4 linguistic criteria of
-//                     mean(rolePlay1Score, rolePlay2Score)        -> 0..24
-//   clinicalTotal   = sum over the 5 clinical indicators           -> 0..15
-//   rawTotal        = linguisticTotal + clinicalTotal              -> 0..39
-//   scaledScore     = round(rawTotal / 39 * 500)                   -> 0..500
-//
-// Grade bands (typical OET cut-points used for Medicine):
-//   450-500  -> A
-//   350-440  -> B
-//   300-340  -> C+
-//   200-290  -> C
-//   100-190  -> D
-//     0- 90  -> E
-//
-// Anchor: a fully unrated submission grades as E rather than A so that an
-// empty assessment does not look like a passing performance.
+// OET publishes the criteria and the grade bands, but not how raw marks become
+// the 0-500 score. The straight-line conversion is this form's own.
+
+export const RAW_MAX = 39;
 
 /**
- * @typedef {import('./types.js').AssessmentData} AssessmentData
- * @typedef {import('./types.js').OETGrade} OETGrade
- * @typedef {import('./types.js').FiredRule} FiredRule
- * @typedef {import('./types.js').CriterionScore} CriterionScore
- * @typedef {import('./types.js').GradingResult} GradingResult
+ * The published grade band a score falls in. OET reports in steps of ten, so a
+ * score between two bands (341-349, say) takes the lower grade.
  */
-
-/**
- * Map a 0-500 scaled score to an OET grade.
- * @param {number} score
- * @returns {OETGrade}
- */
-function classifyScaledScore(score) {
+export function classifyScaledScore(score) {
   if (score >= 450) return 'A';
   if (score >= 350) return 'B';
   if (score >= 300) return 'C+';
@@ -47,55 +25,41 @@ function classifyScaledScore(score) {
   return 'E';
 }
 
-/** Coerce a value to a finite number, otherwise return null. */
-function toNumOrNull(v) {
-  if (v === null || v === undefined || v === '') return null;
-  const n = Number(v);
+function scale(raw) {
+  return Math.round((raw / RAW_MAX) * 500);
+}
+
+/** A rating as a finite number, or null when it is not given. */
+function rating(value) {
+  if (value === null || value === undefined || value === '') return null;
+  const n = Number(value);
   return Number.isFinite(n) ? n : null;
 }
 
-/**
- * Mean of two role-play scores. Returns null only when *both* are null.
- * If only one is provided it is treated as the criterion mean (single-
- * role-play partial completion still produces a meaningful figure).
- */
-function meanOrSingle(a, b) {
-  const x = toNumOrNull(a);
-  const y = toNumOrNull(b);
-  if (x === null && y === null) return null;
-  if (x === null) return y;
-  if (y === null) return x;
-  return (x + y) / 2;
-}
-
-/**
- * Round to 1 decimal place for display; the totals themselves are
- * computed at full precision.
- */
 function round1(n) {
   return Math.round(n * 10) / 10;
 }
 
-/**
- * Pure scoring engine.
- *
- * @param {AssessmentData} data
- * @returns {GradingResult}
- */
-function gradeOET(data) {
-  /** @type {CriterionScore[]} */
+export function gradeOET(data) {
   const perCriterionScores = [];
-  /** @type {FiredRule[]} */
   const firedRules = [];
+  const missingItems = [];
 
   let linguisticTotal = 0;
   let clinicalTotal = 0;
+  // The total if every rating still to come were the highest.
+  let bestRaw = 0;
 
   for (const c of criterionRegistry) {
     if (c.domain === 'linguistic') {
-      const rp1 = toNumOrNull(data.linguisticRolePlay1?.[c.dataField]);
-      const rp2 = toNumOrNull(data.linguisticRolePlay2?.[c.dataField]);
-      const mean = meanOrSingle(rp1, rp2);
+      const rp1 = rating(data.linguisticRolePlay1?.[c.dataField]);
+      const rp2 = rating(data.linguisticRolePlay2?.[c.dataField]);
+      if (rp1 === null) missingItems.push(`${c.label} (role-play 1)`);
+      if (rp2 === null) missingItems.push(`${c.label} (role-play 2)`);
+      // One role-play cannot stand in for the other: the mean needs both.
+      const mean = rp1 === null || rp2 === null ? null : (rp1 + rp2) / 2;
+      bestRaw += ((rp1 ?? c.maxScore) + (rp2 ?? c.maxScore)) / 2;
+      linguisticTotal = linguisticTotal === null || mean === null ? null : linguisticTotal + mean;
       perCriterionScores.push({
         id: c.id,
         domain: 'linguistic',
@@ -103,19 +67,21 @@ function gradeOET(data) {
         maxScore: c.maxScore,
         rolePlay1Score: rp1,
         rolePlay2Score: rp2,
-        meanScore: mean === null ? null : round1(mean)
+        meanScore: mean
       });
       if (mean !== null) {
-        linguisticTotal += mean;
         firedRules.push({
           id: c.id,
           category: 'Linguistic',
           description: c.label,
-          score: round1(mean)
+          score: mean
         });
       }
     } else {
-      const v = toNumOrNull(data.clinicalIndicators?.[c.dataField]);
+      const v = rating(data.clinicalIndicators?.[c.dataField]);
+      if (v === null) missingItems.push(c.label);
+      bestRaw += v ?? c.maxScore;
+      clinicalTotal = clinicalTotal === null || v === null ? null : clinicalTotal + v;
       perCriterionScores.push({
         id: c.id,
         domain: 'clinical',
@@ -126,7 +92,6 @@ function gradeOET(data) {
         meanScore: v
       });
       if (v !== null) {
-        clinicalTotal += v;
         firedRules.push({
           id: c.id,
           category: 'Clinical Communication',
@@ -137,19 +102,31 @@ function gradeOET(data) {
     }
   }
 
-  const rawTotal = linguisticTotal + clinicalTotal;
-  const scaledScore = Math.round((rawTotal / 39) * 500);
-  const grade = classifyScaledScore(scaledScore);
+  const rawTotal =
+    linguisticTotal === null || clinicalTotal === null ? null : linguisticTotal + clinicalTotal;
+  const scaledScore = rawTotal === null ? null : scale(rawTotal);
+
+  let grade;
+  let provisional = false;
+  if (scaledScore !== null) {
+    grade = classifyScaledScore(scaledScore);
+  } else {
+    // A grade that can still reach the threshold is withheld. One that cannot is
+    // shown now, as the best still possible.
+    const best = classifyScaledScore(scale(bestRaw));
+    provisional = best !== 'A' && best !== 'B';
+    grade = provisional ? best : '';
+  }
 
   return {
-    linguisticTotal: round1(linguisticTotal),
-    clinicalTotal: round1(clinicalTotal),
-    rawTotal: round1(rawTotal),
+    linguisticTotal: linguisticTotal === null ? null : round1(linguisticTotal),
+    clinicalTotal,
+    rawTotal: rawTotal === null ? null : round1(rawTotal),
     scaledScore,
     grade,
+    provisional,
+    missingItems,
     perCriterionScores,
     firedRules
   };
 }
-
-export { classifyScaledScore, gradeOET };

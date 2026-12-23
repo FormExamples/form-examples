@@ -43,7 +43,7 @@ message HearingTestRequestGrade {
   int32 appropriateness_score = 6;  // INTEGER
   HearingTestRequestGradeAppropriatenessBandEnum appropriateness_band = 7;  // VARCHAR(25)
   HearingTestRequestGradeTriageTierEnum triage_tier = 8;  // VARCHAR(15)
-  string target_timeframe = 9;  // VARCHAR(50) — max 50 chars
+  string target_timeframe = 9;  // VARCHAR(100) — max 100 chars
   int32 completeness_percent = 10;  // INTEGER
   HearingTestRequestGradePriorityBandEnum priority_band = 11;  // VARCHAR(15)
   HearingTestRequestGradeRecommendationEnum recommendation = 12;  // VARCHAR(20)

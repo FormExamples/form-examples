@@ -4,7 +4,7 @@ import type { AllergyRule } from './types';
  * Declarative allergy severity classification rules.
  * Each rule evaluates patient data and returns true if the condition is present.
  * The severity level is determined by the highest-severity rule that fires.
- * Mild is the default when no rules fire (no significant allergic conditions).
+ * With no rule above mild the severity is mild, if every question is answered.
  */
 export const allergyRules: AllergyRule[] = [
   // ─── ANAPHYLAXIS INDICATORS (SEVERE) ────────────────────────
@@ -163,6 +163,15 @@ export const allergyRules: AllergyRule[] = [
     description: 'Dust mite allergy',
     severityLevel: 'mild',
     evaluate: (d) => d.environmentalAllergies.dustMiteAllergy === 'yes'
+  },
+  {
+    id: 'EA-006',
+    category: 'Environmental',
+    description: 'Moderate insect sting allergy',
+    severityLevel: 'moderate',
+    evaluate: (d) =>
+      d.environmentalAllergies.insectStingAllergy === 'yes' &&
+      d.environmentalAllergies.insectStingSeverity === 'moderate'
   },
 
   // ─── COMORBIDITY INDICATORS ─────────────────────────────────

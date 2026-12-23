@@ -11,11 +11,10 @@ import type {
 // Declarative diabetes-podiatry-assessment classification rules, aligned with
 // NICE NG19 (Diabetic foot problems: prevention and management).
 //
-// The engine first classifies each foot independently — a risk-factor count
-// (insensate neuropathy, diminished/absent pulses, deformity, callus/skin
-// breakdown) maps to low / moderate / high, then an active ulcer or
-// suspected Charcot on that foot forces active-urgent, and a previous ulcer
-// or amputation on that foot forces at least high. The worse of the two
+// The engine first classifies each foot with the NICE NG19 recommendation 1.3.6
+// risk table (neuropathy, limb ischaemia, deformity, callus / skin breakdown),
+// then an active ulcer or suspected Charcot on that foot forces active-urgent,
+// and a previous ulcer or amputation on that foot forces at least high. The worse of the two
 // feet, further raised to at least high by renal replacement therapy,
 // becomes the overall risk. The overall risk then routes to exactly one
 // review pathway via a gated, first-match cascade ordered by clinical
@@ -34,33 +33,41 @@ export const RISK_SEVERITY: Record<string, number> = {
 };
 
 /**
- * Count of independent risk factors present on one foot: insensate
- * neuropathy, diminished/absent pulses, deformity, and callus/skin
- * breakdown (combined as a single factor).
- */
-export function perFootRiskFactorCount(foot: FootExam): number {
-  let count = 0;
-  if (foot.neuropathyStatus === 'insensate') count += 1;
-  if (foot.pulsesStatus === 'diminished' || foot.pulsesStatus === 'absent') count += 1;
-  if (foot.deformity === 'yes') count += 1;
-  if (foot.callus === 'yes' || foot.skinBreakdown === 'yes') count += 1;
-  return count;
-}
-
-/**
- * Base risk from the factor count alone, before overrides: 0 factors is
- * low, exactly 1 is moderate, 2 or more is high.
+ * Risk of one foot before overrides, from NICE NG19 recommendation 1.3.6. Callus
+ * alone is low; callus or deformity raises the risk to high only together with
+ * neuropathy or peripheral arterial disease. NG19 does not list skin breakdown, so
+ * this form treats it like deformity.
  */
 export function perFootBaseRisk(foot: FootExam): Risk {
-  const count = perFootRiskFactorCount(foot);
-  if (count >= 2) return 'high';
-  if (count === 1) return 'moderate';
+  const neuropathy = foot.neuropathyStatus === 'insensate';
+  const arterialDisease = foot.pulsesStatus === 'diminished' || foot.pulsesStatus === 'absent';
+  const deformity = foot.deformity === 'yes' || foot.skinBreakdown === 'yes';
+  if (neuropathy && arterialDisease) return 'high';
+  if ((neuropathy || arterialDisease) && (deformity || foot.callus === 'yes')) return 'high';
+  if (neuropathy || arterialDisease || deformity) return 'moderate';
   return 'low';
+}
+
+/** The findings of one foot that are not recorded or not tested. */
+export function missingFootItems(foot: FootExam): string[] {
+  const items: [string, string][] = [
+    ['neuropathy', foot.neuropathyStatus],
+    ['pulses', foot.pulsesStatus],
+    ['deformity', foot.deformity],
+    ['callus', foot.callus],
+    ['skin breakdown', foot.skinBreakdown],
+    ['active ulcer', foot.activeUlcer],
+    ['previous ulcer', foot.previousUlcer],
+    ['previous amputation', foot.previousAmputation],
+    ['suspected Charcot', foot.suspectedCharcot]
+  ];
+  return items.filter(([, value]) => !value || value === 'not-tested').map(([name]) => name);
 }
 
 /**
  * One foot's risk category, applying the active-urgent and history
- * overrides on top of the base risk-factor count.
+ * overrides on top of the base risk-factor count. An unfinished
+ * examination cannot show a low risk, so that is withheld ('').
  */
 export function perFootRisk(foot: FootExam): Risk {
   if (foot.activeUlcer === 'yes' || foot.suspectedCharcot === 'yes') {
@@ -74,13 +81,14 @@ export function perFootRisk(foot: FootExam): Risk {
   ) {
     return RISK_SEVERITY[base] > RISK_SEVERITY['high'] ? base : 'high';
   }
+  if (base === 'low' && missingFootItems(foot).length > 0) return '';
   return base;
 }
 
 /**
  * Whether a foot carries a previous-ulcer/amputation history — used to pick
  * the tighter (1-month) high-risk review interval over the looser
- * (3-month) combined-risk-factors interval.
+ * (2-month) combined-risk-factors interval.
  */
 export function hasHistory(foot: FootExam): boolean {
   return (
@@ -96,13 +104,14 @@ export function deriveContext(d: AssessmentData): OverallContext {
   const leftFootRisk = perFootRisk(d.leftFoot);
   const rightWorse = RISK_SEVERITY[rightFootRisk] >= RISK_SEVERITY[leftFootRisk];
   const worstFootRisk = rightWorse ? rightFootRisk : leftFootRisk;
-  const worstFoot = rightWorse ? d.rightFoot : d.leftFoot;
+  const oneFootWithheld = rightFootRisk === '' || leftFootRisk === '';
   return {
     rightFootRisk,
     leftFootRisk,
-    worstFootRisk,
+    // One foot at low says nothing about the other, unfinished foot.
+    worstFootRisk: oneFootWithheld && worstFootRisk === 'low' ? '' : worstFootRisk,
     onRenalReplacementTherapy: d.riskFactors.onRenalReplacementTherapy === 'yes',
-    tighterHighRiskInterval: hasHistory(worstFoot)
+    tighterHighRiskInterval: hasHistory(d.rightFoot) || hasHistory(d.leftFoot)
   };
 }
 
@@ -144,13 +153,13 @@ export const reviewRules: ReviewRule[] = [
     category: 'high-risk',
     reviewPathway: 'high-risk-review' as ReviewPathway,
     referral: 'multidisciplinary-foot-team' as Referral,
-    intervalMonths: 3,
+    intervalMonths: 2,
     description:
-      'High risk from combined risk factors or renal replacement therapy, without an ulcer/amputation history — 3-monthly review by the multidisciplinary foot team.',
+      'High risk from combined risk factors or renal replacement therapy, without an ulcer/amputation history — review every 2 months by the multidisciplinary foot team.',
     evaluate: (ctx) => ctx.worstFootRisk === 'high' || ctx.onRenalReplacementTherapy
   },
 
-  // ─── 3. MODERATE RISK — one risk factor ────────────────────────
+  // ─── 3. MODERATE RISK ──────────────────────────
   {
     id: 'R-OVERALL-MODERATE-01',
     stage: 'review',
@@ -159,7 +168,7 @@ export const reviewRules: ReviewRule[] = [
     referral: 'foot-protection-service' as Referral,
     intervalMonths: 6,
     description:
-      'Moderate risk (one risk factor on the worse foot) — 6-monthly review by the foot protection service.',
+      'Moderate risk (neuropathy, peripheral arterial disease, or deformity on the worse foot) — 6-monthly review by the foot protection service.',
     evaluate: (ctx) => ctx.worstFootRisk === 'moderate'
   },
 
@@ -171,7 +180,7 @@ export const reviewRules: ReviewRule[] = [
     reviewPathway: 'annual-review' as ReviewPathway,
     referral: 'none' as Referral,
     intervalMonths: 12,
-    description: 'Low risk (no risk factors on either foot) — annual review.',
+    description: 'Low risk (no risk factors on either foot except callus alone) — annual review.',
     evaluate: () => true
   }
 ];

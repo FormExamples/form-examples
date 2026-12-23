@@ -17,7 +17,7 @@ export interface DashboardRow {
   patientName: string;
   assessedDate: string;
   careSetting: CareSetting;
-  capriniScore: number;
+  capriniScore: number | null;
   riskBand: RiskBand;
   recommendedProphylaxis: Prophylaxis;
   highRiskFlag: boolean;

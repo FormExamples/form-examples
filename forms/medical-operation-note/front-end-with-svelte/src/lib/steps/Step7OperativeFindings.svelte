@@ -8,45 +8,41 @@
 
 <Fieldset legend="Step 7 — Operative findings and technique">
   <div class="field-grid">
-    <Field label="Numbered step-by-step technique" class="field-span-2">
+    <Field label="Operative technique (numbered step-by-step)" class="field-span-2">
       <TextAreaInput
-        label="Numbered step-by-step technique"
+        label="Operative technique (numbered step-by-step)"
         rows={6}
-        bind:value={store.data.operativeFindings.techniqueSteps}
+        bind:value={store.data.findings.techniqueSteps}
       />
     </Field>
     <Field label="Pathology found" class="field-span-2">
       <TextAreaInput
         label="Pathology found"
         rows={3}
-        bind:value={store.data.operativeFindings.pathologyFound}
+        bind:value={store.data.findings.pathologyFound}
       />
     </Field>
     <Field label="Anatomical anomalies" class="field-span-2">
       <TextAreaInput
         label="Anatomical anomalies"
         rows={2}
-        bind:value={store.data.operativeFindings.anatomicalAnomalies}
+        bind:value={store.data.findings.anatomicalAnomalies}
       />
     </Field>
-    <Field label="Intra-operative photographs taken">
+    <Field label="Intra-operative photographs taken?">
       <Select
-        label="Intra-operative photographs taken"
-        bind:value={store.data.operativeFindings.intraOpPhotographsTaken}
+        label="Intra-operative photographs taken?"
+        bind:value={store.data.findings.photographsTaken}
       >
-        <option value="">—</option>
-        <option value="yes">Yes</option>
-        <option value="no">No</option>
+        <option value="">—</option><option value="yes">Yes</option><option value="no">No</option>
       </Select>
     </Field>
-    <Field label="Frozen-section requested">
+    <Field label="Frozen section requested?">
       <Select
-        label="Frozen-section requested"
-        bind:value={store.data.operativeFindings.frozenSectionRequested}
+        label="Frozen section requested?"
+        bind:value={store.data.findings.frozenSectionRequested}
       >
-        <option value="">—</option>
-        <option value="yes">Yes</option>
-        <option value="no">No</option>
+        <option value="">—</option><option value="yes">Yes</option><option value="no">No</option>
       </Select>
     </Field>
   </div>

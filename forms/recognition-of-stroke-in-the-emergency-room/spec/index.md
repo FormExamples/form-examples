@@ -93,12 +93,29 @@ band        = rosierScore > 0 ? 'stroke-likely' : 'stroke-unlikely'
 - The `> 0` threshold is strict: a total of exactly 0 is **stroke-unlikely**.
 - The score is only clinically valid once hypoglycaemia has been excluded or
   corrected; a low `bloodGlucose` raises a flag regardless of the total.
+- **Source.** Nor AM et al., "The Recognition of Stroke in the Emergency Room
+  (ROSIER) scale", *Lancet Neurology* 2005;4:727–734, as given on the NHS Ayrshire
+  & Arran ROSIER proforma
+  (<https://aaamedicines.org.uk/media/kwqlyait/rosier-score.pdf>): −1 for loss of
+  consciousness or syncope, −1 for seizure activity, +1 for each of the five
+  signs; stroke is likely above 0, and unlikely but not excluded at 0 or below.
+  Below 3.5 mmol/L, treat the blood glucose first and reassess.
+- **Incomplete assessments.** The scored inputs are the blood glucose (the
+  precondition) and the seven criteria. An unanswered criterion has no point
+  (`null`, shown "—"). While any input is missing, the engine works out the lowest
+  total still possible: an unanswered mimic counts −1, an unanswered sign 0. If
+  that total is 0 or below, the result is withheld (`band = ''`,
+  `rosierScore = null`, shown "Incomplete"), because "stroke unlikely" must never
+  come from missing answers. If it is above 0, "stroke likely" stands, marked
+  provisional ("At least +1"). `complete` is false in both cases. See
+  [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md).
 
 ## 5. Flagged issues (red flags)
 
 Emitted independently of the total, each with a priority:
 
-- **Activate stroke pathway** (high) — `rosierScore > 0`: positive screen;
+- **Activate stroke pathway** (high) — `rosierScore > 0`, or, while the total is
+  withheld, the points of the answers given so far `> 0`: positive screen;
   activate the acute stroke pathway, urgent imaging, and start the
   thrombolysis / reperfusion clock (time-critical).
 - **Hypoglycaemia mimic** (high) — `bloodGlucose != null && bloodGlucose < 3.5`:
@@ -107,11 +124,13 @@ Emitted independently of the total, each with a priority:
 - **Seizure / LOC caution** (medium) — `seizureActivity == 'yes'` or
   `lossOfConsciousness == 'yes'`: mimic present and pulling the score down; a
   negative total does not exclude stroke — weigh clinical suspicion.
-- **Clinical suspicion override** (medium) — `rosierScore <= 0` but any
-  neurological sign present: stroke unlikely by score yet focal signs recorded;
+- **Clinical suspicion override** (medium) — `rosierScore <= 0` (or the
+  score so far, while the total is withheld) but any neurological sign present:
+  stroke unlikely by score yet focal signs recorded;
   escalate if suspicion remains.
 - **Incomplete assessment** (low) — `bloodGlucose == null` or any criterion
-  unanswered: precondition or score inputs missing; the total may be unreliable.
+  unanswered: names the missing inputs; "stroke unlikely" is withheld until they
+  are recorded.
 
 ## 6. Inputs and outputs
 
@@ -123,8 +142,9 @@ and time fields default to `null`.
 
 ```ts
 {
-  rosierScore: number;          // -2..+5
-  band: 'stroke-unlikely' | 'stroke-likely';
+  rosierScore: number | null;   // -2..+5; null while the band is withheld
+  band: 'stroke-unlikely' | 'stroke-likely' | '';   // '' = withheld, "Incomplete"
+  complete: boolean;            // false: any total given is a lower bound
   firedCriteria: FiredCriterion[];
   flaggedIssues: FlaggedIssue[];
 }

@@ -1,6 +1,7 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 import {
+  EQUATION_NOTE,
   stageLabel,
   priorityLabel,
   careSettingLabel,
@@ -37,7 +38,7 @@ export function buildPdfDocument(
     }),
     content: [
       {
-        text: `eGFR: ${formatEgfr(result.egfr)}`,
+        text: `eGFR: ${formatEgfr(result.egfrRaw)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
@@ -65,7 +66,10 @@ export function buildPdfDocument(
               field('Assessed at', data.context.assessedAt || 'N/A')
             ],
             [
-              field('Equation', equationLabel(data.context.equation) || 'N/A'),
+              field(
+                'Equation selected (recorded only)',
+                equationLabel(data.context.equation) || 'N/A'
+              ),
               field('Steady state', data.creatinine.steadyState || 'Not recorded')
             ]
           ]
@@ -119,15 +123,21 @@ export function buildPdfDocument(
             ],
             [
               { text: 'eGFR (CKD-EPI 2021 creatinine)', fontSize: 9, bold: true },
-              { text: formatEgfr(result.egfr), fontSize: 9, bold: true }
+              { text: formatEgfr(result.egfrRaw), fontSize: 9, bold: true }
             ],
             [
               { text: 'CKD G-stage', fontSize: 9, bold: true },
-              { text: result.egfrStage ?? 'N/A', fontSize: 9, bold: true }
+              { text: result.egfrStage ?? 'Incomplete', fontSize: 9, bold: true }
             ]
           ]
         },
         layout: 'lightHorizontalLines',
+        margin: [0, 0, 0, 8] as [number, number, number, number]
+      },
+      {
+        text: EQUATION_NOTE,
+        fontSize: 8,
+        color: '#4b5563',
         margin: [0, 0, 0, 16] as [number, number, number, number]
       },
 

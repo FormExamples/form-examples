@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { calculateCurb65Grade } from './curb65-grader';
 import { detectFlaggedIssues } from './flagged-issues';
 import { curb65Rules } from './curb65-rules';
+import { gradedBandLabel, riskBandLabel, totalLabel } from './utils';
 import type { AssessmentData } from './types';
 
 /**
@@ -148,11 +149,49 @@ describe('CURB-65 grading engine', () => {
     expect(r.riskBand).toBe('intermediate');
   });
 
-  it('a missing numeric input contributes 0 points', () => {
-    const d = createDefaultAssessment();
+  it('withholds the band, total and disposition when nothing is recorded', () => {
+    const r = calculateCurb65Grade(createDefaultAssessment());
+    expect(r.totalScore).toBeNull();
+    expect(r.riskBand).toBe('');
+    expect(r.recommendedDisposition).toBe('');
+    expect(r.complete).toBe(false);
+    expect(r.firedCriteria).toEqual([]);
+    expect(riskBandLabel(r.riskBand)).toBe('Incomplete');
+  });
+
+  it('does not score urea said to be measured with no value as normal', () => {
+    const d = createNegativePatient();
+    d.urea = { ureaMeasured: 'yes', ureaMmolL: null };
+    d.age.ageYears = 70;
     const r = calculateCurb65Grade(d);
-    expect(r.totalScore).toBe(0);
-    expect(r.riskBand).toBe('low');
+    expect(r.scoreVariant).toBe('curb-65');
+    expect(r.ureaScore).toBeNull();
+    expect(r.riskBand).toBe('');
+    expect(r.flaggedIssues[0].description).toContain('serum urea value');
+  });
+
+  it('needs both blood-pressure readings to score the criterion negative', () => {
+    const d = createNegativePatient();
+    d.bloodPressure.diastolicBp = null;
+    expect(calculateCurb65Grade(d).bloodPressureScore).toBeNull();
+    d.bloodPressure.systolicBp = 84;
+    expect(calculateCurb65Grade(d).bloodPressureScore).toBe(1);
+  });
+
+  it('keeps a higher band already reached, as provisional', () => {
+    const d = createDefaultAssessment();
+    d.confusion.confusionPresent = 'yes';
+    d.respiratory.respiratoryRate = 34;
+    d.bloodPressure.systolicBp = 84;
+    const r = calculateCurb65Grade(d);
+    expect(r.totalScore).toBe(3);
+    expect(r.riskBand).toBe('high');
+    expect(r.complete).toBe(false);
+    expect(totalLabel(r.totalScore, r.complete)).toBe('At least 3');
+    expect(gradedBandLabel(r.riskBand, r.complete)).toBe('High risk (provisional)');
+    expect(
+      r.flaggedIssues.find((f) => f.id === 'F-HIGH-SEVERITY-ADMIT-001')?.description
+    ).toContain('at least 3');
   });
 
   it('all rule IDs are unique', () => {

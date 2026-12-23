@@ -61,7 +61,8 @@ still describe a critical reaction.
 `critical-result-alert` flag regardless of the other axes. An **invalid test**
 (antihistamines not withheld, absent positive control, dermographism) classifies
 the result as *inconclusive*. Choose the least-urgent band only when no rule
-fires.
+fires
+and the report is complete ([rule](spec/index.md)).
 
 ### Sensitization versus clinical allergy
 

@@ -9,13 +9,13 @@
  * WHO pure-tone audiometry hearing-loss grades — match the strings emitted
  * by the scoring engine. Used both as filter values and as the badge label.
  *
- * @typedef {'Normal' | 'Mild' | 'Moderate' | 'Moderately Severe' | 'Severe' | 'Profound'} HearingLossGrade
+ * @typedef {'Normal' | 'Mild' | 'Moderate' | 'Moderately Severe' | 'Severe' | 'Profound' | ''} HearingLossGrade
  */
 
 /**
  * Dizziness Handicap Inventory (DHI) handicap level.
  *
- * @typedef {'No Handicap' | 'Mild' | 'Moderate' | 'Severe'} DhiHandicapLevel
+ * @typedef {'No Handicap' | 'Mild' | 'Moderate' | 'Severe' | ''} DhiHandicapLevel
  */
 
 /**
@@ -29,7 +29,7 @@
  * @property {string} nhsNumber                  - NHS number, formatted "NNN NNN NNNN"
  * @property {string} patientName                - "Surname, Given" display name
  * @property {HearingLossGrade} hearingLossGrade - WHO grade for the worse ear
- * @property {number} dhiScore                   - DHI total score, 0-100
+ * @property {number | null} dhiScore            - DHI total score, 0-100; null while incomplete
  * @property {DhiHandicapLevel} dhiHandicapLevel - DHI handicap category
  * @property {boolean} vestibularFlag            - True when vestibular screening positive
  */

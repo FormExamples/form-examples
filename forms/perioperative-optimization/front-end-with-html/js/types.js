@@ -297,7 +297,8 @@ const READINESS_LABELS = {
   'ready': 'Ready for surgery',
   'optimization-in-progress': 'Optimization in progress',
   'optimization-required': 'Optimization required',
-  'defer-surgery': 'Defer surgery'
+  'defer-surgery': 'Defer surgery',
+  '': 'Incomplete'
 };
 
 /** Display labels for the per-domain statuses. */
@@ -306,7 +307,8 @@ const STATUS_LABELS = {
   'in-progress': 'In progress',
   'action-required': 'Action required',
   'insufficient-time': 'Insufficient time',
-  'not-applicable': 'Not applicable'
+  'not-applicable': 'Not applicable',
+  '': 'Not assessed'
 };
 
 /** Display labels for the gate decision recorded at sign-off. */
@@ -324,9 +326,22 @@ function labelFor(table, value) {
   return table[value] || value || '';
 }
 
+/** The band as shown, marked when a domain not yet assessed could make it worse. */
+function readinessText(readiness, provisional) {
+  return `${READINESS_LABELS[readiness]}${provisional ? ' (provisional)' : ''}`;
+}
+
+/** An instrument total as shown, for example "At least 5 / 12". */
+function totalText(total, maximum, provisional) {
+  if (total === null) return 'Incomplete';
+  return `${provisional ? 'At least ' : ''}${total} / ${maximum}`;
+}
+
 export {
   emptyAssessment,
   labelFor,
+  readinessText,
+  totalText,
   READINESS_LABELS,
   STATUS_LABELS,
   GATE_DECISION_LABELS

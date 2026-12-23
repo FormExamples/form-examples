@@ -1,3 +1,4 @@
+import { coreComponents } from './rules.js';
 // Flagged-issue detection (action flags). Independent of the grades (which the
 // grader produces), this module raises clinician-facing flags per spec §5:
 //
@@ -114,10 +115,11 @@ function detectFlaggedIssues(data, grade) {
       id: 'F-INCOMPLETE-REVIEW-001',
       category: 'incomplete',
       priority: 'low',
-      description:
-        'One or more core review elements are missing — the classification may not reflect the full picture',
-      suggestedAction:
-        'Complete the outstanding core element(s) (spirometry, symptom measure, exacerbation history, smoking, inhaler check, vaccinations, pulmonary-rehab status, self-management plan) and re-grade.'
+      description: `Core review elements missing: ${coreComponents
+        .filter((c) => !c.present(data))
+        .map((c) => c.label)
+        .join(', ')}`,
+      suggestedAction: 'Complete the missing core elements, then grade the review again.'
     });
   }
 

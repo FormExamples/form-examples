@@ -104,18 +104,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:united-kingdom-nhs-england-medical-exemption-certificate",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-kingdom-nhs-england-medical-exemption-certificate",
                   "code": "diagnosis_date",
                   "display": "Diagnosis Date"
                 }
@@ -447,18 +435,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:united-kingdom-nhs-england-medical-exemption-certificate",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-kingdom-nhs-england-medical-exemption-certificate",
                   "code": "code",
                   "display": "Code"
                 }
@@ -646,7 +622,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "United Kingdom Nhs England Medical Exemption Certificate grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Outcome: eligible; Redirect To: FW8; Result Category: General; Result Score: 5.0; Result Notes: Example text.; Valid From: 2026-01-15; Valid Until: 2026-01-15; Validity Years: 1"
+        "summary": "Outcome: eligible; Redirect To: FW8; Result Category: General; Result Score: 5.0; Result Notes: Example text.; Valid From: 2026-01-15; Valid Until: 2026-01-15; Validity Years: 1"
       }
     },
     {
@@ -689,18 +665,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-kingdom-nhs-england-medical-exemption-certificate",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [
@@ -796,18 +760,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-kingdom-nhs-england-medical-exemption-certificate",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [
@@ -954,18 +906,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-kingdom-nhs-england-medical-exemption-certificate",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [

@@ -16,7 +16,7 @@ pub struct Model {
     pub deleted_at: Option<DateTimeWithTimeZone>,
     pub das28_score: Option<f64>,
     pub das28_method: String,
-    pub disease_activity_level: String,
+    pub disease_activity_level: Option<String>,
     pub graded_at: DateTimeWithTimeZone,
     pub assessment_id: Uuid,
 }

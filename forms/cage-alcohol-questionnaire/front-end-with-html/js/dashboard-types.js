@@ -37,8 +37,8 @@
  * @property {string} patientName        - "Surname, Given" display name
  * @property {CareSetting} careSetting    - where the assessment was performed
  * @property {CageScore} cageScore       - total CAGE score (0-4) or null
- * @property {ResultBand} resultBand     - derived result band
- * @property {boolean} positiveScreen    - true when CAGE >= 2 (positive screen)
+ * @property {ResultBand | ''} resultBand - derived result band; '' while incomplete
+ * @property {boolean | null} positiveScreen - true when CAGE >= 2; null while undecided
  * @property {boolean} eyeOpener         - true when the eye-opener item is 'yes'
  * @property {string} assessedAt         - ISO date of assessment (yyyy-mm-dd)
  */

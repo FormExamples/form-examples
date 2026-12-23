@@ -1,3 +1,5 @@
+import type { MRCGrade } from './types';
+
 /** Calculate BMI from weight (kg) and height (cm). Returns null if inputs are invalid. */
 export function calculateBMI(weightKg: number | null, heightCm: number | null): number | null {
   if (!weightKg || !heightCm || weightKg <= 0 || heightCm <= 0) return null;
@@ -30,35 +32,34 @@ export function calculateAge(dob: string): number | null {
   return age;
 }
 
-/** MRC Dyspnoea Scale grade label. */
-export function mrcGradeLabel(grade: number): string {
-  switch (grade) {
-    case 1:
-      return 'MRC 1 - Breathless only on strenuous exercise';
-    case 2:
-      return 'MRC 2 - Breathless when hurrying or walking up a slight hill';
-    case 3:
-      return 'MRC 3 - Walks slower than peers / stops after ~15 min';
-    case 4:
-      return 'MRC 4 - Stops for breath after ~100 yards on level';
-    case 5:
-      return 'MRC 5 - Too breathless to leave house / breathless dressing';
-    default:
-      return `MRC ${grade}`;
-  }
+/** The published MRC Dyspnoea Scale statements (Fletcher et al., 1959). */
+export const MRC_STATEMENTS: Record<MRCGrade, string> = {
+  1: 'Not troubled by breathlessness except on strenuous exercise',
+  2: 'Short of breath when hurrying on the level or walking up a slight hill',
+  3: 'Walks slower than people of the same age on the level because of breathlessness, or has to stop for breath when walking at own pace',
+  4: 'Stops for breath after walking about 100 m or after a few minutes on the level',
+  5: 'Too breathless to leave the house, or breathless when dressing or undressing'
+};
+
+/** The grade to show; "Incomplete" when it is not recorded. */
+export function mrcGradeName(grade: MRCGrade | null): string {
+  return grade === null ? 'Incomplete' : `MRC ${grade}`;
+}
+
+/** The published statement for a grade. */
+export function mrcGradeLabel(grade: MRCGrade | null): string {
+  return grade === null ? 'The MRC dyspnoea grade is not recorded' : MRC_STATEMENTS[grade];
 }
 
 /** MRC grade colour class. */
-export function mrcGradeColor(grade: number): string {
+export function mrcGradeColor(grade: MRCGrade | null): string {
   switch (grade) {
     case 1:
       return 'bg-success text-success-content border-success';
     case 2:
-      return 'bg-warning text-warning-content border-warning';
     case 3:
       return 'bg-warning text-warning-content border-warning';
     case 4:
-      return 'bg-error text-error-content border-error';
     case 5:
       return 'bg-error text-error-content border-error';
     default:
@@ -66,41 +67,76 @@ export function mrcGradeColor(grade: number): string {
   }
 }
 
-/** Classify MRC grade severity as a short label. */
-export function mrcSeverityLabel(grade: number): string {
-  switch (grade) {
-    case 1:
-      return 'Normal';
-    case 2:
-      return 'Mild';
-    case 3:
-      return 'Moderate';
-    case 4:
-      return 'Severe';
-    case 5:
-      return 'Very Severe';
-    default:
-      return 'Unknown';
-  }
+export type StopBangKey =
+  | 'osaScreenSnoring'
+  | 'osaScreenTired'
+  | 'osaScreenObservedApnoea'
+  | 'osaScreenHypertension'
+  | 'osaScreenBMIOver35'
+  | 'osaScreenAge50Plus'
+  | 'osaScreenNeckOver40cm'
+  | 'osaScreenMale';
+
+/** The eight STOP-Bang items, in the published order. Each "yes" scores 1. */
+export const STOP_BANG_ITEMS: { key: StopBangKey; name: string; question: string }[] = [
+  { key: 'osaScreenSnoring', name: 'snoring', question: 'Do you SNORE loudly?' },
+  {
+    key: 'osaScreenTired',
+    name: 'tiredness',
+    question: 'Do you feel TIRED or sleepy during the day?'
+  },
+  {
+    key: 'osaScreenObservedApnoea',
+    name: 'observed apnoea',
+    question: 'Has anyone OBSERVED you stop breathing during sleep?'
+  },
+  {
+    key: 'osaScreenHypertension',
+    name: 'high blood pressure',
+    question: 'Do you have, or are you being treated for, high blood PRESSURE?'
+  },
+  { key: 'osaScreenBMIOver35', name: 'BMI', question: 'Is your BMI over 35?' },
+  { key: 'osaScreenAge50Plus', name: 'age', question: 'Are you older than 50?' },
+  {
+    key: 'osaScreenNeckOver40cm',
+    name: 'neck size',
+    question: 'Is your neck circumference over 40 cm?'
+  },
+  { key: 'osaScreenMale', name: 'sex', question: 'Are you male?' }
+];
+
+export interface StopBangResult {
+  /** The total out of 8, or null while an item is unanswered. */
+  score: number | null;
+  yesCount: number;
+  missing: string[];
+  /** '' while a low band is withheld because an item is unanswered. */
+  band: 'low' | 'intermediate' | 'high' | '';
+  /** True when an unanswered item could raise the band. */
+  provisional: boolean;
+  /** The text to show. */
+  label: string;
 }
 
-/** Calculate STOP-BANG score from individual items. */
-export function calculateStopBang(
-  snoring: string,
-  tired: string,
-  observed: string,
-  bmiOver35: string,
-  age50Plus: string,
-  neckOver40: string,
-  male: string
-): number {
-  let score = 0;
-  if (snoring === 'yes') score++;
-  if (tired === 'yes') score++;
-  if (observed === 'yes') score++;
-  if (bmiOver35 === 'yes') score++;
-  if (age50Plus === 'yes') score++;
-  if (neckOver40 === 'yes') score++;
-  if (male === 'yes') score++;
-  return score;
+/** STOP-Bang (Chung et al., 2008): 0-2 low, 3-4 intermediate, 5-8 high risk of OSA. */
+export function stopBang(answers: Record<StopBangKey, string>): StopBangResult {
+  const yesCount = STOP_BANG_ITEMS.filter((item) => answers[item.key] === 'yes').length;
+  const missing = STOP_BANG_ITEMS.filter(
+    (item) => answers[item.key] !== 'yes' && answers[item.key] !== 'no'
+  ).map((item) => item.name);
+  const complete = missing.length === 0;
+
+  let band: StopBangResult['band'];
+  if (yesCount >= 5) band = 'high';
+  else if (yesCount >= 3) band = 'intermediate';
+  else band = complete ? 'low' : '';
+  const provisional = !complete && band === 'intermediate';
+
+  const count = complete ? `${yesCount}/8` : `at least ${yesCount}/8`;
+  let label: string;
+  if (missing.length === STOP_BANG_ITEMS.length) label = 'Not answered';
+  else if (band === '') label = `Incomplete (${missing.length} of 8 items not answered)`;
+  else label = `${count} (${provisional ? 'at least ' : ''}${band} risk of OSA)`;
+
+  return { score: complete ? yesCount : null, yesCount, missing, band, provisional, label };
 }

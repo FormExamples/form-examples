@@ -7,9 +7,8 @@ package form_examples.attention_deficit_assessment;
 
 enum GradeScreeningResultEnum {
   SCREENINGRESULT_UNSPECIFIED = 0;
-  SCREENINGRESULT_HIGHLY_CONSISTENT = 1;  // highly_consistent
-  SCREENINGRESULT_UNLIKELY = 2;  // unlikely
-  SCREENINGRESULT_INCOMPLETE = 3;  // incomplete
+  SCREENINGRESULT_UNLIKELY = 1;  // unlikely
+  SCREENINGRESULT_HIGHLY_CONSISTENT = 2;  // highly-consistent
 }
 
 message Grade {

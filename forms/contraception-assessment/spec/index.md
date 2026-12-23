@@ -6,7 +6,7 @@ Slug: `contraception-assessment`
 
 ## 1. Purpose
 
-Contraceptive method eligibility screening using UKMEC (UK Medical Eligibility Criteria) categories for 11 contraceptive methods.
+Contraceptive method eligibility screening using UKMEC (UK Medical Eligibility Criteria) categories. The form lists 11 methods; UKMEC classifies 8 of them.
 
 Full design description: [`index.md`](../index.md).
 
@@ -16,13 +16,44 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 
 ## 3. Scoring system
 
-- **Instrument**: UKMEC (UK Medical Eligibility Criteria)
-- **Range**: Categories 1-4
+- **Instrument**: UKMEC 2016, amended September 2019 (FSRH). UKMEC 2025 has since
+  replaced it: check the current edition before clinical use
+- **Range**: Categories 1-4 for each method
 - **Categories**:
   - UKMEC 1: No restriction for use of the contraceptive method
   - UKMEC 2: Advantages of using the method generally outweigh the theoretical or proven risks
   - UKMEC 3: Theoretical or proven risks usually outweigh the advantages of using the method
   - UKMEC 4: Unacceptable health risk if the contraceptive method is used
+- **Combined hormonal contraception**: UKMEC has one column for the pill, the patch and
+  the vaginal ring, so they always have the same category
+- **Not covered**: UKMEC 2016 does not classify the form's barrier methods, natural
+  methods or sterilisation. They show "Not covered by UKMEC" and no category
+
+A method's category is the highest that any answer gives it. The full table is in
+[`doc/eligibility-criteria.md`](../doc/eligibility-criteria.md); both engines must hold the
+same rows (`ukmec-rules`).
+
+Rules that follow from this form's questions:
+
+- **Broad questions.** Some questions cover several UKMEC rows, for example "liver disease"
+  or "breast cancer" without a date. The engine uses the most restrictive row that the answer
+  could mean, and the fired rule names the lower category that may apply.
+- **Measured values count.** A blood pressure of 140/90 or over is used even when the
+  hypertension question is blank or "no". Of two smoking answers that disagree, the heavier
+  one is used.
+- **Starting or continuing.** Categories are those for starting a method. Where UKMEC gives a
+  higher one for continuing, it applies to the patient's current method.
+
+**Unanswered questions** follow [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md):
+
+- A method whose category could still rise is not final. UKMEC 1 is withheld and shows as
+  "Incomplete"; UKMEC 2 or 3 shows as "At least UKMEC n"; UKMEC 4 is final.
+- The overall highest category follows the same rule.
+- `FLAG-INCOMPLETE-001` lists the unanswered questions. Safety flags do not wait for them.
+
+Source: FSRH, *UK Medical Eligibility Criteria for Contraceptive Use, UKMEC 2016 (amended
+September 2019)*, summary table:
+<https://www.cosrh.org/Common/Uploaded%20files/documents/fsrh-ukmec-summary-september-2019.pdf>.
 
 ## 4. Inputs and outputs
 

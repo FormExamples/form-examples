@@ -8,7 +8,7 @@
 // "NNN NNN NNNN" display form.
 //
 // `riskBand` is precomputed here from `fmsScore` using the standard FMS
-// threshold (<=14 = at-risk). Painful tests are counted out of 7 movement
+// threshold (<=14 = at-risk, 15-17 = moderate-risk, 18-21 = low-risk). Painful tests are counted out of 7 movement
 // patterns; asymmetric tests are counted out of 5 bilateral patterns
 // (hurdle step, in-line lunge, shoulder mobility, ASLR, rotary stability).
 
@@ -70,7 +70,7 @@ const samplePatients = [
     patientName: 'Taylor, James',
     occupation: 'Athlete (rugby)',
     fmsScore: 16,
-    riskBand: 'low-risk',
+    riskBand: 'moderate-risk',
     painfulTests: 0,
     asymmetricTests: 2
   },
@@ -90,7 +90,7 @@ const samplePatients = [
     patientName: 'Wilson, Robert',
     occupation: 'Athlete (basketball)',
     fmsScore: 15,
-    riskBand: 'low-risk',
+    riskBand: 'moderate-risk',
     painfulTests: 0,
     asymmetricTests: 1
   },

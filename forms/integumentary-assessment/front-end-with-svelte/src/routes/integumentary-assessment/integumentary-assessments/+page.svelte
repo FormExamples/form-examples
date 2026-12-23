@@ -44,14 +44,15 @@
     {
       id: 'bradenScore',
       header: 'Braden score',
-      sortable: true
+      sortable: true,
+      emptyValue: 'Incomplete'
     },
 
     {
       id: 'riskLevel',
       header: 'Risk level',
       sortable: true,
-      format: fmt((v: string) => riskLevelLabel(v as never))
+      format: (v: unknown) => riskLevelLabel(String(v ?? '') as never)
     },
 
     {

@@ -23,6 +23,23 @@ function filled(v) {
   return typeof v === 'string' && v.trim() !== '';
 }
 
+/** The answers still missing before seizure control can be classified, in words. */
+function missingControlAnswers(data) {
+  const missing = [];
+  if (!filled(data.seizures.seizureFrequency)) missing.push('Seizure frequency');
+  if (!filled(data.seizures.seizureTrend)) missing.push('Seizure trend');
+  if (!filled(data.injuries.statusEpilepticus)) missing.push('Status epilepticus');
+  return missing;
+}
+
+/** Everything still to be documented: review domains, then seizure-control answers. */
+function missingReviewItems(data) {
+  const domains = COMPONENTS.filter(
+    (c) => componentApplicable(c, data) && c.satisfied(data) !== true
+  ).map((c) => c.label);
+  return [...domains, ...missingControlAnswers(data)];
+}
+
 /**
  * Classify seizure control from the worst finding (spec §4.1).
  *
@@ -30,6 +47,7 @@ function filled(v) {
  *                seizure frequency.
  * seizure-free = not uncontrolled AND (no seizures OR a seizure-free trend).
  * controlled   = seizures present but stable/decreasing (everything else).
+ * ''           = not uncontrolled so far, but an answer is missing.
  *
  * @param {AssessmentData} data
  * @returns {SeizureControl}
@@ -46,7 +64,10 @@ function classifyControl(data) {
     !uncontrolled &&
     (s.seizureFrequency === 'none' || s.seizureTrend === 'seizure-free');
 
-  return uncontrolled ? 'uncontrolled' : seizureFree ? 'seizure-free' : 'controlled';
+  if (uncontrolled) return 'uncontrolled';
+  // The other classes need every answer that could show uncontrolled seizures.
+  if (missingControlAnswers(data).length > 0) return '';
+  return seizureFree ? 'seizure-free' : 'controlled';
 }
 
 /**
@@ -132,4 +153,4 @@ function componentApplicable(component, data) {
   return component.applicable ? !!component.applicable(data) : true;
 }
 
-export { present, filled, classifyControl, COMPONENTS, componentApplicable };
+export { present, filled, classifyControl, missingControlAnswers, missingReviewItems, COMPONENTS, componentApplicable };

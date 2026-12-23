@@ -1,3 +1,4 @@
+import { unansweredHhiesQuestions } from './hhies-rules.js';
 import { calculateAge } from './types.js';
 
 // Flagged-issue detection. Independent of the HHIE-S score (which the
@@ -147,6 +148,17 @@ function detectAdditionalFlags(data) {
       category: 'Noise Exposure',
       message: 'History of noise exposure - counsel on hearing protection and monitor for progression',
       priority: 'low'
+    });
+  }
+
+  // ─── Unanswered HHIE-S questions ────────────────────────
+  const unanswered = unansweredHhiesQuestions(data);
+  if (unanswered.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Completeness',
+      message: `HHIE-S questions not yet answered: ${unanswered.join(', ')}. "No handicap" is not given until all ten are answered`,
+      priority: 'medium'
     });
   }
 

@@ -1,6 +1,6 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
-import { asrsClassificationLabel, adhdSubtypeLabel, calculateAge } from '#lib/engine/utils.js';
+import { asrsClassificationLabel, asrsScoreText, calculateAge } from '#lib/engine/utils.js';
 
 export function buildPdfDocument(
   data: AssessmentData,
@@ -29,21 +29,14 @@ export function buildPdfDocument(
     content: [
       // Title & Classification
       {
-        text: `ASRS Total: ${result.asrsTotal}/72`,
-        fontSize: 24,
+        text: asrsClassificationLabel(result.classification, result.provisional),
+        fontSize: 18,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: asrsClassificationLabel(result.classification),
-        fontSize: 14,
-        alignment: 'center',
-        color: '#4b5563',
-        margin: [0, 0, 0, 4]
-      },
-      {
-        text: adhdSubtypeLabel(result.subtype),
+        text: `${result.shadedCount} of 6 Part A answers in the shaded range. ASRS total: ${asrsScoreText(result.asrsTotal, 72)}`,
         fontSize: 12,
         alignment: 'center',
         color: '#6b7280',
@@ -57,16 +50,22 @@ export function buildPdfDocument(
           widths: ['*', '*'],
           body: [
             [
-              field('Part A Score', `${result.partAScore}/24`),
-              field('Part B Score', `${result.partBScore}/48`)
+              field('Part A Score', asrsScoreText(result.partAScore, 24)),
+              field('Part B Score', asrsScoreText(result.partBScore, 48))
             ],
             [
-              field('Inattentive Subscore', `${result.inattentiveSubscore}`),
-              field('Hyperactive-Impulsive Subscore', `${result.hyperactiveImpulsiveSubscore}`)
+              field('Inattentive Subscore', asrsScoreText(result.inattentiveSubscore, 36)),
+              field(
+                'Hyperactive-Impulsive Subscore',
+                asrsScoreText(result.hyperactiveImpulsiveSubscore, 36)
+              )
             ],
             [
-              field('Part A Screener', result.partAScreenerPositive ? 'POSITIVE' : 'Negative'),
-              field('Classification', asrsClassificationLabel(result.classification))
+              field('Part A Shaded Answers', `${result.shadedCount}/6`),
+              field(
+                'Screening Result',
+                asrsClassificationLabel(result.classification, result.provisional)
+              )
             ]
           ]
         },
@@ -117,23 +116,21 @@ export function buildPdfDocument(
       // Fired Rules
       ...(result.firedRules.length > 0
         ? [
-            sectionHeader('Classification Justification'),
+            sectionHeader('Findings'),
             {
               table: {
                 headerRows: 1,
-                widths: [70, 90, '*', 70],
+                widths: [70, 90, '*'],
                 body: [
                   [
                     { text: 'Rule ID', bold: true, fontSize: 9 },
                     { text: 'Domain', bold: true, fontSize: 9 },
-                    { text: 'Finding', bold: true, fontSize: 9 },
-                    { text: 'Level', bold: true, fontSize: 9 }
+                    { text: 'Finding', bold: true, fontSize: 9 }
                   ],
                   ...result.firedRules.map((r) => [
                     { text: r.id, fontSize: 8, color: '#6b7280' },
                     { text: r.domain, fontSize: 9 },
-                    { text: r.description, fontSize: 9 },
-                    { text: asrsClassificationLabel(r.classification), fontSize: 8, bold: true }
+                    { text: r.description, fontSize: 9 }
                   ])
                 ]
               },

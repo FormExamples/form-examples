@@ -10,7 +10,7 @@
 </script>
 
 <Fieldset legend="Step 2 \u2014 Demographics and ethnicity">
-  <p class="hint">Required for QRISK3 risk calculation.</p>
+  <p class="hint">Inputs that QRISK3 needs.</p>
 
   <div class="field-grid">
     <Field

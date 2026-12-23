@@ -14,8 +14,6 @@ A menu-item element that participates in the WAI-ARIA menu pattern. It is a `<di
 - Renders the required `children` snippet as the item content.
 - Spreads `...restProps` onto the `<div>` — consumers typically pass `onclick`, `onkeydown`, `aria-disabled`, `aria-haspopup`, `aria-expanded`, etc.
 
-Set `aria-disabled="true"` to keep an unavailable item visible. Clicks on the item or its contents, Enter and Space cannot activate it. Navigation keys still reach the parent menu.
-
 ## When to use it
 
 - Inside a `Menu` or `DropdownMenu` as one of the actions.
@@ -31,7 +29,7 @@ Set `aria-disabled="true"` to keep an unavailable item visible. Clicks on the it
 
 ## How to use it
 
-Place `MenuItem` elements inside a `Menu` (or another `role="menu"` container). Provide `onclick` for the action. Lily’s `Menu` handles keyboard activation.
+Place `MenuItem` elements inside a `Menu` (or another `role="menu"` container). Provide `onclick` and optionally `onkeydown` to handle Enter/Space activation.
 
 ## Props
 
@@ -71,7 +69,17 @@ The parent `Menu` handles ArrowDown/ArrowUp (wrapping) and Home/End.
 </script>
 
 <Menu label="Actions">
-  <MenuItem onclick={activate}>Run</MenuItem>
+  <MenuItem
+    onclick={activate}
+    onkeydown={(e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        activate();
+      }
+    }}
+  >
+    Run
+  </MenuItem>
 </Menu>
 ```
 
@@ -134,7 +142,7 @@ The parent `Menu` handles ArrowDown/ArrowUp (wrapping) and Home/End.
 
 - `role="menuitem"` identifies the item within a menu.
 - `tabindex="-1"` enables the parent `Menu` to manage focus.
-- The parent `Menu` turns Enter and Space into a click. Register the action once in `onclick`.
+- Consumers should support Enter/Space activation via `onkeydown`.
 - `aria-disabled="true"` marks an item unavailable without removing it from the menu.
 - `aria-haspopup` / `aria-expanded` describe submenu relationships.
 - Must be placed within a container with `role="menu"` or `role="menubar"`.

@@ -3006,11 +3006,12 @@ components:
           - therapeutic-duplication
           - unintentional-discrepancy-outstanding
           - allergy-status-not-documented
+          - incomplete
           - other
           - ''
           description: 'Flag category: high-risk-unintentional-discrepancy, insufficient-sources, allergy-conflict,
             interaction, therapeutic-duplication, unintentional-discrepancy-outstanding, allergy-status-not-documented,
-            or other.'
+            incomplete, or other.'
         priority:
           type: string
           enum:

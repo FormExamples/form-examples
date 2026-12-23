@@ -18,7 +18,7 @@ export function calculateAge(dob: string): number | null {
 }
 
 /** Lily-token colour triple for a combined severity badge/banner. */
-export function combinedSeverityColor(severity: CombinedSeverity): string {
+export function combinedSeverityColor(severity: CombinedSeverity | ''): string {
   switch (severity) {
     case 'no-sad':
       return 'bg-success text-success-content border-success';
@@ -36,7 +36,7 @@ export function combinedSeverityColor(severity: CombinedSeverity): string {
 }
 
 /** Lily-token colour triple for a SPAQ band. */
-export function spaqBandColor(band: SpaqBand): string {
+export function spaqBandColor(band: SpaqBand | ''): string {
   switch (band) {
     case 'no-sad':
       return 'bg-success text-success-content border-success';
@@ -50,7 +50,7 @@ export function spaqBandColor(band: SpaqBand): string {
 }
 
 /** Lily-token colour triple for a PHQ-9 band. */
-export function phq9BandColor(band: Phq9Band): string {
+export function phq9BandColor(band: Phq9Band | ''): string {
   switch (band) {
     case 'minimal':
       return 'bg-success text-success-content border-success';

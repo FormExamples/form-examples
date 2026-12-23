@@ -22,7 +22,7 @@ export interface DashboardRow {
   patientName: string;
   assessedDate: string;
   careSetting: CareSetting;
-  childPughScore: number;
+  childPughScore: number | null;
   childPughClass: ChildPughClass;
   surgicalRisk: SurgicalRisk;
   highFlag: boolean;

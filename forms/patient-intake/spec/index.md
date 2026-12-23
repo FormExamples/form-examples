@@ -19,6 +19,23 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 - **Instrument**: Risk Level
 - **Range**: Low / Medium / High
 - **Categories**: Low = minimal risk factors, Medium = some risk factors present, High = significant risk factors requiring attention
+- This is the form's own triage summary, not a published instrument.
+
+### Unanswered questions
+
+"Low" says the patient was asked and has minimal risk factors, so it needs an answer to
+urgency, the six family-history questions, smoking, alcohol, drug use, consent to
+treatment and the privacy acknowledgement (see
+[`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md)). While one
+is missing:
+
+- "Low" is withheld: `riskLevel` is `''`, shown as "Incomplete";
+- "Medium" has `provisional: true` and is shown as "At least Medium"; "High" is final;
+- `FLAG-INCOMPLETE-001` (medium) names the unanswered questions.
+
+The condition, medication and allergy lists and the free-text history and symptom
+questions have no "none" answer. An empty one is read as none, so the form cannot tell
+"no allergies" from "allergies not asked".
 
 ## 4. Inputs and outputs
 

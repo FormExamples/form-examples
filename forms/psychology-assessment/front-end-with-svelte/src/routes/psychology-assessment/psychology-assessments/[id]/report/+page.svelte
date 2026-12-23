@@ -3,8 +3,13 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import { severityLabel, severityColor, subscaleLabel, calculateAge } from '#lib/engine/utils.js';
-  import type { SubscaleScore } from '#lib/engine/types.js';
+  import {
+    severityDisplay,
+    severityColor,
+    subscaleLabel,
+    calculateAge
+  } from '#lib/engine/utils.js';
+  import type { DassSeverity, SubscaleScore } from '#lib/engine/types.js';
   import Badge from '#lib/components/ui/Badge.svelte';
   import Button from '#lib/components/ui/Button.svelte';
 
@@ -41,7 +46,6 @@
   }
 
   const priorityColor: Record<string, string> = {
-    urgent: 'bg-error text-error-content border-error',
     high: 'bg-error text-error-content border-error',
     medium: 'bg-warning text-warning-content border-warning',
     low: 'bg-base-300 text-base-content border-base-300'
@@ -56,6 +60,16 @@
         ] as ['depression' | 'anxiety' | 'stress', SubscaleScore][])
       : []
   );
+
+  /** Neutral for no answer, so that a blank safety question is never shown green. */
+  function riskScreenSeverity(
+    answer: string,
+    safe: 'yes' | 'no' = 'no',
+    concern: DassSeverity = 'severe'
+  ): DassSeverity {
+    if (answer === '') return '';
+    return answer === safe ? 'normal' : concern;
+  }
 </script>
 
 {#if result}
@@ -84,8 +98,8 @@
       {#each subscales as [name, score] (name)}
         <div class="rounded-xl border-2 p-6 text-center {severityColor(score.severity)}">
           <div class="text-sm font-semibold uppercase tracking-wide">{subscaleLabel(name)}</div>
-          <div class="mt-2 text-3xl font-bold">{score.scaled}</div>
-          <div class="mt-1 text-sm font-medium">{severityLabel(score.severity)}</div>
+          <div class="mt-2 text-3xl font-bold">{score.scaled ?? '-'}</div>
+          <div class="mt-1 text-sm font-medium">{severityDisplay(score)}</div>
           <div class="mt-1 text-xs opacity-75">{score.answered}/7 items answered</div>
         </div>
       {/each}
@@ -186,19 +200,19 @@
       <h2 class="mb-4 text-lg font-bold text-base-content">Safety screen</h2>
       <div class="flex flex-wrap gap-3 text-sm">
         <Badge
-          severity={data.riskScreen.suicidalIdeation === 'yes' ? 'severe' : 'normal'}
+          severity={riskScreenSeverity(data.riskScreen.suicidalIdeation)}
           label={`Suicidal ideation: ${data.riskScreen.suicidalIdeation || 'N/A'}`}
         />
         <Badge
-          severity={data.riskScreen.selfHarm === 'yes' ? 'severe' : 'normal'}
+          severity={riskScreenSeverity(data.riskScreen.selfHarm)}
           label={`Self-harm: ${data.riskScreen.selfHarm || 'N/A'}`}
         />
         <Badge
-          severity={data.riskScreen.harmToOthers === 'yes' ? 'severe' : 'normal'}
+          severity={riskScreenSeverity(data.riskScreen.harmToOthers)}
           label={`Harm to others: ${data.riskScreen.harmToOthers || 'N/A'}`}
         />
         <Badge
-          severity={data.riskScreen.hasSafetyPlan === 'no' ? 'moderate' : 'normal'}
+          severity={riskScreenSeverity(data.riskScreen.hasSafetyPlan, 'yes', 'moderate')}
           label={`Safety plan: ${data.riskScreen.hasSafetyPlan || 'N/A'}`}
         />
       </div>

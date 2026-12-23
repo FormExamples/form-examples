@@ -58,6 +58,27 @@ contrast-safety band to *contraindicated* regardless of the other axes.
 | CT colonography | moderate–high |
 | Whole-body / multi-phase CT | high |
 
+### Unanswered questions
+
+A safety question that nobody answered is not a pass. The contrast-safety band depends on:
+
+- whether contrast is required ("unknown" is not an answer)
+- previous contrast reaction and eGFR, when intravenous contrast is required
+- "All questions asked" (`contrast.screenComplete`): the clinician confirms that the contrast and renal questions were asked, so that an unticked box means "no" (only when intravenous contrast is required)
+
+While any of these is open:
+
+- The lowest band (`safe`) is withheld: the band is `''`, shown as "Incomplete", and `R-SAFETY-CONTRAST-INCOMPLETE`
+  names the open questions.
+- An answer that raises the band raises it at once. Below `contraindicated` it is shown as
+  "At least" and `provisional` is true, because another answer could still raise it.
+- The request is not accepted: "accept" becomes `query-referrer`.
+- The `F-UNANSWERED-001` flag (high) lists the open questions.
+
+Appropriateness is not scored until the request says what is wanted and why: the score is
+`null` and its band `''`. The triage tier `routine` on a blank request is the default queue,
+not a finding.
+
 ## 4. Inputs and outputs
 
 **Inputs.** A typed assessment object whose shape mirrors the SQL schema in `sql/` (9 migration files). Unanswered text and enum fields default to `''`; unanswered numeric, date, and time fields default to `null`.

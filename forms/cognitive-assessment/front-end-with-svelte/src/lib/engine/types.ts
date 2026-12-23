@@ -158,9 +158,31 @@ export interface AdditionalFlag {
   priority: 'high' | 'medium' | 'low';
 }
 
-export interface GradingResult {
-  mmseScore: number;
-  mmseCategory: string;
+export type MMSECategory =
+  'Normal cognition' | 'Mild cognitive impairment' | 'Severe cognitive impairment';
+
+export interface MMSEDomainScore {
+  domain: string;
+  /** `null` while an item of the domain is unanswered. */
+  scored: number | null;
+  /** The most the domain could still score. */
+  highest: number;
+  max: number;
+}
+
+export interface MMSEScore {
+  /** 0-30, or `null` until all 30 items are answered. */
+  mmseScore: number | null;
+  /** Correct items plus unanswered items: the highest total still possible. */
+  highestTotal: number;
+  answeredCount: number;
+  /** '' while unanswered items leave normal cognition possible. */
+  mmseCategoryLabel: MMSECategory | '';
+  /** The result is already certain to be at least this severe. */
+  provisional: boolean;
+}
+
+export interface GradingResult extends MMSEScore {
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
   timestamp: string;

@@ -22,7 +22,7 @@ Per component, the following files are snapshotted:
 Usage:
   bin/lily-svelte-sync                 # snapshot from default checkout
   bin/lily-svelte-sync --lily-dir PATH # alternate checkout
-  bin/lily-svelte-sync --check         # verify snapshot matches upstream (no writes)
+  bin/lily-svelte-sync --check         # verify snapshot matches the pinned commit (no writes)
 
 Idempotent: re-running with no upstream change is a no-op.
 """
@@ -38,6 +38,8 @@ import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO_ROOT / "bin" / "lib"))
+from lily_pin import pinned_commit, tree_at  # noqa: E402
 SPEC_DIR = REPO_ROOT / "forms" / "lily-svelte-spec"
 VERSION_FILE = REPO_ROOT / "forms" / "lily-svelte-version.md"
 
@@ -200,7 +202,7 @@ def main() -> int:
     parser.add_argument(
         "--check",
         action="store_true",
-        help="Verify snapshot matches upstream without writing (exit non-zero on drift)",
+        help="Verify snapshot matches the pinned commit without writing (exit non-zero on drift)",
     )
     args = parser.parse_args()
 
@@ -208,8 +210,19 @@ def main() -> int:
     if not lily_dir.is_dir():
         sys.exit(f"Lily Svelte checkout not found: {lily_dir}")
 
-    commit_hash = lily_commit_hash(lily_dir)
-    added, updated, unchanged, removed = sync_components(lily_dir, check=args.check)
+    if args.check:
+        # Compare with the pinned commit, not with whatever is checked out.
+        commit_hash = pinned_commit(REPO_ROOT, "forms/lily-svelte-version.md")
+        if commit_hash is None:
+            sys.exit("forms/lily-svelte-version.md pins no commit.")
+        with tree_at(lily_dir, commit_hash) as pinned_dir:
+            added, updated, unchanged, removed = sync_components(pinned_dir, check=True)
+    else:
+        commit_hash = lily_commit_hash(lily_dir)
+        # Copy from the commit that will be pinned, so that uncommitted changes
+        # in the checkout never reach the snapshot.
+        with tree_at(lily_dir, commit_hash) as pinned_dir:
+            added, updated, unchanged, removed = sync_components(pinned_dir, check=False)
     drift = added + updated + removed
 
     print(f"lily-svelte-sync [{'CHECK' if args.check else 'WRITE'}] — upstream {commit_hash}")

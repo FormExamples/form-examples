@@ -13,7 +13,7 @@ This skill is the end-user-facing guide to this specific form; for cross-form co
 
 - **Instrument**: ACT Score (Asthma Control Test)
 - **Range**: 5-25 (sum of 5 questions, each scored 1-5)
-- **Categories**: <=15 = Not well controlled, 16-19 = Not well controlled, 20-25 = Well controlled
+- **Categories**: 5-15 = Very poorly controlled, 16-19 = Not well controlled, 20-24 = Well controlled, could be better, 25 = Well controlled
 - **Engine files**: `types.ts`, `act-grader.ts`, `act-rules.ts`, `flagged-issues.ts`, `utils.ts`
 - **Test file**: `act-grader.test.ts`
 

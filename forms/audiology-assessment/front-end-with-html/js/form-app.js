@@ -1,6 +1,6 @@
 import { detectAdditionalFlags } from './flagged-issues.js';
 import { calculateHearingGrade } from './hearing-grader.js';
-import { emptyAssessment, hearingGradeClass, hearingGradeLabel } from './types.js';
+import { emptyAssessment, hearingGradeClass, hearingGradeDisplay } from './types.js';
 
 // Audiology Assessment - patient wizard (vanilla JavaScript, no build).
 //
@@ -1155,6 +1155,7 @@ function renderReport() {
   if (!out) return;
 
   const { hearingGrade, firedRules, additionalFlags, ptaGrade, rightGrade, leftGrade, timestamp } = lastResult;
+  const shown = (grade) => esc(grade || 'incomplete');
 
   const flagsHtml = additionalFlags.length === 0
     ? '<p class="muted">No additional flags raised.</p>'
@@ -1202,11 +1203,11 @@ function renderReport() {
 
       '<h3>Hearing Grade (WHO classification)</h3>' +
       '<p class="grade-summary">' +
-        '<span class="grade-badge ' + hearingGradeClass(hearingGrade) + '">' + esc(hearingGrade) + '</span>' +
-        '<span class="grade-detail">' + esc(hearingGradeLabel(hearingGrade)) + '</span>' +
+        '<span class="grade-badge ' + hearingGradeClass(hearingGrade) + '">' + shown(hearingGrade) + '</span>' +
+        '<span class="grade-detail">' + esc(hearingGradeDisplay(lastResult)) + '</span>' +
       '</p>' +
-      '<p class="muted">Per-ear PTA grades: right = ' + esc(rightGrade) +
-        ', left = ' + esc(leftGrade) + ' (combined PTA grade: ' + esc(ptaGrade) + ').</p>' +
+      '<p class="muted">Per-ear PTA grades: right = ' + shown(rightGrade) +
+        ', left = ' + shown(leftGrade) + ' (combined PTA grade: ' + shown(ptaGrade) + ').</p>' +
 
       '<h3>Fired grading rules</h3>' +
       firedTable +
@@ -1231,6 +1232,7 @@ function submitForm() {
   const additionalFlags = detectAdditionalFlags(state);
   lastResult = {
     hearingGrade: grading.hearingGrade,
+    provisional: grading.provisional,
     firedRules: grading.firedRules,
     ptaGrade: grading.ptaGrade,
     rightGrade: grading.rightGrade,

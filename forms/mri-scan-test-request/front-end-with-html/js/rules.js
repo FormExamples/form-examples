@@ -46,13 +46,13 @@ const INDICATION_REGION_MAP = {
 function scoreAppropriateness(indication, bodyRegion) {
   if (!indication || !bodyRegion) {
     return {
-      score: 5,
-      band: 'may-be-appropriate',
+      score: null,
+      band: '',
       firedRule: {
         ruleId: 'R-APPROP-UNSPECIFIED',
         axis: 'appropriateness',
         category: indication || 'unspecified',
-        description: 'Indication or body region not yet specified — provisional appropriateness.'
+        description: 'Indication or body region not yet specified — appropriateness not scored.'
       }
     };
   }
@@ -224,6 +224,25 @@ function scoreSafety(data) {
     });
   }
 
+  // So does any other preliminary view short of "safe".
+  if (data.safety.mriSafetyStatus === 'needs-review') {
+    band = maxSafetyBand(band, 'needs-mri-physics-review');
+    firedRules.push({
+      ruleId: 'R-SAFETY-REFERRER-NEEDS-REVIEW',
+      axis: 'safety',
+      category: 'implant-screen',
+      description: 'Referrer recorded the safety screen as needing review — MR physics review required.'
+    });
+  } else if (data.safety.mriSafetyStatus === 'conditional') {
+    band = maxSafetyBand(band, 'conditional');
+    firedRules.push({
+      ruleId: 'R-SAFETY-REFERRER-CONDITIONAL',
+      axis: 'safety',
+      category: 'implant-screen',
+      description: 'Referrer recorded the safety screen as conditional — confirm the conditions before booking.'
+    });
+  }
+
   if (firedRules.length === 0) {
     firedRules.push({
       ruleId: 'R-SAFETY-CLEARED',
@@ -245,7 +264,10 @@ function scoreSafety(data) {
 function scoreContrastRenal(data) {
   const gad = data.contrast.contrastRequired === 'iv-gadolinium';
   if (!gad) {
-    return { flag: 'none', firedRule: null };
+    // Until it is known whether contrast is needed, renal risk is not assessed.
+    const undecided =
+      data.contrast.contrastRequired === '' || data.contrast.contrastRequired === 'unknown';
+    return { flag: undecided ? '' : 'none', firedRule: null };
   }
   const egfr = data.contrast.egfr;
   if (egfr === null || egfr === undefined || egfr === '') {

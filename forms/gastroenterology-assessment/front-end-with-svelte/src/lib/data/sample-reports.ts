@@ -17,16 +17,77 @@ export interface DashboardRow {
   patientName: string;
   assessedDate: string;
   primarySymptom: string;
-  severityScore: number;
-  severityLevel: SeverityLevel;
+  severityScore: number | null;
+  severityLevel: SeverityLevel | '';
   redFlagCount: number;
   bleedingFlag: boolean;
   weightLossFlag: boolean;
 }
 
+/** A blank assessment with every scored question answered in the negative. */
+function answeredNo(): AssessmentData {
+  const d = createDefaultAssessment();
+  d.chiefComplaint = {
+    ...d.chiefComplaint,
+    severityScore: 0
+  };
+  d.upperGISymptoms = {
+    ...d.upperGISymptoms,
+    dysphagia: 'no',
+    odynophagia: 'no',
+    heartburn: 'no',
+    nausea: 'no',
+    vomiting: 'no',
+    earlySatiety: 'no'
+  };
+  d.lowerGISymptoms = {
+    ...d.lowerGISymptoms,
+    bowelHabitChange: 'no',
+    diarrhoea: 'no',
+    constipation: 'no',
+    rectalBleeding: 'no',
+    tenesmus: 'no',
+    bristolStoolType: '4'
+  };
+  d.abdominalPainAssessment = {
+    ...d.abdominalPainAssessment,
+    painFrequency: 'none'
+  };
+  d.liverPancreas = {
+    ...d.liverPancreas,
+    jaundice: 'no',
+    darkUrine: 'no',
+    paleStools: 'no',
+    alcoholIntake: 'none',
+    hepatitisExposure: 'no'
+  };
+  d.previousGIHistory = {
+    ...d.previousGIHistory,
+    ibd: 'no',
+    giCancer: 'no',
+    polyps: 'no',
+    previousGISurgery: 'no'
+  };
+  d.currentMedications = {
+    ...d.currentMedications,
+    nsaids: 'no',
+    steroids: 'no',
+    biologics: 'no'
+  };
+  d.redFlagsSocial = {
+    ...d.redFlagsSocial,
+    unexplainedWeightLoss: 'no',
+    appetiteChange: 'no',
+    familyGICancer: 'no',
+    smoking: 'never',
+    alcoholUse: 'none'
+  };
+  return d;
+}
+
 /** A minimal assessment: occasional heartburn, no red flags. */
 function minimal(): AssessmentData {
-  const d = createDefaultAssessment();
+  const d = answeredNo();
   d.demographics = {
     ...d.demographics,
     firstName: 'John',
@@ -57,7 +118,7 @@ function minimal(): AssessmentData {
 
 /** A mild assessment: chronic diarrhoea, change in bowel habit, NSAID use. */
 function mild(): AssessmentData {
-  const d = createDefaultAssessment();
+  const d = answeredNo();
   d.demographics = {
     ...d.demographics,
     firstName: 'Priya',
@@ -97,7 +158,7 @@ function mild(): AssessmentData {
 
 /** A severe assessment: rectal bleeding, weight loss, IBD, family GI cancer. */
 function severe(): AssessmentData {
-  const d = createDefaultAssessment();
+  const d = answeredNo();
   d.demographics = {
     ...d.demographics,
     firstName: 'Margaret',
@@ -155,7 +216,7 @@ function severe(): AssessmentData {
 
 /** A very-severe assessment: dysphagia, jaundice, obstructive pattern, GI cancer history. */
 function verySevere(): AssessmentData {
-  const d = createDefaultAssessment();
+  const d = answeredNo();
   d.demographics = {
     ...d.demographics,
     firstName: 'David',

@@ -114,13 +114,32 @@ describe('Braden score classification', () => {
 });
 
 describe('Integumentary grading engine', () => {
-  it('reports No Risk (23) when no Braden subscale is answered', () => {
-    const data = baseData();
-    const result = calculateIntegumentaryGrade(data);
-    expect(result.answeredCount).toBe(0);
-    expect(result.bradenScore).toBe(23);
-    expect(result.riskLevel).toBe('no-risk');
+  it('withholds the risk when no Braden subscale is answered', () => {
+    const result = calculateIntegumentaryGrade(baseData());
+    expect(result).toMatchObject({
+      answeredCount: 0,
+      bradenScore: null,
+      bradenHighestPossible: 23,
+      riskLevel: ''
+    });
     expect(result.firedRules).toHaveLength(0);
+  });
+
+  it('gives a minimum risk from the highest total still possible', () => {
+    const data = baseData();
+    // Three answers of 1 were once added up as if they were the whole scale.
+    data.bradenScale.sensoryPerception = 1;
+    data.bradenScale.moisture = 1;
+    data.bradenScale.activity = 1;
+    expect(calculateIntegumentaryGrade(data)).toMatchObject({
+      bradenScore: null,
+      bradenHighestPossible: 14,
+      riskLevel: 'moderate-risk',
+      provisional: true
+    });
+    data.bradenScale.moisture = 4;
+    data.bradenScale.activity = 4;
+    expect(calculateIntegumentaryGrade(data).riskLevel).toBe('');
   });
 
   it('sums answered subscales and classifies a low total as very high risk', () => {
@@ -162,8 +181,8 @@ describe('Integumentary grading engine', () => {
 });
 
 describe('Flagged-issue detection', () => {
-  it('returns no flags for a blank assessment', () => {
-    expect(detectAdditionalFlags(baseData())).toHaveLength(0);
+  it('flags only the missing subscales for a blank assessment', () => {
+    expect(detectAdditionalFlags(baseData()).map((f) => f.id)).toEqual(['FLAG-INCOMPLETE-001']);
   });
 
   it('raises an urgent flag for a stage IV wound', () => {
@@ -172,7 +191,7 @@ describe('Flagged-issue detection', () => {
     data.woundAssessment.woundStage = 'stage-iv';
     const flags = detectAdditionalFlags(data);
     expect(flags.some((f) => f.id === 'FLAG-WOUND-001')).toBe(true);
-    expect(flags[0].priority).toBe('urgent');
+    expect(flags[0].priority).toBe('critical');
   });
 
   it('raises an urgent flag for wound infection signs', () => {
@@ -213,7 +232,7 @@ describe('Flagged-issue detection', () => {
     data.skinInspection.colour = 'cyanotic'; // urgent
     data.bradenScale.nutrition = 2; // medium
     const flags = detectAdditionalFlags(data);
-    const order = { urgent: 0, high: 1, medium: 2, low: 3 };
+    const order = { critical: 0, high: 1, medium: 2, low: 3 };
     const priorities = flags.map((f) => f.priority);
     const sorted = [...priorities].sort((a, b) => order[a] - order[b]);
     expect(priorities).toEqual(sorted);

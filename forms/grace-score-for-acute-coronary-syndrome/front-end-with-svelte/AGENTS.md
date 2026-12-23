@@ -30,9 +30,9 @@ maps through a weighted, banded lookup (`grace-rules.ts`): age, heart rate,
 systolic BP (inverse weight), serum creatinine (normalized to mg/dL), Killip
 class, plus three yes/no contributors (cardiac arrest +39, ST-segment deviation
 +28, elevated enzymes +14). The points sum to the GRACE total, read against the
-in-hospital (108 / 140) and 6-month (88 / 118) mortality-band thresholds; the
-overall risk category is the worse of the two bands (max-band rule). A missing
-numeric input contributes 0 points and raises a data-completeness flag.
+in-hospital mortality limits (108 / 140), which give the risk category. An
+unanswered variable counts at its fewest points; a Low category is withheld until
+all eight are answered.
 
 ## Conventions
 

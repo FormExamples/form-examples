@@ -1,0 +1,2 @@
+ALTER TABLE "united_kingdom_marriage_certificate_application_grade_flags" DROP CONSTRAINT IF EXISTS "united_kingdom_marriage_certificate_application_grade__30a4f07c";
+ALTER TABLE "united_kingdom_marriage_certificate_application_grade_flags" ADD CONSTRAINT "united_kingdom_marriage_certificate_application_grade__30a4f07c" CHECK (char_length(description) <= 500) NOT VALID;

@@ -1814,7 +1814,7 @@ components:
           description: Stable identifier of the rule that fired.
         category:
           type: string
-          maxLength: 100
+          maxLength: 255
           description: Category / domain of the rule.
         description:
           type: string

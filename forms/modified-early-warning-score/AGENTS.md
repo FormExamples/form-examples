@@ -37,23 +37,24 @@ and [`spec/index.md`](./spec/index.md) for the living domain spec.
 - **Output shape:**
   ```ts
   gradeMews(data: MewsObservation): {
-    systolicBloodPressurePoint: 0 | 1 | 2 | 3;
-    heartRatePoint: 0 | 1 | 2 | 3;
-    respiratoryRatePoint: 0 | 1 | 2 | 3;
-    temperaturePoint: 0 | 1 | 2 | 3;
-    avpuPoint: 0 | 1 | 2 | 3;
-    mewsScore: number;              // 0..14
-    riskBand: 'low' | 'medium' | 'high';
+    subscores: Subscores;           // five sub-scores 0..3, null when not recorded
+    mewsScore: number | null;       // 0..14; null while the band is withheld
+    riskBand: 'low' | 'medium' | 'high' | '';
     singleParameterTrigger: boolean;
-    firedParameters: FiredParameter[];
+    monitoringFrequency: string;
+    recommendation: string;
+    complete: boolean;
+    firedRules: FiredRule[];
     flaggedIssues: FlaggedIssue[];
   }
   ```
 - **Algorithm:** each parameter maps its measured value to a 0–3 sub-score via
   the Subbe (2001) allocation table; the sub-scores sum to the aggregate 0–14.
   `riskBand` is `high` (≥ 5), `medium` (2–4), or `low` (0–1);
-  `singleParameterTrigger` is true when any sub-score equals 3. See spec §4. A
-  missing numeric input contributes 0 points and raises a data-completeness flag.
+  `singleParameterTrigger` is true when any sub-score equals 3. See spec §4. While
+  any parameter is unrecorded the low band and the total are withheld, a medium or
+  high band already reached is provisional, and a data-completeness flag names the
+  missing inputs.
 - **Engine files:** `types.ts`, `utils.ts`, `mews-rules.ts`, `mews-grader.ts`,
   `flagged-issues.ts`.
 - **Tests:** `mews-grader.test.ts`, `mews-rules.test.ts` — cover every allocation

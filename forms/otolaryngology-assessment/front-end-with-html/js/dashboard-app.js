@@ -43,9 +43,10 @@ const columns = [
 // Rank used when sorting the severity column so 'Mild' is always less than
 // 'Severe' regardless of locale.
 const severityRank = {
-  'Mild': 0,
-  'Moderate': 1,
-  'Severe': 2
+  'Normal': 0,
+  'Mild': 1,
+  'Moderate': 2,
+  'Severe': 3
 };
 
 // Rank used when sorting the priority column.
@@ -217,8 +218,8 @@ function renderTableBody() {
     tr.innerHTML = `
       <td>${esc(row.nhsNumber)}</td>
       <td>${esc(row.patientName)}</td>
-      <td><span class="snot22-score">${esc(row.snot22Score)}/110</span></td>
-      <td><span class="severity-badge ${severityClass(row.severity)}">${esc(row.severity)}</span></td>
+      <td><span class="snot22-score">${row.snot22Score === null ? '—' : `${esc(row.snot22Score)}/110`}</span></td>
+      <td><span class="severity-badge ${severityClass(row.severity)}">${esc(row.severity || 'Incomplete')}</span></td>
       <td><span class="priority-badge ${priorityClass(row.priority)}">${esc(row.priority)}</span></td>
       <td>
         <span class="red-flag-badge ${row.redFlag ? 'red-flag-yes' : 'red-flag-no'}">

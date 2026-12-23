@@ -2199,11 +2199,12 @@ components:
           - respiration
           - circulation
           - consciousness
-          - oxygen-saturation
           - padss
           - readiness
+          - oxygenSaturation
+          - band
           description: 'Scored parameter the rule belongs to: activity, respiration, circulation, consciousness,
-            oxygen-saturation, padss, or readiness.'
+            padss, readiness, oxygenSaturation, or band.'
         points:
           type:
           - integer

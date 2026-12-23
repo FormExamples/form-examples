@@ -9,13 +9,7 @@
  * ASRS classification labels — match the strings emitted by the scoring
  * engine. Used both as filter values and as the badge label.
  *
- * @typedef {'unlikely' | 'possible' | 'likely' | 'highly-likely'} Classification
- */
-
-/**
- * ADHD subtype emitted by the scoring engine.
- *
- * @typedef {'inattentive' | 'hyperactive-impulsive' | 'combined' | 'unspecified'} Subtype
+ * @typedef {'highly-consistent' | 'unlikely' | ''} Classification
  */
 
 /**
@@ -28,9 +22,9 @@
  * @property {string} id              - UUID of the assessment record
  * @property {string} nhsNumber       - NHS number, formatted "NNN NNN NNNN"
  * @property {string} patientName     - "Surname, Given" display name
- * @property {number} asrsScore       - ASRS total score, 0-72
- * @property {Classification} classification - ADHD likelihood category
- * @property {Subtype} subtype        - ADHD subtype
+ * @property {number|null} asrsScore  - ASRS total score, 0-72; null when incomplete
+ * @property {Classification} classification - Part A screening result
+ * @property {number} shadedCount      - Part A answers in the shaded range, 0-6
  * @property {string} comorbidities   - Comma-separated comorbidities, or "None"
  */
 

@@ -19,15 +19,15 @@ export function isUnableToAssess(data: AssessmentData): boolean {
  * feature number plus an audit trail of fired rules.
  */
 export function evaluateFeatures(data: AssessmentData): {
-  positives: Record<number, boolean>;
+  positives: Record<number, boolean | null>;
   firedRules: FiredRule[];
 } {
-  const positives: Record<number, boolean> = {};
+  const positives: Record<number, boolean | null> = {};
   const firedRules: FiredRule[] = [];
   for (const rule of camRules) {
-    let positive = false;
+    let positive: boolean | null = null;
     try {
-      positive = rule.evaluate(data) === true;
+      positive = rule.evaluate(data);
     } catch (e) {
       // Rule evaluation failed - log for debugging but continue grading.
       console.warn(`CAM rule ${rule.id} evaluation failed:`, e);
@@ -38,7 +38,7 @@ export function evaluateFeatures(data: AssessmentData): {
       feature: rule.feature,
       positive,
       category: rule.category,
-      description: `${rule.description} — ${positive ? 'POSITIVE' : 'negative'}`
+      description: `${rule.description} — ${positive === null ? 'not recorded' : positive ? 'POSITIVE' : 'negative'}`
     });
   }
   return { positives, firedRules };
@@ -96,8 +96,13 @@ export function calculateCamGrade(data: AssessmentData): GradingResult {
   const f4 = positives[4];
 
   // ─── Fixed CAM diagnostic algorithm ─────────────────────────────
-  const deliriumPresent = f1 && f2 && (f3 || f4);
-  const classification: Classification = deliriumPresent ? 'present' : 'absent';
+  // Three-valued: a missing feature withholds the result unless the recorded ones
+  // already decide it.
+  const f34 = f3 || f4 ? true : f3 === null || f4 === null ? null : false;
+  const needed = [f1, f2, f34];
+  const deliriumPresent = needed.includes(false) ? false : needed.includes(null) ? null : true;
+  const classification: Classification | '' =
+    deliriumPresent === null ? '' : deliriumPresent ? 'present' : 'absent';
 
   const positiveFeatures = [1, 2, 3, 4].filter((n) => positives[n]);
 
@@ -108,9 +113,12 @@ export function calculateCamGrade(data: AssessmentData): GradingResult {
     feature: 'algorithm',
     positive: null,
     category: 'algorithm-combiner',
-    description: deliriumPresent
-      ? '1 AND 2 AND (3 OR 4) satisfied — delirium present'
-      : '1 AND 2 AND (3 OR 4) not satisfied — delirium absent'
+    description:
+      deliriumPresent === null
+        ? '1 AND 2 AND (3 OR 4) cannot be decided — a feature is not recorded'
+        : deliriumPresent
+          ? '1 AND 2 AND (3 OR 4) satisfied — delirium present'
+          : '1 AND 2 AND (3 OR 4) not satisfied — delirium absent'
   });
 
   return {

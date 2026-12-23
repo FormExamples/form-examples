@@ -14,7 +14,7 @@ pathway eligibility, appropriateness, and procedural risk — but referral quali
 varies. The indication, specific clinical question, and FIT result are the most
 commonly omitted, highest-value fields. This form makes the request structured
 and gradeable so vetting is consistent, auditable, and aligned with NICE NG12 /
-DG56, BSG / ESGE anticoagulation guidance, Glasgow-Blatchford / Rockall, and
+DG56, BSG / ESGE anticoagulation guidance, and
 ASA / ACR / ASGE appropriate-use guidance.
 
 ## Design principles
@@ -44,4 +44,5 @@ ASA / ACR / ASGE appropriate-use guidance.
 
 - Curated routine / two-week-wait / high-bleeding-risk example fixtures.
 - ACR / ASGE appropriateness lookup table per (indication × procedure).
-- Auto-compute Glasgow-Blatchford and Rockall from entered observations.
+- Ask for urea, pulse, blood pressure, melaena, syncope, and liver disease, so that the
+  published Glasgow-Blatchford and Rockall scores can replace the local points.

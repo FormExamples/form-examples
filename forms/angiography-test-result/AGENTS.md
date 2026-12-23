@@ -44,7 +44,8 @@ See [`index.md`](./index.md) for the full design and
 - **Safety invariant:** a critical finding (active extravasation, dissection,
   occlusion, or a near-occlusive stenosis ≥ 99 %) auto-escalates Axis D to
   `critical-alert` and raises the `critical-result-alert` flag regardless of
-  the other axes. The least-urgent band is chosen only when no rule fires.
+  the other axes. The least-urgent band is chosen only when no rule fires
+  and the report is complete ([rule](spec/index.md)).
 - **Engine files (SvelteKit, tested):**
   `front-end-with-svelte/src/lib/engine/{types,utils,classification-rules,severity-rules,completeness-rules,follow-up-rules,grader,flagged-issues}.ts`
   with `grader.test.ts`.

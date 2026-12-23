@@ -13,6 +13,60 @@
  */
 
 /**
+ * NICE NG12 PSA thresholds (ng/mL) for a suspected cancer pathway referral, by
+ * age. NG12 gives no number below 40 or above 79: it asks for clinical
+ * judgement there.
+ */
+const psaThresholds = [
+  { from: 40, to: 49, above: 2.5 },
+  { from: 50, to: 59, above: 3.5 },
+  { from: 60, to: 69, above: 4.5 },
+  { from: 70, to: 79, above: 6.5 }
+];
+
+/** Age in whole years on an ISO date (YYYY-MM-DD), or null without a birth date. */
+function ageOn(dateOfBirth, isoDate) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateOfBirth)) return null;
+  const years = Number(isoDate.slice(0, 4)) - Number(dateOfBirth.slice(0, 4));
+  return isoDate.slice(5) < dateOfBirth.slice(5) ? years - 1 : years;
+}
+
+/**
+ * The PSA flag, if any. The age is the age on the test date, because that is
+ * the age the result belongs to; without a test date it is the age today.
+ */
+function psaFlag(data) {
+  const psa = data.renalFunction.psa;
+  if (psa === null || psa === undefined) return null;
+  const testDate = data.renalFunction.psaDate || new Date().toISOString().slice(0, 10);
+  const age = ageOn(data.demographics.dateOfBirth, testDate);
+  const band = age === null ? undefined : psaThresholds.find((b) => age >= b.from && age <= b.to);
+
+  if (band) {
+    if (psa <= band.above) return null;
+    return {
+      id: 'FLAG-PSA-001',
+      category: 'Elevated PSA',
+      message: `PSA ${psa} ng/mL at age ${age} is above the NICE NG12 threshold of ${band.above} for ages ${band.from}-${band.to} - consider suspected cancer pathway referral`,
+      priority: 'high'
+    };
+  }
+  // At or below the lowest threshold, an unknown age cannot change the answer
+  // within the ages that NG12 gives numbers for.
+  if (age === null && psa <= 2.5) return null;
+  return {
+    id: 'FLAG-PSA-002',
+    category: 'PSA Needs Judgement',
+    message:
+      age === null
+        ? `PSA ${psa} ng/mL cannot be compared with the NICE NG12 age thresholds without a date of birth`
+        : `PSA ${psa} ng/mL at age ${age}: NICE NG12 gives no threshold below 40 or above 79 - use clinical judgement`,
+    // Above the highest threshold the result would be raised at any age.
+    priority: psa > 6.5 ? 'high' : 'medium'
+  };
+}
+
+/**
  * @param {AssessmentData} data
  * @returns {AdditionalFlag[]}
  */
@@ -28,7 +82,7 @@ function detectAdditionalFlags(data) {
     flags.push({
       id: 'FLAG-SEVERE-001',
       category: 'Severe Symptoms',
-      message: `IPSS score ${totalIPSS}/35 indicates severe lower urinary tract symptoms - urgent urological referral recommended`,
+      message: `IPSS score ${scores.some((s) => s == null) ? 'at least ' : ''}${totalIPSS}/35 indicates severe lower urinary tract symptoms - urgent urological referral recommended`,
       priority: 'high'
     });
   }
@@ -43,15 +97,9 @@ function detectAdditionalFlags(data) {
     });
   }
 
-  // ─── Elevated PSA ────────────────────────────────────────
-  if (data.renalFunction.psa !== null && data.renalFunction.psa > 4.0) {
-    flags.push({
-      id: 'FLAG-PSA-001',
-      category: 'Elevated PSA',
-      message: `PSA level ${data.renalFunction.psa} ng/mL exceeds normal range (>4.0) - consider prostate biopsy referral`,
-      priority: 'high'
-    });
-  }
+  // ─── PSA by age ──────────────────────────────────────────
+  const psa = psaFlag(data);
+  if (psa) flags.push(psa);
 
   // ─── Renal impairment ────────────────────────────────────
   if (data.renalFunction.eGFR !== null && data.renalFunction.eGFR < 60) {
@@ -155,6 +203,19 @@ function detectAdditionalFlags(data) {
       category: 'Sexual Health',
       message: 'Erectile dysfunction with moderate-to-severe LUTS - consider shared pathophysiology assessment',
       priority: 'low'
+    });
+  }
+
+  // ─── Unanswered IPSS questions ───────────────────────────
+  const unanswered = scores.flatMap((score, i) =>
+    score === null || score === undefined ? [i + 1] : []
+  );
+  if (unanswered.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Incomplete IPSS',
+      message: `${unanswered.length} of 7 IPSS questions unanswered (${unanswered.join(', ')}) - no total score`,
+      priority: 'medium'
     });
   }
 

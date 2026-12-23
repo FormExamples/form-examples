@@ -112,6 +112,18 @@ function detectFlags(r, axes) {
     });
   }
 
+  // ─── no overall decision ───
+  if (r.overallDecision === '') {
+    flags.push({
+      flagId: 'F-NO-DECISION-001',
+      category: 'incomplete-response',
+      priority: 'medium',
+      description: 'No overall decision is recorded.',
+      suggestedAction:
+        'Record the overall decision; the legal risk, follow-up and recommendation depend on it.'
+    });
+  }
+
   // Sort: high > medium > low
   const priorityOrder = { high: 0, medium: 1, low: 2 };
   flags.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);

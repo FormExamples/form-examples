@@ -1,20 +1,9 @@
 import { symptomDefinitions } from './symptom-rules.js';
 import { severityCategory } from './types.js';
 
-// Menstrual Symptom Severity Score grader. Pure functions: take an
-// `AssessmentData` object, return the total symptom score (0-30), the
-// severity category label, and the list of fired rules.
-//
-// Severity category cutoffs:
-//   0-5   -> Minimal
-//   6-10  -> Mild
-//   11-20 -> Moderate
-//   21-30 -> Severe
-//
-// The first six symptoms are direct patient ratings (menstrual pain,
-// flow heaviness, pelvic pain, abnormal bleeding, discharge, urinary).
-// Symptoms 7-10 (impact on daily life, work, relationships, mood) are
-// derived as the rounded mean of the six physical scores, capped at 3.
+// Symptom Severity Score grader: the sum of six patient ratings, 0-18, and its band.
+// The score and its bands are this form's own, not a published instrument.
+//   0-2 Minimal, 3-6 Mild, 7-12 Moderate, 13-18 Severe
 
 /**
  * @typedef {import('./types.js').AssessmentData} AssessmentData
@@ -33,68 +22,53 @@ function flowHeavinessScore(flow) {
 }
 
 /**
- * Calculate the Menstrual Symptom Severity Score for the supplied data.
+ * Calculate the Symptom Severity Score. `symptomScore` is null until every rating that
+ * applies is recorded.
  * @param {AssessmentData} data
- * @returns {{ symptomScore: number, symptomCategoryLabel: string, firedRules: FiredRule[] }}
+ * @returns {{ symptomScore: number | null, partialScore: number, symptomCategoryLabel: string, provisional: boolean, missing: string[], firedRules: FiredRule[] }}
  */
 function calculateSymptomScore(data) {
-  /** @type {FiredRule[]} */
-  const firedRules = [];
   const gs = data.gynecologicalSymptoms;
   const mh = data.menstrualHistory;
-
-  /** @type {(number | null)[]} */
   const scores = [
-    mh.painSeverity,
+    mh.painSeverity ?? null,
     flowHeavinessScore(mh.flowHeaviness),
-    gs.pelvicPain,
-    gs.abnormalBleeding,
-    gs.discharge,
-    gs.urinarySymptoms,
-    null, // 7 - daily activities (composite)
-    null, // 8 - work and school (composite)
-    null, // 9 - relationships (composite)
-    null  // 10 - emotional wellbeing (composite)
+    gs.pelvicPain ?? null,
+    gs.abnormalBleeding ?? null,
+    gs.discharge ?? null,
+    gs.urinarySymptoms ?? null
   ];
+  // Period pain and flow do not apply after the menopause.
+  const needed = data.demographics.menopausalStatus === 'post-menopausal' ? [2, 3, 4, 5] : [0, 1, 2, 3, 4, 5];
+  const missing = needed.filter((i) => scores[i] === null).map((i) => symptomDefinitions[i].domain);
 
-  // For questions 7-10, derive from the combined burden of symptoms 1-6.
-  const symptomBurden = [
-    mh.painSeverity ?? 0,
-    flowHeavinessScore(mh.flowHeaviness) ?? 0,
-    gs.pelvicPain ?? 0,
-    gs.abnormalBleeding ?? 0,
-    gs.discharge ?? 0,
-    gs.urinarySymptoms ?? 0
-  ];
-  const totalPhysical = symptomBurden.reduce((a, b) => a + b, 0);
-  const impactScore = Math.min(3, Math.round(totalPhysical / 6));
-
-  scores[6] = impactScore;
-  scores[7] = impactScore;
-  scores[8] = impactScore;
-  scores[9] = impactScore;
-
-  let symptomScore = 0;
-
-  for (let i = 0; i < scores.length; i++) {
-    const score = scores[i];
-    if (score !== null && score > 0) {
-      const definition = symptomDefinitions[i];
+  const firedRules = [];
+  let partialScore = 0;
+  symptomDefinitions.forEach((definition, i) => {
+    const score = scores[i] ?? 0;
+    if (score > 0) {
+      partialScore += score;
       firedRules.push({
         id: definition.id,
         domain: definition.domain,
         description: definition.text,
         score
       });
-      symptomScore += score;
-    } else if (score !== null) {
-      symptomScore += score;
     }
-  }
+  });
 
-  const symptomCategoryLabel = severityCategory(symptomScore);
-
-  return { symptomScore, symptomCategoryLabel, firedRules };
+  // A missing rating can only add points: Severe is final, Mild and Moderate are minimums,
+  // and Minimal is withheld.
+  const complete = missing.length === 0;
+  const category = severityCategory(partialScore);
+  return {
+    symptomScore: complete ? partialScore : null,
+    partialScore,
+    symptomCategoryLabel: complete || category !== 'Minimal' ? category : '',
+    provisional: !complete && (category === 'Mild' || category === 'Moderate'),
+    missing,
+    firedRules
+  };
 }
 
 export { flowHeavinessScore, calculateSymptomScore };

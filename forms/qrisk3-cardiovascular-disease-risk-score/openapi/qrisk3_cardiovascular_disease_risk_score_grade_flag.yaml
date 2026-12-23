@@ -327,9 +327,10 @@ components:
             - missing-cholesterol
             - incomplete
             - severe-hypertension
+            - incomplete-assessment
             - other
             - ""
-          description: "Flag category: statin-recommended, severe-risk, not-eligible, missing-cholesterol, incomplete, severe-hypertension, or other."
+          description: "Flag category: statin-recommended, severe-risk, not-eligible, missing-cholesterol, incomplete, severe-hypertension, incomplete-assessment, or other."
         priority:
           type: string
           enum:

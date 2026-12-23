@@ -1,25 +1,8 @@
+import { listItems, unansweredItems } from './completeness.js';
 import { calculateAge } from './types.js';
 
-// Flagged-issue detection for the Bone Marrow Donation Assessment.
-//
-// Independent of the rule-firing grader, this module raises clinician-facing
-// flags for safety-critical findings (positive infection screens, low Hb,
-// difficult airway, coercion concerns, missing consent, etc.) so that the
-// assessor sees them immediately in the report.
-
-/**
- * @typedef {Object} AdditionalFlag
- * @property {string} id
- * @property {string} category
- * @property {string} message
- * @property {'high' | 'medium' | 'low'} priority
- */
-
-/**
- * @param {*} data Full AssessmentData.
- * @returns {AdditionalFlag[]}
- */
-function detectAdditionalFlags(data) {
+/** Safety flags for the transplant team, independent of the eligibility band. */
+export function detectAdditionalFlags(data) {
   const flags = [];
 
   // ─── HLA / matching ─────────────────────────────────────────
@@ -114,6 +97,15 @@ function detectAdditionalFlags(data) {
       id: 'FLAG-MH-005',
       category: 'Medical History',
       message: 'Renal or hepatic disease present — review fitness for G-CSF and anaesthetic.',
+      priority: 'medium'
+    });
+  }
+
+  if (mh.drugAllergies.trim() !== '') {
+    flags.push({
+      id: 'FLAG-MH-006',
+      category: 'Medical History',
+      message: `Drug allergies: ${mh.drugAllergies}`,
       priority: 'medium'
     });
   }
@@ -221,21 +213,24 @@ function detectAdditionalFlags(data) {
 
   // ─── Infectious disease ─────────────────────────────────────
   const id = data.infectiousDiseaseScreening;
-  const positiveLabels = {
-    hivStatus: 'HIV',
-    hepatitisBSurfaceAntigen: 'Hepatitis B (HBsAg)',
-    hepatitisBCoreAntibody: 'Hepatitis B (anti-HBc)',
-    hepatitisCAbntibody: 'Hepatitis C antibody',
-    htlvStatus: 'HTLV',
-    syphilisScreen: 'Syphilis',
-    tuberculosisScreen: 'Tuberculosis'
-  };
-  for (const key of Object.keys(positiveLabels)) {
-    if (id[key] === 'positive') {
+  const screens = [
+    ['HIV', 'HIV', id.hivStatus],
+    ['HBSAG', 'Hepatitis B (HBsAg)', id.hepatitisBSurfaceAntigen],
+    ['HBCAB', 'Hepatitis B (anti-HBc)', id.hepatitisBCoreAntibody],
+    ['HCV', 'Hepatitis C antibody', id.hepatitisCAbntibody],
+    ['HTLV', 'HTLV', id.htlvStatus],
+    ['SYPHILIS', 'Syphilis', id.syphilisScreen],
+    ['TB', 'Tuberculosis', id.tuberculosisScreen]
+  ];
+  for (const [key, label, status] of screens) {
+    if (status === 'positive') {
       flags.push({
         id: `FLAG-ID-${key}`,
         category: 'Infectious Disease',
-        message: `${positiveLabels[key]} screen positive — typically contraindicates donation.`,
+        message:
+          key === 'HBCAB'
+            ? `${label} screen positive — further tests and a risk assessment needed, even if HBsAg is negative.`
+            : `${label} screen positive — typically contraindicates donation.`,
         priority: 'high'
       });
     }
@@ -365,7 +360,8 @@ function detectAdditionalFlags(data) {
     flags.push({
       id: 'FLAG-PS-002',
       category: 'Psychological',
-      message: 'Donor does not fully understand procedure or risks — additional counselling required before consent.',
+      message:
+        'Donor does not fully understand procedure or risks — additional counselling required before consent.',
       priority: 'high'
     });
   }
@@ -382,6 +378,14 @@ function detectAdditionalFlags(data) {
       category: 'Psychological',
       message: 'Donor undecided — allow time and offer further counselling.',
       priority: 'medium'
+    });
+  }
+  if (ps.voluntaryDecision === 'no') {
+    flags.push({
+      id: 'FLAG-PS-008',
+      category: 'Psychological',
+      message: 'Decision to donate is not voluntary — donation must not occur.',
+      priority: 'high'
     });
   }
   if (ps.anxietyAboutProcedure === 'severe') {
@@ -404,7 +408,8 @@ function detectAdditionalFlags(data) {
     flags.push({
       id: 'FLAG-PS-007',
       category: 'Psychological',
-      message: 'Donor advocate not yet consulted — required prior to consent for unrelated donation.',
+      message:
+        'Donor advocate not yet consulted — required prior to consent for unrelated donation.',
       priority: 'low'
     });
   }
@@ -443,11 +448,20 @@ function detectAdditionalFlags(data) {
     });
   }
 
+  // ─── Unanswered questions ───────────────────────────────────
+  const missing = unansweredItems(data);
+  if (missing.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE',
+      category: 'Incomplete',
+      message: `${missing.length} scored ${missing.length === 1 ? 'answer' : 'answers'} missing or pending: ${listItems(missing)}. The donor cannot be called suitable yet.`,
+      priority: 'medium'
+    });
+  }
+
   // Sort: high > medium > low
   const priorityOrder = { high: 0, medium: 1, low: 2 };
   flags.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
 
   return flags;
 }
-
-export { detectAdditionalFlags };

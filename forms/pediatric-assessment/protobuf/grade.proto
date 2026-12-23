@@ -7,9 +7,9 @@ package form_examples.pediatric_assessment;
 
 enum GradeOverallOutcomeEnum {
   OVERALLOUTCOME_UNSPECIFIED = 0;
-  OVERALLOUTCOME_PASS = 1;  // pass
-  OVERALLOUTCOME_CONCERN = 2;  // concern
-  OVERALLOUTCOME_REFER = 3;  // refer
+  OVERALLOUTCOME_NORMAL = 1;  // normal
+  OVERALLOUTCOME_DEVELOPMENTAL_CONCERN = 2;  // developmental-concern
+  OVERALLOUTCOME_DEVELOPMENTAL_DELAY = 3;  // developmental-delay
 }
 
 enum GradeGrowthClassificationEnum {
@@ -33,7 +33,7 @@ message Grade {
   string updated_at = 3;  // TIMESTAMPTZ — iso 8601
   string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
   string assessment_id = 5;  // UUID — uuid
-  GradeOverallOutcomeEnum overall_outcome = 6;  // VARCHAR(10)
+  GradeOverallOutcomeEnum overall_outcome = 6;  // VARCHAR(30)
   int32 developmental_score = 7;  // INTEGER
   GradeGrowthClassificationEnum growth_classification = 8;  // VARCHAR(20)
   GradeEnvironmentalRiskLevelEnum environmental_risk_level = 9;  // VARCHAR(10)

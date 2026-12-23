@@ -40,6 +40,39 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 
 See [`index.md`](../index.md) for the scoring instrument, ranges, and categories applicable to this form.
 
+### Incomplete reports
+
+A blank or partly filled report must not say that the test was normal. This
+rule is the same in every `-test-result` form, and follows [incomplete
+assessments](../../../spec/incomplete-assessment/index.md). In this form, a
+normal result rests on:
+
+- valid positive control
+- allergens tested or measurements
+- interpretation
+- impression
+
+While any of these is missing:
+
+- a normal classification, a severity of none, its reporting category, routine
+  follow-up (urgency, timeframe and action) and the recommendation are
+  withheld: each is empty, and shown as "Incomplete";
+- an abnormal or critical finding is still classified, graded and escalated at
+  once, and is provisional ("at least");
+- the flag `F-INCOMPLETE-REPORT-001` (medium) names the missing items.
+
+Clinical history, comparison with earlier results and similar context lower the
+completeness score, but do not hold back the result. Inconclusive is a recorded
+outcome, not a synonym for blank.
+
+A skin test with no valid positive control cannot show the absence of allergy.
+The British Society for Allergy and Clinical Immunology says that a negative
+reaction to the positive control "invalidates the test" ([Paediatric skin prick
+testing,
+2024](https://www.bsaci.org/wp-content/uploads/2024/10/paedSPTnew_V2.pdf)).
+Patch tests, specific-IgE blood tests and drug provocation challenges do not
+use this control, so they do not need it.
+
 ## 4. Inputs and outputs
 
 **Inputs.** A typed assessment object whose shape mirrors the SQL schema in `sql/` (8 migration files). Unanswered text and enum fields default to `''`; unanswered numeric, date, and time fields default to `null`.

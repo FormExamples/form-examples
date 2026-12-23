@@ -325,9 +325,9 @@ components:
             - critical
           description: "Computed abnormality level: draft (insufficient data), normal (0%), mildAbnormality (1-20%), moderateAbnormality (21-50%), severeAbnormality (51-75%), critical (76-100%)."
         abnormality_score:
-          type: number
+          type: [number, 'null']
           format: double
-          description: Composite abnormality score as percentage (0.0-100.0).
+          description: Composite abnormality score as percentage (0.0-100.0). Null while an answer it needs is missing.
         abnormality_level_override:
           type: [string, 'null']
           enum:
@@ -350,7 +350,6 @@ components:
         - updated_at
         - assessment_id
         - abnormality_level
-        - abnormality_score
         - override_reason
         - graded_at
       description: 1:1 with assessment. Stores computed hematology abnormality level, score, and optional clinician override.

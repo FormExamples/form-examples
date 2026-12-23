@@ -536,6 +536,7 @@ CREATE TABLE qrisk3_cardiovascular_disease_risk_score.qrisk3_cardiovascular_dise
             'missing-cholesterol',
             'incomplete',
             'severe-hypertension',
+            'incomplete-assessment',
             'other',
             ''
         )),
@@ -568,7 +569,7 @@ COMMENT ON COLUMN qrisk3_cardiovascular_disease_risk_score.qrisk3_cardiovascular
 COMMENT ON COLUMN qrisk3_cardiovascular_disease_risk_score.qrisk3_cardiovascular_disease_risk_score_grade_flag.flag_id IS
     'Stable flag identifier (e.g. F-STATIN-RECOMMENDED-001).';
 COMMENT ON COLUMN qrisk3_cardiovascular_disease_risk_score.qrisk3_cardiovascular_disease_risk_score_grade_flag.category IS
-    'Flag category: statin-recommended, severe-risk, not-eligible, missing-cholesterol, incomplete, severe-hypertension, or other.';
+    'Flag category: statin-recommended, severe-risk, not-eligible, missing-cholesterol, incomplete, severe-hypertension, incomplete-assessment, or other.';
 COMMENT ON COLUMN qrisk3_cardiovascular_disease_risk_score.qrisk3_cardiovascular_disease_risk_score_grade_flag.priority IS
     'Priority: low, medium, high.';
 COMMENT ON COLUMN qrisk3_cardiovascular_disease_risk_score.qrisk3_cardiovascular_disease_risk_score_grade_flag.description IS

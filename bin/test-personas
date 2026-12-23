@@ -36,8 +36,9 @@
  * persona pins the flags as well as the grade. The flags function is
  * `flagsHint` if set, else the engine loader's discovered detector; set
  * `"flagsHint": false` to opt out. It is only consulted when the grader
- * result carries no flag-like array of its own. The storage key mirrors the
- * function name: a detector named *Issue* stores `flaggedIssues`,
+ * result carries no flags of its own. The storage key mirrors the
+ * function name (or fills the grader's own empty list, which form-app.js may
+ * treat as a placeholder): a detector named *Issue* stores `flaggedIssues`,
  * *Additional* stores `additionalFlags`, else `flags`. A grader that returns
  * a bare classification (a string or number) is wrapped as
  * `{ value, <flagsKey> }` so the flags have somewhere to live.
@@ -143,8 +144,21 @@ function withFrozenClock(iso, fn) {
 }
 
 const FLAG_KEY = /flag|issue/i;
-function hasFlagArray(result) {
-  return Object.keys(result).some((k) => FLAG_KEY.test(k) && Array.isArray(result[k]));
+function flagArrays(result) {
+  return Object.keys(result).filter((k) => FLAG_KEY.test(k) && Array.isArray(result[k])).map((k) => result[k]);
+}
+// Does the page raise flags with this detector itself? Then an empty list in the
+// grader's result is a placeholder that the page fills in, not "no flags".
+function pageCalls(slug, fnName) {
+  try {
+    const src = fs.readFileSync(path.join(FORMS, slug, 'front-end-with-html', 'js', 'form-app.js'), 'utf8');
+    return new RegExp(`\\b${fnName}\\(`).test(src);
+  } catch { return false; }
+}
+// The placeholder's own key, when the grader returns one.
+function emptyFlagKey(result) {
+  // Only a general list of flags: another list, such as `stopFlags`, holds rules.
+  return ['flags', 'flaggedIssues', 'additionalFlags'].find((k) => Array.isArray(result[k]));
 }
 function flagsKeyFor(fnName) {
   if (/issue/i.test(fnName)) return 'flaggedIssues';
@@ -197,6 +211,13 @@ async function runForm(slug, update, problems) {
   }
   const flagsArgs = Array.isArray(doc.flagsArgs) ? doc.flagsArgs : ['state', 'result'];
 
+  const placeholderFlags = flagsName !== null && pageCalls(slug, flagsName);
+  const needsDetector = (r) => {
+    if (!isPlainObject(r)) return true;
+    const lists = flagArrays(r);
+    return lists.length === 0 || (placeholderFlags && lists.every((l) => l.length === 0));
+  };
+
   const personas = [];
   let status = 'PASS';
   for (const p of doc.personas || []) {
@@ -207,9 +228,11 @@ async function runForm(slug, update, problems) {
         const state = JSON.parse(JSON.stringify(p.state));
         const options = p.options && JSON.parse(JSON.stringify(p.options));
         const r = grader(state, options);
-        if (flagsName && (!isPlainObject(r) || !hasFlagArray(r))) {
+        if (flagsName && needsDetector(r)) {
+          const placeholder = isPlainObject(r) ? emptyFlagKey(r) : undefined;
           const flags = eng.ns[flagsName](...flagsArgs.map((a) => resolveFlagArg(a, p.state, r, p.options)));
           if (Array.isArray(flags)) {
+            if (placeholder) return { ...r, [placeholder]: flags };
             // A grader that returns a bare classification (a string / number)
             // is wrapped so the flags have somewhere to live.
             return isPlainObject(r)
@@ -235,6 +258,11 @@ async function runForm(slug, update, problems) {
     } else {
       personas.push({ name: p.name, ok: true });
     }
+  }
+  // spec/scoring-engine-parity/ rule 6: a detector that no persona triggers is untested.
+  const fired = (r) => isPlainObject(r) && flagArrays(r).some((l) => l.length > 0);
+  if (flagsName && status === 'PASS' && personas.length && !(doc.personas || []).some((p) => fired(p.expected))) {
+    problems.push(`${slug}: no persona makes ${flagsName} raise a flag`); status = 'FAIL';
   }
   if (update) fs.writeFileSync(file, JSON.stringify(doc, null, 2) + '\n');
   return { status, personas };

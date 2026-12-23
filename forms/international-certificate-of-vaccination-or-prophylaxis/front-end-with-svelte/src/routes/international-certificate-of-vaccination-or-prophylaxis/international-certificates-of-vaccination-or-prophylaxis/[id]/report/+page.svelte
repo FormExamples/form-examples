@@ -8,7 +8,7 @@
     validityStatusLabel,
     validityStatusColor,
     severityColor,
-    overallValidityStatus,
+    validityPeriodLabel,
     calculateAge
   } from '#lib/engine/utils.js';
   import { Button } from '@lilydesignsystem/svelte-headless';
@@ -36,7 +36,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `icvp-${data.patient.surname || id}.pdf`;
+        a.download = `icvp-${data.patientSurname || id}.pdf`;
         a.click();
         URL.revokeObjectURL(url);
       } else {
@@ -72,15 +72,13 @@
   <main class="mx-16 px-4 py-6">
     <!-- Overall validity banner -->
     <div
-      class="mb-6 rounded-xl border-2 p-6 text-center {validityStatusColor(
-        overallValidityStatus(result.overallValid)
-      )}"
+      class="mb-6 rounded-xl border-2 p-6 text-center {validityStatusColor(result.validityStatus)}"
     >
       <div class="text-3xl font-bold">
-        {validityStatusLabel(overallValidityStatus(result.overallValid))}
+        {validityStatusLabel(result.validityStatus)}
       </div>
       <div class="mt-2 text-sm opacity-75">
-        Validated {new Date(result.validityComputedAt).toLocaleString()}
+        Validity period: {validityPeriodLabel(result.validFrom, result.validUntil)}
       </div>
     </div>
 
@@ -111,75 +109,57 @@
       </div>
     {/if}
 
-    <!-- Per-entry validity -->
-    {#if result.perEntryValidity.length > 0}
-      <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
-        <h2 class="mb-4 text-lg font-bold text-base-content">Per-entry computed validity</h2>
-        <ul class="list-disc space-y-1 pl-5 text-sm text-base-content/80">
-          {#each result.perEntryValidity as v (v.entryIndex)}
-            <li>Entry {v.entryIndex}: valid from {v.validFrom || '—'} to {v.validUntil}</li>
-          {/each}
-        </ul>
-      </div>
-    {/if}
-
     <!-- Vaccinee summary -->
     <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
       <h2 class="mb-4 text-lg font-bold text-base-content">Vaccinee summary</h2>
       <div class="grid grid-cols-1 gap-4 text-sm sm:grid-cols-2">
         <div>
           <span class="font-medium text-base-content/70">Name:</span>
-          {data.patient.givenNames}
-          {data.patient.surname}
+          {data.patientGivenNames}
+          {data.patientSurname}
         </div>
         <div>
           <span class="font-medium text-base-content/70">DOB:</span>
-          {data.patient.birthDate}
-          {#if calculateAge(data.patient.birthDate)}(Age {calculateAge(
-              data.patient.birthDate
-            )}){/if}
+          {data.patientBirthDate}
+          {#if calculateAge(data.patientBirthDate)}(Age {calculateAge(data.patientBirthDate)}){/if}
         </div>
         <div>
           <span class="font-medium text-base-content/70">Sex:</span>
-          {data.patient.sex || 'N/A'}
+          {data.patientSex || 'N/A'}
         </div>
         <div>
           <span class="font-medium text-base-content/70">Nationality:</span>
-          {data.patient.nationalityAsIso31661Alpha3 || 'N/A'}
+          {data.patientNationalityAlpha3 || 'N/A'}
         </div>
         <div>
           <span class="font-medium text-base-content/70">Centre:</span>
-          {data.center.name} ({data.center.countryAsIso31661Alpha3})
+          {data.centreName} ({data.centreCountryAlpha3})
         </div>
         <div>
           <span class="font-medium text-base-content/70">Clinician:</span>
-          {data.clinician.name}
+          {data.clinicianName}
         </div>
       </div>
     </div>
 
-    <!-- Vaccination entries -->
+    <!-- Vaccination entry -->
     <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
-      <h2 class="mb-4 text-lg font-bold text-base-content">Vaccination entries</h2>
-      <ol class="space-y-3 text-sm text-base-content/80">
-        {#each data.entries as e (e.entryIndex)}
-          <li class="rounded-lg border border-base-300 p-3">
-            <div class="font-semibold text-base-content">
-              {diseaseLabel(e.disease)} — {e.vaccineOrProphylaxisName || '—'}
-            </div>
-            <div>
-              Vaccinated {e.vaccinationDate || '—'} · {e.manufacturer || '—'} / batch {e.batchNumber ||
-                '—'}
-            </div>
-            <div>
-              Valid from {e.validityStartsOn || '—'} until
-              {e.validityIsLifetime === 'yes' || !e.validityEndsOn
-                ? 'lifetime (2016 IHR amendment)'
-                : e.validityEndsOn}
-            </div>
-          </li>
-        {/each}
-      </ol>
+      <h2 class="mb-4 text-lg font-bold text-base-content">Vaccination entry</h2>
+      <div class="space-y-1 text-sm text-base-content/80">
+        <div class="font-semibold text-base-content">
+          {diseaseLabel(data.entryDisease)} — {data.entryVaccineName || '—'}
+        </div>
+        <div>
+          Vaccinated {data.entryVaccinationDate || '—'} · {data.entryManufacturer || '—'} / batch {data.entryBatchNumber ||
+            '—'}
+        </div>
+        <div>
+          Clinician signature: {data.entryClinicianSignature ? 'recorded' : 'MISSING'}
+        </div>
+        {#if data.medicalWaiver === 'yes'}
+          <div>Medical waiver: {data.medicalWaiverReason || 'no reason recorded'}</div>
+        {/if}
+      </div>
     </div>
   </main>
 {/if}

@@ -6,6 +6,9 @@
 </script>
 
 <main class="mx-16 px-4 py-12">
+  <h1 class="mb-6 text-2xl font-bold text-base-content">
+    United Kingdom Marriage Certificate Application
+  </h1>
   <div class="grid gap-4 sm:grid-cols-2">
     <a
       href="/united-kingdom-marriage-certificate-application/{plural}/new"

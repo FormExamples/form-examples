@@ -1,4 +1,4 @@
-import { hasCriticalFinding } from './rules.js';
+import { hasCriticalFinding, missingForConclusion } from './rules.js';
 
 // Flagged-issue detection (safety-critical flags). Faithful vanilla-JS port
 // of the SvelteKit engine module `src/lib/engine/flagged-issues.ts`.
@@ -132,6 +132,19 @@ function detectFlags(r) {
         'A significant finding is present but no originating request reference is recorded.',
       suggestedAction:
         'Link the report to the originating request to support discrepancy review.'
+    });
+  }
+
+  // ─── incomplete report: names what a normal result still needs ───
+  const missing = missingForConclusion(r);
+  if (missing.length > 0) {
+    flags.push({
+      flagId: 'F-INCOMPLETE-REPORT-001',
+      category: 'other',
+      priority: 'medium',
+      description: `Report incomplete. Not recorded: ${missing.join('; ')}.`,
+      suggestedAction:
+        'Record the missing items. Until then a normal result is withheld, and any other result is provisional ("at least").'
     });
   }
 

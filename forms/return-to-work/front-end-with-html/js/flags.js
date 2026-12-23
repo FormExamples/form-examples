@@ -1,4 +1,4 @@
-import { countAdjustments } from './rules.js';
+import { countAdjustments, unansweredFitnessItems } from './rules.js';
 
 // Safety-flag ("flagged issues for occupational health") detection for the
 // Return to Work engine.
@@ -121,6 +121,16 @@ function detectAdditionalFlags(data) {
       category: 'Clinician confidence',
       message: 'Clinician confidence marked low without a follow-up review date.',
       priority: 'low'
+    });
+  }
+
+  const unanswered = unansweredFitnessItems(data);
+  if (unanswered.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Completeness',
+      message: `Not yet answered: ${unanswered.join(', ')}. The fitness statement and restriction priority are not final until these are answered.`,
+      priority: 'medium'
     });
   }
 

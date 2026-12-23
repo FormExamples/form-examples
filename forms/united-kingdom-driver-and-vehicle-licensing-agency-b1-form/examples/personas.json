@@ -780,13 +780,13 @@
             "id": "FLAG-EPI-001",
             "category": "Epilepsy Declaration",
             "message": "Epilepsy declaration is required (epilepsy or more than one seizure declared) but is not fully signed.",
-            "priority": "urgent"
+            "priority": "critical"
           },
           {
             "id": "FLAG-AUTH-001",
             "category": "Authorisation",
             "message": "Applicant has not accepted the medical disclosure authorisation - DVLA cannot process the form without it.",
-            "priority": "urgent"
+            "priority": "critical"
           },
           {
             "id": "FLAG-MED-001",

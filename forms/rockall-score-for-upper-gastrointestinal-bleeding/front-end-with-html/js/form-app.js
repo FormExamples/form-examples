@@ -1,6 +1,6 @@
 import { detectFlaggedIssues } from './flags.js';
 import { calculateRockallGrade } from './grader.js';
-import { comorbidityLabel, diagnosisLabel, emptyAssessment, endoscopyPerformedLabel, priorityLabel, riskBandClass, riskBandLabel, shockLabel, stigmataLabel } from './types.js';
+import { bandText, clinicalText, comorbidityLabel, diagnosisLabel, emptyAssessment, endoscopyPerformedLabel, priorityLabel, riskBandClass, scoreText, shockLabel, stigmataLabel } from './types.js';
 
 // Rockall Score for Upper Gastrointestinal Bleeding — bedside wizard (vanilla
 // JavaScript, no build).
@@ -611,11 +611,11 @@ function renderPointReadout(parameter) {
 function renderLiveScore() {
   const grade = calculateRockallGrade(state);
   const badge =
-    `<span class="risk-badge ${riskBandClass(grade.riskBand)}">${esc(riskBandLabel(grade.riskBand))}</span>`;
-  const full = grade.fullRockallScore !== null
-    ? ` &nbsp;·&nbsp; <strong>Full ${grade.fullRockallScore} of 11</strong>`
+    `<span class="risk-badge ${riskBandClass(grade.riskBand)}">${esc(bandText(grade))}</span>`;
+  const full = grade.endoscopyDone
+    ? ` &nbsp;·&nbsp; <strong>Full: ${esc(scoreText(grade))}</strong>`
     : ` <span class="muted">(full score pending endoscopy)</span>`;
-  return `<strong>Clinical ${grade.clinicalRockallScore} of 7</strong>${full} ${badge}`;
+  return `<strong>Clinical: ${esc(clinicalText(grade))}</strong>${full} ${badge}`;
 }
 
 function refreshLiveScore() {
@@ -747,7 +747,7 @@ function renderReport() {
   if (!out) return;
 
   const {
-    clinicalRockallScore, fullRockallScore, riskBand, endoscopyDone,
+    riskBand, endoscopyDone, provisional,
     flaggedIssues, timestamp
   } = lastResult;
 
@@ -765,16 +765,19 @@ function renderReport() {
       </ul>
     `;
 
+  const provisionalNote = provisional
+    ? '<p>Some scored items are unanswered, so the score and risk band may be higher.</p>'
+    : '';
   const guidance = {
     low: `<p>This is a <strong>low-risk</strong> Rockall assessment — low risk of rebleeding and death. Where the full score is low (<= 2), consider early discharge with outpatient follow-up per local policy. A low score does not exclude significant bleeding; reassess if the patient deteriorates.</p>`,
     intermediate: `<p>This is an <strong>intermediate-risk</strong> Rockall assessment. Admit for observation, monitor for rebleeding, and obtain senior / gastroenterology review.</p>`,
     high: `<p>This is a <strong>high-risk</strong> Rockall assessment — high risk of rebleeding and death. Admit, monitor closely, and arrange endoscopic therapy, transfusion, and surgical or interventional-radiology input as indicated.</p>`,
     'clinical-only': `<p>Only the <strong>pre-endoscopy (clinical) Rockall score</strong> is available (endoscopy not yet performed). NICE recommends the Glasgow-Blatchford score for the first, pre-endoscopy decision. Arrange endoscopy and recompute the full score; escalate now if the patient is shocked or clinically unstable.</p>`
-  }[riskBand];
+  }[riskBand] || '<p>Not available until every scored item is answered.</p>';
 
   const fullBannerValue = endoscopyDone
-    ? `${fullRockallScore} of 11 <span class="muted">(clinical ${clinicalRockallScore} of 7)</span>`
-    : `Clinical ${clinicalRockallScore} of 7 <span class="muted">(full score pending endoscopy)</span>`;
+    ? `${esc(scoreText(lastResult))} <span class="muted">(clinical: ${esc(clinicalText(lastResult))})</span>`
+    : `Clinical: ${esc(clinicalText(lastResult))} <span class="muted">(full score pending endoscopy)</span>`;
 
   out.innerHTML = `
     <div class="report-card">
@@ -788,7 +791,7 @@ function renderReport() {
           <span class="risk-banner-label">Rockall score</span>
           <span class="risk-banner-value">${fullBannerValue}</span>
         </div>
-        <span class="risk-badge ${riskBandClass(riskBand)}">${esc(riskBandLabel(riskBand))}</span>
+        <span class="risk-badge ${riskBandClass(riskBand)}">${esc(bandText(lastResult))}</span>
       </div>
 
       <h3>Parameters</h3>
@@ -804,7 +807,7 @@ function renderReport() {
       </table>
 
       <h3>Recommended action</h3>
-      ${guidance}
+      ${guidance}${provisionalNote}
 
       <h3>Flagged issues (${flaggedIssues.length})</h3>
       ${flagsList}
@@ -829,6 +832,10 @@ function submitForm() {
     shockPoints: grade.shockPoints,
     comorbidityPoints: grade.comorbidityPoints,
     clinicalRockallScore: grade.clinicalRockallScore,
+    minimumClinicalScore: grade.minimumClinicalScore,
+    minimumScore: grade.minimumScore,
+    complete: grade.complete,
+    provisional: grade.provisional,
     diagnosisPoints: grade.diagnosisPoints,
     stigmataPoints: grade.stigmataPoints,
     fullRockallScore: grade.fullRockallScore,

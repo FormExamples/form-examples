@@ -153,14 +153,19 @@
         "betterEarPta": 15,
         "asymmetry": 0,
         "hearingLossGrade": "normal",
+        "hearingLossProvisional": false,
         "rightHearingLossGrade": "normal",
+        "rightHearingLossProvisional": false,
         "leftHearingLossGrade": "normal",
+        "leftHearingLossProvisional": false,
         "dhiTotal": 0,
+        "dhiMinimumTotal": 0,
         "dhiAnsweredCount": 25,
         "dhiFunctional": 0,
         "dhiEmotional": 0,
         "dhiPhysical": 0,
         "dhiHandicapLevel": "no-handicap",
+        "dhiProvisional": false,
         "dhiFiredItems": [
           {
             "id": "DHI-01",
@@ -511,14 +516,19 @@
         "betterEarPta": 42,
         "asymmetry": 0,
         "hearingLossGrade": "moderate",
+        "hearingLossProvisional": false,
         "rightHearingLossGrade": "moderate",
+        "rightHearingLossProvisional": false,
         "leftHearingLossGrade": "moderate",
+        "leftHearingLossProvisional": false,
         "dhiTotal": 26,
+        "dhiMinimumTotal": 26,
         "dhiAnsweredCount": 25,
         "dhiFunctional": 0,
         "dhiEmotional": 6,
         "dhiPhysical": 20,
         "dhiHandicapLevel": "mild",
+        "dhiProvisional": false,
         "dhiFiredItems": [
           {
             "id": "DHI-01",
@@ -876,14 +886,19 @@
         "betterEarPta": 72,
         "asymmetry": 0,
         "hearingLossGrade": "severe",
+        "hearingLossProvisional": false,
         "rightHearingLossGrade": "severe",
+        "rightHearingLossProvisional": false,
         "leftHearingLossGrade": "severe",
+        "leftHearingLossProvisional": false,
         "dhiTotal": 66,
+        "dhiMinimumTotal": 66,
         "dhiAnsweredCount": 25,
         "dhiFunctional": 20,
         "dhiEmotional": 30,
         "dhiPhysical": 16,
         "dhiHandicapLevel": "severe",
+        "dhiProvisional": false,
         "dhiFiredItems": [
           {
             "id": "DHI-01",
@@ -1104,6 +1119,388 @@
             "category": "Pure-Tone Audiometry",
             "message": "Severe hearing loss - hearing-aid candidacy review and audiology rehabilitation.",
             "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-audiogram-and-dhi",
+      "description": "One right-ear threshold and 15 DHI items are unanswered: the hearing grade is withheld, the raised left-ear grade and the DHI level already reached are shown.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": "female",
+          "assessmentDate": ""
+        },
+        "presentingSymptoms": {
+          "hearingLoss": "no",
+          "hearingLossSide": "",
+          "hearingLossOnset": "",
+          "hearingLossDurationMonths": null,
+          "tinnitus": "",
+          "tinnitusSide": "",
+          "otalgia": "",
+          "otorrhea": "",
+          "auralFullness": "",
+          "vertigo": "no",
+          "vertigoCharacter": "",
+          "vertigoEpisodeDurationSeconds": null,
+          "vertigoFrequencyPerWeek": null,
+          "imbalance": "no",
+          "falls": "",
+          "fallsLastYearCount": null,
+          "headacheMigraine": "",
+          "neurologicalSymptoms": "",
+          "otherSymptoms": ""
+        },
+        "otoscopicExamination": {
+          "rightEar": {
+            "canalStatus": "",
+            "tympanicMembrane": ""
+          },
+          "leftEar": {
+            "canalStatus": "",
+            "tympanicMembrane": ""
+          },
+          "notes": ""
+        },
+        "pureToneAudiometry": {
+          "rightEar": {
+            "airConduction": {
+              "hz500": 10,
+              "hz1000": 15,
+              "hz2000": 20,
+              "hz4000": null
+            },
+            "boneConduction": {
+              "hz500": null,
+              "hz1000": null,
+              "hz2000": null,
+              "hz4000": null
+            },
+            "pureToneAverage": null
+          },
+          "leftEar": {
+            "airConduction": {
+              "hz500": 60,
+              "hz1000": 60,
+              "hz2000": 60,
+              "hz4000": 60
+            },
+            "boneConduction": {
+              "hz500": null,
+              "hz1000": null,
+              "hz2000": null,
+              "hz4000": null
+            },
+            "pureToneAverage": null
+          },
+          "betterEarPureToneAverage": null,
+          "asymmetryDb": null,
+          "audiometryNotes": ""
+        },
+        "speechAudiometry": {
+          "rightSrtDb": null,
+          "leftSrtDb": null,
+          "rightWordRecognitionPercent": null,
+          "leftWordRecognitionPercent": null,
+          "speechAudiometryNotes": ""
+        },
+        "tympanometryAcousticReflexes": {
+          "rightTympanogram": "",
+          "leftTympanogram": "",
+          "rightAcousticReflexes": "",
+          "leftAcousticReflexes": "",
+          "notes": ""
+        },
+        "vestibularScreening": {
+          "headImpulseTest": "",
+          "dixHallpike": "",
+          "rombergTest": "",
+          "tandemGait": "",
+          "nystagmus": "",
+          "fukudaSteppingTest": "",
+          "notes": ""
+        },
+        "dizzinessHandicapInventory": {
+          "q1": "yes",
+          "q2": "yes",
+          "q3": "yes",
+          "q4": "yes",
+          "q5": "yes",
+          "q6": "yes",
+          "q7": "yes",
+          "q8": "yes",
+          "q9": "yes",
+          "q10": "yes",
+          "q11": "",
+          "q12": "",
+          "q13": "",
+          "q14": "",
+          "q15": "",
+          "q16": "",
+          "q17": "",
+          "q18": "",
+          "q19": "",
+          "q20": "",
+          "q21": "",
+          "q22": "",
+          "q23": "",
+          "q24": "",
+          "q25": ""
+        },
+        "clinicalImpressionReferral": {
+          "provisionalDiagnosis": "",
+          "hearingAidCandidate": "",
+          "vestibularRehabIndicated": "",
+          "ent_referral": "",
+          "neurologyReferral": "",
+          "imagingRequested": "",
+          "followUpWeeks": null,
+          "additionalNotes": ""
+        }
+      },
+      "expected": {
+        "rightPta": null,
+        "leftPta": 60,
+        "betterEarPta": null,
+        "asymmetry": 45,
+        "hearingLossGrade": "",
+        "hearingLossProvisional": false,
+        "rightHearingLossGrade": "",
+        "rightHearingLossProvisional": false,
+        "leftHearingLossGrade": "moderately-severe",
+        "leftHearingLossProvisional": false,
+        "dhiTotal": null,
+        "dhiMinimumTotal": 40,
+        "dhiAnsweredCount": 10,
+        "dhiFunctional": null,
+        "dhiEmotional": null,
+        "dhiPhysical": null,
+        "dhiHandicapLevel": "moderate",
+        "dhiProvisional": true,
+        "dhiFiredItems": [
+          {
+            "id": "DHI-01",
+            "num": 1,
+            "subscale": "P",
+            "text": "Does looking up increase your problem?",
+            "answer": "yes",
+            "score": 4
+          },
+          {
+            "id": "DHI-02",
+            "num": 2,
+            "subscale": "E",
+            "text": "Because of your problem, do you feel frustrated?",
+            "answer": "yes",
+            "score": 4
+          },
+          {
+            "id": "DHI-03",
+            "num": 3,
+            "subscale": "F",
+            "text": "Because of your problem, do you restrict your travel for business or recreation?",
+            "answer": "yes",
+            "score": 4
+          },
+          {
+            "id": "DHI-04",
+            "num": 4,
+            "subscale": "P",
+            "text": "Does walking down the aisle of a supermarket increase your problem?",
+            "answer": "yes",
+            "score": 4
+          },
+          {
+            "id": "DHI-05",
+            "num": 5,
+            "subscale": "F",
+            "text": "Because of your problem, do you have difficulty getting into or out of bed?",
+            "answer": "yes",
+            "score": 4
+          },
+          {
+            "id": "DHI-06",
+            "num": 6,
+            "subscale": "F",
+            "text": "Does your problem significantly restrict your participation in social activities such as going out to dinner, going to the movies, dancing, or to parties?",
+            "answer": "yes",
+            "score": 4
+          },
+          {
+            "id": "DHI-07",
+            "num": 7,
+            "subscale": "F",
+            "text": "Because of your problem, do you have difficulty reading?",
+            "answer": "yes",
+            "score": 4
+          },
+          {
+            "id": "DHI-08",
+            "num": 8,
+            "subscale": "P",
+            "text": "Does performing more ambitious activities like sports, dancing, household chores such as sweeping or putting dishes away increase your problem?",
+            "answer": "yes",
+            "score": 4
+          },
+          {
+            "id": "DHI-09",
+            "num": 9,
+            "subscale": "E",
+            "text": "Because of your problem, are you afraid to leave your home without having someone accompany you?",
+            "answer": "yes",
+            "score": 4
+          },
+          {
+            "id": "DHI-10",
+            "num": 10,
+            "subscale": "E",
+            "text": "Because of your problem, have you been embarrassed in front of others?",
+            "answer": "yes",
+            "score": 4
+          },
+          {
+            "id": "DHI-11",
+            "num": 11,
+            "subscale": "P",
+            "text": "Do quick movements of your head increase your problem?",
+            "answer": "",
+            "score": 0
+          },
+          {
+            "id": "DHI-12",
+            "num": 12,
+            "subscale": "F",
+            "text": "Because of your problem, do you avoid heights?",
+            "answer": "",
+            "score": 0
+          },
+          {
+            "id": "DHI-13",
+            "num": 13,
+            "subscale": "P",
+            "text": "Does turning over in bed increase your problem?",
+            "answer": "",
+            "score": 0
+          },
+          {
+            "id": "DHI-14",
+            "num": 14,
+            "subscale": "F",
+            "text": "Because of your problem, is it difficult for you to do strenuous housework or yardwork?",
+            "answer": "",
+            "score": 0
+          },
+          {
+            "id": "DHI-15",
+            "num": 15,
+            "subscale": "E",
+            "text": "Because of your problem, are you afraid people may think you are intoxicated?",
+            "answer": "",
+            "score": 0
+          },
+          {
+            "id": "DHI-16",
+            "num": 16,
+            "subscale": "F",
+            "text": "Because of your problem, is it difficult for you to go for a walk by yourself?",
+            "answer": "",
+            "score": 0
+          },
+          {
+            "id": "DHI-17",
+            "num": 17,
+            "subscale": "P",
+            "text": "Does walking down a sidewalk increase your problem?",
+            "answer": "",
+            "score": 0
+          },
+          {
+            "id": "DHI-18",
+            "num": 18,
+            "subscale": "E",
+            "text": "Because of your problem, is it difficult for you to concentrate?",
+            "answer": "",
+            "score": 0
+          },
+          {
+            "id": "DHI-19",
+            "num": 19,
+            "subscale": "F",
+            "text": "Because of your problem, is it difficult for you to walk around your house in the dark?",
+            "answer": "",
+            "score": 0
+          },
+          {
+            "id": "DHI-20",
+            "num": 20,
+            "subscale": "E",
+            "text": "Because of your problem, are you afraid to stay home alone?",
+            "answer": "",
+            "score": 0
+          },
+          {
+            "id": "DHI-21",
+            "num": 21,
+            "subscale": "E",
+            "text": "Because of your problem, do you feel handicapped?",
+            "answer": "",
+            "score": 0
+          },
+          {
+            "id": "DHI-22",
+            "num": 22,
+            "subscale": "E",
+            "text": "Has the problem placed stress on your relationships with family or friends?",
+            "answer": "",
+            "score": 0
+          },
+          {
+            "id": "DHI-23",
+            "num": 23,
+            "subscale": "E",
+            "text": "Because of your problem, are you depressed?",
+            "answer": "",
+            "score": 0
+          },
+          {
+            "id": "DHI-24",
+            "num": 24,
+            "subscale": "F",
+            "text": "Does your problem interfere with your job or household responsibilities?",
+            "answer": "",
+            "score": 0
+          },
+          {
+            "id": "DHI-25",
+            "num": 25,
+            "subscale": "P",
+            "text": "Does bending over increase your problem?",
+            "answer": "",
+            "score": 0
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-PTA-001",
+            "category": "Pure-Tone Audiometry",
+            "message": "Inter-aural asymmetry 45 dB - retrocochlear pathology screen (MRI IAM) recommended.",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-DHI-002",
+            "category": "DHI",
+            "message": "DHI at least 40/100 - moderate perceived handicap; consider vestibular rehabilitation.",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Completeness",
+            "message": "Assessment incomplete - not answered: 1 of 4 air-conduction thresholds, right ear; 15 of 25 DHI items.",
+            "priority": "low"
           }
         ]
       }

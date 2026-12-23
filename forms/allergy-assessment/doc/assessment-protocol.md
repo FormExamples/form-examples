@@ -82,7 +82,7 @@ For each episode, capture:
 
 The engine produces:
 
-- A severity category (Low/Moderate/High/Critical).
+- A severity category (mild/moderate/severe).
 - A list of flagged issues with referral and prescribing recommendations.
 - A printable PDF allergy action plan.
 

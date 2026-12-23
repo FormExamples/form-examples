@@ -22,7 +22,7 @@
  * @typedef {'under-2s' | '2-3s' | '3-4s' | 'over-4s' | ''} CapillaryRefill
  * @typedef {'alert' | 'voice' | 'pain' | 'unresponsive' | ''} Consciousness
  * @typedef {'yes' | 'no' | ''} YesNo
- * @typedef {'routine' | 'low' | 'medium' | 'high'} EscalationBand
+ * @typedef {'routine' | 'low' | 'medium' | 'high' | ''} EscalationBand - '' while the band is withheld because observations are missing
  * @typedef {'high' | 'medium' | 'low'} Priority
  */
 
@@ -130,7 +130,7 @@
 /**
  * @typedef {Object} GradingResult
  * @property {Subscores} subscores
- * @property {number} aggregateScore
+ * @property {number | null} aggregateScore - null while the band is withheld; a lower bound when `complete` is false
  * @property {0|1|2|3} maxParameterScore
  * @property {boolean} singleParameterTrigger
  * @property {EscalationBand} escalationBand
@@ -191,8 +191,23 @@ function escalationBandLabel(band) {
     case 'low': return 'Low escalation';
     case 'medium': return 'Medium escalation';
     case 'high': return 'High escalation';
-    default: return '';
+    default: return 'Incomplete';
   }
+}
+
+/** Total for display. While items are unanswered it is a lower bound, not a result. */
+function totalLabel(total, complete) {
+  if (total === null || total === undefined) return '—';
+  return complete ? String(total) : `At least ${total}`;
+}
+
+/** Band for display, marked provisional while items are unanswered. */
+function gradedBandLabel(band, complete) {
+  const label = escalationBandLabel(band);
+  if (band === '' || complete) return label;
+  return band === 'high'
+    ? `${label} (provisional)`
+    : `At least ${label.charAt(0).toLowerCase()}${label.slice(1)} (provisional)`;
 }
 
 /** CSS class hint for the escalation-band badge (reuses the shared risk palette). */
@@ -312,4 +327,4 @@ function priorityLabel(priority) {
   }
 }
 
-export { emptyAssessment, escalationBandLabel, escalationBandClass, ageBandLabel, clinicianRoleLabel, careSettingLabel, respiratoryEffortLabel, supplementalOxygenLabel, capillaryRefillLabel, consciousnessLabel, sexLabel, yesNoLabel, priorityLabel };
+export { emptyAssessment, totalLabel, gradedBandLabel, escalationBandLabel, escalationBandClass, ageBandLabel, clinicianRoleLabel, careSettingLabel, respiratoryEffortLabel, supplementalOxygenLabel, capillaryRefillLabel, consciousnessLabel, sexLabel, yesNoLabel, priorityLabel };

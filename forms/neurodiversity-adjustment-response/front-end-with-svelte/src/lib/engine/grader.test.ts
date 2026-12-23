@@ -228,3 +228,27 @@ describe('Neurodiversity adjustment response — four-axis grading engine', () =
     expect(priorities).toEqual(sorted);
   });
 });
+
+describe('unanswered overall decision', () => {
+  const undecided = (): NeurodiversityAdjustmentResponse => ({
+    ...createDeclinedNoRationaleResponse(),
+    overallDecision: ''
+  });
+
+  it('does not judge the legal risk, the follow-up or the recommendation', () => {
+    const g = calculateGrade(undecided());
+    expect(g.legalRiskBand).toBe('');
+    expect(g.followUpUrgency).toBe('');
+    expect(g.targetTimeframe).toBe('');
+    expect(g.recommendation).toBe('');
+    expect(g.flags.some((f) => f.flagId === 'F-NO-DECISION-001')).toBe(true);
+  });
+
+  it('still escalates, with a provisional legal risk', () => {
+    const g = calculateGrade({ ...undecided(), escalated: true });
+    expect(g.legalRiskBand).toBe('caution');
+    expect(g.provisional).toBe(true);
+    expect(g.followUpUrgency).toBe('escalation-needed');
+    expect(g.recommendation).toBe('escalate-to-hr');
+  });
+});

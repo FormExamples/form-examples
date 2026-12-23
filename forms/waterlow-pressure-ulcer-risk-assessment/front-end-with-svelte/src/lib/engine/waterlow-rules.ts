@@ -3,10 +3,9 @@ import type { CategoryDef } from './types';
 /**
  * Declarative Waterlow scoring rules.
  *
- * The Waterlow score is a summed weighted score: each core category maps its
- * single selected option to points; the sex-and-age category adds the sex
- * points plus the age-band points; each special-risk group maps its highest
- * applicable option to points. This file holds the per-category point maps and
+ * The Waterlow score is a summed weighted score. Each category adds the points
+ * of its chosen options; in four categories several options can apply.
+ * Malnutrition screening adds its own score. This file holds the per-category point maps and
  * the category metadata used by `waterlow-grader.ts` to build the
  * contributing-categories breakdown. The point maps mirror spec §4 and the
  * `waterlow_pressure_ulcer_risk_assessment_grade_rule` SQL table.
@@ -61,7 +60,18 @@ export const POINT_MAPS: Record<string, Record<string, number>> = {
     'on-table-over-2h': 5,
     'on-table-over-6h': 8
   },
-  medication: { none: 0, 'high-dose-steroids-cytotoxics-anti-inflammatory': 4 }
+  medication: { none: 0, 'high-dose-steroids-cytotoxics-anti-inflammatory': 4 },
+  // Malnutrition screening tool, sections A to C of the card. "Unsure" in A scores 2;
+  // "yes" in A scores by the amount in B.
+  recentWeightLoss: { no: 0, yes: 0, unsure: 2 },
+  weightLossAmount: {
+    '0-5-to-5-kg': 1,
+    '5-to-10-kg': 2,
+    '10-to-15-kg': 3,
+    'over-15-kg': 4,
+    unsure: 2
+  },
+  eatingPoorly: { no: 0, yes: 1 }
 };
 
 /**
@@ -72,6 +82,51 @@ export function pointsFor(map: string, value: string): number {
   const table = POINT_MAPS[map];
   if (!table) return 0;
   return Object.prototype.hasOwnProperty.call(table, value) ? table[value] : 0;
+}
+
+/**
+ * Categories where several options can apply to one patient. The published card says
+ * "more than 1 score/category can be used".
+ */
+export const MULTIPLE_CHOICE_FIELDS: string[] = [
+  'skinType',
+  'mobility',
+  'tissueMalnutrition',
+  'majorSurgeryTrauma'
+];
+
+// An option that is part of a larger one in the same category does not score twice.
+const INCLUDED_IN: Record<string, string> = {
+  'on-table-over-2h': 'on-table-over-6h',
+  'single-organ-failure': 'multiple-organ-failure'
+};
+
+/** The chosen options of a category as a list. A single choice may be a plain string. */
+export function chosenOptions(value: unknown): string[] {
+  const list = Array.isArray(value) ? value : [value];
+  return list.filter((v) => typeof v === 'string' && v !== '');
+}
+
+/** The chosen options that score, without any that a larger one includes. */
+export function scoredOptions(map: string, value: unknown): string[] {
+  const chosen = chosenOptions(value);
+  return chosen.filter((v) => pointsFor(map, v) > 0 && !chosen.includes(INCLUDED_IN[v]));
+}
+
+/**
+ * Tick or untick one option of a multiple-choice category. A 0-point option such as
+ * "None" cannot be true alongside a scored one, so ticking either clears the other.
+ */
+export function toggleOption(
+  map: string,
+  current: unknown,
+  value: string,
+  checked: boolean
+): string[] {
+  const others = chosenOptions(current).filter((v) => v !== value);
+  if (!checked) return others;
+  if (pointsFor(map, value) === 0) return [value];
+  return [...others.filter((v) => pointsFor(map, v) > 0), value];
 }
 
 // Ordered category definitions. Sex and age live in the identification section

@@ -7,10 +7,10 @@
   import Alert from '#lib/components/ui/Alert.svelte';
   import { Button, Panel } from '@lilydesignsystem/svelte-headless';
   import {
-    AUDIT_C_BAND_LABELS,
     PARQ_CLEARANCE_LABELS,
-    RECOMMENDATION_LABELS,
-    RISK_BAND_LABELS
+    auditCDisplay,
+    recommendationDisplay,
+    riskBandDisplay
   } from '#lib/engine/grader.js';
   import { titleCase } from '#lib/engine/utils.js';
   import { questionnaireStore } from '#lib/stores/questionnaire.svelte.js';
@@ -76,18 +76,17 @@
     </Alert>
   {:else if result.finalRiskBand !== result.computedRiskBand}
     <Alert type="warning" class="mt-4" heading="Assessor override">
-      Computed risk band was {titleCase(result.computedRiskBand)}; the assessor recorded
-      {titleCase(result.finalRiskBand)}. Reason: {result.overrideReason || 'not stated'}. The safety
-      flags below are unaffected by the override.
+      Computed risk band was {riskBandDisplay(result, result.computedRiskBand)}; the assessor
+      recorded
+      {riskBandDisplay(result, result.finalRiskBand)}. Reason: {result.overrideReason ||
+        'not stated'}. The safety flags below are unaffected by the override.
     </Alert>
   {/if}
 
   <Panel label="Overall result" class="mt-6">
     <p class="text-lg font-semibold">
-      {result.isPaediatric
-        ? 'Not scored — paediatric'
-        : RISK_BAND_LABELS[result.finalRiskBand || 'low']}
-      — {RECOMMENDATION_LABELS[result.finalRecommendation || 'clear-to-proceed']}
+      {riskBandDisplay(result, result.finalRiskBand)}
+      — {recommendationDisplay(result.finalRecommendation)}
     </p>
   </Panel>
 
@@ -98,8 +97,7 @@
 
   <h2 class="mt-8 text-lg font-semibold">AUDIT-C — Alcohol Use Screen</h2>
   <p class="mt-2">
-    {result.auditCScore === null ? 'Not completed' : `${result.auditCScore} / 12`}
-    {result.auditCBand ? `— ${AUDIT_C_BAND_LABELS[result.auditCBand]}` : ''}
+    {auditCDisplay(result)}
   </p>
 
   <h2 class="mt-8 text-lg font-semibold">Fired rules</h2>

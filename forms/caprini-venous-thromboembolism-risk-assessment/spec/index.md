@@ -80,8 +80,8 @@ capriniScore = ageBandPoints
              + sum(5 for each fired 5-point factor)
 
 riskBand =
-  capriniScore <= 1 ? 'very-low' :
-  capriniScore == 2 ? 'low'      :
+  capriniScore == 0 ? 'very-low' :
+  capriniScore <= 2 ? 'low'      :
   capriniScore <= 4 ? 'moderate' :
                       'high'
 
@@ -94,14 +94,25 @@ recommendedProphylaxis =
 
 - When `highBleedingRisk == 'yes'`, any pharmacological recommendation is
   downgraded to `mechanical` and a contraindication flag is raised (see §5).
-- A factor answered `''` (unanswered) contributes 0 points and raises a
-  data-completeness flag; the total may understate risk.
+- **Source.** The bands and their prophylaxis are those of the ACCP 2012
+  guideline for non-orthopaedic surgical patients (Gould MK *et al.* *Chest*
+  2012;141(2 Suppl):e227S–e277S): 0 very low, 1–2 low, 3–4 moderate, 5 or more
+  high. Worked case: age 61–74 (2), major open surgery (2), malignancy (2) and
+  obesity (1) = 7, high risk.
+- **Unanswered items** ([`/spec/incomplete-assessment`](../../../spec/incomplete-assessment/index.md)).
+  An unanswered factor scores 0. That gives `minimumScore`, the least severe
+  result still possible. `capriniScore` is `null` until the age band and all 36
+  factors are answered. If `minimumScore` is still very low or low, `riskBand`
+  and the recommendation are withheld (`''`, shown "Incomplete"). At 3 or more
+  the band is shown and `provisional` is true ("at least").
+- No pharmacological prophylaxis is recommended while `highBleedingRisk` is
+  unanswered: `recommendedProphylaxis` is `''` and the report asks for the answer.
 
 ## 5. Flagged issues (red flags)
 
 Emitted independently of the total, each with a priority:
 
-- **High VTE risk** (high) — `capriniScore >= 5`: pharmacological prophylaxis
+- **High VTE risk** (high) — 5 points or more: pharmacological prophylaxis
   plus mechanical prophylaxis indicated; consider extended duration.
 - **Bleeding-risk contraindication** (high) — `highBleedingRisk == 'yes'` while
   risk band is moderate or high: substitute mechanical prophylaxis for
@@ -111,7 +122,7 @@ Emitted independently of the total, each with a priority:
 - **Known thrombophilia** (medium) — any 3-point thrombophilia factor fired:
   consider haematology input.
 - **Incomplete assessment** (low) — any risk-factor or bleeding-risk input
-  unanswered: score may understate risk; re-assess.
+  unanswered: the band is withheld or may understate risk; re-assess.
 
 ## 6. Inputs and outputs
 
@@ -124,10 +135,13 @@ and time fields default to `null`.
 ```ts
 {
   factorPoints: FactorPoints[];   // each fired factor with its weight
-  capriniScore: number;           // 0..40+
-  riskBand: 'very-low' | 'low' | 'moderate' | 'high';
+  capriniScore: number | null;    // 0..40+; null until every scored item is answered
+  minimumScore: number;           // unanswered items counted as 0
+  complete: boolean;
+  provisional: boolean;           // incomplete, already moderate or high
+  riskBand: '' | 'very-low' | 'low' | 'moderate' | 'high';
   recommendedProphylaxis:
-    'early-ambulation' | 'mechanical'
+    '' | 'early-ambulation' | 'mechanical'
     | 'pharmacological-or-mechanical' | 'pharmacological-plus-mechanical';
   firedFactors: FiredFactor[];
   flaggedIssues: FlaggedIssue[];

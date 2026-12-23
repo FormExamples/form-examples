@@ -149,6 +149,20 @@ riskLevel = 'high'     if any high-priority flag
           = 'none'     otherwise
 ```
 
+The two `incomplete` flags are not findings, so they do not set the level.
+
+**Unanswered safety questions.** One finding documents a whole domain, so a
+"complete" record can still have a blank safety question. A `none` or `low` level
+needs all seven domains documented **and** an answer to each of: suicidal
+ideation, homicidal ideation, self-harm thoughts, command hallucinations (unless
+`hallucinationsPresent` is `none`), delusions, orientation, cognitive impression,
+psychomotor activity, and mood descriptor. Until then (see
+[`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md)):
+
+- `riskLevel` is `''` instead of `none` or `low`, shown as "Incomplete";
+- a `moderate` level is shown with `provisional: true`, as "At least moderate";
+- a `high` level is shown as it is.
+
 ## 5. Flagged issues (risk flags)
 
 Emitted independently of completeness, each with a priority:
@@ -173,6 +187,8 @@ Emitted independently of completeness, each with a priority:
 - **Low mood** (low) — `moodDescriptor == 'low'` without an ideation flag.
 - **Incomplete examination** (low) — `status == 'partial'`: one or more domains
   outstanding.
+- **Safety questions not answered** (moderate, `F-INCOMPLETE-002`) — names the
+  unanswered questions listed in §4.
 
 ## 6. Inputs and outputs
 
@@ -185,7 +201,8 @@ and time fields default to `null`.
 ```ts
 assess(mse: MseAssessment): {
   status: 'complete' | 'partial';
-  riskLevel: 'none' | 'low' | 'moderate' | 'high';
+  riskLevel: 'none' | 'low' | 'moderate' | 'high' | ''; // '' = withheld, §4
+  provisional: boolean;             // the level could still rise
   completenessPercent: number;      // 0..100
   domainStatuses: DomainStatus[];   // per-domain documented flag
   firedRules: FiredRule[];

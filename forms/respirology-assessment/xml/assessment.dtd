@@ -1,4 +1,4 @@
-<!ELEMENT assessment (id,created_at,updated_at,deleted_at,patient_id,status)>
+<!ELEMENT assessment (id,created_at,updated_at,deleted_at,patient_id,status,fev1,fvc,fev1_fvc_ratio,dlco,tlc,oxygen_saturation,osa_screen_snoring,osa_screen_tired,osa_screen_observed_apnoea,osa_screen_hypertension,osa_screen_bmi_over35,osa_screen_age50_plus,osa_screen_neck_over40cm,osa_screen_male,stop_bang_score)>
 <!ATTLIST assessment xmlns CDATA #FIXED "https://formexamples.github.io/respirology-assessment/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
@@ -6,3 +6,18 @@
 <!ELEMENT deleted_at (#PCDATA)>
 <!ELEMENT patient_id (#PCDATA)>
 <!ELEMENT status (#PCDATA)>
+<!ELEMENT fev1 (#PCDATA)>
+<!ELEMENT fvc (#PCDATA)>
+<!ELEMENT fev1_fvc_ratio (#PCDATA)>
+<!ELEMENT dlco (#PCDATA)>
+<!ELEMENT tlc (#PCDATA)>
+<!ELEMENT oxygen_saturation (#PCDATA)>
+<!ELEMENT osa_screen_snoring (#PCDATA)>
+<!ELEMENT osa_screen_tired (#PCDATA)>
+<!ELEMENT osa_screen_observed_apnoea (#PCDATA)>
+<!ELEMENT osa_screen_hypertension (#PCDATA)>
+<!ELEMENT osa_screen_bmi_over35 (#PCDATA)>
+<!ELEMENT osa_screen_age50_plus (#PCDATA)>
+<!ELEMENT osa_screen_neck_over40cm (#PCDATA)>
+<!ELEMENT osa_screen_male (#PCDATA)>
+<!ELEMENT stop_bang_score (#PCDATA)>

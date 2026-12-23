@@ -6,7 +6,7 @@ Slug: `predicting-risk-of-cardiovascular-disease-events`
 
 ## 1. Purpose
 
-AHA PREVENT risk calculator predicting 10- and 30-year risk of total cardiovascular disease (and its subtypes atherosclerotic CVD and heart failure) in patients aged 30-79 without known CVD. Incorporates kidney function and optional metabolic factors as predictors.
+AHA PREVENT risk calculator predicting 10- and 30-year risk of total cardiovascular disease (and its subtypes atherosclerotic CVD and heart failure) in patients aged 30-79 without known CVD. Incorporates kidney function as a predictor. This form calculates the base equations.
 
 Reference: [MDCalc — PREVENT](https://www.mdcalc.com/calc/10491/predicting-risk-cardiovascular-disease-events-prevent)
 
@@ -26,12 +26,45 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
   - Borderline: 5 - < 7.5 %
   - Intermediate: 7.5 - < 20 %
   - High: ≥ 20 %
+- **Method**: the published PREVENT base equations. Transformations, source, limits and
+  the published reference case are in
+  [`doc/prevent-equations.md`](../doc/prevent-equations.md).
+- **Origin of the categories**: the 2019 ACC/AHA cut-points, set for ASCVD risk. PREVENT
+  has none of its own. Both reports say so.
+- **Rounding**: percentages are rounded to one decimal place, and the category is read
+  from the rounded 10-year total CVD risk.
+
+### Limits
+
+With known CVD, or an input outside the limits in `doc/prevent-equations.md`, every
+percentage is `null` and `riskCategory` is `''`, shown as "Not calculated".
+`notApplicable` lists the reasons and `FLAG-RANGE-001` (high) names them. 30-year risk is
+`null` above age 59. Heart failure risk is `null` without a BMI from 18.5 to 39.9
+(`FLAG-INCOMPLETE-002`, low); the other outcomes do not use BMI.
+
+The full model (HbA1c, uACR) is not calculated. Selecting it raises `FLAG-MODEL-001`
+(medium).
+
+### Incomplete assessments
+
+Per [`/spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md). The
+scored items are age, sex, total cholesterol, HDL cholesterol, systolic blood pressure,
+blood pressure treatment, statin treatment, diabetes, smoking status and eGFR.
+
+- While one is unanswered, every percentage is `null` and `missingItems` names it.
+- The engine finds the lowest 10-year total CVD risk the unanswered items still allow,
+  within the limits. If that is low, `riskCategory` is `''`, shown as "Incomplete".
+  Otherwise it is shown with `provisional: true`, as "At least …".
+- `FLAG-INCOMPLETE-001` (medium) names the unanswered items.
+- PVT-006 (7.5-19.9%) does not fire while the category is provisional. PVT-018 (normal
+  blood pressure, no treatment) needs treatment answered "no". `FLAG-MED-001` needs
+  statin treatment answered "no".
 
 ## 4. Inputs and outputs
 
 **Inputs.** A typed assessment object whose shape mirrors the SQL schema in `sql/` (14 migration files). Unanswered text and enum fields default to `''`; unanswered numeric, date, and time fields default to `null`.
 
-**Outputs.** A grading object emitted by the engine: scoring result (per the instrument named in §3), `firedRules[]`, `additionalFlags[]`, and a clinical / administrative report. Rendered as HTML in the browser, exported as PDF via the SvelteKit endpoint, and convertible to FHIR R5 Bundle, XML, JSON, CSV, or TSV.
+**Outputs.** A grading object emitted by the engine: `riskCategory`, `provisional`, six risk percentages (total CVD, ASCVD and heart failure at 10 and 30 years), `missingItems[]`, `notApplicable[]`, `firedRules[]`, `additionalFlags[]`, and a clinical / administrative report. Rendered as HTML in the browser, exported as PDF via the SvelteKit endpoint, and convertible to FHIR R5 Bundle, XML, JSON, CSV, or TSV.
 
 ## 5. Artefacts
 

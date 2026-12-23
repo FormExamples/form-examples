@@ -59,10 +59,10 @@
     // References:
     //   - WAI-ARIA Menu Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/menu/
 
-    import { attachMenuNavigation } from "./menu-tab-stop";
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
+    import { attachMenu } from "./menu-keys";
 
     let {
         class: className = "",
@@ -82,9 +82,7 @@
 
     let menuRef: HTMLElement | undefined = $state(undefined);
 
-    $effect(() => {
-        if (menuRef) return attachMenuNavigation(menuRef, "vertical");
-    });
+    $effect(() => attachMenu(menuRef!, "vertical"));
 </script>
 
 <!-- Menu.svelte -->

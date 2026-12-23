@@ -2,6 +2,8 @@ import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 import {
   riskLevelLabel,
+  scoreText,
+  maceText,
   asaClassLabel,
   mallampatiLabel,
   bmiCategory,
@@ -36,7 +38,7 @@ export function buildPdfDocument(
     content: [
       // Title & overall risk
       {
-        text: `Overall Perioperative Risk: ${riskLevelLabel(result.overallRisk)}`,
+        text: `Overall Perioperative Risk: ${riskLevelLabel(result.overallRisk, result.provisional)}`,
         fontSize: 22,
         bold: true,
         alignment: 'center',
@@ -56,14 +58,17 @@ export function buildPdfDocument(
               ),
               field(
                 'Airway',
-                `${mallampatiLabel(result.airway.mallampatiClass)} — ${riskLevelLabel(result.airway.riskLevel)}`
+                `${mallampatiLabel(result.airway.mallampatiClass)} — ${riskLevelLabel(result.airway.riskLevel, result.airway.provisional)}`
               )
             ],
             [
-              field('RCRI (Lee Index)', `${result.rcri.score} — MACE ${result.rcri.macePercent}%`),
+              field(
+                'RCRI (Lee Index)',
+                `${scoreText(result.rcri, 6)} — ${maceText(result.rcri.macePercent)}`
+              ),
               field(
                 'STOP-BANG',
-                `${result.stopbang.score} / 8 — ${riskLevelLabel(result.stopbang.riskLevel)}`
+                `${scoreText(result.stopbang, 8)} — ${riskLevelLabel(result.stopbang.riskLevel, result.stopbang.provisional)}`
               )
             ]
           ]
@@ -104,7 +109,7 @@ export function buildPdfDocument(
               ul: result.additionalFlags.map((f) => ({
                 text: `[${f.priority.toUpperCase()}] ${f.category}: ${f.message}`,
                 color:
-                  f.priority === 'urgent' || f.priority === 'high'
+                  f.priority === 'critical' || f.priority === 'high'
                     ? '#dc2626'
                     : f.priority === 'medium'
                       ? '#d97706'

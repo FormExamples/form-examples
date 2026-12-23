@@ -6,12 +6,9 @@ import { levelScore } from './utils';
  *
  * Each of the 10 adaptive-functioning items maps a single 4-option
  * SupportLevel response to a numeric score (0-3). The total adaptive score is
- * the mean of all answered items (range 0-3). Unanswered items return 0 and
- * are excluded from the answered-count tracker.
+ * the mean of the ten items (range 0-3), once all are answered.
  *
  * Score → support requirement: 0 independent, 1 some, 2 significant, 3 full.
- * Severity is derived from the mean over the *answered* items (proportional),
- * so partial completion is still meaningful.
  */
 
 /** Build a rule that delegates to a single adaptiveFunctioning field. */

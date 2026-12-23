@@ -3,6 +3,7 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
+  import { asaGradeText } from '#lib/engine/completeness.js';
   import { asaGradeLabel, asaGradeColor, bmiCategory, calculateAge } from '#lib/engine/utils.js';
   import Badge from '#lib/components/ui/Badge.svelte';
   import { Button } from '@lilydesignsystem/svelte-headless';
@@ -70,8 +71,15 @@
   <main class="mx-16 px-4 py-6">
     <!-- ASA grade banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {asaGradeColor(result.asaGrade)}">
-      <div class="text-3xl font-bold">ASA {result.asaGrade}</div>
-      <div class="mt-1 text-lg">{asaGradeLabel(result.asaGrade)}</div>
+      <div class="text-3xl font-bold">{asaGradeText(result.asaGrade, result.provisional)}</div>
+      <div class="mt-1 text-lg">
+        {result.asaGrade === null
+          ? 'Answer the remaining questions for a grade'
+          : asaGradeLabel(result.asaGrade)}
+      </div>
+      {#if result.missingItems.length > 0}
+        <div class="mt-1 text-sm">Not answered: {result.missingItems.join(', ')}</div>
+      {/if}
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>

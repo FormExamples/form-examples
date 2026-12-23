@@ -4,7 +4,7 @@
   import {
     completenessStatusLabel,
     completenessStatusColor,
-    urgencyLabel,
+    urgencyDisplay,
     urgencyColor,
     sectionClassLabel
   } from '#lib/engine/utils.js';
@@ -100,7 +100,7 @@
           grade.urgencyClass
         )}"
       >
-        {urgencyLabel(grade.urgencyClass)}
+        {urgencyDisplay(grade)}
       </span>
       <span class="text-sm font-semibold text-base-content">
         {sectionClassLabel(grade.recommendedSectionClass)}

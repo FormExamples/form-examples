@@ -136,11 +136,9 @@ Mixed button types (the arrow handler finds all focusable elements):
 
 ## Accessibility
 
-- Tab enters the group at one available control. When that control is hidden, disabled or removed, the first available control becomes the next entry point. Adding a new control leaves the current entry point in place.
-
-- `role="toolbar"` + `aria-label` identifies the named toolbar.
+- `role="toolbar"` + `aria-label` announces the bar as a toolbar landmark.
 - Arrow / Home / End navigate between focusable descendants (wrapping).
-- Focus an action to make it the entry point for the next visit.
+- Consumers should ensure only one descendant has `tabindex="0"` at a time (roving tabindex) for WAI-ARIA conformance.
 
 References:
 

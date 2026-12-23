@@ -54,9 +54,10 @@
       document.querySelector('.error-summary')?.scrollIntoView({ behavior: 'smooth' });
       return;
     }
-    const { hearingGrade, firedRules } = calculateHearingGrade(assessment.data);
+    const { hearingGrade, provisional, firedRules } = calculateHearingGrade(assessment.data);
     assessment.result = {
       hearingGrade,
+      provisional,
       firedRules,
       additionalFlags: detectAdditionalFlags(assessment.data),
       timestamp: new Date().toISOString()

@@ -5,7 +5,7 @@
 
   function toggleConsent(event: Event) {
     const target = event.currentTarget as HTMLInputElement;
-    c.patient.consentedToDataSharing = target.checked ? 'yes' : '';
+    c.consentedToDataSharing = target.checked ? 'yes' : '';
   }
 </script>
 
@@ -14,13 +14,13 @@
     <label class="label" for="patientSignature">
       Signature (typed name as proxy for handwritten signature)
     </label>
-    <input id="patientSignature" class="text-input" bind:value={c.patient.signatureImageDataUrl} />
+    <input id="patientSignature" class="text-input" bind:value={c.patientSignature} />
   </div>
   <label class="flex items-center gap-2">
     <input
       type="checkbox"
       class="checkbox"
-      checked={c.patient.consentedToDataSharing === 'yes'}
+      checked={c.consentedToDataSharing === 'yes'}
       onchange={toggleConsent}
     />
     I consent to onward sharing of this certificate data with destination health authorities.

@@ -5,7 +5,7 @@
     score,
     type = 'Performance'
   }: {
-    score: number;
+    score: number | null;
     type?: 'Performance' | 'Satisfaction';
   } = $props();
 

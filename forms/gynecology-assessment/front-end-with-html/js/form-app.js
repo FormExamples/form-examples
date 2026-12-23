@@ -1,7 +1,7 @@
 import { detectAdditionalFlags } from './flagged-issues.js';
 import { calculateSymptomScore } from './symptom-grader.js';
 import { symptomDefinitions, symptomResponseOptions } from './symptom-rules.js';
-import { calculateAge, emptyAssessment, menopausalStatusLabel, severityCategory, severityClass } from './types.js';
+import { calculateAge, emptyAssessment, categoryText, menopausalStatusLabel, scoreText, severityClass } from './types.js';
 
 // Gynecology Assessment - patient wizard (vanilla JavaScript, no build).
 //
@@ -1095,7 +1095,7 @@ function renderReport() {
   const out = document.getElementById('report');
   if (!out) return;
 
-  const { symptomScore, symptomCategory, firedRules, additionalFlags, timestamp } = lastResult;
+  const { symptomScore, partialScore, symptomCategory, provisional, firedRules, additionalFlags, timestamp } = lastResult;
 
   const flagsList = additionalFlags.length === 0
     ? `<p class="muted">No additional flags raised.</p>`
@@ -1148,10 +1148,10 @@ function renderReport() {
 
       <h3>Symptom Severity Score</h3>
       <p class="score-summary">
-        <span class="score-badge ${severityClass(symptomScore)}">${symptomScore} / 30</span>
-        <span class="severity-level">${esc(symptomCategory)}</span>
+        <span class="score-badge ${severityClass(symptomCategory)}">${esc(scoreText(symptomScore, partialScore))}</span>
+        <span class="severity-level">${esc(categoryText(symptomCategory, provisional))}</span>
       </p>
-      <p class="muted">Composite of menstrual pain, flow, pelvic pain, abnormal bleeding, vaginal discharge, urinary symptoms, and quality-of-life impact.</p>
+      <p class="muted">Sum of six ratings: menstrual pain, flow, pelvic pain, abnormal bleeding, vaginal discharge, and urinary symptoms. The score and its bands belong to this form; they are not a published instrument.</p>
 
       <h3>Symptoms scored</h3>
       ${firedTable}
@@ -1172,12 +1172,11 @@ function renderReport() {
 function submitForm() {
   const errs = validateForm();
   if (errs.length > 0) return;
-  const { symptomScore, symptomCategoryLabel, firedRules } = calculateSymptomScore(state);
+  const { symptomCategoryLabel, ...grade } = calculateSymptomScore(state);
   const additionalFlags = detectAdditionalFlags(state);
   lastResult = {
-    symptomScore,
+    ...grade,
     symptomCategory: symptomCategoryLabel,
-    firedRules,
     additionalFlags,
     timestamp: new Date().toISOString()
   };

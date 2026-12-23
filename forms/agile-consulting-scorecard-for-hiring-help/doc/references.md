@@ -63,8 +63,8 @@
   per scorecard item.
 - [`./scoring-protocol.md`](./scoring-protocol.md) — engine algorithm,
   band table, flag triggers.
-- [`./api-reference.md`](./api-reference.md) — HTTP endpoints and
-  request/response shapes.
+- [`../openapi/combined/openapi.yaml`](../openapi/combined/openapi.yaml) — the HTTP
+  contract.
 - [`./running.md`](./running.md) — how to run each subcomponent.
 - [`../seed.md`](../seed.md) — original design seed, preserved verbatim.
 - [`../index.md`](../index.md) — form overview.

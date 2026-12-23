@@ -8,8 +8,7 @@ Rev.1 software classification.
 
 To estimate the 10-year probability of myocardial infarction or coronary
 heart disease death in adults aged 30–79 years without prior CHD or
-diabetes, as described by Wilson et al. (Circulation 1998;97(18):1837-1847)
-and the ATP III point-system simplification. The output is a risk
+diabetes, as described by the ATP III equation (Circulation 2002;106(25):3143-3421). The output is a risk
 percentage and risk band to support clinical decision-making about lipid-
 and blood-pressure-lowering therapy.
 
@@ -23,7 +22,8 @@ cardiovascular-disease risk assessment.
 Per MDCG 2019-11 Rev.1 Rule 11, software that provides information to
 drive treatment decisions is **Class IIa**. The calculator output may
 influence statin prescribing per ATP III, so the implementation must be
-verified against published point tables.
+verified against the published equation. ATP III's point tables round
+each input into bands, so they agree only approximately.
 
 ## Hazard analysis
 
@@ -32,13 +32,14 @@ verified against published point tables.
 | Unit-conversion error (mg/dL ↔ mmol/L) | Possible / serious miscalculation | Input fields show units; conversion factor 38.67 documented; tests cover boundary values |
 | Use outside intended population (age <30 or >79, prior CHD, diabetes) | Possible / model invalid | Eligibility checks at step 1 and step 6; warning displayed for out-of-range age; diabetes flag short-circuits to "Framingham not applicable; use SCORE2-Diabetes" |
 | Stale risk-factor data (cholesterol >12 months) | Common / under- or over-estimate | Data-capture step asks for measurement date; result page warns if data > 12 months old |
-| Operator confuses Wilson "Hard CHD" with D'Agostino "Total CVD" or PCE | Possible / over- or under-treatment | Form title and PDF report clearly identify the equation; cite Wilson 1998 explicitly |
+| Operator confuses "hard CHD" with D'Agostino "Total CVD" or PCE | Possible / over- or under-treatment | Form title and PDF report clearly identify the equation; cite ATP III explicitly |
+| Percentage shown from an incomplete assessment | Possible / false reassurance | No percentage until all seven items are answered; the category is "Incomplete", or "At least" the category already reached |
 | Patient acted on raw % without clinical interpretation | Possible / over- or under-treatment | Output is delivered to clinician; PDF report has interpretation guidance and lists CG181 / 2018 ACC/AHA recommended thresholds |
-| Race/ethnicity miscalibration | Common in non-white populations | Result page footnote acknowledges the Wilson 1998 cohort demographics and recommends QRISK3 in the UK |
+| Race/ethnicity miscalibration | Common in non-white populations | Result page footnote acknowledges the Framingham cohort demographics and recommends QRISK3 in the UK |
 
 ## Limitations communicated to operator
 
-- Wilson 1998 cohort was 94 % white US adults from Massachusetts; risk may
+- The Framingham cohorts were mostly white US adults from Massachusetts; risk may
   be over- or under-estimated in other populations.
 - The model does not include family history of premature CVD, eGFR,
   inflammatory markers, ethnicity, or CKD.
@@ -63,8 +64,8 @@ Operators in the UK should report performance issues via MHRA Yellow Card:
 
 ## References
 
-- Wilson PWF et al. *Prediction of coronary heart disease using risk
-  factor categories.* Circulation 1998;97(18):1837-1847. PMID: 9603539.
+- NCEP Expert Panel. *ATP III final report.* Circulation
+  2002;106(25):3143-3421.
 - MDCG 2019-11 Rev.1.
   <https://health.ec.europa.eu/document/download/b45335c5-1679-4c71-a91c-fc7a4d37f12b_en>
 - MHRA *Software and AI as a Medical Device.*

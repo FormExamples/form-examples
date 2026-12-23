@@ -138,8 +138,8 @@ function renderRow(row) {
       <td class="data-table-td"><span class="band-badge parq-${esc(row.parqPlusClearance)}">${esc(row.parqPlusClearance ? PARQ_CLEARANCE_LABELS[row.parqPlusClearance] : '—')}</span></td>
       <td class="data-table-td">${row.auditCScore === null ? '<span class="muted">—</span>' : `${esc(row.auditCScore)} / 12`}</td>
       <td class="data-table-td">${row.auditCBand ? esc(titleCase(row.auditCBand)) : '<span class="muted">—</span>'}</td>
-      <td class="data-table-td"><span class="band-badge band-${esc(row.riskBand)}">${esc(row.riskBand ? titleCase(row.riskBand) : 'Paediatric')}</span></td>
-      <td class="data-table-td"><span class="band-badge rec-${esc(row.recommendation)}">${esc(RECOMMENDATION_LABELS[row.recommendation] || titleCase(row.recommendation))}</span></td>
+      <td class="data-table-td"><span class="band-badge band-${esc(row.riskBand)}">${esc(row.riskBand ? titleCase(row.riskBand) : row.recommendation ? 'Paediatric' : 'Incomplete')}</span></td>
+      <td class="data-table-td"><span class="band-badge rec-${esc(row.recommendation)}">${esc(RECOMMENDATION_LABELS[row.recommendation] || 'Incomplete')}</span></td>
       <td class="data-table-td">${flags}</td>
       <td class="data-table-td">${esc(row.assessor)}</td>
     </tr>

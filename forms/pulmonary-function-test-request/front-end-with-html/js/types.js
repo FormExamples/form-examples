@@ -50,7 +50,8 @@ function emptyRequest() {
       recentRespiratoryInfection: false,
       recentMiOrEyeAbdominalSurgery: false,
       suspectedActiveTuberculosis: false,
-      haemoptysis: false
+      haemoptysis: false,
+      screenComplete: false
     },
     triage: {
       urgency: '',

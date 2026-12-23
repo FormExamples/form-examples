@@ -4,47 +4,25 @@ A headless input for an International Bank Account Number (IBAN). Format: Up to 
 
 ## What it is
 
-A Svelte 5 component that renders a native `<input type="text">` pre-configured with `autocomplete="off"` as a hint to the browser.
+A Svelte 5 component that renders a native `<input type="text">` pre-configured with `autocomplete="off"` to protect the sensitive identifier.
 
 ## What it does
 
 - Renders `<input class="iban-input ..." type="text">`.
 - Sets `aria-label={label}` for screen reader name.
-- Sets `autocomplete="off"` to request that the browser skip autofill.
+- Sets `autocomplete="off"` to prevent browser autofill.
 - Binds the `value` prop with `bind:value` via `$bindable`.
 - Reflects `required` and `disabled` states on the input.
 
 ## When to use it
 
 - Forms collecting an IBAN.
-- Use a visible label or supply a translated `label`. The component accepts free text and leaves validation to the form.
+- Administrative, clinical, or national-id workflows.
 
 ## When not to use it
 
 - For read-only display, use `IbanView`.
-- For ordinary text entry, use `TextInput`.
-
-## Svelte usage
-
-A form reset clears the input and its binding by default. Cancelling the reset preserves edits.
-
-```svelte
-<script lang="ts">
-  import IbanInput from "./IbanInput.svelte";
-  let iban = $state("");
-</script>
-
-<form>
-  <label
-    >IBAN<IbanInput
-      name="iban"
-      bind:value={iban}
-      required
-    /></label
-  >
-  <button type="reset">Reset</button>
-</form>
-```
+- For other countries, use the matching country-specific input.
 
 ## Headless
 

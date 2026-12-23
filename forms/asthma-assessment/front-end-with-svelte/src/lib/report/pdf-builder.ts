@@ -30,14 +30,14 @@ export function buildPdfDocument(
     content: [
       // Title & ACT Score
       {
-        text: `ACT Score: ${result.actScore}`,
+        text: `ACT Score: ${result.actScore ?? 'No total'}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: controlLevelLabel(result.controlLevel),
+        text: controlLevelLabel(result.controlLevel, result.provisional),
         fontSize: 14,
         alignment: 'center',
         color: '#4b5563',

@@ -11,6 +11,7 @@ import { LOW, HIGH, SEVERE_HIGH, SEVERE_LOW } from './calcium-rules';
  *   - Hypercalcaemia (medium)           — correctedCalcium > 2.60
  *   - Hypocalcaemia (medium)            — correctedCalcium < 2.20
  *   - Incomplete data (low)             — total calcium or albumin missing
+ *   - Uncorrected calcium (high)        — albumin missing, total calcium >= 3.0 or < 1.9
  *
  * Rows mirror the `corrected_calcium_calculator_grade_flag` SQL table
  * (flag_id, category, priority, description, suggested_action).
@@ -27,6 +28,18 @@ export function detectFlaggedIssues(
 
   // ─── Incomplete data (LOW) ──────────────────────────────────
   if (correctedCalcium === null) {
+    // An extreme total calcium must not wait for the albumin.
+    if (totalCalcium !== null && (totalCalcium >= SEVERE_HIGH || totalCalcium < SEVERE_LOW)) {
+      flags.push({
+        id: 'F-UNCORRECTED-CALCIUM-001',
+        category: 'other',
+        priority: 'high',
+        description: `Total calcium ${totalCalcium.toFixed(2)} mmol/L, not corrected for albumin, is ${totalCalcium >= SEVERE_HIGH ? `at or above ${SEVERE_HIGH.toFixed(1)}` : `below ${SEVERE_LOW.toFixed(1)}`} mmol/L`,
+        suggestedAction:
+          'Seek urgent review. Obtain the serum albumin or a measured ionised calcium without delay.'
+      });
+    }
+
     const missing: string[] = [];
     if (totalCalcium === null) missing.push('total calcium');
     if (albumin === null) missing.push('serum albumin');

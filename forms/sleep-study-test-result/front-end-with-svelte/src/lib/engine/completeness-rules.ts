@@ -75,3 +75,34 @@ export function gradeCompleteness(r: SleepStudyResult): {
   const reportCompletenessPercent = Math.round((presentCount / sections.length) * 100);
   return { reportCompletenessPercent, firedRules };
 }
+
+/**
+ * What a normal result rests on (spec section 3). History and comparison are not on the
+ * list: a report without them is less complete, but its result still stands.
+ */
+const conclusionItems: { label: string; recorded: (r: SleepStudyResult) => boolean }[] = [
+  {
+    label: 'study adequacy',
+    recorded: (r) => r.studyAdequacy !== ''
+  },
+  {
+    label: 'apnoea-hypopnoea index',
+    recorded: (r) =>
+      r.apnoeaHypopnoeaIndex !== null ||
+      r.studyType === 'multiple-sleep-latency-test' ||
+      r.studyType === 'actigraphy'
+  },
+  {
+    label: 'findings narrative',
+    recorded: (r) => r.findingsNarrative.trim() !== ''
+  },
+  {
+    label: 'impression',
+    recorded: (r) => r.impression.trim() !== ''
+  }
+];
+
+/** Labels of the items still to be recorded before the report can support a normal result. */
+export function missingForConclusion(r: SleepStudyResult): string[] {
+  return conclusionItems.filter((item) => !item.recorded(r)).map((item) => item.label);
+}

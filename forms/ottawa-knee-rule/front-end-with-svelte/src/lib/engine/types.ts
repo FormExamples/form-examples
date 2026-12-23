@@ -16,7 +16,8 @@ export type InjuryMechanism = 'blunt-trauma' | 'twisting' | 'fall' | 'other' | '
 export type Sex = 'female' | 'male' | 'intersex' | 'unknown' | '';
 export type InjuredSide = 'left' | 'right' | '';
 export type YesNo = 'yes' | 'no' | '';
-export type Decision = 'xray-indicated' | 'xray-not-indicated';
+/** '' = withheld ("Incomplete"): an unanswered finding could still change it. */
+export type Decision = 'xray-indicated' | 'xray-not-indicated' | '';
 export type Priority = 'high' | 'medium' | 'low';
 
 /** Step 1 — assessment context. */
@@ -114,20 +115,23 @@ export interface OttawaRule {
   criterion: string;
   category: string;
   description: string;
-  /** True when the criterion is PRESENT for the supplied data. */
-  evaluate: (data: AssessmentData) => boolean;
+  /** True when the criterion is PRESENT, false when absent, null when not answered. */
+  evaluate: (data: AssessmentData) => boolean | null;
 }
 
 /** The full grading result for one assessment. */
 export interface GradingResult {
-  ageCriterion: boolean;
-  isolatedPatellarCriterion: boolean;
-  fibularHeadCriterion: boolean;
-  flexionCriterion: boolean;
-  weightBearingCriterion: boolean;
-  /** ANY-of the five criteria. */
-  xrayIndicated: boolean;
+  /** Each criterion: true = present, false = absent, null = not answered. */
+  ageCriterion: boolean | null;
+  isolatedPatellarCriterion: boolean | null;
+  fibularHeadCriterion: boolean | null;
+  flexionCriterion: boolean | null;
+  weightBearingCriterion: boolean | null;
+  /** ANY-of the five criteria; null while an unanswered finding could change it. */
+  xrayIndicated: boolean | null;
   decision: Decision;
+  /** The unanswered criterion findings, in wizard order. */
+  missingItems: string[];
   firedCriteria: FiredCriterion[];
   flaggedIssues: FlaggedIssue[];
   timestamp: string;

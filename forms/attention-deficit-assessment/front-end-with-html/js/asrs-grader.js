@@ -1,15 +1,13 @@
 import { asrsRules } from './asrs-rules.js';
-import { classifyFromTotal, countPartAShadedItems, determineSubtype, sumScores } from './types.js';
+import { classifyPartA, completeSum, countPartAShadedItems } from './types.js';
 
 // ASRS grader. Pure functions: take an `AssessmentData` object and return
-// the Part A score, Part B score, total, subscores, classification, subtype
+// the Part A score, Part B score, total, subscores, screening result
 // and the list of rules that fired.
 //
-// Classification cutoffs (mirror SvelteKit reference):
-//   Part A screener positive AND total >= 46  -> highly-likely
-//   Part A screener positive AND total >= 28  -> likely
-//   Part A screener positive OR total >= 24   -> possible
-//   else                                       -> unlikely
+// The screening result comes from Part A alone: four or more answers in the
+// shaded range (Kessler 2005, WHO ASRS v1.1). The totals are for information;
+// the instrument gives no cut-off for them and no subtype.
 
 /** Pure function: evaluate ASRS scoring against patient data. */
 function calculateASRS(data) {
@@ -21,7 +19,7 @@ function calculateASRS(data) {
     data.asrsPartA.fidgeting,
     data.asrsPartA.overlyActive
   ];
-  const partAScore = sumScores(partAScores);
+  const partAScore = completeSum(partAScores);
 
   const partBScores = [
     data.asrsPartB.carelessMistakes,
@@ -37,9 +35,9 @@ function calculateASRS(data) {
     data.asrsPartB.difficultyWaiting,
     data.asrsPartB.interruptingOthers
   ];
-  const partBScore = sumScores(partBScores);
+  const partBScore = completeSum(partBScores);
 
-  const asrsTotal = partAScore + partBScore;
+  const asrsTotal = partAScore === null || partBScore === null ? null : partAScore + partBScore;
 
   const shadedCount = countPartAShadedItems(
     data.asrsPartA.focusDifficulty,
@@ -49,12 +47,14 @@ function calculateASRS(data) {
     data.asrsPartA.fidgeting,
     data.asrsPartA.overlyActive
   );
-  const partAScreenerPositive = shadedCount >= 4;
 
-  const inattentiveSubscore = sumScores([
+  // Q1-4 and Q7-11 are the inattentive items, Q5-6 and Q12-18 the
+  // hyperactive-impulsive ones: nine each.
+  const inattentiveSubscore = completeSum([
     data.asrsPartA.focusDifficulty,
     data.asrsPartA.organizationDifficulty,
     data.asrsPartA.rememberingDifficulty,
+    data.asrsPartA.avoidingTasks,
     data.asrsPartB.carelessMistakes,
     data.asrsPartB.attentionDifficulty,
     data.asrsPartB.concentrationDifficulty,
@@ -62,8 +62,7 @@ function calculateASRS(data) {
     data.asrsPartB.distractedByNoise
   ]);
 
-  const hyperactiveImpulsiveSubscore = sumScores([
-    data.asrsPartA.avoidingTasks,
+  const hyperactiveImpulsiveSubscore = completeSum([
     data.asrsPartA.fidgeting,
     data.asrsPartA.overlyActive,
     data.asrsPartB.leavingSeat,
@@ -75,12 +74,10 @@ function calculateASRS(data) {
     data.asrsPartB.interruptingOthers
   ]);
 
-  const classification = classifyFromTotal(asrsTotal, partAScreenerPositive);
-  const subtype = determineSubtype(
-    inattentiveSubscore,
-    hyperactiveImpulsiveSubscore,
-    classification
-  );
+  const partAComplete = partAScore !== null;
+  const classification = classifyPartA(shadedCount, partAComplete);
+  const partAScreenerPositive = classification === '' ? null : shadedCount >= 4;
+  const provisional = shadedCount >= 4 && !partAComplete;
 
   const firedRules = [];
   for (const rule of asrsRules) {
@@ -89,8 +86,7 @@ function calculateASRS(data) {
         firedRules.push({
           id: rule.id,
           domain: rule.domain,
-          description: rule.description,
-          classification: rule.classification
+          description: rule.description
         });
       }
     } catch (e) {
@@ -107,7 +103,7 @@ function calculateASRS(data) {
     partAScreenerPositive,
     shadedCount,
     classification,
-    subtype,
+    provisional,
     firedRules
   };
 }

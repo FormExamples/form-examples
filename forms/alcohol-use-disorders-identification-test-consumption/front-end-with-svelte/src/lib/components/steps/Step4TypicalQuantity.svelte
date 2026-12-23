@@ -39,7 +39,7 @@
 
   <Field label="Item 2 point">
     <span class="inline-block rounded-full border px-3 py-1 text-sm font-bold {pointColor(point)}">
-      {point} of 4
+      {point === null ? 'Not answered' : `${point} of 4`}
     </span>
   </Field>
 </Fieldset>

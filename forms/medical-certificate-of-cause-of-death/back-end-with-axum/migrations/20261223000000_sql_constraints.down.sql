@@ -1,0 +1,2 @@
+ALTER TABLE "medical_certificate_of_cause_of_death_grade_flags" DROP CONSTRAINT IF EXISTS "medical_certificate_of_cause_of_death_grade_flags_cate_406b72da";
+ALTER TABLE "medical_certificate_of_cause_of_death_grade_flags" ADD CONSTRAINT "medical_certificate_of_cause_of_death_grade_flags_cate_406b72da" CHECK (category IN ( 'coroner-referral-required', 'unacceptable-sole-cause', 'missing-part-i', 'illogical-sequence', 'medical-examiner-scrutiny', 'missing-interval', 'incomplete-certifier', 'other', '' )) NOT VALID;

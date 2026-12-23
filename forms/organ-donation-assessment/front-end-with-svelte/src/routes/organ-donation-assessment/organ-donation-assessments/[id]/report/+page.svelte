@@ -6,7 +6,8 @@
   import {
     eligibilityLabel,
     eligibilityColor,
-    riskLevelLabel,
+    eligibilityDisplay,
+    riskLevelDisplay,
     riskLevelColor,
     donorTypeLabel,
     bmiCategory,
@@ -77,10 +78,10 @@
   <main class="mx-16 px-4 py-6">
     <!-- Eligibility & risk banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {eligibilityColor(result.eligibility)}">
-      <div class="text-3xl font-bold">{eligibilityLabel(result.eligibility)}</div>
+      <div class="text-3xl font-bold">{eligibilityDisplay(result)}</div>
       <div class="mt-2 flex flex-wrap justify-center gap-3 text-sm">
         <span class="rounded-full border px-3 py-1 {riskLevelColor(result.riskLevel)}">
-          {riskLevelLabel(result.riskLevel)}
+          {riskLevelDisplay(result)}
         </span>
         <span class="rounded-full border border-base-300 bg-base-100 px-3 py-1 text-base-content">
           {donorTypeLabel(data.donorTypeRegistration.donorType)}

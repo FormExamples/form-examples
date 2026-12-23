@@ -1,6 +1,13 @@
 import type { Content, TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AgileConsultingScorecardAssessment, Band, GradeResult } from '../engine/types';
 import { getRecommendedActions } from '../engine/recommendations';
+import {
+  bandShortLabel,
+  bandText,
+  finalBand,
+  recommendationCopy,
+  scoreText
+} from '../engine/utils';
 
 const ITEM_LABELS: Record<string, string> = {
   m1: 'Manifesto 1 — Individuals and interactions',
@@ -25,14 +32,8 @@ const BAND_COLOR: Record<Band, { bg: string; fg: string }> = {
   low: { bg: '#fed7d7', fg: '#742a2a' },
   borderline: { bg: '#fefcbf', fg: '#744210' },
   medium: { bg: '#bee3f8', fg: '#2a4365' },
-  high: { bg: '#c6f6d5', fg: '#22543d' }
-};
-
-const RECOMMENDATION_COPY: Record<Band, string> = {
-  low: "Don't hire agile help yet — focus on internal operations first.",
-  borderline: 'Borderline — do your agile homework first; revisit in ~3 months.',
-  medium: 'Do your agile homework first; revisit the scorecard in ~3 months.',
-  high: 'Likely ready — trial an engagement and review in ~3 months.'
+  high: { bg: '#c6f6d5', fg: '#22543d' },
+  '': { bg: '#e2e8f0', fg: '#1a202c' }
 };
 
 function answerLabel(done: boolean | null): string {
@@ -46,6 +47,7 @@ export function buildPdfDocument(
   grade: GradeResult
 ): TDocumentDefinitions {
   const band = BAND_COLOR[grade.computedBand];
+  const final = finalBand(data, grade);
   const allKeys = [
     'm1',
     'm2',
@@ -158,7 +160,11 @@ export function buildPdfDocument(
         columns: [
           {
             stack: [
-              { text: `${grade.scoreTotal} / 16`, fontSize: 28, bold: true },
+              {
+                text: `${scoreText(grade.scoreTotal, grade.missingItems)} / 16`,
+                fontSize: 28,
+                bold: true
+              },
               { text: 'Total score', fontSize: 9, color: '#4a5568' }
             ],
             width: 'auto'
@@ -166,13 +172,26 @@ export function buildPdfDocument(
           {
             stack: [
               {
-                text: grade.computedBand.toUpperCase(),
+                text: bandText(grade.computedBand, grade.provisional).toUpperCase(),
                 bold: true,
                 fontSize: 14,
                 color: band.fg,
                 background: band.bg
               },
-              { text: RECOMMENDATION_COPY[grade.computedBand], fontSize: 10, margin: [0, 4, 0, 0] }
+              {
+                text: recommendationCopy(grade.computedBand, grade.recommendation),
+                fontSize: 10,
+                margin: [0, 4, 0, 0]
+              },
+              ...(final === grade.computedBand
+                ? []
+                : [
+                    {
+                      text: `Final band, set by ${data.signoff.signedBy}: ${bandShortLabel(final)}. Reason: ${data.signoff.overrideReason}`,
+                      fontSize: 10,
+                      margin: [0, 4, 0, 0] as [number, number, number, number]
+                    }
+                  ])
             ],
             margin: [16, 4, 0, 0]
           }

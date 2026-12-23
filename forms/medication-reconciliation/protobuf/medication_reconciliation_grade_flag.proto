@@ -14,7 +14,8 @@ enum MedicationReconciliationGradeFlagCategoryEnum {
   CATEGORY_THERAPEUTIC_DUPLICATION = 5;  // therapeutic-duplication
   CATEGORY_UNINTENTIONAL_DISCREPANCY_OUTSTANDING = 6;  // unintentional-discrepancy-outstanding
   CATEGORY_ALLERGY_STATUS_NOT_DOCUMENTED = 7;  // allergy-status-not-documented
-  CATEGORY_OTHER = 8;  // other
+  CATEGORY_INCOMPLETE = 8;  // incomplete
+  CATEGORY_OTHER = 9;  // other
 }
 
 enum MedicationReconciliationGradeFlagPriorityEnum {

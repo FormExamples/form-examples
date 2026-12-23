@@ -1,5 +1,6 @@
 import { detectFlags } from './flags.js';
 import { noAllergenAppropriatenessRule, scoreAppropriateness, scoreCompleteness, scoreTriage, scoreValiditySafety } from './rules.js';
+import { screenBand, unansweredFlag, unansweredQuestions } from './unanswered.js';
 
 // Four-axis grader for the Allergy Skin Test Request.
 //
@@ -59,13 +60,18 @@ function calculateGrade(data) {
   const noAllergen = noAllergenAppropriatenessRule(data.test);
   if (noAllergen) {
     firedRules.push(noAllergen);
-    appropriatenessScore = Math.min(appropriatenessScore, 2);
-    appropriatenessBand = 'usually-not-appropriate';
+    // With no indication or test type there is no score to lower.
+    if (appropriatenessScore !== null) {
+      appropriatenessScore = Math.min(appropriatenessScore, 2);
+      appropriatenessBand = 'usually-not-appropriate';
+    }
   }
 
   // Axis B — validity and safety.
   const validity = scoreValiditySafety(data);
-  for (const r of validity.firedRules) firedRules.push(r);
+  const missing = unansweredQuestions(data);
+  const screen = screenBand(validity.band, validity.firedRules, missing);
+  for (const r of screen.firedRules) firedRules.push(r);
 
   // Axis C — completeness.
   const completeness = scoreCompleteness(data);
@@ -75,18 +81,25 @@ function calculateGrade(data) {
   const triage = scoreTriage(data);
   for (const r of triage.firedRules) firedRules.push(r);
 
-  const recommendation = deriveRecommendation(
+  const derived = deriveRecommendation(
     appropriatenessBand,
-    validity.band,
+    screen.band,
     completeness.percent
   );
+  // An unanswered question is the referrer's to answer, so nothing open is accepted.
+  const open = screen.band === '' && missing.length > 0;
+  const unscored = appropriatenessBand === '';
+  const recommendation =
+    derived === 'accept' && (open || screen.provisional || unscored) ? 'query-referrer' : derived;
 
   const flags = detectFlags(data);
+  if (missing.length > 0) flags.push(unansweredFlag(missing));
 
   return {
     appropriatenessScore,
     appropriatenessBand,
-    validitySafetyBand: validity.band,
+    validitySafetyBand: screen.band,
+    provisional: screen.provisional,
     completenessPercent: completeness.percent,
     triageTier: triage.tier,
     targetTimeframe: triage.targetTimeframe,

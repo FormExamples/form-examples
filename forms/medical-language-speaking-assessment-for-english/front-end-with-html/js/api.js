@@ -17,7 +17,7 @@ const CANDIDATES_PATH = '/api/medical-language-speaking-assessment-for-english/d
  * any network error or non-2xx response so the caller can fall back to
  * sample data and surface a user-visible notice.
  *
- * @returns {Promise<import('./types.js').CandidateRow[]>}
+ * @returns {Promise<import('./dashboard-types.js').CandidateRow[]>}
  */
 async function fetchCandidates() {
   const res = await fetch(`${API_BASE}${CANDIDATES_PATH}`);
@@ -26,7 +26,7 @@ async function fetchCandidates() {
       `Failed to fetch candidates: ${res.status} ${res.statusText}`
     );
   }
-  /** @type {import('./types.js').DashboardCandidatesResponse} */
+  /** @type {import('./dashboard-types.js').DashboardCandidatesResponse} */
   const data = await res.json();
   return data.items || [];
 }

@@ -36,8 +36,11 @@ specialist nutrition-support-team input before feeding begins.
 ## Engine output
 
 ```
-refeedingRisk: 'none' | 'high' | 'highest'
+refeedingRisk: 'none' | 'high' | 'highest' | ''
 ```
+
+`''` (shown as "Incomplete") means a missing answer could still meet the criteria. See
+"Incomplete assessments" in [`spec/index.md`](../spec/index.md).
 
 `high` or `highest` fires the `refeeding-syndrome-risk` safety flag at high
 priority, contributes `critical` to the composite risk, and sets the step-16

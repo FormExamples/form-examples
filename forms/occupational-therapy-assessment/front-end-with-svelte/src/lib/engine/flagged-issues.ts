@@ -1,4 +1,5 @@
 import type { AssessmentData, AdditionalFlag } from './types';
+import { listedActivities, missingRatings } from './copm-rules';
 
 /**
  * Detects additional flags that should be highlighted for the occupational therapist,
@@ -200,6 +201,20 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       category: 'Productivity',
       message:
         'Patient unable to perform paid work - vocational rehabilitation referral recommended',
+      priority: 'medium'
+    });
+  }
+
+  // ─── Unrated activities ──────────────────────────────────
+  const missing = missingRatings(data);
+  if (missing.length > 0 || !listedActivities(data).some(Boolean)) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Incomplete',
+      message:
+        missing.length > 0
+          ? `COPM is incomplete — not rated: ${missing.join(', ')}.`
+          : 'COPM is incomplete — no activity has been rated.',
       priority: 'medium'
     });
   }

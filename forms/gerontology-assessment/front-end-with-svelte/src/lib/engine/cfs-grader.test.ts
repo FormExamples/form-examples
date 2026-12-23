@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { calculateCFS } from './cfs-grader';
 import { detectAdditionalFlags } from './flagged-issues';
-import { cfsRules } from './cfs-rules';
 import type { AssessmentData } from './types';
+import { cfsScoreLabel, cfsSeverityBand, cfsShortLabel } from './utils';
 
 function createFitElderly(): AssessmentData {
   return {
@@ -26,7 +26,8 @@ function createFitElderly(): AssessmentData {
       cleaningIADL: 'independent',
       shoppingIADL: 'independent',
       financesIADL: 'independent',
-      medicationManagementIADL: 'independent'
+      medicationManagementIADL: 'independent',
+      clinicalFrailtyScale: '1'
     },
     cognitiveScreen: {
       mmseScore: 28,
@@ -101,67 +102,58 @@ function createFitElderly(): AssessmentData {
   };
 }
 
-describe('CFS Grading Engine', () => {
-  it('returns CFS 1 for a very fit elderly patient', () => {
+const flagIds = (data: AssessmentData) => detectAdditionalFlags(data).map((f) => f.id);
+
+describe('Clinical Frailty Scale', () => {
+  it.each(['1', '2', '3', '4', '5', '6', '7', '8', '9'] as const)(
+    'returns the recorded score %s',
+    (score) => {
+      const data = createFitElderly();
+      data.functionalAssessment.clinicalFrailtyScale = score;
+      expect(calculateCFS(data).cfsScore).toBe(Number(score));
+    }
+  );
+
+  it('does not change with age, falls, medicines, cognition or mood', () => {
     const data = createFitElderly();
-    const result = calculateCFS(data);
-    expect(result.cfsScore).toBe(1);
-    expect(result.firedRules).toHaveLength(0);
-  });
-
-  it('returns CFS 4 for vulnerable patient with mild cognitive impairment', () => {
-    const data = createFitElderly();
-    data.cognitiveScreen.cognitiveStatus = 'mild-impairment';
-
-    const result = calculateCFS(data);
-    expect(result.cfsScore).toBe(4);
-    expect(result.firedRules.some((r) => r.id === 'CFS-008')).toBe(true);
-  });
-
-  it('returns CFS 5 for mildly frail with falls and unsteady gait', () => {
-    const data = createFitElderly();
-    data.mobilityFalls.gaitAssessment = 'unsteady';
-    data.mobilityFalls.fallHistory = 'yes';
-    data.mobilityFalls.fallsLastYear = 2;
-    data.mobilityFalls.timedUpAndGo = 16;
-
-    const result = calculateCFS(data);
-    expect(result.cfsScore).toBe(5);
-    expect(result.firedRules.length).toBeGreaterThanOrEqual(2);
-  });
-
-  it('returns CFS 6 for moderately frail with multiple comorbidities', () => {
-    const data = createFitElderly();
+    data.functionalAssessment.clinicalFrailtyScale = '3';
+    data.demographics.dateOfBirth = '1930-01-01';
     data.mobilityFalls.fallHistory = 'yes';
     data.mobilityFalls.fallsLastYear = 4;
-    data.mobilityFalls.gaitAssessment = 'unsteady';
-    data.comorbidities.diabetes = 'yes';
-    data.comorbidities.diabetesControl = 'poorly-controlled';
-    data.comorbidities.cardiovascularDisease = 'yes';
-    data.psychosocial.depressionScreen = 'moderate';
-
-    const result = calculateCFS(data);
-    expect(result.cfsScore).toBe(6);
-    expect(result.firedRules.length).toBeGreaterThanOrEqual(3);
-  });
-
-  it('returns CFS 7 for severely frail with all ADLs dependent', () => {
-    const data = createFitElderly();
-    data.functionalAssessment.bathingADL = 'dependent';
-    data.functionalAssessment.dressingADL = 'dependent';
-    data.functionalAssessment.toiletingADL = 'dependent';
-    data.functionalAssessment.transferringADL = 'dependent';
-    data.functionalAssessment.feedingADL = 'dependent';
+    data.polypharmacyReview.numberOfMedications = 12;
     data.cognitiveScreen.cognitiveStatus = 'severe-impairment';
-
-    const result = calculateCFS(data);
-    expect(result.cfsScore).toBe(7);
+    data.psychosocial.depressionScreen = 'severe';
+    data.nutrition.appetite = 'poor';
+    expect(calculateCFS(data).cfsScore).toBe(3);
+    expect(flagIds(data)).toEqual(
+      expect.arrayContaining(['FLAG-FALLS-001', 'FLAG-POLY-001', 'FLAG-PSYCH-001', 'FLAG-NUTR-005'])
+    );
   });
 
-  it('detects all rule IDs are unique', () => {
-    const ids = cfsRules.map((r) => r.id);
-    const uniqueIds = new Set(ids);
-    expect(uniqueIds.size).toBe(ids.length);
+  it('is null, not CFS 1, when it is not recorded', () => {
+    const data = createFitElderly();
+    data.functionalAssessment.clinicalFrailtyScale = '';
+    const { cfsScore, firedRules } = calculateCFS(data);
+    expect(cfsScore).toBeNull();
+    expect(firedRules).toEqual([]);
+    expect(cfsShortLabel(cfsScore)).toBe('Incomplete');
+    expect(cfsScoreLabel(cfsScore)).toBe('Clinical Frailty Scale score not recorded');
+    expect(cfsSeverityBand(cfsScore)).toBe('incomplete');
+    expect(flagIds(data)).toEqual(['FLAG-INCOMPLETE-001']);
+  });
+
+  it('flags a score below the one that fits the daily activities', () => {
+    const data = createFitElderly();
+    const activities = data.functionalAssessment;
+    activities.financesIADL = 'needs-assistance';
+    activities.clinicalFrailtyScale = '4';
+    expect(flagIds(data)).toContain('FLAG-CFS-001');
+    activities.clinicalFrailtyScale = '5';
+    expect(flagIds(data)).not.toContain('FLAG-CFS-001');
+    activities.bathingADL = 'needs-assistance';
+    expect(flagIds(data)).toContain('FLAG-CFS-001');
+    activities.clinicalFrailtyScale = '6';
+    expect(flagIds(data)).not.toContain('FLAG-CFS-001');
   });
 });
 

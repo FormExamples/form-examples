@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateGrade } from '#lib/engine/fluid-balance-grader.js';
-  import { fluidStatusLabel, fluidStatusColor, formatSignedMl } from '#lib/engine/utils.js';
+  import { fluidStatusText, fluidStatusColor, formatSignedMl } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -24,7 +24,7 @@
             grade.fluidStatus
           )}"
         >
-          {fluidStatusLabel(grade.fluidStatus)}
+          {fluidStatusText(grade.fluidStatus, grade.provisional)}
         </span>
         <strong class="text-base-content">Net balance {formatSignedMl(grade.netBalanceMl)}</strong>
         <span class="text-base-content/70">over {grade.hoursObserved} h</span>
@@ -37,7 +37,9 @@
       <div class="text-base-content/70">
         Urine output rate:
         {#if grade.urineOutputRateMlPerKgPerHour === null}
-          <span class="text-base-content/60">not computable (weight or hours missing)</span>
+          <span class="text-base-content/60">
+            not computable (weight, hours or volumes missing)
+          </span>
         {:else}
           <strong class="text-base-content">
             {grade.urineOutputRateMlPerKgPerHour.toFixed(2)} mL/kg/h

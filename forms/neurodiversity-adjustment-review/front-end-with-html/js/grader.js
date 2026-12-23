@@ -28,6 +28,8 @@ function deriveRecommendation(r, effectivenessBand, wellbeingRiskBand) {
     return 'adjust-adjustments';
   }
   if (String(r.nextReviewDate || '').trim() === '') return 'schedule-next-review';
+  // Without the worker's answers there is no reason to keep things as they are.
+  if (wellbeingRiskBand === '') return '';
   return 'maintain';
 }
 
@@ -82,6 +84,7 @@ function calculateGrade(data) {
   return {
     effectivenessBand: a.effectivenessBand,
     wellbeingRiskBand: b.wellbeingRiskBand,
+    provisional: b.provisional,
     completenessPercent: c.completenessPercent,
     nextStepUrgency: d.nextStepUrgency,
     targetTimeframe: d.targetTimeframe,

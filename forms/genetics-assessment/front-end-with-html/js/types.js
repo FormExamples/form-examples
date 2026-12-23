@@ -491,7 +491,7 @@ function riskLevelLabel(level) {
     case 'low':      return 'Low Risk';
     case 'moderate': return 'Moderate Risk';
     case 'high':     return 'High Risk';
-    default: return '';
+    default: return 'Incomplete';
   }
 }
 
@@ -535,4 +535,28 @@ function calculateAge(dob) {
   return age;
 }
 
-export { emptyFixedRelative, emptyRelative, emptyAssessment, riskLevelLabel, riskLevelClass, maxRiskLevel, calculateAge };
+/** Risk level as shown, marked "at least" while a missing answer could raise it. */
+function riskLevelDisplay(result) {
+  const label = riskLevelLabel(result.riskLevel);
+  return result.provisional ? `At least: ${label}` : label;
+}
+
+/** Manchester score as shown; a partial score is marked as a minimum. */
+function manchesterDisplay(result) {
+  return result.manchesterScore === null
+    ? `at least ${result.manchesterMinimum} (incomplete)`
+    : String(result.manchesterScore);
+}
+
+/** Bethesda criteria met as shown; a partial count is marked as a minimum. */
+function bethesdaDisplay(result) {
+  return result.bethesdaMet === null
+    ? `at least ${result.bethesdaMinimum} / 5 (incomplete)`
+    : `${result.bethesdaMet} / 5`;
+}
+
+/** What the Manchester score here leaves out, because the form does not ask for it. */
+const MANCHESTER_NOTE =
+  'Leaves out breast cancer from 50, and ovarian and prostate cancer from 60: the full score can be higher.';
+
+export { riskLevelDisplay, manchesterDisplay, bethesdaDisplay, MANCHESTER_NOTE, emptyFixedRelative, emptyRelative, emptyAssessment, riskLevelLabel, riskLevelClass, maxRiskLevel, calculateAge };

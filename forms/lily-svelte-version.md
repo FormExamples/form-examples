@@ -50,7 +50,7 @@ picker family's own (larger) pnpm migration.
 | Repository       | `lilydesignsystem/lily-design-system` (subdir `lily-design-system-svelte-headless` — the git subdirectory name is unchanged by the npm scope move) |
 | Pinned commit    | `91880e7f9f`                                                            |
 | npm package depended on | `@lilydesignsystem/svelte-headless` `^0.1.0` |
-| Date pinned      | 2026-12-20                                                              |
+| Date pinned      | 2026-12-22                                                              |
 | Snapshot         | [`lily-svelte-spec/`](lily-svelte-spec/) — one subdirectory per component |
 
 This pin is the contract our forms build against, and remains the

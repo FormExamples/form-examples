@@ -1,39 +1,69 @@
-// Estimated-blood-loss (EBL) banding rules. Mirrors the SvelteKit
-// `src/lib/engine/blood-loss-rules.ts`. Pure functions.
-//
-// Bands (from the form's index.md):
-//   minimal  ≤ 100   mL
-//   mild     101-500 mL
-//   moderate 501-1500 mL
-//   severe   1501-3000 mL
-//   massive  > 3000 mL
+import { classifyBloodLoss } from './utils.js';
 
-/** Classify an EBL value (mL) into a band; null → 'minimal'. */
-function classifyBloodLoss(ml) {
-  const v = Number(ml);
-  if (ml === null || ml === undefined || Number.isNaN(v)) return 'minimal';
-  if (v <= 100) return 'minimal';
-  if (v <= 500) return 'mild';
-  if (v <= 1500) return 'moderate';
-  if (v <= 3000) return 'severe';
-  return 'massive';
+const BAND_RISK = {
+  minimal: 'routine',
+  mild: 'routine',
+  moderate: 'complicated',
+  severe: 'high-risk',
+  massive: 'critical'
+};
+
+/** Units of any blood product given, or blood recorded in the anaesthetic fluids. */
+export function wasTransfused(d) {
+  const s = d.safety;
+  return [
+    s.transfusionPrbcUnits,
+    s.transfusionFfpUnits,
+    s.transfusionPlateletsUnits,
+    s.transfusionCryoUnits,
+    d.anaesthesia.bloodMl
+  ].some((n) => (n ?? 0) > 0);
 }
 
-/**
- * Surface the EBL band as a fired rule (when EBL has been entered).
- * The band itself drives the composite risk via `eblToCompositeRisk`.
- */
-function applyBloodLossRules(data) {
-  const ml = data.safety.estimatedBloodLossMl;
-  if (ml === null || ml === undefined) return [];
+/** Four or more red cell units, or the massive haemorrhage protocol. */
+export function isMassiveTransfusion(d) {
+  return (
+    (d.safety.transfusionPrbcUnits ?? 0) >= 4 ||
+    d.safety.massiveHaemorrhageProtocolActivated === 'yes'
+  );
+}
+
+/** Blood loss over 500 mL, and any transfusion. */
+export function applyBloodLossRules(d) {
+  const fired = [];
+  const ml = d.safety.estimatedBloodLossMl;
   const band = classifyBloodLoss(ml);
-  return [{
-    ruleId: `R-EBL-${band}`,
-    instrument: 'blood-loss',
-    grade: band,
-    category: 'haemorrhage',
-    description: `Estimated blood loss ${ml} mL — band: ${band}`
-  }];
+  if (band !== '' && BAND_RISK[band] !== 'routine') {
+    fired.push({
+      ruleId: `R-EBL-${band}`,
+      instrument: 'blood-loss',
+      grade: band,
+      band: BAND_RISK[band],
+      category: 'haemorrhage',
+      description: `Estimated blood loss ${ml} mL (${band})`
+    });
+  }
+  if (isMassiveTransfusion(d)) {
+    fired.push({
+      ruleId: 'R-TRANSFUSION-massive',
+      instrument: 'transfusion',
+      grade: 'massive',
+      band: 'high-risk',
+      category: 'transfusion',
+      description:
+        d.safety.massiveHaemorrhageProtocolActivated === 'yes'
+          ? 'Massive haemorrhage protocol activated'
+          : `${d.safety.transfusionPrbcUnits} units of red cells transfused (4 or more)`
+    });
+  } else if (wasTransfused(d)) {
+    fired.push({
+      ruleId: 'R-TRANSFUSION-required',
+      instrument: 'transfusion',
+      grade: 'required',
+      band: 'high-risk',
+      category: 'transfusion',
+      description: 'Blood products transfused'
+    });
+  }
+  return fired;
 }
-
-export { classifyBloodLoss, applyBloodLossRules };

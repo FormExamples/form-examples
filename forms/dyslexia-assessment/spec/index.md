@@ -29,6 +29,15 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
   - Moderate: Below average, consistent pattern of difficulty
   - Severe: Significantly below average, pervasive impact
 
+The severity is that of the lowest of the nine standard scores.
+
+**Incomplete assessments.** Per [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md), an unanswered item is not a normal answer. A score
+that is not entered has severity `''`. "No dyslexia" needs all nine scores, because it
+means that all scores are within normal limits; until then the overall severity is `''`,
+shown as "Incomplete". A mild or moderate severity is given at once and marked "at least"
+(`provisional`) while a score is missing. The low-priority flag `FLAG-INCOMPLETE-001`
+names the missing scores.
+
 ## 4. Inputs and outputs
 
 **Inputs.** A typed assessment object whose shape mirrors the SQL schema in `sql/` (9 migration files). Unanswered text and enum fields default to `''`; unanswered numeric, date, and time fields default to `null`.

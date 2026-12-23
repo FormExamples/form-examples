@@ -263,6 +263,7 @@ CREATE TABLE sleep_study_test_request.sleep_study_test_request (
     witnessed_apnoeas BOOLEAN NOT NULL DEFAULT FALSE,
     occupational_driver BOOLEAN NOT NULL DEFAULT FALSE,
     cardiovascular_disease BOOLEAN NOT NULL DEFAULT FALSE,
+    screen_complete BOOLEAN NOT NULL DEFAULT FALSE,
 
     -- Requester / triage
     urgency VARCHAR(15) NOT NULL DEFAULT 'routine'
@@ -328,6 +329,8 @@ COMMENT ON COLUMN sleep_study_test_request.sleep_study_test_request.occupational
     'Whether the patient is an occupational / vocational driver (DVLA relevance).';
 COMMENT ON COLUMN sleep_study_test_request.sleep_study_test_request.cardiovascular_disease IS
     'Whether the patient has established cardiovascular disease.';
+COMMENT ON COLUMN sleep_study_test_request.sleep_study_test_request.screen_complete IS
+    'Every question behind the priority band was asked; unticked ones do not apply.';
 COMMENT ON COLUMN sleep_study_test_request.sleep_study_test_request.urgency IS
     'Requested triage urgency: routine, urgent.';
 COMMENT ON COLUMN sleep_study_test_request.sleep_study_test_request.supervising_consultant IS

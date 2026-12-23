@@ -307,21 +307,21 @@ describe('Flagged Issues', () => {
     const flags = detectFlaggedIssues(d);
     const fired = flags.find((f) => f.id === 'FLAG-INF-001');
     expect(fired).toBeDefined();
-    expect(fired?.priority).toBe('urgent');
+    expect(fired?.priority).toBe('critical');
   });
 
   it('flags critically low SpO2 as urgent', () => {
     const d = minimalCompleteAssessment();
     d.assessment.vitalSigns.oxygenSaturation = 85;
     const flags = detectFlaggedIssues(d);
-    expect(flags.some((f) => f.id === 'FLAG-VIT-SPO2' && f.priority === 'urgent')).toBe(true);
+    expect(flags.some((f) => f.id === 'FLAG-VIT-SPO2' && f.priority === 'critical')).toBe(true);
   });
 
   it('flags GCS <= 8 as urgent', () => {
     const d = minimalCompleteAssessment();
     d.assessment.vitalSigns.glasgowComaScale = 7;
     const flags = detectFlaggedIssues(d);
-    expect(flags.some((f) => f.id === 'FLAG-VIT-GCS' && f.priority === 'urgent')).toBe(true);
+    expect(flags.some((f) => f.id === 'FLAG-VIT-GCS' && f.priority === 'critical')).toBe(true);
   });
 
   it('flags hypotension as high', () => {
@@ -366,7 +366,7 @@ describe('Flagged Issues', () => {
     expect(flags.some((f) => f.id === 'FLAG-MODE' && f.priority === 'low')).toBe(true);
   });
 
-  it('sorts flags by priority (urgent > high > medium > low)', () => {
+  it('sorts flags by priority (critical > high > medium > low)', () => {
     const d = minimalCompleteAssessment();
     d.recommendations.precautions.highlyInfectiousDisease = true;
     d.recommendations.precautions.aspirationRisk = true;
@@ -374,7 +374,7 @@ describe('Flagged Issues', () => {
     d.facilityAndTransport.modeOfTransfer = 'air';
     d.assessment.vitalSigns.systolicBloodPressure = 80;
     const flags = detectFlaggedIssues(d);
-    const order = { urgent: 0, high: 1, medium: 2, low: 3 } as const;
+    const order = { critical: 0, high: 1, medium: 2, low: 3 } as const;
     const priorities = flags.map((f) => f.priority);
     const sorted = [...priorities].sort((a, b) => order[a] - order[b]);
     expect(priorities).toEqual(sorted);

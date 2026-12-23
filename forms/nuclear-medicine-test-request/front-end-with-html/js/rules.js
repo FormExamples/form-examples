@@ -42,13 +42,13 @@ const INDICATION_SCAN_MAP = {
 function scoreAppropriateness(indication, scanType) {
   if (!indication || !scanType) {
     return {
-      score: 5,
-      band: 'may-be-appropriate',
+      score: null,
+      band: '',
       firedRule: {
         ruleId: 'R-APPROP-UNSPECIFIED',
         axis: 'appropriateness',
         category: indication || 'unspecified',
-        description: 'Indication or scan type not yet specified — provisional appropriateness.'
+        description: 'Indication or scan type not yet specified — appropriateness not scored.'
       }
     };
   }

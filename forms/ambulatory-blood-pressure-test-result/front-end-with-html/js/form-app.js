@@ -621,6 +621,7 @@ function renderLiveGrade() {
   const badge = (label, cls) =>
     `<span class="risk-badge ${cls}">${esc(label)}</span>`;
   return `
+    ${incompleteNotice(g)}
     <div class="score-grid">
       <div class="score-card">
         <span class="score-label">Axis A — Classification</span>
@@ -780,6 +781,13 @@ function axisRowsHtml(g) {
   `;
 }
 
+/** Shown above the grade while the report is incomplete. */
+function incompleteNotice(g) {
+  const flag = g.flags.find((f) => f.flagId === 'F-INCOMPLETE-REPORT-001');
+  if (!flag) return '';
+  return `<div class="alert" data-type="warning"><p>${esc(flag.description)} Any result shown is provisional ("at least").</p></div>`;
+}
+
 function renderReport() {
   if (!lastResult) return;
   const out = document.getElementById('report');
@@ -809,7 +817,7 @@ function renderReport() {
       </ul>
     `;
 
-  const bannerClass = resultClassificationClass(g.resultClassification) || 'risk-medium';
+  const bannerClass = resultClassificationClass(g.resultClassification) || 'risk-moderate';
 
   out.innerHTML = `
     <div class="report-card">
@@ -826,13 +834,14 @@ function renderReport() {
         <span class="risk-badge ${followUpUrgencyClass(g.followUpUrgency)}">${esc(followUpUrgencyLabel(g.followUpUrgency))}</span>
       </div>
 
+      ${incompleteNotice(g)}
       <h3>Four-axis interpretation grade</h3>
       ${axisRowsHtml(g)}
 
       <h3>Recommendation</h3>
       <p>
         <strong>${esc(recommendationLabel(g.recommendation))}</strong>
-        (target timeframe: ${esc(g.targetTimeframe)}) — ${esc(g.recommendedAction)}
+        (target timeframe: ${esc(g.targetTimeframe || 'Incomplete')}) — ${esc(g.recommendedAction || 'Incomplete: record the missing items first.')}
       </p>
 
       <h3>Safety flags (${g.flags.length})</h3>

@@ -13,7 +13,7 @@ const sampleAssessments = [
     patientName: 'Osei, Baby',
     careSetting: 'postnatal-ward',
     ageHours: 30,
-    totalSerumBilirubinUmolL: 120,
+    totalSerumBilirubinUmolL: 90,
     riskZone: 'low',
     aboveExchange: false,
     assessedAt: '2026-06-24'
@@ -57,7 +57,7 @@ const sampleAssessments = [
     patientName: 'Fletcher, Baby',
     careSetting: 'postnatal-ward',
     ageHours: 84,
-    totalSerumBilirubinUmolL: 310,
+    totalSerumBilirubinUmolL: 270,
     riskZone: 'high-intermediate',
     aboveExchange: false,
     assessedAt: '2026-06-27'

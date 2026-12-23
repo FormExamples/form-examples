@@ -8,21 +8,74 @@
 
 import { describe, expect, it } from 'vitest';
 import { createDefaultAssessment } from './defaults';
-import { calculateHerniaEvaluation } from './grader';
+import { calculateHerniaEvaluation, redFlagDisplay, urgencyDisplay } from './grader';
 import type { HerniaDiagnosticEvaluation } from './types';
 
 function blank(): HerniaDiagnosticEvaluation {
   return createDefaultAssessment();
 }
 
-describe('empty evaluation', () => {
-  it('scores routine and raises nothing', () => {
-    const r = calculateHerniaEvaluation(blank());
+const RED_FLAGS = [
+  'redFlagSeverePain',
+  'redFlagVomiting',
+  'redFlagFever',
+  'redFlagAbsoluteConstipation',
+  'redFlagErythemaOrDiscolouration',
+  'redFlagPreviouslyReducibleNowIrreducible',
+  'redFlagTachycardia'
+] as const;
+
+/** Every answer the urgency band needs, with a reassuring picture. */
+function screened(): HerniaDiagnosticEvaluation {
+  const d = blank();
+  for (const key of RED_FLAGS) d.redFlags[key] = 'no';
+  d.reducibility.reducibilityStatus = 'reducible';
+  d.history.painScore0To10 = 0;
+  d.classification.ehsSizeGrade = '1';
+  return d;
+}
+
+describe('incomplete evaluation', () => {
+  it('grades routine only when every needed answer is given', () => {
+    const r = calculateHerniaEvaluation(screened());
     expect(r.computedUrgency).toBe('routine');
-    expect(r.finalUrgency).toBe('routine');
-    expect(r.anyRedFlag).toBe(false);
     expect(r.recommendation).toBe('watchful-waiting');
-    expect(r.flags).toHaveLength(0);
+    expect(redFlagDisplay(r)).toBe('No');
+  });
+
+  it.each(RED_FLAGS)('withholds routine while %s is unanswered', (key) => {
+    const d = screened();
+    d.redFlags[key] = '';
+    const r = calculateHerniaEvaluation(d);
+    expect(r.computedUrgency).toBe('');
+    expect(r.recommendation).toBe('');
+    expect(redFlagDisplay(r)).toBe('Incomplete');
+    expect(r.flags.map((f) => f.flagId)).toContain('F-INCOMPLETE-001');
+  });
+
+  it('keeps an urgent band and marks it as provisional', () => {
+    const d = screened();
+    d.reducibility.reducibilityStatus = 'irreducible';
+    expect(calculateHerniaEvaluation(d).provisional).toBe(false);
+    d.redFlags.redFlagVomiting = '';
+    const r = calculateHerniaEvaluation(d);
+    expect(r.computedUrgency).toBe('urgent');
+    expect(urgencyDisplay(r, r.finalUrgency)).toBe('At least: Urgent');
+    expect(r.flags[0].description).toBe(
+      'The hernia is irreducible and the red-flag screen is incomplete.'
+    );
+  });
+});
+
+describe('empty evaluation', () => {
+  it('withholds the band and names what is missing', () => {
+    const r = calculateHerniaEvaluation(blank());
+    expect(r.computedUrgency).toBe('');
+    expect(r.finalUrgency).toBe('');
+    expect(r.anyRedFlag).toBe(false);
+    expect(r.recommendation).toBe('');
+    expect(r.flags.map((f) => f.flagId)).toEqual(['F-INCOMPLETE-001']);
+    expect(r.flags[0].description.length).toBeLessThanOrEqual(500);
   });
 });
 
@@ -113,8 +166,7 @@ describe('soon band — symptomatic reducible hernia or EHS grade 3', () => {
     [4, 'routine'], // inclusive: pain score of exactly 4 does not escalate
     [5, 'soon'] // > 4 escalates
   ])('pain score %s -> %s', (pain, expected) => {
-    const a = blank();
-    a.reducibility.reducibilityStatus = 'reducible';
+    const a = screened();
     a.history.painScore0To10 = pain;
     expect(calculateHerniaEvaluation(a).computedUrgency).toBe(expected);
   });
@@ -124,15 +176,13 @@ describe('soon band — symptomatic reducible hernia or EHS grade 3', () => {
     ['2', 'routine'],
     ['3', 'soon']
   ] as const)('EHS size grade %s -> %s', (grade, expected) => {
-    const a = blank();
-    a.reducibility.reducibilityStatus = 'reducible';
+    const a = screened();
     a.classification.ehsSizeGrade = grade;
     expect(calculateHerniaEvaluation(a).computedUrgency).toBe(expected);
   });
 
   it('EHS grade 3 alone escalates even with zero pain', () => {
-    const a = blank();
-    a.reducibility.reducibilityStatus = 'reducible';
+    const a = screened();
     a.history.painScore0To10 = 0;
     a.classification.ehsSizeGrade = '3';
     expect(calculateHerniaEvaluation(a).computedUrgency).toBe('soon');
@@ -163,8 +213,7 @@ describe('classification', () => {
 
 describe('clinician override', () => {
   it('overrides the final urgency and records the reason without changing the computed value', () => {
-    const a = blank();
-    a.reducibility.reducibilityStatus = 'reducible';
+    const a = screened();
     a.summary.overrideUrgency = 'urgent';
     a.summary.overrideReason = 'Clinical concern despite reassuring examination.';
     const r = calculateHerniaEvaluation(a);
@@ -174,7 +223,7 @@ describe('clinician override', () => {
   });
 
   it('does not record an override reason when the final value matches the computed value', () => {
-    const a = blank();
+    const a = screened();
     a.summary.overrideUrgency = 'routine';
     a.summary.overrideReason = 'should be ignored';
     expect(calculateHerniaEvaluation(a).overrideReason).toBe('');

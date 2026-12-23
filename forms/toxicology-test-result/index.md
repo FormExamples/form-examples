@@ -74,7 +74,8 @@ A **toxic result** — paracetamol level **above the treatment line**, or any
 `toxic_level_present` — **auto-escalates** Axis D to *critical-alert*, sets an
 urgent antidote action (start **N-acetylcysteine / NAC** for paracetamol), and
 raises the `critical-result-alert` flag regardless of the other axes. Choose the
-least-urgent band only when no rule fires.
+least-urgent band only when no rule fires
+and the report is complete ([rule](spec/index.md)).
 
 ### Interpretation fields
 

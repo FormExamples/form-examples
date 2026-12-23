@@ -95,6 +95,7 @@
       },
       "expected": {
         "riskLevel": "low",
+        "provisional": false,
         "firedRules": [],
         "additionalFlags": [
           {
@@ -203,6 +204,7 @@
       },
       "expected": {
         "riskLevel": "medium",
+        "provisional": false,
         "firedRules": [
           {
             "id": "MH-002",
@@ -369,6 +371,7 @@
       },
       "expected": {
         "riskLevel": "high",
+        "provisional": false,
         "firedRules": [
           {
             "id": "MH-001",
@@ -442,6 +445,118 @@
             "id": "FLAG-ROS-CV",
             "category": "Review of Systems",
             "message": "Cardiovascular symptoms reported - requires clinical review",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-CONTACT-001",
+            "category": "Administrative",
+            "message": "Emergency contact information missing",
+            "priority": "low"
+          },
+          {
+            "id": "FLAG-GP-001",
+            "category": "Administrative",
+            "message": "GP name not provided",
+            "priority": "low"
+          }
+        ]
+      }
+    },
+    {
+      "name": "history-questions-skipped",
+      "description": "A routine visit with no risk factor reported, but smoking, drug use and two family-history questions are blank — expect the risk level withheld, not low.",
+      "state": {
+        "personalInformation": {
+          "fullName": "",
+          "dateOfBirth": "",
+          "sex": "female",
+          "addressLine1": "",
+          "addressLine2": "",
+          "city": "",
+          "postcode": "",
+          "phone": "",
+          "email": "",
+          "emergencyContactName": "",
+          "emergencyContactPhone": "",
+          "emergencyContactRelationship": ""
+        },
+        "insuranceAndId": {
+          "insuranceProvider": "",
+          "policyNumber": "",
+          "nhsNumber": "",
+          "gpName": "",
+          "gpPracticeName": "",
+          "gpPhone": ""
+        },
+        "reasonForVisit": {
+          "primaryReason": "Routine check-up",
+          "urgencyLevel": "routine",
+          "referringProvider": "",
+          "symptomDuration": "",
+          "additionalDetails": ""
+        },
+        "medicalHistory": {
+          "chronicConditions": [],
+          "previousSurgeries": "",
+          "previousHospitalizations": "",
+          "ongoingTreatments": ""
+        },
+        "medications": [],
+        "allergies": [],
+        "familyHistory": {
+          "heartDisease": "no",
+          "heartDiseaseDetails": "",
+          "cancer": "no",
+          "cancerDetails": "",
+          "diabetes": "no",
+          "diabetesDetails": "",
+          "stroke": "",
+          "strokeDetails": "",
+          "mentalIllness": "no",
+          "mentalIllnessDetails": "",
+          "geneticConditions": "",
+          "geneticConditionsDetails": ""
+        },
+        "socialHistory": {
+          "smokingStatus": "",
+          "smokingPackYears": null,
+          "alcoholFrequency": "occasional",
+          "alcoholUnitsPerWeek": 4,
+          "drugUse": "",
+          "drugDetails": "",
+          "occupation": "teacher",
+          "exerciseFrequency": "regular",
+          "dietQuality": "good"
+        },
+        "reviewOfSystems": {
+          "constitutional": "",
+          "heent": "",
+          "cardiovascular": "",
+          "respiratory": "",
+          "gastrointestinal": "",
+          "genitourinary": "",
+          "musculoskeletal": "",
+          "neurological": "",
+          "psychiatric": "",
+          "skin": ""
+        },
+        "consentAndPreferences": {
+          "consentToTreatment": "yes",
+          "privacyAcknowledgement": "yes",
+          "communicationPreference": "email",
+          "advanceDirectives": "no",
+          "advanceDirectiveDetails": ""
+        }
+      },
+      "expected": {
+        "riskLevel": "",
+        "provisional": false,
+        "firedRules": [],
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Completeness",
+            "message": "Not yet answered: family stroke, family genetic conditions, smoking, drug use. A low risk level is not given until these are answered.",
             "priority": "medium"
           },
           {

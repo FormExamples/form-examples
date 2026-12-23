@@ -17,5 +17,5 @@
   "effectiveDateTime": "2026-04-09T10:00:00+00:00",
   "date": "2026-04-09T10:00:00+00:00",
   "description": "Qrisk3 Cardiovascular Disease Risk Score grading result",
-  "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Ten Year Risk Percent: 0.0; Risk Band: low; Heart Age: 0.0; Linear Predictor: 0.0"
+  "summary": "Ten Year Risk Percent: 0.0; Risk Band: low; Heart Age: 0.0; Linear Predictor: 0.0"
 }

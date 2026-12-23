@@ -5,12 +5,12 @@
   import { assessment } from '#lib/stores/checklist.svelte.js';
   import { ALL_ITEMS, SECTION_LABEL } from '#lib/config/items.js';
   import {
-    maturityLabel,
+    maturityText,
     maturityColor,
-    bandLabel,
+    bandText,
     bandColor,
     priorityColor,
-    pctOrDash
+    percentText
   } from '#lib/engine/utils.js';
   import { Button } from '@lilydesignsystem/svelte-headless';
 
@@ -75,9 +75,10 @@
 <main class="mx-16 px-4 py-6">
   <!-- Composite maturity banner (status / classification, not a numeric grade) -->
   <div class="mb-6 rounded-xl border-2 p-6 text-center {maturityColor(result.maturity)}">
-    <div class="text-3xl font-bold">{maturityLabel(result.maturity)}</div>
+    <div class="text-3xl font-bold">{maturityText(result.maturity, result.provisional)}</div>
     <div class="mt-2 text-sm">
-      Overall {pctOrDash(result.overallPercent)} · {result.answeredCount} of 57 items answered
+      Overall {percentText(result.overallPercent, result.missingItems.length)} · {result.answeredCount}
+      of 57 items answered
     </div>
   </div>
 
@@ -119,10 +120,15 @@
       {#each sections as s (s.key)}
         <div class="rounded-lg border p-4 text-center {bandColor(s.score.band)}">
           <div class="text-sm font-semibold">{s.label}</div>
-          <div class="mt-1 text-2xl font-bold">{pctOrDash(s.score.percent)}</div>
-          <div class="mt-1 text-xs uppercase tracking-wide">{bandLabel(s.score.band)}</div>
+          <div class="mt-1 text-2xl font-bold">
+            {percentText(s.score.percent, s.score.unansweredCount)}
+          </div>
+          <div class="mt-1 text-xs uppercase tracking-wide">
+            {bandText(s.score.band, s.score.provisional)}
+          </div>
           <div class="mt-1 text-xs opacity-80">
-            {s.score.yesCount} yes · {s.score.noCount} no · {s.score.notApplicableCount} n/a
+            {s.score.yesCount} yes · {s.score.noCount} no · {s.score.notApplicableCount} n/a · {s
+              .score.unansweredCount} blank
           </div>
         </div>
       {/each}
@@ -172,7 +178,9 @@
             <tr class="border-b border-base-200">
               <td class="py-2 pr-4 font-mono text-xs text-base-content/60">{rule.ruleId}</td>
               <td class="py-2 pr-4">{rule.section ? SECTION_LABEL[rule.section] : '—'}</td>
-              <td class="py-2 pr-4">{bandLabel(rule.band)}</td>
+              <td class="py-2 pr-4">
+                {bandText(rule.band, rule.section !== '' && result[rule.section].provisional)}
+              </td>
               <td class="py-2">{rule.description}</td>
             </tr>
           {/each}

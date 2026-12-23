@@ -47,7 +47,8 @@ A **critical finding** — severe OSA (AHI ≥ 30) with significant desaturation
 nocturnal hypoventilation — **auto-escalates** Axis D to *critical-alert*,
 triggers an urgent CPAP / ventilation review, raises the `critical-result-alert`
 flag, and notes occupational-driver (DVLA) implications, regardless of the other
-axes. Choose the least-urgent band only when no rule fires.
+axes. Choose the least-urgent band only when no rule fires
+and the report is complete ([rule](spec/index.md)).
 
 ## Conventions
 

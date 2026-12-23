@@ -4,10 +4,11 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
-    severityLabel,
+    severityText,
+    cmaiText,
+    npiText,
     severityDescription,
     severityColor,
-    npiBandLabel,
     calculateAge
   } from '#lib/engine/utils.js';
   import { Button } from '@lilydesignsystem/svelte-headless';
@@ -75,13 +76,13 @@
   </header>
 
   <main class="mx-16 px-4 py-6">
-    <!-- Severity banner -->
+    <!-- CMAI band banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {severityColor(result.severity)}">
-      <div class="text-3xl font-bold">{severityLabel(result.severity)}</div>
+      <div class="text-3xl font-bold">{severityText(result.severity, result.provisional)}</div>
       <div class="mt-2 text-sm opacity-90">{severityDescription(result.severity)}</div>
       <div class="mt-3 flex justify-center gap-6 text-sm font-semibold">
-        <span>CMAI {result.cmaiScore} / 203 ({result.cmaiAnsweredCount}/29 items)</span>
-        <span>NPI {result.npiScore} / 144 — {npiBandLabel(result.npiScore)}</span>
+        <span>{cmaiText(result)} ({result.cmaiAnsweredCount}/29 items)</span>
+        <span>{npiText(result.npiScore)} ({result.npiAnsweredCount}/12 domains)</span>
       </div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
@@ -137,7 +138,7 @@
     {/if}
 
     <!-- NPI domain breakdown -->
-    {#if result.npiPerDomain.some((dm) => dm.score > 0)}
+    {#if result.npiPerDomain.some((dm) => (dm.score ?? 0) > 0)}
       <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
         <h2 class="mb-4 text-lg font-bold text-base-content">NPI domain breakdown</h2>
         <table class="w-full text-sm">
@@ -150,7 +151,7 @@
             </tr>
           </thead>
           <tbody>
-            {#each result.npiPerDomain.filter((dm) => dm.score > 0) as dm (dm.key)}
+            {#each result.npiPerDomain.filter((dm) => (dm.score ?? 0) > 0) as dm (dm.key)}
               <tr class="border-b border-base-200">
                 <td class="py-2 pr-4">{dm.label}</td>
                 <td class="py-2 pr-4">{dm.frequency}</td>

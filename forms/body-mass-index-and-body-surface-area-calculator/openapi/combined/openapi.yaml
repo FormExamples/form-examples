@@ -1807,10 +1807,11 @@ components:
           - asian-high-risk
           - asian-increased-risk
           - incomplete
+          - incomplete-data
           - other
           - ''
           description: 'Flag category: severe-obesity, underweight, extreme-value, asian-high-risk, asian-increased-risk,
-            incomplete, or other.'
+            incomplete, incomplete-data, or other.'
         priority:
           type: string
           enum:
@@ -1869,7 +1870,10 @@ components:
           - classification
           - threshold
           - composite
-          description: 'Instrument the rule belongs to: bmi, bsa, classification, threshold, or composite.'
+          - bmi-category
+          - asian-threshold
+          description: 'Instrument the rule belongs to: bmi, bsa, classification, threshold, composite,
+            bmi-category, or asian-threshold.'
         band:
           type: string
           enum:
@@ -1879,9 +1883,11 @@ components:
           - obese-class-1
           - obese-class-2
           - obese-class-3
+          - asian-increased-risk
+          - asian-high-risk
           - ''
           description: 'BMI category band contributed by this rule: underweight, normal, overweight, obese-class-1,
-            obese-class-2, or obese-class-3.'
+            obese-class-2, obese-class-3, asian-increased-risk, or asian-high-risk.'
         category:
           type: string
           maxLength: 50

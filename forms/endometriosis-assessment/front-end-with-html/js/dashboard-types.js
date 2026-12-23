@@ -28,9 +28,8 @@
  * @property {string}    id                - UUID of the assessment record
  * @property {string}    nhsNumber         - NHS number, formatted "NNN NNN NNNN"
  * @property {string}    patientName       - "Surname, Given" display name
- * @property {number}    asrmPoints        - Revised-ASRM total points
  * @property {AsrmStage} asrmStage         - Revised-ASRM stage I-IV
- * @property {number}    ehp30Score        - EHP-30 overall score, 0-100
+ * @property {number | null} ehp30Score    - mean of the five EHP-30 domains, 0-100
  * @property {Severity}  severity          - Clinical severity band
  * @property {boolean}   fertilityConcern  - True when fertility plan flagged
  */

@@ -74,8 +74,14 @@
   <main class="mx-16 px-4 py-6">
     <!-- GAF score banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {gafScoreColor(result.gafScore)}">
-      <div class="text-3xl font-bold">GAF {result.gafScore}</div>
+      <div class="text-3xl font-bold">
+        {result.gafScore === null ? 'GAF: Incomplete' : `GAF ${result.gafScore}`}
+      </div>
       <div class="mt-1 text-lg">{gafScoreLabel(result.gafScore)}</div>
+      <div class="mt-1 text-sm">Clinician's rating. The form does not calculate it.</div>
+      {#if data.globalFunctioning.gafRationale}
+        <div class="mt-1 text-sm">{data.globalFunctioning.gafRationale}</div>
+      {/if}
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
@@ -116,14 +122,15 @@
     <!-- Fired rules -->
     {#if result.firedRules.length > 0}
       <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
-        <h2 class="mb-4 text-lg font-bold text-base-content">GAF score justification</h2>
+        <h2 class="mb-4 text-lg font-bold text-base-content">
+          Findings to weigh in the GAF rating
+        </h2>
         <table class="w-full text-sm">
           <thead>
             <tr class="border-b border-base-300 text-left text-base-content/70">
               <th class="pb-2 pr-4">Rule</th>
               <th class="pb-2 pr-4">Domain</th>
-              <th class="pb-2 pr-4">Finding</th>
-              <th class="pb-2">Impact</th>
+              <th class="pb-2">Finding</th>
             </tr>
           </thead>
           <tbody>
@@ -131,8 +138,7 @@
               <tr class="border-b border-base-200">
                 <td class="py-2 pr-4 font-mono text-xs text-base-content/60">{rule.id}</td>
                 <td class="py-2 pr-4">{rule.domain}</td>
-                <td class="py-2 pr-4">{rule.description}</td>
-                <td class="py-2 font-bold text-error">-{rule.scoreImpact}</td>
+                <td class="py-2">{rule.description}</td>
               </tr>
             {/each}
           </tbody>

@@ -4,15 +4,16 @@ A form field wrapper that pairs a visible label with a form control, optional de
 
 ## What it is
 
-`Field` labels a single control by default. Use `as="fieldset"` to label a group of related controls with a legend.
+`Field` is a headless composition primitive for labelling and describing a form control. It renders a `<div>` containing a `<label for>`, optional `<p>` description, the consumer-provided form control (passed as children), and an optional `<p role="alert">` error message. Both description and error elements are rendered only when their corresponding props are set.
 
 ## What it does
 
-- Links the label to a control through a stable ID. Use the ID passed to the child snippet or choose one with `inputId`.
-- Adds your `requiredText` or `optionalText` to the label when supplied.
-- Links the description, inline error and extra instructions in that order, referencing each ID once.
-- Shows the error as static text. Set `errorPosition="before"` to put it above the control.
-- Marks the wrapper with `data-required` and `data-invalid` when applicable.
+- Renders a wrapping `<div data-required>`.
+- Renders `<label for={fieldId}>{label}<span aria-hidden>*</span></label>`.
+- Renders an optional `<p id={descId}>{description}</p>`.
+- Renders the child control via `{@render children()}`.
+- Renders an optional `<p id={errorId} role="alert">{error}</p>`.
+- Auto-generates `fieldId`, `descId`, `errorId` via `$derived()` when `inputId` is not provided.
 
 ## When to use it
 
@@ -23,13 +24,19 @@ A form field wrapper that pairs a visible label with a form control, optional de
 ## When not to use it
 
 - When you only need a label without description or error. A plain `<label>` works.
+- For fieldset-level grouping of related controls. Use `Fieldset` instead.
 - For the error summary at the top of a form. Use `ErrorSummary`.
 
 ## How to use it
 
-Give the control the ID passed to the `children` snippet. For a composite control such as `Combobox`, pass that ID as `inputId`. Field links the control to its description and error in the browser and applies `aria-invalid` while the error is shown. Include `describedBy` and `invalid` from the snippet in server-rendered HTML for the same behavior before hydration.
-
-Use `describedBy` or `aria-describedby` for extra instructions. The default wrapper passes these IDs to the control. With `as="fieldset"` the fieldset receives them. If you give the wrapper div an explicit role, its `aria-describedby` stays on the wrapper and `describedBy` still describes the control.
+Render the control in Field's `children` snippet and give it the id Field's label points at. Field then links the rest
+itself (tasks.md P96-T46): the description and error ids go first in the control's `aria-describedby`, followed by any
+ids you put there (a character counter's), and `aria-invalid="true"` goes on it while an error is shown. This works for a
+native control and for a Lily component's inner control, such as `Combobox`'s input by its `inputId`. Field sets them in
+the browser; for server-rendered HTML that has them before any script runs, also spread `describedBy` and `invalid`, as
+the usage examples below do. Field generates the id, so do not give the control one of your own (or pass `inputId` to
+choose it). A native control works best; a Lily input component that renders its own label (`TextInput`)
+would label the control twice.
 
 ```svelte
 <script lang="ts">
@@ -80,10 +87,6 @@ name and description.
 ### 1. Required, with an error
 
 ```svelte
-<script lang="ts">
-  import Field from "./Field.svelte";
-</script>
-
 <Field
   label="Email"
   required
@@ -107,11 +110,6 @@ name and description.
 ### 2. A select
 
 ```svelte
-<script lang="ts">
-  import Field from "./Field.svelte";
-  let country = $state("gb");
-</script>
-
 <Field label="Country">
   {#snippet children(f)}
     <select
@@ -130,10 +128,6 @@ name and description.
 ### 3. A group of radios
 
 ```svelte
-<script lang="ts">
-  import Field from "./Field.svelte";
-</script>
-
 <Field
   as="fieldset"
   label="Contact by"
@@ -161,8 +155,9 @@ name and description.
 - `<label for={id}>` names the control, and the same id reaches the control through the snippet, so a click on the label
   focuses it. With `as="fieldset"` the label is the `<legend>` and names the group.
 - The description and the error describe the control through `aria-describedby` (the fieldset, for a group).
-- Errors use static text to avoid multiple interruptions when validation fails. On submit, move focus to the `ErrorSummary`.
-- Use `requiredText` to include the requirement in the accessible name.
+- The error is static text, not `role="alert"`: several fields failing at once would each interrupt. On submit, move focus
+  to the `ErrorSummary`.
+- No asterisk: `requiredText` is read with the label, so "required" is never a symbol or colour alone.
 - `data-required` and `data-invalid` expose the state for consumer CSS.
 
 ## Related components

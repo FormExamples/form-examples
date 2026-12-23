@@ -51,11 +51,13 @@
         "ascitesPoint": 1,
         "encephalopathyPoint": 1,
         "childPughScore": 5,
+        "minimumScore": 5,
         "childPughClass": "A",
         "oneYearSurvival": "~100%",
         "twoYearSurvival": "~85%",
         "surgicalRisk": "low",
         "complete": true,
+        "provisional": false,
         "firedRules": [
           {
             "id": "R-BILIRUBIN-1POINT-01",
@@ -146,11 +148,13 @@
         "ascitesPoint": 1,
         "encephalopathyPoint": 1,
         "childPughScore": 8,
+        "minimumScore": 8,
         "childPughClass": "B",
         "oneYearSurvival": "~80%",
         "twoYearSurvival": "~60%",
         "surgicalRisk": "moderate",
         "complete": true,
+        "provisional": false,
         "firedRules": [
           {
             "id": "R-BILIRUBIN-2POINT-01",
@@ -249,11 +253,13 @@
         "ascitesPoint": 3,
         "encephalopathyPoint": 2,
         "childPughScore": 14,
+        "minimumScore": 14,
         "childPughClass": "C",
         "oneYearSurvival": "~45%",
         "twoYearSurvival": "~35%",
         "surgicalRisk": "high",
         "complete": true,
+        "provisional": false,
         "firedRules": [
           {
             "id": "R-BILIRUBIN-3POINT-01",
@@ -340,6 +346,307 @@
             "priority": "medium",
             "description": "Markedly prolonged INR / prothrombin time (3-point coagulation band).",
             "suggestedAction": "Assess bleeding risk before invasive procedures; standard clotting products correct laboratory values only transiently."
+          }
+        ]
+      }
+    },
+    {
+      "name": "worked-case-score-10",
+      "description": "Worked by hand from the published table: bilirubin 40 µmol/L (2), albumin 26 g/L (3), INR 1.8 (2), mild ascites (2), no encephalopathy (1) = 10, Class C.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "",
+          "assessedAt": "",
+          "careSetting": "",
+          "aetiology": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "",
+          "sex": ""
+        },
+        "bilirubin": {
+          "totalBilirubin": 40
+        },
+        "albumin": {
+          "serumAlbumin": 26
+        },
+        "coagulation": {
+          "inr": 1.8,
+          "prothrombinTimeProlongation": null
+        },
+        "ascitesStep": {
+          "ascites": "mild"
+        },
+        "encephalopathyStep": {
+          "encephalopathy": "none"
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "bilirubinPoint": 2,
+        "albuminPoint": 3,
+        "coagulationPoint": 2,
+        "ascitesPoint": 2,
+        "encephalopathyPoint": 1,
+        "childPughScore": 10,
+        "minimumScore": 10,
+        "childPughClass": "C",
+        "oneYearSurvival": "~45%",
+        "twoYearSurvival": "~35%",
+        "surgicalRisk": "high",
+        "complete": true,
+        "provisional": false,
+        "firedRules": [
+          {
+            "id": "R-BILIRUBIN-2POINT-01",
+            "parameter": "bilirubin",
+            "points": 2,
+            "category": "threshold-band",
+            "description": "Total bilirubin 34-50 µmol/L (2-3 mg/dL)"
+          },
+          {
+            "id": "R-ALBUMIN-3POINT-01",
+            "parameter": "albumin",
+            "points": 3,
+            "category": "threshold-band",
+            "description": "Serum albumin < 28 g/L"
+          },
+          {
+            "id": "R-COAGULATION-2POINT-01",
+            "parameter": "coagulation",
+            "points": 2,
+            "category": "threshold-band",
+            "description": "INR 1.7-2.3 (or prothrombin time 4-6 s prolonged)"
+          },
+          {
+            "id": "R-ASCITES-2POINT-01",
+            "parameter": "ascites",
+            "points": 2,
+            "category": "ordinal-grade",
+            "description": "Mild ascites (diuretic-responsive)"
+          },
+          {
+            "id": "R-ENCEPHALOPATHY-1POINT-01",
+            "parameter": "encephalopathy",
+            "points": 1,
+            "category": "ordinal-grade",
+            "description": "No hepatic encephalopathy"
+          },
+          {
+            "id": "R-CLASS-C-01",
+            "parameter": "class",
+            "points": null,
+            "category": "class-band",
+            "description": "Child-Pugh total 10 → Class C; ~1-year survival ~45%, ~2-year survival ~35%; peri-operative risk high"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-CLASS-C-DECOMPENSATED-001",
+            "category": "class-c-decompensated",
+            "priority": "high",
+            "description": "Child-Pugh Class C (score 10) — decompensated cirrhosis with poor prognosis (~45% one-year survival).",
+            "suggestedAction": "Review goals of care, optimise management of decompensation, and involve the hepatology team."
+          },
+          {
+            "id": "F-TRANSPLANT-CONSIDERATION-001",
+            "category": "class-c-decompensated",
+            "priority": "high",
+            "description": "Class C signals advanced liver disease — liver-transplant assessment may be appropriate.",
+            "suggestedAction": "Refer for transplant assessment where clinically appropriate, and calculate MELD / UKELD for allocation."
+          },
+          {
+            "id": "F-HIGH-SURGICAL-RISK-001",
+            "category": "high-surgical-risk",
+            "priority": "high",
+            "description": "High peri-operative mortality (~80%) — elective surgery carries prohibitive risk in Class C.",
+            "suggestedAction": "Avoid elective surgery; if surgery is unavoidable, involve senior anaesthetic and hepatology teams and counsel on risk."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-at-least-class-b",
+      "description": "Severe ascites (3) and grade 3-4 encephalopathy (3) with no blood results: at least 3 + 3 + 1 + 1 + 1 = 9, so at least Class B, with no survival estimate because Class C is still possible.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "",
+          "assessedAt": "",
+          "careSetting": "",
+          "aetiology": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "",
+          "sex": ""
+        },
+        "bilirubin": {
+          "totalBilirubin": null
+        },
+        "albumin": {
+          "serumAlbumin": null
+        },
+        "coagulation": {
+          "inr": null,
+          "prothrombinTimeProlongation": null
+        },
+        "ascitesStep": {
+          "ascites": "moderate-severe"
+        },
+        "encephalopathyStep": {
+          "encephalopathy": "grade-3-4"
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "bilirubinPoint": null,
+        "albuminPoint": null,
+        "coagulationPoint": null,
+        "ascitesPoint": 3,
+        "encephalopathyPoint": 3,
+        "childPughScore": null,
+        "minimumScore": 9,
+        "childPughClass": "B",
+        "oneYearSurvival": "",
+        "twoYearSurvival": "",
+        "surgicalRisk": "moderate",
+        "complete": false,
+        "provisional": true,
+        "firedRules": [
+          {
+            "id": "R-ASCITES-3POINT-01",
+            "parameter": "ascites",
+            "points": 3,
+            "category": "ordinal-grade",
+            "description": "Moderate-to-severe (diuretic-refractory) ascites"
+          },
+          {
+            "id": "R-ENCEPHALOPATHY-3POINT-01",
+            "parameter": "encephalopathy",
+            "points": 3,
+            "category": "ordinal-grade",
+            "description": "Grade 3-4 encephalopathy (or refractory)"
+          },
+          {
+            "id": "R-CLASS-B-01",
+            "parameter": "class",
+            "points": null,
+            "category": "class-band",
+            "description": "Child-Pugh total at least 9 → Class B; peri-operative risk moderate"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-ENCEPHALOPATHY-001",
+            "category": "encephalopathy",
+            "priority": "high",
+            "description": "Overt hepatic encephalopathy present (grade 1 or worse).",
+            "suggestedAction": "Identify and treat precipitants, start / optimise lactulose ± rifaximin, and assess for aspiration risk."
+          },
+          {
+            "id": "F-REFRACTORY-ASCITES-001",
+            "category": "refractory-ascites",
+            "priority": "high",
+            "description": "Moderate-to-severe (diuretic-refractory) ascites.",
+            "suggestedAction": "Review diuretic therapy, consider paracentesis, and assess for spontaneous bacterial peritonitis and TIPSS candidacy."
+          },
+          {
+            "id": "F-MODERATE-SURGICAL-RISK-001",
+            "category": "high-surgical-risk",
+            "priority": "medium",
+            "description": "At least moderate peri-operative mortality (~30% in Class B) — the answers so far already reach Class B.",
+            "suggestedAction": "Optimise before elective surgery, involve anaesthetics early, and discuss risk with the patient."
+          },
+          {
+            "id": "F-INCOMPLETE-ASSESSMENT-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing parameter input(s): total bilirubin, serum albumin, coagulation (INR or prothrombin time) — the score and class are provisional.",
+            "suggestedAction": "Record the missing parameter(s) and re-score; a Child-Pugh total is only valid once all five parameters are answered."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-withheld",
+      "description": "Normal bilirubin and albumin only: at least 5, which would be Class A, so the class, score and prognosis are withheld.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "",
+          "assessedAt": "",
+          "careSetting": "",
+          "aetiology": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "",
+          "sex": ""
+        },
+        "bilirubin": {
+          "totalBilirubin": 20
+        },
+        "albumin": {
+          "serumAlbumin": 42
+        },
+        "coagulation": {
+          "inr": null,
+          "prothrombinTimeProlongation": null
+        },
+        "ascitesStep": {
+          "ascites": ""
+        },
+        "encephalopathyStep": {
+          "encephalopathy": ""
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "bilirubinPoint": 1,
+        "albuminPoint": 1,
+        "coagulationPoint": null,
+        "ascitesPoint": null,
+        "encephalopathyPoint": null,
+        "childPughScore": null,
+        "minimumScore": 5,
+        "childPughClass": "",
+        "oneYearSurvival": "",
+        "twoYearSurvival": "",
+        "surgicalRisk": "",
+        "complete": false,
+        "provisional": false,
+        "firedRules": [
+          {
+            "id": "R-BILIRUBIN-1POINT-01",
+            "parameter": "bilirubin",
+            "points": 1,
+            "category": "threshold-band",
+            "description": "Total bilirubin < 34 µmol/L (< 2 mg/dL)"
+          },
+          {
+            "id": "R-ALBUMIN-1POINT-01",
+            "parameter": "albumin",
+            "points": 1,
+            "category": "threshold-band",
+            "description": "Serum albumin > 35 g/L"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-ASSESSMENT-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing parameter input(s): coagulation (INR or prothrombin time), ascites, hepatic encephalopathy — the score and class are withheld.",
+            "suggestedAction": "Record the missing parameter(s) and re-score; a Child-Pugh total is only valid once all five parameters are answered."
           }
         ]
       }

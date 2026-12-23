@@ -19,7 +19,7 @@ export function twoLevelBandLabel(band: TwoLevelBand): string {
     case 'unlikely':
       return 'PE unlikely (Wells <= 4)';
     default:
-      return '';
+      return 'Incomplete';
   }
 }
 
@@ -33,8 +33,34 @@ export function threeLevelBandLabel(band: ThreeLevelBand): string {
     case 'high':
       return 'High probability';
     default:
-      return '';
+      return 'Incomplete';
   }
+}
+
+/** Two-level band for display, marked provisional while criteria are unanswered. */
+export function gradedTwoLevelBandLabel(band: TwoLevelBand, complete: boolean): string {
+  return band === 'likely' && !complete
+    ? 'PE likely (Wells > 4, provisional)'
+    : twoLevelBandLabel(band);
+}
+
+/** Three-level band for display, marked provisional while criteria are unanswered. */
+export function gradedThreeLevelBandLabel(band: ThreeLevelBand, complete: boolean): string {
+  if (band === '' || complete) return threeLevelBandLabel(band);
+  return band === 'high'
+    ? 'High probability (provisional)'
+    : 'At least moderate probability (provisional)';
+}
+
+/** Total for display. While criteria are unanswered it is a lower bound, not a result. */
+export function totalLabel(total: number | null, complete: boolean): string {
+  if (total === null) return '—';
+  return complete ? String(total) : `At least ${total}`;
+}
+
+/** Sum the points scored so far by the named criteria. */
+export function sumPoints(points: Record<string, number | null>, criteria: string[]): number {
+  return criteria.reduce((sum, c) => sum + (points[c] ?? 0), 0);
 }
 
 /**
@@ -67,7 +93,8 @@ export function threeLevelBandColor(band: ThreeLevelBand): string {
 }
 
 /** Lily-token colour utility classes for a criterion point pill. */
-export function pointColor(point: number): string {
+export function pointColor(point: number | null): string {
+  if (point === null) return 'bg-base-300 text-base-content border-base-300';
   if (point > 0) {
     return 'bg-warning text-warning-content border-warning';
   }
@@ -113,7 +140,7 @@ export function recommendedPathwayLabel(pathway: RecommendedPathway): string {
     case 'd-dimer':
       return 'D-dimer';
     default:
-      return '';
+      return 'Incomplete';
   }
 }
 

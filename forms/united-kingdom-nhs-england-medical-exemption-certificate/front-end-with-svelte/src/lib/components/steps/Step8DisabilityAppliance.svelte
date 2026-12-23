@@ -7,12 +7,8 @@
 
   const data = application.data;
 
-  const fistula = $derived(
-    data.qualifyingConditions.find((c) => c.code === 'permanent-fistula' && c.selected)
-  );
-  const disability = $derived(
-    data.qualifyingConditions.find((c) => c.code === 'continuing-physical-disability' && c.selected)
-  );
+  const fistula = $derived(data.conditions.includes('permanent-fistula'));
+  const disability = $derived(data.conditions.includes('continuing-physical-disability'));
 
   const fistulaSiteOptions = [
     { value: 'caecostomy', label: 'Caecostomy' },
@@ -59,7 +55,7 @@
         label="Anatomical site of the fistula"
         name="fistulaSite"
         options={fistulaSiteOptions}
-        bind:value={fistula.fistulaSite}
+        bind:value={data.fistulaSite}
         required
       />
 
@@ -67,7 +63,7 @@
         label="Appliance type"
         name="applianceType"
         options={applianceTypeOptions}
-        bind:value={fistula.applianceType}
+        bind:value={data.applianceType}
         required
       />
     </div>
@@ -83,7 +79,7 @@
         label="The patient is unable to leave home without the help of another person"
         name="cannotLeaveHomeUnaided"
         options={yesNoOptions}
-        bind:value={disability.cannotLeaveHomeUnaided}
+        bind:value={data.cannotLeaveHomeUnaided}
         required
       />
 
@@ -91,14 +87,14 @@
         label="The disability is expected to be permanent (not temporary, e.g. broken leg)"
         name="disabilityExpectedToBePermanent"
         options={yesNoOptions}
-        bind:value={disability.disabilityExpectedToBePermanent}
+        bind:value={data.disabilityPermanent}
         required
       />
 
       <TextAreaInput
         label="Description of the help / carer the patient depends on"
         name="disabilityCarerDetail"
-        bind:value={disability.disabilityCarerDetail}
+        bind:value={data.carerDetail}
         rows={3}
       />
     </div>

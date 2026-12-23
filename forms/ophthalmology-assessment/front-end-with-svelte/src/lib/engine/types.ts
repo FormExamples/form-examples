@@ -171,7 +171,7 @@ export interface AssessmentData {
 // Visual acuity grading types
 // ──────────────────────────────────────────────
 
-export type VAGrade = 'normal' | 'mild' | 'moderate' | 'severe' | 'blindness';
+export type VAGrade = 'normal' | 'mild' | 'moderate' | 'severe' | 'blindness' | '';
 
 export interface VARule {
   id: string;
@@ -197,6 +197,8 @@ export interface AdditionalFlag {
 
 export interface GradingResult {
   vaGrade: VAGrade;
+  /** True while an unanswered finding could still make the grade worse. */
+  provisional: boolean;
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
   timestamp: string;

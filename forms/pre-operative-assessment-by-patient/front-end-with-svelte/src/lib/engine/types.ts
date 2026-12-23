@@ -250,7 +250,12 @@ export interface AdditionalFlag {
 }
 
 export interface GradingResult {
-  asaGrade: ASAGrade;
+  /** Null while an unanswered question could still raise ASA I. */
+  asaGrade: ASAGrade | null;
+  /** True when an unanswered question could still raise the grade. */
+  provisional: boolean;
+  /** Names of the scored questions that are still unanswered. */
+  missingItems: string[];
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
   timestamp: string;

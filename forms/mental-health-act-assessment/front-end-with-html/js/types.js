@@ -29,8 +29,8 @@
  * @typedef {'detain-under-section' | 'informal-admission' | 'community' | 'no-action' | ''} Outcome
  * @typedef {'ambulance' | 'police' | 'self' | 'other' | ''} Conveyance
  * @typedef {'valid' | 'incomplete'} CompletenessStatus
- * @typedef {'section-2' | 'section-3' | 'section-4' | 'section-5-2' | 'section-5-4' | 'section-136' | 'none'} RecommendedSectionClass
- * @typedef {'routine' | 'urgent' | 'emergency'} UrgencyClass
+ * @typedef {'section-2' | 'section-3' | 'section-4' | 'section-5-2' | 'section-5-4' | 'section-136' | 'none' | ''} RecommendedSectionClass
+ * @typedef {'routine' | 'urgent' | 'emergency' | ''} UrgencyClass
  * @typedef {'high' | 'medium' | 'low'} Priority
  */
 
@@ -261,7 +261,7 @@ function sectionClassLabel(cls) {
     case 'section-5-4': return 'Section 5(4) — nurse’s holding power (up to 6 hours)';
     case 'section-136': return 'Section 136 — police place-of-safety power (up to 24 hours)';
     case 'none': return 'No detaining section (informal admission or community outcome)';
-    default: return '';
+    default: return 'Incomplete — no section recorded';
   }
 }
 
@@ -275,7 +275,7 @@ function sectionClassShort(cls) {
     case 'section-5-4': return 'Section 5(4)';
     case 'section-136': return 'Section 136';
     case 'none': return 'None';
-    default: return 'N/A';
+    default: return 'Incomplete';
   }
 }
 
@@ -285,8 +285,13 @@ function urgencyLabel(urgency) {
     case 'routine': return 'Routine';
     case 'urgent': return 'Urgent';
     case 'emergency': return 'Emergency';
-    default: return '';
+    default: return 'Incomplete';
   }
+}
+
+/** Urgency for display; "At least" while an unanswered question could raise it. */
+function urgencyDisplay(result) {
+  return `${result.provisional ? 'At least ' : ''}${urgencyLabel(result.urgencyClass)}`;
 }
 
 /** CSS class hint for the urgency badge (reuses the risk palette). */
@@ -406,4 +411,4 @@ function priorityLabel(priority) {
   }
 }
 
-export { emptyAssessment, completenessStatusLabel, completenessStatusClass, sectionClassLabel, sectionClassShort, urgencyLabel, urgencyClass, criterionLabel, locationLabel, ageBandLabel, sexLabel, imminenceLabel, outcomeLabel, conveyanceLabel, consultedLabel, yesNoLabel, priorityLabel };
+export { emptyAssessment, completenessStatusLabel, completenessStatusClass, sectionClassLabel, sectionClassShort, urgencyLabel, urgencyDisplay, urgencyClass, criterionLabel, locationLabel, ageBandLabel, sexLabel, imminenceLabel, outcomeLabel, conveyanceLabel, consultedLabel, yesNoLabel, priorityLabel };

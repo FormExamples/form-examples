@@ -4,7 +4,11 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
-    mortalityBandLabel,
+    bandText,
+    completenessNote,
+    deltaText,
+    sepsisText,
+    totalText,
     mortalityBandColor,
     priorityLabel,
     priorityColor,
@@ -138,12 +142,10 @@
     <div
       class="mb-6 rounded-xl border-2 p-6 text-center {mortalityBandColor(result.mortalityBand)}"
     >
-      <div class="text-3xl font-bold">Total SOFA {result.totalSofa} of 24</div>
+      <div class="text-3xl font-bold">Total SOFA: {totalText(result)}</div>
       <div class="mt-2 text-sm font-semibold">
-        {mortalityBandLabel(result.mortalityBand)} mortality-risk band
-        {#if result.deltaSofa !== null}
-          · Delta-SOFA {result.deltaSofa >= 0 ? '+' : ''}{result.deltaSofa}
-        {/if}
+        Mortality-risk band: {bandText(result)} · Delta-SOFA:
+        {deltaText(result, data.baseline.baselineSofaTotal)}
       </div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
@@ -153,29 +155,16 @@
     <!-- Recommended action -->
     <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
       <h2 class="mb-2 text-lg font-bold text-base-content">Recommended action</h2>
-      {#if result.sepsis3}
-        <p class="text-sm text-base-content/80">
-          An acute rise in total SOFA of <strong>&ge; 2 points</strong> with suspected infection
-          <strong>meets the Sepsis-3 criterion</strong>. Commence the sepsis six, obtain source
-          control, and escalate to critical care.
-        </p>
-      {:else if result.totalSofa >= 12}
-        <p class="text-sm text-base-content/80">
+      <p class="text-sm text-base-content/80">{sepsisText(result)}</p>
+      {#if result.totalSofa !== null && result.totalSofa >= 12}
+        <p class="mt-2 text-sm text-base-content/80">
           A high total SOFA indicates significant organ dysfunction and high predicted ICU
           mortality. Ensure senior critical-care review and that ceilings of care and
           treatment-escalation plans are documented.
         </p>
-      {:else}
-        <p class="text-sm text-base-content/80">
-          Continue current management and serial SOFA scoring. A rising score over the first 48
-          hours predicts worse outcome regardless of the admission value — re-score if the patient
-          deteriorates.
-        </p>
       {/if}
       {#if !result.complete}
-        <p class="mt-2 text-sm text-warning">
-          One or more organ systems were not scored — the total may understate the true risk.
-        </p>
+        <p class="mt-2 text-sm text-warning">{completenessNote(result)}</p>
       {/if}
     </div>
 

@@ -43,28 +43,23 @@ A single logical assessment record. Fields default to `''` (text/enum) or `null`
 | `careSetting` | enum | emergency-department / chest-pain-unit / ward / coronary-care / other |
 | `workingDiagnosis` | enum | unstable-angina / nstemi |
 | `patientIdentifier` | text | local identifier |
-| `age` | numeric (years) | drives criterion 1 |
 | `sex` | enum | patient sex |
 
 **Criterion inputs.**
 
 | Field | Type | Criterion |
 | --- | --- | --- |
-| `age` | numeric (years) | 1 — age ≥ 65 |
-| `hypertension` | enum (yes/no) | 2 — risk-factor count |
-| `hypercholesterolaemia` | enum (yes/no) | 2 — risk-factor count |
-| `diabetes` | enum (yes/no) | 2 — risk-factor count |
-| `currentSmoker` | enum (yes/no) | 2 — risk-factor count |
-| `familyHistoryCad` | enum (yes/no) | 2 — risk-factor count |
-| `knownCad` | enum (yes/no) | 3 — prior stenosis ≥ 50% |
-| `aspirinPrior7Days` | enum (yes/no) | 4 — aspirin use |
-| `severeAngina` | enum (yes/no) | 5 — ≥ 2 anginal episodes in 24 h |
+| `ageOver65` | enum (yes/no) | 1 — age ≥ 65 |
+| `threeOrMoreCadRiskFactors` | enum (yes/no) | 2 — at least three of hypertension, hypercholesterolaemia, diabetes, current smoking, family history |
+| `knownCadStenosis` | enum (yes/no) | 3 — prior stenosis ≥ 50% |
+| `aspirinUsePrior7Days` | enum (yes/no) | 4 — aspirin use |
+| `twoOrMoreAnginaEpisodes24h` | enum (yes/no) | 5 — ≥ 2 anginal episodes in 24 h |
 | `stDeviation` | enum (yes/no) | 6 — ST deviation ≥ 0.5 mm |
 | `positiveCardiacMarker` | enum (yes/no) | 7 — elevated troponin / CK-MB |
 
 **Derived (never stored as input).** `agePoint`, `riskFactorPoint`,
 `knownCadPoint`, `aspirinPoint`, `anginaPoint`, `stDeviationPoint`,
-`cardiacMarkerPoint`, `riskFactorCount`, `timiScore`, `riskBand`,
+`cardiacMarkerPoint`, `timiScore`, `riskBand`,
 `fourteenDayRiskPercent`, `firedCriteria[]`, `flaggedIssues[]`.
 
 ## 4. Grading algorithm
@@ -72,15 +67,13 @@ A single logical assessment record. Fields default to `''` (text/enum) or `null`
 Pure function, no I/O. Each criterion contributes 0 or 1:
 
 ```
-agePoint            = age != null && age >= 65                       ? 1 : 0
-riskFactorCount     = count(yes among hypertension, hypercholesterolaemia,
-                            diabetes, currentSmoker, familyHistoryCad)   // 0..5
-riskFactorPoint     = riskFactorCount >= 3                           ? 1 : 0
-knownCadPoint       = knownCad             == 'yes'                  ? 1 : 0
-aspirinPoint        = aspirinPrior7Days    == 'yes'                  ? 1 : 0
-anginaPoint         = severeAngina         == 'yes'                  ? 1 : 0
-stDeviationPoint    = stDeviation          == 'yes'                  ? 1 : 0
-cardiacMarkerPoint  = positiveCardiacMarker == 'yes'                 ? 1 : 0
+agePoint            = ageOver65                  == 'yes'            ? 1 : 0
+riskFactorPoint     = threeOrMoreCadRiskFactors  == 'yes'            ? 1 : 0
+knownCadPoint       = knownCadStenosis           == 'yes'            ? 1 : 0
+aspirinPoint        = aspirinUsePrior7Days       == 'yes'            ? 1 : 0
+anginaPoint         = twoOrMoreAnginaEpisodes24h == 'yes'            ? 1 : 0
+stDeviationPoint    = stDeviation                == 'yes'            ? 1 : 0
+cardiacMarkerPoint  = positiveCardiacMarker      == 'yes'            ? 1 : 0
 
 timiScore = agePoint + riskFactorPoint + knownCadPoint + aspirinPoint
           + anginaPoint + stDeviationPoint + cardiacMarkerPoint         // 0..7
@@ -97,15 +90,24 @@ looked up from the derivation cohort by score:
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Risk % | 4.7 | 4.7 | 8.3 | 13.2 | 19.9 | 26.2 | 40.9 |
 
-- A missing enum input (`''`) counts as absent (0 points) for its criterion and
-  raises a data-completeness flag — the score can understate risk.
-- `age == null` scores 0 for criterion 1 and also raises the completeness flag.
+- **Unanswered items** ([`/spec/incomplete-assessment`](../../../spec/incomplete-assessment/index.md)).
+  An
+  unanswered criterion scores 0. That gives `minimumScore`, the
+  least severe result still possible. `timiScore` is `null` until every item is
+  answered. If `minimumScore` still falls in the low band, `riskBand` and the
+  recommendation are withheld (`''`, shown "Incomplete"). If it already falls in a
+  higher band, that band is shown and `provisional` is true ("at least"). The
+  14-day risk is `null` until the total is final.
+- **Source.** Antman EM *et al.* *JAMA* 2000;284:835–842 for the criteria and
+  event rates. The three bands group the scores as the 2014 AHA/ACC guideline
+  on non-ST-elevation acute coronary syndromes does. Worked case: age 70 (1),
+  known stenosis (1), aspirin (1) and ST deviation (1) = 4, intermediate, 19.9%.
 
 ## 5. Flagged issues (red flags)
 
 Emitted independently of the total, each with a priority:
 
-- **High-risk score** (high) — `timiScore >= 5`: early invasive strategy;
+- **High-risk score** (high) — at least 5 points: early invasive strategy;
   urgent cardiology / coronary-care involvement.
 - **Positive troponin with ST deviation** (high) — `positiveCardiacMarker == 'yes'`
   and `stDeviation == 'yes'`: objective evidence of NSTEMI with dynamic ECG
@@ -113,10 +115,10 @@ Emitted independently of the total, each with a priority:
 - **Positive cardiac marker** (high) — `positiveCardiacMarker == 'yes'`: myocardial
   injury; confirms/upgrades toward NSTEMI.
 - **ST deviation** (medium) — `stDeviation == 'yes'`: ischaemic ECG change.
-- **Intermediate-risk score** (medium) — `timiScore` 2–4: an early invasive
+- **Intermediate-risk score** (medium) — 2 to 4 points: an early invasive
   strategy should be considered.
-- **Incomplete assessment** (low) — any criterion input missing (`''` or `age`
-  null): score may understate risk; complete and re-score.
+- **Incomplete assessment** (low) — any criterion unanswered (`''`): the
+  band is withheld or may understate risk; complete and re-score.
 
 ## 6. Inputs and outputs
 
@@ -129,16 +131,18 @@ and time fields default to `null`.
 ```ts
 {
   agePoint: 0 | 1;
-  riskFactorCount: 0 | 1 | 2 | 3 | 4 | 5;
   riskFactorPoint: 0 | 1;
   knownCadPoint: 0 | 1;
   aspirinPoint: 0 | 1;
   anginaPoint: 0 | 1;
   stDeviationPoint: 0 | 1;
   cardiacMarkerPoint: 0 | 1;
-  timiScore: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
-  riskBand: 'low' | 'intermediate' | 'high';
-  fourteenDayRiskPercent: number;
+  timiScore: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | null;  // null until all seven are answered
+  minimumScore: number;                // unanswered criteria counted as 0
+  complete: boolean;
+  provisional: boolean;                // incomplete, already above low
+  riskBand: '' | 'low' | 'intermediate' | 'high';  // '' = withheld
+  fourteenDayRiskPercent: number | null;
   firedCriteria: FiredCriterion[];
   flaggedIssues: FlaggedIssue[];
 }

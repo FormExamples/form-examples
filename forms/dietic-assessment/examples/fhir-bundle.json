@@ -61,18 +61,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:dietic-assessment",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:dietic-assessment",
                   "code": "scientific_name",
                   "display": "Scientific Name"
                 }
@@ -215,7 +203,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Dietic Assessment grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Must Bmi Score: 5; Must Weight Loss Score: 5; Must Acute Disease Score: 5; Must Score: 5; Computed Must Risk: low; Final Must Risk: low; Must Is Estimated: True; Glim Phenotypic Criteria: Example Glim Phenotypic Criteria; Glim Etiologic Criteria: Example Glim Etiologic Criteria; Glim Diagnosis: none; Nrs 2002 Score: 5; Sarcf Score: 5; Scoff Score: 5; Refeeding Risk: none; Energy Requirement Kcal: 1; Protein Requirement G: 1; Computed Composite Risk: low; Final Composite Risk: low; Override Reason: Example text.; Recommendation: routine-care; Dietitian Notes: Example text.; Signed By Name: Example; Signed At: 2026-04-09T10:00:00+00:00"
+        "summary": "Must Bmi Score: 5; Must Weight Loss Score: 5; Must Acute Disease Score: 5; Must Score: 5; Computed Must Risk: low; Final Must Risk: low; Must Is Estimated: True; Glim Phenotypic Criteria: Example Glim Phenotypic Criteria; Glim Etiologic Criteria: Example Glim Etiologic Criteria; Glim Diagnosis: none; Nrs 2002 Score: 5; Sarcf Score: 5; Scoff Score: 5; Refeeding Risk: none; Energy Requirement Kcal: 1; Protein Requirement G: 1; Computed Composite Risk: low; Final Composite Risk: low; Override Reason: Example text.; Recommendation: routine-care; Dietitian Notes: Example text.; Signed By Name: Example; Signed At: 2026-04-09T10:00:00+00:00"
       }
     },
     {
@@ -338,18 +326,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:dietic-assessment",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [
@@ -566,18 +542,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:dietic-assessment",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:dietic-assessment",
                   "code": "international_nonproprietary_name",
                   "display": "International Nonproprietary Name"
                 }
@@ -723,18 +687,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:dietic-assessment",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [
@@ -886,18 +838,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:dietic-assessment",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [

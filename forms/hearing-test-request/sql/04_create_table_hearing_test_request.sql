@@ -35,6 +35,7 @@ CREATE TABLE hearing_test_request.hearing_test_request (
     sudden_onset BOOLEAN NOT NULL DEFAULT FALSE,
     ear_discharge BOOLEAN NOT NULL DEFAULT FALSE,
     ototoxic_medication BOOLEAN NOT NULL DEFAULT FALSE,
+    screen_complete BOOLEAN NOT NULL DEFAULT FALSE,
 
     -- Requester / triage
     urgency VARCHAR(15) NOT NULL DEFAULT 'routine'
@@ -102,6 +103,8 @@ COMMENT ON COLUMN hearing_test_request.hearing_test_request.ear_discharge IS
     'Whether the patient has ear discharge / otorrhoea (red flag).';
 COMMENT ON COLUMN hearing_test_request.hearing_test_request.ototoxic_medication IS
     'Whether the patient is on ototoxic medication requiring monitoring.';
+COMMENT ON COLUMN hearing_test_request.hearing_test_request.screen_complete IS
+    'Every question behind the clinical-priority band was asked; unticked ones do not apply.';
 COMMENT ON COLUMN hearing_test_request.hearing_test_request.urgency IS
     'Requested triage urgency: routine, urgent, emergency.';
 COMMENT ON COLUMN hearing_test_request.hearing_test_request.supervising_consultant IS

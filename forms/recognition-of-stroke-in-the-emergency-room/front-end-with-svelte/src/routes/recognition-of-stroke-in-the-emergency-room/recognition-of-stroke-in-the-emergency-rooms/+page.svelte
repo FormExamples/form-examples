@@ -63,7 +63,8 @@
       id: 'band',
       header: 'Band',
       sortable: true,
-      format: fmt((v: string) => bandLabel(v as never))
+      // A withheld band is '', which must read as "Incomplete", not as a dash.
+      format: (v: unknown) => bandLabel((v ?? '') as never)
     },
     {
       id: 'activateFlag',

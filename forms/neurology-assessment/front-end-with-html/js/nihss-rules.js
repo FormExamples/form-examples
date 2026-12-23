@@ -1,8 +1,8 @@
 // NIHSS (National Institutes of Health Stroke Scale) scoring rules.
 //
 // 15 items scored across neurological domains. Each rule reads a single
-// numeric value from `data.nihssAssessment` and returns it (defaulting to
-// 0 when the item has not been answered). Total score range: 0-42.
+// numeric value from `data.nihssAssessment` and returns it, or
+// null when the item has not been answered. Total score range: 0-42.
 //
 // NIHSS-1A:  Level of consciousness          (0-3)
 // NIHSS-1B:  LOC questions                   (0-2)
@@ -28,7 +28,7 @@
  * @property {string} category
  * @property {string} description
  * @property {string} field
- * @property {(d: AssessmentData) => number} evaluate
+ * @property {(d: AssessmentData) => (number | null)} evaluate
  */
 
 /** @type {NIHSSRule[]} */
@@ -38,105 +38,105 @@ const nihssRules = [
     category: 'Consciousness',
     description: 'Level of consciousness',
     field: 'consciousness',
-    evaluate: (d) => d.nihssAssessment.consciousness ?? 0
+    evaluate: (d) => d.nihssAssessment.consciousness ?? null
   },
   {
     id: 'NIHSS-1B',
     category: 'Consciousness',
     description: 'LOC questions (month, age)',
     field: 'consciousnessQuestions',
-    evaluate: (d) => d.nihssAssessment.consciousnessQuestions ?? 0
+    evaluate: (d) => d.nihssAssessment.consciousnessQuestions ?? null
   },
   {
     id: 'NIHSS-1C',
     category: 'Consciousness',
     description: 'LOC commands (open/close eyes, grip/release)',
     field: 'consciousnessCommands',
-    evaluate: (d) => d.nihssAssessment.consciousnessCommands ?? 0
+    evaluate: (d) => d.nihssAssessment.consciousnessCommands ?? null
   },
   {
     id: 'NIHSS-2',
     category: 'Cranial Nerves',
     description: 'Best gaze (horizontal eye movement)',
     field: 'gaze',
-    evaluate: (d) => d.nihssAssessment.gaze ?? 0
+    evaluate: (d) => d.nihssAssessment.gaze ?? null
   },
   {
     id: 'NIHSS-3',
     category: 'Cranial Nerves',
     description: 'Visual fields',
     field: 'visual',
-    evaluate: (d) => d.nihssAssessment.visual ?? 0
+    evaluate: (d) => d.nihssAssessment.visual ?? null
   },
   {
     id: 'NIHSS-4',
     category: 'Cranial Nerves',
     description: 'Facial palsy',
     field: 'facialPalsy',
-    evaluate: (d) => d.nihssAssessment.facialPalsy ?? 0
+    evaluate: (d) => d.nihssAssessment.facialPalsy ?? null
   },
   {
     id: 'NIHSS-5A',
     category: 'Motor',
     description: 'Motor arm - left',
     field: 'motorLeftArm',
-    evaluate: (d) => d.nihssAssessment.motorLeftArm ?? 0
+    evaluate: (d) => d.nihssAssessment.motorLeftArm ?? null
   },
   {
     id: 'NIHSS-5B',
     category: 'Motor',
     description: 'Motor arm - right',
     field: 'motorRightArm',
-    evaluate: (d) => d.nihssAssessment.motorRightArm ?? 0
+    evaluate: (d) => d.nihssAssessment.motorRightArm ?? null
   },
   {
     id: 'NIHSS-6A',
     category: 'Motor',
     description: 'Motor leg - left',
     field: 'motorLeftLeg',
-    evaluate: (d) => d.nihssAssessment.motorLeftLeg ?? 0
+    evaluate: (d) => d.nihssAssessment.motorLeftLeg ?? null
   },
   {
     id: 'NIHSS-6B',
     category: 'Motor',
     description: 'Motor leg - right',
     field: 'motorRightLeg',
-    evaluate: (d) => d.nihssAssessment.motorRightLeg ?? 0
+    evaluate: (d) => d.nihssAssessment.motorRightLeg ?? null
   },
   {
     id: 'NIHSS-7',
     category: 'Coordination',
     description: 'Limb ataxia',
     field: 'limbAtaxia',
-    evaluate: (d) => d.nihssAssessment.limbAtaxia ?? 0
+    evaluate: (d) => d.nihssAssessment.limbAtaxia ?? null
   },
   {
     id: 'NIHSS-8',
     category: 'Sensory',
     description: 'Sensory',
     field: 'sensory',
-    evaluate: (d) => d.nihssAssessment.sensory ?? 0
+    evaluate: (d) => d.nihssAssessment.sensory ?? null
   },
   {
     id: 'NIHSS-9',
     category: 'Language',
     description: 'Best language (aphasia)',
     field: 'language',
-    evaluate: (d) => d.nihssAssessment.language ?? 0
+    evaluate: (d) => d.nihssAssessment.language ?? null
   },
   {
     id: 'NIHSS-10',
     category: 'Language',
     description: 'Dysarthria',
     field: 'dysarthria',
-    evaluate: (d) => d.nihssAssessment.dysarthria ?? 0
+    evaluate: (d) => d.nihssAssessment.dysarthria ?? null
   },
   {
     id: 'NIHSS-11',
     category: 'Neglect',
     description: 'Extinction and inattention',
     field: 'extinctionInattention',
-    evaluate: (d) => d.nihssAssessment.extinctionInattention ?? 0
+    evaluate: (d) => d.nihssAssessment.extinctionInattention ?? null
   }
 ];
 

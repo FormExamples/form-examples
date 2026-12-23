@@ -167,8 +167,8 @@
  */
 
 /**
- * @typedef {'low' | 'moderate' | 'high' | 'critical'} SeverityLevel
- * @typedef {'low' | 'medium' | 'high'} MUSTRisk
+ * @typedef {'low' | 'moderate' | 'high' | 'critical' | ''} SeverityLevel
+ * @typedef {'low' | 'medium' | 'high' | ''} MUSTRisk
  */
 
 /**
@@ -184,14 +184,17 @@
  * @property {string} id
  * @property {string} category
  * @property {string} message
- * @property {'urgent' | 'high' | 'medium' | 'low'} priority
+ * @property {'high' | 'medium' | 'low'} priority
  */
 
 /**
  * @typedef {Object} GradingResult
- * @property {number} mustScore
- * @property {MUSTRisk} mustRisk
- * @property {SeverityLevel} severity
+ * @property {number | null} mustScore - null until all three steps are answered
+ * @property {number} partialScore
+ * @property {MUSTRisk} mustRisk - '' when withheld
+ * @property {boolean} provisional - the MUST risk is a minimum
+ * @property {SeverityLevel} severity - '' when withheld
+ * @property {boolean} severityProvisional - the severity is a minimum
  * @property {number} answeredCount
  * @property {FiredRule[]} firedRules
  * @property {AdditionalFlag[]} additionalFlags

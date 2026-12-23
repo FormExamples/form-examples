@@ -26,12 +26,12 @@
           "painLocation": "",
           "painRadiation": "",
           "ccsClass": "1",
-          "anginaFrequency": "",
-          "anginaDuration": "",
+          "anginaFrequency": "rarely",
+          "anginaDuration": "less-5-min",
           "unstableAngina": "no"
         },
         "heartFailureSymptoms": {
-          "dyspnoea": "",
+          "dyspnoea": "no",
           "dyspnoeaOnExertion": "",
           "orthopnoea": "no",
           "pnd": "no",
@@ -112,8 +112,8 @@
           "smokingPackYears": null,
           "alcohol": "moderate",
           "alcoholUnitsPerWeek": null,
-          "exerciseTolerance": "",
-          "estimatedMETs": null,
+          "exerciseTolerance": "moderate-exercise",
+          "estimatedMETs": 7,
           "occupation": ""
         }
       },
@@ -121,6 +121,8 @@
         "ccsClass": 1,
         "nyhaClass": null,
         "overallRisk": "low",
+        "complete": true,
+        "provisional": false,
         "firedRules": [
           {
             "id": "CP-001",
@@ -152,16 +154,16 @@
           "painRadiation": "",
           "ccsClass": "2",
           "anginaFrequency": "weekly",
-          "anginaDuration": "less-20-min",
+          "anginaDuration": "less-5-min",
           "unstableAngina": "no"
         },
         "heartFailureSymptoms": {
-          "dyspnoea": "",
+          "dyspnoea": "yes",
           "dyspnoeaOnExertion": "yes",
           "orthopnoea": "no",
           "pnd": "no",
           "peripheralOedema": "yes",
-          "nyhaClass": ""
+          "nyhaClass": "2"
         },
         "cardiacHistory": {
           "previousMI": "no",
@@ -237,20 +239,28 @@
           "smokingPackYears": null,
           "alcohol": "moderate",
           "alcoholUnitsPerWeek": null,
-          "exerciseTolerance": "",
-          "estimatedMETs": null,
+          "exerciseTolerance": "climb-stairs",
+          "estimatedMETs": 4,
           "occupation": ""
         }
       },
       "expected": {
         "ccsClass": 2,
-        "nyhaClass": null,
+        "nyhaClass": 2,
         "overallRisk": "moderate",
+        "complete": true,
+        "provisional": false,
         "firedRules": [
           {
             "id": "CP-002",
             "system": "Chest Pain",
             "description": "CCS Class II angina - slight limitation of ordinary activity",
+            "grade": 2
+          },
+          {
+            "id": "HF-002",
+            "system": "Heart Failure",
+            "description": "NYHA Class II - slight limitation",
             "grade": 2
           },
           {
@@ -395,6 +405,8 @@
         "ccsClass": 4,
         "nyhaClass": 3,
         "overallRisk": "critical",
+        "complete": false,
+        "provisional": true,
         "firedRules": [
           {
             "id": "CP-004",
@@ -547,6 +559,559 @@
             "category": "Functional Capacity",
             "message": "Poor functional capacity (estimated 3 METs)",
             "priority": "medium"
+          },
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Completeness",
+            "message": "Unanswered items that could raise the overall risk (1): breathlessness",
+            "priority": "low"
+          }
+        ]
+      }
+    },
+    {
+      "name": "worked-case-nyha-iii",
+      "description": "Worked by hand from the spec: breathless at less than ordinary effort (NYHA III, grade 3) with orthopnoea (grade 3) and a pacemaker (grade 2): high risk.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "1972-05-14",
+          "sex": "male",
+          "weight": null,
+          "height": null,
+          "bmi": null
+        },
+        "chestPainAngina": {
+          "chestPain": "no",
+          "painCharacter": "",
+          "painLocation": "",
+          "painRadiation": "",
+          "ccsClass": "",
+          "anginaFrequency": "",
+          "anginaDuration": "",
+          "unstableAngina": ""
+        },
+        "heartFailureSymptoms": {
+          "dyspnoea": "yes",
+          "dyspnoeaOnExertion": "",
+          "orthopnoea": "yes",
+          "pnd": "no",
+          "peripheralOedema": "no",
+          "nyhaClass": "3"
+        },
+        "cardiacHistory": {
+          "previousMI": "no",
+          "miDate": "",
+          "recentMI": "no",
+          "recentMIWeeks": null,
+          "pci": "no",
+          "pciDetails": "",
+          "cabg": "no",
+          "cabgDetails": "",
+          "valvularDisease": "no",
+          "valvularDetails": "",
+          "cardiomyopathy": "no",
+          "cardiomyopathyType": "",
+          "pericarditis": "no"
+        },
+        "arrhythmiaConduction": {
+          "atrialFibrillation": "no",
+          "afType": "",
+          "otherArrhythmia": "no",
+          "otherArrhythmiaType": "",
+          "pacemaker": "yes",
+          "pacemakerType": "dual-chamber",
+          "syncope": "no",
+          "syncopeDetails": "",
+          "palpitations": "no"
+        },
+        "riskFactors": {
+          "hypertension": "no",
+          "hypertensionControlled": "",
+          "diabetes": "no",
+          "diabetesType": "",
+          "hyperlipidaemia": "no",
+          "familyHistory": "no",
+          "familyHistoryDetails": "",
+          "obesity": "no"
+        },
+        "diagnosticResults": {
+          "ecgFindings": "",
+          "ecgNormal": "yes",
+          "echoPerformed": "no",
+          "echoLVEF": null,
+          "echoFindings": "",
+          "stressTestPerformed": "no",
+          "stressTestResult": "",
+          "stressTestDetails": "",
+          "cathPerformed": "no",
+          "cathFindings": ""
+        },
+        "currentMedications": {
+          "antiplatelets": "",
+          "antiplateletType": "",
+          "anticoagulants": "",
+          "anticoagulantType": "",
+          "betaBlockers": "",
+          "betaBlockerType": "",
+          "aceInhibitorsARBs": "",
+          "aceArbType": "",
+          "statins": "",
+          "statinType": "",
+          "diuretics": "",
+          "diureticType": "",
+          "otherCardiacMeds": ""
+        },
+        "allergies": {
+          "drugAllergies": "no",
+          "allergies": [],
+          "contrastAllergy": "no",
+          "contrastAllergyDetails": ""
+        },
+        "socialFunctional": {
+          "smoking": "never",
+          "smokingPackYears": null,
+          "alcohol": "moderate",
+          "alcoholUnitsPerWeek": null,
+          "exerciseTolerance": "moderate-exercise",
+          "estimatedMETs": 7,
+          "occupation": ""
+        }
+      },
+      "expected": {
+        "ccsClass": null,
+        "nyhaClass": 3,
+        "overallRisk": "high",
+        "complete": true,
+        "provisional": false,
+        "firedRules": [
+          {
+            "id": "HF-003",
+            "system": "Heart Failure",
+            "description": "NYHA Class III - marked limitation",
+            "grade": 3
+          },
+          {
+            "id": "HF-005",
+            "system": "Heart Failure",
+            "description": "Orthopnoea present",
+            "grade": 3
+          },
+          {
+            "id": "AR-003",
+            "system": "Arrhythmia",
+            "description": "Pacemaker/ICD in situ",
+            "grade": 2
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-PACER-001",
+            "category": "Arrhythmia",
+            "message": "Pacemaker/ICD in situ (dual-chamber) - device check required",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "heart-attack-20-weeks-ago",
+      "description": "Heart attack 20 weeks ago and nothing else: past the 12-week limit for grade 4, so a previous heart attack (grade 2) and moderate risk.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "1972-05-14",
+          "sex": "male",
+          "weight": null,
+          "height": null,
+          "bmi": null
+        },
+        "chestPainAngina": {
+          "chestPain": "no",
+          "painCharacter": "",
+          "painLocation": "",
+          "painRadiation": "",
+          "ccsClass": "",
+          "anginaFrequency": "",
+          "anginaDuration": "",
+          "unstableAngina": ""
+        },
+        "heartFailureSymptoms": {
+          "dyspnoea": "no",
+          "dyspnoeaOnExertion": "",
+          "orthopnoea": "no",
+          "pnd": "no",
+          "peripheralOedema": "no",
+          "nyhaClass": ""
+        },
+        "cardiacHistory": {
+          "previousMI": "yes",
+          "miDate": "",
+          "recentMI": "yes",
+          "recentMIWeeks": 20,
+          "pci": "no",
+          "pciDetails": "",
+          "cabg": "no",
+          "cabgDetails": "",
+          "valvularDisease": "no",
+          "valvularDetails": "",
+          "cardiomyopathy": "no",
+          "cardiomyopathyType": "",
+          "pericarditis": "no"
+        },
+        "arrhythmiaConduction": {
+          "atrialFibrillation": "no",
+          "afType": "",
+          "otherArrhythmia": "no",
+          "otherArrhythmiaType": "",
+          "pacemaker": "no",
+          "pacemakerType": "",
+          "syncope": "no",
+          "syncopeDetails": "",
+          "palpitations": "no"
+        },
+        "riskFactors": {
+          "hypertension": "no",
+          "hypertensionControlled": "",
+          "diabetes": "no",
+          "diabetesType": "",
+          "hyperlipidaemia": "no",
+          "familyHistory": "no",
+          "familyHistoryDetails": "",
+          "obesity": "no"
+        },
+        "diagnosticResults": {
+          "ecgFindings": "",
+          "ecgNormal": "yes",
+          "echoPerformed": "no",
+          "echoLVEF": null,
+          "echoFindings": "",
+          "stressTestPerformed": "no",
+          "stressTestResult": "",
+          "stressTestDetails": "",
+          "cathPerformed": "no",
+          "cathFindings": ""
+        },
+        "currentMedications": {
+          "antiplatelets": "",
+          "antiplateletType": "",
+          "anticoagulants": "",
+          "anticoagulantType": "",
+          "betaBlockers": "",
+          "betaBlockerType": "",
+          "aceInhibitorsARBs": "",
+          "aceArbType": "",
+          "statins": "",
+          "statinType": "",
+          "diuretics": "",
+          "diureticType": "",
+          "otherCardiacMeds": ""
+        },
+        "allergies": {
+          "drugAllergies": "no",
+          "allergies": [],
+          "contrastAllergy": "no",
+          "contrastAllergyDetails": ""
+        },
+        "socialFunctional": {
+          "smoking": "never",
+          "smokingPackYears": null,
+          "alcohol": "moderate",
+          "alcoholUnitsPerWeek": null,
+          "exerciseTolerance": "moderate-exercise",
+          "estimatedMETs": 7,
+          "occupation": ""
+        }
+      },
+      "expected": {
+        "ccsClass": null,
+        "nyhaClass": null,
+        "overallRisk": "moderate",
+        "complete": true,
+        "provisional": false,
+        "firedRules": [
+          {
+            "id": "CH-001",
+            "system": "Cardiac History",
+            "description": "Previous myocardial infarction",
+            "grade": 2
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-MI-001",
+            "category": "Cardiac",
+            "message": "Recent MI (20 weeks ago) - HIGH RISK",
+            "priority": "high"
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-at-least-high",
+      "description": "Only syncope (grade 3) is recorded: high risk already, and it may be higher.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": "",
+          "weight": null,
+          "height": null,
+          "bmi": null
+        },
+        "chestPainAngina": {
+          "chestPain": "",
+          "painCharacter": "",
+          "painLocation": "",
+          "painRadiation": "",
+          "ccsClass": "",
+          "anginaFrequency": "",
+          "anginaDuration": "",
+          "unstableAngina": ""
+        },
+        "heartFailureSymptoms": {
+          "dyspnoea": "",
+          "dyspnoeaOnExertion": "",
+          "orthopnoea": "",
+          "pnd": "",
+          "peripheralOedema": "",
+          "nyhaClass": ""
+        },
+        "cardiacHistory": {
+          "previousMI": "",
+          "miDate": "",
+          "recentMI": "",
+          "recentMIWeeks": null,
+          "pci": "",
+          "pciDetails": "",
+          "cabg": "",
+          "cabgDetails": "",
+          "valvularDisease": "",
+          "valvularDetails": "",
+          "cardiomyopathy": "",
+          "cardiomyopathyType": "",
+          "pericarditis": ""
+        },
+        "arrhythmiaConduction": {
+          "atrialFibrillation": "",
+          "afType": "",
+          "otherArrhythmia": "",
+          "otherArrhythmiaType": "",
+          "pacemaker": "",
+          "pacemakerType": "",
+          "syncope": "yes",
+          "syncopeDetails": "",
+          "palpitations": ""
+        },
+        "riskFactors": {
+          "hypertension": "",
+          "hypertensionControlled": "",
+          "diabetes": "",
+          "diabetesType": "",
+          "hyperlipidaemia": "",
+          "familyHistory": "",
+          "familyHistoryDetails": "",
+          "obesity": ""
+        },
+        "diagnosticResults": {
+          "ecgFindings": "",
+          "ecgNormal": "",
+          "echoPerformed": "",
+          "echoLVEF": null,
+          "echoFindings": "",
+          "stressTestPerformed": "",
+          "stressTestResult": "",
+          "stressTestDetails": "",
+          "cathPerformed": "",
+          "cathFindings": ""
+        },
+        "currentMedications": {
+          "antiplatelets": "",
+          "antiplateletType": "",
+          "anticoagulants": "",
+          "anticoagulantType": "",
+          "betaBlockers": "",
+          "betaBlockerType": "",
+          "aceInhibitorsARBs": "",
+          "aceArbType": "",
+          "statins": "",
+          "statinType": "",
+          "diuretics": "",
+          "diureticType": "",
+          "otherCardiacMeds": ""
+        },
+        "allergies": {
+          "drugAllergies": "",
+          "allergies": [],
+          "contrastAllergy": "",
+          "contrastAllergyDetails": ""
+        },
+        "socialFunctional": {
+          "smoking": "",
+          "smokingPackYears": null,
+          "alcohol": "",
+          "alcoholUnitsPerWeek": null,
+          "exerciseTolerance": "",
+          "estimatedMETs": null,
+          "occupation": ""
+        }
+      },
+      "expected": {
+        "ccsClass": null,
+        "nyhaClass": null,
+        "overallRisk": "high",
+        "complete": false,
+        "provisional": true,
+        "firedRules": [
+          {
+            "id": "AR-004",
+            "system": "Arrhythmia",
+            "description": "Syncope history",
+            "grade": 3
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-SYNCOPE-001",
+            "category": "Arrhythmia",
+            "message": "Syncope history: details not specified",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Completeness",
+            "message": "Unanswered items that could raise the overall risk (24): date of birth, chest pain, breathlessness, orthopnoea, paroxysmal nocturnal dyspnoea, peripheral oedema, previous heart attack, PCI, CABG, valvular disease, cardiomyopathy, pericarditis, atrial fibrillation, other arrhythmia, pacemaker or ICD, hypertension, diabetes, obesity, ECG result, echocardiogram, stress test, exercise tolerance, smoking, alcohol",
+            "priority": "low"
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-withheld",
+      "description": "No chest pain and no heart-failure symptoms, with the history, ECG and the rest blank: a low risk cannot be given, so it is withheld.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": "",
+          "weight": null,
+          "height": null,
+          "bmi": null
+        },
+        "chestPainAngina": {
+          "chestPain": "no",
+          "painCharacter": "",
+          "painLocation": "",
+          "painRadiation": "",
+          "ccsClass": "",
+          "anginaFrequency": "",
+          "anginaDuration": "",
+          "unstableAngina": ""
+        },
+        "heartFailureSymptoms": {
+          "dyspnoea": "no",
+          "dyspnoeaOnExertion": "",
+          "orthopnoea": "no",
+          "pnd": "no",
+          "peripheralOedema": "no",
+          "nyhaClass": ""
+        },
+        "cardiacHistory": {
+          "previousMI": "",
+          "miDate": "",
+          "recentMI": "",
+          "recentMIWeeks": null,
+          "pci": "",
+          "pciDetails": "",
+          "cabg": "",
+          "cabgDetails": "",
+          "valvularDisease": "",
+          "valvularDetails": "",
+          "cardiomyopathy": "",
+          "cardiomyopathyType": "",
+          "pericarditis": ""
+        },
+        "arrhythmiaConduction": {
+          "atrialFibrillation": "",
+          "afType": "",
+          "otherArrhythmia": "",
+          "otherArrhythmiaType": "",
+          "pacemaker": "",
+          "pacemakerType": "",
+          "syncope": "",
+          "syncopeDetails": "",
+          "palpitations": ""
+        },
+        "riskFactors": {
+          "hypertension": "",
+          "hypertensionControlled": "",
+          "diabetes": "",
+          "diabetesType": "",
+          "hyperlipidaemia": "",
+          "familyHistory": "",
+          "familyHistoryDetails": "",
+          "obesity": ""
+        },
+        "diagnosticResults": {
+          "ecgFindings": "",
+          "ecgNormal": "",
+          "echoPerformed": "",
+          "echoLVEF": null,
+          "echoFindings": "",
+          "stressTestPerformed": "",
+          "stressTestResult": "",
+          "stressTestDetails": "",
+          "cathPerformed": "",
+          "cathFindings": ""
+        },
+        "currentMedications": {
+          "antiplatelets": "",
+          "antiplateletType": "",
+          "anticoagulants": "",
+          "anticoagulantType": "",
+          "betaBlockers": "",
+          "betaBlockerType": "",
+          "aceInhibitorsARBs": "",
+          "aceArbType": "",
+          "statins": "",
+          "statinType": "",
+          "diuretics": "",
+          "diureticType": "",
+          "otherCardiacMeds": ""
+        },
+        "allergies": {
+          "drugAllergies": "",
+          "allergies": [],
+          "contrastAllergy": "",
+          "contrastAllergyDetails": ""
+        },
+        "socialFunctional": {
+          "smoking": "",
+          "smokingPackYears": null,
+          "alcohol": "",
+          "alcoholUnitsPerWeek": null,
+          "exerciseTolerance": "",
+          "estimatedMETs": null,
+          "occupation": ""
+        }
+      },
+      "expected": {
+        "ccsClass": null,
+        "nyhaClass": null,
+        "overallRisk": "",
+        "complete": false,
+        "provisional": false,
+        "firedRules": [],
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Completeness",
+            "message": "Unanswered items that could raise the overall risk (20): date of birth, previous heart attack, PCI, CABG, valvular disease, cardiomyopathy, pericarditis, atrial fibrillation, other arrhythmia, pacemaker or ICD, syncope, hypertension, diabetes, obesity, ECG result, echocardiogram, stress test, exercise tolerance, smoking, alcohol",
+            "priority": "low"
           }
         ]
       }

@@ -4,14 +4,14 @@ A hamburger menu toggle button paired with a navigation panel. Used on mobile an
 
 ## What it is
 
-A Svelte 5 component that renders a wrapper `<div>` containing a `<button>` and (when open) a `<nav>` landmark. The button manages `aria-expanded` and `aria-controls` linking to the panel, and the `open` prop is bindable via `$bindable(false)`.
+A Svelte 5 component that renders a wrapper `<div>` containing a `<button>` and (when open) a `<div role="navigation">` landmark. The button manages `aria-expanded` and `aria-controls` linking to the panel, and the `open` prop is bindable via `$bindable(false)`.
 
 ## What it does
 
 - Renders a wrapper `<div class="hamburger-menu ...">`.
 - Renders `<button type="button" aria-label aria-expanded aria-controls>` that toggles `open` on click and displays the `label` as its visible text.
-- Generates a unique `menuId` via `$props.id()` for `aria-controls` and the panel's `id`.
-- When `open` is true, renders `<nav id={menuId} aria-label>` containing the `children` snippet.
+- Generates a unique `menuId` via `Math.random().toString(36)` for `aria-controls` and the panel's `id`.
+- When `open` is true, renders `<div id={menuId} role="navigation" aria-label>` containing the `children` snippet.
 - When `open` is false, the navigation panel is fully removed from the DOM.
 
 ## When to use it
@@ -33,7 +33,7 @@ Import the component, optionally bind `open` to consumer state, and supply the n
 ## Props
 
 - `class` (string, optional) - CSS class appended after the base `hamburger-menu` class.
-- `label` (string, required) - Accessible name for the toggle button and navigation panel. Also rendered as the button's visible text.
+- `label` (string, default `"Menu"`) - Accessible name for the toggle button and navigation panel. Also rendered as the button's visible text.
 - `open` (boolean, default `false`) - Whether the navigation panel is visible. Bindable via `bind:open`.
 - `children` (Snippet, required) - Navigation content rendered when the menu is open.
 - `...restProps` - Additional HTML attributes spread onto the wrapper `<div>`.
@@ -83,9 +83,11 @@ Import the component, optionally bind `open` to consumer state, and supply the n
 </script>
 
 <HamburgerMenu label="Site menu">
-  <ul>
-    {#each links as l}<li><a href={l.href}>{l.text}</a></li>{/each}
-  </ul>
+  <nav>
+    <ul>
+      {#each links as l}<li><a href={l.href}>{l.text}</a></li>{/each}
+    </ul>
+  </nav>
 </HamburgerMenu>
 ```
 
@@ -93,8 +95,12 @@ Import the component, optionally bind `open` to consumer state, and supply the n
 <script lang="ts">
   import HamburgerMenu from "./HamburgerMenu.svelte";
   let open = $state(false);
+  function onKey(e: KeyboardEvent) {
+    if (e.key === "Escape") open = false;
+  }
 </script>
 
+<svelte:window on:keydown={onKey} />
 <HamburgerMenu
   label="Menu"
   bind:open
@@ -127,7 +133,7 @@ Import the component, optionally bind `open` to consumer state, and supply the n
 - `role="navigation"` + `aria-label` on the panel creates a named navigation landmark.
 - Native `<button>` supports Enter and Space for toggling.
 - When closed, the panel is removed from the DOM, so it cannot be reached via Tab.
-- Escape closes the menu unless a child or your `onkeydown` handler cancels it. Closing while focus is inside the panel returns focus to the toggle. Focus elsewhere stays in place.
+- Consumer is responsible for focus management when opening/closing (e.g. returning focus to the button on Escape).
 
 ## Related components
 

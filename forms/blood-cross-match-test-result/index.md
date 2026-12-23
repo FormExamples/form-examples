@@ -61,7 +61,8 @@ antibodies**, an **ABO discrepancy** (historical-group non-concordance), or an
 **unmet two-sample group-check rule** — **auto-escalates** Axis D to
 *critical-alert*, classifies the result *abnormal* or *critical*, and raises the
 `critical-result-alert` and `discrepancy-with-request` flags regardless of the
-other axes. Choose the least-urgent band only when no rule fires.
+other axes. Choose the least-urgent band only when no rule fires
+and the report is complete ([rule](spec/index.md)).
 
 ### Structured findings
 

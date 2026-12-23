@@ -104,7 +104,7 @@ function esc(s) {
 }
 
 function outcomeLabel(outcome) {
-  return outcomeLabels[outcome] || outcome || 'N/A';
+  return outcomeLabels[outcome] || outcome || 'Incomplete';
 }
 
 function outcomeClass(outcome) {
@@ -112,7 +112,7 @@ function outcomeClass(outcome) {
 }
 
 function referralLabel(referral) {
-  return referralLabels[referral] || referral || 'N/A';
+  return referralLabels[referral] || referral || 'Incomplete';
 }
 
 function hasActiveFilters() {
@@ -248,8 +248,8 @@ function renderTableBody() {
     tr.innerHTML = `
       <td>${esc(row.patientIdentifier)}</td>
       <td>${esc(row.patientName)}</td>
-      <td>${esc(row.worstRetinopathy)}</td>
-      <td>${esc(row.worstMaculopathy)}</td>
+      <td>${esc(row.worstRetinopathy || 'Not graded')}</td>
+      <td>${esc(row.worstMaculopathy || 'Not graded')}</td>
       <td><span class="risk-badge ${outcomeClass(row.outcome)}">${esc(outcomeLabel(row.outcome))}</span></td>
       <td>${esc(referralLabel(row.referral))}</td>
       <td>

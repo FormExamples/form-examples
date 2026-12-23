@@ -111,7 +111,7 @@ src/
 │   ├── engine/
 │   │   ├── types.ts                 # All TypeScript interfaces and types
 │   │   ├── utils.ts                 # BMI calc, METs estimator, age calc, ASA helpers
-│   │   ├── asa-rules.ts            # 42 declarative ASA grading rules
+│   │   ├── asa-rules.ts            # 43 declarative ASA grading rules
 │   │   ├── asa-grader.ts           # calculateASA() pure function
 │   │   ├── flagged-issues.ts       # detectAdditionalFlags() function
 │   │   └── asa-grader.test.ts      # 12 unit tests
@@ -368,7 +368,7 @@ Manual testing through the browser:
 |--------|-------|-------|
 | Client JS bundle | ~50 KB (gzipped) | Steps are in a single route chunk |
 | CSS bundle | ~5 KB (gzipped) | Tailwind tree-shakes unused utilities |
-| Grading engine execution | < 1ms | 42 rule evaluations, all synchronous |
+| Grading engine execution | < 1ms | 43 rule evaluations, all synchronous |
 | PDF generation | ~200-500ms | Server-side, depends on content volume |
 | Time to interactive | < 1 second | SvelteKit SSR with hydration |
 | Memory usage (server) | ~50 MB | Node.js baseline + pdfmake |

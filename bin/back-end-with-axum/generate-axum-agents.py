@@ -10,6 +10,17 @@ Historically many of these docs described an obsolete design — a single
 controller. That design no longer exists; this generator replaces such stale
 docs with an accurate description derived from the crate's real controllers.
 
+It also corrects three claims that came from the same obsolete text:
+
+- an "Engine" section in a crate that has no engine/ directory;
+- a link and a `cd` to a crate folder below back-end-with-axum/, which is itself
+  the crate;
+- a README (back-end-with-axum/index.md) that names an /assessments resource and
+  a /dashboard the crate does not serve;
+- a back-end-with-axum/spec/index.md that describes one JSONB table.
+
+A hand-written document without that text is left alone.
+
 Usage:
   bin/back-end-with-axum/generate-axum-agents.py <slug> ...   # named forms
   bin/back-end-with-axum/generate-axum-agents.py --stale       # every crate
@@ -29,6 +40,14 @@ FORMS_DIR = REPO_ROOT / "forms"
 
 # Markers of the obsolete single-table JSONB design.
 STALE_RE = re.compile(r"/api/assessments|Single `?assessments`? table|`data` JSONB")
+
+ENGINE_CLAIM_RE = re.compile(
+    r"`src/[a-z0-9_]+/` also carries the form-specific scoring engine.*?\n(?=\n|\Z)", re.DOTALL
+)
+README_CLAIM_RE = re.compile(r"The HTTP contract is `/api/[^`]+/assessments` \(list.*?consume this API\.\n", re.DOTALL)
+CRATE_LINK_RE = re.compile(r"- \[`[a-z0-9_]+/`\]\((?:\./)?[a-z0-9_]+/\) — the (?:Axum )?crate")
+CRATE_CD_RE = re.compile(r"^cd [a-z0-9_]+ && (?=cargo )", re.MULTILINE)
+SPEC_CLAIM = "The crate exposes a single canonical resource, `assessment`"
 
 
 def title_of(slug: str) -> str:
@@ -61,6 +80,118 @@ def entities(slug: str) -> list[str]:
     return sorted(names)
 
 
+def has_engine(slug: str) -> bool:
+    return (crate_dir(slug) / "src" / snake_of(slug) / "engine").is_dir()
+
+
+def engine_text(slug: str, up: str = "..") -> str:
+    if has_engine(slug):
+        return (
+            f"`src/{snake_of(slug)}/engine/` is a pure Rust copy of the front-end scoring engine.\n"
+            f"`tests/engine/personas_test.rs` grades every entry of `{up}/examples/personas.json`\n"
+            "and compares the whole result.\n"
+        )
+    return (
+        f"None. The front ends grade the form (`{up}/front-end-with-html/js/`,\n"
+        f"`{up}/front-end-with-svelte/src/lib/`); this crate stores and serves the result.\n"
+    )
+
+
+def routes(slug: str) -> list[tuple[str, list[str]]]:
+    """Path and methods of every operation in the document the crate serves."""
+    doc = FORMS_DIR / slug / "openapi" / "combined" / "openapi.yaml"
+    found: list[tuple[str, list[str]]] = []
+    for line in doc.read_text().splitlines() if doc.is_file() else []:
+        if m := re.match(r"  (/\S+):$", line):
+            found.append((m.group(1), []))
+        elif found and (m := re.match(r"    (get|post|put|patch|delete):$", line)):
+            found[-1][1].append(m.group(1).upper())
+        elif re.match(r"[a-z]", line) and found:
+            break
+    return found
+
+
+def render_readme_claim(slug: str) -> str:
+    return (
+        f"The HTTP contract is one REST resource per table in [`../sql/`](../sql/), under\n"
+        f"`/api/{slug}/`. The crate serves its OpenAPI document at\n"
+        f"`/api/{slug}/openapi.yaml`\n"
+        "([`../openapi/combined/openapi.yaml`](../openapi/combined/openapi.yaml)).\n"
+    )
+
+
+def render_spec(slug: str) -> str:
+    rows = "\n".join(f"| `{path}` | {', '.join(methods)} |" for path, methods in routes(slug))
+    return f"""# {title_of(slug)} — back-end-with-axum spec
+
+JSON API contract for the `back-end-with-axum/` crate. The form's domain spec is
+[`../../spec/index.md`](../../spec/index.md). The conventions every crate shares
+(stack, errors, paging, limits, health routes) are in
+[`AGENTS/back-end-with-axum.md`](../../../../AGENTS/back-end-with-axum.md).
+
+## 1. Resources
+
+The API is relational: one resource per table in [`../../sql/`](../../sql/), with
+the same columns. There is no single JSONB table. Primary keys are UUIDs.
+
+## 2. Routes
+
+| Path | Methods |
+| --- | --- |
+{rows}
+
+The crate serves the full contract, with every field, at
+`/api/{slug}/openapi.yaml`. `bin/openapi/generate-openapi-combined.py --check`
+fails when that document and the routes differ.
+
+## 3. Wire format
+
+- Bodies are `application/json` with camelCase keys.
+- Unanswered text is an empty string. Unanswered numbers, dates and times are `null`.
+- A list answers a bare array, paged by signed cursor, with no total.
+- `DELETE` marks a row as deleted. Reads and updates then skip it.
+
+## 4. Errors
+
+Every failure answers RFC 9457 `application/problem+json`. A value the schema
+refuses answers `422`, and a broken unique or foreign key answers `409`.
+
+## 5. Engine
+
+{engine_text(slug, '../..')}
+## 6. Out of scope
+
+HTML rendering, templates, CSS, browser JavaScript, and cookie sessions.
+"""
+
+
+def corrections(slug: str) -> dict[Path, str]:
+    """Each document with an obsolete claim, and its corrected text."""
+    found: dict[Path, str] = {}
+    agents = crate_dir(slug) / "AGENTS.md"
+    if agents.is_file():
+        text = agents.read_text(errors="ignore")
+        if STALE_RE.search(text):
+            new = render(slug)
+        else:
+            new = ENGINE_CLAIM_RE.sub(lambda _: engine_text(slug), text)
+            new = CRATE_LINK_RE.sub("- This directory is the Axum crate", new)
+            new = CRATE_CD_RE.sub("", new)
+        if new != text:
+            found[agents] = new
+    readme = crate_dir(slug) / "index.md"
+    if readme.is_file():
+        text = readme.read_text(errors="ignore")
+        new = README_CLAIM_RE.sub(lambda _: render_readme_claim(slug), text)
+        if new != text:
+            new = new.replace("for the planned project layout, [spec.md](spec.md)", "for the project layout, [spec/index.md](spec/index.md)")
+            found[readme] = new
+    spec = crate_dir(slug) / "spec" / "index.md"
+    if spec.is_file() and SPEC_CLAIM in spec.read_text(errors="ignore"):
+        found[spec] = render_spec(slug)
+    return found
+
+
 def render(slug: str) -> str:
     title = title_of(slug)
     snake = snake_of(slug)
@@ -76,7 +207,7 @@ Alpine.js, no CSS, no Lily Design System.**
 
 ## Layout
 
-- [`{snake}/`](./{snake}/) — the crate: `src/{snake}/` holds `app.rs`
+- This directory is the crate: `src/{snake}/` holds `app.rs`
   (wiring and route registration), `controllers/`, `models/`, `support/`, and
   `bin/main.rs`; alongside `migrations/` (plain SQL) and `tests/`. Settings come
   from the environment.
@@ -97,25 +228,22 @@ supporting list (`GET`), create (`POST`), and `GET` / `PUT` / `PATCH` /
 
 ## Engine
 
-`src/{snake}/` also carries the form-specific scoring engine (types + a grader
-/ calculator + rules + flagged-issues), exercised by `cargo test` and matching
-the front-end engine and the form's `spec/`.
-
+{engine_text(slug)}
 ## Verify
 
 ```sh
-cd {snake} && cargo check --all-targets && cargo test
+cargo check --all-targets && cargo test
 ```
 """
     return out
 
 
 def stale_slugs() -> list[str]:
-    found = []
-    for agents in sorted(FORMS_DIR.glob("*/back-end-with-axum/AGENTS.md")):
-        if STALE_RE.search(agents.read_text(errors="ignore")):
-            found.append(agents.parent.parent.name)
-    return found
+    return [
+        crate.parent.name
+        for crate in sorted(FORMS_DIR.glob("*/back-end-with-axum"))
+        if corrections(crate.parent.name)
+    ]
 
 
 def main() -> int:
@@ -132,7 +260,13 @@ def main() -> int:
 
     slugs = args.slugs
     if args.stale:
-        slugs = stale_slugs()
+        written = 0
+        for slug in stale_slugs():
+            for path, text in corrections(slug).items():
+                path.write_text(text)
+                written += 1
+        print(f"Corrected {written} back-end document(s)")
+        return 0
     if not slugs:
         print("no slugs given (use <slug>... or --stale)", file=sys.stderr)
         return 2

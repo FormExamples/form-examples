@@ -5,21 +5,39 @@
   import NumberInput from '#lib/components/ui/NumberInput.svelte';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
   import Alert from '#lib/components/ui/Alert.svelte';
-  import { dmftScoreLabel } from '#lib/engine/utils.js';
+  import {
+    DMFT_MAX,
+    countText,
+    dmftCategoryText,
+    dmftScoreText,
+    scoreDMFT
+  } from '#lib/engine/utils.js';
 
   const d = assessment.data.dmftAssessment;
 
-  const dmftScore = $derived((d.decayedTeeth ?? 0) + (d.missingTeeth ?? 0) + (d.filledTeeth ?? 0));
+  const result = $derived(scoreDMFT(d));
 
-  function dmftAlertType(score: number): 'success' | 'warning' | 'error' {
-    if (score < 5) return 'success';
-    if (score < 10) return 'warning';
-    return 'error';
-  }
+  const alertType = $derived.by(() => {
+    switch (result.dmftCategory) {
+      case '':
+        return 'info';
+      case 'caries-free':
+      case 'very-low':
+        return 'success';
+      case 'low':
+      case 'moderate':
+        return 'warning';
+      default:
+        return 'error';
+    }
+  });
 </script>
 
 <Fieldset legend="DMFT Assessment">
-  <p class="hint">Decayed, Missing, and Filled Teeth index (maximum 32).</p>
+  <p class="hint">
+    Decayed, Missing, and Filled Teeth index. Count permanent teeth without the third molars
+    (maximum {DMFT_MAX}).
+  </p>
 
   <div class="field-grid field-grid-3">
     <Field label="Decayed Teeth (D)" inputId="decayedTeeth">
@@ -27,7 +45,7 @@
         id="decayedTeeth"
         label="Decayed Teeth"
         min={0}
-        max={32}
+        max={DMFT_MAX}
         bind:value={d.decayedTeeth}
       />
     </Field>
@@ -36,7 +54,7 @@
         id="missingTeeth"
         label="Missing Teeth"
         min={0}
-        max={32}
+        max={DMFT_MAX}
         bind:value={d.missingTeeth}
       />
     </Field>
@@ -45,17 +63,21 @@
         id="filledTeeth"
         label="Filled Teeth"
         min={0}
-        max={32}
+        max={DMFT_MAX}
         bind:value={d.filledTeeth}
       />
     </Field>
   </div>
 
   <Alert
-    type={dmftAlertType(dmftScore)}
-    heading={`DMFT Score: ${dmftScore} (${dmftScoreLabel(dmftScore)})`}
+    type={alertType}
+    heading={`DMFT Score: ${dmftScoreText(result)} (${dmftCategoryText(result.dmftCategory, result.provisional)})`}
   >
-    <p>D = {d.decayedTeeth ?? 0} + M = {d.missingTeeth ?? 0} + F = {d.filledTeeth ?? 0}</p>
+    <p>
+      D = {countText(d.decayedTeeth)} + M = {countText(d.missingTeeth)} + F = {countText(
+        d.filledTeeth
+      )}
+    </p>
   </Alert>
 
   <Field label="Tooth chart notes" inputId="toothChartNotes">

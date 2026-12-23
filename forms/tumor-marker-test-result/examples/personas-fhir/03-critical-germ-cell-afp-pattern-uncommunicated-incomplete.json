@@ -97,18 +97,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:tumor-marker-test-result",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:tumor-marker-test-result",
                   "code": "name",
                   "display": "Name"
                 }
@@ -347,20 +335,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:tumor-marker-test-result",
-                  "code": "ca19_9",
-                  "display": "Ca19 9"
-                }
-              ]
-            },
-            "valueQuantity": {
-              "value": 0.0
-            }
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:tumor-marker-test-result",
                   "code": "alpha_fetoprotein_afp",
                   "display": "Alpha Fetoprotein Afp"
                 }
@@ -382,20 +356,6 @@
             },
             "valueQuantity": {
               "value": 180.0
-            }
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:tumor-marker-test-result",
-                  "code": "ca15_3",
-                  "display": "Ca15 3"
-                }
-              ]
-            },
-            "valueQuantity": {
-              "value": 0.0
             }
           },
           {
@@ -852,10 +812,57 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:2c07016b-e4e6-5530-bdc8-e1d98c8008d4",
+      "fullUrl": "urn:uuid:e3565a4b-e434-5e89-aa42-bddab21f6954",
       "resource": {
         "resourceType": "DetectedIssue",
-        "id": "2c07016b-e4e6-5530-bdc8-e1d98c8008d4",
+        "id": "e3565a4b-e434-5e89-aa42-bddab21f6954",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+          ],
+          "lastUpdated": "2026-04-09T10:00:00+00:00"
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "urn:form-examples:tumor-marker-test-result",
+                "code": "grading-additional-flag",
+                "display": "other"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "urn:form-examples:tumor-marker-test-result:flags",
+              "code": "F-INCOMPLETE-REPORT-001",
+              "display": "other"
+            }
+          ]
+        },
+        "severity": "moderate",
+        "subject": {
+          "reference": "urn:uuid:b3b4be6e-135e-5474-92fa-6f03b6fca745"
+        },
+        "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+        "detail": "Report incomplete. Not recorded: impression.",
+        "mitigation": [
+          {
+            "action": {
+              "text": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:c9bb321c-e2b2-573e-9a5d-4fa716b895f0",
+      "resource": {
+        "resourceType": "DetectedIssue",
+        "id": "c9bb321c-e2b2-573e-9a5d-4fa716b895f0",
         "meta": {
           "profile": [
             "http://hl7.org/fhir/StructureDefinition/DetectedIssue"

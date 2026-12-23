@@ -544,6 +544,12 @@ function renderStep7() {
     when: (r) => calculateGrade(r).followUpUrgency === 'critical-alert'
   }));
 
+  const notice = document.createElement('div');
+  notice.id = 'incomplete-notice';
+  notice.setAttribute('aria-live', 'polite');
+  notice.innerHTML = incompleteNotice(calculateGrade(state));
+  card.appendChild(notice);
+
   card.appendChild(readOnlyReadout({
     label: 'Axis A — Classification',
     id: 'axis-a-readout',
@@ -616,6 +622,8 @@ function refreshLiveGrade() {
     const el = document.getElementById(`axis-${axis}-readout`);
     if (el) el.innerHTML = renderAxisReadout(axis);
   }
+  const notice = document.getElementById('incomplete-notice');
+  if (notice) notice.innerHTML = incompleteNotice(calculateGrade(state));
   for (const alert of conditionalAlerts) {
     const el = document.getElementById(alert.id);
     if (el) el.hidden = !alert.when(state);
@@ -675,6 +683,13 @@ function updateProgress() {
 // ----------------------------------------------------------------------
 // Submit / Report
 // ----------------------------------------------------------------------
+
+/** Shown above the grade while the report is incomplete. */
+function incompleteNotice(g) {
+  const flag = g.flags.find((f) => f.flagId === 'F-INCOMPLETE-REPORT-001');
+  if (!flag) return '';
+  return `<div class="alert" data-type="warning"><p>${esc(flag.description)} Any result shown is provisional ("at least").</p></div>`;
+}
 
 function renderReport() {
   if (!lastResult) return;
@@ -751,7 +766,7 @@ function renderReport() {
         <p class="muted">Graded ${esc(new Date(g.gradedAt).toLocaleString('en-GB'))}</p>
       </header>
 
-      <div class="risk-banner ${resultClassificationClass(g.resultClassification)}">
+      <div class="risk-banner ${resultClassificationClass(g.resultClassification) || 'risk-moderate'}">
         <div>
           <span class="risk-banner-label">Result classification</span>
           <span class="risk-banner-value">${esc(resultClassificationLabel(g.resultClassification))}</span>
@@ -759,6 +774,7 @@ function renderReport() {
         <span class="risk-badge ${followUpUrgencyClass(g.followUpUrgency)}">${esc(followUpUrgencyLabel(g.followUpUrgency))}</span>
       </div>
 
+      ${incompleteNotice(g)}
       <h3>Four-axis interpretation grade</h3>
       <table class="subscales">
         <thead>
@@ -773,7 +789,7 @@ function renderReport() {
       <h3>Recommendation</h3>
       <p>
         <span class="risk-badge ${followUpUrgencyClass(g.followUpUrgency)}">${esc(recommendationLabel(g.recommendation))}</span>
-        ${esc(g.recommendedAction)}
+        ${esc(g.recommendedAction || 'Incomplete: record the missing items first.')}
       </p>
 
       <h3>Structured findings</h3>

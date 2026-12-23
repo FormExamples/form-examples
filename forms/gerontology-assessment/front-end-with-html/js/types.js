@@ -50,7 +50,9 @@ function emptyAssessment() {
       cleaningIADL: '',
       shoppingIADL: '',
       financesIADL: '',
-      medicationManagementIADL: ''
+      medicationManagementIADL: '',
+      // Clinical Frailty Scale score, '1' to '9', as judged by the clinician.
+      clinicalFrailtyScale: ''
     },
     cognitiveScreen: {
       mmseScore: null,

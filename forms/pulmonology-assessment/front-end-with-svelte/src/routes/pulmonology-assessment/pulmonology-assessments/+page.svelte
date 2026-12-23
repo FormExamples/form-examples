@@ -12,7 +12,12 @@
     (value: unknown, row: DataGridRow): string =>
       value === null || value === undefined || value === '' ? '' : template(value as T, row);
   import { sampleAssessmentRows } from '#lib/data/sample-reports.js';
-  import { goldStageLabel, abcdGroupLabel } from '#lib/engine/utils.js';
+  import {
+    goldStageLabel,
+    abcdGroupLabel,
+    goldGroupLabel,
+    goldResultLabel
+  } from '#lib/engine/utils.js';
 
   let stageFilter = $state('');
   let groupFilter = $state('');
@@ -20,8 +25,8 @@
   const rows = $derived(
     sampleAssessmentRows.filter(
       (r) =>
-        (stageFilter === '' || String(r.goldStage) === stageFilter) &&
-        (groupFilter === '' || r.abcdGroup === groupFilter)
+        (stageFilter === '' || String(r.goldStage ?? r.goldStatus) === stageFilter) &&
+        (groupFilter === '' || (r.abcdGroup || r.goldStatus) === groupFilter)
     )
   );
 
@@ -47,13 +52,15 @@
       id: 'goldStage',
       header: 'GOLD stage',
       sortable: true,
-      format: fmt((v: number) => (v ? `GOLD ${roman[v - 1]}` : '—'))
+      format: (value, row) =>
+        value ? `GOLD ${roman[Number(value) - 1]}` : goldResultLabel(String(row.goldStatus), null)
     },
     {
       id: 'abcdGroup',
-      header: 'ABCD group',
+      header: 'A/B/E group',
       sortable: true,
-      format: fmt((v: string) => (v ? `Group ${v}` : '—'))
+      format: (value, row) =>
+        value ? `Group ${value}` : goldGroupLabel(String(row.goldStatus), '')
     },
     {
       id: 'fev1Predicted',
@@ -92,8 +99,8 @@
     <div>
       <h1 class="text-2xl font-bold text-base-content">Pulmonology clinician dashboard</h1>
       <p class="mt-1 text-sm text-base-content/70">
-        GOLD stage and ABCD group for assessed patients, computed by the shared engine. Select a row
-        to open the assessment.
+        GOLD stage and A/B/E group for assessed patients, computed by the shared engine. Select a
+        row to open the assessment.
       </p>
     </div>
     <a
@@ -114,15 +121,19 @@
         <option value="2">{goldStageLabel(2)}</option>
         <option value="3">{goldStageLabel(3)}</option>
         <option value="4">{goldStageLabel(4)}</option>
+        <option value="not-copd">{goldResultLabel('not-copd', null)}</option>
+        <option value="incomplete">Incomplete</option>
       </select>
     </label>
     <label class="text-sm">
-      <span class="mr-2 font-medium text-base-content/80">ABCD group</span>
+      <span class="mr-2 font-medium text-base-content/80">A/B/E group</span>
       <select class="select inline-block w-auto" bind:value={groupFilter}>
         <option value="">All</option>
         <option value="A">{abcdGroupLabel('A')}</option>
         <option value="B">{abcdGroupLabel('B')}</option>
         <option value="E">{abcdGroupLabel('E')}</option>
+        <option value="not-copd">Not applicable</option>
+        <option value="incomplete">Incomplete</option>
       </select>
     </label>
   </div>

@@ -74,3 +74,27 @@ export function gradeCompleteness(r: MriScanResult): {
   const reportCompletenessPercent = Math.round((presentCount / sections.length) * 100);
   return { reportCompletenessPercent, firedRules };
 }
+
+/**
+ * What a normal result rests on (spec section 3). History and comparison are not on the
+ * list: a report without them is less complete, but its result still stands.
+ */
+const conclusionItems: { label: string; recorded: (r: MriScanResult) => boolean }[] = [
+  {
+    label: 'examination adequacy',
+    recorded: (r) => r.examinationAdequacy !== ''
+  },
+  {
+    label: 'findings narrative',
+    recorded: (r) => r.findingsNarrative.trim() !== ''
+  },
+  {
+    label: 'impression',
+    recorded: (r) => r.impression.trim() !== ''
+  }
+];
+
+/** Labels of the items still to be recorded before the report can support a normal result. */
+export function missingForConclusion(r: MriScanResult): string[] {
+  return conclusionItems.filter((item) => !item.recorded(r)).map((item) => item.label);
+}

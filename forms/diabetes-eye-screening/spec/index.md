@@ -74,6 +74,7 @@ Pure function, no I/O. Retinopathy severity ranks `R0 < R1 < R2 < R3S < R3A`.
 ```
 worstRetinopathy = max-by-severity(rightEyeRetinopathy, leftEyeRetinopathy)   // ignore '' / ungradable
 worstMaculopathy = (rightEyeMaculopathy == 'M1' || leftEyeMaculopathy == 'M1') ? 'M1' : 'M0'
+gradingComplete  = each eye has an R and an M grade, or is marked ungradable
 anyUngradable    = rightEyeUngradable == 'yes' || leftEyeUngradable == 'yes'
 lowRiskEligible  = both eyes R0 && worstMaculopathy == 'M0' && previousScreenResult == 'r0m0'
 
@@ -82,6 +83,7 @@ recallPathway =
   worstMaculopathy == 'M1' || worstRetinopathy == 'R3S'       -> 'refer-hes'             (interval null)
   anyUngradable                                               -> 'refer-slit-lamp'       (interval null)
   worstRetinopathy == 'R2'                                    -> 'surveillance-6-month'  (6)
+  not gradingComplete                                         -> ''                      (null)
   worstRetinopathy == 'R1'                                    -> 'routine-12-month'      (12)
   worstRetinopathy == 'R0' && lowRiskEligible                 -> 'routine-24-month'      (24)
   otherwise (R0, not low-risk eligible)                       -> 'routine-12-month'      (12)
@@ -99,9 +101,15 @@ referral = recallPathway in {refer-hes-urgent} -> 'hes-urgent'
   `anyUngradable` routes to slit-lamp unless a referable grade in the other eye
   already routes to HES.
 - `P` (photocoagulation) is contextual and does not by itself change the pathway.
-- Missing an eye's R or M grade (and not ungradable) contributes nothing to the
-  worst-eye grade and raises a data-completeness flag; the outcome may
-  understate risk.
+- **Incomplete grading.** Per [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md), an unanswered item is not a normal answer. While an eye has no R or M
+  grade and is not marked ungradable, the routine 12- and 24-month outcomes, R0 and M0
+  are withheld (`''`, shown as "Incomplete"). A referral or surveillance pathway already
+  reached is given at once and marked "at least" (`provisional`), except urgent referral,
+  which is the highest. The referral for a provisional surveillance pathway is `''`,
+  because the missing grade could still call for one.
+- When both eyes are ungradable there is no worst grade (`''`).
+- The 24-month interval needs two consecutive R0/M0 screens, as in the
+  [NHS Diabetic Eye Screening Programme](https://www.gov.uk/topic/population-screening-programmes/diabetic-eye).
 
 ## 5. Flagged issues (red flags)
 
@@ -119,7 +127,7 @@ Emitted independently of the pathway, each with a priority:
 - **Patient overdue** (medium) — `previousScreenDate` earlier than the
   recommended interval before `gradedAt`: recall interval exceeded.
 - **Incomplete grading** (low) — an eye's R or M grade missing and not marked
-  ungradable: grade may understate risk; complete the grade.
+  ungradable: complete the grade, or mark the eye ungradable.
 - **Eligibility** (low) — `ageBand` below 12 or `diabetesType` not diabetic:
   outside programme eligibility.
 
@@ -135,14 +143,15 @@ and time fields default to `null`.
 {
   rightEyeGrade: EyeGrade;   // { retinopathy, maculopathy, photocoagulation, ungradable }
   leftEyeGrade: EyeGrade;
-  worstRetinopathy: 'R0' | 'R1' | 'R2' | 'R3S' | 'R3A';
-  worstMaculopathy: 'M0' | 'M1';
+  worstRetinopathy: 'R0' | 'R1' | 'R2' | 'R3S' | 'R3A' | '';
+  worstMaculopathy: 'M0' | 'M1' | '';
   anyUngradable: boolean;
   recallPathway:
     | 'refer-hes-urgent' | 'refer-hes' | 'refer-slit-lamp'
-    | 'surveillance-6-month' | 'routine-12-month' | 'routine-24-month';
+    | 'surveillance-6-month' | 'routine-12-month' | 'routine-24-month' | '';
   recallIntervalMonths: 6 | 12 | 24 | null;
-  referral: 'none' | 'hes-routine' | 'hes-urgent' | 'slit-lamp';
+  referral: 'none' | 'hes-routine' | 'hes-urgent' | 'slit-lamp' | '';
+  provisional: boolean;
   flaggedIssues: FlaggedIssue[];
 }
 ```

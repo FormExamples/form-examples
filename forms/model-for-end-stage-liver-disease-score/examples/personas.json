@@ -66,7 +66,15 @@
             "description": "MELD score 10–19 — moderate estimated 3-month mortality (~6%)"
           }
         ],
-        "flaggedIssues": []
+        "flaggedIssues": [
+          {
+            "id": "F-TRANSPLANT-REFERRAL-001",
+            "category": "transplant-referral",
+            "priority": "high",
+            "description": "MELD 15 at or above the conventional transplant-benefit threshold of 15",
+            "suggestedAction": "Refer to, or discuss with, a liver transplant centre."
+          }
+        ]
       }
     },
     {
@@ -139,7 +147,22 @@
             "description": "MELD score 20–29 — high estimated 3-month mortality (~20%)"
           }
         ],
-        "flaggedIssues": []
+        "flaggedIssues": [
+          {
+            "id": "F-TRANSPLANT-REFERRAL-001",
+            "category": "transplant-referral",
+            "priority": "high",
+            "description": "MELD 22 at or above the conventional transplant-benefit threshold of 15",
+            "suggestedAction": "Refer to, or discuss with, a liver transplant centre."
+          },
+          {
+            "id": "F-HYPONATRAEMIA-001",
+            "category": "hyponatraemia",
+            "priority": "medium",
+            "description": "Serum sodium 128 mEq/L below 130 — raises mortality risk and increases MELD-Na",
+            "suggestedAction": "Assess the cause of hyponatraemia and correct cautiously per local policy."
+          }
+        ]
       }
     },
     {
@@ -212,7 +235,29 @@
             "description": "MELD score 30–39 — very high estimated 3-month mortality (~53%)"
           }
         ],
-        "flaggedIssues": []
+        "flaggedIssues": [
+          {
+            "id": "F-TRANSPLANT-REFERRAL-001",
+            "category": "transplant-referral",
+            "priority": "high",
+            "description": "MELD 32 at or above the conventional transplant-benefit threshold of 15",
+            "suggestedAction": "Refer to, or discuss with, a liver transplant centre."
+          },
+          {
+            "id": "F-URGENT-REVIEW-001",
+            "category": "urgent-review",
+            "priority": "high",
+            "description": "MELD 32 indicates very high short-term mortality",
+            "suggestedAction": "Arrange urgent hepatology / critical-care review."
+          },
+          {
+            "id": "F-ON-DIALYSIS-001",
+            "category": "on-dialysis",
+            "priority": "high",
+            "description": "Dialysis rule applied — creatinine set to 4.0 mg/dL, reflecting significant renal impairment",
+            "suggestedAction": "Review renal-replacement status and involve nephrology as indicated."
+          }
+        ]
       }
     },
     {
@@ -278,7 +323,15 @@
             "description": "MELD score 20–29 — high estimated 3-month mortality (~20%)"
           }
         ],
-        "flaggedIssues": []
+        "flaggedIssues": [
+          {
+            "id": "F-TRANSPLANT-REFERRAL-001",
+            "category": "transplant-referral",
+            "priority": "high",
+            "description": "MELD 24 at or above the conventional transplant-benefit threshold of 15",
+            "suggestedAction": "Refer to, or discuss with, a liver transplant centre."
+          }
+        ]
       }
     },
     {
@@ -344,7 +397,29 @@
             "description": "MELD score ≥ 40 — extreme estimated 3-month mortality (~71%)"
           }
         ],
-        "flaggedIssues": []
+        "flaggedIssues": [
+          {
+            "id": "F-TRANSPLANT-REFERRAL-001",
+            "category": "transplant-referral",
+            "priority": "high",
+            "description": "MELD 40 at or above the conventional transplant-benefit threshold of 15",
+            "suggestedAction": "Refer to, or discuss with, a liver transplant centre."
+          },
+          {
+            "id": "F-URGENT-REVIEW-001",
+            "category": "urgent-review",
+            "priority": "high",
+            "description": "MELD 40 indicates very high short-term mortality",
+            "suggestedAction": "Arrange urgent hepatology / critical-care review."
+          },
+          {
+            "id": "F-COAGULOPATHY-001",
+            "category": "coagulopathy",
+            "priority": "medium",
+            "description": "INR 4 at or above 2.5 — marked derangement of clotting",
+            "suggestedAction": "Assess bleeding risk; correct only for active bleeding or procedures."
+          }
+        ]
       }
     },
     {
@@ -535,7 +610,15 @@
             "description": "Score not computed — missing input(s): serum sodium"
           }
         ],
-        "flaggedIssues": []
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-ASSESSMENT-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing input(s): serum sodium — no MELD score can be computed",
+            "suggestedAction": "Record the missing laboratory value(s) and re-calculate."
+          }
+        ]
       }
     }
   ]

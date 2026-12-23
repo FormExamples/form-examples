@@ -10,11 +10,7 @@
 >
   <div class="field">
     <label class="label" for="destinations">Destination countries (space-separated alpha-3)</label>
-    <input
-      id="destinations"
-      class="text-input"
-      bind:value={c.destinationCountriesAsIso31661Alpha3}
-    />
+    <input id="destinations" class="text-input" bind:value={c.destinationCountriesAlpha3} />
   </div>
   <div class="field">
     <label class="label" for="arrivalDate">Planned arrival date</label>
@@ -34,19 +30,25 @@
   <div class="field">
     <label class="label" for="pregnancy">Declared pregnancy?</label>
     <select id="pregnancy" class="select" bind:value={c.declaredPregnancy}>
-      <option value="">No</option><option value="yes">Yes</option>
+      <option value="">Select…</option><option value="no">No</option><option value="yes">
+        Yes
+      </option>
     </select>
   </div>
   <div class="field">
     <label class="label" for="breastfeeding">Declared breastfeeding?</label>
     <select id="breastfeeding" class="select" bind:value={c.declaredBreastfeeding}>
-      <option value="">No</option><option value="yes">Yes</option>
+      <option value="">Select…</option><option value="no">No</option><option value="yes">
+        Yes
+      </option>
     </select>
   </div>
   <div class="field">
     <label class="label" for="immunosuppression">Declared immunosuppression?</label>
     <select id="immunosuppression" class="select" bind:value={c.declaredImmunosuppression}>
-      <option value="">No</option><option value="yes">Yes</option>
+      <option value="">Select…</option><option value="no">No</option><option value="yes">
+        Yes
+      </option>
     </select>
   </div>
 </Fieldset>

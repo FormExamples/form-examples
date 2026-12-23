@@ -9,7 +9,7 @@ function createDefaultFamilyMember() {
     conditions: '',
     cancers: '',
     ageAtDiagnosis: '',
-    deceased: '' as const,
+    deceased: 'no' as const,
     ageAtDeath: ''
   };
 }
@@ -106,6 +106,29 @@ describe('Genetic Risk Grading Engine', () => {
     expect(result.riskScore).toBe(0);
     expect(result.riskLevel).toBe('Low');
     expect(result.firedRules).toHaveLength(0);
+  });
+
+  it('withholds Low risk and the score while an answer is missing', () => {
+    const data = createLowRiskPatient();
+    data.cardiovascularGenetics.suddenCardiacDeath = '';
+    data.familyPedigree.mother.deceased = '';
+    const result = calculateRisk(data);
+    expect(result.riskLevel).toBe('');
+    expect(result.riskScore).toBeNull();
+    expect(result.minimumScore).toBe(0);
+    expect(detectAdditionalFlags(data).map((f) => f.message)).toEqual([
+      'Assessment incomplete - not answered: family history of mother, sudden cardiac death'
+    ]);
+  });
+
+  it('marks a raised level as provisional while an answer is missing', () => {
+    const data = createLowRiskPatient();
+    data.personalMedicalHistory.knownGeneticCondition = 'yes';
+    data.neurogenetics.huntington = '';
+    const result = calculateRisk(data);
+    expect(result.riskLevel).toBe('Moderate');
+    expect(result.minimumScore).toBe(3);
+    expect(result.provisional).toBe(true);
   });
 
   it('returns Moderate risk (3-5) for moderate risk factors', () => {

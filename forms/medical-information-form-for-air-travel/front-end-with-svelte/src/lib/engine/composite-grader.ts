@@ -1,39 +1,37 @@
-import type { FitnessBand, FiredRule, GradingResult, MedifAssessment } from './types.js';
-import { applyEquipmentRules } from './equipment-rules.js';
-import { applyRecentEventRules } from './recent-event-rules.js';
-import { applyCardioRespRules } from './cardiorespiratory-rules.js';
-import { applyPregnancyRules } from './pregnancy-rules.js';
-import { applyCommunicableRules } from './communicable-rules.js';
+import type { FiredRule, FitnessBand, GradingResult, MedifAssessment } from './types.js';
+import { unansweredItems } from './completeness.js';
+import { FITNESS_RULES, ruleContext } from './fitness-rules.js';
 import { detectSafetyFlags } from './flagged-issues.js';
-import { addDaysIso, deskRecommendationFor, maxBand } from './utils.js';
+import { addDaysIso, bandRank, deskRecommendationFor, maxBand } from './utils.js';
 
-export function evaluateFitnessToFly(data: MedifAssessment): GradingResult {
-  const firedRules: FiredRule[] = [
-    ...applyEquipmentRules(data),
-    ...applyRecentEventRules(data),
-    ...applyCardioRespRules(data),
-    ...applyPregnancyRules(data),
-    ...applyCommunicableRules(data)
-  ];
+/**
+ * Grade a MEDIF: the worst band of any rule that fires is the band. "Fit" is only
+ * given once every scored question is answered; a worse band is shown at once.
+ */
+export function evaluateFitness(data: MedifAssessment): GradingResult {
+  const context = ruleContext(data);
+  const firedRules: FiredRule[] = FITNESS_RULES.filter((r) => r.fires(data, context))
+    .map((r) => ({
+      id: r.id,
+      category: r.category,
+      band: r.band,
+      description: r.describe(data, context)
+    }))
+    .sort((a, b) => bandRank(b.band) - bandRank(a.band));
 
-  const fitnessBand: FitnessBand = firedRules.reduce<FitnessBand>(
-    (acc, r) => maxBand(acc, r.band),
-    'fit'
-  );
-
-  const safetyFlags = detectSafetyFlags(data);
-
-  const baseDate =
-    data.signoff.physicianSignatureDate ||
-    data.physician.signatureDate ||
-    new Date().toISOString().slice(0, 10);
-  const validUntil = addDaysIso(baseDate, 14);
+  const worst = firedRules.reduce<FitnessBand>((acc, r) => maxBand(acc, r.band), 'fit');
+  const missingItems = unansweredItems(data);
+  const incomplete = missingItems.length > 0;
+  const band = worst === 'fit' && incomplete ? '' : worst;
 
   return {
-    fitnessBand,
+    band,
+    // "Unfit" cannot get worse, so it is never provisional.
+    provisional: incomplete && band !== '' && band !== 'unfit-to-fly',
+    missingItems,
     firedRules,
-    safetyFlags,
-    deskRecommendation: deskRecommendationFor(fitnessBand),
-    validUntil
+    safetyFlags: detectSafetyFlags(data),
+    deskRecommendation: deskRecommendationFor(band),
+    validUntil: addDaysIso(data.physicianSignatureDate, 10)
   };
 }

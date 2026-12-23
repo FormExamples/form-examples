@@ -1,4 +1,5 @@
 import type {
+  GradingResult,
   Aetiology,
   AgeBand,
   Ascites,
@@ -13,7 +14,7 @@ import type {
 } from './types';
 
 /** Child-Pugh class label for display. */
-export function childPughClassLabel(cls: ChildPughClass | ''): string {
+export function childPughClassLabel(cls: ChildPughClass): string {
   switch (cls) {
     case 'A':
       return 'Class A (well-compensated)';
@@ -22,7 +23,7 @@ export function childPughClassLabel(cls: ChildPughClass | ''): string {
     case 'C':
       return 'Class C (decompensated)';
     default:
-      return '';
+      return 'Incomplete';
   }
 }
 
@@ -30,7 +31,7 @@ export function childPughClassLabel(cls: ChildPughClass | ''): string {
  * Lily-token colour utility classes for the class badge/banner.
  * A → success; B → warning; C → error.
  */
-export function childPughClassColor(cls: ChildPughClass | ''): string {
+export function childPughClassColor(cls: ChildPughClass): string {
   switch (cls) {
     case 'A':
       return 'bg-success text-success-content border-success';
@@ -44,7 +45,7 @@ export function childPughClassColor(cls: ChildPughClass | ''): string {
 }
 
 /** Peri-operative surgical-risk label. */
-export function surgicalRiskLabel(risk: SurgicalRisk | ''): string {
+export function surgicalRiskLabel(risk: SurgicalRisk): string {
   switch (risk) {
     case 'low':
       return 'Low (~10%)';
@@ -53,8 +54,33 @@ export function surgicalRiskLabel(risk: SurgicalRisk | ''): string {
     case 'high':
       return 'High (~80%)';
     default:
-      return '';
+      return 'Incomplete';
   }
+}
+
+/** The total as shown: final, a lower limit, or not yet available. */
+export function scoreText(
+  grade: Pick<GradingResult, 'complete' | 'provisional' | 'childPughScore' | 'minimumScore'>
+): string {
+  if (grade.complete) return `${grade.childPughScore} of 15`;
+  return grade.provisional ? `At least ${grade.minimumScore} of 15` : 'No total yet';
+}
+
+/** The class as shown. One that unanswered parameters can still raise is "at least". */
+export function classText(grade: Pick<GradingResult, 'provisional' | 'childPughClass'>): string {
+  const label = childPughClassLabel(grade.childPughClass);
+  return grade.provisional && grade.childPughClass !== 'C' ? `At least ${label}` : label;
+}
+
+/** Survival and surgical risk in one line, saying which of them is not yet known. */
+export function prognosisText(grade: GradingResult): string {
+  if (grade.childPughClass === '') {
+    return 'Prognosis not available until all five parameters are answered';
+  }
+  if (grade.oneYearSurvival === '') {
+    return `Peri-operative risk at least ${surgicalRiskLabel(grade.surgicalRisk).toLowerCase()} · survival estimate not available until all five parameters are answered`;
+  }
+  return `~1-year survival ${grade.oneYearSurvival} · ~2-year survival ${grade.twoYearSurvival} · peri-operative risk ${surgicalRiskLabel(grade.surgicalRisk)}`;
 }
 
 /** Lily-token colour utility classes for a flag priority. */
@@ -206,9 +232,4 @@ export function encephalopathyLabel(grade: Encephalopathy): string {
 /** Format a per-parameter point award (1-3), or a dash when unscored. */
 export function formatPoint(point: ParameterPoint): string {
   return point === null || point === undefined ? '—' : `${point} pt`;
-}
-
-/** Format a Child-Pugh total, appending "(partial)" while incomplete. */
-export function formatScore(score: number, complete: boolean): string {
-  return `${score}${complete ? '' : ' (partial)'}`;
 }

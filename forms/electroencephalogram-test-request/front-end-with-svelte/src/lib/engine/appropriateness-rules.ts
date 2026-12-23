@@ -39,16 +39,16 @@ const INDICATION_EEG_MAP: Record<string, { ideal: string[]; plausible: string[] 
 export function scoreAppropriateness(
   indication: Indication,
   eegType: EegType
-): { score: number; band: AppropriatenessBand; firedRule: FiredRule | null } {
+): { score: number | null; band: AppropriatenessBand; firedRule: FiredRule | null } {
   if (!indication || !eegType) {
     return {
-      score: 5,
-      band: 'may-be-appropriate',
+      score: null,
+      band: '',
       firedRule: {
         ruleId: 'R-APPROP-UNSPECIFIED',
         axis: 'appropriateness',
         category: indication || 'unspecified',
-        description: 'Indication or EEG type not yet specified — provisional appropriateness.'
+        description: 'Indication or EEG type not yet specified — appropriateness not scored.'
       }
     };
   }

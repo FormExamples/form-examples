@@ -17,7 +17,7 @@ export interface DashboardRow {
   patientName: string;
   assessedDate: string;
   careSetting: CareSetting;
-  rosierScore: number;
+  rosierScore: number | null;
   band: Band;
   activateFlag: boolean;
   flagCount: number;

@@ -183,13 +183,14 @@
  * @property {string} id
  * @property {string} category
  * @property {string} message
- * @property {'urgent' | 'high' | 'medium' | 'low'} priority
+ * @property {'critical' | 'high' | 'medium' | 'low'} priority
  */
 
 /**
  * @typedef {Object} GradingResult
  * @property {AxisGrade[]} axisGrades
- * @property {AxisStatus} overallStatus
+ * @property {AxisStatus} overallStatus  '' = withheld while an axis is not graded.
+ * @property {boolean} provisional  The status is a minimum.
  * @property {number} answeredCount
  * @property {FiredRule[]} firedRules
  * @property {AdditionalFlag[]} additionalFlags
@@ -346,6 +347,13 @@ function axisStatusLabel(status) {
   }
 }
 
+/** The overall status as shown to the reader. A withheld status is never blank. */
+function overallStatusText(result) {
+  if (result.overallStatus === '') return 'Incomplete';
+  const label = axisStatusLabel(result.overallStatus);
+  return result.provisional ? `At least ${label.toLowerCase()} (provisional)` : label;
+}
+
 /** CSS class hint for an AxisStatus badge. */
 function axisStatusClass(status) {
   switch (status) {
@@ -367,4 +375,4 @@ function maxStatus(a, b) {
   return (order[a] || 0) >= (order[b] || 0) ? a : b;
 }
 
-export { emptyAssessment, calculateBMI, bmiCategory, axisStatusLabel, axisStatusClass, maxStatus };
+export { emptyAssessment, calculateBMI, bmiCategory, axisStatusLabel, axisStatusClass, overallStatusText, maxStatus };

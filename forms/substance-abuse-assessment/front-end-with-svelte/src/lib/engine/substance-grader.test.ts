@@ -2,10 +2,11 @@ import { describe, it, expect } from 'vitest';
 import { calculateSubstanceGrade } from './substance-grader';
 import { detectAdditionalFlags } from './flagged-issues';
 import {
-  calculateAuditScore,
-  calculateDastScore,
+  gradeAudit,
+  gradeDast,
   auditRiskCategory,
-  dastRiskCategory
+  dastRiskCategory,
+  riskLevelLabel
 } from './utils';
 import type { AssessmentData } from './types';
 
@@ -22,16 +23,16 @@ function blank(): AssessmentData {
       bmi: null
     },
     alcoholUseAudit: {
-      auditQ1Frequency: 0,
-      auditQ2TypicalQuantity: 0,
-      auditQ3BingeFrequency: 0,
-      auditQ4ImpairedControl: 0,
-      auditQ5FailedExpectations: 0,
-      auditQ6MorningDrinking: 0,
-      auditQ7Guilt: 0,
-      auditQ8Blackout: 0,
-      auditQ9Injury: 0,
-      auditQ10Concern: 0
+      auditQ1Frequency: null,
+      auditQ2TypicalQuantity: null,
+      auditQ3BingeFrequency: null,
+      auditQ4ImpairedControl: null,
+      auditQ5FailedExpectations: null,
+      auditQ6MorningDrinking: null,
+      auditQ7Guilt: null,
+      auditQ8Blackout: null,
+      auditQ9Injury: null,
+      auditQ10Concern: null
     },
     drugUseDast: {
       dastQ1NonMedicalUse: '',
@@ -174,7 +175,25 @@ describe('AUDIT scoring', () => {
     d.alcoholUseAudit.auditQ1Frequency = 4;
     d.alcoholUseAudit.auditQ2TypicalQuantity = 4;
     d.alcoholUseAudit.auditQ3BingeFrequency = 4;
-    expect(calculateAuditScore(d.alcoholUseAudit)).toBe(12);
+    expect(gradeAudit(d.alcoholUseAudit)).toMatchObject({
+      score: null,
+      minimumScore: 12,
+      category: 'hazardous',
+      provisional: true,
+      unanswered: [4, 5, 6, 7, 8, 9, 10]
+    });
+  });
+
+  it('scores the questions WHO skips as 0', () => {
+    const d = blank();
+    d.alcoholUseAudit.auditQ1Frequency = 0;
+    expect(gradeAudit(d.alcoholUseAudit).unanswered).toEqual([9, 10]);
+    d.alcoholUseAudit.auditQ1Frequency = 1;
+    d.alcoholUseAudit.auditQ2TypicalQuantity = 0;
+    d.alcoholUseAudit.auditQ3BingeFrequency = 0;
+    d.alcoholUseAudit.auditQ9Injury = 0;
+    d.alcoholUseAudit.auditQ10Concern = 0;
+    expect(gradeAudit(d.alcoholUseAudit)).toMatchObject({ score: 1, category: 'low-risk' });
   });
 
   it('maps scores to risk categories', () => {
@@ -191,7 +210,11 @@ describe('DAST-10 scoring', () => {
     d.drugUseDast.dastQ1NonMedicalUse = 'yes';
     d.drugUseDast.dastQ2PolyDrug = 'yes';
     d.drugUseDast.dastQ3AbleToStop = 'no'; // inverse: scores
-    expect(calculateDastScore(d.drugUseDast)).toBe(3);
+    expect(gradeDast(d.drugUseDast)).toMatchObject({
+      score: null,
+      minimumScore: 3,
+      category: 'moderate'
+    });
   });
 
   it('maps scores to risk categories', () => {
@@ -204,11 +227,55 @@ describe('DAST-10 scoring', () => {
 });
 
 describe('calculateSubstanceGrade', () => {
-  it('returns low risk for a blank assessment', () => {
+  it('withholds every result for a blank assessment', () => {
     const result = calculateSubstanceGrade(blank());
-    expect(result.overallRisk).toBe('low');
-    expect(result.auditScore).toBe(0);
-    expect(result.dastScore).toBe(0);
+    expect(result.overallRisk).toBe('');
+    expect(result.auditScore).toBeNull();
+    expect(result.auditRiskCategory).toBe('');
+    expect(result.dastScore).toBeNull();
+    expect(result.dastRiskCategory).toBe('');
+    expect(riskLevelLabel(result.overallRisk)).toBe('Incomplete');
+  });
+
+  it('is low only when every question it depends on is answered', () => {
+    const d = blank();
+    // Q1 "Never" leaves only Q9 and Q10 of AUDIT to ask.
+    Object.assign(d.alcoholUseAudit, { auditQ1Frequency: 0, auditQ9Injury: 0, auditQ10Concern: 0 });
+    for (const key of Object.keys(d.drugUseDast)) {
+      Object.assign(d.drugUseDast, { [key]: key === 'dastQ3AbleToStop' ? 'yes' : 'no' });
+    }
+    d.substanceUseHistory.ivDrugUse = 'no';
+    Object.assign(d.withdrawalAssessment, {
+      currentlyInWithdrawal: 'no',
+      seizureHistory: 'no',
+      deliriumTremensHistory: 'no',
+      hallucinations: 'no'
+    });
+    Object.assign(d.mentalHealthComorbidities, {
+      depression: 'no',
+      ptsd: 'no',
+      psychosis: 'no',
+      suicidalIdeation: 'no',
+      previousSuicideAttempts: 'no'
+    });
+    Object.assign(d.physicalHealthImpact, {
+      liverDisease: 'no',
+      hepatitisC: 'no',
+      hivStatus: 'negative',
+      overdoseHistory: 'no'
+    });
+    Object.assign(d.socialLegalImpact, {
+      housingStatus: 'stable',
+      childrenSafeguardingConcerns: 'no',
+      socialSupport: 'good',
+      domesticViolence: 'no'
+    });
+    expect(calculateSubstanceGrade(d).overallRisk).toBe('low');
+    d.mentalHealthComorbidities.suicidalIdeation = '';
+    d.mentalHealthComorbidities.suicidalIdeationCurrent = '';
+    const result = calculateSubstanceGrade(d);
+    expect(result.overallRisk).toBe('');
+    expect(result.additionalFlags[0].message).toContain('current suicidal ideation');
   });
 
   it('returns critical risk for active withdrawal', () => {
@@ -227,7 +294,9 @@ describe('calculateSubstanceGrade', () => {
     d.alcoholUseAudit.auditQ4ImpairedControl = 4;
     d.alcoholUseAudit.auditQ5FailedExpectations = 4;
     const result = calculateSubstanceGrade(d);
-    expect(result.auditScore).toBeGreaterThanOrEqual(20);
+    expect(result.auditMinimumScore).toBe(20);
+    expect(result.auditRiskCategory).toBe('dependence-likely');
+    expect(result.auditProvisional).toBe(false);
     expect(result.overallRisk).toBe('critical');
   });
 });
@@ -247,7 +316,9 @@ describe('detectAdditionalFlags', () => {
     expect(flags.some((f) => f.id === 'FLAG-BBV-001')).toBe(true);
   });
 
-  it('returns no flags for a blank assessment', () => {
-    expect(detectAdditionalFlags(blank())).toHaveLength(0);
+  it('names the unanswered questions of a blank assessment', () => {
+    const flags = detectAdditionalFlags(blank());
+    expect(flags.map((f) => f.id)).toEqual(['FLAG-INCOMPLETE-001']);
+    expect(flags[0].message).toContain('AUDIT item(s) 1, 2, 3');
   });
 });

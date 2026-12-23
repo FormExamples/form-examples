@@ -57,7 +57,7 @@ const sampleAssessments = [
     overallRisk: 'high',
     reviewPathway: 'high-risk-review',
     referral: 'multidisciplinary-foot-team',
-    reviewIntervalMonths: 3,
+    reviewIntervalMonths: 2,
     urgentFlag: false
   },
   {
@@ -70,7 +70,7 @@ const sampleAssessments = [
     overallRisk: 'high',
     reviewPathway: 'high-risk-review',
     referral: 'multidisciplinary-foot-team',
-    reviewIntervalMonths: 3,
+    reviewIntervalMonths: 2,
     urgentFlag: false
   },
   {

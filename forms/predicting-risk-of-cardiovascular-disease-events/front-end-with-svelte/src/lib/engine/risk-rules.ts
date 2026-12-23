@@ -1,12 +1,15 @@
-import type { AssessmentData, FiredRule } from './types';
-import { estimateTenYearRisk, hba1cToPercent, isSmoker } from './utils';
+import type { AssessmentData, FiredRule, PreventEstimate } from './types';
+import { hba1cToPercent, isSmoker } from './utils';
 
 interface RiskRule {
   id: string;
   category: string;
   description: string;
   riskLevel: string;
-  evaluate: (d: AssessmentData) => boolean;
+  evaluate: (
+    d: AssessmentData,
+    risk: Pick<PreventEstimate, 'riskCategory' | 'provisional'>
+  ) => boolean;
 }
 
 /** All risk rules, ordered by risk level (high -> medium -> low). */
@@ -18,7 +21,7 @@ export function allRules(): RiskRule[] {
       category: 'Overall Risk',
       description: 'Estimated 10-year CVD risk >= 20%',
       riskLevel: 'high',
-      evaluate: (d) => estimateTenYearRisk(d) >= 20.0
+      evaluate: (_d, risk) => risk.riskCategory === 'high'
     },
     {
       id: 'PVT-002',
@@ -73,10 +76,8 @@ export function allRules(): RiskRule[] {
       category: 'Overall Risk',
       description: '10-year risk 7.5-19.9% (intermediate risk)',
       riskLevel: 'medium',
-      evaluate: (d) => {
-        const risk = estimateTenYearRisk(d);
-        return risk >= 7.5 && risk < 20.0;
-      }
+      // Not while provisional: the finished estimate could still be 20% or more.
+      evaluate: (_d, risk) => risk.riskCategory === 'intermediate' && !risk.provisional
     },
     {
       id: 'PVT-007',
@@ -175,7 +176,7 @@ export function allRules(): RiskRule[] {
         d.bloodPressure.systolicBp < 120.0 &&
         d.bloodPressure.diastolicBp !== null &&
         d.bloodPressure.diastolicBp < 80.0 &&
-        d.bloodPressure.onAntihypertensive !== 'yes'
+        d.bloodPressure.onAntihypertensive === 'no'
     },
     {
       id: 'PVT-019',
@@ -198,10 +199,13 @@ export function allRules(): RiskRule[] {
 }
 
 /** Evaluate all rules against assessment data and return fired rules. */
-export function evaluateRules(data: AssessmentData): FiredRule[] {
+export function evaluateRules(
+  data: AssessmentData,
+  risk: Pick<PreventEstimate, 'riskCategory' | 'provisional'>
+): FiredRule[] {
   const fired: FiredRule[] = [];
   for (const rule of allRules()) {
-    if (rule.evaluate(data)) {
+    if (rule.evaluate(data, risk)) {
       fired.push({
         id: rule.id,
         category: rule.category,

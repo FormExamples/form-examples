@@ -317,10 +317,11 @@ components:
         completeness_level:
           type: string
           enum:
-            - complete
-            - partial
             - incomplete
-          description: "Overall completeness classification: complete, partial, or incomplete."
+            - partial
+            - complete
+            - verified
+          description: "Overall completeness classification: incomplete, partial, complete, or verified."
         sections_completed:
           type: integer
           format: int32

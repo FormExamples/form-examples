@@ -5,11 +5,11 @@
   "flagsArgs": [
     "state"
   ],
-  "note": "calculateGold evaluates gold-rules.js and takes the MAX stage among fired rules (GOLD I default when none fire); the ABCD group is computed separately by determineAbcdGroup(). Several rule pairs are independent, not else-if branches, so both fire and both count toward the max when both thresholds are crossed (e.g. CAT >=10 and CAT >=20 both fire for a CAT score of 28). detectAdditionalFlags is fully independent of the stage/group. demographics.bmi is NOT auto-derived inside the grader from weight/height - the caller (form-app.js) computes it via calculateBMI() and stores it separately, so a persona state must set demographics.bmi explicitly or the BMI-gated rule/flag silently never fires even with weight and height both present.",
+  "note": "calculateGold grades airflow limitation from post-bronchodilator spirometry only: FEV1/FVC < 0.70, then FEV1 % predicted. The ratio is worked out from FEV1 and FVC when both are present. The A/B/E group uses exacerbations, admissions, CAT and mMRC. Nothing else changes either. goldStatus says why there is no grade. demographics.bmi must be set explicitly because form-app.js computes it before grading. No wall-clock reads.",
   "personas": [
     {
       "name": "GOLD I, Group A - mild, low symptom burden",
-      "description": "FEV1 85% predicted with an obstructive ratio (0.65) gives GOLD I. CAT score 5 and mMRC grade 1 with no exacerbations in the past year keep symptom burden low and exacerbation history absent, so the ABCD group is A. No other rule or flag condition is met (ex-smoker, 10 pack-years, normal BMI, normal oximetry, no comorbidities). One fired rule (GOLD-001), no flags.",
+      "description": "FEV1 85% predicted with FEV1/FVC 0.67: GOLD 1. CAT 5, mMRC 1, no exacerbations: group A. No flags.",
       "state": {
         "demographics": {
           "firstName": "Denise",
@@ -83,22 +83,24 @@
         }
       },
       "expected": {
+        "goldStatus": "graded",
         "goldStage": 1,
-        "abcdGroup": "A",
         "firedRules": [
           {
             "id": "GOLD-001",
             "system": "Spirometry",
-            "description": "GOLD I - FEV1 >= 80% predicted (Mild)",
+            "description": "FEV1/FVC < 0.70 and FEV1 >= 80% predicted (Mild)",
             "stage": 1
           }
         ],
+        "abcdGroup": "A",
+        "missingItems": [],
         "additionalFlags": []
       }
     },
     {
       "name": "GOLD II, Group B - moderate with cardiovascular comorbidity",
-      "description": "FEV1 65% predicted with an obstructive ratio gives GOLD II; a CAT score of 15 (high symptom burden, but only one exacerbation last year and no hospitalisation) keeps exacerbation history low, so the ABCD group is B rather than E. Ischaemic heart disease is documented, and a 20-year foundry exposure is recorded. Three rules fire (GOLD-002, high symptom burden, cardiovascular comorbidity), all tied at stage 2. Two medium flags fire: occupational exposure and cardiovascular disease.",
+      "description": "FEV1 65% predicted with FEV1/FVC 0.60: GOLD 2. CAT 15 and one exacerbation without admission: group B. Two medium flags: cardiovascular disease and occupational exposure.",
       "state": {
         "demographics": {
           "firstName": "Walter",
@@ -172,28 +174,18 @@
         }
       },
       "expected": {
+        "goldStatus": "graded",
         "goldStage": 2,
-        "abcdGroup": "B",
         "firedRules": [
           {
             "id": "GOLD-002",
             "system": "Spirometry",
-            "description": "GOLD II - 50% <= FEV1 < 80% predicted (Moderate)",
-            "stage": 2
-          },
-          {
-            "id": "SYM-001",
-            "system": "Symptoms",
-            "description": "High symptom burden (CAT >= 10)",
-            "stage": 2
-          },
-          {
-            "id": "CM-001",
-            "system": "Comorbidities",
-            "description": "Cardiovascular comorbidity",
+            "description": "FEV1/FVC < 0.70 and FEV1 50-79% predicted (Moderate)",
             "stage": 2
           }
         ],
+        "abcdGroup": "B",
+        "missingItems": [],
         "additionalFlags": [
           {
             "id": "FLAG-OCCUP-001",
@@ -212,7 +204,7 @@
     },
     {
       "name": "GOLD IV, Group E - very severe with lung cancer and anaphylaxis history",
-      "description": "FEV1 22% predicted with an obstructive ratio gives GOLD IV directly; CAT 28 fires BOTH the >=10 and >=20 symptom-burden rules simultaneously (they are independent conditions, not mutually exclusive tiers), and mMRC grade 4, copious sputum, 4 exacerbations with 2 hospitalisations and an ICU admission requiring intubation, long-term home oxygen, oral corticosteroids, a current 55-pack-year smoking history with ongoing coal-mining and biomass exposure, cardiovascular disease, diabetes, depression, Stage IIIA lung cancer, osteoporosis, a positive bronchodilator response, cachexia (BMI 15.6), a documented penicillin anaphylaxis, resting and exertional desaturation, and ADL dependence for bathing and dressing all independently reach GOLD IV or below. Twenty-two rules fire; the highest tie at stage 4 (spirometry, ICU admission, intubation, long-term oxygen, lung cancer, resting desaturation). Exacerbation history alone (4/year, 2 hospitalisations) puts the ABCD group at E. Twenty flags fire: ten high, nine medium, one low.",
+      "description": "FEV1 22% predicted with FEV1/FVC 0.56: GOLD 4. Four exacerbations and two admissions: group E. The other findings raise flags and do not change the grade.",
       "state": {
         "demographics": {
           "firstName": "Sylvia",
@@ -292,142 +284,18 @@
         }
       },
       "expected": {
+        "goldStatus": "graded",
         "goldStage": 4,
-        "abcdGroup": "E",
         "firedRules": [
           {
             "id": "GOLD-004",
             "system": "Spirometry",
-            "description": "GOLD IV - FEV1 < 30% predicted (Very Severe)",
+            "description": "FEV1/FVC < 0.70 and FEV1 < 30% predicted (Very severe)",
             "stage": 4
-          },
-          {
-            "id": "SYM-001",
-            "system": "Symptoms",
-            "description": "High symptom burden (CAT >= 10)",
-            "stage": 2
-          },
-          {
-            "id": "SYM-002",
-            "system": "Symptoms",
-            "description": "Very high symptom burden (CAT >= 20)",
-            "stage": 3
-          },
-          {
-            "id": "SYM-003",
-            "system": "Symptoms",
-            "description": "Severe dyspnoea (mMRC >= 3)",
-            "stage": 3
-          },
-          {
-            "id": "SYM-004",
-            "system": "Symptoms",
-            "description": "Copious sputum production",
-            "stage": 2
-          },
-          {
-            "id": "EX-001",
-            "system": "Exacerbations",
-            "description": "Frequent exacerbations (>= 2 per year)",
-            "stage": 3
-          },
-          {
-            "id": "EX-002",
-            "system": "Exacerbations",
-            "description": "Hospitalisation for exacerbation",
-            "stage": 3
-          },
-          {
-            "id": "EX-003",
-            "system": "Exacerbations",
-            "description": "ICU admission for exacerbation",
-            "stage": 4
-          },
-          {
-            "id": "EX-004",
-            "system": "Exacerbations",
-            "description": "History of intubation",
-            "stage": 4
-          },
-          {
-            "id": "OX-001",
-            "system": "Medications",
-            "description": "On long-term oxygen therapy",
-            "stage": 4
-          },
-          {
-            "id": "OX-002",
-            "system": "Medications",
-            "description": "On oral corticosteroids",
-            "stage": 3
-          },
-          {
-            "id": "SM-001",
-            "system": "Smoking",
-            "description": "Current smoker",
-            "stage": 2
-          },
-          {
-            "id": "SM-002",
-            "system": "Smoking",
-            "description": "Heavy smoking history (>= 40 pack-years)",
-            "stage": 3
-          },
-          {
-            "id": "FS-001",
-            "system": "Functional Status",
-            "description": "Poor exercise tolerance (unable or light housework only)",
-            "stage": 3
-          },
-          {
-            "id": "FS-002",
-            "system": "Functional Status",
-            "description": "Low 6MWT distance (< 250m)",
-            "stage": 3
-          },
-          {
-            "id": "FS-003",
-            "system": "Functional Status",
-            "description": "Resting oxygen desaturation (SpO2 < 92%)",
-            "stage": 4
-          },
-          {
-            "id": "FS-004",
-            "system": "Functional Status",
-            "description": "Exercise-induced desaturation (SpO2 < 88%)",
-            "stage": 3
-          },
-          {
-            "id": "CM-001",
-            "system": "Comorbidities",
-            "description": "Cardiovascular comorbidity",
-            "stage": 2
-          },
-          {
-            "id": "CM-002",
-            "system": "Comorbidities",
-            "description": "Lung cancer",
-            "stage": 4
-          },
-          {
-            "id": "CM-003",
-            "system": "Comorbidities",
-            "description": "Diabetes",
-            "stage": 2
-          },
-          {
-            "id": "CM-004",
-            "system": "Comorbidities",
-            "description": "Depression",
-            "stage": 2
-          },
-          {
-            "id": "BMI-001",
-            "system": "Demographics",
-            "description": "BMI < 21 (underweight/cachexia)",
-            "stage": 3
           }
         ],
+        "abcdGroup": "E",
+        "missingItems": [],
         "additionalFlags": [
           {
             "id": "FLAG-SPIRO-001",
@@ -490,6 +358,12 @@
             "priority": "high"
           },
           {
+            "id": "FLAG-HOSP-001",
+            "category": "Exacerbations",
+            "message": "2 hospital admission(s) for exacerbation in the past year",
+            "priority": "high"
+          },
+          {
             "id": "FLAG-OCCUP-001",
             "category": "Exposures",
             "message": "Occupational exposure: Coal mining, 15 years",
@@ -544,10 +418,377 @@
             "priority": "medium"
           },
           {
+            "id": "FLAG-CAT-001",
+            "category": "Symptoms",
+            "message": "High symptom impact (CAT 28)",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-DYSPNOEA-001",
+            "category": "Symptoms",
+            "message": "Severe breathlessness (mMRC 4)",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-SPUTUM-001",
+            "category": "Symptoms",
+            "message": "Copious sputum - consider bronchiectasis",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-EXERCISE-001",
+            "category": "Functional Status",
+            "message": "Poor exercise tolerance - consider pulmonary rehabilitation",
+            "priority": "medium"
+          },
+          {
             "id": "FLAG-OSTEO-001",
             "category": "Comorbidities",
             "message": "Osteoporosis - review steroid use and fall risk",
             "priority": "low"
+          },
+          {
+            "id": "FLAG-PACKYEARS-001",
+            "category": "Smoking",
+            "message": "Heavy smoking history (55 pack-years)",
+            "priority": "low"
+          },
+          {
+            "id": "FLAG-DIABETES-001",
+            "category": "Comorbidities",
+            "message": "Diabetes - monitor glucose with corticosteroids",
+            "priority": "low"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GOLD table edge: FEV1 80% with lung cancer is GOLD 1",
+      "description": "GOLD report table: FEV1/FVC 0.68 with FEV1 of 80% predicted or more is GOLD 1. mMRC 3 with one exacerbation and no admission is group B. Lung cancer, smoking and breathlessness raise flags and do not change the grade.",
+      "state": {
+        "demographics": {
+          "firstName": "Oskar",
+          "lastName": "Lindqvist",
+          "dateOfBirth": "1962-08-14",
+          "sex": "male",
+          "weight": 68,
+          "height": 170,
+          "bmi": 23.5
+        },
+        "chiefComplaint": {
+          "primarySymptom": "Occasional breathlessness on exertion",
+          "symptomDuration": "6 months",
+          "dyspnoeaGradeMRC": "1"
+        },
+        "spirometry": {
+          "fev1": 2.04,
+          "fvc": 3,
+          "fev1FvcRatio": 0.68,
+          "fev1PercentPredicted": 80,
+          "bronchodilatorResponse": "no"
+        },
+        "symptomAssessment": {
+          "catScore": 5,
+          "mmrcDyspnoea": "3",
+          "coughFrequency": "occasional",
+          "sputumProduction": "none"
+        },
+        "exacerbationHistory": {
+          "exacerbationsPerYear": 1,
+          "hospitalizationsPerYear": 0,
+          "icuAdmissions": 0,
+          "intubationHistory": "no"
+        },
+        "currentMedications": {
+          "saba": "yes",
+          "laba": "no",
+          "lama": "no",
+          "ics": "no",
+          "oralCorticosteroids": "no",
+          "oxygenTherapy": "no",
+          "oxygenLitresPerMinute": null,
+          "nebulizers": "no",
+          "otherMedications": []
+        },
+        "allergies": [],
+        "comorbidities": {
+          "cardiovascularDisease": "no",
+          "cardiovascularDetails": "",
+          "diabetes": "no",
+          "osteoporosis": "no",
+          "depression": "no",
+          "lungCancer": "yes",
+          "lungCancerDetails": "Under investigation",
+          "otherComorbidities": ""
+        },
+        "smokingExposures": {
+          "smokingStatus": "current",
+          "packYears": 10,
+          "occupationalExposures": "no",
+          "occupationalDetails": "",
+          "biomassFuelExposure": "no"
+        },
+        "functionalStatus": {
+          "exerciseTolerance": "vigorous-exercise",
+          "sixMinuteWalkDistance": 500,
+          "oxygenSaturationRest": 97,
+          "oxygenSaturationExertion": 95,
+          "adlLimitations": "no",
+          "adlDetails": ""
+        }
+      },
+      "expected": {
+        "goldStatus": "graded",
+        "goldStage": 1,
+        "firedRules": [
+          {
+            "id": "GOLD-001",
+            "system": "Spirometry",
+            "description": "FEV1/FVC < 0.70 and FEV1 >= 80% predicted (Mild)",
+            "stage": 1
+          }
+        ],
+        "abcdGroup": "B",
+        "missingItems": [],
+        "additionalFlags": [
+          {
+            "id": "FLAG-SMOKE-001",
+            "category": "Smoking",
+            "message": "Active smoker - smoking cessation intervention essential",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-CANCER-001",
+            "category": "Comorbidities",
+            "message": "Lung cancer: Under investigation",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-DYSPNOEA-001",
+            "category": "Symptoms",
+            "message": "Severe breathlessness (mMRC 3)",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "FEV1/FVC 0.75: not COPD by GOLD spirometry",
+      "description": "A ratio of 0.70 or more gives no GOLD grade and no group, whatever the symptoms or exacerbations. FEV1 62% predicted with a preserved ratio raises its own flag.",
+      "state": {
+        "demographics": {
+          "firstName": "Nadia",
+          "lastName": "Farouk",
+          "dateOfBirth": "1958-02-27",
+          "sex": "female",
+          "weight": 75,
+          "height": 172,
+          "bmi": 25.4
+        },
+        "chiefComplaint": {
+          "primarySymptom": "Breathlessness and daily cough",
+          "symptomDuration": "3 years",
+          "dyspnoeaGradeMRC": "2"
+        },
+        "spirometry": {
+          "fev1": 2.1,
+          "fvc": 2.8,
+          "fev1FvcRatio": 0.75,
+          "fev1PercentPredicted": 62,
+          "bronchodilatorResponse": "no"
+        },
+        "symptomAssessment": {
+          "catScore": 15,
+          "mmrcDyspnoea": "2",
+          "coughFrequency": "daily",
+          "sputumProduction": "daily"
+        },
+        "exacerbationHistory": {
+          "exacerbationsPerYear": 3,
+          "hospitalizationsPerYear": 0,
+          "icuAdmissions": 0,
+          "intubationHistory": "no"
+        },
+        "currentMedications": {
+          "saba": "yes",
+          "laba": "yes",
+          "lama": "yes",
+          "ics": "no",
+          "oralCorticosteroids": "no",
+          "oxygenTherapy": "no",
+          "oxygenLitresPerMinute": null,
+          "nebulizers": "no",
+          "otherMedications": []
+        },
+        "allergies": [],
+        "comorbidities": {
+          "cardiovascularDisease": "yes",
+          "cardiovascularDetails": "Hypertension, ischaemic heart disease",
+          "diabetes": "no",
+          "osteoporosis": "no",
+          "depression": "no",
+          "lungCancer": "no",
+          "lungCancerDetails": "",
+          "otherComorbidities": ""
+        },
+        "smokingExposures": {
+          "smokingStatus": "ex",
+          "packYears": 25,
+          "occupationalExposures": "yes",
+          "occupationalDetails": "20 years in a foundry",
+          "biomassFuelExposure": "no"
+        },
+        "functionalStatus": {
+          "exerciseTolerance": "moderate-exercise",
+          "sixMinuteWalkDistance": 400,
+          "oxygenSaturationRest": 94,
+          "oxygenSaturationExertion": 90,
+          "adlLimitations": "no",
+          "adlDetails": ""
+        }
+      },
+      "expected": {
+        "goldStatus": "not-copd",
+        "goldStage": null,
+        "firedRules": [],
+        "abcdGroup": "",
+        "missingItems": [],
+        "additionalFlags": [
+          {
+            "id": "FLAG-EXAC-001",
+            "category": "Exacerbations",
+            "message": "3 exacerbations per year - frequent exacerbator phenotype",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-OCCUP-001",
+            "category": "Exposures",
+            "message": "Occupational exposure: 20 years in a foundry",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-CVD-001",
+            "category": "Comorbidities",
+            "message": "Cardiovascular disease: Hypertension, ischaemic heart disease",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-SPIRO-002",
+            "category": "Spirometry",
+            "message": "FEV1 62% predicted with FEV1/FVC of 0.70 or more (preserved ratio impaired spirometry) - look for another cause",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Partly answered: no FVC and no admissions answer",
+      "description": "Without FVC there is no FEV1/FVC, so FEV1 65% predicted alone gives no grade. The resting SpO2 of 90% is flagged without waiting.",
+      "state": {
+        "demographics": {
+          "firstName": "Hugo",
+          "lastName": "Barnes",
+          "dateOfBirth": "1958-02-27",
+          "sex": "male",
+          "weight": 75,
+          "height": 172,
+          "bmi": 25.4
+        },
+        "chiefComplaint": {
+          "primarySymptom": "Breathlessness and daily cough",
+          "symptomDuration": "3 years",
+          "dyspnoeaGradeMRC": "2"
+        },
+        "spirometry": {
+          "fev1": 1.8,
+          "fvc": null,
+          "fev1FvcRatio": null,
+          "fev1PercentPredicted": 65,
+          "bronchodilatorResponse": "no"
+        },
+        "symptomAssessment": {
+          "catScore": 15,
+          "mmrcDyspnoea": "2",
+          "coughFrequency": "daily",
+          "sputumProduction": "daily"
+        },
+        "exacerbationHistory": {
+          "exacerbationsPerYear": 1,
+          "hospitalizationsPerYear": null,
+          "icuAdmissions": 0,
+          "intubationHistory": "no"
+        },
+        "currentMedications": {
+          "saba": "yes",
+          "laba": "yes",
+          "lama": "yes",
+          "ics": "no",
+          "oralCorticosteroids": "no",
+          "oxygenTherapy": "no",
+          "oxygenLitresPerMinute": null,
+          "nebulizers": "no",
+          "otherMedications": []
+        },
+        "allergies": [],
+        "comorbidities": {
+          "cardiovascularDisease": "yes",
+          "cardiovascularDetails": "Hypertension, ischaemic heart disease",
+          "diabetes": "no",
+          "osteoporosis": "no",
+          "depression": "no",
+          "lungCancer": "no",
+          "lungCancerDetails": "",
+          "otherComorbidities": ""
+        },
+        "smokingExposures": {
+          "smokingStatus": "ex",
+          "packYears": 25,
+          "occupationalExposures": "yes",
+          "occupationalDetails": "20 years in a foundry",
+          "biomassFuelExposure": "no"
+        },
+        "functionalStatus": {
+          "exerciseTolerance": "moderate-exercise",
+          "sixMinuteWalkDistance": 400,
+          "oxygenSaturationRest": 90,
+          "oxygenSaturationExertion": 90,
+          "adlLimitations": "no",
+          "adlDetails": ""
+        }
+      },
+      "expected": {
+        "goldStatus": "incomplete",
+        "goldStage": null,
+        "firedRules": [],
+        "abcdGroup": "",
+        "missingItems": [
+          "FEV1 and FVC (post-bronchodilator)",
+          "hospital admissions per year"
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-O2-001",
+            "category": "Oxygenation",
+            "message": "Resting SpO2 90% - consider supplemental oxygen assessment",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-OCCUP-001",
+            "category": "Exposures",
+            "message": "Occupational exposure: 20 years in a foundry",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-CVD-001",
+            "category": "Comorbidities",
+            "message": "Cardiovascular disease: Hypertension, ischaemic heart disease",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete assessment",
+            "message": "GOLD grade or group withheld. Not answered: FEV1 and FVC (post-bronchodilator), hospital admissions per year",
+            "priority": "medium"
           }
         ]
       }

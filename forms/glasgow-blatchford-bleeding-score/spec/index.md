@@ -115,10 +115,22 @@ riskBand =
   :                 'high'
 ```
 
-- A missing numeric input contributes 0 points for that parameter and raises a
-  data-completeness flag — the score can understate risk.
+- **Unanswered items** ([`/spec/incomplete-assessment`](../../../spec/incomplete-assessment/index.md)).
+  An
+  unanswered parameter counts 0, the fewest points it can score, and an unknown
+  sex uses the women's haemoglobin table. That gives `minimumScore`, the
+  least severe result still possible. `gbsScore` is `null` until every item is
+  answered. If `minimumScore` still falls in the very-low band, `riskBand` and the
+  recommendation are withheld (`''`, shown "Incomplete"). If it already falls in a
+  higher band, that band is shown and `provisional` is true ("at least"). The very-low band leads to
+  discharge, so it always needs all eight parameters and the patient's sex.
 - When `sex` is unknown, the female haemoglobin table is used (it never awards
   the men-only 120–129 point) and a data-completeness flag is raised.
+- **Source.** Blatchford O, Murray WR, Blatchford M. A risk score to predict need
+  for treatment for upper-gastrointestinal haemorrhage. *Lancet*
+  2000;356:1318–1321. Worked case: a man with urea 7.2 mmol/L (2), haemoglobin
+  115 g/L (3), systolic BP 104 mmHg (1), pulse 104 (1), melaena (1) and no other
+  marker scores 8, high.
 - The very-low-risk discharge threshold is `gbsScore == 0`; local policy may
   extend the very-low band to `≤ 1`. The band boundaries above encode the
   default (`0` → `very-low`).
@@ -127,13 +139,14 @@ riskBand =
 
 Emitted independently of the total, each with a priority:
 
-- **High-risk bleed** (high) — `gbsScore >= 6`: high likelihood of intervention
+- **High-risk bleed** (high) — `minimumScore >= 6`: high likelihood of intervention
   or transfusion; admit and arrange urgent endoscopy.
 - **Shock / hypotension** (high) — `systolicBloodPressure < 90` or
   `pulse >= 100`: haemodynamic instability; resuscitate.
 - **Severe anaemia** (high) — `haemoglobin < 100`: consider transfusion.
 - **Syncope** (medium) — `syncope == 'yes'`: marker of significant blood loss.
-- **Very low risk** (info) — `gbsScore == 0` (or `≤ 1` by policy): consider
+- **Very low risk** (info) — `gbsScore == 0` (or `≤ 1` by policy), only when
+  every parameter is answered: consider
   outpatient management / discharge; confirm no other admission indication.
 - **Incomplete assessment** (low) — any parameter input missing (including
   unknown sex): score may understate risk; re-assess.
@@ -156,8 +169,12 @@ and time fields default to `null`.
   syncopePoint: 0 | 2;
   hepaticDiseasePoint: 0 | 2;
   cardiacFailurePoint: 0 | 2;
-  gbsScore: number; // 0..23
-  riskBand: 'very-low' | 'low-moderate' | 'high';
+  gbsScore: number | null; // 0..23; null until every parameter is answered
+  minimumScore: number; // unanswered parameters counted as 0
+  complete: boolean;
+  provisional: boolean; // incomplete, band already above very low
+  riskBand: '' | 'very-low' | 'low-moderate' | 'high'; // '' = withheld
+  recommendedManagement: string;
   flaggedIssues: FlaggedIssue[];
 }
 ```

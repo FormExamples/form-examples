@@ -1,22 +1,5 @@
 import type { AssessmentData, FlaggedIssue, OttawaDecision } from './types';
 
-// Criterion inputs that feed the ankle decision, with a human label for the
-// incomplete-assessment flag.
-const ANKLE_INPUTS: [keyof AssessmentData, string, string][] = [
-  ['ankleTenderness', 'lateralMalleolusTenderness', 'lateral malleolus tenderness'],
-  ['ankleTenderness', 'medialMalleolusTenderness', 'medial malleolus tenderness'],
-  ['weightBearing', 'ableToBearWeightImmediately', 'able to bear weight immediately after injury'],
-  ['weightBearing', 'ableToBearWeightNow', 'able to bear weight at assessment']
-];
-
-// Criterion inputs that feed the foot decision.
-const FOOT_INPUTS: [keyof AssessmentData, string, string][] = [
-  ['footTenderness', 'fifthMetatarsalBaseTenderness', 'fifth-metatarsal-base tenderness'],
-  ['footTenderness', 'navicularTenderness', 'navicular tenderness'],
-  ['weightBearing', 'ableToBearWeightImmediately', 'able to bear weight immediately after injury'],
-  ['weightBearing', 'ableToBearWeightNow', 'able to bear weight at assessment']
-];
-
 /**
  * Detect clinician-facing safety flags (red flags), independent of the two
  * imaging decisions (spec §5):
@@ -26,8 +9,8 @@ const FOOT_INPUTS: [keyof AssessmentData, string, string][] = [
  *   - Unable to bear weight (high)   — unableToBearWeight == true
  *   - Applicability — age (medium)   — ageYears != null && ageYears < 18
  *   - Unreliable assessment (medium) — assessmentReliable == 'no'
- *   - Incomplete assessment (low)    — a criterion input for a region whose
- *                                      zone pain is present is missing
+ *   - Incomplete assessment (low)    — a decision is withheld; names the
+ *                                      unanswered findings
  *
  * Rows mirror the `ottawa_ankle_rules_grade_flag` SQL table (flag_id, category,
  * priority, description, suggested_action).
@@ -99,26 +82,17 @@ export function detectFlaggedIssues(
   }
 
   // ─── Incomplete assessment (LOW) ────────────────────────────
-  const missing = new Set<string>();
-  if (data.painZones.malleolarZonePain === 'yes') {
-    for (const [section, field, label] of ANKLE_INPUTS) {
-      const sectionData = data[section] as unknown as Record<string, string>;
-      if (sectionData[field] === '') missing.add(label);
-    }
-  }
-  if (data.painZones.midfootZonePain === 'yes') {
-    for (const [section, field, label] of FOOT_INPUTS) {
-      const sectionData = data[section] as unknown as Record<string, string>;
-      if (sectionData[field] === '') missing.add(label);
-    }
-  }
-  if (missing.size > 0) {
+  if (decision.missingItems.length > 0) {
+    const withheld = [
+      ...(decision.ankleXrayIndicated === null ? ['ankle'] : []),
+      ...(decision.footXrayIndicated === null ? ['foot'] : [])
+    ].join(' and ');
     flags.push({
       id: 'F-INCOMPLETE-ASSESSMENT-001',
       category: 'incomplete-assessment',
       priority: 'low',
-      description: `Missing criterion input(s) for a region with zone pain: ${Array.from(missing).join(', ')} — the decision may understate the need for imaging`,
-      suggestedAction: 'Record the missing criterion answer(s) and re-assess.'
+      description: `Not answered: ${decision.missingItems.join(', ')} — the ${withheld} X-ray decision is withheld until then`,
+      suggestedAction: 'Record the missing findings and re-assess.'
     });
   }
 

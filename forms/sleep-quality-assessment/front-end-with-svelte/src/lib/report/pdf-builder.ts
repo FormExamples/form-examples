@@ -1,6 +1,11 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
-import { calculateAge, sleepEfficiencyCalc } from '#lib/engine/utils.js';
+import {
+  calculateAge,
+  psqiCategoryText,
+  psqiScoreText,
+  sleepEfficiencyCalc
+} from '#lib/engine/utils.js';
 
 export function buildPdfDocument(
   data: AssessmentData,
@@ -33,14 +38,14 @@ export function buildPdfDocument(
     content: [
       // Title & PSQI Score
       {
-        text: `PSQI Score: ${result.psqiScore}/21`,
+        text: `PSQI Score: ${psqiScoreText(result.psqiScore, result.answeredPoints)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: result.psqiCategory,
+        text: psqiCategoryText(result.psqiCategory, result.provisional),
         fontSize: 14,
         alignment: 'center',
         color: '#4b5563',

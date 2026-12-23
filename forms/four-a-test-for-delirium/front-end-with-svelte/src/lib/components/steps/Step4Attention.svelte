@@ -43,7 +43,7 @@
 
   <Field label="Item 3 score">
     <span class="inline-block rounded-full border px-3 py-1 text-sm font-bold {pointColor(point)}">
-      {point} of 2
+      {point ?? '—'} of 2
     </span>
   </Field>
 </Fieldset>

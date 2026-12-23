@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { calculateCssrsGrade, evaluateCriteria } from './cssrs-grader';
 import { detectFlaggedIssues } from './flagged-issues';
 import { cssrsRules } from './cssrs-rules';
+import { behaviourSummary, riskTierDisplay } from './utils';
 import type { AssessmentData } from './types';
 
 /**
@@ -63,7 +64,7 @@ function createDefaultAssessment(): AssessmentData {
   };
 }
 
-/** A patient identified but with no ideation or behaviour reported. */
+/** A complete screen: every ideation and behaviour item answered "no". */
 function createBaseline(): AssessmentData {
   const d = createDefaultAssessment();
   d.context = {
@@ -75,6 +76,19 @@ function createBaseline(): AssessmentData {
     reasonForAssessment: 'Routine mental-health review'
   };
   d.identification = { patientIdentifier: 'MH-100482', ageBand: 'adult', sex: 'female' };
+  d.ideation = {
+    wishToBeDead: 'no',
+    nonSpecificActiveThoughts: 'no',
+    activeIdeationMethods: 'no',
+    activeIdeationIntent: 'no',
+    activeIdeationPlan: 'no',
+    ideationTimeframe: 'past-month'
+  };
+  d.behaviour.actualAttempt = 'no';
+  d.behaviour.interruptedAttempt = 'no';
+  d.behaviour.abortedAttempt = 'no';
+  d.behaviour.preparatoryActs = 'no';
+  d.behaviour.nonSuicidalSelfInjury = 'no';
   return d;
 }
 
@@ -206,6 +220,59 @@ describe('C-SSRS classification engine — behaviour and lethality', () => {
   });
 });
 
+describe('C-SSRS classification engine — incomplete screens', () => {
+  it('withholds the tier for a blank form', () => {
+    const r = calculateCssrsGrade(createDefaultAssessment());
+    expect(r.ideationLevel).toBeNull();
+    expect(r.suicidalBehaviourPresent).toBeNull();
+    expect(r.riskTier).toBe('');
+    expect(riskTierDisplay(r)).toBe('Incomplete');
+    expect(r.managementRecommendation).toContain('Do not treat this screen as low risk');
+  });
+
+  it('never reads "yes" to Q1 with the rest blank as low risk', () => {
+    const d = createDefaultAssessment();
+    d.ideation.wishToBeDead = 'yes';
+    const r = calculateCssrsGrade(d);
+    expect(r.ideationLevel).toBe(1);
+    expect(r.riskTier).toBe('');
+    const flag = r.flaggedIssues.find((f) => f.id === 'F-INCOMPLETE-ASSESSMENT-001');
+    expect(flag?.description).toContain('Q5 plan and intent');
+  });
+
+  it('accepts blank Q3-Q5 when Q2 is "no" (the screener skips them)', () => {
+    const d = createBaseline();
+    d.ideation.wishToBeDead = 'yes';
+    d.ideation.activeIdeationMethods = '';
+    d.ideation.activeIdeationIntent = '';
+    d.ideation.activeIdeationPlan = '';
+    const r = calculateCssrsGrade(d);
+    expect(r.riskTier).toBe('low');
+    expect(r.flaggedIssues).toHaveLength(0);
+  });
+
+  it('shows High at once when one answer reaches it', () => {
+    const d = createDefaultAssessment();
+    d.ideation.activeIdeationIntent = 'yes';
+    const r = calculateCssrsGrade(d);
+    expect(r.riskTier).toBe('high');
+    expect(r.provisional).toBe(false);
+    expect(r.flaggedIssues.some((f) => f.id === 'F-CRISIS-RESPONSE-001')).toBe(true);
+  });
+
+  it('shows "at least moderate" when the date of an attempt is unknown', () => {
+    const d = createBaseline();
+    d.behaviour.actualAttempt = 'yes';
+    d.lethality.actualLethality = 1;
+    const r = calculateCssrsGrade(d);
+    expect(r.recentBehaviour).toBeNull();
+    expect(r.riskTier).toBe('moderate');
+    expect(r.provisional).toBe(true);
+    expect(riskTierDisplay(r)).toBe('At least: Moderate risk');
+    expect(behaviourSummary(r)).toContain('date not recorded');
+  });
+});
+
 describe('C-SSRS classification engine — audit trail', () => {
   it('records a tier audit row', () => {
     const d = createBaseline();
@@ -282,11 +349,11 @@ describe('C-SSRS flagged-issue detection', () => {
 
   it('raises the incomplete-assessment flag for a blank assessment', () => {
     const flags = detectFlaggedIssues(createDefaultAssessment(), {
-      ideationLevel: 0,
-      suicidalBehaviourPresent: false,
+      ideationLevel: null,
+      suicidalBehaviourPresent: null,
       recentBehaviour: false,
       highLethality: false,
-      riskTier: 'low'
+      riskTier: ''
     });
     expect(flags.some((f) => f.id === 'F-INCOMPLETE-ASSESSMENT-001')).toBe(true);
   });

@@ -31,7 +31,10 @@ export function applyMaturityRules(scores: {
         ruleId: `R-${s.section.toUpperCase()}-UNANSWERED`,
         section: s.section,
         band: s.band,
-        description: `${capitalise(s.section)} section was not answered.`
+        description:
+          s.percent === null
+            ? `${capitalise(s.section)} section was not answered.`
+            : `${capitalise(s.section)} section is incomplete: ${s.unansweredCount} items are not answered.`
       });
       continue;
     }

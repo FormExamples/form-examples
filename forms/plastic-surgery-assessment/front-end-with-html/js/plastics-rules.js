@@ -92,4 +92,62 @@ const plasticsRules = [
   { id: 'VTE-001', category: 'VTE Risk', description: 'High VTE risk', grade: 3, evaluate: (d) => d.procedurePlanningConsent.vteRisk === 'high' }
 ];
 
-export { plasticsRules };
+/**
+ * The answers a "low" overall risk needs and does not have. The wound findings
+ * are asked only when there is an open wound.
+ */
+function unansweredRiskItems(d) {
+  const ms = d.medicalSurgicalHistory;
+  const cc = d.currentCondition;
+  const wt = d.woundTissueAssessment;
+  const an = d.anaestheticRisk;
+  const ps = d.psychologicalAssessment;
+  const pp = d.procedurePlanningConsent;
+  const items = [
+    ['date of birth', d.demographics.dateOfBirth],
+    ['BMI', d.demographics.bmi],
+    ['referral type', d.reasonForReferral.referralType],
+    ['referral urgency', d.reasonForReferral.urgency],
+    ['diabetes', ms.diabetes],
+    ['wound healing problems', ms.woundHealingProblems],
+    ['keloid scarring', ms.keloidScarring],
+    ['bleeding disorder', ms.bleedingDisorder],
+    ['immunosuppression', ms.immunosuppressed],
+    ['cancer history', ms.cancerHistory],
+    ['cardiac disease', ms.cardiacDisease],
+    ['autoimmune disease', ms.autoimmuneDisease],
+    ['functional impairment', cc.functionalImpairment],
+    ['tissue loss', cc.tissueLoss],
+    ['pain level', cc.painLevel],
+    ['open wound', wt.hasOpenWound],
+    ['wound classification', wt.woundClassification],
+    ['body dysmorphic concern', ps.bodyDysmorphicConcern],
+    ['realistic expectations', ps.realisticExpectations],
+    ['anxiety level', ps.anxietyLevel],
+    ['ASA class', an.asaClass],
+    ['anaesthetic complications', an.anaestheticComplications],
+    ['difficult airway', an.difficultAirway],
+    ['malignant hyperthermia risk', an.malignantHyperthermiaRisk],
+    ['obstructive sleep apnoea', an.obstructiveSleepApnoea],
+    ['smoking', an.smokingStatus],
+    ['alcohol', an.alcoholConsumption],
+    ['procedure complexity', pp.procedureComplexity],
+    ['VTE risk', pp.vteRisk]
+  ];
+  if (ms.diabetes === 'type-1' || ms.diabetes === 'type-2') {
+    items.push(['diabetes control', ms.diabetesControlled]);
+  }
+  if (cc.tissueLoss === 'yes') items.push(['tissue loss percentage', cc.tissueLossPercentage]);
+  if (wt.hasOpenWound === 'yes') {
+    items.push(['wound infection signs', wt.woundInfectionSigns]);
+    items.push(['wound bed tissue', wt.woundBedTissue]);
+    items.push(['wound exudate', wt.woundExudate]);
+    items.push(['tissue viability', wt.tissueViability]);
+    items.push(['vascular supply', wt.vascularSupply]);
+  }
+  return items
+    .filter(([, value]) => value === '' || value === null)
+    .map(([label]) => label);
+}
+
+export { plasticsRules, unansweredRiskItems };

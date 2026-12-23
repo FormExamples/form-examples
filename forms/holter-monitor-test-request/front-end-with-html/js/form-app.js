@@ -455,6 +455,10 @@ function renderStep5() {
     label: 'Relevant medications', section: 'cardiac', field: 'relevantMedications', rows: 2,
     placeholder: 'e.g. rate-control, antiarrhythmics, QT-prolonging drugs.'
   }));
+  card.appendChild(boolField({
+    label: 'All symptom and cardiac-history questions asked: anything not ticked does not apply',
+    section: 'cardiac', field: 'screenComplete'
+  }));
   return card;
 }
 
@@ -685,6 +689,12 @@ function priorityClass(priority) {
   }
 }
 
+/** A band for display: "Incomplete" when withheld, "At least" when provisional. */
+function bandLabel(band, provisional) {
+  if (!band) return 'Incomplete';
+  return provisional ? `At least: ${titleCase(band)}` : titleCase(band);
+}
+
 function titleCase(s) {
   return String(s || '')
     .replace(/[-_]/g, ' ')
@@ -705,6 +715,7 @@ function renderReport() {
     targetTimeframe,
     completenessPercent,
     priorityBand,
+    provisional,
     recommendation,
     recommendationLabel,
     firedRules,
@@ -718,7 +729,7 @@ function renderReport() {
           ? ` <span class="muted">→ ${esc(recommendedMonitor)}</span>`
           : ''
       }`
-    : '<span class="muted">Not assessed</span>';
+    : '<span class="muted">Incomplete</span>';
 
   const flagsList = flags.length === 0
     ? `<p class="muted">No safety flags raised.</p>`
@@ -774,8 +785,8 @@ function renderReport() {
       <div class="axis-card">
         <span class="axis-name">A · Appropriateness</span>
         <span class="axis-value">
-          <span class="score-meter"><strong>${appropriatenessScore}</strong> / 9</span>
-          <span class="band-badge band-${esc(appropriatenessBand)}">${esc(titleCase(appropriatenessBand))}</span>
+          <span class="score-meter"><strong>${appropriatenessScore ?? '–'}</strong> / 9</span>
+          <span class="band-badge band-${esc(appropriatenessBand)}">${esc(bandLabel(appropriatenessBand))}</span>
         </span>
         <div class="completeness-bar" style="margin-top:0.5rem"><span style="width:${(appropriatenessScore / 9) * 100}%"></span></div>
         <span class="muted" style="display:block;margin-top:0.375rem">Frequency / monitor match: ${matchValue}</span>
@@ -791,7 +802,7 @@ function renderReport() {
       </div>
       <div class="axis-card">
         <span class="axis-name">D · Clinical priority</span>
-        <span class="axis-value"><span class="band-badge priority-${esc(priorityBand)}">${esc(titleCase(priorityBand))}</span></span>
+        <span class="axis-value"><span class="band-badge priority-${esc(priorityBand)}">${esc(bandLabel(priorityBand, provisional))}</span></span>
       </div>
     </div>
 

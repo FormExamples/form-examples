@@ -16,8 +16,8 @@ export interface DashboardRow {
   id: string;
   patientName: string;
   assessedDate: string;
-  esasTotal: number;
-  severityBand: SeverityBand;
+  esasTotal: number | null;
+  severityBand: SeverityBand | '';
   ppsScore: number | null;
   ppsBand: 'high' | 'moderate' | 'low' | '';
   severeSymptomCount: number;

@@ -12,31 +12,33 @@ This skill is the end-user-facing guide to this specific form; for cross-form co
 ## Scoring engine
 
 - **Input shape:** `TimiAssessment` TypeScript type — the seven criterion inputs
-  (age plus the risk-factor and clinical yes/no flags) plus context and
+  (all yes/no) plus context and
   identification fields.
 - **Output shape:**
   ```ts
   gradeTimi(data: TimiAssessment): {
     agePoint: 0 | 1;
-    riskFactorCount: 0 | 1 | 2 | 3 | 4 | 5;
     riskFactorPoint: 0 | 1;
     knownCadPoint: 0 | 1;
     aspirinPoint: 0 | 1;
     anginaPoint: 0 | 1;
     stDeviationPoint: 0 | 1;
     cardiacMarkerPoint: 0 | 1;
-    timiScore: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
-    riskBand: 'low' | 'intermediate' | 'high';
-    fourteenDayRiskPercent: number;
+    timiScore: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | null;
+    minimumScore: number;              // unanswered criteria counted as 0
+    complete: boolean;
+    provisional: boolean;
+    riskBand: '' | 'low' | 'intermediate' | 'high';  // '' = withheld
+    fourteenDayRiskPercent: number | null;
     firedCriteria: FiredCriterion[];
     flaggedIssues: FlaggedIssue[];
   }
   ```
 - **Algorithm:** additive — each of the seven criteria contributes 0 or 1; the
   total 0–7 determines the band (`≤ 1` low, `2–4` intermediate, `≥ 5` high) and a
-  lookup of the 14-day composite-event risk. See spec §4. Criterion 2 fires when
-  **≥ 3** of the five risk factors are `yes`. A missing input counts as absent
-  (0 points) and raises a data-completeness flag.
+  lookup of the 14-day composite-event risk. See spec §4. Criterion 2 is one
+  yes/no question: at least three of the five risk factors. The total, the event
+  risk and a low band are withheld until all seven are answered.
   - age ≥ 65 → 1
   - ≥ 3 of {hypertension, hypercholesterolaemia, diabetes, current smoking,
     family history of premature CAD} → 1

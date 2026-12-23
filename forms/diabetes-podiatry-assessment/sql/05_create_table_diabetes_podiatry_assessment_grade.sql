@@ -29,7 +29,7 @@ CREATE TABLE diabetes_podiatry_assessment.diabetes_podiatry_assessment_grade (
             'annual-review',
             ''
         )),
-    referral VARCHAR(25) NOT NULL DEFAULT ''
+    referral VARCHAR(30) NOT NULL DEFAULT ''
         CHECK (referral IN ('none', 'foot-protection-service', 'multidisciplinary-foot-team', 'urgent-mdt', '')),
     review_interval_months INTEGER,
     status VARCHAR(15) NOT NULL DEFAULT ''
@@ -66,8 +66,8 @@ COMMENT ON COLUMN diabetes_podiatry_assessment.diabetes_podiatry_assessment_grad
 COMMENT ON COLUMN diabetes_podiatry_assessment.diabetes_podiatry_assessment_grade.referral IS
     'Referral destination derived from the pathway: none, foot-protection-service, multidisciplinary-foot-team, or urgent-mdt.';
 COMMENT ON COLUMN diabetes_podiatry_assessment.diabetes_podiatry_assessment_grade.review_interval_months IS
-    'Recommended review interval in months (1, 3, 6, or 12); null for the urgent-mdt-referral pathway, which has no routine interval.';
+    'Recommended review interval in months (1, 2, 6, or 12); null for the urgent-mdt-referral pathway, which has no routine interval.';
 COMMENT ON COLUMN diabetes_podiatry_assessment.diabetes_podiatry_assessment_grade.status IS
-    'Completeness status: complete when both feet have a neuropathy and pulses status recorded; otherwise incomplete.';
+    'Completeness status: complete when both feet are fully examined and the renal replacement therapy question is answered; otherwise incomplete.';
 COMMENT ON COLUMN diabetes_podiatry_assessment.diabetes_podiatry_assessment_grade.graded_at IS
     'Timestamp when the engine last computed the classification.';

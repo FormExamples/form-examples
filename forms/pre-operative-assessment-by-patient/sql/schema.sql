@@ -720,11 +720,11 @@ COMMENT ON COLUMN pre_operative_assessment_by_patient.asa_rule.updated_at IS
 COMMENT ON COLUMN pre_operative_assessment_by_patient.asa_rule.deleted_at IS
     'Timestamp when this row was deleted.';
 -- ──────────────────────────────────────────────────────────────
--- Seed data: all 42 ASA rules from asa-rules.ts
+-- Seed data: all 43 ASA rules from asa-rules.ts
 -- ──────────────────────────────────────────────────────────────
 
 INSERT INTO pre_operative_assessment_by_patient.asa_rule (code, system, description, grade) VALUES
-    -- Cardiovascular (10 rules)
+    -- Cardiovascular (11 rules)
     ('CV-001', 'Cardiovascular',      'Controlled hypertension',                   2),
     ('CV-002', 'Cardiovascular',      'Uncontrolled hypertension',                 3),
     ('CV-003', 'Cardiovascular',      'Stable ischaemic heart disease',            2),
@@ -735,6 +735,7 @@ INSERT INTO pre_operative_assessment_by_patient.asa_rule (code, system, descript
     ('CV-008', 'Cardiovascular',      'Valvular heart disease',                    3),
     ('CV-009', 'Cardiovascular',      'Arrhythmia',                                2),
     ('CV-010', 'Cardiovascular',      'Pacemaker/ICD in situ',                     2),
+    ('CV-011', 'Cardiovascular',      'Myocardial infarction more than 3 months ago', 3),
 
     -- Respiratory (7 rules)
     ('RS-001', 'Respiratory',         'Mild/intermittent asthma',                  2),
@@ -973,13 +974,26 @@ CREATE TABLE pre_operative_assessment_by_patient.grading_additional_flag (
             'high-risk-medication',
             'capacity-concern',
             'paediatric',
-            'pregnancy',
             'safeguarding',
-            'malignant-hyperthermia',
             'latex-allergy',
             'sux-apnoea',
             'pseudocholinesterase-deficiency',
             'malnutrition-risk',
+            'Airway',
+            'Allergy',
+            'Anticoagulation',
+            'Aspiration Risk',
+            'Cardiac',
+            'Cognitive',
+            'Endocrine',
+            'Haematological',
+            'Incomplete',
+            'Infection Control',
+            'Malignant Hyperthermia',
+            'Pregnancy',
+            'Previous Anaesthesia',
+            'Procedure',
+            'Respiratory',
             'other',
             ''
         )),

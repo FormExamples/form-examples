@@ -20,7 +20,7 @@ message CapriniVenousThromboembolismRiskAssessmentGradeRule {
   string updated_at = 3;  // TIMESTAMPTZ — iso 8601
   string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
   string caprini_venous_thromboembolism_risk_assessment_grade_id = 5;  // UUID — uuid
-  string rule_id = 6;  // VARCHAR(40) — max 40 chars
+  string rule_id = 6;  // VARCHAR(80) — max 80 chars
   string factor = 7;  // VARCHAR(60) — max 60 chars
   CapriniVenousThromboembolismRiskAssessmentGradeRuleWeightGroupEnum weight_group = 8;  // VARCHAR(10)
   int32 points = 9;  // INT

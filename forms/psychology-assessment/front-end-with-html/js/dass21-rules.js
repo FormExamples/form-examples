@@ -184,4 +184,15 @@ const dass21Rules = [
   }
 ];
 
-export { dass21Rules };
+/** DASS-21 questions with no answer, grouped by subscale: "depression items 3, 5". */
+function unansweredDassItems(data) {
+  return ['depression', 'anxiety', 'stress'].flatMap((subscale) => {
+    const items = dass21Rules
+      .filter((rule) => rule.subscale === subscale && rule.evaluate(data) === null)
+      .map((rule) => rule.itemNumber);
+    if (items.length === 0) return [];
+    return [`${subscale} item${items.length === 1 ? '' : 's'} ${items.join(', ')}`];
+  });
+}
+
+export { dass21Rules, unansweredDassItems };

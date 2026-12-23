@@ -230,10 +230,12 @@ export interface Flag {
 /** The computed four-axis vetting grade. */
 export interface GradingResult {
   // Axis A
-  appropriatenessScore: number;
+  appropriatenessScore: number | null;
   appropriatenessBand: AppropriatenessBand;
   // Axis B
   mriSafetyBand: MriSafetyBand;
+  /** True while an unanswered question could still raise the band. */
+  provisional: boolean;
   contrastRenalFlag: ContrastRenalFlag;
   // Axis C
   completenessPercent: number;

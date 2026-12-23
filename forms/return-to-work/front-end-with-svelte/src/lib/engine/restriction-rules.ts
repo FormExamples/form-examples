@@ -133,3 +133,22 @@ export const restrictionRules: RestrictionRule[] = [
     evaluate: (d) => d.job.safetyCritical === 'yes' && countAdjustments(d) >= 1
   }
 ];
+
+/**
+ * The answers the fitness statement and a "routine" priority need and do not
+ * have. An unticked adjustment is not an answer, so "may be fit" needs at least
+ * one adjustment or a phased return.
+ */
+export function unansweredFitnessItems(d: AssessmentData): string[] {
+  const override = d.signOff.clinicianOverride === 'yes' ? d.signOff.overrideOutcome : '';
+  const outcome = override || d.fitness.outcome;
+  const adjustments = countAdjustments(d);
+  const items: string[] = [];
+  if (outcome === '') items.push('fitness outcome');
+  if (outcome !== 'not-fit' && d.phasedReturn.applicable === '') items.push('phased return');
+  if (outcome === 'may-be-fit' && d.phasedReturn.applicable !== 'yes' && adjustments === 0) {
+    items.push('workplace adjustments');
+  }
+  if (adjustments > 0 && d.job.safetyCritical === '') items.push('safety-critical role');
+  return items;
+}

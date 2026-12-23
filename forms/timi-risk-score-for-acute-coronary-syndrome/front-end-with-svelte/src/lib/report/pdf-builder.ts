@@ -1,7 +1,9 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult, YesNo } from '#lib/engine/types.js';
 import {
-  riskBandLabel,
+  bandText,
+  eventRiskText,
+  scoreText,
   priorityLabel,
   careSettingLabel,
   clinicianRoleLabel,
@@ -43,14 +45,14 @@ export function buildPdfDocument(
     }),
     content: [
       {
-        text: `TIMI score: ${result.timiScore} of 7`,
+        text: `TIMI score: ${scoreText(result)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: `${riskBandLabel(result.riskBand)} — ~${result.fourteenDayRiskPercent}% 14-day risk of death, MI, or urgent revascularisation`,
+        text: `${bandText(result)} — 14-day risk of death, MI, or urgent revascularisation: ${eventRiskText(result)}`,
         fontSize: 11,
         alignment: 'center' as const,
         color: '#4b5563',
@@ -75,7 +77,7 @@ export function buildPdfDocument(
                 'Working diagnosis',
                 workingDiagnosisLabel(data.context.workingDiagnosis) || 'N/A'
               ),
-              field('Risk band', riskBandLabel(result.riskBand))
+              field('Risk band', bandText(result))
             ]
           ]
         },

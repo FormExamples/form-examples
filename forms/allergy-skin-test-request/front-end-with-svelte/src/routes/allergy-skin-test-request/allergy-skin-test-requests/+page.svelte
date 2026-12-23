@@ -56,13 +56,13 @@
       id: 'appropriatenessBand',
       header: 'Appropriateness',
       sortable: true,
-      format: fmt((v: string) => appropriatenessBandLabel(v as never))
+      format: (v: unknown) => appropriatenessBandLabel((v ?? '') as never)
     },
     {
       id: 'validitySafetyBand',
       header: 'Validity',
       sortable: true,
-      format: fmt((v: string) => validityBandLabel(v as never))
+      format: (v: unknown) => validityBandLabel((v ?? '') as never)
     },
     {
       id: 'completenessPercent',

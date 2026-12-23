@@ -3,7 +3,8 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
-  import { calculateOetGrade } from '#lib/engine/oet-grader.js';
+  import { gradeOET } from '#lib/engine/oet-grader.js';
+  import { detectAdditionalFlags } from '#lib/engine/flagged-issues.js';
   import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
@@ -37,33 +38,25 @@
   function validate(): boolean {
     const d = assessment.data;
     const found: { id: string; message: string }[] = [];
-    if (d.candidateDetails.lastName.trim() === '') {
-      found.push({ id: 'lastName', message: 'Candidate last name is required.' });
-    }
-    if (d.candidateDetails.dateOfTest === '') {
-      found.push({ id: 'dateOfTest', message: 'Date of test is required.' });
-    }
-    const lc = d.linguisticCriteria;
-    if (
-      lc.intelligibility === null ||
-      lc.fluency === null ||
-      lc.appropriatenessOfLanguage === null ||
-      lc.resourcesOfGrammarAndExpression === null
-    ) {
-      found.push({ id: 'intelligibility', message: 'All four linguistic criteria must be rated.' });
-    }
-    const cc = d.clinicalCommunication;
-    if (
-      cc.relationshipBuilding === null ||
-      cc.understandingPatientPerspective === null ||
-      cc.providingStructure === null ||
-      cc.informationGathering === null ||
-      cc.informationGiving === null
-    ) {
-      found.push({
-        id: 'relationshipBuilding',
-        message: 'All five clinical-communication criteria must be rated.'
-      });
+    // Unrated criteria do not stop the report: it says which are missing.
+    const required = [
+      ['candidate-candidateId', d.candidate.candidateId, 'Candidate ID is required.'],
+      ['candidate-candidateName', d.candidate.candidateName, 'Candidate name is required.'],
+      ['candidate-examinerName', d.candidate.examinerName, 'Examiner name is required.'],
+      ['candidate-testDate', d.candidate.testDate, 'Test date is required.'],
+      [
+        'rolePlay1-scenarioTitle',
+        d.rolePlay1.scenarioTitle,
+        'Role-play 1: scenario title is required.'
+      ],
+      [
+        'rolePlay2-scenarioTitle',
+        d.rolePlay2.scenarioTitle,
+        'Role-play 2: scenario title is required.'
+      ]
+    ];
+    for (const [id, value, message] of required) {
+      if (value.trim() === '') found.push({ id, message });
     }
     errors = found;
     return found.length === 0;
@@ -74,7 +67,12 @@
       document.querySelector('.error-summary')?.scrollIntoView({ behavior: 'smooth' });
       return;
     }
-    assessment.result = calculateOetGrade(assessment.data);
+    const grading = gradeOET(assessment.data);
+    assessment.result = {
+      grading,
+      additionalFlags: detectAdditionalFlags(assessment.data, grading),
+      timestamp: new Date().toISOString()
+    };
     goto(
       `/medical-language-speaking-assessment-for-english/medical-language-speaking-assessments-for-english/${id}/report`
     );
@@ -93,7 +91,7 @@
     {isNew ? 'New speaking assessment' : `Speaking assessment ${id}`}
   </h1>
   <p class="mt-1 text-sm text-base-content/70">
-    Complete the five sections; the OET grade, 0-500 score and outcome are computed on submit.
+    Complete the five sections; the grade and the 0-500 score are computed on submit.
   </p>
   <Progress label="Assessment sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
   <StepList label="Assessment sections" current={TOTAL_STEPS}>

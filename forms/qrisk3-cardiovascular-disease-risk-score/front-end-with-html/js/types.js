@@ -7,7 +7,7 @@
 // builds and exports the canonical empty AssessmentData shape used by the
 // wizard, so that newly-added fields automatically default correctly when older
 // saved state is rehydrated from localStorage. It also exports display helpers
-// (riskBandLabel, riskBandClass, clinicianRoleLabel, careSettingLabel, sexLabel,
+// (inputStatusLabel, nextStepText, clinicianRoleLabel, careSettingLabel, sexLabel,
 // ethnicityLabel, smokingLabel, diabetesLabel, ckdStageLabel, priorityLabel).
 
 /**
@@ -19,7 +19,7 @@
  * @typedef {'none' | 'type1' | 'type2' | ''} DiabetesStatus
  * @typedef {'none' | 'stage3' | 'stage4' | 'stage5' | ''} CkdStage
  * @typedef {'yes' | 'no' | ''} YesNo
- * @typedef {'low' | 'raised' | 'high'} RiskBand
+ * @typedef {'incomplete' | 'complete' | 'not-eligible'} InputStatus
  * @typedef {'high' | 'medium' | 'low'} Priority
  */
 
@@ -39,7 +39,7 @@
  * @property {number | null} age        - years; QRISK3 valid 25-84
  * @property {Sex} sex                  - selects the sex-specific model
  * @property {Ethnicity} ethnicity      - nine-category QRISK3 ethnicity
- * @property {number | null} townsendScore - deprivation score; optional (cohort mean when null)
+ * @property {number | null} townsendScore - deprivation score; optional
  * @property {string} postcode
  */
 
@@ -106,12 +106,11 @@
  */
 
 /**
- * One weighted contribution to the linear predictor, for the report audit.
- * @typedef {Object} Contribution
- * @property {string} id           - stable id, e.g. C-AGE
+ * One QRISK3 input as recorded, for the report.
+ * @typedef {Object} RecordedInput
+ * @property {string} id
  * @property {string} factor       - human label
- * @property {string} value        - the input value shown to the user
- * @property {number} weight       - LP contribution (beta * centred value)
+ * @property {string} value        - the recorded value in words; '' when unanswered
  */
 
 /**
@@ -125,12 +124,14 @@
 
 /**
  * @typedef {Object} GradingResult
- * @property {number} linearPredictor
- * @property {number | null} tenYearRiskPercent - 0.0..99.9 (one decimal) or null when not computable
- * @property {RiskBand} riskBand
- * @property {number | null} heartAge            - years, or null when not computable
- * @property {boolean} computable                - true when required inputs are present
- * @property {Contribution[]} contributions
+ * @property {null} tenYearRiskPercent - always withheld
+ * @property {''} riskBand             - always withheld
+ * @property {null} heartAge           - always withheld
+ * @property {null} linearPredictor    - always withheld
+ * @property {InputStatus} inputStatus
+ * @property {string[]} eligibilityReasons - why QRISK3 is not valid, in words
+ * @property {string[]} missingItems
+ * @property {RecordedInput[]} inputs
  * @property {FlaggedIssue[]} flaggedIssues
  * @property {string} timestamp
  */
@@ -192,26 +193,29 @@ function emptyAssessment() {
 }
 
 /** Risk-band label for display. */
-function riskBandLabel(band) {
-  switch (band) {
-    case 'low': return 'Low / not raised (< 10%)';
-    case 'raised': return 'Raised (>= 10%) — offer statin';
-    case 'high': return 'High (>= 20%) — prioritise statin';
-    default: return '';
+function inputStatusLabel(status) {
+  switch (status) {
+    case 'not-eligible': return 'QRISK3 not valid';
+    case 'complete': return 'Inputs complete';
+    default: return 'Incomplete';
   }
 }
 
-/** CSS class hint for the risk-band badge (reuses the shared risk palette). */
-function riskBandClass(band) {
-  switch (band) {
-    case 'low': return 'risk-low';
-    case 'raised': return 'risk-high';
-    case 'high': return 'risk-critical';
-    default: return '';
+/** Why there is no percentage. The form never shows one. */
+const RESULT_TEXT = 'Not calculated by this form';
+const QRISK3_URL = 'https://qrisk.org';
+
+/** What to do instead, for the report. */
+function nextStepText(grade) {
+  if (grade.inputStatus === 'not-eligible') {
+    return `QRISK3 is not valid for this patient (${grade.eligibilityReasons.join(', ')}). Do not use a QRISK3 result; assess by the appropriate pathway.`;
   }
+  if (grade.inputStatus === 'incomplete') {
+    return `Still needed: ${grade.missingItems.join(', ')}. Record these, then enter the inputs in the QRISK3 calculator at ${QRISK3_URL}.`;
+  }
+  return `Enter the recorded inputs in the QRISK3 calculator at ${QRISK3_URL}, and write its result in the clinical note.`;
 }
 
-/** Assessing-clinician role label. */
 function clinicianRoleLabel(role) {
   switch (role) {
     case 'gp': return 'General practitioner';
@@ -301,4 +305,4 @@ function priorityLabel(priority) {
   }
 }
 
-export { emptyAssessment, riskBandLabel, riskBandClass, clinicianRoleLabel, careSettingLabel, sexLabel, ethnicityLabel, smokingLabel, diabetesLabel, ckdStageLabel, priorityLabel };
+export { emptyAssessment, inputStatusLabel, nextStepText, QRISK3_URL, RESULT_TEXT, clinicianRoleLabel, careSettingLabel, sexLabel, ethnicityLabel, smokingLabel, diabetesLabel, ckdStageLabel, priorityLabel };

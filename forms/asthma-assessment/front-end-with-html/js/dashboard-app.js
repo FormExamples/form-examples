@@ -221,8 +221,8 @@ function renderTableBody() {
     tr.innerHTML = `
       <td class="data-table-td">${esc(row.nhsNumber)}</td>
       <td class="data-table-td"><strong>${esc(row.patientName)}</strong></td>
-      <td class="data-table-td"><span class="act-score">${esc(row.actScore)}/25</span></td>
-      <td class="data-table-td"><span class="control-badge ${controlClass(row.controlLevel)}">${esc(row.controlLevel)}</span></td>
+      <td class="data-table-td"><span class="act-score">${row.actScore == null ? 'No total' : `${esc(row.actScore)}/25`}</span></td>
+      <td class="data-table-td"><span class="control-badge ${controlClass(row.controlLevel)}">${esc(row.controlLevel || 'Incomplete')}</span></td>
       <td class="data-table-td"><span class="risk-badge ${riskClass(row.exacerbationRisk)}">${esc(row.exacerbationRisk)}</span></td>
       <td class="data-table-td">
         <span class="allergy-badge ${row.allergyFlag ? 'allergy-yes' : 'allergy-no'}">

@@ -58,6 +58,7 @@
       id: 'riskBand',
       header: 'Risk band',
       sortable: true,
+      emptyValue: 'Incomplete',
       format: fmt((v: string) => riskBandLabel(v as never))
     },
     {

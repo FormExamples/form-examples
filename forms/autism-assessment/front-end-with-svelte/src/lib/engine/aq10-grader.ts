@@ -12,7 +12,11 @@ import { aq10Category } from './utils';
  *   6-10 = At or above threshold - further assessment recommended
  */
 export function calculateAQ10(data: AssessmentData): {
-  aq10Score: number;
+  /** null until all ten items are answered. */
+  aq10Score: number | null;
+  /** Points from the answered items. */
+  minimumScore: number;
+  /** '' when withheld. */
   aq10CategoryLabel: string;
   firedRules: FiredRule[];
 } {
@@ -21,7 +25,10 @@ export function calculateAQ10(data: AssessmentData): {
 
   const scores: (number | null)[] = [q.q1, q.q2, q.q3, q.q4, q.q5, q.q6, q.q7, q.q8, q.q9, q.q10];
 
-  let aq10Score = 0;
+  // null means unanswered: a blank is never read as 0.
+  const unanswered = scores.filter((score) => score === null).length;
+  const minimumScore = scores.reduce<number>((sum, score) => sum + (score ?? 0), 0);
+  const aq10Score = unanswered === 0 ? minimumScore : null;
 
   for (let i = 0; i < scores.length; i++) {
     const score = scores[i];
@@ -33,13 +40,10 @@ export function calculateAQ10(data: AssessmentData): {
         description: question.text,
         score
       });
-      aq10Score += score;
-    } else if (score !== null) {
-      aq10Score += score;
     }
   }
 
-  const aq10CategoryLabel = aq10Category(aq10Score);
+  const aq10CategoryLabel = aq10Category(aq10Score, minimumScore);
 
-  return { aq10Score, aq10CategoryLabel, firedRules };
+  return { aq10Score, minimumScore, aq10CategoryLabel, firedRules };
 }

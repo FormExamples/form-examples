@@ -2,9 +2,8 @@ import { mustRules } from './must-rules.js';
 
 // Nutrition / MUST grader. Pure functions: take an `AssessmentData` object,
 // return the total MUST score (0-6), the `MUSTRisk`, an overall
-// `SeverityLevel`, and the list of fired rules. Items the patient has not
-// answered contribute 0 to the total but are still counted only when answered
-// (their score is excluded from the audit trail when unanswered).
+// `SeverityLevel`, and the list of fired rules. The total is null until all three
+// steps are answered; `partialScore` holds the points so far.
 //
 // MUST total score interpretation:
 //   0  -> low    (well-nourished)
@@ -43,26 +42,32 @@ function classifyMUSTScore(score) {
  * Friendly label for a MUSTRisk.
  * @param {MUSTRisk} risk
  */
-function mustRiskLabel(risk) {
+function mustRiskLabel(risk, provisional = false) {
   switch (risk) {
     case 'low': return 'Low Risk';
-    case 'medium': return 'Medium Risk';
+    case 'medium': return provisional ? 'At least Medium Risk' : 'Medium Risk';
     case 'high': return 'High Risk';
-    default: return '';
+    default: return 'Incomplete';
   }
+}
+
+/** The MUST total as text; a minimum while steps are missing. */
+function mustScoreText(mustScore, partialScore) {
+  if (mustScore !== null) return `${mustScore} / 6`;
+  return partialScore > 0 ? `At least ${partialScore} / 6` : 'Incomplete';
 }
 
 /**
  * Friendly label for a SeverityLevel.
  * @param {SeverityLevel} level
  */
-function severityLabel(level) {
+function severityLabel(level, provisional = false) {
   switch (level) {
     case 'low': return 'Well-Nourished';
-    case 'moderate': return 'At Risk of Malnutrition';
-    case 'high': return 'Malnourished';
+    case 'moderate': return provisional ? 'At least At Risk of Malnutrition' : 'At Risk of Malnutrition';
+    case 'high': return provisional ? 'At least Malnourished' : 'Malnourished';
     case 'critical': return 'Severe Malnutrition with Complications';
-    default: return '';
+    default: return 'Incomplete';
   }
 }
 
@@ -90,7 +95,7 @@ function mustRiskToSeverity(risk) {
     case 'low': return 'low';
     case 'medium': return 'moderate';
     case 'high': return 'high';
-    default: return 'low';
+    default: return '';
   }
 }
 
@@ -130,7 +135,8 @@ function escalateSeverity(d, baseline) {
  * trail.
  *
  * @param {AssessmentData} data
- * @returns {{ mustScore: number, mustRisk: MUSTRisk, severity: SeverityLevel,
+ * @returns {{ mustScore: number | null, partialScore: number, mustRisk: MUSTRisk,
+ *            provisional: boolean, severity: SeverityLevel, severityProvisional: boolean,
  *            answeredCount: number, firedRules: FiredRule[] }}
  */
 function calculateMUST(data) {
@@ -157,12 +163,20 @@ function calculateMUST(data) {
     }
   }
 
-  const mustScore = totalScore;
-  const mustRisk = classifyMUSTScore(mustScore);
+  // A missing step can only add points: high is final, medium is a minimum, low is withheld.
+  const complete = answeredCount === mustRules.length;
+  const band = classifyMUSTScore(totalScore);
+  const mustRisk = !complete && band === 'low' ? '' : band;
   const baselineSeverity = mustRiskToSeverity(mustRisk);
   const severity = escalateSeverity(data, baselineSeverity);
 
-  return { mustScore, mustRisk, severity, answeredCount, firedRules };
+  return {
+    mustScore: complete ? totalScore : null,
+    partialScore: totalScore,
+    mustRisk,
+    provisional: !complete && mustRisk === 'medium',
+    severity,
+    severityProvisional: !complete && (severity === 'moderate' || severity === 'high'), answeredCount, firedRules };
 }
 
-export { classifyMUSTScore, mustRiskLabel, severityLabel, severityClass, mustRiskToSeverity, escalateSeverity, calculateMUST };
+export { classifyMUSTScore, mustScoreText, mustRiskLabel, severityLabel, severityClass, mustRiskToSeverity, escalateSeverity, calculateMUST };

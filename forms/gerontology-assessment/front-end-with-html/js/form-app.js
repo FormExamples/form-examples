@@ -1,7 +1,7 @@
 import { calculateCFS } from './cfs-grader.js';
 import { detectAdditionalFlags } from './flagged-issues.js';
 import { emptyAssessment } from './types.js';
-import { bmiCategory, calculateAge, calculateBMI, cfsScoreClass, cfsScoreLabel } from './utils.js';
+import { bmiCategory, calculateAge, calculateBMI, cfsScoreClass, cfsScoreLabel, cfsShortLabel } from './utils.js';
 
 // Gerontology Assessment - patient wizard (vanilla JavaScript, no build).
 //
@@ -489,6 +489,23 @@ function renderStep2() {
   card.appendChild(radioGroup({ label: 'Managing finances', section: 'functionalAssessment', field: 'financesIADL', options: adlOptions }));
   card.appendChild(radioGroup({ label: 'Managing medications', section: 'functionalAssessment', field: 'medicationManagementIADL', options: adlOptions }));
 
+  card.appendChild(subgroupHeader('Clinical Frailty Scale', 'Judge how the patient was about 2 weeks ago, not how they are when acutely ill. The form does not work this out.'));
+  card.appendChild(selectInput({
+    label: 'Clinical Frailty Scale score (judged by the clinician)',
+    section: 'functionalAssessment', field: 'clinicalFrailtyScale',
+    options: [
+      { value: '1', label: '1 - Very fit: robust, active, exercises regularly; among the fittest for their age' },
+      { value: '2', label: '2 - Fit: no active disease symptoms, less fit than level 1' },
+      { value: '3', label: '3 - Managing well: medical problems well controlled, not regularly active beyond walking' },
+      { value: '4', label: '4 - Very mild frailty: not dependent on others for daily help, but symptoms limit activities' },
+      { value: '5', label: '5 - Mild frailty: needs help with high-order tasks (money, transport, heavy housework, medicines)' },
+      { value: '6', label: '6 - Moderate frailty: needs help with all outside activities, keeping house, and often bathing' },
+      { value: '7', label: '7 - Severe frailty: completely dependent for personal care, but stable' },
+      { value: '8', label: '8 - Very severe frailty: completely dependent for personal care and approaching end of life' },
+      { value: '9', label: '9 - Terminally ill: life expectancy under 6 months, not otherwise living with severe frailty' }
+    ]
+  }));
+
   return card;
 }
 
@@ -940,6 +957,7 @@ const TRACKED_FIELDS = [
   ['functionalAssessment', 'shoppingIADL'],
   ['functionalAssessment', 'financesIADL'],
   ['functionalAssessment', 'medicationManagementIADL'],
+  ['functionalAssessment', 'clinicalFrailtyScale'],
   // Cognitive screen (5 yes/no + status; scores optional)
   ['cognitiveScreen', 'orientationIntact'],
   ['cognitiveScreen', 'memoryImpairment'],
@@ -1045,7 +1063,7 @@ function renderReport() {
   `).join('');
 
   const firedTable = firedRules.length === 0
-    ? `<p class="muted">No CFS rules fired - patient appears very fit (CFS 1).</p>`
+    ? `<p class="muted">No Clinical Frailty Scale score recorded.</p>`
     : `
       <table class="subscales">
         <thead>
@@ -1069,12 +1087,12 @@ function renderReport() {
 
       <h3>Clinical Frailty Scale</h3>
       <p class="cfs-summary">
-        <span class="cfs-score-badge ${cfsScoreClass(cfsScore)}">CFS ${cfsScore} / 9</span>
+        <span class="cfs-score-badge ${cfsScoreClass(cfsScore)}">${esc(cfsShortLabel(cfsScore))}</span>
         <span class="cfs-label">${esc(cfsScoreLabel(cfsScore))}</span>
       </p>
-      <p class="muted">CFS is the maximum score among ${firedRules.length} fired rule${firedRules.length === 1 ? '' : 's'}; CFS 1 is the default for patients with no rules fired.</p>
+      <p class="muted">The score (1 to 9) is the one the clinician judged. Other findings raise flags and do not change it.</p>
 
-      <h3>Fired classification rules</h3>
+      <h3>Recorded CFS Score</h3>
       ${firedTable}
 
       <h3>Flagged Issues</h3>

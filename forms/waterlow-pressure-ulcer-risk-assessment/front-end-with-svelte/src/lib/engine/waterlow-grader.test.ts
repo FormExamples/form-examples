@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { calculateWaterlowGrade, bandForScore } from './waterlow-grader';
-import { POINT_MAPS, pointsFor, categoryDefs } from './waterlow-rules';
+import { POINT_MAPS, pointsFor, categoryDefs, toggleOption } from './waterlow-rules';
+import { riskBandLabel, scoreLabel } from './utils';
 import type { AssessmentData } from './types';
 
 /**
@@ -18,11 +19,12 @@ function createDefaultAssessment(): AssessmentData {
       assessmentReason: ''
     },
     identification: { patientIdentifier: '', ageBand: '', sex: '' },
-    core: { buildWeightForHeight: '', skinType: '', continence: '', mobility: '' },
+    nutrition: { recentWeightLoss: '', weightLossAmount: '', eatingPoorly: '' },
+    core: { buildWeightForHeight: '', skinType: [], continence: '', mobility: [] },
     special: {
-      tissueMalnutrition: '',
+      tissueMalnutrition: [],
       neurologicalDeficit: '',
-      majorSurgeryTrauma: '',
+      majorSurgeryTrauma: [],
       medication: '',
       existingPressureDamage: ''
     },
@@ -46,14 +48,15 @@ function createBaselinePatient(): AssessmentData {
   d.identification = { patientIdentifier: 'WAT-1001', ageBand: '14-49', sex: 'male' };
   d.core = {
     buildWeightForHeight: 'average',
-    skinType: 'healthy',
+    skinType: ['healthy'],
     continence: 'complete-catheterised',
-    mobility: 'fully-mobile'
+    mobility: ['fully-mobile']
   };
+  d.nutrition = { recentWeightLoss: 'no', weightLossAmount: '', eatingPoorly: 'no' };
   d.special = {
-    tissueMalnutrition: 'none',
+    tissueMalnutrition: ['none'],
     neurologicalDeficit: 'none',
-    majorSurgeryTrauma: 'none',
+    majorSurgeryTrauma: ['none'],
     medication: 'none',
     existingPressureDamage: 'no'
   };
@@ -86,7 +89,7 @@ describe('Waterlow grading engine', () => {
     const d9 = createBaselinePatient();
     d9.identification = { ...d9.identification, ageBand: '65-74', sex: 'female' };
     d9.core.buildWeightForHeight = 'below-average';
-    d9.core.skinType = 'dry';
+    d9.core.skinType = ['dry'];
     const r9 = calculateWaterlowGrade(d9);
     expect(r9.waterlowScore).toBe(9);
     expect(r9.riskBand).toBe('low');
@@ -95,7 +98,7 @@ describe('Waterlow grading engine', () => {
     const d10 = createBaselinePatient();
     d10.identification = { ...d10.identification, ageBand: '65-74', sex: 'female' };
     d10.core.buildWeightForHeight = 'below-average';
-    d10.core.skinType = 'dry';
+    d10.core.skinType = ['dry'];
     d10.core.continence = 'incontinent-urine';
     const r10 = calculateWaterlowGrade(d10);
     expect(r10.waterlowScore).toBe(10);
@@ -107,14 +110,14 @@ describe('Waterlow grading engine', () => {
     const d14 = createBaselinePatient();
     d14.identification = { ...d14.identification, ageBand: '75-80', sex: 'female' };
     d14.core.buildWeightForHeight = 'below-average';
-    d14.core.mobility = 'restricted';
+    d14.core.mobility = ['restricted'];
     d14.core.continence = 'incontinent-faeces';
     const r14 = calculateWaterlowGrade(d14);
     expect(r14.waterlowScore).toBe(14);
     expect(r14.riskBand).toBe('at-risk');
 
     // bump mobility restricted (3) → bedbound (4) => 15 → high
-    d14.core.mobility = 'bedbound';
+    d14.core.mobility = ['bedbound'];
     const r15 = calculateWaterlowGrade(d14);
     expect(r15.waterlowScore).toBe(15);
     expect(r15.riskBand).toBe('high');
@@ -125,8 +128,8 @@ describe('Waterlow grading engine', () => {
     const d19 = createBaselinePatient();
     d19.identification = { ...d19.identification, ageBand: '81-plus', sex: 'female' };
     d19.core.buildWeightForHeight = 'below-average';
-    d19.core.skinType = 'broken';
-    d19.core.mobility = 'chairbound';
+    d19.core.skinType = ['broken'];
+    d19.core.mobility = ['chairbound'];
     d19.core.continence = 'complete-catheterised';
     const r19 = calculateWaterlowGrade(d19);
     expect(r19.waterlowScore).toBe(18);
@@ -147,12 +150,12 @@ describe('Waterlow grading engine', () => {
     const d = createBaselinePatient();
     d.identification = { ...d.identification, ageBand: '81-plus', sex: 'female' }; // 5 + 2
     d.core.buildWeightForHeight = 'obese'; // 2
-    d.core.skinType = 'discoloured'; // 2
+    d.core.skinType = ['discoloured']; // 2
     d.core.continence = 'doubly-incontinent'; // 3
-    d.core.mobility = 'chairbound'; // 5
-    d.special.tissueMalnutrition = 'multiple-organ-failure'; // 8
+    d.core.mobility = ['chairbound']; // 5
+    d.special.tissueMalnutrition = ['multiple-organ-failure']; // 8
     d.special.neurologicalDeficit = 'moderate'; // 5
-    d.special.majorSurgeryTrauma = 'on-table-over-6h'; // 8
+    d.special.majorSurgeryTrauma = ['on-table-over-6h']; // 8
     d.special.medication = 'high-dose-steroids-cytotoxics-anti-inflammatory'; // 4
     const r = calculateWaterlowGrade(d);
     expect(r.buildPoints).toBe(2);
@@ -171,7 +174,7 @@ describe('Waterlow grading engine', () => {
 
   it('lists only categories that contributed points', () => {
     const d = createBaselinePatient();
-    d.core.skinType = 'broken'; // 3
+    d.core.skinType = ['broken']; // 3
     const r = calculateWaterlowGrade(d);
     const keys = r.contributingCategories.map((c) => c.key);
     // age (1), sex (1), skin (3) contribute; build/continence/mobility/specials are 0.
@@ -182,10 +185,84 @@ describe('Waterlow grading engine', () => {
     expect(keys).not.toContain('mobility');
   });
 
-  it('a fully-blank assessment scores 0 (low) with all points zero', () => {
+  it('gives a blank assessment no total and no band', () => {
     const r = calculateWaterlowGrade(createDefaultAssessment());
-    expect(r.waterlowScore).toBe(0);
-    expect(r.riskBand).toBe('low');
+    expect(r.waterlowScore).toBeNull();
+    expect(r.riskBand).toBe('');
+    expect(riskBandLabel(r.riskBand, r.provisional)).toBe('Incomplete');
+    expect(r.unansweredCategories).toHaveLength(11);
+  });
+
+  it('withholds the low band while one category is blank', () => {
+    const d = createBaselinePatient();
+    d.special.medication = '';
+    const r = calculateWaterlowGrade(d);
+    expect(r.waterlowScore).toBeNull();
+    expect(r.riskBand).toBe('');
+    expect(r.unansweredCategories).toEqual(['Medication']);
+  });
+
+  it('shows the lowest band still possible once risk is certain', () => {
+    const d = createDefaultAssessment();
+    d.identification.ageBand = '81-plus'; // 5
+    d.core.mobility = ['chairbound']; // 5
+    d.core.skinType = ['broken']; // 3
+    const r = calculateWaterlowGrade(d);
+    expect(r.answeredPoints).toBe(13);
+    expect(r.waterlowScore).toBeNull();
+    expect(r.riskBand).toBe('at-risk');
+    expect(r.provisional).toBe(true);
+    expect(scoreLabel(r)).toBe('At least 13');
+  });
+
+  it('adds every option that applies in a category', () => {
+    const d = createBaselinePatient();
+    d.core.skinType = ['tissue-paper', 'dry', 'broken']; // 1 + 1 + 3
+    d.special.tissueMalnutrition = ['peripheral-vascular-disease', 'smoking']; // 5 + 1
+    d.special.majorSurgeryTrauma = ['orthopaedic-spinal', 'on-table-over-2h']; // 5 + 5
+    const r = calculateWaterlowGrade(d);
+    expect(r.skinPoints).toBe(5);
+    expect(r.tissueMalnutritionPoints).toBe(6);
+    expect(r.majorSurgeryTraumaPoints).toBe(10);
+    expect(r.waterlowScore).toBe(2 + 5 + 6 + 10);
+  });
+
+  it('does not count an option that a larger one includes', () => {
+    const d = createBaselinePatient();
+    d.special.majorSurgeryTrauma = ['on-table-over-2h', 'on-table-over-6h'];
+    d.special.tissueMalnutrition = ['single-organ-failure', 'multiple-organ-failure'];
+    const r = calculateWaterlowGrade(d);
+    expect(r.majorSurgeryTraumaPoints).toBe(8);
+    expect(r.tissueMalnutritionPoints).toBe(8);
+  });
+
+  it('scores malnutrition screening and refers above 2', () => {
+    const d = createBaselinePatient();
+    d.nutrition = {
+      recentWeightLoss: 'yes',
+      weightLossAmount: '5-to-10-kg',
+      eatingPoorly: 'yes'
+    };
+    const r = calculateWaterlowGrade(d);
+    expect(r.nutritionPoints).toBe(3);
+    expect(r.flaggedIssues.map((f) => f.id)).toContain('F-NUTRITION-REFERRAL-001');
+
+    d.nutrition = { recentWeightLoss: 'unsure', weightLossAmount: '', eatingPoorly: 'no' };
+    expect(calculateWaterlowGrade(d).nutritionPoints).toBe(2);
+
+    // An amount left over from an earlier "yes" does not score.
+    d.nutrition = { recentWeightLoss: 'no', weightLossAmount: 'over-15-kg', eatingPoorly: 'no' };
+    expect(calculateWaterlowGrade(d).nutritionPoints).toBe(0);
+  });
+
+  it('clears "none" when a scored option is ticked, and the reverse', () => {
+    expect(toggleOption('tissueMalnutrition', ['none'], 'smoking', true)).toEqual(['smoking']);
+    expect(toggleOption('tissueMalnutrition', ['smoking', 'anaemia'], 'none', true)).toEqual([
+      'none'
+    ]);
+    expect(toggleOption('tissueMalnutrition', ['smoking', 'anaemia'], 'smoking', false)).toEqual([
+      'anaemia'
+    ]);
   });
 
   it('every point map value round-trips through pointsFor', () => {
@@ -212,8 +289,8 @@ describe('Waterlow flagged-issue detection', () => {
 
   it('raises the very-high-risk flag at score 20 or more', () => {
     const d = createBaselinePatient();
-    d.special.tissueMalnutrition = 'multiple-organ-failure'; // 8
-    d.core.mobility = 'chairbound'; // 5
+    d.special.tissueMalnutrition = ['multiple-organ-failure']; // 8
+    d.core.mobility = ['chairbound']; // 5
     d.special.neurologicalDeficit = 'severe'; // 6 → total 2 + 8 + 5 + 6 = 21
     const r = calculateWaterlowGrade(d);
     expect(r.riskBand).toBe('very-high');
@@ -225,9 +302,9 @@ describe('Waterlow flagged-issue detection', () => {
     const d = createBaselinePatient();
     d.identification = { ...d.identification, ageBand: '75-80', sex: 'female' };
     d.core.buildWeightForHeight = 'below-average';
-    d.core.mobility = 'bedbound';
+    d.core.mobility = ['bedbound'];
     d.core.continence = 'incontinent-urine';
-    d.core.skinType = 'dry';
+    d.core.skinType = ['dry'];
     const r = calculateWaterlowGrade(d);
     expect(r.waterlowScore).toBe(15);
     expect(r.riskBand).toBe('high');
@@ -236,7 +313,7 @@ describe('Waterlow flagged-issue detection', () => {
 
   it('raises the existing-pressure-damage flag on broken skin', () => {
     const d = createBaselinePatient();
-    d.core.skinType = 'broken';
+    d.core.skinType = ['broken'];
     const r = calculateWaterlowGrade(d);
     expect(r.flaggedIssues.some((f) => f.id === 'F-EXISTING-PRESSURE-DAMAGE-001')).toBe(true);
   });
@@ -263,8 +340,8 @@ describe('Waterlow flagged-issue detection', () => {
 
   it('sorts flags by priority (high first)', () => {
     const d = createBaselinePatient();
-    d.core.mobility = 'chairbound'; // 5
-    d.special.tissueMalnutrition = 'multiple-organ-failure'; // 8
+    d.core.mobility = ['chairbound']; // 5
+    d.special.tissueMalnutrition = ['multiple-organ-failure']; // 8
     d.special.neurologicalDeficit = 'severe'; // 6 → very-high + multiple specials
     d.special.existingPressureDamage = 'yes';
     const r = calculateWaterlowGrade(d);

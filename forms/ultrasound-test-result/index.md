@@ -59,7 +59,8 @@ A **critical finding** (DVT present on venous Doppler, ruptured or large
 abdominal aortic aneurysm, sonographic signs of testicular torsion)
 **auto-escalates** Axis D to *critical-alert* and raises the
 `critical-result-alert` flag regardless of the other axes. Choose the
-least-urgent band only when no rule fires.
+least-urgent band only when no rule fires
+and the report is complete ([rule](spec/index.md)).
 
 ### Structured findings
 

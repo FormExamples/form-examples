@@ -46,15 +46,14 @@ table, and [`spec/index.md`](./spec/index.md) for the living domain spec.
     reviewPathway:
       | 'urgent-mdt-referral' | 'high-risk-review'
       | 'moderate-risk-review' | 'annual-review';
-    reviewIntervalMonths: 1 | 3 | 6 | 12 | null;
+    reviewIntervalMonths: 1 | 2 | 6 | 12 | null;
     referral: 'none' | 'foot-protection-service' | 'multidisciplinary-foot-team' | 'urgent-mdt';
     flaggedIssues: FlaggedIssue[];
   }
   ```
 - **Algorithm:** per-foot classification then worst-foot with overrides (see
-  spec §4). Each foot's risk factors are counted (insensate neuropathy,
-  diminished/absent pulses, deformity, callus, skin breakdown); zero factors
-  is `low`, exactly one is `moderate`, two or more is `high`. The overall
+  spec §4). Each foot follows the NICE NG19 1.3.6 risk table (callus alone is
+  `low`); a `low` risk is withheld until the examination is complete. The overall
   category takes the worse of the two feet, then applies overrides
   (most urgent wins): an active ulcer or suspected Charcot on either foot
   forces `active-urgent`; a previous ulcer, previous amputation, or renal

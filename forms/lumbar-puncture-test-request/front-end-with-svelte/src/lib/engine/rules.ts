@@ -41,17 +41,17 @@ const INDICATION_INTENT_MAP: Record<string, { ideal: string[]; plausible: string
 export function scoreAppropriateness(
   indication: string,
   intent: string
-): { score: number; band: AppropriatenessBand; firedRule: FiredRule } {
+): { score: number | null; band: AppropriatenessBand; firedRule: FiredRule } {
   if (!indication || !intent) {
     return {
-      score: 5,
-      band: 'may-be-appropriate',
+      score: null,
+      band: '',
       firedRule: {
         ruleId: 'R-APPROP-UNSPECIFIED',
         axis: 'appropriateness',
         category: indication || 'unspecified',
         description:
-          'Indication or procedure intent not yet specified — provisional appropriateness.'
+          'Indication or procedure intent not yet specified — appropriateness not scored.'
       }
     };
   }

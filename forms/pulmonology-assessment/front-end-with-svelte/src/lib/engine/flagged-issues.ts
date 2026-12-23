@@ -1,8 +1,9 @@
 import type { AssessmentData, AdditionalFlag } from './types';
+import { airflowRatio, missingItems } from './gold-rules';
 
 /**
  * Detects additional flags that should be highlighted for the pulmonologist,
- * independent of GOLD stage. These are safety-critical alerts.
+ * independent of the GOLD grade. They never wait for spirometry.
  */
 export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
   const flags: AdditionalFlag[] = [];
@@ -216,6 +217,111 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       category: 'Comorbidities',
       message: 'Osteoporosis - review steroid use and fall risk',
       priority: 'low'
+    });
+  }
+
+  // ─── Findings that need review but are not part of the GOLD grade ───
+  const ratio = airflowRatio(data);
+  const fev1 = data.spirometry.fev1PercentPredicted;
+  const { catScore, mmrcDyspnoea, sputumProduction } = data.symptomAssessment;
+  const { exerciseTolerance, sixMinuteWalkDistance } = data.functionalStatus;
+  const admissions = data.exacerbationHistory.hospitalizationsPerYear;
+  const packYears = data.smokingExposures.packYears;
+  const findings: [boolean, AdditionalFlag][] = [
+    [
+      ratio !== null && ratio >= 0.7 && fev1 !== null && fev1 < 80,
+      {
+        id: 'FLAG-SPIRO-002',
+        category: 'Spirometry',
+        message: `FEV1 ${fev1}% predicted with FEV1/FVC of 0.70 or more (preserved ratio impaired spirometry) - look for another cause`,
+        priority: 'medium'
+      }
+    ],
+    [
+      admissions !== null && admissions >= 1,
+      {
+        id: 'FLAG-HOSP-001',
+        category: 'Exacerbations',
+        message: `${admissions} hospital admission(s) for exacerbation in the past year`,
+        priority: 'high'
+      }
+    ],
+    [
+      catScore !== null && catScore > 20,
+      {
+        id: 'FLAG-CAT-001',
+        category: 'Symptoms',
+        message: `High symptom impact (CAT ${catScore})`,
+        priority: 'medium'
+      }
+    ],
+    [
+      Number(mmrcDyspnoea) >= 3,
+      {
+        id: 'FLAG-DYSPNOEA-001',
+        category: 'Symptoms',
+        message: `Severe breathlessness (mMRC ${mmrcDyspnoea})`,
+        priority: 'medium'
+      }
+    ],
+    [
+      sputumProduction === 'copious',
+      {
+        id: 'FLAG-SPUTUM-001',
+        category: 'Symptoms',
+        message: 'Copious sputum - consider bronchiectasis',
+        priority: 'medium'
+      }
+    ],
+    [
+      packYears !== null && packYears >= 40,
+      {
+        id: 'FLAG-PACKYEARS-001',
+        category: 'Smoking',
+        message: `Heavy smoking history (${packYears} pack-years)`,
+        priority: 'low'
+      }
+    ],
+    [
+      exerciseTolerance === 'unable' ||
+        exerciseTolerance === 'light-housework' ||
+        (sixMinuteWalkDistance !== null && sixMinuteWalkDistance < 250),
+      {
+        id: 'FLAG-EXERCISE-001',
+        category: 'Functional Status',
+        message: 'Poor exercise tolerance - consider pulmonary rehabilitation',
+        priority: 'medium'
+      }
+    ],
+    [
+      data.comorbidities.diabetes === 'yes',
+      {
+        id: 'FLAG-DIABETES-001',
+        category: 'Comorbidities',
+        message: 'Diabetes - monitor glucose with corticosteroids',
+        priority: 'low'
+      }
+    ],
+    [
+      data.demographics.bmi !== null && data.demographics.bmi >= 35,
+      {
+        id: 'FLAG-BMI-002',
+        category: 'Nutrition',
+        message: `High BMI (${data.demographics.bmi}) - may add to breathlessness`,
+        priority: 'low'
+      }
+    ]
+  ];
+  for (const [present, flag] of findings) if (present) flags.push(flag);
+
+  // ─── Incomplete assessment ────────────────────────────────
+  const missing = missingItems(data);
+  if (missing.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Incomplete assessment',
+      message: `GOLD grade or group withheld. Not answered: ${missing.join(', ')}`,
+      priority: 'medium'
     });
   }
 

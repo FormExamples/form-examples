@@ -1915,6 +1915,13 @@ components:
           type: boolean
           description: Whether active tuberculosis is suspected (infection-control contraindication for
             shared equipment).
+        haemoptysis:
+          type: boolean
+          description: Whether the patient has haemoptysis (coughing up blood).
+        screenComplete:
+          type: boolean
+          description: Every question behind the contraindication band was asked; unticked ones do not
+            apply.
         urgency:
           type: string
           enum:
@@ -1954,6 +1961,8 @@ components:
       - recentRespiratoryInfection
       - recentMiOrEyeAbdominalSurgery
       - suspectedActiveTuberculosis
+      - haemoptysis
+      - screenComplete
       - urgency
       - supervisingConsultant
       - requesterContact
@@ -2140,7 +2149,7 @@ components:
           description: Foreign key to the parent grade.
         ruleId:
           type: string
-          maxLength: 40
+          maxLength: 80
           description: Stable rule identifier (e.g. R-APPROP-ASTHMA-01).
         axis:
           type: string

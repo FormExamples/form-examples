@@ -75,7 +75,7 @@ Commercial use requires a licence; see the Cardiff licensing page.
 
 | Rule ID | Behaviour |
 | --- | --- |
-| R-DLQI-MISS | If any item is unanswered, total is reported as null and band is "Incomplete"; no severity inference is made. |
+| R-DLQI-MISS | One unanswered item scores 0 and the total stands. With two or more unanswered the DLQI is not scored: total null, band "Incomplete" (Cardiff instructions). |
 | R-DLQI-Q7 | Question 7 sub-item handled per Cardiff scoring guide. |
 | R-DLQI-BAND | Banding follows Hongbo 2005 cut-offs. |
 | R-DLQI-MCID | A delta of ≥ 4 between two timepoints is flagged as clinically meaningful. |

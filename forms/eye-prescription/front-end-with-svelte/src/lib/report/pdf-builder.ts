@@ -1,7 +1,7 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { EyePrescription, ClassificationResult } from '#lib/engine/types.js';
 import {
-  complexityLabel,
+  complexityDisplay,
   classLabel,
   lensTypeLabel,
   fmtDioptres,
@@ -12,8 +12,6 @@ export function buildPdfDocument(
   data: EyePrescription,
   result: ClassificationResult
 ): TDocumentDefinitions {
-  const effective = (data.grade.overrideComplexity || result.complexity) as
-    'simple' | 'moderate' | 'complex';
   const age = ageInYears(data.patient.birthDate, data.examination.issueDate);
 
   return {
@@ -36,7 +34,7 @@ export function buildPdfDocument(
     }),
     content: [
       {
-        text: `${complexityLabel(effective)} prescription`,
+        text: `Prescription complexity: ${complexityDisplay(data.grade.overrideComplexity, result)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',

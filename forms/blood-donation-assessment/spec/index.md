@@ -23,6 +23,15 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
   - Temporarily Deferred: Time-limited deferral (e.g., recent travel, recent illness, pregnancy)
   - Permanently Deferred: Lifelong deferral (e.g., certain infections, CJD risk, some medication histories)
 
+### Incomplete assessments
+
+Per [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md), an unanswered item is not a normal answer.
+
+- "Eligible" needs an answer to every question that a deferral rule reads: date of birth, sex, weight and donor type; the general health, medical history, recent illness, travel, lifestyle, pregnancy and transfusion questions; haemoglobin; and the three consents to information, donation and testing.
+- Not needed: the pregnancy and breastfeeding questions for a male donor, and the last donation date unless the donor is a regular donor. Blood pressure, pulse and temperature are checked when recorded.
+- Until then "eligible" is withheld (`''`, shown as "Incomplete"). A permanent deferral is final. A temporary deferral is reported at once and marked provisional ("At least: …"), because an unanswered question could make it permanent.
+- `FLAG-INCOMPLETE-001` (low) counts the unanswered questions in each section.
+
 ## 4. Inputs and outputs
 
 **Inputs.** A typed assessment object whose shape mirrors the SQL schema in `sql/` (9 migration files). Unanswered text and enum fields default to `''`; unanswered numeric, date, and time fields default to `null`.

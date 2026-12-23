@@ -39,6 +39,18 @@ function hasEstablishedCvd(data) {
   );
 }
 
+/** True while any of the questions behind `hasEstablishedCvd` is unanswered. */
+function cardiovascularHistoryUnanswered(data) {
+  const cv = data.cardiovascularHistory;
+  return [
+    cv.previousMi,
+    cv.previousStroke,
+    cv.previousTia,
+    cv.peripheralArterialDisease,
+    cv.heartFailure
+  ].includes('');
+}
+
 /**
  * Convert HbA1c percent (DCCT) to mmol/mol if the user entered the value
  * in percent units. Returns null when no value is entered.
@@ -64,30 +76,33 @@ function ckdStageFromEgfr(egfr) {
   return 'G5';
 }
 
-/**
- * Heuristic: an assessment is treated as "draft" while none of the core
- * identifying / scoring fields are populated. Used by the grader to avoid
- * showing a meaningless category on a fresh form.
- */
-function isLikelyDraft(data) {
-  return (
-    data.patientDemographics.fullName.trim() === '' &&
-    data.patientDemographics.dateOfBirth === '' &&
-    data.diabetesHistory.hba1cValue == null &&
-    data.bloodPressure.systolicBp == null
-  );
-}
-
 /** Human-readable label for a risk category. */
-function riskCategoryLabel(category) {
+function riskCategoryLabel(category, provisional = false) {
+  if (provisional) return `At least ${riskCategoryLabel(category)} (provisional)`;
   switch (category) {
     case 'veryHigh': return 'Very High Risk';
     case 'high': return 'High Risk';
     case 'moderate': return 'Moderate Risk';
     case 'low': return 'Low Risk';
-    case 'draft': return 'Draft';
-    default: return 'Unknown';
+    default: return 'Incomplete';
   }
+}
+
+/** The category of a result as the report shows it. */
+function riskCategoryText(risk) {
+  if (risk.notApplicable.length > 0) return 'Not calculated';
+  return riskCategoryLabel(risk.riskCategory, risk.provisional);
+}
+
+/** What the category rests on: the percentage, or why there is none. */
+function riskBasisText(risk) {
+  if (risk.tenYearRiskPercent !== null) {
+    return `10-year cardiovascular disease risk: ${risk.tenYearRiskPercent.toFixed(1)}%`;
+  }
+  if (risk.veryHighReasons.length > 0) {
+    return `Very high without a score: ${risk.veryHighReasons.join(', ')}`;
+  }
+  return '10-year cardiovascular disease risk: not calculated';
 }
 
 /** CSS class suffix for a risk category badge. */
@@ -97,9 +112,8 @@ function riskCategoryClass(category) {
     case 'high': return 'risk-high';
     case 'moderate': return 'risk-moderate';
     case 'low': return 'risk-low';
-    case 'draft': return 'risk-draft';
-    default: return 'risk-unknown';
+    default: return 'risk-draft';
   }
 }
 
-export { calculateBmi, calculateAge, hasEstablishedCvd, hba1cMmolMol, ckdStageFromEgfr, isLikelyDraft, riskCategoryLabel, riskCategoryClass };
+export { calculateBmi, calculateAge, cardiovascularHistoryUnanswered, hasEstablishedCvd, hba1cMmolMol, ckdStageFromEgfr, riskCategoryLabel, riskCategoryText, riskBasisText, riskCategoryClass };

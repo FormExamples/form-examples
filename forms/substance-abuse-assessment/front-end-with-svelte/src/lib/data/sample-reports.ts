@@ -15,18 +15,78 @@ export interface DashboardRow {
   id: string;
   patientName: string;
   assessedDate: string;
-  auditScore: number;
+  auditScore: number | null;
   auditCategory: AuditRiskCategory;
-  dastScore: number;
-  riskLevel: RiskLevel;
+  dastScore: number | null;
+  riskLevel: RiskLevel | '';
   ivFlag: boolean;
   withdrawalFlag: boolean;
   flagCount: number;
 }
 
+/** Every question the risk depends on answered "no", "never" or "none". */
+function noProblems(): AssessmentData {
+  const d = createDefaultAssessment();
+  return {
+    ...d,
+    alcoholUseAudit: {
+      auditQ1Frequency: 0,
+      auditQ2TypicalQuantity: 0,
+      auditQ3BingeFrequency: 0,
+      auditQ4ImpairedControl: 0,
+      auditQ5FailedExpectations: 0,
+      auditQ6MorningDrinking: 0,
+      auditQ7Guilt: 0,
+      auditQ8Blackout: 0,
+      auditQ9Injury: 0,
+      auditQ10Concern: 0
+    },
+    drugUseDast: {
+      dastQ1NonMedicalUse: 'no',
+      dastQ2PolyDrug: 'no',
+      dastQ3AbleToStop: 'yes',
+      dastQ4Blackouts: 'no',
+      dastQ5Guilt: 'no',
+      dastQ6Complaints: 'no',
+      dastQ7Neglect: 'no',
+      dastQ8IllegalActivities: 'no',
+      dastQ9Withdrawal: 'no',
+      dastQ10MedicalProblems: 'no'
+    },
+    withdrawalAssessment: {
+      ...d.withdrawalAssessment,
+      currentlyInWithdrawal: 'no',
+      seizureHistory: 'no',
+      deliriumTremensHistory: 'no',
+      hallucinations: 'no'
+    },
+    mentalHealthComorbidities: {
+      ...d.mentalHealthComorbidities,
+      depression: 'no',
+      ptsd: 'no',
+      psychosis: 'no',
+      suicidalIdeation: 'no',
+      suicidalIdeationCurrent: 'no',
+      previousSuicideAttempts: 'no'
+    },
+    physicalHealthImpact: {
+      ...d.physicalHealthImpact,
+      liverDisease: 'no',
+      hepatitisC: 'no',
+      hivStatus: 'negative',
+      overdoseHistory: 'no'
+    },
+    socialLegalImpact: {
+      ...d.socialLegalImpact,
+      childrenSafeguardingConcerns: 'no',
+      domesticViolence: 'no'
+    }
+  };
+}
+
 /** A low-risk assessment: occasional alcohol, no drug use, stable life. */
 function lowRisk(): AssessmentData {
-  const d = createDefaultAssessment();
+  const d = noProblems();
   d.demographics = {
     ...d.demographics,
     firstName: 'John',
@@ -70,7 +130,7 @@ function lowRisk(): AssessmentData {
 
 /** A moderate-risk assessment: hazardous drinking, moderate drug use. */
 function moderateRisk(): AssessmentData {
-  const d = createDefaultAssessment();
+  const d = noProblems();
   d.demographics = {
     ...d.demographics,
     firstName: 'Priya',
@@ -128,7 +188,7 @@ function moderateRisk(): AssessmentData {
 
 /** A high-risk assessment: harmful drinking, substantial drug use, IV use. */
 function highRisk(): AssessmentData {
-  const d = createDefaultAssessment();
+  const d = noProblems();
   d.demographics = {
     ...d.demographics,
     firstName: 'Margaret',
@@ -196,7 +256,7 @@ function highRisk(): AssessmentData {
 
 /** A critical assessment: dependence-likely alcohol, severe drug use, active withdrawal. */
 function critical(): AssessmentData {
-  const d = createDefaultAssessment();
+  const d = noProblems();
   d.demographics = {
     ...d.demographics,
     firstName: 'David',

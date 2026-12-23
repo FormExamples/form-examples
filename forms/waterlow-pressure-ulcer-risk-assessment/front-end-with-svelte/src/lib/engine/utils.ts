@@ -2,6 +2,7 @@ import type {
   AgeBand,
   AssessmentReason,
   CareSetting,
+  GradingResult,
   NurseRole,
   Priority,
   RiskBand,
@@ -109,6 +110,22 @@ export const options: Record<string, FieldOption[]> = {
       label: 'High-dose steroids / cytotoxics / anti-inflammatory (4 points)'
     }
   ],
+  recentWeightLoss: [
+    { value: 'no', label: 'No (0 points)' },
+    { value: 'yes', label: 'Yes — score the amount' },
+    { value: 'unsure', label: 'Unsure of recent weight loss (2 points)' }
+  ],
+  weightLossAmount: [
+    { value: '0-5-to-5-kg', label: 'Lost 0.5-5 kg (1 point)' },
+    { value: '5-to-10-kg', label: 'Lost 5-10 kg (2 points)' },
+    { value: '10-to-15-kg', label: 'Lost 10-15 kg (3 points)' },
+    { value: 'over-15-kg', label: 'Lost over 15 kg (4 points)' },
+    { value: 'unsure', label: 'Lost weight, amount unsure (2 points)' }
+  ],
+  eatingPoorly: [
+    { value: 'no', label: 'No (0 points)' },
+    { value: 'yes', label: 'Eating poorly or lack of appetite (1 point)' }
+  ],
   existingPressureDamage: [
     { value: 'no', label: 'No' },
     { value: 'yes', label: 'Yes' }
@@ -126,8 +143,17 @@ export function optionLabel(field: string, value: string): string {
   return found ? found.label : String(value);
 }
 
+/** The score for display. A partly answered assessment has no total. */
+export function scoreLabel(
+  grade: Pick<GradingResult, 'answeredPoints' | 'waterlowScore' | 'provisional'>
+): string {
+  if (grade.waterlowScore !== null) return String(grade.waterlowScore);
+  return grade.provisional ? `At least ${grade.answeredPoints}` : 'No total';
+}
+
 /** Risk-band label for display. */
-export function riskBandLabel(band: RiskBand): string {
+export function riskBandLabel(band: RiskBand, provisional = false): string {
+  if (provisional) return `At least: ${riskBandLabel(band)}`;
   switch (band) {
     case 'low':
       return 'Low risk (Waterlow under 10)';
@@ -138,7 +164,7 @@ export function riskBandLabel(band: RiskBand): string {
     case 'very-high':
       return 'Very high risk (Waterlow 20 or more)';
     default:
-      return '';
+      return 'Incomplete';
   }
 }
 
@@ -180,7 +206,7 @@ export function preventionActionLabel(band: RiskBand): string {
     case 'very-high':
       return 'High-specification dynamic mattress; frequent repositioning; urgent tissue-viability review; treat reversible factors (nutrition, moisture, perfusion).';
     default:
-      return '';
+      return 'Answer every category before choosing a prevention plan. Act on any flagged issue now.';
   }
 }
 

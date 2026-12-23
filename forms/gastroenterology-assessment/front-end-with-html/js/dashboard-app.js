@@ -64,6 +64,7 @@ function esc(s) {
 
 /** Map a numeric severity score to its band slug. */
 function severityLevel(score) {
+  if (score === null) return 'incomplete';
   if (score <= 10) return 'minimal';
   if (score <= 20) return 'mild';
   if (score <= 30) return 'moderate';
@@ -73,6 +74,7 @@ function severityLevel(score) {
 
 /** Map a numeric severity score to its display label. */
 function severityLabel(score) {
+  if (score === null) return 'Incomplete';
   if (score <= 10) return 'Minimal';
   if (score <= 20) return 'Mild';
   if (score <= 30) return 'Moderate';
@@ -215,7 +217,7 @@ function renderTableBody() {
       <td>${esc(row.nhsNumber)}</td>
       <td>${esc(row.patientName)}</td>
       <td>
-        <span class="severity-score">${esc(row.severityScore)}</span>
+        <span class="severity-score">${row.severityScore === null ? '' : esc(row.severityScore)}</span>
         <span class="severity-badge ${severityClass(row.severityScore)}">${esc(severityLabel(row.severityScore))}</span>
       </td>
       <td class="symptom-cell">${esc(row.primarySymptom)}</td>

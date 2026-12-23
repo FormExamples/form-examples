@@ -1715,31 +1715,44 @@ components:
           format: uuid
           description: Foreign key to the parent assessment (unique, enforcing 1:1).
         dmftScore:
-          type: integer
+          type:
+          - integer
+          - 'null'
           format: int32
-          description: Total DMFT score (D + M + F), range 0-28.
+          description: Total DMFT score (D + M + F), range 0-28. Null while an answer it needs is missing.
         decayedCount:
-          type: integer
+          type:
+          - integer
+          - 'null'
           format: int32
-          description: Number of decayed teeth contributing to the score.
+          description: Number of decayed teeth contributing to the score. Null while an answer it needs
+            is missing.
         missingCount:
-          type: integer
+          type:
+          - integer
+          - 'null'
           format: int32
-          description: Number of missing teeth contributing to the score.
+          description: Number of missing teeth contributing to the score. Null while an answer it needs
+            is missing.
         filledCount:
-          type: integer
+          type:
+          - integer
+          - 'null'
           format: int32
-          description: Number of filled teeth contributing to the score.
+          description: Number of filled teeth contributing to the score. Null while an answer it needs
+            is missing.
         severityLevel:
           type: string
           enum:
-          - very_low
+          - caries-free
+          - very-low
           - low
           - moderate
           - high
-          - very_high
-          description: 'DMFT severity classification: very_low (0-4), low (5-8), moderate (9-13), high
-            (14-17), very_high (18+).'
+          - very-high
+          - ''
+          description: 'DMFT severity classification: caries-free (0), very-low (1-4), low (5-8), moderate
+            (9-13), high (14-17), or very-high (18 or more). Empty while an answer it needs is missing.'
         periodontalRisk:
           type: string
           enum:
@@ -1755,10 +1768,6 @@ components:
       - createdAt
       - updatedAt
       - assessmentId
-      - dmftScore
-      - decayedCount
-      - missingCount
-      - filledCount
       - severityLevel
       - periodontalRisk
       - gradedAt

@@ -405,6 +405,9 @@ components:
         pregnant:
           type: boolean
           description: Whether the patient is pregnant, affecting thresholds and device validation.
+        screen_complete:
+          type: boolean
+          description: Every question behind the suitability band was asked; unticked ones do not apply.
         urgency:
           type: string
           enum:
@@ -443,6 +446,7 @@ components:
         - symptom_headache
         - atrial_fibrillation
         - pregnant
+        - screen_complete
         - urgency
         - supervising_consultant
         - requester_contact

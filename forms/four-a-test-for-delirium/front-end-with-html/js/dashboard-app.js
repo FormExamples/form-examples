@@ -86,7 +86,7 @@ function bandClass(band) {
 }
 
 function bandLabel(band) {
-  return bandLabels[band] || 'N/A';
+  return bandLabels[band] || 'Incomplete';
 }
 
 function settingLabel(setting) {
@@ -94,7 +94,7 @@ function settingLabel(setting) {
 }
 
 function scoreLabel(score) {
-  return (score === null || score === undefined) ? 'N/A' : String(score);
+  return (score === null || score === undefined) ? 'Incomplete' : String(score);
 }
 
 function hasActiveFilters() {
@@ -125,7 +125,7 @@ function matchesFilters(row) {
   if (filters.setting && row.setting !== filters.setting) return false;
   if (filters.band && row.interpretationBand !== filters.band) return false;
   if (filters.delirium === 'yes' && !row.deliriumFlag) return false;
-  if (filters.delirium === 'no' && row.deliriumFlag) return false;
+  if (filters.delirium === 'no' && row.deliriumFlag !== false) return false;
   return true;
 }
 
@@ -240,7 +240,7 @@ function renderTableBody() {
       <td><span class="risk-badge ${bandClass(row.interpretationBand)}">${esc(bandLabel(row.interpretationBand))}</span></td>
       <td>
         <span class="flag-badge ${row.deliriumFlag ? 'flag-yes' : 'flag-no'}">
-          ${row.deliriumFlag ? 'Yes' : 'No'}
+          ${row.deliriumFlag === null ? 'Not known' : row.deliriumFlag ? 'Yes' : 'No'}
         </span>
       </td>
     `;

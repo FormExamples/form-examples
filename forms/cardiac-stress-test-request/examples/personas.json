@@ -42,7 +42,8 @@
           "recentAcuteCoronarySyndrome": false,
           "aorticStenosis": "none",
           "uncontrolledHypertension": false,
-          "betaBlocker": false
+          "betaBlocker": false,
+          "screenComplete": true
         },
         "triage": {
           "urgency": "routine",
@@ -55,6 +56,7 @@
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
         "contraindicationBand": "ok",
+        "provisional": false,
         "completenessPercent": 100,
         "triageTier": "urgent",
         "targetTimeframe": "Within 1-2 weeks",
@@ -122,7 +124,8 @@
           "recentAcuteCoronarySyndrome": false,
           "aorticStenosis": "none",
           "uncontrolledHypertension": false,
-          "betaBlocker": false
+          "betaBlocker": false,
+          "screenComplete": true
         },
         "triage": {
           "urgency": "routine",
@@ -135,6 +138,7 @@
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
         "contraindicationBand": "caution",
+        "provisional": false,
         "completenessPercent": 100,
         "triageTier": "routine",
         "targetTimeframe": "Within 4-6 weeks",
@@ -210,7 +214,8 @@
           "recentAcuteCoronarySyndrome": true,
           "aorticStenosis": "unknown",
           "uncontrolledHypertension": false,
-          "betaBlocker": true
+          "betaBlocker": true,
+          "screenComplete": true
         },
         "triage": {
           "urgency": "",
@@ -223,6 +228,7 @@
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
         "contraindicationBand": "contraindicated",
+        "provisional": false,
         "completenessPercent": 64,
         "triageTier": "emergency",
         "targetTimeframe": "Same day / immediate",
@@ -286,6 +292,103 @@
             "priority": "medium",
             "description": "No specific clinical question recorded.",
             "suggestedAction": "Query the referrer for the specific question the test should answer."
+          },
+          {
+            "flagId": "F-UNANSWERED-001",
+            "category": "other",
+            "priority": "high",
+            "description": "The contraindication band depends on questions not yet answered: aortic stenosis.",
+            "suggestedAction": "Answer these questions before the request is accepted."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-urgent-suspected-angina-chest-pain-treadmill",
+      "description": "The same request as \"urgent-suspected-angina-chest-pain-treadmill-complete\", but nobody has confirmed that the cardiac-safety and ability-to-exercise questions were asked. An unanswered safety question is not a pass, so the contraindication band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer.",
+      "state": {
+        "clinician": {
+          "clinicianName": "Dr Priya Anand",
+          "clinicianRole": "gp",
+          "registrationBody": "GMC",
+          "registrationNumber": "7123456",
+          "requesterContact": "p.anand@example.nhs.uk",
+          "supervisingConsultant": "",
+          "siteName": "Riverbank Medical Practice",
+          "referralDate": "2026-08-20"
+        },
+        "patient": {
+          "firstName": "Harold",
+          "lastName": "Fenwick",
+          "dateOfBirth": "1962-03-14",
+          "nhsNumber": "943 476 5922",
+          "bodyMassIndex": 26.1
+        },
+        "request": {
+          "testType": "exercise-treadmill-ecg",
+          "primaryIndication": "suspected-angina",
+          "clinicalQuestion": "Intermittent exertional chest tightness over 2 months, low-intermediate pre-test probability of CAD — assess for inducible ischaemia.",
+          "relevantHistory": "No previous cardiac history. Hypertension well controlled on amlodipine."
+        },
+        "symptoms": {
+          "symptomChestPain": true,
+          "symptomBreathlessness": false,
+          "symptomPalpitations": false,
+          "ableToExercise": true,
+          "restingEcgFindings": "Normal sinus rhythm, no ST-T changes."
+        },
+        "safety": {
+          "knownCoronaryArteryDisease": false,
+          "recentAcuteCoronarySyndrome": false,
+          "aorticStenosis": "none",
+          "uncontrolledHypertension": false,
+          "betaBlocker": false,
+          "screenComplete": false
+        },
+        "triage": {
+          "urgency": "routine",
+          "requestedByDate": "2026-09-15",
+          "setting": "outpatient",
+          "notes": "Patient mobile and keen to exercise; no orthopaedic limitations."
+        }
+      },
+      "expected": {
+        "appropriatenessScore": 8,
+        "appropriatenessBand": "usually-appropriate",
+        "contraindicationBand": "",
+        "provisional": false,
+        "completenessPercent": 100,
+        "triageTier": "urgent",
+        "targetTimeframe": "Within 1-2 weeks",
+        "recommendation": "query-referrer",
+        "recommendationLabel": "Query the referrer",
+        "firedRules": [
+          {
+            "ruleId": "R-APPROP-SUSPECTED-ANGINA-IDEAL",
+            "axis": "appropriateness",
+            "category": "suspected-angina",
+            "description": "Requested exercise-treadmill-ecg is a recommended test for \"suspected-angina\"."
+          },
+          {
+            "ruleId": "R-SAFETY-INCOMPLETE",
+            "axis": "safety",
+            "category": "unanswered",
+            "description": "Contraindication band withheld. Not answered: confirmation that the cardiac-safety and ability-to-exercise questions were all asked."
+          },
+          {
+            "ruleId": "R-TRIAGE-CHEST-PAIN",
+            "axis": "triage",
+            "category": "red-flag",
+            "description": "Chest pain with suspected angina — expedited rapid-access chest-pain assessment."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-UNANSWERED-001",
+            "category": "other",
+            "priority": "high",
+            "description": "The contraindication band depends on questions not yet answered: confirmation that the cardiac-safety and ability-to-exercise questions were all asked.",
+            "suggestedAction": "Answer these questions before the request is accepted."
           }
         ]
       }

@@ -9,7 +9,7 @@
   "personas": [
     {
       "name": "mild-sundowning",
-      "description": "Occasional early-evening restlessness, redirectable: CMAI 35 — mild severity band; NPI 12 mildly elevated.",
+      "description": "Hand-worked from the published scoring: CMAI 6 items at 2 and 23 at 1 = 35; NPI agitation 2 x 2, anxiety 1 x 2 and sleep 3 x 2 = 12, the other nine domains not present. Lowest CMAI band.",
       "state": {
         "demographics": {
           "firstName": "",
@@ -62,50 +62,62 @@
           },
           "npi": {
             "delusions": {
+              "present": "no",
               "frequency": 0,
               "severity": 0
             },
             "hallucinations": {
+              "present": "no",
               "frequency": 0,
               "severity": 0
             },
             "agitationAggression": {
+              "present": "yes",
               "frequency": 2,
               "severity": 2
             },
             "depressionDysphoria": {
+              "present": "no",
               "frequency": 0,
               "severity": 0
             },
             "anxiety": {
+              "present": "yes",
               "frequency": 1,
               "severity": 2
             },
             "elationEuphoria": {
+              "present": "no",
               "frequency": 0,
               "severity": 0
             },
             "apathyIndifference": {
+              "present": "no",
               "frequency": 0,
               "severity": 0
             },
             "disinhibition": {
+              "present": "no",
               "frequency": 0,
               "severity": 0
             },
             "irritabilityLability": {
+              "present": "no",
               "frequency": 0,
               "severity": 0
             },
             "motorDisturbance": {
+              "present": "no",
               "frequency": 0,
               "severity": 0
             },
             "sleep": {
+              "present": "yes",
               "frequency": 3,
               "severity": 2
             },
             "appetiteEating": {
+              "present": "no",
               "frequency": 0,
               "severity": 0
             }
@@ -190,27 +202,115 @@
       },
       "expected": {
         "cmaiScore": 35,
+        "cmaiLowestTotal": 35,
         "npiScore": 12,
         "severity": "mild",
+        "provisional": false,
         "cmaiAnsweredCount": 29,
-        "npiAnsweredCount": 3,
+        "npiAnsweredCount": 12,
+        "npiPerDomain": [
+          {
+            "key": "delusions",
+            "label": "Delusions",
+            "score": 0,
+            "frequency": 0,
+            "severity": 0
+          },
+          {
+            "key": "hallucinations",
+            "label": "Hallucinations",
+            "score": 0,
+            "frequency": 0,
+            "severity": 0
+          },
+          {
+            "key": "agitationAggression",
+            "label": "Agitation / aggression",
+            "score": 4,
+            "frequency": 2,
+            "severity": 2
+          },
+          {
+            "key": "depressionDysphoria",
+            "label": "Depression / dysphoria",
+            "score": 0,
+            "frequency": 0,
+            "severity": 0
+          },
+          {
+            "key": "anxiety",
+            "label": "Anxiety",
+            "score": 2,
+            "frequency": 1,
+            "severity": 2
+          },
+          {
+            "key": "elationEuphoria",
+            "label": "Elation / euphoria",
+            "score": 0,
+            "frequency": 0,
+            "severity": 0
+          },
+          {
+            "key": "apathyIndifference",
+            "label": "Apathy / indifference",
+            "score": 0,
+            "frequency": 0,
+            "severity": 0
+          },
+          {
+            "key": "disinhibition",
+            "label": "Disinhibition",
+            "score": 0,
+            "frequency": 0,
+            "severity": 0
+          },
+          {
+            "key": "irritabilityLability",
+            "label": "Irritability / lability",
+            "score": 0,
+            "frequency": 0,
+            "severity": 0
+          },
+          {
+            "key": "motorDisturbance",
+            "label": "Aberrant motor disturbance",
+            "score": 0,
+            "frequency": 0,
+            "severity": 0
+          },
+          {
+            "key": "sleep",
+            "label": "Sleep / night-time behaviour",
+            "score": 6,
+            "frequency": 3,
+            "severity": 2
+          },
+          {
+            "key": "appetiteEating",
+            "label": "Appetite / eating change",
+            "score": 0,
+            "frequency": 0,
+            "severity": 0
+          }
+        ],
         "firedRules": [
           {
             "id": "CMAI-BAND",
             "category": "CMAI Total",
-            "description": "CMAI total 35 of 203 (29 of 29 items observed).",
-            "detail": "Severity band: Mild (CMAI thresholds: 29-45 mild, 46-75 moderate, 76-120 severe, >120 critical)."
+            "description": "CMAI total 35 of 203 (29 of 29 items rated).",
+            "detail": "Band: Mild. This form's own grouping, not a published severity scale: 29-45 mild, 46-75 moderate, 76-120 severe, over 120 critical."
           },
           {
             "id": "NPI-TOTAL",
             "category": "NPI Total",
-            "description": "NPI total 12 of 144 across 12 domains (3 domain(s) endorsed).",
-            "detail": "NPI total is mildly elevated."
+            "description": "NPI total 12 of 144 across 12 domains.",
+            "detail": "3 domain(s) present."
           },
           {
             "id": "NPI-DOMAINS",
             "category": "NPI Domains",
-            "description": "2 NPI domain(s) with score >= 4.",
+            "description": "2 NPI domain(s) with score 4 or more.",
             "detail": "Agitation / aggression (F2 x S2 = 4); Sleep / night-time behaviour (F3 x S2 = 6)"
           }
         ],
@@ -226,7 +326,7 @@
     },
     {
       "name": "moderate-sundowning",
-      "description": "Daily late-afternoon agitation needing intervention: CMAI 67 — moderate severity band; NPI 33 moderately elevated.",
+      "description": "Daily late-afternoon agitation needing intervention: CMAI 67 (moderate band); NPI 33.",
       "state": {
         "demographics": {
           "firstName": "",
@@ -279,50 +379,62 @@
           },
           "npi": {
             "delusions": {
+              "present": "no",
               "frequency": 0,
               "severity": 0
             },
             "hallucinations": {
+              "present": "no",
               "frequency": 0,
               "severity": 0
             },
             "agitationAggression": {
+              "present": "yes",
               "frequency": 3,
               "severity": 3
             },
             "depressionDysphoria": {
+              "present": "no",
               "frequency": 0,
               "severity": 0
             },
             "anxiety": {
+              "present": "yes",
               "frequency": 3,
               "severity": 2
             },
             "elationEuphoria": {
+              "present": "no",
               "frequency": 0,
               "severity": 0
             },
             "apathyIndifference": {
+              "present": "no",
               "frequency": 0,
               "severity": 0
             },
             "disinhibition": {
+              "present": "no",
               "frequency": 0,
               "severity": 0
             },
             "irritabilityLability": {
+              "present": "yes",
               "frequency": 3,
               "severity": 2
             },
             "motorDisturbance": {
+              "present": "yes",
               "frequency": 2,
               "severity": 2
             },
             "sleep": {
+              "present": "yes",
               "frequency": 4,
               "severity": 2
             },
             "appetiteEating": {
+              "present": "no",
               "frequency": 0,
               "severity": 0
             }
@@ -407,27 +519,115 @@
       },
       "expected": {
         "cmaiScore": 67,
+        "cmaiLowestTotal": 67,
         "npiScore": 33,
         "severity": "moderate",
+        "provisional": false,
         "cmaiAnsweredCount": 29,
-        "npiAnsweredCount": 5,
+        "npiAnsweredCount": 12,
+        "npiPerDomain": [
+          {
+            "key": "delusions",
+            "label": "Delusions",
+            "score": 0,
+            "frequency": 0,
+            "severity": 0
+          },
+          {
+            "key": "hallucinations",
+            "label": "Hallucinations",
+            "score": 0,
+            "frequency": 0,
+            "severity": 0
+          },
+          {
+            "key": "agitationAggression",
+            "label": "Agitation / aggression",
+            "score": 9,
+            "frequency": 3,
+            "severity": 3
+          },
+          {
+            "key": "depressionDysphoria",
+            "label": "Depression / dysphoria",
+            "score": 0,
+            "frequency": 0,
+            "severity": 0
+          },
+          {
+            "key": "anxiety",
+            "label": "Anxiety",
+            "score": 6,
+            "frequency": 3,
+            "severity": 2
+          },
+          {
+            "key": "elationEuphoria",
+            "label": "Elation / euphoria",
+            "score": 0,
+            "frequency": 0,
+            "severity": 0
+          },
+          {
+            "key": "apathyIndifference",
+            "label": "Apathy / indifference",
+            "score": 0,
+            "frequency": 0,
+            "severity": 0
+          },
+          {
+            "key": "disinhibition",
+            "label": "Disinhibition",
+            "score": 0,
+            "frequency": 0,
+            "severity": 0
+          },
+          {
+            "key": "irritabilityLability",
+            "label": "Irritability / lability",
+            "score": 6,
+            "frequency": 3,
+            "severity": 2
+          },
+          {
+            "key": "motorDisturbance",
+            "label": "Aberrant motor disturbance",
+            "score": 4,
+            "frequency": 2,
+            "severity": 2
+          },
+          {
+            "key": "sleep",
+            "label": "Sleep / night-time behaviour",
+            "score": 8,
+            "frequency": 4,
+            "severity": 2
+          },
+          {
+            "key": "appetiteEating",
+            "label": "Appetite / eating change",
+            "score": 0,
+            "frequency": 0,
+            "severity": 0
+          }
+        ],
         "firedRules": [
           {
             "id": "CMAI-BAND",
             "category": "CMAI Total",
-            "description": "CMAI total 67 of 203 (29 of 29 items observed).",
-            "detail": "Severity band: Moderate (CMAI thresholds: 29-45 mild, 46-75 moderate, 76-120 severe, >120 critical)."
+            "description": "CMAI total 67 of 203 (29 of 29 items rated).",
+            "detail": "Band: Moderate. This form's own grouping, not a published severity scale: 29-45 mild, 46-75 moderate, 76-120 severe, over 120 critical."
           },
           {
             "id": "NPI-TOTAL",
             "category": "NPI Total",
-            "description": "NPI total 33 of 144 across 12 domains (5 domain(s) endorsed).",
-            "detail": "NPI total is moderately elevated."
+            "description": "NPI total 33 of 144 across 12 domains.",
+            "detail": "5 domain(s) present."
           },
           {
             "id": "NPI-DOMAINS",
             "category": "NPI Domains",
-            "description": "5 NPI domain(s) with score >= 4.",
+            "description": "5 NPI domain(s) with score 4 or more.",
             "detail": "Agitation / aggression (F3 x S3 = 9); Anxiety (F3 x S2 = 6); Irritability / lability (F3 x S2 = 6); Aberrant motor disturbance (F2 x S2 = 4); Sleep / night-time behaviour (F4 x S2 = 8)"
           }
         ],
@@ -461,7 +661,7 @@
     },
     {
       "name": "severe-sundowning",
-      "description": "Aggressive evening behaviour posing a safety risk: CMAI 97 — severe severity band; NPI 68 markedly elevated across multiple domains.",
+      "description": "Aggressive evening behaviour posing a safety risk: CMAI 97 (severe band); NPI 68 across seven domains.",
       "state": {
         "demographics": {
           "firstName": "",
@@ -514,50 +714,62 @@
           },
           "npi": {
             "delusions": {
+              "present": "yes",
               "frequency": 3,
               "severity": 2
             },
             "hallucinations": {
+              "present": "yes",
               "frequency": 3,
               "severity": 3
             },
             "agitationAggression": {
+              "present": "yes",
               "frequency": 4,
               "severity": 3
             },
             "depressionDysphoria": {
+              "present": "no",
               "frequency": 0,
               "severity": 0
             },
             "anxiety": {
+              "present": "yes",
               "frequency": 3,
               "severity": 3
             },
             "elationEuphoria": {
+              "present": "no",
               "frequency": 0,
               "severity": 0
             },
             "apathyIndifference": {
+              "present": "no",
               "frequency": 0,
               "severity": 0
             },
             "disinhibition": {
+              "present": "no",
               "frequency": 0,
               "severity": 0
             },
             "irritabilityLability": {
+              "present": "yes",
               "frequency": 4,
               "severity": 2
             },
             "motorDisturbance": {
+              "present": "yes",
               "frequency": 4,
               "severity": 3
             },
             "sleep": {
+              "present": "yes",
               "frequency": 4,
               "severity": 3
             },
             "appetiteEating": {
+              "present": "no",
               "frequency": 0,
               "severity": 0
             }
@@ -642,27 +854,115 @@
       },
       "expected": {
         "cmaiScore": 97,
+        "cmaiLowestTotal": 97,
         "npiScore": 68,
         "severity": "severe",
+        "provisional": false,
         "cmaiAnsweredCount": 29,
-        "npiAnsweredCount": 7,
+        "npiAnsweredCount": 12,
+        "npiPerDomain": [
+          {
+            "key": "delusions",
+            "label": "Delusions",
+            "score": 6,
+            "frequency": 3,
+            "severity": 2
+          },
+          {
+            "key": "hallucinations",
+            "label": "Hallucinations",
+            "score": 9,
+            "frequency": 3,
+            "severity": 3
+          },
+          {
+            "key": "agitationAggression",
+            "label": "Agitation / aggression",
+            "score": 12,
+            "frequency": 4,
+            "severity": 3
+          },
+          {
+            "key": "depressionDysphoria",
+            "label": "Depression / dysphoria",
+            "score": 0,
+            "frequency": 0,
+            "severity": 0
+          },
+          {
+            "key": "anxiety",
+            "label": "Anxiety",
+            "score": 9,
+            "frequency": 3,
+            "severity": 3
+          },
+          {
+            "key": "elationEuphoria",
+            "label": "Elation / euphoria",
+            "score": 0,
+            "frequency": 0,
+            "severity": 0
+          },
+          {
+            "key": "apathyIndifference",
+            "label": "Apathy / indifference",
+            "score": 0,
+            "frequency": 0,
+            "severity": 0
+          },
+          {
+            "key": "disinhibition",
+            "label": "Disinhibition",
+            "score": 0,
+            "frequency": 0,
+            "severity": 0
+          },
+          {
+            "key": "irritabilityLability",
+            "label": "Irritability / lability",
+            "score": 8,
+            "frequency": 4,
+            "severity": 2
+          },
+          {
+            "key": "motorDisturbance",
+            "label": "Aberrant motor disturbance",
+            "score": 12,
+            "frequency": 4,
+            "severity": 3
+          },
+          {
+            "key": "sleep",
+            "label": "Sleep / night-time behaviour",
+            "score": 12,
+            "frequency": 4,
+            "severity": 3
+          },
+          {
+            "key": "appetiteEating",
+            "label": "Appetite / eating change",
+            "score": 0,
+            "frequency": 0,
+            "severity": 0
+          }
+        ],
         "firedRules": [
           {
             "id": "CMAI-BAND",
             "category": "CMAI Total",
-            "description": "CMAI total 97 of 203 (29 of 29 items observed).",
-            "detail": "Severity band: Severe (CMAI thresholds: 29-45 mild, 46-75 moderate, 76-120 severe, >120 critical)."
+            "description": "CMAI total 97 of 203 (29 of 29 items rated).",
+            "detail": "Band: Severe. This form's own grouping, not a published severity scale: 29-45 mild, 46-75 moderate, 76-120 severe, over 120 critical."
           },
           {
             "id": "NPI-TOTAL",
             "category": "NPI Total",
-            "description": "NPI total 68 of 144 across 12 domains (7 domain(s) endorsed).",
-            "detail": "NPI total is markedly elevated."
+            "description": "NPI total 68 of 144 across 12 domains.",
+            "detail": "7 domain(s) present."
           },
           {
             "id": "NPI-DOMAINS",
             "category": "NPI Domains",
-            "description": "7 NPI domain(s) with score >= 4.",
+            "description": "7 NPI domain(s) with score 4 or more.",
             "detail": "Delusions (F3 x S2 = 6); Hallucinations (F3 x S3 = 9); Agitation / aggression (F4 x S3 = 12); Anxiety (F3 x S3 = 9); Irritability / lability (F4 x S2 = 8); Aberrant motor disturbance (F4 x S3 = 12); Sleep / night-time behaviour (F4 x S3 = 12)"
           }
         ],
@@ -695,6 +995,347 @@
             "id": "FLAG-SLEEP-002",
             "category": "Sleep-Wake Cycle",
             "message": "NPI sleep domain score 12 of 12 — clinically significant.",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered",
+      "description": "Ten CMAI items rated 5 and one NPI domain answered. The CMAI total cannot be lower than 50 + 19 = 69, so the moderate band is provisional; neither total is given, and the safety flags do not wait.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": "female",
+          "ageYears": 79,
+          "primaryDiagnosis": "Alzheimer's disease",
+          "careSetting": "home-with-family"
+        },
+        "cognitiveStatus": {
+          "dementiaStage": "mild",
+          "cognitiveImpairment": "mild",
+          "mmseScore": 23,
+          "mmseDate": "",
+          "priorDeliriumHistory": "",
+          "cognitiveNotes": ""
+        },
+        "behaviouralSymptoms": {
+          "cmai": {
+            "cmai01": 5,
+            "cmai02": 5,
+            "cmai03": 5,
+            "cmai04": 5,
+            "cmai05": 5,
+            "cmai06": 5,
+            "cmai07": 5,
+            "cmai08": 5,
+            "cmai09": 5,
+            "cmai10": 5,
+            "cmai11": 0,
+            "cmai12": 0,
+            "cmai13": 0,
+            "cmai14": 0,
+            "cmai15": 0,
+            "cmai16": 0,
+            "cmai17": 0,
+            "cmai18": 0,
+            "cmai19": 0,
+            "cmai20": 0,
+            "cmai21": 0,
+            "cmai22": 0,
+            "cmai23": 0,
+            "cmai24": 0,
+            "cmai25": 0,
+            "cmai26": 0,
+            "cmai27": 0,
+            "cmai28": 0,
+            "cmai29": 0
+          },
+          "npi": {
+            "delusions": {
+              "present": "",
+              "frequency": 0,
+              "severity": 0
+            },
+            "hallucinations": {
+              "present": "",
+              "frequency": 0,
+              "severity": 0
+            },
+            "agitationAggression": {
+              "present": "yes",
+              "frequency": 4,
+              "severity": 3
+            },
+            "depressionDysphoria": {
+              "present": "",
+              "frequency": 0,
+              "severity": 0
+            },
+            "anxiety": {
+              "present": "",
+              "frequency": 0,
+              "severity": 0
+            },
+            "elationEuphoria": {
+              "present": "",
+              "frequency": 0,
+              "severity": 0
+            },
+            "apathyIndifference": {
+              "present": "",
+              "frequency": 0,
+              "severity": 0
+            },
+            "disinhibition": {
+              "present": "",
+              "frequency": 0,
+              "severity": 0
+            },
+            "irritabilityLability": {
+              "present": "",
+              "frequency": 0,
+              "severity": 0
+            },
+            "motorDisturbance": {
+              "present": "",
+              "frequency": 0,
+              "severity": 0
+            },
+            "sleep": {
+              "present": "",
+              "frequency": 0,
+              "severity": 0
+            },
+            "appetiteEating": {
+              "present": "",
+              "frequency": 0,
+              "severity": 0
+            }
+          },
+          "behaviouralNotes": ""
+        },
+        "temporalPattern": {
+          "typicalOnsetTime": "",
+          "typicalOffsetTime": "",
+          "peakTime": "",
+          "episodeFrequency": "",
+          "averageDurationMinutes": null,
+          "worseAtDusk": "",
+          "worseSeasonally": "",
+          "temporalNotes": ""
+        },
+        "triggerIdentification": {
+          "fatigue": "",
+          "hunger": "",
+          "pain": "",
+          "infection": "",
+          "dehydration": "",
+          "sensoryOverload": "",
+          "unfamiliarSurroundings": "",
+          "carerChange": "",
+          "lowLight": "",
+          "medicationTiming": "",
+          "otherTriggers": ""
+        },
+        "sleepWakeCycle": {
+          "bedtimeHourClock": null,
+          "averageHoursOfSleep": null,
+          "difficultyFallingAsleep": "",
+          "nighttimeWandering": "",
+          "earlyMorningWaking": "",
+          "daytimeNapping": "",
+          "nightAwakeningCount": null,
+          "reversedSleepCycle": "",
+          "sleepNotes": ""
+        },
+        "medicationReview": {
+          "currentMedications": [],
+          "anticholinergicBurden": "",
+          "sedativeUse": "",
+          "antipsychoticUse": "",
+          "recentMedicationChange": "",
+          "recentMedicationChangeDetails": "",
+          "medicationAdherence": "",
+          "medicationNotes": ""
+        },
+        "environmentalAssessment": {
+          "adequateDaylight": "",
+          "excessiveNoise": "",
+          "unfamiliarEnvironment": "",
+          "cluttered": "",
+          "mirrorsOrShadows": "",
+          "consistentRoutine": "",
+          "adequateSocialContact": "",
+          "environmentalNotes": ""
+        },
+        "carerImpact": {
+          "primaryCarer": "",
+          "carerRelationship": "",
+          "carerStrainLevel": "",
+          "carerSleepDisturbed": "",
+          "carerBurnoutSigns": "",
+          "respiteCareInPlace": "",
+          "formalSupportEngaged": "",
+          "carerNotes": ""
+        },
+        "managementPlan": {
+          "nonPharmacologicalPlan": "",
+          "nonPharmacologicalDetails": "",
+          "environmentalModifications": "",
+          "environmentalModificationDetails": "",
+          "medicationReviewRequired": "",
+          "referralRequired": "",
+          "referralDetails": "",
+          "reviewDate": "",
+          "planSummary": ""
+        }
+      },
+      "expected": {
+        "cmaiScore": null,
+        "cmaiLowestTotal": 69,
+        "npiScore": null,
+        "severity": "moderate",
+        "provisional": true,
+        "cmaiAnsweredCount": 10,
+        "npiAnsweredCount": 1,
+        "npiPerDomain": [
+          {
+            "key": "delusions",
+            "label": "Delusions",
+            "score": null,
+            "frequency": 0,
+            "severity": 0
+          },
+          {
+            "key": "hallucinations",
+            "label": "Hallucinations",
+            "score": null,
+            "frequency": 0,
+            "severity": 0
+          },
+          {
+            "key": "agitationAggression",
+            "label": "Agitation / aggression",
+            "score": 12,
+            "frequency": 4,
+            "severity": 3
+          },
+          {
+            "key": "depressionDysphoria",
+            "label": "Depression / dysphoria",
+            "score": null,
+            "frequency": 0,
+            "severity": 0
+          },
+          {
+            "key": "anxiety",
+            "label": "Anxiety",
+            "score": null,
+            "frequency": 0,
+            "severity": 0
+          },
+          {
+            "key": "elationEuphoria",
+            "label": "Elation / euphoria",
+            "score": null,
+            "frequency": 0,
+            "severity": 0
+          },
+          {
+            "key": "apathyIndifference",
+            "label": "Apathy / indifference",
+            "score": null,
+            "frequency": 0,
+            "severity": 0
+          },
+          {
+            "key": "disinhibition",
+            "label": "Disinhibition",
+            "score": null,
+            "frequency": 0,
+            "severity": 0
+          },
+          {
+            "key": "irritabilityLability",
+            "label": "Irritability / lability",
+            "score": null,
+            "frequency": 0,
+            "severity": 0
+          },
+          {
+            "key": "motorDisturbance",
+            "label": "Aberrant motor disturbance",
+            "score": null,
+            "frequency": 0,
+            "severity": 0
+          },
+          {
+            "key": "sleep",
+            "label": "Sleep / night-time behaviour",
+            "score": null,
+            "frequency": 0,
+            "severity": 0
+          },
+          {
+            "key": "appetiteEating",
+            "label": "Appetite / eating change",
+            "score": null,
+            "frequency": 0,
+            "severity": 0
+          }
+        ],
+        "firedRules": [
+          {
+            "id": "CMAI-BAND",
+            "category": "CMAI Total",
+            "description": "CMAI total at least 69 of 203 (10 of 29 items rated).",
+            "detail": "Band: Moderate. This form's own grouping, not a published severity scale: 29-45 mild, 46-75 moderate, 76-120 severe, over 120 critical."
+          },
+          {
+            "id": "CMAI-DAILY",
+            "category": "CMAI Items",
+            "description": "10 CMAI item(s) occurring at least daily.",
+            "detail": "#1 Pacing or aimless wandering; #2 Inappropriate dress or disrobing; #3 Spitting (including at meals); #4 Cursing or verbal aggression; #5 Constant unwarranted requests for attention or help; #6 Repetitive sentences or questions; #7 Hitting (including self); #8 Kicking; #9 Grabbing onto people; #10 Pushing"
+          },
+          {
+            "id": "NPI-DOMAINS",
+            "category": "NPI Domains",
+            "description": "1 NPI domain(s) with score 4 or more.",
+            "detail": "Agitation / aggression (F4 x S3 = 12)"
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-AGGRESSION-001",
+            "category": "Aggressive Behaviour",
+            "message": "Aggressive behaviour observed at least several times a week: #4 Cursing or verbal aggression (rated 5); #7 Hitting (including self) (rated 5); #8 Kicking (rated 5); #10 Pushing (rated 5). Safety planning and de-escalation training indicated.",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-AGGRESSION-002",
+            "category": "Aggressive Behaviour",
+            "message": "NPI agitation/aggression domain score 12 of 12 — clinically significant.",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-SELFHARM-001",
+            "category": "Self-Harm Risk",
+            "message": "Self-harm-related behaviour observed: #7 Hitting (including self) (rated 5). Constant supervision may be required.",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-FALL-001",
+            "category": "Fall Risk",
+            "message": "Wandering, restlessness, or intentional falling observed. Falls-prevention review recommended.",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete Assessment",
+            "message": "10 of 29 CMAI items and 1 of 12 NPI domains answered — a total is given only when every item is answered.",
             "priority": "medium"
           }
         ]

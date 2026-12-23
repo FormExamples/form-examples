@@ -61,18 +61,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:confusion-assessment-method",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:confusion-assessment-method",
                   "code": "name",
                   "display": "Name"
                 }
@@ -259,7 +247,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Confusion Assessment Method grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Classification: present; Delirium Present: True; Feature 1 Positive: True; Feature 2 Positive: True; Feature 3 Positive: True; Feature 4 Positive: True; Positive Features: Example Positive Features; Motoric Subtype: hypoactive"
+        "summary": "Classification: present; Delirium Present: True; Feature 1 Positive: True; Feature 2 Positive: True; Feature 3 Positive: True; Feature 4 Positive: True; Positive Features: Example Positive Features; Motoric Subtype: hypoactive"
       }
     },
     {

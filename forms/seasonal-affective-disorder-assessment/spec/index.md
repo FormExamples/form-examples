@@ -32,7 +32,15 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
   - Mild: Subsyndromal SAD (GSS 8-10), PHQ-9 5-9
   - Moderate: SAD likely (GSS 11-24), PHQ-9 10-14
   - Severe: SAD likely (GSS 11-24), PHQ-9 15-19
-  - Critical: SAD likely (GSS 11-24), PHQ-9 20-27, or suicidal ideation present
+  - Critical: PHQ-9 20-27, PHQ-9 item 9 above 0, or suicidal ideation, suicidal intent, self-harm or a previous attempt
+- **Unanswered questions**: per [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md), a blank is never read as 0 or "no".
+  - SPAQ: the GSS is `null` until all six items are answered. `spaqMinimumScore` is the points so far.
+  - PHQ-9: the published rule lets the mean of the answered items stand in for one or two blanks, so `phq9Score` is then an estimate, rounded to a whole number (the source gives no rounding rule), and the report says so. With three or more blanks it is `null`.
+  - The lowest band is withheld (`''`, shown as "Incomplete") while a total is `null`. A higher band shows as soon as it is reached, marked "At least".
+  - Combined severity: "No SAD" also needs PHQ-9 item 9 and the four risk questions (ideation, intent, self-harm, previous attempt).
+  - `FLAG-INCOMPLETE-001` (medium) names what is unanswered. `FLAG-RISK-UNANSWERED` (high) fires when both PHQ-9 item 9 and the suicidal ideation question are blank.
+- **Sources**: PHQ-9 bands and missing values, [NHS Data Dictionary](https://archive.datadictionary.nhs.uk/DD%20Release%20May%202013/data_dictionary/nhs_business_definitions/p/patient_health_questionnaire-9_de.asp@shownav=0.html) and [the touch-screen PHQ-9 study](https://pmc.ncbi.nlm.nih.gov/articles/PMC2610244/); SPAQ, [validity and usage study](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8123881/)
+- **Known limit**: the published SPAQ criterion for SAD is a GSS of 11 or more **and** a seasonal problem rated at least moderate, and sources differ on the subsyndromal range. The form does not ask for the problem rating, so "SAD likely" rests on the GSS alone
 
 ## 4. Inputs and outputs
 

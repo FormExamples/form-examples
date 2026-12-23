@@ -79,6 +79,16 @@ export function gradeNextStep(
     };
   }
 
+  if (wellbeingRiskBand === '') {
+    firedRules.push({
+      ruleId: 'R-NEXT-UNANSWERED',
+      axis: 'next-step',
+      category: 'unanswered',
+      description: 'Wellbeing risk not judged, so the next step is not known.'
+    });
+    return { nextStepUrgency: '', targetTimeframe: '', firedRules };
+  }
+
   firedRules.push({
     ruleId: 'R-NEXT-NONE',
     axis: 'next-step',

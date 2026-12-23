@@ -24,9 +24,8 @@ export function classifyBradenScore(score: number): RiskLevel {
  * Evaluate the 6-subscale Braden Scale and combine it with the flagged-issue
  * detector into a single grading result.
  *
- * If no subscales are answered, the total is reported as 23 (no risk) so an
- * empty submission classifies as "No Risk" rather than the highest-risk
- * extreme of 6.
+ * A low score is a high risk, so an unanswered subscale can only lower the total. The band of
+ * the highest possible total is a minimum risk; "No Risk" is withheld until all six are answered.
  */
 export function calculateIntegumentaryGrade(data: AssessmentData): GradingResult {
   const firedRules: FiredRule[] = [];
@@ -53,13 +52,21 @@ export function calculateIntegumentaryGrade(data: AssessmentData): GradingResult
     }
   }
 
-  const bradenScore = answeredCount === 0 ? 23 : totalScore;
-  const riskLevel = classifyBradenScore(bradenScore);
+  const complete = answeredCount === bradenRules.length;
+  const bradenHighestPossible =
+    totalScore +
+    bradenRules
+      .filter((rule) => !(rule.evaluate(data) > 0))
+      .reduce((sum, rule) => sum + rule.maxScore, 0);
+  const band = classifyBradenScore(bradenHighestPossible);
+  const riskLevel: RiskLevel = !complete && band === 'no-risk' ? '' : band;
   const additionalFlags = detectAdditionalFlags(data);
 
   return {
-    bradenScore,
+    bradenScore: complete ? totalScore : null,
+    bradenHighestPossible,
     riskLevel,
+    provisional: !complete && riskLevel !== '' && riskLevel !== 'very-high-risk',
     answeredCount,
     firedRules,
     additionalFlags,

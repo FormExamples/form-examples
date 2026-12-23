@@ -265,8 +265,8 @@ function renderTableBody() {
       <td class="data-table-td">${esc(titleCase(row.testType))}</td>
       <td class="data-table-td">${renderAllergensCell(row.allergens)}</td>
       <td class="data-table-td">${esc(titleCase(row.indication))}</td>
-      <td class="data-table-td"><span class="band-badge ${bandClass(row.appropriatenessBand)}">${esc(titleCase(row.appropriatenessBand))}</span></td>
-      <td class="data-table-td"><span class="validity-badge ${validityClass(row.validitySafetyBand)}">${esc(titleCase(row.validitySafetyBand))}</span></td>
+      <td class="data-table-td"><span class="band-badge ${bandClass(row.appropriatenessBand)}">${esc(titleCase(row.appropriatenessBand) || 'Incomplete')}</span></td>
+      <td class="data-table-td"><span class="validity-badge ${validityClass(row.validitySafetyBand)}">${esc(titleCase(row.validitySafetyBand) || 'Incomplete')}</span></td>
       <td class="data-table-td"><span class="tier-badge ${triageClass(row.triageTier)}">${esc(titleCase(row.triageTier))}</span></td>
       <td class="data-table-td"><span class="numeric-cell">${esc(row.completenessPercent)}%</span></td>
       <td class="data-table-td">${esc(row.clinician)}</td>

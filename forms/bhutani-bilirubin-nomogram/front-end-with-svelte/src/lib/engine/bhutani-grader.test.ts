@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { gradeBhutani } from './bhutani-grader';
 import { detectFlaggedIssues } from './flagged-issues';
 import { gestationBand, percentileTracks, thresholds } from './bhutani-rules';
+import { riskZoneText } from './result-text';
 import type { AssessmentData } from './types';
 
 /**
@@ -46,43 +47,45 @@ function createTermInfant(): AssessmentData {
   return d;
 }
 
-// At 24 h the interpolated Bhutani tracks are p40=101, p75=135, p95=169 µmol/L.
+// At 24 h the tracks are 4.9, 6.1 and 7.8 mg/dL: 83.79, 104.31 and 133.38 µmol/L.
 const TRACKS_24 = percentileTracks(24);
 
 describe('bhutani percentile tracks', () => {
   it('interpolates the anchored tracks at 24 h', () => {
-    expect(TRACKS_24).toEqual({ p40: 101, p75: 135, p95: 169 });
+    expect(TRACKS_24.p40).toBeCloseTo(83.79);
+    expect(TRACKS_24.p75).toBeCloseTo(104.31);
+    expect(TRACKS_24.p95).toBeCloseTo(133.38);
   });
 });
 
 describe('bhutani zone lookup (boundaries at 24 h)', () => {
   it('classifies below p40 as low', () => {
     const d = createTermInfant();
-    d.measurement.totalSerumBilirubinUmolL = 100; // < 101
+    d.measurement.totalSerumBilirubinUmolL = 83; // < 83.79
     const r = gradeBhutani(d);
     expect(r.riskZone).toBe('low');
     expect(r.percentileBand).toBe('<40');
   });
 
-  it('classifies exactly p40 as low-intermediate', () => {
+  it('classifies just above p40 as low-intermediate', () => {
     const d = createTermInfant();
-    d.measurement.totalSerumBilirubinUmolL = 101; // == p40
+    d.measurement.totalSerumBilirubinUmolL = 84; // >= p40
     const r = gradeBhutani(d);
     expect(r.riskZone).toBe('low-intermediate');
     expect(r.percentileBand).toBe('40-75');
   });
 
-  it('classifies exactly p75 as high-intermediate', () => {
+  it('classifies just above p75 as high-intermediate', () => {
     const d = createTermInfant();
-    d.measurement.totalSerumBilirubinUmolL = 135; // == p75
+    d.measurement.totalSerumBilirubinUmolL = 105; // >= p75
     const r = gradeBhutani(d);
     expect(r.riskZone).toBe('high-intermediate');
     expect(r.percentileBand).toBe('75-95');
   });
 
-  it('classifies exactly p95 as high', () => {
+  it('classifies just above p95 as high', () => {
     const d = createTermInfant();
-    d.measurement.totalSerumBilirubinUmolL = 169; // == p95
+    d.measurement.totalSerumBilirubinUmolL = 134; // >= p95
     const r = gradeBhutani(d);
     expect(r.riskZone).toBe('high');
     expect(r.percentileBand).toBe('>=95');
@@ -90,16 +93,16 @@ describe('bhutani zone lookup (boundaries at 24 h)', () => {
 
   it('classifies just below p95 as high-intermediate', () => {
     const d = createTermInfant();
-    d.measurement.totalSerumBilirubinUmolL = 168; // < 169
+    d.measurement.totalSerumBilirubinUmolL = 133; // < 133.38
     expect(gradeBhutani(d).riskZone).toBe('high-intermediate');
   });
 });
 
 describe('bhutani treatment-threshold comparison', () => {
   it('flags at or above the phototherapy line but below exchange', () => {
-    // Term at 24 h: phototherapy = 200, exchange = 250 µmol/L.
+    // Term at 24 h: phototherapy = 200, exchange = 300 µmol/L.
     const t = thresholds('term', 24);
-    expect(t).toEqual({ phototherapy: 200, exchange: 250 });
+    expect(t).toEqual({ phototherapy: 200, exchange: 300 });
 
     const d = createTermInfant();
     d.measurement.totalSerumBilirubinUmolL = 200; // == phototherapy, < exchange
@@ -110,7 +113,7 @@ describe('bhutani treatment-threshold comparison', () => {
 
   it('flags at or above the exchange line', () => {
     const d = createTermInfant();
-    d.measurement.totalSerumBilirubinUmolL = 250; // == exchange
+    d.measurement.totalSerumBilirubinUmolL = 300; // == exchange
     const r = gradeBhutani(d);
     expect(r.abovePhototherapy).toBe(true);
     expect(r.aboveExchange).toBe(true);
@@ -132,8 +135,10 @@ describe('bhutani gestation-curve selection', () => {
     expect(gestationBand(37)).toBe('37');
     expect(gestationBand(36)).toBe('36');
     expect(gestationBand(35)).toBe('35');
-    expect(gestationBand(34)).toBe('under35');
-    expect(gestationBand(null)).toBe('term');
+    expect(gestationBand(34)).toBe('34');
+    expect(gestationBand(28.6)).toBe('28');
+    expect(gestationBand(22)).toBe('under23');
+    expect(gestationBand(null)).toBe('');
   });
 
   it('uses a lower phototherapy threshold for lower gestation at the same age', () => {
@@ -141,9 +146,9 @@ describe('bhutani gestation-curve selection', () => {
     d.identification.gestationalAgeWeeks = 34;
     d.measurement.totalSerumBilirubinUmolL = 150;
     const r = gradeBhutani(d);
-    expect(r.gestationBand).toBe('under35');
-    // under35 phototherapy at 24 h = 135 < 150, so TSB is above the lower line.
-    expect(r.phototherapyThreshold).toBe(135);
+    expect(r.gestationBand).toBe('34');
+    // From 40 at birth to 34 × 10 − 100 = 240 at 72 h: 40 + 200 / 3 = 106.7 at 24 h.
+    expect(r.phototherapyThreshold).toBe(106.7);
     expect(r.abovePhototherapy).toBe(true);
   });
 });
@@ -158,23 +163,90 @@ describe('bhutani edge cases', () => {
     expect(r.flaggedIssues.some((f) => f.id === 'F-INCOMPLETE-001')).toBe(true);
   });
 
-  it('clamps out-of-range age and raises the out-of-range flag', () => {
+  it('assigns no zone outside the nomogram but still applies the NICE line', () => {
     const d = createTermInfant();
-    d.measurement.ageHours = 240; // > 168 h
-    d.measurement.totalSerumBilirubinUmolL = 300;
+    d.measurement.ageHours = 240;
+    d.measurement.totalSerumBilirubinUmolL = 360;
     const r = gradeBhutani(d);
     expect(r.outOfRange).toBe(true);
-    // Clamped to 168 h the tracks are p40=205, p75=265, p95=339, so 300 is
-    // high-intermediate (>= p75 265, < p95 339).
-    expect(r.riskZone).toBe('high-intermediate');
+    expect(r.riskZone).toBeNull();
+    expect(r.phototherapyThreshold).toBe(350);
+    expect(r.abovePhototherapy).toBe(true);
     expect(r.flaggedIssues.some((f) => f.id === 'F-OUT-OF-RANGE-AGE-001')).toBe(true);
+  });
+});
+
+describe('NICE CG98 thresholds', () => {
+  it.each([
+    [0, 100, 100],
+    [6, 125, 150],
+    [30, 212, 350],
+    [42, 237, 450],
+    [48, 250, 450],
+    [72, 300, 450],
+    [96, 350, 450],
+    [168, 350, 450]
+  ])('at %i h for 38 weeks or more is %i / %i', (age, phototherapy, exchange) => {
+    expect(thresholds('term', age)).toEqual({ phototherapy, exchange });
+  });
+
+  it('treats 220 µmol/L at 28 weeks and 96 h (line 28 × 10 − 100 = 180)', () => {
+    const d = createTermInfant();
+    d.identification.gestationalAgeWeeks = 28;
+    d.measurement.ageHours = 96;
+    d.measurement.totalSerumBilirubinUmolL = 220;
+    const r = gradeBhutani(d);
+    expect(r.phototherapyThreshold).toBe(180);
+    expect(r.exchangeThreshold).toBe(280);
+    expect(r.abovePhototherapy).toBe(true);
+    expect(r.aboveExchange).toBe(false);
+    expect(r.riskZone).toBeNull();
+  });
+
+  it('does not call 360 µmol/L at term and 48 h an exchange level', () => {
+    const d = createTermInfant();
+    d.measurement.ageHours = 48;
+    d.measurement.totalSerumBilirubinUmolL = 360;
+    const r = gradeBhutani(d);
+    expect(r.exchangeThreshold).toBe(450);
+    expect(r.aboveExchange).toBe(false);
+    expect(r.abovePhototherapy).toBe(true);
+  });
+});
+
+describe('incomplete assessments', () => {
+  it('shows a blank form as incomplete', () => {
+    const r = gradeBhutani(createDefaultAssessment());
+    expect(riskZoneText(r)).toBe('Incomplete');
+    expect(r.abovePhototherapy).toBeNull();
+    expect(r.missingItems).toHaveLength(3);
+  });
+
+  it('withholds a reassuring result when gestational age is missing', () => {
+    const d = createTermInfant();
+    d.identification.gestationalAgeWeeks = null;
+    d.measurement.totalSerumBilirubinUmolL = 80;
+    const r = gradeBhutani(d);
+    expect(r.riskZone).toBeNull();
+    expect(r.abovePhototherapy).toBeNull();
+    expect(r.flaggedIssues.some((f) => f.id === 'F-INCOMPLETE-001')).toBe(true);
+  });
+
+  it('still shows a level that needs treatment at any gestation', () => {
+    const d = createTermInfant();
+    d.identification.gestationalAgeWeeks = null;
+    d.measurement.totalSerumBilirubinUmolL = 320;
+    const r = gradeBhutani(d);
+    expect(r.aboveExchange).toBe(true);
+    expect(r.provisional).toBe(true);
+    expect(r.flaggedIssues.some((f) => f.id === 'F-ABOVE-EXCHANGE-001')).toBe(true);
   });
 });
 
 describe('bhutani flagged-issue detection', () => {
   it('raises the exchange emergency flag above the exchange line', () => {
     const d = createTermInfant();
-    d.measurement.totalSerumBilirubinUmolL = 300; // >= exchange 250 and >= p95 169
+    d.measurement.totalSerumBilirubinUmolL = 300; // >= exchange 300 and >= p95 133
     const r = gradeBhutani(d);
     expect(r.flaggedIssues.some((f) => f.id === 'F-ABOVE-EXCHANGE-001')).toBe(true);
     // The phototherapy flag is suppressed when the exchange flag fires.
@@ -212,7 +284,7 @@ describe('bhutani flagged-issue detection', () => {
 
   it('raises no red flags for a low-zone infant below both thresholds', () => {
     const d = createTermInfant();
-    d.measurement.totalSerumBilirubinUmolL = 90; // < p40 101; < phototherapy 200
+    d.measurement.totalSerumBilirubinUmolL = 80; // < p40 83.79; < phototherapy 200
     const flags = detectFlaggedIssues(d, gradeBhutani(d));
     expect(flags).toHaveLength(0);
   });

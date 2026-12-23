@@ -72,38 +72,49 @@ from a negative one.
 
 ## 4. Decision algorithm
 
-Pure function, no I/O. Booleans below treat the enum value `'yes'` as true and
-anything else (`'no'`, `''`) as false.
+Pure function, no I/O. Each finding has three values: `'yes'`, `'no'`, and unknown
+(`''`, unanswered). The rule combines them so that an unknown finding stays unknown
+unless the other answers already settle the result.
 
 ```
 unableToBearWeight =
-  ableToBearWeightImmediately == 'no' && ableToBearWeightNow == 'no'
+  ableToBearWeightImmediately == 'no' AND ableToBearWeightNow == 'no'
   // "unable to bear weight" = cannot take four steps BOTH immediately AND now
 
 ankleXrayIndicated =
-  malleolarZonePain == 'yes'
-  && ( lateralMalleolusTenderness == 'yes'
-       || medialMalleolusTenderness == 'yes'
-       || unableToBearWeight )
+  malleolarZonePain
+  AND ( lateralMalleolusTenderness OR medialMalleolusTenderness OR unableToBearWeight )
 
 footXrayIndicated =
-  midfootZonePain == 'yes'
-  && ( fifthMetatarsalBaseTenderness == 'yes'
-       || navicularTenderness == 'yes'
-       || unableToBearWeight )
+  midfootZonePain
+  AND ( fifthMetatarsalBaseTenderness OR navicularTenderness OR unableToBearWeight )
+
+x AND y : false if either is false; true if both are true; otherwise null
+x OR y  : true if either is true; false if both are false; otherwise null
 ```
 
 - The two decisions are **independent**: any of {ankle only, foot only, both,
   neither} is a valid result.
 - `unableToBearWeight` requires **both** weight-bearing questions to be `'no'`.
   If the patient can take four steps at either time point, weight-bearing does
-  **not** trigger imaging (though tenderness or zone pain still may).
+  **not** trigger imaging (though tenderness still may).
 - The `unableToBearWeight` finding contributes to **both** the ankle and the
   foot decisions.
-- Because the rule is designed for high sensitivity, `''` (unanswered) is
-  treated as a **negative** finding for the decision itself, but any unanswered
-  criterion input raises a data-completeness flag (see §5) so the decision is
-  not silently understated.
+- **Unanswered findings.** The rule is used to rule a fracture out, so an
+  unanswered finding is never read as a negative one
+  ([`/spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md)).
+  A decision that an unanswered finding could change is `null`, shown as
+  "Incomplete", and `missingItems[]` names the findings that are needed. A decision
+  that the recorded answers already settle is shown at once: "indicated" with zone
+  pain and one positive finding, "not indicated" with no pain in the zone.
+
+Reference cases, worked by hand from the published rule:
+
+| Case | Ankle | Foot |
+| --- | --- | --- |
+| Pain in both zones, no tenderness at the four landmarks, four steps taken at both times | not indicated | not indicated |
+| Pain in both zones, no tenderness, unable to take four steps immediately and now | indicated | indicated |
+| Lateral malleolus tender, unable to bear weight at either time, neither pain zone answered | Incomplete | Incomplete |
 
 ## 5. Flagged issues (red flags)
 
@@ -120,8 +131,8 @@ Emitted independently of the decision, each with a priority:
 - **Applicability — unreliable assessment** (medium) —
   `assessmentReliable == 'no'`: intoxication, distracting injury, or sensory
   deficit may invalidate the rule; consider imaging on clinical judgement.
-- **Incomplete assessment** (low) — any criterion input for a region whose zone
-  pain is present is missing: decision may understate the need for imaging;
+- **Incomplete assessment** (low) — a decision is withheld because
+  `missingItems[]` is not empty: names the unanswered findings; record them and
   re-assess.
 
 ## 6. Inputs and outputs
@@ -134,13 +145,16 @@ and time fields default to `null`.
 
 ```ts
 {
-  unableToBearWeight: boolean;
-  ankleXrayIndicated: boolean;
-  footXrayIndicated: boolean;
+  unableToBearWeight: boolean | null;  // null = Incomplete
+  ankleXrayIndicated: boolean | null;
+  footXrayIndicated: boolean | null;
+  missingItems: string[];              // findings a withheld decision needs
   firedCriteria: FiredCriterion[];
   flaggedIssues: FlaggedIssue[];
 }
 ```
+
+`null` maps to `''` in the `yes` / `no` / `''` columns of the grade table.
 
 Rendered as HTML in the browser and convertible to FHIR R5 Bundle, XML, JSON,
 CSV, or TSV.
@@ -169,7 +183,8 @@ Generated artefacts are never hand-edited; re-run the generators in
   covering: each ankle criterion (A1/A2/A3) in isolation, each foot criterion
   (F1/F2/F3) in isolation, the zone-pain precondition gating (tenderness present
   but no zone pain → not indicated), the `unableToBearWeight` truth table (both
-  `no` → true; any `yes` → false), and the independence of the ankle and foot
+  `no` → true; any `yes` → false), a withheld decision while an answer that could
+  change it is missing, and the independence of the ankle and foot
   decisions (ankle only, foot only, both, neither).
 - The HTML front-ends conform to the Lily HTML headless contract
   ([`forms/AGENTS-front-end-html.md`](../../AGENTS-front-end-html.md)).
@@ -188,6 +203,11 @@ the baseline.
 
 ## 10. References
 
+- Stiell I.G. *et al.* Decision rules for the use of radiography in acute ankle
+  injuries: refinement and prospective validation. *JAMA* 1993; 269(9):1127–1132.
+- Stiell I.G. *et al.* Implementation of the Ottawa Ankle Rules. *JAMA* 1994;
+  271(11):827–832. The criteria were checked against the published summary at
+  <https://en.wikipedia.org/wiki/Ottawa_ankle_rules>.
 - [`index.md`](../index.md) — form description and decision rule
 - [`AGENTS.md`](../AGENTS.md) — agent instructions
 - [`plan.md`](../plan.md) — implementation roadmap

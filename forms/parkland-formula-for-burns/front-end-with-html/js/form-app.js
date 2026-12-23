@@ -1,5 +1,5 @@
-import { detectFlaggedIssues } from './flags.js';
-import { calculateParkland, roundOne } from './grader.js';
+import { calculateParkland } from './grader.js';
+import { firstRateText, formatHours, formatRate, formatVolume, guidanceText, statusLabel, urineTargetText } from './result-text.js';
 import { emptyAssessment, priorityLabel } from './types.js';
 
 // Parkland Formula for Burns — single-page wizard (vanilla JavaScript, no build).
@@ -143,24 +143,6 @@ function esc(s) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
-}
-
-/** Format a millilitre volume for display, or a dash when null. */
-function fmtMl(n) {
-  return (n === null || n === undefined) ? '—' : `${roundOne(n)} mL`;
-}
-
-/** Format an hourly infusion rate; null with a plan means the phase is overdue. */
-function fmtRate(n, overdue) {
-  if (n === null || n === undefined) {
-    return overdue ? 'Overdue — give now' : '—';
-  }
-  return `${roundOne(n)} mL/h`;
-}
-
-/** Format an hours value for display, or a dash when null. */
-function fmtHours(n) {
-  return (n === null || n === undefined) ? '—' : `${roundOne(n)} h`;
 }
 
 // ----------------------------------------------------------------------
@@ -402,7 +384,7 @@ function renderStep2() {
   const card = sectionCard({
     stepNumber: 2,
     title: 'Patient identification',
-    description: 'Local identifier, age band, and sex. The age band selects the major-burn referral threshold (adult 15%, child 10%).'
+    description: 'Local identifier, age band, and sex. The age band selects the referral threshold, the formal resuscitation threshold, and the urine-output target.'
   });
 
   card.appendChild(textInput({
@@ -413,7 +395,7 @@ function renderStep2() {
   card.appendChild(selectInput({
     label: 'Age band',
     section: 'identification', field: 'ageBand', required: true,
-    hint: 'Selects the major-burn referral threshold: adult ≥ 15% TBSA, child ≥ 10% TBSA.',
+    hint: 'Referral: adult ≥ 3% TBSA, child ≥ 2%. Formal resuscitation: adult ≥ 15%, child ≥ 10%.',
     options: [
       { value: 'adult', label: 'Adult' },
       { value: 'child', label: 'Child' }
@@ -491,8 +473,8 @@ function renderStep5() {
 
   card.appendChild(textInput({
     label: 'Date and time the burn occurred',
-    section: 'injury', field: 'injuryAt', type: 'datetime-local', required: true,
-    hint: 'The first-8-h volume must still be delivered by the 8 h mark from injury.'
+    section: 'injury', field: 'injuryAt', type: 'datetime-local',
+    hint: 'The first-8-h volume must still be delivered by the 8 h mark from injury. Leave blank if not known: the volumes are still given, without a first-phase rate.'
   }));
   card.appendChild(selectInput({
     label: 'Is the time of injury known or estimated?',
@@ -565,14 +547,13 @@ function renderStep7() {
 function renderLiveResult() {
   const grade = calculateParkland(state);
   if (grade.total24hVolumeMl === null) {
-    return `<span class="muted">Awaiting body weight and %TBSA.</span>`;
+    return `<span class="muted">Incomplete: awaiting body weight and %TBSA.</span>`;
   }
-  const overdue = grade.first8hVolumeMl !== null && grade.remainingFirst8hHours <= 0;
   return `
-    <div class="readout-line"><strong>Total 24 h:</strong> ${fmtMl(grade.total24hVolumeMl)}</div>
-    <div class="readout-line"><strong>First 8 h:</strong> ${fmtMl(grade.first8hVolumeMl)} at ${fmtRate(grade.first8hRateMlPerHour, overdue)}</div>
-    <div class="readout-line"><strong>Next 16 h:</strong> ${fmtMl(grade.next16hVolumeMl)} at ${fmtRate(grade.next16hRateMlPerHour, false)}</div>
-    <div class="readout-line"><strong>Since injury:</strong> ${fmtHours(grade.hoursSinceInjury)} (remaining first-phase window ${fmtHours(grade.remainingFirst8hHours)})</div>
+    <div class="readout-line"><strong>Total 24 h:</strong> ${formatVolume(grade.total24hVolumeMl)}</div>
+    <div class="readout-line"><strong>First 8 h:</strong> ${formatVolume(grade.first8hVolumeMl)}, rate: ${firstRateText(grade)}</div>
+    <div class="readout-line"><strong>Next 16 h:</strong> ${formatVolume(grade.next16hVolumeMl)} at ${formatRate(grade.next16hRateMlPerHour)}</div>
+    <div class="readout-line"><strong>Since injury:</strong> ${formatHours(grade.hoursSinceInjury)} (remaining first-phase window ${formatHours(grade.remainingFirst8hHours)})</div>
   `;
 }
 
@@ -659,11 +640,12 @@ function priorityClass(priority) {
   }
 }
 
-/** Colour band for the result banner: red when overdue or any high flag fires. */
+/** Colour band for the result banner: red when any high flag fires; none when incomplete. */
 function bannerClass(grade, flaggedIssues) {
   if (grade.total24hVolumeMl === null) return '';
   const anyHigh = flaggedIssues.some((f) => f.priority === 'high');
-  return anyHigh ? 'risk-high' : 'risk-low';
+  if (anyHigh) return 'risk-high';
+  return grade.status === 'incomplete' ? '' : 'risk-low';
 }
 
 function renderReport() {
@@ -676,23 +658,19 @@ function renderReport() {
 
   const weightKg = state.weight.weightKg;
   const tbsaPercent = state.burn.tbsaPercent;
-  const overdue = grade.first8hVolumeMl !== null && grade.remainingFirst8hHours <= 0;
 
   const inputRows = [
     ['Body weight', weightKg === null ? 'Not recorded' : `${weightKg} kg`],
     ['%TBSA burned', tbsaPercent === null ? 'Not recorded' : `${tbsaPercent}%`],
     ['Parkland coefficient', '4 mL/kg/%TBSA'],
-    ['Total 24 h volume', fmtMl(grade.total24hVolumeMl)],
-    ['First 8 h volume', fmtMl(grade.first8hVolumeMl)],
-    ['First 8 h rate', fmtRate(grade.first8hRateMlPerHour, overdue)],
-    ['Next 16 h volume', fmtMl(grade.next16hVolumeMl)],
-    ['Next 16 h rate', fmtRate(grade.next16hRateMlPerHour, false)],
-    ['Hours since injury', fmtHours(grade.hoursSinceInjury)],
-    ['Remaining first-8-h window', fmtHours(grade.remainingFirst8hHours)],
-    ['Urine-output target',
-      (grade.targetUrineOutputLowMlPerHour === null)
-        ? 'Not computed'
-        : `${roundOne(grade.targetUrineOutputLowMlPerHour)}–${roundOne(grade.targetUrineOutputHighMlPerHour)} mL/h (0.5–1.0 mL/kg/h)`]
+    ['Total 24 h volume', formatVolume(grade.total24hVolumeMl)],
+    ['First 8 h volume', formatVolume(grade.first8hVolumeMl)],
+    ['First 8 h rate', firstRateText(grade)],
+    ['Next 16 h volume', formatVolume(grade.next16hVolumeMl)],
+    ['Next 16 h rate', formatRate(grade.next16hRateMlPerHour)],
+    ['Hours since injury', formatHours(grade.hoursSinceInjury)],
+    ['Remaining first-8-h window', formatHours(grade.remainingFirst8hHours)],
+    ['Urine-output target', urineTargetText(grade, state.identification.ageBand)]
   ].map(([name, value]) => `
     <tr>
       <th scope="row">${esc(name)}</th>
@@ -714,15 +692,6 @@ function renderReport() {
       </ul>
     `;
 
-  let interpretation;
-  if (grade.total24hVolumeMl === null) {
-    interpretation = `<p>The resuscitation plan could not be computed because body weight and/or %TBSA is missing. Record both, then re-calculate.</p>`;
-  } else if (overdue) {
-    interpretation = `<p>More than 8 hours have elapsed since the injury: the <strong>first-phase window is overdue</strong>. Give the outstanding first-phase volume (${fmtMl(grade.first8hVolumeMl)}) as a priority now, then continue the second phase at ${fmtRate(grade.next16hRateMlPerHour, false)} and re-plan against the 24 h total. This is a starting estimate only — titrate to a urine output of 0.5–1.0 mL/kg/h (adults).</p>`;
-  } else {
-    interpretation = `<p>Start crystalloid (Hartmann's / lactated Ringer's) at <strong>${fmtRate(grade.first8hRateMlPerHour, overdue)}</strong> to deliver ${fmtMl(grade.first8hVolumeMl)} within the remaining first-8-h window from injury, then ${fmtRate(grade.next16hRateMlPerHour, false)} to deliver ${fmtMl(grade.next16hVolumeMl)} over the next 16 h. This is a starting estimate only — titrate to a urine output of 0.5–1.0 mL/kg/h (adults) and adjust.</p>`;
-  }
-
   const band = bannerClass(grade, flaggedIssues);
 
   out.innerHTML = `
@@ -735,9 +704,9 @@ function renderReport() {
       <div class="risk-banner ${band}">
         <div>
           <span class="risk-banner-label">Total 24 h crystalloid</span>
-          <span class="risk-banner-value">${fmtMl(grade.total24hVolumeMl)}</span>
+          <span class="risk-banner-value">${formatVolume(grade.total24hVolumeMl)}</span>
         </div>
-        <span class="risk-badge ${band}">${overdue ? 'First phase overdue' : (grade.total24hVolumeMl === null ? 'Incomplete' : 'Plan ready')}</span>
+        <span class="risk-badge ${band}">${statusLabel(grade.status)}</span>
       </div>
 
       <h3>Calculation</h3>
@@ -752,7 +721,7 @@ function renderReport() {
       </table>
 
       <h3>Interpretation</h3>
-      ${interpretation}
+      <p>${esc(guidanceText(grade, tbsaPercent, state.identification.ageBand))}</p>
 
       <h3>Flagged issues (${flaggedIssues.length})</h3>
       ${flagsList}
@@ -770,22 +739,7 @@ function renderReport() {
 function submitForm() {
   const _errors = validateForm();
   if (_errors.length > 0) return;
-  const grade = calculateParkland(state);
-  const flaggedIssues = detectFlaggedIssues(state, grade);
-  lastResult = {
-    total24hVolumeMl: grade.total24hVolumeMl,
-    first8hVolumeMl: grade.first8hVolumeMl,
-    next16hVolumeMl: grade.next16hVolumeMl,
-    hoursSinceInjury: grade.hoursSinceInjury,
-    remainingFirst8hHours: grade.remainingFirst8hHours,
-    first8hRateMlPerHour: grade.first8hRateMlPerHour,
-    next16hRateMlPerHour: grade.next16hRateMlPerHour,
-    targetUrineOutputLowMlPerHour: grade.targetUrineOutputLowMlPerHour,
-    targetUrineOutputHighMlPerHour: grade.targetUrineOutputHighMlPerHour,
-    firedRules: grade.firedRules,
-    flaggedIssues,
-    timestamp: new Date().toISOString()
-  };
+  lastResult = calculateParkland(state);
   renderReport();
 }
 

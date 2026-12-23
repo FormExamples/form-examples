@@ -1,7 +1,9 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 import {
+  provisionalLabel,
   riskLevelLabel,
+  scoreDisplay,
   auditRiskLabel,
   dastRiskLabel,
   bmiCategory,
@@ -36,21 +38,21 @@ export function buildPdfDocument(
     content: [
       // Title & Risk Level
       {
-        text: `Overall Risk: ${riskLevelLabel(result.overallRisk)}`,
+        text: `Overall Risk: ${provisionalLabel(riskLevelLabel(result.overallRisk), result.overallRiskProvisional)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: `AUDIT ${result.auditScore}/40 — ${auditRiskLabel(result.auditRiskCategory)}`,
+        text: `AUDIT ${scoreDisplay(result.auditScore, result.auditMinimumScore, 40)} — ${provisionalLabel(auditRiskLabel(result.auditRiskCategory), result.auditProvisional)}`,
         fontSize: 12,
         alignment: 'center' as const,
         color: '#4b5563',
         margin: [0, 0, 0, 4] as [number, number, number, number]
       },
       {
-        text: `DAST-10 ${result.dastScore}/10 — ${dastRiskLabel(result.dastRiskCategory)}`,
+        text: `DAST-10 ${scoreDisplay(result.dastScore, result.dastMinimumScore, 10)} — ${provisionalLabel(dastRiskLabel(result.dastRiskCategory), result.dastProvisional)}`,
         fontSize: 12,
         alignment: 'center' as const,
         color: '#4b5563',

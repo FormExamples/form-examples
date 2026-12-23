@@ -150,9 +150,19 @@
  */
 
 /**
+ * @typedef {Object} DMFTScore
+ * @property {number | null} dmftScore
+ * @property {number} enteredTotal
+ * @property {DMFTCategory | ''} dmftCategory
+ * @property {boolean} provisional
+ */
+
+/**
  * @typedef {Object} GradingResult
- * @property {number} dmftScore
- * @property {DMFTCategory} dmftCategory
+ * @property {number | null} dmftScore - 0-28, null until all three counts are entered
+ * @property {number} enteredTotal - sum of the counts entered so far
+ * @property {DMFTCategory | ''} dmftCategory
+ * @property {boolean} provisional - group already reached although a count is blank
  * @property {FiredRule[]} firedRules
  * @property {AdditionalFlag[]} additionalFlags
  * @property {string} timestamp
@@ -248,22 +258,10 @@ function emptyAssessment() {
   };
 }
 
-/**
- * Compute the DMFT score (sum of D + M + F, treating null as 0).
- * @param {number|null} decayed
- * @param {number|null} missing
- * @param {number|null} filled
- * @returns {number}
- */
-function getDMFTScore(decayed, missing, filled) {
-  return (decayed || 0) + (missing || 0) + (filled || 0);
-}
+/** Teeth counted: the permanent teeth without the third molars. */
+const DMFT_MAX = 28;
 
-/**
- * Determine the DMFT category from a numeric score.
- * @param {number} score
- * @returns {DMFTCategory}
- */
+/** Caries-experience group for a DMFT total. The groups are this form's own. */
 function getDMFTCategory(score) {
   if (score === 0) return 'caries-free';
   if (score <= 5) return 'very-low';
@@ -271,6 +269,47 @@ function getDMFTCategory(score) {
   if (score <= 15) return 'moderate';
   if (score <= 20) return 'high';
   return 'very-high';
+}
+
+/**
+ * Score the three DMFT counts. The total is `null` until all three are entered,
+ * and when they add up to more teeth than are counted. A blank count can only
+ * raise the total, so while one is blank the two lowest groups are withheld
+ * (`''`) and a higher group is provisional.
+ * @param {import('./types.js').DMFTAssessment} dmft
+ * @returns {import('./types.js').DMFTScore}
+ */
+function scoreDMFT(dmft) {
+  const counts = [dmft.decayedTeeth, dmft.missingTeeth, dmft.filledTeeth];
+  const complete = counts.every((n) => n !== null && n !== undefined);
+  const enteredTotal = counts.reduce((sum, n) => sum + (n ?? 0), 0);
+  const inRange = enteredTotal <= DMFT_MAX;
+  const group = getDMFTCategory(enteredTotal);
+  const reassuring = group === 'caries-free' || group === 'very-low';
+  const dmftCategory = !inRange || (!complete && reassuring) ? '' : group;
+  return {
+    dmftScore: complete && inRange ? enteredTotal : null,
+    enteredTotal,
+    dmftCategory,
+    provisional: !complete && dmftCategory !== ''
+  };
+}
+
+/** The DMFT total as shown to the reader. */
+function dmftScoreText(result) {
+  if (result.dmftScore !== null) return String(result.dmftScore);
+  return result.provisional ? `At least ${result.enteredTotal}` : 'No total';
+}
+
+/** The caries-experience group as shown to the reader. */
+function dmftCategoryText(category, provisional) {
+  if (category === '') return 'Incomplete';
+  return provisional ? `At least: ${dmftCategoryLabel(category)}` : dmftCategoryLabel(category);
+}
+
+/** A tooth count as shown to the reader. */
+function countText(count) {
+  return count === null || count === undefined ? 'not entered' : String(count);
 }
 
 /**
@@ -312,7 +351,18 @@ function dmftScoreShortLabel(category) {
  * @param {DMFTCategory} category
  */
 function dmftCategoryClass(category) {
-  return `score-${category}`;
+  return category === '' ? '' : `score-${category}`;
 }
 
-export { emptyAssessment, getDMFTScore, getDMFTCategory, dmftCategoryLabel, dmftScoreShortLabel, dmftCategoryClass };
+export {
+  DMFT_MAX,
+  countText,
+  dmftCategoryClass,
+  dmftCategoryLabel,
+  dmftCategoryText,
+  dmftScoreShortLabel,
+  dmftScoreText,
+  emptyAssessment,
+  getDMFTCategory,
+  scoreDMFT
+};

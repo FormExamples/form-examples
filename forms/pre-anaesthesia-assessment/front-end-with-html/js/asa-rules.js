@@ -179,7 +179,8 @@ const ASA_RULES = [
     description: 'Recent stroke or TIA within 3 months',
     fires: (d) =>
       d.neurological.recentStrokeTia === 'yes' &&
-      (d.neurological.daysSinceStrokeTia ?? 999) <= 90
+      // A recent stroke or TIA with no day count is treated as within 3 months.
+      (d.neurological.daysSinceStrokeTia ?? 0) <= 90
   },
   {
     id: 'R-ASA-IV-03',
@@ -218,7 +219,7 @@ const ASA_RULES = [
       return (
         d.respiratory.copd === 'severe' ||
         (fev !== null && fev < 50) ||
-        (sp !== null && sp < 92 && d.vitals.onRoomAir === 'yes')
+        (sp !== null && sp < 92 && d.vitals.onRoomAir !== 'no')
       );
     }
   },

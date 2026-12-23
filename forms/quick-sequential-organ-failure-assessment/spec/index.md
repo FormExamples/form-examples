@@ -69,8 +69,20 @@ qsofaScore = respiratoryRatePoint + mentationPoint + systolicBloodPressurePoint 
 riskBand   = qsofaScore >= 2 ? 'higher' : 'lower'
 ```
 
-- A missing numeric input contributes 0 points for that criterion (absent, not
-  positive) and raises a data-completeness flag.
+- **Source.** Singer M et al., "The Third International Consensus Definitions for
+  Sepsis and Septic Shock (Sepsis-3)", *JAMA* 2016;315:801–810
+  (<https://jamanetwork.com/journals/jama/fullarticle/2492881>): respiratory rate
+  22/min or more, altered mentation (Glasgow Coma Scale below 15), systolic blood
+  pressure 100 mmHg or less; positive at 2 or more criteria.
+- **Incomplete assessments.** A criterion with no recorded observation has no
+  point (`null`, shown "—"), not 0. Mentation is recorded when either a GCS or the
+  altered-mentation answer is given. While any criterion is missing, a score below
+  2 is withheld: `qsofaScore = null`, `riskBand = ''`, `thresholdMet = ''`, shown
+  "Incomplete", because the score so far cannot rule out a positive screen. Two
+  positive criteria already make the screen positive, so that result is given as
+  provisional ("At least 2"). `complete` is false in both cases, a flag names the
+  missing criteria, and the other flags do not wait. See
+  [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md).
 - `mentationAltered == 'yes'` scores the mentation point even when GCS is null,
   so the criterion works at the bedside without a formal GCS.
 
@@ -86,7 +98,7 @@ Emitted independently of the total, each with a priority:
   `mentationAltered == 'yes'`: new confusion / reduced consciousness.
 - **Tachypnoea** (medium) — `respiratoryRate >= 22`: raised respiratory rate.
 - **Incomplete assessment** (low) — any of the three criterion inputs missing:
-  score may understate risk; re-assess.
+  names them; a negative screen is withheld until they are recorded.
 
 ## 6. Inputs and outputs
 
@@ -98,11 +110,13 @@ and time fields default to `null`.
 
 ```ts
 {
-  respiratoryRatePoint: 0 | 1;
-  mentationPoint: 0 | 1;
-  systolicBloodPressurePoint: 0 | 1;
-  qsofaScore: 0 | 1 | 2 | 3;
-  riskBand: 'lower' | 'higher';
+  respiratoryRatePoint: 0 | 1 | null;        // null: not recorded
+  mentationPoint: 0 | 1 | null;
+  systolicBloodPressurePoint: 0 | 1 | null;
+  qsofaScore: 0 | 1 | 2 | 3 | null;          // null while the band is withheld
+  riskBand: 'lower' | 'higher' | '';         // '' = withheld, "Incomplete"
+  thresholdMet: 'yes' | 'no' | '';
+  complete: boolean;                         // false: any score given is a lower bound
   firedCriteria: FiredCriterion[];
   flaggedIssues: FlaggedIssue[];
 }

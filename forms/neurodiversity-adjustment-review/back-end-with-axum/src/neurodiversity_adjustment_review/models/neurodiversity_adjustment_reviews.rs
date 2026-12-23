@@ -2,6 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
+use super::{managers, workers};
 use crate::engine::types::NeurodiversityAdjustmentReview;
 use crate::support::prelude::*;
 
@@ -82,7 +83,10 @@ impl Model {
     /// # Errors
     ///
     /// Propagates the database error.
-    pub async fn page(db: &PgPool, page: &axa::cursor_pagination::CursorPage) -> sqlx::Result<Vec<Self>> {
+    pub async fn page(
+        db: &PgPool,
+        page: &axa::cursor_pagination::CursorPage,
+    ) -> sqlx::Result<Vec<Self>> {
         let (limit, offset) = page.bounds();
         sqlx::query_as(
             "SELECT * FROM neurodiversity_adjustment_reviews WHERE deleted_at IS NULL \
@@ -293,17 +297,27 @@ impl Model {
 impl Model {
     /// Project this row into the engine's [`NeurodiversityAdjustmentReview`]
     /// payload so the four-axis grader can run over it. The `worker*` /
-    /// `manager*` identity fields live in their own tables and are left empty
-    /// here; the completeness axis treats them as absent on the DB path.
+    /// `manager*` identity fields live in their own tables, so the caller
+    /// passes the rows that `worker_id` and `manager_id` name.
     #[must_use]
-    pub fn to_payload(&self) -> NeurodiversityAdjustmentReview {
+    pub fn to_payload(
+        &self,
+        worker: &workers::Model,
+        manager: &managers::Model,
+    ) -> NeurodiversityAdjustmentReview {
         NeurodiversityAdjustmentReview {
-            worker_name: String::new(),
-            worker_job_title: String::new(),
-            worker_department: String::new(),
-            worker_employee_reference: String::new(),
-            manager_name: String::new(),
-            manager_role: String::new(),
+            worker_name: worker.name.clone(),
+            worker_job_title: worker.job_title.clone(),
+            worker_department: worker.department.clone(),
+            worker_employee_reference: worker.employee_reference.clone().unwrap_or_default(),
+            worker_email: worker.email.clone().unwrap_or_default(),
+            worker_phone: worker.phone.clone().unwrap_or_default(),
+            manager_name: manager.name.clone(),
+            manager_role: manager.role.clone(),
+            manager_job_title: manager.job_title.clone(),
+            manager_department: manager.department.clone(),
+            manager_email: manager.email.clone().unwrap_or_default(),
+            manager_phone: manager.phone.clone().unwrap_or_default(),
             review_status: self.review_status.clone(),
             response_reference: self.response_reference.clone(),
             review_method: self.review_method.clone(),
@@ -347,7 +361,10 @@ pub async fn find_by_id(db: &PgPool, id: Uuid) -> sqlx::Result<Option<Model>> {
 ///
 /// # Errors
 /// Returns a database error if a query fails.
-pub async fn page(db: &PgPool, page: &axa::cursor_pagination::CursorPage) -> sqlx::Result<Vec<Model>> {
+pub async fn page(
+    db: &PgPool,
+    page: &axa::cursor_pagination::CursorPage,
+) -> sqlx::Result<Vec<Model>> {
     let (limit, offset) = page.bounds();
     sqlx::query_as::<_, Model>(
         "SELECT * FROM neurodiversity_adjustment_reviews WHERE deleted_at IS NULL \

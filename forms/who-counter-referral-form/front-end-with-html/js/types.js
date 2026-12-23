@@ -157,7 +157,7 @@
  * @property {FiredRule[]} missing
  */
 
-/** @typedef {'urgent' | 'high' | 'medium' | 'low'} FlagPriority */
+/** @typedef {'critical' | 'high' | 'medium' | 'low'} FlagPriority */
 
 /**
  * @typedef {Object} FlaggedIssue
@@ -279,7 +279,7 @@ function sectionLabel(section) {
 /** Human-readable label for a flag priority. */
 function priorityLabel(priority) {
   switch (priority) {
-    case 'urgent': return 'Urgent';
+    case 'critical': return 'Critical';
     case 'high': return 'High';
     case 'medium': return 'Medium';
     case 'low': return 'Low';

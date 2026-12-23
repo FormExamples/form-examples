@@ -12,18 +12,16 @@
   <TextInput
     label="Symptom Onset Time"
     name="onsetTime"
-    type="text"
+    type="datetime-local"
     bind:value={s.onsetTime}
-    placeholder="e.g., 2026-03-08T14:30"
     required
   />
 
   <TextInput
-    label="Last Known Well"
+    label="Last Known Well (the thrombolysis window counts from this time)"
     name="lastKnownWell"
-    type="text"
+    type="datetime-local"
     bind:value={s.lastKnownWell}
-    placeholder="e.g., 2026-03-08T12:00"
   />
 
   <RadioGroup

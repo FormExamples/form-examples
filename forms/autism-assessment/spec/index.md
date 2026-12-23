@@ -19,6 +19,9 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 - **Instrument**: AQ-10 Score (Autism Spectrum Quotient - 10 item)
 - **Range**: 0-10
 - **Categories**: 0-5 = Below threshold, >=6 = Referral for diagnostic assessment recommended
+- **Item key**: 1 point for definitely or slightly agree on items 1, 7, 8 and 10; 1 point for definitely or slightly disagree on items 2, 3, 4, 5, 6 and 9
+- **Unanswered items**: per [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md), the score is `null` until all ten items are answered. `minimumScore` is the points so far. "At or above threshold" shows as soon as 6 points are reached; otherwise the category is `''`, shown as "Incomplete", and the low-priority flag `FLAG-AQ10-INCOMPLETE-001` names the items
+- **Source**: Autism Research Centre, [AQ-10 (Adult)](https://docs.autismresearchcentre.com/tests/AQ10.pdf). It is the adult version, for people of 16 and over; the child and adolescent versions have different items and keys
 
 ## 4. Inputs and outputs
 

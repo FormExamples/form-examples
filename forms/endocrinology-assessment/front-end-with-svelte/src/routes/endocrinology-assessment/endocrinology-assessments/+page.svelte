@@ -13,6 +13,7 @@
       value === null || value === undefined || value === '' ? '' : template(value as T, row);
   import { sampleAssessmentRows } from '#lib/data/sample-reports.js';
   import { axisStatusLabel } from '#lib/engine/utils.js';
+  import type { AxisStatus } from '#lib/engine/types.js';
 
   let statusFilter = $state('');
   let urgentFilter = $state('');
@@ -46,7 +47,8 @@
       id: 'overallStatus',
       header: 'Overall status',
       sortable: true,
-      format: fmt((v: string) => axisStatusLabel(v as never))
+      // Not through fmt(): a withheld status must read "Incomplete", not as a gap.
+      format: (v: unknown) => (v ? axisStatusLabel(v as AxisStatus) : 'Incomplete')
     },
 
     {

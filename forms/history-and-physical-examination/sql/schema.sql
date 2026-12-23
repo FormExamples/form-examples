@@ -449,7 +449,7 @@ CREATE TABLE history_and_physical_examination.history_and_physical_examination_g
     history_and_physical_examination_grade_id UUID NOT NULL
         REFERENCES history_and_physical_examination.history_and_physical_examination_grade(id) ON DELETE CASCADE,
 
-    rule_id VARCHAR(40) NOT NULL,
+    rule_id VARCHAR(80) NOT NULL,
     section VARCHAR(20) NOT NULL DEFAULT ''
         CHECK (section IN ('history', 'examination', 'vitals', 'impression', 'plan', 'completeness', '')),
     category VARCHAR(50) NOT NULL DEFAULT '',

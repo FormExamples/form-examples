@@ -6,17 +6,9 @@
 // can read the canonical shape of the dashboard data in one place.
 
 /**
- * 10-year CVD risk percentage — number (0.0..99.9) or null when not yet scored.
+ * Whether the record is ready for the QRISK3 calculator.
  *
- * @typedef {number | null} TenYearRiskPercent
- */
-
-/**
- * Derived risk band emitted by the scoring engine. Lower-case strings matching
- * the SvelteKit dashboard so the same backend payload can drive either UI
- * without translation.
- *
- * @typedef {'low' | 'raised' | 'high'} RiskBand
+ * @typedef {'complete' | 'incomplete' | 'not-eligible'} InputStatus
  */
 
 /**
@@ -36,9 +28,8 @@
  * @property {string} patientIdentifier         - local patient identifier
  * @property {string} patientName               - "Surname, Given" display name
  * @property {CareSetting} careSetting          - where the assessment was performed
- * @property {TenYearRiskPercent} tenYearRiskPercent - 10-year CVD risk % or null
- * @property {RiskBand} riskBand                - derived risk band
- * @property {boolean} statinFlag               - true when risk >= 10% (NICE statin threshold)
+ * @property {InputStatus} inputStatus          - whether QRISK3 can be used with the record
+ * @property {number} flagCount                 - number of flags raised
  * @property {string} assessedAt                - ISO date of assessment (yyyy-mm-dd)
  */
 

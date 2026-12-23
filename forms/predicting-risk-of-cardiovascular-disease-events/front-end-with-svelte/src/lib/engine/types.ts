@@ -114,10 +114,27 @@ export interface AdditionalFlag {
   priority: string;
 }
 
-export interface GradingResult {
-  riskCategory: string;
-  tenYearRiskPercent: number;
-  thirtyYearRiskPercent: number;
+/** `''` while the assessment is incomplete, or when the equations do not apply. */
+export type RiskCategory = '' | 'low' | 'borderline' | 'intermediate' | 'high';
+
+/** What the PREVENT base equations give. Percentages are null when withheld. */
+export interface PreventEstimate {
+  riskCategory: RiskCategory;
+  /** The category is the lowest still possible: some inputs are unanswered. */
+  provisional: boolean;
+  /** Total CVD: ASCVD and heart failure together. */
+  tenYearRiskPercent: number | null;
+  tenYearAscvdPercent: number | null;
+  tenYearHeartFailurePercent: number | null;
+  thirtyYearRiskPercent: number | null;
+  thirtyYearAscvdPercent: number | null;
+  thirtyYearHeartFailurePercent: number | null;
+  missingItems: string[];
+  /** Why the equations do not apply to this patient, in words. */
+  notApplicable: string[];
+}
+
+export interface GradingResult extends PreventEstimate {
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
   timestamp: string;

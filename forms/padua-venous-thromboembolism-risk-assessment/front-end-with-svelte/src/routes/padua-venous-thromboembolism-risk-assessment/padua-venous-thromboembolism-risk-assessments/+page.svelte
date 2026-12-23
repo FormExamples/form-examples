@@ -53,16 +53,18 @@
       sortable: true,
       format: fmt((v: string) => careSettingLabel(v as never) || '—')
     },
-    { id: 'paduaScore', header: 'Padua', sortable: true },
+    { id: 'paduaScore', header: 'Padua', sortable: true, emptyValue: '—' },
     {
       id: 'riskBand',
       header: 'Risk band',
       sortable: true,
+      emptyValue: 'Incomplete',
       format: fmt((v: string) => riskBandLabel(v as never))
     },
     {
       id: 'prophylaxis',
       header: 'Prophylaxis',
+      emptyValue: 'Incomplete',
       format: fmt((v: string) => prophylaxisLabel(v as never))
     },
     { id: 'flagCount', header: 'Flags', sortable: true }

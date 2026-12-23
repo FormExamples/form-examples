@@ -1,6 +1,6 @@
-import type { AgileConsultingScorecardAssessment, GradeResult } from './types';
-import { gradeScorecard } from './score-grader';
-import { safeParseAssessment } from './schema';
+import type { AgileConsultingScorecardAssessment, GradeResult } from './types.js';
+import { gradeScorecard } from './score-grader.js';
+import { safeParseAssessment } from './schema.js';
 
 /** One successfully imported row. */
 export interface AcceptedImport {

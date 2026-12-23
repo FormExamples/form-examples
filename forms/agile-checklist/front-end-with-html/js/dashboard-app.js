@@ -1,5 +1,6 @@
 import { fetchChecklists } from './api.js';
 import { SAMPLE_CHECKLISTS } from './data.js';
+import { maturityLabel } from './utils.js';
 
   
   const MATURITIES = ['optimising', 'mature', 'developing', 'initial', 'ad-hoc', 'insufficient-data'];
@@ -275,7 +276,7 @@ import { SAMPLE_CHECKLISTS } from './data.js';
     MATURITIES.forEach(function (m) {
       const n = state.rows.filter(function (r) { return r.maturity === m; }).length;
       tileRow.appendChild(el('div', { class: 'tile' }, [
-        el('p', { class: 'label' }, [m]),
+        el('p', { class: 'label' }, [maturityLabel(m)]),
         el('p', { class: 'value' }, [String(n)]),
       ]));
     });
@@ -286,7 +287,7 @@ import { SAMPLE_CHECKLISTS } from './data.js';
     matSel.innerHTML = '';
     matSel.appendChild(el('option', { value: '' }, ['All']));
     MATURITIES.forEach(function (m) {
-      const opt = el('option', { value: m }, [m]);
+      const opt = el('option', { value: m }, [maturityLabel(m)]);
       if (state.filterMaturity === m) opt.setAttribute('selected', 'selected');
       matSel.appendChild(opt);
     });
@@ -330,7 +331,7 @@ import { SAMPLE_CHECKLISTS } from './data.js';
         el('td', { class: 'data-table-td' }, [pct(r.stakeholdersPercent)]),
         el('td', { class: 'data-table-td' }, [pct(r.practicesPercent)]),
         el('td', { class: 'data-table-td overall' }, [pct(r.overallPercent)]),
-        el('td', { class: 'data-table-td maturity' }, [r.maturity]),
+        el('td', { class: 'data-table-td maturity' }, [maturityLabel(r.maturity)]),
         el('td', { class: 'data-table-td' }, [r.weakSections.join(', ') || '—']),
         el('td', { class: 'data-table-td' }, [r.flags.join(', ') || '—']),
         el('td', { class: 'data-table-td' }, [detailLink]),
@@ -347,7 +348,7 @@ import { SAMPLE_CHECKLISTS } from './data.js';
         el('td', { class: 'data-table-td' }, [t.organisation]),
         el('td', { class: 'data-table-td' }, [String(t.count)]),
         el('td', { class: 'data-table-td' }, [t.meanOfMeans !== null ? Math.round(t.meanOfMeans) + '%' : '—']),
-        el('td', { class: 'data-table-td maturity' }, [t.maturity]),
+        el('td', { class: 'data-table-td maturity' }, [maturityLabel(t.maturity)]),
         trendCell,
         el('td', { class: 'data-table-td' }, [t.topFlags.join(', ') || '—']),
       ]));
@@ -390,7 +391,7 @@ import { SAMPLE_CHECKLISTS } from './data.js';
     detail.appendChild(el('div', { class: 'detail-banner maturity-' + row.maturity }, [
       el('p', { class: 'maturity' }, [
         el('strong', null, ['Composite maturity: ']),
-        row.maturity.toUpperCase(),
+        maturityLabel(row.maturity).toUpperCase(),
       ]),
       el('p', null, [
         el('strong', null, ['Overall: ']),

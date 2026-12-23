@@ -97,18 +97,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:angiography-test-result",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:angiography-test-result",
                   "code": "name",
                   "display": "Name"
                 }
@@ -842,10 +830,57 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:c99db2a3-f226-5a7f-a42e-88f4083de76a",
+      "fullUrl": "urn:uuid:1ddfd10e-7ea5-5139-b6f1-4365e148ff1d",
       "resource": {
         "resourceType": "DetectedIssue",
-        "id": "c99db2a3-f226-5a7f-a42e-88f4083de76a",
+        "id": "1ddfd10e-7ea5-5139-b6f1-4365e148ff1d",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+          ],
+          "lastUpdated": "2026-04-09T10:00:00+00:00"
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "urn:form-examples:angiography-test-result",
+                "code": "grading-additional-flag",
+                "display": "other"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "urn:form-examples:angiography-test-result:flags",
+              "code": "F-INCOMPLETE-REPORT-001",
+              "display": "other"
+            }
+          ]
+        },
+        "severity": "moderate",
+        "subject": {
+          "reference": "urn:uuid:915ce587-4979-5ef8-9596-5534a3ce4b8f"
+        },
+        "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+        "detail": "Report incomplete. Not recorded: examination adequacy; findings narrative; impression.",
+        "mitigation": [
+          {
+            "action": {
+              "text": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:8969b84e-ecfa-56a9-bd95-a3cb7c4c30b9",
+      "resource": {
+        "resourceType": "DetectedIssue",
+        "id": "8969b84e-ecfa-56a9-bd95-a3cb7c4c30b9",
         "meta": {
           "profile": [
             "http://hl7.org/fhir/StructureDefinition/DetectedIssue"

@@ -5,13 +5,13 @@ description: "Explains what the Framingham Risk Score for Hard Coronary Heart Di
 
 # Framingham Risk Score for Hard Coronary Heart Disease
 
-Estimates 10-year risk of heart attack (myocardial infarction or coronary death) in patients aged 30-79 years with no history of CHD or diabetes, using the Wilson/D'Agostino 1998 Cox regression model.
+Estimates 10-year risk of heart attack (myocardial infarction or coronary death) in patients aged 30-79 years with no history of CHD or diabetes, using the ATP III (NCEP 2002) Framingham equation for hard coronary heart disease.
 
 This skill is the end-user-facing guide to this specific form; for cross-form concepts and terminology shared across the monorepo, use `form-examples-skill`. For implementation work on this form's code, use `framingham-risk-score-for-hard-coronary-heart-disease-maintainer-skill` instead.
 
 ## Scoring system
 
-- **Instrument**: Framingham Hard CHD Risk Score (Wilson 1998 / ATP III)
+- **Instrument**: Framingham Hard CHD Risk Score (ATP III equation, 2002)
 - **Range**: 10-year risk as percentage (< 1 % - 30 %+)
 - **Categories**:
   - Low: < 10 %

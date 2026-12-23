@@ -1,32 +1,13 @@
 import { asaRules } from './asa-rules.js';
-
-// ASA Physical Status Classification grader. Pure functions: take an
-// `AssessmentData` object, return the maximum-grade ASA classification
-// (I-V; VI is for organ-donation cadavers and is not produced by this
-// patient self-assessment) and the list of fired rules.
-//
-// Algorithm:
-//   - For each rule, evaluate its predicate against the data.
-//   - Collect every rule whose predicate returns true into firedRules.
-//   - The overall grade is `max(grade of fired rules)`.
-//   - If no rules fire, default to ASA I (healthy patient).
-//
-// Mirrors `front-end-with-svelte/src/lib/engine/asa-grader.ts`.
+import { unansweredItems } from './completeness.js';
 
 /**
- * @typedef {import('./types.js').AssessmentData} AssessmentData
- * @typedef {import('./types.js').ASAGrade} ASAGrade
- * @typedef {import('./types.js').FiredRule} FiredRule
+ * Pure function: evaluates all ASA rules against patient data.
+ * Returns the maximum grade among all fired rules (worst comorbidity),
+ * defaulting to ASA I for healthy patients with no fired rules. While an item is
+ * unanswered, ASA I is withheld (null) and a higher grade is provisional.
  */
-
-/**
- * Evaluate all 42 ASA grading rules against the patient assessment.
- *
- * @param {AssessmentData} data
- * @returns {{ asaGrade: ASAGrade, firedRules: FiredRule[] }}
- */
-function calculateASA(data) {
-  /** @type {FiredRule[]} */
+export function calculateASA(data) {
   const firedRules = [];
 
   for (const rule of asaRules) {
@@ -40,17 +21,24 @@ function calculateASA(data) {
         });
       }
     } catch (e) {
+      // Rule evaluation failed - log for debugging but continue grading
       console.warn(`ASA rule ${rule.id} evaluation failed:`, e);
     }
   }
 
-  /** @type {ASAGrade} */
-  const asaGrade =
-    firedRules.length === 0
-      ? 1
-      : /** @type {ASAGrade} */ (Math.max(...firedRules.map((r) => r.grade)));
+  const unanswered = unansweredItems(data);
+  const leastPossible = Math.max(
+    1,
+    ...firedRules.map((r) => r.grade),
+    ...unanswered.map((item) => item.atLeast ?? 1)
+  );
+  const incomplete = unanswered.length > 0;
+  const asaGrade = incomplete && leastPossible === 1 ? null : leastPossible;
 
-  return { asaGrade, firedRules };
+  return {
+    asaGrade,
+    firedRules,
+    missingItems: unanswered.map((item) => item.name),
+    provisional: incomplete && asaGrade !== null && asaGrade < 5
+  };
 }
-
-export { calculateASA };

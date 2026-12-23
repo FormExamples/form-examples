@@ -4,9 +4,9 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
-    rebaScoreLabel,
-    rebaScoreColor,
-    rebaActionLevel,
+    rebaResultLabel,
+    rebaRiskColor,
+    rebaResultAction,
     calculateAge
   } from '#lib/engine/utils.js';
   import Badge from '#lib/components/ui/Badge.svelte';
@@ -73,9 +73,9 @@
 
   <main class="mx-16 px-4 py-6">
     <!-- REBA score banner -->
-    <div class="mb-6 rounded-xl border-2 p-6 text-center {rebaScoreColor(result.rebaScore)}">
-      <div class="text-3xl font-bold">{rebaScoreLabel(result.rebaScore)}</div>
-      <div class="mt-2 text-sm">{rebaActionLevel(result.rebaScore)}</div>
+    <div class="mb-6 rounded-xl border-2 p-6 text-center {rebaRiskColor(result.riskLevel)}">
+      <div class="text-3xl font-bold">{rebaResultLabel(result)}</div>
+      <div class="mt-2 text-sm">{rebaResultAction(result)}</div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
@@ -123,7 +123,7 @@
                 <td class="py-2 pr-4 font-mono text-xs text-base-content/60">{rule.id}</td>
                 <td class="py-2 pr-4">{rule.system}</td>
                 <td class="py-2 pr-4">{rule.description}</td>
-                <td class="py-2 font-semibold">+{rule.score}</td>
+                <td class="py-2 font-semibold">{rule.score}</td>
               </tr>
             {/each}
           </tbody>
@@ -193,7 +193,7 @@
     {/if}
 
     <div class="no-print">
-      <Badge score={result.rebaScore} />
+      <Badge {result} />
     </div>
   </main>
 {/if}

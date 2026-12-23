@@ -41,6 +41,7 @@ function suspectedOvarianRequest(): TumorMarkerRequest {
       'Postmenopausal woman with three months of abdominal distension, bloating, and a palpable pelvic mass.',
     knownCancerSite: 'Ovary (suspected)',
     onTreatment: false,
+    screenComplete: true,
     previousMarkerValue: null,
     previousMarkerDate: ''
   };
@@ -83,6 +84,7 @@ function colorectalMonitoringRequest(): TumorMarkerRequest {
       'Stage III colorectal cancer, completed adjuvant chemotherapy 6 months ago; routine surveillance.',
     knownCancerSite: 'Colorectal',
     onTreatment: false,
+    screenComplete: true,
     previousMarkerValue: 2.1,
     previousMarkerDate: '2026-03-12'
   };
@@ -125,6 +127,7 @@ function screeningMisuseRequest(): TumorMarkerRequest {
     clinicalDetails: 'Asymptomatic; patient requests a "cancer check" panel.',
     knownCancerSite: '',
     onTreatment: false,
+    screenComplete: true,
     previousMarkerValue: null,
     previousMarkerDate: ''
   };
@@ -166,6 +169,7 @@ function mismatchIncompleteRequest(): TumorMarkerRequest {
     clinicalDetails: '',
     knownCancerSite: '',
     onTreatment: false,
+    screenComplete: false,
     previousMarkerValue: null,
     previousMarkerDate: ''
   };

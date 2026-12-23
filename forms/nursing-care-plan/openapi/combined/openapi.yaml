@@ -2801,10 +2801,15 @@ components:
           - unmet-goal-overdue
           - no-review-date
           - incomplete-problem
+          - Risk assessment
+          - Evaluation
+          - Review
+          - Completeness
           - other
           - ''
           description: 'Flag category: risk-without-intervention, high-risk-not-actioned, missing-evaluation,
-            unmet-goal-overdue, no-review-date, incomplete-problem, or other.'
+            unmet-goal-overdue, no-review-date, incomplete-problem, Risk assessment, Evaluation, Review,
+            Completeness, or other.'
         priority:
           type: string
           enum:

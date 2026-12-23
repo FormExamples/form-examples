@@ -7,15 +7,16 @@ use crate::support::prelude::*;
 use serde::{Deserialize, Serialize};
 
 use crate::models::grades::Model;
+use crate::support::validation::{TEXT_MAX, unprocessable};
 
 /// Params.
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, Validate)]
 #[serde(rename_all = "camelCase")]
 pub struct Params {
     /// Assessment id.
     pub assessment_id: Uuid,
     /// Gaf score.
-    pub gaf_score: i32,
+    pub gaf_score: Option<i32>,
     /// Gaf category.
     pub gaf_category: String,
     /// Symptom severity.
@@ -26,6 +27,10 @@ pub struct Params {
     pub risk_classification: String,
     /// Graded at.
     pub graded_at: DateTimeWithTimeZone,
+    /// Gaf rationale.
+    #[serde(default)]
+    #[validate(length(max = TEXT_MAX))]
+    pub gaf_rationale: Option<String>,
 }
 
 impl Params {
@@ -33,8 +38,9 @@ impl Params {
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
             "INSERT INTO grades (assessment_id, gaf_score, gaf_category, \
-            symptom_severity, functional_impairment, risk_classification, graded_at) \
-            VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING *",
+            symptom_severity, functional_impairment, risk_classification, graded_at, \
+            gaf_rationale) VALUES ($1, $2, $3, $4, $5, $6, $7, COALESCE($8, '')) \
+            RETURNING *",
         )
         .bind(self.assessment_id)
         .bind(self.gaf_score)
@@ -43,6 +49,7 @@ impl Params {
         .bind(&self.functional_impairment)
         .bind(&self.risk_classification)
         .bind(self.graded_at)
+        .bind(&self.gaf_rationale)
         .fetch_one(db)
         .await
     }
@@ -52,8 +59,8 @@ impl Params {
         sqlx::query_as(
             "UPDATE grades SET assessment_id = $2, gaf_score = $3, gaf_category = $4, \
             symptom_severity = $5, functional_impairment = $6, risk_classification = $7, \
-            graded_at = $8, updated_at = now() WHERE id = $1 AND deleted_at IS NULL \
-            RETURNING *",
+            graded_at = $8, gaf_rationale = COALESCE($9, gaf_rationale), updated_at = \
+            now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
         .bind(self.assessment_id)
@@ -63,6 +70,7 @@ impl Params {
         .bind(&self.functional_impairment)
         .bind(&self.risk_classification)
         .bind(self.graded_at)
+        .bind(&self.gaf_rationale)
         .fetch_optional(db)
         .await
     }
@@ -87,6 +95,7 @@ pub async fn list(
 /// Add.
 #[debug_handler]
 pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> Result<Response> {
+    params.validate().map_err(|e| unprocessable(&e))?;
     let item = params.insert(&db(&ctx)).await?;
     format::json(item)
 }
@@ -98,6 +107,7 @@ pub async fn update(
     State(ctx): State<AppContext>,
     Json(params): Json<Params>,
 ) -> Result<Response> {
+    params.validate().map_err(|e| unprocessable(&e))?;
     let item = params.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
     format::json(item)
 }

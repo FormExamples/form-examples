@@ -268,6 +268,7 @@ CREATE TABLE biopsy_test_request.biopsy_test_request (
         CHECK (platelet_count IS NULL OR platelet_count BETWEEN 0 AND 2000),
     bleeding_disorder BOOLEAN NOT NULL DEFAULT FALSE,
     immunosuppressed BOOLEAN NOT NULL DEFAULT FALSE,
+    screen_complete BOOLEAN NOT NULL DEFAULT FALSE,
 
     -- Requester / triage
     urgency VARCHAR(15) NOT NULL DEFAULT 'routine'
@@ -343,6 +344,8 @@ COMMENT ON COLUMN biopsy_test_request.biopsy_test_request.bleeding_disorder IS
     'Whether the patient has a known bleeding disorder / coagulopathy.';
 COMMENT ON COLUMN biopsy_test_request.biopsy_test_request.immunosuppressed IS
     'Whether the patient is immunosuppressed.';
+COMMENT ON COLUMN biopsy_test_request.biopsy_test_request.screen_complete IS
+    'Every question behind the bleeding-risk band was asked; unticked ones do not apply.';
 COMMENT ON COLUMN biopsy_test_request.biopsy_test_request.urgency IS
     'Requested triage urgency: routine, urgent, two-week-wait, emergency.';
 COMMENT ON COLUMN biopsy_test_request.biopsy_test_request.supervising_consultant IS

@@ -1,5 +1,6 @@
 import type { AssessmentData, CareSetting, RiskZone } from '#lib/engine/types.js';
 import { gradeBhutani } from '#lib/engine/bhutani-grader.js';
+import { riskZoneText } from '#lib/engine/result-text.js';
 import { createDefaultAssessment } from '#lib/stores/assessment.svelte.js';
 
 /** A sample assessment: an identifier and the full data the engine grades. */
@@ -20,8 +21,10 @@ export interface DashboardRow {
   ageHours: number | null;
   tsb: number | null;
   riskZone: RiskZone;
-  aboveExchange: boolean;
-  abovePhototherapy: boolean;
+  /** Displayed zone, including why there is none. */
+  riskZoneText: string;
+  aboveExchange: boolean | null;
+  abovePhototherapy: boolean | null;
   flagCount: number;
 }
 
@@ -154,6 +157,7 @@ export const sampleAssessmentRows: DashboardRow[] = sampleAssessments.map((s) =>
     ageHours: g.ageHours,
     tsb: s.data.measurement.totalSerumBilirubinUmolL,
     riskZone: g.riskZone,
+    riskZoneText: riskZoneText(g),
     aboveExchange: g.aboveExchange,
     abovePhototherapy: g.abovePhototherapy,
     flagCount: g.flaggedIssues.length

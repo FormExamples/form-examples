@@ -6,7 +6,8 @@ import {
   priorityLabel,
   recommendationLabel,
   testTypeLabel,
-  indicationLabel
+  indicationLabel,
+  atLeast
 } from '#lib/engine/utils.js';
 
 type Margin = [number, number, number, number];
@@ -78,13 +79,16 @@ export function buildPdfDocument(
             [
               field(
                 'A. Appropriateness',
-                `${appropriatenessLabel(result.appropriatenessBand)} (${result.appropriatenessScore} / 9)`
+                `${appropriatenessLabel(result.appropriatenessBand)} (${result.appropriatenessScore ?? '–'} / 9)`
               ),
               field('B. Triage priority', triageTierLabel(result.triageTier))
             ],
             [
               field('C. Request completeness', `${result.completenessPercent}%`),
-              field('D. Clinical priority', priorityLabel(result.priorityBand))
+              field(
+                'D. Clinical priority',
+                atLeast(priorityLabel(result.priorityBand), result.provisional)
+              )
             ],
             [
               field('Target timeframe', result.targetTimeframe || 'N/A'),
@@ -197,7 +201,7 @@ function symptomList(data: HearingRequest): string[] {
   if (data.symptoms.ototoxicMedication) list.push('On ototoxic medication');
   if (data.symptoms.suddenOnset) {
     list.push(
-      `Sudden onset of hearing loss${data.symptoms.onsetWithinDays === 'within-30-days' ? ' (within 30 days)' : data.symptoms.onsetWithinDays === 'more-than-30-days' ? ' (more than 30 days ago)' : ''}`
+      `Sudden onset of hearing loss${data.symptoms.onsetWithinDays === 'within-30-days' ? ' (within 30 days)' : data.symptoms.onsetWithinDays === 'over-30-days' ? ' (more than 30 days ago)' : ''}`
     );
   }
   if (list.length === 0) list.push('No symptoms recorded');

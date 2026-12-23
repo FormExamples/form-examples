@@ -10,8 +10,7 @@
  * @typedef {'yes' | 'no' | ''} YesNo
  * @typedef {'mild' | 'moderate' | 'anaphylaxis' | ''} AllergySeverity
  * @typedef {0 | 1 | 2 | 3 | 4 | null} ASRSScore
- * @typedef {'unlikely' | 'possible' | 'likely' | 'highly-likely'} ADHDClassification
- * @typedef {'inattentive' | 'hyperactive-impulsive' | 'combined' | 'unspecified'} ADHDSubtype
+ * @typedef {'highly-consistent' | 'unlikely' | ''} ADHDClassification
  */
 
 /**
@@ -117,8 +116,8 @@ function sumScores(scores) {
 
 /**
  * Count Part A items in the "shaded" (clinically significant) range:
- *  - Items 1-3 (inattentive): score >= 2 is shaded
- *  - Items 4-6 (hyperactive): score >= 3 is shaded
+ *  - Items 1-3: score >= 2 is shaded
+ *  - Items 4-6: score >= 3 is shaded
  */
 function countPartAShadedItems(focus, org, remember, avoid, fidget, motor) {
   let count = 0;
@@ -131,24 +130,26 @@ function countPartAShadedItems(focus, org, remember, avoid, fidget, motor) {
   return count;
 }
 
-/** Determine ADHD classification from ASRS total + Part A screener result. */
-function classifyFromTotal(total, partAScreenerPositive) {
-  if (partAScreenerPositive && total >= 46) return 'highly-likely';
-  if (partAScreenerPositive && total >= 28) return 'likely';
-  if (partAScreenerPositive || total >= 24) return 'possible';
-  return 'unlikely';
+/** Sum of the answers, or null while any is missing: a part total would read as final. */
+function completeSum(scores) {
+  return scores.some((score) => score === null || score === undefined) ? null : sumScores(scores);
 }
 
-/** Determine ADHD subtype based on the inattentive vs hyperactive subscores. */
-function determineSubtype(inattentiveSubscore, hyperactiveSubscore, classification) {
-  if (classification === 'unlikely') return 'unspecified';
-  const threshold = 14;
-  const inElevated = inattentiveSubscore >= threshold;
-  const hyperElevated = hyperactiveSubscore >= threshold;
-  if (inElevated && hyperElevated) return 'combined';
-  if (inElevated) return 'inattentive';
-  if (hyperElevated) return 'hyperactive-impulsive';
-  return 'unspecified';
+/** How many ASRS questions have no answer. */
+function countUnansweredAsrs(data) {
+  return [...Object.values(data.asrsPartA), ...Object.values(data.asrsPartB)].filter(
+    (score) => score === null || score === undefined
+  ).length;
+}
+
+/**
+ * Screening result from Part A alone, the only part with a published
+ * threshold. A negative result waits for all six answers; four shaded answers
+ * settle a positive one.
+ */
+function classifyPartA(shadedCount, partAComplete) {
+  if (shadedCount >= 4) return 'highly-consistent';
+  return partAComplete ? 'unlikely' : '';
 }
 
 /** Friendly frequency label for an ASRS response. */
@@ -163,37 +164,41 @@ function asrsFrequencyLabel(score) {
   }
 }
 
-/** Friendly label for an ADHD classification. */
-function asrsClassificationLabel(classification) {
+/** Friendly label for the screening result. */
+function asrsClassificationLabel(classification, provisional = false) {
   switch (classification) {
-    case 'unlikely': return 'Unlikely ADHD';
-    case 'possible': return 'Possible ADHD';
-    case 'likely': return 'Likely ADHD';
-    case 'highly-likely': return 'Highly Likely ADHD';
-    default: return classification;
+    case 'unlikely': return 'Screen negative';
+    case 'highly-consistent':
+      return provisional
+        ? 'Provisional: symptoms highly consistent with adult ADHD'
+        : 'Symptoms highly consistent with adult ADHD';
+    default: return 'Incomplete';
   }
+}
+
+/** A score out of its maximum, or that there is none yet. */
+function asrsScoreText(score, max) {
+  return score === null ? 'Incomplete' : `${score} / ${max}`;
 }
 
 /** CSS-class hint for the classification badge. */
 function asrsClassificationClass(classification) {
   switch (classification) {
     case 'unlikely': return 'control-well';
-    case 'possible': return 'control-well-could-be-better';
-    case 'likely': return 'control-not-well';
-    case 'highly-likely': return 'control-very-poor';
+    case 'highly-consistent': return 'control-very-poor';
     default: return '';
   }
 }
 
-/** Friendly label for an ADHD subtype. */
-function adhdSubtypeLabel(subtype) {
-  switch (subtype) {
-    case 'inattentive': return 'Predominantly Inattentive';
-    case 'hyperactive-impulsive': return 'Predominantly Hyperactive-Impulsive';
-    case 'combined': return 'Combined Presentation';
-    case 'unspecified': return 'Unspecified';
-    default: return subtype;
-  }
-}
-
-export { emptyAssessment, sumScores, countPartAShadedItems, classifyFromTotal, determineSubtype, asrsFrequencyLabel, asrsClassificationLabel, asrsClassificationClass, adhdSubtypeLabel };
+export {
+  emptyAssessment,
+  sumScores,
+  completeSum,
+  countUnansweredAsrs,
+  countPartAShadedItems,
+  classifyPartA,
+  asrsFrequencyLabel,
+  asrsClassificationLabel,
+  asrsClassificationClass,
+  asrsScoreText
+};

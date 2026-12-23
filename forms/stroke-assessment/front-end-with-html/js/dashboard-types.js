@@ -9,7 +9,7 @@
  * NIHSS-derived stroke severity labels — match the strings emitted by the
  * scoring engine. Used both as filter values and as the badge label.
  *
- * @typedef {'No stroke symptoms' | 'Minor stroke' | 'Moderate stroke' | 'Moderate to severe stroke' | 'Severe stroke'} StrokeSeverity
+ * @typedef {'No stroke symptoms' | 'Minor stroke' | 'Moderate stroke' | 'Moderate to severe stroke' | 'Severe stroke' | ''} StrokeSeverity
  */
 
 /**
@@ -28,8 +28,8 @@
  * @property {string} id                  - UUID of the assessment record
  * @property {string} nhsNumber           - NHS number, formatted "NNN NNN NNNN"
  * @property {string} patientName         - "Surname, Given" display name
- * @property {number} nihssScore          - NIHSS total score, 0-42
- * @property {StrokeSeverity} strokeSeverity - NIHSS severity category
+ * @property {number | null} nihssScore   - NIHSS total score, 0-42; null = Incomplete
+ * @property {StrokeSeverity} strokeSeverity - NIHSS severity category; '' = Incomplete
  * @property {string} onsetTime           - Symptom onset, ISO local "YYYY-MM-DDTHH:MM"
  * @property {boolean} thrombolysisEligible - True when patient meets tPA criteria
  */

@@ -44,10 +44,13 @@ and the wizard table. See [`spec/index.md`](./spec/index.md) for the living spec
       cns: 0|1|2|3|4|null;
       renal: 0|1|2|3|4|null;
     };
-    totalSofa: number;            // 0..24
-    deltaSofa: number | null;     // totalSofa - baselineSofaTotal
-    mortalityBand: 'low' | 'moderate' | 'high' | 'veryHigh' | 'extreme';
-    sepsis3: boolean;
+    totalSofa: number | null;     // 0..24; null = withheld (Incomplete)
+    complete: boolean;            // false = total, delta and band are minimums
+    missingItems: string[];
+    deltaSofa: number | null;
+    baselineAssumed: boolean;     // no baseline recorded, 0 used
+    mortalityBand: 'low' | 'moderate' | 'high' | 'veryHigh' | 'extreme' | '';
+    sepsis3: boolean | null;      // null = cannot be judged yet
     firedRules: FiredRule[];
     flaggedIssues: FlaggedIssue[];
   };
@@ -56,8 +59,9 @@ and the wizard table. See [`spec/index.md`](./spec/index.md) for the living spec
   published thresholds; cardiovascular and renal take the maximum of their two
   criteria; respiration sub-scores 3–4 require respiratory support; sum to a
   total 0–24; derive delta-SOFA from the baseline; band the total for mortality;
-  set the Sepsis-3 flag when infection is suspected and delta-SOFA ≥ 2. A missing
-  input yields a `null` sub-score and an incomplete-assessment flag — never guess.
+  set the Sepsis-3 flag when infection is suspected and delta-SOFA ≥ 2. An unrecorded
+  baseline is assumed to be 0, and the report says so. A missing input makes the result a
+  minimum or withholds it; see spec §4.
 - **Engine files:**
   - `types.ts` — `SofaAssessment`, `SofaResult`, `FiredRule`, `FlaggedIssue`.
   - `sofa-rules.ts` — the six per-system threshold tables and their mappers.
@@ -73,7 +77,7 @@ Computed independently of the total score. Priority: high / medium / low.
 - **Severe single-organ failure** — any sub-score = 4 (high).
 - **Multi-organ failure** — two or more systems sub-scored ≥ 3 (high).
 - **Rising SOFA** — delta-SOFA ≥ 2 (high); drives Sepsis-3 when infection suspected.
-- **Marked deterioration** — delta-SOFA ≥ 4 (high).
+- **Marked deterioration** — delta-SOFA ≥ 4 from a recorded baseline (high).
 - **High mortality risk** — total ≥ 12 (high).
 - **Improving trajectory** — delta-SOFA ≤ −2 (low; informational).
 - **Incomplete assessment** — any sub-score `null` (medium).

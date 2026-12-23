@@ -30,9 +30,9 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 - **Per-item answer:** `yes`, `no`, or `not-applicable`.
 - **Per-section score:** percentage of `yes` answers over applicable
   items. Items answered `not-applicable` are excluded from the
-  denominator. Items left `unanswered` are treated as `no` for the
-  composite computation but reported separately as the
-  *answered-coverage* metric.
+  denominator. Items left `unanswered` are not counted as `no`. While some are blank,
+  the percentage is marked "so far", and a band is given only when it holds
+  whatever the blank answers turn out to be (see [Unanswered items](#unanswered-items)).
 - **Per-section band:**
   - **High** = ≥ 75 % yes
   - **Mid**  = 50 – 74 % yes
@@ -51,6 +51,20 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 If fewer than 30 of the 57 items are answered (yes / no /
 not-applicable) the composite maturity is reported as
 **insufficient-data**.
+
+### Unanswered items
+
+This follows [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md). Leaving blank items out of the percentage would let 30 "yes" answers and 27 blanks read as Optimizing. So the engine works out the range: the lowest percentage counts each blank item as `no`, the highest as `yes`. For each section band, and for the maturity (the mean of the three sections):
+
+- both ends in the same band: the band is final;
+- the highest end is `high` (section), or Mature or Optimizing (maturity): the band is withheld, stored as `unanswered` or `insufficient-data` and shown as "Incomplete", with no `overallPercent`;
+- otherwise: the band of the highest end is an upper limit (`provisional: true`, "At best developing").
+
+Below 30 answers, or when no item of a section applies, the maturity is always withheld. The flags on `no` answers, and the section flags below 50% so far, do not wait. `F-INSUFFICIENT-DATA` (below 30 answers) or `F-INCOMPLETE` (30 or more, naming the blank items) is raised while any item is blank; both are category `insufficient-data`, priority medium. Flags are listed by priority, high first.
+
+### Engine
+
+`calculateMaturity(data)` takes the whole checklist record and is the same in both front-ends. The scale is this form's own: its thresholds are not published or validated. The rules are in [`doc/coaching-rules.md`](../doc/coaching-rules.md), the flags in [`doc/flag-rules.md`](../doc/flag-rules.md), and a worked example in [`doc/scoring-algorithm.md`](../doc/scoring-algorithm.md).
 
 ## 4. Inputs and outputs
 

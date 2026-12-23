@@ -141,7 +141,9 @@ goldGrade =
 
 ```
 symptomBurden = (mmrcGrade != null && mmrcGrade >= 2)
-                || (catScore != null && catScore >= 10)  ? 'high' : 'low'
+                || (catScore != null && catScore >= 10)  ? 'high'
+              : mmrcGrade == null && catScore == null   ? ''
+              :                                           'low'
 ```
 
 **Exacerbation axis:**
@@ -149,18 +151,30 @@ symptomBurden = (mmrcGrade != null && mmrcGrade >= 2)
 ```
 exacerbationRisk = (exacerbationsLast12m != null && exacerbationsLast12m >= 2)
                    || (hospitalisationsLast12m != null && hospitalisationsLast12m >= 1)
-                   ? 'high' : 'low'
+                   ? 'high'
+                   : exacerbationsLast12m == null
+                     || hospitalisationsLast12m == null ? ''
+                   :                                      'low'
 ```
 
 **ABE group:**
 
 ```
 abeGroup =
-  (no symptom and no exacerbation data)   ? null :
-  exacerbationRisk == 'high'              ? 'E' :
-  symptomBurden == 'high'                ? 'B' :
-                                            'A'
+  exacerbationRisk == 'high'                             ? 'E' :
+  symptomBurden == 'high'                                ? 'B' :
+  exacerbationRisk == 'low' && symptomBurden == 'low'    ? 'A' :
+                                                           null
+
+abeProvisional = abeGroup == 'B' && exacerbationRisk == ''
 ```
+
+**Incomplete reviews.** Per [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md), an unanswered item is not a normal answer.
+An axis with a missing answer is `''` and a group is `null`, both shown as
+"Incomplete". Either symptom measure is enough, as in the
+[GOLD ABE assessment](https://goldcopd.org/). Low exacerbation risk needs both the
+moderate and the hospitalized count; one count is enough when it already makes the risk
+high. Group B is reported while those counts are missing, marked "at least".
 
 **Review-completeness grade.** Core elements: spirometry (FEV₁ % predicted), a
 symptom measure (mMRC or CAT), exacerbation history, smoking status,
@@ -174,8 +188,8 @@ reviewStatus =
                                                                'complete'
 ```
 
-- A missing numeric input contributes nothing to its axis (treated as absent, not
-  as a normal value) and lowers the completeness grade.
+- A missing answer never counts as a low value, and lowers the completeness grade.
+  Exacerbation history is present once the exacerbation axis can be assigned.
 
 ## 5. Flagged issues
 
@@ -194,8 +208,8 @@ Emitted independently of the grades, each with a priority:
 - **Pulmonary-rehab candidate** (medium) — `mrcGrade >= 3` and
   `pulmonaryRehabStatus` not `completed` / `referred`: refer for pulmonary
   rehabilitation.
-- **Incomplete review** (low) — any core review element missing: complete the
-  dataset.
+- **Incomplete review** (low) — any core review element missing: names the
+  elements.
 
 ## 6. Inputs and outputs
 
@@ -208,9 +222,10 @@ fields default to `null`.
 ```ts
 {
   goldGrade: 1 | 2 | 3 | 4 | null;
-  symptomBurden: 'low' | 'high';
-  exacerbationRisk: 'low' | 'high';
+  symptomBurden: 'low' | 'high' | '';
+  exacerbationRisk: 'low' | 'high' | '';
   abeGroup: 'A' | 'B' | 'E' | null;
+  abeProvisional: boolean;
   reviewStatus: 'complete' | 'partial' | 'incomplete';
   firedRules: FiredRule[];
   flaggedIssues: FlaggedIssue[];

@@ -107,7 +107,7 @@ function bandClass(band) {
 }
 
 function bandLabel(band) {
-  return bandLabels[band] || band || 'N/A';
+  return bandLabels[band] || band || 'Incomplete';
 }
 
 function settingLabel(setting) {
@@ -123,7 +123,7 @@ function conditionLabel(cond) {
 }
 
 function scoreLabel(row) {
-  if (row.totalScore === null || row.totalScore === undefined) return 'N/A';
+  if (row.totalScore === null || row.totalScore === undefined) return 'No total';
   const max = row.maxScore || (row.instrumentForm === 'zbi12' ? 48 : 88);
   return `${row.totalScore} / ${max}`;
 }

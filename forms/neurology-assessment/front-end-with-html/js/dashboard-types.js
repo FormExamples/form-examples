@@ -21,7 +21,7 @@
  * @property {string} id                 - UUID of the assessment record
  * @property {string} nhsNumber          - NHS number, formatted "NNN NNN NNNN"
  * @property {string} patientName        - "Surname, Given" display name
- * @property {number} nihssScore         - NIHSS total score, 0-42
+ * @property {number | null} nihssScore  - NIHSS total score, 0-42; null while incomplete
  * @property {string} primaryCondition   - Primary neurological condition
  * @property {StrokeRisk} strokeRisk     - Stroke risk band
  */

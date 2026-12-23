@@ -7,6 +7,7 @@
   import {
     acuityColor,
     acuityLabel,
+    acuityText,
     escalationStatusLabel,
     noteTypeLabel,
     priorityColor,
@@ -96,9 +97,11 @@
       </div>
       <div class="rounded-xl border-2 p-6 text-center {acuityColor(result.acuityBand)}">
         <div class="text-sm font-semibold uppercase opacity-80">Clinical acuity</div>
-        <div class="text-3xl font-bold">{acuityLabel(result.acuityBand)}</div>
+        <div class="text-3xl font-bold">
+          {acuityText(result.acuityBand, result.acuityProvisional)}
+        </div>
         <div class="mt-2 text-sm font-semibold">
-          {result.news2Total === null ? 'NEWS2 not recorded' : `NEWS2 ${result.news2Total}`}
+          {result.news2Total === null ? 'NEWS2 total not recorded' : `NEWS2 ${result.news2Total}`}
         </div>
       </div>
     </div>
@@ -191,8 +194,8 @@
       </h2>
       {#if acuityRules.length === 0}
         <p class="text-sm text-base-content/70">
-          No acuity rule fired — the band defaults to Stable. A note with no observations recorded
-          fires no NEWS2 rule at all.
+          No acuity rule fired. “Stable” is given only when NEWS2 and every deterioration marker are
+          recorded.
         </p>
       {:else}
         <ul class="space-y-2 text-sm">

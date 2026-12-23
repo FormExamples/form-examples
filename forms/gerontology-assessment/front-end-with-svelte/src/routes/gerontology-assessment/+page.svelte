@@ -7,6 +7,7 @@
 </script>
 
 <main class="mx-16 px-4 py-12">
+  <h1 class="mb-6 text-2xl font-bold text-base-content">Gerontology Assessment</h1>
   <div class="grid gap-4 sm:grid-cols-2">
     <a
       href="/gerontology-assessment/{plural}/new"
@@ -25,7 +26,7 @@
     >
       <h2 class="text-lg font-semibold">Clinician dashboard</h2>
       <p class="mt-2 text-sm text-base-content/70">
-        Browse assessed patients with their computed CFS score, cognitive status and flagged issues,
+        Browse assessed patients with their recorded CFS score, cognitive status and flagged issues,
         and filter by frailty band and cognitive status.
       </p>
       <span class="mt-4 inline-block text-sm font-semibold text-primary">Open the dashboard →</span>
@@ -40,15 +41,15 @@
         <dd class="mt-1 text-base-content/70">
           Capture a structured geriatric profile — functional assessment, cognitive screen, mobility
           and falls, nutrition, polypharmacy review, comorbidities, psychosocial status, and
-          continence and skin — and produce a graded report: CFS score, the fired classification
-          rules, and flagged issues, to support comprehensive geriatric assessment.
+          continence and skin — and produce a report: the recorded CFS score and flagged issues, to
+          support comprehensive geriatric assessment.
         </dd>
       </div>
       <div>
         <dt class="font-semibold text-base-content">Specification</dt>
         <dd class="mt-1 text-base-content/70">
-          Spec-driven: the living domain spec defines the data model, the CFS grading engine, and
-          the flag rules. The same engine grades both the form and the dashboard.
+          Spec-driven: the living domain spec defines the data model, the Clinical Frailty Scale
+          record, and the flag rules. The same engine grades both the form and the dashboard.
         </dd>
       </div>
       <div>

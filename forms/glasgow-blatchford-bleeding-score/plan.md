@@ -39,8 +39,8 @@ both consolidated front-ends (`front-end-with-html` and
   data-completeness flag.
 - Blood urea uses SI units (mmol/L); haemoglobin uses g/L. Keep units explicit
   in labels to avoid mis-scoring (e.g. Hb 130 g/L, not 13.0 g/dL).
-- Missing numeric input scores 0 for that parameter and raises a
-  data-completeness flag — the total can understate risk.
+- An unanswered parameter counts 0; the total and a very-low band are withheld
+  until every parameter is answered.
 - The very-low-risk discharge threshold is a score of **0** (default); local
   policy may extend the band to **≤ 1**. Encode the default in the engine and
   surface the ≤ 1 option as guidance text, not a hard-coded rule.

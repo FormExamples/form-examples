@@ -48,7 +48,7 @@
     >
       {#if flags.length > 0}
         <ul class="mt-1 list-inside list-disc space-y-1 text-sm">
-          {#each flags as f (f.flag)}
+          {#each flags as f (f.id)}
             <li><span class="font-medium">[{f.priority.toUpperCase()}]</span> {f.message}</li>
           {/each}
         </ul>

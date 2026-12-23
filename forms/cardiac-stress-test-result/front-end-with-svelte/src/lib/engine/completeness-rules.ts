@@ -79,3 +79,41 @@ export function gradeCompleteness(r: CardiacStressResult): {
   const reportCompletenessPercent = Math.round((presentCount / sections.length) * 100);
   return { reportCompletenessPercent, firedRules };
 }
+
+/**
+ * What a normal result rests on (spec section 3). History and comparison are not on the
+ * list: a report without them is less complete, but its result still stands.
+ */
+const conclusionItems: { label: string; recorded: (r: CardiacStressResult) => boolean }[] = [
+  {
+    label: 'haemodynamic response',
+    recorded: (r) =>
+      r.maximumHeartRateBpm !== null ||
+      r.percentPredictedHeartRate !== null ||
+      r.metsAchieved !== null ||
+      r.bloodPressureResponse !== ''
+  },
+  {
+    label: 'test outcome (positive, negative or inconclusive)',
+    recorded: (r) => r.testPositive || r.testNegative || r.testInconclusive
+  },
+  {
+    label: 'finding that made the test positive, or Duke treadmill score',
+    recorded: (r) =>
+      !r.testPositive ||
+      r.ischaemicStChanges ||
+      r.chestPainInduced ||
+      r.arrhythmiaInduced ||
+      r.bloodPressureResponse === 'hypotensive' ||
+      r.dukeTreadmillScore !== null
+  },
+  {
+    label: 'impression',
+    recorded: (r) => r.impression.trim() !== ''
+  }
+];
+
+/** Labels of the items still to be recorded before the report can support a normal result. */
+export function missingForConclusion(r: CardiacStressResult): string[] {
+  return conclusionItems.filter((item) => !item.recorded(r)).map((item) => item.label);
+}

@@ -39,7 +39,7 @@ See [`index.md`](./index.md) for the full design and the section table, and
   ```ts
   review(data: HypertensionReview): {
     controlStatus: {
-      controlClass: 'controlled' | 'uncontrolled' | 'severe-uncontrolled';
+      controlClass: 'controlled' | 'uncontrolled' | 'severe-uncontrolled' | '';
       bpTarget: { clinic: { systolic: number; diastolic: number };
                   home:   { systolic: number; diastolic: number };
                   group: string };
@@ -51,8 +51,7 @@ See [`index.md`](./index.md) for the full design and the section table, and
     flags: Flag[];
   }
   ```
-- **Algorithm:** select the tightest applicable BP target from age band and
-  comorbidity (home/ambulatory target is 5 mmHg lower than clinic on each of
+- **Algorithm:** select the BP target from age band, CKD and urine ACR (home/ambulatory target is 5 mmHg lower than clinic on each of
   systolic and diastolic); classify control against the primary reading (home if
   present, else clinic); the clinic reading always drives the ≥ 180/120 severe
   flag; stage from the raw readings; grade completeness against the core review

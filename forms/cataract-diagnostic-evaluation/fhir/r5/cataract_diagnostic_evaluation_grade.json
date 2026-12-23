@@ -17,5 +17,5 @@
   "effectiveDateTime": "2026-04-09T10:00:00+00:00",
   "date": "2026-04-09T10:00:00+00:00",
   "description": "Cataract Diagnostic Evaluation grading result",
-  "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Computed Locs Iii Severity Right: mild; Computed Locs Iii Severity Left: mild; Computed Surgical Candidacy: not-indicated; Final Surgical Candidacy: not-indicated; Override Reason: Example text.; Functional Impact Score: 5; Clinician Notes: Example text.; Signed By Name: Example; Signed At: 2026-04-09T10:00:00+00:00"
+  "summary": "Computed Locs Iii Severity Right: mild; Computed Locs Iii Severity Left: mild; Computed Surgical Candidacy: not-indicated; Final Surgical Candidacy: not-indicated; Override Reason: Example text.; Functional Impact Score: 5; Clinician Notes: Example text.; Signed By Name: Example; Signed At: 2026-04-09T10:00:00+00:00"
 }

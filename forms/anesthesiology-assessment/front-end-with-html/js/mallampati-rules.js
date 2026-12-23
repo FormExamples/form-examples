@@ -17,7 +17,7 @@
 //   - Mallampati IV OR difficult-intubation history -> high
 //   - >= 2 medium factors -> high
 //   - any single medium factor -> medium
-//   - otherwise -> low
+//   - otherwise -> low, once every finding is recorded; until then ''
 
 function mallampatiLabel(klass) {
   switch (klass) {
@@ -123,7 +123,16 @@ function evaluateAirway(d) {
     });
   }
 
-  let riskLevel = 'low';
+  const missing = [
+    ...(ex.mallampatiClass ? [] : ['Mallampati class']),
+    ...((ex.mouthOpening ?? null) === null ? ['mouth opening'] : []),
+    ...((ex.thyromentalDistance ?? null) === null ? ['thyromental distance'] : []),
+    ...(ex.neckMobility ? [] : ['neck mobility']),
+    ...(ex.jawProtrusion ? [] : ['jaw protrusion'])
+  ];
+
+  // An unrecorded finding could still raise the risk, so 'low' needs them all.
+  let riskLevel = missing.length === 0 ? 'low' : '';
   if (highRisk || mediumCount >= 2) riskLevel = 'high';
   else if (mediumCount >= 1) riskLevel = 'medium';
 
@@ -131,6 +140,8 @@ function evaluateAirway(d) {
     mallampatiClass: ex.mallampatiClass || '',
     mediumFactors: mediumCount,
     riskLevel,
+    provisional: riskLevel === 'medium' && missing.length > 0,
+    missing,
     firedRules
   };
 }

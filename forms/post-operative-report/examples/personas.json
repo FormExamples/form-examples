@@ -5,7 +5,7 @@
   "flagsArgs": [
     "state"
   ],
-  "note": "Three hand-authored personas for the Post-Operative Report Clavien-Dindo grader. graderHint is set explicitly because bin/test-engines' discovery heuristic picks gradeOrder (the grade-key -> ordinal helper), not the composite. calculateClavienDindo returns { overallGrade, complicationCount, firedRules } only; detectAdditionalFlags (flagged-issues.js) is a separate export that form-app.js composes at render time, so the vital-sign / blood-loss / ASA / disposition / plan-gap flags are pinned here through flagsHint/flagsArgs (the Phase 13 tooling item, done 2026-09-03) - each description records the flags the persona would raise for cross-reference. Engine behaviour: overallGrade is the worst grade across complications whose 'grade' is a recognised key; entries with an empty grade are skipped entirely and do NOT consume a CD-n id slot's value but DO consume its index (ids are CD-<array index + 1>, so a blank entry in the middle leaves a gap in the id sequence); complicationCount counts graded entries only; when nothing is graded the result is grade-0 regardless of complicationsOccurred ('yes' with no graded entries still yields grade-0). Each fired rule's 'category' is the free-text complication description (or '(complication not described)') and its 'description' is the canonical Clavien-Dindo definition text for that grade. No timestamp is returned by this function. Regenerate 'expected' with: bin/test-personas post-operative-report --update Flags: this is a split engine, so the detector is pinned as expected.additionalFlags via flagsHint \"detectAdditionalFlags\" with flagsArgs [\"state\"], mirroring form-app.js's call detectAdditionalFlags(state); the wall clock is frozen at the oracle's default while grading.",
+  "note": "Three hand-authored personas for the Post-Operative Report Clavien-Dindo grader. graderHint is set explicitly because bin/test-engines' discovery heuristic picks gradeOrder (the grade-key -> ordinal helper), not the composite. calculateClavienDindo returns { overallGrade, provisional, complicationCount, firedRules } only; detectAdditionalFlags (flagged-issues.js) is a separate export that form-app.js composes at render time, so the vital-sign / blood-loss / ASA / disposition / plan-gap flags are pinned here through flagsHint/flagsArgs (the Phase 13 tooling item, done 2026-09-03) - each description records the flags the persona would raise for cross-reference. Engine behaviour: overallGrade is the worst grade across complications whose 'grade' is a recognised key; entries with an empty grade are skipped entirely and do NOT consume a CD-n id slot's value but DO consume its index (ids are CD-<array index + 1>, so a blank entry in the middle leaves a gap in the id sequence); complicationCount counts graded entries only; when nothing is graded the result is grade-0 only if complicationsOccurred is 'no', otherwise '' (shown as Incomplete), and a grade reached while a listed complication is ungraded is provisional (spec/index.md section 3). Each fired rule's 'category' is the free-text complication description (or '(complication not described)') and its 'description' is the canonical Clavien-Dindo definition text for that grade. No timestamp is returned by this function. Regenerate 'expected' with: bin/test-personas post-operative-report --update Flags: this is a split engine, so the detector is pinned as expected.additionalFlags via flagsHint \"detectAdditionalFlags\" with flagsArgs [\"state\"], mirroring form-app.js's call detectAdditionalFlags(state); the wall clock is frozen at the oracle's default while grading.",
   "personas": [
     {
       "name": "Uncomplicated elective laparoscopic cholecystectomy",
@@ -121,6 +121,7 @@
       },
       "expected": {
         "overallGrade": "grade-0",
+        "provisional": false,
         "complicationCount": 0,
         "firedRules": [],
         "additionalFlags": []
@@ -128,7 +129,7 @@
     },
     {
       "name": "Right hemicolectomy with ileus and wound infection - one ungraded entry",
-      "description": "Non-critical edge case: ASA III, 190-minute elective procedure with three complication entries, the MIDDLE one left ungraded (grade ''). Entry 1 is post-operative ileus managed conservatively (grade-i), entry 2 is an undescribed observation with no grade chosen (skipped), entry 3 is superficial wound infection needing IV antibiotics (grade-ii). Expect overallGrade 'grade-ii', complicationCount 2, and firedRules with ids CD-1 and CD-3 (the CD-2 slot is consumed by the skipped entry). Unpinned flags: FLAG-ASA-III (medium), FLAG-DISP-HDU (medium) - no vital-sign or plan-gap triggers.",
+      "description": "Non-critical edge case: ASA III, 190-minute elective procedure with three complication entries, the MIDDLE one left ungraded (grade ''). Entry 1 is post-operative ileus managed conservatively (grade-i), entry 2 is an undescribed observation with no grade chosen (skipped), entry 3 is superficial wound infection needing IV antibiotics (grade-ii). Expect overallGrade 'grade-ii' with provisional true (the ungraded entry could be worse), complicationCount 2, and firedRules with ids CD-1 and CD-3 (the CD-2 slot is consumed by the skipped entry). Flags: FLAG-INCOMPLETE-001 (medium), FLAG-ASA-III (medium), FLAG-DISP-HDU (medium) - no vital-sign or plan-gap triggers.",
       "state": {
         "patientDetails": {
           "firstName": "Gordon",
@@ -264,6 +265,7 @@
       },
       "expected": {
         "overallGrade": "grade-ii",
+        "provisional": true,
         "complicationCount": 2,
         "firedRules": [
           {
@@ -280,6 +282,12 @@
           }
         ],
         "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Completeness",
+            "message": "1 listed complication has no Clavien-Dindo grade — the overall Clavien-Dindo grade is not final.",
+            "priority": "medium"
+          },
           {
             "id": "FLAG-ASA-III",
             "category": "Patient Risk",
@@ -438,6 +446,7 @@
       },
       "expected": {
         "overallGrade": "grade-ivb",
+        "provisional": false,
         "complicationCount": 3,
         "firedRules": [
           {
@@ -464,25 +473,25 @@
             "id": "FLAG-CD-IV",
             "category": "Complications",
             "message": "1 life-threatening (Grade IV) complication — ensure ICU/HDU level of care and continuous monitoring.",
-            "priority": "urgent"
+            "priority": "critical"
           },
           {
             "id": "FLAG-BLOOD-MASSIVE",
             "category": "Blood Loss",
             "message": "Massive blood loss (1800 mL) — review haemoglobin, coagulation, and transfusion adequacy.",
-            "priority": "urgent"
+            "priority": "critical"
           },
           {
             "id": "FLAG-VITAL-HYPOTENSION",
             "category": "Vital Signs",
             "message": "Hypotension (SBP 82 mmHg) on arrival in recovery — assess volume status and bleeding.",
-            "priority": "urgent"
+            "priority": "critical"
           },
           {
             "id": "FLAG-VITAL-HYPOXIA",
             "category": "Vital Signs",
             "message": "Oxygen desaturation (SpO2 90%) — escalate, supplement oxygen and review airway.",
-            "priority": "urgent"
+            "priority": "critical"
           },
           {
             "id": "FLAG-CD-IIIB",
@@ -530,6 +539,273 @@
             "id": "FLAG-VITAL-HYPOTHERMIA",
             "category": "Vital Signs",
             "message": "Hypothermia (35.2 °C) — initiate active warming.",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-PLAN-FOLLOWUP",
+            "category": "Post-op Plan",
+            "message": "Follow-up plan not documented.",
+            "priority": "low"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Published example - pacemaker under local anaesthesia is Grade IIIa",
+      "description": "Clinical example printed in the table of Dindo, Demartines and Clavien, Ann Surg 2004;240:205-213: bradyarrhythmia requiring pacemaker implantation in local anaesthesia is Grade IIIa (cardiac). Expect overallGrade 'grade-iiia', provisional false, complicationCount 1, and no flags: Grade IIIa has none of its own and the rest of the state is the uncomplicated case.",
+      "state": {
+        "patientDetails": {
+          "firstName": "Helen",
+          "lastName": "Marchetti",
+          "dateOfBirth": "1974-02-09",
+          "mrn": "MRN-4471902",
+          "sex": "female",
+          "weight": 71,
+          "height": 163,
+          "asaGrade": "II",
+          "allergies": "Penicillin (rash)"
+        },
+        "procedureDetails": {
+          "procedureName": "Laparoscopic cholecystectomy",
+          "procedureCode": "J18.3",
+          "indication": "Symptomatic cholelithiasis",
+          "priority": "elective",
+          "surgicalApproach": "Laparoscopic (4-port)",
+          "laterality": "Not applicable",
+          "dateOfSurgery": "2026-03-11",
+          "startTime": "09:05",
+          "endTime": "10:00",
+          "durationMinutes": 55,
+          "operatingRoom": "Theatre 4"
+        },
+        "surgicalTeam": {
+          "primarySurgeon": "Mr A. Farouk",
+          "primarySurgeonGrade": "Consultant",
+          "primaryAnaesthetist": "Dr L. Bergstrom",
+          "primaryAnaesthetistGrade": "Consultant",
+          "additionalMembers": [
+            {
+              "name": "Dr K. Ndlovu",
+              "role": "Surgical assistant",
+              "grade": "ST4"
+            }
+          ],
+          "scrubNurse": "S. Patel",
+          "circulator": "M. O'Brien"
+        },
+        "intraoperativeFindings": {
+          "findings": "Thin-walled gallbladder containing multiple small stones; no adhesions; critical view of safety achieved.",
+          "procedurePerformed": "Laparoscopic cholecystectomy with clipping of cystic duct and artery",
+          "unexpectedFindings": "",
+          "conversionToOpen": "no",
+          "conversionReason": ""
+        },
+        "anaesthesiaSummary": {
+          "anaesthesiaType": "general",
+          "airwayManagement": "Endotracheal tube, grade 1 view",
+          "difficultIntubation": "no",
+          "airwayNotes": "",
+          "medicationsAdministered": "Propofol, fentanyl, rocuronium, sevoflurane, ondansetron, dexamethasone",
+          "reversalAgents": "Sugammadex 200 mg",
+          "anaesthesiaNotes": "Uneventful."
+        },
+        "bloodLossFluidBalance": {
+          "estimatedBloodLossMl": 30,
+          "crystalloidsMl": 1000,
+          "colloidsMl": 0,
+          "bloodProductsMl": 0,
+          "bloodProductDetails": "",
+          "urineOutputMl": null,
+          "otherDrainsMl": 0,
+          "fluidNotes": "No urinary catheter."
+        },
+        "specimensImplants": {
+          "specimens": [
+            {
+              "description": "Gallbladder",
+              "site": "Gallbladder fossa",
+              "disposition": "Histopathology"
+            }
+          ],
+          "implants": [],
+          "prosthesisUsed": "no",
+          "drainsPlaced": "None",
+          "cathetersPlaced": "None"
+        },
+        "immediatePostopStatus": {
+          "consciousLevel": "awake",
+          "systolicBp": 122,
+          "diastolicBp": 74,
+          "heartRate": 68,
+          "respiratoryRate": 14,
+          "oxygenSaturation": 98,
+          "temperature": 36.7,
+          "painScore": 2,
+          "painNotes": "Comfortable on oral analgesia.",
+          "disposition": "recovery"
+        },
+        "complicationsAssessment": {
+          "complicationsOccurred": "yes",
+          "complications": [
+            {
+              "description": "Bradyarrhythmia requiring pacemaker implantation in local anaesthesia",
+              "grade": "grade-iiia",
+              "interventionRequired": "Pacemaker implantation under local anaesthesia",
+              "timing": "Post-operative day 1"
+            }
+          ],
+          "narrative": ""
+        },
+        "postopPlanInstructions": {
+          "medicationsPrescribed": "Paracetamol 1 g QDS, ibuprofen 400 mg TDS PRN",
+          "antibioticPlan": "None required",
+          "thromboprophylaxis": "Early mobilisation; TEDS only (low risk, day case)",
+          "analgesiaPlan": "Regular paracetamol, PRN ibuprofen; codeine if needed",
+          "dietPlan": "Free fluids then light diet once awake",
+          "mobilisationPlan": "Mobilise as tolerated",
+          "woundCareInstructions": "Keep dressings dry 48 h; remove at 7 days",
+          "followUpPlan": "Telephone review at 2 weeks; histology to GP",
+          "dischargeCriteria": "Tolerating diet, pain controlled, mobile, passed urine",
+          "alertsAndEscalation": "Return if fever, jaundice, or worsening abdominal pain"
+        }
+      },
+      "expected": {
+        "overallGrade": "grade-iiia",
+        "provisional": false,
+        "complicationCount": 1,
+        "firedRules": [
+          {
+            "id": "CD-1",
+            "category": "Bradyarrhythmia requiring pacemaker implantation in local anaesthesia",
+            "description": "Requires surgical, endoscopic or radiological intervention not under general anaesthesia.",
+            "grade": "grade-iiia"
+          }
+        ],
+        "additionalFlags": []
+      }
+    },
+    {
+      "name": "Part-answered - complications question not answered",
+      "description": "The uncomplicated case written up before the complications section: complicationsOccurred is '' and no complication is listed. Grade 0 is not given: expect overallGrade '' (shown as Incomplete), provisional false, FLAG-INCOMPLETE-001 (medium) and, for the blank follow-up plan, FLAG-PLAN-FOLLOWUP (low).",
+      "state": {
+        "patientDetails": {
+          "firstName": "Helen",
+          "lastName": "Marchetti",
+          "dateOfBirth": "1974-02-09",
+          "mrn": "MRN-4471902",
+          "sex": "female",
+          "weight": 71,
+          "height": 163,
+          "asaGrade": "II",
+          "allergies": "Penicillin (rash)"
+        },
+        "procedureDetails": {
+          "procedureName": "Laparoscopic cholecystectomy",
+          "procedureCode": "J18.3",
+          "indication": "Symptomatic cholelithiasis",
+          "priority": "elective",
+          "surgicalApproach": "Laparoscopic (4-port)",
+          "laterality": "Not applicable",
+          "dateOfSurgery": "2026-03-11",
+          "startTime": "09:05",
+          "endTime": "10:00",
+          "durationMinutes": 55,
+          "operatingRoom": "Theatre 4"
+        },
+        "surgicalTeam": {
+          "primarySurgeon": "Mr A. Farouk",
+          "primarySurgeonGrade": "Consultant",
+          "primaryAnaesthetist": "Dr L. Bergstrom",
+          "primaryAnaesthetistGrade": "Consultant",
+          "additionalMembers": [
+            {
+              "name": "Dr K. Ndlovu",
+              "role": "Surgical assistant",
+              "grade": "ST4"
+            }
+          ],
+          "scrubNurse": "S. Patel",
+          "circulator": "M. O'Brien"
+        },
+        "intraoperativeFindings": {
+          "findings": "Thin-walled gallbladder containing multiple small stones; no adhesions; critical view of safety achieved.",
+          "procedurePerformed": "Laparoscopic cholecystectomy with clipping of cystic duct and artery",
+          "unexpectedFindings": "",
+          "conversionToOpen": "no",
+          "conversionReason": ""
+        },
+        "anaesthesiaSummary": {
+          "anaesthesiaType": "general",
+          "airwayManagement": "Endotracheal tube, grade 1 view",
+          "difficultIntubation": "no",
+          "airwayNotes": "",
+          "medicationsAdministered": "Propofol, fentanyl, rocuronium, sevoflurane, ondansetron, dexamethasone",
+          "reversalAgents": "Sugammadex 200 mg",
+          "anaesthesiaNotes": "Uneventful."
+        },
+        "bloodLossFluidBalance": {
+          "estimatedBloodLossMl": 30,
+          "crystalloidsMl": 1000,
+          "colloidsMl": 0,
+          "bloodProductsMl": 0,
+          "bloodProductDetails": "",
+          "urineOutputMl": null,
+          "otherDrainsMl": 0,
+          "fluidNotes": "No urinary catheter."
+        },
+        "specimensImplants": {
+          "specimens": [
+            {
+              "description": "Gallbladder",
+              "site": "Gallbladder fossa",
+              "disposition": "Histopathology"
+            }
+          ],
+          "implants": [],
+          "prosthesisUsed": "no",
+          "drainsPlaced": "None",
+          "cathetersPlaced": "None"
+        },
+        "immediatePostopStatus": {
+          "consciousLevel": "awake",
+          "systolicBp": 122,
+          "diastolicBp": 74,
+          "heartRate": 68,
+          "respiratoryRate": 14,
+          "oxygenSaturation": 98,
+          "temperature": 36.7,
+          "painScore": 2,
+          "painNotes": "Comfortable on oral analgesia.",
+          "disposition": "recovery"
+        },
+        "complicationsAssessment": {
+          "complicationsOccurred": "",
+          "complications": [],
+          "narrative": ""
+        },
+        "postopPlanInstructions": {
+          "medicationsPrescribed": "Paracetamol 1 g QDS, ibuprofen 400 mg TDS PRN",
+          "antibioticPlan": "None required",
+          "thromboprophylaxis": "Early mobilisation; TEDS only (low risk, day case)",
+          "analgesiaPlan": "Regular paracetamol, PRN ibuprofen; codeine if needed",
+          "dietPlan": "Free fluids then light diet once awake",
+          "mobilisationPlan": "Mobilise as tolerated",
+          "woundCareInstructions": "Keep dressings dry 48 h; remove at 7 days",
+          "followUpPlan": "",
+          "dischargeCriteria": "Tolerating diet, pain controlled, mobile, passed urine",
+          "alertsAndEscalation": "Return if fever, jaundice, or worsening abdominal pain"
+        }
+      },
+      "expected": {
+        "overallGrade": "",
+        "provisional": false,
+        "complicationCount": 0,
+        "firedRules": [],
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Completeness",
+            "message": "The question \"Did any complications occur?\" is not answered — the overall Clavien-Dindo grade is not final.",
             "priority": "medium"
           },
           {

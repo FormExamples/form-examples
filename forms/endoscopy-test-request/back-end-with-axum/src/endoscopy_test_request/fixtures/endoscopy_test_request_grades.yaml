@@ -9,8 +9,8 @@
   twoWeekWaitEligible: true
   twoWeekWaitRationale: "Test twoWeekWaitRationale"
   completenessPercent: 1
-  glasgowBlatchfordScore: 1
-  rockallScore: 1
+  bleedingPoints: 1
+  comorbidityPoints: 1
   riskBand: "low"
   anticoagulantAction: "Test anticoagulantAction"
   recommendation: "accept"

@@ -106,8 +106,9 @@ message MammographyTestRequest {
   bool breast_implants = 25;  // BOOLEAN
   MammographyTestRequestPregnancyOrLactatingEnum pregnancy_or_lactating = 26;  // VARCHAR(15)
   bool hormone_replacement_therapy = 27;  // BOOLEAN
-  MammographyTestRequestUrgencyEnum urgency = 28;  // VARCHAR(15)
-  string supervising_consultant = 29;  // VARCHAR(255) — max 255 chars
-  string requester_contact = 30;  // VARCHAR(255) — max 255 chars
-  string notes = 31;  // VARCHAR(1000) — max 1000 chars
+  bool screen_complete = 28;  // BOOLEAN
+  MammographyTestRequestUrgencyEnum urgency = 29;  // VARCHAR(15)
+  string supervising_consultant = 30;  // VARCHAR(255) — max 255 chars
+  string requester_contact = 31;  // VARCHAR(255) — max 255 chars
+  string notes = 32;  // VARCHAR(1000) — max 1000 chars
 }

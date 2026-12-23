@@ -47,7 +47,8 @@ abnormality) **auto-escalates** Axis D to *critical-alert*, drives a
 `specialist-referral` / `urgent-review` recommendation, and raises the
 `critical-result-alert` flag (suggested action: urgent TURBT / MDT referral)
 regardless of the other axes. Choose the least-urgent band only when no rule
-fires.
+fires
+and the report is complete ([rule](spec/index.md)).
 
 ## Conventions
 

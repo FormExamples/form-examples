@@ -3,7 +3,13 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import { severityLabel, severityColor, bmiCategory, calculateAge } from '#lib/engine/utils.js';
+  import {
+    severityLabel,
+    severityScoreText,
+    severityColor,
+    bmiCategory,
+    calculateAge
+  } from '#lib/engine/utils.js';
   import Button from '#lib/components/ui/Button.svelte';
 
   const id = $derived(page.params.id ?? 'new');
@@ -68,8 +74,10 @@
   <main class="mx-16 px-4 py-6">
     <!-- Severity score banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {severityColor(result.severityLevel)}">
-      <div class="text-3xl font-bold">Score: {result.severityScore}</div>
-      <div class="mt-1 text-lg">{severityLabel(result.severityLevel)}</div>
+      <div class="text-3xl font-bold">
+        Score: {severityScoreText(result.severityScore, result.partialScore)}
+      </div>
+      <div class="mt-1 text-lg">{severityLabel(result.severityLevel, result.provisional)}</div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>

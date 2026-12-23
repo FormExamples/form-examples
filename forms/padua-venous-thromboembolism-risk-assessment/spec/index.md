@@ -92,8 +92,17 @@ paduaScore = sum of the eleven points                                           
 riskBand   = paduaScore >= 4 ? 'high' : 'low'
 ```
 
-- A missing numeric input (`ageYears`, `bodyMassIndex`) contributes 0 points for
-  its factor (absent, not positive) and raises a data-completeness flag.
+- **Unanswered items** ([`/spec/incomplete-assessment`](../../../spec/incomplete-assessment/index.md)).
+  An
+  unanswered factor scores 0. That gives `minimumScore`, the
+  least severe result still possible. `paduaScore` is `null` until every item is
+  answered. If `minimumScore` still falls in the low band, `riskBand` and the
+  recommendation are withheld (`''`, shown "Incomplete"). If it already falls in a
+  higher band, that band is shown and `provisional` is true ("at least").
+- **Source.** Barbar S *et al.* A risk assessment model for the identification of
+  hospitalized medical patients at risk for venous thromboembolism: the Padua
+  Prediction Score. *J Thromb Haemost* 2010;8:2450–2457. Worked case: age 76
+  (1), active cancer (3), acute infection (1) and BMI 31 (1) = 6, high risk.
 - The bleeding-risk fields do **not** change `paduaScore`; they gate the
   prophylaxis recommendation (see §5).
 
@@ -101,7 +110,7 @@ riskBand   = paduaScore >= 4 ? 'high' : 'low'
 
 Emitted independently of the total, each with a priority:
 
-- **High VTE risk** (high) — `paduaScore >= 4`: high-risk classification;
+- **High VTE risk** (high) — at least 4 points: high-risk classification;
   consider pharmacological thromboprophylaxis subject to bleeding-risk check.
 - **Bleeding-risk contraindication** (high) — `activeBleeding == 'yes'` or
   `highBleedingRisk == 'yes'`: pharmacological prophylaxis may be
@@ -110,14 +119,16 @@ Emitted independently of the total, each with a priority:
   contribution; heightened VTE risk.
 - **Previous VTE** (medium) — `previousVte == 'yes'`: strong independent VTE
   predictor.
-- **Incomplete assessment** (low) — `ageYears` or `bodyMassIndex` missing:
-  score may understate risk; complete the assessment.
+- **Incomplete assessment** (low) — any of the eleven factors or either
+  bleeding-risk question unanswered; complete the assessment.
 
-**Prophylaxis recommendation.** `riskBand == 'high'` and no bleeding
-contraindication → recommend pharmacological thromboprophylaxis. `riskBand ==
+**Prophylaxis recommendation.** `riskBand == 'high'` and both bleeding-risk
+questions answered "no" → recommend pharmacological thromboprophylaxis. `riskBand ==
 'high'` with a bleeding contraindication → recommend mechanical prophylaxis and
 review. `riskBand == 'low'` → routine pharmacological prophylaxis not indicated
-on risk grounds.
+on risk grounds. While the band is withheld, or it is high and a bleeding-risk
+question is unanswered with no "yes", the recommendation is `''` and the report
+says which answers are needed.
 
 ## 6. Inputs and outputs
 
@@ -130,11 +141,14 @@ and time fields default to `null`.
 ```ts
 {
   factorPoints: Record<string, number>; // per-factor contribution
-  paduaScore: number;                   // 0..20
-  riskBand: 'low' | 'high';
+  paduaScore: number | null;            // 0..20; null until all eleven are answered
+  minimumScore: number;                 // unanswered factors counted as 0
+  complete: boolean;
+  provisional: boolean;                 // incomplete, already high risk
+  riskBand: '' | 'low' | 'high';        // '' = withheld
   firedFactors: FiredFactor[];
   flaggedIssues: FlaggedIssue[];
-  prophylaxisRecommendation: 'pharmacological' | 'mechanical' | 'none';
+  prophylaxisRecommendation: '' | 'pharmacological' | 'mechanical' | 'none';
 }
 ```
 

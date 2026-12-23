@@ -28,11 +28,41 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
   - NYHA III: Marked limitation; comfortable only at rest
   - NYHA IV: Unable to carry on any physical activity without discomfort
 
+### Overall risk
+
+The two classes are published instruments: Campeau L. *Circulation*
+1976;54:522–523 (CCS) and the New York Heart Association functional
+classification (Criteria Committee, 9th ed., 1994). Each class is recorded as
+answered; a blank class is `null`, shown "Not classified".
+
+The overall risk is **this form's own rule**, not a published or validated
+score. Each finding has a grade from 1 (mild) to 4 (critical), and the highest
+one sets the risk:
+
+| Highest grade | Overall risk | Also when |
+| --- | --- | --- |
+| 4 | critical | CCS IV or NYHA IV |
+| 3 | high | CCS III or NYHA III |
+| 2 | moderate | CCS II or NYHA II |
+| 1 or none | low | |
+
+- A previous heart attack is grade 4 when it was less than 12 weeks ago
+  (CH-002) and otherwise grade 2 (CH-001), including one 12 to 26 weeks ago.
+- **Unanswered items** ([`/spec/incomplete-assessment`](../../../spec/incomplete-assessment/index.md)).
+  The rules read a blank as "no". While an unanswered item could still raise the
+  risk, a low result is withheld (`overallRisk` is `''`, shown "Incomplete").
+  A moderate, high or critical result is shown and `provisional` is true ("at
+  least"). A follow-up question counts only once it applies, for example the
+  LVEF only after an echocardiogram, or the NYHA class only with a heart-failure
+  symptom. Hyperlipidaemia and family history do not count, because they are
+  grade 1.
+- The flag `FLAG-INCOMPLETE-001` (low) names the unanswered items.
+
 ## 4. Inputs and outputs
 
 **Inputs.** A typed assessment object whose shape mirrors the SQL schema in `sql/` (9 migration files). Unanswered text and enum fields default to `''`; unanswered numeric, date, and time fields default to `null`.
 
-**Outputs.** A grading object emitted by the engine: scoring result (per the instrument named in §3), `firedRules[]`, `additionalFlags[]`, and a clinical / administrative report. Rendered as HTML in the browser, exported as PDF via the SvelteKit endpoint, and convertible to FHIR R5 Bundle, XML, JSON, CSV, or TSV.
+**Outputs.** A grading object emitted by the engine: `ccsClass`, `nyhaClass`, `overallRisk`, `complete`, `provisional`, `firedRules[]`, `additionalFlags[]`, and a clinical / administrative report. Rendered as HTML in the browser, exported as PDF via the SvelteKit endpoint, and convertible to FHIR R5 Bundle, XML, JSON, CSV, or TSV.
 
 ## 5. Artefacts
 

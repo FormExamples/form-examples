@@ -1,6 +1,6 @@
 {
   "engine": "front-end-with-html",
-  "graderHint": "calculateMewsGrade",
+  "graderHint": "gradeMews",
   "flagsHint": "detectFlaggedIssues",
   "flagsArgs": [
     "state",
@@ -45,63 +45,27 @@
         }
       },
       "expected": {
-        "systolicBloodPressurePoint": 0,
-        "heartRatePoint": 0,
-        "respiratoryRatePoint": 0,
-        "temperaturePoint": 0,
-        "avpuPoint": 0,
+        "subscores": {
+          "systolicBloodPressure": 0,
+          "heartRate": 0,
+          "respiratoryRate": 0,
+          "temperature": 0,
+          "avpu": 0
+        },
         "mewsScore": 0,
         "riskBand": "low",
         "singleParameterTrigger": false,
-        "monitoringFrequency": "Routine observations at the standard ward frequency.",
-        "firedParameters": [
+        "monitoringFrequency": "Routine ward frequency",
+        "recommendation": "Routine observations at the standard ward frequency.",
+        "complete": true,
+        "firedRules": [
           {
-            "id": "R-SBP-0",
-            "instrument": "systolic-blood-pressure",
-            "points": 0,
-            "band": "",
-            "category": "parameter-sub-score",
-            "description": "Systolic blood pressure 122 mmHg scores 0"
-          },
-          {
-            "id": "R-HR-0",
-            "instrument": "heart-rate",
-            "points": 0,
-            "band": "",
-            "category": "parameter-sub-score",
-            "description": "Heart rate 72 bpm scores 0"
-          },
-          {
-            "id": "R-RR-0",
-            "instrument": "respiratory-rate",
-            "points": 0,
-            "band": "",
-            "category": "parameter-sub-score",
-            "description": "Respiratory rate 14 breaths/min scores 0"
-          },
-          {
-            "id": "R-TEMP-0",
-            "instrument": "temperature",
-            "points": 0,
-            "band": "",
-            "category": "parameter-sub-score",
-            "description": "Temperature 36.8 °C scores 0"
-          },
-          {
-            "id": "R-AVPU-0",
-            "instrument": "avpu",
-            "points": 0,
-            "band": "",
-            "category": "parameter-sub-score",
-            "description": "AVPU Alert scores 0"
-          },
-          {
-            "id": "R-AGGREGATE-low",
+            "id": "R-AGGREGATE-01",
             "instrument": "aggregate",
-            "points": 0,
             "band": "low",
-            "category": "risk-band",
-            "description": "Aggregate MEWS 0 of 14 — low risk band. Routine observations at the standard ward frequency."
+            "points": 0,
+            "category": "aggregate",
+            "description": "Aggregate MEWS 0 of 14 — low risk band."
           }
         ],
         "flaggedIssues": []
@@ -144,63 +108,51 @@
         }
       },
       "expected": {
-        "systolicBloodPressurePoint": 1,
-        "heartRatePoint": 1,
-        "respiratoryRatePoint": 1,
-        "temperaturePoint": 0,
-        "avpuPoint": 0,
+        "subscores": {
+          "systolicBloodPressure": 1,
+          "heartRate": 1,
+          "respiratoryRate": 1,
+          "temperature": 0,
+          "avpu": 0
+        },
         "mewsScore": 3,
         "riskBand": "medium",
         "singleParameterTrigger": false,
-        "monitoringFrequency": "Increase observation frequency; inform the nurse in charge; consider medical review.",
-        "firedParameters": [
+        "monitoringFrequency": "Increased observation frequency",
+        "recommendation": "Increase observation frequency; inform the nurse in charge; consider medical review.",
+        "complete": true,
+        "firedRules": [
           {
-            "id": "R-SBP-1",
+            "id": "R-SBP-1-01",
             "instrument": "systolic-blood-pressure",
-            "points": 1,
             "band": "low",
-            "category": "parameter-sub-score",
-            "description": "Systolic blood pressure 95 mmHg scores 1"
+            "points": 1,
+            "category": "blood-pressure",
+            "description": "systolic-blood-pressure scored 1"
           },
           {
-            "id": "R-HR-1",
+            "id": "R-HR-1-01",
             "instrument": "heart-rate",
-            "points": 1,
             "band": "low",
-            "category": "parameter-sub-score",
-            "description": "Heart rate 105 bpm scores 1"
+            "points": 1,
+            "category": "heart-rate",
+            "description": "heart-rate scored 1"
           },
           {
-            "id": "R-RR-1",
+            "id": "R-RR-1-01",
             "instrument": "respiratory-rate",
-            "points": 1,
             "band": "low",
-            "category": "parameter-sub-score",
-            "description": "Respiratory rate 16 breaths/min scores 1"
+            "points": 1,
+            "category": "respiratory-rate",
+            "description": "respiratory-rate scored 1"
           },
           {
-            "id": "R-TEMP-0",
-            "instrument": "temperature",
-            "points": 0,
-            "band": "",
-            "category": "parameter-sub-score",
-            "description": "Temperature 37 °C scores 0"
-          },
-          {
-            "id": "R-AVPU-0",
-            "instrument": "avpu",
-            "points": 0,
-            "band": "",
-            "category": "parameter-sub-score",
-            "description": "AVPU Alert scores 0"
-          },
-          {
-            "id": "R-AGGREGATE-medium",
+            "id": "R-AGGREGATE-01",
             "instrument": "aggregate",
-            "points": 0,
             "band": "medium",
-            "category": "risk-band",
-            "description": "Aggregate MEWS 3 of 14 — medium risk band. Increase observation frequency; inform the nurse in charge; consider medical review."
+            "points": 3,
+            "category": "aggregate",
+            "description": "Aggregate MEWS 3 of 14 — medium risk band."
           }
         ],
         "flaggedIssues": [
@@ -251,71 +203,75 @@
         }
       },
       "expected": {
-        "systolicBloodPressurePoint": 3,
-        "heartRatePoint": 3,
-        "respiratoryRatePoint": 3,
-        "temperaturePoint": 2,
-        "avpuPoint": 2,
+        "subscores": {
+          "systolicBloodPressure": 3,
+          "heartRate": 3,
+          "respiratoryRate": 3,
+          "temperature": 2,
+          "avpu": 2
+        },
         "mewsScore": 13,
         "riskBand": "high",
         "singleParameterTrigger": true,
-        "monitoringFrequency": "Urgent medical review; consider critical-care outreach and continuous monitoring.",
-        "firedParameters": [
+        "monitoringFrequency": "Continuous monitoring",
+        "recommendation": "Urgent medical review; consider critical-care outreach and continuous monitoring of vital signs.",
+        "complete": true,
+        "firedRules": [
           {
-            "id": "R-SBP-3",
+            "id": "R-SBP-3-01",
             "instrument": "systolic-blood-pressure",
-            "points": 3,
             "band": "high",
-            "category": "parameter-sub-score",
-            "description": "Systolic blood pressure 68 mmHg scores 3"
+            "points": 3,
+            "category": "blood-pressure",
+            "description": "systolic-blood-pressure scored 3"
           },
           {
-            "id": "R-HR-3",
+            "id": "R-HR-3-01",
             "instrument": "heart-rate",
-            "points": 3,
             "band": "high",
-            "category": "parameter-sub-score",
-            "description": "Heart rate 132 bpm scores 3"
+            "points": 3,
+            "category": "heart-rate",
+            "description": "heart-rate scored 3"
           },
           {
-            "id": "R-RR-3",
+            "id": "R-RR-3-01",
             "instrument": "respiratory-rate",
-            "points": 3,
             "band": "high",
-            "category": "parameter-sub-score",
-            "description": "Respiratory rate 32 breaths/min scores 3"
+            "points": 3,
+            "category": "respiratory-rate",
+            "description": "respiratory-rate scored 3"
           },
           {
-            "id": "R-TEMP-2",
+            "id": "R-TEMP-2-01",
             "instrument": "temperature",
-            "points": 2,
             "band": "medium",
-            "category": "parameter-sub-score",
-            "description": "Temperature 34.5 °C scores 2"
+            "points": 2,
+            "category": "temperature",
+            "description": "temperature scored 2"
           },
           {
-            "id": "R-AVPU-2",
+            "id": "R-AVPU-2-01",
             "instrument": "avpu",
-            "points": 2,
             "band": "medium",
-            "category": "parameter-sub-score",
-            "description": "AVPU responds to pain scores 2"
+            "points": 2,
+            "category": "consciousness",
+            "description": "avpu scored 2"
           },
           {
-            "id": "R-AGGREGATE-high",
-            "instrument": "aggregate",
-            "points": 0,
-            "band": "high",
-            "category": "risk-band",
-            "description": "Aggregate MEWS 13 of 14 — high risk band. Urgent medical review; consider critical-care outreach and continuous monitoring."
-          },
-          {
-            "id": "R-SINGLE-PARAMETER-3",
+            "id": "R-SINGLE-PARAMETER-3-01",
             "instrument": "single-parameter",
-            "points": 3,
             "band": "high",
+            "points": 3,
             "category": "single-parameter-trigger",
-            "description": "Single-parameter trigger: systolic-blood-pressure, heart-rate, respiratory-rate scored 3 — urgent medical review regardless of aggregate."
+            "description": "A single parameter scored the maximum 3 — urgent medical review regardless of the aggregate."
+          },
+          {
+            "id": "R-AGGREGATE-01",
+            "instrument": "aggregate",
+            "band": "high",
+            "points": 13,
+            "category": "aggregate",
+            "description": "Aggregate MEWS 13 of 14 — high risk band."
           }
         ],
         "flaggedIssues": [
@@ -330,7 +286,7 @@
             "id": "F-SINGLE-PARAMETER-3-001",
             "category": "single-parameter-3",
             "priority": "high",
-            "description": "A single parameter scored the maximum 3 (systolic-blood-pressure, heart-rate, respiratory-rate) — critical single-axis derangement",
+            "description": "A single parameter scored the maximum 3 (systolic blood pressure, heart rate, respiratory rate) — critical single-axis derangement",
             "suggestedAction": "Urgent medical review is warranted regardless of the aggregate; escalate now."
           },
           {
@@ -367,6 +323,344 @@
             "priority": "medium",
             "description": "Hypothermia: temperature 34.5 °C outside the 35.0-38.4 °C range",
             "suggestedAction": "Consider infection / sepsis screen and active warming or cooling as appropriate."
+          }
+        ]
+      }
+    },
+    {
+      "name": "hand-worked-published-table",
+      "description": "Worked by hand from Table 1 of Subbe et al., QJM 2001;94:521-526: systolic 95 mmHg = 1, heart rate 115 = 2, respiratory rate 24 = 2, temperature 38.6 = 2, responds to voice = 1. Total 8, high (5 or more).",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "nurse",
+          "observedAt": "",
+          "careSetting": "acute-ward",
+          "wardLocation": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "40-59",
+          "sex": "female"
+        },
+        "bloodPressure": {
+          "systolicBloodPressure": 95
+        },
+        "heartRate": {
+          "heartRate": 115
+        },
+        "respiratory": {
+          "respiratoryRate": 24
+        },
+        "temperature": {
+          "temperature": 38.6
+        },
+        "consciousness": {
+          "avpu": "voice"
+        },
+        "summary": {
+          "previousMewsScore": null,
+          "clinicalNotes": ""
+        }
+      },
+      "expected": {
+        "subscores": {
+          "systolicBloodPressure": 1,
+          "heartRate": 2,
+          "respiratoryRate": 2,
+          "temperature": 2,
+          "avpu": 1
+        },
+        "mewsScore": 8,
+        "riskBand": "high",
+        "singleParameterTrigger": false,
+        "monitoringFrequency": "Continuous monitoring",
+        "recommendation": "Urgent medical review; consider critical-care outreach and continuous monitoring of vital signs.",
+        "complete": true,
+        "firedRules": [
+          {
+            "id": "R-SBP-1-01",
+            "instrument": "systolic-blood-pressure",
+            "band": "low",
+            "points": 1,
+            "category": "blood-pressure",
+            "description": "systolic-blood-pressure scored 1"
+          },
+          {
+            "id": "R-HR-2-01",
+            "instrument": "heart-rate",
+            "band": "medium",
+            "points": 2,
+            "category": "heart-rate",
+            "description": "heart-rate scored 2"
+          },
+          {
+            "id": "R-RR-2-01",
+            "instrument": "respiratory-rate",
+            "band": "medium",
+            "points": 2,
+            "category": "respiratory-rate",
+            "description": "respiratory-rate scored 2"
+          },
+          {
+            "id": "R-TEMP-2-01",
+            "instrument": "temperature",
+            "band": "medium",
+            "points": 2,
+            "category": "temperature",
+            "description": "temperature scored 2"
+          },
+          {
+            "id": "R-AVPU-1-01",
+            "instrument": "avpu",
+            "band": "low",
+            "points": 1,
+            "category": "consciousness",
+            "description": "avpu scored 1"
+          },
+          {
+            "id": "R-AGGREGATE-01",
+            "instrument": "aggregate",
+            "band": "high",
+            "points": 8,
+            "category": "aggregate",
+            "description": "Aggregate MEWS 8 of 14 — high risk band."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-AGGREGATE-ESCALATION-001",
+            "category": "aggregate-escalation",
+            "priority": "high",
+            "description": "High-risk aggregate MEWS 8 of 14 (at or above the escalation threshold of 5)",
+            "suggestedAction": "Obtain urgent medical review, consider critical-care outreach, and start continuous monitoring."
+          },
+          {
+            "id": "F-HYPOTENSION-001",
+            "category": "hypotension",
+            "priority": "high",
+            "description": "Systolic blood pressure 95 mmHg at or below 100 mmHg — risk of shock",
+            "suggestedAction": "Reassess perfusion, consider fluid resuscitation and continuous blood-pressure monitoring."
+          },
+          {
+            "id": "F-REDUCED-CONSCIOUSNESS-001",
+            "category": "reduced-consciousness",
+            "priority": "high",
+            "description": "Level of consciousness reduced (Responds to voice) — not alert",
+            "suggestedAction": "Assess airway and neurology, check glucose, and consider causes of reduced consciousness."
+          },
+          {
+            "id": "F-TACHYPNOEA-BRADYPNOEA-001",
+            "category": "tachypnoea-bradypnoea",
+            "priority": "medium",
+            "description": "Tachypnoea: respiratory rate 24 breaths/min outside the 9-20 range",
+            "suggestedAction": "Check oxygen saturation and work of breathing; consider respiratory support."
+          },
+          {
+            "id": "F-TACHYCARDIA-BRADYCARDIA-001",
+            "category": "tachycardia-bradycardia",
+            "priority": "medium",
+            "description": "Tachycardia: heart rate 115 bpm outside the 41-110 range",
+            "suggestedAction": "Obtain a rhythm strip / ECG and review perfusion; treat the underlying cause."
+          },
+          {
+            "id": "F-PYREXIA-HYPOTHERMIA-001",
+            "category": "pyrexia-hypothermia",
+            "priority": "medium",
+            "description": "Pyrexia: temperature 38.6 °C outside the 35.0-38.4 °C range",
+            "suggestedAction": "Consider infection / sepsis screen and active warming or cooling as appropriate."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-low-band-withheld",
+      "description": "Only blood pressure, heart rate and consciousness recorded, all normal: the low band is withheld and the flag names respiratory rate and temperature.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "nurse",
+          "observedAt": "",
+          "careSetting": "acute-ward",
+          "wardLocation": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "40-59",
+          "sex": "female"
+        },
+        "bloodPressure": {
+          "systolicBloodPressure": 122
+        },
+        "heartRate": {
+          "heartRate": 72
+        },
+        "respiratory": {
+          "respiratoryRate": null
+        },
+        "temperature": {
+          "temperature": null
+        },
+        "consciousness": {
+          "avpu": "alert"
+        },
+        "summary": {
+          "previousMewsScore": null,
+          "clinicalNotes": ""
+        }
+      },
+      "expected": {
+        "subscores": {
+          "systolicBloodPressure": 0,
+          "heartRate": 0,
+          "respiratoryRate": null,
+          "temperature": null,
+          "avpu": 0
+        },
+        "mewsScore": null,
+        "riskBand": "",
+        "singleParameterTrigger": false,
+        "monitoringFrequency": "Incomplete",
+        "recommendation": "Record the missing observations and re-score. Do not use the partial score to continue routine observations.",
+        "complete": false,
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-OBSERVATION-001",
+            "category": "incomplete-observation",
+            "priority": "low",
+            "description": "Missing parameter input(s): respiratory rate, temperature — the aggregate may understate risk",
+            "suggestedAction": "Record the missing bedside observation(s) and re-score."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-high-band-provisional",
+      "description": "Respiratory rate 32 (3) and systolic 78 mmHg (2) recorded, nothing else: at least 5, so the high band stands as provisional. The previous score was 3, so the trend flag fires on the lower bound.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "nurse",
+          "observedAt": "",
+          "careSetting": "acute-ward",
+          "wardLocation": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "40-59",
+          "sex": "female"
+        },
+        "bloodPressure": {
+          "systolicBloodPressure": 78
+        },
+        "heartRate": {
+          "heartRate": null
+        },
+        "respiratory": {
+          "respiratoryRate": 32
+        },
+        "temperature": {
+          "temperature": null
+        },
+        "consciousness": {
+          "avpu": ""
+        },
+        "summary": {
+          "previousMewsScore": 3,
+          "clinicalNotes": ""
+        }
+      },
+      "expected": {
+        "subscores": {
+          "systolicBloodPressure": 2,
+          "heartRate": null,
+          "respiratoryRate": 3,
+          "temperature": null,
+          "avpu": null
+        },
+        "mewsScore": 5,
+        "riskBand": "high",
+        "singleParameterTrigger": true,
+        "monitoringFrequency": "Continuous monitoring",
+        "recommendation": "Urgent medical review; consider critical-care outreach and continuous monitoring of vital signs.",
+        "complete": false,
+        "firedRules": [
+          {
+            "id": "R-SBP-2-01",
+            "instrument": "systolic-blood-pressure",
+            "band": "medium",
+            "points": 2,
+            "category": "blood-pressure",
+            "description": "systolic-blood-pressure scored 2"
+          },
+          {
+            "id": "R-RR-3-01",
+            "instrument": "respiratory-rate",
+            "band": "high",
+            "points": 3,
+            "category": "respiratory-rate",
+            "description": "respiratory-rate scored 3"
+          },
+          {
+            "id": "R-SINGLE-PARAMETER-3-01",
+            "instrument": "single-parameter",
+            "band": "high",
+            "points": 3,
+            "category": "single-parameter-trigger",
+            "description": "A single parameter scored the maximum 3 — urgent medical review regardless of the aggregate."
+          },
+          {
+            "id": "R-AGGREGATE-01",
+            "instrument": "aggregate",
+            "band": "high",
+            "points": 5,
+            "category": "aggregate",
+            "description": "Aggregate MEWS at least 5 of 14 — high risk band."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-AGGREGATE-ESCALATION-001",
+            "category": "aggregate-escalation",
+            "priority": "high",
+            "description": "High-risk aggregate MEWS at least 5 of 14 (at or above the escalation threshold of 5)",
+            "suggestedAction": "Obtain urgent medical review, consider critical-care outreach, and start continuous monitoring."
+          },
+          {
+            "id": "F-SINGLE-PARAMETER-3-001",
+            "category": "single-parameter-3",
+            "priority": "high",
+            "description": "A single parameter scored the maximum 3 (respiratory rate) — critical single-axis derangement",
+            "suggestedAction": "Urgent medical review is warranted regardless of the aggregate; escalate now."
+          },
+          {
+            "id": "F-DETERIORATING-TREND-001",
+            "category": "deteriorating-trend",
+            "priority": "high",
+            "description": "Aggregate rose from 3 to at least 5 across observation sets — deteriorating trend",
+            "suggestedAction": "Escalate even within the same band; increase observation frequency and review the trajectory."
+          },
+          {
+            "id": "F-HYPOTENSION-001",
+            "category": "hypotension",
+            "priority": "high",
+            "description": "Systolic blood pressure 78 mmHg at or below 100 mmHg — risk of shock",
+            "suggestedAction": "Reassess perfusion, consider fluid resuscitation and continuous blood-pressure monitoring."
+          },
+          {
+            "id": "F-TACHYPNOEA-BRADYPNOEA-001",
+            "category": "tachypnoea-bradypnoea",
+            "priority": "medium",
+            "description": "Tachypnoea: respiratory rate 32 breaths/min outside the 9-20 range",
+            "suggestedAction": "Check oxygen saturation and work of breathing; consider respiratory support."
+          },
+          {
+            "id": "F-INCOMPLETE-OBSERVATION-001",
+            "category": "incomplete-observation",
+            "priority": "low",
+            "description": "Missing parameter input(s): heart rate, temperature, level of consciousness (AVPU) — the aggregate may understate risk",
+            "suggestedAction": "Record the missing bedside observation(s) and re-score."
           }
         ]
       }

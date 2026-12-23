@@ -26,7 +26,7 @@ Generated artefacts (`xml`, `fhir`, `protobuf`, `openapi`, the Axum setup script
 
 ## Scoring system
 
-- **Instrument**: NICE NG201 Antenatal Risk Assessment
+- **Instrument**: this form's own list of antenatal risk factors, informed by NICE NG201 (*Antenatal care*), NG133, NG3 and CG192. NICE publishes no low, moderate or high antenatal score; the levels and the `NG201-` rule IDs are the form's own
 - **Range**: Low Risk / Moderate Risk / High Risk
 - **Categories**:
   - Low Risk: midwifery-led care

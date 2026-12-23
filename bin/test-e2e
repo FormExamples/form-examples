@@ -51,9 +51,14 @@ fi
 
 if [ "$do_svelte" -eq 1 ]; then
     echo "== Svelte front-end E2E sweep =="
-    # Kill whatever is actually bound to the preview port, by port rather than
-    # by PID. `pnpm run preview &` interposes a pnpm process ahead of the real
-    # `node .../vite.js preview`; `kill $!` only signals the pnpm wrapper, which
+    # The port must be free first, so that whatever listens on it later is the
+    # preview this script started, and nobody else's server is stopped.
+    if lsof -tiTCP:4173 -sTCP:LISTEN >/dev/null 2>&1; then
+        echo "error: port 4173 is in use; stop that server, then run this again" >&2
+        exit 1
+    fi
+    # Stop our own preview by port rather than by PID. `pnpm run preview &`
+    # interposes a pnpm process ahead of the real `node .../vite.js preview`; `kill $!` only signals the pnpm wrapper, which
     # does not reliably forward the signal, so the real preview server can
     # survive as an orphan and keep serving a *previous* form's stale build to
     # every subsequent iteration (silent cross-form contamination).
@@ -71,8 +76,7 @@ if [ "$do_svelte" -eq 1 ]; then
         app="forms/$slug/front-end-with-svelte"
         [ -f "$app/package.json" ] || continue
         echo "-- $slug --"
-        free_preview_port
-        if ! ( cd "$app" && pnpm install --no-frozen-lockfile >/dev/null 2>&1 && pnpm run build >/dev/null 2>&1 ); then
+        if ! ( cd "$app" && pnpm install --frozen-lockfile >/dev/null 2>&1 && pnpm run build >/dev/null 2>&1 ); then
             echo "::error::$slug: pnpm install/build failed" >&2
             svelte_fail=1
             svelte_failed_forms="$svelte_failed_forms $slug"

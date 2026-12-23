@@ -1,3 +1,5 @@
+import { calculateSymptomScore } from './symptom-grader.js';
+
 // Flagged-issue detection. Independent of the symptom score (which the
 // grader computes), this module raises clinician-facing flags for
 // abnormal bleeding, post-menopausal bleeding, overdue cervical
@@ -191,6 +193,17 @@ function detectAdditionalFlags(data) {
       category: 'Symptom Progression',
       message: 'Symptoms reported as worsening - prioritise investigation',
       priority: 'high'
+    });
+  }
+
+  // ─── Unrecorded symptom ratings ──────────────────────
+  const { missing } = calculateSymptomScore(data);
+  if (missing.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Incomplete',
+      message: `Symptom score incomplete - not recorded: ${missing.join(', ')}`,
+      priority: 'medium'
     });
   }
 

@@ -149,18 +149,18 @@ export const OKS_OPTIONS: Record<string, Option[]> = {
     { value: '0', label: 'Impossible to do' }
   ],
   oksWalkingDistance: [
-    { value: '4', label: 'No pain / unlimited' },
-    { value: '3', label: 'More than 30 minutes, but not unlimited' },
-    { value: '2', label: '16 to 30 minutes' },
-    { value: '1', label: '5 to 15 minutes' },
-    { value: '0', label: 'Only inside the house / housebound' }
+    { value: '4', label: 'No pain, or more than 30 minutes' },
+    { value: '3', label: '16 to 30 minutes' },
+    { value: '2', label: '5 to 15 minutes' },
+    { value: '1', label: 'Around the house only' },
+    { value: '0', label: 'Not at all, or severe pain on walking' }
   ],
-  oksPainSittingOrLying: [
-    { value: '4', label: 'None' },
-    { value: '3', label: 'Very mild' },
-    { value: '2', label: 'Mild' },
-    { value: '1', label: 'Moderate' },
-    { value: '0', label: 'Severe' }
+  oksStandingFromChair: [
+    { value: '4', label: 'Not at all painful' },
+    { value: '3', label: 'Slightly painful' },
+    { value: '2', label: 'Moderately painful' },
+    { value: '1', label: 'Very painful' },
+    { value: '0', label: 'Unbearable' }
   ],
   oksLimping: [
     { value: '4', label: 'Rarely / never' },

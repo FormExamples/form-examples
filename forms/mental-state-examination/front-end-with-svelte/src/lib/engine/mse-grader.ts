@@ -7,7 +7,7 @@ import type {
   GradingResult,
   RiskLevel
 } from './types';
-import { domainRules } from './mse-rules';
+import { domainRules, unansweredSafetyItems } from './mse-rules';
 import { detectFlaggedIssues } from './flagged-issues';
 
 /**
@@ -27,9 +27,10 @@ export function computeDomainStatuses(data: AssessmentData): DomainStatus[] {
  * it is never a sum of points (spec §5).
  */
 export function deriveRiskLevel(flags: FlaggedIssue[]): RiskLevel {
-  if (flags.some((f) => f.priority === 'high')) return 'high';
-  if (flags.some((f) => f.priority === 'moderate')) return 'moderate';
-  if (flags.some((f) => f.priority === 'low')) return 'low';
+  const findings = flags.filter((f) => f.category !== 'incomplete');
+  if (findings.some((f) => f.priority === 'high')) return 'high';
+  if (findings.some((f) => f.priority === 'moderate')) return 'moderate';
+  if (findings.some((f) => f.priority === 'low')) return 'low';
   return 'none';
 }
 
@@ -85,14 +86,21 @@ export function calculateGrade(data: AssessmentData): {
  *   status              = complete | partial   (all seven domains documented?)
  *   completenessPercent = round(100 * documentedDomains / 7)   (0..100)
  *   riskLevel           = none | low | moderate | high — the highest priority
- *                         among the safety flags raised (NOT a sum)
+ *                         among the safety flags raised (NOT a sum); '' instead
+ *                         of none or low while the examination is incomplete
  *
  * This is the canonical engine entry point (spec §6).
  */
 export function calculateMseGrade(data: AssessmentData): GradingResult {
   const grade = calculateGrade(data);
   const flags = detectFlaggedIssues(data, grade.status);
-  const riskLevel = deriveRiskLevel(flags);
+  // An outstanding answer is not a finding, so it neither sets the level nor
+  // allows a reassuring one.
+  const outstanding = grade.status === 'partial' || unansweredSafetyItems(data).length > 0;
+  const foundLevel = deriveRiskLevel(flags);
+  const reassuring = foundLevel === 'none' || foundLevel === 'low';
+  const riskLevel: RiskLevel = outstanding && reassuring ? '' : foundLevel;
+  const provisional = outstanding && riskLevel === 'moderate';
 
   const firedRules = grade.firedRules.slice();
   firedRules.push({
@@ -100,14 +108,17 @@ export function calculateMseGrade(data: AssessmentData): GradingResult {
     domain: 'risk',
     category: 'risk',
     description:
-      riskLevel === 'none'
-        ? 'No safety flags raised — risk level none'
-        : `Risk level ${riskLevel} — driven by the highest-priority safety flag raised`
+      riskLevel === ''
+        ? 'Risk level withheld — the examination has unanswered safety questions or domains'
+        : riskLevel === 'none'
+          ? 'No safety flags raised — risk level none'
+          : `Risk level ${provisional ? 'at least ' : ''}${riskLevel} — driven by the highest-priority safety flag raised`
   });
 
   return {
     status: grade.status,
     riskLevel,
+    provisional,
     completenessPercent: grade.completenessPercent,
     domainStatuses: grade.domainStatuses,
     firedRules,

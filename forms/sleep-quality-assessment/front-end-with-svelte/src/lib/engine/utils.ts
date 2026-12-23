@@ -13,30 +13,30 @@ export function calculateAge(dob: string): number | null {
 }
 
 /**
- * PSQI score category label.
- *   0-5   = Good sleep quality
- *   6-10  = Poor sleep quality
- *   11-15 = Sleep disorder likely
- *   16-21 = Severe sleep disturbance
+ * PSQI category: 0-5 is a good sleeper, more than 5 a poor sleeper.
+ * The published method grades no further than that (Buysse 1989).
  */
 export function psqiCategory(score: number): string {
-  if (score <= 5) return 'Good sleep quality';
-  if (score <= 10) return 'Poor sleep quality';
-  if (score <= 15) return 'Sleep disorder likely';
-  return 'Severe sleep disturbance';
+  return score <= 5 ? 'Good sleep quality' : 'Poor sleep quality';
 }
 
-/** PSQI score label for display. */
-export function psqiScoreLabel(score: number): string {
-  return `PSQI ${score}/21 - ${psqiCategory(score)}`;
+/** Category text to show, which says when answers are missing. */
+export function psqiCategoryText(label: string, provisional: boolean): string {
+  if (label === '') return 'Incomplete';
+  return provisional ? `Provisional: ${label}` : label;
 }
 
-/** PSQI score colour class. */
-export function psqiScoreColor(score: number): string {
-  if (score <= 5) return 'bg-success text-success-content border-success';
-  if (score <= 10) return 'bg-warning text-warning-content border-warning';
-  if (score <= 15) return 'bg-warning text-warning-content border-warning';
-  return 'bg-error text-error-content border-error';
+/** Score text to show: "8 / 21", "At least 8 / 21" or "No total". */
+export function psqiScoreText(score: number | null, answeredPoints: number): string {
+  if (score !== null) return `${score} / 21`;
+  return answeredPoints > 0 ? `At least ${answeredPoints} / 21` : 'No total';
+}
+
+/** Banner colour class. Plain until there is a category. */
+export function psqiCategoryColor(label: string): string {
+  if (label === 'Good sleep quality') return 'bg-success text-success-content border-success';
+  if (label === 'Poor sleep quality') return 'bg-warning text-warning-content border-warning';
+  return 'bg-base-200 text-base-content border-base-300';
 }
 
 /** Calculate sleep efficiency percentage. */

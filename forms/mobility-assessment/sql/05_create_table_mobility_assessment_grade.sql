@@ -5,11 +5,11 @@ CREATE TABLE mobility_assessment.grade (
     deleted_at TIMESTAMPTZ DEFAULT NULL,
     assessment_id UUID NOT NULL UNIQUE
         REFERENCES mobility_assessment.assessment(id) ON DELETE CASCADE,
-    balance_score INTEGER NOT NULL DEFAULT 0
+    balance_score INTEGER
         CHECK (balance_score >= 0 AND balance_score <= 16),
-    gait_score INTEGER NOT NULL DEFAULT 0
+    gait_score INTEGER
         CHECK (gait_score >= 0 AND gait_score <= 12),
-    total_tinetti_score INTEGER NOT NULL DEFAULT 0
+    total_tinetti_score INTEGER
         CHECK (total_tinetti_score >= 0 AND total_tinetti_score <= 28),
     fall_risk_category VARCHAR(20) NOT NULL DEFAULT ''
         CHECK (fall_risk_category IN ('high_fall_risk', 'moderate_risk', 'low_risk', '')),
@@ -29,11 +29,11 @@ COMMENT ON TABLE mobility_assessment.grade IS
 COMMENT ON COLUMN mobility_assessment.grade.assessment_id IS
     'Foreign key to the parent assessment (unique, enforcing 1:1).';
 COMMENT ON COLUMN mobility_assessment.grade.balance_score IS
-    'Tinetti Balance sub-score (0-16).';
+    'Tinetti Balance sub-score (0-16). Null while an answer it needs is missing.';
 COMMENT ON COLUMN mobility_assessment.grade.gait_score IS
-    'Tinetti Gait sub-score (0-12).';
+    'Tinetti Gait sub-score (0-12). Null while an answer it needs is missing.';
 COMMENT ON COLUMN mobility_assessment.grade.total_tinetti_score IS
-    'Total Tinetti score (balance + gait, 0-28). <19 = high risk, 19-24 = moderate, 25-28 = low.';
+    'Total Tinetti score (balance + gait, 0-28). <19 = high risk, 19-24 = moderate, 25-28 = low. Null while an answer it needs is missing.';
 COMMENT ON COLUMN mobility_assessment.grade.fall_risk_category IS
     'Fall risk category: high_fall_risk (<19), moderate_risk (19-24), low_risk (25-28).';
 COMMENT ON COLUMN mobility_assessment.grade.tug_time_seconds IS

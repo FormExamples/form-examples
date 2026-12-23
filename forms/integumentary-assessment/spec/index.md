@@ -25,6 +25,19 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
   - Mild Risk: 15-18
   - No Risk: 19-23
 
+Sources: Bergstrom N et al., *Nursing Research* 1987;36:205-10; the bands are those published by
+Braden in 2001 (see [`doc/braden-scale-rules.md`](../doc/braden-scale-rules.md)).
+
+A low score is a high risk, so an unanswered subscale can only lower the total. While one is
+unanswered:
+
+- `bradenScore` is `null`; `bradenHighestPossible` gives each missing subscale its best score.
+- If the highest possible total is 19 or more, the risk is `''`, shown "Incomplete". A blank
+  scale is never "No Risk".
+- Otherwise the band of the highest possible total is shown as "At least …" (`provisional`).
+  Very High Risk is final.
+- `FLAG-INCOMPLETE-001` (medium) names the missing subscales. Other flags do not wait.
+
 ## 4. Inputs and outputs
 
 **Inputs.** A typed assessment object whose shape mirrors the SQL schema in `sql/` (9 migration files). Unanswered text and enum fields default to `''`; unanswered numeric, date, and time fields default to `null`.

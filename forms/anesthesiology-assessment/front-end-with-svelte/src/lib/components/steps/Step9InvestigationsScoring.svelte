@@ -116,10 +116,14 @@
 
   <h3 class="group-title">Revised Cardiac Risk Index (Lee) — clinician confirmations</h3>
   <p class="hint">
-    High-risk surgery and insulin-dependent diabetes are counted automatically from earlier steps.
-    Confirm the remaining criteria here.
+    Insulin use is counted from the medications step. Confirm the other criteria here.
   </p>
   <div class="yn-grid">
+    <YesNoField
+      label="High-risk surgery (intraperitoneal, intrathoracic or suprainguinal vascular)?"
+      name="rcriHighRiskSurgery"
+      bind:value={d.rcriHighRiskSurgery}
+    />
     <YesNoField
       label="Ischaemic heart disease?"
       name="rcriIschaemicHeartDisease"

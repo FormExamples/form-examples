@@ -279,7 +279,7 @@ CREATE TABLE rheumatology_assessment.grade (
         CHECK (das28_score IS NULL OR das28_score >= 0),
     das28_method VARCHAR(10) NOT NULL DEFAULT ''
         CHECK (das28_method IN ('das28_esr', 'das28_crp', '')),
-    disease_activity_level VARCHAR(20) NOT NULL DEFAULT ''
+    disease_activity_level VARCHAR(20)
         CHECK (disease_activity_level IN ('remission', 'low', 'moderate', 'high', '')),
     graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
@@ -298,7 +298,7 @@ COMMENT ON COLUMN rheumatology_assessment.grade.das28_score IS
 COMMENT ON COLUMN rheumatology_assessment.grade.das28_method IS
     'DAS28 calculation method used: das28_esr or das28_crp.';
 COMMENT ON COLUMN rheumatology_assessment.grade.disease_activity_level IS
-    'Disease activity category: remission, low, moderate, high, or empty string if not yet graded.';
+    'Disease activity category: remission, low, moderate, or high. Null while an answer it needs is missing.';
 COMMENT ON COLUMN rheumatology_assessment.grade.graded_at IS
     'Timestamp when the grading was computed.';
 

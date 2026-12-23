@@ -1,6 +1,6 @@
 import { detectAdditionalFlags } from './flagged-issues.js';
 import { gradeSAD } from './sad-grader.js';
-import { PHQ9_OPTIONS, SPAQ_OPTIONS, combinedSeverityClass, combinedSeverityLabel, phq9BandLabel, phq9Items, spaqBandLabel, spaqItems } from './sad-rules.js';
+import { PHQ9_OPTIONS, SPAQ_OPTIONS, combinedSeverityClass, combinedSeverityLabel, phq9BandLabel, phq9Items, phq9SubstitutionNote, provisionalLabel, scoreDisplay, spaqBandLabel, spaqItems } from './sad-rules.js';
 import { emptyAssessment, mergeOver } from './types.js';
 
 // Seasonal Affective Disorder Assessment - patient wizard (vanilla JavaScript).
@@ -1160,8 +1160,9 @@ function renderReport() {
   if (!out) return;
 
   const {
-    spaqScore, spaqBand, phq9Score, phq9Band,
-    combinedSeverity, firedRules, additionalFlags, timestamp
+    spaqScore, spaqMinimumScore, spaqBand, spaqProvisional,
+    phq9Score, phq9MinimumScore, phq9SubstitutedItems, phq9Band, phq9Provisional,
+    combinedSeverity, combinedSeverityProvisional, firedRules, additionalFlags, timestamp
   } = lastResult;
 
   // Crisis notice — only when severity = critical
@@ -1252,21 +1253,22 @@ function renderReport() {
 
       <h3>Combined severity</h3>
       <p class="score-summary">
-        <span class="severity-badge ${combinedSeverityClass(combinedSeverity)}">${esc(combinedSeverityLabel(combinedSeverity))}</span>
+        <span class="severity-badge ${combinedSeverityClass(combinedSeverity)}">${esc(provisionalLabel(combinedSeverityLabel(combinedSeverity), combinedSeverityProvisional))}</span>
       </p>
 
       <h3>SPAQ Global Seasonality Score</h3>
       <p class="score-summary">
-        <span class="score-badge">${spaqScore} / 24</span>
-        <span class="score-band">${esc(spaqBandLabel(spaqBand))}</span>
+        <span class="score-badge">${esc(scoreDisplay(spaqScore, spaqMinimumScore, 24))}</span>
+        <span class="score-band">${esc(provisionalLabel(spaqBandLabel(spaqBand), spaqProvisional))}</span>
       </p>
       ${spaqTable}
 
       <h3>PHQ-9 Depression Severity</h3>
       <p class="score-summary">
-        <span class="score-badge">${phq9Score} / 27</span>
-        <span class="score-band">${esc(phq9BandLabel(phq9Band))}</span>
+        <span class="score-badge">${esc(scoreDisplay(phq9Score, phq9MinimumScore, 27))}</span>
+        <span class="score-band">${esc(provisionalLabel(phq9BandLabel(phq9Band), phq9Provisional))}</span>
       </p>
+      ${phq9SubstitutedItems > 0 ? `<p class="muted">${esc(phq9SubstitutionNote(phq9SubstitutedItems))}</p>` : ''}
       ${phq9Table}
 
       <h3>Flagged Issues</h3>
@@ -1288,12 +1290,7 @@ function submitForm() {
   const grading = gradeSAD(state);
   const additionalFlags = detectAdditionalFlags(state, grading);
   lastResult = {
-    spaqScore: grading.spaqScore,
-    spaqBand: grading.spaqBand,
-    phq9Score: grading.phq9Score,
-    phq9Band: grading.phq9Band,
-    combinedSeverity: grading.combinedSeverity,
-    firedRules: grading.firedRules,
+    ...grading,
     additionalFlags,
     timestamp: new Date().toISOString()
   };

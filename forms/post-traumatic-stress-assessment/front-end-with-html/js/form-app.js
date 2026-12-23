@@ -1,7 +1,14 @@
 import { detectAdditionalFlags } from './flagged-issues.js';
 import { calculatePcl5 } from './pcl5-grader.js';
-import { detectFiredRules } from './pcl5-rules.js';
-import { categoryDescription, emptyAssessment, pclResponseOptions } from './types.js';
+import {
+  categoryDescription,
+  categoryText,
+  clusterText,
+  dsm5Text,
+  emptyAssessment,
+  pclResponseOptions,
+  scoreText
+} from './types.js';
 
 // Post-Traumatic Stress Assessment — patient wizard (vanilla JavaScript,
 // no build).
@@ -748,7 +755,7 @@ function renderErrorSummary(errors) {
 
 function priorityClass(priority) {
   switch (priority) {
-    case 'urgent': return 'flag-urgent';
+    case 'critical': return 'flag-critical';
     case 'high':   return 'flag-high';
     case 'medium': return 'flag-medium';
     case 'low':    return 'flag-low';
@@ -772,19 +779,17 @@ function renderReport() {
   if (!out) return;
 
   const {
-    totalScore, category, probableDsm5Diagnosis, clusterScores,
+    totalScore, answeredTotal, category, provisional, probableDsm5Diagnosis, clusterScores,
     answeredCount, firedRules, additionalFlags, timestamp
   } = lastResult;
 
-  const dsm5HtmlText = probableDsm5Diagnosis
-    ? '<span class="dsm5-badge">Probable DSM-5 PTSD pattern met</span>'
-    : '<span class="dsm5-badge no">DSM-5 PTSD pattern not met</span>';
+  const dsm5HtmlText = `<span class="dsm5-badge${probableDsm5Diagnosis ? '' : ' no'}">${esc(dsm5Text(probableDsm5Diagnosis))}</span>`;
 
   const clusterRows = `
-    <tr><th scope="row">B — Intrusion (5 items, 0-20)</th><td class="num">${clusterScores.b} / 20</td></tr>
-    <tr><th scope="row">C — Avoidance (2 items, 0-8)</th><td class="num">${clusterScores.c} / 8</td></tr>
-    <tr><th scope="row">D — Negative alterations (7 items, 0-28)</th><td class="num">${clusterScores.d} / 28</td></tr>
-    <tr><th scope="row">E — Arousal &amp; reactivity (6 items, 0-24)</th><td class="num">${clusterScores.e} / 24</td></tr>
+    <tr><th scope="row">B — Intrusion (5 items, 0-20)</th><td class="num">${esc(clusterText(clusterScores.b, 20))}</td></tr>
+    <tr><th scope="row">C — Avoidance (2 items, 0-8)</th><td class="num">${esc(clusterText(clusterScores.c, 8))}</td></tr>
+    <tr><th scope="row">D — Negative alterations (7 items, 0-28)</th><td class="num">${esc(clusterText(clusterScores.d, 28))}</td></tr>
+    <tr><th scope="row">E — Arousal &amp; reactivity (6 items, 0-24)</th><td class="num">${esc(clusterText(clusterScores.e, 24))}</td></tr>
   `;
 
   const firedHtml = firedRules.length === 0
@@ -824,8 +829,8 @@ function renderReport() {
 
       <h3>PCL-5 Total Score</h3>
       <p class="score-summary">
-        <span class="score-badge severity-${esc(category)}">${totalScore} / 80</span>
-        <span class="severity-label">${esc(category)}</span>
+        <span class="score-badge ${category === '' ? '' : category === 'Below cut-off' ? 'severity-below' : 'severity-above'}">${esc(scoreText(totalScore, answeredTotal, provisional))}</span>
+        <span class="severity-label">${esc(categoryText(category, provisional))}</span>
         ${dsm5HtmlText}
       </p>
       <p class="muted">${esc(categoryDescription(category))}</p>
@@ -861,19 +866,14 @@ function renderReport() {
 function submitForm() {
   const errors = validateForm();
   if (errors.length > 0) return;
-  const { totalScore, category, probableDsm5Diagnosis, clusterScores, answeredCount } = calculatePcl5(state);
-  const firedRules = detectFiredRules(state, totalScore, category, probableDsm5Diagnosis);
-  const additionalFlags = detectAdditionalFlags(state, totalScore, probableDsm5Diagnosis, answeredCount);
-  lastResult = {
-    totalScore,
-    category,
-    probableDsm5Diagnosis,
-    clusterScores,
-    answeredCount,
-    firedRules,
-    additionalFlags,
-    timestamp: new Date().toISOString()
-  };
+  const grade = calculatePcl5(state);
+  const additionalFlags = detectAdditionalFlags(
+    state,
+    grade.category,
+    grade.probableDsm5Diagnosis,
+    grade.answeredCount
+  );
+  lastResult = { ...grade, additionalFlags, timestamp: new Date().toISOString() };
   renderReport();
 }
 

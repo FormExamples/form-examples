@@ -1,6 +1,6 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
-import { goldStageLabel, abcdGroupLabel, bmiCategory, calculateAge } from '#lib/engine/utils.js';
+import { goldResultLabel, goldGroupLabel, bmiCategory, calculateAge } from '#lib/engine/utils.js';
 
 export function buildPdfDocument(
   data: AssessmentData,
@@ -30,21 +30,14 @@ export function buildPdfDocument(
     content: [
       // Title & GOLD Stage
       {
-        text: `GOLD Stage: ${result.goldStage}`,
-        fontSize: 24,
+        text: `GOLD grade: ${goldResultLabel(result.goldStatus, result.goldStage)}`,
+        fontSize: 18,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: goldStageLabel(result.goldStage),
-        fontSize: 14,
-        alignment: 'center',
-        color: '#4b5563',
-        margin: [0, 0, 0, 4]
-      },
-      {
-        text: `ABCD Group: ${result.abcdGroup} - ${abcdGroupLabel(result.abcdGroup)}`,
+        text: `GOLD A/B/E group: ${goldGroupLabel(result.goldStatus, result.abcdGroup)}`,
         fontSize: 12,
         alignment: 'center',
         color: '#4b5563',

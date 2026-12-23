@@ -92,10 +92,11 @@ message MicrobiologyCultureTestRequest {
   string antibiotic_name = 25;  // VARCHAR(255) — max 255 chars
   bool recent_travel = 26;  // BOOLEAN
   bool immunocompromised = 27;  // BOOLEAN
-  MicrobiologyCultureTestRequestSpecimenCollectedEnum specimen_collected = 28;  // VARCHAR(5)
-  string collection_datetime = 29;  // TIMESTAMPTZ — iso 8601
-  MicrobiologyCultureTestRequestUrgencyEnum urgency = 30;  // VARCHAR(10)
-  string supervising_consultant = 31;  // VARCHAR(255) — max 255 chars
-  string requester_contact = 32;  // VARCHAR(255) — max 255 chars
-  string notes = 33;  // VARCHAR(1000) — max 1000 chars
+  bool screen_complete = 28;  // BOOLEAN
+  MicrobiologyCultureTestRequestSpecimenCollectedEnum specimen_collected = 29;  // VARCHAR(5)
+  string collection_datetime = 30;  // TIMESTAMPTZ — iso 8601
+  MicrobiologyCultureTestRequestUrgencyEnum urgency = 31;  // VARCHAR(10)
+  string supervising_consultant = 32;  // VARCHAR(255) — max 255 chars
+  string requester_contact = 33;  // VARCHAR(255) — max 255 chars
+  string notes = 34;  // VARCHAR(1000) — max 1000 chars
 }

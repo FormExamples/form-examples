@@ -92,7 +92,7 @@
 
   <Field
     label="Haemoglobin (g/L)"
-    description="&lt; 110 raises an anaemia-of-CKD flag."
+    description="110 or below raises an anaemia-of-CKD flag."
     inputId="bloods-haemoglobin"
   >
     <NumberInput

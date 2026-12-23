@@ -182,9 +182,9 @@ function detectAdditionalFlags(data) {
     });
   }
 
-  // Sort: urgent > high > medium > low (match asthma pattern, but only
+  // Sort: high > medium > low (match asthma pattern, but only
   // priorities used here are high/medium).
-  const priorityOrder = { urgent: 0, high: 1, medium: 2, low: 3 };
+  const priorityOrder = { high: 0, medium: 1, low: 2 };
   flags.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
 
   return flags;

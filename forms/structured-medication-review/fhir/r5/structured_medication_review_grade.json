@@ -17,5 +17,5 @@
   "effectiveDateTime": "2026-04-09T10:00:00+00:00",
   "date": "2026-04-09T10:00:00+00:00",
   "description": "Structured Medication Review grading result",
-  "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Review Status: complete; Anticholinergic Burden Score: 5; Anticholinergic Band: low; Polypharmacy Band: none; Burden Band: low; Medicine Count: 2; Regular Medicine Count: 2"
+  "summary": "Review Status: complete; Anticholinergic Burden Score: 5; Anticholinergic Band: low; Polypharmacy Band: none; Burden Band: low; Medicine Count: 2; Regular Medicine Count: 2"
 }

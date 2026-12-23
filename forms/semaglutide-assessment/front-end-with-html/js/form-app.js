@@ -1304,6 +1304,7 @@ function renderReport() {
 
   const {
     eligibilityStatus,
+    provisional,
     bmi,
     bmiCategoryLabel,
     absoluteContraindications,
@@ -1339,7 +1340,7 @@ function renderReport() {
 
       <h3>Eligibility</h3>
       <p class="eligibility-summary">
-        <span class="eligibility-badge ${eligibilityClass(eligibilityStatus)}">${esc(eligibilityLabel(eligibilityStatus))}</span>
+        <span class="eligibility-badge ${eligibilityClass(eligibilityStatus)}">${provisional ? 'At best: ' : ''}${esc(eligibilityLabel(eligibilityStatus))}</span>
         ${bmiSummary}
       </p>
 
@@ -1370,6 +1371,7 @@ function submitForm() {
   const monitoringFlags = detectAdditionalFlags(state);
   lastResult = {
     eligibilityStatus: result.eligibilityStatus,
+    provisional: result.provisional,
     bmi: result.bmi,
     bmiCategoryLabel: result.bmiCategoryLabel,
     absoluteContraindications: result.absoluteContraindications,

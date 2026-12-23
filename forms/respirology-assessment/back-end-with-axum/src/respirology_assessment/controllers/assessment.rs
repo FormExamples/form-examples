@@ -5,33 +5,117 @@ use crate::support::prelude::*;
 use serde::{Deserialize, Serialize};
 
 use crate::models::assessments::Model;
+use crate::support::validation::unprocessable;
 
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, Validate)]
 #[serde(rename_all = "camelCase")]
 pub struct Params {
     pub patient_id: Uuid,
     pub status: String,
+    #[serde(default)]
+    #[validate(range(min = -9999.9, max = 9999.9))]
+    pub fev1: Option<f64>,
+    #[serde(default)]
+    #[validate(range(min = -9999.9, max = 9999.9))]
+    pub fvc: Option<f64>,
+    #[serde(default)]
+    #[validate(range(min = -9999.9, max = 9999.9))]
+    pub fev1_fvc_ratio: Option<f64>,
+    #[serde(default)]
+    #[validate(range(min = -9999.9, max = 9999.9))]
+    pub dlco: Option<f64>,
+    #[serde(default)]
+    #[validate(range(min = -9999.9, max = 9999.9))]
+    pub tlc: Option<f64>,
+    #[serde(default)]
+    #[validate(range(min = -999.9, max = 999.9))]
+    pub oxygen_saturation: Option<f64>,
+    #[serde(default)]
+    pub osa_screen_snoring: Option<String>,
+    #[serde(default)]
+    pub osa_screen_tired: Option<String>,
+    #[serde(default)]
+    pub osa_screen_observed_apnoea: Option<String>,
+    #[serde(default)]
+    pub osa_screen_hypertension: Option<String>,
+    #[serde(default)]
+    pub osa_screen_bmi_over35: Option<String>,
+    #[serde(default)]
+    pub osa_screen_age50_plus: Option<String>,
+    #[serde(default)]
+    pub osa_screen_neck_over40cm: Option<String>,
+    #[serde(default)]
+    pub osa_screen_male: Option<String>,
+    #[serde(default)]
+    pub stop_bang_score: Option<i32>,
 }
 
 impl Params {
     /// Insert a row.
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
-        sqlx::query_as("INSERT INTO assessments (patient_id, status) VALUES ($1, $2) RETURNING *")
-            .bind(self.patient_id)
-            .bind(&self.status)
-            .fetch_one(db)
-            .await
+        sqlx::query_as(
+            "INSERT INTO assessments (patient_id, status, fev1, fvc, fev1_fvc_ratio, \
+            dlco, tlc, oxygen_saturation, osa_screen_snoring, osa_screen_tired, \
+            osa_screen_observed_apnoea, osa_screen_hypertension, osa_screen_bmi_over35, \
+            osa_screen_age50_plus, osa_screen_neck_over40cm, osa_screen_male, \
+            stop_bang_score) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, COALESCE($9, ''), \
+            COALESCE($10, ''), COALESCE($11, ''), COALESCE($12, ''), COALESCE($13, ''), \
+            COALESCE($14, ''), COALESCE($15, ''), COALESCE($16, ''), $17) RETURNING *",
+        )
+        .bind(self.patient_id)
+        .bind(&self.status)
+        .bind(self.fev1)
+        .bind(self.fvc)
+        .bind(self.fev1_fvc_ratio)
+        .bind(self.dlco)
+        .bind(self.tlc)
+        .bind(self.oxygen_saturation)
+        .bind(&self.osa_screen_snoring)
+        .bind(&self.osa_screen_tired)
+        .bind(&self.osa_screen_observed_apnoea)
+        .bind(&self.osa_screen_hypertension)
+        .bind(&self.osa_screen_bmi_over35)
+        .bind(&self.osa_screen_age50_plus)
+        .bind(&self.osa_screen_neck_over40cm)
+        .bind(&self.osa_screen_male)
+        .bind(self.stop_bang_score)
+        .fetch_one(db)
+        .await
     }
 
     /// Update the row with this id, if there is one.
     async fn update(&self, db: &PgPool, id: Uuid) -> sqlx::Result<Option<Model>> {
         sqlx::query_as(
-            "UPDATE assessments SET patient_id = $2, status = $3, updated_at = now() \
-            WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            "UPDATE assessments SET patient_id = $2, status = $3, fev1 = $4, fvc = $5, \
+            fev1_fvc_ratio = $6, dlco = $7, tlc = $8, oxygen_saturation = $9, \
+            osa_screen_snoring = COALESCE($10, osa_screen_snoring), osa_screen_tired = \
+            COALESCE($11, osa_screen_tired), osa_screen_observed_apnoea = COALESCE($12, \
+            osa_screen_observed_apnoea), osa_screen_hypertension = COALESCE($13, \
+            osa_screen_hypertension), osa_screen_bmi_over35 = COALESCE($14, \
+            osa_screen_bmi_over35), osa_screen_age50_plus = COALESCE($15, \
+            osa_screen_age50_plus), osa_screen_neck_over40cm = COALESCE($16, \
+            osa_screen_neck_over40cm), osa_screen_male = COALESCE($17, osa_screen_male), \
+            stop_bang_score = $18, updated_at = now() WHERE id = $1 AND deleted_at IS \
+            NULL RETURNING *",
         )
         .bind(id)
         .bind(self.patient_id)
         .bind(&self.status)
+        .bind(self.fev1)
+        .bind(self.fvc)
+        .bind(self.fev1_fvc_ratio)
+        .bind(self.dlco)
+        .bind(self.tlc)
+        .bind(self.oxygen_saturation)
+        .bind(&self.osa_screen_snoring)
+        .bind(&self.osa_screen_tired)
+        .bind(&self.osa_screen_observed_apnoea)
+        .bind(&self.osa_screen_hypertension)
+        .bind(&self.osa_screen_bmi_over35)
+        .bind(&self.osa_screen_age50_plus)
+        .bind(&self.osa_screen_neck_over40cm)
+        .bind(&self.osa_screen_male)
+        .bind(self.stop_bang_score)
         .fetch_optional(db)
         .await
     }
@@ -54,6 +138,7 @@ pub async fn list(
 
 #[debug_handler]
 pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> Result<Response> {
+    params.validate().map_err(|e| unprocessable(&e))?;
     let item = params.insert(&db(&ctx)).await?;
     format::json(item)
 }
@@ -64,6 +149,7 @@ pub async fn update(
     State(ctx): State<AppContext>,
     Json(params): Json<Params>,
 ) -> Result<Response> {
+    params.validate().map_err(|e| unprocessable(&e))?;
     let item = params.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
     format::json(item)
 }

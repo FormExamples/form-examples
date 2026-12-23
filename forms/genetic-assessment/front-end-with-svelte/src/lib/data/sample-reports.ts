@@ -15,7 +15,7 @@ export interface DashboardRow {
   id: string;
   patientName: string;
   assessedDate: string;
-  riskScore: number;
+  riskScore: number | null;
   riskLevel: RiskLevel;
   urgency: string;
   consanguinityFlag: boolean;

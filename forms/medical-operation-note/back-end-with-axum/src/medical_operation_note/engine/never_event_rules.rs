@@ -1,75 +1,113 @@
-//! Never-event rules (NHS England Never Events Policy & Framework).
-//!
-//! Any never-event candidate (wrong site / side / patient / procedure /
-//! implant, retained foreign object, intra-operative arrest) escalates the
-//! composite risk to Critical and fires a high-priority flag.
+//! Never-event rules (NHS England Never Events list, surgical events).
 
-use super::types::{CompositeRisk, FiredRule};
+use super::types::{CompositeRisk, FiredRule, OperationNote};
 
-/// Evaluate.
+/// The name of a listed never event, from its key.
 #[must_use]
-pub fn evaluate(
-    never_event_flagged: bool,
-    never_event_kind: &str,
-    intra_operative_arrest: bool,
-) -> (CompositeRisk, Vec<FiredRule>) {
-    let mut rules: Vec<FiredRule> = Vec::new();
-    let mut risk = CompositeRisk::Routine;
+pub fn never_event_name(key: &str) -> Option<&'static str> {
+    Some(match key {
+        "wrong-site" => "Wrong-site surgery",
+        "wrong-side" => "Wrong-side surgery",
+        "wrong-patient" => "Wrong-patient surgery",
+        "wrong-procedure" => "Wrong-procedure surgery",
+        "wrong-implant" => "Wrong implant",
+        "retained-item" => "Retained foreign object",
+        _ => return None,
+    })
+}
 
-    if never_event_flagged {
-        risk = risk.max(CompositeRisk::Critical);
-        rules.push(FiredRule {
-            rule_id: "never-event.flagged".into(),
-            instrument: "never-event".into(),
-            band: "critical".into(),
-            category: "never-event".into(),
-            description: format!(
-                "Never-event candidate flagged{}",
-                if never_event_kind.is_empty() {
-                    String::new()
-                } else {
-                    format!(": {never_event_kind}")
-                }
+/// The recorded type as a list key, so "wrong site" and "Wrong-Site" are the same.
+#[must_use]
+pub fn never_event_type(note: &OperationNote) -> String {
+    let recorded = note.safety.never_event_type.trim().to_lowercase();
+    let mut key = String::with_capacity(recorded.len());
+    let mut in_gap = false;
+    for c in recorded.chars() {
+        let gap = c.is_whitespace() || c == '_';
+        if !gap {
+            key.push(c);
+        } else if !in_gap {
+            key.push('-');
+        }
+        in_gap = gap;
+    }
+    if key.starts_with("retained") {
+        return "retained-item".into();
+    }
+    key
+}
+
+/// A type chosen while the yes/no question is blank still counts.
+#[must_use]
+pub fn never_event_declared(note: &OperationNote) -> bool {
+    let flagged = note.safety.never_event_flagged.as_str();
+    flagged == "yes" || (flagged.is_empty() && !never_event_type(note).is_empty())
+}
+
+/// Every never event is critical.
+#[must_use]
+pub fn apply(note: &OperationNote) -> Vec<FiredRule> {
+    let mut events: Vec<(String, &str)> = Vec::new();
+    if never_event_declared(note) {
+        let key = never_event_type(note);
+        events.push(match never_event_name(&key) {
+            Some(name) => (key, name),
+            None => (
+                "unspecified".into(),
+                "Never event declared, type not specified",
             ),
         });
     }
-    if intra_operative_arrest {
-        risk = risk.max(CompositeRisk::Critical);
-        rules.push(FiredRule {
-            rule_id: "arrest.intraop".into(),
-            instrument: "anaesthetic".into(),
-            band: "critical".into(),
-            category: "intra-operative-arrest".into(),
-            description: "Cardiac or respiratory arrest in theatre".into(),
-        });
+    if note.safety.retained_item_suspected == "yes"
+        && !events.iter().any(|(key, _)| key == "retained-item")
+    {
+        events.push(("retained-item".into(), "Retained foreign object"));
     }
-
-    (risk, rules)
+    events
+        .into_iter()
+        .map(|(key, name)| FiredRule {
+            rule_id: format!("R-NE-{key}"),
+            instrument: "never-event".into(),
+            grade: "never-event".into(),
+            band: CompositeRisk::Critical,
+            category: "never-event".into(),
+            description: name.into(),
+        })
+        .collect()
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
 
-    #[test]
-    fn nothing_routine() {
-        let (r, rules) = evaluate(false, "", false);
-        assert_eq!(r, CompositeRisk::Routine);
-        assert_eq!(rules.len(), 0);
+    fn ids(flagged: &str, kind: &str, retained: &str) -> Vec<String> {
+        let mut note = OperationNote::default();
+        note.safety.never_event_flagged = flagged.into();
+        note.safety.never_event_type = kind.into();
+        note.safety.retained_item_suspected = retained.into();
+        apply(&note).into_iter().map(|r| r.rule_id).collect()
     }
 
     #[test]
-    fn flagged_critical() {
-        let (r, rules) = evaluate(true, "wrong-site", false);
-        assert_eq!(r, CompositeRisk::Critical);
-        assert_eq!(rules.len(), 1);
-        assert!(rules[0].description.contains("wrong-site"));
+    fn nothing_declared_fires_nothing() {
+        assert_eq!(ids("", "", "").len(), 0);
+        assert_eq!(ids("no", "wrong-site", "no").len(), 0);
     }
 
     #[test]
-    fn arrest_critical() {
-        let (r, rules) = evaluate(false, "", true);
-        assert_eq!(r, CompositeRisk::Critical);
-        assert_eq!(rules.len(), 1);
+    fn spelling_of_the_type_does_not_matter() {
+        assert_eq!(ids("yes", " Wrong  Site ", ""), ["R-NE-wrong-site"]);
+        assert_eq!(ids("", "wrong_side", ""), ["R-NE-wrong-side"]);
+    }
+
+    #[test]
+    fn an_unknown_type_is_unspecified() {
+        assert_eq!(ids("yes", "something else", ""), ["R-NE-unspecified"]);
+    }
+
+    #[test]
+    fn a_retained_item_fires_once() {
+        assert_eq!(ids("yes", "Retained swab", "yes"), ["R-NE-retained-item"]);
+        assert_eq!(ids("", "", "yes"), ["R-NE-retained-item"]);
     }
 }

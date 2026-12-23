@@ -2,9 +2,8 @@ import { describe, it, expect } from 'vitest';
 import {
   deriveContext,
   hasHistory,
-  perFootBaseRisk,
+  missingFootItems,
   perFootRisk,
-  perFootRiskFactorCount,
   reviewRules
 } from './podiatry-rules';
 import type { AssessmentData, FootExam } from './types';
@@ -46,58 +45,57 @@ function createDefaultAssessment(): AssessmentData {
   };
 }
 
-describe('diabetes-podiatry-assessment per-foot risk-factor count', () => {
-  it('counts zero factors on a blank foot', () => {
-    expect(perFootRiskFactorCount(createDefaultFoot())).toBe(0);
-  });
+/** A foot with every finding recorded and none abnormal. */
+function clearFoot(): FootExam {
+  return {
+    neuropathyStatus: 'sensate',
+    pulsesStatus: 'normal',
+    deformity: 'no',
+    callus: 'no',
+    skinBreakdown: 'no',
+    activeUlcer: 'no',
+    ulcerSeverity: '',
+    previousUlcer: 'no',
+    previousAmputation: 'none',
+    suspectedCharcot: 'no'
+  };
+}
 
-  it('counts insensate neuropathy as one factor', () => {
-    const foot = createDefaultFoot();
-    foot.neuropathyStatus = 'insensate';
-    expect(perFootRiskFactorCount(foot)).toBe(1);
-  });
-
-  it('counts diminished or absent pulses as one factor', () => {
-    const foot = createDefaultFoot();
-    foot.pulsesStatus = 'diminished';
-    expect(perFootRiskFactorCount(foot)).toBe(1);
-    foot.pulsesStatus = 'absent';
-    expect(perFootRiskFactorCount(foot)).toBe(1);
-  });
-
-  it('counts callus and skin breakdown as a single combined factor', () => {
-    const foot = createDefaultFoot();
-    foot.callus = 'yes';
-    foot.skinBreakdown = 'yes';
-    expect(perFootRiskFactorCount(foot)).toBe(1);
-  });
-
-  it('counts all four independent factors when everything is present', () => {
-    const foot = createDefaultFoot();
-    foot.neuropathyStatus = 'insensate';
-    foot.pulsesStatus = 'absent';
-    foot.deformity = 'yes';
-    foot.callus = 'yes';
-    expect(perFootRiskFactorCount(foot)).toBe(4);
+// NICE NG19 recommendation 1.3.6, row by row.
+describe('NICE NG19 risk table', () => {
+  it.each([
+    ['no findings', {}, 'low'],
+    ['callus alone', { callus: 'yes' }, 'low'],
+    ['deformity', { deformity: 'yes' }, 'moderate'],
+    ['neuropathy', { neuropathyStatus: 'insensate' }, 'moderate'],
+    ['peripheral arterial disease', { pulsesStatus: 'absent' }, 'moderate'],
+    ['deformity and callus', { deformity: 'yes', callus: 'yes' }, 'moderate'],
+    [
+      'neuropathy and arterial disease',
+      { neuropathyStatus: 'insensate', pulsesStatus: 'diminished' },
+      'high'
+    ],
+    ['neuropathy and callus', { neuropathyStatus: 'insensate', callus: 'yes' }, 'high'],
+    ['neuropathy and deformity', { neuropathyStatus: 'insensate', deformity: 'yes' }, 'high'],
+    ['arterial disease and callus', { pulsesStatus: 'absent', callus: 'yes' }, 'high'],
+    ['previous ulceration', { previousUlcer: 'yes' }, 'high'],
+    ['previous amputation', { previousAmputation: 'minor' }, 'high'],
+    ['ulceration', { activeUlcer: 'yes' }, 'active-urgent'],
+    ['suspected Charcot', { suspectedCharcot: 'yes' }, 'active-urgent']
+  ] as [string, Partial<FootExam>, string][])('%s', (_name, findings, risk) => {
+    expect(perFootRisk({ ...clearFoot(), ...findings })).toBe(risk);
   });
 });
 
-describe('diabetes-podiatry-assessment per-foot base risk boundaries', () => {
-  it('0 factors -> low', () => {
-    expect(perFootBaseRisk(createDefaultFoot())).toBe('low');
+describe('unfinished foot examination', () => {
+  it('gives no risk while a finding is missing or not tested', () => {
+    expect(perFootRisk(createDefaultFoot())).toBe('');
+    expect(perFootRisk({ ...clearFoot(), pulsesStatus: 'not-tested' })).toBe('');
+    expect(missingFootItems({ ...clearFoot(), pulsesStatus: 'not-tested' })).toEqual(['pulses']);
   });
 
-  it('exactly 1 factor -> moderate', () => {
-    const foot = createDefaultFoot();
-    foot.deformity = 'yes';
-    expect(perFootBaseRisk(foot)).toBe('moderate');
-  });
-
-  it('2 or more factors -> high', () => {
-    const foot = createDefaultFoot();
-    foot.deformity = 'yes';
-    foot.callus = 'yes';
-    expect(perFootBaseRisk(foot)).toBe('high');
+  it('gives a raised risk at once', () => {
+    expect(perFootRisk({ ...createDefaultFoot(), deformity: 'yes' })).toBe('moderate');
   });
 });
 
@@ -134,7 +132,7 @@ describe('diabetes-podiatry-assessment per-foot risk overrides', () => {
 
   it('history override does not downgrade a foot already at high from factor count', () => {
     const foot = createDefaultFoot();
-    foot.deformity = 'yes';
+    foot.neuropathyStatus = 'insensate';
     foot.callus = 'yes';
     foot.previousUlcer = 'yes';
     expect(perFootRisk(foot)).toBe('high');
@@ -184,12 +182,12 @@ describe('diabetes-podiatry-assessment history detection', () => {
 describe('diabetes-podiatry-assessment overall context derivation (mismatched feet)', () => {
   it('takes the worse of the two feet when mismatched (one low, one high)', () => {
     const d = createDefaultAssessment();
-    d.rightFoot.deformity = 'yes';
+    d.rightFoot.neuropathyStatus = 'insensate';
     d.rightFoot.callus = 'yes';
-    // leftFoot stays blank (low).
+    // leftFoot stays blank, so it has no risk yet.
     const ctx = deriveContext(d);
     expect(ctx.rightFootRisk).toBe('high');
-    expect(ctx.leftFootRisk).toBe('low');
+    expect(ctx.leftFootRisk).toBe('');
     expect(ctx.worstFootRisk).toBe('high');
   });
 
@@ -197,7 +195,7 @@ describe('diabetes-podiatry-assessment overall context derivation (mismatched fe
     const d = createDefaultAssessment();
     d.leftFoot.activeUlcer = 'yes';
     const ctx = deriveContext(d);
-    expect(ctx.rightFootRisk).toBe('low');
+    expect(ctx.rightFootRisk).toBe('');
     expect(ctx.leftFootRisk).toBe('active-urgent');
     expect(ctx.worstFootRisk).toBe('active-urgent');
   });
@@ -208,7 +206,13 @@ describe('diabetes-podiatry-assessment overall context derivation (mismatched fe
     expect(deriveContext(d).onRenalReplacementTherapy).toBe(true);
   });
 
-  it('tighterHighRiskInterval is true when the worse foot carries a history', () => {
+  it('tighterHighRiskInterval is true when either foot carries a history', () => {
+    const both = createDefaultAssessment();
+    both.rightFoot.neuropathyStatus = 'insensate';
+    both.rightFoot.pulsesStatus = 'absent';
+    both.leftFoot.previousUlcer = 'yes';
+    expect(deriveContext(both).tighterHighRiskInterval).toBe(true);
+
     const d = createDefaultAssessment();
     d.rightFoot.previousUlcer = 'yes';
     expect(deriveContext(d).tighterHighRiskInterval).toBe(true);
@@ -216,7 +220,7 @@ describe('diabetes-podiatry-assessment overall context derivation (mismatched fe
 
   it('tighterHighRiskInterval is false when the worse foot carries no history', () => {
     const d = createDefaultAssessment();
-    d.rightFoot.deformity = 'yes';
+    d.rightFoot.neuropathyStatus = 'insensate';
     d.rightFoot.callus = 'yes';
     d.rightFoot.previousAmputation = 'none';
     d.leftFoot.previousAmputation = 'none';

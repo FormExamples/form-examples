@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { createDefaultEvaluation } from './defaults';
 import { calculateHipEvaluation, deriveCandidacy } from './grader';
-import { ohsCategoryFromTotal, scoreOhs } from './ohs-rules';
+import { OHS_ITEMS } from '#lib/config/ohs-items.js';
+import { OHS_ITEM_KEYS, ohsCategoryFromTotal, scoreOhs } from './ohs-rules';
 import type { HipReplacementSurgeryEvaluation } from './types';
 
 /** Build a full evaluation with every OHS item set to the given value. */
@@ -17,10 +18,10 @@ function withOhsTotal(total: number): HipReplacementSurgeryEvaluation {
     'shopping',
     'walkingPain',
     'limping',
-    'kneeling',
+    'standingFromChair',
     'nightPain',
     'workInterference',
-    'givingWay',
+    'suddenPain',
     'stairs'
   ];
   let remaining = total;
@@ -38,9 +39,39 @@ describe('scoreOhs', () => {
     expect(scoreOhs(data).total).toBe(24);
   });
 
-  it('treats unanswered items as 0', () => {
+  it('scores the 12 published items', () => {
+    // Dawson et al. 1996: no kneeling or giving-way question, unlike the knee score.
+    expect(OHS_ITEM_KEYS).toHaveLength(12);
+    expect(OHS_ITEM_KEYS).toContain('suddenPain');
+    expect(OHS_ITEM_KEYS).toContain('standingFromChair');
+    expect(OHS_ITEMS.map((item) => item.key)).toEqual([...OHS_ITEM_KEYS]);
+  });
+
+  it('gives no total or band when nothing is answered', () => {
+    const result = scoreOhs(createDefaultEvaluation());
+    expect(result.total).toBeNull();
+    expect(result.category).toBe('');
+    expect(result.provisional).toBe(false);
+  });
+
+  it('does not count an unanswered item as the worst answer', () => {
+    // 11 items at 4 is 44 so far: satisfactory is still possible, so no band.
+    const data = withOhsTotal(48);
+    data.ohs.stairs = null;
+    expect(scoreOhs(data)).toMatchObject({ total: null, highestPossible: 48, category: '' });
+  });
+
+  it('gives a provisional band once it is proven', () => {
+    // 11 items at 1 is 11; the last item can add at most 4, so at most 15.
     const data = createDefaultEvaluation();
-    expect(scoreOhs(data).total).toBe(0);
+    for (const key of OHS_ITEM_KEYS) data.ohs[key] = 1;
+    data.ohs.stairs = null;
+    expect(scoreOhs(data)).toMatchObject({
+      total: null,
+      highestPossible: 15,
+      category: 'severe',
+      provisional: true
+    });
   });
 
   it('caps at 48 when every item is 4', () => {
@@ -98,6 +129,18 @@ describe('deriveCandidacy', () => {
   it('mdt-review is the fallback for a mixed picture', () => {
     // OHS 25 (< 29, in candidate range) but KL grade unknown (null).
     expect(deriveCandidacy(25, null, 'yes').candidacy).toBe('mdt-review');
+  });
+
+  it('is withheld while conservative treatment is not recorded', () => {
+    expect(deriveCandidacy(15, 4, '').candidacy).toBe('');
+    expect(deriveCandidacy(45, 4, '').candidacy).toBe('');
+  });
+
+  it('is withheld while the possible totals lead to different answers', () => {
+    expect(deriveCandidacy(10, 4, 'yes', 46).candidacy).toBe('');
+    expect(deriveCandidacy(25, 2, 'yes', 33).candidacy).toBe('');
+    expect(deriveCandidacy(10, 4, 'yes', 18).candidacy).toBe('strong-candidate');
+    expect(deriveCandidacy(41, 4, 'yes', 45).candidacy).toBe('not-indicated');
   });
 
   it('null KL grade never satisfies a >= threshold', () => {

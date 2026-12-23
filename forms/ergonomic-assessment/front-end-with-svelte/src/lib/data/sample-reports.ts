@@ -16,8 +16,9 @@ export interface DashboardRow {
   workerName: string;
   assessedDate: string;
   jobTitle: string;
-  rebaScore: number;
+  rebaScore: number | null;
   riskLevel: string;
+  provisional: boolean;
   painSeverity: number | null;
   rsiFlag: boolean;
   flagCount: number;
@@ -57,7 +58,13 @@ function negligibleRisk(): AssessmentData {
     neckAngle: 'neutral',
     trunkAngle: 'neutral',
     shoulderPosition: 'neutral',
-    wristDeviation: 'neutral'
+    wristDeviation: 'neutral',
+    neckScore: 1,
+    trunkScore: 1,
+    legScore: 1,
+    upperArmScore: 1,
+    lowerArmScore: 1,
+    wristScore: 1
   };
   d.repetitiveTasks = {
     ...d.repetitiveTasks,
@@ -65,9 +72,18 @@ function negligibleRisk(): AssessmentData {
     frequency: 'occasionally',
     durationPerSession: 'less-than-1hr',
     forceRequired: 'none',
-    vibrationExposure: 'no'
+    vibrationExposure: 'no',
+    staticPosture: 'no',
+    repeatedSmallMovements: 'no',
+    rapidPostureChange: 'no'
   };
-  d.manualHandling = { ...d.manualHandling, liftingFrequency: 'none', pushPullForces: 'none' };
+  d.manualHandling = {
+    ...d.manualHandling,
+    liftingFrequency: 'none',
+    pushPullForces: 'none',
+    shockForce: 'no',
+    couplingQuality: 'good'
+  };
   d.currentSymptoms = { ...d.currentSymptoms, impactOnWork: 'none' };
   d.psychosocialFactors = {
     ...d.psychosocialFactors,
@@ -97,8 +113,10 @@ function lowRisk(): AssessmentData {
   d.postureAssessment = {
     ...d.postureAssessment,
     neckAngle: 'flexed-0-20',
-    trunkAngle: 'flexed-0-20'
+    trunkAngle: 'flexed-0-20',
+    trunkScore: 2
   };
+  d.repetitiveTasks = { ...d.repetitiveTasks, staticPosture: 'yes' };
   d.workstationSetup = { ...d.workstationSetup, monitorHeight: 'below-eye-level' };
   return d;
 }
@@ -121,7 +139,11 @@ function mediumRisk(): AssessmentData {
     neckAngle: 'flexed-20-plus',
     trunkAngle: 'flexed-20-60',
     wristDeviation: 'flexed',
-    sittingPosture: 'slouched'
+    sittingPosture: 'slouched',
+    neckScore: 2,
+    trunkScore: 3,
+    upperArmScore: 2,
+    wristScore: 2
   };
   d.workstationSetup = {
     ...d.workstationSetup,
@@ -136,7 +158,8 @@ function mediumRisk(): AssessmentData {
     frequency: 'frequently',
     durationPerSession: '2-4hrs',
     forceRequired: 'moderate',
-    vibrationExposure: 'yes'
+    vibrationExposure: 'yes',
+    repeatedSmallMovements: 'yes'
   };
   d.currentSymptoms = {
     ...d.currentSymptoms,
@@ -173,19 +196,28 @@ function highRisk(): AssessmentData {
     shoulderPosition: 'flexed',
     wristDeviation: 'ulnar-deviated',
     sittingPosture: 'slouched',
-    standingPosture: 'asymmetric'
+    standingPosture: 'asymmetric',
+    neckScore: 3,
+    trunkScore: 5,
+    legScore: 2,
+    upperArmScore: 3,
+    lowerArmScore: 2,
+    wristScore: 3
   };
   d.repetitiveTasks = {
     ...d.repetitiveTasks,
     frequency: 'constantly',
     durationPerSession: 'more-than-4hrs',
     forceRequired: 'heavy',
-    vibrationExposure: 'yes'
+    vibrationExposure: 'yes',
+    repeatedSmallMovements: 'yes',
+    rapidPostureChange: 'yes'
   };
   d.manualHandling = {
     ...d.manualHandling,
     liftingFrequency: 'constant',
     loadWeightKg: 28,
+    couplingQuality: 'poor',
     pushPullForces: 'heavy',
     teamLifting: 'no',
     mechanicalAidsAvailable: 'no'
@@ -247,6 +279,7 @@ export const sampleAssessmentRows: DashboardRow[] = sampleAssessments.map((s) =>
     jobTitle: s.data.demographics.jobTitle,
     rebaScore: g.rebaScore,
     riskLevel: g.riskLevel,
+    provisional: g.provisional,
     painSeverity: s.data.currentSymptoms.painSeverity,
     rsiFlag: s.data.medicalHistory.rsiCarpalTunnel === 'yes',
     flagCount: g.additionalFlags.length

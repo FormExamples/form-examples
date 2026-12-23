@@ -36,7 +36,8 @@ export type PrimaryIndication =
 export type SymptomFrequency = 'daily' | 'weekly' | 'monthly' | 'rare' | '';
 
 /** Known / suspected arrhythmia in the cardiac context. */
-export type KnownArrhythmia = 'atrial-fibrillation' | 'svt' | 'vt' | 'heart-block' | 'other' | '';
+export type KnownArrhythmia =
+  'none' | 'atrial-fibrillation' | 'svt' | 'vt' | 'heart-block' | 'other' | '';
 
 /** Requested triage urgency. */
 export type Urgency = 'routine' | 'urgent' | 'emergency' | '';
@@ -106,6 +107,8 @@ export interface SymptomsSection {
 export interface CardiacSection {
   knownArrhythmia: KnownArrhythmia;
   recentStrokeTia: boolean;
+  /** Every question behind the clinical-priority band was asked; unticked ones do not apply. */
+  screenComplete: boolean;
   relevantMedications: string;
 }
 
@@ -171,7 +174,7 @@ export interface Flag {
  */
 export interface GradingResult {
   // Axis A — appropriateness
-  appropriatenessScore: number;
+  appropriatenessScore: number | null;
   appropriatenessBand: AppropriatenessBand;
   matchFit: MatchFit;
   recommendedMonitor: string;
@@ -182,6 +185,8 @@ export interface GradingResult {
   completenessPercent: number;
   // Axis D — clinical priority
   priorityBand: PriorityBand;
+  /** True while an unanswered question could still raise the band. */
+  provisional: boolean;
   // Overall
   recommendation: Recommendation;
   firedRules: FiredRule[];
@@ -206,7 +211,7 @@ export interface RequestRow {
   monitorType: MonitorType;
   primaryIndication: PrimaryIndication;
   referralDate: string;
-  appropriatenessScore: number;
+  appropriatenessScore: number | null;
   appropriatenessBand: AppropriatenessBand;
   triageTier: TriageTier;
   completenessPercent: number;

@@ -1,6 +1,8 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import {
-  COMPOSITE_RISK_LABELS,
+  compositeRiskDisplay,
+  mustStepDisplay,
+  mustTotalDisplay,
   GLIM_DIAGNOSIS_LABELS,
   MUST_RISK_LABELS,
   RECOMMENDATION_LABELS
@@ -74,8 +76,8 @@ export function buildPdfDocument(
   if (result.finalCompositeRisk !== result.computedCompositeRisk) {
     content.push({
       text:
-        `Dietitian override. Computed risk was ${titleCase(result.computedCompositeRisk)}; ` +
-        `the dietitian recorded ${titleCase(result.finalCompositeRisk)}. ` +
+        `Dietitian override. Computed risk was ${titleCase(result.computedCompositeRisk) || 'Incomplete'}; ` +
+        `the dietitian recorded ${titleCase(result.finalCompositeRisk) || 'Incomplete'}. ` +
         `Reason: ${result.overrideReason || 'not stated'}. ` +
         'Safety flags below are unaffected by the override.',
       fontSize: 9,
@@ -92,7 +94,7 @@ export function buildPdfDocument(
         body: [
           [
             {
-              text: `${COMPOSITE_RISK_LABELS[result.finalCompositeRisk]} — ${RECOMMENDATION_LABELS[result.recommendation] ?? result.recommendation}`,
+              text: `${compositeRiskDisplay(result)} — ${RECOMMENDATION_LABELS[result.recommendation] ?? result.recommendation}`,
               alignment: 'center',
               bold: true,
               fontSize: 13,
@@ -121,20 +123,20 @@ export function buildPdfDocument(
             { text: 'Score', bold: true, alignment: 'right' }
           ],
           [
-            `Step 1 · Body mass index${result.bmi === null ? ' (estimated)' : ` (${result.bmi} kg/m²)`}`,
-            { text: String(result.mustBmiScore), alignment: 'right' }
+            `Step 1 · Body mass index${result.bmi === null ? (result.mustBmiScore === null ? '' : ' (estimated)') : ` (${result.bmi} kg/m²)`}`,
+            { text: mustStepDisplay(result.mustBmiScore), alignment: 'right' }
           ],
           [
             `Step 2 · Unplanned weight loss${result.weightLossPercent === null ? '' : ` (${result.weightLossPercent}%)`}`,
-            { text: String(result.mustWeightLossScore), alignment: 'right' }
+            { text: mustStepDisplay(result.mustWeightLossScore), alignment: 'right' }
           ],
           [
             'Step 3 · Acute disease effect',
-            { text: String(result.mustAcuteDiseaseScore), alignment: 'right' }
+            { text: mustStepDisplay(result.mustAcuteDiseaseScore), alignment: 'right' }
           ],
           [
             { text: `MUST total — ${MUST_RISK_LABELS[result.mustRisk]}`, bold: true },
-            { text: `${result.mustScore} / 6`, bold: true, alignment: 'right' }
+            { text: mustTotalDisplay(result), bold: true, alignment: 'right' }
           ]
         ]
       },
@@ -149,7 +151,7 @@ export function buildPdfDocument(
           ['GLIM', GLIM_DIAGNOSIS_LABELS[result.glimDiagnosis] ?? result.glimDiagnosis],
           ['GLIM phenotypic criteria', result.glimPhenotypicCriteria.join(', ') || 'none'],
           ['GLIM etiologic criteria', result.glimEtiologicCriteria.join(', ') || 'none'],
-          ['Refeeding-syndrome risk', titleCase(result.refeedingRisk)],
+          ['Refeeding-syndrome risk', titleCase(result.refeedingRisk) || 'Incomplete'],
           ['NRS-2002', result.nrs2002Score === null ? '—' : `${result.nrs2002Score} / 7`],
           ['SARC-F', result.sarcfScore === null ? '—' : `${result.sarcfScore} / 10`],
           ['SCOFF', result.scoffScore === null ? '—' : `${result.scoffScore} / 5`],

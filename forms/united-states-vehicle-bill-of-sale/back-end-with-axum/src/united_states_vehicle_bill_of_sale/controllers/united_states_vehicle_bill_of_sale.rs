@@ -7,7 +7,7 @@ use crate::support::prelude::*;
 use serde::{Deserialize, Serialize};
 
 use crate::models::united_states_vehicle_bill_of_sales::Model;
-use crate::support::validation::unprocessable;
+use crate::support::validation::{TEXT_MAX, plausible_date, unprocessable};
 
 /// Params.
 #[derive(Clone, Debug, Serialize, Deserialize, Validate)]
@@ -22,9 +22,11 @@ pub struct Params {
     pub state: Option<String>,
     /// Sale date.
     #[serde(default)]
+    #[validate(custom(function = "plausible_date"))]
     pub sale_date: Option<Date>,
     /// Sale price as usd.
     #[serde(default)]
+    #[validate(range(min = -9999999999.99, max = 9999999999.99))]
     pub sale_price_as_usd: Option<f64>,
     /// Payment method.
     #[serde(default)]
@@ -34,15 +36,18 @@ pub struct Params {
     pub tax_basis: Option<String>,
     /// Seller name.
     #[serde(default)]
+    #[validate(length(max = TEXT_MAX))]
     pub seller_name: Option<String>,
     /// Seller type.
     #[serde(default)]
     pub seller_type: Option<String>,
     /// Seller street address.
     #[serde(default)]
+    #[validate(length(max = TEXT_MAX))]
     pub seller_street_address: Option<String>,
     /// Seller city.
     #[serde(default)]
+    #[validate(length(max = TEXT_MAX))]
     pub seller_city: Option<String>,
     /// Seller state.
     #[serde(default)]
@@ -58,15 +63,18 @@ pub struct Params {
     pub seller_signed: Option<String>,
     /// Buyer name.
     #[serde(default)]
+    #[validate(length(max = TEXT_MAX))]
     pub buyer_name: Option<String>,
     /// Buyer type.
     #[serde(default)]
     pub buyer_type: Option<String>,
     /// Buyer street address.
     #[serde(default)]
+    #[validate(length(max = TEXT_MAX))]
     pub buyer_street_address: Option<String>,
     /// Buyer city.
     #[serde(default)]
+    #[validate(length(max = TEXT_MAX))]
     pub buyer_city: Option<String>,
     /// Buyer state.
     #[serde(default)]
@@ -133,15 +141,18 @@ pub struct Params {
     pub lien_status: Option<String>,
     /// Lienholder name.
     #[serde(default)]
+    #[validate(length(max = TEXT_MAX))]
     pub lienholder_name: Option<String>,
     /// Lien release date.
     #[serde(default)]
+    #[validate(custom(function = "plausible_date"))]
     pub lien_release_date: Option<Date>,
     /// As is clause.
     #[serde(default)]
     pub as_is_clause: Option<String>,
     /// Warranty note.
     #[serde(default)]
+    #[validate(length(max = TEXT_MAX))]
     pub warranty_note: Option<String>,
     /// Notarized.
     #[serde(default)]
@@ -151,12 +162,14 @@ pub struct Params {
     pub release_of_liability_filed: Option<String>,
     /// Release filed date.
     #[serde(default)]
+    #[validate(custom(function = "plausible_date"))]
     pub release_filed_date: Option<Date>,
     /// Plates removed.
     #[serde(default)]
     pub plates_removed: Option<String>,
     /// Buyer title application date.
     #[serde(default)]
+    #[validate(custom(function = "plausible_date"))]
     pub buyer_title_application_date: Option<Date>,
 }
 

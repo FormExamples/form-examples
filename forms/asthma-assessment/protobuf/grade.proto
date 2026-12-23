@@ -7,9 +7,10 @@ package form_examples.asthma_assessment;
 
 enum GradeControlLevelEnum {
   CONTROLLEVEL_UNSPECIFIED = 0;
-  CONTROLLEVEL_WELL_CONTROLLED = 1;  // well_controlled
-  CONTROLLEVEL_NOT_WELL_CONTROLLED = 2;  // not_well_controlled
-  CONTROLLEVEL_VERY_POORLY_CONTROLLED = 3;  // very_poorly_controlled
+  CONTROLLEVEL_WELL_CONTROLLED = 1;  // well-controlled
+  CONTROLLEVEL_WELL_CONTROLLED_BUT_COULD_BE_BETTER = 2;  // well-controlled-but-could-be-better
+  CONTROLLEVEL_NOT_WELL_CONTROLLED = 3;  // not-well-controlled
+  CONTROLLEVEL_VERY_POORLY_CONTROLLED = 4;  // very-poorly-controlled
 }
 
 message Grade {
@@ -19,6 +20,6 @@ message Grade {
   string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
   string assessment_id = 5;  // UUID — uuid
   int32 act_total_score = 6;  // INTEGER
-  GradeControlLevelEnum control_level = 7;  // VARCHAR(20)
+  GradeControlLevelEnum control_level = 7;  // VARCHAR(40)
   string graded_at = 8;  // TIMESTAMPTZ — iso 8601
 }

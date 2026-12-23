@@ -42,7 +42,7 @@ function severityLabel(sev) {
     case 'moderate': return 'Moderate Learning Disability';
     case 'severe':   return 'Severe Learning Disability';
     case 'profound': return 'Profound Learning Disability';
-    default:         return '';
+    default:         return 'Incomplete';
   }
 }
 
@@ -80,7 +80,8 @@ function severityClass(sev) {
  * and per-item audit trail.
  *
  * @param {AssessmentData} data
- * @returns {{ adaptiveScore: number, severityCategory: SeverityCategory,
+ * @returns {{ adaptiveScore: number | null, minimumScore: number,
+ *             severityCategory: SeverityCategory, provisional: boolean,
  *             answeredCount: number, firedRules: FiredRule[] }}
  */
 function calculateLD(data) {
@@ -109,17 +110,34 @@ function calculateLD(data) {
     }
   }
 
-  // If no items answered, default to 0 (mild) so an empty submission
-  // doesn't claim the most severe category by accident.
-  const adaptiveScore = answeredCount === 0 ? 0 : total / answeredCount;
-  const severityCategory = classifyAdaptiveScore(adaptiveScore);
+  const complete = answeredCount === ldRules.length;
+  // Each unanswered item can add between 0 and 3, so the lowest possible mean counts it as 0.
+  // A level this minimum already reaches stands; "mild" could still rise and is withheld.
+  const minimumScore = total / ldRules.length;
+  const reached = classifyAdaptiveScore(minimumScore);
+  const severityCategory = reached === 'mild' && !complete ? '' : reached;
 
   return {
-    adaptiveScore: Math.round(adaptiveScore * 100) / 100,
+    adaptiveScore: complete ? minimumScore : null,
+    minimumScore,
     severityCategory,
+    provisional: !complete && (severityCategory === 'moderate' || severityCategory === 'severe'),
     answeredCount,
     firedRules
   };
 }
 
-export { classifyAdaptiveScore, severityLabel, severityDescription, severityClass, calculateLD };
+/** Severity as shown, marked "at least" while a missing item could raise it. */
+function severityDisplay(result) {
+  const label = severityLabel(result.severityCategory);
+  return result.provisional ? `At least: ${label}` : label;
+}
+
+/** Mean adaptive support as shown; a partial mean is marked as a minimum. */
+function adaptiveScoreDisplay(result) {
+  return result.adaptiveScore === null
+    ? `at least ${result.minimumScore.toFixed(2)} / 3 (incomplete)`
+    : `${result.adaptiveScore.toFixed(2)} / 3`;
+}
+
+export { severityDisplay, adaptiveScoreDisplay, classifyAdaptiveScore, severityLabel, severityDescription, severityClass, calculateLD };

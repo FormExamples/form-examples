@@ -7,6 +7,7 @@
 </script>
 
 <main class="mx-16 px-4 py-12">
+  <h1 class="mb-6 text-2xl font-bold text-base-content">Otolaryngology Assessment</h1>
   <div class="grid gap-4 sm:grid-cols-2">
     <a
       href="/otolaryngology-assessment/{plural}/new"
@@ -53,7 +54,8 @@
         <dt class="font-semibold text-base-content">Documentation</dt>
         <dd class="mt-1 text-base-content/70">
           Uses the SNOT-22 (Sino-Nasal Outcome Test) instrument — 22 items each rated 0-5 for a
-          total of 0-110 — banded Mild (0-7), Moderate (8-19), and Severe (20+).
+          total of 0-110 — banded Normal range (0-7), Mild (8-20), Moderate (21-50), and Severe
+          (51-110). The band is withheld until every item is answered.
         </dd>
       </div>
     </dl>

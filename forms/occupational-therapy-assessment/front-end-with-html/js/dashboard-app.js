@@ -62,6 +62,7 @@ function esc(s) {
  * @returns {'significant' | 'moderate' | 'good'}
  */
 function scoreBand(score) {
+  if (score === null) return 'incomplete';
   if (score < 5) return 'significant';
   if (score <= 7) return 'moderate';
   return 'good';
@@ -76,6 +77,7 @@ function scoreBand(score) {
  * @returns {boolean}
  */
 function scoreInRange(score, band) {
+  if (score === null) return band === '';
   switch (band) {
     case 'significant': return score < 5;
     case 'moderate':    return score >= 5 && score <= 7;
@@ -205,7 +207,7 @@ function renderTableBody() {
   for (const row of rows) {
     const tr = document.createElement('tr');
     // Highlight rows that have a significant performance issue (score <5).
-    if (row.performanceScore < 5) {
+    if (row.performanceScore !== null && row.performanceScore < 5) {
       tr.classList.add('row-significant');
     }
 
@@ -217,12 +219,12 @@ function renderTableBody() {
       <td>${esc(row.patientName)}</td>
       <td>
         <span class="score-badge score-${perfBand}">
-          ${esc(row.performanceScore)}/10
+          ${row.performanceScore === null ? 'Incomplete' : `${esc(row.performanceScore)}/10`}
         </span>
       </td>
       <td>
         <span class="score-badge score-${satBand}">
-          ${esc(row.satisfactionScore)}/10
+          ${row.satisfactionScore === null ? 'Incomplete' : `${esc(row.satisfactionScore)}/10`}
         </span>
       </td>
       <td class="diagnosis-cell">${esc(row.primaryDiagnosis)}</td>

@@ -29,7 +29,8 @@ export function createDefaultAssessment(): AssessmentData {
       cleaningIADL: '',
       shoppingIADL: '',
       financesIADL: '',
-      medicationManagementIADL: ''
+      medicationManagementIADL: '',
+      clinicalFrailtyScale: ''
     },
     cognitiveScreen: {
       mmseScore: null,

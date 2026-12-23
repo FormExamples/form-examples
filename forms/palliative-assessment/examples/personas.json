@@ -126,8 +126,10 @@
       },
       "expected": {
         "esasTotal": 18,
+        "partialTotal": 18,
         "severityBand": "mild",
-        "answeredCount": 10,
+        "provisional": false,
+        "answeredCount": 9,
         "firedRules": [
           {
             "id": "PALL-ESAS-001",
@@ -190,12 +192,74 @@
             "score": 0
           }
         ],
-        "individualFlags": []
+        "individualFlags": [],
+        "additionalFlags": [
+          {
+            "id": "FLAG-PALL-ANTICIPATORY",
+            "category": "Medications",
+            "message": "Anticipatory medications not prescribed — ensure end-of-life prescribing is in place.",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-PALL-MILD-pain",
+            "category": "Symptom Control",
+            "message": "Mild pain (ESAS-r 2/10) — monitor and reassess at next review.",
+            "priority": "low"
+          },
+          {
+            "id": "FLAG-PALL-MILD-tiredness",
+            "category": "Symptom Control",
+            "message": "Mild tiredness (lack of energy) (ESAS-r 3/10) — monitor and reassess at next review.",
+            "priority": "low"
+          },
+          {
+            "id": "FLAG-PALL-MILD-drowsiness",
+            "category": "Symptom Control",
+            "message": "Mild drowsiness (feeling sleepy) (ESAS-r 2/10) — monitor and reassess at next review.",
+            "priority": "low"
+          },
+          {
+            "id": "FLAG-PALL-MILD-nausea",
+            "category": "Symptom Control",
+            "message": "Mild nausea (ESAS-r 1/10) — monitor and reassess at next review.",
+            "priority": "low"
+          },
+          {
+            "id": "FLAG-PALL-MILD-lackOfAppetite",
+            "category": "Symptom Control",
+            "message": "Mild lack of appetite (ESAS-r 2/10) — monitor and reassess at next review.",
+            "priority": "low"
+          },
+          {
+            "id": "FLAG-PALL-MILD-shortnessOfBreath",
+            "category": "Symptom Control",
+            "message": "Mild shortness of breath (ESAS-r 1/10) — monitor and reassess at next review.",
+            "priority": "low"
+          },
+          {
+            "id": "FLAG-PALL-MILD-depression",
+            "category": "Symptom Control",
+            "message": "Mild depression (feeling sad) (ESAS-r 2/10) — monitor and reassess at next review.",
+            "priority": "low"
+          },
+          {
+            "id": "FLAG-PALL-MILD-anxiety",
+            "category": "Symptom Control",
+            "message": "Mild anxiety (feeling nervous) (ESAS-r 2/10) — monitor and reassess at next review.",
+            "priority": "low"
+          },
+          {
+            "id": "FLAG-PALL-MILD-wellbeing",
+            "category": "Symptom Control",
+            "message": "Mild wellbeing (how you feel overall) (ESAS-r 3/10) — monitor and reassess at next review.",
+            "priority": "low"
+          }
+        ]
       }
     },
     {
       "name": "moderate-symptom-burden",
-      "description": "Progressing disease with multiple moderate symptoms: ESAS-r total 41 — Moderate band; no single symptom reaches the severe (>= 7) threshold.",
+      "description": "Progressing disease with multiple moderate symptoms: ESAS-r total 39 (constipation, 2, is not added) — Moderate band; no single symptom reaches the severe (>= 7) threshold.",
       "state": {
         "demographics": {
           "firstName": "",
@@ -315,9 +379,11 @@
         }
       },
       "expected": {
-        "esasTotal": 41,
+        "esasTotal": 39,
+        "partialTotal": 39,
         "severityBand": "moderate",
-        "answeredCount": 10,
+        "provisional": false,
+        "answeredCount": 9,
         "firedRules": [
           {
             "id": "PALL-ESAS-001",
@@ -380,12 +446,80 @@
             "score": 2
           }
         ],
-        "individualFlags": []
+        "individualFlags": [],
+        "additionalFlags": [
+          {
+            "id": "FLAG-PALL-MOD-pain",
+            "category": "Symptom Control",
+            "message": "Moderate pain (ESAS-r 5/10) — review symptom-control plan.",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-PALL-MOD-tiredness",
+            "category": "Symptom Control",
+            "message": "Moderate tiredness (lack of energy) (ESAS-r 6/10) — review symptom-control plan.",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-PALL-MOD-drowsiness",
+            "category": "Symptom Control",
+            "message": "Moderate drowsiness (feeling sleepy) (ESAS-r 4/10) — review symptom-control plan.",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-PALL-MOD-lackOfAppetite",
+            "category": "Symptom Control",
+            "message": "Moderate lack of appetite (ESAS-r 5/10) — review symptom-control plan.",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-PALL-MOD-depression",
+            "category": "Symptom Control",
+            "message": "Moderate depression (feeling sad) (ESAS-r 4/10) — review symptom-control plan.",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-PALL-MOD-anxiety",
+            "category": "Symptom Control",
+            "message": "Moderate anxiety (feeling nervous) (ESAS-r 4/10) — review symptom-control plan.",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-PALL-MOD-wellbeing",
+            "category": "Symptom Control",
+            "message": "Moderate wellbeing (how you feel overall) (ESAS-r 5/10) — review symptom-control plan.",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-PALL-MEDS-PARTIAL",
+            "category": "Medications",
+            "message": "Self-rated symptom control is partial — review regular and as-needed medications.",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-PALL-MILD-nausea",
+            "category": "Symptom Control",
+            "message": "Mild nausea (ESAS-r 3/10) — monitor and reassess at next review.",
+            "priority": "low"
+          },
+          {
+            "id": "FLAG-PALL-MILD-shortnessOfBreath",
+            "category": "Symptom Control",
+            "message": "Mild shortness of breath (ESAS-r 3/10) — monitor and reassess at next review.",
+            "priority": "low"
+          },
+          {
+            "id": "FLAG-PALL-MILD-other",
+            "category": "Symptom Control",
+            "message": "Mild other symptom (ESAS-r 2/10) — monitor and reassess at next review.",
+            "priority": "low"
+          }
+        ]
       }
     },
     {
       "name": "severe-symptom-burden",
-      "description": "Deteriorating patient with uncontrolled symptoms: ESAS-r total 66 — Severe band; pain, tiredness, lack of appetite, shortness of breath, anxiety and wellbeing each flagged as severe (>= 7).",
+      "description": "Deteriorating patient with uncontrolled symptoms: ESAS-r total 62 (constipation, 4, is not added) — Severe band; pain, tiredness, lack of appetite, shortness of breath, anxiety and wellbeing each flagged as severe (>= 7).",
       "state": {
         "demographics": {
           "firstName": "",
@@ -505,9 +639,11 @@
         }
       },
       "expected": {
-        "esasTotal": 66,
+        "esasTotal": 62,
+        "partialTotal": 62,
         "severityBand": "severe",
-        "answeredCount": 10,
+        "provisional": false,
+        "answeredCount": 9,
         "firedRules": [
           {
             "id": "PALL-ESAS-001",
@@ -606,6 +742,581 @@
             "symptomKey": "wellbeing",
             "symptomLabel": "Wellbeing (how you feel overall)",
             "score": 8
+          }
+        ]
+      }
+    },
+    {
+      "name": "maximum-90-other-not-added",
+      "description": "Hand-worked from the published method: nine named symptoms at 10 make the maximum total of 90. An optional other symptom at 10 is flagged as severe but not added.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": "female",
+          "nhsOrMrnNumber": "",
+          "preferredLanguage": "English",
+          "ethnicity": "",
+          "reporterRole": "patient",
+          "reporterName": "",
+          "assessmentDate": "",
+          "assessmentSetting": "outpatient-clinic"
+        },
+        "primaryDiagnosisPrognosis": {
+          "primaryDiagnosis": "Metastatic breast cancer",
+          "secondaryDiagnoses": "",
+          "dateOfDiagnosis": "",
+          "stageOrSeverity": "Stage IV",
+          "diseaseProgressing": "no",
+          "prognosisHorizon": "months-to-years",
+          "surpriseQuestion": "no",
+          "prognosticIndicators": "",
+          "relevantTreatmentHistory": "On endocrine therapy"
+        },
+        "esasrSymptoms": {
+          "pain": 10,
+          "tiredness": 10,
+          "drowsiness": 10,
+          "nausea": 10,
+          "lackOfAppetite": 10,
+          "shortnessOfBreath": 10,
+          "depression": 10,
+          "anxiety": 10,
+          "wellbeing": 10,
+          "other": 10,
+          "otherLabel": "",
+          "symptomNotes": ""
+        },
+        "performanceStatus": {
+          "ppsScore": null,
+          "akpsScore": null,
+          "ecogScore": null,
+          "mobilityNotes": "",
+          "activityLevel": "",
+          "bedBound": "",
+          "requiresAssistanceWithAdls": "",
+          "adlNotes": ""
+        },
+        "goalsOfCareACP": {
+          "patientPrioritiesAndWishes": "",
+          "preferredPlaceOfCare": "",
+          "preferredPlaceOfDeath": "",
+          "respectFormCompleted": "",
+          "respectFormDate": "",
+          "adrtCompleted": "",
+          "adrtDate": "",
+          "lpaHealthAndWelfare": "",
+          "lpaName": "",
+          "dnacprDocumented": "",
+          "dnacprDate": "",
+          "ceilingOfTreatmentDiscussed": "",
+          "ceilingOfTreatmentNotes": ""
+        },
+        "medicationsSymptomControl": {
+          "regularMedications": [],
+          "asNeededMedications": [],
+          "syringeDriverInUse": "no",
+          "syringeDriverDetails": "",
+          "anticipatoryMedsPrescribed": "no",
+          "anticipatoryMedsNotes": "",
+          "symptomControlOverall": "good",
+          "barriersToControl": "",
+          "planNotes": ""
+        },
+        "psychosocialSpiritualConcerns": {
+          "moodConcerns": "no",
+          "moodNotes": "",
+          "anxietyConcerns": "no",
+          "anxietyNotes": "",
+          "existentialDistress": "no",
+          "existentialNotes": "",
+          "spiritualSupportRequested": "no",
+          "faithOrBelief": "",
+          "chaplaincyNotes": "",
+          "unresolvedConcerns": "no",
+          "unresolvedNotes": ""
+        },
+        "carerFamilySupport": {
+          "primaryCarerName": "",
+          "primaryCarerRelationship": "",
+          "carerLivesWithPatient": "",
+          "carerStrainReported": "",
+          "carerStrainLevel": "",
+          "carerStrainNotes": "",
+          "respiteRequired": "",
+          "respiteNotes": "",
+          "childrenInHousehold": "",
+          "childrenSupportNotes": "",
+          "bereavementRiskIdentified": "",
+          "bereavementNotes": ""
+        },
+        "multidisciplinaryPlan": {
+          "specialistPalliativeCareInvolved": "yes",
+          "communityNursingInvolved": "no",
+          "hospiceReferralMade": "no",
+          "socialWorkReferralMade": "no",
+          "occupationalTherapyReferralMade": "no",
+          "physiotherapyReferralMade": "no",
+          "dieticianReferralMade": "no",
+          "chaplaincyReferralMade": "no",
+          "psychologyReferralMade": "no",
+          "otherReferrals": "",
+          "reviewInterval": "4-weeks",
+          "keyWorkerName": "",
+          "planSummary": "Continue current management, routine review"
+        }
+      },
+      "expected": {
+        "esasTotal": 90,
+        "partialTotal": 90,
+        "severityBand": "severe",
+        "provisional": false,
+        "answeredCount": 9,
+        "firedRules": [
+          {
+            "id": "PALL-ESAS-001",
+            "category": "Pain",
+            "description": "Pain intensity (ESAS-r 0-10).",
+            "score": 10
+          },
+          {
+            "id": "PALL-ESAS-002",
+            "category": "Tiredness",
+            "description": "Tiredness / lack of energy (ESAS-r 0-10).",
+            "score": 10
+          },
+          {
+            "id": "PALL-ESAS-003",
+            "category": "Drowsiness",
+            "description": "Drowsiness / feeling sleepy (ESAS-r 0-10).",
+            "score": 10
+          },
+          {
+            "id": "PALL-ESAS-004",
+            "category": "Nausea",
+            "description": "Nausea (ESAS-r 0-10).",
+            "score": 10
+          },
+          {
+            "id": "PALL-ESAS-005",
+            "category": "Lack of Appetite",
+            "description": "Lack of appetite (ESAS-r 0-10).",
+            "score": 10
+          },
+          {
+            "id": "PALL-ESAS-006",
+            "category": "Shortness of Breath",
+            "description": "Shortness of breath / dyspnoea (ESAS-r 0-10).",
+            "score": 10
+          },
+          {
+            "id": "PALL-ESAS-007",
+            "category": "Depression",
+            "description": "Depression / feeling sad (ESAS-r 0-10).",
+            "score": 10
+          },
+          {
+            "id": "PALL-ESAS-008",
+            "category": "Anxiety",
+            "description": "Anxiety / feeling nervous (ESAS-r 0-10).",
+            "score": 10
+          },
+          {
+            "id": "PALL-ESAS-009",
+            "category": "Wellbeing",
+            "description": "Overall wellbeing (ESAS-r 0-10; higher = worse).",
+            "score": 10
+          },
+          {
+            "id": "PALL-ESAS-010",
+            "category": "Other Symptom",
+            "description": "Other symptom (e.g. constipation, sleep, itch) (ESAS-r 0-10).",
+            "score": 10
+          },
+          {
+            "id": "PALL-ANC-001",
+            "category": "Uncontrolled Severe Symptom",
+            "description": "At least one ESAS-r symptom is severe (>= 7).",
+            "score": 10
+          }
+        ],
+        "individualFlags": [
+          {
+            "symptomKey": "pain",
+            "symptomLabel": "Pain",
+            "score": 10
+          },
+          {
+            "symptomKey": "tiredness",
+            "symptomLabel": "Tiredness (lack of energy)",
+            "score": 10
+          },
+          {
+            "symptomKey": "drowsiness",
+            "symptomLabel": "Drowsiness (feeling sleepy)",
+            "score": 10
+          },
+          {
+            "symptomKey": "nausea",
+            "symptomLabel": "Nausea",
+            "score": 10
+          },
+          {
+            "symptomKey": "lackOfAppetite",
+            "symptomLabel": "Lack of appetite",
+            "score": 10
+          },
+          {
+            "symptomKey": "shortnessOfBreath",
+            "symptomLabel": "Shortness of breath",
+            "score": 10
+          },
+          {
+            "symptomKey": "depression",
+            "symptomLabel": "Depression (feeling sad)",
+            "score": 10
+          },
+          {
+            "symptomKey": "anxiety",
+            "symptomLabel": "Anxiety (feeling nervous)",
+            "score": 10
+          },
+          {
+            "symptomKey": "wellbeing",
+            "symptomLabel": "Wellbeing (how you feel overall)",
+            "score": 10
+          },
+          {
+            "symptomKey": "other",
+            "symptomLabel": "Other symptom",
+            "score": 10
+          }
+        ]
+      }
+    },
+    {
+      "name": "partial-none-withheld",
+      "description": "Partly answered: pain 2 and nausea 1, the rest unrated. 3 so far would be None, so no band is given.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": "female",
+          "nhsOrMrnNumber": "",
+          "preferredLanguage": "English",
+          "ethnicity": "",
+          "reporterRole": "patient",
+          "reporterName": "",
+          "assessmentDate": "",
+          "assessmentSetting": "outpatient-clinic"
+        },
+        "primaryDiagnosisPrognosis": {
+          "primaryDiagnosis": "Metastatic breast cancer",
+          "secondaryDiagnoses": "",
+          "dateOfDiagnosis": "",
+          "stageOrSeverity": "Stage IV",
+          "diseaseProgressing": "no",
+          "prognosisHorizon": "months-to-years",
+          "surpriseQuestion": "no",
+          "prognosticIndicators": "",
+          "relevantTreatmentHistory": "On endocrine therapy"
+        },
+        "esasrSymptoms": {
+          "pain": 2,
+          "tiredness": null,
+          "drowsiness": null,
+          "nausea": 1,
+          "lackOfAppetite": null,
+          "shortnessOfBreath": null,
+          "depression": null,
+          "anxiety": null,
+          "wellbeing": null,
+          "other": null,
+          "otherLabel": "",
+          "symptomNotes": ""
+        },
+        "performanceStatus": {
+          "ppsScore": null,
+          "akpsScore": null,
+          "ecogScore": null,
+          "mobilityNotes": "",
+          "activityLevel": "",
+          "bedBound": "",
+          "requiresAssistanceWithAdls": "",
+          "adlNotes": ""
+        },
+        "goalsOfCareACP": {
+          "patientPrioritiesAndWishes": "",
+          "preferredPlaceOfCare": "",
+          "preferredPlaceOfDeath": "",
+          "respectFormCompleted": "",
+          "respectFormDate": "",
+          "adrtCompleted": "",
+          "adrtDate": "",
+          "lpaHealthAndWelfare": "",
+          "lpaName": "",
+          "dnacprDocumented": "",
+          "dnacprDate": "",
+          "ceilingOfTreatmentDiscussed": "",
+          "ceilingOfTreatmentNotes": ""
+        },
+        "medicationsSymptomControl": {
+          "regularMedications": [],
+          "asNeededMedications": [],
+          "syringeDriverInUse": "no",
+          "syringeDriverDetails": "",
+          "anticipatoryMedsPrescribed": "no",
+          "anticipatoryMedsNotes": "",
+          "symptomControlOverall": "good",
+          "barriersToControl": "",
+          "planNotes": ""
+        },
+        "psychosocialSpiritualConcerns": {
+          "moodConcerns": "no",
+          "moodNotes": "",
+          "anxietyConcerns": "no",
+          "anxietyNotes": "",
+          "existentialDistress": "no",
+          "existentialNotes": "",
+          "spiritualSupportRequested": "no",
+          "faithOrBelief": "",
+          "chaplaincyNotes": "",
+          "unresolvedConcerns": "no",
+          "unresolvedNotes": ""
+        },
+        "carerFamilySupport": {
+          "primaryCarerName": "",
+          "primaryCarerRelationship": "",
+          "carerLivesWithPatient": "",
+          "carerStrainReported": "",
+          "carerStrainLevel": "",
+          "carerStrainNotes": "",
+          "respiteRequired": "",
+          "respiteNotes": "",
+          "childrenInHousehold": "",
+          "childrenSupportNotes": "",
+          "bereavementRiskIdentified": "",
+          "bereavementNotes": ""
+        },
+        "multidisciplinaryPlan": {
+          "specialistPalliativeCareInvolved": "yes",
+          "communityNursingInvolved": "no",
+          "hospiceReferralMade": "no",
+          "socialWorkReferralMade": "no",
+          "occupationalTherapyReferralMade": "no",
+          "physiotherapyReferralMade": "no",
+          "dieticianReferralMade": "no",
+          "chaplaincyReferralMade": "no",
+          "psychologyReferralMade": "no",
+          "otherReferrals": "",
+          "reviewInterval": "4-weeks",
+          "keyWorkerName": "",
+          "planSummary": "Continue current management, routine review"
+        }
+      },
+      "expected": {
+        "esasTotal": null,
+        "partialTotal": 3,
+        "severityBand": "",
+        "provisional": false,
+        "answeredCount": 2,
+        "firedRules": [
+          {
+            "id": "PALL-ESAS-001",
+            "category": "Pain",
+            "description": "Pain intensity (ESAS-r 0-10).",
+            "score": 2
+          },
+          {
+            "id": "PALL-ESAS-004",
+            "category": "Nausea",
+            "description": "Nausea (ESAS-r 0-10).",
+            "score": 1
+          }
+        ],
+        "individualFlags": [],
+        "additionalFlags": [
+          {
+            "id": "FLAG-PALL-ANTICIPATORY",
+            "category": "Medications",
+            "message": "Anticipatory medications not prescribed — ensure end-of-life prescribing is in place.",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-PALL-INCOMPLETE",
+            "category": "Incomplete",
+            "message": "ESAS-r is incomplete — not rated: Tiredness (lack of energy), Drowsiness (feeling sleepy), Lack of appetite, Shortness of breath, Depression (feeling sad), Anxiety (feeling nervous), Wellbeing (how you feel overall).",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-PALL-MILD-pain",
+            "category": "Symptom Control",
+            "message": "Mild pain (ESAS-r 2/10) — monitor and reassess at next review.",
+            "priority": "low"
+          },
+          {
+            "id": "FLAG-PALL-MILD-nausea",
+            "category": "Symptom Control",
+            "message": "Mild nausea (ESAS-r 1/10) — monitor and reassess at next review.",
+            "priority": "low"
+          }
+        ]
+      }
+    },
+    {
+      "name": "partial-severe-pain-at-least-mild",
+      "description": "Partly answered: pain 9 and tiredness 4, the rest unrated. 13 so far is at least Mild, and the severe pain is flagged at once.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": "female",
+          "nhsOrMrnNumber": "",
+          "preferredLanguage": "English",
+          "ethnicity": "",
+          "reporterRole": "patient",
+          "reporterName": "",
+          "assessmentDate": "",
+          "assessmentSetting": "outpatient-clinic"
+        },
+        "primaryDiagnosisPrognosis": {
+          "primaryDiagnosis": "Metastatic breast cancer",
+          "secondaryDiagnoses": "",
+          "dateOfDiagnosis": "",
+          "stageOrSeverity": "Stage IV",
+          "diseaseProgressing": "no",
+          "prognosisHorizon": "months-to-years",
+          "surpriseQuestion": "no",
+          "prognosticIndicators": "",
+          "relevantTreatmentHistory": "On endocrine therapy"
+        },
+        "esasrSymptoms": {
+          "pain": 9,
+          "tiredness": 4,
+          "drowsiness": null,
+          "nausea": null,
+          "lackOfAppetite": null,
+          "shortnessOfBreath": null,
+          "depression": null,
+          "anxiety": null,
+          "wellbeing": null,
+          "other": null,
+          "otherLabel": "",
+          "symptomNotes": ""
+        },
+        "performanceStatus": {
+          "ppsScore": null,
+          "akpsScore": null,
+          "ecogScore": null,
+          "mobilityNotes": "",
+          "activityLevel": "",
+          "bedBound": "",
+          "requiresAssistanceWithAdls": "",
+          "adlNotes": ""
+        },
+        "goalsOfCareACP": {
+          "patientPrioritiesAndWishes": "",
+          "preferredPlaceOfCare": "",
+          "preferredPlaceOfDeath": "",
+          "respectFormCompleted": "",
+          "respectFormDate": "",
+          "adrtCompleted": "",
+          "adrtDate": "",
+          "lpaHealthAndWelfare": "",
+          "lpaName": "",
+          "dnacprDocumented": "",
+          "dnacprDate": "",
+          "ceilingOfTreatmentDiscussed": "",
+          "ceilingOfTreatmentNotes": ""
+        },
+        "medicationsSymptomControl": {
+          "regularMedications": [],
+          "asNeededMedications": [],
+          "syringeDriverInUse": "no",
+          "syringeDriverDetails": "",
+          "anticipatoryMedsPrescribed": "no",
+          "anticipatoryMedsNotes": "",
+          "symptomControlOverall": "good",
+          "barriersToControl": "",
+          "planNotes": ""
+        },
+        "psychosocialSpiritualConcerns": {
+          "moodConcerns": "no",
+          "moodNotes": "",
+          "anxietyConcerns": "no",
+          "anxietyNotes": "",
+          "existentialDistress": "no",
+          "existentialNotes": "",
+          "spiritualSupportRequested": "no",
+          "faithOrBelief": "",
+          "chaplaincyNotes": "",
+          "unresolvedConcerns": "no",
+          "unresolvedNotes": ""
+        },
+        "carerFamilySupport": {
+          "primaryCarerName": "",
+          "primaryCarerRelationship": "",
+          "carerLivesWithPatient": "",
+          "carerStrainReported": "",
+          "carerStrainLevel": "",
+          "carerStrainNotes": "",
+          "respiteRequired": "",
+          "respiteNotes": "",
+          "childrenInHousehold": "",
+          "childrenSupportNotes": "",
+          "bereavementRiskIdentified": "",
+          "bereavementNotes": ""
+        },
+        "multidisciplinaryPlan": {
+          "specialistPalliativeCareInvolved": "yes",
+          "communityNursingInvolved": "no",
+          "hospiceReferralMade": "no",
+          "socialWorkReferralMade": "no",
+          "occupationalTherapyReferralMade": "no",
+          "physiotherapyReferralMade": "no",
+          "dieticianReferralMade": "no",
+          "chaplaincyReferralMade": "no",
+          "psychologyReferralMade": "no",
+          "otherReferrals": "",
+          "reviewInterval": "4-weeks",
+          "keyWorkerName": "",
+          "planSummary": "Continue current management, routine review"
+        }
+      },
+      "expected": {
+        "esasTotal": null,
+        "partialTotal": 13,
+        "severityBand": "mild",
+        "provisional": true,
+        "answeredCount": 2,
+        "firedRules": [
+          {
+            "id": "PALL-ESAS-001",
+            "category": "Pain",
+            "description": "Pain intensity (ESAS-r 0-10).",
+            "score": 9
+          },
+          {
+            "id": "PALL-ESAS-002",
+            "category": "Tiredness",
+            "description": "Tiredness / lack of energy (ESAS-r 0-10).",
+            "score": 4
+          },
+          {
+            "id": "PALL-ANC-001",
+            "category": "Uncontrolled Severe Symptom",
+            "description": "At least one ESAS-r symptom is severe (>= 7).",
+            "score": 9
+          }
+        ],
+        "individualFlags": [
+          {
+            "symptomKey": "pain",
+            "symptomLabel": "Pain",
+            "score": 9
           }
         ]
       }

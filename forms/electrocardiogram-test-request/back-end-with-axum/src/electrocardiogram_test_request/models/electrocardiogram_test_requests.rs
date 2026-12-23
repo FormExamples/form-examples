@@ -38,6 +38,7 @@ pub struct Model {
     pub notes: String,
     pub patient_id: Uuid,
     pub clinician_id: Uuid,
+    pub screen_complete: bool,
 }
 
 impl Model {

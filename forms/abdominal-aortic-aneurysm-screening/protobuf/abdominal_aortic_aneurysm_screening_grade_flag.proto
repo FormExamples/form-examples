@@ -12,7 +12,8 @@ enum AbdominalAorticAneurysmScreeningGradeFlagCategoryEnum {
   CATEGORY_RAPID_GROWTH = 3;  // rapid-growth
   CATEGORY_NON_VISUALISED = 4;  // non-visualised
   CATEGORY_INCOMPLETE = 5;  // incomplete
-  CATEGORY_OTHER = 6;  // other
+  CATEGORY_INCOMPLETE_ASSESSMENT = 6;  // incomplete-assessment
+  CATEGORY_OTHER = 7;  // other
 }
 
 enum AbdominalAorticAneurysmScreeningGradeFlagPriorityEnum {

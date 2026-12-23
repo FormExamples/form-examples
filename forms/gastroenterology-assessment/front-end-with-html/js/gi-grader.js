@@ -1,4 +1,4 @@
-import { giRules } from './gi-rules.js';
+import { giRules, missingAnswers } from './gi-rules.js';
 import { severityLevelFromScore } from './types.js';
 
 // Pure GI grader. Evaluates all GI scoring rules against patient data and
@@ -13,7 +13,7 @@ import { severityLevelFromScore } from './types.js';
 
 /**
  * @param {AssessmentData} data
- * @returns {{ severityScore: number, severityLevel: SeverityLevel, firedRules: FiredRule[] }}
+ * @returns {{ severityScore: number | null, partialScore: number, severityLevel: SeverityLevel | '', provisional: boolean, firedRules: FiredRule[] }}
  */
 function calculateGISeverity(data) {
   /** @type {FiredRule[]} */
@@ -35,10 +35,21 @@ function calculateGISeverity(data) {
     }
   }
 
-  const severityScore = firedRules.reduce((sum, r) => sum + r.points, 0);
-  const severityLevel = severityLevelFromScore(severityScore);
+  const partialScore = firedRules.reduce((sum, r) => sum + r.points, 0);
+  const level = severityLevelFromScore(partialScore);
 
-  return { severityScore, severityLevel, firedRules };
+  // A missing answer can only add points: very severe is final, mild to severe are
+  // minimums, and minimal is withheld.
+  const complete = missingAnswers(data).length === 0;
+  const severityLevel = !complete && level === 'minimal' ? '' : level;
+
+  return {
+    severityScore: complete ? partialScore : null,
+    partialScore,
+    severityLevel,
+    provisional: !complete && severityLevel !== '' && severityLevel !== 'very-severe',
+    firedRules
+  };
 }
 
 export { calculateGISeverity };

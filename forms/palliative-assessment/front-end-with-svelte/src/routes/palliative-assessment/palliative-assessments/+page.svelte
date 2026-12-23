@@ -46,14 +46,15 @@
     {
       id: 'esasTotal',
       header: 'ESAS-r total',
-      sortable: true
+      sortable: true,
+      emptyValue: 'Incomplete'
     },
 
     {
       id: 'severityBand',
       header: 'Severity',
       sortable: true,
-      format: fmt((v: string) => severityBandLabel(v as SeverityBand))
+      format: (v: unknown) => severityBandLabel(String(v ?? '') as SeverityBand)
     },
     {
       id: 'ppsScore',

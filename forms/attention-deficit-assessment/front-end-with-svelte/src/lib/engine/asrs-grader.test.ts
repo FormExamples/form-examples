@@ -103,7 +103,7 @@ describe('ASRS Grading Engine', () => {
     expect(result.partAScreenerPositive).toBe(false);
   });
 
-  it('returns possible classification for moderate scores', () => {
+  it('stays negative with three shaded answers', () => {
     const data = createHealthyPatient();
     // Set inattentive items to Sometimes (2) each = 6 for Part A Q1-3
     data.asrsPartA.focusDifficulty = 2;
@@ -122,12 +122,10 @@ describe('ASRS Grading Engine', () => {
 
     const result = calculateASRS(data);
     expect(result.asrsTotal).toBe(21);
-    // Not enough for partA screener positive (only 3 in shaded range)
-    // Not enough total for 'possible' threshold (24) either
     expect(result.classification).toBe('unlikely');
   });
 
-  it('returns likely classification for Part A screener positive + elevated total', () => {
+  it('returns a positive screen with six shaded answers', () => {
     const data = createHealthyPatient();
     // Part A: all items elevated
     data.asrsPartA.focusDifficulty = 3;
@@ -147,10 +145,10 @@ describe('ASRS Grading Engine', () => {
     const result = calculateASRS(data);
     expect(result.partAScreenerPositive).toBe(true);
     expect(result.asrsTotal).toBe(28);
-    expect(result.classification).toBe('likely');
+    expect(result.classification).toBe('highly-consistent');
   });
 
-  it('returns highly-likely classification for very high scores', () => {
+  it('returns a positive screen for very high scores', () => {
     const data = createHealthyPatient();
     // All Part A items very high
     data.asrsPartA.focusDifficulty = 4;
@@ -176,7 +174,7 @@ describe('ASRS Grading Engine', () => {
     const result = calculateASRS(data);
     expect(result.partAScreenerPositive).toBe(true);
     expect(result.asrsTotal).toBeGreaterThanOrEqual(46);
-    expect(result.classification).toBe('highly-likely');
+    expect(result.classification).toBe('highly-consistent');
   });
 
   it('detects all rule IDs are unique', () => {
@@ -198,6 +196,49 @@ describe('ASRS Grading Engine', () => {
 
     const result = calculateASRS(data);
     expect(result.inattentiveSubscore).toBe(23);
+  });
+
+  it('counts avoiding tasks (item 4) as inattentive', () => {
+    const data = createHealthyPatient();
+    data.asrsPartA.avoidingTasks = 4;
+    const result = calculateASRS(data);
+    expect(result.inattentiveSubscore).toBe(4);
+    expect(result.hyperactiveImpulsiveSubscore).toBe(0);
+  });
+
+  it('does not turn a high total into a positive screen', () => {
+    const data = createHealthyPatient();
+    for (const key of Object.keys(data.asrsPartB) as (keyof typeof data.asrsPartB)[]) {
+      data.asrsPartB[key] = 4;
+    }
+    const result = calculateASRS(data);
+    expect(result.asrsTotal).toBe(48);
+    expect(result.classification).toBe('unlikely');
+  });
+
+  it('withholds a negative screen until Part A is complete', () => {
+    const data = createHealthyPatient();
+    data.asrsPartA.overlyActive = null;
+    const result = calculateASRS(data);
+    expect(result.classification).toBe('');
+    expect(result.partAScore).toBeNull();
+    expect(result.asrsTotal).toBeNull();
+    expect(result.partBScore).toBe(0);
+    expect(result.additionalFlags.map((f) => f.id)).toContain('FLAG-INCOMPLETE-001');
+  });
+
+  it('marks a positive screen provisional while Part A is incomplete', () => {
+    const data = createHealthyPatient();
+    Object.assign(data.asrsPartA, {
+      focusDifficulty: 2,
+      organizationDifficulty: 2,
+      rememberingDifficulty: 2,
+      avoidingTasks: 3,
+      fidgeting: null
+    });
+    const result = calculateASRS(data);
+    expect(result.classification).toBe('highly-consistent');
+    expect(result.provisional).toBe(true);
   });
 });
 

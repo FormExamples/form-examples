@@ -7,7 +7,7 @@ import type {
   FiredRule,
   GradingResult
 } from './types';
-import { plasticsRules } from './plastics-rules';
+import { plasticsRules, unansweredRiskItems } from './plastics-rules';
 import { detectAdditionalFlags } from './flagged-issues';
 
 /**
@@ -43,7 +43,10 @@ export function calculatePlasticsGrade(data: AssessmentData): GradingResult {
   const complexityScore = deriveComplexityScore(data);
 
   // Determine overall risk from worst fired rule grade and classifications
-  const overallRisk = deriveOverallRisk(firedRules, asaClass, woundClass, complexityScore);
+  const worst = deriveOverallRisk(firedRules, asaClass, woundClass, complexityScore);
+  const incomplete = unansweredRiskItems(data).length > 0;
+  const overallRisk: RiskLevel = incomplete && worst === 'low' ? '' : worst;
+  const provisional = incomplete && (worst === 'moderate' || worst === 'high');
 
   const additionalFlags = detectAdditionalFlags(data);
 
@@ -52,6 +55,7 @@ export function calculatePlasticsGrade(data: AssessmentData): GradingResult {
     woundClass,
     complexityScore,
     overallRisk,
+    provisional,
     firedRules,
     additionalFlags,
     timestamp: new Date().toISOString()

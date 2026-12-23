@@ -1,22 +1,13 @@
-import type { AssessmentData, EyeGrade, FiredRule, GradingResult, Status } from './types';
-import { classificationRules, deriveContext } from './diabetes-eye-rules';
+import type { AssessmentData, ClassificationRule, FiredRule, GradingResult, Status } from './types';
+import { classificationRules, deriveContext, gradingComplete } from './diabetes-eye-rules';
 import { detectFlaggedIssues } from './flagged-issues';
-
-/**
- * Completeness of one eye's grading: it must carry an R and an M grade, unless
- * it is explicitly marked ungradable.
- */
-export function eyeComplete(eye: EyeGrade): boolean {
-  if (eye.ungradable === 'yes') return true;
-  return eye.retinopathy !== '' && eye.maculopathy !== '';
-}
 
 /**
  * Completeness status: complete when both eyes have an R and M grade (or are
  * marked ungradable); otherwise incomplete.
  */
 export function computeStatus(d: AssessmentData): Status {
-  return eyeComplete(d.rightEye) && eyeComplete(d.leftEye) ? 'complete' : 'incomplete';
+  return gradingComplete(d) ? 'complete' : 'incomplete';
 }
 
 /**
@@ -37,12 +28,15 @@ export function computeStatus(d: AssessmentData): Status {
  *   worstRetinopathy == 'R1'                               -> routine-12-month     (12)
  *   worstRetinopathy == 'R0' && lowRiskEligible            -> routine-24-month     (24)
  *   otherwise (R0, not low-risk eligible)                  -> routine-12-month     (12)
+ * The routine outcomes need both eyes graded or marked ungradable; until then the
+ * pathway is '' and a pathway already reached is provisional.
  */
 export function calculateGrade(data: AssessmentData): GradingResult {
   const timestamp = new Date().toISOString();
   const ctx = deriveContext(data);
 
-  let winner = classificationRules[classificationRules.length - 1];
+  // No rule wins while a grade is missing and nothing found so far needs action.
+  let winner: ClassificationRule | undefined;
   for (const rule of classificationRules) {
     try {
       if (rule.evaluate(ctx)) {
@@ -57,14 +51,20 @@ export function calculateGrade(data: AssessmentData): GradingResult {
 
   const status = computeStatus(data);
 
-  const firedRules: FiredRule[] = [
-    {
-      id: winner.id,
-      stage: winner.stage,
-      category: winner.category,
-      description: winner.description
-    }
-  ];
+  const firedRules: FiredRule[] = winner
+    ? [
+        {
+          id: winner.id,
+          stage: winner.stage,
+          category: winner.category,
+          description: winner.description
+        }
+      ]
+    : [];
+
+  const recallPathway = winner?.outcome ?? '';
+  const provisional =
+    status === 'incomplete' && recallPathway !== '' && recallPathway !== 'refer-hes-urgent';
 
   return {
     rightEyeGrade: data.rightEye,
@@ -72,9 +72,11 @@ export function calculateGrade(data: AssessmentData): GradingResult {
     worstRetinopathy: ctx.worstRetinopathy,
     worstMaculopathy: ctx.worstMaculopathy,
     anyUngradable: ctx.anyUngradable,
-    recallPathway: winner.outcome,
-    recallIntervalMonths: winner.intervalMonths,
-    referral: winner.referral,
+    recallPathway,
+    recallIntervalMonths: winner?.intervalMonths ?? null,
+    // A missing grade could still call for a referral.
+    referral: provisional && winner?.referral === 'none' ? '' : (winner?.referral ?? ''),
+    provisional,
     status,
     firedRules,
     flaggedIssues: detectFlaggedIssues(data, { status }),

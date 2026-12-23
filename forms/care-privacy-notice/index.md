@@ -7,8 +7,8 @@ Read-and-acknowledge privacy notice form based on the BMA GDPR template for GP p
 - **Instrument**: Completeness Validation
 - **Range**: Complete / Incomplete
 - **Categories**:
-  - Complete: Checkbox checked, name provided, date provided
-  - Incomplete: One or more required acknowledgment fields missing
+  - Complete: The notice names the practice (name and address) and its Data Protection Officer (name and contact details), and the patient has ticked the box and given a name and the date
+  - Incomplete: One or more of these is missing
 
 ## Steps
 

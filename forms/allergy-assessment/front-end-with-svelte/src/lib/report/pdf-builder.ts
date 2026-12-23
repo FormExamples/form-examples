@@ -1,5 +1,12 @@
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
-import { severityLabel, countAllergens, bmiCategory, calculateAge } from '#lib/engine/utils.js';
+import {
+  burdenText,
+  severityLabel,
+  severityText,
+  countAllergens,
+  bmiCategory,
+  calculateAge
+} from '#lib/engine/utils.js';
 
 /** Build the pdfmake document definition for an allergy assessment report. */
 export function buildPdfDocument(data: AssessmentData, result: GradingResult) {
@@ -9,9 +16,10 @@ export function buildPdfDocument(data: AssessmentData, result: GradingResult) {
   const content: unknown[] = [
     { text: 'Allergy Assessment Report', style: 'title' },
     {
-      text: `Overall severity: ${severityLabel(result.severityLevel)}  ·  Allergy burden score: ${result.allergyBurdenScore}`,
+      text: `Overall severity: ${severityText(result.severityLevel, result.provisional)}  ·  Allergy burden score: ${burdenText(result.allergyBurdenScore, result.missingItems)}`,
       style: 'subtitle'
     },
+    { text: severityLabel(result.severityLevel), margin: [0, 0, 0, 4] },
     { text: `Allergens recorded: ${countAllergens(data)}`, margin: [0, 0, 0, 8] },
     { text: 'Patient', style: 'h2' },
     {
@@ -31,7 +39,11 @@ export function buildPdfDocument(data: AssessmentData, result: GradingResult) {
   if (result.additionalFlags.length > 0) {
     content.push(
       { text: 'Flagged issues', style: 'h2' },
-      { ul: result.additionalFlags.map((f) => `${f.category}: ${f.message}`) }
+      {
+        ul: result.additionalFlags.map(
+          (f) => `[${f.priority.toUpperCase()}] ${f.category}: ${f.message}`
+        )
+      }
     );
   }
 
@@ -44,7 +56,11 @@ export function buildPdfDocument(data: AssessmentData, result: GradingResult) {
           widths: ['auto', 'auto', '*'],
           body: [
             ['Rule', 'Severity', 'Finding'],
-            ...result.firedRules.map((r) => [r.id, severityLabel(r.severityLevel), r.description])
+            ...result.firedRules.map((r) => [
+              r.id,
+              severityText(r.severityLevel, false),
+              r.description
+            ])
           ]
         }
       }

@@ -7,7 +7,8 @@ import {
   recommendationLabel,
   indicationLabel,
   specimenTypeLabel,
-  selectedTestsLabel
+  selectedTestsLabel,
+  atLeast
 } from '#lib/engine/utils.js';
 
 type Margin = [number, number, number, number];
@@ -78,7 +79,10 @@ export function buildPdfDocument(
           body: [
             [
               field('A. Appropriateness', appropriatenessLabel(result.appropriatenessBand)),
-              field('B. Preanalytical', preanalyticalLabel(result.preanalyticalBand))
+              field(
+                'B. Preanalytical',
+                atLeast(preanalyticalLabel(result.preanalyticalBand), result.provisional)
+              )
             ],
             [
               field('C. Request completeness', `${result.completenessPercent}%`),

@@ -9,7 +9,7 @@
  * PSQI sleep-quality category labels — match the strings emitted by the
  * scoring engine. Used both as filter values and as the badge label.
  *
- * @typedef {'Good sleep quality' | 'Poor sleep quality' | 'Sleep disorder likely' | 'Severe sleep disturbance'} SleepQuality
+ * @typedef {'Good sleep quality' | 'Poor sleep quality' | ''} SleepQuality
  */
 
 /**
@@ -22,7 +22,7 @@
  * @property {string} id                 - UUID of the assessment record
  * @property {string} nhsNumber          - NHS number, formatted "NNN NNN NNNN"
  * @property {string} patientName        - "Surname, Given" display name
- * @property {number} psqiScore          - PSQI total score, 0-21
+ * @property {number|null} psqiScore     - PSQI total score, 0-21; null when incomplete
  * @property {SleepQuality} sleepQuality - Sleep-quality category
  * @property {string} primaryConcern     - Free-text primary clinical concern
  * @property {boolean} snoringFlag       - True when snoring reported

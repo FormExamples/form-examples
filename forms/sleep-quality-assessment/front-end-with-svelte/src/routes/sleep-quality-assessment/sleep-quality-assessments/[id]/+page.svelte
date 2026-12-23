@@ -57,11 +57,10 @@
       document.querySelector('.error-summary')?.scrollIntoView({ behavior: 'smooth' });
       return;
     }
-    const { psqiScore, psqiCategoryLabel, firedRules } = calculatePSQI(assessment.data);
+    const { psqiCategoryLabel, ...grade } = calculatePSQI(assessment.data);
     assessment.result = {
-      psqiScore,
+      ...grade,
       psqiCategory: psqiCategoryLabel,
-      firedRules,
       additionalFlags: detectAdditionalFlags(assessment.data),
       timestamp: new Date().toISOString()
     };

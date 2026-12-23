@@ -14,7 +14,7 @@ import { present } from './utils';
 //
 //   gfrCategory(egfr)        -> G1 | G2 | G3a | G3b | G4 | G5 | null
 //   albuminuriaCategory(acr) -> A1 | A2 | A3 | null
-//   kdigoRiskZone(g, a)      -> low | moderate | high | very-high | null
+//   kdigoRiskZone(g, a)      -> { zone, provisional }
 //   selectBpTarget(data)     -> the applicable clinic BP target (mmHg)
 //   bloodPressureAtTarget    -> whether the recorded BP is below target
 //   isRapidDecline(data)     -> sustained eGFR decline check
@@ -64,46 +64,57 @@ const HEAT_MAP: Record<
 
 /**
  * KDIGO risk zone from the G-stage × albuminuria-stage heat-map (spec §4).
- * Null when either stage is null.
+ *
+ * With one stage missing, this is the least severe zone the other still allows,
+ * marked provisional. A low one is withheld (null), because the missing stage
+ * could raise it.
  */
-export function kdigoRiskZone(g: GfrCategory, a: AlbuminuriaCategory): KdigoRiskZone {
-  if (!g || !a) return null;
-  return HEAT_MAP[g][a];
+export function kdigoRiskZone(
+  g: GfrCategory,
+  a: AlbuminuriaCategory
+): { zone: KdigoRiskZone; provisional: boolean } {
+  if (!g && !a) return { zone: null, provisional: false };
+  const zone = HEAT_MAP[g || 'G1'][a || 'A1'];
+  if (g && a) return { zone, provisional: false };
+  return zone === 'low' ? { zone: null, provisional: false } : { zone, provisional: true };
 }
 
 /**
  * Select the applicable blood-pressure target (NICE NG203, spec §4).
  *
- * Target is 130/80 mmHg when ACR ≥ 70 mg/mmol or the patient has diabetes
- * (type 1 or type 2); otherwise 140/90 mmHg.
+ * Target is 130/80 mmHg when ACR ≥ 70 mg/mmol; otherwise 140/90 mmHg, with or
+ * without diabetes. Null until the ACR is recorded.
  */
-export function selectBpTarget(data: AssessmentData): { target: BpTarget; group: string } {
+export function selectBpTarget(data: AssessmentData): { target: BpTarget | null; group: string } {
   const acr = data.albuminuria.acr;
-  const diabetes =
-    data.patient.diabetesStatus === 'type1' || data.patient.diabetesStatus === 'type2';
-  const acrHigh = present(acr) && acr >= 70;
-
-  if (acrHigh || diabetes) {
-    return {
-      target: { systolic: 130, diastolic: 80 },
-      group: acrHigh ? 'ACR ≥ 70 mg/mmol' : 'Diabetes with CKD'
-    };
-  }
-  return {
-    target: { systolic: 140, diastolic: 90 },
-    group: 'No qualifying comorbidity'
-  };
+  if (!present(acr)) return { target: null, group: 'ACR not recorded' };
+  return acr >= 70
+    ? { target: { systolic: 130, diastolic: 80 }, group: 'ACR ≥ 70 mg/mmol' }
+    : { target: { systolic: 140, diastolic: 90 }, group: 'ACR below 70 mg/mmol' };
 }
 
 /**
- * Whether the recorded blood pressure is below the applicable target.
- * Null when either reading is missing.
+ * Whether the recorded blood pressure is below the applicable target. One
+ * reading at or above it is enough for "no". With no ACR, both possible targets
+ * are tried. Null when the answer still depends on what is missing.
  */
-export function bloodPressureAtTarget(data: AssessmentData, target: BpTarget): boolean | null {
+export function bloodPressureAtTarget(
+  data: AssessmentData,
+  target: BpTarget | null
+): boolean | null {
   const s = data.bloodPressure.systolicBloodPressure;
   const d = data.bloodPressure.diastolicBloodPressure;
-  if (!present(s) || !present(d)) return null;
-  return s < target.systolic && d < target.diastolic;
+  const targets = target
+    ? [target]
+    : [
+        { systolic: 130, diastolic: 80 },
+        { systolic: 140, diastolic: 90 }
+      ];
+  const results = targets.map((t) => {
+    if ((present(s) && s >= t.systolic) || (present(d) && d >= t.diastolic)) return false;
+    return present(s) && present(d) ? true : null;
+  });
+  return results.every((r) => r === results[0]) ? results[0] : null;
 }
 
 /** Years between two ISO date strings, or null when either is unparseable. */
@@ -119,7 +130,8 @@ function yearsBetween(fromIso: string, toIso: string): number | null {
 /**
  * Rapid eGFR decline (spec §4). True when current and previous eGFR are both
  * present and either:
- *   - a fall of ≥ 25 % from the previous value AND a change in G-stage, or
+ *   - a fall of ≥ 25 % from the previous value AND a change in G-stage within
+ *     12 months (or over an unknown interval), or
  *   - an annualised fall of ≥ 15 mL/min/1.73 m² between the two sample dates
  *     (when both dates are present and span > 0 years; otherwise the raw fall
  *     between the two values is used).
@@ -132,11 +144,14 @@ export function isRapidDecline(data: AssessmentData): boolean {
   const drop = prev - cur;
   if (drop <= 0) return false;
 
+  const years = yearsBetween(data.renal.previousEgfrDate, data.renal.egfrSampleDate);
+  // 366 days, so that two samples on the same date a year apart always count.
+  const within12Months = years === null || years <= 0 || years <= 366 / 365.25;
+
   const percentDrop = drop / prev;
   const stageChanged = gfrCategory(cur) !== gfrCategory(prev);
-  if (percentDrop >= 0.25 && stageChanged) return true;
+  if (percentDrop >= 0.25 && stageChanged && within12Months) return true;
 
-  const years = yearsBetween(data.renal.previousEgfrDate, data.renal.egfrSampleDate);
   const annualisedDrop = years && years > 0 ? drop / years : drop;
   return annualisedDrop >= 15;
 }

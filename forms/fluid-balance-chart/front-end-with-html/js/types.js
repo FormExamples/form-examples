@@ -13,7 +13,7 @@
  * @typedef {'nurse' | 'doctor' | 'healthcare-assistant' | 'other' | ''} ClinicianRole
  * @typedef {'intake' | 'output' | ''} Direction
  * @typedef {'oral' | 'iv' | 'enteral' | 'blood-products' | 'other-intake' | 'urine' | 'drains' | 'vomit-ng' | 'stool' | 'insensible-other' | ''} Category
- * @typedef {'balanced' | 'positive' | 'negative' | 'oliguria'} FluidStatus
+ * @typedef {'balanced' | 'positive' | 'negative' | 'oliguria' | ''} FluidStatus
  * @typedef {'high' | 'medium' | 'low'} Priority
  */
 
@@ -96,7 +96,8 @@
  * @property {number | null} urineOutputRateMlPerKgPerHour
  * @property {number} positiveThresholdMl
  * @property {number} negativeThresholdMl
- * @property {FluidStatus} fluidStatus
+ * @property {FluidStatus} fluidStatus - '' while the chart is too incomplete
+ * @property {boolean} provisional - the status was given for an incomplete chart
  * @property {FiredRule[]} firedRules
  * @property {FlaggedIssue[]} flaggedIssues
  * @property {string} timestamp
@@ -197,8 +198,13 @@ function fluidStatusLabel(status) {
     case 'positive': return 'Positive';
     case 'negative': return 'Negative';
     case 'oliguria': return 'Oliguria';
-    default: return '';
+    default: return 'Incomplete';
   }
+}
+
+/** The status as shown, marked when more recording could change it. */
+function fluidStatusText(status, provisional) {
+  return `${fluidStatusLabel(status)}${provisional ? ' (provisional)' : ''}`;
 }
 
 /** CSS class hint for the fluid-status badge (reuses the shared risk palette). */
@@ -222,4 +228,4 @@ function priorityLabel(priority) {
   }
 }
 
-export { DEFAULT_CHART_PERIOD_HOURS, INTAKE_CATEGORIES, OUTPUT_CATEGORIES, emptyEntry, emptyChart, clinicianRoleLabel, directionLabel, categoryLabel, fluidStatusLabel, fluidStatusClass, priorityLabel };
+export { DEFAULT_CHART_PERIOD_HOURS, INTAKE_CATEGORIES, OUTPUT_CATEGORIES, emptyEntry, emptyChart, clinicianRoleLabel, directionLabel, categoryLabel, fluidStatusLabel, fluidStatusText, fluidStatusClass, priorityLabel };

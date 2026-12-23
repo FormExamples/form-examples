@@ -20,6 +20,7 @@ function completeRoutine(): BiopsyRequestData {
   d.indication.clinicalQuestion = 'Characterise a pigmented skin lesion.';
   d.lesion.lesionDescription = '8 mm pigmented lesion on the forearm.';
   d.triage.urgency = 'routine';
+  d.bleeding.screenComplete = true;
   return d;
 }
 
@@ -98,8 +99,9 @@ describe('Biopsy four-axis grader', () => {
 });
 
 describe('Axis sub-scorers', () => {
-  it('returns a provisional band when indication or site is unset', () => {
-    expect(scoreAppropriateness('', '').band).toBe('may-be-appropriate');
+  it('does not score appropriateness when indication or site is unset', () => {
+    expect(scoreAppropriateness('', '').score).toBeNull();
+    expect(scoreAppropriateness('', '').band).toBe('');
     expect(scoreAppropriateness('suspected-malignancy', '').firedRule?.ruleId).toBe(
       'R-APPROP-UNSPECIFIED'
     );
@@ -137,5 +139,27 @@ describe('Safety flags', () => {
     const flags = detectFlags(d);
     const flag = flags.find((f) => f.category === 'immunosuppression');
     expect(flag?.priority).toBe('medium');
+  });
+});
+
+describe('unanswered questions', () => {
+  it('withholds the bleeding-risk band from a blank request', () => {
+    const g = calculateGrade(createDefaultRequest());
+    expect(g.bleedingRiskBand).toBe('');
+    expect(g.provisional).toBe(false);
+    expect(g.recommendation).not.toBe('accept');
+    expect(g.firedRules.some((r) => r.ruleId === 'R-BLEED-INCOMPLETE')).toBe(true);
+    expect(g.firedRules.some((r) => r.ruleId === 'R-BLEED-BASELINE')).toBe(false);
+    expect(g.appropriatenessScore).toBeNull();
+    expect(g.appropriatenessBand).toBe('');
+    expect(g.flags.some((f) => f.flagId === 'F-UNANSWERED-001')).toBe(true);
+  });
+
+  it('shows a raised band at once, marked provisional', () => {
+    const r = createDefaultRequest();
+    r.bleeding.takingAntiplatelet = true;
+    const g = calculateGrade(r);
+    expect(g.bleedingRiskBand).toBe('moderate');
+    expect(g.provisional).toBe(true);
   });
 });

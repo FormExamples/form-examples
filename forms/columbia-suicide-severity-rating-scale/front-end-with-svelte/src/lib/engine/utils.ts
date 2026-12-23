@@ -4,6 +4,7 @@ import type {
   BehaviourRecency,
   CareSetting,
   ClinicianRole,
+  GradingResult,
   IdeationTimeframe,
   Priority,
   RiskTier,
@@ -13,7 +14,7 @@ import type {
 } from './types';
 
 /** Risk-tier label for display. */
-export function riskTierLabel(tier: RiskTier): string {
+export function riskTierLabel(tier: RiskTier | ''): string {
   switch (tier) {
     case 'low':
       return 'Low risk';
@@ -22,15 +23,32 @@ export function riskTierLabel(tier: RiskTier): string {
     case 'high':
       return 'High risk';
     default:
-      return '';
+      return 'Incomplete';
   }
+}
+
+/** Risk tier of a grade, marked "At least" while an unanswered input could raise it. */
+export function riskTierDisplay(grade: Pick<GradingResult, 'riskTier' | 'provisional'>): string {
+  return `${grade.provisional ? 'At least: ' : ''}${riskTierLabel(grade.riskTier)}`;
+}
+
+/** One sentence on suicidal behaviour; null means the answer is not known. */
+export function behaviourSummary(
+  grade: Pick<GradingResult, 'suicidalBehaviourPresent' | 'recentBehaviour'>
+): string {
+  if (grade.suicidalBehaviourPresent === null) return 'Suicidal behaviour not fully answered.';
+  if (!grade.suicidalBehaviourPresent) return 'No suicidal behaviour recorded.';
+  if (grade.recentBehaviour === null) return 'Suicidal behaviour present, date not recorded.';
+  return grade.recentBehaviour
+    ? 'Suicidal behaviour present, within the past 3 months.'
+    : 'Suicidal behaviour present, more than 3 months ago / lifetime.';
 }
 
 /**
  * Lily-token colour utility classes for the risk-tier badge/banner.
  * high → error; moderate → warning; low → success.
  */
-export function riskTierColor(tier: RiskTier): string {
+export function riskTierColor(tier: RiskTier | ''): string {
   switch (tier) {
     case 'high':
       return 'bg-error text-error-content border-error';
@@ -44,7 +62,7 @@ export function riskTierColor(tier: RiskTier): string {
 }
 
 /** Five-point ideation-level label. */
-export function ideationLevelLabel(level: number): string {
+export function ideationLevelLabel(level: number | null): string {
   switch (level) {
     case 0:
       return 'Level 0 — no suicidal ideation reported';
@@ -59,7 +77,7 @@ export function ideationLevelLabel(level: number): string {
     case 5:
       return 'Level 5 — active ideation with specific plan and intent';
     default:
-      return '';
+      return 'Ideation level incomplete';
   }
 }
 

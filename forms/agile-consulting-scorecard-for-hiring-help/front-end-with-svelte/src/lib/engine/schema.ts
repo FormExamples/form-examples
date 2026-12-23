@@ -131,12 +131,20 @@ export const PrinciplesItemsSchema = z.object({
   p12: ChecklistItemSchema
 });
 
+export const SignOffSchema = z.object({
+  override: z.enum(['low', 'borderline', 'medium', 'high', '']).default(''),
+  overrideReason: z.string().default(''),
+  signedBy: z.string().default('')
+});
+
 export const AgileConsultingScorecardAssessmentSchema = z.object({
   organization: OrganizationMetadataSchema,
   respondent: RespondentMetadataSchema,
   assessment: AssessmentMetadataSchema,
   manifesto: ManifestoItemsSchema,
-  principles: PrinciplesItemsSchema
+  principles: PrinciplesItemsSchema,
+  // Files exported before the sign-off was recorded have none.
+  signoff: SignOffSchema.default({ override: '', overrideReason: '', signedBy: '' })
 });
 
 export type AgileConsultingScorecardAssessmentSchemaInput = z.input<

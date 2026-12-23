@@ -44,7 +44,8 @@
           "recentRespiratoryInfection": false,
           "recentMiOrEyeAbdominalSurgery": false,
           "suspectedActiveTuberculosis": false,
-          "haemoptysis": false
+          "haemoptysis": false,
+          "screenComplete": true
         },
         "triage": {
           "urgency": "routine",
@@ -57,6 +58,7 @@
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
         "contraindicationBand": "ok",
+        "provisional": false,
         "completenessPercent": 100,
         "triageTier": "routine",
         "targetTimeframe": "Within 4-6 weeks",
@@ -126,7 +128,8 @@
           "recentRespiratoryInfection": true,
           "recentMiOrEyeAbdominalSurgery": false,
           "suspectedActiveTuberculosis": false,
-          "haemoptysis": false
+          "haemoptysis": false,
+          "screenComplete": true
         },
         "triage": {
           "urgency": "routine",
@@ -139,6 +142,7 @@
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
         "contraindicationBand": "caution",
+        "provisional": false,
         "completenessPercent": 100,
         "triageTier": "urgent",
         "targetTimeframe": "Within 1-2 weeks",
@@ -216,7 +220,8 @@
           "recentRespiratoryInfection": false,
           "recentMiOrEyeAbdominalSurgery": false,
           "suspectedActiveTuberculosis": false,
-          "haemoptysis": true
+          "haemoptysis": true,
+          "screenComplete": true
         },
         "triage": {
           "urgency": "",
@@ -229,6 +234,7 @@
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
         "contraindicationBand": "contraindicated",
+        "provisional": false,
         "completenessPercent": 71,
         "triageTier": "urgent",
         "targetTimeframe": "Within 1-2 weeks",
@@ -286,6 +292,98 @@
             "priority": "medium",
             "description": "No specific clinical question recorded.",
             "suggestedAction": "Query the referrer for the specific question the test should answer."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-routine-suspected-asthma-spirometry-with-reversibility",
+      "description": "The same request as \"routine-suspected-asthma-spirometry-with-reversibility-complete\", but nobody has confirmed that the contraindication and infection-control questions were asked. An unanswered safety question is not a pass, so the contraindication band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer.",
+      "state": {
+        "clinician": {
+          "clinicianName": "Dr Priya Anand",
+          "clinicianRole": "gp",
+          "registrationBody": "GMC",
+          "registrationNumber": "7123456",
+          "requesterContact": "p.anand@example.nhs.uk",
+          "supervisingConsultant": "",
+          "siteName": "Riverbank Medical Practice",
+          "referralDate": "2026-08-20"
+        },
+        "patient": {
+          "firstName": "Harold",
+          "lastName": "Fenwick",
+          "dateOfBirth": "1985-03-14",
+          "nhsNumber": "943 476 5922",
+          "heightCm": 178,
+          "weightKg": 82
+        },
+        "request": {
+          "testType": "spirometry-with-reversibility",
+          "primaryIndication": "suspected-asthma",
+          "clinicalQuestion": "Episodic wheeze and nocturnal cough for 6 months — assess for reversible airflow obstruction.",
+          "relevantHistory": "No previous respiratory diagnosis. Trial of salbutamol partially helpful."
+        },
+        "symptoms": {
+          "breathlessness": false,
+          "cough": true,
+          "wheeze": true
+        },
+        "background": {
+          "smokingStatus": "never",
+          "currentInhalers": "Salbutamol PRN"
+        },
+        "safety": {
+          "recentRespiratoryInfection": false,
+          "recentMiOrEyeAbdominalSurgery": false,
+          "suspectedActiveTuberculosis": false,
+          "haemoptysis": false,
+          "screenComplete": false
+        },
+        "triage": {
+          "urgency": "routine",
+          "requestedByDate": "2026-09-20",
+          "setting": "outpatient",
+          "notes": "Withhold bronchodilators for 6 hours before the test per protocol."
+        }
+      },
+      "expected": {
+        "appropriatenessScore": 8,
+        "appropriatenessBand": "usually-appropriate",
+        "contraindicationBand": "",
+        "provisional": false,
+        "completenessPercent": 100,
+        "triageTier": "routine",
+        "targetTimeframe": "Within 4-6 weeks",
+        "recommendation": "query-referrer",
+        "recommendationLabel": "Query the referrer",
+        "firedRules": [
+          {
+            "ruleId": "R-APPROP-SUSPECTED-ASTHMA-IDEAL",
+            "axis": "appropriateness",
+            "category": "suspected-asthma",
+            "description": "Requested spirometry-with-reversibility test is the recommended first-line investigation for \"suspected-asthma\"."
+          },
+          {
+            "ruleId": "R-SAFETY-INCOMPLETE",
+            "axis": "safety",
+            "category": "unanswered",
+            "description": "Contraindication band withheld. Not answered: confirmation that the contraindication and infection-control questions were all asked."
+          },
+          {
+            "ruleId": "R-TRIAGE-REQUESTED",
+            "axis": "triage",
+            "category": "requested",
+            "description": "No escalation; triage follows the requested urgency (routine)."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-UNANSWERED-001",
+            "category": "other",
+            "priority": "high",
+            "description": "The contraindication band depends on questions not yet answered: confirmation that the contraindication and infection-control questions were all asked.",
+            "suggestedAction": "Answer these questions before the request is accepted."
           }
         ]
       }

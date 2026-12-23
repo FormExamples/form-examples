@@ -68,6 +68,7 @@
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
         "mriSafetyBand": "cleared",
+        "provisional": false,
         "contrastRenalFlag": "none",
         "completenessPercent": 100,
         "triageTier": "routine",
@@ -162,6 +163,7 @@
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
         "mriSafetyBand": "conditional",
+        "provisional": false,
         "contrastRenalFlag": "none",
         "completenessPercent": 100,
         "triageTier": "urgent",
@@ -180,6 +182,12 @@
             "axis": "safety",
             "category": "implant-screen",
             "description": "Metal implant or prosthesis present — confirm MR-conditional labelling and correct field strength."
+          },
+          {
+            "ruleId": "R-SAFETY-REFERRER-CONDITIONAL",
+            "axis": "safety",
+            "category": "implant-screen",
+            "description": "Referrer recorded the safety screen as conditional — confirm the conditions before booking."
           },
           {
             "ruleId": "R-TRIAGE-NEUROLOGICAL-DEFICIT",
@@ -264,7 +272,8 @@
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
         "mriSafetyBand": "contraindicated",
-        "contrastRenalFlag": "none",
+        "provisional": false,
+        "contrastRenalFlag": "",
         "completenessPercent": 74,
         "triageTier": "emergency",
         "targetTimeframe": "Same day / immediate",
@@ -322,6 +331,115 @@
             "priority": "medium",
             "description": "No specific clinical question recorded.",
             "suggestedAction": "Query the referrer for the specific question the scan should answer."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-routine-suspected-ms-brain",
+      "description": "The same request as \"routine-suspected-ms-brain-complete\", but the MRI safety screen status is left blank. An unanswered safety question is not a pass, so the MRI safety band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer.",
+      "state": {
+        "clinician": {
+          "clinicianName": "Dr Priya Anand",
+          "clinicianRole": "neurologist",
+          "registrationBody": "GMC",
+          "registrationNumber": "7123456",
+          "requesterContact": "p.anand@example.nhs.uk",
+          "supervisingConsultant": "",
+          "siteName": "St Aldhelm's Hospital Neurology",
+          "referralDate": "2026-08-20"
+        },
+        "patient": {
+          "firstName": "Harold",
+          "lastName": "Fenwick",
+          "dateOfBirth": "1991-03-14",
+          "nhsNumber": "943 476 5922",
+          "weightKg": 74,
+          "interpreterRequired": false
+        },
+        "request": {
+          "bodyRegion": "brain",
+          "primaryIndication": "suspected-ms",
+          "clinicalQuestion": "Optic neuritis and intermittent limb paraesthesia over 6 months — assess for demyelination.",
+          "relevantHistory": "No significant past medical history. No contraindications volunteered."
+        },
+        "contrast": {
+          "contrastRequired": "iv-gadolinium",
+          "egfr": 95,
+          "previousGadoliniumReaction": "none",
+          "pregnancyStatus": "not-pregnant"
+        },
+        "safety": {
+          "pacemakerOrIcd": false,
+          "cochlearImplant": false,
+          "aneurysmClip": false,
+          "metallicForeignBodyEye": false,
+          "shrapnelOrMetalFragments": false,
+          "programmableShunt": false,
+          "neurostimulator": false,
+          "metalImplantOrProsthesis": false,
+          "insulinPump": false,
+          "claustrophobia": false,
+          "mriSafetyStatus": ""
+        },
+        "priorImaging": {
+          "relevantPreviousImaging": "None."
+        },
+        "logistics": {
+          "weightVersusBoreLimit": "within-limit",
+          "setting": "outpatient",
+          "siteName": "St Aldhelm's Hospital Imaging"
+        },
+        "triage": {
+          "urgency": "routine",
+          "requestedByDate": "2026-10-01",
+          "notes": "Patient not claustrophobic; standard bore scanner suitable."
+        }
+      },
+      "expected": {
+        "appropriatenessScore": 8,
+        "appropriatenessBand": "usually-appropriate",
+        "mriSafetyBand": "",
+        "provisional": false,
+        "contrastRenalFlag": "none",
+        "completenessPercent": 84,
+        "triageTier": "routine",
+        "targetTimeframe": "Within 4-6 weeks",
+        "recommendation": "query-referrer",
+        "recommendationLabel": "Query the referrer",
+        "firedRules": [
+          {
+            "ruleId": "R-APPROP-SUSPECTED-MS-IDEAL",
+            "axis": "appropriateness",
+            "category": "suspected-ms",
+            "description": "MRI of the brain is the recommended examination for \"suspected-ms\"."
+          },
+          {
+            "ruleId": "R-SAFETY-INCOMPLETE",
+            "axis": "safety",
+            "category": "unanswered",
+            "description": "MRI safety band withheld. Not answered: MRI safety screen status."
+          },
+          {
+            "ruleId": "R-COMPLETE-SAFETY-SCREEN",
+            "axis": "completeness",
+            "category": "missing-field",
+            "description": "Missing MRI safety screen status."
+          },
+          {
+            "ruleId": "R-TRIAGE-REQUESTED",
+            "axis": "triage",
+            "category": "requested",
+            "description": "No escalation; triage follows the requested urgency (routine)."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-MISSING-SAFETY-SCREEN-001",
+            "category": "missing-safety-screen",
+            "priority": "high",
+            "description": "No preliminary MRI safety screen status recorded.",
+            "suggestedAction": "Complete the MRI safety screen before the request is vetted."
           }
         ]
       }

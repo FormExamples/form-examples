@@ -28,7 +28,7 @@
   import Step15Summary from '#lib/components/steps/Step15Summary.svelte';
 
   import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
-  import { CANDIDACY_LABELS, OKS_CATEGORY_LABELS } from '#lib/engine/grader.js';
+  import { CANDIDACY_LABELS, oksCategoryText, oksTotalText } from '#lib/engine/grader.js';
   import { evaluationStore } from '#lib/stores/evaluation.svelte.js';
 
   const id = $derived(page.params.id ?? 'new');
@@ -206,7 +206,7 @@
         Recomputed as you type. Submit to produce the signed report.
       </p>
 
-      {#if result.oksTotal > 0 && result.finalCandidacy !== result.computedCandidacy}
+      {#if result.finalCandidacy !== result.computedCandidacy}
         <Alert type="warning" class="mt-3">
           Clinician override in effect: computed candidacy was
           {CANDIDACY_LABELS[result.computedCandidacy]}.
@@ -217,7 +217,7 @@
         <div class="flex justify-between gap-4">
           <dt class="text-base-content/70">Oxford Knee Score</dt>
           <dd class="font-semibold">
-            {result.oksTotal} / 48 — {OKS_CATEGORY_LABELS[result.computedOksCategory]}
+            {oksTotalText(result)} — {oksCategoryText(result)}
           </dd>
         </div>
         <div class="flex justify-between gap-4">

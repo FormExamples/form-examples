@@ -16,7 +16,7 @@ import type { AssessmentData, FlaggedIssue } from './types';
  */
 export function detectFlaggedIssues(
   data: AssessmentData,
-  grade: { totalScore: number; scoreVariant: string }
+  grade: { totalScore: number | null; scoreVariant: string }
 ): FlaggedIssue[] {
   const flags: FlaggedIssue[] = [];
 
@@ -29,36 +29,50 @@ export function detectFlaggedIssues(
   const ageYears = data.age.ageYears;
   const spo2 = data.adjuncts.oxygenSaturation;
 
-  const totalScore = grade && typeof grade.totalScore === 'number' ? grade.totalScore : 0;
-  const variantLabel = grade && grade.scoreVariant === 'crb-65' ? 'CRB-65' : 'CURB-65';
+  const lowSys = sbp !== null && sbp < 90;
+  const lowDia = dbp !== null && dbp <= 60;
+  const missing: string[] = [];
+  if (confusionPresent === '') missing.push('confusion');
+  // Urea is only "missing" when it was meant to be measured but no value was
+  // entered; ureaMeasured === 'no' intentionally omits it (CRB-65 pathway).
+  if (ureaMeasured === '') {
+    missing.push('urea (measured?)');
+  } else if (ureaMeasured === 'yes' && ureaMmolL === null) {
+    missing.push('serum urea value');
+  }
+  if (rr === null) missing.push('respiratory rate');
+  if (!lowSys && !lowDia && (sbp === null || dbp === null)) missing.push('blood pressure');
+  if (ageYears === null) missing.push('age');
+
+  const totalScore = grade.totalScore;
+  const total = missing.length > 0 ? `at least ${totalScore}` : totalScore;
+  const variantLabel = grade.scoreVariant === 'crb-65' ? 'CRB-65' : 'CURB-65';
 
   // ─── High-severity admit (HIGH) ─────────────────────────────
-  if (totalScore >= 3) {
+  if (totalScore !== null && totalScore >= 3) {
     flags.push({
       id: 'F-HIGH-SEVERITY-ADMIT-001',
       category: 'high-severity-admit',
       priority: 'high',
-      description: `${variantLabel} score ${totalScore} — high mortality risk; manage as severe community-acquired pneumonia`,
+      description: `${variantLabel} score ${total} — high mortality risk; manage as severe community-acquired pneumonia`,
       suggestedAction:
         'Hospitalise and manage as severe CAP: senior review, blood cultures, oxygen, and empirical antibiotics per local policy.'
     });
   }
 
   // ─── Consider ICU / HDU (HIGH) ──────────────────────────────
-  if (totalScore >= 4) {
+  if (totalScore !== null && totalScore >= 4) {
     flags.push({
       id: 'F-CONSIDER-ICU-001',
       category: 'consider-icu',
       priority: 'high',
-      description: `${variantLabel} score ${totalScore} — very high mortality risk`,
+      description: `${variantLabel} score ${total} — very high mortality risk`,
       suggestedAction:
         'Assess for intensive-care / high-dependency admission and involve critical care early.'
     });
   }
 
   // ─── Hypotension (HIGH) ─────────────────────────────────────
-  const lowSys = sbp !== null && sbp < 90;
-  const lowDia = dbp !== null && dbp <= 60;
   if (lowSys || lowDia) {
     const parts: string[] = [];
     if (lowSys) parts.push(`systolic ${sbp} mmHg (< 90)`);
@@ -98,18 +112,6 @@ export function detectFlaggedIssues(
   }
 
   // ─── Incomplete criterion (LOW) ─────────────────────────────
-  const missing: string[] = [];
-  if (confusionPresent === '') missing.push('confusion');
-  // Urea is only "missing" when it was meant to be measured but no value was
-  // entered; ureaMeasured === 'no' intentionally omits it (CRB-65 pathway).
-  if (ureaMeasured === '') {
-    missing.push('urea (measured?)');
-  } else if (ureaMeasured === 'yes' && ureaMmolL === null) {
-    missing.push('serum urea value');
-  }
-  if (rr === null) missing.push('respiratory rate');
-  if (sbp === null && dbp === null) missing.push('blood pressure');
-  if (ageYears === null) missing.push('age');
   if (missing.length > 0) {
     flags.push({
       id: 'F-INCOMPLETE-CRITERION-001',

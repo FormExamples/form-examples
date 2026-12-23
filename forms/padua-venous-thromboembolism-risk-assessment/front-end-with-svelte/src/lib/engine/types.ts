@@ -9,8 +9,9 @@ export type ClinicianRole = 'doctor' | 'nurse' | 'pharmacist' | 'other' | '';
 export type CareSetting = 'acute-medical' | 'general-medical' | 'admissions-unit' | 'other' | '';
 export type Sex = 'female' | 'male' | 'intersex' | 'unknown' | '';
 export type YesNo = 'yes' | 'no' | '';
-export type RiskBand = 'low' | 'high';
-export type ProphylaxisRecommendation = 'pharmacological' | 'mechanical' | 'none';
+/** '' = withheld: not enough answers to rule out a higher band. */
+export type RiskBand = '' | 'low' | 'high';
+export type ProphylaxisRecommendation = '' | 'pharmacological' | 'mechanical' | 'none';
 export type Priority = 'high' | 'medium' | 'low';
 
 /** Step 1 — assessment context. */
@@ -131,8 +132,14 @@ export interface PaduaRule {
 export interface GradingResult {
   /** Per-factor contribution, keyed by factor name; 0 when the factor is absent. */
   factorPoints: Record<string, number>;
-  /** Total 0..20. */
-  paduaScore: number;
+  /** Total 0..20; null until all eleven factors are answered. */
+  paduaScore: number | null;
+  /** The total with every unanswered factor counted as 0. */
+  minimumScore: number;
+  /** All eleven factors are answered. */
+  complete: boolean;
+  /** Incomplete, but the answers so far already reach the high band. */
+  provisional: boolean;
   riskBand: RiskBand;
   prophylaxisRecommendation: ProphylaxisRecommendation;
   firedFactors: FiredFactor[];

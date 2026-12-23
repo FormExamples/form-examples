@@ -11,8 +11,10 @@
 //   3. redScore = true when any single parameter subscore == 3.
 //   4. riskBand = worst (max-severity) of the aggregate band (0 / 1-4 / 5-6 /
 //      >=7) and the red-score band (low-medium when redScore).
-//   5. Unanswered parameters contribute 0 to the sum but mark the grade
-//      incomplete; `flagged-issues.ts` raises a data-completeness flag separately.
+//   5. While a parameter is unrecorded, the sum is only the lowest total still
+//      possible. A low band is then withheld (riskBand '', aggregate null); a
+//      higher band already reached is given as provisional (complete false).
+//      `flagged-issues.ts` names the missing observations.
 
 import type { AssessmentData, RiskBand, Subscores, FiredRule, GradingResult } from './types';
 import {
@@ -28,6 +30,7 @@ import { detectFlaggedIssues } from './flagged-issues';
 
 // Severity ranking so we can take the worst of two bands.
 const BAND_SEVERITY: Record<RiskBand, number> = {
+  '': -1,
   low: 0,
   'low-medium': 1,
   medium: 2,
@@ -77,9 +80,16 @@ export function worstBand(a: RiskBand, b: RiskBand): RiskBand {
  */
 function response(
   band: RiskBand,
-  aggregate: number
+  aggregate: number | null
 ): { monitoringFrequency: string; recommendation: string } {
   switch (band) {
+    case '':
+      return {
+        monitoringFrequency: 'Incomplete',
+        recommendation:
+          'Record the missing observations and re-score. Do not use the partial ' +
+          'score to continue routine monitoring or to reduce it.'
+      };
     case 'high':
       return {
         monitoringFrequency: 'Continuous monitoring of vital signs',
@@ -111,7 +121,7 @@ function response(
         };
       }
       return {
-        monitoringFrequency: 'Minimum 4-6 hourly',
+        monitoringFrequency: 'Minimum 4–6 hourly',
         recommendation:
           'Registered nurse to assess the patient and decide whether to ' +
           'increase the monitoring frequency and/or escalate clinical care.'
@@ -125,9 +135,10 @@ function response(
  */
 function collectFiredRules(
   s: Subscores,
-  aggregate: number,
+  aggregate: number | null,
   redScore: boolean,
-  band: RiskBand
+  band: RiskBand,
+  complete: boolean
 ): FiredRule[] {
   const fired: FiredRule[] = [];
   const rows: [string, string, number | null, string][] = [
@@ -160,14 +171,16 @@ function collectFiredRules(
       description: 'A single parameter scored 3 (red score) — escalate to at least low-medium.'
     });
   }
-  fired.push({
-    id: 'R-AGGREGATE-01',
-    instrument: 'aggregate',
-    band,
-    points: aggregate,
-    category: 'aggregate',
-    description: `Aggregate NEWS2 total ${aggregate} — ${band} band.`
-  });
+  if (aggregate !== null) {
+    fired.push({
+      id: 'R-AGGREGATE-01',
+      instrument: 'aggregate',
+      band,
+      points: aggregate,
+      category: 'aggregate',
+      description: `Aggregate NEWS2 total ${complete ? '' : 'at least '}${aggregate} — ${band} band.`
+    });
+  }
   return fired;
 }
 
@@ -175,9 +188,9 @@ function collectFiredRules(
 export function gradeNews2(data: AssessmentData): GradingResult {
   const subscores = computeSubscores(data);
 
-  // Aggregate = sum of the six parameter subscores + oxygen weighting.
-  // Nulls (unrecorded) contribute 0 to the sum.
-  const aggregate =
+  // Sum of the recorded subscores. Every subscore is 0 or more, so while an
+  // observation is missing this is the lowest total still possible.
+  const lowestTotal =
     (subscores.respiratoryRate || 0) +
     (subscores.spo2 || 0) +
     (subscores.oxygen || 0) +
@@ -188,25 +201,20 @@ export function gradeNews2(data: AssessmentData): GradingResult {
 
   const redScore = RED_SCORE_KEYS.some((k) => subscores[k] === 3);
 
-  const aggBand = aggregateBand(aggregate);
-  const redBand: RiskBand = redScore ? 'low-medium' : 'low';
-  const riskBand = worstBand(aggBand, redBand);
+  const complete = Object.values(subscores).every((points) => points !== null);
+
+  const lowestBand = worstBand(aggregateBand(lowestTotal), redScore ? 'low-medium' : 'low');
+
+  // An unrecorded observation is not a normal one: the low band is given only
+  // for a full set. A band the recorded observations already reach is kept.
+  const withheld = !complete && lowestBand === 'low';
+  const riskBand: RiskBand = withheld ? '' : lowestBand;
+  const aggregate = withheld ? null : lowestTotal;
 
   const { monitoringFrequency, recommendation } = response(riskBand, aggregate);
 
-  // Complete when every scored parameter has a value (oxygen weighting is
-  // always defined; onOxygen '' scores 0 but counts as unanswered).
-  const complete =
-    subscores.respiratoryRate !== null &&
-    subscores.spo2 !== null &&
-    data.oxygenSupport.onOxygen !== '' &&
-    subscores.systolicBp !== null &&
-    subscores.pulse !== null &&
-    subscores.consciousness !== null &&
-    subscores.temperature !== null;
-
-  const firedRules = collectFiredRules(subscores, aggregate, redScore, riskBand);
-  const flaggedIssues = detectFlaggedIssues(data, { subscores, aggregate, redScore });
+  const firedRules = collectFiredRules(subscores, aggregate, redScore, riskBand, complete);
+  const flaggedIssues = detectFlaggedIssues(data, { subscores, aggregate, redScore, complete });
 
   return {
     subscores,

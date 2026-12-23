@@ -1,4 +1,5 @@
 import type {
+  GradingResult,
   AgeBand,
   CareSetting,
   ClinicianRole,
@@ -10,24 +11,40 @@ import type {
 } from './types';
 
 /** Risk-band label for display. */
-export function riskBandLabel(band: RiskBand | ''): string {
+export function riskBandLabel(band: RiskBand): string {
   switch (band) {
     case 'very-low':
       return 'Very low risk';
     case 'low-moderate':
-      return 'Low-moderate risk';
+      return 'Low–moderate risk';
     case 'high':
       return 'High risk';
     default:
-      return '';
+      return 'Incomplete';
   }
+}
+
+/** The total as shown: final, a lower limit, or not yet available. */
+export function scoreText(
+  grade: Pick<GradingResult, 'complete' | 'provisional' | 'gbsScore' | 'minimumScore'>
+): string {
+  if (grade.complete) return `${grade.gbsScore} of 23`;
+  return grade.provisional ? `At least ${grade.minimumScore} of 23` : 'No total yet';
+}
+
+/** The band as shown. One that unanswered items can still raise is "at least". */
+export function bandText(grade: Pick<GradingResult, 'provisional' | 'riskBand'>): string {
+  const label = riskBandLabel(grade.riskBand);
+  return grade.provisional && grade.riskBand !== 'high'
+    ? `At least ${label.charAt(0).toLowerCase()}${label.slice(1)}`
+    : label;
 }
 
 /**
  * Lily-token colour utility classes for the risk badge/banner.
  * very-low → success; low-moderate → warning; high → error.
  */
-export function riskBandColor(band: RiskBand | ''): string {
+export function riskBandColor(band: RiskBand): string {
   switch (band) {
     case 'very-low':
       return 'bg-success text-success-content border-success';
@@ -167,9 +184,4 @@ export function yesNoLabel(value: YesNo): string {
 /** Format a per-parameter point contribution as "N pt". */
 export function formatPoint(points: number): string {
   return `${points} pt`;
-}
-
-/** Format a Glasgow-Blatchford total, appending "(partial)" while incomplete. */
-export function formatScore(score: number, complete: boolean): string {
-  return `${score}${complete ? '' : ' (partial)'}`;
 }

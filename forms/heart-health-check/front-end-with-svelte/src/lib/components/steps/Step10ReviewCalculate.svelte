@@ -10,7 +10,7 @@
 </script>
 
 <Fieldset legend="Step 10 \u2014 Review and calculate">
-  <p class="hint">Clinician details and final review before risk calculation.</p>
+  <p class="hint">Clinician details and final review.</p>
 
   <div class="field-grid">
     <Field label="Clinician name" inputId="step-10-clinicianName">
@@ -40,10 +40,10 @@
     />
   </Field>
 
-  <Alert type="info" heading="Ready to calculate?">
+  <Alert type="info" heading="Ready to submit?">
     <p>
-      Click "Submit and view report" below to calculate the 10-year CVD risk, heart age, and review
-      any flagged issues.
+      Click "Submit and view report" below for the findings, the flagged issues, and any QRISK3
+      inputs still needed. This form does not calculate the 10-year risk or a heart age.
     </p>
   </Alert>
 </Fieldset>

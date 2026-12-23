@@ -41,22 +41,22 @@
   function validate(): boolean {
     const d = certificateStore.data;
     const found: { id: string; message: string }[] = [];
-    if (d.center.name.trim() === '') {
+    if (d.centreName.trim() === '') {
       found.push({ id: 'centreName', message: 'Centre name is required.' });
     }
-    if (d.clinician.name.trim() === '') {
+    if (d.clinicianName.trim() === '') {
       found.push({ id: 'clinicianName', message: 'Supervising clinician name is required.' });
     }
-    if (d.patient.surname.trim() === '') {
+    if (d.patientSurname.trim() === '') {
       found.push({ id: 'surname', message: 'Vaccinee surname is required.' });
     }
-    if (d.patient.birthDate === '') {
+    if (d.patientBirthDate === '') {
       found.push({ id: 'birthDate', message: 'Date of birth is required.' });
     }
-    if (d.entries[0]?.disease === '') {
+    if (d.entryDisease === '') {
       found.push({ id: 'disease', message: 'Disease is required.' });
     }
-    if (d.entries[0]?.vaccinationDate === '') {
+    if (d.entryVaccinationDate === '') {
       found.push({ id: 'vaccinationDate', message: 'Date of vaccination is required.' });
     }
     errors = found;
@@ -85,7 +85,8 @@
     {isNew ? 'New certificate' : `Certificate ${id}`}
   </h1>
   <p class="mt-1 text-sm text-base-content/70">
-    Complete the eight sections; the certificate is validated against rules VAL001–VAL012 on submit.
+    Complete the eight sections; the certificate is validated against the rules in the form
+    specification on submit.
   </p>
   <Progress label="Certificate sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
   <StepList label="Certificate sections" current={TOTAL_STEPS}>

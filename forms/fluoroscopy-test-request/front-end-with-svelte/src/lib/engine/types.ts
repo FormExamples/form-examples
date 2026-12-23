@@ -116,6 +116,8 @@ export interface SafetySection {
   contrastAllergy: boolean;
   aspirationRisk: boolean;
   diabetes: boolean;
+  /** Every question behind the safety band was asked; unticked ones do not apply. */
+  screenComplete: boolean;
   irMeRJustification: string;
 }
 
@@ -180,10 +182,12 @@ export interface Flag {
  */
 export interface GradingResult {
   // Axis A
-  appropriatenessScore: number;
+  appropriatenessScore: number | null;
   appropriatenessBand: AppropriatenessBand;
   // Axis B
   safetyBand: SafetyBand;
+  /** True while an unanswered question could still raise the band. */
+  provisional: boolean;
   radiationDoseBand: RadiationDoseBand;
   // Axis C
   completenessPercent: number;

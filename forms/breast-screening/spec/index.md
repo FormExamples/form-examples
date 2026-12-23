@@ -77,6 +77,8 @@ eligibilityStatus =
     || episodeType == 'higher-risk-surveillance' ? 'higher-risk-surveillance'
   : (ageYears != null && (ageYears < 50 || ageYears > 70)
        && episodeType == 'routine-recall')       ? 'outside-age-range'
+  : symptomatic, higherRiskSurveillance or episodeType unanswered,
+    or ageYears missing for a routine recall    ? ''   // shown as "Incomplete"
   :                                                'eligible'
 
 // screeningOutcome is derived from the reading outcome, then refined by the
@@ -98,13 +100,21 @@ elif readingOutcome == 'recall-for-assessment':
         screeningOutcome = 'urgent-breast-clinic';    outcomeBand = 'urgent'
 else:
     screeningOutcome = '';                            outcomeBand = 'incomplete'
+
+// A routine result is reassuring, so it waits for the required answers.
+if outcomeBand == 'routine' and a required answer is missing:
+    screeningOutcome = '';                            outcomeBand = 'incomplete'
 ```
 
 - The `readingOutcome` should be consistent with the double-read opinions and
   arbitration; a discrepancy between reads with `arbitrationOutcome == 'not-required'`
   raises a completeness flag.
-- A missing required input (views, image adequacy, reading outcome, or the
-  classification after a recall) leaves the outcome incomplete and raises a flag.
+- **Incomplete records.** Per [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md), an unanswered item is not a normal answer. The required
+  answers are the breast symptom, episode type, higher-risk surveillance, age (routine
+  recall only), consent, views taken, image adequacy, reading outcome and, once assessed
+  after a recall, the imaging classification. A reported symptom settles the pathway alone.
+  While one is missing, "eligible" and "routine recall" are withheld; every other outcome
+  is reported at once, with status "incomplete".
 
 ## 5. Flagged issues (red flags)
 
@@ -125,8 +135,7 @@ Emitted independently of the outcome, each with a priority:
 - **Outside eligible age range** (low) — routine episode with age < 50 or > 70:
   confirm eligibility / route to the correct pathway.
 - **Overdue** (low) — `lastScreenedDate` more than ≈ 36 months ago: recall due.
-- **Incomplete record** (low) — any required input missing: outcome cannot be
-  finalized.
+- **Incomplete record** (low) — any required answer missing: names the answers.
 
 ## 6. Inputs and outputs
 
@@ -139,7 +148,7 @@ fields default to `null`.
 ```ts
 {
   eligibilityStatus: 'eligible' | 'outside-age-range'
-    | 'higher-risk-surveillance' | 'symptomatic-referral';
+    | 'higher-risk-surveillance' | 'symptomatic-referral' | '';
   readingOutcome: 'normal-routine-recall' | 'technical-repeat'
     | 'recall-for-assessment' | '';
   imagingClassification: 1 | 2 | 3 | 4 | 5 | null;

@@ -55,7 +55,7 @@
     {
       id: 'appropriatenessBand',
       header: 'Appropriateness',
-      format: fmt((v: string) => appropriatenessLabel(v as never))
+      format: (v: unknown) => appropriatenessLabel((v ?? '') as never)
     },
     {
       id: 'triageTier',
@@ -74,7 +74,7 @@
       id: 'riskBand',
       header: 'Risk',
       sortable: true,
-      format: fmt((v: string) => riskBandLabel(v as never))
+      format: (v: unknown) => riskBandLabel((v ?? '') as never)
     },
     {
       id: 'recommendation',

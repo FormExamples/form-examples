@@ -1,6 +1,6 @@
 import { detectAdditionalFlags } from './flags.js';
 import { calculateCardioGrade } from './grader.js';
-import { bmiCategory, calculateAge, calculateBMI, ccsClassLabel, emptyAssessment, estimateMETs, nyhaClassLabel, riskLevelClass, riskLevelLabel } from './types.js';
+import { bmiCategory, calculateAge, calculateBMI, ccsClassLabel, emptyAssessment, estimateMETs, nyhaClassLabel, riskLevelClass, riskText } from './types.js';
 
 // Cardiology Assessment - patient wizard (vanilla JavaScript, no build).
 //
@@ -1254,7 +1254,6 @@ function updateProgress() {
 
 function priorityClass(priority) {
   switch (priority) {
-    case 'urgent': return 'flag-urgent';
     case 'high': return 'flag-high';
     case 'medium': return 'flag-medium';
     case 'low': return 'flag-low';
@@ -1268,7 +1267,7 @@ function renderReport() {
   if (!out) return;
 
   const {
-    ccsClass, nyhaClass, overallRisk,
+    ccsClass, nyhaClass, overallRisk, complete, provisional,
     firedRules, additionalFlags, timestamp
   } = lastResult;
 
@@ -1311,6 +1310,14 @@ function renderReport() {
       </table>
     `;
 
+  const riskNote = complete
+    ? ''
+    : overallRisk === ''
+      ? '<p>Not available until every item that could raise the risk is answered; see the flagged issues.</p>'
+      : provisional && overallRisk !== 'critical'
+        ? '<p>Some items are unanswered, so the risk may be higher.</p>'
+        : '';
+
   out.innerHTML = `
     <div class="report-card">
       <header class="report-header">
@@ -1320,8 +1327,9 @@ function renderReport() {
 
       <h3>Overall risk</h3>
       <p class="risk-summary">
-        <span class="risk-badge ${riskLevelClass(overallRisk)}">${esc(riskLevelLabel(overallRisk))}</span>
+        <span class="risk-badge ${riskLevelClass(overallRisk)}">${esc(riskText(lastResult))}</span>
       </p>
+      ${riskNote}
 
       <h3>Classification</h3>
       <div class="class-row">
@@ -1355,13 +1363,15 @@ function submitForm() {
   const _errors = validateForm();
   if (_errors.length > 0) return;
   recomputeDerived();
-  const { ccsClass, nyhaClass, overallRisk, firedRules } =
+  const { ccsClass, nyhaClass, overallRisk, complete, provisional, firedRules } =
     calculateCardioGrade(state);
   const additionalFlags = detectAdditionalFlags(state);
   lastResult = {
     ccsClass,
     nyhaClass,
     overallRisk,
+    complete,
+    provisional,
     firedRules,
     additionalFlags,
     timestamp: new Date().toISOString()

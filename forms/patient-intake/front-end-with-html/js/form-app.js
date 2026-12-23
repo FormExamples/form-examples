@@ -1304,7 +1304,7 @@ function renderReport() {
   const out = document.getElementById('report');
   if (!out) return;
 
-  const { riskLevel, firedRules, additionalFlags, timestamp } = lastResult;
+  const { riskLevel, provisional, firedRules, additionalFlags, timestamp } = lastResult;
 
   const flagsList = additionalFlags.length === 0
     ? `<p class="muted">No additional flags raised.</p>`
@@ -1351,7 +1351,7 @@ function renderReport() {
 
     <h3>Overall Risk Level</h3>
     <p class="risk-summary">
-      <span class="risk-badge ${riskLevelClass(riskLevel)}">${esc(riskLevel)}</span>
+      <span class="risk-badge ${riskLevelClass(riskLevel)}">${provisional ? 'at least ' : ''}${esc(riskLevel || 'incomplete')}</span>
       <span class="risk-label">${esc(riskLevelLabel(riskLevel))}</span>
     </p>
     <p class="muted">Based on ${firedRules.length} fired rule(s) across the questionnaire.</p>
@@ -1376,10 +1376,11 @@ function renderReport() {
 function submitForm() {
   const errors = validateForm();
   if (errors.length > 0) return;
-  const { riskLevel, firedRules } = calculateRiskLevel(state);
+  const { riskLevel, provisional, firedRules } = calculateRiskLevel(state);
   const additionalFlags = detectAdditionalFlags(state);
   lastResult = {
     riskLevel,
+    provisional,
     firedRules,
     additionalFlags,
     timestamp: new Date().toISOString()

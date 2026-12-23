@@ -31,6 +31,24 @@ for (const slug of formSlugs()) {
         await expect(page.locator('body')).toBeVisible();
         await expect(page.locator('main, form, [role="main"]').first()).toBeVisible();
 
+        // An element marked hidden must not be shown: theme CSS that sets
+        // `display` once made blank reports say "critical finding".
+        const shown = await page.evaluate(() =>
+          [...document.querySelectorAll('[hidden]')]
+            .filter((el) => getComputedStyle(el).display !== 'none')
+            .map((el) => el.outerHTML.slice(0, 120)),
+        );
+        expect(shown, 'elements marked hidden are displayed').toHaveLength(0);
+
+        // A label's text must not spill out of the label, over the next field.
+        const spilling = await page.evaluate(() =>
+          [...document.querySelectorAll('label')]
+            .filter((el) => el.offsetParent && !el.closest('.visually-hidden'))
+            .filter((el) => el.clientHeight > 0 && el.scrollHeight > el.clientHeight + 6)
+            .map((el) => (el.textContent ?? '').trim().slice(0, 80)),
+        );
+        expect(spilling, 'label text spills out of its label').toHaveLength(0);
+
         // 2. Accessibility: no serious/critical violations.
         const axe = await new AxeBuilder({ page })
           .withTags(['wcag2a', 'wcag2aa'])

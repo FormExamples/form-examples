@@ -32,7 +32,7 @@ pub struct Model {
     pub oks_washing_and_drying: Option<i32>,
     pub oks_transport: Option<i32>,
     pub oks_walking_distance: Option<i32>,
-    pub oks_pain_sitting_or_lying: Option<i32>,
+    pub oks_standing_from_chair: Option<i32>,
     pub oks_limping: Option<i32>,
     pub oks_kneeling: Option<i32>,
     pub oks_night_pain_frequency: Option<i32>,

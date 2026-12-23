@@ -318,10 +318,10 @@ components:
           type: string
           enum:
             - normal
-            - alert-line-crossed
-            - action-line-crossed
+            - alertLineCrossed
+            - actionLineCrossed
             - ""
-          description: "Overall labour-progress classification: normal, alert-line-crossed, or action-line-crossed."
+          description: "Labour progress against the partogram lines: normal, alertLineCrossed, or actionLineCrossed. Empty while an answer it needs is missing."
         latest_dilatation_cm:
           type: [number, 'null']
           format: double

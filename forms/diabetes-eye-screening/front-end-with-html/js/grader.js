@@ -1,4 +1,4 @@
-import { classificationRules, deriveContext } from './rules.js';
+import { classificationRules, deriveContext, gradingComplete } from './rules.js';
 
 // Diabetes-eye-screening grader. Pure functions: take a `ScreeningData` object,
 // derive the worst-eye summary, apply the gated first-match classification
@@ -30,26 +30,13 @@ import { classificationRules, deriveContext } from './rules.js';
  */
 
 /**
- * Completeness of one eye's grading: it must carry an R and an M grade, unless
- * it is explicitly marked ungradable.
- * @param {import('./types.js').EyeGrade} eye
- * @returns {boolean}
- */
-function eyeComplete(eye) {
-  if (eye.ungradable === 'yes') return true;
-  return eye.retinopathy !== '' && eye.maculopathy !== '';
-}
-
-/**
  * Completeness status: complete when both eyes have an R and M grade (or are
  * marked ungradable); otherwise incomplete.
  * @param {ScreeningData} d
  * @returns {Status}
  */
 function computeStatus(d) {
-  return eyeComplete(d.rightEye) && eyeComplete(d.leftEye)
-    ? 'complete'
-    : 'incomplete';
+  return gradingComplete(d) ? 'complete' : 'incomplete';
 }
 
 /**
@@ -57,20 +44,21 @@ function computeStatus(d) {
  * @param {ScreeningData} data
  * @returns {{ rightEyeGrade: import('./types.js').EyeGrade,
  *             leftEyeGrade: import('./types.js').EyeGrade,
- *             worstRetinopathy: 'R0' | 'R1' | 'R2' | 'R3S' | 'R3A',
- *             worstMaculopathy: 'M0' | 'M1',
+ *             worstRetinopathy: 'R0' | 'R1' | 'R2' | 'R3S' | 'R3A' | '',
+ *             worstMaculopathy: 'M0' | 'M1' | '',
  *             anyUngradable: boolean,
  *             recallPathway: Outcome,
  *             recallIntervalMonths: 6 | 12 | 24 | null,
  *             referral: Referral,
+ *             provisional: boolean,
  *             status: Status,
  *             firedRules: FiredRule[] }}
  */
 function calculateGrade(data) {
   const ctx = deriveContext(data);
 
-  /** @type {import('./rules.js').ClassificationRule} */
-  let winner = classificationRules[classificationRules.length - 1];
+  /** @type {import('./rules.js').ClassificationRule | undefined} */
+  let winner;
   for (const rule of classificationRules) {
     try {
       if (rule.evaluate(ctx)) {
@@ -85,14 +73,20 @@ function calculateGrade(data) {
   const status = computeStatus(data);
 
   /** @type {FiredRule[]} */
-  const firedRules = [
-    {
-      id: winner.id,
-      stage: winner.stage,
-      category: winner.category,
-      description: winner.description
-    }
-  ];
+  const firedRules = winner
+    ? [
+        {
+          id: winner.id,
+          stage: winner.stage,
+          category: winner.category,
+          description: winner.description
+        }
+      ]
+    : [];
+
+  const recallPathway = winner?.outcome ?? '';
+  const provisional =
+    status === 'incomplete' && recallPathway !== '' && recallPathway !== 'refer-hes-urgent';
 
   return {
     rightEyeGrade: data.rightEye,
@@ -100,12 +94,14 @@ function calculateGrade(data) {
     worstRetinopathy: ctx.worstRetinopathy,
     worstMaculopathy: ctx.worstMaculopathy,
     anyUngradable: ctx.anyUngradable,
-    recallPathway: winner.outcome,
-    recallIntervalMonths: winner.intervalMonths,
-    referral: winner.referral,
+    recallPathway,
+    recallIntervalMonths: winner?.intervalMonths ?? null,
+    // A missing grade could still call for a referral.
+    referral: provisional && winner?.referral === 'none' ? '' : (winner?.referral ?? ''),
+    provisional,
     status,
     firedRules
   };
 }
 
-export { calculateGrade, computeStatus, eyeComplete };
+export { calculateGrade, computeStatus };

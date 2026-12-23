@@ -41,13 +41,13 @@ const INDICATION_INTENT_MAP = {
 function scoreAppropriateness(indication, intent) {
   if (!indication || !intent) {
     return {
-      score: 5,
-      band: 'may-be-appropriate',
+      score: null,
+      band: '',
       firedRule: {
         ruleId: 'R-APPROP-UNSPECIFIED',
         axis: 'appropriateness',
         category: indication || 'unspecified',
-        description: 'Indication or procedure intent not yet specified — provisional appropriateness.'
+        description: 'Indication or procedure intent not yet specified — appropriateness not scored.'
       }
     };
   }

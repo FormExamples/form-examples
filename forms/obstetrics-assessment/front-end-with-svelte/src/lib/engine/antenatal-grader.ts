@@ -1,16 +1,17 @@
 import type { AssessmentData, RiskLevel, FiredRule, GradingResult } from './types';
-import { ng201Rules } from './antenatal-rules';
+import { ng201Rules, unansweredRiskQuestions } from './antenatal-rules';
 import { detectAdditionalFlags } from './flagged-issues';
 
 /**
- * NICE NG201 Antenatal Risk grader. Pure function: takes an `AssessmentData`
+ * Antenatal risk grader. Pure function: takes an `AssessmentData`
  * object, evaluates every NG201 rule, and returns the overall risk level plus
  * the audit trail of fired rules and clinician-facing flags.
  *
  * Risk stratification:
  *   any rule fires 'high'      -> overall 'high'      (consultant-led care)
  *   else any 'moderate' fires  -> overall 'moderate'  (obstetric input at milestones)
- *   otherwise                  -> overall 'low'       (midwifery-led care)
+ *   every question answered                  -> overall 'low'       (midwifery-led care)
+ *   otherwise the level is withheld ('')
  */
 export function calculateAntenatalRisk(data: AssessmentData): GradingResult {
   const firedRules: FiredRule[] = [];
@@ -32,15 +33,18 @@ export function calculateAntenatalRisk(data: AssessmentData): GradingResult {
     }
   }
 
-  let riskLevel: RiskLevel = 'low';
+  const complete = unansweredRiskQuestions(data).length === 0;
+  let riskLevel: RiskLevel = complete ? 'low' : '';
   if (firedRules.some((r) => r.risk === 'high')) {
     riskLevel = 'high';
   } else if (firedRules.some((r) => r.risk === 'moderate')) {
     riskLevel = 'moderate';
   }
 
+  const provisional = riskLevel === 'moderate' && !complete;
+
   // Sort fired rules: high first, then moderate, then low (by id within bucket).
-  const order: Record<RiskLevel, number> = { high: 0, moderate: 1, low: 2 };
+  const order: Record<FiredRule['risk'], number> = { high: 0, moderate: 1, low: 2 };
   firedRules.sort((a, b) => order[a.risk] - order[b.risk] || a.id.localeCompare(b.id));
 
   const additionalFlags = detectAdditionalFlags(data);
@@ -48,6 +52,7 @@ export function calculateAntenatalRisk(data: AssessmentData): GradingResult {
 
   return {
     riskLevel,
+    provisional,
     answeredCount,
     firedRules,
     additionalFlags,

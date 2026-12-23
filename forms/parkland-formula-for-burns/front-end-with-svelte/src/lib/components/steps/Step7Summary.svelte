@@ -1,7 +1,13 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateParkland } from '#lib/engine/parkland-grader.js';
-  import { statusColor, statusLabel, formatVolume, formatRate } from '#lib/engine/utils.js';
+  import {
+    statusColor,
+    statusLabel,
+    firstRateText,
+    formatVolume,
+    formatRate
+  } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -32,11 +38,7 @@
 
   <Field label="First-phase rate (remaining window)">
     <strong class="text-base text-base-content">
-      {#if grade.total24hVolumeMl !== null && grade.first8hRateMlPerHour === null}
-        Overdue — give outstanding volume now
-      {:else}
-        {formatRate(grade.first8hRateMlPerHour)}
-      {/if}
+      {firstRateText(grade)}
     </strong>
   </Field>
 

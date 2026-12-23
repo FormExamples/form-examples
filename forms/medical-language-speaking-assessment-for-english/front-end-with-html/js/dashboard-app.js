@@ -14,7 +14,7 @@ import { sampleCandidates } from './data.js';
 // State
 // ----------------------------------------------------------------------
 
-/** @type {import('./types.js').CandidateRow[]} */
+/** @type {import('./dashboard-types.js').CandidateRow[]} */
 let candidates = [];
 
 const filters = {
@@ -125,7 +125,7 @@ function hasActiveFilters() {
 // ----------------------------------------------------------------------
 
 /**
- * @param {import('./types.js').CandidateRow} row
+ * @param {import('./dashboard-types.js').CandidateRow} row
  * @returns {boolean}
  */
 function matchesFilters(row) {

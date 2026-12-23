@@ -31,7 +31,7 @@ const samplePatients = [
     nhsNumber: '384 615 7230',
     patientName: 'Jones, Margaret',
     psqiScore: 14,
-    sleepQuality: 'Sleep disorder likely',
+    sleepQuality: 'Poor sleep quality',
     primaryConcern: 'Chronic insomnia with sleep apnea',
     snoringFlag: true
   },
@@ -49,7 +49,7 @@ const samplePatients = [
     nhsNumber: '167 293 8451',
     patientName: 'Brown, Sarah',
     psqiScore: 18,
-    sleepQuality: 'Severe sleep disturbance',
+    sleepQuality: 'Poor sleep quality',
     primaryConcern: 'Severe insomnia and daytime dysfunction',
     snoringFlag: true
   },
@@ -67,7 +67,7 @@ const samplePatients = [
     nhsNumber: '294 708 5316',
     patientName: 'Davies, Helen',
     psqiScore: 11,
-    sleepQuality: 'Sleep disorder likely',
+    sleepQuality: 'Poor sleep quality',
     primaryConcern: 'Restless legs syndrome',
     snoringFlag: false
   },
@@ -85,7 +85,7 @@ const samplePatients = [
     nhsNumber: '473 926 1084',
     patientName: 'Evans, Catherine',
     psqiScore: 13,
-    sleepQuality: 'Sleep disorder likely',
+    sleepQuality: 'Poor sleep quality',
     primaryConcern: 'Sleep maintenance insomnia',
     snoringFlag: true
   },
@@ -112,7 +112,7 @@ const samplePatients = [
     nhsNumber: '386 219 5740',
     patientName: 'Clark, George',
     psqiScore: 17,
-    sleepQuality: 'Severe sleep disturbance',
+    sleepQuality: 'Poor sleep quality',
     primaryConcern: 'Obstructive sleep apnea',
     snoringFlag: true
   }

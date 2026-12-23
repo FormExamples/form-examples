@@ -3,6 +3,8 @@
   "manifestoSubtotal": 3,
   "principlesSubtotal": 6,
   "computedBand": "medium",
+  "provisional": false,
+  "missingItems": [],
   "recommendation": "do-homework-first",
   "firedRules": [
     {
@@ -153,7 +155,7 @@
       "ruleId": "R-COMPOSITE-MEDIUM",
       "instrument": "composite",
       "itemNumber": null,
-      "grade": "medium",
+      "grade": "",
       "pointsAwarded": 0,
       "category": "composite",
       "description": "Total 9/16 places the organization in the \"medium\" readiness band."

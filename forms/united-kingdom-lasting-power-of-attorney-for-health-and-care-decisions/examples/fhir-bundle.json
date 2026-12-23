@@ -58,18 +58,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:united-kingdom-lasting-power-of-attorney-for-health-and-care-decisions",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-kingdom-lasting-power-of-attorney-for-health-and-care-decisions",
                   "code": "title",
                   "display": "Title"
                 }
@@ -273,18 +261,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-kingdom-lasting-power-of-attorney-for-health-and-care-decisions",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [
@@ -567,18 +543,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-kingdom-lasting-power-of-attorney-for-health-and-care-decisions",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [
@@ -868,18 +832,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:united-kingdom-lasting-power-of-attorney-for-health-and-care-decisions",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-kingdom-lasting-power-of-attorney-for-health-and-care-decisions",
                   "code": "order_position",
                   "display": "Order Position"
                 }
@@ -927,18 +879,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-kingdom-lasting-power-of-attorney-for-health-and-care-decisions",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [
@@ -1011,18 +951,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-kingdom-lasting-power-of-attorney-for-health-and-care-decisions",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [
@@ -1152,18 +1080,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:united-kingdom-lasting-power-of-attorney-for-health-and-care-decisions",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-kingdom-lasting-power-of-attorney-for-health-and-care-decisions",
                   "code": "lst_choice",
                   "display": "Lst Choice"
                 }
@@ -1256,18 +1172,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:united-kingdom-lasting-power-of-attorney-for-health-and-care-decisions",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-kingdom-lasting-power-of-attorney-for-health-and-care-decisions",
                   "code": "order_position",
                   "display": "Order Position"
                 }
@@ -1315,18 +1219,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-kingdom-lasting-power-of-attorney-for-health-and-care-decisions",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [
@@ -1411,18 +1303,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-kingdom-lasting-power-of-attorney-for-health-and-care-decisions",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [
@@ -1586,18 +1466,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:united-kingdom-lasting-power-of-attorney-for-health-and-care-decisions",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-kingdom-lasting-power-of-attorney-for-health-and-care-decisions",
                   "code": "order_position",
                   "display": "Order Position"
                 }
@@ -1657,18 +1525,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-kingdom-lasting-power-of-attorney-for-health-and-care-decisions",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [
@@ -1834,18 +1690,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:united-kingdom-lasting-power-of-attorney-for-health-and-care-decisions",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-kingdom-lasting-power-of-attorney-for-health-and-care-decisions",
                   "code": "validity_status",
                   "display": "Validity Status"
                 }
@@ -1966,18 +1810,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:united-kingdom-lasting-power-of-attorney-for-health-and-care-decisions",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-kingdom-lasting-power-of-attorney-for-health-and-care-decisions",
                   "code": "category",
                   "display": "Category"
                 }
@@ -2077,18 +1909,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-kingdom-lasting-power-of-attorney-for-health-and-care-decisions",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [
@@ -2205,18 +2025,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-kingdom-lasting-power-of-attorney-for-health-and-care-decisions",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [
@@ -2373,18 +2181,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-kingdom-lasting-power-of-attorney-for-health-and-care-decisions",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [

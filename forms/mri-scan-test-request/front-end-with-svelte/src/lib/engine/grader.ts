@@ -22,6 +22,7 @@ import {
   scoreTriage
 } from './rules';
 import { detectFlags } from './flags';
+import { screenBand, unansweredQuestions } from './unanswered';
 
 /**
  * Derive an overall recommendation for the imaging vetting desk from the four
@@ -62,7 +63,9 @@ export function calculateGrade(data: MriRequest): GradingResult {
 
   // Axis B — MRI safety + contrast-renal.
   const safety = scoreSafety(data);
-  for (const r of safety.firedRules) firedRules.push(r);
+  const missing = unansweredQuestions(data);
+  const screen = screenBand(safety.band, safety.firedRules, missing);
+  for (const r of screen.firedRules) firedRules.push(r);
   const contrastRenal = scoreContrastRenal(data);
   if (contrastRenal.firedRule) firedRules.push(contrastRenal.firedRule);
 
@@ -74,19 +77,25 @@ export function calculateGrade(data: MriRequest): GradingResult {
   const triage = scoreTriage(data);
   for (const r of triage.firedRules) firedRules.push(r);
 
-  const recommendation = deriveRecommendation(
+  const derived = deriveRecommendation(
     appr.band,
-    safety.band,
+    screen.band,
     contrastRenal.flag,
     completeness.percent
   );
+  // An unanswered question is the referrer's to answer, so nothing open is accepted.
+  const open = missing.length > 0 || contrastRenal.flag === '' || contrastRenal.flag === 'unknown';
+  const unscored = appr.band === '';
+  const recommendation =
+    derived === 'accept' && (open || screen.provisional || unscored) ? 'query-referrer' : derived;
 
   const flags = detectFlags(data, { contrastRenalFlag: contrastRenal.flag });
 
   return {
     appropriatenessScore: appr.score,
     appropriatenessBand: appr.band,
-    mriSafetyBand: safety.band,
+    mriSafetyBand: screen.band,
+    provisional: screen.provisional,
     contrastRenalFlag: contrastRenal.flag,
     completenessPercent: completeness.percent,
     triageTier: triage.tier,

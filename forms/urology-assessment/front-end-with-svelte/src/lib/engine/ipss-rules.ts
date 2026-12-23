@@ -70,6 +70,18 @@ export const ipssResponseOptions = [
 ];
 
 /**
+ * Question 7 counts the times a night, not how often (Barry 1992).
+ */
+export const ipssNocturiaOptions = [
+  { value: 0, label: 'None' },
+  { value: 1, label: '1 time' },
+  { value: 2, label: '2 times' },
+  { value: 3, label: '3 times' },
+  { value: 4, label: '4 times' },
+  { value: 5, label: '5 times or more' }
+];
+
+/**
  * Quality of Life response options (IPSS Question 8).
  */
 export const qolResponseOptions = [

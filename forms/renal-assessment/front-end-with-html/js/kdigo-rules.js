@@ -127,7 +127,7 @@ const kdigoRules = [
       const g = resolveGfrCategory(d);
       const a = resolveAlbuminuriaCategory(d);
       const risk = kdigoCompositeRisk(g, a);
-      return riskLevelLabel(risk);
+      return risk === 'unknown' ? '' : riskLevelLabel(risk);
     }
   }
 ];

@@ -53,7 +53,7 @@ export const INDICATION_SCAN_MAP: Record<string, { ideal: string[]; plausible: s
 
 /** Result of the appropriateness axis. */
 export interface AppropriatenessResult {
-  score: number;
+  score: number | null;
   band: AppropriatenessBand;
   firedRule: FiredRule | null;
 }
@@ -66,13 +66,13 @@ export interface AppropriatenessResult {
 export function scoreAppropriateness(indication: string, scanType: string): AppropriatenessResult {
   if (!indication || !scanType) {
     return {
-      score: 5,
-      band: 'may-be-appropriate',
+      score: null,
+      band: '',
       firedRule: {
         ruleId: 'R-APPROP-UNSPECIFIED',
         axis: 'appropriateness',
         category: indication || 'unspecified',
-        description: 'Indication or scan type not yet specified — provisional appropriateness.'
+        description: 'Indication or scan type not yet specified — appropriateness not scored.'
       }
     };
   }

@@ -1,4 +1,5 @@
 import type { AbeGroup, AssessmentData, FlaggedIssue, ReviewStatus } from './types';
+import { coreComponents } from './copd-review-rules';
 
 /**
  * Detect the clinician-facing flags raised by the review findings. Computed
@@ -110,10 +111,11 @@ export function detectFlaggedIssues(
       id: 'F-INCOMPLETE-REVIEW-001',
       category: 'incomplete',
       priority: 'low',
-      description:
-        'One or more core review elements are missing — the classification may not reflect the full picture',
-      suggestedAction:
-        'Complete the outstanding core element(s) (spirometry, symptom measure, exacerbation history, smoking, inhaler check, vaccinations, pulmonary-rehab status, self-management plan) and re-grade.'
+      description: `Core review elements missing: ${coreComponents
+        .filter((c) => !c.present(data))
+        .map((c) => c.label)
+        .join(', ')}`,
+      suggestedAction: 'Complete the missing core elements, then grade the review again.'
     });
   }
 

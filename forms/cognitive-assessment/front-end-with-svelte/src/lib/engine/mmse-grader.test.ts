@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { calculateMMSE } from './mmse-grader';
+import { mmseCategory, mmseCategoryText, mmseScoreText } from './utils';
 import { detectAdditionalFlags } from './flagged-issues';
 import { mmseDomains } from './mmse-rules';
 import type { AssessmentData } from './types';
@@ -129,7 +130,7 @@ describe('MMSE Grading Engine', () => {
     expect(result.mmseCategoryLabel).toBe('Mild cognitive impairment');
   });
 
-  it('returns Moderate cognitive impairment (10-17) for significant deficits', () => {
+  it('returns Severe cognitive impairment (0-17) for a total of 14', () => {
     const data = createHealthyPatient();
     // Lose 16 points from a perfect 30 => 14
     data.orientationScores.year = 0;
@@ -151,10 +152,10 @@ describe('MMSE Grading Engine', () => {
 
     const result = calculateMMSE(data);
     expect(result.mmseScore).toBe(14);
-    expect(result.mmseCategoryLabel).toBe('Moderate cognitive impairment');
+    expect(result.mmseCategoryLabel).toBe('Severe cognitive impairment');
   });
 
-  it('returns Severe cognitive impairment (0-9) for pervasive deficits', () => {
+  it('returns Severe cognitive impairment for pervasive deficits', () => {
     const data = createHealthyPatient();
     // Set most scores to 0
     data.orientationScores = {
@@ -195,14 +196,67 @@ describe('MMSE Grading Engine', () => {
     expect(uniqueIds.size).toBe(ids.length);
   });
 
-  it('handles null scores gracefully (unanswered items)', () => {
+  it('gives no total while items are unanswered', () => {
     const data = createHealthyPatient();
     data.orientationScores.year = null;
     data.orientationScores.season = null;
     data.recallScores.object1 = null;
 
     const result = calculateMMSE(data);
-    expect(result.mmseScore).toBe(27);
+    expect(result.mmseScore).toBeNull();
+    expect(result.highestTotal).toBe(30);
+    expect(result.mmseCategoryLabel).toBe('');
+    expect(mmseScoreText(result)).toBe('No total');
+    expect(mmseCategoryText(result.mmseCategoryLabel, result.provisional)).toBe('Incomplete');
+    expect(detectAdditionalFlags(data).map((f) => f.id)).toEqual(['FLAG-INCOMPLETE-001']);
+  });
+
+  it('shows an impairment as provisional once no answer can undo it', () => {
+    const data = createHealthyPatient();
+    for (const key of ['year', 'season', 'date', 'day', 'month'] as const)
+      data.orientationScores[key] = 0;
+    data.recallScores = { object1: 0, object2: 0, object3: 0 };
+    data.visuospatialScores = { copying: null };
+    const result = calculateMMSE(data); // 21 correct, 1 unanswered
+    expect(result.mmseScore).toBeNull();
+    expect(result.highestTotal).toBe(22);
+    expect(result.mmseCategoryLabel).toBe('Mild cognitive impairment');
+    expect(result.provisional).toBe(true);
+    expect(mmseScoreText(result)).toBe('At most 22 / 30');
+  });
+
+  it('reads the naming items from step 7, where they are recorded', () => {
+    const data = createHealthyPatient();
+    data.languageScores.naming1 = 0;
+    data.repetitionCommands.naming1 = null;
+    data.repetitionCommands.naming2 = null;
+    expect(calculateMMSE(data).mmseScore).toBe(29);
+  });
+
+  it('puts the 17/18 and 23/24 boundaries where they are published', () => {
+    expect([17, 18, 23, 24].map(mmseCategory)).toEqual([
+      'Severe cognitive impairment',
+      'Mild cognitive impairment',
+      'Mild cognitive impairment',
+      'Normal cognition'
+    ]);
+  });
+
+  it('raises no deficit flag for a blank examination', () => {
+    const data = createHealthyPatient();
+    for (const section of [
+      data.orientationScores,
+      data.registrationScores,
+      data.attentionScores,
+      data.recallScores,
+      data.languageScores,
+      data.repetitionCommands,
+      data.visuospatialScores
+    ])
+      for (const key of Object.keys(section))
+        (section as unknown as Record<string, null>)[key] = null;
+    expect(calculateMMSE(data).mmseCategoryLabel).toBe('');
+    expect(detectAdditionalFlags(data).map((f) => f.id)).toEqual(['FLAG-INCOMPLETE-001']);
   });
 
   it('returns MMSE 0 when all scores are 0', () => {
@@ -222,6 +276,8 @@ describe('MMSE Grading Engine', () => {
     data.registrationScores = { object1: 0, object2: 0, object3: 0 };
     data.attentionScores = { serial1: 0, serial2: 0, serial3: 0, serial4: 0, serial5: 0 };
     data.recallScores = { object1: 0, object2: 0, object3: 0 };
+    data.languageScores.naming1 = 0;
+    data.languageScores.naming2 = 0;
     data.repetitionCommands = {
       naming1: 0,
       naming2: 0,
@@ -265,6 +321,8 @@ describe('Additional Flags Detection', () => {
     data.registrationScores = { object1: 0, object2: 0, object3: 0 };
     data.attentionScores = { serial1: 0, serial2: 0, serial3: 0, serial4: 0, serial5: 0 };
     data.recallScores = { object1: 0, object2: 0, object3: 0 };
+    data.languageScores.naming1 = 0;
+    data.languageScores.naming2 = 0;
     data.repetitionCommands = {
       naming1: 0,
       naming2: 0,
@@ -310,8 +368,8 @@ describe('Additional Flags Detection', () => {
 
   it('flags naming failure', () => {
     const data = createHealthyPatient();
-    data.repetitionCommands.naming1 = 0;
-    data.repetitionCommands.naming2 = 0;
+    data.languageScores.naming1 = 0;
+    data.languageScores.naming2 = 0;
 
     const flags = detectAdditionalFlags(data);
     expect(flags.some((f) => f.id === 'FLAG-LANGUAGE-002')).toBe(true);

@@ -54,7 +54,8 @@ still describe a critical finding.
 A **critical result** (e.g. critical arrhythmia, severe symptomatic aortic
 stenosis, acute coronary syndrome) **auto-escalates** Axis D to *critical-alert*
 and raises the `critical-finding` flag regardless of the other axes. Choose the
-least-urgent band only when no rule fires.
+least-urgent band only when no rule fires
+and the report is complete ([rule](spec/index.md)).
 
 ### Structured findings
 

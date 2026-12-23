@@ -58,8 +58,6 @@
     //   - MDN date input: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/date
     //   - MDN time input: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/time
 
-    import { untrack } from "svelte";
-    import { syncIsolatedReset } from "../Form/isolated-reset";
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
 
@@ -96,10 +94,6 @@
         | "disabled"
     > = $props();
 
-    const initialDateValue = untrack(() => dateValue);
-
-    const initialTimeValue = untrack(() => timeValue);
-
     $effect(() =>
         warnMissingName(
             "DateTimeNowInput",
@@ -132,8 +126,6 @@
         type="date"
         aria-label={dateLabel}
         bind:value={dateValue}
-        defaultValue={initialDateValue}
-        use:syncIsolatedReset={(input) => (dateValue = input.value)}
         {required}
         {disabled}
     />
@@ -141,8 +133,6 @@
         type="time"
         aria-label={timeLabel}
         bind:value={timeValue}
-        defaultValue={initialTimeValue}
-        use:syncIsolatedReset={(input) => (timeValue = input.value)}
         {required}
         {disabled}
     />

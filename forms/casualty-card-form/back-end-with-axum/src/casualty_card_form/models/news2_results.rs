@@ -14,7 +14,7 @@ pub struct Model {
     pub id: Uuid,
     #[serde(skip)]
     pub deleted_at: Option<DateTimeWithTimeZone>,
-    pub total_score: i32,
+    pub total_score: Option<i32>,
     pub clinical_response: String,
     pub has_any_single_score_3: bool,
     pub supplemental_oxygen: String,

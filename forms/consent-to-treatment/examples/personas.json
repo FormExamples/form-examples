@@ -287,6 +287,102 @@
         ],
         "additionalFlags": []
       }
+    },
+    {
+      "name": "refused-with-gaps-in-understanding",
+      "description": "All fields present, but the patient does not understand the risks, declines consent, and the interpreter is not named: three high flags.",
+      "state": {
+        "patientInformation": {
+          "firstName": "Nadia",
+          "lastName": "Farouk",
+          "dob": "1978-03-11",
+          "sex": "female",
+          "nhsNumber": "943 476 5937",
+          "address": "22 Hollow Lane, Leeds",
+          "phone": "07700 900321",
+          "emergencyContact": "Karim Farouk (husband)",
+          "emergencyContactPhone": "07700 900322"
+        },
+        "procedureDetails": {
+          "procedureName": "Laparoscopic cholecystectomy",
+          "procedureDescription": "Keyhole removal of the gallbladder under general anaesthetic.",
+          "treatingClinician": "Mr David Achebe",
+          "department": "General Surgery",
+          "scheduledDate": "2026-09-10",
+          "estimatedDuration": "45-60 minutes",
+          "admissionRequired": "yes"
+        },
+        "risksBenefits": {
+          "commonRisks": "Bruising, wound infection, shoulder-tip pain from gas",
+          "seriousRisks": "Bile duct injury (<1%), bleeding requiring transfusion, conversion to open surgery",
+          "expectedBenefits": "Resolution of biliary colic; prevention of further gallstone attacks",
+          "successRate": "over 95% resolve symptoms",
+          "recoveryPeriod": "1-2 weeks light duties"
+        },
+        "alternativeTreatments": {
+          "alternativeOptions": "Conservative management with dietary change; open cholecystectomy",
+          "noTreatmentConsequences": "Recurrent biliary colic, risk of cholecystitis or pancreatitis",
+          "patientPreference": "Wishes to proceed with keyhole surgery"
+        },
+        "anesthesiaInformation": {
+          "anesthesiaType": "General anaesthesia",
+          "anesthesiaRisks": "Nausea, sore throat, rare serious anaesthetic complications",
+          "previousAnesthesiaProblems": "no",
+          "previousAnesthesiaDetails": "",
+          "fastingInstructions": "Nil by mouth from midnight"
+        },
+        "questionsUnderstanding": {
+          "questionsAsked": "yes",
+          "understandsProcedure": "yes",
+          "understandsRisks": "no",
+          "understandsAlternatives": "yes",
+          "understandsRecovery": "yes",
+          "additionalConcerns": ""
+        },
+        "patientRights": {
+          "rightToWithdraw": "yes",
+          "rightToSecondOpinion": "yes",
+          "informedVoluntarily": "yes",
+          "noGuaranteeAcknowledged": "yes"
+        },
+        "signatureConsent": {
+          "patientConsent": "no",
+          "signatureDate": "2026-08-27",
+          "witnessName": "Helen Marsh",
+          "witnessRole": "staff-nurse",
+          "witnessSignatureDate": "2026-08-27",
+          "clinicianName": "Mr David Achebe",
+          "clinicianRole": "consultant-surgeon",
+          "clinicianSignatureDate": "2026-08-27",
+          "interpreterUsed": "yes",
+          "interpreterName": ""
+        }
+      },
+      "expected": {
+        "completeness": 100,
+        "status": "Complete",
+        "firedRules": [],
+        "additionalFlags": [
+          {
+            "id": "FLAG-UNDERSTAND-001",
+            "category": "Incomplete Understanding",
+            "message": "Patient indicated lack of understanding on 1 area(s) - consent may not be fully informed",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-INTERPRETER-001",
+            "category": "Interpreter Documentation",
+            "message": "Interpreter was used but interpreter name has not been documented",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-NOCONSENT-001",
+            "category": "Consent Refused",
+            "message": "Patient has explicitly declined to give consent",
+            "priority": "high"
+          }
+        ]
+      }
     }
   ]
 }

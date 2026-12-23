@@ -1,92 +1,43 @@
-import { detectFlags } from './flags.js';
-import { scoreAppropriateness, scoreCompleteness, scoreSafety, scoreTriage } from './rules.js';
-
-// Four-axis grader for the Cardiology Request.
-//
-// Composes the rule sets in rules.js and the safety flags in flags.js into a
-// single pure, deterministic grading result. The public entry point is
-// `calculateGrade(data)`. The output shape and rule / flag IDs are identical
-// across every front-end and the back-end.
+import { gradeAppropriateness } from './appropriateness-rules.js';
+import { missingTriageItems } from './completeness.js';
+import { gradeCompleteness } from './completeness-rules.js';
+import { detectFlags } from './flagged-issues.js';
+import { gradeSafety } from './safety-rules.js';
+import { gradeTriage } from './triage-rules.js';
 
 /**
- * Derive an overall recommendation for the cardiology vetting desk from the
- * four axes. A red flag escalates to emergency triage but still warrants
- * accepting the patient onto an urgent pathway; an inappropriate or incomplete
- * referral is queried or redirected. Least-alarming wins only when nothing
- * escalates.
+ * What the vetting desk should do. A red flag or an emergency is always accepted onto
+ * the urgent pathway, never held back by missing paperwork. The desk decides whether to
+ * reject, so the engine never recommends it.
  */
-function deriveRecommendation(appropriatenessBand, safetyBand, completenessPercent) {
-  if (safetyBand === 'red-flag') return 'accept';
-  if (appropriatenessBand === 'usually-not-appropriate') return 'redirect';
-  if (completenessPercent < 50) return 'query-referrer';
-  if (appropriatenessBand === 'may-be-appropriate') return 'query-referrer';
+export function deriveRecommendation(appropriateness, safety, completenessPercent, triage) {
+  if (safety === 'red-flag' || triage === 'emergency') return 'accept';
+  if (appropriateness === 'usually-not-appropriate') return 'redirect';
+  if (appropriateness !== 'usually-appropriate') return 'query-referrer';
+  if (completenessPercent < 50 || safety === '' || triage === '') return 'query-referrer';
   return 'accept';
 }
 
-const RECOMMENDATION_LABELS = {
-  'accept': 'Accept and book',
-  'query-referrer': 'Query the referrer',
-  'redirect': 'Redirect to a more suitable service',
-  'reject': 'Reject'
-};
-
-/**
- * Public entry point. Pure and deterministic.
- *
- * @param {object} data - the request data model from emptyRequest()
- * @returns {{
- *   appropriatenessBand:string,
- *   safetyBand:string,
- *   completenessPercent:number,
- *   triageTier:string,
- *   targetTimeframe:string,
- *   recommendation:string,
- *   recommendationLabel:string,
- *   firedRules:object[],
- *   flags:object[]
- * }}
- */
-function calculateGrade(data) {
-  const firedRules = [];
-
-  // Axis A — referral appropriateness.
-  const appr = scoreAppropriateness(
-    data.request.referralReason,
-    data.request.requestedService
-  );
-  if (appr.firedRule) firedRules.push(appr.firedRule);
-
-  // Axis B — safety / red-flag.
-  const safety = scoreSafety(data);
-  for (const r of safety.firedRules) firedRules.push(r);
-
-  // Axis C — completeness.
-  const completeness = scoreCompleteness(data);
-  for (const m of completeness.missing) firedRules.push(m);
-
-  // Axis D — triage.
-  const triage = scoreTriage(data);
-  for (const r of triage.firedRules) firedRules.push(r);
-
-  const recommendation = deriveRecommendation(
-    appr.band,
-    safety.band,
-    completeness.percent
-  );
-
-  const flags = detectFlags(data);
+/** Four-axis vetting grade: appropriateness, safety, completeness and triage. */
+export function calculateGrade(data) {
+  const a = gradeAppropriateness(data.request.referralReason, data.request.requestedService);
+  const b = gradeSafety(data);
+  const c = gradeCompleteness(data);
+  const d = gradeTriage(data);
+  const firedRules = [...a.firedRules, ...b.firedRules, ...c.firedRules, ...d.firedRules];
+  const missingItems = missingTriageItems(data);
 
   return {
-    appropriatenessBand: appr.band,
-    safetyBand: safety.band,
-    completenessPercent: completeness.percent,
-    triageTier: triage.tier,
-    targetTimeframe: triage.targetTimeframe,
-    recommendation,
-    recommendationLabel: RECOMMENDATION_LABELS[recommendation] || recommendation,
+    appropriatenessBand: a.band,
+    safetyBand: b.band,
+    completenessPercent: c.percent,
+    triageTier: d.tier,
+    targetTimeframe: d.targetTimeframe,
+    recommendation: deriveRecommendation(a.band, b.band, c.percent, d.tier),
+    // A raised band can still rise while a screening question is unanswered.
+    provisional: missingItems.length > 0,
+    missingItems,
     firedRules,
-    flags
+    flags: detectFlags(data)
   };
 }
-
-export { calculateGrade, deriveRecommendation, RECOMMENDATION_LABELS };

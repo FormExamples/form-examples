@@ -58,6 +58,7 @@ export function calculateGrade(request: NeurodiversityAdjustmentRequest): Gradin
   return {
     eligibilityBand: a.eligibilityBand,
     impactBand: b.impactBand,
+    provisional: b.provisional,
     completenessPercent: c.completenessPercent,
     priorityTier: d.priorityTier,
     targetTimeframe: d.targetTimeframe,

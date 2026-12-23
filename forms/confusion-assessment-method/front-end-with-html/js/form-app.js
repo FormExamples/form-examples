@@ -1,6 +1,7 @@
 import { detectFlaggedIssues } from './flags.js';
 import { calculateCamGrade } from './grader.js';
-import { classificationClass, classificationLabel, emptyAssessment, featureLabel, featureStateLabel, motoricSubtypeLabel, priorityLabel } from './types.js';
+import { camRules } from './rules.js';
+import { classificationClass, classificationLabel, consciousnessLevelLabel, emptyAssessment, featureLabel, featureStateLabel, motoricSubtypeLabel, priorityLabel } from './types.js';
 
 // Confusion Assessment Method (CAM) — bedside wizard (vanilla JavaScript,
 // no build).
@@ -501,7 +502,7 @@ function renderStep3() {
   card.appendChild(readOnlyReadout({
     label: 'Feature 1 status',
     id: 'feature1-readout',
-    render: () => renderFeatureReadout('feature1', 'acuteOnsetFluctuating')
+    render: () => renderFeatureReadout(1)
   }));
 
   return card;
@@ -533,7 +534,7 @@ function renderStep4() {
   card.appendChild(readOnlyReadout({
     label: 'Feature 2 status',
     id: 'feature2-readout',
-    render: () => renderFeatureReadout('feature2', 'inattention')
+    render: () => renderFeatureReadout(2)
   }));
 
   return card;
@@ -554,7 +555,7 @@ function renderStep5() {
   card.appendChild(readOnlyReadout({
     label: 'Feature 3 status',
     id: 'feature3-readout',
-    render: () => renderFeatureReadout('feature3', 'disorganisedThinking')
+    render: () => renderFeatureReadout(3)
   }));
 
   return card;
@@ -598,7 +599,7 @@ function renderStep6() {
   card.appendChild(readOnlyReadout({
     label: 'Feature 4 status',
     id: 'feature4-readout',
-    render: () => renderFeatureReadout('feature4', 'alteredConsciousness')
+    render: () => renderFeatureReadout(4)
   }));
 
   return card;
@@ -690,8 +691,9 @@ function renderStep8() {
 // ----------------------------------------------------------------------
 
 /** Render the present/absent pill for a single feature. */
-function renderFeatureReadout(section, field) {
-  const value = state[section][field];
+function renderFeatureReadout(featureNumber) {
+  const positive = camRules[featureNumber - 1].evaluate(state);
+  const value = positive === null ? '' : positive ? 'present' : 'absent';
   const cls = value === 'present' ? 'risk-high' : value === 'absent' ? 'risk-low' : '';
   return `<span class="risk-badge ${cls}">${esc(featureStateLabel(value))}</span>`;
 }
@@ -708,15 +710,9 @@ function renderLiveClassification() {
 }
 
 function refreshLiveReadouts() {
-  const featureFields = [
-    ['feature1', 'feature1', 'acuteOnsetFluctuating'],
-    ['feature2', 'feature2', 'inattention'],
-    ['feature3', 'feature3', 'disorganisedThinking'],
-    ['feature4', 'feature4', 'alteredConsciousness']
-  ];
-  for (const [readoutKey, section, field] of featureFields) {
-    const el = document.getElementById(`${readoutKey}-readout`);
-    if (el) el.innerHTML = renderFeatureReadout(section, field);
+  for (const n of [1, 2, 3, 4]) {
+    const el = document.getElementById(`feature${n}-readout`);
+    if (el) el.innerHTML = renderFeatureReadout(n);
   }
   const live1 = document.getElementById('live-classification-readout');
   if (live1) live1.innerHTML = renderLiveClassification();
@@ -818,6 +814,9 @@ function renderReport() {
     [3, feature3Positive, state.feature3.disorganisedThinking],
     [4, feature4Positive, state.feature4.alteredConsciousness]
   ].map(([n, positive, raw]) => {
+    const recorded = n === 4 && state.feature4.consciousnessLevel
+      ? `${featureStateLabel(raw)} (${consciousnessLevelLabel(state.feature4.consciousnessLevel)})`
+      : featureStateLabel(raw);
     const status =
       positive === null ? 'Not assessed'
       : positive ? 'Positive'
@@ -826,7 +825,7 @@ function renderReport() {
     return `
       <tr>
         <th scope="row">${esc(featureLabel(n))}</th>
-        <td>${esc(featureStateLabel(raw))}</td>
+        <td>${esc(recorded)}</td>
         <td class="num"><span class="grade-pill ${cls}">${esc(status)}</span></td>
       </tr>
     `;
@@ -849,6 +848,8 @@ function renderReport() {
   let interpretation;
   if (classification === 'unable-to-assess') {
     interpretation = `<p>This assessment is <strong>unable to be completed</strong>: the CAM-ICU patient is unrousable (RASS ${esc(state.feature4.rassScore)}). The diagnostic algorithm was not evaluated. Provide supportive care and re-assess when arousal improves.</p>`;
+  } else if (deliriumPresent === null) {
+    interpretation = `<p>This assessment is <strong>incomplete</strong>: a feature the CAM algorithm needs is not recorded, so delirium can be neither confirmed nor ruled out. Record the missing features.</p>`;
   } else if (deliriumPresent) {
     interpretation = `<p>The CAM algorithm <strong>1 AND 2 AND (3 OR 4)</strong> is satisfied (positive features ${esc(positiveFeatures.join(', '))}). <strong>Delirium is present.</strong> Delirium is a medical emergency with a reversible cause in most cases — begin the PINCH ME screen and search for the precipitant.</p>`;
   } else {

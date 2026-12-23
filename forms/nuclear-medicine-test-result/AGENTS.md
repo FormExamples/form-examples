@@ -46,7 +46,8 @@ identical across every front-end and the back-end.
 A **critical finding** (high-probability PE on V/Q, widespread metastatic
 pattern, unexpected significant abnormality) **auto-escalates** Axis D to
 *critical-alert* and raises the `critical-result-alert` flag regardless of the
-other axes. Choose the least-urgent band only when no rule fires.
+other axes. Choose the least-urgent band only when no rule fires
+and the report is complete ([rule](spec/index.md)).
 
 ## Conventions
 

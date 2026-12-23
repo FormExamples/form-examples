@@ -322,7 +322,7 @@ function renderTableBody() {
     tr.innerHTML = `
       <td>${esc(row.nhsNumber)}</td>
       <td>${esc(row.patientName)}</td>
-      <td><span class="eligibility-badge ${eligibilityClass(row.eligibilityStatus)}">${esc(row.eligibilityStatus)}</span></td>
+      <td><span class="eligibility-badge ${eligibilityClass(row.eligibilityStatus)}">${esc(row.eligibilityStatus || 'Incomplete')}</span></td>
       <td>${esc(row.primaryIndication)}</td>
       <td>${renderBmi(row)}</td>
       <td><span class="bmi-band-badge ${bmiBandClass(row.bmiBand)}">${esc(row.bmiBand)}</span></td>

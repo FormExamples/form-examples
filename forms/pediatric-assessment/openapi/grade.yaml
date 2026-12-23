@@ -317,10 +317,11 @@ components:
         overall_outcome:
           type: string
           enum:
-            - pass
-            - concern
-            - refer
-          description: "Overall developmental screening outcome: pass, concern, or refer."
+            - normal
+            - developmental-concern
+            - developmental-delay
+            - ""
+          description: "Overall developmental screening outcome: normal, developmental-concern, or developmental-delay. Empty while an answer it needs is missing."
         developmental_score:
           type: [integer, 'null']
           format: int32

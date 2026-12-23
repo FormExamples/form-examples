@@ -186,19 +186,48 @@ function createIdealLivingDonor(): AssessmentData {
     donorType: 'living',
     registeredOnDonorRegister: 'yes'
   };
-  d.organFunction = { ...d.organFunction, egfr: 100, alt: 25, ejectionFraction: 60 };
+  d.medicalHistory = {
+    ...d.medicalHistory,
+    hasMalignancy: 'no',
+    hasCjdRisk: 'no',
+    hasUncontrolledSepsis: 'no',
+    hasActiveInfection: 'no',
+    hasAutoimmuneDisease: 'no',
+    hasDiabetes: 'no',
+    hasHypertension: 'no',
+    hasCardiovascularDisease: 'no',
+    ivDrugUseHistory: 'no'
+  };
+  d.organFunction = {
+    ...d.organFunction,
+    severeOrganFailure: 'no',
+    egfr: 100,
+    alt: 25,
+    ejectionFraction: 60
+  };
   d.infectiousDiseaseScreening = {
     ...d.infectiousDiseaseScreening,
     hivStatus: 'negative',
     hbsAg: 'negative',
-    hcvAb: 'negative'
+    hbcAb: 'negative',
+    hcvAb: 'negative',
+    htlvStatus: 'negative',
+    syphilisScreen: 'negative',
+    tuberculosisScreen: 'negative',
+    recentInfection: 'no'
   };
   d.immunologicalAssessment = {
     ...d.immunologicalAssessment,
     aboCompatibility: 'compatible',
-    crossmatchResult: 'compatible'
+    crossmatchResult: 'compatible',
+    donorSpecificAntibodies: 'no'
   };
-  d.surgicalAssessment = { ...d.surgicalAssessment, asaGrade: 'I' };
+  d.surgicalAssessment = {
+    ...d.surgicalAssessment,
+    asaGrade: 'I',
+    anaestheticComplications: 'no',
+    mallampatiScore: 'I'
+  };
   d.psychologicalAssessment = {
     ...d.psychologicalAssessment,
     mentalCapacityConfirmed: 'yes',
@@ -310,5 +339,41 @@ describe('Organ Donation Flagged Issues Detection', () => {
     const priorities = flags.map((f) => f.priority);
     const sorted = [...priorities].sort((a, b) => order[a] - order[b]);
     expect(priorities).toEqual(sorted);
+  });
+});
+
+describe('unanswered questions', () => {
+  it('gives no result for a blank assessment', () => {
+    const result = gradeDonor(blankAssessment());
+    expect(result.eligibility).toBe('');
+    expect(result.suggestedEligibility).toBe('');
+    expect(result.riskLevel).toBe('');
+    expect(result.additionalFlags.map((f) => f.id)).toEqual(['FLAG-INCOMPLETE-001']);
+  });
+
+  it('withholds "suitable" while a virology result is pending', () => {
+    const d = createIdealLivingDonor();
+    d.infectiousDiseaseScreening.hivStatus = 'pending';
+    const result = gradeDonor(d);
+    expect(result.suggestedEligibility).toBe('');
+    expect(result.riskLevel).toBe('');
+    expect(result.additionalFlags[0].message).toContain('Not yet answered: HIV.');
+  });
+
+  it('shows a worse result at once, marked provisional', () => {
+    const d = createIdealLivingDonor();
+    d.medicalHistory.hasDiabetes = 'yes';
+    d.infectiousDiseaseScreening.hcvAb = '';
+    const result = gradeDonor(d);
+    expect(result.riskLevel).toBe('moderate');
+    expect(result.provisional).toBe(true);
+  });
+
+  it('does not ask a deceased donor the living-donor questions', () => {
+    const d = createIdealLivingDonor();
+    d.donorTypeRegistration.donorType = 'deceased';
+    d.psychologicalAssessment.mentalCapacityConfirmed = '';
+    d.ethicalLegalRequirements.informedConsentGiven = '';
+    expect(gradeDonor(d).suggestedEligibility).toBe('suitable');
   });
 });

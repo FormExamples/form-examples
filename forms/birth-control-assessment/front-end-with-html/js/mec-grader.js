@@ -1,101 +1,64 @@
+import { categoryFor, openQuestions, selectRows } from './mec-rules.js';
 import { detectAdditionalFlags } from './flagged-issues.js';
-import { mecRules } from './mec-rules.js';
 
-// UK MEC grader. Pure functions: take an `AssessmentData` object, evaluate
-// every MEC rule, derive per-method MEC categories (worst category wins) and
-// an overall risk level. Mirrors `src/lib/engine/mec-grader.ts` from the
-// SvelteKit reference.
+const methods = ['coc', 'pop', 'implant', 'injection', 'iud', 'ius'];
+const restrictive = [4, 3, 2];
 
 /**
- * @typedef {import('./types.js').AssessmentData} AssessmentData
- * @typedef {import('./types.js').FiredRule} FiredRule
- * @typedef {import('./types.js').MethodMEC} MethodMEC
- * @typedef {import('./types.js').MECCategory} MECCategory
- * @typedef {import('./types.js').RiskLevel} RiskLevel
- * @typedef {import('./types.js').GradingResult} GradingResult
- */
-
-/**
- * Evaluate every MEC rule and return the grading result.
- * @param {AssessmentData} data
- * @returns {GradingResult}
+ * The UK MEC category of each method: the highest that any answer gives it.
+ *
+ * An unanswered question that could still raise a method's category leaves that
+ * method unfinished. UK MEC 1 is then withheld; a higher category is shown as the
+ * least it can be.
  */
 function calculateMECGrade(data) {
-  /** @type {FiredRule[]} */
-  const firedRules = [];
+  const selected = selectRows(data);
+  const open = openQuestions(data);
 
-  for (const rule of mecRules) {
-    try {
-      if (rule.evaluate(data)) {
-        firedRules.push({
-          id: rule.id,
-          category: rule.category,
-          description: rule.description,
-          mecCategory: rule.mecCategory,
-          affectedMethods: rule.affectedMethods.slice()
-        });
-      }
-    } catch (e) {
-      console.warn(`MEC rule ${rule.id} evaluation failed:`, e);
-    }
+  // One fired rule for each category that a row gives, with the methods it applies to.
+  const firedRules = selected.flatMap((row) =>
+    restrictive
+      .map((mecCategory) => ({
+        id: `MEC-${row.code}-${mecCategory}`,
+        category: row.category,
+        description: row.description,
+        mecCategory,
+        affectedMethods: methods.filter((method) => categoryFor(row, method) === mecCategory)
+      }))
+      .filter((rule) => rule.affectedMethods.length > 0)
+  );
+
+  const methodMEC = {};
+  const methodStatus = {};
+  let highest = 1;
+  for (const method of methods) {
+    const category = Math.max(1, ...selected.map((row) => categoryFor(row, method)));
+    const couldRise = open.some((q) => q.rows.some((row) => categoryFor(row, method) > category));
+    if (category > highest) highest = category;
+    methodMEC[method] = couldRise && category === 1 ? null : category;
+    methodStatus[method] = !couldRise ? 'final' : category === 1 ? 'incomplete' : 'at-least';
   }
-
-  const methodMEC = deriveMethodMEC(firedRules);
-  const overallRisk = deriveOverallRisk(methodMEC);
-  const additionalFlags = detectAdditionalFlags(data);
+  const unfinished = methods.some((method) => methodStatus[method] !== 'final');
 
   return {
     methodMEC,
-    overallRisk,
+    methodStatus,
+    // Low risk would be reassuring, so it waits for every method.
+    overallRisk: unfinished && highest === 1 ? '' : riskLevel(highest),
+    provisional: unfinished && highest > 1 && highest < 4,
+    missingItems: open.map((q) => q.label),
     firedRules,
-    additionalFlags,
+    additionalFlags: detectAdditionalFlags(data),
     timestamp: new Date().toISOString()
   };
 }
 
-/**
- * Per-method MEC categories: worst category wins. Methods not affected by any
- * fired rule default to MEC 1.
- * @param {FiredRule[]} firedRules
- * @returns {MethodMEC}
- */
-function deriveMethodMEC(firedRules) {
-  /** @type {(keyof MethodMEC)[]} */
-  const methods = ['coc', 'pop', 'implant', 'injection', 'iud', 'ius'];
-  /** @type {MethodMEC} */
-  const result = { coc: 1, pop: 1, implant: 1, injection: 1, iud: 1, ius: 1 };
-
-  for (const rule of firedRules) {
-    for (const method of methods) {
-      if (rule.affectedMethods.includes(method)) {
-        if (rule.mecCategory > result[method]) {
-          result[method] = rule.mecCategory;
-        }
-      }
-    }
-  }
-
-  return result;
-}
-
-/**
- * Map the worst MEC category across methods to a risk level.
- * @param {MethodMEC} methodMEC
- * @returns {RiskLevel}
- */
-function deriveOverallRisk(methodMEC) {
-  const worstMEC = Math.max(
-    methodMEC.coc,
-    methodMEC.pop,
-    methodMEC.implant,
-    methodMEC.injection,
-    methodMEC.iud,
-    methodMEC.ius
-  );
-  if (worstMEC >= 4) return 'critical';
-  if (worstMEC >= 3) return 'high';
-  if (worstMEC >= 2) return 'moderate';
+/** This form's own summary word for the highest category of any method. */
+function riskLevel(highest) {
+  if (highest === 4) return 'critical';
+  if (highest === 3) return 'high';
+  if (highest === 2) return 'moderate';
   return 'low';
 }
 
-export { calculateMECGrade, deriveMethodMEC, deriveOverallRisk };
+export { calculateMECGrade };

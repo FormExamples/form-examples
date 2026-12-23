@@ -1,30 +1,14 @@
 import type { AssessmentData } from './types';
 
-export function riskCategoryLabel(level: string): string {
-  switch (level) {
-    case 'low':
-      return 'Low Risk';
-    case 'moderate':
-      return 'Moderate Risk';
-    case 'high':
-      return 'High Risk';
-    case 'draft':
-      return 'Draft';
-    default:
-      return 'Unknown';
-  }
-}
-
-export function riskCategoryColor(level: string): string {
-  switch (level) {
-    case 'low':
-      return 'bg-success text-success-content border-success';
-    case 'moderate':
-      return 'bg-warning text-warning-content border-warning';
-    case 'high':
+/** Badge colours for the input status. */
+export function inputStatusColor(status: string): string {
+  switch (status) {
+    case 'not-eligible':
       return 'bg-error text-error-content border-error';
-    default:
+    case 'complete':
       return 'bg-base-300 text-base-content border-base-300';
+    default:
+      return 'bg-warning text-warning-content border-warning';
   }
 }
 
@@ -41,25 +25,6 @@ export function calculateTcHdlRatio(tc: number | null, hdl: number | null): numb
 
 export function isSmoker(status: string): boolean {
   return status === 'lightSmoker' || status === 'moderateSmoker' || status === 'heavySmoker';
-}
-
-export function isLikelyDraft(data: AssessmentData): boolean {
-  return data.demographicsEthnicity.age == null && data.demographicsEthnicity.sex === '';
-}
-
-export function smokingPoints(status: string): number {
-  switch (status) {
-    case 'heavySmoker':
-      return 15;
-    case 'moderateSmoker':
-      return 10;
-    case 'lightSmoker':
-      return 5;
-    case 'exSmoker':
-      return 2;
-    default:
-      return 0;
-  }
 }
 
 export function createDefaultAssessmentData(): AssessmentData {

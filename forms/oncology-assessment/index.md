@@ -4,9 +4,10 @@ Cancer patient evaluation using ECOG (Eastern Cooperative Oncology Group) Perfor
 
 ## Scoring system
 
-- **Instrument**: ECOG Performance Status
-- **Range**: 0-5
-- **Categories**: 0 = Fully active, 1 = Restricted, 2 = Ambulatory, 3 = Limited self-care, 4 = Completely disabled, 5 = Dead
+- **Instrument**: ECOG Performance Status, graded by the clinician. The form does not
+  work the grade out from other answers
+- **Range**: 0-4 on this form (the scale's grade 5 is death)
+- **Categories**: 0 = Fully active, 1 = Restricted, 2 = Ambulatory, 3 = Limited self-care, 4 = Completely disabled
 
 ## Steps
 
@@ -27,7 +28,7 @@ Cancer patient evaluation using ECOG (Eastern Cooperative Oncology Group) Perfor
 
 ```
 oncology-assessment/
-  front-end-with-svelte/
+  front-end-with-html/
   front-end-with-svelte/
   back-end-with-axum/
 ```

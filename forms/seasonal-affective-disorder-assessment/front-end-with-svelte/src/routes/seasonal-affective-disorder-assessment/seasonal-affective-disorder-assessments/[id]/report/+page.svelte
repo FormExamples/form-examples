@@ -9,7 +9,14 @@
     spaqBandColor,
     phq9BandColor
   } from '#lib/engine/utils.js';
-  import { combinedSeverityLabel, spaqBandLabel, phq9BandLabel } from '#lib/engine/sad-rules.js';
+  import {
+    combinedSeverityLabel,
+    phq9BandLabel,
+    phq9SubstitutionNote,
+    provisionalLabel,
+    scoreDisplay,
+    spaqBandLabel
+  } from '#lib/engine/sad-rules.js';
   import { Button } from '@lilydesignsystem/svelte-headless';
 
   const id = $derived(page.params.id ?? 'new');
@@ -81,15 +88,29 @@
         result.combinedSeverity
       )}"
     >
-      <div class="text-3xl font-bold">{combinedSeverityLabel(result.combinedSeverity)}</div>
+      <div class="text-3xl font-bold">
+        {provisionalLabel(
+          combinedSeverityLabel(result.combinedSeverity),
+          result.combinedSeverityProvisional
+        )}
+      </div>
       <div class="mt-3 flex flex-wrap justify-center gap-3 text-sm">
         <span class="rounded-full border px-3 py-1 {spaqBandColor(result.spaqBand)}">
-          SPAQ GSS {result.spaqScore}/24 — {spaqBandLabel(result.spaqBand)}
+          SPAQ GSS {scoreDisplay(result.spaqScore, result.spaqMinimumScore, 24)} — {provisionalLabel(
+            spaqBandLabel(result.spaqBand),
+            result.spaqProvisional
+          )}
         </span>
         <span class="rounded-full border px-3 py-1 {phq9BandColor(result.phq9Band)}">
-          PHQ-9 {result.phq9Score}/27 — {phq9BandLabel(result.phq9Band)}
+          PHQ-9 {scoreDisplay(result.phq9Score, result.phq9MinimumScore, 27)} — {provisionalLabel(
+            phq9BandLabel(result.phq9Band),
+            result.phq9Provisional
+          )}
         </span>
       </div>
+      {#if result.phq9SubstitutedItems > 0}
+        <div class="mt-2 text-sm">{phq9SubstitutionNote(result.phq9SubstitutedItems)}</div>
+      {/if}
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>

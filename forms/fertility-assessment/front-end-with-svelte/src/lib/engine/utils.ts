@@ -1,4 +1,4 @@
-import type { ConcernLevel } from './types';
+import type { ConcernLevel, GradingResult } from './types';
 
 /** Calculate BMI from weight (kg) and height (cm). Returns null if inputs are invalid. */
 export function calculateBMI(weightKg: number | null, heightCm: number | null): number | null {
@@ -41,6 +41,8 @@ export function concernLevelLabel(level: ConcernLevel): string {
       return 'Moderate concern';
     case 'high':
       return 'High concern';
+    default:
+      return 'Incomplete';
   }
 }
 
@@ -53,6 +55,8 @@ export function concernLevelColor(level: ConcernLevel): string {
       return 'bg-warning text-warning-content border-warning';
     case 'high':
       return 'bg-error text-error-content border-error';
+    default:
+      return 'bg-base-300 text-base-content border-base-300';
   }
 }
 
@@ -86,4 +90,21 @@ export function recommendationLabel(value: string): string {
     default:
       return '';
   }
+}
+
+/** Concern level as shown, marked "at least" while a missing answer could raise it. */
+export function concernLevelDisplay(
+  result: Pick<GradingResult, 'concernLevel' | 'provisional'>
+): string {
+  const label = concernLevelLabel(result.concernLevel);
+  return result.provisional ? `At least: ${label}` : label;
+}
+
+/** Concern score as shown; a partial score is marked as a minimum. */
+export function concernScoreDisplay(
+  result: Pick<GradingResult, 'concernScore' | 'minimumScore'>
+): string {
+  return result.concernScore === null
+    ? `at least ${result.minimumScore} (incomplete)`
+    : String(result.concernScore);
 }

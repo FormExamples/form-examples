@@ -469,6 +469,10 @@ function renderStep4() {
     textInput({ label: 'Previous marker value', section: 'context', field: 'previousMarkerValue', type: 'number', min: 0, step: 0.01 }),
     textInput({ label: 'Previous marker date', section: 'context', field: 'previousMarkerDate', type: 'date' })
   ]));
+  card.appendChild(boolField({
+    label: 'The treatment question has been asked: if it is not ticked, the patient is not on cancer treatment',
+    section: 'context', field: 'screenComplete'
+  }));
   return card;
 }
 
@@ -684,6 +688,12 @@ function priorityClass(priority) {
   }
 }
 
+/** A band for display: "Incomplete" when withheld, "At least" when provisional. */
+function bandLabel(band, provisional) {
+  if (!band) return 'Incomplete';
+  return provisional ? `At least: ${titleCase(band)}` : titleCase(band);
+}
+
 function titleCase(s) {
   return String(s || '')
     .replace(/[-_]/g, ' ')
@@ -699,6 +709,7 @@ function renderReport() {
     appropriatenessScore,
     appropriatenessBand,
     interpretationBand,
+    provisional,
     completenessPercent,
     triageTier,
     targetTimeframe,
@@ -713,8 +724,8 @@ function renderReport() {
   const indication = indicationLabel(state.context.primaryIndication) || '—';
 
   const interpValue = interpretationBand
-    ? `<span class="band-badge interp-${esc(interpretationBand)}">${esc(titleCase(interpretationBand))}</span>`
-    : '<span class="muted">Not assessed</span>';
+    ? `<span class="band-badge interp-${esc(interpretationBand)}">${esc(bandLabel(interpretationBand, provisional))}</span>`
+    : '<span class="muted">Incomplete</span>';
 
   const flagsList = flags.length === 0
     ? `<p class="muted">No safety flags raised.</p>`
@@ -770,8 +781,8 @@ function renderReport() {
       <div class="axis-card">
         <span class="axis-name">A · Appropriateness</span>
         <span class="axis-value">
-          <span class="score-meter"><strong>${appropriatenessScore}</strong> / 9</span>
-          <span class="band-badge band-${esc(appropriatenessBand)}">${esc(titleCase(appropriatenessBand))}</span>
+          <span class="score-meter"><strong>${appropriatenessScore ?? '–'}</strong> / 9</span>
+          <span class="band-badge band-${esc(appropriatenessBand)}">${esc(bandLabel(appropriatenessBand))}</span>
         </span>
       </div>
       <div class="axis-card">

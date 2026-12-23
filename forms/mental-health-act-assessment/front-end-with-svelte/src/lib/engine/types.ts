@@ -33,9 +33,18 @@ export type Outcome =
 export type Conveyance = 'ambulance' | 'police' | 'self' | 'other' | '';
 
 export type CompletenessStatus = 'valid' | 'incomplete';
+/** '' until a section is recorded; 'none' is a recorded decision. */
 export type RecommendedSectionClass =
-  'section-2' | 'section-3' | 'section-4' | 'section-5-2' | 'section-5-4' | 'section-136' | 'none';
-export type UrgencyClass = 'routine' | 'urgent' | 'emergency';
+  | 'section-2'
+  | 'section-3'
+  | 'section-4'
+  | 'section-5-2'
+  | 'section-5-4'
+  | 'section-136'
+  | 'none'
+  | '';
+/** '' while an unanswered question leaves a routine urgency unproven. */
+export type UrgencyClass = 'routine' | 'urgent' | 'emergency' | '';
 export type Priority = 'high' | 'medium' | 'low';
 
 /** Step 1 — assessment context. */
@@ -164,6 +173,8 @@ export interface GradingResult {
   completenessStatus: CompletenessStatus;
   recommendedSectionClass: RecommendedSectionClass;
   urgencyClass: UrgencyClass;
+  /** True while an unanswered question could still raise the urgency. */
+  provisional: boolean;
   requiredSignatories: RequiredSignatory[];
   criteriaSummary: CriterionResult[];
   flaggedIssues: FlaggedIssue[];

@@ -1,4 +1,4 @@
-import type { Severity } from './types';
+import type { GradingResult, Severity } from './types';
 
 /**
  * Classify a single standardised score (mean 100, SD 15) into a severity band.
@@ -6,9 +6,10 @@ import type { Severity } from './types';
  * - 70-84       → 'mild'    (below average)
  * - 55-69       → 'moderate'(well below average)
  * - <55         → 'severe'  (significantly below average)
+ * - no score    → ''        (not known)
  */
 export function scoreSeverity(score: number | null | undefined): Severity {
-  if (score === null || score === undefined || Number.isNaN(score)) return 'none';
+  if (score === null || score === undefined || Number.isNaN(score)) return '';
   if (score >= 85) return 'none';
   if (score >= 70) return 'mild';
   if (score >= 55) return 'moderate';
@@ -37,8 +38,16 @@ export function severityLabel(severity: Severity): string {
     case 'severe':
       return 'Severe dyslexia';
     default:
-      return '';
+      return 'Incomplete';
   }
+}
+
+/** Severity as shown, marked "at least" while a missing score could raise it. */
+export function overallSeverityDisplay(
+  result: Pick<GradingResult, 'overallSeverity' | 'provisional'>
+): string {
+  const label = severityLabel(result.overallSeverity);
+  return result.provisional ? `At least: ${label}` : label;
 }
 
 /** Lily token colour triple for a severity badge / banner. */
@@ -59,7 +68,7 @@ export function severityColor(severity: Severity): string {
 
 /** Pick the most-severe of two severities. */
 export function maxSeverity(a: Severity, b: Severity): Severity {
-  const order: Record<Severity, number> = { none: 0, mild: 1, moderate: 2, severe: 3 };
+  const order: Record<Severity, number> = { '': -1, none: 0, mild: 1, moderate: 2, severe: 3 };
   return order[a] >= order[b] ? a : b;
 }
 

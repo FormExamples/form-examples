@@ -64,13 +64,13 @@
       id: 'appropriatenessBand',
       header: 'Appropriateness',
       sortable: true,
-      format: fmt((v: string) => appropriatenessBandLabel(v as never))
+      format: (v: unknown) => appropriatenessBandLabel((v ?? '') as never)
     },
     {
       id: 'bleedingRiskBand',
       header: 'Bleeding risk',
       sortable: true,
-      format: fmt((v: string) => bleedingRiskLabel(v as never))
+      format: (v: unknown) => bleedingRiskLabel((v ?? '') as never)
     },
     {
       id: 'triageTier',

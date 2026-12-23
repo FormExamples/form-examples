@@ -1,87 +1,53 @@
-import { FLAGS } from './flagged-issues.js';
-import { RULES } from './fp92a-rules.js';
+import { missingItems } from './completeness.js';
+import { conditionsWithStatus } from './condition-status.js';
+import { fp92aRules } from './fp92a-rules.js';
+import { detectAdditionalFlags } from './flagged-issues.js';
+import { addYears, ageInYears, priorityOrder } from './utils.js';
 
-/**
- * FP92A — eligibility validator.
- *
- * Consumes the form data, runs the rule and flag sets, and returns the
- * computed outcome with validity period, fired rules, and advisory flags.
- */
+/** Certificates last five years. */
+const VALIDITY_YEARS = 5;
 
-  
+/** Decide eligibility for a medical exemption certificate (spec/index.md section 3). */
+export function evaluateFp92a(data) {
+  const firedRules = fp92aRules
+    .filter((rule) => rule.evaluate(data))
+    .map(({ id, category, priority, message }) => ({ id, category, priority, message }))
+    .sort((a, b) => priorityOrder(a.priority) - priorityOrder(b.priority));
 
-  function isoPlusYears(iso, years) {
-    if (!iso) return "";
-    const d = new Date(iso);
-    if (Number.isNaN(d.valueOf())) return "";
-    d.setFullYear(d.getFullYear() + years);
-    return d.toISOString().slice(0, 10);
+  const eligibleConditions = conditionsWithStatus(data, 'confirmed');
+  const needsDetail = conditionsWithStatus(data, 'needs-detail');
+  const missing = missingItems(data);
+
+  const redirects = firedRules.filter((r) => r.category === 'redirect');
+  let redirectTo = '';
+  if (redirects.some((r) => r.id === 'FP92A-REDIRECT-PREGNANCY')) redirectTo = 'FW8';
+  else if (redirects.length > 0) redirectTo = 'age-exemption';
+
+  let outcome;
+  if (redirectTo !== '') {
+    outcome = 'ineligible';
+  } else if (eligibleConditions.length > 0) {
+    // One confirmed condition is enough, whatever else was selected, but an
+    // unsigned or unfinished application is never called eligible.
+    outcome = missing.length === 0 ? 'eligible' : '';
+  } else if (needsDetail.length > 0) {
+    outcome = 'requires-clarification';
+  } else if (data.conditions.length > 0) {
+    outcome = 'ineligible';
+  } else {
+    // Nothing selected means "none of them" only on a finished application.
+    outcome = missing.length === 0 ? 'ineligible' : '';
   }
 
-  function evaluateFp92a(data) {
-    const rules = RULES || [];
-    const flags = FLAGS || [];
-
-    const firedRules = rules
-      .filter((r) => {
-        try { return !!r.fires(data); } catch { return false; }
-      })
-      .map((r) => ({
-        ruleId: r.id, category: r.category,
-        severity: r.severity, description: r.description,
-      }));
-
-    const firedRuleIds = firedRules.map((r) => r.ruleId);
-
-    const additionalFlags = flags
-      .filter((f) => {
-        try { return !!f.fires(data, firedRuleIds); } catch { return false; }
-      })
-      .map((f) => ({
-        flagId: f.id, category: f.category,
-        priority: f.priority, description: f.description,
-      }));
-
-    const eligibleConditions = firedRules
-      .filter((r) => r.category === "eligible-condition")
-      .map((r) => r.ruleId.replace("fp92a.rule.condition.", ""));
-
-    const hasDisqualifier = firedRules.some((r) => r.category === "disqualifying");
-    const hasRedirect = firedRules.some((r) => r.category === "redirect");
-    const cancerPending = firedRuleIds.includes("fp92a.rule.clarification.cancer-histology");
-
-    let outcome;
-    let redirectTo = "";
-    if (hasRedirect && firedRuleIds.includes("fp92a.rule.redirect.fw8-pregnancy")) {
-      redirectTo = "FW8";
-    } else if (hasRedirect && firedRuleIds.includes("fp92a.rule.redirect.age-exemption")) {
-      redirectTo = "age-exemption";
-    }
-
-    if (cancerPending) {
-      outcome = "requires-clarification";
-    } else if (eligibleConditions.length === 0 || hasDisqualifier) {
-      outcome = "ineligible";
-    } else if (hasRedirect) {
-      outcome = "ineligible";
-    } else {
-      outcome = "eligible";
-    }
-
-    const validFrom = data.completedDate || new Date().toISOString().slice(0, 10);
-    const validUntil = outcome === "eligible" ? isoPlusYears(validFrom, 5) : "";
-
-    return {
-      outcome,
-      eligibleConditions,
-      firedRules,
-      additionalFlags,
-      validFrom,
-      validUntil,
-      redirectTo,
-    };
-  }
-
-  
-
-export { evaluateFp92a };
+  return {
+    outcome,
+    eligibleConditions,
+    missingItems: missing,
+    firedRules,
+    additionalFlags: detectAdditionalFlags(data),
+    validFrom: outcome === 'eligible' ? data.completedDate : '',
+    validUntil: outcome === 'eligible' ? addYears(data.completedDate, VALIDITY_YEARS) : '',
+    redirectTo,
+    ageYears: ageInYears(data.patientBirthDate)
+  };
+}

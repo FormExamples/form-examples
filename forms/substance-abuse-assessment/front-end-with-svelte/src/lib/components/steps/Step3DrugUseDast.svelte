@@ -1,14 +1,13 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import { calculateDastScore, dastRiskLabel, dastRiskCategory } from '#lib/engine/utils.js';
+  import { gradeDast, dastRiskLabel, provisionalLabel, scoreDisplay } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup } from '@lilydesignsystem/svelte-headless';
 
   const d = assessment.data.drugUseDast;
 
-  const score = $derived(calculateDastScore(d));
-  const category = $derived(dastRiskCategory(score));
+  const grade = $derived(gradeDast(d));
 
   const yesNo = [
     { value: 'yes', label: 'Yes' },
@@ -99,7 +98,10 @@
 
   <div class="score-box">
     <strong>DAST-10 score:</strong>
-    {score}/10 — {dastRiskLabel(category)}
+    {scoreDisplay(grade.score, grade.minimumScore, 10)} — {provisionalLabel(
+      dastRiskLabel(grade.category),
+      grade.provisional
+    )}
   </div>
 </Fieldset>
 

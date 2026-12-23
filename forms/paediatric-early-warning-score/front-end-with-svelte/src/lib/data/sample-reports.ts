@@ -17,7 +17,7 @@ export interface DashboardRow {
   ageBand: AgeBand;
   careSetting: string;
   observedDate: string;
-  aggregateScore: number;
+  aggregateScore: number | null;
   escalationBand: EscalationBand;
   singleParameterTrigger: boolean;
   monitoringFrequency: string;

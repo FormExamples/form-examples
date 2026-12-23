@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { calculateCardioGrade } from './cardio-grader';
 import { detectAdditionalFlags } from './flagged-issues';
 import { cardioRules } from './cardio-rules';
+import { riskText } from './utils';
 import type { AssessmentData } from './types';
 
 function createHealthyPatient(): AssessmentData {
@@ -168,6 +169,49 @@ describe('Cardiology Grading Engine', () => {
 
     const result = calculateCardioGrade(data);
     expect(result.overallRisk).toBe('critical');
+  });
+
+  it('withholds the risk while an item that could raise it is blank', () => {
+    const data = createHealthyPatient();
+    data.diagnosticResults.ecgNormal = '';
+    const result = calculateCardioGrade(data);
+    expect(result.overallRisk).toBe('');
+    expect(result.complete).toBe(false);
+    expect(riskText(result)).toBe('Incomplete');
+    expect(result.additionalFlags.map((f) => f.message)).toEqual([
+      'Unanswered items that could raise the overall risk (1): ECG result'
+    ]);
+  });
+
+  it('does not need answers that cannot raise the risk', () => {
+    const data = createHealthyPatient();
+    data.riskFactors.familyHistory = '';
+    data.riskFactors.hyperlipidaemia = '';
+    expect(calculateCardioGrade(data).overallRisk).toBe('low');
+  });
+
+  it('shows a risk the answers so far have reached as a lower limit', () => {
+    const data = createHealthyPatient();
+    data.heartFailureSymptoms.dyspnoea = 'yes';
+    data.heartFailureSymptoms.nyhaClass = '3';
+    data.arrhythmiaConduction.syncope = '';
+    const result = calculateCardioGrade(data);
+    expect(result.overallRisk).toBe('high');
+    expect(riskText(result)).toBe('At least high risk');
+  });
+
+  it('counts a heart attack 12 to 26 weeks ago as a previous one', () => {
+    const data = createHealthyPatient();
+    data.cardiacHistory.previousMI = 'yes';
+    data.cardiacHistory.recentMI = 'yes';
+    data.cardiacHistory.recentMIWeeks = 20;
+    const result = calculateCardioGrade(data);
+    expect(result.firedRules.map((r) => r.id)).toEqual(['CH-001']);
+    expect(result.overallRisk).toBe('moderate');
+    data.cardiacHistory.recentMIWeeks = 11;
+    expect(calculateCardioGrade(data).overallRisk).toBe('critical');
+    data.cardiacHistory.recentMIWeeks = null;
+    expect(calculateCardioGrade(data).provisional).toBe(true);
   });
 
   it('detects all rule IDs are unique', () => {

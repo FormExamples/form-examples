@@ -168,6 +168,8 @@ function recordingIsInadequate(r) {
  *   nocturnal, or a raised average) is present; a white-coat effect is also
  *   reported abnormal (not a normal study).
  * - normal: no abnormal interpretation on an adequate recording.
+ * - '' (shown as Incomplete): nothing abnormal is recorded, but an item a normal
+ *   result rests on is missing.
  *
  * @param {AmbulatoryBloodPressureResult} r
  * @returns {{ resultClassification: ResultClassification, firedRules: FiredRule[] }}
@@ -185,17 +187,6 @@ function classifyResult(r) {
         'A severe-hypertension result (ABPM average >= 150/95, equivalent to clinic >= 180/120) is present; classified as critical.'
     });
     return { resultClassification: 'critical', firedRules };
-  }
-
-  if (recordingIsInadequate(r) && r.impression.trim() === '') {
-    firedRules.push({
-      ruleId: 'R-CLASS-INCONCLUSIVE-01',
-      axis: 'classification',
-      category: 'inadequate-recording',
-      description:
-        'Recording was inadequate (< 70% valid readings) and no impression was recorded; classified as inconclusive.'
-    });
-    return { resultClassification: 'inconclusive', firedRules };
   }
 
   if (hasAnyAbnormalFinding(r)) {
@@ -218,6 +209,29 @@ function classifyResult(r) {
         'White-coat effect present (raised clinic BP but normal ambulatory averages); classified as abnormal (not a normal study).'
     });
     return { resultClassification: 'abnormal', firedRules };
+  }
+
+  if (recordingIsInadequate(r) && r.impression.trim() === '') {
+    firedRules.push({
+      ruleId: 'R-CLASS-INCONCLUSIVE-01',
+      axis: 'classification',
+      category: 'inadequate-recording',
+      description:
+        'Recording was inadequate (< 70% valid readings) and no impression was recorded; classified as inconclusive.'
+    });
+    return { resultClassification: 'inconclusive', firedRules };
+  }
+
+  // Nothing abnormal is recorded, but the evidence for a normal result is not all there.
+  if (missingForConclusion(r).length > 0) {
+    firedRules.push({
+      ruleId: 'R-CLASS-INCOMPLETE-01',
+      axis: 'classification',
+      category: 'incomplete-report',
+      description:
+        'No abnormality is recorded, but the report is incomplete; result classification withheld.'
+    });
+    return { resultClassification: '', firedRules };
   }
 
   firedRules.push({
@@ -324,6 +338,22 @@ function gradeSeverity(r, classification) {
       description: 'Inconclusive study; abnormality severity not established.'
     });
     return { abnormalitySeverity: 'none', reportingCategory: 'indeterminate', firedRules };
+  }
+
+  // No finding grades the severity, but the report is incomplete: "none" is not yet known.
+  if (missingForConclusion(r).length > 0) {
+    firedRules.push({
+      ruleId: 'R-SEV-INCOMPLETE-01',
+      axis: 'severity',
+      category: 'incomplete-report',
+      description:
+        'No finding that grades severity is recorded, but the report is incomplete; severity withheld.'
+    });
+    return {
+      abnormalitySeverity: '',
+      reportingCategory: '',
+      firedRules
+    };
   }
 
   firedRules.push({
@@ -519,6 +549,18 @@ function gradeFollowUp(r, classification, severity) {
     };
   }
 
+  // Nothing abnormal is recorded, but the evidence for a normal result is not all there.
+  if (missingForConclusion(r).length > 0) {
+    firedRules.push({
+      ruleId: 'R-FU-INCOMPLETE-01',
+      axis: 'follow-up',
+      category: 'incomplete-report',
+      description:
+        'No escalation rule fired, but the report is incomplete; follow-up advice withheld.'
+    });
+    return { followUpUrgency: '', targetTimeframe: '', recommendedAction: '', firedRules };
+  }
+
   // ─── routine: least-urgent band, no rule fired ───
   firedRules.push({
     ruleId: 'R-FU-ROUTINE-01',
@@ -534,4 +576,35 @@ function gradeFollowUp(r, classification, severity) {
   };
 }
 
-export { DAYTIME_HTN_SYSTOLIC, DAYTIME_HTN_DIASTOLIC, TWENTY_FOUR_HOUR_HTN_SYSTOLIC, TWENTY_FOUR_HOUR_HTN_DIASTOLIC, NIGHTTIME_HTN_SYSTOLIC, NIGHTTIME_HTN_DIASTOLIC, SEVERE_HTN_SYSTOLIC, SEVERE_HTN_DIASTOLIC, STAGE2_HTN_SYSTOLIC, STAGE2_HTN_DIASTOLIC, ADEQUATE_READINGS_PERCENT, daytimeHypertensive, twentyFourHourHypertensive, nighttimeHypertensive, severeByAverages, hasCriticalFinding, hasAnyAbnormalFinding, recordingIsAdequate, recordingIsInadequate, classifyResult, gradeSeverity, gradeCompleteness, gradeFollowUp };
+/**
+ * What a normal result rests on (spec section 3). History and comparison are not on the
+ * list: a report without them is less complete, but its result still stands.
+ */
+const conclusionItems = [
+  {
+    label: 'recording adequacy',
+    recorded: (r) => r.recordingAdequate || r.validReadingsPercent !== null
+  },
+  {
+    label: 'daytime or 24-hour average blood pressure',
+    recorded: (r) => (r.daytimeAverageSystolic !== null && r.daytimeAverageDiastolic !== null) || (r.twentyFourHourAverageSystolic !== null && r.twentyFourHourAverageDiastolic !== null)
+  },
+  {
+    label: 'findings narrative',
+    recorded: (r) => r.findingsNarrative.trim() !== ''
+  },
+  {
+    label: 'impression',
+    recorded: (r) => r.impression.trim() !== ''
+  }
+];
+
+/**
+ * Labels of the items still to be recorded before the report can support a normal result.
+ * @returns {string[]}
+ */
+function missingForConclusion(r) {
+  return conclusionItems.filter((item) => !item.recorded(r)).map((item) => item.label);
+}
+
+export { DAYTIME_HTN_SYSTOLIC, DAYTIME_HTN_DIASTOLIC, TWENTY_FOUR_HOUR_HTN_SYSTOLIC, TWENTY_FOUR_HOUR_HTN_DIASTOLIC, NIGHTTIME_HTN_SYSTOLIC, NIGHTTIME_HTN_DIASTOLIC, SEVERE_HTN_SYSTOLIC, SEVERE_HTN_DIASTOLIC, STAGE2_HTN_SYSTOLIC, STAGE2_HTN_DIASTOLIC, ADEQUATE_READINGS_PERCENT, daytimeHypertensive, twentyFourHourHypertensive, nighttimeHypertensive, severeByAverages, hasCriticalFinding, hasAnyAbnormalFinding, recordingIsAdequate, recordingIsInadequate, classifyResult, gradeSeverity, gradeCompleteness, missingForConclusion, gradeFollowUp };

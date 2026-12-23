@@ -6,7 +6,10 @@ export type YesNo = 'yes' | 'no' | '';
 export type Sex = 'male' | 'female' | 'other' | '';
 export type AllergySeverity = 'mild' | 'moderate' | 'anaphylaxis' | '';
 export type SmokingStatus = 'current' | 'ex' | 'never' | '';
+/** MRC dyspnoea scale, 1-5. */
 export type DyspnoeaGrade = '1' | '2' | '3' | '4' | '5' | '';
+/** Modified MRC dyspnoea scale, 0-4. */
+export type MmrcGrade = '0' | '1' | '2' | '3' | '4' | '';
 export type SputumFrequency = 'none' | 'occasional' | 'daily' | 'copious' | '';
 
 export interface Demographics {
@@ -35,7 +38,7 @@ export interface Spirometry {
 
 export interface SymptomAssessment {
   catScore: number | null;
-  mmrcDyspnoea: DyspnoeaGrade;
+  mmrcDyspnoea: MmrcGrade;
   coughFrequency: 'none' | 'occasional' | 'daily' | 'persistent' | '';
   sputumProduction: SputumFrequency;
 }
@@ -124,16 +127,11 @@ export interface AssessmentData {
 /** GOLD Stage I-IV based on FEV1 % predicted */
 export type GoldStage = 1 | 2 | 3 | 4;
 
-/** ABCD Group classification based on symptoms and exacerbations */
-export type AbcdGroup = 'A' | 'B' | 'E';
+/** Whether spirometry gives a GOLD grade; 'not-copd' is FEV1/FVC of 0.70 or more. */
+export type GoldStatus = 'graded' | 'not-copd' | 'incomplete';
 
-export interface GoldRule {
-  id: string;
-  system: string;
-  description: string;
-  stage: GoldStage;
-  evaluate: (data: AssessmentData) => boolean;
-}
+/** GOLD A/B/E group, from symptoms and exacerbations (GOLD 2023 onwards) */
+export type AbcdGroup = 'A' | 'B' | 'E';
 
 export interface FiredRule {
   id: string;
@@ -150,8 +148,13 @@ export interface AdditionalFlag {
 }
 
 export interface GradingResult {
-  goldStage: GoldStage;
-  abcdGroup: AbcdGroup;
+  goldStatus: GoldStatus;
+  /** null unless goldStatus is 'graded'. */
+  goldStage: GoldStage | null;
+  /** '' when there is no GOLD grade or the group is still open. */
+  abcdGroup: AbcdGroup | '';
+  /** Unanswered questions that hold back the grade or the group. */
+  missingItems: string[];
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
   timestamp: string;

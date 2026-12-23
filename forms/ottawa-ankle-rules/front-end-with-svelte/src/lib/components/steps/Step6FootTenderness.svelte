@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateOttawaDecision } from '#lib/engine/ottawa-ankle-grader.js';
-  import { decisionLabel, decisionColor } from '#lib/engine/utils.js';
+  import { decisionLabel, decisionColor, painGateLabel } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup } from '@lilydesignsystem/svelte-headless';
@@ -9,11 +9,7 @@
 
   const t = assessment.data.footTenderness;
   const decision = $derived(calculateOttawaDecision(assessment.data));
-  const gate = $derived(
-    assessment.data.painZones.midfootZonePain === 'yes'
-      ? 'midfoot-zone pain present'
-      : 'no midfoot-zone pain (precondition not met)'
-  );
+  const gate = $derived(painGateLabel('midfoot', assessment.data.painZones.midfootZonePain));
 </script>
 
 <Fieldset legend="Step 6 of 8 — Foot bone tenderness">

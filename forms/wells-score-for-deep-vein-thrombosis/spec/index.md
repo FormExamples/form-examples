@@ -86,8 +86,23 @@ recommendedInvestigation = twoLevelBand == 'likely'
                            : 'd-dimer'
 ```
 
-- A criterion left blank (`''`) or `no` contributes 0 points (absent, not
-  positive). A blank criterion also raises a data-completeness flag.
+- **Source.** Wells PS et al., "Evaluation of D-dimer in the diagnosis of suspected
+  deep-vein thrombosis", *NEJM* 2003;349:1227–1235, for the ten items and the
+  likely threshold of 2; NICE NG158 for the pathway.
+- **Incomplete assessments.** An unanswered criterion has no points (`null`, shown
+  "—"); it is not a `no`. While any of the ten is unanswered, the engine works out
+  the lowest total still possible: an unanswered criterion counts 0, an unanswered
+  alternative diagnosis −2.
+  - Below 2, "DVT unlikely" is withheld: `wellsScore = null`,
+    `twoLevelBand = ''`, `recommendedInvestigation = ''`, shown "Incomplete". A
+    D-dimer rules out DVT only when DVT really is unlikely, so the D-dimer flag
+    does not fire either.
+  - At 2 or more, "DVT likely" stands, marked provisional ("At least").
+  - The three-level band follows the same rule on its own scale: low is withheld,
+    moderate or high is provisional.
+
+  `complete` is false in every case. See
+  [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md).
 - The two-level band drives the recommended investigation; the three-level band
   is informational and mirrors the original Wells stratification.
 
@@ -95,16 +110,18 @@ recommendedInvestigation = twoLevelBand == 'likely'
 
 Emitted independently of the total, each with a priority:
 
-- **DVT likely — image** (high) — `wellsScore >= 2`: DVT likely; offer a
+- **DVT likely — image** (high) — `wellsScore >= 2`, or, while the score is
+  withheld, the points of the answers given so far `>= 2`: DVT likely; offer a
   proximal leg vein ultrasound (within 4 hours where possible).
-- **DVT unlikely — D-dimer** (medium) — `wellsScore <= 1`: DVT unlikely; offer a
+- **DVT unlikely — D-dimer** (medium) — a complete `wellsScore <= 1`: DVT
+  unlikely; offer a
   D-dimer test; a negative result effectively excludes DVT.
 - **Active cancer** (high) — `activeCancer == 'yes'`: malignancy raises VTE risk
   and affects anticoagulation choice; consider occult-cancer context.
 - **Previous DVT** (medium) — `previousDvt == 'yes'`: prior clot; interpret
   imaging against any known residual thrombus.
-- **Incomplete assessment** (low) — any criterion input blank: score may
-  understate or overstate probability; complete the assessment.
+- **Incomplete assessment** (low) — any criterion input blank: names the
+  criteria still to answer.
 
 ## 6. Inputs and outputs
 
@@ -116,11 +133,12 @@ and time fields default to `null`.
 
 ```ts
 {
-  criterionPoints: Record<string, 0 | 1 | -2>;
-  wellsScore: number;                       // -2..9
-  twoLevelBand: 'likely' | 'unlikely';
-  threeLevelBand: 'low' | 'moderate' | 'high';
-  recommendedInvestigation: 'proximal-leg-vein-ultrasound' | 'd-dimer';
+  criterionPoints: Record<string, 0 | 1 | -2 | null>;   // null: unanswered
+  wellsScore: number | null;                // -2..9; null while withheld
+  twoLevelBand: 'likely' | 'unlikely' | '';             // '' = "Incomplete"
+  threeLevelBand: 'low' | 'moderate' | 'high' | '';
+  recommendedInvestigation: 'proximal-leg-vein-ultrasound' | 'd-dimer' | '';
+  complete: boolean;                        // false: any score given is a lower bound
   firedCriteria: FiredCriterion[];
   flaggedIssues: FlaggedIssue[];
 }

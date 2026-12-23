@@ -7,6 +7,7 @@
 </script>
 
 <main class="mx-16 px-4 py-12">
+  <h1 class="mb-6 text-2xl font-bold text-base-content">Sundowner Syndrome Assessment</h1>
   <div class="grid gap-4 sm:grid-cols-2">
     <a
       href="/sundowner-syndrome-assessment/{plural}/new"
@@ -25,8 +26,8 @@
     >
       <h2 class="text-lg font-semibold">Clinician dashboard</h2>
       <p class="mt-2 text-sm text-base-content/70">
-        Browse assessed patients with their computed CMAI / NPI totals and severity band, and filter
-        by severity and CMAI total.
+        Browse assessed patients with their computed CMAI / NPI totals and CMAI band, and filter by
+        band.
       </p>
       <span class="mt-4 inline-block text-sm font-semibold text-primary">Open the dashboard →</span>
     </a>
@@ -39,7 +40,7 @@
         <dt class="font-semibold text-base-content">Purpose</dt>
         <dd class="mt-1 text-base-content/70">
           Capture a structured behavioural profile and produce a graded report — CMAI total, NPI
-          total, severity band, and flagged issues — to support clinical review and management of
+          total, CMAI band, and flagged issues — to support clinical review and management of
           sundowning.
         </dd>
       </div>
@@ -54,8 +55,9 @@
         <dt class="font-semibold text-base-content">Documentation</dt>
         <dd class="mt-1 text-base-content/70">
           Uses the Cohen-Mansfield Agitation Inventory (CMAI; 29 items, range 29-203) and the
-          Neuropsychiatric Inventory (NPI; 12 domains, range 0-144). Severity bands: mild (29-45),
-          moderate (46-75), severe (76-120), critical (&gt;120).
+          Neuropsychiatric Inventory (NPI; 12 domains, range 0-144). CMAI bands (this form's own
+          grouping, not a published severity scale): mild (29-45), moderate (46-75), severe
+          (76-120), critical (&gt;120).
         </dd>
       </div>
     </dl>

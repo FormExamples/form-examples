@@ -338,6 +338,10 @@ components:
           type: [integer, 'null']
           format: int32
           description: Points contributed by the mobility category.
+        nutrition_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by malnutrition screening.
         tissue_malnutrition_points:
           type: [integer, 'null']
           format: int32
@@ -363,10 +367,10 @@ components:
           enum:
             - low
             - at-risk
-            - high-risk
-            - very-high-risk
+            - high
+            - very-high
             - ""
-          description: "Derived risk band: low (< 10), at-risk (10-14), high-risk (15-19), or very-high-risk (>= 20)."
+          description: "Derived risk band: low (< 10), at-risk (10-14), high (15-19), or very-high (>= 20). Empty while an answer it needs is missing."
         prevention_actions:
           type: string
           description: Recommended prevention actions (support surface, repositioning, skin care) for the derived band.

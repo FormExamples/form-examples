@@ -182,11 +182,23 @@ export interface AdditionalFlag {
 }
 
 export interface GradingResult {
-  spaqScore: number;
-  spaqBand: SpaqBand;
-  phq9Score: number;
-  phq9Band: Phq9Band;
-  combinedSeverity: CombinedSeverity;
+  /** Total; null until all six items are answered. */
+  spaqScore: number | null;
+  /** Points from the answered items. */
+  spaqMinimumScore: number;
+  /** '' when withheld. */
+  spaqBand: SpaqBand | '';
+  /** An unanswered item could still raise the band. */
+  spaqProvisional: boolean;
+  /** Total; null when more than two items are unanswered. */
+  phq9Score: number | null;
+  phq9MinimumScore: number;
+  /** How many blanks (0-2) the mean of the answered items stands in for. */
+  phq9SubstitutedItems: number;
+  phq9Band: Phq9Band | '';
+  phq9Provisional: boolean;
+  combinedSeverity: CombinedSeverity | '';
+  combinedSeverityProvisional: boolean;
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
   timestamp: string;

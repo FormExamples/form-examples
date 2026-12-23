@@ -12,7 +12,7 @@
  * @typedef {'yes' | 'no' | 'na' | ''} YesNoNA
  * @typedef {'compliant' | 'minor' | 'major' | 'critical'} Outcome
  * @typedef {1 | 2 | 3 | 4} SeverityGrade
- * @typedef {'urgent' | 'high' | 'medium' | 'low'} FlagPriority
+ * @typedef {'critical' | 'high' | 'medium' | 'low'} FlagPriority
  */
 
 /**
@@ -192,6 +192,7 @@
 /**
  * @typedef {Object} GradingResult
  * @property {Outcome} outcome
+ * @property {boolean} provisional   True while an unanswered item could raise the outcome.
  * @property {Object<string, CategoryFindings>} findingsByCategory
  * @property {FiredRule[]} firedRules
  * @property {AdditionalFlag[]} additionalFlags
@@ -317,7 +318,7 @@ function outcomeLabel(outcome) {
     case 'minor': return 'Minor Findings';
     case 'major': return 'Major Findings';
     case 'critical': return 'Critical Findings';
-    default: return '';
+    default: return 'Incomplete';
   }
 }
 
@@ -380,7 +381,7 @@ function actionTimeframe(outcome) {
     case 'major': return 'Action within 30 days';
     case 'minor': return 'Action within 90 days';
     case 'compliant': return 'No action required';
-    default: return '';
+    default: return 'Answer every checklist item to get an outcome';
   }
 }
 

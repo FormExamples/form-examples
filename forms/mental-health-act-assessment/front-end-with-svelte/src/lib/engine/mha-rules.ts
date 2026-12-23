@@ -27,7 +27,7 @@ export function nonEmpty(s: unknown): boolean {
 
 /**
  * Map the raw `recommendedSection` enum to the section class (spec §4 step 1).
- * An unanswered section ('') maps to 'none'.
+ * An unanswered section ('') has no class: 'none' is a recorded decision.
  */
 export function sectionToClass(section: RecommendedSection): RecommendedSectionClass {
   switch (section) {
@@ -46,7 +46,7 @@ export function sectionToClass(section: RecommendedSection): RecommendedSectionC
     case 'none':
       return 'none';
     default:
-      return 'none';
+      return '';
   }
 }
 
@@ -86,6 +86,7 @@ const anyS12 = (d: AssessmentData) =>
   d.professionals.doctor2Section12Approved === 'yes';
 
 export const SIGNATORIES: Record<RecommendedSectionClass, SignatorySlot[]> = {
+  '': [],
   'section-2': [
     {
       role: 'amhp',
@@ -189,6 +190,7 @@ const BASE_CRITERIA: CriterionSlot[] = [
 ];
 
 export const CRITERIA: Record<RecommendedSectionClass, CriterionSlot[]> = {
+  '': [],
   'section-2': BASE_CRITERIA,
   'section-4': BASE_CRITERIA,
   'section-5-2': BASE_CRITERIA,
@@ -197,3 +199,16 @@ export const CRITERIA: Record<RecommendedSectionClass, CriterionSlot[]> = {
   'section-3': BASE_CRITERIA.concat([CRITERIA_TREATMENT]),
   none: []
 };
+
+/**
+ * Answers the section class and urgency need and do not have yet. Risk imminence
+ * does not matter for the emergency powers: they are an emergency already.
+ */
+export function unansweredClassItems(d: AssessmentData): string[] {
+  const missing: string[] = [];
+  const section = d.recommendation.recommendedSection;
+  if (section === '') missing.push('recommended section');
+  const emergencyPower = isDetaining(sectionToClass(section)) && section !== '2' && section !== '3';
+  if (d.risk.riskImminence === '' && !emergencyPower) missing.push('risk imminence');
+  return missing;
+}

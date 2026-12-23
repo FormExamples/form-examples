@@ -6,7 +6,7 @@
   import {
     goldGradeLabel,
     goldGradeColor,
-    abeGroupLabel,
+    abeGroupDisplay,
     abeGroupColor,
     reviewStatusLabel,
     reviewStatusColor,
@@ -84,7 +84,7 @@
         <div class="mt-2 text-sm font-semibold">Airflow-limitation grade</div>
       </div>
       <div class="rounded-xl border-2 p-6 text-center {abeGroupColor(result.abeGroup)}">
-        <div class="text-2xl font-bold">{abeGroupLabel(result.abeGroup)}</div>
+        <div class="text-2xl font-bold">{abeGroupDisplay(result)}</div>
         <div class="mt-2 text-sm font-semibold">Combined ABE assessment group</div>
       </div>
     </div>
@@ -120,10 +120,10 @@
           <strong>{goldGradeLabel(result.goldGrade)}</strong>.
         {/if}
         {#if result.abeGroup === null}
-          No symptom or exacerbation data was recorded, so an ABE group could not be assigned.
+          The symptom or exacerbation data is not complete, so an ABE group could not be assigned.
         {:else}
           The combined symptom burden and exacerbation risk place this patient in
-          <strong>{abeGroupLabel(result.abeGroup)}</strong>.
+          <strong>{abeGroupDisplay(result)}</strong>.
         {/if}
         The review is <strong>{reviewStatusLabel(result.reviewStatus)}</strong>. This is not a
         diagnosis and does not replace clinical judgement.

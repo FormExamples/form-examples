@@ -34,19 +34,5 @@
   "encounter": {
     "reference": "Encounter/d6dca01f-2506-55c3-82d5-8354f369f2ff"
   },
-  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
-  "component": [
-    {
-      "code": {
-        "coding": [
-          {
-            "system": "urn:form-examples:pre-operative-assessment-by-clinician",
-            "code": "deleted_at",
-            "display": "Deleted At"
-          }
-        ]
-      },
-      "valueDateTime": "2026-04-09T10:00:00+00:00"
-    }
-  ]
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00"
 }

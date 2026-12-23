@@ -104,18 +104,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:united-kingdom-driver-and-vehicle-licensing-agency-m1-form",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-kingdom-driver-and-vehicle-licensing-agency-m1-form",
                   "code": "name",
                   "display": "Name"
                 }
@@ -271,7 +259,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "United Kingdom Driver And Vehicle Licensing Agency M1 Form grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Result Category: General; Result Score: 5.0; Result Notes: Example text."
+        "summary": "Result Category: General; Result Score: 5.0; Result Notes: Example text."
       }
     },
     {

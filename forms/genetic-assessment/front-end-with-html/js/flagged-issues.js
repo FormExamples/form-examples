@@ -1,3 +1,5 @@
+import { missingRiskAnswers } from './rules.js';
+
 // Genetic Assessment flagged-issue detection.
 //
 // Independent of the risk score, this module raises clinician-facing flags
@@ -178,6 +180,17 @@ function detectAdditionalFlags(data) {
       category: 'Referral Urgency',
       message: 'Emergency referral - expedited genetic assessment required',
       priority: 'high'
+    });
+  }
+
+  // ─── Completeness ───────────────────────────────────────
+  const missing = missingRiskAnswers(data);
+  if (missing.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Completeness',
+      message: `Assessment incomplete - not answered: ${missing.join(', ')}`,
+      priority: 'low'
     });
   }
 

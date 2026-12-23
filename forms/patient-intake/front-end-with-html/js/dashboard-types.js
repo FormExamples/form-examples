@@ -9,7 +9,7 @@
  * Risk level labels emitted by the intake grading engine. Used both as
  * filter values and (capitalised) as the badge label.
  *
- * @typedef {'low' | 'medium' | 'high'} RiskLevel
+ * @typedef {'low' | 'medium' | 'high' | ''} RiskLevel
  */
 
 /**

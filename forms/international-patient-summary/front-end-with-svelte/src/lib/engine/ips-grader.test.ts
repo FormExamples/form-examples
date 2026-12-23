@@ -175,14 +175,14 @@ describe('IPS Flagged Issues Detection', () => {
     ];
     const flags = detectAdditionalFlags(d);
     const flag = flags.find((f) => f.id.startsWith('FLAG-ALLERGY-HIGH-'));
-    expect(flag?.priority).toBe('urgent');
+    expect(flag?.priority).toBe('critical');
   });
 
   it('flags refused cross-border consent as urgent', () => {
     const d = createCompleteIPS();
     d.advanceDirectives.consentToShareEu = 'no';
     const flags = detectAdditionalFlags(d);
-    expect(flags.some((f) => f.id === 'FLAG-CONSENT-001' && f.priority === 'urgent')).toBe(true);
+    expect(flags.some((f) => f.id === 'FLAG-CONSENT-001' && f.priority === 'critical')).toBe(true);
   });
 
   it('flags missing patient identification', () => {
@@ -195,7 +195,7 @@ describe('IPS Flagged Issues Detection', () => {
     const d = createBlank();
     d.advanceDirectives.consentToShareEu = 'no';
     const flags = detectAdditionalFlags(d);
-    const order = { urgent: 0, high: 1, medium: 2, low: 3 };
+    const order = { critical: 0, high: 1, medium: 2, low: 3 };
     const priorities = flags.map((f) => f.priority);
     const sorted = [...priorities].sort((a, b) => order[a] - order[b]);
     expect(priorities).toEqual(sorted);

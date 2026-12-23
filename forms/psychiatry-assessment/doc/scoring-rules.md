@@ -72,10 +72,11 @@ still use it; the clinician may record both.
 
 ## Recommended output
 
-The grading engine produces:
+The engine does not compute the GAF. It reports:
 
-- `gafScore` — integer 1–100.
-- `severityBand` — as above.
+- `gafScore` — the clinician's rating, 1–100, or `null` when not rated.
+- `gafBand` — the band of that rating, or `''`, shown as "Incomplete".
+- Findings to weigh in the rating. They carry no points.
 - Summary MSE.
 - Risk flag — see safety-case-notes.md.
 - Provisional ICD-11 / DSM-5-TR diagnostic code.

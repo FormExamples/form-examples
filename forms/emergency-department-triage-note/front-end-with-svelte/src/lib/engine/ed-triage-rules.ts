@@ -2,7 +2,8 @@
 //
 // Two rule families, both pure:
 //
-//   1. NEWS2 per-parameter scoring (RCP 2017 allocation, Scale 1 default) —
+//   1. NEWS2 per-parameter scoring (RCP 2017 allocation, Scale 1 default),
+//      for patients aged 16 or over only —
 //      respiratory rate, SpO2, supplemental oxygen (+2), systolic blood
 //      pressure, pulse, consciousness (ACVPU), and temperature. Each maps a
 //      measured value to a 0-3 subscore (oxygen is 0 or 2). The grader
@@ -43,8 +44,9 @@ export function scoreSpo2(spo2: number | null): 0 | 1 | 2 | 3 | null {
   return 0;
 }
 
-/** Supplemental-oxygen weighting: 2 on oxygen, otherwise 0. */
-export function scoreOxygen(onOxygen: AirOrOxygen): 0 | 2 {
+/** Supplemental-oxygen weighting: 2 on oxygen, 0 on air, null when not recorded. */
+export function scoreOxygen(onOxygen: AirOrOxygen): 0 | 2 | null {
+  if (onOxygen === '') return null;
   return onOxygen === 'oxygen' ? 2 : 0;
 }
 
@@ -99,7 +101,7 @@ export function scoreTemperature(temp: number | null): 0 | 1 | 2 | 3 | null {
 // Each entry maps a boolean discriminator flag to the MINIMUM MTS level it
 // forces. `field` is the property on `data.discriminators`. The grader also
 // evaluates derived discriminators from the vital signs and pain score (ACVPU
-// U/V/P, SpO2, pain bands) — see `deriveDiscriminators` in the grader.
+// U/V/P, Glasgow Coma Scale, SpO2, pain bands) — see `deriveDiscriminators` in the grader.
 
 /** A boolean MTS discriminator flag definition. */
 export interface DiscriminatorFlag {

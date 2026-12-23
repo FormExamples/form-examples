@@ -1,4 +1,5 @@
 import type { AdditionalFlag, ClinicianAssessment } from './types.js';
+import { listItems, missingItems } from './completeness.js';
 import { computeFriedPhenotypeScore } from './frailty-rules.js';
 
 export function detectAdditionalFlags(data: ClinicianAssessment): AdditionalFlag[] {
@@ -54,13 +55,17 @@ export function detectAdditionalFlags(data: ClinicianAssessment): AdditionalFlag
   if (
     data.vitals.spo2Percent !== null &&
     data.vitals.spo2Percent < 92 &&
-    data.vitals.onRoomAir === 'yes'
+    // An unrecorded "on room air" is treated as room air, the more cautious reading.
+    data.vitals.onRoomAir !== 'no'
   ) {
     flags.push({
       flagId: 'F-SEVERE-RESPIRATORY',
       category: 'severe-respiratory',
       priority: 'high',
-      description: `SpO2 ${data.vitals.spo2Percent}% on room air`,
+      description:
+        data.vitals.onRoomAir === 'yes'
+          ? `SpO2 ${data.vitals.spo2Percent}% on room air`
+          : `SpO2 ${data.vitals.spo2Percent}%, room air or oxygen not recorded`,
       suggestedAction: 'Respiratory review; consider optimisation before surgery.'
     });
   }
@@ -127,14 +132,17 @@ export function detectAdditionalFlags(data: ClinicianAssessment): AdditionalFlag
   }
   if (
     data.respiratory.covidHistory === 'recent' &&
-    data.respiratory.daysSinceCovid !== null &&
-    data.respiratory.daysSinceCovid < 49
+    // A recent infection with no day count is treated as within 7 weeks.
+    (data.respiratory.daysSinceCovid ?? 0) < 49
   ) {
     flags.push({
       flagId: 'F-RECENT-COVID',
       category: 'recent-covid-19',
       priority: 'high',
-      description: `COVID-19 within ${data.respiratory.daysSinceCovid} days`,
+      description:
+        data.respiratory.daysSinceCovid === null
+          ? 'Recent COVID-19, days since infection not recorded'
+          : `COVID-19 within ${data.respiratory.daysSinceCovid} days`,
       suggestedAction:
         'Consider deferring elective surgery until 7 weeks post-infection (CPOC 2021).'
     });
@@ -170,9 +178,8 @@ export function detectAdditionalFlags(data: ClinicianAssessment): AdditionalFlag
     });
   }
   if (
-    data.allergies.some(
-      (a) => a.category === 'latex' && a.reactionSeverity !== 'mild' && a.reactionSeverity !== ''
-    )
+    // A latex allergy with no severity recorded is not assumed to be mild.
+    data.allergies.some((a) => a.category === 'latex' && a.reactionSeverity !== 'mild')
   ) {
     flags.push({
       flagId: 'F-LATEX',
@@ -260,6 +267,18 @@ export function detectAdditionalFlags(data: ClinicianAssessment): AdditionalFlag
         'GLP-1 receptor agonist held or fasting extended in a patient on insulin — risk of rebound hyperglycaemia or hypoglycaemia',
       suggestedAction:
         'Agree a perioperative glycaemic monitoring and insulin-adjustment plan with the diabetes team.'
+    });
+  }
+
+  const unanswered = missingItems(data);
+  if (unanswered.length > 0) {
+    flags.push({
+      flagId: 'F-INCOMPLETE',
+      category: 'other',
+      priority: 'medium',
+      description: `${unanswered.length} scored ${unanswered.length === 1 ? 'item' : 'items'} not answered: ${listItems(unanswered)}`,
+      suggestedAction:
+        'Answer the remaining items before relying on the ASA grade, the scores or the composite risk.'
     });
   }
 

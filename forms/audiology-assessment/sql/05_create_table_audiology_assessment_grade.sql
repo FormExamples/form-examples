@@ -8,12 +8,12 @@ CREATE TABLE audiology_assessment.grade (
     right_pta_db NUMERIC(5,1),
     left_pta_db NUMERIC(5,1),
     better_ear_pta_db NUMERIC(5,1),
-    right_hearing_grade VARCHAR(20) NOT NULL DEFAULT 'normal'
-        CHECK (right_hearing_grade IN ('normal', 'mild', 'moderate', 'moderately_severe', 'severe', 'profound')),
-    left_hearing_grade VARCHAR(20) NOT NULL DEFAULT 'normal'
-        CHECK (left_hearing_grade IN ('normal', 'mild', 'moderate', 'moderately_severe', 'severe', 'profound')),
-    overall_hearing_grade VARCHAR(20) NOT NULL DEFAULT 'normal'
-        CHECK (overall_hearing_grade IN ('normal', 'mild', 'moderate', 'moderately_severe', 'severe', 'profound')),
+    right_hearing_grade VARCHAR(20) NOT NULL DEFAULT ''
+        CHECK (right_hearing_grade IN ('normal', 'mild', 'moderate', 'moderately_severe', 'severe', 'profound', '')),
+    left_hearing_grade VARCHAR(20) NOT NULL DEFAULT ''
+        CHECK (left_hearing_grade IN ('normal', 'mild', 'moderate', 'moderately_severe', 'severe', 'profound', '')),
+    overall_hearing_grade VARCHAR(20) NOT NULL DEFAULT ''
+        CHECK (overall_hearing_grade IN ('normal', 'mild', 'moderate', 'moderately_severe', 'severe', 'profound', '')),
     graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
@@ -33,11 +33,11 @@ COMMENT ON COLUMN audiology_assessment.grade.left_pta_db IS
 COMMENT ON COLUMN audiology_assessment.grade.better_ear_pta_db IS
     'Better ear pure tone average in dB HL, NULL if not tested.';
 COMMENT ON COLUMN audiology_assessment.grade.right_hearing_grade IS
-    'Right ear hearing level grade: normal, mild, moderate, moderately_severe, severe, or profound.';
+    'Right ear hearing level grade: normal, mild, moderate, moderately_severe, severe, or profound. Empty while an answer it needs is missing.';
 COMMENT ON COLUMN audiology_assessment.grade.left_hearing_grade IS
-    'Left ear hearing level grade: normal, mild, moderate, moderately_severe, severe, or profound.';
+    'Left ear hearing level grade: normal, mild, moderate, moderately_severe, severe, or profound. Empty while an answer it needs is missing.';
 COMMENT ON COLUMN audiology_assessment.grade.overall_hearing_grade IS
-    'Overall hearing level grade based on the better ear PTA.';
+    'Overall hearing level grade based on the better ear PTA. Empty while an answer it needs is missing.';
 COMMENT ON COLUMN audiology_assessment.grade.graded_at IS
     'Timestamp when the hearing level grading was computed.';
 

@@ -12,7 +12,7 @@ Specific learning difficulty evaluation using standardized scores for reading, w
   - Standard score 55-69: Well below average (moderate dyslexia)
   - Standard score <55: Significantly below average (severe dyslexia)
 - **Severity levels**:
-  - No dyslexia: All scores within normal limits
+  - No dyslexia: All scores entered and within normal limits
   - Mild: Borderline scores, some difficulties
   - Moderate: Below average, consistent pattern of difficulty
   - Severe: Significantly below average, pervasive impact

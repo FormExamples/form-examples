@@ -38,7 +38,8 @@
           "symptomDizziness": false,
           "currentlySymptomatic": false,
           "suspectedAcs": false,
-          "knownArrhythmia": "none"
+          "knownArrhythmia": "none",
+          "screenComplete": true
         },
         "medications": {
           "relevantMedications": "None regular."
@@ -58,6 +59,7 @@
         "targetTimeframe": "Within 2-6 weeks",
         "completenessPercent": 100,
         "priorityBand": "low",
+        "provisional": false,
         "recommendation": "accept",
         "recommendationLabel": "Accept and book",
         "firedRules": [
@@ -118,7 +120,8 @@
           "symptomDizziness": true,
           "currentlySymptomatic": false,
           "suspectedAcs": false,
-          "knownArrhythmia": "none"
+          "knownArrhythmia": "none",
+          "screenComplete": true
         },
         "medications": {
           "relevantMedications": "Amlodipine 5 mg od for hypertension."
@@ -138,6 +141,7 @@
         "targetTimeframe": "Within 24-72 hours",
         "completenessPercent": 100,
         "priorityBand": "moderate",
+        "provisional": false,
         "recommendation": "accept",
         "recommendationLabel": "Accept and book",
         "firedRules": [
@@ -206,7 +210,8 @@
           "symptomDizziness": false,
           "currentlySymptomatic": true,
           "suspectedAcs": true,
-          "knownArrhythmia": "none"
+          "knownArrhythmia": "none",
+          "screenComplete": true
         },
         "medications": {
           "relevantMedications": ""
@@ -226,6 +231,7 @@
         "targetTimeframe": "Same hour / immediate",
         "completenessPercent": 67,
         "priorityBand": "high",
+        "provisional": false,
         "recommendation": "accept",
         "recommendationLabel": "Accept and book",
         "firedRules": [
@@ -299,6 +305,96 @@
             "priority": "medium",
             "description": "No specific clinical question recorded.",
             "suggestedAction": "Query the referrer for the specific question the ECG should answer."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-routine-palpitations-holter",
+      "description": "The same request as \"routine-palpitations-holter-complete\", but nobody has confirmed that the symptom and red-flag questions were asked. An unanswered safety question is not a pass, so the clinical-priority band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer.",
+      "state": {
+        "clinician": {
+          "clinicianName": "Dr Priya Anand",
+          "clinicianRole": "gp",
+          "registrationBody": "GMC",
+          "registrationNumber": "7123456",
+          "requesterContact": "p.anand@example.nhs.uk",
+          "supervisingConsultant": "",
+          "siteName": "Riverbank Medical Practice",
+          "referralDate": "2026-08-20"
+        },
+        "patient": {
+          "firstName": "Harold",
+          "lastName": "Fenwick",
+          "dateOfBirth": "1962-03-14",
+          "nhsNumber": "943 476 5922",
+          "interpreterRequired": false
+        },
+        "request": {
+          "ecgType": "ambulatory-holter-24h",
+          "primaryIndication": "palpitations",
+          "clinicalQuestion": "Intermittent brief palpitations over 3 months, not present at consultation — capture rhythm during a typical episode.",
+          "relevantHistory": "No syncope. Normal resting ECG in clinic. No significant past medical history."
+        },
+        "symptoms": {
+          "symptomChestPain": false,
+          "symptomPalpitations": true,
+          "symptomSyncope": false,
+          "symptomBreathlessness": false,
+          "symptomDizziness": false,
+          "currentlySymptomatic": false,
+          "suspectedAcs": false,
+          "knownArrhythmia": "none",
+          "screenComplete": false
+        },
+        "medications": {
+          "relevantMedications": "None regular."
+        },
+        "triage": {
+          "urgency": "routine",
+          "requestedByDate": "2026-09-15",
+          "setting": "outpatient",
+          "siteName": "Riverbank Medical Practice",
+          "notes": "Patient to keep a symptom diary during the monitoring period."
+        }
+      },
+      "expected": {
+        "appropriatenessScore": 8,
+        "appropriatenessBand": "usually-appropriate",
+        "triageTier": "routine",
+        "targetTimeframe": "Within 2-6 weeks",
+        "completenessPercent": 100,
+        "priorityBand": "",
+        "provisional": false,
+        "recommendation": "query-referrer",
+        "recommendationLabel": "Query the referrer",
+        "firedRules": [
+          {
+            "ruleId": "R-APPROP-PALPITATIONS-IDEAL",
+            "axis": "appropriateness",
+            "category": "palpitations",
+            "description": "Requested ambulatory-holter-24h ECG is the recommended examination for \"palpitations\"."
+          },
+          {
+            "ruleId": "R-URGENCY-REQUESTED",
+            "axis": "urgency",
+            "category": "requested",
+            "description": "No red flags; triage follows the requested urgency (routine)."
+          },
+          {
+            "ruleId": "R-PRIORITY-INCOMPLETE",
+            "axis": "priority",
+            "category": "unanswered",
+            "description": "Clinical-priority band withheld. Not answered: confirmation that the symptom and red-flag questions were all asked."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-UNANSWERED-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "The clinical-priority band depends on questions not yet answered: confirmation that the symptom and red-flag questions were all asked.",
+            "suggestedAction": "Answer these questions before the request is accepted."
           }
         ]
       }

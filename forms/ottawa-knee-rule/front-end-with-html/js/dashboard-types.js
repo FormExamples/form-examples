@@ -13,7 +13,9 @@
  * matching the SvelteKit dashboard so the same backend payload can drive either
  * UI without translation.
  *
- * @typedef {'xray-indicated' | 'xray-not-indicated'} Decision
+ * An empty string is a withheld decision, shown as "Incomplete".
+ *
+ * @typedef {'xray-indicated' | 'xray-not-indicated' | ''} Decision
  */
 
 /**

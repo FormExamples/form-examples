@@ -754,6 +754,7 @@ function renderReport() {
   const {
     eligibilityBand,
     impactBand,
+    provisional,
     completenessPercent,
     priorityTier,
     targetTimeframe,
@@ -823,7 +824,7 @@ function renderReport() {
       </div>
       <div class="axis-card">
         <span class="axis-name">B · Impact / wellbeing</span>
-        <span class="axis-value"><span class="band-badge impact-${esc(impactBand)}">${esc(titleCase(impactBand))}</span></span>
+        <span class="axis-value"><span class="band-badge impact-${esc(impactBand)}">${provisional ? 'At least ' : ''}${esc(titleCase(impactBand) || 'Incomplete')}</span></span>
       </div>
       <div class="axis-card">
         <span class="axis-name">C · Completeness</span>

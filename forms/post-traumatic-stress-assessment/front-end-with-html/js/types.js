@@ -8,7 +8,7 @@
 /**
  * @typedef {'male' | 'female' | 'other' | ''} Sex
  * @typedef {0 | 1 | 2 | 3 | 4 | null} PclItemScore
- * @typedef {'Minimal' | 'Mild' | 'Moderate' | 'Severe'} SeverityCategory
+ * @typedef {'Below cut-off' | 'At or above cut-off' | ''} CutOffCategory
  */
 
 /**
@@ -74,10 +74,10 @@
 
 /**
  * @typedef {Object} ClusterScores
- * @property {number} b
- * @property {number} c
- * @property {number} d
- * @property {number} e
+ * @property {number | null} b - null for a cluster with an unanswered item
+ * @property {number | null} c
+ * @property {number | null} d
+ * @property {number | null} e
  */
 
 /**
@@ -93,14 +93,16 @@
  * @property {string} id
  * @property {string} category
  * @property {string} message
- * @property {'urgent' | 'high' | 'medium' | 'low'} priority
+ * @property {'critical' | 'high' | 'medium' | 'low'} priority
  */
 
 /**
  * @typedef {Object} GradingResult
- * @property {number} totalScore
- * @property {SeverityCategory} category
- * @property {boolean} probableDsm5Diagnosis
+ * @property {number | null} totalScore - 0-80, null until all 20 items are answered
+ * @property {number} answeredTotal - sum of the items answered so far
+ * @property {CutOffCategory} category
+ * @property {boolean} provisional - cut-off already reached although items are unanswered
+ * @property {boolean | null} probableDsm5Diagnosis - null while it depends on unanswered items
  * @property {ClusterScores} clusterScores
  * @property {FiredRule[]} firedRules
  * @property {AdditionalFlag[]} additionalFlags
@@ -166,15 +168,49 @@ const pclResponseOptions = [
   { value: 4, label: 'Extremely' }
 ];
 
-/** Friendly description per severity category. */
+/** Clinical interpretation of the cut-off result. */
 function categoryDescription(category) {
   switch (category) {
-    case 'Minimal': return 'Below clinical concern.';
-    case 'Mild':    return 'Sub-threshold symptoms; monitor and offer support.';
-    case 'Moderate':return 'Probable PTSD (≥ 33 is the recommended provisional cut-off); diagnostic interview recommended.';
-    case 'Severe':  return 'Clinically significant PTSD; trauma-focused therapy indicated.';
-    default: return '';
+    case 'Below cut-off':
+      return 'Below the provisional PTSD cut-off of 33. This does not exclude PTSD.';
+    case 'At or above cut-off':
+      return 'Probable PTSD (33 or more is the provisional cut-off); diagnostic interview recommended.';
+    default:
+      return 'Not every PCL-5 item is answered, so the total cannot be compared with the cut-off.';
   }
 }
 
-export { emptyAssessment, pclResponseOptions, categoryDescription };
+/** The cut-off result as shown to the reader. */
+function categoryText(category, provisional) {
+  if (category === '') return 'Incomplete';
+  return provisional ? `Provisional: ${category}` : category;
+}
+
+/** The total as shown to the reader. */
+function scoreText(totalScore, answeredTotal, provisional) {
+  if (totalScore !== null) return `${totalScore} / 80`;
+  return provisional ? `At least ${answeredTotal} / 80` : 'No total';
+}
+
+/** A cluster sub-score as shown to the reader. */
+function clusterText(score, max) {
+  return score === null ? 'Incomplete' : `${score} / ${max}`;
+}
+
+/** The DSM-5 symptom pattern as shown to the reader. */
+function dsm5Text(probableDsm5) {
+  if (probableDsm5 === null) return 'DSM-5 symptom pattern: incomplete';
+  return probableDsm5
+    ? 'DSM-5 symptom pattern met — probable PTSD (provisional)'
+    : 'DSM-5 symptom pattern not met';
+}
+
+export {
+  emptyAssessment,
+  pclResponseOptions,
+  categoryDescription,
+  categoryText,
+  scoreText,
+  clusterText,
+  dsm5Text
+};

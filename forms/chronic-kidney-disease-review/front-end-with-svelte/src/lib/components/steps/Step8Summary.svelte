@@ -6,7 +6,9 @@
     gfrCategoryColor,
     albuminuriaCategoryLabel,
     albuminuriaCategoryColor,
-    kdigoRiskZoneLabel,
+    bpStatusText,
+    bpTargetText,
+    zoneText,
     kdigoRiskZoneColor,
     reviewStatusLabel,
     reviewStatusColor
@@ -22,14 +24,6 @@
   // Live KDIGO classification and completeness readout, recomputed as the
   // clinician types. Uses the same pure engine that grades the report.
   const live = $derived(review(assessment.data));
-  const bpt = $derived(live.bloodPressureTarget);
-  const bpNote = $derived(
-    live.bloodPressureAtTarget === null
-      ? 'no blood pressure recorded'
-      : live.bloodPressureAtTarget
-        ? 'at target'
-        : 'above target'
-  );
 </script>
 
 <Fieldset legend="Step 8 of 8 — Referral and summary">
@@ -53,13 +47,12 @@
     </div>
     <div class="mb-3 flex flex-wrap items-center gap-2 text-sm">
       <span class="text-base-content/70">KDIGO zone</span>
-      <Badge
-        label={kdigoRiskZoneLabel(live.kdigoRiskZone)}
-        colorClass={kdigoRiskZoneColor(live.kdigoRiskZone)}
-      />
-      {#if bpt}
-        <span class="text-base-content/60">(target {bpt.systolic}/{bpt.diastolic}; {bpNote})</span>
-      {/if}
+      <Badge label={zoneText(live)} colorClass={kdigoRiskZoneColor(live.kdigoRiskZone)} />
+      <span class="text-base-content/60">
+        (target {bpTargetText(live.bloodPressureTarget)}; {bpStatusText(
+          live.bloodPressureAtTarget
+        )})
+      </span>
     </div>
     <div class="flex flex-wrap items-center gap-2 text-sm">
       <span class="text-base-content/70">Review</span>

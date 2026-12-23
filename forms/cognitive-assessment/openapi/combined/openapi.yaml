@@ -1716,9 +1716,11 @@ components:
           format: uuid
           description: Foreign key to the parent assessment (unique, enforcing 1:1).
         mmseTotalScore:
-          type: integer
+          type:
+          - integer
+          - 'null'
           format: int32
-          description: Total MMSE score, range 0 to 30.
+          description: Total MMSE score, range 0 to 30. Null while an answer it needs is missing.
         cognitiveCategory:
           type: string
           enum:
@@ -1736,7 +1738,6 @@ components:
       - createdAt
       - updatedAt
       - assessmentId
-      - mmseTotalScore
       - cognitiveCategory
       - gradedAt
       description: Computed MMSE grading result. Score 24-30 normal, 18-23 mild impairment, 0-17 severe

@@ -52,7 +52,7 @@ Total score: 0–44.
 
 ## Severity bands
 
-Heinemann 2004 §Table 5 publishes the population-based severity bands:
+Heinemann 2004, table 6, publishes the population-based severity bands:
 
 | Severity | Total | Somatic | Psychological | Urogenital |
 | --- | --- | --- | --- | --- |

@@ -11,7 +11,8 @@
 //!
 //! Invariant: a critical result auto-escalates Axis D to critical-alert and
 //! raises the critical-finding flag, regardless of the other axes. The
-//! least-urgent band is only chosen when no rule fires. No side effects.
+//! least-urgent band is only chosen when no rule fires on a complete response;
+//! an incomplete one withholds it, as an empty string. No side effects.
 
 use super::classification_rules::classify_response;
 use super::completeness_rules::grade_completeness;
@@ -63,6 +64,10 @@ pub fn calculate_grade(response: &CardiologyResponse) -> GradingResult {
 
 /// Derives the overall recommendation from the graded axes.
 fn derive_recommendation(classification: &str, severity: &str, urgency: &str) -> Recommendation {
+    // No urgency was given because the response is incomplete, so no recommendation is either.
+    if urgency.is_empty() {
+        return String::new();
+    }
     if urgency == "critical-alert" {
         return "urgent-review".to_string();
     }

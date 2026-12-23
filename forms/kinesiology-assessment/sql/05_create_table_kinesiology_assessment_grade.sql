@@ -5,10 +5,10 @@ CREATE TABLE kinesiology_assessment.grade (
     deleted_at TIMESTAMPTZ DEFAULT NULL,
     assessment_id UUID NOT NULL UNIQUE
         REFERENCES kinesiology_assessment.assessment(id) ON DELETE CASCADE,
-    total_fms_score INTEGER NOT NULL DEFAULT 0
+    total_fms_score INTEGER
         CHECK (total_fms_score >= 0 AND total_fms_score <= 21),
     risk_category VARCHAR(30) NOT NULL DEFAULT ''
-        CHECK (risk_category IN ('increased_injury_risk', 'moderate_risk', 'low_risk', '')),
+        CHECK (risk_category IN ('low-risk', 'moderate-risk', 'at-risk', '')),
     asymmetry_count INTEGER NOT NULL DEFAULT 0
         CHECK (asymmetry_count >= 0),
     pain_count INTEGER NOT NULL DEFAULT 0
@@ -26,9 +26,9 @@ COMMENT ON TABLE kinesiology_assessment.grade IS
 COMMENT ON COLUMN kinesiology_assessment.grade.assessment_id IS
     'Foreign key to the parent assessment (unique, enforcing 1:1).';
 COMMENT ON COLUMN kinesiology_assessment.grade.total_fms_score IS
-    'Total Functional Movement Screen score (0-21, sum of 7 movement test final scores).';
+    'Total Functional Movement Screen score (0-21, sum of 7 movement test final scores). Null while an answer it needs is missing.';
 COMMENT ON COLUMN kinesiology_assessment.grade.risk_category IS
-    'Injury risk category: increased_injury_risk (0-14), moderate_risk (15-17), low_risk (18-21).';
+    'FMS injury-risk category: low-risk (18-21), moderate-risk (15-17), or at-risk (0-14). Empty while an answer it needs is missing.';
 COMMENT ON COLUMN kinesiology_assessment.grade.asymmetry_count IS
     'Number of bilateral tests showing left-right score asymmetry.';
 COMMENT ON COLUMN kinesiology_assessment.grade.pain_count IS

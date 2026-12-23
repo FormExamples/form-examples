@@ -13,12 +13,13 @@ file only records changes scoped to the **SCORE2-Diabetes** form.
 ## [Unreleased]
 
 ### Added
-- _Pending — record new fields, new fired-rule categories, new schema columns,
-  new front-end steps, new clinical references, new examples, etc._
+- Published-reference, partly answered, and type 1 personas; tests of all sixteen published examples.
 
 ### Changed
-- _Pending — record schema migrations, scoring-engine behaviour changes,
-  re-banding of composite risk, front-end UX changes, breaking renames._
+- The 10-year risk now comes from the published SCORE2-Diabetes equation, recalibrated to the four European risk regions. Before, the category was the highest level among the fired rules, so a man at 22.4 % could be shown as low risk.
+- Categories follow the ESC 2023 guideline: low below 5 %, moderate 5-9.9 %, high 10-19.9 %, very high 20 % or more, or established cardiovascular disease or severe target-organ damage.
+- The percentage is withheld until every input is answered, and outside type 2 diabetes and ages 40-79. An incomplete assessment shows "Incomplete", or a provisional category when the answers already reach one. New flags: `FLAG-RANGE-001`, `FLAG-INCOMPLETE-001`, `FLAG-CVD-002`.
+- The fired rules are shown as clinical findings and no longer set the category.
 
 ### Deprecated
 - _Pending._

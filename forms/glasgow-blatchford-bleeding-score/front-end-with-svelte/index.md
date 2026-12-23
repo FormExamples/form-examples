@@ -23,8 +23,8 @@ contribute points by band — blood urea (0/2/3/4/6), haemoglobin (sex-specific:
 men 0/1/3/6, women 0/1/6), systolic blood pressure (0/1/2/3), pulse (0/1),
 melaena (0/1), syncope (0/2), hepatic disease (0/2), cardiac failure (0/2). The
 total 0-23 bands into a risk level: 0 → very low, 1-5 → low-moderate, ≥ 6 →
-high. A missing numeric input contributes 0 points and, together with unknown
-sex, raises a data-completeness flag. Tests in `gbs-grader.test.ts` cover every
+high. The very-low band and the total are withheld until all eight parameters and
+the patient's sex are recorded. Tests in `gbs-grader.test.ts` cover every
 band boundary (urea 6.5/8.0/10.0/25.0; Hb 100/120/130 for both sexes; SBP
 90/100/110; pulse 100) and the total endpoints 0 and 23.
 

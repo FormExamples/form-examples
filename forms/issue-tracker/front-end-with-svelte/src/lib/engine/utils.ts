@@ -1,4 +1,4 @@
-import type { Band, CompositePriority } from './types';
+import type { Band, CompositePriority, GradeResult, RawScores } from './types';
 
 // Numerical ordering of bands so we can take the worst across instruments.
 const BAND_RANK: Record<Band, number> = {
@@ -20,8 +20,17 @@ export function maxBand(...bands: Band[]): Band {
   return BAND_BY_RANK[worst];
 }
 
-export function bandToCompositePriority(band: Band): CompositePriority {
-  return band;
+/** The scores not recorded yet, in words. A low priority needs all seven. */
+export function missingScores(scores: RawScores): string[] {
+  const missing: string[] = [];
+  if (scores.scoreByPriorityRank === null) missing.push('priority rank');
+  if (scores.scoreBySeverityOfImpact === null) missing.push('severity of impact');
+  if (scores.scoreByMagnitudeOfDamage === null) missing.push('magnitude of damage');
+  if (scores.scoreByHarmGrade === null) missing.push('harm grade');
+  if (scores.scoreByFailureCondition === '') missing.push('failure condition');
+  if (scores.scoreByMoscowRequirement === null) missing.push('MoSCoW requirement');
+  if (scores.scoreByFrequencyPercent === null) missing.push('frequency');
+  return missing;
 }
 
 export function clampInt(value: number | null, min: number, max: number): number | null {
@@ -46,7 +55,17 @@ export function priorityLabel(priority: CompositePriority): string {
       return 'High priority';
     case 'critical':
       return 'Critical priority';
+    default:
+      return 'Incomplete';
   }
+}
+
+/** Composite priority as shown, marked "at least" while a missing score could raise it. */
+export function priorityDisplay(
+  result: Pick<GradeResult, 'compositePriority' | 'provisional'>
+): string {
+  const label = priorityLabel(result.compositePriority);
+  return result.provisional ? `At least: ${label}` : label;
 }
 
 /** Short label for a band, used in dense tables. */
@@ -64,7 +83,7 @@ export function bandLabel(band: Band): string {
 }
 
 /** Lily-token colour triple for a band / composite priority. */
-export function bandColor(band: Band): string {
+export function bandColor(band: Band | ''): string {
   switch (band) {
     case 'low':
       return 'bg-success text-success-content border-success';
@@ -74,6 +93,8 @@ export function bandColor(band: Band): string {
       return 'bg-warning text-warning-content border-warning';
     case 'critical':
       return 'bg-error text-error-content border-error';
+    default:
+      return 'bg-base-300 text-base-content border-base-300';
   }
 }
 

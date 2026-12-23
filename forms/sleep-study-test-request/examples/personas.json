@@ -39,7 +39,8 @@
         "symptoms": {
           "witnessedApnoeas": true,
           "occupationalDriver": false,
-          "cardiovascularDisease": false
+          "cardiovascularDisease": false,
+          "screenComplete": true
         },
         "triage": {
           "urgency": "routine",
@@ -52,6 +53,7 @@
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
         "priorityBand": "low",
+        "provisional": false,
         "completenessPercent": 100,
         "triageTier": "routine",
         "targetTimeframe": "Within 6-12 weeks",
@@ -116,7 +118,8 @@
         "symptoms": {
           "witnessedApnoeas": true,
           "occupationalDriver": true,
-          "cardiovascularDisease": false
+          "cardiovascularDisease": false,
+          "screenComplete": true
         },
         "triage": {
           "urgency": "routine",
@@ -129,6 +132,7 @@
         "appropriatenessScore": 9,
         "appropriatenessBand": "usually-appropriate",
         "priorityBand": "high",
+        "provisional": false,
         "completenessPercent": 100,
         "triageTier": "urgent",
         "targetTimeframe": "Within 1-2 weeks",
@@ -210,7 +214,7 @@
     },
     {
       "name": "query-referrer-suspected-narcolepsy-other-study-mismatch-incomplete",
-      "description": "Excessive daytime sleepiness with cataplexy triggered by laughter: an 'other' study was requested even though multiple sleep latency testing (with preceding polysomnography also ideal) is the recommended investigation for the suspected-narcolepsy indication, a clear mismatch that forces appropriateness to usually-not-appropriate and the recommendation to query-referrer regardless of completeness; suspected-narcolepsy is not an OSA-pathway indication, so no Epworth/STOP-BANG score adjustment applies here, but the missing Epworth still costs completeness and raises its own flag; several administrative fields are not yet captured — expect usually-not-appropriate + low priority + routine + query-referrer, completeness below 100.",
+      "description": "Excessive daytime sleepiness with cataplexy triggered by laughter: an 'other' study was requested even though multiple sleep latency testing (with preceding polysomnography also ideal) is the recommended investigation for the suspected-narcolepsy indication, a clear mismatch that forces appropriateness to usually-not-appropriate and the recommendation to query-referrer regardless of completeness; suspected-narcolepsy is not an OSA-pathway indication, so no Epworth/STOP-BANG score adjustment applies here, but the missing Epworth still costs completeness and raises its own flag, and withholds the priority band; several administrative fields are not yet captured — expect usually-not-appropriate + no priority band + routine + query-referrer, completeness below 100.",
       "state": {
         "clinician": {
           "clinicianName": "Dr Wei Zhang",
@@ -244,7 +248,8 @@
         "symptoms": {
           "witnessedApnoeas": false,
           "occupationalDriver": false,
-          "cardiovascularDisease": false
+          "cardiovascularDisease": false,
+          "screenComplete": true
         },
         "triage": {
           "urgency": "",
@@ -256,7 +261,8 @@
       "expected": {
         "appropriatenessScore": 2,
         "appropriatenessBand": "usually-not-appropriate",
-        "priorityBand": "low",
+        "priorityBand": "",
+        "provisional": false,
         "completenessPercent": 53,
         "triageTier": "routine",
         "targetTimeframe": "Within 6-12 weeks",
@@ -270,10 +276,10 @@
             "description": "Requested other study is not usually appropriate for \"suspected-narcolepsy\"; query the referrer."
           },
           {
-            "ruleId": "R-PRIORITY-BASELINE",
+            "ruleId": "R-PRIORITY-INCOMPLETE",
             "axis": "priority",
-            "category": "clinical-priority",
-            "description": "No priority drivers present; baseline low priority."
+            "category": "unanswered",
+            "description": "Priority band withheld. Not answered: Epworth score."
           },
           {
             "ruleId": "R-COMPLETE-CLINICAL-QUESTION",
@@ -333,6 +339,100 @@
             "priority": "low",
             "description": "No specific clinical question recorded.",
             "suggestedAction": "Query the referrer for the specific question the study should answer."
+          },
+          {
+            "flagId": "F-UNANSWERED-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "The priority band depends on questions not yet answered: Epworth score.",
+            "suggestedAction": "Answer these questions before the request is accepted."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-routine-suspected-osa-home-sleep-apnoea-test",
+      "description": "The same request as \"routine-suspected-osa-home-sleep-apnoea-test-complete\", but nobody has confirmed that the symptom, driving and heart-disease questions were asked. An unanswered safety question is not a pass, so the priority band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer.",
+      "state": {
+        "clinician": {
+          "clinicianName": "Dr Priya Anand",
+          "clinicianRole": "gp",
+          "registrationBody": "GMC",
+          "registrationNumber": "7123456",
+          "requesterContact": "p.anand@example.nhs.uk",
+          "supervisingConsultant": "",
+          "siteName": "Riverbank Medical Practice",
+          "referralDate": "2026-08-20"
+        },
+        "patient": {
+          "firstName": "Harold",
+          "lastName": "Fenwick",
+          "dateOfBirth": "1975-03-14",
+          "nhsNumber": "943 476 5922",
+          "bodyMassIndex": 31.5,
+          "interpreterRequired": false
+        },
+        "request": {
+          "studyType": "home-sleep-apnoea-test",
+          "primaryIndication": "suspected-osa",
+          "clinicalQuestion": "Loud snoring with witnessed apnoeas reported by partner — assess for obstructive sleep apnoea.",
+          "relevantHistory": "No previous sleep study. Not an occupational driver."
+        },
+        "scores": {
+          "epworthScore": 9,
+          "stopBangScore": 2,
+          "neckCircumferenceCm": 38
+        },
+        "symptoms": {
+          "witnessedApnoeas": true,
+          "occupationalDriver": false,
+          "cardiovascularDisease": false,
+          "screenComplete": false
+        },
+        "triage": {
+          "urgency": "routine",
+          "requestedByDate": "2026-09-20",
+          "setting": "outpatient",
+          "notes": "Patient can self-administer the home test with instructions provided."
+        }
+      },
+      "expected": {
+        "appropriatenessScore": 8,
+        "appropriatenessBand": "usually-appropriate",
+        "priorityBand": "",
+        "provisional": false,
+        "completenessPercent": 100,
+        "triageTier": "routine",
+        "targetTimeframe": "Within 6-12 weeks",
+        "recommendation": "query-referrer",
+        "recommendationLabel": "Query the referrer",
+        "firedRules": [
+          {
+            "ruleId": "R-APPROP-SUSPECTED-OSA-IDEAL",
+            "axis": "appropriateness",
+            "category": "suspected-osa",
+            "description": "Requested home-sleep-apnoea-test study is the recommended investigation for \"suspected-osa\"."
+          },
+          {
+            "ruleId": "R-PRIORITY-INCOMPLETE",
+            "axis": "priority",
+            "category": "unanswered",
+            "description": "Priority band withheld. Not answered: confirmation that the symptom, driving and heart-disease questions were all asked."
+          },
+          {
+            "ruleId": "R-TRIAGE-REQUESTED",
+            "axis": "triage",
+            "category": "requested",
+            "description": "No escalation triggers; triage follows the requested urgency (routine)."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-UNANSWERED-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "The priority band depends on questions not yet answered: confirmation that the symptom, driving and heart-disease questions were all asked.",
+            "suggestedAction": "Answer these questions before the request is accepted."
           }
         ]
       }

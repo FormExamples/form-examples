@@ -25,7 +25,7 @@ export type ContractionStrength = 'mild' | 'moderate' | 'strong' | '';
 export type LiquorState = 'intact' | 'clear' | 'meconium' | 'blood-stained' | 'absent' | '';
 export type Moulding = '0' | '+' | '++' | '+++' | '';
 export type Dipstick = 'negative' | 'trace' | '+' | '++' | '+++' | '';
-export type ProgressClassification = 'normal' | 'alertLineCrossed' | 'actionLineCrossed';
+export type ProgressClassification = 'normal' | 'alertLineCrossed' | 'actionLineCrossed' | '';
 export type Priority = 'high' | 'medium' | 'low';
 
 /**

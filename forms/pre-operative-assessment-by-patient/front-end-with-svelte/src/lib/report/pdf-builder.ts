@@ -1,5 +1,6 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
+import { asaGradeText } from '#lib/engine/completeness.js';
 import { asaGradeLabel, bmiCategory, calculateAge } from '#lib/engine/utils.js';
 
 export function buildPdfDocument(
@@ -30,14 +31,17 @@ export function buildPdfDocument(
     content: [
       // Title & ASA Grade
       {
-        text: `ASA Grade: ${result.asaGrade}`,
+        text: asaGradeText(result.asaGrade, result.provisional),
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: asaGradeLabel(result.asaGrade),
+        text:
+          result.asaGrade === null
+            ? 'Answer the remaining questions for a grade'
+            : asaGradeLabel(result.asaGrade),
         fontSize: 14,
         alignment: 'center',
         color: '#4b5563',

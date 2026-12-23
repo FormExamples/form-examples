@@ -57,10 +57,14 @@
       document.querySelector('.error-summary')?.scrollIntoView({ behavior: 'smooth' });
       return;
     }
-    const { nihssScore, nihssCategoryLabel, firedRules } = calculateNIHSS(assessment.data);
+    const { nihssScore, nihssCategoryLabel, complete, missingItems, firedRules } = calculateNIHSS(
+      assessment.data
+    );
     assessment.result = {
       nihssScore,
       nihssCategory: nihssCategoryLabel,
+      complete,
+      missingItems,
       firedRules,
       additionalFlags: detectAdditionalFlags(assessment.data),
       timestamp: new Date().toISOString()

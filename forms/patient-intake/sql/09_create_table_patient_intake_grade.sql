@@ -5,8 +5,8 @@ CREATE TABLE patient_intake.grade (
     deleted_at TIMESTAMPTZ DEFAULT NULL,
     assessment_id UUID NOT NULL UNIQUE
         REFERENCES patient_intake.assessment(id) ON DELETE CASCADE,
-    risk_level VARCHAR(10) NOT NULL DEFAULT 'low'
-        CHECK (risk_level IN ('low', 'medium', 'high')),
+    risk_level VARCHAR(10) NOT NULL DEFAULT ''
+        CHECK (risk_level IN ('low', 'medium', 'high', '')),
     risk_factor_count INTEGER NOT NULL DEFAULT 0
         CHECK (risk_factor_count >= 0),
     graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
@@ -20,7 +20,7 @@ CREATE TRIGGER trigger_grade_updated_at
 COMMENT ON TABLE patient_intake.grade IS
     'Computed risk level grading result for the patient intake assessment. One-to-one child of assessment.';
 COMMENT ON COLUMN patient_intake.grade.risk_level IS
-    'Overall risk level: low (minimal risk factors), medium (some risk factors), high (significant risk factors requiring attention).';
+    'Overall risk level: low (minimal risk factors), medium (some risk factors), high (significant risk factors requiring attention). Empty while an answer it needs is missing.';
 COMMENT ON COLUMN patient_intake.grade.risk_factor_count IS
     'Total number of risk factors identified during intake.';
 COMMENT ON COLUMN patient_intake.grade.graded_at IS

@@ -11,7 +11,7 @@ Slug: `estimated-glomerular-filtration-rate-calculator`
 
 A formula calculator that estimates the glomerular filtration rate from a single
 serum creatinine measurement plus age and sex, using the **CKD-EPI 2021
-creatinine equation (race-free)** as the primary instrument. It returns an
+creatinine equation** as the primary instrument. It returns an
 **eGFR in mL/min/1.73 m²** and classifies the result into a **CKD G-stage**
 (G1–G5). It is a numeric calculator, not a diagnostic test: the output supports
 monitoring, medication-dose review, and referral decisions.
@@ -78,9 +78,25 @@ egfr = 142
 - `egfr` is rounded to the nearest whole number for display; values > 90 may be
   reported as "> 90" per UK laboratory convention while the numeric value is
   retained for banding.
-- The engine returns `null` for `egfr` (and no stage) when any required input
-  (`ageYears`, `sex`, `serumCreatinine`) is missing, and raises a
-  data-completeness flag.
+- The engine returns `null` for `egfr` (and no stage, shown "Incomplete") when any
+  required input (`ageYears`, `sex`, `serumCreatinine`) is missing, or the
+  creatinine is 0, and raises a data-completeness flag
+  ([`/spec/incomplete-assessment`](../../../spec/incomplete-assessment/index.md)).
+- It also returns `null` when `ageYears` is under 18: the equation was developed
+  in adults. The flag is `F-UNDER-18-001`.
+- **Source.** Inker LA *et al.* *N Engl J Med* 2021;385:1737–1749. Worked cases:
+  a woman of 50 with 61.9 µmol/L (0.7 mg/dL, equal to κ) has
+  142 × 1.012 × 0.9938^50 = 105; a woman of 60 with 124 µmol/L has
+  143.7 × 2.003^−1.2 × 0.9938^60 = 43 (G3b).
+
+### This is not the equation UK advice recommends
+
+NICE NG203 and the UK Kidney Association advise the **CKD-EPI 2009** creatinine
+equation without an ethnicity adjustment. The Association says the 2021 equation
+should not be used, because it has not been validated in UK populations. This
+form computes the 2021 equation, which often gives a slightly higher eGFR.
+Both front-ends and the PDF say so with every result. The `equation` field is
+recorded only; it does not change the calculation.
 
 ### G-stage banding
 
@@ -104,7 +120,9 @@ Emitted independently of the stage, each with a priority:
   (eGFR < 15): established kidney failure; refer to nephrology / renal
   replacement planning.
 - **Severely decreased — nephrology referral** (high) — `egfrStage == 'G4'`
-  (eGFR 15–29): refer to nephrology per NICE NG203.
+  (eGFR 15–29): refer to nephrology. The threshold is KDIGO 2012's (eGFR below
+  30). NICE NG203 refers on a five-year kidney-failure risk above 5% and other
+  criteria that this form does not collect.
 - **Drug-dosing review** (high) — `egfr < 60` (G3a or worse): review and adjust
   renally-cleared medicines and contrast exposure; avoid nephrotoxins.
 - **Possible acute drop** (high) — `steadyState == 'no'`: eGFR assumes steady
@@ -116,6 +134,9 @@ Emitted independently of the stage, each with a priority:
   margin of a band boundary: consider a confirmatory cystatin-C estimate.
 - **Incomplete assessment** (low) — any required input (`ageYears`, `sex`,
   `serumCreatinine`) missing: eGFR cannot be computed; complete the inputs.
+- **Steady state not recorded** (low) — `steadyState == ''` with an eGFR: the
+  stage applies only when renal function is stable.
+- **Under 18** (medium) — no eGFR is given; use a paediatric equation.
 
 ## 6. Inputs and outputs
 

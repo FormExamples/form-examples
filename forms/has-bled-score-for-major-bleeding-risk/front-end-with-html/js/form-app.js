@@ -1,6 +1,6 @@
 import { detectFlaggedIssues } from './flags.js';
 import { calculateHasBledGrade } from './grader.js';
-import { emptyAssessment, priorityLabel, riskBandClass, riskBandLabel } from './types.js';
+import { bandText, emptyAssessment, priorityLabel, riskBandClass, scoreText } from './types.js';
 
 // HAS-BLED Score for Major Bleeding Risk — bedside wizard
 // (vanilla JavaScript, no build).
@@ -537,7 +537,7 @@ function renderStep7() {
   card.appendChild(radioGroup({
     label: 'Labile INR?',
     section: 'labileInr', field: 'labileInr', options: yesNo,
-    hint: 'Unstable or high INRs, or time in therapeutic range < 60%. Applies to warfarin patients.'
+    hint: 'Unstable or high INRs, or time in therapeutic range < 60%. Score No if the patient is not on a vitamin K antagonist such as warfarin.'
   }));
 
   card.appendChild(readOnlyReadout({
@@ -666,8 +666,8 @@ function renderAgeReadout() {
 function renderLiveScore() {
   const grade = calculateHasBledGrade(state);
   const badge =
-    `<span class="risk-badge ${riskBandClass(grade.riskBand)}">${esc(riskBandLabel(grade.riskBand))}</span>`;
-  return `<strong>${grade.totalScore} of 9</strong> ${badge}`;
+    `<span class="risk-badge ${riskBandClass(grade.riskBand)}">${esc(bandText(grade))}</span>`;
+  return `<strong>${esc(scoreText(grade))}</strong> ${badge}`;
 }
 
 function refreshLiveScore() {
@@ -768,7 +768,7 @@ function renderReport() {
   const {
     hypertensionPoints, renalPoints, liverPoints, strokePoints,
     bleedingPoints, labileInrPoints, elderlyPoints, drugsPoints,
-    alcoholPoints, totalScore, riskBand, modifiableFactors,
+    alcoholPoints, riskBand, complete, provisional, modifiableFactors,
     flaggedIssues, timestamp
   } = lastResult;
 
@@ -816,13 +816,20 @@ function renderReport() {
     recommendation =
       `<p>This is a <strong>moderate estimated bleeding risk</strong> (HAS-BLED 1-2). Anticoagulate where the stroke risk warrants; address any modifiable factors and review periodically.</p>`;
   } else {
-    recommendation =
-      `<p>This is a <strong>low estimated major-bleeding risk</strong> (HAS-BLED 0). Anticoagulate per the stroke-risk score (CHA2DS2-VASc); routine review. A low score does not guarantee the absence of bleeding.</p>`;
+    recommendation = riskBand === ''
+      ? '<p>Not available until all nine criteria are answered.</p>'
+      : `<p>This is a <strong>low estimated major-bleeding risk</strong> (HAS-BLED 0). Anticoagulate per the stroke-risk score (CHA2DS2-VASc); routine review. A low score does not guarantee the absence of bleeding.</p>`;
+  }
+
+  if (provisional && riskBand === 'moderate') {
+    recommendation += '<p>Some criteria are unanswered, so the score and risk band may be higher.</p>';
   }
 
   const modifiableBlock = modifiableFactors
     ? `<h3>Modifiable factors to correct</h3><p>${esc(modifiableFactors)}.</p>`
-    : `<h3>Modifiable factors to correct</h3><p class="muted">None of the four correctable factors (hypertension, labile INR, antiplatelets/NSAIDs, alcohol) is present.</p>`;
+    : `<h3>Modifiable factors to correct</h3><p class="muted">${complete
+        ? 'None of the four correctable factors (hypertension, labile INR, antiplatelets/NSAIDs, alcohol) is present.'
+        : 'None recorded so far; some criteria are unanswered.'}</p>`;
 
   out.innerHTML = `
     <div class="report-card">
@@ -834,9 +841,9 @@ function renderReport() {
       <div class="risk-banner ${riskBandClass(riskBand)}">
         <div>
           <span class="risk-banner-label">HAS-BLED score</span>
-          <span class="risk-banner-value">${totalScore} of 9</span>
+          <span class="risk-banner-value">${esc(scoreText(lastResult))}</span>
         </div>
-        <span class="risk-badge ${riskBandClass(riskBand)}">${esc(riskBandLabel(riskBand))}</span>
+        <span class="risk-badge ${riskBandClass(riskBand)}">${esc(bandText(lastResult))}</span>
       </div>
 
       <h3>Criteria</h3>
@@ -873,7 +880,7 @@ function submitForm() {
   const _errors = validateForm();
   if (_errors.length > 0) return;
   const grade = calculateHasBledGrade(state);
-  const flaggedIssues = detectFlaggedIssues(state, grade.totalScore);
+  const flaggedIssues = detectFlaggedIssues(state, grade);
   lastResult = {
     hypertensionPoints: grade.hypertensionPoints,
     renalPoints: grade.renalPoints,
@@ -885,6 +892,9 @@ function submitForm() {
     drugsPoints: grade.drugsPoints,
     alcoholPoints: grade.alcoholPoints,
     totalScore: grade.totalScore,
+    minimumScore: grade.minimumScore,
+    complete: grade.complete,
+    provisional: grade.provisional,
     riskBand: grade.riskBand,
     modifiableFactors: grade.modifiableFactors,
     firedCriteria: grade.firedCriteria,

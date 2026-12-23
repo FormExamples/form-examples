@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Attention Deficit Assessment — clinician dashboard</title>
-  <meta name="description" content="ADHD Assessment clinician dashboard: review patient submissions with ASRS score, classification, subtype, and comorbidities.">
+  <meta name="description" content="ADHD Assessment clinician dashboard: review patient submissions with ASRS score, Part A screening result, and comorbidities.">
   <link rel="stylesheet" href="css/dashboard.css">
   <link rel="stylesheet" id="theme-stylesheet" href="css/themes/light.css">
   <script>
@@ -27,8 +27,8 @@
         <div class="page-header-title">
           <h1>ADHD Assessment — Clinician Dashboard</h1>
           <p class="subtitle">
-        ASRS (Adult ADHD Self-Report Scale) patient list with classification,
-        subtype, and comorbidity flags.
+        ASRS (Adult ADHD Self-Report Scale) patient list with Part A screening
+        result and comorbidity flags.
       </p>
         </div>
         <div class="page-header-controls no-print">
@@ -110,6 +110,12 @@
     </div>
   </header>
 
+  <aside class="clinical-use-notice" aria-label="Important notice">
+    <strong>Example only. Not for clinical or official use.</strong>
+    Results have not been validated. Do not use them to make decisions, and do not
+    enter real patient or personal data.
+  </aside>
+
   <main>
     <!-- Status banner: shown when backend fetch fails and we fall back -->
     <div
@@ -143,21 +149,8 @@
           <label for="filter-classification">Classification</label>
           <select id="filter-classification" class="select">
             <option value="">All classifications</option>
-            <option value="unlikely">Unlikely</option>
-            <option value="possible">Possible</option>
-            <option value="likely">Likely</option>
-            <option value="highly-likely">Highly Likely</option>
-          </select>
-        </div>
-
-        <div class="filter-field">
-          <label for="filter-subtype">Subtype</label>
-          <select id="filter-subtype" class="select">
-            <option value="">All subtypes</option>
-            <option value="inattentive">Inattentive</option>
-            <option value="hyperactive-impulsive">Hyperactive-Impulsive</option>
-            <option value="combined">Combined</option>
-            <option value="unspecified">Unspecified</option>
+            <option value="unlikely">Screen negative</option>
+            <option value="highly-consistent">Highly consistent with ADHD</option>
           </select>
         </div>
 

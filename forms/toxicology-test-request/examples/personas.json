@@ -58,6 +58,7 @@
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
         "timingBand": "ok",
+        "provisional": false,
         "completenessPercent": 100,
         "triageTier": "routine",
         "targetTimeframe": "Routine laboratory turnaround",
@@ -141,6 +142,7 @@
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
         "timingBand": "caution",
+        "provisional": true,
         "completenessPercent": 88,
         "triageTier": "stat",
         "targetTimeframe": "Immediate / stat — phone result",
@@ -198,6 +200,13 @@
             "priority": "high",
             "description": "Deliberate overdose / self-harm; requires psychosocial / safeguarding assessment.",
             "suggestedAction": "Arrange a psychosocial assessment by mental-health services while the patient is in hospital; consider safeguarding."
+          },
+          {
+            "flagId": "F-UNANSWERED-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "The timing band depends on questions not yet answered: time since ingestion.",
+            "suggestedAction": "Ask the referrer for these answers. Do not hold back a stat sample while waiting."
           }
         ]
       }
@@ -257,6 +266,7 @@
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
         "timingBand": "invalid",
+        "provisional": false,
         "completenessPercent": 71,
         "triageTier": "stat",
         "targetTimeframe": "Immediate / stat — phone result",
@@ -327,6 +337,104 @@
             "priority": "medium",
             "description": "No clinical details / history recorded.",
             "suggestedAction": "Query the referrer for the clinical details before vetting."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-routine-therapeutic-drug-monitoring-lithium-level",
+      "description": "The same request as \"routine-therapeutic-drug-monitoring-lithium-level-complete\", but the time since ingestion is left blank. An unanswered safety question is not a pass, so the timing band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer.",
+      "state": {
+        "clinician": {
+          "clinicianName": "Dr Priya Anand",
+          "clinicianRole": "gp",
+          "registrationBody": "GMC",
+          "registrationNumber": "7123456",
+          "requesterContact": "p.anand@example.nhs.uk",
+          "supervisingConsultant": "",
+          "siteName": "Riverbank Medical Practice",
+          "referralDate": "2026-08-20"
+        },
+        "patient": {
+          "firstName": "Harold",
+          "lastName": "Fenwick",
+          "dateOfBirth": "1970-03-14",
+          "nhsNumber": "943 476 5922"
+        },
+        "assays": {
+          "paracetamolLevel": false,
+          "salicylateLevel": false,
+          "alcoholLevel": false,
+          "drugsOfAbuseScreen": false,
+          "lithiumLevel": true,
+          "digoxinLevel": false,
+          "antiepilepticDrugLevel": false,
+          "carboxyhaemoglobin": false,
+          "heavyMetals": false,
+          "specificDrugLevel": false
+        },
+        "clinical": {
+          "primaryIndication": "therapeutic-drug-monitoring",
+          "clinicalDetails": "On lithium for bipolar disorder — routine 3-monthly trough level, 12 hours post last dose.",
+          "suspectedAgent": "",
+          "timeSinceIngestionHours": null,
+          "deliberateOverdose": false,
+          "symptomatic": false
+        },
+        "specimen": {
+          "specimenCollected": "yes",
+          "collectionDatetime": "2026-08-20T08:00"
+        },
+        "triage": {
+          "urgency": "routine",
+          "requestedByDate": "2026-08-27",
+          "setting": "community",
+          "notes": "Routine lithium monitoring per shared-care protocol."
+        }
+      },
+      "expected": {
+        "appropriatenessScore": 8,
+        "appropriatenessBand": "usually-appropriate",
+        "timingBand": "",
+        "provisional": false,
+        "completenessPercent": 88,
+        "triageTier": "routine",
+        "targetTimeframe": "Routine laboratory turnaround",
+        "recommendation": "query-referrer",
+        "recommendationLabel": "Query the referrer",
+        "firedRules": [
+          {
+            "ruleId": "R-APPROP-THERAPEUTIC-DRUG-MONITORING-IDEAL",
+            "axis": "appropriateness",
+            "category": "therapeutic-drug-monitoring",
+            "description": "Selected assays include a first-line assay for \"therapeutic-drug-monitoring\"."
+          },
+          {
+            "ruleId": "R-TIMING-INCOMPLETE",
+            "axis": "timing",
+            "category": "unanswered",
+            "description": "Timing band withheld. Not answered: time since ingestion."
+          },
+          {
+            "ruleId": "R-COMPLETE-TIMING",
+            "axis": "completeness",
+            "category": "missing-field",
+            "description": "Missing time since ingestion."
+          },
+          {
+            "ruleId": "R-TRIAGE-REQUESTED",
+            "axis": "triage",
+            "category": "requested",
+            "description": "No escalation; triage follows the requested urgency (routine)."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-UNANSWERED-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "The timing band depends on questions not yet answered: time since ingestion.",
+            "suggestedAction": "Ask the referrer for these answers. Do not hold back a stat sample while waiting."
           }
         ]
       }

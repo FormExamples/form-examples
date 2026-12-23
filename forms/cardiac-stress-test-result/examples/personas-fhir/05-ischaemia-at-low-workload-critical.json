@@ -97,18 +97,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:cardiac-stress-test-result",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:cardiac-stress-test-result",
                   "code": "name",
                   "display": "Name"
                 }
@@ -947,10 +935,57 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:ef4c9fa0-5e2b-5b2f-ac25-0ac5489bdde9",
+      "fullUrl": "urn:uuid:f2b515cd-1bd0-5da0-a692-740ee5fea1be",
       "resource": {
         "resourceType": "DetectedIssue",
-        "id": "ef4c9fa0-5e2b-5b2f-ac25-0ac5489bdde9",
+        "id": "f2b515cd-1bd0-5da0-a692-740ee5fea1be",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+          ],
+          "lastUpdated": "2026-04-09T10:00:00+00:00"
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "urn:form-examples:cardiac-stress-test-result",
+                "code": "grading-additional-flag",
+                "display": "other"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "urn:form-examples:cardiac-stress-test-result:flags",
+              "code": "F-INCOMPLETE-REPORT-001",
+              "display": "other"
+            }
+          ]
+        },
+        "severity": "moderate",
+        "subject": {
+          "reference": "urn:uuid:1aea9ef9-706e-5359-a853-7d5b691e784d"
+        },
+        "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+        "detail": "Report incomplete. Not recorded: test outcome (positive, negative or inconclusive).",
+        "mitigation": [
+          {
+            "action": {
+              "text": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:b86ca7b3-7945-5abe-ab15-f24b92d821f3",
+      "resource": {
+        "resourceType": "DetectedIssue",
+        "id": "b86ca7b3-7945-5abe-ab15-f24b92d821f3",
         "meta": {
           "profile": [
             "http://hl7.org/fhir/StructureDefinition/DetectedIssue"

@@ -6,8 +6,8 @@
 // `sql/04_create_table_ottawa_ankle_rules.sql`. This file builds and exports the
 // canonical empty AssessmentData shape used by the wizard, so that newly-added
 // fields automatically default correctly when older saved state is rehydrated
-// from localStorage. It also exports display helpers (decisionLabel,
-// decisionClass, clinicianRoleLabel, careSettingLabel, injuredSideLabel,
+// from localStorage. It also exports display helpers (decisionClass,
+// clinicianRoleLabel, careSettingLabel, injuredSideLabel,
 // sexLabel, yesNoLabel, priorityLabel).
 //
 // This instrument is a boolean DECISION RULE, not a numeric score: there is no
@@ -114,9 +114,10 @@
 
 /**
  * @typedef {Object} GradingResult
- * @property {boolean} unableToBearWeight
- * @property {boolean} ankleXrayIndicated
- * @property {boolean} footXrayIndicated
+ * @property {boolean | null} unableToBearWeight   - null = withheld (Incomplete)
+ * @property {boolean | null} ankleXrayIndicated
+ * @property {boolean | null} footXrayIndicated
+ * @property {string[]} missingItems               - findings a withheld decision needs
  * @property {FiredCriterion[]} firedCriteria
  * @property {FlaggedIssue[]} flaggedIssues
  * @property {string} timestamp
@@ -167,13 +168,9 @@ function emptyAssessment() {
   };
 }
 
-/** Imaging-decision label for display. */
-function decisionLabel(indicated) {
-  return indicated ? 'X-ray indicated' : 'X-ray not indicated';
-}
-
-/** CSS class hint for a decision badge (reuses the shared risk palette). */
+/** CSS class hint for a decision badge; a withheld decision (null) has no colour. */
 function decisionClass(indicated) {
+  if (indicated === null) return '';
   return indicated ? 'risk-high' : 'risk-low';
 }
 
@@ -239,4 +236,4 @@ function priorityLabel(priority) {
   }
 }
 
-export { emptyAssessment, decisionLabel, decisionClass, clinicianRoleLabel, careSettingLabel, injuredSideLabel, sexLabel, yesNoLabel, priorityLabel };
+export { emptyAssessment, decisionClass, clinicianRoleLabel, careSettingLabel, injuredSideLabel, sexLabel, yesNoLabel, priorityLabel };

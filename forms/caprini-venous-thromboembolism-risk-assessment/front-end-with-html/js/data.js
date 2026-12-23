@@ -15,8 +15,8 @@ const sampleAssessments = [
     patientName: 'Okafor, Grace',
     careSetting: 'surgical-ward',
     capriniScore: 1,
-    riskBand: 'very-low',
-    recommendedProphylaxis: 'early-ambulation',
+    riskBand: 'low',
+    recommendedProphylaxis: 'mechanical',
     highBleedingRisk: false,
     assessedAt: '2026-06-24'
   },

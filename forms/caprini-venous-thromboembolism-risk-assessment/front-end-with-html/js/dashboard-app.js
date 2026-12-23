@@ -95,7 +95,7 @@ function bandClass(band) {
 }
 
 function bandLabel(band) {
-  return bandLabels[band] || 'N/A';
+  return bandLabels[band] || 'Incomplete';
 }
 
 function settingLabel(setting) {
@@ -103,7 +103,7 @@ function settingLabel(setting) {
 }
 
 function prophylaxisLabel(rec) {
-  return prophylaxisLabels[rec] || rec || 'N/A';
+  return prophylaxisLabels[rec] || rec || 'Incomplete';
 }
 
 function scoreLabel(score) {

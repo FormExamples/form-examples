@@ -1,3 +1,5 @@
+import type { GradingResult } from './types';
+
 /** Calculate age from date of birth string. */
 export function calculateAge(dob: string): number | null {
   if (!dob) return null;
@@ -24,16 +26,42 @@ export function tinettiCategory(score: number): string {
   return 'High fall risk';
 }
 
-/** Tinetti score label for display. */
-export function tinettiScoreLabel(score: number): string {
-  return `Tinetti ${score}/28 - ${tinettiCategory(score)}`;
+type TinettiDisplay = Pick<
+  GradingResult,
+  'tinettiTotal' | 'highestPossibleScore' | 'tinettiCategory' | 'provisional'
+>;
+
+/** The total as shown to the reader: final, "at most", or incomplete. */
+export function tinettiScoreText(result: TinettiDisplay): string {
+  if (result.tinettiTotal !== null) return `${result.tinettiTotal} / 28`;
+  return result.provisional ? `At most ${result.highestPossibleScore} / 28` : 'Incomplete';
 }
 
-/** Tinetti score colour class. */
-export function tinettiScoreColor(score: number): string {
-  if (score >= 25) return 'bg-success text-success-content border-success';
-  if (score >= 19) return 'bg-warning text-warning-content border-warning';
-  return 'bg-error text-error-content border-error';
+/** The category as shown to the reader. A withheld category is never blank. */
+export function tinettiCategoryText(result: TinettiDisplay): string {
+  if (result.tinettiCategory === '') return 'Fall risk withheld until every item is answered';
+  return result.provisional
+    ? `${result.tinettiCategory} (provisional: at least this risk)`
+    : result.tinettiCategory;
+}
+
+/** A subscore out of its maximum, or "Incomplete". */
+export function subscoreText(score: number | null, max: number): string {
+  return score === null ? 'Incomplete' : `${score} / ${max}`;
+}
+
+/** Tinetti category colour class. Neutral while the category is withheld. */
+export function tinettiCategoryColor(category: string): string {
+  switch (category) {
+    case 'Low fall risk':
+      return 'bg-success text-success-content border-success';
+    case 'Moderate fall risk':
+      return 'bg-warning text-warning-content border-warning';
+    case 'High fall risk':
+      return 'bg-error text-error-content border-error';
+    default:
+      return 'bg-base-300 text-base-content border-base-300';
+  }
 }
 
 /**

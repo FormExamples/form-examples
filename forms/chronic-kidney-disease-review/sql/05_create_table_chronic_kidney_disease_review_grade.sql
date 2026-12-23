@@ -14,11 +14,11 @@ CREATE TABLE chronic_kidney_disease_review.chronic_kidney_disease_review_grade (
     chronic_kidney_disease_review_id UUID NOT NULL UNIQUE
         REFERENCES chronic_kidney_disease_review.chronic_kidney_disease_review(id) ON DELETE CASCADE,
 
-    gfr_category VARCHAR(5) NOT NULL DEFAULT ''
+    gfr_category VARCHAR(5)
         CHECK (gfr_category IN ('G1', 'G2', 'G3a', 'G3b', 'G4', 'G5', '')),
-    albuminuria_category VARCHAR(5) NOT NULL DEFAULT ''
+    albuminuria_category VARCHAR(5)
         CHECK (albuminuria_category IN ('A1', 'A2', 'A3', '')),
-    kdigo_risk_zone VARCHAR(15) NOT NULL DEFAULT ''
+    kdigo_risk_zone VARCHAR(15)
         CHECK (kdigo_risk_zone IN ('low', 'moderate', 'high', 'very-high', '')),
     review_status VARCHAR(15) NOT NULL DEFAULT ''
         CHECK (review_status IN ('complete', 'partial', 'incomplete', '')),
@@ -49,17 +49,17 @@ COMMENT ON COLUMN chronic_kidney_disease_review.chronic_kidney_disease_review_gr
 COMMENT ON COLUMN chronic_kidney_disease_review.chronic_kidney_disease_review_grade.chronic_kidney_disease_review_id IS
     'Foreign key to the parent CKD review (unique, 1:1).';
 COMMENT ON COLUMN chronic_kidney_disease_review.chronic_kidney_disease_review_grade.gfr_category IS
-    'KDIGO G-stage from the current eGFR: G1, G2, G3a, G3b, G4, or G5 (empty when eGFR missing).';
+    'KDIGO G-stage from the current eGFR: G1, G2, G3a, G3b, G4, or G5 (null when eGFR missing).';
 COMMENT ON COLUMN chronic_kidney_disease_review.chronic_kidney_disease_review_grade.albuminuria_category IS
-    'KDIGO albuminuria stage from the urine ACR: A1, A2, or A3 (empty when ACR missing).';
+    'KDIGO albuminuria stage from the urine ACR: A1, A2, or A3 (null when ACR missing).';
 COMMENT ON COLUMN chronic_kidney_disease_review.chronic_kidney_disease_review_grade.kdigo_risk_zone IS
-    'KDIGO risk zone from the G-stage x albuminuria-stage heat-map: low, moderate, high, or very-high (empty when either stage missing).';
+    'KDIGO risk zone from the G-stage x albuminuria-stage heat-map: low, moderate, high, or very-high (null when either stage missing).';
 COMMENT ON COLUMN chronic_kidney_disease_review.chronic_kidney_disease_review_grade.review_status IS
     'Review completeness: complete, partial, or incomplete.';
 COMMENT ON COLUMN chronic_kidney_disease_review.chronic_kidney_disease_review_grade.blood_pressure_target_systolic IS
-    'Selected systolic blood-pressure target in mmHg (130 when ACR >= 70 or diabetic, else 140).';
+    'Selected systolic blood-pressure target in mmHg (130 when ACR >= 70, else 140; null until the ACR is recorded).';
 COMMENT ON COLUMN chronic_kidney_disease_review.chronic_kidney_disease_review_grade.blood_pressure_target_diastolic IS
-    'Selected diastolic blood-pressure target in mmHg (80 when ACR >= 70 or diabetic, else 90).';
+    'Selected diastolic blood-pressure target in mmHg (80 when ACR >= 70, else 90; null until the ACR is recorded).';
 COMMENT ON COLUMN chronic_kidney_disease_review.chronic_kidney_disease_review_grade.blood_pressure_at_target IS
     'Whether the recorded blood pressure is below the selected target (null when blood pressure missing).';
 COMMENT ON COLUMN chronic_kidney_disease_review.chronic_kidney_disease_review_grade.completeness_score IS

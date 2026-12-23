@@ -1,6 +1,11 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
-import { calculateAge, hearingLossGradeLabel, dhiHandicapLabel } from '#lib/engine/utils.js';
+import {
+  bandDisplay,
+  calculateAge,
+  hearingLossGradeLabel,
+  dhiHandicapLabel
+} from '#lib/engine/utils.js';
 
 export function buildPdfDocument(
   data: AssessmentData,
@@ -29,7 +34,7 @@ export function buildPdfDocument(
     content: [
       // Headline grades
       {
-        text: hearingLossGradeLabel(result.hearingLossGrade),
+        text: `Hearing: ${bandDisplay(hearingLossGradeLabel(result.hearingLossGrade), result.hearingLossProvisional)}`,
         fontSize: 22,
         bold: true,
         alignment: 'center',
@@ -38,7 +43,7 @@ export function buildPdfDocument(
       {
         text:
           result.betterEarPta == null
-            ? 'Better-ear PTA: not assessed'
+            ? 'Better-ear PTA: incomplete'
             : `Better-ear PTA: ${result.betterEarPta} dB HL${result.asymmetry == null ? '' : `  ·  asymmetry ${result.asymmetry} dB`}`,
         fontSize: 11,
         alignment: 'center',
@@ -46,7 +51,7 @@ export function buildPdfDocument(
         margin: [0, 0, 0, 4]
       },
       {
-        text: `DHI ${result.dhiTotal}/100 — ${dhiHandicapLabel(result.dhiHandicapLevel)} (${result.dhiAnsweredCount} of 25 items answered)`,
+        text: `DHI ${result.dhiTotal === null ? `at least ${result.dhiMinimumTotal}` : result.dhiTotal}/100 — ${bandDisplay(dhiHandicapLabel(result.dhiHandicapLevel), result.dhiProvisional)} (${result.dhiAnsweredCount} of 25 items answered)`,
         fontSize: 11,
         alignment: 'center',
         color: '#4b5563',
@@ -88,12 +93,24 @@ export function buildPdfDocument(
             [
               { text: 'Right', fontSize: 9 },
               { text: result.rightPta == null ? '—' : String(result.rightPta), fontSize: 9 },
-              { text: hearingLossGradeLabel(result.rightHearingLossGrade), fontSize: 9 }
+              {
+                text: bandDisplay(
+                  hearingLossGradeLabel(result.rightHearingLossGrade),
+                  result.rightHearingLossProvisional
+                ),
+                fontSize: 9
+              }
             ],
             [
               { text: 'Left', fontSize: 9 },
               { text: result.leftPta == null ? '—' : String(result.leftPta), fontSize: 9 },
-              { text: hearingLossGradeLabel(result.leftHearingLossGrade), fontSize: 9 }
+              {
+                text: bandDisplay(
+                  hearingLossGradeLabel(result.leftHearingLossGrade),
+                  result.leftHearingLossProvisional
+                ),
+                fontSize: 9
+              }
             ]
           ]
         },
@@ -108,9 +125,9 @@ export function buildPdfDocument(
           widths: ['*', '*', '*'],
           body: [
             [
-              field('Functional (max 36)', String(result.dhiFunctional)),
-              field('Emotional (max 36)', String(result.dhiEmotional)),
-              field('Physical (max 28)', String(result.dhiPhysical))
+              field('Functional (max 36)', String(result.dhiFunctional ?? 'Incomplete')),
+              field('Emotional (max 36)', String(result.dhiEmotional ?? 'Incomplete')),
+              field('Physical (max 28)', String(result.dhiPhysical ?? 'Incomplete'))
             ]
           ]
         },
@@ -126,7 +143,7 @@ export function buildPdfDocument(
               ul: result.additionalFlags.map((f) => ({
                 text: `[${f.priority.toUpperCase()}] ${f.category}: ${f.message}`,
                 color:
-                  f.priority === 'urgent' || f.priority === 'high'
+                  f.priority === 'critical' || f.priority === 'high'
                     ? '#dc2626'
                     : f.priority === 'medium'
                       ? '#d97706'

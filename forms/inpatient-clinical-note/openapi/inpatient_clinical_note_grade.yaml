@@ -351,7 +351,7 @@ components:
             - escalate
             - critical
             - ""
-          description: Acuity band as computed by the max-band engine, retained so that an author override is visible in audit.
+          description: Acuity band as computed by the max-band engine, retained so that an author override is visible in audit. Empty when nothing it needs is recorded.
         news2_total:
           type: [integer, 'null']
           format: int32

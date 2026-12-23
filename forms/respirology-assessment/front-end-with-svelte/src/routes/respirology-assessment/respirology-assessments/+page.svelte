@@ -11,6 +11,8 @@
     <T,>(template: (value: T, row: DataGridRow) => string) =>
     (value: unknown, row: DataGridRow): string =>
       value === null || value === undefined || value === '' ? '' : template(value as T, row);
+  import type { MRCGrade } from '#lib/engine/types.js';
+  import { mrcGradeName } from '#lib/engine/utils.js';
   import { sampleAssessmentRows } from '#lib/data/sample-reports.js';
 
   let gradeFilter = $state('');
@@ -19,12 +21,12 @@
   const rows = $derived(
     sampleAssessmentRows.filter(
       (r) =>
-        (gradeFilter === '' || String(r.mrcGrade) === gradeFilter) &&
+        (gradeFilter === '' || String(r.mrcGrade ?? 'incomplete') === gradeFilter) &&
         (oxygenFilter === '' || (oxygenFilter === 'yes' ? r.oxygenFlag : !r.oxygenFlag))
     )
   );
 
-  // SVAR DataGrid columns. The MRC dyspnoea grade and severity render through
+  // SVAR DataGrid columns. The MRC dyspnoea grade renders through
   // the shared engine output so the dashboard and report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Assessment' },
@@ -44,9 +46,9 @@
       id: 'mrcGrade',
       header: 'MRC grade',
       sortable: true,
-      format: fmt((v: number) => `MRC ${v}`)
+      format: (value) => mrcGradeName(value as MRCGrade | null)
     },
-    { id: 'severity', header: 'Severity', sortable: true },
+    { id: 'statement', header: 'Breathlessness' },
     {
       id: 'oxygenFlag',
       header: 'Oxygen',
@@ -77,8 +79,8 @@
     <div>
       <h1 class="text-2xl font-bold text-base-content">Respirology clinician dashboard</h1>
       <p class="mt-1 text-sm text-base-content/70">
-        MRC dyspnoea grade and severity for assessed patients, computed by the shared engine. Select
-        a row to open the assessment.
+        Recorded MRC dyspnoea grade and flags for assessed patients. Select a row to open the
+        assessment.
       </p>
     </div>
     <a
@@ -100,6 +102,7 @@
         <option value="3">MRC 3</option>
         <option value="4">MRC 4</option>
         <option value="5">MRC 5</option>
+        <option value="incomplete">Incomplete</option>
       </select>
     </label>
     <label class="text-sm">

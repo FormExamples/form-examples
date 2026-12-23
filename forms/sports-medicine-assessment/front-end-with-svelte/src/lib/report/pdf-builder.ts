@@ -1,6 +1,12 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
-import { clearanceLabel, gradeLabel, bmiCategory, calculateAge } from '#lib/engine/utils.js';
+import {
+  clearanceDisplay,
+  clearanceLabel,
+  gradeLabel,
+  bmiCategory,
+  calculateAge
+} from '#lib/engine/utils.js';
 
 export function buildPdfDocument(
   data: AssessmentData,
@@ -30,7 +36,7 @@ export function buildPdfDocument(
     content: [
       // Clearance decision
       {
-        text: clearanceLabel(result.clearance),
+        text: clearanceDisplay(result),
         fontSize: 22,
         bold: true,
         alignment: 'center',

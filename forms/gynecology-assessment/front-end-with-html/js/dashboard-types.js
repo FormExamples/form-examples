@@ -28,7 +28,7 @@
  * @property {string} id                  - UUID of the assessment record
  * @property {string} nhsNumber           - NHS number, formatted "NNN NNN NNNN"
  * @property {string} patientName         - "Surname, Given" display name
- * @property {number} symptomScore        - Composite symptom severity score, 0-30
+ * @property {number | null} symptomScore - Symptom severity score, 0-18; null when incomplete
  * @property {string} primaryConcern      - Free-text chief complaint
  * @property {MenopausalStatus} menopausalStatus - Menopausal status
  * @property {ScreeningStatus} screeningStatus   - Cervical screening status

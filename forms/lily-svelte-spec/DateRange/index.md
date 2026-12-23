@@ -28,8 +28,6 @@ It groups two date inputs semantically under a shared label.
 - Renders a `<fieldset>` with `aria-label`.
 - Renders two `<input type="date">` elements with individual `aria-label`s.
 - Two-way binds `start` and `end`.
-- Pass `form` to associate both date inputs with a form by ID, even when the date range sits outside it.
-- A form reset restores both initial values and updates both bindings. Cancelling the reset keeps the edits.
 
 ## When to use it
 

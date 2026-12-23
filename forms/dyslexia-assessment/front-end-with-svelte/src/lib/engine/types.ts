@@ -159,7 +159,7 @@ export interface AssessmentData {
 // ──────────────────────────────────────────────
 
 /** Severity band derived from a standardised score (mean 100, SD 15). */
-export type Severity = 'none' | 'mild' | 'moderate' | 'severe';
+export type Severity = 'none' | 'mild' | 'moderate' | 'severe' | '';
 
 /** One domain projected by a rule, plus its classified severity. */
 export interface DomainScore {
@@ -181,11 +181,13 @@ export interface AdditionalFlag {
   id: string;
   category: string;
   message: string;
-  priority: 'urgent' | 'high' | 'medium' | 'low';
+  priority: 'high' | 'medium' | 'low';
 }
 
 export interface GradingResult {
   overallSeverity: Severity;
+  /** True while a missing score could still raise the severity. */
+  provisional: boolean;
   lowestScore: number | null;
   answeredCount: number;
   domainScores: DomainScore[];

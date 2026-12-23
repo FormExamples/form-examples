@@ -2,7 +2,7 @@ import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { NeurodiversityAdjustmentResponse, GradingResult } from '#lib/engine/types.js';
 import {
   outcomeClassificationLabel,
-  legalRiskBandLabel,
+  legalRiskDisplay,
   followUpUrgencyLabel,
   overallDecisionLabel,
   declineReasonCategoryLabel,
@@ -82,7 +82,7 @@ export function buildPdfDocument(
           body: [
             [
               field('A. Outcome', outcomeClassificationLabel(result.outcomeClassification)),
-              field('B. Legal / discrimination risk', legalRiskBandLabel(result.legalRiskBand))
+              field('B. Legal / discrimination risk', legalRiskDisplay(result))
             ],
             [
               field('C. Response completeness', `${result.completenessPercent}%`),

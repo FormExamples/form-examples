@@ -19,6 +19,10 @@ CREATE TABLE nursing_care_plan.nursing_care_plan_grade_flag (
             'unmet-goal-overdue',
             'no-review-date',
             'incomplete-problem',
+            'Risk assessment',
+            'Evaluation',
+            'Review',
+            'Completeness',
             'other',
             ''
         )),
@@ -51,7 +55,7 @@ COMMENT ON COLUMN nursing_care_plan.nursing_care_plan_grade_flag.nursing_care_pl
 COMMENT ON COLUMN nursing_care_plan.nursing_care_plan_grade_flag.flag_id IS
     'Stable flag identifier (e.g. F-RISK-WITHOUT-INTERVENTION-001).';
 COMMENT ON COLUMN nursing_care_plan.nursing_care_plan_grade_flag.category IS
-    'Flag category: risk-without-intervention, high-risk-not-actioned, missing-evaluation, unmet-goal-overdue, no-review-date, incomplete-problem, or other.';
+    'Flag category: risk-without-intervention, high-risk-not-actioned, missing-evaluation, unmet-goal-overdue, no-review-date, incomplete-problem, Risk assessment, Evaluation, Review, Completeness, or other.';
 COMMENT ON COLUMN nursing_care_plan.nursing_care_plan_grade_flag.priority IS
     'Priority: low, medium, high.';
 COMMENT ON COLUMN nursing_care_plan.nursing_care_plan_grade_flag.description IS

@@ -60,6 +60,7 @@ CREATE TABLE endoscopy_test_request.endoscopy_test_request (
     egfr_ml_min NUMERIC(5,1),
     sleep_apnoea BOOLEAN NOT NULL DEFAULT FALSE,
     neutropenia BOOLEAN NOT NULL DEFAULT FALSE,
+    screen_complete BOOLEAN NOT NULL DEFAULT FALSE,
     asa_grade VARCHAR(5) NOT NULL DEFAULT ''
         CHECK (asa_grade IN ('I', 'II', 'III', 'IV', 'V', '')),
 
@@ -172,6 +173,8 @@ COMMENT ON COLUMN endoscopy_test_request.endoscopy_test_request.sleep_apnoea IS
     'Whether the patient has obstructive sleep apnoea (sedation risk).';
 COMMENT ON COLUMN endoscopy_test_request.endoscopy_test_request.neutropenia IS
     'Whether the patient is neutropenic (antibiotic-prophylaxis / infection consideration).';
+COMMENT ON COLUMN endoscopy_test_request.endoscopy_test_request.screen_complete IS
+    'Every question behind the pre-procedure risk band was asked; unticked ones do not apply.';
 COMMENT ON COLUMN endoscopy_test_request.endoscopy_test_request.asa_grade IS
     'American Society of Anesthesiologists (ASA) physical-status grade: I, II, III, IV, V.';
 COMMENT ON COLUMN endoscopy_test_request.endoscopy_test_request.vcjd_risk IS

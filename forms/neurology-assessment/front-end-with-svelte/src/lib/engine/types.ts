@@ -202,7 +202,8 @@ export interface NIHSSRule {
   category: string;
   description: string;
   field: keyof NIHSSAssessment;
-  evaluate: (data: AssessmentData) => number;
+  /** Item points, or null when unanswered. */
+  evaluate: (data: AssessmentData) => number | null;
 }
 
 export interface FiredRule {
@@ -220,8 +221,14 @@ export interface AdditionalFlag {
 }
 
 export interface GradingResult {
-  nihssScore: number;
+  /** Total; null until all 15 items are scored. */
+  nihssScore: number | null;
+  /** Points from the scored items. */
+  minimumScore: number;
+  /** '' when withheld. */
   nihssSeverity: string;
+  /** An unscored item could still raise the severity. */
+  provisional: boolean;
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
   timestamp: string;

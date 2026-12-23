@@ -9,7 +9,7 @@
  * @typedef {'first-ever' | 'more-than-one-or-epilepsy' | ''} SeizureDiagnosis
  * @typedef {'patch' | 'prism' | 'glasses-or-lenses' | 'other' | ''} DiplopiaCorrection
  * @typedef {'email' | 'sms' | ''} ContactChannel
- * @typedef {'urgent' | 'high' | 'medium' | 'low'} FlagPriority
+ * @typedef {'critical' | 'high' | 'medium' | 'low'} FlagPriority
  */
 
 /**
@@ -418,7 +418,7 @@ function sectionLabel(section) {
 /** @param {FlagPriority} priority */
 function priorityLabel(priority) {
   switch (priority) {
-    case 'urgent': return 'Urgent';
+    case 'critical': return 'Critical';
     case 'high': return 'High';
     case 'medium': return 'Medium';
     case 'low': return 'Low';

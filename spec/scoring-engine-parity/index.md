@@ -1,6 +1,7 @@
 # Scoring engine parity
 
-Status: **not implemented**. Added from the
+Status: **implemented**, gated by `bin/test-engine-parity` and `bin/test-personas`.
+Added from the
 [2026-12-22 audit](../../docs/audits/2026-12-22.md), findings A1, A4 and A6.
 
 A form's scoring engine exists in JavaScript (`front-end-with-html/js/`) and in
@@ -29,7 +30,7 @@ Rust. The same answers must produce the same grade in every engine a form has.
    one reference case from a published source. Otherwise the form gives the score
    another name.
 
-## The fleet on 2026-12-22
+## The fleet on 2026-12-22, before the fixes
 
 | Measure | Forms |
 | --- | --- |
@@ -43,9 +44,10 @@ Rust. The same answers must produce the same grade in every engine a form has.
 
 ## Verification
 
-To build:
-
-- `bin/test-engine-parity [<slug>…]` runs each persona through the HTML and Svelte
-  engines and compares the results. It lists known exceptions in a baseline file
-  that may only shrink, and runs in CI beside `bin/test-personas`.
-- `bin/test-personas` fails when rule 5 or rule 6 is broken.
+- `bin/test-engine-parity [<slug>…]` grades each persona, the blank form and generated
+  answers with both engines and compares the results. It covers rules 1 and 3, not
+  wording (rule 2). `etc/engine-parity-baseline.tsv` lists the exceptions and may only
+  shrink. It runs in CI beside `bin/test-personas`.
+- `bin/test-personas` calls the flag detector when the page does (rule 5), and fails a
+  form whose detector no persona triggers (rule 6).
+- Rule 7 has no gate. A reviewer checks it.

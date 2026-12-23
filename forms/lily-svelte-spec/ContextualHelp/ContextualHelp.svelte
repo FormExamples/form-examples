@@ -47,7 +47,6 @@
 
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
-    import { dismissOnEscape, dismissOutside } from "../Menu/popup";
     import { popoverState, popoverSupported, toggleOpened } from "../Popover/popover.js";
 
     let {
@@ -78,17 +77,7 @@
     // Hydration-stable: the server and the client agree on it, so commandfor still names the panel.
     const uid = $props.id();
     const panelId = `contextual-help-panel-${uid}`;
-    let trigger = $state<HTMLButtonElement>();
     let panel: HTMLDivElement | undefined = $state();
-
-    $effect(() => {
-        if (expanded && panel) return dismissOutside(panel, () => (expanded = false), trigger);
-    });
-
-    function onkeydown(event: KeyboardEvent & { currentTarget: HTMLDivElement }) {
-        restProps.onkeydown?.(event);
-        if (expanded && panel && dismissOnEscape(event, panel, trigger)) expanded = false;
-    }
 
     function toggle(event: MouseEvent) {
         onclick?.(event);
@@ -103,10 +92,8 @@
 <div
     class={["contextual-help", className]}
     {...restProps}
-    {onkeydown}
 >
     <button
-        bind:this={trigger}
         class="contextual-help-trigger"
         type="button"
         aria-label={label}

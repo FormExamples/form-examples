@@ -1,11 +1,11 @@
 {
   "engine": "front-end-with-html",
   "graderHint": "grade",
-  "note": "Realistic filled-in states in the engine's shape. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`. This is an acknowledgement-only form: `grade` is a three-check completeness validator (box ticked, name present, date present) returning `overallStatus` complete/incomplete plus one fired rule per missing item; there is no severity axis and no separate flags module. The practice-configuration section (practice name, DPO, sharing partners) is notice content only and is never graded.",
+  "note": "Realistic filled-in states in the engine's shape. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`. `grade` checks seven required answers: the practice details that UK GDPR Article 13(1)(a) and (b) say the notice must carry, and the tick, name and date of the acknowledgment. One missing answer makes the record incomplete.",
   "personas": [
     {
       "name": "complete-acknowledged-signed-dated",
-      "description": "The patient has read the notice, ticked the acknowledgement box, and given their name and the date — expect overallStatus complete with no fired rules.",
+      "description": "The notice names the practice and its data protection officer, and the patient has ticked the box and given a name and the date: complete, 100%, no rules and no flags.",
       "state": {
         "config": {
           "practiceName": "Riverside Medical Practice",
@@ -24,12 +24,14 @@
       },
       "expected": {
         "overallStatus": "complete",
-        "firedRules": []
+        "completenessPercent": 100,
+        "firedRules": [],
+        "additionalFlags": []
       }
     },
     {
       "name": "incomplete-signed-but-box-unticked",
-      "description": "Name and date are filled in but the acknowledgement box was left unticked — the one check that fails is the tick, so expect overallStatus incomplete with exactly one fired rule (acknowledgment-not-checked).",
+      "description": "Name and date are filled in but the acknowledgment box was left unticked: incomplete, 86% (6 of 7), REQ-AK-001 and a high flag.",
       "state": {
         "config": {
           "practiceName": "Riverside Medical Practice",
@@ -48,17 +50,28 @@
       },
       "expected": {
         "overallStatus": "incomplete",
+        "completenessPercent": 86,
         "firedRules": [
           {
-            "id": "acknowledgment-not-checked",
-            "message": "Patient has not checked the acknowledgment box."
+            "id": "REQ-AK-001",
+            "category": "Acknowledgment",
+            "description": "The patient has not ticked the acknowledgment box",
+            "field": "acknowledgment.checked"
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-NOACK-001",
+            "category": "Acknowledgment not given",
+            "message": "The patient has not acknowledged the privacy notice",
+            "priority": "high"
           }
         ]
       }
     },
     {
       "name": "incomplete-nothing-acknowledged",
-      "description": "The notice was opened (practice details configured) but the acknowledgement step was never completed — box unticked, name and date blank, with the date field holding whitespace only, which the trim-based check correctly treats as blank — expect overallStatus incomplete with all three rules fired.",
+      "description": "The practice details are set but the acknowledgment was never completed: box unticked, name blank, and only spaces in the date, which count as blank. Incomplete, 57% (4 of 7), three rules and a high flag.",
       "state": {
         "config": {
           "practiceName": "Riverside Medical Practice",
@@ -77,18 +90,125 @@
       },
       "expected": {
         "overallStatus": "incomplete",
+        "completenessPercent": 57,
         "firedRules": [
           {
-            "id": "acknowledgment-not-checked",
-            "message": "Patient has not checked the acknowledgment box."
+            "id": "REQ-AK-001",
+            "category": "Acknowledgment",
+            "description": "The patient has not ticked the acknowledgment box",
+            "field": "acknowledgment.checked"
           },
           {
-            "id": "name-blank",
-            "message": "Patient name is required."
+            "id": "REQ-AK-002",
+            "category": "Acknowledgment",
+            "description": "The patient’s full name is required",
+            "field": "acknowledgment.patientName"
           },
           {
-            "id": "date-blank",
-            "message": "Date is required."
+            "id": "REQ-AK-003",
+            "category": "Acknowledgment",
+            "description": "The date of acknowledgment is required",
+            "field": "acknowledgment.date"
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-NOACK-001",
+            "category": "Acknowledgment not given",
+            "message": "The patient has not acknowledged the privacy notice",
+            "priority": "high"
+          }
+        ]
+      }
+    },
+    {
+      "name": "published-article-13-no-dpo-contact",
+      "description": "UK GDPR Article 13(1)(b) says a notice must give the contact details of the data protection officer. The patient signed a notice without them, so the record is incomplete: 71% (5 of 7), REQ-PC-003 and REQ-PC-004, and a high flag.",
+      "state": {
+        "config": {
+          "practiceName": "Riverside Medical Practice",
+          "practiceAddress": "12 Riverside Road, Oxford OX1 1AA",
+          "dpoName": "",
+          "dpoContactDetails": "",
+          "researchOrganisations": "University of Oxford Primary Care Research Network",
+          "dataSharingPartners": "Oxford University Hospitals NHS Foundation Trust; NHS England"
+        },
+        "acknowledgment": {
+          "checked": true,
+          "patientName": "Jordan Ellis",
+          "date": "2026-08-20"
+        },
+        "submittedAt": null
+      },
+      "expected": {
+        "overallStatus": "incomplete",
+        "completenessPercent": 71,
+        "firedRules": [
+          {
+            "id": "REQ-PC-003",
+            "category": "Practice configuration",
+            "description": "Data Protection Officer name is required",
+            "field": "config.dpoName"
+          },
+          {
+            "id": "REQ-PC-004",
+            "category": "Practice configuration",
+            "description": "Data Protection Officer contact details are required",
+            "field": "config.dpoContactDetails"
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-CONFIG-001",
+            "category": "Incomplete practice configuration",
+            "message": "The notice shown to the patient lacks: DPO name, DPO contact details",
+            "priority": "high"
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-no-date-short-name",
+      "description": "Ticked, with a two-letter name and no date, and the practice address is missing: incomplete, 71% (5 of 7), REQ-PC-002 and REQ-AK-003, and a medium flag to check the name.",
+      "state": {
+        "config": {
+          "practiceName": "Riverside Medical Practice",
+          "practiceAddress": "",
+          "dpoName": "Sarah Whitfield",
+          "dpoContactDetails": "dpo@riverside-practice.example.nhs.uk",
+          "researchOrganisations": "University of Oxford Primary Care Research Network",
+          "dataSharingPartners": "Oxford University Hospitals NHS Foundation Trust; NHS England"
+        },
+        "acknowledgment": {
+          "checked": true,
+          "patientName": "Al",
+          "date": ""
+        },
+        "submittedAt": null
+      },
+      "expected": {
+        "overallStatus": "incomplete",
+        "completenessPercent": 71,
+        "firedRules": [
+          {
+            "id": "REQ-PC-002",
+            "category": "Practice configuration",
+            "description": "Practice address is required",
+            "field": "config.practiceAddress"
+          },
+          {
+            "id": "REQ-AK-003",
+            "category": "Acknowledgment",
+            "description": "The date of acknowledgment is required",
+            "field": "acknowledgment.date"
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-NAME-001",
+            "category": "Incomplete name",
+            "message": "The typed name looks incomplete — please check it",
+            "priority": "medium"
           }
         ]
       }

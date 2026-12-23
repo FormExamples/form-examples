@@ -1751,6 +1751,9 @@ components:
         difficultVenousAccess:
           type: boolean
           description: Whether the patient has difficult venous access.
+        screenComplete:
+          type: boolean
+          description: Every question behind the pre-analytical band was asked; unticked ones do not apply.
         urgency:
           type: string
           enum:
@@ -1808,6 +1811,7 @@ components:
       - specimenCollected
       - knownBloodBorneVirus
       - difficultVenousAccess
+      - screenComplete
       - urgency
       - supervisingConsultant
       - requesterContact
@@ -2003,7 +2007,7 @@ components:
           description: Foreign key to the parent grade.
         ruleId:
           type: string
-          maxLength: 40
+          maxLength: 80
           description: Stable rule identifier (e.g. R-APPROP-RETEST-01).
         axis:
           type: string

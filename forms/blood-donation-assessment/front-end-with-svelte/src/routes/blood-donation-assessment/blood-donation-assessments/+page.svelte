@@ -42,7 +42,7 @@
       id: 'eligibilityStatus',
       header: 'Eligibility',
       sortable: true,
-      format: fmt((v: EligibilityStatus) => eligibilityLabel(v))
+      format: (v) => eligibilityLabel(v as EligibilityStatus)
     },
     {
       id: 'donorType',

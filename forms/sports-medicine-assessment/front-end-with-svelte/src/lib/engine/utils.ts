@@ -47,6 +47,12 @@ export function clearanceLabel(c: Clearance): string {
   }
 }
 
+/** Computed clearance for display; "At best" while an unanswered question could stop it. */
+export function clearanceDisplay(result: { clearance: Clearance; provisional: boolean }): string {
+  if (result.clearance === '') return 'Incomplete';
+  return `${result.provisional ? 'At best: ' : ''}${clearanceLabel(result.clearance)}`;
+}
+
 /** Lily-token colour class for the clearance badge / banner. */
 export function clearanceColor(c: Clearance): string {
   switch (c) {

@@ -8,7 +8,7 @@
 <return_to_work_grade_id>fe6d2577-21e2-52ad-a6c5-cf704175eae2</return_to_work_grade_id>
 <flag_code>ABC123</flag_code>
 <flag_title>Example Title</flag_title>
-<flag_category>safety-critical-role</flag_category>
+<flag_category>dvla-notifiable</flag_category>
 <flag_priority>low</flag_priority>
 <flag_evidence></flag_evidence>
 <flag_recommendation>Example text.</flag_recommendation>

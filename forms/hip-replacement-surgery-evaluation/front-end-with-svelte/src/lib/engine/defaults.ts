@@ -50,10 +50,10 @@ export function createDefaultEvaluation(): HipReplacementSurgeryEvaluation {
       shopping: null,
       walkingPain: null,
       limping: null,
-      kneeling: null,
+      standingFromChair: null,
       nightPain: null,
       workInterference: null,
-      givingWay: null,
+      suddenPain: null,
       stairs: null
     },
     function: {

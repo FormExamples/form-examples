@@ -6,7 +6,8 @@ import {
   type ItemDef
 } from '#lib/config/items.js';
 import { calculateMaturity } from '#lib/engine/composite-grader.js';
-import { createDefaultAssessment } from '#lib/stores/checklist.svelte.js';
+import { createEmptyChecklist } from '#lib/engine/factory.js';
+import { maturityText } from '#lib/engine/utils.js';
 
 /** A sample checklist: an identifier and the full data the engine grades. */
 export interface SampleAssessment {
@@ -24,10 +25,15 @@ export interface DashboardRow {
   team: string;
   assessedDate: string;
   maturity: Maturity;
+  /** The maturity as shown, for example "At best developing". */
+  maturityText: string;
   overallPercent: number | null;
   teamsBand: Band;
+  teamsProvisional: boolean;
   stakeholdersBand: Band;
+  stakeholdersProvisional: boolean;
   practicesBand: Band;
+  practicesProvisional: boolean;
   /** The lowest-scoring section, e.g. 'practices', or '' when none is defined. */
   weakSection: string;
   flagCount: number;
@@ -49,7 +55,7 @@ function build(
   respondent: Partial<AgileChecklist['respondent']>,
   actionPlan: Partial<AgileChecklist['actionPlan']> = {}
 ): AgileChecklist {
-  const d = createDefaultAssessment();
+  const d = createEmptyChecklist();
   d.respondent = { ...d.respondent, ...respondent };
   d.actionPlan = { ...d.actionPlan, ...actionPlan };
   answerSection(d.answers, TEAMS_ITEMS, yes.teams);
@@ -172,10 +178,14 @@ export const sampleAssessmentRows: DashboardRow[] = sampleAssessments.map((s) =>
     team: s.team,
     assessedDate: s.assessedDate,
     maturity: g.maturity,
+    maturityText: maturityText(g.maturity, g.provisional),
     overallPercent: g.overallPercent,
     teamsBand: g.teams.band,
+    teamsProvisional: g.teams.provisional,
     stakeholdersBand: g.stakeholders.band,
+    stakeholdersProvisional: g.stakeholders.provisional,
     practicesBand: g.practices.band,
+    practicesProvisional: g.practices.provisional,
     weakSection,
     flagCount: g.additionalFlags.length
   };

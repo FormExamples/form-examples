@@ -6,7 +6,7 @@ import type {
   FiredRule,
   GradingResult
 } from './types';
-import { errorRules } from './error-rules';
+import { errorRules, unansweredRiskItems } from './error-rules';
 import { detectAdditionalFlags } from './flagged-issues';
 
 /**
@@ -39,7 +39,12 @@ export function calculateErrorGrade(data: AssessmentData): GradingResult {
   const nccMerpCategory = deriveNCCMERPCategory(data);
 
   // Determine overall risk from worst fired rule grade and classifications
-  const overallRisk = deriveOverallRisk(firedRules, whoSeverity, nccMerpCategory);
+  const incomplete = unansweredRiskItems(data).length > 0;
+  const derivedRisk = deriveOverallRisk(firedRules, whoSeverity, nccMerpCategory);
+  // "Low" is a conclusion about the whole incident, so it waits for every answer.
+  const overallRisk = incomplete && derivedRisk === 'low' ? '' : derivedRisk;
+  // The answers so far may already justify a raised risk that could still rise.
+  const provisional = incomplete && overallRisk !== '' && overallRisk !== 'critical';
 
   const additionalFlags = detectAdditionalFlags(data);
 
@@ -47,6 +52,7 @@ export function calculateErrorGrade(data: AssessmentData): GradingResult {
     whoSeverity,
     nccMerpCategory,
     overallRisk,
+    provisional,
     firedRules,
     additionalFlags,
     timestamp: new Date().toISOString()

@@ -117,10 +117,12 @@ export interface SleepFunctional {
   osaScreenSnoring: YesNo;
   osaScreenTired: YesNo;
   osaScreenObservedApnoea: YesNo;
+  osaScreenHypertension: YesNo;
   osaScreenBMIOver35: YesNo;
   osaScreenAge50Plus: YesNo;
   osaScreenNeckOver40cm: YesNo;
   osaScreenMale: YesNo;
+  /** The total out of 8, or null while an item is unanswered. */
   stopBangScore: number | null;
   daytimeSomnolence: YesNo;
   epworthScore: number | null;
@@ -173,7 +175,10 @@ export interface AdditionalFlag {
 }
 
 export interface GradingResult {
-  mrcGrade: MRCGrade;
+  /** The recorded grade; null, shown as "Incomplete", when it is not recorded. */
+  mrcGrade: MRCGrade | null;
+  /** What must be answered before there is a grade. */
+  missingItems: string[];
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
   timestamp: string;

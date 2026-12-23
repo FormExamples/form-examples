@@ -79,7 +79,7 @@ function statusLabel(status) {
     case 'positive': return 'Positive';
     case 'negative': return 'Negative';
     case 'balanced': return 'Balanced';
-    default: return 'N/A';
+    default: return 'Incomplete';
   }
 }
 
@@ -127,7 +127,7 @@ function matchesFilters(row) {
     if (!matches) return false;
   }
   if (filters.ward && row.wardOrUnit !== filters.ward) return false;
-  if (filters.status && row.fluidStatus !== filters.status) return false;
+  if (filters.status && (row.fluidStatus || 'incomplete') !== filters.status) return false;
   if (filters.sign) {
     const n = row.netBalanceMl;
     if (filters.sign === 'positive' && !(n > 0)) return false;

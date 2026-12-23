@@ -11,26 +11,33 @@ import type {
   Relative,
   RiskLevel
 } from './types';
-import { rules } from './rules';
+import {
+  missingBethesdaAnswers,
+  missingManchesterCounts,
+  missingRiskAnswers,
+  rules
+} from './rules';
 import { detectAdditionalFlags } from './flagged-issues';
 import { maxRiskLevel } from './utils';
 
-// Manchester scoring weights (Evans 2004 / Evans & Lalloo). Per-cancer points.
+// Published Manchester scoring system points (Evans et al., 2004), with the BRCA1 and
+// BRCA2 points added together. Male breast cancer is worth 13 points under 60 and 10
+// from 60; the form does not ask the age, so the lower value is used.
 const MAN_WEIGHTS = {
-  femaleBreastUnder30: 6,
-  femaleBreast30to39: 4,
-  femaleBreast40to49: 3,
-  maleBreast: 8,
-  ovarianUnder60: 8,
+  femaleBreastUnder30: 11,
+  femaleBreast30to39: 8,
+  femaleBreast40to49: 6,
+  maleBreast: 10,
+  ovarianUnder60: 13,
   pancreaticUnder60: 1,
-  prostateUnder60: 1
+  prostateUnder60: 2
 };
 
 function nz(n: number | null | undefined): number {
   return n === null || n === undefined || isNaN(n) ? 0 : Number(n);
 }
 
-/** Compute the Manchester score for BRCA1/2 from per-cancer counts. */
+/** The Manchester score for BRCA1/2 from the counts entered so far. */
 export function calculateManchesterScore(d: AssessmentData): number {
   const m = d.targetedRiskScoring.manchester;
   let score = 0;
@@ -61,6 +68,11 @@ export function countBethesdaMet(d: AssessmentData): number {
   if (b.firstDegreeLynchTumour === 'yes') n++;
   if (b.multipleRelativesLynch === 'yes') n++;
   return n;
+}
+
+/** Male breast cancer. A plain search for "male breast" would also match "female breast". */
+function isMaleBreast(type: string, sex: string): boolean {
+  return /\bmale breast/.test(type) || (type.includes('breast') && sex === 'male');
 }
 
 /** Iterate every relative in the pedigree. */
@@ -118,7 +130,7 @@ export function buildContext(d: AssessmentData): GraderContext {
         if (Number(age) <= 50) earlyOnsetUnder50++;
         if (Number(age) < 18) paediatricCancers++;
       }
-      if (type.includes('male breast') || (type.includes('breast') && r.sex === 'male')) {
+      if (isMaleBreast(type, r.sex)) {
         hasMaleBreast = true;
       }
       if (type.includes('ovar')) hasOvarian = true;
@@ -133,6 +145,7 @@ export function buildContext(d: AssessmentData): GraderContext {
     const type = (c.type || '').toLowerCase();
     const age = c.ageAtDiagnosis;
     if (type.includes('breast') && c.bilateral === 'yes') hasBilateralBreast = true;
+    if (isMaleBreast(type, d.probandDemographics.sex)) hasMaleBreast = true;
     if (age !== null && age !== undefined && Number.isFinite(Number(age))) {
       if (Number(age) <= 50) earlyOnsetUnder50++;
       if (Number(age) < 18) paediatricCancers++;
@@ -184,12 +197,19 @@ export function gradeGenetics(data: AssessmentData): GradingResult {
     }
   }
 
+  // A missing answer can only raise the level, so a raised level already stands.
+  const complete = missingRiskAnswers(data).length === 0;
+  const riskLevel = level === 'low' && !complete ? '' : level;
+
   return {
-    riskLevel: level,
-    manchesterScore: ctx.manchesterScore,
-    bethesdaMet: ctx.bethesdaMet,
+    riskLevel,
+    provisional: !complete && riskLevel === 'moderate',
+    manchesterScore: missingManchesterCounts(data).length === 0 ? ctx.manchesterScore : null,
+    manchesterMinimum: ctx.manchesterScore,
+    bethesdaMet: missingBethesdaAnswers(data).length === 0 ? ctx.bethesdaMet : null,
+    bethesdaMinimum: ctx.bethesdaMet,
     premm5Score: ctx.premm5Score,
-    tyrerCuzickLifetime: ctx.tyrerCuzickLifetime,
+    tyrerCuzickLifetime: data.targetedRiskScoring.tyrerCuzick.externalLifetimeRisk,
     firedRules,
     additionalFlags: detectAdditionalFlags(data),
     timestamp: new Date().toISOString()

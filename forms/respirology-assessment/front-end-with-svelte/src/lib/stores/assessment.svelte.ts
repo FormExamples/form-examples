@@ -94,6 +94,7 @@ export function createDefaultAssessment(): AssessmentData {
       osaScreenSnoring: '',
       osaScreenTired: '',
       osaScreenObservedApnoea: '',
+      osaScreenHypertension: '',
       osaScreenBMIOver35: '',
       osaScreenAge50Plus: '',
       osaScreenNeckOver40cm: '',

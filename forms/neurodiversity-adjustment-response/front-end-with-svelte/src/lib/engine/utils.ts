@@ -90,8 +90,13 @@ export function legalRiskBandLabel(value: string): string {
     case 'high-risk':
       return 'High risk';
     default:
-      return 'Not graded';
+      return 'Incomplete';
   }
+}
+
+/** Legal risk for display; "At least" while the missing decision could raise it. */
+export function legalRiskDisplay(result: { legalRiskBand: string; provisional: boolean }): string {
+  return `${result.provisional ? 'At least ' : ''}${legalRiskBandLabel(result.legalRiskBand)}`;
 }
 
 /** Axis D follow-up-urgency display label. */
@@ -106,7 +111,7 @@ export function followUpUrgencyLabel(value: string): string {
     case 'escalation-needed':
       return 'Escalation needed';
     default:
-      return 'Not graded';
+      return 'Incomplete';
   }
 }
 
@@ -126,7 +131,7 @@ export function recommendationLabel(value: Recommendation | string): string {
     case 'record-decline':
       return 'Record the decline and retain the justification';
     default:
-      return 'No recommendation';
+      return 'Incomplete — no decision recorded';
   }
 }
 

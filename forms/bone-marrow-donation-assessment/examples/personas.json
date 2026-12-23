@@ -1,11 +1,7 @@
 {
   "engine": "front-end-with-html",
   "graderHint": "gradeDonor",
-  "flagsHint": "detectAdditionalFlags",
-  "flagsArgs": [
-    "state"
-  ],
-  "note": "Realistic filled-in states in the donor-grader engine's shape. consentEligibility.eligibilityDecision is left '' so the engine-suggested eligibility drives the result. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`. Flags: this is a split engine, so the detector is pinned as expected.additionalFlags via flagsHint \"detectAdditionalFlags\" with flagsArgs [\"state\"], mirroring form-app.js's call detectAdditionalFlags(state); the wall clock is frozen at the oracle's default while grading. Flags: this is a split engine, so the detector is pinned as expected.additionalFlags via flagsHint \"detectAdditionalFlags\" with flagsArgs [\"state\"], mirroring form-app.js's call detectAdditionalFlags(state); the wall clock is frozen at the oracle's default while grading.",
+  "note": "Realistic filled-in states in the donor-grader engine's shape. consentEligibility.eligibilityDecision is left '' so the engine-suggested eligibility drives the result. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`. The grader returns its flags; the wall clock is frozen while grading.",
   "personas": [
     {
       "name": "suitable-low-ideal-match",
@@ -24,8 +20,8 @@
           "donorRegistry": "British Bone Marrow Registry",
           "donorRegistryId": "",
           "registrationDate": "",
-          "donationType": "related",
-          "recipientRelationship": "sibling",
+          "donationType": "allogeneic",
+          "recipientRelationship": "related",
           "hlaA": "",
           "hlaB": "",
           "hlaC": "",
@@ -171,10 +167,12 @@
       },
       "expected": {
         "eligibility": "suitable",
-        "overallRisk": "low",
         "suggestedEligibility": "suitable",
-        "hlaMatchLevel": "10/10 (Full Match)",
-        "collectionMethod": "Peripheral Blood Stem Cells (PBSC)",
+        "overallRisk": "low",
+        "provisional": false,
+        "missingItems": [],
+        "hlaMatchLevel": "10-of-10",
+        "collectionMethod": "pbsc",
         "firedRules": [
           {
             "id": "HLA-001",
@@ -209,7 +207,7 @@
           "donorRegistry": "British Bone Marrow Registry",
           "donorRegistryId": "",
           "registrationDate": "",
-          "donationType": "unrelated",
+          "donationType": "allogeneic",
           "recipientRelationship": "",
           "hlaA": "",
           "hlaB": "",
@@ -356,10 +354,12 @@
       },
       "expected": {
         "eligibility": "conditionally-suitable",
-        "overallRisk": "moderate",
         "suggestedEligibility": "conditionally-suitable",
-        "hlaMatchLevel": "9/10 (Single Antigen Mismatch)",
-        "collectionMethod": "Peripheral Blood Stem Cells (PBSC)",
+        "overallRisk": "moderate",
+        "provisional": false,
+        "missingItems": [],
+        "hlaMatchLevel": "9-of-10",
+        "collectionMethod": "pbsc",
         "firedRules": [
           {
             "id": "HLA-002",
@@ -394,7 +394,7 @@
           "donorRegistry": "British Bone Marrow Registry",
           "donorRegistryId": "",
           "registrationDate": "",
-          "donationType": "unrelated",
+          "donationType": "allogeneic",
           "recipientRelationship": "",
           "hlaA": "",
           "hlaB": "",
@@ -541,10 +541,12 @@
       },
       "expected": {
         "eligibility": "unsuitable",
-        "overallRisk": "critical",
         "suggestedEligibility": "unsuitable",
-        "hlaMatchLevel": "10/10 (Full Match)",
-        "collectionMethod": "Not determined",
+        "overallRisk": "critical",
+        "provisional": false,
+        "missingItems": [],
+        "hlaMatchLevel": "10-of-10",
+        "collectionMethod": "",
         "firedRules": [
           {
             "id": "HLA-001",
@@ -559,6 +561,12 @@
             "grade": 4
           },
           {
+            "id": "ID-008",
+            "category": "Infectious Disease",
+            "description": "Hepatitis B core antibody positive - risk assessment needed",
+            "grade": 3
+          },
+          {
             "id": "AN-001",
             "category": "Anaesthetic",
             "description": "ASA Grade I - healthy donor",
@@ -567,16 +575,414 @@
         ],
         "additionalFlags": [
           {
-            "id": "FLAG-ID-hepatitisBSurfaceAntigen",
+            "id": "FLAG-ID-HBSAG",
             "category": "Infectious Disease",
             "message": "Hepatitis B (HBsAg) screen positive — typically contraindicates donation.",
             "priority": "high"
           },
           {
-            "id": "FLAG-ID-hepatitisBCoreAntibody",
+            "id": "FLAG-ID-HBCAB",
             "category": "Infectious Disease",
-            "message": "Hepatitis B (anti-HBc) screen positive — typically contraindicates donation.",
+            "message": "Hepatitis B (anti-HBc) screen positive — further tests and a risk assessment needed, even if HBsAg is negative.",
             "priority": "high"
+          }
+        ]
+      }
+    },
+    {
+      "name": "published-anti-hbc-positive-hbsag-negative",
+      "description": "Directive 2006/17/EC, Annex II: a donor with anti-HBc positive and HBsAg negative needs further tests and a risk assessment. Expect conditionally suitable, high risk, from ID-008 alone, with a high flag.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "1990-05-15",
+          "sex": "female",
+          "weight": 68,
+          "height": 168,
+          "bmi": null
+        },
+        "donorRegistrationHlaTyping": {
+          "donorRegistry": "British Bone Marrow Registry",
+          "donorRegistryId": "",
+          "registrationDate": "",
+          "donationType": "allogeneic",
+          "recipientRelationship": "related",
+          "hlaA": "",
+          "hlaB": "",
+          "hlaC": "",
+          "hlaDrb1": "",
+          "hlaDqb1": "",
+          "hlaDpb1": "",
+          "hlaMatchLevel": "10-of-10",
+          "crossmatchResult": "negative",
+          "previousDonation": "no",
+          "previousDonationDetails": ""
+        },
+        "medicalHistory": {
+          "hasAutoimmuneDisease": "no",
+          "autoimmuneDetails": "",
+          "hasMalignancy": "no",
+          "malignancyDetails": "",
+          "hasCardiovascularDisease": "no",
+          "cardiovascularDetails": "",
+          "hasRespiratoryDisease": "no",
+          "respiratoryDetails": "",
+          "hasRenalDisease": "no",
+          "renalDetails": "",
+          "hasHepaticDisease": "no",
+          "hepaticDetails": "",
+          "hasBleedingDisorder": "no",
+          "bleedingDisorderDetails": "",
+          "hasNeurologicalCondition": "no",
+          "neurologicalDetails": "",
+          "currentMedications": "",
+          "drugAllergies": "",
+          "previousSurgery": "no",
+          "surgeryDetails": ""
+        },
+        "physicalExamination": {
+          "bpSystolic": 122,
+          "bpDiastolic": 76,
+          "heartRate": 68,
+          "temperature": 36.7,
+          "respiratoryRate": 14,
+          "oxygenSaturation": 99,
+          "generalAppearance": "well",
+          "cardiovascularExamination": "normal",
+          "cardiovascularFindings": "",
+          "respiratoryExamination": "normal",
+          "respiratoryFindings": "",
+          "abdominalExamination": "normal",
+          "abdominalFindings": "",
+          "venousAccessAssessment": "good",
+          "posteriorIliacCrestAssessment": "suitable"
+        },
+        "haematologicalAssessment": {
+          "haemoglobin": 14.2,
+          "whiteCellCount": 6.5,
+          "plateletCount": 260,
+          "neutrophilCount": 3.8,
+          "lymphocyteCount": 2.1,
+          "haematocrit": 0.42,
+          "mcv": 88,
+          "bloodGroup": "O+",
+          "coagulationScreen": "normal",
+          "coagulationDetails": "",
+          "ferritin": 90,
+          "creatinine": 72,
+          "liverFunction": "normal",
+          "liverFunctionDetails": ""
+        },
+        "infectiousDiseaseScreening": {
+          "hivStatus": "negative",
+          "hepatitisBSurfaceAntigen": "negative",
+          "hepatitisBCoreAntibody": "positive",
+          "hepatitisCAbntibody": "negative",
+          "htlvStatus": "negative",
+          "syphilisScreen": "negative",
+          "cmvStatus": "negative",
+          "ebvStatus": "negative",
+          "toxoplasmaStatus": "negative",
+          "tuberculosisScreen": "negative",
+          "recentTravel": "no",
+          "travelDetails": "",
+          "recentInfection": "no",
+          "infectionDetails": "",
+          "vaccinationUpToDate": "yes"
+        },
+        "anaestheticAssessment": {
+          "asaGrade": "I",
+          "previousAnaesthetic": "yes",
+          "anaestheticComplications": "no",
+          "complicationDetails": "",
+          "familyAnaestheticProblems": "no",
+          "familyProblemDetails": "",
+          "mallampatiScore": "I",
+          "airwayConcerns": "no",
+          "airwayDetails": "",
+          "nilByMouthConfirmed": "yes",
+          "smokingStatus": "never",
+          "alcoholUse": "occasional",
+          "anaestheticPlan": ""
+        },
+        "collectionMethodAssessment": {
+          "preferredMethod": "pbsc",
+          "recipientPreference": "pbsc",
+          "finalCollectionMethod": "pbsc",
+          "gcsfEligible": "yes",
+          "gcsfContraindications": "",
+          "venousAccessSuitableForApheresis": "yes",
+          "centralLineRequired": "no",
+          "estimatedDonorWeightKg": 68,
+          "targetCd34Dose": 5,
+          "estimatedCollectionDays": 1,
+          "boneMarrowHarvestVolumeMl": null,
+          "autologousBloodDonation": "no"
+        },
+        "psychologicalReadiness": {
+          "understandsProcedure": "yes",
+          "understandsRisks": "yes",
+          "voluntaryDecision": "yes",
+          "coercionConcerns": "no",
+          "coercionDetails": "",
+          "anxietyAboutProcedure": "mild",
+          "previousPsychologicalIssues": "no",
+          "psychologicalIssueDetails": "",
+          "supportNetwork": "yes",
+          "timeOffWorkArranged": "yes",
+          "donorAdvocateConsulted": "yes",
+          "willingToProceed": "yes"
+        },
+        "consentEligibility": {
+          "informedConsentGiven": "yes",
+          "consentFormSigned": "yes",
+          "consentDate": "",
+          "witnessName": "",
+          "witnessRole": "",
+          "informationLeafletProvided": "yes",
+          "questionsAnswered": "yes",
+          "eligibilityDecision": "",
+          "eligibilityConditions": "",
+          "deferralReason": "",
+          "deferralDuration": "",
+          "assessorName": "",
+          "assessorRole": "",
+          "assessmentDate": ""
+        }
+      },
+      "expected": {
+        "eligibility": "conditionally-suitable",
+        "suggestedEligibility": "conditionally-suitable",
+        "overallRisk": "high",
+        "provisional": false,
+        "missingItems": [],
+        "hlaMatchLevel": "10-of-10",
+        "collectionMethod": "pbsc",
+        "firedRules": [
+          {
+            "id": "HLA-001",
+            "category": "HLA Matching",
+            "description": "Full 10/10 HLA match - ideal donor",
+            "grade": 1
+          },
+          {
+            "id": "ID-008",
+            "category": "Infectious Disease",
+            "description": "Hepatitis B core antibody positive - risk assessment needed",
+            "grade": 3
+          },
+          {
+            "id": "AN-001",
+            "category": "Anaesthetic",
+            "description": "ASA Grade I - healthy donor",
+            "grade": 1
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-ID-HBCAB",
+            "category": "Infectious Disease",
+            "message": "Hepatitis B (anti-HBc) screen positive — further tests and a risk assessment needed, even if HBsAg is negative.",
+            "priority": "high"
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-results-pending",
+      "description": "The ideal donor with HIV and HTLV results pending and the crossmatch not recorded. Expect no eligibility or risk band, and FLAG-INCOMPLETE naming the three.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "1990-05-15",
+          "sex": "female",
+          "weight": 68,
+          "height": 168,
+          "bmi": null
+        },
+        "donorRegistrationHlaTyping": {
+          "donorRegistry": "British Bone Marrow Registry",
+          "donorRegistryId": "",
+          "registrationDate": "",
+          "donationType": "allogeneic",
+          "recipientRelationship": "related",
+          "hlaA": "",
+          "hlaB": "",
+          "hlaC": "",
+          "hlaDrb1": "",
+          "hlaDqb1": "",
+          "hlaDpb1": "",
+          "hlaMatchLevel": "10-of-10",
+          "crossmatchResult": "",
+          "previousDonation": "no",
+          "previousDonationDetails": ""
+        },
+        "medicalHistory": {
+          "hasAutoimmuneDisease": "no",
+          "autoimmuneDetails": "",
+          "hasMalignancy": "no",
+          "malignancyDetails": "",
+          "hasCardiovascularDisease": "no",
+          "cardiovascularDetails": "",
+          "hasRespiratoryDisease": "no",
+          "respiratoryDetails": "",
+          "hasRenalDisease": "no",
+          "renalDetails": "",
+          "hasHepaticDisease": "no",
+          "hepaticDetails": "",
+          "hasBleedingDisorder": "no",
+          "bleedingDisorderDetails": "",
+          "hasNeurologicalCondition": "no",
+          "neurologicalDetails": "",
+          "currentMedications": "",
+          "drugAllergies": "",
+          "previousSurgery": "no",
+          "surgeryDetails": ""
+        },
+        "physicalExamination": {
+          "bpSystolic": 122,
+          "bpDiastolic": 76,
+          "heartRate": 68,
+          "temperature": 36.7,
+          "respiratoryRate": 14,
+          "oxygenSaturation": 99,
+          "generalAppearance": "well",
+          "cardiovascularExamination": "normal",
+          "cardiovascularFindings": "",
+          "respiratoryExamination": "normal",
+          "respiratoryFindings": "",
+          "abdominalExamination": "normal",
+          "abdominalFindings": "",
+          "venousAccessAssessment": "good",
+          "posteriorIliacCrestAssessment": "suitable"
+        },
+        "haematologicalAssessment": {
+          "haemoglobin": 14.2,
+          "whiteCellCount": 6.5,
+          "plateletCount": 260,
+          "neutrophilCount": 3.8,
+          "lymphocyteCount": 2.1,
+          "haematocrit": 0.42,
+          "mcv": 88,
+          "bloodGroup": "O+",
+          "coagulationScreen": "normal",
+          "coagulationDetails": "",
+          "ferritin": 90,
+          "creatinine": 72,
+          "liverFunction": "normal",
+          "liverFunctionDetails": ""
+        },
+        "infectiousDiseaseScreening": {
+          "hivStatus": "pending",
+          "hepatitisBSurfaceAntigen": "negative",
+          "hepatitisBCoreAntibody": "negative",
+          "hepatitisCAbntibody": "negative",
+          "htlvStatus": "pending",
+          "syphilisScreen": "negative",
+          "cmvStatus": "negative",
+          "ebvStatus": "negative",
+          "toxoplasmaStatus": "negative",
+          "tuberculosisScreen": "negative",
+          "recentTravel": "no",
+          "travelDetails": "",
+          "recentInfection": "no",
+          "infectionDetails": "",
+          "vaccinationUpToDate": "yes"
+        },
+        "anaestheticAssessment": {
+          "asaGrade": "I",
+          "previousAnaesthetic": "yes",
+          "anaestheticComplications": "no",
+          "complicationDetails": "",
+          "familyAnaestheticProblems": "no",
+          "familyProblemDetails": "",
+          "mallampatiScore": "I",
+          "airwayConcerns": "no",
+          "airwayDetails": "",
+          "nilByMouthConfirmed": "yes",
+          "smokingStatus": "never",
+          "alcoholUse": "occasional",
+          "anaestheticPlan": ""
+        },
+        "collectionMethodAssessment": {
+          "preferredMethod": "pbsc",
+          "recipientPreference": "pbsc",
+          "finalCollectionMethod": "pbsc",
+          "gcsfEligible": "yes",
+          "gcsfContraindications": "",
+          "venousAccessSuitableForApheresis": "yes",
+          "centralLineRequired": "no",
+          "estimatedDonorWeightKg": 68,
+          "targetCd34Dose": 5,
+          "estimatedCollectionDays": 1,
+          "boneMarrowHarvestVolumeMl": null,
+          "autologousBloodDonation": "no"
+        },
+        "psychologicalReadiness": {
+          "understandsProcedure": "yes",
+          "understandsRisks": "yes",
+          "voluntaryDecision": "yes",
+          "coercionConcerns": "no",
+          "coercionDetails": "",
+          "anxietyAboutProcedure": "mild",
+          "previousPsychologicalIssues": "no",
+          "psychologicalIssueDetails": "",
+          "supportNetwork": "yes",
+          "timeOffWorkArranged": "yes",
+          "donorAdvocateConsulted": "yes",
+          "willingToProceed": "yes"
+        },
+        "consentEligibility": {
+          "informedConsentGiven": "yes",
+          "consentFormSigned": "yes",
+          "consentDate": "",
+          "witnessName": "",
+          "witnessRole": "",
+          "informationLeafletProvided": "yes",
+          "questionsAnswered": "yes",
+          "eligibilityDecision": "",
+          "eligibilityConditions": "",
+          "deferralReason": "",
+          "deferralDuration": "",
+          "assessorName": "",
+          "assessorRole": "",
+          "assessmentDate": ""
+        }
+      },
+      "expected": {
+        "eligibility": "",
+        "suggestedEligibility": "",
+        "overallRisk": "",
+        "provisional": false,
+        "missingItems": [
+          "crossmatch",
+          "HIV",
+          "HTLV"
+        ],
+        "hlaMatchLevel": "10-of-10",
+        "collectionMethod": "pbsc",
+        "firedRules": [
+          {
+            "id": "HLA-001",
+            "category": "HLA Matching",
+            "description": "Full 10/10 HLA match - ideal donor",
+            "grade": 1
+          },
+          {
+            "id": "AN-001",
+            "category": "Anaesthetic",
+            "description": "ASA Grade I - healthy donor",
+            "grade": 1
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE",
+            "category": "Incomplete",
+            "message": "3 scored answers missing or pending: crossmatch, HIV, HTLV. The donor cannot be called suitable yet.",
+            "priority": "medium"
           }
         ]
       }

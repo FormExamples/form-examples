@@ -79,4 +79,59 @@ const errorRules = [
   }
 ];
 
-export { errorRules };
+/**
+ * The answers an overall risk needs and does not have yet. Only questions that
+ * apply to this incident, and could raise the risk above low, are listed.
+ */
+function unansweredRiskItems(d) {
+  const missing = [];
+  const need = (value, label) => {
+    if (value === '') missing.push(label);
+  };
+  const c = d.errorClassification;
+  const o = d.patientOutcome;
+  const p = d.patientInvolvement;
+
+  need(c.errorType, 'error type');
+  need(c.whoSeverity, 'WHO severity');
+  need(c.nccMerpCategory, 'NCC MERP category');
+  need(c.preventability, 'preventability');
+  need(c.recurrenceLikelihood, 'recurrence likelihood');
+
+  // The outcome questions do not apply when no harm could have been done.
+  if (p.patientInvolved !== 'no' && o.harmReachedPatient !== 'no') {
+    need(o.harmReachedPatient, 'whether harm reached the patient');
+    need(o.harmLevel, 'harm level');
+    need(o.extendedHospitalStay, 'extended hospital stay');
+    need(o.readmissionRequired, 'readmission');
+    need(o.permanentDisability, 'permanent disability');
+    need(o.patientDied, 'whether the patient died');
+  }
+  if (p.patientInvolved !== 'no') {
+    need(p.dutyOfCandourApplies, 'whether duty of candour applies');
+    if (p.dutyOfCandourApplies === 'yes') {
+      need(p.dutyOfCandourCompleted, 'duty of candour completion');
+    }
+  }
+
+  // Three contributing factors raise the risk, so blanks matter while three are possible.
+  const f = d.contributingFactors;
+  const blank = [
+    f.staffFatigue,
+    f.inadequateTraining,
+    f.communicationFailure,
+    f.handoverFailure,
+    f.equipmentFailure,
+    f.environmentalFactors,
+    f.policyNotFollowed,
+    f.workloadPressure,
+    f.patientFactors
+  ].filter((v) => v === '').length;
+  const present = countContributingFactors(f);
+  if (present < 3 && present + blank >= 3) missing.push('contributing factors');
+
+  need(d.rootCauseAnalysis.similarIncidents, 'similar incidents');
+  return missing;
+}
+
+export { errorRules, unansweredRiskItems };

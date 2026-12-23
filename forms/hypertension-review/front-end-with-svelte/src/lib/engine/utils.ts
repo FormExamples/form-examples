@@ -26,7 +26,7 @@ export function controlStatusLabel(controlClass: ControlClass): string {
     case 'severe-uncontrolled':
       return 'Severe uncontrolled';
     default:
-      return '';
+      return 'Incomplete';
   }
 }
 
@@ -90,7 +90,7 @@ export function hypertensionStageLabel(stage: HypertensionStage): string {
     case 'stage-3-severe':
       return 'Stage 3 (severe)';
     default:
-      return '';
+      return 'Incomplete';
   }
 }
 

@@ -12,14 +12,10 @@
     (value: unknown, row: DataGridRow): string =>
       value === null || value === undefined || value === '' ? '' : template(value as T, row);
   import { sampleApplicationRows } from '#lib/data/sample-reports.js';
+  import { outcomeLabel } from '#lib/engine/utils.js';
+  import type { Outcome } from '#lib/engine/types.js';
 
   const plural = 'united-kingdom-nhs-england-medical-exemption-certificates';
-
-  const OUTCOME_LABELS: Record<string, string> = {
-    eligible: 'Eligible',
-    ineligible: 'Ineligible',
-    'requires-clarification': 'Requires clarification'
-  };
 
   let outcomeFilter = $state('');
   let flaggedFilter = $state('');
@@ -66,7 +62,7 @@
       id: 'outcome',
       header: 'Outcome',
       sortable: true,
-      format: fmt((v: string) => OUTCOME_LABELS[v] ?? '—')
+      format: (v) => outcomeLabel(v as Outcome)
     },
     {
       id: 'validUntil',

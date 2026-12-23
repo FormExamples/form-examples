@@ -260,8 +260,8 @@ function renderTableBody() {
       <td class="data-table-td"><strong>${esc(row.patient)}</strong></td>
       <td class="data-table-td">${esc(titleCase(row.bodyRegion))}</td>
       <td class="data-table-td">${esc(titleCase(row.indication))}</td>
-      <td class="data-table-td"><span class="band-badge ${bandClass(row.appropriatenessBand)}">${esc(titleCase(row.appropriatenessBand))}</span></td>
-      <td class="data-table-td"><span class="contrast-badge ${contrastClass(row.contrastSafetyBand)}">${esc(titleCase(row.contrastSafetyBand))}</span></td>
+      <td class="data-table-td"><span class="band-badge ${bandClass(row.appropriatenessBand)}">${esc(titleCase(row.appropriatenessBand) || 'Incomplete')}</span></td>
+      <td class="data-table-td"><span class="contrast-badge ${contrastClass(row.contrastSafetyBand)}">${esc(titleCase(row.contrastSafetyBand) || 'Incomplete')}</span></td>
       <td class="data-table-td"><span class="dose-badge ${doseClass(row.estimatedDoseBand)}">${esc(titleCase(row.estimatedDoseBand))}</span></td>
       <td class="data-table-td"><span class="tier-badge ${triageClass(row.triageTier)}">${esc(titleCase(row.triageTier))}</span></td>
       <td class="data-table-td"><span class="numeric-cell">${esc(row.completenessPercent)}%</span></td>

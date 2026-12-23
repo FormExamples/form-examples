@@ -1,5 +1,4 @@
-import type { AgileConsultingScorecardAssessment, Band, GradeResult } from './types';
-import { bandToRecommendation } from './utils';
+import type { AgileConsultingScorecardAssessment, Band, GradeResult } from './types.js';
 
 /**
  * Redacted, vendor-facing summary of a scorecard. Designed to be shared
@@ -36,6 +35,8 @@ export interface PreTenderSummary {
     manifestoSubtotal: number;
     principlesSubtotal: number;
     band: Band;
+    /** True when blank items make the band an upper limit only. */
+    provisional: boolean;
     recommendation: string;
   };
   flags: Array<{
@@ -63,7 +64,8 @@ export function toPreTenderSummary(
       manifestoSubtotal: grade.manifestoSubtotal,
       principlesSubtotal: grade.principlesSubtotal,
       band: grade.computedBand,
-      recommendation: bandToRecommendation(grade.computedBand)
+      provisional: grade.provisional,
+      recommendation: grade.recommendation
     },
     flags: grade.additionalFlags.map((f) => ({
       category: f.category,

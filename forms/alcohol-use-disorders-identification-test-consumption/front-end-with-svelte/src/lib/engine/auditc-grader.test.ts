@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { calculateAuditcGrade, bandForScore } from './auditc-grader';
 import { detectFlaggedIssues } from './flagged-issues';
 import { auditcRules } from './auditc-rules';
+import { riskBandDisplay, scoreDisplay } from './utils';
 import type { AssessmentData } from './types';
 
 /**
@@ -95,11 +96,39 @@ describe('AUDIT-C grading engine', () => {
     expect(bandForScore(12)).toBe('possible-dependence');
   });
 
-  it('a missing item input contributes 0 points', () => {
+  it('withholds the total, band and screen for a blank form', () => {
+    const r = calculateAuditcGrade(createDefaultAssessment());
+    expect(r.auditcScore).toBeNull();
+    expect(r.riskBand).toBe('');
+    expect(r.positiveScreen).toBeNull();
+    expect(r.frequencyOfDrinkingPoint).toBeNull();
+    expect(riskBandDisplay(r)).toBe('Incomplete');
+    expect(scoreDisplay(r)).toBe('Incomplete');
+  });
+
+  it('reports a positive screen that the answered items already reach', () => {
     const d = createDefaultAssessment();
+    d.items.frequencyOfDrinking = 4;
+    d.items.typicalQuantity = 1;
+    const r = calculateAuditcGrade(d);
+    expect(r.auditcScore).toBeNull();
+    expect(r.minimumScore).toBe(5);
+    expect(r.riskBand).toBe('increasing');
+    expect(r.provisional).toBe(true);
+    expect(r.positiveScreen).toBe(true);
+    expect(riskBandDisplay(r)).toBe('At least: Increasing risk (5-7)');
+    const ids = r.flaggedIssues.map((f) => f.id);
+    expect(ids).toContain('F-BRIEF-INTERVENTION-001');
+    expect(ids).toContain('F-INCOMPLETE-001');
+  });
+
+  it('scores blank Q2 and Q3 as 0 when Q1 is "Never" (the AUDIT skips them)', () => {
+    const d = createDefaultAssessment();
+    d.items.frequencyOfDrinking = 0;
     const r = calculateAuditcGrade(d);
     expect(r.auditcScore).toBe(0);
     expect(r.riskBand).toBe('lower');
+    expect(r.flaggedIssues).toHaveLength(0);
   });
 
   it('all rule IDs are unique', () => {

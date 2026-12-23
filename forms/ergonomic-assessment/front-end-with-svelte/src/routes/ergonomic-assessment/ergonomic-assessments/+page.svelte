@@ -20,7 +20,7 @@
   const rows = $derived(
     sampleAssessmentRows.filter(
       (r) =>
-        (riskFilter === '' || r.riskLevel === riskFilter) &&
+        (riskFilter === '' || (r.riskLevel || 'Incomplete') === riskFilter) &&
         (rsiFilter === '' || (rsiFilter === 'yes' ? r.rsiFlag : !r.rsiFlag))
     )
   );
@@ -36,16 +36,15 @@
     {
       id: 'riskLevel',
       header: 'Risk level',
-      sortable: true
+      sortable: true,
+      format: (v: unknown, row: DataGridRow) =>
+        v ? `${row.provisional ? 'At least: ' : ''}${v}` : 'Incomplete'
     },
 
     {
-      // Its own id: SVAR keys columns by id, and 'rebaScore' is the REBA column.
       id: 'action',
       header: 'Action',
-      format: fmt((_v: unknown, row: Record<string, unknown>) =>
-        rebaActionLevel(row.rebaScore as number)
-      )
+      format: (_v: unknown, row: DataGridRow) => rebaActionLevel(row.riskLevel as string)
     },
     {
       id: 'painSeverity',
@@ -97,6 +96,7 @@
         <option value="Medium risk">Medium</option>
         <option value="High risk">High</option>
         <option value="Very high risk">Very high</option>
+        <option value="Incomplete">Incomplete</option>
       </select>
     </label>
     <label class="text-sm">

@@ -257,6 +257,13 @@
             "suggestedAction": "Add an impression that answers the clinical question."
           },
           {
+            "flagId": "F-INCOMPLETE-REPORT-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Report incomplete. Not recorded: impression.",
+            "suggestedAction": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
+          },
+          {
             "flagId": "F-INCIDENTAL-FINDING-001",
             "category": "incidental-finding",
             "priority": "low",
@@ -269,6 +276,96 @@
             "priority": "low",
             "description": "A significant finding is present but no originating request reference is recorded.",
             "suggestedAction": "Link the report to the originating request to support discrepancy review."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-result-withheld",
+      "description": "A preliminary report saved part-way: percentage of recording analysed and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing.",
+      "state": {
+        "reportingClinician": "Dr Priya Anand (Cardiologist)",
+        "originatingRequestReference": "REQ-2026-0820-HOLTER",
+        "reportStatus": "preliminary",
+        "monitorType": "24-hour",
+        "performedDate": "2026-08-20",
+        "reportedDate": "2026-08-20",
+        "recordingDurationHours": 24,
+        "analysedPercent": null,
+        "clinicalHistory": "Palpitations, no syncope; 24-hour ambulatory ECG to assess for arrhythmia.",
+        "comparisonWithPrevious": "No previous ambulatory ECG on file.",
+        "predominantRhythm": "sinus",
+        "meanHeartRateBpm": 72,
+        "minimumHeartRateBpm": 52,
+        "maximumHeartRateBpm": 118,
+        "longestPauseSeconds": 1.2,
+        "ventricularEctopicPercent": 0.1,
+        "supraventricularEctopicPercent": 0.2,
+        "atrialFibrillationDetected": false,
+        "significantPauses": false,
+        "ventricularTachycardia": false,
+        "supraventricularTachycardia": false,
+        "highGradeAvBlock": false,
+        "symptomRhythmCorrelation": false,
+        "normalStudy": true,
+        "findingsNarrative": "Predominant sinus rhythm throughout the recording with normal diurnal heart-rate variation. No significant pauses, ectopy, or tachyarrhythmia.",
+        "impression": "",
+        "reportingCategory": "",
+        "recommendedFollowUp": "No further ambulatory monitoring required for this indication.",
+        "criticalResultCommunicated": false,
+        "reportedTo": "",
+        "clinicianNotes": "",
+        "signed": false
+      },
+      "expected": {
+        "resultClassification": "",
+        "abnormalitySeverity": "",
+        "reportingCategory": "",
+        "reportCompletenessPercent": 80,
+        "followUpUrgency": "",
+        "targetTimeframe": "",
+        "recommendedAction": "",
+        "recommendation": "",
+        "firedRules": [
+          {
+            "ruleId": "R-CLASS-INCOMPLETE-01",
+            "axis": "classification",
+            "category": "incomplete-report",
+            "description": "No abnormality is recorded, but the report is incomplete; result classification withheld."
+          },
+          {
+            "ruleId": "R-SEV-INCOMPLETE-01",
+            "axis": "severity",
+            "category": "incomplete-report",
+            "description": "No finding that grades severity is recorded, but the report is incomplete; severity withheld."
+          },
+          {
+            "ruleId": "R-COMP-IMPRESSION-01",
+            "axis": "completeness",
+            "category": "impression",
+            "description": "Mandatory report section missing: impression."
+          },
+          {
+            "ruleId": "R-FU-INCOMPLETE-01",
+            "axis": "follow-up",
+            "category": "incomplete-report",
+            "description": "No escalation rule fired, but the report is incomplete; follow-up advice withheld."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-MISSING-IMPRESSION-001",
+            "category": "missing-impression",
+            "priority": "medium",
+            "description": "No impression / conclusion has been recorded.",
+            "suggestedAction": "Add an impression that answers the clinical question."
+          },
+          {
+            "flagId": "F-INCOMPLETE-REPORT-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Report incomplete. Not recorded: percentage of recording analysed; impression.",
+            "suggestedAction": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
           }
         ]
       }

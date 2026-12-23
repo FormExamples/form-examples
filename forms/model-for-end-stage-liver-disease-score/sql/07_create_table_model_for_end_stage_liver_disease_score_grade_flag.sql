@@ -19,6 +19,7 @@ CREATE TABLE model_for_end_stage_liver_disease_score.model_for_end_stage_liver_d
             'hyponatraemia',
             'coagulopathy',
             'incomplete',
+            'incomplete-assessment',
             'other',
             ''
         )),
@@ -51,7 +52,7 @@ COMMENT ON COLUMN model_for_end_stage_liver_disease_score.model_for_end_stage_li
 COMMENT ON COLUMN model_for_end_stage_liver_disease_score.model_for_end_stage_liver_disease_score_grade_flag.flag_id IS
     'Stable flag identifier (e.g. F-TRANSPLANT-REFERRAL-001).';
 COMMENT ON COLUMN model_for_end_stage_liver_disease_score.model_for_end_stage_liver_disease_score_grade_flag.category IS
-    'Flag category: transplant-referral, urgent-review, on-dialysis, hyponatraemia, coagulopathy, incomplete, or other.';
+    'Flag category: transplant-referral, urgent-review, on-dialysis, hyponatraemia, coagulopathy, incomplete, incomplete-assessment, or other.';
 COMMENT ON COLUMN model_for_end_stage_liver_disease_score.model_for_end_stage_liver_disease_score_grade_flag.priority IS
     'Priority: low, medium, high.';
 COMMENT ON COLUMN model_for_end_stage_liver_disease_score.model_for_end_stage_liver_disease_score_grade_flag.description IS

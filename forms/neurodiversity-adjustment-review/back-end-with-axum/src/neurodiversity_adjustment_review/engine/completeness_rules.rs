@@ -95,7 +95,7 @@ pub fn grade_completeness(r: &NeurodiversityAdjustmentReview) -> (i32, Vec<Fired
                 rule_id: section.rule_id.to_string(),
                 axis: "completeness".to_string(),
                 category: "missing-field".to_string(),
-                description: format!("Mandatory review section missing: {}.", section.label),
+                description: format!("Mandatory review field missing: {}.", section.label),
             });
         }
     }

@@ -15,7 +15,7 @@
  * @property {string} id              - UUID of the assessment record
  * @property {string} nhsNumber       - NHS number, formatted "NNN NNN NNNN"
  * @property {string} patientName     - "Surname, Given" display name
- * @property {number} ecogStatus      - ECOG Performance Status, 0-5
+ * @property {number | null} ecogStatus - ECOG Performance Status, 0-5; null when not recorded
  * @property {string} cancerType      - Primary cancer type, e.g. "Breast"
  * @property {string} stage           - Disease stage, e.g. "Stage III"
  * @property {string} treatmentStatus - Current treatment status label

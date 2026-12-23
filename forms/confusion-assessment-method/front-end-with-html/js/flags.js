@@ -1,3 +1,5 @@
+import { camRules } from './rules.js';
+
 // Flagged-issue detection (red flags). Computed INDEPENDENTLY of the
 // present / absent classification (which the grader produces), this module
 // raises clinician-facing safety flags per spec §6:
@@ -8,6 +10,7 @@
 //   - Deliriogenic medication (medium)        — deliriogenicMedication == true
 //   - Unable to assess (medium)               — classification unable-to-assess,
 //                                               or attention test not-completable
+//   - Incomplete assessment (medium)         — classification withheld ('')
 //   - Repeat screening (low)                  — a single negative screen does
 //                                               not exclude delirium
 //
@@ -99,6 +102,20 @@ function detectFlaggedIssues(data, grade) {
       description: `Assessment could not be completed — ${reason}.`,
       suggestedAction:
         'Re-assess when arousal improves; continue supportive care and record the reason in the notes.'
+    });
+  }
+
+  // ─── Incomplete assessment (MEDIUM) ─────────────────────────────
+  if (classification === '') {
+    const missing = camRules
+      .filter((r) => r.evaluate(data) === null)
+      .map((r) => r.description.split(' — ')[0].toLowerCase());
+    flags.push({
+      id: 'F-INCOMPLETE-ASSESSMENT-001',
+      category: 'other',
+      priority: 'medium',
+      description: `Not recorded: ${missing.join(', ')} — delirium cannot be ruled out until the assessment is complete.`,
+      suggestedAction: 'Assess and record the missing feature(s) now.'
     });
   }
 

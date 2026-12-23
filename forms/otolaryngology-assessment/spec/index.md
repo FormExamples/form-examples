@@ -19,15 +19,21 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 - **Instrument**: SNOT-22 (Sino-Nasal Outcome Test) + ENT Review of Systems
 - **Range**: SNOT-22 total 0-110
 - **Categories**:
-  - Mild (0-7): Minimal impact on daily life
-  - Moderate (8-19): Moderate impact; targeted management advised
-  - Severe (20+): Significant impact; consider specialist referral or surgery
+  - Normal range (0-7): as found in adults without sinonasal disease
+  - Mild (8-20): Mild impact on quality of life
+  - Moderate (21-50): Moderate impact; targeted management advised
+  - Severe (51-110): Significant impact; consider specialist referral or surgery
+- **Unanswered items**: all 22 items are needed for a final total and band
+
+**Bands.** The published stratification is mild 8-20, moderate over 20 to 50, and severe over 50 (Toma S, Hopkins C. Stratification of SNOT-22 scores into mild, moderate or severe and relationship with other subjective instruments. *Rhinology* 2016;54(2):129-133). A total of 0-7 is below the mild band: 7 is the median in adults with no sinonasal disease (Gillett S, Hopkins C, Slack R, Browne JP. A pilot study of the SNOT 22 score in adults with no sinonasal disease. *Clin Otolaryngol* 2009;34(5):467-469). It is a guide, not a limit for giving or refusing care.
+
+**Unanswered items** ([`/spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md)). While any of the 22 items is unanswered, `totalScore` is `null` and `partialScore` holds the sum so far. Items only add to the total, so `partialScore` is the lowest total still possible: if it is 0-7 the band is withheld (`''`, shown as "Incomplete"); if it is 8 or more the band it reaches is shown with `provisional: true` ("at least"). `FLAG-INCOMPLETE-001` (medium) reports what is missing.
 
 ## 4. Inputs and outputs
 
 **Inputs.** A typed assessment object whose shape mirrors the SQL schema in `sql/` (9 migration files). Unanswered text and enum fields default to `''`; unanswered numeric, date, and time fields default to `null`.
 
-**Outputs.** A grading object emitted by the engine: scoring result (per the instrument named in §3), `firedRules[]`, `additionalFlags[]`, and a clinical / administrative report. Rendered as HTML in the browser, exported as PDF via the SvelteKit endpoint, and convertible to FHIR R5 Bundle, XML, JSON, CSV, or TSV.
+**Outputs.** A grading object emitted by the engine: `totalScore`, `partialScore`, `severityLevel`, `provisional`, `answeredCount` (per §3), `firedRules[]`, `additionalFlags[]`, and a clinical / administrative report. Rendered as HTML in the browser, exported as PDF via the SvelteKit endpoint, and convertible to FHIR R5 Bundle, XML, JSON, CSV, or TSV.
 
 ## 5. Artefacts
 

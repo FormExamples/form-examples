@@ -51,7 +51,8 @@
           "inr": null,
           "plateletCount": 280,
           "bleedingDisorder": false,
-          "immunosuppressed": false
+          "immunosuppressed": false,
+          "screenComplete": true
         },
         "triage": {
           "urgency": "routine",
@@ -63,6 +64,7 @@
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
         "bleedingRiskBand": "low",
+        "provisional": false,
         "anticoagulantAction": "Low bleeding risk: proceed without specific anticoagulant action; standard haemostasis precautions.",
         "completenessPercent": 100,
         "triageTier": "two-week-wait",
@@ -149,7 +151,8 @@
           "inr": 2.4,
           "plateletCount": 210,
           "bleedingDisorder": false,
-          "immunosuppressed": false
+          "immunosuppressed": false,
+          "screenComplete": true
         },
         "triage": {
           "urgency": "routine",
@@ -161,6 +164,7 @@
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
         "bleedingRiskBand": "high",
+        "provisional": false,
         "anticoagulantAction": "High bleeding risk: withhold the anticoagulant (Warfarin) per BSG / ESGE timing and consider bridging; correct the INR to < 1.5.",
         "completenessPercent": 100,
         "triageTier": "two-week-wait",
@@ -267,7 +271,8 @@
           "inr": null,
           "plateletCount": 70,
           "bleedingDisorder": false,
-          "immunosuppressed": false
+          "immunosuppressed": false,
+          "screenComplete": true
         },
         "triage": {
           "urgency": "",
@@ -279,6 +284,7 @@
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
         "bleedingRiskBand": "moderate",
+        "provisional": false,
         "anticoagulantAction": "Moderate bleeding risk: confirm a recent platelet count and clotting screen.",
         "completenessPercent": 71,
         "triageTier": "routine",
@@ -338,6 +344,113 @@
             "priority": "medium",
             "description": "No specific clinical question recorded.",
             "suggestedAction": "Query the referrer for the specific question the biopsy should answer."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-two-week-wait-suspected-malignancy-skin-punch",
+      "description": "The same request as \"two-week-wait-suspected-malignancy-skin-punch-complete\", but nobody has confirmed that the bleeding-risk questions were asked. An unanswered safety question is not a pass, so the bleeding-risk band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer.",
+      "state": {
+        "clinician": {
+          "clinicianName": "Dr Priya Anand",
+          "clinicianRole": "dermatologist",
+          "registrationBody": "GMC",
+          "registrationNumber": "7123456",
+          "requesterContact": "p.anand@example.nhs.uk",
+          "supervisingConsultant": "",
+          "siteName": "St Aldhelm's Hospital Dermatology",
+          "referralDate": "2026-08-20"
+        },
+        "patient": {
+          "firstName": "Harold",
+          "lastName": "Fenwick",
+          "dateOfBirth": "1958-03-14",
+          "nhsNumber": "943 476 5922",
+          "bodyMassIndex": 26.1
+        },
+        "procedure": {
+          "biopsySite": "skin",
+          "biopsyMethod": "punch",
+          "laterality": "not-applicable",
+          "imagingGuidanceRequired": false,
+          "setting": "outpatient"
+        },
+        "indication": {
+          "primaryIndication": "suspected-malignancy",
+          "clinicalQuestion": "Irregular pigmented lesion on the back, ABCDE features positive, growing over 3 months — exclude melanoma.",
+          "relevantHistory": "Fair skin, history of childhood sunburns. No previous skin cancer."
+        },
+        "lesion": {
+          "lesionDescription": "8mm irregular pigmented macule, asymmetric borders, variable colour, left upper back.",
+          "lesionSize": 8,
+          "lesionLocation": "Left upper back",
+          "imagingCorrelate": "",
+          "previousFinding": ""
+        },
+        "bleeding": {
+          "takingAnticoagulant": false,
+          "anticoagulantAgent": "",
+          "takingAntiplatelet": false,
+          "antiplateletAgent": "",
+          "inr": null,
+          "plateletCount": 280,
+          "bleedingDisorder": false,
+          "immunosuppressed": false,
+          "screenComplete": false
+        },
+        "triage": {
+          "urgency": "routine",
+          "requestedByDate": "2026-09-01",
+          "notes": "Dermoscopy already performed in clinic, images attached."
+        }
+      },
+      "expected": {
+        "appropriatenessScore": 8,
+        "appropriatenessBand": "usually-appropriate",
+        "bleedingRiskBand": "",
+        "provisional": false,
+        "anticoagulantAction": "Not assessed. Answer the open questions before planning anticoagulant or antiplatelet treatment.",
+        "completenessPercent": 100,
+        "triageTier": "two-week-wait",
+        "targetTimeframe": "Within 14 days (suspected-cancer pathway)",
+        "twoWeekWaitEligible": true,
+        "recommendation": "query-referrer",
+        "recommendationLabel": "Query the referrer",
+        "firedRules": [
+          {
+            "ruleId": "R-APPROP-SUSPECTED-MALIGNANCY-IDEAL",
+            "axis": "appropriateness",
+            "category": "suspected-malignancy",
+            "description": "A skin biopsy is a recommended target for \"suspected-malignancy\"."
+          },
+          {
+            "ruleId": "R-BLEED-INCOMPLETE",
+            "axis": "bleeding-risk",
+            "category": "unanswered",
+            "description": "Bleeding-risk band withheld. Not answered: confirmation that the bleeding-risk questions were all asked."
+          },
+          {
+            "ruleId": "R-TRIAGE-SUSPECTED-CANCER",
+            "axis": "urgency",
+            "category": "suspected-cancer",
+            "description": "A \"suspected-malignancy\" indication meets NICE NG12 two-week-wait eligibility."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-SUSPECTED-CANCER-2WW-001",
+            "category": "suspected-cancer-2ww",
+            "priority": "high",
+            "description": "Suspected-malignancy / cancer-staging indication — two-week-wait eligible.",
+            "suggestedAction": "Book on a suspected-cancer two-week-wait pathway; complete within 14 days."
+          },
+          {
+            "flagId": "F-UNANSWERED-001",
+            "category": "other",
+            "priority": "high",
+            "description": "The bleeding-risk band depends on questions not yet answered: confirmation that the bleeding-risk questions were all asked.",
+            "suggestedAction": "Answer these questions before the request is accepted."
           }
         ]
       }

@@ -66,6 +66,7 @@ calculator uses 2.20–2.60 as the default).
 | Severe hypercalcaemia | corrected calcium ≥ 3.0 mmol/L | Urgent — risk of hypercalcaemic crisis; seek immediate senior / endocrine review. |
 | Symptomatic hypercalcaemia | corrected calcium > 2.60 mmol/L with reported symptoms | Escalate; correlate polyuria, confusion, arrhythmia. |
 | Severe hypocalcaemia | corrected calcium < 1.90 mmol/L | Urgent — risk of tetany, seizures, arrhythmia; seek immediate review. |
+| Uncorrected calcium | albumin missing, total calcium ≥ 3.0 or < 1.90 mmol/L | Urgent review; obtain the albumin or an ionised calcium. |
 
 ## Assessment steps
 

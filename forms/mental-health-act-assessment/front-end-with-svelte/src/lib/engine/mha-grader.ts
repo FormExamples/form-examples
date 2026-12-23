@@ -7,7 +7,7 @@ import type {
   RequiredSignatory,
   UrgencyClass
 } from './types';
-import { CRITERIA, nonEmpty, SIGNATORIES, sectionToClass } from './mha-rules';
+import { CRITERIA, nonEmpty, SIGNATORIES, sectionToClass, unansweredClassItems } from './mha-rules';
 import { detectFlaggedIssues } from './flagged-issues';
 
 /**
@@ -32,6 +32,7 @@ import { detectFlaggedIssues } from './flagged-issues';
  *   urgencyClass:
  *     'emergency' when class in {s4, s5-2, s5-4, s136} OR riskImminence=='imminent'
  *     'urgent'    when class in {s2, s3}
+ *     ''          when the section or the risk imminence is unanswered
  *     'routine'   otherwise
  */
 
@@ -72,6 +73,7 @@ export function deriveCompleteness(
   signatories: RequiredSignatory[],
   criteria: CriterionResult[]
 ): CompletenessStatus {
+  if (cls === '') return 'incomplete';
   if (cls === 'none') {
     const outcome = data.recommendation.outcome;
     const resolved =
@@ -95,7 +97,8 @@ export function deriveUrgency(data: AssessmentData, cls: RecommendedSectionClass
     return 'emergency';
   }
   if (cls === 'section-2' || cls === 'section-3') return 'urgent';
-  return 'routine';
+  // Routine means no detaining section and a risk that is known not to be imminent.
+  return unansweredClassItems(data).length > 0 ? '' : 'routine';
 }
 
 /**
@@ -114,6 +117,7 @@ export function gradeMentalHealthActAssessment(data: AssessmentData): GradingRes
     criteriaSummary
   );
   const urgencyClass = deriveUrgency(data, recommendedSectionClass);
+  const provisional = urgencyClass === 'urgent' && unansweredClassItems(data).length > 0;
   const flaggedIssues = detectFlaggedIssues(
     data,
     recommendedSectionClass,
@@ -124,6 +128,7 @@ export function gradeMentalHealthActAssessment(data: AssessmentData): GradingRes
     completenessStatus,
     recommendedSectionClass,
     urgencyClass,
+    provisional,
     requiredSignatories,
     criteriaSummary,
     flaggedIssues,

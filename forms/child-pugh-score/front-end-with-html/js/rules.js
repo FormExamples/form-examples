@@ -115,8 +115,8 @@ function encephalopathyPoints(d) {
 
 /**
  * Band a Child-Pugh total (5-15) into a class with its survival and
- * surgical-risk estimates. Partial totals below 5 still band to Class A; the
- * grade is flagged provisional while the assessment is incomplete.
+ * surgical-risk estimates. The grader withholds
+ * Class A while a parameter is unanswered.
  * @param {number} score
  * @returns {{ childPughClass: ChildPughClass, oneYearSurvival: string,
  *             twoYearSurvival: string, surgicalRisk: SurgicalRisk }}

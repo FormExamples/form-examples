@@ -1,6 +1,6 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { CasualtyCardData, GradingResult } from '#lib/engine/types.js';
-import { news2ResponseLabel, mtsCategoryLabel, calculateAge } from '#lib/engine/utils.js';
+import { totalLabel, gradedBandLabel, mtsCategoryLabel, calculateAge } from '#lib/engine/utils.js';
 
 export function buildPdfDocument(
   data: CasualtyCardData,
@@ -29,14 +29,14 @@ export function buildPdfDocument(
     content: [
       // NEWS2 score & clinical response
       {
-        text: `NEWS2 Score: ${result.news2.totalScore}`,
+        text: `NEWS2 Score: ${totalLabel(result.news2.totalScore, result.news2.complete)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: news2ResponseLabel(result.news2.clinicalResponse),
+        text: gradedBandLabel(result.news2.clinicalResponse, result.news2.complete),
         fontSize: 12,
         alignment: 'center' as const,
         color: '#4b5563',
@@ -78,7 +78,7 @@ export function buildPdfDocument(
             ...result.news2.parameterScores.map((p) => [
               { text: p.parameter, fontSize: 9 },
               { text: p.value, fontSize: 9 },
-              { text: String(p.score), fontSize: 9, bold: true }
+              { text: p.score === null ? '-' : String(p.score), fontSize: 9, bold: true }
             ])
           ]
         },

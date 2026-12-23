@@ -179,8 +179,10 @@
             <td class="data-table-td">{row.patient}</td>
             <td class="data-table-td">{row.nhs}</td>
             <td class="data-table-td">{row.bmi === null ? '—' : row.bmi}</td>
-            <td class="data-table-td">{row.ohsTotal} / 48</td>
-            <td class="data-table-td">{titleCase(row.ohsCategory)}</td>
+            <td class="data-table-td">
+              {row.ohsTotal === null ? 'Incomplete' : `${row.ohsTotal} / 48`}
+            </td>
+            <td class="data-table-td">{titleCase(row.ohsCategory) || 'Incomplete'}</td>
             <td class="data-table-td">
               {row.kellgrenLawrenceGrade === null ? '—' : row.kellgrenLawrenceGrade}
             </td>

@@ -294,3 +294,36 @@ describe('Medical Error Flagged Issues Detection', () => {
     expect(priorities).toEqual(sortedPriorities);
   });
 });
+
+describe('unanswered questions', () => {
+  it('withholds a low risk until every risk question is answered', () => {
+    const data = createMinimalReport();
+    expect(calculateErrorGrade(data).overallRisk).toBe('low');
+
+    data.patientInvolvement.patientInvolved = 'yes';
+    data.patientOutcome.harmReachedPatient = '';
+    data.patientOutcome.patientDied = '';
+    const result = calculateErrorGrade(data);
+    expect(result.overallRisk).toBe('');
+    expect(result.provisional).toBe(false);
+    const flag = result.additionalFlags.find((f) => f.id === 'FLAG-INCOMPLETE-001');
+    expect(flag?.message).toContain('whether the patient died');
+  });
+
+  it('shows a raised risk as provisional while it could still rise', () => {
+    const data = createMinimalReport();
+    data.errorClassification.whoSeverity = 'moderate';
+    data.rootCauseAnalysis.similarIncidents = '';
+    const result = calculateErrorGrade(data);
+    expect(result.overallRisk).toBe('moderate');
+    expect(result.provisional).toBe(true);
+  });
+
+  it('does not wait for the outcome questions when no patient was involved', () => {
+    const data = createMinimalReport();
+    data.patientOutcome.harmReachedPatient = '';
+    data.patientOutcome.harmLevel = '';
+    data.patientInvolvement.dutyOfCandourApplies = '';
+    expect(calculateErrorGrade(data).overallRisk).toBe('low');
+  });
+});

@@ -16,9 +16,32 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 
 ## 3. Scoring system
 
-- **Instrument**: Visual Acuity Grade
-- **Range**: Graded by visual acuity level
-- **Categories**: Based on best-corrected visual acuity measurements and functional impact
+- **Instrument**: Vision grade: the worst grade that any rule gives, from best-corrected
+  acuity, intraocular pressure, the segment and pupil findings, systemic disease and
+  functional impact. It is this form's own summary, not the WHO vision impairment
+  category.
+- **Range**: Normal / Mild / Moderate / Severe / Blindness
+- **Acuity in the better eye**: mild from 6/9 to 6/12, moderate from 6/18 to 6/60, severe
+  below 6/60 to 3/60, blindness below 3/60. Counting fingers, hand movements, light
+  perception and no light perception (CF, HM, LP or PL, NLP or NPL) grade as blindness.
+- ICD-11 9D90 differs at the top of the scale: 6/12 or better is no impairment, and worse
+  than 6/12 to 6/18 is mild
+  ([ICD-11 9D90](https://www.findacode.com/icd-11/code-1103667651.html)). Its severe and
+  blindness limits (worse than 6/60, worse than 3/60) are the same as here.
+
+### Unanswered findings
+
+"Normal" needs every finding the rules read (see
+[`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md)): both
+best-corrected acuities and pressures, cornea, lens, fundus, disc, macula, vessels,
+vitreous, RAPD, whether a field test was done (and its results if so), diabetes (and
+retinopathy if so), thyroid eye disease, driving, reading and falls risk. An acuity that
+cannot be read counts as unanswered.
+
+- While one is missing, "Normal" is withheld: `vaGrade` is `''`, shown as "Incomplete".
+- "Mild" is provisional while any is missing, and "Moderate" while neither eye has an
+  acuity: `provisional: true`, shown as "At least …".
+- `FLAG-INCOMPLETE-001` (medium) names the unanswered findings.
 
 ## 4. Inputs and outputs
 

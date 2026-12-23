@@ -31,7 +31,13 @@
     { id: 'patientName', header: 'Patient', sortable: true },
     { id: 'assessedDate', header: 'Assessed', sortable: true },
     { id: 'procedure', header: 'Procedure' },
-    { id: 'asaGrade', header: 'ASA', sortable: true, format: (v) => `ASA ${v}` },
+    {
+      id: 'asaGrade',
+      header: 'ASA',
+      sortable: true,
+      emptyValue: 'Incomplete',
+      format: (v) => `ASA ${v}`
+    },
     { id: 'rcriScore', header: 'RCRI', sortable: true },
     { id: 'stopbangScore', header: 'STOP-BANG', sortable: true },
     { id: 'frailtyScale', header: 'CFS', sortable: true },
@@ -39,6 +45,7 @@
       id: 'compositeRisk',
       header: 'Composite risk',
       sortable: true,
+      emptyValue: 'Incomplete',
       format: (v) => riskLabel[String(v)] ?? String(v)
     },
     { id: 'flagCount', header: 'Flags', sortable: true }

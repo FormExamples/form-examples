@@ -1815,6 +1815,10 @@ components:
         renalImpairment:
           type: boolean
           description: Whether the patient has known renal impairment.
+        screenComplete:
+          type: boolean
+          description: Every question behind the contrast-safety band was asked; unticked ones do not
+            apply.
         weightKg:
           type:
           - number
@@ -1865,6 +1869,7 @@ components:
       - metformin
       - diabetes
       - renalImpairment
+      - screenComplete
       - relevantPreviousImaging
       - urgency
       - supervisingConsultant

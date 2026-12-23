@@ -28,7 +28,7 @@ function detectFlaggedIssues(data, grade) {
   /** @type {FlaggedIssue[]} */
   const flags = [];
 
-  const { gbsScore, complete } = grade;
+  const { minimumScore, complete } = grade;
   const sbp = data.haemodynamics.systolicBloodPressure;
   const pulse = data.haemodynamics.pulse;
   const hb = data.labs.haemoglobin;
@@ -38,12 +38,12 @@ function detectFlaggedIssues(data, grade) {
   const hasHb = hb !== null && hb !== undefined;
 
   // ─── High-risk bleed (HIGH) ──────────────────────────────────
-  if (gbsScore >= 6) {
+  if (minimumScore >= 6) {
     flags.push({
       id: 'F-HIGH-SCORE-ADMIT-001',
       category: 'high-score-admit',
       priority: 'high',
-      description: `Glasgow-Blatchford score ${gbsScore} (>= 6) — high likelihood of needing intervention or transfusion.`,
+      description: `Glasgow-Blatchford score ${complete ? '' : 'at least '}${minimumScore} (>= 6) — high likelihood of needing intervention or transfusion.`,
       suggestedAction:
         'Admit and arrange urgent upper GI endoscopy; resuscitate and involve the GI-bleed team.'
     });
@@ -91,7 +91,7 @@ function detectFlaggedIssues(data, grade) {
   }
 
   // ─── Very low risk (INFO) ────────────────────────────────────
-  if (gbsScore === 0) {
+  if (complete && minimumScore === 0) {
     flags.push({
       id: 'F-LOW-RISK-DISCHARGE-001',
       category: 'low-risk-discharge',

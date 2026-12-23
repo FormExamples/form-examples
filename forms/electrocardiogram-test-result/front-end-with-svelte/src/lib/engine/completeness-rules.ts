@@ -1,4 +1,5 @@
 import type { ElectrocardiogramResult, FiredRule } from './types';
+import { hasAbnormalRhythm } from './utils';
 
 /** A mandatory report section, used to compute Axis C completeness. */
 interface SectionCheck {
@@ -77,4 +78,42 @@ export function gradeCompleteness(r: ElectrocardiogramResult): {
 
   const reportCompletenessPercent = Math.round((presentCount / sections.length) * 100);
   return { reportCompletenessPercent, firedRules };
+}
+
+/**
+ * What a normal result rests on (spec section 3). History and comparison are not on the
+ * list: a report without them is less complete, but its result still stands.
+ */
+const conclusionItems: { label: string; recorded: (r: ElectrocardiogramResult) => boolean }[] = [
+  {
+    label: 'recording quality',
+    recorded: (r) => r.recordingQuality !== ''
+  },
+  {
+    label: 'ventricular rate and rhythm',
+    recorded: (r) => r.ventricularRateBpm !== null && r.rhythm !== ''
+  },
+  {
+    label: 'PR / QRS / QT / QTc intervals',
+    // An arrhythmia such as atrial fibrillation has no PR interval to measure.
+    recorded: (r) =>
+      hasAbnormalRhythm(r) ||
+      (r.prIntervalMs !== null &&
+        r.qrsDurationMs !== null &&
+        r.qtIntervalMs !== null &&
+        r.qtcMs !== null)
+  },
+  {
+    label: 'interpretation',
+    recorded: (r) => r.interpretation.trim() !== ''
+  },
+  {
+    label: 'impression',
+    recorded: (r) => r.impression.trim() !== ''
+  }
+];
+
+/** Labels of the items still to be recorded before the report can support a normal result. */
+export function missingForConclusion(r: ElectrocardiogramResult): string[] {
+  return conclusionItems.filter((item) => !item.recorded(r)).map((item) => item.label);
 }

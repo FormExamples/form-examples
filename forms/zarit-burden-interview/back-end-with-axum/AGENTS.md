@@ -14,7 +14,7 @@ Alpine.js, no CSS, no Lily Design System.**
 
 ## Layout
 
-- [`zarit_burden_interview/`](zarit_burden_interview/) — the Axum crate (migrations, `src/models/`,
+- This directory is the Axum crate (migrations, `src/models/`,
   `src/controllers/`, `migrations/`, `tests/`).
 - Relational per-table schema mirroring [`../sql/`](../sql/): patients,
   clinicians, the form header, child tables, and the grade /
@@ -23,5 +23,5 @@ Alpine.js, no CSS, no Lily Design System.**
 ## Verify
 
 ```sh
-cd zarit_burden_interview && cargo build && cargo test
+cargo build && cargo test
 ```

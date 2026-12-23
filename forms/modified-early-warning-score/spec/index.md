@@ -112,9 +112,23 @@ riskBand = mewsScore >= 5 ? 'high'
 singleParameterTrigger = any parameter sub-score == 3
 ```
 
-- A missing numeric input contributes 0 points for that parameter (treated as
-  not scored, not normal) and raises a data-completeness flag; the aggregate can
-  understate risk.
+- **Incomplete observations.** A parameter that is not recorded has no sub-score
+  (`null`, shown "—"). While any is missing, the engine adds the recorded
+  sub-scores: the lowest total still possible. In the low band, the band and the
+  total are withheld (`riskBand = ''`, `mewsScore = null`, shown "Incomplete").
+  A total that already reaches medium or high is given as provisional
+  ("At least"), because no missing value can lower it. `complete` is false in both
+  cases, the incomplete-observation flag names what is missing, and the other
+  flags do not wait. See
+  [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md).
+- **Source.** The points are Table 1 of Subbe CP et al., "Validation of a modified
+  Early Warning Score in medical admissions", *QJM* 2001;94:521–526
+  (<https://www.evidencio.com/uploads/files/models/files/493/08893c-MEWS.pdf>).
+  That paper's critical score is 5 or more. It prints "<70" for a systolic blood
+  pressure scoring 3 and "<40" for a heart rate scoring 2, so it gives no points
+  for exactly 70 and exactly 40; this form gives them the higher points. The
+  medium band (2–4) and its monitoring advice are this form's own, not the
+  paper's.
 - `riskBand == 'high'` **or** `singleParameterTrigger == true` both indicate
   urgent medical review / critical-care outreach.
 
@@ -127,7 +141,8 @@ Emitted independently of the aggregate, each with a priority:
 - **Single-parameter trigger** (high) — any parameter scores 3: critical
   single-axis derangement warrants urgent review regardless of aggregate.
 - **Deteriorating trend** (high) — `previousMewsScore != null` and
-  `mewsScore > previousMewsScore`: rising score across observation sets; escalate
+  the total (or, while incomplete, the lowest total still possible)
+  `> previousMewsScore`: rising score across observation sets; escalate
   even within the same band.
 - **Hypotension** (high) — `systolicBloodPressure <= 100`.
 - **Reduced consciousness** (high) — `avpu` is `voice`, `pain`, or
@@ -136,7 +151,7 @@ Emitted independently of the aggregate, each with a priority:
 - **Tachycardia / bradycardia** (medium) — `heartRate >= 111` or `<= 40`.
 - **Pyrexia / hypothermia** (medium) — `temperature >= 38.5` or `< 35.0`.
 - **Incomplete observation** (low) — any of the five parameter inputs missing:
-  aggregate may understate risk; re-observe.
+  names them; the low band is withheld until they are recorded.
 
 ## 6. Inputs and outputs
 
@@ -148,15 +163,16 @@ and time fields default to `null`.
 
 ```ts
 {
-  systolicBloodPressurePoint: 0 | 1 | 2 | 3;
-  heartRatePoint: 0 | 1 | 2 | 3;
-  respiratoryRatePoint: 0 | 1 | 2 | 3;
-  temperaturePoint: 0 | 1 | 2 | 3;
-  avpuPoint: 0 | 1 | 2 | 3;
-  mewsScore: number;              // 0..14
-  riskBand: 'low' | 'medium' | 'high';
+  subscores: {                    // each 0..3, or null when not recorded
+    systolicBloodPressure, heartRate, respiratoryRate, temperature, avpu
+  };
+  mewsScore: number | null;       // 0..14; null while the band is withheld
+  riskBand: 'low' | 'medium' | 'high' | '';   // '' = withheld, "Incomplete"
   singleParameterTrigger: boolean;
-  firedParameters: FiredParameter[];
+  monitoringFrequency: string;
+  recommendation: string;
+  complete: boolean;              // false: any total given is a lower bound
+  firedRules: FiredRule[];
   flaggedIssues: FlaggedIssue[];
 }
 ```

@@ -1,61 +1,32 @@
-import type { EligibleConditionCode, RulePriority } from './types';
+import type { EligibleConditionCode, Outcome, RedirectTarget, RulePriority } from './types';
 
-/**
- * Number of whole days between two YYYY-MM-DD dates (later - earlier).
- * Returns null when either input is missing or unparseable.
- */
-export function daysBetween(earlier: string, later: string): number | null {
-  if (!earlier || !later) return null;
-  const a = new Date(earlier);
-  const b = new Date(later);
-  if (isNaN(a.getTime()) || isNaN(b.getTime())) return null;
-  const ms = b.getTime() - a.getTime();
-  return Math.floor(ms / (24 * 60 * 60 * 1000));
+/** Today's date as YYYY-MM-DD, on the user's calendar. */
+export function todayIso(): string {
+  const d = new Date();
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${d.getFullYear()}-${month}-${day}`;
 }
 
-/**
- * Whole-year age (in years) from a YYYY-MM-DD birth date relative to today.
- * Returns null when the birth date is missing or unparseable.
- */
-export function ageInYears(birthDate: string, reference: Date = new Date()): number | null {
-  if (!birthDate) return null;
-  const d = new Date(birthDate);
-  if (isNaN(d.getTime())) return null;
-  let age = reference.getFullYear() - d.getFullYear();
-  const m = reference.getMonth() - d.getMonth();
-  if (m < 0 || (m === 0 && reference.getDate() < d.getDate())) {
-    age -= 1;
-  }
-  return age;
+/** Whole years of age today, or null when the birth date is missing or not a date. */
+export function ageInYears(birthDate: string): number | null {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(birthDate)) return null;
+  const today = todayIso();
+  const years = Number(today.slice(0, 4)) - Number(birthDate.slice(0, 4));
+  return today.slice(5) < birthDate.slice(5) ? years - 1 : years;
 }
 
-/** Add `years` to a YYYY-MM-DD date and return YYYY-MM-DD. Returns '' on bad input. */
-export function addYears(dateStr: string, years: number): string {
-  if (!dateStr) return '';
-  const d = new Date(dateStr);
+/** Add whole years to a YYYY-MM-DD date. Returns '' when it is not a date. */
+export function addYears(date: string, years: number): string {
+  const d = new Date(`${date}T00:00:00Z`);
   if (isNaN(d.getTime())) return '';
-  d.setFullYear(d.getFullYear() + years);
-  return toIsoDate(d);
-}
-
-/** Today's date as YYYY-MM-DD. */
-export function todayIso(reference: Date = new Date()): string {
-  return toIsoDate(reference);
-}
-
-/** Convert a Date to YYYY-MM-DD. */
-export function toIsoDate(d: Date): string {
-  const yyyy = d.getFullYear().toString().padStart(4, '0');
-  const mm = (d.getMonth() + 1).toString().padStart(2, '0');
-  const dd = d.getDate().toString().padStart(2, '0');
-  return `${yyyy}-${mm}-${dd}`;
+  d.setUTCFullYear(d.getUTCFullYear() + years);
+  return d.toISOString().slice(0, 10);
 }
 
 /** Tailwind colour classes for a priority badge. */
 export function priorityColor(priority: RulePriority | ''): string {
   switch (priority) {
-    case 'urgent':
-      return 'bg-error text-error-content border-error';
     case 'high':
       return 'bg-error text-error-content border-error';
     case 'medium':
@@ -70,8 +41,6 @@ export function priorityColor(priority: RulePriority | ''): string {
 /** Human-readable label for a priority. */
 export function priorityLabel(priority: RulePriority | ''): string {
   switch (priority) {
-    case 'urgent':
-      return 'Urgent';
     case 'high':
       return 'High';
     case 'medium':
@@ -83,11 +52,9 @@ export function priorityLabel(priority: RulePriority | ''): string {
   }
 }
 
-/** Numeric ordering for priority sort: urgent < high < medium < low. */
+/** Numeric ordering for priority sort: high, then medium, then low. */
 export function priorityOrder(priority: RulePriority): number {
   switch (priority) {
-    case 'urgent':
-      return 0;
     case 'high':
       return 1;
     case 'medium':
@@ -102,14 +69,39 @@ export function isFilled(value: string): boolean {
   return typeof value === 'string' && value.trim().length > 0;
 }
 
-/**
- * Light-touch shape check for a 10-digit NHS number (ignoring spaces).
- * Does *not* validate the Modulus-11 checksum.
- */
+/** Ten digits, spaces and hyphens ignored. The check digit is not tested. */
 export function looksLikeNhsNumber(value: string): boolean {
-  if (!isFilled(value)) return false;
-  const compact = value.replace(/\s+/g, '');
-  return /^\d{10}$/.test(compact);
+  return /^\d{10}$/.test(value.replace(/[\s-]/g, ''));
+}
+
+/** The outcome in words; an undecided form is "Incomplete", never blank. */
+export function outcomeLabel(outcome: Outcome): string {
+  switch (outcome) {
+    case 'eligible':
+      return 'Eligible';
+    case 'ineligible':
+      return 'Ineligible';
+    case 'requires-clarification':
+      return 'Requires clarification';
+    default:
+      return 'Incomplete';
+  }
+}
+
+/** What the practitioner should do next. */
+export function nextAction(outcome: Outcome, redirectTo: RedirectTarget): string {
+  if (redirectTo === 'FW8') return 'Apply for the FW8 maternity exemption instead';
+  if (redirectTo === 'age-exemption') return 'Use the age exemption; no FP92A is needed';
+  switch (outcome) {
+    case 'eligible':
+      return 'Post the original signed FP92A to NHSBSA Bridge House';
+    case 'ineligible':
+      return 'Do not post the FP92A; consider the NHS Low Income Scheme or a prepayment certificate';
+    case 'requires-clarification':
+      return 'Complete the detail of the selected condition';
+    default:
+      return 'Complete the missing parts of the application';
+  }
 }
 
 /** Human-readable label for an eligible-condition code. */

@@ -59,6 +59,7 @@ sum of points:
 
 | Risk level | Driven by |
 | --- | --- |
+| **Incomplete** | No moderate or high flag, but a domain or a safety question is unanswered. No level is given. |
 | **None** | No risk flags raised. |
 | **Low** | Only low-priority flags (e.g. mild agitation, passive low mood without ideation). |
 | **Moderate** | Any moderate-priority flag (e.g. thoughts of self-harm without plan, lack of insight with risk, delusional content). |

@@ -46,7 +46,7 @@ Each domain is `{ key, leadTimeWeeks, trigger, intervention }`, defined once in
 
 | Key | Lead time | Trigger | Intervention |
 | --- | --- | --- | --- |
-| `anaemia` | 4 | Hb < 130 g/L (men) or < 120 g/L (women); or ferritin < 30 µg/L; or ferritin 30–100 µg/L with TSAT < 20 % | oral or intravenous iron |
+| `anaemia` | 8 (oral iron or no route recorded), 4 (intravenous iron) | Hb < 130 g/L (men) or < 120 g/L (women); or ferritin < 30 µg/L; or ferritin 30–100 µg/L with TSAT < 20 % | oral or intravenous iron |
 | `glycaemic-control` | 12 | HbA1c ≥ 48 mmol/mol | diabetes-team review, medication adjustment |
 | `smoking` | 4 | current smoker | cessation support and nicotine replacement |
 | `alcohol` | 4 | > 14 units/week, or AUDIT-C ≥ 5 (men) / ≥ 4 (women) | brief intervention, reduction plan |
@@ -65,6 +65,7 @@ weeksToSurgery = floor((plannedSurgeryDate - assessmentDate) / 7)   // null if e
 | --- | --- |
 | domain not triggered, and the domain applies | `optimized` |
 | domain not applicable (e.g. no diabetes) | `not-applicable` |
+| not triggered, and too little is answered to rule the triggers out | `''`, shown as "Not assessed" |
 | triggered, intervention started, `weeks >= leadTime` | `in-progress` |
 | triggered, not started, `weeks >= leadTime` | `action-required` |
 | triggered, `weeks < leadTime` | `insufficient-time` |
@@ -72,23 +73,59 @@ weeksToSurgery = floor((plannedSurgeryDate - assessmentDate) / 7)   // null if e
 
 `weeksShortfall = leadTime - weeksToSurgery` when positive, else `null`.
 
-Every domain must derive "the domain applies" from whether at least one of
-its own measures has actually been recorded (mirroring, e.g., glycaemic
-control's `hasDiabetes || hba1c !== null`) — never a hard-coded `true`. An
-entirely unassessed domain reports `not-applicable`, not `optimized`: an
-"optimized" status must mean the domain was genuinely checked and found
-clear, not merely that nothing was ever entered. Fixed fleet-wide across
-all eight domains 2026-09-06; previously verified and documented (not
-silently patched) in `examples/personas.json`.
+### When a domain is assessed
+
+A trigger that is met grades the domain at once, whatever else is blank. A domain with no
+trigger met is `optimized` or `not-applicable` only when these are answered:
+
+| Domain | Needed to rule the triggers out | `not-applicable` when |
+| --- | --- | --- |
+| `anaemia` | haemoglobin and ferritin, and transferrin saturation when ferritin is 30-100 µg/L; sex when haemoglobin is under 130 g/L | never |
+| `glycaemic-control` | HbA1c, unless the patient does not have diabetes | diabetes type is "none" and there is no HbA1c |
+| `smoking` | smoking status | never smoked |
+| `alcohol` | all of AUDIT-C, or units per week with AUDIT-C not started; sex when AUDIT-C is 4 or more | never |
+| `nutrition` | all three MUST components | never |
+| `physical-fitness` | any one of METs, DASI, 6-minute walk, or CPET anaerobic threshold | never |
+| `medication` | whether each of the eight medicine classes is taken | none of the eight is taken |
+| `cardiorespiratory` | systolic and diastolic pressure; and asthma and COPD control, or no respiratory condition in the history | never |
+
+STOP-BANG, ejection fraction, and oxygen saturation trigger the cardiorespiratory domain
+when they are recorded. They are not needed to clear it, because they are measured when
+indicated rather than in every patient. This is a choice made for this form, as is
+accepting any one fitness measure.
 
 ## 5. Surgical readiness (max-grade)
 
 | Band | Requirement |
 | --- | --- |
+| `''` ("Incomplete") | a domain is not assessed, and no other band below `ready` applies |
 | `ready` | every domain `optimized` or `not-applicable` |
 | `optimization-in-progress` | at least one `in-progress`, none worse |
 | `optimization-required` | at least one `action-required`, none worse |
 | `defer-surgery` | any `insufficient-time`, or HbA1c ≥ 69 mmol/mol, or Hb < 80 g/L |
+
+### Unanswered questions
+
+The rule is the fleet's
+[`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md).
+
+- While any domain is not assessed, `ready` is withheld: the computed band is `''`, shown
+  as "Incomplete". `optimization-in-progress` and `optimization-required` stand but are
+  `provisional`, because the missing domain could make them worse. `defer-surgery` is
+  final.
+- `counts.notAssessed` counts these domains, and they are not counted as optimized.
+  `F-DOMAIN-NOT-ASSESSED-001` (category `other`, medium) names them.
+- A clinician override still sets the final band, with its reason. The flag stays.
+- MUST, AUDIT-C, and the Fried phenotype add up only what is answered, so a partial total
+  is the lowest one possible. It is withheld (`null`, and a risk or category of `''`)
+  below the first level that matters: 2 for MUST, 5 (men) or 4 for AUDIT-C, 1 for Fried.
+  From there it is given, marked `mustProvisional`, `auditCProvisional`, or
+  `friedProvisional`, and shown as "At least". The domain is triggered as usual.
+- An AUDIT-C frequency of "never" settles the other two items at 0.
+
+Worked example: height 170 cm and weight 50 kg with nothing else on step 10 gives a BMI of
+17.3, which scores 2 on the BAPEN MUST chart. The other two components can only add to
+it, so MUST is at least 2, high risk, and the nutrition domain is triggered.
 
 Gate decision recorded on step 16: `proceed`, `proceed-with-prehabilitation`,
 `defer-and-optimize`, `accept-unoptimized-risk`, `mdt-review`, or `cancel`.

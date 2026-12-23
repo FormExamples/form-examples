@@ -23,8 +23,7 @@
     //   - Native checkboxes in a fieldset named by its legend, each named by the region's words. The drawing is
     //     aria-hidden, since its shapes are not focusable; the list is the equivalent.
     import type { SvelteHTMLElements } from "svelte/elements";
-    import { untrack, type Snippet } from "svelte";
-    import { afterFormReset, formOwner } from "../after-form-reset";
+    import type { Snippet } from "svelte";
     import { warnMissingName } from "../dev-warning";
 
     let {
@@ -48,61 +47,32 @@
 
     $effect(() => warnMissingName("BodyMap", label, restProps["aria-labelledby"]));
 
-    let group: HTMLFieldSetElement;
     let figure: HTMLDivElement | undefined = $state();
-    const initialSelection = untrack(() => [...selected]);
-
-    $effect(() => {
-        // The checkboxes belong to their enclosing form. A form attribute on
-        // the fieldset itself does not change the owner of its descendants.
-        const owner = formOwner(group, restProps.form ?? undefined);
-        if (owner) return afterFormReset(owner, () => (selected = [...initialSelection]));
-    });
 
     function toggle(id: string) {
-        if (group.matches(":disabled")) return;
         selected = selected.includes(id) ? selected.filter((s) => s !== id) : [...selected, id];
     }
 
     function onFigureClick(event: MouseEvent) {
-        if (event.defaultPrevented || !figure) return;
-        const shape = (event.target as Element).closest("[data-region]");
-        if (!shape || !figure.contains(shape)) return;
-        const id = shape.getAttribute("data-region");
+        const id = (event.target as Element | null)
+            ?.closest("[data-region]")
+            ?.getAttribute("data-region");
         if (id && regions.some((r) => r.id === id)) toggle(id);
     }
 
-    function markRegions(drawing: HTMLDivElement) {
-        const chosen = new Set(selected);
-        for (const shape of drawing.querySelectorAll("[data-region]")) {
-            if (chosen.has(shape.getAttribute("data-region")!))
+    // Mirror the choice onto the drawing, so the theme can fill the chosen shapes.
+    $effect(() => {
+        if (!figure) return;
+        for (const shape of figure.querySelectorAll("[data-region]")) {
+            if (selected.includes(shape.getAttribute("data-region")!))
                 shape.setAttribute("data-selected", "true");
             else shape.removeAttribute("data-selected");
         }
-    }
-
-    $effect(() => {
-        if (figure) markRegions(figure);
-    });
-
-    // The consumer may replace a drawing or change its region IDs while
-    // the selection stays the same. Ignore our own data-selected updates.
-    $effect(() => {
-        const drawing = figure;
-        if (!drawing) return;
-        const observer = new MutationObserver(() => markRegions(drawing));
-        observer.observe(drawing, {
-            subtree: true,
-            childList: true,
-            attributeFilter: ["data-region"],
-        });
-        return () => observer.disconnect();
     });
 </script>
 
 <!-- BodyMap.svelte -->
 <fieldset
-    bind:this={group}
     class={["body-map", className]}
     {...restProps}
 >
@@ -125,9 +95,7 @@
                     ><input
                         type="checkbox"
                         {name}
-                        form={restProps.form}
                         value={region.id}
-                        defaultChecked={initialSelection.includes(region.id)}
                         checked={selected.includes(region.id)}
                         onchange={() => toggle(region.id)}
                     />{` ${region.label}`}</label

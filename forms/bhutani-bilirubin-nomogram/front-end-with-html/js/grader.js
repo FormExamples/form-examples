@@ -1,171 +1,153 @@
-import { AGE_MAX_HOURS, AGE_MIN_HOURS, gestationBand, percentileTracks, roundOne, thresholds } from './rules.js';
-import { RISK_FACTOR_LABELS } from './types.js';
+// Bhutani bilirubin nomogram classifier. Pure functions: two independent
+// lookups against the reference data in `rules.js` (spec §4).
+//
+//   (a) Zone (prediction): place the TSB between the 40th, 75th and 95th
+//       percentile tracks at the age in hours. The nomogram covers 12 to 148
+//       hours and babies born at 35 weeks or more; outside that, no zone.
+//   (b) Treatment thresholds: compare the TSB with the NICE CG98 phototherapy and
+//       exchange lines for the baby's gestational age and age in hours.
+//
+// Age, TSB and gestational age are all needed. While one is missing, no
+// reassuring result is given. A result that is already raised is still shown: the
+// TSB is compared with the highest line the baby could have, so "at or above"
+// is certain whatever the missing input turns out to be.
 
-// Bhutani bilirubin nomogram classifier. Pure functions: take an
-// `AssessmentData` object and perform two independent lookups against the
-// tabulated curves in `rules.js`.
-//
-// Classification algorithm (spec §4):
-//
-//   (a) Zone lookup (prediction) — interpolate the 40th / 75th / 95th
-//       percentile TSB tracks at `ageHours`, then band the measured TSB:
-//         riskZone = TSB <  p40 ? 'low'
-//                  : TSB <  p75 ? 'low-intermediate'
-//                  : TSB <  p95 ? 'high-intermediate'
-//                  :              'high'
-//       percentileBand mirrors riskZone (<40 / 40-75 / 75-95 / >=95).
-//
-//   (b) Threshold comparison (treatment signal) — select the phototherapy and
-//       exchange curves for the infant's gestational band, interpolate at
-//       `ageHours`, and compare:
-//         abovePhototherapy = TSB != null && TSB >= phototherapyThreshold
-//         aboveExchange     = TSB != null && TSB >= exchangeThreshold
-//
-// `ageHours` is clamped to the nomogram domain (~0–168 h); out-of-range age
-// sets `outOfRange` (the caller raises a data-range flag) but still clamps for
-// computation. If `ageHours` or `totalSerumBilirubinUmolL` is null, no zone is
-// assigned and a data-completeness flag is raised in `flags.js`.
+import {
+  NICE_MAX_HOURS,
+  NICE_MIN_WEEKS,
+  NICE_PLATEAU_HOURS,
+  NOMOGRAM_MAX_HOURS,
+  NOMOGRAM_MIN_HOURS,
+  NOMOGRAM_MIN_WEEKS,
+  RISK_FACTOR_LABELS,
+  gestationBand,
+  percentileTracks,
+  roundOne,
+  thresholds
+} from './rules.js';
+import { detectFlaggedIssues } from './flags.js';
+import { gestationBandLabel } from './result-text.js';
 
-/**
- * @typedef {import('./types.js').AssessmentData} AssessmentData
- * @typedef {import('./types.js').GradingResult} GradingResult
- * @typedef {import('./types.js').FiredRiskFactor} FiredRiskFactor
- * @typedef {import('./types.js').FiredRule} FiredRule
- */
-
-/**
- * Collect the risk factors that are set to 'yes'.
- * @param {AssessmentData} data
- * @returns {FiredRiskFactor[]}
- */
-function collectRiskFactors(data) {
-  /** @type {FiredRiskFactor[]} */
-  const fired = [];
-  const rf = data.riskFactors;
-  for (const key of Object.keys(RISK_FACTOR_LABELS)) {
-    if (rf[key] === 'yes') {
-      fired.push({ id: key, label: RISK_FACTOR_LABELS[key] });
-    }
-  }
-  return fired;
+/** Collect the risk factors that are set to 'yes'. */
+export function collectRiskFactors(data) {
+  const answers = data.riskFactors;
+  return Object.keys(RISK_FACTOR_LABELS)
+    .filter((key) => answers[key] === 'yes')
+    .map((key) => ({ id: key, label: RISK_FACTOR_LABELS[key] }));
 }
 
-/**
- * Compute the full Bhutani classification for the supplied assessment data.
- * @param {AssessmentData} data
- * @returns {GradingResult}
- */
-function gradeBhutani(data) {
-  const ageRaw = data.measurement.ageHours;
-  const tsb = data.measurement.totalSerumBilirubinUmolL;
-  const weeks = data.identification.gestationalAgeWeeks;
+/** A recorded number, or null when it is unanswered. */
+function recorded(value) {
+  return value === null || value === undefined || Number.isNaN(value) ? null : value;
+}
+
+/** Classify an assessment. */
+export function gradeBhutani(data) {
+  const age = recorded(data.measurement.ageHours);
+  const tsb = recorded(data.measurement.totalSerumBilirubinUmolL);
+  const weeks = recorded(data.identification.gestationalAgeWeeks);
   const band = gestationBand(weeks);
 
-  /** @type {FiredRule[]} */
+  const missingItems = [];
+  if (age === null) missingItems.push('age at measurement (hours)');
+  if (tsb === null) missingItems.push('total serum bilirubin (µmol/L)');
+  if (weeks === null) missingItems.push('gestational age (weeks)');
+
   const firedRules = [];
 
-  const hasAge = ageRaw !== null && ageRaw !== undefined && !Number.isNaN(ageRaw);
-  const hasTsb = tsb !== null && tsb !== undefined && !Number.isNaN(tsb);
-
-  const outOfRange =
-    hasAge && (ageRaw < AGE_MIN_HOURS || ageRaw > AGE_MAX_HOURS);
-
-  // When we cannot place a point, return an unclassified result. The threshold
-  // curves still cannot be interpolated without an age, so leave them null.
-  if (!hasAge || !hasTsb) {
-    return {
-      ageHours: hasAge ? roundOne(ageRaw) : null,
-      riskZone: null,
-      percentileBand: null,
-      p40: null,
-      p75: null,
-      p95: null,
-      gestationBand: band,
-      phototherapyThreshold: null,
-      exchangeThreshold: null,
-      abovePhototherapy: false,
-      aboveExchange: false,
-      outOfRange: !!outOfRange,
-      firedRiskFactors: collectRiskFactors(data),
-      firedRules,
-      flaggedIssues: [],
-      timestamp: new Date().toISOString()
-    };
-  }
-
-  // Clamp age into the nomogram domain for interpolation (no extrapolation).
-  const ageClamped = Math.min(Math.max(ageRaw, AGE_MIN_HOURS), AGE_MAX_HOURS);
-
   // ─── (a) Zone lookup ───────────────────────────────────────────
-  const { p40, p75, p95 } = percentileTracks(ageClamped);
+  const outOfRange = age !== null && (age < NOMOGRAM_MIN_HOURS || age > NOMOGRAM_MAX_HOURS);
+  const covered = age !== null && !outOfRange && (weeks === null || weeks >= NOMOGRAM_MIN_WEEKS);
+  const tracks = covered ? percentileTracks(age) : null;
 
-  /** @type {import('./types.js').RiskZone} */
-  let riskZone;
-  /** @type {import('./types.js').PercentileBand} */
-  let percentileBand;
-  if (tsb < p40) {
-    riskZone = 'low';
-    percentileBand = '<40';
-  } else if (tsb < p75) {
-    riskZone = 'low-intermediate';
-    percentileBand = '40-75';
-  } else if (tsb < p95) {
-    riskZone = 'high-intermediate';
-    percentileBand = '75-95';
-  } else {
-    riskZone = 'high';
-    percentileBand = '>=95';
+  let riskZone = null;
+  let percentileBand = null;
+  if (tracks && tsb !== null) {
+    if (tsb >= tracks.p95) {
+      riskZone = 'high';
+      percentileBand = '>=95';
+    } else if (tsb >= tracks.p75) {
+      riskZone = 'high-intermediate';
+      percentileBand = '75-95';
+    } else if (weeks !== null) {
+      riskZone = tsb >= tracks.p40 ? 'low-intermediate' : 'low';
+      percentileBand = tsb >= tracks.p40 ? '40-75' : '<40';
+    }
   }
-
-  firedRules.push({
-    id: `R-ZONE-${riskZone.toUpperCase()}-01`,
-    category: 'zone-lookup',
-    description:
-      `TSB ${roundOne(tsb)} µmol/L at ${roundOne(ageClamped)} h vs tracks ` +
-      `p40=${roundOne(p40)}, p75=${roundOne(p75)}, p95=${roundOne(p95)} µmol/L → ` +
-      `${riskZone} zone (${percentileBand} percentile)`
-  });
+  if (tracks && riskZone !== null) {
+    firedRules.push({
+      id: `R-ZONE-${riskZone.toUpperCase()}-01`,
+      category: 'zone-lookup',
+      description:
+        `TSB ${roundOne(tsb)} µmol/L at ${roundOne(age)} h vs tracks ` +
+        `p40=${roundOne(tracks.p40)}, p75=${roundOne(tracks.p75)}, p95=${roundOne(tracks.p95)} µmol/L → ` +
+        `${riskZone} zone (${percentileBand} percentile)`
+    });
+  }
 
   // ─── (b) Threshold comparison ──────────────────────────────────
-  const { phototherapy, exchange } = thresholds(band, ageClamped);
-  const abovePhototherapy = tsb >= phototherapy;
-  const aboveExchange = tsb >= exchange;
+  const invalidAge = age !== null && (age < 0 || age >= NICE_MAX_HOURS);
+  const lineIsKnown = age !== null && !invalidAge && band !== '' && band !== 'under23';
+  const line = thresholds(
+    band === '' ? 'term' : band === 'under23' ? String(NICE_MIN_WEEKS) : band,
+    age === null || invalidAge ? NICE_PLATEAU_HOURS : age
+  );
 
-  firedRules.push({
-    id: 'R-PHOTOTHERAPY-THRESHOLD-01',
-    category: 'phototherapy-threshold',
-    description:
-      `Phototherapy threshold (${band}) at ${roundOne(ageClamped)} h = ` +
-      `${roundOne(phototherapy)} µmol/L → TSB is ` +
-      `${abovePhototherapy ? 'at or above' : 'below'} threshold`
-  });
-  firedRules.push({
-    id: 'R-EXCHANGE-THRESHOLD-01',
-    category: 'exchange-threshold',
-    description:
-      `Exchange-transfusion threshold (${band}) at ${roundOne(ageClamped)} h = ` +
-      `${roundOne(exchange)} µmol/L → TSB is ` +
-      `${aboveExchange ? 'at or above' : 'below'} threshold`
-  });
+  let phototherapyThreshold = null;
+  let exchangeThreshold = null;
+  let abovePhototherapy = null;
+  let aboveExchange = null;
 
-  return {
-    ageHours: roundOne(ageRaw),
+  if (lineIsKnown || (tsb !== null && tsb >= line.phototherapy)) {
+    phototherapyThreshold = roundOne(line.phototherapy);
+    if (tsb !== null) {
+      abovePhototherapy = tsb >= line.phototherapy;
+      firedRules.push({
+        id: 'R-PHOTOTHERAPY-THRESHOLD-01',
+        category: 'phototherapy-threshold',
+        description: thresholdRule('Phototherapy', phototherapyThreshold, abovePhototherapy)
+      });
+    }
+  }
+  if (lineIsKnown || (tsb !== null && tsb >= line.exchange)) {
+    exchangeThreshold = roundOne(line.exchange);
+    if (tsb !== null) {
+      aboveExchange = tsb >= line.exchange;
+      firedRules.push({
+        id: 'R-EXCHANGE-THRESHOLD-01',
+        category: 'exchange-threshold',
+        description: thresholdRule('Exchange-transfusion', exchangeThreshold, aboveExchange)
+      });
+    }
+  }
+
+  function thresholdRule(name, value, above) {
+    const where = lineIsKnown
+      ? `threshold (gestation ${gestationBandLabel(band)}) at ${roundOne(age)} h`
+      : 'highest possible threshold';
+    return `${name} ${where} = ${value} µmol/L → TSB is ${above ? 'at or above' : 'below'} threshold`;
+  }
+
+  const result = {
+    ageHours: roundOne(age),
     riskZone,
     percentileBand,
-    p40: roundOne(p40),
-    p75: roundOne(p75),
-    p95: roundOne(p95),
+    p40: tracks ? roundOne(tracks.p40) : null,
+    p75: tracks ? roundOne(tracks.p75) : null,
+    p95: tracks ? roundOne(tracks.p95) : null,
     gestationBand: band,
-    phototherapyThreshold: roundOne(phototherapy),
-    exchangeThreshold: roundOne(exchange),
+    phototherapyThreshold,
+    exchangeThreshold,
     abovePhototherapy,
     aboveExchange,
-    outOfRange: !!outOfRange,
+    outOfRange,
+    missingItems,
+    provisional: !lineIsKnown && abovePhototherapy === true,
     firedRiskFactors: collectRiskFactors(data),
     firedRules,
     flaggedIssues: [],
     timestamp: new Date().toISOString()
   };
+  result.flaggedIssues = detectFlaggedIssues(data, result);
+  return result;
 }
-
-export { collectRiskFactors, gradeBhutani };

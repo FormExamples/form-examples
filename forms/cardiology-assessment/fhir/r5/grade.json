@@ -17,5 +17,5 @@
   "effectiveDateTime": "2026-04-09T10:00:00+00:00",
   "date": "2026-04-09T10:00:00+00:00",
   "description": "Cardiology Assessment grading result",
-  "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Ccs Angina Class: I; Nyha Class: I; Overall Risk Level: low"
+  "summary": "Ccs Angina Class: I; Nyha Class: I; Overall Risk Level: low"
 }

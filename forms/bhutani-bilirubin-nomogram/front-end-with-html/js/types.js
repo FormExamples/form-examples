@@ -5,8 +5,7 @@
 // `sql/04_create_table_bhutani_bilirubin_nomogram.sql`. This file builds and
 // exports the canonical empty AssessmentData shape used by the wizard, so that
 // newly-added fields automatically default correctly when older saved state is
-// rehydrated from localStorage. It also exports display helpers (riskZoneLabel,
-// riskZoneClass, percentileBandLabel, clinicianRoleLabel, careSettingLabel,
+// rehydrated from localStorage. It also exports display helpers (// riskZoneClass, percentileBandLabel, clinicianRoleLabel, careSettingLabel,
 // sexLabel, measurementMethodLabel, priorityLabel).
 
 /**
@@ -105,9 +104,11 @@
  * @property {string} gestationBand
  * @property {number | null} phototherapyThreshold
  * @property {number | null} exchangeThreshold
- * @property {boolean} abovePhototherapy
- * @property {boolean} aboveExchange
+ * @property {boolean | null} abovePhototherapy  - null when a missing input leaves it open
+ * @property {boolean | null} aboveExchange
  * @property {boolean} outOfRange
+ * @property {string[]} missingItems             - required inputs not answered
+ * @property {boolean} provisional               - shown although an input is missing
  * @property {FiredRiskFactor[]} firedRiskFactors
  * @property {FiredRule[]} firedRules
  * @property {FlaggedIssue[]} flaggedIssues
@@ -150,27 +151,6 @@ function emptyAssessment() {
       clinicalNote: ''
     }
   };
-}
-
-/** Human-readable label for each risk factor. */
-const RISK_FACTOR_LABELS = {
-  pretermUnder38: 'Gestational age below 38 weeks',
-  previousSiblingJaundice: 'Previous sibling with neonatal jaundice',
-  exclusiveBreastfeeding: 'Exclusively breastfed',
-  bruising: 'Significant bruising or cephalohaematoma',
-  bloodGroupIncompatibility: 'Blood-group incompatibility or positive DAT',
-  earlyOnsetUnder24h: 'Jaundice onset before 24 hours of age'
-};
-
-/** Risk-zone label for display. */
-function riskZoneLabel(zone) {
-  switch (zone) {
-    case 'low': return 'Low risk (< 40th centile)';
-    case 'low-intermediate': return 'Low-intermediate risk (40th–75th)';
-    case 'high-intermediate': return 'High-intermediate risk (75th–95th)';
-    case 'high': return 'High risk (≥ 95th centile)';
-    default: return 'Not classified';
-  }
 }
 
 /** CSS class hint for the risk-zone badge (reuses the shared risk palette). */
@@ -248,4 +228,4 @@ function priorityLabel(priority) {
   }
 }
 
-export { emptyAssessment, RISK_FACTOR_LABELS, riskZoneLabel, riskZoneClass, percentileBandLabel, clinicianRoleLabel, careSettingLabel, sexLabel, measurementMethodLabel, priorityLabel };
+export { emptyAssessment, riskZoneClass, percentileBandLabel, clinicianRoleLabel, careSettingLabel, sexLabel, measurementMethodLabel, priorityLabel };

@@ -21,7 +21,7 @@ const hhiesQuestions = [
   {
     id: 'HHIES-01',
     questionNumber: 1,
-    domain: 'Social/Situational',
+    domain: 'Emotional',
     text: 'Does a hearing problem cause you to feel embarrassed when meeting new people?'
   },
   {
@@ -75,7 +75,7 @@ const hhiesQuestions = [
   {
     id: 'HHIES-10',
     questionNumber: 10,
-    domain: 'Emotional',
+    domain: 'Social/Situational',
     text: 'Does a hearing problem cause you difficulty when in a restaurant with relatives or friends?'
   }
 ];
@@ -90,4 +90,15 @@ const hhiesResponseOptions = [
   { value: 4, label: 'Yes' }
 ];
 
-export { hhiesQuestions, hhiesResponseOptions };
+/**
+ * The numbers of the unanswered questions. "No" is an answer and scores 0.
+ * @param {import('./types.js').AssessmentData} data
+ * @returns {number[]}
+ */
+function unansweredHhiesQuestions(data) {
+  return hhiesQuestions
+    .map((q) => q.questionNumber)
+    .filter((n) => typeof data.hhiesQuestionnaire[`q${n}`] !== 'number');
+}
+
+export { hhiesQuestions, hhiesResponseOptions, unansweredHhiesQuestions };

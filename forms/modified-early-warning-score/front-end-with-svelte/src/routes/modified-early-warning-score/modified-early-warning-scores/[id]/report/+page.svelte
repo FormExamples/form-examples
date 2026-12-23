@@ -4,7 +4,8 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
-    riskBandLabel,
+    totalLabel,
+    gradedBandLabel,
     riskBandColor,
     priorityLabel,
     priorityColor,
@@ -119,9 +120,11 @@
   <main class="mx-16 px-4 py-6">
     <!-- Score banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {riskBandColor(result.riskBand)}">
-      <div class="text-3xl font-bold">Aggregate MEWS: {result.mewsScore}</div>
+      <div class="text-3xl font-bold">
+        Aggregate MEWS: {totalLabel(result.mewsScore, result.complete)}
+      </div>
       <div class="mt-2 text-sm font-semibold">
-        {riskBandLabel(result.riskBand)}{result.singleParameterTrigger
+        {gradedBandLabel(result.riskBand, result.complete)}{result.singleParameterTrigger
           ? ' — single-parameter trigger'
           : ''}
       </div>
@@ -140,7 +143,8 @@
       <p class="mt-2 text-sm text-base-content/80">{result.recommendation}</p>
       {#if !result.complete}
         <p class="mt-2 text-sm text-error">
-          Note: one or more observations were not recorded — the aggregate may understate risk.
+          One or more observations were not recorded, so this is not a full MEWS. A low band is
+          given only for a full observation set.
         </p>
       {/if}
     </div>

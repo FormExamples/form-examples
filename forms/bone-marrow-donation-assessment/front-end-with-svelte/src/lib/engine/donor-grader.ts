@@ -1,73 +1,72 @@
-import type { AssessmentData, Eligibility, RiskLevel, FiredRule, GradingResult } from './types';
-import { donorRules } from './donor-rules';
-import { detectAdditionalFlags } from './flagged-issues';
-import { hlaMatchLabel, collectionMethodLabel } from './utils';
+import type {
+  AdditionalFlag,
+  AssessmentData,
+  Eligibility,
+  FiredRule,
+  GradingResult,
+  RiskLevel
+} from './types.js';
+import { unansweredItems } from './completeness.js';
+import { donorRules } from './donor-rules.js';
+import { detectAdditionalFlags } from './flagged-issues.js';
+import { eligibilityLabel } from './utils.js';
+
+/** Overall risk from the worst rule grade: 4 critical, 3 high, 2 moderate, otherwise low. */
+function riskFromRules(firedRules: FiredRule[]): RiskLevel {
+  const worst = firedRules.reduce((max, r) => Math.max(max, r.grade), 0);
+  if (worst >= 4) return 'critical';
+  if (worst === 3) return 'high';
+  return worst === 2 ? 'moderate' : 'low';
+}
+
+const SUGGESTED: Record<RiskLevel, Eligibility> = {
+  low: 'suitable',
+  moderate: 'conditionally-suitable',
+  high: 'conditionally-suitable',
+  critical: 'unsuitable'
+};
+
+const CAUTION: Eligibility[] = ['suitable', 'conditionally-suitable', 'unsuitable'];
 
 /**
- * Pure function: evaluates every donor eligibility rule against the assessment
- * data and derives the overall donor classification — eligibility, risk level,
- * HLA match level, final collection method, the fired rules, and any additional
- * safety flags.
+ * Donor eligibility and risk. "Suitable" and "low" need every scored answer; a worse
+ * finding is reported at once. The assessor's own decision is shown when there is one,
+ * and the engine's suggestion stays beside it.
  */
-export function calculateDonorGrade(data: AssessmentData): GradingResult {
-  const firedRules: FiredRule[] = [];
+export function gradeDonor(data: AssessmentData): GradingResult {
+  const firedRules: FiredRule[] = donorRules
+    .filter((rule) => rule.evaluate(data))
+    .map(({ id, category, description, grade }) => ({ id, category, description, grade }));
+  const missingItems = unansweredItems(data);
+  const risk = riskFromRules(firedRules);
+  const withheld = risk === 'low' && missingItems.length > 0;
+  const suggestedEligibility: Eligibility | '' = withheld ? '' : SUGGESTED[risk];
+  const decision = data.consentEligibility.eligibilityDecision;
 
-  for (const rule of donorRules) {
-    try {
-      if (rule.evaluate(data)) {
-        firedRules.push({
-          id: rule.id,
-          category: rule.category,
-          description: rule.description,
-          grade: rule.grade
-        });
-      }
-    } catch (e) {
-      // Rule evaluation failed — log for debugging but continue grading.
-      console.warn(`Donor rule ${rule.id} evaluation failed:`, e);
-    }
+  const additionalFlags: AdditionalFlag[] = detectAdditionalFlags(data);
+  if (
+    decision !== '' &&
+    suggestedEligibility !== '' &&
+    CAUTION.indexOf(decision) < CAUTION.indexOf(suggestedEligibility)
+  ) {
+    additionalFlags.unshift({
+      id: 'FLAG-CE-005',
+      category: 'Eligibility',
+      message: `Assessor recorded ${eligibilityLabel(decision)} but the findings suggest ${eligibilityLabel(suggestedEligibility)} — review before clearing the donor.`,
+      priority: 'high'
+    });
   }
-
-  const overallRisk = deriveOverallRisk(firedRules);
-  const eligibility = deriveEligibility(data, overallRisk);
-  const additionalFlags = detectAdditionalFlags(data);
 
   return {
-    eligibility,
-    overallRisk,
-    hlaMatchLevel: hlaMatchLabel(data.donorRegistrationHlaTyping.hlaMatchLevel),
-    collectionMethod: collectionMethodLabel(data.collectionMethodAssessment.finalCollectionMethod),
+    eligibility: decision || suggestedEligibility,
+    suggestedEligibility,
+    overallRisk: withheld ? '' : risk,
+    // "Critical" cannot get worse, so it is never provisional.
+    provisional: missingItems.length > 0 && !withheld && risk !== 'critical',
+    missingItems,
+    hlaMatchLevel: data.donorRegistrationHlaTyping.hlaMatchLevel,
+    collectionMethod: data.collectionMethodAssessment.finalCollectionMethod,
     firedRules,
-    additionalFlags,
-    timestamp: new Date().toISOString()
+    additionalFlags
   };
-}
-
-/** Derive overall donor risk from the worst fired-rule grade (1–4). */
-function deriveOverallRisk(firedRules: FiredRule[]): RiskLevel {
-  const maxGrade = firedRules.length > 0 ? Math.max(...firedRules.map((r) => r.grade)) : 0;
-  if (maxGrade >= 4) return 'critical';
-  if (maxGrade >= 3) return 'high';
-  if (maxGrade >= 2) return 'moderate';
-  return 'low';
-}
-
-/**
- * Derive donor eligibility. An explicit eligibility decision recorded on the
- * consent step takes precedence; otherwise it is inferred from the overall risk
- * level (critical → unsuitable, high/moderate → conditionally suitable, low →
- * suitable).
- */
-function deriveEligibility(data: AssessmentData, overallRisk: RiskLevel): Eligibility {
-  const decision = data.consentEligibility.eligibilityDecision;
-  if (
-    decision === 'suitable' ||
-    decision === 'conditionally-suitable' ||
-    decision === 'unsuitable'
-  ) {
-    return decision;
-  }
-  if (overallRisk === 'critical') return 'unsuitable';
-  if (overallRisk === 'high' || overallRisk === 'moderate') return 'conditionally-suitable';
-  return 'suitable';
 }

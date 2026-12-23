@@ -43,7 +43,8 @@ unsafe to manage as a routine referral, incomplete, or urgent.
 
 A red flag (suspected acute coronary syndrome, exertional syncope, new-onset
 heart failure) drives the safety axis and **auto-escalates** the triage tier
-regardless of the other axes. Choose the least-urgent band only when no rule
+regardless of the other axes. Choose the least-urgent band only when the safety screen is
+answered and no rule
 fires.
 
 ### Reason and service map

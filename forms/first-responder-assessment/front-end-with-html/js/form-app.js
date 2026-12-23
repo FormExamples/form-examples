@@ -1,5 +1,5 @@
 import { calculateResponderGrade } from './responder-grader.js';
-import { bmiCategory, calculateBMI, competencyClass, competencyLabel, emptyAssessment, fitnessDecisionClass, fitnessDecisionLabel, gradeClass, gradeLabel, riskLevelClass, riskLevelLabel } from './types.js';
+import { bmiCategory, calculateBMI, competencyClass, competencyLabel, emptyAssessment, fitnessDecisionClass, gradeClass, gradeLabel, overallDisplay, riskLevelClass } from './types.js';
 
 // First Responder Assessment - patient wizard (vanilla JavaScript, no build).
 //
@@ -1365,6 +1365,7 @@ function renderReport() {
     overallCompetency, overallFitness, overallRisk,
     domainLevels, firedRules, additionalFlags, timestamp
   } = lastResult;
+  const shown = overallDisplay(lastResult);
 
   // ─── Summary cards ─────────────────────────────────────────
   const summaryCards = `
@@ -1372,19 +1373,19 @@ function renderReport() {
       <div class="summary-card">
         <span class="summary-card-label">Overall Competency</span>
         <span class="badge badge-lg ${competencyClass(overallCompetency)}">
-          ${esc(competencyLabel(overallCompetency))}
+          ${esc(shown.competency)}
         </span>
       </div>
       <div class="summary-card">
         <span class="summary-card-label">Overall Fitness</span>
         <span class="badge badge-lg ${fitnessDecisionClass(overallFitness)}">
-          ${esc(fitnessDecisionLabel(overallFitness))}
+          ${esc(shown.fitness)}
         </span>
       </div>
       <div class="summary-card">
         <span class="summary-card-label">Overall Risk</span>
         <span class="badge badge-lg ${riskLevelClass(overallRisk)}">
-          ${esc(riskLevelLabel(overallRisk))}
+          ${esc(shown.risk)}
         </span>
       </div>
     </div>

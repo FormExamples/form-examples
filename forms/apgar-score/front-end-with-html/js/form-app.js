@@ -1,6 +1,6 @@
-import { detectFlaggedIssues } from './flags.js';
 import { calculateApgarGrade } from './grader.js';
-import { SIGNS, bandClass, bandLabel, emptyAssessment, emptyTimepoint, priorityLabel, trendLabel } from './types.js';
+import { bandLabel, guidanceText, lowestText, timepointBandText, timepointTotalText } from './result-text.js';
+import { SIGNS, bandClass, emptyAssessment, emptyTimepoint, priorityLabel, trendLabel } from './types.js';
 
 // Apgar Score — newborn scoring wizard (vanilla JavaScript, no build).
 //
@@ -609,8 +609,9 @@ function renderTimepointTotal(index) {
     return `<span class="muted">Not yet scored</span>`;
   }
   const badge =
-    `<span class="risk-badge ${bandClass(graded.band)}">${esc(bandLabel(graded.band))}</span>`;
-  return `<strong>${graded.total} of 10</strong> ${badge}`;
+    `<span class="risk-badge ${bandClass(graded.band)}">${esc(timepointBandText(graded))}</span>`;
+  if (graded.band === '') return `${badge} <span class="muted">${graded.answeredCount} of 5 signs</span>`;
+  return `<strong>${esc(timepointTotalText(graded))}</strong> ${badge}`;
 }
 
 function refreshTimepointReadout(index) {
@@ -628,7 +629,7 @@ function renderSummary() {
   const parts = grade.timepoints.map((g) => {
     if (!g.scored) return '';
     const min = g.timepointMinutes == null ? '?' : g.timepointMinutes;
-    return `<span class="risk-badge ${bandClass(g.band)}">${min} min: ${g.total}/10</span>`;
+    return `<span class="risk-badge ${bandClass(g.band)}">${min} min: ${esc(timepointTotalText(g))}</span>`;
   }).filter(Boolean).join(' ');
   const trend = `<span class="muted">Trend: ${esc(trendLabel(grade.trend))}</span>`;
   return `${parts} ${trend}`;
@@ -713,20 +714,16 @@ function renderReport() {
   const out = document.getElementById('report');
   if (!out) return;
 
-  const { timepoints, trend, flaggedIssues, timestamp } = lastResult;
+  const { timepoints, summaryBand, complete, trend, flaggedIssues, timestamp } = lastResult;
   const scored = timepoints.filter((g) => g.scored);
-
-  const worst = scored.length
-    ? scored.reduce((a, b) => (b.total < a.total ? b : a))
-    : null;
 
   const timepointRows = scored.length === 0
     ? `<tr><td colspan="4" class="muted">No timepoints scored.</td></tr>`
     : scored.map((g) => `
       <tr>
         <th scope="row">${g.timepointMinutes == null ? '—' : `${esc(g.timepointMinutes)} min`}</th>
-        <td class="num"><span class="risk-badge ${bandClass(g.band)}">${g.total} of 10</span></td>
-        <td>${esc(bandLabel(g.band))}</td>
+        <td class="num"><span class="risk-badge ${bandClass(g.band)}">${esc(timepointTotalText(g))}</span></td>
+        <td>${esc(timepointBandText(g))}</td>
         <td>${g.answeredCount === 5 ? 'All 5 signs' : `${g.answeredCount} of 5 signs`}</td>
       </tr>
     `).join('');
@@ -745,16 +742,7 @@ function renderReport() {
       </ul>
     `;
 
-  const bannerBand = worst ? worst.band : 'reassuring';
-  const bannerValue = worst
-    ? `${worst.total} of 10`
-    : '—';
-
-  const guidance = worst && worst.total <= 3
-    ? `<p>A timepoint total of 3 or below indicates a <strong>severely depressed newborn</strong>. Commence active resuscitation per the newborn-life-support algorithm and obtain senior / neonatal support immediately.</p>`
-    : worst && worst.total <= 6
-      ? `<p>A moderately low total (4-6) prompts <strong>support and stimulation</strong> (drying, warmth, airway positioning, tactile stimulation, oxygen as indicated). Continue to reassess.</p>`
-      : `<p>Totals in the reassuring range (7-10) indicate the newborn has adapted well. Continue routine care and observation; re-score if the condition changes.</p>`;
+  const bandText = summaryBand === '' || complete ? bandLabel(summaryBand) : `${bandLabel(summaryBand)} or lower`;
 
   out.innerHTML = `
     <div class="report-card">
@@ -763,12 +751,12 @@ function renderReport() {
         <p class="muted">Generated ${esc(new Date(timestamp).toLocaleString())}</p>
       </header>
 
-      <div class="risk-banner ${bandClass(bannerBand)}">
+      <div class="risk-banner ${bandClass(summaryBand)}">
         <div>
-          <span class="risk-banner-label">Lowest scored total</span>
-          <span class="risk-banner-value">${esc(bannerValue)}</span>
+          <span class="risk-banner-label">Lowest total</span>
+          <span class="risk-banner-value">${esc(lowestText(lastResult))}</span>
         </div>
-        <span class="risk-badge ${bandClass(bannerBand)}">${esc(bandLabel(bannerBand))}</span>
+        <span class="risk-badge ${bandClass(summaryBand)}">${esc(bandText)}</span>
       </div>
 
       <p><strong>Trend across timepoints:</strong> ${esc(trendLabel(trend))}</p>
@@ -787,7 +775,7 @@ function renderReport() {
       </table>
 
       <h3>Recommended action</h3>
-      ${guidance}
+      <p>${esc(guidanceText(summaryBand))}</p>
 
       <h3>Flagged issues (${flaggedIssues.length})</h3>
       ${flagsList}
@@ -805,15 +793,7 @@ function renderReport() {
 function submitForm() {
   const errors = validateForm();
   if (errors.length > 0) return;
-  const grade = calculateApgarGrade(state);
-  const flaggedIssues = detectFlaggedIssues(state, grade.timepoints);
-  lastResult = {
-    timepoints: grade.timepoints,
-    trend: grade.trend,
-    firedSigns: grade.firedSigns,
-    flaggedIssues,
-    timestamp: new Date().toISOString()
-  };
+  lastResult = calculateApgarGrade(state);
   renderReport();
 }
 

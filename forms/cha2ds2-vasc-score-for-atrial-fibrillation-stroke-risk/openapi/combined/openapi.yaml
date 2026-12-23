@@ -1806,7 +1806,7 @@ components:
           - 'null'
           format: double
           description: Estimated annual ischaemic-stroke rate as a percentage, looked up by total score
-            (Lip et al., Chest 2010 adjusted rates).
+            (Lip et al., Stroke 2010;41:2731-2738).
         anticoagulationRecommendation:
           type: string
           description: 'Anticoagulation recommendation mirroring the risk band: none (low), consider (intermediate),

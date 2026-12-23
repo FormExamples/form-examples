@@ -246,8 +246,13 @@ export interface HealthScreeningQuestionnaire {
 export interface GradingResult {
   parqPlusClearance: ParqPlusClearance;
   bodyMassIndex: number | null;
+  /** Null while a needed AUDIT-C item is unanswered. */
   auditCScore: number | null;
+  /** Points from the AUDIT-C items answered so far, or null when none is. */
+  minimumAuditCScore: number | null;
   auditCBand: AuditCBand;
+  /** True while a missing answer could still raise the computed risk band. */
+  provisional: boolean;
   computedRiskBand: RiskBand;
   finalRiskBand: RiskBand;
   computedRecommendation: Recommendation;

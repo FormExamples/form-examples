@@ -4,7 +4,7 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
-    riskLevelLabel,
+    overallRiskLabel,
     riskLevelColor,
     mecCategoryLabel,
     methodDisplayName,
@@ -78,7 +78,14 @@
   <main class="mx-16 px-4 py-6">
     <!-- Overall risk banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {riskLevelColor(result.overallRisk)}">
-      <div class="text-3xl font-bold">{riskLevelLabel(result.overallRisk)}</div>
+      <div class="text-3xl font-bold">{overallRiskLabel(result)}</div>
+      {#if result.missingItems.length > 0}
+        <div class="mt-2 text-sm">
+          {result.missingItems.length} unanswered {result.missingItems.length === 1
+            ? 'question'
+            : 'questions'}: see the incomplete assessment flag below.
+        </div>
+      {/if}
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
@@ -93,12 +100,13 @@
             class="flex items-center justify-between gap-3 rounded-lg border border-base-300 p-3"
           >
             <span class="text-sm font-medium text-base-content">{methodDisplayName(m)}</span>
-            <Badge grade={result.methodMEC[m]} />
+            <Badge grade={result.methodMEC[m]} status={result.methodStatus[m]} />
           </div>
         {/each}
       </div>
       <p class="mt-3 text-xs text-base-content/60">
-        {mecCategoryLabel(1)}. {mecCategoryLabel(4)}.
+        {mecCategoryLabel(1)}. {mecCategoryLabel(4)}. Categories: FSRH UKMEC 2016, amended September
+        2019. UKMEC 2025 has since replaced it: check the current edition.
       </p>
     </div>
 

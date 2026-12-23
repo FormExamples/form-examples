@@ -43,7 +43,8 @@
           "inr": null,
           "plateletCount": 260,
           "bleedingDisorder": false,
-          "localSkinInfection": false
+          "localSkinInfection": false,
+          "screenComplete": true
         },
         "triage": {
           "openingPressureRequired": false,
@@ -57,6 +58,7 @@
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
         "contraindicationBand": "ok",
+        "provisional": false,
         "completenessPercent": 100,
         "triageTier": "routine",
         "targetTimeframe": "Within 2-6 weeks",
@@ -125,7 +127,8 @@
           "inr": null,
           "plateletCount": 240,
           "bleedingDisorder": false,
-          "localSkinInfection": false
+          "localSkinInfection": false,
+          "screenComplete": true
         },
         "triage": {
           "openingPressureRequired": false,
@@ -139,6 +142,7 @@
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
         "contraindicationBand": "caution",
+        "provisional": false,
         "completenessPercent": 100,
         "triageTier": "urgent",
         "targetTimeframe": "Within 24-72 hours",
@@ -215,7 +219,8 @@
           "inr": null,
           "plateletCount": null,
           "bleedingDisorder": false,
-          "localSkinInfection": false
+          "localSkinInfection": false,
+          "screenComplete": true
         },
         "triage": {
           "openingPressureRequired": false,
@@ -229,6 +234,7 @@
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
         "contraindicationBand": "contraindicated",
+        "provisional": false,
         "completenessPercent": 69,
         "triageTier": "emergency",
         "targetTimeframe": "Same day / immediate",
@@ -293,6 +299,98 @@
             "priority": "medium",
             "description": "No specific clinical question recorded.",
             "suggestedAction": "Query the referrer for the specific question the CSF analysis should answer."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-routine-suspected-ms-cleared",
+      "description": "The same request as \"routine-suspected-ms-cleared-complete\", but nobody has confirmed that the neurological and bleeding safety questions were asked. An unanswered safety question is not a pass, so the contraindication band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer.",
+      "state": {
+        "clinician": {
+          "clinicianName": "Dr Priya Anand",
+          "clinicianRole": "neurologist",
+          "registrationBody": "GMC",
+          "registrationNumber": "7123456",
+          "requesterContact": "p.anand@example.nhs.uk",
+          "supervisingConsultant": "",
+          "siteName": "St Aldhelm's Hospital Neurology",
+          "referralDate": "2026-08-20"
+        },
+        "patient": {
+          "firstName": "Harold",
+          "lastName": "Fenwick",
+          "dateOfBirth": "1991-03-14",
+          "nhsNumber": "943 476 5922"
+        },
+        "procedure": {
+          "procedureIntent": "diagnostic",
+          "primaryIndication": "suspected-multiple-sclerosis",
+          "clinicalQuestion": "Optic neuritis and intermittent limb paraesthesia with MRI brain lesions consistent with demyelination — CSF oligoclonal bands requested.",
+          "relevantHistory": "No significant past medical history. Not on anticoagulation."
+        },
+        "neuroSafety": {
+          "suspectedRaisedIntracranialPressure": false,
+          "focalNeurologicalSigns": false,
+          "reducedConsciousness": false,
+          "ctHeadStatus": "not-required"
+        },
+        "bleeding": {
+          "takingAnticoagulant": false,
+          "anticoagulantAgent": "",
+          "takingAntiplatelet": false,
+          "antiplateletAgent": "",
+          "inr": null,
+          "plateletCount": 260,
+          "bleedingDisorder": false,
+          "localSkinInfection": false,
+          "screenComplete": false
+        },
+        "triage": {
+          "openingPressureRequired": false,
+          "urgency": "routine",
+          "requestedByDate": "2026-09-10",
+          "setting": "outpatient",
+          "notes": "Day-case procedure; patient to bring a chaperone."
+        }
+      },
+      "expected": {
+        "appropriatenessScore": 8,
+        "appropriatenessBand": "usually-appropriate",
+        "contraindicationBand": "",
+        "provisional": false,
+        "completenessPercent": 100,
+        "triageTier": "routine",
+        "targetTimeframe": "Within 2-6 weeks",
+        "recommendation": "query-referrer",
+        "recommendationLabel": "Query the referrer",
+        "firedRules": [
+          {
+            "ruleId": "R-APPROP-SUSPECTED-MULTIPLE-SCLEROSIS-IDEAL",
+            "axis": "appropriateness",
+            "category": "suspected-multiple-sclerosis",
+            "description": "A diagnostic lumbar puncture is the recommended procedure for \"suspected-multiple-sclerosis\"."
+          },
+          {
+            "ruleId": "R-SAFETY-INCOMPLETE",
+            "axis": "safety",
+            "category": "unanswered",
+            "description": "Contraindication band withheld. Not answered: confirmation that the neurological and bleeding safety questions were all asked."
+          },
+          {
+            "ruleId": "R-TRIAGE-REQUESTED",
+            "axis": "triage",
+            "category": "requested",
+            "description": "No red flags; triage follows the requested urgency (routine)."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-UNANSWERED-001",
+            "category": "other",
+            "priority": "high",
+            "description": "The contraindication band depends on questions not yet answered: confirmation that the neurological and bleeding safety questions were all asked.",
+            "suggestedAction": "Answer these questions before the request is accepted."
           }
         ]
       }

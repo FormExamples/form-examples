@@ -1,5 +1,5 @@
 import type { AssessmentData, FiredRule } from './types';
-import { bloodCountScore } from './utils';
+import { deviations, missingCoreResults, worstDeviation, type LabPanel } from './lab-ranges';
 
 /** A declarative hematology concern rule. */
 interface HematologyRule {
@@ -8,6 +8,11 @@ interface HematologyRule {
   description: string;
   concernLevel: string;
   evaluate: (d: AssessmentData) => boolean;
+}
+
+/** True when every entered result in the panel is inside its reference range. */
+function panelInRange(data: AssessmentData, panel: LabPanel): boolean {
+  return worstDeviation(data, panel)?.score === 0;
 }
 
 /** All hematology rules, ordered by concern level (high -> medium -> low). */
@@ -53,6 +58,15 @@ export function allRules(): HematologyRule[] {
       concernLevel: 'high',
       evaluate: (d) =>
         d.coagulationStudies.fibrinogen !== null && d.coagulationStudies.fibrinogen < 100.0
+    },
+    {
+      id: 'HEM-021',
+      category: 'Blood Count',
+      description: 'Severe leukopenia (WBC <1.0 x10^9/L) - infection risk',
+      concernLevel: 'high',
+      evaluate: (d) =>
+        d.bloodCountAnalysis.whiteBloodCellCount !== null &&
+        d.bloodCountAnalysis.whiteBloodCellCount < 1.0
     },
     // ─── MEDIUM CONCERN ─────────────────────────────────────
     {
@@ -136,73 +150,37 @@ export function allRules(): HematologyRule[] {
     {
       id: 'HEM-015',
       category: 'Blood Count',
-      description: 'Blood count dimension score above 60% - multiple abnormalities',
+      description: 'Two or more of hemoglobin, white cells and platelets out of range',
       concernLevel: 'medium',
       evaluate: (d) => {
-        const s = bloodCountScore(d);
-        return s !== null && s > 60;
+        const lines = ['Hemoglobin', 'White cell count', 'Platelet count'];
+        const abnormal = deviations(d, 'bloodCount').filter(
+          (item) => item.score > 0 && lines.includes(item.label)
+        );
+        return abnormal.length >= 2;
       }
     },
     // ─── LOW CONCERN ────────────────────────────────────────
     {
       id: 'HEM-016',
       category: 'Blood Count',
-      description: 'All blood count values within normal range',
+      description: 'All entered blood count results within the reference range',
       concernLevel: 'low',
-      evaluate: (d) => {
-        const hgb = d.bloodCountAnalysis.hemoglobin;
-        const wbc = d.bloodCountAnalysis.whiteBloodCellCount;
-        const plt = d.bloodCountAnalysis.plateletCount;
-        const mcv = d.bloodCountAnalysis.meanCorpuscularVolume;
-        return (
-          hgb !== null &&
-          hgb >= 12.0 &&
-          hgb <= 17.0 &&
-          wbc !== null &&
-          wbc >= 4.0 &&
-          wbc <= 11.0 &&
-          plt !== null &&
-          plt >= 150.0 &&
-          plt <= 400.0 &&
-          (mcv === null || (mcv >= 80.0 && mcv <= 100.0))
-        );
-      }
+      evaluate: (d) => missingCoreResults(d).length === 0 && panelInRange(d, 'bloodCount')
     },
     {
       id: 'HEM-017',
       category: 'Coagulation',
-      description: 'All coagulation studies within normal range',
+      description: 'All entered coagulation results within the reference range',
       concernLevel: 'low',
-      evaluate: (d) => {
-        const pt = d.coagulationStudies.prothrombinTime;
-        const inr = d.coagulationStudies.inr;
-        const aptt = d.coagulationStudies.activatedPartialThromboplastinTime;
-        return (
-          inr !== null &&
-          inr >= 0.8 &&
-          inr <= 1.2 &&
-          (pt === null || (pt >= 11.0 && pt <= 13.5)) &&
-          (aptt === null || (aptt >= 25.0 && aptt <= 35.0))
-        );
-      }
+      evaluate: (d) => d.coagulationStudies.inr !== null && panelInRange(d, 'coagulation')
     },
     {
       id: 'HEM-018',
       category: 'Iron Studies',
-      description: 'Iron studies within normal range',
+      description: 'All entered iron results within the reference range',
       concernLevel: 'low',
-      evaluate: (d) => {
-        const ferritin = d.ironStudies.serumFerritin;
-        const iron = d.ironStudies.serumIron;
-        const tsat = d.ironStudies.transferrinSaturation;
-        return (
-          ferritin !== null &&
-          ferritin >= 20.0 &&
-          ferritin <= 250.0 &&
-          (iron === null || (iron >= 60.0 && iron <= 170.0)) &&
-          (tsat === null || (tsat >= 20.0 && tsat <= 50.0))
-        );
-      }
+      evaluate: (d) => d.ironStudies.serumFerritin !== null && panelInRange(d, 'iron')
     },
     {
       id: 'HEM-019',

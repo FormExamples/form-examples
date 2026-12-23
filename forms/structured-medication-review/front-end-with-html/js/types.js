@@ -21,9 +21,9 @@
  * @typedef {'good' | 'partial' | 'poor' | 'unknown' | ''} Adherence
  * @typedef {'yes' | 'no' | 'na' | ''} YesNoNa
  * @typedef {'yes' | 'no' | ''} YesNo
- * @typedef {'none' | 'polypharmacy' | 'hyperpolypharmacy'} PolypharmacyBand
- * @typedef {'low' | 'significant'} AnticholinergicBand
- * @typedef {'low' | 'moderate' | 'high'} BurdenBand
+ * @typedef {'none' | 'polypharmacy' | 'hyperpolypharmacy' | ''} PolypharmacyBand
+ * @typedef {'low' | 'significant' | ''} AnticholinergicBand
+ * @typedef {'low' | 'moderate' | 'high' | ''} BurdenBand
  * @typedef {'complete' | 'incomplete'} ReviewStatus
  * @typedef {'high' | 'medium' | 'low'} Priority
  */
@@ -252,7 +252,7 @@ function burdenBandLabel(band) {
     case 'low': return 'Low burden';
     case 'moderate': return 'Moderate burden';
     case 'high': return 'High burden';
-    default: return '';
+    default: return 'Incomplete';
   }
 }
 
@@ -269,10 +269,10 @@ function burdenBandClass(band) {
 /** Polypharmacy-band label. */
 function polypharmacyBandLabel(band) {
   switch (band) {
-    case 'none': return 'No polypharmacy (< 5 regular)';
+    case 'none': return 'No polypharmacy (under 5 regular)';
     case 'polypharmacy': return 'Polypharmacy (5-9 regular)';
-    case 'hyperpolypharmacy': return 'Hyperpolypharmacy (>= 10 regular)';
-    default: return '';
+    case 'hyperpolypharmacy': return 'Hyperpolypharmacy (10 or more regular)';
+    default: return 'Incomplete';
   }
 }
 
@@ -280,8 +280,8 @@ function polypharmacyBandLabel(band) {
 function anticholinergicBandLabel(band) {
   switch (band) {
     case 'low': return 'Low (ACB 0-2)';
-    case 'significant': return 'Significant (ACB >= 3)';
-    default: return '';
+    case 'significant': return 'Significant (ACB 3 or more)';
+    default: return 'Incomplete';
   }
 }
 

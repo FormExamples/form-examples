@@ -3,13 +3,15 @@
 //
 // Twelve representative rows spanning:
 //   - every urgency category (elective / urgent / emergency / immediate)
-//   - every lifecycle status (not-started, sign-in-complete,
-//     time-out-complete, sign-out-complete, completed, abandoned)
+//   - every lifecycle status the engine works out (not-started,
+//     sign-in-complete, time-out-complete, completed, abandoned)
 //   - cases with and without safety flags
 //   - paediatric and adult cases
 //   - a variety of surgical specialties (general, orthopaedic, cardiac,
 //     vascular, ENT, ophthalmic, neurosurgery, obstetrics, urology,
 //     gynaecology, paediatric)
+//
+// `status` and `flags` are what deriveStatus() and computeFlags() give for the row.
 //
 // Coordinator / team names are placeholder values.
 
@@ -88,7 +90,7 @@ const sampleChecklists = [
     specialty: 'General surgery',
     laterality: 'na',
     status: 'completed',
-    flags: ['known-allergy'],
+    flags: ['F-KNOWN-ALLERGY'],
     phase1: {
       identitySiteProcedureConsent: 'yes',
       siteMarked: 'not-applicable',
@@ -145,7 +147,7 @@ const sampleChecklists = [
     specialty: 'Orthopaedics',
     laterality: 'left',
     status: 'completed',
-    flags: ['difficult-airway', 'high-blood-loss-risk'],
+    flags: ['F-DIFFICULT-AIRWAY', 'F-HIGH-BLOOD-LOSS-RISK'],
     phase1: {
       identitySiteProcedureConsent: 'yes',
       siteMarked: 'yes',
@@ -204,8 +206,8 @@ const sampleChecklists = [
     urgency: 'immediate',
     specialty: 'Obstetrics',
     laterality: 'midline',
-    status: 'completed',
-    flags: ['site-not-marked', 'imaging-missing'],
+    status: 'sign-in-complete',
+    flags: ['F-DIFFICULT-AIRWAY', 'F-HIGH-BLOOD-LOSS-RISK', 'F-IMAGING-MISSING'],
     phase1: {
       identitySiteProcedureConsent: 'yes',
       siteMarked: 'not-applicable',
@@ -228,7 +230,7 @@ const sampleChecklists = [
       anaesthetistPatientConcerns: 'Full stomach — RSI. Crossmatched 2 units, cell salvage available.',
       nursingSterilityConfirmed: 'yes',
       nursingEquipmentConcerns: '',
-      essentialImagingDisplayed: 'no',
+      essentialImagingDisplayed: '',
       coordinator: 'Sr P Garcia',
       completedAt: '2026-05-05T03:11:00Z'
     },
@@ -322,7 +324,7 @@ const sampleChecklists = [
     specialty: 'Neurosurgery',
     laterality: 'midline',
     status: 'completed',
-    flags: ['count-discrepancy', 'equipment-problem'],
+    flags: ['F-COUNT-DISCREPANCY', 'F-EQUIPMENT-PROBLEM'],
     phase1: {
       identitySiteProcedureConsent: 'yes',
       siteMarked: 'not-applicable',
@@ -382,7 +384,7 @@ const sampleChecklists = [
     specialty: 'Vascular surgery',
     laterality: 'midline',
     status: 'abandoned',
-    flags: ['high-blood-loss-risk', 'identity-not-confirmed'],
+    flags: ['F-IDENTITY-NOT-CONFIRMED', 'F-HIGH-BLOOD-LOSS-RISK'],
     phase1: {
       identitySiteProcedureConsent: '',
       siteMarked: 'not-applicable',
@@ -496,8 +498,8 @@ const sampleChecklists = [
     urgency: 'urgent',
     specialty: 'General surgery',
     laterality: 'midline',
-    status: 'sign-out-complete',
-    flags: ['antibiotic-prophylaxis-missed'],
+    status: 'sign-in-complete',
+    flags: ['F-ANTIBIOTIC-PROPHYLAXIS-MISSED'],
     phase1: {
       identitySiteProcedureConsent: 'yes',
       siteMarked: 'not-applicable',
@@ -513,7 +515,7 @@ const sampleChecklists = [
     phase2: {
       teamIntroductionsConfirmed: 'yes',
       patientProcedureIncisionConfirmed: 'yes',
-      antibioticProphylaxisWithin60min: 'no',
+      antibioticProphylaxisWithin60min: '',
       surgeonCriticalSteps: 'Open right hemicolectomy; antibiotic given 75 min before incision — re-dose at 4 h.',
       surgeonCaseDurationMinutes: 150,
       surgeonAnticipatedBloodLossMl: 400,
@@ -614,7 +616,7 @@ const sampleChecklists = [
     specialty: 'Cardiothoracic surgery',
     laterality: 'midline',
     status: 'completed',
-    flags: ['difficult-airway'],
+    flags: ['F-DIFFICULT-AIRWAY', 'F-HIGH-BLOOD-LOSS-RISK'],
     phase1: {
       identitySiteProcedureConsent: 'yes',
       siteMarked: 'not-applicable',
@@ -673,8 +675,8 @@ const sampleChecklists = [
     urgency: 'elective',
     specialty: 'Gynaecology',
     laterality: 'left',
-    status: 'sign-in-complete',
-    flags: ['site-not-marked'],
+    status: 'not-started',
+    flags: ['F-SITE-NOT-MARKED'],
     phase1: {
       identitySiteProcedureConsent: 'yes',
       siteMarked: '',

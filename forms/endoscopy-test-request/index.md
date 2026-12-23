@@ -14,8 +14,8 @@ This form is the GI-endoscopy counterpart to the repository's other
 clinician-driven request forms. It is completed by a gastroenterologist,
 endoscopist, GP, surgeon, or nurse-endoscopist rather than by the patient, and
 is aligned with NICE NG12 suspected-cancer referral, NICE DG56 FIT triage, BSG /
-ESGE anticoagulation guidance, the Glasgow-Blatchford and Rockall bleeding
-scores, ASA physical-status grading, and the ACR / ASGE Appropriate Use Criteria.
+ESGE anticoagulation guidance, ASA physical-status grading, and the ACR / ASGE
+Appropriate Use Criteria.
 
 ## Scope and intended users
 
@@ -38,11 +38,33 @@ incomplete, urgent, or high-risk.
 | **A. Appropriateness** | ACR Appropriateness Criteria / ASGE Appropriate Use Criteria / EPAGE (1–9 ordinal) | usually-appropriate (7–9) / may-be-appropriate (4–6) / usually-not-appropriate (1–3) |
 | **B. Cancer-pathway urgency** | NICE NG12 / DG56 suspected-cancer rules | routine / urgent / two-week-wait / emergency (+ target timeframe, 2WW eligibility + rationale) |
 | **C. Request completeness** | Mandatory-field checklist, indication + clinical question weighted highest | 0–100 % complete (+ missing fields) |
-| **D. Pre-procedure risk** | Glasgow-Blatchford (0–23) + Rockall (0–11) + BSG/ESGE anticoagulant stratification | low / moderate / high (+ anticoagulant action) |
+| **D. Pre-procedure risk** | Local bleeding points (0–13) and comorbidity points (0–9) + BSG/ESGE anticoagulant stratification | low / moderate / high (+ anticoagulant action) |
 
 An acute red-flag (active GI bleeding, haemodynamic instability) **auto-escalates**
 the triage tier to emergency regardless of the other axes. NICE NG12 / DG56
 two-week-wait criteria escalate the tier to two-week-wait.
+
+### Bleeding and comorbidity points
+
+The points are a local count. They are not the Glasgow-Blatchford or Rockall score, and
+the cut-offs are not validated. Neither published score can be worked out here, because
+the form does not ask for urea, sex-specific haemoglobin, pulse, blood pressure, melaena,
+syncope, or liver disease (Blatchford O. et al., *Lancet* 2000;356:1318–1321; Rockall T.A.
+et al., *Gut* 1996;38:316–321). To calculate Glasgow-Blatchford, use
+[`glasgow-blatchford-bleeding-score`](../glasgow-blatchford-bleeding-score/).
+
+| Finding | Bleeding points | Comorbidity points |
+| --- | --- | --- |
+| Haemoglobin below 100 / 120 / 130 g/L | 6 / 3 / 1 | – |
+| GI bleeding | 2 | 1 |
+| Anaemia | 1 | – |
+| Age over 55 | – | 1 |
+| Chronic kidney disease | 2 | 2 |
+| NYHA class III or IV | 2 | 2 |
+| ASA grade III / IV or V | – | 1 / 3 |
+
+High: 7 or more bleeding points, or 5 or more comorbidity points. Moderate: 3 or more, or
+2 or more. Otherwise low.
 
 ### Procedure / indication windows
 
@@ -125,8 +147,6 @@ endoscopy-test-request/
   including direct oral anticoagulants* (2021 update; low- vs high-risk
   procedures, DOAC / clopidogrel management).
   <https://www.bsg.org.uk/clinical-resource/updatet-endoscopy-in-patients>
-- Glasgow-Blatchford bleeding score (0–23) and pre-endoscopy Rockall score
-  (0–11) for upper-GI-bleed risk stratification.
 - ASA physical-status classification (I–V).
 - ACR Appropriateness Criteria / ASGE Appropriate Use Criteria (1–9 rating).
   <https://acsearch.acr.org/list>

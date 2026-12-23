@@ -269,6 +269,7 @@ CREATE TABLE microbiology_culture_test_request.microbiology_culture_test_request
     antibiotic_name VARCHAR(255) NOT NULL DEFAULT '',
     recent_travel BOOLEAN NOT NULL DEFAULT FALSE,
     immunocompromised BOOLEAN NOT NULL DEFAULT FALSE,
+    screen_complete BOOLEAN NOT NULL DEFAULT FALSE,
 
     -- Pre-analytical / specimen handling
     specimen_collected VARCHAR(5) NOT NULL DEFAULT ''
@@ -349,6 +350,8 @@ COMMENT ON COLUMN microbiology_culture_test_request.microbiology_culture_test_re
     'Whether the patient has relevant recent travel history.';
 COMMENT ON COLUMN microbiology_culture_test_request.microbiology_culture_test_request.immunocompromised IS
     'Whether the patient is immunocompromised.';
+COMMENT ON COLUMN microbiology_culture_test_request.microbiology_culture_test_request.screen_complete IS
+    'Every question behind the pre-analytical band was asked; unticked ones do not apply.';
 COMMENT ON COLUMN microbiology_culture_test_request.microbiology_culture_test_request.specimen_collected IS
     'Whether the specimen has already been collected: yes, no.';
 COMMENT ON COLUMN microbiology_culture_test_request.microbiology_culture_test_request.collection_datetime IS
@@ -465,7 +468,7 @@ CREATE TABLE microbiology_culture_test_request.microbiology_culture_test_request
 
     microbiology_culture_test_request_grade_id UUID NOT NULL
         REFERENCES microbiology_culture_test_request.microbiology_culture_test_request_grade(id) ON DELETE CASCADE,
-    rule_id VARCHAR(40) NOT NULL,
+    rule_id VARCHAR(80) NOT NULL,
     axis VARCHAR(20) NOT NULL DEFAULT ''
         CHECK (axis IN ('appropriateness', 'preanalytical', 'completeness', 'triage', '')),
     category VARCHAR(50) NOT NULL DEFAULT '',

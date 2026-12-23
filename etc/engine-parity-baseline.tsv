@@ -1,0 +1,5 @@
+# Forms whose HTML and Svelte engines are allowed to differ, or cannot be compared.
+# Read by bin/test-engine-parity. This list may only shrink. Columns: slug, status, reason.
+architecture-decision-record	not-comparable	The HTML front end has no scoring engine: it only counts the sections filled in.
+legal-requirements-privacy-notice	not-comparable	The HTML front end has no scoring engine: it is a notice with an acknowledgement.
+screening-program-privacy-notice	not-comparable	The HTML front end has no scoring engine: it is a notice with an acknowledgement.

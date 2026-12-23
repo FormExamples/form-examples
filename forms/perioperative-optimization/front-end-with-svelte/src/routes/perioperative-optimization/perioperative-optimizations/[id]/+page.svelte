@@ -29,7 +29,7 @@
 
   import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
   import { DOMAIN_LABELS } from '#lib/engine/domain-rules.js';
-  import { READINESS_LABELS, STATUS_LABELS } from '#lib/engine/labels.js';
+  import { readinessText, STATUS_LABELS } from '#lib/engine/labels.js';
   import { assessmentStore } from '#lib/stores/assessment.svelte.js';
 
   const id = $derived(page.params.id ?? 'new');
@@ -225,7 +225,7 @@
       </p>
 
       <p class="mt-2">
-        <strong>{READINESS_LABELS[result.finalReadiness]}</strong>
+        <strong>{readinessText(result.finalReadiness, result.provisional)}</strong>
       </p>
 
       {#if result.recommendedEarliestSurgeryDate}

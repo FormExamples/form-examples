@@ -21,7 +21,7 @@
     sampleAssessmentRows
       .map((r) => ({
         ...r,
-        // A review with no staging is "not classified" rather than a zone.
+        // A withheld zone has its own filter value.
         zoneDisplay: r.kdigoRiskZone ?? 'not-classified'
       }))
       .filter(
@@ -32,7 +32,7 @@
   );
 
   function zoneDisplayLabel(v: string): string {
-    return v === 'not-classified' ? 'Not classified' : kdigoRiskZoneLabel(v as never);
+    return v === 'not-classified' ? 'Incomplete' : kdigoRiskZoneLabel(v as never);
   }
 
   // SVAR DataGrid columns. G-stage, albuminuria stage, KDIGO risk zone, and
@@ -130,7 +130,7 @@
         <option value="moderate">Moderate risk</option>
         <option value="high">High risk</option>
         <option value="very-high">Very high risk</option>
-        <option value="not-classified">Not classified</option>
+        <option value="not-classified">Incomplete</option>
       </select>
     </label>
     <label class="text-sm">

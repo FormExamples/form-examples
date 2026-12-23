@@ -153,7 +153,11 @@ export interface AdditionalFlag {
 }
 
 export interface GradingResult {
-  aq10Score: number;
+  /** null until all ten items are answered. */
+  aq10Score: number | null;
+  /** Points from the answered items. */
+  minimumScore: number;
+  /** '' when withheld. */
   aq10Category: string;
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];

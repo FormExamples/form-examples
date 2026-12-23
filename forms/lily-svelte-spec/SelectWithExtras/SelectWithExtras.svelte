@@ -9,10 +9,10 @@
     //
     // Props:
     //   className — string, optional. CSS class name.
-    //   label — string, optional. Accessible label for the select via aria-label.
+    //   label — string, required. Accessible label for the select via aria-label.
     //   inputId — string, optional. Put on the inner control, so a <label for> (Field's inputId) names it; label is then
     //     optional, and an empty label renders no aria-label (tasks.md P85-T24).
-    //   value — string, bindable. Omit to use the native option selection.
+    //   value — string, default "". Currently selected value; bindable with bind:value.
     //   required — boolean, default false. Whether the select is required for form validation.
     //   disabled — boolean, default false. Whether the select is disabled.
     //   children — Snippet, required. <option> elements for the select.
@@ -64,18 +64,16 @@
     //   - HTML <select> element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select
     //   - WAI-ARIA Listbox Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/listbox/
 
-    import { untrack, type Snippet } from "svelte";
-    import { syncIsolatedReset } from "../Form/isolated-reset";
     import type { SvelteHTMLElements } from "svelte/elements";
-    import { compositeAria } from "../Field/composite-aria";
     import { warnMissingName } from "../dev-warning";
+    import type { Snippet } from "svelte";
 
     let {
         class: className = "",
         label = undefined,
         inputId = undefined,
         labelledBy = undefined,
-        value = $bindable(),
+        value = $bindable(""),
         required = false,
         disabled = false,
         children,
@@ -87,7 +85,7 @@
         label?: string;
         /** The id of the inner control, for a <label for> such as Field's (its inputId); a visible label then names it, and label is optional (tasks.md P85-T24). */
         inputId?: string;
-        /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby. Takes precedence over the forwarded name (tasks.md P85-T24). */
+        /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby: aria-labelledby passed through the rest props lands on the root, which names nothing a screen reader stops on (tasks.md P85-T24). */
         labelledBy?: string;
         /** Selected value. Bindable. */
         value?: string;
@@ -106,10 +104,6 @@
         "label" | "value" | "required" | "disabled" | "children" | "before" | "after"
     > = $props();
 
-    const aria = $derived(compositeAria(restProps, { label, inputId, labelledBy }));
-    // Leave the options' selected attributes alone when the consumer omits value.
-    const defaults = untrack(() => (value === undefined ? {} : { defaultValue: value }));
-
     $effect(() =>
         warnMissingName(
             "SelectWithExtras",
@@ -126,17 +120,15 @@
 <div
     class={["select-with-extras", className]}
     {...restProps}
-    {...aria.wrapper}
 >
     {#if before}
         {@render before()}
     {/if}
     <select
         id={inputId}
-        {...aria.control}
+        aria-labelledby={labelledBy}
+        aria-label={label || undefined}
         bind:value
-        {...defaults}
-        use:syncIsolatedReset={(input) => (value = input.value)}
         {required}
         {disabled}
     >

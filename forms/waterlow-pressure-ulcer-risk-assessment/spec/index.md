@@ -55,17 +55,27 @@ A single logical assessment record. Fields default to `''` (text/enum) or `null`
 | Field | Type | Category |
 | --- | --- | --- |
 | `buildWeightForHeight` | enum | average / above-average / obese / below-average |
-| `skinType` | enum | healthy / tissue-paper / dry / oedematous / clammy-pyrexial / discoloured / broken |
+| `skinType` | list of enum | healthy / tissue-paper / dry / oedematous / clammy-pyrexial / discoloured / broken |
 | `continence` | enum | complete-catheterized / incontinent-urine / incontinent-faeces / doubly-incontinent |
-| `mobility` | enum | fully-mobile / restless / apathetic / restricted / bedbound / chairbound |
+| `mobility` | list of enum | fully-mobile / restless / apathetic / restricted / bedbound / chairbound |
+
+**Malnutrition screening inputs** (`nutrition` section).
+
+| Field | Type |
+| --- | --- |
+| `recentWeightLoss` | no / yes / unsure |
+| `weightLossAmount` | 0-5-to-5-kg / 5-to-10-kg / 10-to-15-kg / over-15-kg / unsure (asked after "yes") |
+| `eatingPoorly` | no / yes |
+
+An empty list means unanswered.
 
 **Special-risk inputs.**
 
 | Field | Type | Group |
 | --- | --- | --- |
-| `tissueMalnutrition` | enum | none / smoking / anaemia / peripheral-vascular-disease / single-organ-failure / multiple-organ-failure / terminal-cachexia |
+| `tissueMalnutrition` | list of enum | none / smoking / anaemia / peripheral-vascular-disease / single-organ-failure / multiple-organ-failure / terminal-cachexia |
 | `neurologicalDeficit` | enum | none / mild / moderate / severe |
-| `majorSurgeryTrauma` | enum | none / orthopaedic-spinal / on-table-over-2h / on-table-over-6h |
+| `majorSurgeryTrauma` | list of enum | none / orthopaedic-spinal / on-table-over-2h / on-table-over-6h |
 | `medication` | enum | none / high-dose-steroids-cytotoxics-anti-inflammatory |
 | `existingPressureDamage` | enum | no / yes |
 
@@ -76,9 +86,14 @@ A single logical assessment record. Fields default to `''` (text/enum) or `null`
 
 ## 4. Grading algorithm
 
-Pure function, no I/O. Each core category maps its selected enum to points; the
-sex-and-age category adds `sexPoints + agePoints`; each special-risk group maps
-its highest applicable enum to points. All contributions are **summed**.
+Pure function, no I/O. Each category adds the points of its chosen options, and all
+contributions are **summed**.
+
+**Source.** The 2005 revision of the Waterlow card (J. Waterlow 1985, revised 2005),
+which states "ring scores in table, add total. More than 1 score/category can be
+used". A list field therefore adds every chosen option, except one that a larger
+option includes: `on-table-over-2h` with `on-table-over-6h`, and
+`single-organ-failure` with `multiple-organ-failure`.
 
 ```
 buildPoints        = { average:0, above-average:1, obese:2, below-average:3 }[buildWeightForHeight]
@@ -99,18 +114,29 @@ majorSurgeryTraumaPoints  = { none:0, orthopaedic-spinal:5, on-table-over-2h:5,
                               on-table-over-6h:8 }[majorSurgeryTrauma]
 medicationPoints          = { none:0, high-dose-steroids-cytotoxics-anti-inflammatory:4 }[medication]
 
-waterlowScore = buildPoints + skinPoints + sexPoints + agePoints + continencePoints
-              + mobilityPoints + tissueMalnutritionPoints + neurologicalDeficitPoints
-              + majorSurgeryTraumaPoints + medicationPoints
+nutritionPoints = { no:0, unsure:2, yes:{ 0-5-to-5-kg:1, 5-to-10-kg:2, 10-to-15-kg:3,
+                    over-15-kg:4, unsure:2 }[weightLossAmount] }[recentWeightLoss]
+                + { no:0, yes:1 }[eatingPoorly]
 
-riskBand = waterlowScore >= 20 ? 'very-high'
-         : waterlowScore >= 15 ? 'high'
-         : waterlowScore >= 10 ? 'at-risk'
+answeredPoints = buildPoints + skinPoints + sexPoints + agePoints + continencePoints
+               + mobilityPoints + nutritionPoints + tissueMalnutritionPoints + neurologicalDeficitPoints
+               + majorSurgeryTraumaPoints + medicationPoints
+waterlowScore  = answeredPoints if every category is answered, else null
+
+riskBand = answeredPoints >= 20 ? 'very-high'
+         : answeredPoints >= 15 ? 'high'
+         : answeredPoints >= 10 ? 'at-risk'
          :                       'low'
 ```
 
-- An unanswered enum defaults to `''`, contributing 0 points for that category
-  and raising a data-completeness flag; the total can then understate risk.
+- Every category is needed, including the four special-risk groups, which each have
+  a "None" option. While one is blank, `answeredPoints` is the lowest total still
+  possible: `low` is withheld (`riskBand` is `''`, shown as "Incomplete"), and a
+  higher band is given with `provisional` true, shown as "At least".
+- The card gives medication as "max of 4" without points for each drug. This form
+  scores 4 for any of them.
+- **Storage.** The four list fields are single-value columns in `sql/`, and there are
+  no columns for malnutrition screening yet.
 - `contributingCategories[]` lists each category that contributed > 0 points,
   with its label and point value, for display in the summary.
 
@@ -118,20 +144,24 @@ riskBand = waterlowScore >= 20 ? 'very-high'
 
 Emitted independently of the total, each with a priority:
 
-- **Very high risk** (high) — `waterlowScore >= 20`: institute high-specification
+The three score flags use `answeredPoints`, so they do not wait for a blank category.
+
+- **Very high risk** (high) — score `>= 20`: institute high-specification
   dynamic support surface, frequent repositioning, urgent tissue-viability review.
-- **High risk** (high) — `15 <= waterlowScore < 20`: alternating-pressure support
+- **High risk** (high) — score 15–19: alternating-pressure support
   surface, increased repositioning, tissue-viability referral.
-- **At risk** (medium) — `10 <= waterlowScore < 15`: pressure-redistributing foam
+- **At risk** (medium) — score 10–14: pressure-redistributing foam
   mattress and cushion, documented repositioning schedule.
 - **Existing pressure damage** (high) — `existingPressureDamage == 'yes'` or
   `skinType` is `discoloured` / `broken`: skin already compromised; grade and
   treat the ulcer, do not rely on prevention alone.
+- **Nutrition referral** (medium) — `nutritionPoints > 2`: refer for nutrition
+  assessment or intervention.
 - **Multiple special risk factors** (medium) — two or more of tissue
   malnutrition, neurological deficit, major surgery/trauma, medication contribute
   points: compounded risk; treat reversible factors.
-- **Incomplete assessment** (low) — any core category input missing: score may
-  understate risk; complete and re-score.
+- **Incomplete assessment** (low) — any scored category blank: names the
+  categories to complete.
 
 ## 6. Inputs and outputs
 
@@ -153,8 +183,12 @@ and time fields default to `null`.
   neurologicalDeficitPoints: number;
   majorSurgeryTraumaPoints: number;
   medicationPoints: number;
-  waterlowScore: number;
-  riskBand: 'low' | 'at-risk' | 'high' | 'very-high';
+  nutritionPoints: number;
+  answeredPoints: number;
+  waterlowScore: number | null;                // null while incomplete
+  riskBand: 'low' | 'at-risk' | 'high' | 'very-high' | '';
+  provisional: boolean;                        // the band is the lowest still possible
+  unansweredCategories: string[];
   contributingCategories: ContributingCategory[];
   flaggedIssues: FlaggedIssue[];
 }

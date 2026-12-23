@@ -94,6 +94,11 @@ any suicidal behaviour, and lethality:
 | **Moderate** | Ideation level **3**; **or** any suicidal behaviour more than 3 months ago / lifetime (not recent). | Timely mental-health / behavioural evaluation; safety planning; means-restriction counselling; increased monitoring and defined follow-up. |
 | **Low** | Ideation level **1 or 2** with no suicidal behaviour; **or** no ideation and no behaviour. | Supportive response; document; discuss with a clinician; provide crisis resources (e.g. helpline); routine follow-up and re-screen on change. |
 
+**Incomplete screens.** A screen with unanswered questions is never shown as Low:
+the tier is "Incomplete", or "At least: Moderate" when the answers already reach
+that tier. A High tier shows as soon as one answer justifies it. Following the
+published screener, Q3 to Q5 are not needed when Q2 is "no".
+
 Access to lethal means and recent preparatory acts raise the clinical concern
 within any tier and always generate a flagged issue. Non-suicidal self-injury is
 recorded and flagged but does not by itself set a suicidal-behaviour tier.

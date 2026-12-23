@@ -7,9 +7,9 @@ package form_examples.kinesiology_assessment;
 
 enum GradeRiskCategoryEnum {
   RISKCATEGORY_UNSPECIFIED = 0;
-  RISKCATEGORY_INCREASED_INJURY_RISK = 1;  // increased_injury_risk
-  RISKCATEGORY_MODERATE_RISK = 2;  // moderate_risk
-  RISKCATEGORY_LOW_RISK = 3;  // low_risk
+  RISKCATEGORY_LOW_RISK = 1;  // low-risk
+  RISKCATEGORY_MODERATE_RISK = 2;  // moderate-risk
+  RISKCATEGORY_AT_RISK = 3;  // at-risk
 }
 
 message Grade {

@@ -2,8 +2,8 @@ import { actRules } from './act-rules.js';
 
 // ACT (Asthma Control Test) grader. Pure functions: take an
 // `AssessmentData` object, return the total ACT score (5-25), the
-// `ControlLevel`, and the list of fired rules. Items the patient has not
-// answered are excluded from the total but tracked separately.
+// `ControlLevel`, and the list of fired rules. The total needs all five
+// answers. With any missing there is no total; see calculateACT.
 //
 // Control level cutoffs (ACT total score, 5-25):
 //   25         -> Well Controlled
@@ -33,13 +33,14 @@ function classifyACTScore(score) {
  * Friendly label for a ControlLevel.
  * @param {ControlLevel} level
  */
-function controlLevelLabel(level) {
+function controlLevelLabel(level, provisional = false) {
+  if (provisional) return `At best: ${controlLevelLabel(level)}`;
   switch (level) {
     case 'well-controlled': return 'Well Controlled';
     case 'well-controlled-but-could-be-better': return 'Well Controlled, Could Be Better';
     case 'not-well-controlled': return 'Not Well Controlled';
     case 'very-poorly-controlled': return 'Very Poorly Controlled';
-    default: return '';
+    default: return 'Incomplete';
   }
 }
 
@@ -57,44 +58,61 @@ function controlLevelClass(level) {
   }
 }
 
+/** The unanswered ACT questions, in order. */
+function unansweredActItems(data) {
+  return actRules.filter((rule) => rule.evaluate(data) === 0);
+}
+
 /**
- * Evaluate the 5-question Asthma Control Test against the supplied
- * assessment data and produce the total score plus per-question audit trail.
+ * Score the 5-question Asthma Control Test, with a per-question audit trail.
+ *
+ * A high score is good, so a blank question counts for nothing in a sum but could
+ * still be worth 5. With a question blank there is no total. The control level is
+ * shown only when even the best possible total is below 20; it is then marked
+ * provisional.
  *
  * @param {AssessmentData} data
- * @returns {{ actScore: number, controlLevel: ControlLevel, answeredCount: number, firedRules: FiredRule[] }}
+ * @returns {{ actScore: number | null, controlLevel: ControlLevel, provisional: boolean, answeredCount: number, firedRules: FiredRule[] }}
  */
 function calculateACT(data) {
   /** @type {FiredRule[]} */
   const firedRules = [];
-  let totalScore = 0;
-  let answeredCount = 0;
+  let total = 0;
 
   for (const rule of actRules) {
-    try {
-      const score = rule.evaluate(data);
-      if (score > 0) {
-        answeredCount++;
-        totalScore += score;
-        firedRules.push({
-          id: rule.id,
-          category: rule.category,
-          description: rule.description,
-          score
-        });
-      }
-    } catch (e) {
-      console.warn(`ACT rule ${rule.id} evaluation failed:`, e);
+    const score = rule.evaluate(data);
+    if (score > 0) {
+      total += score;
+      firedRules.push({
+        id: rule.id,
+        category: rule.category,
+        description: rule.description,
+        score
+      });
     }
   }
 
-  // If no questions answered, default to the maximum score (well-controlled)
-  // so that an empty submission classifies as well-controlled rather than
-  // very-poorly-controlled. Mirrors the SvelteKit reference engine.
-  const actScore = answeredCount === 0 ? 25 : totalScore;
-  const controlLevel = classifyACTScore(actScore);
+  const answeredCount = firedRules.length;
+  const unanswered = actRules.length - answeredCount;
+  if (unanswered === 0) {
+    return {
+      actScore: total,
+      controlLevel: classifyACTScore(total),
+      provisional: false,
+      answeredCount,
+      firedRules
+    };
+  }
 
-  return { actScore, controlLevel, answeredCount, firedRules };
+  const bestPossible = total + unanswered * 5;
+  const provisional = bestPossible < 20;
+  return {
+    actScore: null,
+    controlLevel: provisional ? classifyACTScore(bestPossible) : '',
+    provisional,
+    answeredCount,
+    firedRules
+  };
 }
 
-export { classifyACTScore, controlLevelLabel, controlLevelClass, calculateACT };
+export { classifyACTScore, controlLevelLabel, controlLevelClass, unansweredActItems, calculateACT };

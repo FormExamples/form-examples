@@ -13,8 +13,6 @@ CheckboxInput renders a single `<input type="checkbox">` element with no wrapper
 - Forwards `disabled`, `required`, `name`, `id`, `value` to the native input.
 - Spreads `restProps` onto the input.
 
-Resetting the form restores the initial `checked` value and updates `bind:checked`. Cancelling the reset keeps the current choice. Set `defaultChecked` to supply a different reset value.
-
 ## When to use it
 
 - When you need a bare checkbox and want to position your own visible label.
@@ -33,17 +31,17 @@ Bind the `checked` prop for reactivity. Provide `label` for accessibility. Wrap 
 
 ## Props
 
-| Prop           | Type      | Default                       | Description                                      |
-| -------------- | --------- | ----------------------------- | ------------------------------------------------ |
-| `class`        | `string`  | `""`                          | CSS class name appended to the base class.       |
-| `checked`      | `boolean` | `false` (bindable)            | Current checked state.                           |
-| `label`        | `string`  | optional with a visible label | `aria-label` for the checkbox.                   |
-| `disabled`     | `boolean` | `false`                       | Disables the checkbox.                           |
-| `required`     | `boolean` | `false`                       | Marks the checkbox as required.                  |
-| `name`         | `string`  | `undefined`                   | Form field name.                                 |
-| `id`           | `string`  | `undefined`                   | Element ID.                                      |
-| `value`        | `string`  | `undefined`                   | Value attribute for form submission.             |
-| `...restProps` | `unknown` | —                             | Additional attributes spread onto the `<input>`. |
+| Prop           | Type      | Default            | Description                                      |
+| -------------- | --------- | ------------------ | ------------------------------------------------ |
+| `class`        | `string`  | `""`               | CSS class name appended to the base class.       |
+| `checked`      | `boolean` | `false` (bindable) | Current checked state.                           |
+| `label`        | `string`  | required           | `aria-label` for the checkbox.                   |
+| `disabled`     | `boolean` | `false`            | Disables the checkbox.                           |
+| `required`     | `boolean` | `false`            | Marks the checkbox as required.                  |
+| `name`         | `string`  | `undefined`        | Form field name.                                 |
+| `id`           | `string`  | `undefined`        | Element ID.                                      |
+| `value`        | `string`  | `undefined`        | Value attribute for form submission.             |
+| `...restProps` | `unknown` | —                  | Additional attributes spread onto the `<input>`. |
 
 ## Usage
 

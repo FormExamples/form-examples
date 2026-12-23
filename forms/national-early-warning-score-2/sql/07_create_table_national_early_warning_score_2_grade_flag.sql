@@ -19,6 +19,14 @@ CREATE TABLE national_early_warning_score_2.national_early_warning_score_2_grade
             'deteriorating-trend',
             'out-of-scope-population',
             'incomplete-observation',
+            'red-score',
+            'aggregate-high',
+            'aggregate-medium',
+            'new-confusion',
+            'hypoxia',
+            'hypotension',
+            'on-oxygen',
+            'out-of-scope',
             'other',
             ''
         )),
@@ -51,7 +59,7 @@ COMMENT ON COLUMN national_early_warning_score_2.national_early_warning_score_2_
 COMMENT ON COLUMN national_early_warning_score_2.national_early_warning_score_2_grade_flag.flag_id IS
     'Stable flag identifier (e.g. F-SINGLE-PARAMETER-3-001).';
 COMMENT ON COLUMN national_early_warning_score_2.national_early_warning_score_2_grade_flag.category IS
-    'Flag category: high-score-escalate, single-parameter-3, deteriorating-trend, out-of-scope-population, incomplete-observation, or other.';
+    'Flag category: high-score-escalate, single-parameter-3, deteriorating-trend, out-of-scope-population, incomplete-observation, red-score, aggregate-high, aggregate-medium, new-confusion, hypoxia, hypotension, on-oxygen, out-of-scope, or other.';
 COMMENT ON COLUMN national_early_warning_score_2.national_early_warning_score_2_grade_flag.priority IS
     'Priority: low, medium, high.';
 COMMENT ON COLUMN national_early_warning_score_2.national_early_warning_score_2_grade_flag.description IS

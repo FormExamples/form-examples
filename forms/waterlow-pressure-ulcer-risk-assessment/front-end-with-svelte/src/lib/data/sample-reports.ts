@@ -17,7 +17,7 @@ export interface DashboardRow {
   patientName: string;
   assessedDate: string;
   careSetting: CareSetting;
-  waterlowScore: number;
+  waterlowScore: number | null;
   riskBand: RiskBand;
   existingDamage: boolean;
   flagCount: number;
@@ -36,14 +36,15 @@ function low(): AssessmentData {
   d.identification = { patientIdentifier: 'ACU-2041', ageBand: '14-49', sex: 'male' };
   d.core = {
     buildWeightForHeight: 'average',
-    skinType: 'healthy',
+    skinType: ['healthy'],
     continence: 'complete-catheterised',
-    mobility: 'fully-mobile'
+    mobility: ['fully-mobile']
   };
+  d.nutrition = { recentWeightLoss: 'no', weightLossAmount: '', eatingPoorly: 'no' };
   d.special = {
-    tissueMalnutrition: 'none',
+    tissueMalnutrition: ['none'],
     neurologicalDeficit: 'none',
-    majorSurgeryTrauma: 'none',
+    majorSurgeryTrauma: ['none'],
     medication: 'none',
     existingPressureDamage: 'no'
   };
@@ -64,14 +65,15 @@ function atRisk(): AssessmentData {
   d.identification = { patientIdentifier: 'CH-100482', ageBand: '65-74', sex: 'female' };
   d.core = {
     buildWeightForHeight: 'above-average',
-    skinType: 'dry',
+    skinType: ['dry'],
     continence: 'incontinent-urine',
-    mobility: 'restricted'
+    mobility: ['restricted']
   };
+  d.nutrition = { recentWeightLoss: 'no', weightLossAmount: '', eatingPoorly: 'no' };
   d.special = {
-    tissueMalnutrition: 'none',
+    tissueMalnutrition: ['none'],
     neurologicalDeficit: 'none',
-    majorSurgeryTrauma: 'none',
+    majorSurgeryTrauma: ['none'],
     medication: 'none',
     existingPressureDamage: 'no'
   };
@@ -92,14 +94,15 @@ function high(): AssessmentData {
   d.identification = { patientIdentifier: 'ACU-100517', ageBand: '75-80', sex: 'female' };
   d.core = {
     buildWeightForHeight: 'below-average',
-    skinType: 'discoloured',
+    skinType: ['discoloured'],
     continence: 'incontinent-faeces',
-    mobility: 'bedbound'
+    mobility: ['bedbound']
   };
+  d.nutrition = { recentWeightLoss: 'no', weightLossAmount: '', eatingPoorly: 'no' };
   d.special = {
-    tissueMalnutrition: 'none',
+    tissueMalnutrition: ['none'],
     neurologicalDeficit: 'none',
-    majorSurgeryTrauma: 'none',
+    majorSurgeryTrauma: ['none'],
     medication: 'none',
     existingPressureDamage: 'no'
   };
@@ -120,14 +123,15 @@ function veryHigh(): AssessmentData {
   d.identification = { patientIdentifier: 'HOS-77-2211', ageBand: '81-plus', sex: 'female' };
   d.core = {
     buildWeightForHeight: 'below-average', // 3
-    skinType: 'broken', // 3
+    skinType: ['broken'], // 3
     continence: 'doubly-incontinent', // 3
-    mobility: 'chairbound' // 5
+    mobility: ['chairbound'] // 5
   };
+  d.nutrition = { recentWeightLoss: 'no', weightLossAmount: '', eatingPoorly: 'no' };
   d.special = {
-    tissueMalnutrition: 'multiple-organ-failure', // 8
+    tissueMalnutrition: ['multiple-organ-failure'], // 8
     neurologicalDeficit: 'none',
-    majorSurgeryTrauma: 'none',
+    majorSurgeryTrauma: ['none'],
     medication: 'high-dose-steroids-cytotoxics-anti-inflammatory', // 4
     existingPressureDamage: 'yes'
   };

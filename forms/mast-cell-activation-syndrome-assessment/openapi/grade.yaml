@@ -315,9 +315,9 @@ components:
           format: uuid
           description: Foreign key to the parent assessment (unique, enforcing 1:1).
         total_symptom_score:
-          type: integer
+          type: [integer, 'null']
           format: int32
-          description: Total cumulative symptom severity score across all organ systems.
+          description: Total cumulative symptom severity score across all organ systems. Null while an answer it needs is missing.
         dermatological_score:
           type: integer
           format: int32
@@ -362,7 +362,6 @@ components:
         - created_at
         - updated_at
         - assessment_id
-        - total_symptom_score
         - dermatological_score
         - gastrointestinal_score
         - cardiovascular_score

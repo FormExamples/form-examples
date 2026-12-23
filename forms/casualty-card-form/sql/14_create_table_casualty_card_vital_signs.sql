@@ -28,7 +28,7 @@ CREATE TABLE casualty_card_form.casualty_card_vital_signs (
                             CHECK (blood_glucose IS NULL OR blood_glucose >= 0),
     -- Consciousness (AVPU scale, used in NEWS2)
     consciousness_level     TEXT NOT NULL DEFAULT ''
-                            CHECK (consciousness_level IN ('alert', 'verbal', 'pain', 'unresponsive', '')),
+                            CHECK (consciousness_level IN ('alert', 'confusion', 'verbal', 'pain', 'unresponsive', '')),
     -- Pupil assessment
     pupil_left_size         INTEGER
                             CHECK (pupil_left_size IS NULL OR (pupil_left_size >= 1 AND pupil_left_size <= 9)),
@@ -72,7 +72,7 @@ COMMENT ON COLUMN casualty_card_form.casualty_card_vital_signs.temperature IS
 COMMENT ON COLUMN casualty_card_form.casualty_card_vital_signs.blood_glucose IS
     'Blood glucose in mmol/L. NULL if not recorded.';
 COMMENT ON COLUMN casualty_card_form.casualty_card_vital_signs.consciousness_level IS
-    'AVPU consciousness level: alert, verbal, pain, unresponsive, or empty string if unanswered.';
+    'ACVPU consciousness level: alert, confusion (new), verbal, pain, unresponsive, or empty string if unanswered.';
 COMMENT ON COLUMN casualty_card_form.casualty_card_vital_signs.pupil_left_size IS
     'Left pupil size in mm (1-9). NULL if not recorded.';
 COMMENT ON COLUMN casualty_card_form.casualty_card_vital_signs.pupil_left_reactive IS

@@ -3,7 +3,13 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import { ipssScoreColor, calculateAge, qolLabel } from '#lib/engine/utils.js';
+  import {
+    calculateAge,
+    ipssCategoryColor,
+    ipssCategoryText,
+    ipssScoreText,
+    qolLabel
+  } from '#lib/engine/utils.js';
   import { Button } from '@lilydesignsystem/svelte-headless';
 
   const id = $derived(page.params.id ?? 'new');
@@ -67,9 +73,11 @@
 
   <main class="mx-16 px-4 py-6">
     <!-- IPSS score banner -->
-    <div class="mb-6 rounded-xl border-2 p-6 text-center {ipssScoreColor(result.ipssScore)}">
-      <div class="text-3xl font-bold">IPSS {result.ipssScore}/35</div>
-      <div class="mt-1 text-lg">{result.ipssCategory}</div>
+    <div class="mb-6 rounded-xl border-2 p-6 text-center {ipssCategoryColor(result.ipssCategory)}">
+      <div class="text-3xl font-bold">
+        IPSS: {ipssScoreText(result.ipssScore, result.answeredTotal)}
+      </div>
+      <div class="mt-1 text-lg">{ipssCategoryText(result.ipssCategory, result.provisional)}</div>
       {#if result.qolScore !== null}
         <div class="mt-2 text-sm">
           Quality of life: {qolLabel(result.qolScore)} ({result.qolScore}/6)

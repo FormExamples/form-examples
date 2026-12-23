@@ -5,11 +5,11 @@
   "flagsArgs": [
     "state"
   ],
-  "note": "calculateECOG evaluates ecog-rules.js and takes the MAX grade among fired rules (ECOG 0 default when none fire). detectAdditionalFlags is fully independent of the ECOG grade. No wall-clock reads in either function - all dates/values come from the recorded assessment data.",
+  "note": "calculateECOG returns the ECOG grade the clinician recorded (the higher when the two answers differ), or null when neither is answered. No other finding changes it. detectAdditionalFlags raises flags for the other findings. No wall-clock reads.",
   "personas": [
     {
       "name": "Fully active, complete response",
-      "description": "Self-reported ECOG 0, Stage I disease with no distant metastases, complete response on current treatment, no pain/fatigue/nausea, normal labs, Karnofsky 100, well-nourished, and no psychosocial distress. No rule fires (self-reported ECOG '0' has no matching rule, so the score comes entirely from the default), giving ECOG 0 with an empty audit trail and no flags.",
+      "description": "ECOG 0 recorded in both sections, Stage I disease, complete response, normal labs, Karnofsky 100 and no distress: ECOG 0 and no flags.",
       "state": {
         "demographics": {
           "firstName": "Elise",
@@ -110,13 +110,26 @@
       },
       "expected": {
         "ecogGrade": 0,
-        "firedRules": [],
+        "firedRules": [
+          {
+            "id": "PS-INITIAL",
+            "system": "Performance Status",
+            "description": "ECOG 0 recorded in the demographics section",
+            "grade": 0
+          },
+          {
+            "id": "PS-DETAILED",
+            "system": "Performance Status",
+            "description": "ECOG 0 recorded in the functional assessment section",
+            "grade": 0
+          }
+        ],
         "additionalFlags": []
       }
     },
     {
       "name": "Ambulatory with progressive disease and moderate anaemia",
-      "description": "Self-reported ECOG 2 (ambulatory, capable of self-care), Stage III colorectal cancer, progressive disease on the current regimen, moderate pain (NRS 5) and moderate fatigue, moderate anaemia (Hb 95), Karnofsky 70, and a distress score of 8. Six rules fire, the highest being the ECOG-2 self-report and the Stage III and moderate-anaemia rules all tied at grade 2, giving ECOG 2. Two medium flags fire: high distress score and progressive disease on current regimen.",
+      "description": "ECOG 2 recorded in both sections. Karnofsky 70 maps to about ECOG 1, one grade away, so it raises no flag. Three flags: distress score 8, progressive disease, and Hb 95.",
       "state": {
         "demographics": {
           "firstName": "Werner",
@@ -219,39 +232,15 @@
         "ecogGrade": 2,
         "firedRules": [
           {
-            "id": "PS-002",
+            "id": "PS-INITIAL",
             "system": "Performance Status",
-            "description": "Self-reported ECOG 2 - ambulatory, capable of self-care",
+            "description": "ECOG 2 recorded in the demographics section",
             "grade": 2
           },
           {
-            "id": "STG-001",
-            "system": "Cancer Stage",
-            "description": "Stage III cancer",
-            "grade": 2
-          },
-          {
-            "id": "TX-001",
-            "system": "Treatment",
-            "description": "Progressive disease on current treatment",
-            "grade": 2
-          },
-          {
-            "id": "SX-001",
-            "system": "Symptoms",
-            "description": "Moderate pain (NRS 4-6)",
-            "grade": 1
-          },
-          {
-            "id": "SX-004",
-            "system": "Symptoms",
-            "description": "Moderate fatigue",
-            "grade": 1
-          },
-          {
-            "id": "LAB-004",
-            "system": "Laboratory",
-            "description": "Moderate anaemia (Hb 80-100)",
+            "id": "PS-DETAILED",
+            "system": "Performance Status",
+            "description": "ECOG 2 recorded in the functional assessment section",
             "grade": 2
           }
         ],
@@ -267,13 +256,19 @@
             "category": "Treatment",
             "message": "Progressive disease on current regimen - consider treatment change or MDT discussion",
             "priority": "medium"
+          },
+          {
+            "id": "FLAG-ANAEMIA-002",
+            "category": "Haematological",
+            "message": "Anaemia (Hb 95 g/L)",
+            "priority": "low"
           }
         ]
       }
     },
     {
       "name": "Completely disabled, metastatic disease with cord compression risk",
-      "description": "Self-reported ECOG 4, Stage IV breast cancer with spinal metastases (M1), progressive disease, severe pain/fatigue/nausea/appetite loss and >10% weight loss, Grade 4 neuropathy/mucositis/hepatotoxicity, neutropenia/thrombocytopenia/anaemia present, severe neutropenia and anaemia and thrombocytopenia on labs, hypercalcaemia, elevated LDH, hypoalbuminaemia, renal and hepatic impairment, elevated INR, Karnofsky 20, malnourished with rapidly decreasing weight, severe anxiety and depression, a distress score of 9, and advance care planning documented. Twenty-nine rules fire; the highest are the self-reported ECOG-4 rule and the Karnofsky-<30 rule, both grade 4, giving ECOG 4. Fourteen flags fire: eight high (neutropenic fever risk, severe pain, poor performance status, active bleeding risk, cord compression risk, hypercalcaemia, severe organ toxicity, severe anaemia), five medium (high distress, progressive disease, severe weight loss, malnourished, elevated INR), one low (advance care planning documented).",
+      "description": "ECOG 4 recorded in both sections, with metastatic breast cancer, grade 4 toxicity and severe laboratory changes. The findings raise flags; the grade is the recorded one.",
       "state": {
         "demographics": {
           "firstName": "Yusuf",
@@ -376,178 +371,16 @@
         "ecogGrade": 4,
         "firedRules": [
           {
-            "id": "PS-004",
+            "id": "PS-INITIAL",
             "system": "Performance Status",
-            "description": "Self-reported ECOG 4 - completely disabled",
+            "description": "ECOG 4 recorded in the demographics section",
             "grade": 4
           },
           {
-            "id": "STG-002",
-            "system": "Cancer Stage",
-            "description": "Stage IV (metastatic) cancer",
-            "grade": 3
-          },
-          {
-            "id": "STG-003",
-            "system": "Cancer Stage",
-            "description": "Distant metastases present (M1)",
-            "grade": 3
-          },
-          {
-            "id": "TX-001",
-            "system": "Treatment",
-            "description": "Progressive disease on current treatment",
-            "grade": 2
-          },
-          {
-            "id": "SX-002",
-            "system": "Symptoms",
-            "description": "Severe pain (NRS 7-10)",
-            "grade": 2
-          },
-          {
-            "id": "SX-003",
-            "system": "Symptoms",
-            "description": "Severe fatigue",
-            "grade": 2
-          },
-          {
-            "id": "SX-005",
-            "system": "Symptoms",
-            "description": "Severe nausea",
-            "grade": 2
-          },
-          {
-            "id": "SX-006",
-            "system": "Symptoms",
-            "description": "Severely decreased appetite",
-            "grade": 2
-          },
-          {
-            "id": "SX-007",
-            "system": "Symptoms",
-            "description": "Significant weight loss (>10%)",
-            "grade": 3
-          },
-          {
-            "id": "SX-009",
-            "system": "Symptoms",
-            "description": "High ESAS score (>60)",
-            "grade": 2
-          },
-          {
-            "id": "SE-002",
-            "system": "Side Effects",
-            "description": "CTCAE Grade 4 neuropathy",
-            "grade": 3
-          },
-          {
-            "id": "SE-004",
-            "system": "Side Effects",
-            "description": "CTCAE Grade 4 mucositis",
-            "grade": 3
-          },
-          {
-            "id": "SE-005",
-            "system": "Side Effects",
-            "description": "CTCAE Grade 3-4 organ toxicity",
-            "grade": 3
-          },
-          {
-            "id": "SE-006",
-            "system": "Side Effects",
-            "description": "Neutropenia present",
-            "grade": 2
-          },
-          {
-            "id": "SE-007",
-            "system": "Side Effects",
-            "description": "Thrombocytopenia present",
-            "grade": 2
-          },
-          {
-            "id": "SE-008",
-            "system": "Side Effects",
-            "description": "Anaemia present",
-            "grade": 1
-          },
-          {
-            "id": "LAB-001",
-            "system": "Laboratory",
-            "description": "Severe neutropenia (ANC <0.5)",
-            "grade": 3
-          },
-          {
-            "id": "LAB-003",
-            "system": "Laboratory",
-            "description": "Severe anaemia (Hb <80)",
-            "grade": 3
-          },
-          {
-            "id": "LAB-005",
-            "system": "Laboratory",
-            "description": "Severe thrombocytopenia (platelets <50)",
-            "grade": 3
-          },
-          {
-            "id": "LAB-006",
-            "system": "Laboratory",
-            "description": "Hypercalcaemia (calcium >2.8)",
-            "grade": 2
-          },
-          {
-            "id": "LAB-007",
-            "system": "Laboratory",
-            "description": "Elevated LDH (>480 U/L)",
-            "grade": 1
-          },
-          {
-            "id": "LAB-008",
-            "system": "Laboratory",
-            "description": "Hypoalbuminaemia (albumin <25)",
-            "grade": 3
-          },
-          {
-            "id": "LAB-009",
-            "system": "Laboratory",
-            "description": "Renal impairment (creatinine >200)",
-            "grade": 2
-          },
-          {
-            "id": "LAB-010",
-            "system": "Laboratory",
-            "description": "Hepatic dysfunction (bilirubin >50)",
-            "grade": 2
-          },
-          {
-            "id": "FN-003",
-            "system": "Functional",
-            "description": "Karnofsky score <30",
+            "id": "PS-DETAILED",
+            "system": "Performance Status",
+            "description": "ECOG 4 recorded in the functional assessment section",
             "grade": 4
-          },
-          {
-            "id": "FN-004",
-            "system": "Nutritional",
-            "description": "Malnourished",
-            "grade": 2
-          },
-          {
-            "id": "FN-005",
-            "system": "Nutritional",
-            "description": "Rapidly decreasing weight",
-            "grade": 2
-          },
-          {
-            "id": "PSY-001",
-            "system": "Psychosocial",
-            "description": "Severe anxiety",
-            "grade": 1
-          },
-          {
-            "id": "PSY-002",
-            "system": "Psychosocial",
-            "description": "Severe depression",
-            "grade": 1
           }
         ],
         "additionalFlags": [
@@ -600,6 +433,24 @@
             "priority": "high"
           },
           {
+            "id": "FLAG-NEUROPATHY-001",
+            "category": "Side Effects",
+            "message": "CTCAE Grade 4 neuropathy - review dose and treatment",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-MUCOSITIS-001",
+            "category": "Side Effects",
+            "message": "CTCAE Grade 4 mucositis - review intake, pain and treatment",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-SKIN-001",
+            "category": "Side Effects",
+            "message": "CTCAE Grade 3 skin reaction - review treatment",
+            "priority": "high"
+          },
+          {
             "id": "FLAG-DISTRESS-001",
             "category": "Psychosocial",
             "message": "High distress score (9/10) - psycho-oncology referral recommended",
@@ -630,9 +481,473 @@
             "priority": "medium"
           },
           {
+            "id": "FLAG-FATIGUE-001",
+            "category": "Symptoms",
+            "message": "Severe fatigue - look for a treatable cause",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-NAUSEA-001",
+            "category": "Symptoms",
+            "message": "Severe nausea - review antiemetics and hydration",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-APPETITE-001",
+            "category": "Nutritional",
+            "message": "Severely decreased appetite - nutritional assessment",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-ESAS-001",
+            "category": "Symptoms",
+            "message": "High total ESAS score (75) - symptom control review",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-ALBUMIN-001",
+            "category": "Laboratory",
+            "message": "Low albumin (20 g/L)",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-RENAL-001",
+            "category": "Laboratory",
+            "message": "Raised creatinine (250 umol/L) - check drug doses",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-HEPATIC-001",
+            "category": "Laboratory",
+            "message": "Raised bilirubin (60 umol/L) - check drug doses",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-MOOD-001",
+            "category": "Psychosocial",
+            "message": "Severe anxiety or depression - assess mood and safety",
+            "priority": "medium"
+          },
+          {
             "id": "FLAG-ACP-001",
             "category": "Psychosocial",
             "message": "Advance care planning documented - review preferences",
+            "priority": "low"
+          },
+          {
+            "id": "FLAG-STAGE-001",
+            "category": "Cancer Stage",
+            "message": "Stage IV disease or distant metastases recorded",
+            "priority": "low"
+          },
+          {
+            "id": "FLAG-LDH-001",
+            "category": "Laboratory",
+            "message": "Raised LDH (600 U/L)",
+            "priority": "low"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Metastatic disease, still working: ECOG 1",
+      "description": "Oken et al. 1982: grade 1 is \"restricted in physically strenuous activity but ambulatory and able to carry out work of a light or sedentary nature, e.g. office work\". Stage IV disease does not change that. Karnofsky 80 fits ECOG 1. One low flag, for the stage.",
+      "state": {
+        "demographics": {
+          "firstName": "Grace",
+          "lastName": "Mensah",
+          "dateOfBirth": "1978-03-22",
+          "sex": "female",
+          "weight": 68,
+          "height": 170,
+          "ecogPerformanceStatus": "1"
+        },
+        "cancerDiagnosis": {
+          "cancerType": "breast",
+          "cancerTypeOther": "",
+          "primarySite": "Left breast",
+          "histology": "invasive-ductal-carcinoma",
+          "histologyOther": "",
+          "stageT": "1",
+          "stageN": "0",
+          "stageM": "1",
+          "overallStage": "IV",
+          "grade": "1",
+          "dateOfDiagnosis": "2026-05-10"
+        },
+        "treatmentHistory": {
+          "previousSurgery": "yes",
+          "surgeryDetails": "Lumpectomy with sentinel node biopsy",
+          "previousChemotherapy": "no",
+          "chemotherapyRegimens": "",
+          "previousRadiation": "no",
+          "radiationDetails": "",
+          "previousImmunotherapy": "no",
+          "immunotherapyDetails": "",
+          "previousTargetedTherapy": "no",
+          "targetedTherapyDetails": "",
+          "clinicalTrialParticipation": "no",
+          "clinicalTrialDetails": ""
+        },
+        "currentTreatment": {
+          "activeRegimen": "Adjuvant tamoxifen",
+          "cycleNumber": 1,
+          "lastTreatmentDate": "2026-08-15",
+          "responseAssessment": "stable-disease"
+        },
+        "symptomAssessment": {
+          "painNRS": 0,
+          "fatigue": "none",
+          "nausea": "none",
+          "appetite": "normal",
+          "weightChange": "stable",
+          "esasScore": 10
+        },
+        "sideEffects": {
+          "neuropathy": "0",
+          "neuropathyDetails": "",
+          "mucositis": "0",
+          "skinReactions": "0",
+          "skinReactionDetails": "",
+          "myelosuppression": "no",
+          "neutropenia": "no",
+          "thrombocytopenia": "no",
+          "anaemia": "no",
+          "organToxicityGrade": "0",
+          "organToxicityDetails": ""
+        },
+        "laboratoryResults": {
+          "wbc": 6,
+          "haemoglobin": 140,
+          "platelets": 250,
+          "neutrophils": 3.5,
+          "creatinine": 70,
+          "alt": 20,
+          "ast": 20,
+          "bilirubin": 10,
+          "albumin": 42,
+          "calcium": 2.3,
+          "ldh": 200,
+          "tumourMarker": "",
+          "tumourMarkerValue": "",
+          "inr": 1
+        },
+        "functionalNutritional": {
+          "ecogDetailed": "1",
+          "karnofskyScore": 80,
+          "nutritionalStatus": "well-nourished",
+          "weightTrajectory": "stable",
+          "dietaryIntake": "normal",
+          "nutritionalSupportRequired": "no"
+        },
+        "psychosocial": {
+          "distressThermometer": 1,
+          "anxiety": "none",
+          "depression": "none",
+          "copingAbility": "coping-well",
+          "supportSystem": "strong",
+          "advanceCarePlanning": "no",
+          "advanceCareDetails": ""
+        }
+      },
+      "expected": {
+        "ecogGrade": 1,
+        "firedRules": [
+          {
+            "id": "PS-INITIAL",
+            "system": "Performance Status",
+            "description": "ECOG 1 recorded in the demographics section",
+            "grade": 1
+          },
+          {
+            "id": "PS-DETAILED",
+            "system": "Performance Status",
+            "description": "ECOG 1 recorded in the functional assessment section",
+            "grade": 1
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-STAGE-001",
+            "category": "Cancer Stage",
+            "message": "Stage IV disease or distant metastases recorded",
+            "priority": "low"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Two ECOG grades disagree",
+      "description": "ECOG 1 in demographics and 3 in the functional section: the higher is used, with flags to check both and to check Karnofsky 90 (about ECOG 0).",
+      "state": {
+        "demographics": {
+          "firstName": "Pavel",
+          "lastName": "Horak",
+          "dateOfBirth": "1978-03-22",
+          "sex": "female",
+          "weight": 68,
+          "height": 170,
+          "ecogPerformanceStatus": "1"
+        },
+        "cancerDiagnosis": {
+          "cancerType": "breast",
+          "cancerTypeOther": "",
+          "primarySite": "Left breast",
+          "histology": "invasive-ductal-carcinoma",
+          "histologyOther": "",
+          "stageT": "1",
+          "stageN": "0",
+          "stageM": "0",
+          "overallStage": "I",
+          "grade": "1",
+          "dateOfDiagnosis": "2026-05-10"
+        },
+        "treatmentHistory": {
+          "previousSurgery": "yes",
+          "surgeryDetails": "Lumpectomy with sentinel node biopsy",
+          "previousChemotherapy": "no",
+          "chemotherapyRegimens": "",
+          "previousRadiation": "no",
+          "radiationDetails": "",
+          "previousImmunotherapy": "no",
+          "immunotherapyDetails": "",
+          "previousTargetedTherapy": "no",
+          "targetedTherapyDetails": "",
+          "clinicalTrialParticipation": "no",
+          "clinicalTrialDetails": ""
+        },
+        "currentTreatment": {
+          "activeRegimen": "Adjuvant tamoxifen",
+          "cycleNumber": 1,
+          "lastTreatmentDate": "2026-08-15",
+          "responseAssessment": "complete-response"
+        },
+        "symptomAssessment": {
+          "painNRS": 0,
+          "fatigue": "none",
+          "nausea": "none",
+          "appetite": "normal",
+          "weightChange": "stable",
+          "esasScore": 10
+        },
+        "sideEffects": {
+          "neuropathy": "0",
+          "neuropathyDetails": "",
+          "mucositis": "0",
+          "skinReactions": "0",
+          "skinReactionDetails": "",
+          "myelosuppression": "no",
+          "neutropenia": "no",
+          "thrombocytopenia": "no",
+          "anaemia": "no",
+          "organToxicityGrade": "0",
+          "organToxicityDetails": ""
+        },
+        "laboratoryResults": {
+          "wbc": 6,
+          "haemoglobin": 140,
+          "platelets": 250,
+          "neutrophils": 3.5,
+          "creatinine": 70,
+          "alt": 20,
+          "ast": 20,
+          "bilirubin": 10,
+          "albumin": 42,
+          "calcium": 2.3,
+          "ldh": 200,
+          "tumourMarker": "",
+          "tumourMarkerValue": "",
+          "inr": 1
+        },
+        "functionalNutritional": {
+          "ecogDetailed": "3",
+          "karnofskyScore": 90,
+          "nutritionalStatus": "well-nourished",
+          "weightTrajectory": "stable",
+          "dietaryIntake": "normal",
+          "nutritionalSupportRequired": "no"
+        },
+        "psychosocial": {
+          "distressThermometer": 1,
+          "anxiety": "none",
+          "depression": "none",
+          "copingAbility": "coping-well",
+          "supportSystem": "strong",
+          "advanceCarePlanning": "no",
+          "advanceCareDetails": ""
+        }
+      },
+      "expected": {
+        "ecogGrade": 3,
+        "firedRules": [
+          {
+            "id": "PS-INITIAL",
+            "system": "Performance Status",
+            "description": "ECOG 1 recorded in the demographics section",
+            "grade": 1
+          },
+          {
+            "id": "PS-DETAILED",
+            "system": "Performance Status",
+            "description": "ECOG 3 recorded in the functional assessment section",
+            "grade": 3
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-ECOG-001",
+            "category": "Performance Status",
+            "message": "ECOG 3 - poor performance status, review treatment goals",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-ECOG-002",
+            "category": "Performance Status",
+            "message": "Two different ECOG grades recorded (1 and 3) - the higher is shown, check both",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-ECOG-003",
+            "category": "Performance Status",
+            "message": "Karnofsky 90 does not fit ECOG 3 - check both",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Partly answered: ECOG not recorded",
+      "description": "Stage III disease, NRS 8 pain and Hb 95, but no ECOG grade. The grade stays blank; the severe pain flag does not wait for it.",
+      "state": {
+        "demographics": {
+          "firstName": "Lidia",
+          "lastName": "Costa",
+          "dateOfBirth": "1965-11-08",
+          "sex": "male",
+          "weight": 62,
+          "height": 165,
+          "ecogPerformanceStatus": ""
+        },
+        "cancerDiagnosis": {
+          "cancerType": "colorectal",
+          "cancerTypeOther": "",
+          "primarySite": "Sigmoid colon",
+          "histology": "adenocarcinoma",
+          "histologyOther": "",
+          "stageT": "3",
+          "stageN": "1",
+          "stageM": "0",
+          "overallStage": "III",
+          "grade": "2",
+          "dateOfDiagnosis": "2026-01-15"
+        },
+        "treatmentHistory": {
+          "previousSurgery": "yes",
+          "surgeryDetails": "Anterior resection",
+          "previousChemotherapy": "yes",
+          "chemotherapyRegimens": "FOLFOX",
+          "previousRadiation": "no",
+          "radiationDetails": "",
+          "previousImmunotherapy": "no",
+          "immunotherapyDetails": "",
+          "previousTargetedTherapy": "no",
+          "targetedTherapyDetails": "",
+          "clinicalTrialParticipation": "no",
+          "clinicalTrialDetails": ""
+        },
+        "currentTreatment": {
+          "activeRegimen": "FOLFIRI",
+          "cycleNumber": 4,
+          "lastTreatmentDate": "2026-08-20",
+          "responseAssessment": "progressive-disease"
+        },
+        "symptomAssessment": {
+          "painNRS": 8,
+          "fatigue": "moderate",
+          "nausea": "none",
+          "appetite": "decreased",
+          "weightChange": "losing-less-5",
+          "esasScore": 45
+        },
+        "sideEffects": {
+          "neuropathy": "0",
+          "neuropathyDetails": "",
+          "mucositis": "0",
+          "skinReactions": "0",
+          "skinReactionDetails": "",
+          "myelosuppression": "no",
+          "neutropenia": "no",
+          "thrombocytopenia": "no",
+          "anaemia": "no",
+          "organToxicityGrade": "0",
+          "organToxicityDetails": ""
+        },
+        "laboratoryResults": {
+          "wbc": 4.5,
+          "haemoglobin": 95,
+          "platelets": 180,
+          "neutrophils": 1.5,
+          "creatinine": 80,
+          "alt": 25,
+          "ast": 25,
+          "bilirubin": 12,
+          "albumin": 36,
+          "calcium": 2.5,
+          "ldh": 250,
+          "tumourMarker": "CEA",
+          "tumourMarkerValue": "18",
+          "inr": 1
+        },
+        "functionalNutritional": {
+          "ecogDetailed": "",
+          "karnofskyScore": null,
+          "nutritionalStatus": "at-risk",
+          "weightTrajectory": "decreasing-slowly",
+          "dietaryIntake": "reduced-mildly",
+          "nutritionalSupportRequired": "no"
+        },
+        "psychosocial": {
+          "distressThermometer": 8,
+          "anxiety": "mild",
+          "depression": "mild",
+          "copingAbility": "some-difficulty",
+          "supportSystem": "moderate",
+          "advanceCarePlanning": "no",
+          "advanceCareDetails": ""
+        }
+      },
+      "expected": {
+        "ecogGrade": null,
+        "firedRules": [],
+        "additionalFlags": [
+          {
+            "id": "FLAG-PAIN-001",
+            "category": "Symptoms",
+            "message": "Severe pain (NRS 8/10) - urgent pain management review",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete assessment",
+            "message": "ECOG Performance Status not recorded - a clinician must grade it. Other findings cannot replace it",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-DISTRESS-001",
+            "category": "Psychosocial",
+            "message": "High distress score (8/10) - psycho-oncology referral recommended",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-PD-001",
+            "category": "Treatment",
+            "message": "Progressive disease on current regimen - consider treatment change or MDT discussion",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-ANAEMIA-002",
+            "category": "Haematological",
+            "message": "Anaemia (Hb 95 g/L)",
             "priority": "low"
           }
         ]

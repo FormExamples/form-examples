@@ -1,6 +1,11 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
-import { severityLabel, scoreBandLabel, calculateAge } from '#lib/engine/utils.js';
+import {
+  overallSeverityDisplay,
+  severityLabel,
+  scoreBandLabel,
+  calculateAge
+} from '#lib/engine/utils.js';
 
 export function buildPdfDocument(
   data: AssessmentData,
@@ -29,7 +34,7 @@ export function buildPdfDocument(
     content: [
       // Title & overall severity
       {
-        text: `Overall: ${severityLabel(result.overallSeverity)}`,
+        text: `Overall: ${overallSeverityDisplay(result)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
@@ -106,7 +111,7 @@ export function buildPdfDocument(
               ul: result.additionalFlags.map((f) => ({
                 text: `[${f.priority.toUpperCase()}] ${f.category}: ${f.message}`,
                 color:
-                  f.priority === 'urgent' || f.priority === 'high'
+                  f.priority === 'high'
                     ? '#dc2626'
                     : f.priority === 'medium'
                       ? '#d97706'

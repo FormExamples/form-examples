@@ -150,7 +150,33 @@ describe('ABE assessment-group boundaries', () => {
     const d = createDefaultAssessment();
     d.symptoms.mmrcGrade = 1;
     d.exacerbations.exacerbationsLast12m = 0;
+    d.exacerbations.hospitalisationsLast12m = 0;
     expect(abeGroupOf(d)).toBe('A');
+  });
+
+  it('withholds an axis, and group A, until the answers it needs are recorded', () => {
+    const d = createDefaultAssessment();
+    expect(symptomBurdenOf(d)).toBe('');
+    expect(exacerbationRiskOf(d)).toBe('');
+    d.symptoms.mmrcGrade = 1;
+    d.exacerbations.exacerbationsLast12m = 0;
+    expect(symptomBurdenOf(d)).toBe('low');
+    expect(exacerbationRiskOf(d)).toBe('');
+    expect(abeGroupOf(d)).toBeNull();
+    const flag = gradeCopdReview(d).flags.find((f) => f.id === 'F-INCOMPLETE-REVIEW-001');
+    expect(flag?.description).toContain('Exacerbation history');
+  });
+
+  it('reports group B as provisional while the exacerbation counts are missing', () => {
+    const d = createDefaultAssessment();
+    d.symptoms.catScore = 22;
+    const r = gradeCopdReview(d);
+    expect(r.abeGroup).toBe('B');
+    expect(r.abeProvisional).toBe(true);
+    d.exacerbations.hospitalisationsLast12m = 1;
+    const e = gradeCopdReview(d);
+    expect(e.abeGroup).toBe('E');
+    expect(e.abeProvisional).toBe(false);
   });
 
   it('is B with high symptom burden and low exacerbation risk', () => {

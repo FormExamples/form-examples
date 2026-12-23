@@ -81,7 +81,7 @@ function bandClass(band) {
 function bandLabel(band) {
   if (band === 'stroke-likely') return 'Stroke likely';
   if (band === 'stroke-unlikely') return 'Stroke unlikely';
-  return 'N/A';
+  return 'Incomplete';
 }
 
 function settingLabel(setting) {

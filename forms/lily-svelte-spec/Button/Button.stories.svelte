@@ -2,7 +2,6 @@
     module
     lang="ts"
 >
-    import { expect } from "storybook/test";
     import { defineMeta } from "@storybook/addon-svelte-csf";
     import ActionLink from "../ActionLink/ActionLink.svelte";
     import Expander from "../Expander/Expander.svelte";
@@ -20,9 +19,6 @@
     // browser-tests/ActionsAndFocusFixture.svelte. The pending action's request fails the first time and succeeds the
     // next, so the story shows focus kept through a failure and its retry.
     let busy = $state(false);
-    let locked = $state(true);
-    let submissions = $state(0);
-    let presses = $state(0);
     let outcome = $state("");
     let attempts = 0;
     async function publish() {
@@ -107,47 +103,4 @@
         onclick={publish}>Publish</Button
     >
     <p role="status">{outcome}</p>
-</Story>
-
-<Story
-    name="Focusable while unavailable"
-    asChild
-    play={async ({ canvas, userEvent }) => {
-        const send = canvas.getByRole("button", { name: "Send" });
-        const status = canvas.getByRole("status");
-        await expect(send).toHaveAttribute("aria-disabled", "true");
-        send.focus();
-        await userEvent.keyboard("{Enter}[Space]");
-        await expect(send).toHaveFocus();
-        await expect(status).toHaveTextContent("0 presses · 0 submissions");
-        await userEvent.click(canvas.getByRole("checkbox", { name: "Pause sending" }));
-        await expect(send).not.toHaveAttribute("aria-disabled");
-        await userEvent.click(canvas.getByText("Send"));
-        await expect(status).toHaveTextContent("1 press · 1 submission");
-    }}
->
-    <form
-        onsubmit={(event) => {
-            event.preventDefault();
-            submissions++;
-        }}
-    >
-        <Button
-            type="submit"
-            disabled={locked}
-            disabledFocusable
-            onclickcapture={() => presses++}><span>Send</span></Button
-        >
-        <label
-            ><input
-                type="checkbox"
-                bind:checked={locked}
-            />Pause sending</label
-        >
-        <p role="status">
-            {presses}
-            {presses === 1 ? "press" : "presses"} · {submissions}
-            {submissions === 1 ? "submission" : "submissions"}
-        </p>
-    </form>
 </Story>

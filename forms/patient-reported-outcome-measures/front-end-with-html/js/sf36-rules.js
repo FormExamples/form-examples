@@ -106,10 +106,10 @@ function domainScore(data, items) {
   return sum / recoded.length;
 }
 
-function meanOrNull(values) {
-  const present = values.filter((v) => v !== null && v !== undefined);
-  if (present.length === 0) return null;
-  return present.reduce((a, b) => a + b, 0) / present.length;
+/** The mean of a summary's four domains; null unless all four have a score. */
+function summaryScore(domains) {
+  if (domains.some((v) => v === null)) return null;
+  return domains.reduce((a, b) => a + b, 0) / domains.length;
 }
 
 /**
@@ -129,8 +129,8 @@ function computeSf36(data) {
 
   return {
     pf, rp, bp, gh, vt, sf, re, mh,
-    pcsApprox: meanOrNull([pf, rp, bp, gh]),
-    mcsApprox: meanOrNull([vt, sf, re, mh])
+    pcsApprox: summaryScore([pf, rp, bp, gh]),
+    mcsApprox: summaryScore([vt, sf, re, mh])
   };
 }
 

@@ -1,6 +1,7 @@
 import type {
   AssessmentData,
   ClassificationRule,
+  EyeGrade,
   RetinopathyGrade,
   WorstEyeContext,
   WorstMaculopathy,
@@ -22,9 +23,23 @@ export const RETINOPATHY_SEVERITY: Record<RetinopathyGrade, number> = {
 };
 
 /**
+ * Whether one eye is graded: it has an R and an M grade, or it is marked
+ * ungradable.
+ */
+export function eyeComplete(eye: EyeGrade): boolean {
+  if (eye.ungradable === 'yes') return true;
+  return eye.retinopathy !== '' && eye.maculopathy !== '';
+}
+
+/** Whether both eyes are graded or marked ungradable. */
+export function gradingComplete(d: AssessmentData): boolean {
+  return eyeComplete(d.rightEye) && eyeComplete(d.leftEye);
+}
+
+/**
  * Worst retinopathy grade across both eyes by severity, ignoring unset ('')
  * grades and eyes marked ungradable (an ungradable eye does not contribute a
- * retinopathy grade). Defaults to 'R0' when neither eye has a graded value.
+ * retinopathy grade). '' when no eye has a grade.
  */
 export function worstRetinopathy(d: AssessmentData): WorstRetinopathy {
   const grades: RetinopathyGrade[] = [];
@@ -34,18 +49,22 @@ export function worstRetinopathy(d: AssessmentData): WorstRetinopathy {
   if (d.leftEye.ungradable !== 'yes' && d.leftEye.retinopathy !== '') {
     grades.push(d.leftEye.retinopathy);
   }
-  let worst: WorstRetinopathy = 'R0';
+  let worst: WorstRetinopathy = '';
   for (const g of grades) {
     if (RETINOPATHY_SEVERITY[g] > RETINOPATHY_SEVERITY[worst]) {
       worst = g as WorstRetinopathy;
     }
   }
-  return worst;
+  // R0 is reassuring, so it needs every eye graded or marked ungradable.
+  return worst === 'R0' && !gradingComplete(d) ? '' : worst;
 }
 
-/** Worst maculopathy grade across both eyes: M1 if either eye is M1, else M0. */
+/** Worst maculopathy grade across both eyes: M1 if either eye is M1, else M0 once
+ * every eye is graded or marked ungradable; '' until then. */
 export function worstMaculopathy(d: AssessmentData): WorstMaculopathy {
-  return d.rightEye.maculopathy === 'M1' || d.leftEye.maculopathy === 'M1' ? 'M1' : 'M0';
+  if (d.rightEye.maculopathy === 'M1' || d.leftEye.maculopathy === 'M1') return 'M1';
+  const graded = d.rightEye.maculopathy === 'M0' || d.leftEye.maculopathy === 'M0';
+  return graded && gradingComplete(d) ? 'M0' : '';
 }
 
 /** Whether either eye is marked ungradable (U = yes). */
@@ -72,7 +91,8 @@ export function deriveContext(d: AssessmentData): WorstEyeContext {
     worstRetinopathy: worstRetinopathy(d),
     worstMaculopathy: worstMaculopathy(d),
     anyUngradable: anyUngradable(d),
-    lowRiskEligible: lowRiskEligible(d)
+    lowRiskEligible: lowRiskEligible(d),
+    gradingComplete: gradingComplete(d)
   };
 }
 
@@ -152,7 +172,7 @@ export const classificationRules: ClassificationRule[] = [
     referral: 'none',
     intervalMonths: 12,
     description: 'Worst-eye retinopathy R1 (background) — routine 12-monthly digital screening.',
-    evaluate: (ctx) => ctx.worstRetinopathy === 'R1'
+    evaluate: (ctx) => ctx.gradingComplete && ctx.worstRetinopathy === 'R1'
   },
 
   // ─── 6. NO RETINOPATHY, LOW-RISK — 24-MONTH ROUTINE ────────────
@@ -165,7 +185,7 @@ export const classificationRules: ClassificationRule[] = [
     intervalMonths: 24,
     description:
       'Both eyes R0/M0 and the previous screen was also R0/M0 — routine 24-monthly (extended, low-risk) screening.',
-    evaluate: (ctx) => ctx.worstRetinopathy === 'R0' && ctx.lowRiskEligible
+    evaluate: (ctx) => ctx.gradingComplete && ctx.lowRiskEligible
   },
 
   // ─── 7. NO RETINOPATHY, NOT LOW-RISK — 12-MONTH ROUTINE ─────────
@@ -178,6 +198,6 @@ export const classificationRules: ClassificationRule[] = [
     intervalMonths: 12,
     description:
       'Worst-eye retinopathy R0 but not eligible for extended low-risk recall — routine 12-monthly digital screening.',
-    evaluate: () => true
+    evaluate: (ctx) => ctx.gradingComplete
   }
 ];

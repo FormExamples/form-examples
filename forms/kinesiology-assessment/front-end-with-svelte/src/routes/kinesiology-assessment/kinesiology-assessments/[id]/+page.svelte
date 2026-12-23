@@ -3,7 +3,7 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
-  import { calculateFMS } from '#lib/engine/fms-grader.js';
+  import { gradeFMS } from '#lib/engine/fms-grader.js';
   import { detectAdditionalFlags } from '#lib/engine/flagged-issues.js';
   import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
@@ -58,11 +58,8 @@
       document.querySelector('.error-summary')?.scrollIntoView({ behavior: 'smooth' });
       return;
     }
-    const { fmsScore, fmsCategoryLabel, firedRules } = calculateFMS(assessment.data);
     assessment.result = {
-      fmsScore,
-      fmsCategory: fmsCategoryLabel,
-      firedRules,
+      ...gradeFMS(assessment.data),
       additionalFlags: detectAdditionalFlags(assessment.data),
       timestamp: new Date().toISOString()
     };

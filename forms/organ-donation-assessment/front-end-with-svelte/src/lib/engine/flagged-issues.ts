@@ -1,4 +1,5 @@
 import type { AssessmentData, AdditionalFlag, InfectiousDiseaseScreening } from './types';
+import { unansweredDonorItems } from './donation-rules';
 import { calculateAge } from './utils';
 
 /**
@@ -465,6 +466,16 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       id: 'FLAG-EA-002',
       category: 'Eligibility',
       message: `Assessor recorded CONDITIONALLY SUITABLE: ${ea.eligibilityConditions || 'conditions not specified'}.`,
+      priority: 'medium'
+    });
+  }
+
+  const unanswered = unansweredDonorItems(data);
+  if (unanswered.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Completeness',
+      message: `Not yet answered: ${unanswered.join(', ')}. A suitable or low-risk result is not given until these are answered.`,
       priority: 'medium'
     });
   }

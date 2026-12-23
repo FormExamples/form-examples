@@ -13,6 +13,7 @@
       value === null || value === undefined || value === '' ? '' : template(value as T, row);
   import { sampleAssessmentRows } from '#lib/data/sample-reports.js';
   import { fluidStatusLabel } from '#lib/engine/utils.js';
+  import type { FluidStatus } from '#lib/engine/types.js';
 
   let statusFilter = $state('');
   let wardFilter = $state('');
@@ -23,7 +24,7 @@
   const rows = $derived(
     sampleAssessmentRows.filter(
       (r) =>
-        (statusFilter === '' || r.fluidStatus === statusFilter) &&
+        (statusFilter === '' || (r.fluidStatus || 'incomplete') === statusFilter) &&
         (wardFilter === '' || r.wardOrUnit === wardFilter)
     )
   );
@@ -78,7 +79,8 @@
       id: 'fluidStatus',
       header: 'Fluid status',
       sortable: true,
-      format: fmt((v: string) => fluidStatusLabel(v as never))
+      // Not through fmt(): an empty status is shown as Incomplete, not as missing.
+      format: (v: unknown) => fluidStatusLabel(v as FluidStatus)
     },
     { id: 'chartStartAt', header: 'Start', sortable: true }
   ];
@@ -117,6 +119,7 @@
         <option value="positive">Positive</option>
         <option value="negative">Negative</option>
         <option value="oliguria">Oliguria</option>
+        <option value="incomplete">Incomplete</option>
       </select>
     </label>
     <label class="text-sm">

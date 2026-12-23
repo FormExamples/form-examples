@@ -1,16 +1,18 @@
 <script lang="ts">
-  import { fmsScoreLabel, fmsScoreColor } from '#lib/engine/utils.js';
+  import { fmsCategoryText, riskBandColor } from '#lib/engine/utils.js';
+  import type { GradingResult } from '#lib/engine/types.js';
 
   let {
-    score
+    result
   }: {
-    score: number;
+    result: GradingResult;
   } = $props();
-
-  const colorClass = $derived(fmsScoreColor(score));
-  const label = $derived(fmsScoreLabel(score));
 </script>
 
-<span class="inline-block rounded-full border px-4 py-1.5 text-sm font-bold {colorClass}">
-  {label}
+<span
+  class="inline-block rounded-full border px-4 py-1.5 text-sm font-bold {riskBandColor(
+    result.riskBand
+  )}"
+>
+  {fmsCategoryText(result)}
 </span>

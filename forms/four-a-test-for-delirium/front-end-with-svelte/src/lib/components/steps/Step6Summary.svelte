@@ -1,7 +1,11 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateFourATGrade } from '#lib/engine/fourat-grader.js';
-  import { interpretationBandLabel, interpretationBandColor } from '#lib/engine/utils.js';
+  import {
+    scoreDisplay,
+    interpretationBandDisplay,
+    interpretationBandColor
+  } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -17,13 +21,13 @@
 
   <Field label="Live 4AT score">
     <span class="inline-flex items-center gap-3">
-      <strong class="text-lg text-base-content">{grade.totalScore} of 12</strong>
+      <strong class="text-lg text-base-content">{scoreDisplay(grade)}</strong>
       <span
         class="inline-block rounded-full border px-3 py-1 text-sm font-bold {interpretationBandColor(
           grade.interpretationBand
         )}"
       >
-        {interpretationBandLabel(grade.interpretationBand)}
+        {interpretationBandDisplay(grade)}
       </span>
     </span>
   </Field>

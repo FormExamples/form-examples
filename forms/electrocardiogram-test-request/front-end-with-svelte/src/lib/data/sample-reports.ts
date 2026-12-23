@@ -36,6 +36,8 @@ function routineRequest(): EcgRequest {
   d.triage.urgency = 'routine';
   d.triage.setting = 'community';
   d.triage.siteName = 'Headington Medical Practice';
+  d.symptoms.screenComplete = true;
+  d.symptoms.knownArrhythmia = 'none';
   return d;
 }
 
@@ -70,6 +72,7 @@ function emergencyAcsRequest(): EcgRequest {
   d.triage.urgency = 'emergency';
   d.triage.setting = 'emergency';
   d.triage.siteName = 'City General ED';
+  d.symptoms.screenComplete = true;
   return d;
 }
 
@@ -102,6 +105,8 @@ function urgentSyncopeRequest(): EcgRequest {
   d.triage.urgency = 'urgent';
   d.triage.setting = 'inpatient';
   d.triage.siteName = 'Acute Medical Unit';
+  d.symptoms.screenComplete = true;
+  d.symptoms.knownArrhythmia = 'none';
   return d;
 }
 
@@ -129,6 +134,7 @@ function inappropriateRequest(): EcgRequest {
   d.triage.urgency = 'routine';
   d.triage.setting = 'community';
   d.triage.siteName = 'Riverside Surgery';
+  d.symptoms.screenComplete = true;
   return d;
 }
 

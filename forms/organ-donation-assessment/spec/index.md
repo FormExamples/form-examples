@@ -16,7 +16,8 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 
 ## 3. Scoring system
 
-- **Instrument**: Donor Risk Index + Organ-Specific Suitability Scoring
+- **Instrument**: this form's own rule-based donor suitability grade. It is not the
+  published Donor Risk Index (Feng et al. 2006), which this form does not calculate
 - **Eligibility categories**:
   - Suitable: ideal donor, meets all criteria
   - Conditionally suitable: expanded criteria donor, acceptable with additional evaluation
@@ -26,6 +27,26 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
   - Moderate: expanded criteria, manageable risk factors
   - High: marginal organ function, significant comorbidities
   - Critical: contraindicated, absolute exclusion criteria present
+
+### Unanswered questions
+
+"Suitable" and "Low" say that a donor was checked, so they need every answer the
+rules read (see [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md)):
+donor type, date of birth, the nine medical-history questions, severe organ failure,
+eGFR, and the HIV, HBsAg, anti-HBc, hepatitis C, HTLV, syphilis, tuberculosis and
+recent-infection results. A living donor also needs BMI, ABO, crossmatch and antibody
+results, ASA grade, Mallampati score, anaesthetic history, and the capacity, coercion,
+willingness, ambivalence, understanding, consent and Human Tissue Act answers. A test
+that is `pending` counts as unanswered. The other organ measurements (ALT, HbA1c,
+ejection fraction, PaO2/FiO2) are needed only for some organs, so they are not required.
+
+- While an answer is missing, "Suitable" and "Low" are withheld: `suggestedEligibility`
+  and `riskLevel` are `''`, shown as "Incomplete".
+- A worse result shows at once, with `provisional: true`, as "At best Conditionally
+  Suitable" and "At least High Risk". "Unsuitable" and "Critical" cannot get worse, so
+  they are not provisional.
+- An assessor's own recorded decision is still shown as the eligibility.
+- `FLAG-INCOMPLETE-001` (medium) names the unanswered questions.
 
 ## 4. Inputs and outputs
 

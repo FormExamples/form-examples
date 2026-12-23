@@ -89,7 +89,7 @@ function bandLabel(band) {
     case 'high': return 'High';
     case 'moderate': return 'Moderate';
     case 'low': return 'Low';
-    default: return 'N/A';
+    default: return 'Incomplete';
   }
 }
 

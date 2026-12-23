@@ -23,7 +23,7 @@ export function progressLabel(classification: ProgressClassification): string {
     case 'actionLineCrossed':
       return 'Action line crossed';
     default:
-      return '';
+      return 'Incomplete';
   }
 }
 

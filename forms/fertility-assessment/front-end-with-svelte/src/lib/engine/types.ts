@@ -5,7 +5,7 @@
 export type YesNo = 'yes' | 'no' | '';
 export type Sex = 'female' | 'male' | 'other' | '';
 export type CycleRegularity = 'regular' | 'irregular' | 'absent' | '';
-export type ConcernLevel = 'low' | 'moderate' | 'high';
+export type ConcernLevel = 'low' | 'moderate' | 'high' | '';
 export type TobaccoStatus = 'never' | 'former' | 'current' | '';
 export type AlcoholLevel = 'none' | 'low' | 'moderate' | 'heavy' | '';
 export type CaffeineLevel = 'low' | 'moderate' | 'high' | '';
@@ -175,7 +175,7 @@ export interface AssessmentData {
 // Fertility grading types
 // ──────────────────────────────────────────────
 
-export type FlagPriority = 'urgent' | 'high' | 'medium' | 'low';
+export type FlagPriority = 'critical' | 'high' | 'medium' | 'low';
 
 export interface FertilityRule {
   id: string;
@@ -200,8 +200,13 @@ export interface AdditionalFlag {
 }
 
 export interface GradingResult {
-  concernScore: number;
+  /** Sum of the fired rule weights; null while a needed answer is missing. */
+  concernScore: number | null;
+  /** The score so far; a missing answer can only add to it. */
+  minimumScore: number;
   concernLevel: ConcernLevel;
+  /** True while a missing answer could still raise the concern level. */
+  provisional: boolean;
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
   timestamp: string;

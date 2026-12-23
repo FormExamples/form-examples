@@ -56,7 +56,7 @@
   const documentedCount = $derived(
     result ? result.componentStatuses.filter((c) => c.documented).length : 0
   );
-  const notClassified = $derived(result ? result.controlStatus.primarySource === 'none' : true);
+  const notClassified = $derived(result ? result.controlStatus.controlClass === '' : true);
 </script>
 
 {#if result}
@@ -88,11 +88,11 @@
           : controlStatusColor(result.controlStatus.controlClass)}"
       >
         <div class="text-3xl font-bold">
-          {notClassified ? 'Not classified' : controlStatusLabel(result.controlStatus.controlClass)}
+          {notClassified ? 'Incomplete' : controlStatusLabel(result.controlStatus.controlClass)}
         </div>
         <div class="mt-2 text-sm font-semibold">
           {#if notClassified}
-            No blood-pressure reading recorded
+            Items missing: see the incomplete flag
           {:else}
             Primary reading: {primarySourceLabel(result.controlStatus.primarySource)}
           {/if}
@@ -143,17 +143,17 @@
       <h2 class="mb-2 text-lg font-bold text-base-content">Interpretation</h2>
       <p class="text-sm text-base-content/80">
         {#if notClassified}
-          No blood-pressure reading was recorded, so control cannot be classified. Record a clinic
-          or home/ambulatory reading to complete the review.
+          Control cannot be classified: a blood pressure value, or an answer that sets the target,
+          is missing. Record the items listed in the incomplete flag.
         {:else if result.controlStatus.controlClass === 'severe-uncontrolled'}
           Clinic blood pressure is <strong>180/120 mmHg or above</strong>. Arrange
           <strong>same-day</strong> clinical assessment for accelerated hypertension and target-organ
           damage.
         {:else if result.controlStatus.controlClass === 'uncontrolled'}
-          Blood pressure is <strong>above the applicable target</strong>. Review adherence and step
-          up antihypertensive medication per NICE NG136.
+          Blood pressure is <strong>at or above the applicable target</strong>. Review adherence and
+          step up antihypertensive medication per NICE NG136.
         {:else}
-          Blood pressure is <strong>at or below the applicable target</strong>. Continue current
+          Blood pressure is <strong>below the applicable target</strong>. Continue current
           management and routine recall.
         {/if}
         {#if result.reviewStatus === 'complete'}

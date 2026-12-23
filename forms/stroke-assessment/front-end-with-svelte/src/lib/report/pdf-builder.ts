@@ -1,6 +1,6 @@
 import type { Content, TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
-import { calculateAge } from '#lib/engine/utils.js';
+import { calculateAge, nihssCategoryText, nihssScoreText, timesText } from '#lib/engine/utils.js';
 
 export function buildPdfDocument(
   data: AssessmentData,
@@ -29,17 +29,27 @@ export function buildPdfDocument(
     content: [
       // Title & NIHSS Score
       {
-        text: `NIHSS Score: ${result.nihssScore}/42`,
+        text: `NIHSS Score: ${nihssScoreText(result)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: result.nihssCategory,
+        text: nihssCategoryText(result),
         fontSize: 14,
         alignment: 'center',
         color: '#4b5563',
+        margin: [0, 0, 0, 4]
+      },
+      {
+        text: [
+          timesText(data.symptomOnset),
+          result.complete ? '' : `Not scored: ${result.missingItems.join(', ')}.`
+        ]
+          .filter(Boolean)
+          .join(' '),
+        alignment: 'center',
         margin: [0, 0, 0, 20]
       },
 
@@ -138,7 +148,7 @@ export function buildPdfDocument(
           `Atrial Fibrillation: ${data.riskFactors.atrialFibrillation || 'N/A'}`,
           `Previous Stroke: ${data.riskFactors.previousStroke || 'N/A'}`,
           `Smoking: ${data.riskFactors.smoking || 'N/A'}`,
-          `Hyperlipidemia: ${data.riskFactors.hyperlipidemia || 'N/A'}`,
+          `Hyperlipidaemia: ${data.riskFactors.hyperlipidemia || 'N/A'}`,
           `Family History: ${data.riskFactors.familyHistory || 'N/A'}`
         ],
         margin: [0, 0, 0, 16] as [number, number, number, number]

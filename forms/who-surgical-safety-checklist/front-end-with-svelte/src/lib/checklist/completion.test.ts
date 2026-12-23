@@ -129,6 +129,13 @@ describe('computeStatus lifecycle', () => {
     expect(computeStatus(c)).toBe('not-started');
   });
 
+  it('a signed-off Sign Out does not hide a missed Time Out', () => {
+    const c = createEmptyChecklist();
+    fullySignIn(c);
+    fullySignOut(c);
+    expect(computeStatus(c)).toBe('sign-in-complete');
+  });
+
   it('abandoned overrides phase completion when abandoned_reason is set', () => {
     const c = createEmptyChecklist();
     fullySignIn(c);

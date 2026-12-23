@@ -24,10 +24,11 @@ export type CareSetting =
   | '';
 export type Sex = 'female' | 'male' | 'intersex' | 'unknown' | '';
 export type YesNo = 'yes' | 'no' | '';
-export type RiskBand = 'low' | 'intermediate' | 'high';
+/** '' while a low band is withheld because criteria are missing. */
+export type RiskBand = 'low' | 'intermediate' | 'high' | '';
 export type OverrideBand = 'low' | 'intermediate' | 'high' | '';
 export type ScoreVariant = 'curb-65' | 'crb-65';
-export type Disposition = 'home-outpatient' | 'short-stay-supervised' | 'hospital-admission';
+export type Disposition = 'home-outpatient' | 'short-stay-supervised' | 'hospital-admission' | '';
 export type Priority = 'high' | 'medium' | 'low';
 
 /** Step 1 — assessment context. */
@@ -150,18 +151,22 @@ export interface Curb65Rule {
 
 /** The full grading result for one assessment. */
 export interface GradingResult {
-  confusionScore: 0 | 1;
-  ureaScore: 0 | 1;
-  respiratoryRateScore: 0 | 1;
-  bloodPressureScore: 0 | 1;
-  ageScore: 0 | 1;
-  curb65Score: 0 | 1 | 2 | 3 | 4 | 5;
+  /** Each point is null when the criterion is not recorded, or not part of the score. */
+  confusionScore: 0 | 1 | null;
+  ureaScore: 0 | 1 | null;
+  respiratoryRateScore: 0 | 1 | null;
+  bloodPressureScore: 0 | 1 | null;
+  ageScore: 0 | 1 | null;
+  curb65Score: 0 | 1 | 2 | 3 | 4 | 5 | null;
   crb65Score: 0 | 1 | 2 | 3 | 4 | null;
-  totalScore: number;
+  /** null while the band is withheld; a lower bound when `complete` is false. */
+  totalScore: number | null;
   scoreVariant: ScoreVariant;
   riskBand: RiskBand;
   recommendedDisposition: Disposition;
   recommendedSetting: string;
+  /** False while a criterion of the chosen score variant is not recorded. */
+  complete: boolean;
   criteria: {
     confusion: boolean;
     urea: boolean;

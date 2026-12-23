@@ -1,6 +1,6 @@
 import { detectFlaggedIssues } from './flags.js';
 import { calculateCageGrade } from './grader.js';
-import { emptyAssessment, priorityLabel, resultBandClass, resultBandLabel } from './types.js';
+import { emptyAssessment, priorityLabel, resultBandClass, resultBandDisplay, scoreDisplay } from './types.js';
 
 // CAGE Alcohol Questionnaire — screening wizard (vanilla JavaScript, no build).
 //
@@ -530,6 +530,7 @@ function renderPointReadout(criterion) {
     : criterion === 'annoyed' ? grade.annoyedPoint
     : criterion === 'guilty' ? grade.guiltyPoint
     : grade.eyeOpenerPoint;
+  if (point === null) return '<span class="muted">Not answered</span>';
   const cls = point === 1 ? 'warn' : 'ok';
   const note = point === 1 ? '(positive)' : '(negative)';
   return `<strong class="${cls}">${point} point</strong> <span class="muted">${note}</span>`;
@@ -539,8 +540,8 @@ function renderPointReadout(criterion) {
 function renderLiveScore() {
   const grade = calculateCageGrade(state);
   const badge =
-    `<span class="risk-badge ${resultBandClass(grade.resultBand)}">${esc(resultBandLabel(grade.resultBand))}</span>`;
-  return `<strong>${grade.cageScore} of 4</strong> ${badge}`;
+    `<span class="risk-badge ${resultBandClass(grade.resultBand)}">${esc(resultBandDisplay(grade))}</span>`;
+  return `<strong>${esc(scoreDisplay(grade))}</strong> ${badge}`;
 }
 
 function refreshLiveScore() {
@@ -650,7 +651,7 @@ function renderReport() {
 
   const {
     cutDownPoint, annoyedPoint, guiltyPoint, eyeOpenerPoint,
-    cageScore, resultBand, flaggedIssues, timestamp
+    resultBand, provisional, flaggedIssues, timestamp
   } = lastResult;
 
   const { cutDown, annoyed, guilty, eyeOpener } = state.criteria;
@@ -664,7 +665,7 @@ function renderReport() {
     <tr>
       <th scope="row">${esc(name)}</th>
       <td>${esc(yesNoLabel(value))}</td>
-      <td class="num"><span class="grade-pill">${point} point</span></td>
+      <td class="num"><span class="grade-pill">${point === null ? 'Not answered' : `${point} point`}</span></td>
     </tr>
   `).join('');
 
@@ -682,8 +683,12 @@ function renderReport() {
       </ul>
     `;
 
-  const recommendation = resultBand === 'positive'
-    ? `<p>This is a <strong>positive CAGE screen</strong> (score ${cageScore} of 4). It is clinically significant and suggests problematic use or dependence: undertake a fuller assessment of consumption, dependence, and harm, and consider a brief intervention or referral. A positive screen is a prompt for further assessment, not a diagnosis.</p>`
+  const recommendation = resultBand === ''
+    ? '<p>This screen is <strong>incomplete</strong>, so no result is given. Answer the missing item(s) and re-score; do not reassure the patient on this result.</p>'
+    : provisional
+    ? '<p>One item is positive so far and the screen is <strong>incomplete</strong>. One more "yes" makes it a positive screen. Answer the missing item(s) and re-score, and inquire further into drinking patterns.</p>'
+    : resultBand === 'positive'
+    ? `<p>This is a <strong>positive CAGE screen</strong> (score ${scoreDisplay(lastResult).toLowerCase()}). It is clinically significant and suggests problematic use or dependence: undertake a fuller assessment of consumption, dependence, and harm, and consider a brief intervention or referral. A positive screen is a prompt for further assessment, not a diagnosis.</p>`
     : resultBand === 'low'
     ? `<p>This is a <strong>sub-threshold result</strong> (score 1 of 4). It is below the standard cut-off of 2 but warrants further inquiry into drinking patterns. Consider a consumption-focused tool such as AUDIT-C for earlier at-risk detection.</p>`
     : `<p>This is a <strong>negative CAGE screen</strong> (score 0 of 4). Provide brief advice as appropriate. A zero does not exclude hazardous or harmful drinking — consider AUDIT-C where earlier risk detection is the goal.</p>`;
@@ -698,9 +703,9 @@ function renderReport() {
       <div class="risk-banner ${resultBandClass(resultBand)}">
         <div>
           <span class="risk-banner-label">CAGE score</span>
-          <span class="risk-banner-value">${cageScore} of 4</span>
+          <span class="risk-banner-value">${esc(scoreDisplay(lastResult))}</span>
         </div>
-        <span class="risk-badge ${resultBandClass(resultBand)}">${esc(resultBandLabel(resultBand))}</span>
+        <span class="risk-badge ${resultBandClass(resultBand)}">${esc(resultBandDisplay(lastResult))}</span>
       </div>
 
       <h3>Criteria</h3>
@@ -735,14 +740,17 @@ function submitForm() {
   const _errors = validateForm();
   if (_errors.length > 0) return;
   const grade = calculateCageGrade(state);
-  const flaggedIssues = detectFlaggedIssues(state, grade.cageScore);
+  const flaggedIssues = detectFlaggedIssues(state, grade.minimumScore);
   lastResult = {
     cutDownPoint: grade.cutDownPoint,
     annoyedPoint: grade.annoyedPoint,
     guiltyPoint: grade.guiltyPoint,
     eyeOpenerPoint: grade.eyeOpenerPoint,
     cageScore: grade.cageScore,
+    minimumScore: grade.minimumScore,
     resultBand: grade.resultBand,
+    provisional: grade.provisional,
+    thresholdMet: grade.thresholdMet,
     firedCriteria: grade.firedCriteria,
     flaggedIssues,
     timestamp: new Date().toISOString()

@@ -28,13 +28,32 @@ Primary reference:
   scoring system for BRCA1 and BRCA2 testing.* J Med Genet. 2009;46(12):811–
   817. DOI: <https://doi.org/10.1136/jmg.2009.067850>
 
-The Manchester score sums per-cancer points by age at diagnosis and by
-BRCA1 vs BRCA2 cancer profile. Total scores ≥ 15 for either BRCA1 or
-BRCA2 traditionally indicated the threshold for diagnostic testing in the
-NHS.
+The Manchester score adds points for each cancer in the family, by type and age at
+diagnosis. The original system gives separate BRCA1 and BRCA2 points; the form uses
+their sum, the combined score. A combined score of 15 is the usual testing threshold,
+equal to a chance of about 10% of finding a variant, and 20 equals about 20% (Evans et
+al., 2017, <https://doi.org/10.1136/jmedgenet-2017-104584>). The points, as reproduced
+by the [US Preventive Services Task Force
+review](https://www.ncbi.nlm.nih.gov/books/NBK545866/table/appc.tab2/), are:
 
-The form captures all per-relative cancer ages and types and computes the
-score; it does **not** make a testing decision, which remains a Clinical
+| Cancer | Age | BRCA1 | BRCA2 | Combined | Asked in the form |
+| ------ | --- | ----- | ----- | -------- | ----------------- |
+| Female breast | under 30 | 6 | 5 | 11 | yes |
+| Female breast | 30-39 | 4 | 4 | 8 | yes |
+| Female breast | 40-49 | 3 | 3 | 6 | yes |
+| Female breast | 50-59 | 2 | 2 | 4 | no |
+| Female breast | 60 or over | 1 | 1 | 2 | no |
+| Male breast | under 60 | 5 | 8 | 13 | yes, without the age: 10 points are used |
+| Male breast | 60 or over | 5 | 5 | 10 | yes, without the age |
+| Ovarian | under 60 | 8 | 5 | 13 | yes |
+| Ovarian | 60 or over | 5 | 5 | 10 | no |
+| Pancreatic | any | 0 | 1 | 1 | under 60 only |
+| Prostate | under 60 | 0 | 2 | 2 | yes |
+| Prostate | 60 or over | 0 | 1 | 1 | no |
+
+The form's score is therefore a lower bound of the published score, and the reports say
+so. It also adds both sides of the family and makes no pathology adjustment, whereas the
+published system scores one lineage at a time. The form does **not** make a testing decision, which remains a Clinical
 Genetics responsibility per NICE CG164 and the NHS National Genomic Test
 Directory.
 

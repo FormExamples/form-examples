@@ -91,6 +91,8 @@ components:
               type: string
             acuityOverridden:
               type: boolean
+            acuityProvisional:
+              type: boolean
             componentStatuses:
               type: array
               items:

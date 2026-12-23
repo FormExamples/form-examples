@@ -7,7 +7,7 @@
 /**
  * @typedef {'male' | 'female' | 'other' | ''} Sex
  * @typedef {'yes' | 'no' | ''} YesNo
- * @typedef {'mild' | 'moderate' | 'severe' | 'critical'} Severity
+ * @typedef {'mild' | 'moderate' | 'severe' | 'critical' | ''} Severity
  *
  * @typedef {'none' | 'mild' | 'moderate' | 'severe' | ''} CognitiveImpairment
  * @typedef {'normal' | 'mild' | 'moderate' | 'severe' | ''} DementiaStage
@@ -44,10 +44,11 @@
  */
 
 /**
- * Map of NPI domain key -> { frequency: 0..4, severity: 0..3 }.
- * 0 means unanswered. The product of frequency and severity yields the
- * domain score (0-12).
+ * One NPI domain: the screening answer, then frequency 1..4 and severity 1..3
+ * when the symptom is present (0 = unanswered). The domain score is their
+ * product, or 0 when the symptom is not present.
  * @typedef {Object} NPIDomainScore
+ * @property {YesNo} present
  * @property {number} frequency
  * @property {number} severity
  */
@@ -189,12 +190,24 @@
  */
 
 /**
+ * @typedef {Object} NPIDomainResult
+ * @property {string} key
+ * @property {string} label
+ * @property {number | null} score - 0-12, null while the domain is unanswered
+ * @property {number} frequency
+ * @property {number} severity
+ */
+
+/**
  * @typedef {Object} GradingResult
- * @property {number} cmaiScore
- * @property {number} npiScore
- * @property {Severity} severity
+ * @property {number | null} cmaiScore - 29-203, null until all 29 items are rated
+ * @property {number} cmaiLowestTotal - lowest total still possible, unanswered items as 1
+ * @property {number | null} npiScore - 0-144, null until all 12 domains are answered
+ * @property {Severity} severity - CMAI band, '' while the lowest band is not certain
+ * @property {boolean} provisional - band already reached although CMAI items are unanswered
  * @property {number} cmaiAnsweredCount
  * @property {number} npiAnsweredCount
+ * @property {NPIDomainResult[]} npiPerDomain
  * @property {FiredRule[]} firedRules
  * @property {AdditionalFlag[]} additionalFlags
  * @property {string} timestamp
@@ -238,7 +251,7 @@ function emptyAssessment() {
   /** @type {NPIResponses} */
   const npi = {};
   for (const key of NPI_DOMAIN_KEYS) {
-    npi[key] = { frequency: 0, severity: 0 };
+    npi[key] = { present: '', frequency: 0, severity: 0 };
   }
 
   return {
@@ -376,4 +389,39 @@ function severityClass(s) {
   }
 }
 
-export { emptyAssessment, severityFromCMAI, severityLabel, severityClass, CMAI_ITEM_IDS, NPI_DOMAIN_KEYS };
+/** What the CMAI band means, as shown to the reader. */
+function severityDescription(s) {
+  if (s === '') return 'Not every CMAI item is rated, so no band is given.';
+  const range = { mild: '29-45', moderate: '46-75', severe: '76-120', critical: 'above 120' }[s];
+  return `CMAI ${range}. The bands are this form's own grouping, not a published severity scale.`;
+}
+
+/** The band as shown to the reader. */
+function severityText(s, provisional) {
+  if (s === '') return 'Incomplete';
+  return provisional ? `At least: ${severityLabel(s)}` : severityLabel(s);
+}
+
+/** The CMAI total as shown to the reader. */
+function cmaiText(result) {
+  if (result.cmaiScore !== null) return `CMAI ${result.cmaiScore} / 203`;
+  return result.provisional ? `CMAI at least ${result.cmaiLowestTotal} / 203` : 'CMAI: no total';
+}
+
+/** The NPI total as shown to the reader. */
+function npiText(npiScore) {
+  return npiScore === null ? 'NPI: no total' : `NPI ${npiScore} / 144`;
+}
+
+export {
+  emptyAssessment,
+  severityFromCMAI,
+  severityLabel,
+  severityClass,
+  severityDescription,
+  severityText,
+  cmaiText,
+  npiText,
+  CMAI_ITEM_IDS,
+  NPI_DOMAIN_KEYS
+};

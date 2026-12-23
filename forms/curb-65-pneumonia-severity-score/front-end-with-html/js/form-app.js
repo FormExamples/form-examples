@@ -1,6 +1,6 @@
 import { detectFlaggedIssues } from './flags.js';
 import { calculateCurb65Grade } from './grader.js';
-import { dispositionLabel, emptyAssessment, priorityLabel, riskBandClass, riskBandLabel, scoreVariantLabel } from './types.js';
+import { dispositionLabel, emptyAssessment, gradedBandLabel, priorityLabel, riskBandClass, riskBandLabel, scoreVariantLabel, totalLabel } from './types.js';
 
 // CURB-65 Pneumonia Severity Score — clinician wizard (vanilla JavaScript,
 // no build).
@@ -630,7 +630,7 @@ function renderPointReadout(criterion) {
   const grade = calculateCurb65Grade(state);
 
   // Urea is omitted in the CRB-65 pathway.
-  if (criterion === 'urea' && state.urea.ureaMeasured !== 'yes') {
+  if (criterion === 'urea' && state.urea.ureaMeasured === 'no') {
     return `<strong class="muted">Omitted</strong> <span class="muted">(CRB-65 — urea not measured)</span>`;
   }
 
@@ -640,6 +640,7 @@ function renderPointReadout(criterion) {
     : criterion === 'respiratory-rate' ? grade.respiratoryRateScore
     : criterion === 'blood-pressure' ? grade.bloodPressureScore
     : grade.ageScore;
+  if (point === null) return `<span class="muted">Not recorded</span>`;
   const cls = point === 1 ? 'warn' : 'ok';
   const note = point === 1 ? '(positive)' : '(negative)';
   return `<strong class="${cls}">${point} point</strong> <span class="muted">${note}</span>`;
@@ -650,8 +651,8 @@ function renderLiveScore() {
   const grade = calculateCurb65Grade(state);
   const max = grade.scoreVariant === 'crb-65' ? 4 : 5;
   const badge =
-    `<span class="risk-badge ${riskBandClass(grade.riskBand)}">${esc(riskBandLabel(grade.riskBand))}</span>`;
-  return `<strong>${scoreVariantLabel(grade.scoreVariant)} ${grade.totalScore} of ${max}</strong> ${badge}`;
+    `<span class="risk-badge ${riskBandClass(grade.riskBand)}">${esc(gradedBandLabel(grade.riskBand, grade.complete))}</span>`;
+  return `<strong>${scoreVariantLabel(grade.scoreVariant)} ${esc(totalLabel(grade.totalScore, grade.complete))} of ${max}</strong> ${badge}`;
 }
 
 function refreshLiveScore() {
@@ -757,7 +758,7 @@ function renderReport() {
   const max = r.scoreVariant === 'crb-65' ? 4 : 5;
 
   const cp = state.confusion.confusionPresent;
-  const ureaMeasured = state.urea.ureaMeasured === 'yes';
+  const ureaOmitted = r.scoreVariant === 'crb-65';
   const ureaVal = state.urea.ureaMmolL;
   const rr = state.respiratory.respiratoryRate;
   const sbp = state.bloodPressure.systolicBp;
@@ -769,11 +770,11 @@ function renderReport() {
       ? 'Not recorded'
       : `${sbp === null ? '—' : sbp} / ${dbp === null ? '—' : dbp} mmHg`;
 
-  const pointCell = (point) => `<span class="grade-pill">${point} point</span>`;
-  const ureaValueLabel = !ureaMeasured
+  const pointCell = (point) => `<span class="grade-pill">${point === null ? '—' : `${point} point`}</span>`;
+  const ureaValueLabel = ureaOmitted
     ? 'Not measured (CRB-65)'
     : (ureaVal === null ? 'Not recorded' : `${ureaVal} mmol/L`);
-  const ureaPointCell = !ureaMeasured
+  const ureaPointCell = ureaOmitted
     ? '<span class="muted">—</span>'
     : pointCell(r.ureaScore);
 
@@ -822,9 +823,9 @@ function renderReport() {
       <div class="risk-banner ${riskBandClass(r.riskBand)}">
         <div>
           <span class="risk-banner-label">${esc(scoreVariantLabel(r.scoreVariant))} score</span>
-          <span class="risk-banner-value">${r.totalScore} of ${max}</span>
+          <span class="risk-banner-value">${esc(totalLabel(r.totalScore, r.complete))} of ${max}</span>
         </div>
-        <span class="risk-badge ${riskBandClass(r.riskBand)}">${esc(riskBandLabel(r.riskBand))}</span>
+        <span class="risk-badge ${riskBandClass(r.riskBand)}">${esc(gradedBandLabel(r.riskBand, r.complete))}</span>
       </div>
 
       <h3>Criteria</h3>
@@ -841,6 +842,7 @@ function renderReport() {
 
       <h3>Recommended disposition</h3>
       <p><strong>${esc(dispositionLabel(r.recommendedDisposition))}</strong> — ${esc(r.recommendedSetting)}</p>
+      ${r.complete ? '' : `<p class="muted">One or more criteria have not been recorded, so this is not a full ${esc(scoreVariantLabel(r.scoreVariant))} score. A low band is given only when every criterion is recorded.</p>`}
 
       ${overrideHtml}
 
@@ -875,6 +877,7 @@ function submitForm() {
     riskBand: grade.riskBand,
     recommendedDisposition: grade.recommendedDisposition,
     recommendedSetting: grade.recommendedSetting,
+    complete: grade.complete,
     criteria: grade.criteria,
     firedCriteria: grade.firedCriteria,
     flaggedIssues,

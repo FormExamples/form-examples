@@ -275,9 +275,9 @@ CREATE TABLE hearing_aid_assessment.grade (
     deleted_at TIMESTAMPTZ DEFAULT NULL,
     assessment_id UUID NOT NULL UNIQUE
         REFERENCES hearing_aid_assessment.assessment(id) ON DELETE CASCADE,
-    handicap_level VARCHAR(20) NOT NULL DEFAULT 'no-handicap'
-        CHECK (handicap_level IN ('no-handicap', 'mild-moderate', 'significant')),
-    hhies_total_score INTEGER NOT NULL DEFAULT 0
+    handicap_level VARCHAR(20) NOT NULL DEFAULT ''
+        CHECK (handicap_level IN ('no-handicap', 'mild-moderate', 'significant', '')),
+    hhies_total_score INTEGER
         CHECK (hhies_total_score >= 0 AND hhies_total_score <= 40),
     hearing_aid_candidacy VARCHAR(20) NOT NULL DEFAULT ''
         CHECK (hearing_aid_candidacy IN ('recommended', 'consider', 'not-indicated', '')),
@@ -296,9 +296,9 @@ CREATE TRIGGER trigger_grade_updated_at
 COMMENT ON TABLE hearing_aid_assessment.grade IS
     'Computed HHIE-S grading result. 0-8 = No handicap, 10-24 = Mild-moderate, 26-40 = Significant. One-to-one child of assessment.';
 COMMENT ON COLUMN hearing_aid_assessment.grade.handicap_level IS
-    'Hearing handicap classification: no-handicap, mild-moderate, or significant.';
+    'Hearing handicap classification: no-handicap, mild-moderate, or significant. Empty while an answer it needs is missing.';
 COMMENT ON COLUMN hearing_aid_assessment.grade.hhies_total_score IS
-    'Total HHIE-S score (0-40).';
+    'Total HHIE-S score (0-40). Null while an answer it needs is missing.';
 COMMENT ON COLUMN hearing_aid_assessment.grade.hearing_aid_candidacy IS
     'Overall hearing aid candidacy: recommended, consider, not-indicated, or empty string.';
 COMMENT ON COLUMN hearing_aid_assessment.grade.left_ear_recommendation IS

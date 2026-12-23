@@ -31,6 +31,16 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
   - Moderate: 38-52
   - Severe: 54+
 
+### Incomplete assessments
+
+Per [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md), an unanswered item is not a normal answer.
+
+- **Hearing grade.** The WHO grade is based on the average of the thresholds at 0.5, 1, 2 and 4 kHz in the better ear ([WHO, *World report on hearing*, 2021](https://www.who.int/publications/i/item/9789240020481)). An ear's average is `null` until all four air-conduction thresholds are measured, and the better-ear average is `null` until both ears are complete. A missing threshold could be anywhere from −10 to 120 dB HL, the range the form accepts.
+- **DHI.** The total is `null` until all 25 items are answered, and each subscale until its own items are. `dhiMinimumTotal` counts the answers so far; a missing item could add 0 to 4.
+- **Bands.** Each band is the least severe one still possible. "Normal" and "no handicap" are withheld (`''`, shown as "Incomplete") until they are certain. A higher band already reached is reported, and marked provisional ("At least: …") while it could still rise.
+- **Asymmetry** is averaged over the frequencies measured in both ears, so that the retrocochlear flag does not wait for the full audiogram.
+- **`FLAG-INCOMPLETE-001`** (low) counts the missing thresholds for each ear and the missing DHI items.
+
 ## 4. Inputs and outputs
 
 **Inputs.** A typed assessment object whose shape mirrors the SQL schema in `sql/` (9 migration files). Unanswered text and enum fields default to `''`; unanswered numeric, date, and time fields default to `null`.

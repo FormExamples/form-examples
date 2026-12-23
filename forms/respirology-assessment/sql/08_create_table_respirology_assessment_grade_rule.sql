@@ -22,7 +22,7 @@ COMMENT ON TABLE respirology_assessment.grading_fired_rule IS
 COMMENT ON COLUMN respirology_assessment.grading_fired_rule.grade_id IS
     'Foreign key to the parent grading result.';
 COMMENT ON COLUMN respirology_assessment.grading_fired_rule.rule_id IS
-    'Identifier of the rule that fired (e.g. MRC-001, COUGH-002, PFT-003).';
+    'Identifier of the rule that fired (MRC-GRADE-1 to MRC-GRADE-5).';
 COMMENT ON COLUMN respirology_assessment.grading_fired_rule.category IS
     'Category of the rule (e.g. Dyspnoea, Cough, Pulmonary Function, Sleep).';
 COMMENT ON COLUMN respirology_assessment.grading_fired_rule.description IS

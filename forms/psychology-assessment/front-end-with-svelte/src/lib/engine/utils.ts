@@ -57,8 +57,13 @@ export function severityLabel(severity: DassSeverity | ''): string {
     case 'extremely-severe':
       return 'Extremely Severe';
     default:
-      return '';
+      return 'Incomplete';
   }
+}
+
+/** Severity for display; "At least" while an unanswered item could raise it. */
+export function severityDisplay(score: SubscaleScore): string {
+  return `${score.provisional ? 'At least ' : ''}${severityLabel(score.severity)}`;
 }
 
 /** Lily-token colour classes for a severity badge. */
@@ -96,5 +101,5 @@ export function subscaleSummary(
   subscale: 'depression' | 'anxiety' | 'stress',
   score: SubscaleScore
 ): string {
-  return `${subscaleLabel(subscale)}: ${score.scaled} (${severityLabel(score.severity)})`;
+  return `${subscaleLabel(subscale)}: ${score.scaled ?? '-'} (${severityDisplay(score)})`;
 }

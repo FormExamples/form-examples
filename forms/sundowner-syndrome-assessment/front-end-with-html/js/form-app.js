@@ -1,7 +1,16 @@
-import { cmaiItems, cmaiScaleOptions, npiDomains, npiFrequencyOptions, npiSeverityOptions } from './cmai-rules.js';
+import { cmaiItems, cmaiScaleOptions, npiDomains, npiDomainScore, npiFrequencyOptions, npiSeverityOptions } from './cmai-rules.js';
 import { detectAdditionalFlags } from './flagged-issues.js';
 import { gradeSundowner } from './sundowner-grader.js';
-import { CMAI_ITEM_IDS, NPI_DOMAIN_KEYS, emptyAssessment, severityClass, severityFromCMAI, severityLabel } from './types.js';
+import {
+  CMAI_ITEM_IDS,
+  NPI_DOMAIN_KEYS,
+  cmaiText,
+  emptyAssessment,
+  npiText,
+  severityClass,
+  severityDescription,
+  severityText
+} from './types.js';
 
 // Sundowner Syndrome Assessment - patient/carer wizard (vanilla JS, no build).
 //
@@ -34,6 +43,7 @@ function rehydrate(parsed) {
           for (const k of Object.keys(parsedBs.npi)) {
             const v = parsedBs.npi[k] || {};
             npi[k] = {
+              present: v.present === 'yes' || v.present === 'no' ? v.present : '',
               frequency: Number(v.frequency) || 0,
               severity: Number(v.severity) || 0
             };
@@ -119,14 +129,20 @@ function setCmai(id, value) {
 }
 
 /**
- * Set NPI domain frequency or severity on `behaviouralSymptoms.npi[key]`.
+ * Set an NPI domain's screening answer, frequency or severity on `behaviouralSymptoms.npi[key]`.
  * Recomputes the per-row product readout.
  */
 function setNpi(key, which, value) {
   if (!state.behaviouralSymptoms.npi[key]) {
-    state.behaviouralSymptoms.npi[key] = { frequency: 0, severity: 0 };
+    state.behaviouralSymptoms.npi[key] = { present: '', frequency: 0, severity: 0 };
   }
-  state.behaviouralSymptoms.npi[key][which] = Number(value) || 0;
+  const entry = state.behaviouralSymptoms.npi[key];
+  if (which === 'present') {
+    entry.present = value;
+    refreshNpiRating(key);
+  } else {
+    entry[which] = Number(value) || 0;
+  }
   saveState(state);
   updateProgress();
   refreshNpiProduct(key);
@@ -375,13 +391,21 @@ function renderCmaiList() {
 function refreshNpiProduct(key) {
   const out = document.getElementById(`npi-product-${key}`);
   if (!out) return;
-  const e = state.behaviouralSymptoms.npi[key] || { frequency: 0, severity: 0 };
-  const f = Number(e.frequency) || 0;
-  const s = Number(e.severity) || 0;
-  if (f >= 1 && f <= 4 && s >= 1 && s <= 3) {
-    out.innerHTML = `<strong>${f * s}</strong> / 12`;
-  } else {
-    out.innerHTML = '<span class="muted">— / 12</span>';
+  const score = npiDomainScore(state.behaviouralSymptoms.npi[key]);
+  out.innerHTML =
+    score === null ? '<span class="muted">— / 12</span>' : `<strong>${score}</strong> / 12`;
+}
+
+/** Frequency and severity are rated only for a symptom that is present. */
+function refreshNpiRating(key) {
+  const entry = state.behaviouralSymptoms.npi[key];
+  const absent = entry.present === 'no';
+  for (const which of ['frequency', 'severity']) {
+    if (absent) entry[which] = 0;
+    const select = document.getElementById(`npi-${key}-${which}`);
+    if (!select) continue;
+    select.value = String(entry[which]);
+    select.disabled = absent;
   }
 }
 
@@ -392,8 +416,9 @@ function renderNpiList() {
   const legend = document.createElement('p');
   legend.className = 'cmai-legend';
   legend.innerHTML = `
-    For each domain, rate the <strong>frequency</strong> and
-    <strong>severity</strong> of any symptoms over the past month.
+    For each domain, record whether the symptom was present over the past
+    month. If it was, rate its <strong>frequency</strong> and
+    <strong>severity</strong>.
     Frequency: 1 = occasional, 2 = often, 3 = frequent, 4 = very frequent /
     daily. Severity: 1 = mild, 2 = moderate, 3 = severe. The score for
     each domain is frequency × severity (0–12).
@@ -417,7 +442,25 @@ function renderNpiList() {
     li.appendChild(header);
 
     const grid = document.createElement('div');
-    grid.className = 'npi-grid';
+    grid.className = 'npi-grid npi-rating-grid';
+
+    // Screening question
+    const presentCell = document.createElement('label');
+    presentCell.className = 'npi-cell';
+    const currentPresent = state.behaviouralSymptoms.npi[domain.key]?.present || '';
+    presentCell.innerHTML = `
+      <span>Present?</span>
+      <select id="npi-${domain.key}-present" class="select">
+        <option value=""${currentPresent === '' ? ' selected' : ''}>— Select —</option>
+        <option value="no"${currentPresent === 'no' ? ' selected' : ''}>No</option>
+        <option value="yes"${currentPresent === 'yes' ? ' selected' : ''}>Yes</option>
+      </select>
+    `;
+    presentCell.querySelector('select').addEventListener('change', (e) => {
+      setNpi(domain.key, 'present', e.target.value);
+    });
+    grid.appendChild(presentCell);
+    const absent = currentPresent === 'no' ? ' disabled' : '';
 
     // Frequency
     const freqCell = document.createElement('label');
@@ -426,7 +469,7 @@ function renderNpiList() {
     const currentFreq = state.behaviouralSymptoms.npi[domain.key]?.frequency || 0;
     freqCell.innerHTML = `
       <span>Frequency</span>
-      <select id="${freqId}" class="select">
+      <select id="${freqId}" class="select"${absent}>
         <option value="0"${currentFreq === 0 ? ' selected' : ''}>— Select —</option>
         ${npiFrequencyOptions.map((o) =>
           `<option value="${o.value}"${currentFreq === o.value ? ' selected' : ''}>${esc(o.label)}</option>`
@@ -445,7 +488,7 @@ function renderNpiList() {
     const currentSev = state.behaviouralSymptoms.npi[domain.key]?.severity || 0;
     sevCell.innerHTML = `
       <span>Severity</span>
-      <select id="${sevId}" class="select">
+      <select id="${sevId}" class="select"${absent}>
         <option value="0"${currentSev === 0 ? ' selected' : ''}>— Select —</option>
         ${npiSeverityOptions.map((o) =>
           `<option value="${o.value}"${currentSev === o.value ? ' selected' : ''}>${esc(o.label)}</option>`
@@ -461,13 +504,9 @@ function renderNpiList() {
     const product = document.createElement('div');
     product.className = 'npi-product';
     product.id = `npi-product-${domain.key}`;
-    const f = currentFreq;
-    const s = currentSev;
-    if (f >= 1 && f <= 4 && s >= 1 && s <= 3) {
-      product.innerHTML = `<strong>${f * s}</strong> / 12`;
-    } else {
-      product.innerHTML = '<span class="muted">— / 12</span>';
-    }
+    const score = npiDomainScore(state.behaviouralSymptoms.npi[domain.key]);
+    product.innerHTML =
+      score === null ? '<span class="muted">— / 12</span>' : `<strong>${score}</strong> / 12`;
     grid.appendChild(product);
 
     li.appendChild(grid);
@@ -1121,11 +1160,10 @@ function computeSectionTallies() {
       answered++;
     }
   }
-  // NPI domains: count a domain answered if both frequency and severity set
+  // NPI domains: answered when not present, or when frequency and severity are set
   for (const key of NPI_DOMAIN_KEYS) {
     sectionTotal.behaviouralSymptoms = (sectionTotal.behaviouralSymptoms || 0) + 1;
-    const e = state.behaviouralSymptoms.npi[key];
-    if (e && e.frequency >= 1 && e.severity >= 1) {
+    if (npiDomainScore(state.behaviouralSymptoms.npi[key]) !== null) {
       sectionAnswered.behaviouralSymptoms = (sectionAnswered.behaviouralSymptoms || 0) + 1;
       answered++;
     }
@@ -1312,7 +1350,7 @@ function renderReport() {
   if (!out) return;
 
   const {
-    cmaiScore, npiScore, severity,
+    npiScore, severity, provisional,
     cmaiAnsweredCount, npiAnsweredCount,
     firedRules, additionalFlags, timestamp
   } = lastResult;
@@ -1361,16 +1399,15 @@ function renderReport() {
         <p class="muted">Generated ${esc(new Date(timestamp).toLocaleString())}</p>
       </header>
 
-      <h3>Overall severity</h3>
+      <h3>CMAI and NPI totals</h3>
       <p class="score-summary">
-        <span class="severity-badge ${severityClass(severity)}">${esc(severityLabel(severity))}</span>
-        <span class="score-badge">CMAI ${cmaiScore} / 203</span>
-        <span class="score-badge">NPI ${npiScore} / 144</span>
+        <span class="severity-badge ${severityClass(severity)}">${esc(severityText(severity, provisional))}</span>
+        <span class="score-badge">${esc(cmaiText(lastResult))}</span>
+        <span class="score-badge">${esc(npiText(npiScore))}</span>
       </p>
       <p class="muted">
-        Based on ${cmaiAnsweredCount} of 29 CMAI items observed and
-        ${npiAnsweredCount} of 12 NPI domains endorsed. CMAI thresholds:
-        29-45 mild, 46-75 moderate, 76-120 severe, &gt;120 critical.
+        ${esc(severityDescription(severity))}
+        Based on ${cmaiAnsweredCount} of 29 CMAI items and ${npiAnsweredCount} of 12 NPI domains answered.
       </p>
 
       <h3>Fired rules</h3>
@@ -1392,16 +1429,9 @@ function renderReport() {
 function submitForm() {
   const errs = validateForm();
   if (errs.length > 0) return;
-  const grading = gradeSundowner(state);
-  const additionalFlags = detectAdditionalFlags(state);
   lastResult = {
-    cmaiScore: grading.cmaiScore,
-    npiScore: grading.npiScore,
-    severity: grading.severity,
-    cmaiAnsweredCount: grading.cmaiAnsweredCount,
-    npiAnsweredCount: grading.npiAnsweredCount,
-    firedRules: grading.firedRules,
-    additionalFlags,
+    ...gradeSundowner(state),
+    additionalFlags: detectAdditionalFlags(state),
     timestamp: new Date().toISOString()
   };
   renderReport();

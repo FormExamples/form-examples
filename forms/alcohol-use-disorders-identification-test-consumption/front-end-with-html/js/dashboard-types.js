@@ -37,8 +37,8 @@
  * @property {string} patientName        - "Surname, Given" display name
  * @property {CareSetting} careSetting    - where the assessment was performed
  * @property {AuditcScore} auditcScore   - total AUDIT-C score (0-12) or null
- * @property {RiskBand} riskBand         - derived risk band
- * @property {boolean} positiveScreen    - true when AUDIT-C >= 5 (positive screen)
+ * @property {RiskBand | ''} riskBand    - derived risk band; '' while incomplete
+ * @property {boolean | null} positiveScreen - true when AUDIT-C >= 5; null while undecided
  * @property {string} assessedAt         - ISO date of assessment (yyyy-mm-dd)
  */
 

@@ -1,6 +1,6 @@
 # Predicting Risk of Cardiovascular Disease Events (PREVENT)
 
-> AHA PREVENT risk calculator predicting 10- and 30-year risk of total cardiovascular disease (and its subtypes atherosclerotic CVD and heart failure) in patients aged 30-79 without known CVD. Incorporates kidney function and optional metabolic factors as predictors.
+> AHA PREVENT risk calculator predicting 10- and 30-year risk of total cardiovascular disease (and its subtypes atherosclerotic CVD and heart failure) in patients aged 30-79 without known CVD. Incorporates kidney function as a predictor. This form calculates the base equations.
 
 ## Docs
 

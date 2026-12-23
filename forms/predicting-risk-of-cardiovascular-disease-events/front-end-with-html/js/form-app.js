@@ -1,5 +1,5 @@
 import { calculateRisk } from './risk-grader.js';
-import { calculateBmi, emptyAssessment, riskCategoryClass, riskCategoryLabel } from './types.js';
+import { calculateBmi, emptyAssessment, percentText, riskCategoryClass, riskCategoryText } from './types.js';
 
 // Predicting Risk of Cardiovascular Disease Events (PREVENT) - patient
 // wizard (vanilla JavaScript, no build).
@@ -805,8 +805,8 @@ function renderStep10() {
     label: 'PREVENT model type',
     section: 'reviewCalculate', field: 'modelType',
     options: [
-      { value: 'base', label: 'Base Model (without HbA1c/uACR)' },
-      { value: 'full', label: 'Full Model (with HbA1c and uACR)' }
+      { value: 'base', label: 'Base Model (without HbA1c/uACR; calculated here)' },
+      { value: 'full', label: 'Full Model (with HbA1c and uACR; not calculated here)' }
     ]
   }));
 
@@ -1105,8 +1105,6 @@ function renderReport() {
 
   const {
     riskCategory,
-    tenYearRiskPercent,
-    thirtyYearRiskPercent,
     firedRules,
     additionalFlags,
     timestamp
@@ -1151,28 +1149,38 @@ function renderReport() {
       </table>
     `;
 
+  const predictedRows = [
+    ['Total CVD', lastResult.tenYearRiskPercent, lastResult.thirtyYearRiskPercent],
+    ['Atherosclerotic CVD', lastResult.tenYearAscvdPercent, lastResult.thirtyYearAscvdPercent],
+    ['Heart failure', lastResult.tenYearHeartFailurePercent, lastResult.thirtyYearHeartFailurePercent]
+  ].map(([outcome, ten, thirty]) => `
+        <tr><th scope="row">${outcome}</th><td class="num">${percentText(ten)}</td><td class="num">${percentText(thirty)}</td></tr>
+  `).join('');
+
   out.innerHTML = `
     <h2>PREVENT CVD Risk Report</h2>
     <p class="muted">Generated ${esc(new Date(timestamp).toLocaleString())}</p>
 
     <h3>Risk Category</h3>
     <p class="risk-summary">
-      <span class="risk-badge ${riskCategoryClass(riskCategory)}">${esc(riskCategoryLabel(riskCategory))}</span>
+      <span class="risk-badge ${riskCategoryClass(riskCategory)}">${esc(riskCategoryText(lastResult))}</span>
     </p>
+    <p class="muted">Categories (10-year total CVD): low below 5%, borderline 5-7.4%, intermediate 7.5-19.9%, high 20% or more. PREVENT has no categories of its own; these are the 2019 ACC/AHA cut-points, set for ASCVD risk.</p>
 
     <h3>Predicted Risk</h3>
     <table class="subscales">
       <thead>
         <tr>
-          <th scope="col">Horizon</th>
-          <th scope="col">Risk</th>
+          <th scope="col">Outcome</th>
+          <th scope="col">10-year risk</th>
+          <th scope="col">30-year risk</th>
         </tr>
       </thead>
       <tbody>
-        <tr><th scope="row">10-year total CVD</th><td class="num">${tenYearRiskPercent.toFixed(1)}%</td></tr>
-        <tr><th scope="row">30-year total CVD</th><td class="num">${thirtyYearRiskPercent.toFixed(1)}%</td></tr>
+        ${predictedRows}
       </tbody>
     </table>
+    <p class="muted">30-year risk is published for ages 30 to 59. Heart failure risk also needs BMI.</p>
 
     <h3>Fired Rules (${firedRules.length})</h3>
     ${firedTable}

@@ -689,6 +689,7 @@ CREATE TABLE medication_reconciliation.medication_reconciliation_grade_flag (
             'therapeutic-duplication',
             'unintentional-discrepancy-outstanding',
             'allergy-status-not-documented',
+            'incomplete',
             'other',
             ''
         )),
@@ -721,7 +722,7 @@ COMMENT ON COLUMN medication_reconciliation.medication_reconciliation_grade_flag
 COMMENT ON COLUMN medication_reconciliation.medication_reconciliation_grade_flag.flag_id IS
     'Stable flag identifier (e.g. F-HIGH-RISK-UNINTENTIONAL-DISCREPANCY-001).';
 COMMENT ON COLUMN medication_reconciliation.medication_reconciliation_grade_flag.category IS
-    'Flag category: high-risk-unintentional-discrepancy, insufficient-sources, allergy-conflict, interaction, therapeutic-duplication, unintentional-discrepancy-outstanding, allergy-status-not-documented, or other.';
+    'Flag category: high-risk-unintentional-discrepancy, insufficient-sources, allergy-conflict, interaction, therapeutic-duplication, unintentional-discrepancy-outstanding, allergy-status-not-documented, incomplete, or other.';
 COMMENT ON COLUMN medication_reconciliation.medication_reconciliation_grade_flag.priority IS
     'Priority: low, medium, high.';
 COMMENT ON COLUMN medication_reconciliation.medication_reconciliation_grade_flag.description IS

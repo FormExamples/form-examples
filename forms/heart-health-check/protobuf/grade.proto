@@ -7,10 +7,9 @@ package form_examples.heart_health_check;
 
 enum GradeRiskCategoryEnum {
   RISKCATEGORY_UNSPECIFIED = 0;
-  RISKCATEGORY_DRAFT = 1;  // draft
-  RISKCATEGORY_LOW = 2;  // low
-  RISKCATEGORY_MODERATE = 3;  // moderate
-  RISKCATEGORY_HIGH = 4;  // high
+  RISKCATEGORY_LOW = 1;  // low
+  RISKCATEGORY_MODERATE = 2;  // moderate
+  RISKCATEGORY_HIGH = 3;  // high
 }
 
 message Grade {

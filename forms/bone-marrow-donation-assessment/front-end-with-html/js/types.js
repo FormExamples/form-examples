@@ -232,7 +232,7 @@ function eligibilityLabel(eligibility) {
     case 'suitable': return 'Suitable';
     case 'conditionally-suitable': return 'Conditionally Suitable';
     case 'unsuitable': return 'Unsuitable';
-    default: return '';
+    default: return 'Incomplete';
   }
 }
 
@@ -253,7 +253,7 @@ function riskLevelLabel(risk) {
     case 'moderate': return 'Moderate Risk';
     case 'high': return 'High Risk';
     case 'critical': return 'Critical Risk';
-    default: return '';
+    default: return 'Risk incomplete';
   }
 }
 
@@ -295,8 +295,13 @@ function gradeClass(grade) {
     case 2: return 'grade-2';
     case 3: return 'grade-3';
     case 4: return 'grade-4';
-    default: return '';
+    default: return 'Not determined';
   }
 }
 
-export { emptyAssessment, calculateBMI, bmiCategory, calculateAge, hlaMatchLabel, eligibilityLabel, eligibilityClass, riskLevelLabel, riskLevelClass, collectionMethodLabel, gradeLabel, gradeClass };
+/** The risk as shown on the page: a provisional risk is only the least it can be. */
+function riskLevelText(risk, provisional) {
+  return (provisional ? 'At least: ' : '') + riskLevelLabel(risk);
+}
+
+export { emptyAssessment, calculateBMI, bmiCategory, calculateAge, hlaMatchLabel, eligibilityLabel, eligibilityClass, riskLevelLabel, riskLevelText, riskLevelClass, collectionMethodLabel, gradeLabel, gradeClass };

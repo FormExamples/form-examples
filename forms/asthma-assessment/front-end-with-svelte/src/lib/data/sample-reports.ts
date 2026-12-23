@@ -16,7 +16,7 @@ export interface DashboardRow {
   id: string;
   patientName: string;
   assessedDate: string;
-  actScore: number;
+  actScore: number | null;
   controlLevel: ControlLevel;
   flagCount: number;
 }

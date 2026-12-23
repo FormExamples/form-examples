@@ -4,7 +4,7 @@
   deletedAt: null
   flagCode: "Test flagCode"
   flagTitle: "Test flagTitle"
-  flagCategory: "safety-critical-role"
+  flagCategory: "dvla-notifiable"
   flagPriority: "low"
   flagEvidence: "Test flagEvidence"
   flagRecommendation: "Test flagRecommendation"

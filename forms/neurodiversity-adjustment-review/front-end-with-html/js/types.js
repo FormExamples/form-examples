@@ -160,6 +160,15 @@ function anyEffectivenessAnswered(r) {
   return effValues(r).some((v) => String(v || '').trim() !== '');
 }
 
+/** The answers a wellbeing risk needs and does not have yet. */
+function unansweredWellbeingItems(r) {
+  const missing = [];
+  if (!anyEffectivenessAnswered(r)) missing.push('effectiveness ratings');
+  if (r.workerSatisfied === '') missing.push('worker satisfaction');
+  if (r.wellbeingChange === '') missing.push('wellbeing change');
+  return missing;
+}
+
 // ----------------------------------------------------------------------
 // Display labels (mirror engine/utils.ts)
 // ----------------------------------------------------------------------
@@ -181,8 +190,13 @@ function wellbeingRiskBandLabel(value) {
     case 'ok': return 'OK';
     case 'caution': return 'Caution';
     case 'high-risk': return 'High risk';
-    default: return 'Not graded';
+    default: return 'Incomplete';
   }
+}
+
+/** Wellbeing risk for display; "At least" while an unanswered question could raise it. */
+function wellbeingRiskDisplay(result) {
+  return `${result.provisional ? 'At least ' : ''}${wellbeingRiskBandLabel(result.wellbeingRiskBand)}`;
 }
 
 /** Axis D next-step-urgency display label. */
@@ -192,7 +206,7 @@ function nextStepUrgencyLabel(value) {
     case 'review-scheduled': return 'Review scheduled';
     case 'adjust-now': return 'Adjust now';
     case 'escalate': return 'Escalate';
-    default: return 'Not graded';
+    default: return 'Incomplete';
   }
 }
 
@@ -259,8 +273,8 @@ function recommendationLabel(value) {
     case 'seek-occupational-health': return 'Seek an occupational-health assessment';
     case 'schedule-next-review': return 'Schedule the next review';
     case 'escalate-to-hr': return 'Escalate to HR';
-    default: return 'Not graded';
+    default: return 'Incomplete — wellbeing not judged';
   }
 }
 
-export { emptyReview, flatten, effValues, ratedValues, ratedCount, workingWellCount, anyNotWorking, anyEffectivenessAnswered, effectivenessBandLabel, wellbeingRiskBandLabel, nextStepUrgencyLabel, reviewStatusLabel, reviewMethodLabel, workerSatisfiedLabel, wellbeingChangeLabel, effectivenessValueLabel, recommendationLabel };
+export { emptyReview, flatten, effValues, ratedValues, ratedCount, workingWellCount, anyNotWorking, anyEffectivenessAnswered, unansweredWellbeingItems, effectivenessBandLabel, wellbeingRiskBandLabel, wellbeingRiskDisplay, nextStepUrgencyLabel, reviewStatusLabel, reviewMethodLabel, workerSatisfiedLabel, wellbeingChangeLabel, effectivenessValueLabel, recommendationLabel };

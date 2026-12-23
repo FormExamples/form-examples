@@ -45,10 +45,8 @@ and discussed. In England the recommended tool is **QRISK** (currently
 QRISK3, per NICE CG181) for adults aged 25–84 years without prior CVD and
 without familial hypercholesterolaemia.
 
-This form implements a *simplified QRISK3-style* point system suitable for
-demonstration and prototype use. It is **not** the QRISK3 algorithm and
-must not be used for clinical decision-making in place of the validated
-QRISK3 calculator hosted at <https://qrisk.org/>.
+This form does not calculate the score. It records the inputs and points to the
+QRISK3 calculator at <https://qrisk.org>.
 
 ## QRISK3 inputs
 
@@ -90,6 +88,4 @@ hypercholesterolaemia are managed under disease-specific guidelines.
 
 The NHS Heart Age tool (<https://www.nhs.uk/health-assessment-tools/calculate-your-heart-age>)
 expresses risk as the age at which an "average" person matches the patient's
-modelled risk. The form computes a heart-age estimate using the same
-simplified model as the risk percentage. It is a communication device, not a
-clinical metric.
+modelled risk. The form does not calculate a heart age.

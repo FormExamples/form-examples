@@ -39,7 +39,8 @@
           "suddenOnset": false,
           "onsetWithinDays": "",
           "earDischarge": false,
-          "ototoxicMedication": false
+          "ototoxicMedication": false,
+          "screenComplete": true
         },
         "triage": {
           "urgency": "routine",
@@ -55,6 +56,7 @@
         "targetTimeframe": "Within 6 weeks (routine audiology booking)",
         "completenessPercent": 100,
         "priorityBand": "low",
+        "provisional": false,
         "recommendation": "accept",
         "recommendationLabel": "Accept and book",
         "firedRules": [
@@ -116,7 +118,8 @@
           "suddenOnset": true,
           "onsetWithinDays": "within-30-days",
           "earDischarge": false,
-          "ototoxicMedication": false
+          "ototoxicMedication": false,
+          "screenComplete": true
         },
         "triage": {
           "urgency": "routine",
@@ -132,6 +135,7 @@
         "targetTimeframe": "Within 24 hours (otological emergency)",
         "completenessPercent": 100,
         "priorityBand": "high",
+        "provisional": false,
         "recommendation": "accept",
         "recommendationLabel": "Accept and book",
         "firedRules": [
@@ -201,7 +205,8 @@
           "suddenOnset": false,
           "onsetWithinDays": "",
           "earDischarge": true,
-          "ototoxicMedication": false
+          "ototoxicMedication": false,
+          "screenComplete": true
         },
         "triage": {
           "urgency": "",
@@ -217,6 +222,7 @@
         "targetTimeframe": "Within 2 weeks (urgent ENT / audiovestibular referral)",
         "completenessPercent": 67,
         "priorityBand": "moderate",
+        "provisional": false,
         "recommendation": "query-referrer",
         "recommendationLabel": "Query the referrer",
         "firedRules": [
@@ -284,6 +290,93 @@
             "priority": "low",
             "description": "No specific clinical question recorded.",
             "suggestedAction": "Query the referrer for the specific question the test should answer."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-routine-hearing-loss-pure-tone-audiometry",
+      "description": "The same request as \"routine-hearing-loss-pure-tone-audiometry-complete\", but nobody has confirmed that the symptom questions were asked. An unanswered safety question is not a pass, so the clinical-priority band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer.",
+      "state": {
+        "clinician": {
+          "clinicianName": "Dr Priya Anand",
+          "clinicianRole": "gp",
+          "registrationBody": "GMC",
+          "registrationNumber": "7123456",
+          "requesterContact": "p.anand@example.nhs.uk",
+          "supervisingConsultant": "",
+          "siteName": "Riverbank Medical Practice",
+          "referralDate": "2026-08-20"
+        },
+        "patient": {
+          "firstName": "Harold",
+          "lastName": "Fenwick",
+          "dateOfBirth": "1970-03-14",
+          "nhsNumber": "943 476 5922",
+          "interpreterRequired": false
+        },
+        "request": {
+          "testType": "pure-tone-audiometry",
+          "laterality": "bilateral",
+          "primaryIndication": "hearing-loss",
+          "clinicalQuestion": "Gradual bilateral hearing difficulty over the past year, worse in noisy environments — assess hearing thresholds.",
+          "relevantHistory": "No occupational noise exposure. No ototoxic medication."
+        },
+        "symptoms": {
+          "hearingLoss": true,
+          "tinnitus": false,
+          "vertigo": false,
+          "otalgia": false,
+          "suddenOnset": false,
+          "onsetWithinDays": "",
+          "earDischarge": false,
+          "ototoxicMedication": false,
+          "screenComplete": false
+        },
+        "triage": {
+          "urgency": "routine",
+          "requestedByDate": "2026-09-20",
+          "setting": "community",
+          "notes": "Routine audiology assessment."
+        }
+      },
+      "expected": {
+        "appropriatenessScore": 8,
+        "appropriatenessBand": "usually-appropriate",
+        "triageTier": "routine",
+        "targetTimeframe": "Within 6 weeks (routine audiology booking)",
+        "completenessPercent": 100,
+        "priorityBand": "",
+        "provisional": false,
+        "recommendation": "query-referrer",
+        "recommendationLabel": "Query the referrer",
+        "firedRules": [
+          {
+            "ruleId": "R-APPROP-HEARING-LOSS-IDEAL",
+            "axis": "appropriateness",
+            "category": "hearing-loss",
+            "description": "Requested pure-tone-audiometry test is the recommended examination for \"hearing-loss\"."
+          },
+          {
+            "ruleId": "R-URGENCY-REQUESTED",
+            "axis": "urgency",
+            "category": "requested",
+            "description": "No red flags; urgency follows the requested tier (routine)."
+          },
+          {
+            "ruleId": "R-PRIORITY-INCOMPLETE",
+            "axis": "priority",
+            "category": "unanswered",
+            "description": "Clinical-priority band withheld. Not answered: confirmation that the symptom questions were all asked."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-UNANSWERED-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "The clinical-priority band depends on questions not yet answered: confirmation that the symptom questions were all asked.",
+            "suggestedAction": "Answer these questions before the request is accepted."
           }
         ]
       }

@@ -19,7 +19,7 @@ used systematic framework for grading postoperative complications.
 
 | Grade | Definition |
 | --- | --- |
-| 0 | No complication |
+| 0 | No complication (this form's label; the published classification starts at I) |
 | I | Any deviation from the normal postoperative course not requiring pharmacological treatment or surgical, endoscopic or radiological intervention. Allowed therapeutic regimens: antiemetics, antipyretics, analgesics, diuretics, electrolytes, and physiotherapy; wound infections opened at the bedside |
 | II | Requiring pharmacological treatment with drugs other than those allowed for grade I, including blood transfusions and total parenteral nutrition |
 | IIIa | Requiring surgical, endoscopic or radiological intervention not under general anaesthesia |
@@ -27,6 +27,9 @@ used systematic framework for grading postoperative complications.
 | IVa | Life-threatening complication (single-organ dysfunction, including dialysis) requiring intermediate care / intensive care unit management |
 | IVb | Life-threatening complication with multi-organ dysfunction |
 | V | Death of a patient |
+
+The form gives grade 0 only when the answer to "Did any complications occur?" is no.
+See [`../spec/index.md`](../spec/index.md) §3 for unanswered questions.
 
 ### Suffix "d"
 

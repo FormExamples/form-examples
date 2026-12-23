@@ -18,9 +18,9 @@
  * @typedef {'female' | 'male' | 'intersex' | 'unknown' | ''} Sex
  * @typedef {'left' | 'right' | ''} SymptomaticLeg
  * @typedef {'yes' | 'no' | ''} YesNo
- * @typedef {'likely' | 'unlikely'} TwoLevelBand
- * @typedef {'low' | 'moderate' | 'high'} ThreeLevelBand
- * @typedef {'proximal-leg-vein-ultrasound' | 'd-dimer'} RecommendedInvestigation
+ * @typedef {'likely' | 'unlikely' | ''} TwoLevelBand
+ * @typedef {'low' | 'moderate' | 'high' | ''} ThreeLevelBand
+ * @typedef {'proximal-leg-vein-ultrasound' | 'd-dimer' | ''} RecommendedInvestigation
  * @typedef {'high' | 'medium' | 'low'} Priority
  */
 
@@ -103,11 +103,12 @@
 
 /**
  * @typedef {Object} GradingResult
- * @property {Record<string, number>} criterionPoints
- * @property {number} wellsScore                       - -2..9
+ * @property {Record<string, number | null>} criterionPoints  - null when unanswered
+ * @property {number | null} wellsScore                - -2..9; null while withheld; a lower bound when `complete` is false
  * @property {TwoLevelBand} twoLevelBand
  * @property {ThreeLevelBand} threeLevelBand
  * @property {RecommendedInvestigation} recommendedInvestigation
+ * @property {boolean} complete
  * @property {FiredCriterion[]} firedCriteria
  * @property {FlaggedIssue[]} flaggedIssues
  * @property {string} timestamp
@@ -159,7 +160,7 @@ function twoLevelBandLabel(band) {
   switch (band) {
     case 'likely': return 'DVT likely (Wells >= 2)';
     case 'unlikely': return 'DVT unlikely (Wells <= 1)';
-    default: return '';
+    default: return 'Incomplete';
   }
 }
 
@@ -169,8 +170,27 @@ function threeLevelBandLabel(band) {
     case 'low': return 'Low probability';
     case 'moderate': return 'Moderate probability';
     case 'high': return 'High probability';
-    default: return '';
+    default: return 'Incomplete';
   }
+}
+
+/** Two-level band for display, marked provisional while criteria are unanswered. */
+function gradedTwoLevelBandLabel(band, complete) {
+  return band === 'likely' && !complete ? 'DVT likely (Wells >= 2, provisional)' : twoLevelBandLabel(band);
+}
+
+/** Three-level band for display, marked provisional while criteria are unanswered. */
+function gradedThreeLevelBandLabel(band, complete) {
+  if (band === '' || complete) return threeLevelBandLabel(band);
+  return band === 'high'
+    ? 'High probability (provisional)'
+    : 'At least moderate probability (provisional)';
+}
+
+/** Total for display. While criteria are unanswered it is a lower bound, not a result. */
+function totalLabel(total, complete) {
+  if (total === null || total === undefined) return '—';
+  return complete ? String(total) : `At least ${total}`;
 }
 
 /** CSS class hint for the two-level band badge (reuses the shared risk palette). */
@@ -194,7 +214,7 @@ function recommendedInvestigationLabel(inv) {
   switch (inv) {
     case 'proximal-leg-vein-ultrasound': return 'Proximal leg vein ultrasound';
     case 'd-dimer': return 'D-dimer';
-    default: return '';
+    default: return 'Incomplete';
   }
 }
 
@@ -272,4 +292,4 @@ function priorityLabel(priority) {
   }
 }
 
-export { emptyAssessment, twoLevelBandLabel, threeLevelBandLabel, bandClass, recommendedInvestigationLabel, clinicianRoleLabel, careSettingLabel, sexLabel, ageBandLabel, symptomaticLegLabel, yesNoLabel, priorityLabel };
+export { emptyAssessment, twoLevelBandLabel, threeLevelBandLabel, gradedTwoLevelBandLabel, gradedThreeLevelBandLabel, totalLabel, bandClass, recommendedInvestigationLabel, clinicianRoleLabel, careSettingLabel, sexLabel, ageBandLabel, symptomaticLegLabel, yesNoLabel, priorityLabel };

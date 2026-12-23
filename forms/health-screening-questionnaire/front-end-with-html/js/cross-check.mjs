@@ -65,8 +65,8 @@ function withSymptom(over) {
   const r = calculateHealthScreening(blank());
   check('empty: parqPlusClearance', r.parqPlusClearance, '');
   check('empty: auditCScore', r.auditCScore, null);
-  check('empty: computedRiskBand', r.computedRiskBand, 'low');
-  check('empty: flags', r.flags.length, 0);
+  check('empty: computedRiskBand', r.computedRiskBand, '');
+  check('empty: flags', r.flags.length, 1);
 }
 
 // --- PAR-Q+ clearance --------------------------------------------------

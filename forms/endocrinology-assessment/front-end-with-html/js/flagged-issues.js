@@ -1,3 +1,5 @@
+import { axisRules } from './rules.js';
+
 // Flagged-issue detection for the endocrinology assessment.
 //
 // Independent of axis grading, this module raises clinician-facing flags
@@ -21,19 +23,27 @@ function detectAdditionalFlags(data) {
 
   // ─── Thyroid alerts ───────────────────────────────────────
   const t = data.thyroidAxis;
-  if (t.tsh !== null && t.tsh < 0.1 && t.ft4 !== null && t.ft4 > 25) {
+  const thyroxineHigh = (t.ft4 !== null && t.ft4 > 25) || (t.ft3 !== null && t.ft3 > 6.5);
+  if (t.tsh !== null && t.tsh < 0.1 && thyroxineHigh) {
     flags.push({
       id: 'FLAG-THY-001',
       category: 'Thyroid',
-      message: 'Suppressed TSH with elevated FT4 — overt thyrotoxicosis; assess for thyroid storm.',
-      priority: 'urgent'
+      message: 'Suppressed TSH with elevated FT4 or FT3 — overt thyrotoxicosis; assess for thyroid storm.',
+      priority: 'critical'
     });
   }
   if (t.tsh !== null && t.tsh > 10) {
+    let advice = 'measure FT4 before deciding on treatment; one TSH result is not enough.';
+    if (t.ft4 !== null && t.ft4 < 9) {
+      advice = 'low FT4 confirms overt hypothyroidism; offer levothyroxine and titrate.';
+    } else if (t.ft4 !== null) {
+      advice =
+        'FT4 not low, so subclinical; repeat after 3 months and consider levothyroxine only if TSH is still 10 or higher.';
+    }
     flags.push({
       id: 'FLAG-THY-002',
       category: 'Thyroid',
-      message: `TSH ${t.tsh} mIU/L — overt hypothyroidism; commence levothyroxine titration.`,
+      message: `TSH ${t.tsh} mIU/L — ${advice}`,
       priority: 'high'
     });
   }
@@ -48,12 +58,20 @@ function detectAdditionalFlags(data) {
 
   // ─── Adrenal alerts ───────────────────────────────────────
   const a = data.adrenalAxis;
-  if (a.morningCortisol !== null && a.morningCortisol < 100) {
+  if (a.morningCortisol !== null && a.morningCortisol < 150) {
     flags.push({
       id: 'FLAG-ADR-001',
       category: 'Adrenal',
-      message: `Morning cortisol ${a.morningCortisol} nmol/L — adrenal insufficiency suspected; arrange short Synacthen test.`,
-      priority: 'urgent'
+      message: `Morning cortisol ${a.morningCortisol} nmol/L — adrenal insufficiency suspected; refer to endocrinology and arrange short Synacthen test.`,
+      priority: 'critical'
+    });
+  }
+  if (a.morningCortisol !== null && a.morningCortisol >= 150 && a.morningCortisol <= 300) {
+    flags.push({
+      id: 'FLAG-ADR-004',
+      category: 'Adrenal',
+      message: `Morning cortisol ${a.morningCortisol} nmol/L — adrenal insufficiency is neither likely nor excluded; consider repeating the test, and seek endocrinology advice if it stays at 150 to 300.`,
+      priority: 'medium'
     });
   }
   if (a.hyperpigmentation === 'yes' && a.posturalHypotension === 'yes') {
@@ -88,7 +106,7 @@ function detectAdditionalFlags(data) {
       id: 'FLAG-GLU-002',
       category: 'Glucose',
       message: `Random glucose ${g.randomGlucose} mmol/L — assess for hyperosmolar / DKA.`,
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
   if (g.hypoglycaemiaEpisodes === 'yes') {
@@ -107,7 +125,7 @@ function detectAdditionalFlags(data) {
       id: 'FLAG-PIT-001',
       category: 'Pituitary',
       message: 'Visual disturbance — urgent pituitary MRI and formal visual fields indicated.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
   if (p.prolactin !== null && p.prolactin > 5000) {
@@ -115,7 +133,7 @@ function detectAdditionalFlags(data) {
       id: 'FLAG-PIT-002',
       category: 'Pituitary',
       message: `Prolactin ${p.prolactin} mU/L — macroprolactinoma range; pituitary MRI required.`,
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
   if (p.acromegalicFeatures === 'yes') {
@@ -134,7 +152,7 @@ function detectAdditionalFlags(data) {
       id: 'FLAG-BON-001',
       category: 'Bone & Calcium',
       message: `Corrected calcium ${b.calciumCorrected} mmol/L — severe hypercalcaemia; admit for IV fluids.`,
-      priority: 'urgent'
+      priority: 'critical'
     });
   } else if (b.calciumCorrected !== null && b.calciumCorrected > 2.6) {
     flags.push({
@@ -149,7 +167,7 @@ function detectAdditionalFlags(data) {
       id: 'FLAG-BON-003',
       category: 'Bone & Calcium',
       message: `Corrected calcium ${b.calciumCorrected} mmol/L — severe hypocalcaemia; urgent IV calcium.`,
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
   if (b.fragilityFracture === 'yes') {
@@ -225,8 +243,19 @@ function detectAdditionalFlags(data) {
     });
   }
 
-  // Sort: urgent > high > medium > low
-  const priorityOrder = { urgent: 0, high: 1, medium: 2, low: 3 };
+  // ─── Axes not graded ──────────────────────────────────────
+  const ungraded = axisRules.filter((rule) => rule.evaluate(data).status === '');
+  if (ungraded.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Incomplete',
+      message: `Not graded: ${ungraded.map((rule) => rule.axis).join(', ')}. The overall status covers the other axes only.`,
+      priority: 'medium'
+    });
+  }
+
+  // Sort: critical > high > medium > low
+  const priorityOrder = { critical: 0, high: 1, medium: 2, low: 3 };
   flags.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
 
   return flags;

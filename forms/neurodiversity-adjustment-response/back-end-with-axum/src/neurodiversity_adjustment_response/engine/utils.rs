@@ -71,7 +71,7 @@ pub fn legal_risk_band_label(value: &str) -> String {
         "ok" => "OK",
         "caution" => "Caution",
         "high-risk" => "High risk",
-        _ => "Not graded",
+        _ => "Incomplete",
     }
     .to_string()
 }
@@ -84,7 +84,7 @@ pub fn follow_up_urgency_label(value: &str) -> String {
         "review-scheduled" => "Review scheduled",
         "urgent-review" => "Urgent review",
         "escalation-needed" => "Escalation needed",
-        _ => "Not graded",
+        _ => "Incomplete",
     }
     .to_string()
 }
@@ -98,7 +98,8 @@ pub fn recommendation_label(value: &str) -> String {
         "seek-occupational-health" => "Seek an occupational-health assessment",
         "reconsider-decision" => "Reconsider the decision",
         "escalate-to-hr" => "Escalate to HR",
-        _ => "No recommendation",
+        "record-decline" => "Record the decline and retain the justification",
+        _ => "Incomplete — no decision recorded",
     }
     .to_string()
 }

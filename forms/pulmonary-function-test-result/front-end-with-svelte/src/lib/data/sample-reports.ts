@@ -78,7 +78,7 @@ export const sampleReports: ReportRow[] = [
     abnormalitySeverity: 'none',
     followUpUrgency: 'recommended',
     reportCompletenessPercent: 60,
-    flagCount: 2
+    flagCount: 3
   },
   {
     id: 'PFT-2026-0007',
@@ -90,7 +90,7 @@ export const sampleReports: ReportRow[] = [
     abnormalitySeverity: 'none',
     followUpUrgency: 'recommended',
     reportCompletenessPercent: 60,
-    flagCount: 1
+    flagCount: 2
   },
   {
     id: 'PFT-2026-0008',
@@ -98,11 +98,11 @@ export const sampleReports: ReportRow[] = [
     testType: 'spirometry',
     reportStatus: 'preliminary',
     reportedDate: '2026-06-30',
-    resultClassification: 'inconclusive',
-    abnormalitySeverity: 'none',
-    followUpUrgency: 'recommended',
+    resultClassification: '',
+    abnormalitySeverity: '',
+    followUpUrgency: '',
     reportCompletenessPercent: 80,
-    flagCount: 0
+    flagCount: 1
   },
   {
     id: 'PFT-2026-0009',
@@ -115,5 +115,17 @@ export const sampleReports: ReportRow[] = [
     followUpUrgency: 'critical-alert',
     reportCompletenessPercent: 100,
     flagCount: 3
+  },
+  {
+    id: 'PFT-2026-0010',
+    patientName: 'Jamal Osei',
+    testType: 'spirometry',
+    reportStatus: 'preliminary',
+    reportedDate: '2026-06-24',
+    resultClassification: '',
+    abnormalitySeverity: '',
+    followUpUrgency: '',
+    reportCompletenessPercent: 60,
+    flagCount: 2
   }
 ];

@@ -827,7 +827,7 @@ function renderReport() {
       <div class="axis-card">
         <span class="axis-name">A · Policy compliance</span>
         <span class="axis-value">
-          <span class="band-badge comp-${esc(complianceBand)}">${esc(titleCase(complianceBand))}</span>
+          <span class="band-badge comp-${esc(complianceBand)}">${esc(titleCase(complianceBand || 'incomplete'))}</span>
         </span>
       </div>
       <div class="axis-card">

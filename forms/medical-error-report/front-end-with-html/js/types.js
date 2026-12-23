@@ -235,8 +235,13 @@ function riskLevelLabel(risk) {
     case 'moderate': return 'Moderate Risk';
     case 'high': return 'High Risk';
     case 'critical': return 'Critical Risk';
-    default: return '';
+    default: return 'Incomplete';
   }
+}
+
+/** Overall risk for display; "At least" while an unanswered question could raise it. */
+function overallRiskDisplay(result) {
+  return `${result.provisional ? 'At least ' : ''}${riskLevelLabel(result.overallRisk)}`;
 }
 
 /** CSS class hint for risk badge. */
@@ -283,4 +288,4 @@ function countContributingFactors(cf) {
   return fields.filter((f) => f === 'yes').length;
 }
 
-export { emptyAssessment, whoSeverityLabel, nccMerpLabel, riskLevelLabel, riskLevelClass, errorTypeLabel, countContributingFactors };
+export { emptyAssessment, whoSeverityLabel, nccMerpLabel, riskLevelLabel, overallRiskDisplay, riskLevelClass, errorTypeLabel, countContributingFactors };

@@ -114,6 +114,10 @@ export function createDefaultAssessment(): AssessmentData {
       powerOfAttorney: '',
       powerOfAttorneyDetails: '',
       treatmentPreferences: ''
+    },
+    globalFunctioning: {
+      gafScore: null,
+      gafRationale: ''
     }
   };
 }
@@ -196,6 +200,12 @@ class AssessmentStore {
         }
       }
     }
+    // Start from a blank form, so a draft saved before a field existed does not
+    // keep the previous record's answer for it.
+    deepAssign(
+      this.data as unknown as Record<string, unknown>,
+      createDefaultAssessment() as unknown as Record<string, unknown>
+    );
     deepAssign(
       this.data as unknown as Record<string, unknown>,
       (draft ?? seed ?? createDefaultAssessment()) as unknown as Record<string, unknown>

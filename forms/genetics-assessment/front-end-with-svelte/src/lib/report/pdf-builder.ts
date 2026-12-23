@@ -1,6 +1,13 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
-import { riskLevelLabel, severityLabel, calculateAge } from '#lib/engine/utils.js';
+import {
+  MANCHESTER_NOTE,
+  bethesdaDisplay,
+  manchesterDisplay,
+  riskLevelDisplay,
+  severityLabel,
+  calculateAge
+} from '#lib/engine/utils.js';
 
 export function buildPdfDocument(
   data: AssessmentData,
@@ -29,7 +36,7 @@ export function buildPdfDocument(
     }),
     content: [
       {
-        text: `Overall Genetic Risk: ${riskLevelLabel(result.riskLevel)}`,
+        text: `Overall Genetic Risk: ${riskLevelDisplay(result)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
@@ -50,12 +57,12 @@ export function buildPdfDocument(
             ],
             [
               { text: 'Manchester Score', fontSize: 9 },
-              { text: String(result.manchesterScore), fontSize: 9 },
-              { text: '>=15 consider; >=20 moderate; >=30 high', fontSize: 9 }
+              { text: manchesterDisplay(result), fontSize: 9 },
+              { text: `>=15 consider; >=20 moderate; >=30 high. ${MANCHESTER_NOTE}`, fontSize: 9 }
             ],
             [
               { text: 'Bethesda criteria met', fontSize: 9 },
-              { text: `${result.bethesdaMet} / 5`, fontSize: 9 },
+              { text: bethesdaDisplay(result), fontSize: 9 },
               { text: '>=1 indicates MMR IHC / MSI testing', fontSize: 9 }
             ],
             [

@@ -19,7 +19,7 @@ CREATE TABLE hearing_test_request.hearing_test_request_grade (
     -- Axis B: urgency
     triage_tier VARCHAR(15) NOT NULL DEFAULT ''
         CHECK (triage_tier IN ('routine', 'urgent', 'emergency', '')),
-    target_timeframe VARCHAR(50) NOT NULL DEFAULT '',
+    target_timeframe VARCHAR(100) NOT NULL DEFAULT '',
 
     -- Axis C: request completeness
     completeness_percent INTEGER

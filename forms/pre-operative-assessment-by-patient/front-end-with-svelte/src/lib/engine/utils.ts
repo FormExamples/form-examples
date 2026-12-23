@@ -70,7 +70,7 @@ export function asaGradeLabel(grade: number): string {
 }
 
 /** ASA grade colour class. */
-export function asaGradeColor(grade: number): string {
+export function asaGradeColor(grade: number | null): string {
   switch (grade) {
     case 1:
       return 'bg-success text-success-content border-success';

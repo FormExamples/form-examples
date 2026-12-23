@@ -1988,18 +1988,18 @@ components:
         factor:
           type: string
           enum:
-          - active-cancer
-          - previous-vte
-          - reduced-mobility
-          - known-thrombophilia
-          - recent-trauma-or-surgery
-          - elderly-age
-          - heart-or-respiratory-failure
-          - acute-mi-or-ischaemic-stroke
-          - acute-infection-or-rheumatological
           - obesity
-          - ongoing-hormonal-treatment
           - band
+          - activeCancer
+          - previousVte
+          - reducedMobility
+          - knownThrombophilia
+          - recentTraumaOrSurgery
+          - elderlyAge
+          - heartOrRespiratoryFailure
+          - acuteMiOrIschaemicStroke
+          - acuteInfectionOrRheumatological
+          - ongoingHormonalTreatment
           description: Weighted factor the rule belongs to (see CHECK constraint for enumeration), or
             band for the risk-band classification.
         points:

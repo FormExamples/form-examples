@@ -1,4 +1,5 @@
-import type { SeverityLevel } from './types';
+import type { GradingResult, ScoreResult } from './types';
+import { auditCThreshold } from './mh-rules';
 
 /** Calculate age from date of birth string. */
 export function calculateAge(dob: string): number | null {
@@ -27,6 +28,8 @@ export function severityLabel(level: string): string {
       return 'Moderately Severe';
     case 'severe':
       return 'Severe';
+    case '':
+      return 'Incomplete';
     default:
       return level;
   }
@@ -48,35 +51,26 @@ export function severityColor(level: string): string {
   }
 }
 
-/** PHQ-9 score colour class, mapped to Lily Design System tokens. */
-export function phq9ScoreColor(score: number): string {
-  if (score <= 4) return 'bg-success text-success-content border-success';
-  if (score <= 9) return 'bg-warning text-warning-content border-warning';
-  if (score <= 14) return 'bg-warning text-warning-content border-warning';
-  return 'bg-error text-error-content border-error';
+/** A questionnaire total as shown to the reader. */
+export function scoreText(result: ScoreResult): string {
+  if (result.score !== null) return `${result.score} / ${result.maxScore}`;
+  return result.provisional ? `At least ${result.answeredTotal} / ${result.maxScore}` : 'No total';
 }
 
-/** GAD-7 score colour class, mapped to Lily Design System tokens. */
-export function gad7ScoreColor(score: number): string {
-  if (score <= 4) return 'bg-success text-success-content border-success';
-  if (score <= 9) return 'bg-warning text-warning-content border-warning';
-  if (score <= 14) return 'bg-warning text-warning-content border-warning';
-  return 'bg-error text-error-content border-error';
-}
-
-/** Map PHQ-9 score to severity level for use in severity-based display. */
-export function phq9SeverityFromScore(score: number): SeverityLevel {
-  if (score <= 4) return 'minimal';
-  if (score <= 9) return 'mild';
-  if (score <= 14) return 'moderate';
-  if (score <= 19) return 'moderately-severe';
-  return 'severe';
-}
-
-/** Map GAD-7 score to severity level for use in severity-based display. */
-export function gad7SeverityFromScore(score: number): SeverityLevel {
-  if (score <= 4) return 'minimal';
-  if (score <= 9) return 'mild';
-  if (score <= 14) return 'moderate';
-  return 'severe';
+/** The AUDIT-C total and what it means, as shown to the reader. */
+export function auditCText(result: GradingResult): {
+  score: string;
+  label: string;
+  positive: boolean;
+} {
+  const positive = result.auditCAnsweredTotal >= auditCThreshold;
+  if (result.auditC === null && !positive)
+    return { score: 'No total', label: 'Incomplete', positive };
+  return {
+    score: `${result.auditC === null ? 'At least ' : ''}${result.auditCAnsweredTotal} / 12`,
+    label: positive
+      ? 'Hazardous drinking screen positive'
+      : `Below the screening threshold of ${auditCThreshold}`,
+    positive
+  };
 }

@@ -7,7 +7,7 @@
 
 /**
  * Composite burden band emitted by the scoring engine.
- * @typedef {'low' | 'moderate' | 'high'} BurdenBand
+ * @typedef {'low' | 'moderate' | 'high' | ''} BurdenBand
  */
 
 /**

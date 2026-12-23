@@ -1,0 +1,2 @@
+ALTER TABLE "newborn_blood_spot_screening_grade_flags" DROP CONSTRAINT IF EXISTS "newborn_blood_spot_screening_grade_flags_category_check";
+ALTER TABLE "newborn_blood_spot_screening_grade_flags" ADD CONSTRAINT "newborn_blood_spot_screening_grade_flags_category_check" CHECK (category IN ( 'urgent-referral', 'inadequate-sample', 'out-of-window-sample', 'avoidable-repeat', 'carrier', 'declined', 'incomplete', 'other', '' )) NOT VALID;

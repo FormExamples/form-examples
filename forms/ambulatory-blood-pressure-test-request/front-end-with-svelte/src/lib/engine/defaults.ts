@@ -41,7 +41,8 @@ export function createDefaultRequest(): AbpmRequest {
       symptomDizziness: false,
       symptomHeadache: false,
       atrialFibrillation: false,
-      pregnant: false
+      pregnant: false,
+      screenComplete: false
     },
     triage: {
       urgency: '',

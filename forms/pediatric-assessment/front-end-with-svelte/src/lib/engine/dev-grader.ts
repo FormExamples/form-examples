@@ -5,7 +5,7 @@ import type {
   FiredRule,
   GradingResult
 } from './types';
-import { devScreenRules } from './dev-rules';
+import { devScreenRules, unansweredScreenItems } from './dev-rules';
 import { detectAdditionalFlags } from './flagged-issues';
 
 /**
@@ -13,10 +13,12 @@ import { detectAdditionalFlags } from './flagged-issues';
  * Returns domain-level results and an overall developmental screen result.
  *
  * Domain results: Pass / Concern / Fail per domain
- * Overall: Normal (no concerns) / Developmental Concern (any concern) / Developmental Delay (any fail)
+ * An unassessed domain stays '' and is never reported as a pass.
+ * Overall: Normal (no concerns, every needed question answered) / Developmental Concern (any concern) / Developmental Delay (any fail)
  */
 export function calculateDevelopmentalScreen(data: AssessmentData): {
   overallResult: OverallResult;
+  provisional: boolean;
   domainResults: Record<string, DomainResult>;
   firedRules: FiredRule[];
 } {
@@ -40,11 +42,11 @@ export function calculateDevelopmentalScreen(data: AssessmentData): {
 
   // Build domain results from the five core developmental domains
   const coreDomainsMap: Record<string, DomainResult> = {
-    'Gross Motor': data.developmentalMilestones.grossMotor || 'pass',
-    'Fine Motor': data.developmentalMilestones.fineMotor || 'pass',
-    Language: data.developmentalMilestones.language || 'pass',
-    'Social-Emotional': data.developmentalMilestones.socialEmotional || 'pass',
-    Cognitive: data.developmentalMilestones.cognitive || 'pass'
+    'Gross Motor': data.developmentalMilestones.grossMotor,
+    'Fine Motor': data.developmentalMilestones.fineMotor,
+    Language: data.developmentalMilestones.language,
+    'Social-Emotional': data.developmentalMilestones.socialEmotional,
+    Cognitive: data.developmentalMilestones.cognitive
   };
 
   // Determine overall result based on worst outcome
@@ -60,7 +62,11 @@ export function calculateDevelopmentalScreen(data: AssessmentData): {
     overallResult = 'normal';
   }
 
-  return { overallResult, domainResults: coreDomainsMap, firedRules };
+  const incomplete = unansweredScreenItems(data).length > 0;
+  if (incomplete && overallResult === 'normal') overallResult = '';
+  const provisional = incomplete && overallResult === 'developmental-concern';
+
+  return { overallResult, provisional, domainResults: coreDomainsMap, firedRules };
 }
 
 /**
@@ -69,10 +75,12 @@ export function calculateDevelopmentalScreen(data: AssessmentData): {
  * function grades both the wizard (on submit) and the dashboard rows.
  */
 export function calculatePediatricGrade(data: AssessmentData): GradingResult {
-  const { overallResult, domainResults, firedRules } = calculateDevelopmentalScreen(data);
+  const { overallResult, provisional, domainResults, firedRules } =
+    calculateDevelopmentalScreen(data);
   const additionalFlags = detectAdditionalFlags(data);
   return {
     overallResult,
+    provisional,
     domainResults,
     firedRules,
     additionalFlags,

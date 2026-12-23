@@ -278,6 +278,7 @@ CREATE TABLE urinalysis_test_request.urinalysis_test_request (
     pregnant BOOLEAN NOT NULL DEFAULT FALSE,
     catheterised BOOLEAN NOT NULL DEFAULT FALSE,
     current_antibiotics BOOLEAN NOT NULL DEFAULT FALSE,
+    screen_complete BOOLEAN NOT NULL DEFAULT FALSE,
 
     -- Requester / triage
     urgency VARCHAR(15) NOT NULL DEFAULT 'routine'
@@ -361,6 +362,8 @@ COMMENT ON COLUMN urinalysis_test_request.urinalysis_test_request.catheterised I
     'Whether the patient is catheterised (CSU; asymptomatic bacteriuria caveats).';
 COMMENT ON COLUMN urinalysis_test_request.urinalysis_test_request.current_antibiotics IS
     'Whether the patient is currently taking antibiotics (may suppress culture growth).';
+COMMENT ON COLUMN urinalysis_test_request.urinalysis_test_request.screen_complete IS
+    'Every question behind the pre-analytical band was asked; unticked ones do not apply.';
 COMMENT ON COLUMN urinalysis_test_request.urinalysis_test_request.urgency IS
     'Requested triage urgency: routine, urgent, stat.';
 COMMENT ON COLUMN urinalysis_test_request.urinalysis_test_request.supervising_consultant IS

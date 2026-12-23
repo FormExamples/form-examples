@@ -1,5 +1,5 @@
-import { grade } from './audio-vestibular-grader.js';
-import { calculatePtaFromThresholds, dhiHandicapClass, dhiHandicapLabel, hearingLossGradeClass, hearingLossGradeLabel } from './audio-vestibular-rules.js';
+import { calculatePureToneAudiometry, grade } from './audio-vestibular-grader.js';
+import { bandDisplay, dhiHandicapClass, dhiHandicapLabel, hearingLossGradeClass, hearingLossGradeLabel } from './audio-vestibular-rules.js';
 import { detectAdditionalFlags } from './flagged-issues.js';
 import { DHI_ITEMS, emptyAssessment } from './types.js';
 
@@ -110,26 +110,11 @@ function setField(path, value) {
 
 /** Recompute auto-calculated values that depend on other fields. */
 function recomputeDerived() {
-  state.pureToneAudiometry.rightEar.pureToneAverage =
-    calculatePtaFromThresholds(state.pureToneAudiometry.rightEar.airConduction);
-  state.pureToneAudiometry.leftEar.pureToneAverage =
-    calculatePtaFromThresholds(state.pureToneAudiometry.leftEar.airConduction);
-
-  const r = state.pureToneAudiometry.rightEar.pureToneAverage;
-  const l = state.pureToneAudiometry.leftEar.pureToneAverage;
-  if (r != null && l != null) {
-    state.pureToneAudiometry.betterEarPureToneAverage = Math.min(r, l);
-    state.pureToneAudiometry.asymmetryDb = Math.round(Math.abs(r - l) * 10) / 10;
-  } else if (r != null) {
-    state.pureToneAudiometry.betterEarPureToneAverage = r;
-    state.pureToneAudiometry.asymmetryDb = null;
-  } else if (l != null) {
-    state.pureToneAudiometry.betterEarPureToneAverage = l;
-    state.pureToneAudiometry.asymmetryDb = null;
-  } else {
-    state.pureToneAudiometry.betterEarPureToneAverage = null;
-    state.pureToneAudiometry.asymmetryDb = null;
-  }
+  const pta = calculatePureToneAudiometry(state);
+  state.pureToneAudiometry.rightEar.pureToneAverage = pta.rightPta;
+  state.pureToneAudiometry.leftEar.pureToneAverage = pta.leftPta;
+  state.pureToneAudiometry.betterEarPureToneAverage = pta.betterEarPta;
+  state.pureToneAudiometry.asymmetryDb = pta.asymmetry;
 }
 
 /** Escape user-entered text for safe rendering. */
@@ -1140,7 +1125,7 @@ function updateProgress() {
 
 function priorityClass(priority) {
   switch (priority) {
-    case 'urgent': return 'flag-urgent';
+    case 'critical': return 'flag-critical';
     case 'high':   return 'flag-high';
     case 'medium': return 'flag-medium';
     case 'low':    return 'flag-low';
@@ -1182,12 +1167,12 @@ function renderReport() {
         <tr>
           <th scope="row">Right</th>
           <td class="num">${r.rightPta == null ? '—' : esc(r.rightPta)}</td>
-          <td>${esc(hearingLossGradeLabel(r.rightHearingLossGrade))}</td>
+          <td>${esc(bandDisplay(hearingLossGradeLabel(r.rightHearingLossGrade), r.rightHearingLossProvisional))}</td>
         </tr>
         <tr>
           <th scope="row">Left</th>
           <td class="num">${r.leftPta == null ? '—' : esc(r.leftPta)}</td>
-          <td>${esc(hearingLossGradeLabel(r.leftHearingLossGrade))}</td>
+          <td>${esc(bandDisplay(hearingLossGradeLabel(r.leftHearingLossGrade), r.leftHearingLossProvisional))}</td>
         </tr>
       </tbody>
     </table>
@@ -1206,13 +1191,13 @@ function renderReport() {
           <div class="label">Better-ear PTA</div>
           <div class="value">${r.betterEarPta == null ? '—' : esc(r.betterEarPta) + ' dB'}</div>
           <div class="sub">${r.asymmetry == null ? 'Asymmetry: —' : 'Asymmetry: ' + esc(r.asymmetry) + ' dB'}</div>
-          <span class="result-badge ${hearingLossGradeClass(r.hearingLossGrade)}">${esc(hearingLossGradeLabel(r.hearingLossGrade))}</span>
+          <span class="result-badge ${hearingLossGradeClass(r.hearingLossGrade)}">${esc(bandDisplay(hearingLossGradeLabel(r.hearingLossGrade), r.hearingLossProvisional))}</span>
         </div>
         <div class="result-card">
           <div class="label">DHI total</div>
-          <div class="value">${esc(r.dhiTotal)} / 100</div>
+          <div class="value">${r.dhiTotal === null ? `At least ${esc(r.dhiMinimumTotal)}` : esc(r.dhiTotal)} / 100</div>
           <div class="sub">Based on ${esc(r.dhiAnsweredCount)} of 25 items answered.</div>
-          <span class="result-badge ${dhiHandicapClass(r.dhiHandicapLevel)}">${esc(dhiHandicapLabel(r.dhiHandicapLevel))}</span>
+          <span class="result-badge ${dhiHandicapClass(r.dhiHandicapLevel)}">${esc(bandDisplay(dhiHandicapLabel(r.dhiHandicapLevel), r.dhiProvisional))}</span>
         </div>
       </div>
 
@@ -1223,15 +1208,15 @@ function renderReport() {
       <div class="dhi-subscales">
         <div class="dhi-subscale">
           <div class="label">Functional (F, max 36)</div>
-          <div class="value">${esc(r.dhiFunctional)}</div>
+          <div class="value">${esc(r.dhiFunctional ?? 'Incomplete')}</div>
         </div>
         <div class="dhi-subscale">
           <div class="label">Emotional (E, max 36)</div>
-          <div class="value">${esc(r.dhiEmotional)}</div>
+          <div class="value">${esc(r.dhiEmotional ?? 'Incomplete')}</div>
         </div>
         <div class="dhi-subscale">
           <div class="label">Physical (P, max 28)</div>
-          <div class="value">${esc(r.dhiPhysical)}</div>
+          <div class="value">${esc(r.dhiPhysical ?? 'Incomplete')}</div>
         </div>
       </div>
 

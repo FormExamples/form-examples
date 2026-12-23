@@ -156,7 +156,23 @@ function hasPolypharmacy(d) {
   return (d.medicationReview.medications || []).length >= 4;
 }
 
+/**
+ * The answers still needed for a final severity: the six MFS items, and the two answers that
+ * make it critical. Injury from recurrent falls does not apply if there was no fall.
+ */
+function missingAnswers(d) {
+  const missing = mfsItems
+    .filter((item) => (d.mfs[item.field] ?? null) === null)
+    .map((item) => item.label);
+  if (!d.fallHistory.recurrentFallsWithInjury && d.fallHistory.hasFallenInPastYear !== 'no') {
+    missing.push('Recurrent falls with injury');
+  }
+  if (!d.medicationReview.anticoagulants) missing.push('Anticoagulants');
+  return missing;
+}
+
 const ancillaryRules = {
+  missingAnswers,
   isAnticoagulated,
   hasRecurrentFallsWithInjury,
   hasRecentInjuriousFall,

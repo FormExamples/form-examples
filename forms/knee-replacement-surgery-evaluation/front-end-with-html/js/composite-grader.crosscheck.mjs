@@ -47,24 +47,25 @@ function withOksTotal(total) {
 // empty evaluation
 // ---------------------------------------------------------------------
 
-test('empty evaluation scores zero OKS, severe band, and raises nothing except missing data', () => {
+test('empty evaluation gives no total or band, and raises only the incomplete flag', () => {
   const r = calculateKneeEvaluation(blank());
-  assert.equal(r.oksTotal, 0);
-  assert.equal(r.computedOksCategory, 'severe');
+  assert.equal(r.oksTotal, null);
+  assert.equal(r.computedOksCategory, '');
   assert.equal(r.maxKellgrenLawrenceGrade, null);
-  assert.equal(r.flags.length, 0);
+  assert.deepEqual(r.flags.map((f) => f.flagId), ['F-INCOMPLETE-001']);
 });
 
 // ---------------------------------------------------------------------
 // Oxford Knee Score total
 // ---------------------------------------------------------------------
 
-test('sums the 12 items with an unanswered item treated as 0', () => {
+test('gives an upper limit, not a total, while items are unanswered', () => {
   const d = blank();
   d.oks.oksPainSeverity = 4;
   d.oks.oksWashingAndDrying = 3;
   const r = calculateKneeEvaluation(d);
-  assert.equal(r.oksTotal, 7);
+  assert.equal(r.oksTotal, null);
+  assert.equal(r.oksHighestPossible, 47);
 });
 
 test('reaches the maximum of 48 when every item scores 4', () => {
@@ -172,11 +173,11 @@ test('continue conservative fires whenever conservative measures are not exhaust
   assert.equal(r.computedCandidacy, 'continue-conservative');
 });
 
-test('continue conservative fires when conservative measures are simply unanswered', () => {
+test('candidacy is withheld when conservative measures are simply unanswered', () => {
   const d = withOksTotal(5);
   d.imaging.kellgrenLawrenceGradeMedial = 4;
   const r = calculateKneeEvaluation(d);
-  assert.equal(r.computedCandidacy, 'continue-conservative');
+  assert.equal(r.computedCandidacy, '');
 });
 
 // ---------------------------------------------------------------------

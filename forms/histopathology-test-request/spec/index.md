@@ -68,6 +68,25 @@ section **auto-escalates** the triage tier regardless of the other axes.
 | Transplant monitoring | Protocol biopsy pathway |
 | Other | Free-text clinical question required |
 
+### Unanswered questions
+
+A safety question that nobody answered is not a pass. The specimen-quality band depends on:
+
+- the specimen type
+
+While any of these is open:
+
+- The lowest band (`ok`) is withheld: the band is `''`, shown as "Incomplete", and `R-SPECIMEN-INCOMPLETE`
+  names the open questions.
+- An answer that raises the band raises it at once. Below `reject-risk` it is shown as
+  "At least" and `provisional` is true, because another answer could still raise it.
+- The request is not accepted: "accept" becomes `query-referrer`.
+- The `F-UNANSWERED-001` flag (medium) lists the open questions.
+
+Appropriateness is not scored until the request says what is wanted and why: the score is
+`null` and its band `''`. The triage tier `routine` on a blank request is the default queue,
+not a finding.
+
 ## 4. Inputs and outputs
 
 **Inputs.** A typed assessment object whose shape mirrors the SQL schema in `sql/` (9 migration files). Unanswered text and enum fields default to `''`; unanswered numeric, date, and time fields default to `null`.

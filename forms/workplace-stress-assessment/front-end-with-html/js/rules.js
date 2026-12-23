@@ -11,9 +11,8 @@
 // Negatively-worded items are reverse-scored before computing the domain
 // mean, so that for *every* domain a higher mean is more favourable.
 //
-// Domain benchmarks below come from the HSE 2007 norms (the indicative
-// 20th / 50th / 80th percentile cut-offs published in the HSE
-// interpretation guide). Higher mean = lower stress / better.
+// Domain cut-offs are from the HSE Analysis Tool user manual, appendix B, table 2: the 20th,
+// 50th and 80th centiles of the HSE 2004 national survey. A higher mean is better.
 //
 // Categories returned by stress-grader.js:
 //
@@ -138,37 +137,37 @@ const stressItems = [
   // -------- Control (6 items, all positively worded) ----------------
   { id: 'ctrl1', domain: 'control', scale: 'frequency', reverseScored: false,
     label: 'I can decide when to take a break.' },
-  { id: 'ctrl2', domain: 'control', scale: 'agreement', reverseScored: false,
+  { id: 'ctrl2', domain: 'control', scale: 'frequency', reverseScored: false,
     label: 'I have a say in my own work speed.' },
-  { id: 'ctrl3', domain: 'control', scale: 'agreement', reverseScored: false,
+  { id: 'ctrl3', domain: 'control', scale: 'frequency', reverseScored: false,
     label: 'I have a choice in deciding how I do my work.' },
-  { id: 'ctrl4', domain: 'control', scale: 'agreement', reverseScored: false,
+  { id: 'ctrl4', domain: 'control', scale: 'frequency', reverseScored: false,
     label: 'I have a choice in deciding what I do at work.' },
   { id: 'ctrl5', domain: 'control', scale: 'agreement', reverseScored: false,
     label: 'I have some say over the way I work.' },
-  { id: 'ctrl6', domain: 'control', scale: 'frequency', reverseScored: false,
+  { id: 'ctrl6', domain: 'control', scale: 'agreement', reverseScored: false,
     label: 'My working time can be flexible.' },
 
   // -------- Manager Support (5 items, all positively worded) ---------
   { id: 'ms1', domain: 'managerSupport', scale: 'frequency', reverseScored: false,
     label: 'I am given supportive feedback on the work I do.' },
-  { id: 'ms2', domain: 'managerSupport', scale: 'agreement', reverseScored: false,
+  { id: 'ms2', domain: 'managerSupport', scale: 'frequency', reverseScored: false,
     label: 'I can rely on my line manager to help me out with a work problem.' },
   { id: 'ms3', domain: 'managerSupport', scale: 'agreement', reverseScored: false,
     label: 'I can talk to my line manager about something that has upset or annoyed me about work.' },
   { id: 'ms4', domain: 'managerSupport', scale: 'agreement', reverseScored: false,
     label: 'I am supported through emotionally demanding work.' },
-  { id: 'ms5', domain: 'managerSupport', scale: 'frequency', reverseScored: false,
+  { id: 'ms5', domain: 'managerSupport', scale: 'agreement', reverseScored: false,
     label: 'My line manager encourages me at work.' },
 
   // -------- Peer Support (4 items, all positively worded) ------------
   { id: 'ps1', domain: 'peerSupport', scale: 'frequency', reverseScored: false,
     label: 'If work gets difficult, my colleagues will help me.' },
-  { id: 'ps2', domain: 'peerSupport', scale: 'frequency', reverseScored: false,
+  { id: 'ps2', domain: 'peerSupport', scale: 'agreement', reverseScored: false,
     label: 'I get help and support I need from colleagues.' },
-  { id: 'ps3', domain: 'peerSupport', scale: 'frequency', reverseScored: false,
+  { id: 'ps3', domain: 'peerSupport', scale: 'agreement', reverseScored: false,
     label: 'I receive the respect at work I deserve from my colleagues.' },
-  { id: 'ps4', domain: 'peerSupport', scale: 'frequency', reverseScored: false,
+  { id: 'ps4', domain: 'peerSupport', scale: 'agreement', reverseScored: false,
     label: 'My colleagues are willing to listen to my work-related problems.' },
 
   // -------- Relationships (4 items: 3 negative reverse-scored + 1 positive) ----
@@ -178,19 +177,19 @@ const stressItems = [
     label: 'There is friction or anger between colleagues.' },
   { id: 'rel3', domain: 'relationships', scale: 'frequency', reverseScored: true,
     label: 'I am subject to bullying at work.' },
-  { id: 'rel4', domain: 'relationships', scale: 'frequency', reverseScored: true,
+  { id: 'rel4', domain: 'relationships', scale: 'agreement', reverseScored: true,
     label: 'Relationships at work are strained.' },
 
   // -------- Role Clarity (5 items, all positively worded) ------------
-  { id: 'role1', domain: 'role', scale: 'agreement', reverseScored: false,
+  { id: 'role1', domain: 'role', scale: 'frequency', reverseScored: false,
     label: 'I am clear what is expected of me at work.' },
-  { id: 'role2', domain: 'role', scale: 'agreement', reverseScored: false,
+  { id: 'role2', domain: 'role', scale: 'frequency', reverseScored: false,
     label: 'I know how to go about getting my job done.' },
-  { id: 'role3', domain: 'role', scale: 'agreement', reverseScored: false,
+  { id: 'role3', domain: 'role', scale: 'frequency', reverseScored: false,
     label: 'I am clear what my duties and responsibilities are.' },
-  { id: 'role4', domain: 'role', scale: 'agreement', reverseScored: false,
+  { id: 'role4', domain: 'role', scale: 'frequency', reverseScored: false,
     label: 'I am clear about the goals and objectives for my department.' },
-  { id: 'role5', domain: 'role', scale: 'agreement', reverseScored: false,
+  { id: 'role5', domain: 'role', scale: 'frequency', reverseScored: false,
     label: 'I understand how my work fits into the overall aim of the organisation.' },
 
   // -------- Organisational Change (3 items, all positively worded) ---
@@ -203,7 +202,7 @@ const stressItems = [
 ];
 
 // ---------------------------------------------------------------------
-// HSE benchmarks (mean cut-offs, indicative 2007 norms).
+// HSE cut-offs (Analysis Tool user manual, appendix B, table 2).
 // A higher mean is better in every domain (after reverse-coding).
 //
 //   mean ≥ goodAt     → 'low'        (above 80th percentile)
@@ -213,13 +212,14 @@ const stressItems = [
 // ---------------------------------------------------------------------
 
 const HSE_BENCHMARKS = {
-  demands:        { goodAt: 4.17, moderateAt: 3.71, highAt: 3.32 },
-  control:        { goodAt: 4.10, moderateAt: 3.78, highAt: 3.46 },
-  managerSupport: { goodAt: 4.31, moderateAt: 3.92, highAt: 3.51 },
-  peerSupport:    { goodAt: 4.16, moderateAt: 3.79, highAt: 3.49 },
-  relationships:  { goodAt: 4.49, moderateAt: 4.00, highAt: 3.62 },
-  role:           { goodAt: 4.71, moderateAt: 4.32, highAt: 3.91 },
-  change:         { goodAt: 3.55, moderateAt: 3.10, highAt: 2.71 }
+  demands: { goodAt: 4.25, moderateAt: 3.5, highAt: 2.875 },
+  control: { goodAt: 13 / 3, moderateAt: 3.5, highAt: 8 / 3 },
+  managerSupport: { goodAt: 4.6, moderateAt: 3.8, highAt: 3 },
+  peerSupport: { goodAt: 4.75, moderateAt: 4, highAt: 10 / 3 },
+  relationships: { goodAt: 4.75, moderateAt: 4.25, highAt: 3.75 },
+  // HSE gives no 50th to 80th band for role: too many people answer 5.
+  role: { goodAt: 5, moderateAt: 5, highAt: 4.4 },
+  change: { goodAt: 4, moderateAt: 11 / 3, highAt: 8 / 3 }
 };
 
 // ---------------------------------------------------------------------

@@ -26,6 +26,7 @@
 <on_antihistamines>true</on_antihistamines>
 <on_beta_blocker>true</on_beta_blocker>
 <current_skin_disease>true</current_skin_disease>
+<screen_complete>true</screen_complete>
 <urgency>routine</urgency>
 <supervising_consultant></supervising_consultant>
 <requester_contact>07700900001</requester_contact>

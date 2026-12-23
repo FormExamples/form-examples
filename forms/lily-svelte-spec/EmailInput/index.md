@@ -13,8 +13,6 @@ A headless email input that wraps a native `<input type="email">` with accessibl
 - Forwards `required` and `disabled` to the native input.
 - Spreads `restProps` onto the `<input>`.
 
-A form reset restores the initial text and updates `bind:value`. Supply `defaultValue` for a different reset value. Cancelling a reset preserves the edit.
-
 ## When to use it
 
 - Simple email collection in a form where the consumer handles layout, labelling and error rendering externally.
@@ -45,14 +43,14 @@ Provide a required `label` and bind a value.
 
 ## Props
 
-| Prop       | Type      | Default                                            | Description                                  |
-| ---------- | --------- | -------------------------------------------------- | -------------------------------------------- |
-| `class`    | `string`  | `""`                                               | CSS class appended to the base class.        |
-| `label`    | `string`  | optional with a visible label or `aria-labelledby` | Accessible name via `aria-label`.            |
-| `value`    | `string`  | `""`                                               | Bindable email value.                        |
-| `required` | `boolean` | `false`                                            | Whether the field is required.               |
-| `disabled` | `boolean` | `false`                                            | Whether the field is disabled.               |
-| `...rest`  | `unknown` | —                                                  | Additional HTML attributes on the `<input>`. |
+| Prop       | Type      | Default  | Description                                  |
+| ---------- | --------- | -------- | -------------------------------------------- |
+| `class`    | `string`  | `""`     | CSS class appended to the base class.        |
+| `label`    | `string`  | required | Accessible name via `aria-label`.            |
+| `value`    | `string`  | `""`     | Bindable email value.                        |
+| `required` | `boolean` | `false`  | Whether the field is required.               |
+| `disabled` | `boolean` | `false`  | Whether the field is disabled.               |
+| `...rest`  | `unknown` | —        | Additional HTML attributes on the `<input>`. |
 
 ## Usage
 

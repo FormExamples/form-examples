@@ -99,6 +99,29 @@ function stigmataPoints(d) {
 }
 
 /**
+ * Scored items still unanswered, split by the score they belong to. Hypotension
+ * settles the shock item, so the heart rate is then not needed.
+ * @param {AssessmentData} data
+ * @returns {{ clinical: string[], endoscopic: string[] }}
+ */
+function missingInputs(data) {
+  const clinical = [];
+  const sbp = data.shock.systolicBloodPressure;
+  if (data.identification.ageYears === null) clinical.push('age (years)');
+  if (data.shock.heartRate === null && !(sbp !== null && sbp < 100)) clinical.push('heart rate');
+  if (sbp === null) clinical.push('systolic blood pressure');
+  if (data.comorbidityStep.comorbidity === '') clinical.push('comorbidity');
+
+  const endoscopic = [];
+  if (data.endoscopy.endoscopyPerformed === '') endoscopic.push('whether endoscopy was performed');
+  if (data.endoscopy.endoscopyPerformed === 'yes') {
+    if (data.endoscopy.diagnosis === '') endoscopic.push('endoscopic diagnosis');
+    if (data.endoscopy.stigmata === '') endoscopic.push('stigmata of recent haemorrhage');
+  }
+  return { clinical, endoscopic };
+}
+
+/**
  * Band a Rockall assessment. When endoscopy has been performed the full score
  * (0-11) drives the band (<= 2 low, 3-4 intermediate, >= 5 high). Otherwise the
  * clinical score stands: a clinical 0 bands as `low`, anything else as
@@ -254,4 +277,4 @@ const rockallRules = [
   }
 ];
 
-export { agePoints, shockPoints, comorbidityPoints, diagnosisPoints, stigmataPoints, riskBand, rockallRules };
+export { agePoints, shockPoints, comorbidityPoints, diagnosisPoints, missingInputs, stigmataPoints, riskBand, rockallRules };

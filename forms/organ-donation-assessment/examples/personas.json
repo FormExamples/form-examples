@@ -14,7 +14,7 @@
         "demographics": {
           "firstName": "",
           "lastName": "",
-          "dateOfBirth": "",
+          "dateOfBirth": "1984-03-01",
           "sex": "male",
           "weight": 78,
           "height": 178,
@@ -170,6 +170,7 @@
         "eligibility": "suitable",
         "riskLevel": "low",
         "suggestedEligibility": "suitable",
+        "provisional": false,
         "firedRules": [],
         "additionalFlags": []
       }
@@ -181,7 +182,7 @@
         "demographics": {
           "firstName": "",
           "lastName": "",
-          "dateOfBirth": "",
+          "dateOfBirth": "1978-06-12",
           "sex": "female",
           "weight": 74,
           "height": 165,
@@ -337,6 +338,7 @@
         "eligibility": "conditionally-suitable",
         "riskLevel": "moderate",
         "suggestedEligibility": "conditionally-suitable",
+        "provisional": false,
         "firedRules": [
           {
             "id": "MH-006",
@@ -386,7 +388,7 @@
         "demographics": {
           "firstName": "",
           "lastName": "",
-          "dateOfBirth": "",
+          "dateOfBirth": "1971-01-20",
           "sex": "male",
           "weight": 80,
           "height": 175,
@@ -542,6 +544,7 @@
         "eligibility": "unsuitable",
         "riskLevel": "critical",
         "suggestedEligibility": "unsuitable",
+        "provisional": false,
         "firedRules": [
           {
             "id": "MH-001",
@@ -604,6 +607,181 @@
             "category": "Organ Function",
             "message": "eGFR 88 mL/min/1.73m² — mild renal impairment; review.",
             "priority": "low"
+          }
+        ]
+      }
+    },
+    {
+      "name": "virology-pending",
+      "description": "A deceased donor with no risk factor so far, but HIV and hepatitis C results are pending and HTLV and CJD risk are blank — expect eligibility and risk withheld, never suitable or low.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "1984-03-01",
+          "sex": "male",
+          "weight": 78,
+          "height": 178,
+          "bmi": 24,
+          "ethnicity": ""
+        },
+        "donorTypeRegistration": {
+          "donorType": "deceased",
+          "registeredOnDonorRegister": "yes",
+          "registryName": "NHS Organ Donor Register",
+          "registrationDate": "",
+          "recipientRelationship": "",
+          "recipientName": "",
+          "previousDonation": "no",
+          "previousDonationDetails": "",
+          "intendedOrgans": "kidneys, liver"
+        },
+        "medicalHistory": {
+          "hasMalignancy": "no",
+          "malignancyDetails": "",
+          "hasCnsMalignancy": "no",
+          "hasAutoimmuneDisease": "no",
+          "autoimmuneDetails": "",
+          "hasDiabetes": "no",
+          "diabetesDetails": "",
+          "hasHypertension": "no",
+          "hypertensionDetails": "",
+          "hasCardiovascularDisease": "no",
+          "cardiovascularDetails": "",
+          "hasActiveInfection": "no",
+          "activeInfectionDetails": "",
+          "hasUncontrolledSepsis": "no",
+          "hasCjdRisk": "",
+          "cjdDetails": "",
+          "ivDrugUseHistory": "no",
+          "currentMedications": "",
+          "previousSurgery": "no",
+          "surgeryDetails": ""
+        },
+        "organFunction": {
+          "creatinine": 78,
+          "egfr": 95,
+          "kidneyImaging": "normal",
+          "kidneyNotes": "",
+          "alt": 30,
+          "ast": 28,
+          "bilirubin": 12,
+          "liverImaging": "normal",
+          "liverNotes": "",
+          "ejectionFraction": 60,
+          "echocardiogram": "normal",
+          "cardiacNotes": "",
+          "pao2Fio2Ratio": 420,
+          "chestImaging": "normal",
+          "pulmonaryNotes": "",
+          "fastingGlucose": 5,
+          "hba1c": 5.4,
+          "pancreaticNotes": "",
+          "severeOrganFailure": "no",
+          "severeOrganFailureDetails": ""
+        },
+        "infectiousDiseaseScreening": {
+          "hivStatus": "pending",
+          "hbsAg": "negative",
+          "hbcAb": "negative",
+          "hcvAb": "pending",
+          "htlvStatus": "",
+          "cmvStatus": "negative",
+          "ebvStatus": "negative",
+          "syphilisScreen": "negative",
+          "toxoplasmaStatus": "negative",
+          "tuberculosisScreen": "negative",
+          "recentTravel": "no",
+          "travelDetails": "",
+          "recentInfection": "no",
+          "infectionDetails": ""
+        },
+        "immunologicalAssessment": {
+          "donorBloodGroup": "O",
+          "recipientBloodGroup": "O",
+          "aboCompatibility": "compatible",
+          "hlaA": "",
+          "hlaB": "",
+          "hlaC": "",
+          "hlaDr": "",
+          "hlaDq": "",
+          "hlaDp": "",
+          "hlaMatchLevel": "",
+          "crossmatchResult": "compatible",
+          "pra": 0,
+          "donorSpecificAntibodies": "no",
+          "dsaDetails": ""
+        },
+        "surgicalAssessment": {
+          "asaGrade": "",
+          "previousAnaesthetic": "",
+          "anaestheticComplications": "no",
+          "complicationDetails": "",
+          "mallampatiScore": "",
+          "airwayConcerns": "no",
+          "airwayDetails": "",
+          "surgicalFitness": "",
+          "surgicalFitnessNotes": "",
+          "plannedProcedure": "",
+          "smokingStatus": "never",
+          "alcoholUse": "none"
+        },
+        "psychologicalAssessment": {
+          "mentalCapacityConfirmed": "",
+          "understandsProcedure": "",
+          "understandsRisks": "",
+          "voluntaryDecision": "",
+          "coercionConcerns": "",
+          "coercionDetails": "",
+          "ambivalence": "",
+          "ambivalenceDetails": "",
+          "anxietyAboutProcedure": "",
+          "previousPsychologicalIssues": "",
+          "psychologicalIssueDetails": "",
+          "supportNetwork": "",
+          "willingToProceed": ""
+        },
+        "ethicalLegalRequirements": {
+          "htaAct2004Compliant": "",
+          "independentAssessorReview": "",
+          "independentAssessorName": "",
+          "independentAssessorDate": "",
+          "informedConsentGiven": "",
+          "consentFormSigned": "",
+          "consentDate": "",
+          "witnessName": "",
+          "witnessRole": "",
+          "informationLeafletProvided": "",
+          "questionsAnswered": "",
+          "financialRewardCheck": "",
+          "ethicsCommitteeApproval": "",
+          "ethicsApprovalReference": ""
+        },
+        "eligibilityAllocation": {
+          "eligibilityDecision": "",
+          "eligibilityConditions": "",
+          "deferralReason": "",
+          "deferralDuration": "",
+          "allocatedOrgans": "",
+          "intendedRecipientCentre": "",
+          "assessorName": "",
+          "assessorRole": "",
+          "assessmentDate": "",
+          "additionalNotes": ""
+        }
+      },
+      "expected": {
+        "eligibility": "",
+        "riskLevel": "",
+        "suggestedEligibility": "",
+        "provisional": false,
+        "firedRules": [],
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Completeness",
+            "message": "Not yet answered: CJD risk, HIV, hepatitis C, HTLV. A suitable or low-risk result is not given until these are answered.",
+            "priority": "medium"
           }
         ]
       }

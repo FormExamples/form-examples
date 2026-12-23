@@ -1,5 +1,6 @@
 import type { UltrasoundResult, ResultClassification, FiredRule } from './types';
 import { hasCriticalFinding, hasAnyAbnormalFinding, hasOnlyIncidentalFinding } from './utils';
+import { missingForConclusion } from './completeness-rules';
 
 /**
  * Axis A — result classification.
@@ -10,6 +11,8 @@ import { hasCriticalFinding, hasAnyAbnormalFinding, hasOnlyIncidentalFinding } f
  *   with no confident impression.
  * - abnormal: any abnormal structured finding is present.
  * - normal: no abnormal finding and an adequate examination.
+ * - '' (shown as Incomplete): nothing abnormal is recorded, but an item a normal
+ *   result rests on is missing.
  *
  * Returns the classification plus the audit-trail rules that fired.
  * Rule IDs are stable and identical across every front-end and the back-end.
@@ -41,17 +44,6 @@ export function classifyResult(r: UltrasoundResult): {
     return { resultClassification: 'inconclusive', firedRules };
   }
 
-  if (r.examinationAdequacy === 'limited-body-habitus' && r.impression.trim() === '') {
-    firedRules.push({
-      ruleId: 'R-CLASS-INCONCLUSIVE-02',
-      axis: 'classification',
-      category: 'limited-no-impression',
-      description:
-        'Examination was limited by body habitus and no impression was recorded; classified as inconclusive.'
-    });
-    return { resultClassification: 'inconclusive', firedRules };
-  }
-
   if (hasAnyAbnormalFinding(r)) {
     firedRules.push({
       ruleId: 'R-CLASS-ABNORMAL-01',
@@ -71,6 +63,29 @@ export function classifyResult(r: UltrasoundResult): {
         'Only incidental finding(s) present; classified as abnormal (not a normal study).'
     });
     return { resultClassification: 'abnormal', firedRules };
+  }
+
+  if (r.examinationAdequacy === 'limited-body-habitus' && r.impression.trim() === '') {
+    firedRules.push({
+      ruleId: 'R-CLASS-INCONCLUSIVE-02',
+      axis: 'classification',
+      category: 'limited-no-impression',
+      description:
+        'Examination was limited by body habitus and no impression was recorded; classified as inconclusive.'
+    });
+    return { resultClassification: 'inconclusive', firedRules };
+  }
+
+  // Nothing abnormal is recorded, but the evidence for a normal result is not all there.
+  if (missingForConclusion(r).length > 0) {
+    firedRules.push({
+      ruleId: 'R-CLASS-INCOMPLETE-01',
+      axis: 'classification',
+      category: 'incomplete-report',
+      description:
+        'No abnormality is recorded, but the report is incomplete; result classification withheld.'
+    });
+    return { resultClassification: '', firedRules };
   }
 
   firedRules.push({

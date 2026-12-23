@@ -46,7 +46,8 @@ identical across every front-end and the back-end.
 **Severe hypertension** (ABPM average ≥150/95 mmHg, equivalent to clinic
 ≥180/120 mmHg) **auto-escalates** Axis D to *critical-alert* and raises the
 `critical-result-alert` flag regardless of the other axes (NICE NG136 same-day
-specialist review). Choose the least-urgent band only when no rule fires.
+specialist review). Choose the least-urgent band only when no rule fires
+and the report is complete ([rule](spec/index.md)).
 
 ## Conventions
 

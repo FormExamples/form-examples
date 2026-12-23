@@ -9,7 +9,7 @@
   import {
     effectivenessBandLabel,
     effectivenessBandColor,
-    wellbeingRiskBandLabel,
+    wellbeingRiskDisplay,
     wellbeingRiskBandColor,
     nextStepUrgencyLabel,
     nextStepUrgencyColor,
@@ -115,7 +115,7 @@
       <div class="rounded-xl border border-base-300 bg-base-100 p-4 text-center">
         <div class="mb-2 text-xs font-semibold uppercase text-base-content/60">Wellbeing risk</div>
         <Badge
-          label={wellbeingRiskBandLabel(result.wellbeingRiskBand)}
+          label={wellbeingRiskDisplay(result)}
           color={wellbeingRiskBandColor(result.wellbeingRiskBand)}
         />
       </div>

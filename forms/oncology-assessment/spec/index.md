@@ -16,9 +16,29 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 
 ## 3. Scoring system
 
-- **Instrument**: ECOG Performance Status
-- **Range**: 0-5
-- **Categories**: 0 = Fully active, 1 = Restricted, 2 = Ambulatory, 3 = Limited self-care, 4 = Completely disabled, 5 = Dead
+- **Instrument**: ECOG Performance Status, graded by the clinician. The form does not
+  work the grade out from other answers
+- **Range**: 0-4 on this form (the scale's grade 5 is death)
+- **Categories**: 0 = Fully active, 1 = Restricted, 2 = Ambulatory, 3 = Limited self-care, 4 = Completely disabled
+
+Rules:
+
+- The grade is the one recorded in the demographics section or the functional section. When
+  both are answered and differ, the higher is used and `FLAG-ECOG-002` asks for a check.
+- Stage, treatment response, symptoms, CTCAE toxicity, laboratory results, nutrition and mood
+  never change the grade. They raise flags.
+- A Karnofsky score that maps two or more grades away from the ECOG grade raises
+  `FLAG-ECOG-003`. The two scales match only roughly, so one grade is not flagged.
+- With no recorded grade, the result is `null` and shows as "Incomplete", never ECOG 0.
+  `FLAG-INCOMPLETE-001` says so. Other flags do not wait. See
+  [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md).
+
+Source: Oken MM, et al. *Toxicity and response criteria of the Eastern Cooperative Oncology
+Group.* Am J Clin Oncol 1982;5(6):649-655, as published at
+<https://ecog-acrin.org/resources/ecog-performance-status/>.
+
+The laboratory and ESAS thresholds in the flags are this form's own review triggers, not
+CTCAE grades.
 
 ## 4. Inputs and outputs
 

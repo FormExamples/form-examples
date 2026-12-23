@@ -258,8 +258,8 @@ function renderTableBody() {
       <td class="data-table-td">${esc(titleCase(row.biopsySite))}</td>
       <td class="data-table-td">${esc(titleCase(row.biopsyMethod))}</td>
       <td class="data-table-td">${esc(titleCase(row.indication))}</td>
-      <td class="data-table-td"><span class="band-badge ${bandClass(row.appropriatenessBand)}">${esc(titleCase(row.appropriatenessBand))}</span></td>
-      <td class="data-table-td"><span class="bleed-badge ${bleedingClass(row.bleedingRiskBand)}">${esc(titleCase(row.bleedingRiskBand))}</span></td>
+      <td class="data-table-td"><span class="band-badge ${bandClass(row.appropriatenessBand)}">${esc(titleCase(row.appropriatenessBand) || 'Incomplete')}</span></td>
+      <td class="data-table-td"><span class="bleed-badge ${bleedingClass(row.bleedingRiskBand)}">${esc(titleCase(row.bleedingRiskBand) || 'Incomplete')}</span></td>
       <td class="data-table-td">${renderTriageCell(row)}</td>
       <td class="data-table-td"><span class="numeric-cell">${esc(row.completenessPercent)}%</span></td>
       <td class="data-table-td">${esc(row.clinician)}</td>

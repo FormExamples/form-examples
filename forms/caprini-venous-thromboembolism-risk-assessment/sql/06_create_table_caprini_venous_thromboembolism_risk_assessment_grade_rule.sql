@@ -12,7 +12,7 @@ CREATE TABLE caprini_venous_thromboembolism_risk_assessment.caprini_venous_throm
     caprini_venous_thromboembolism_risk_assessment_grade_id UUID NOT NULL
         REFERENCES caprini_venous_thromboembolism_risk_assessment.caprini_venous_thromboembolism_risk_assessment_grade(id) ON DELETE CASCADE,
 
-    rule_id VARCHAR(40) NOT NULL,
+    rule_id VARCHAR(80) NOT NULL,
     factor VARCHAR(60) NOT NULL DEFAULT '',
     weight_group VARCHAR(10) NOT NULL DEFAULT ''
         CHECK (weight_group IN ('age', '1-point', '2-point', '3-point', '5-point', '')),

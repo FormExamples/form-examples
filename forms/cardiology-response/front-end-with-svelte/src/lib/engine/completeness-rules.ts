@@ -1,4 +1,5 @@
 import type { CardiologyResponse, FiredRule } from './types';
+import { hasAnyCardiacFinding, hasCardiacDiagnosis, hasCriticalFinding } from './utils';
 
 /** A mandatory response section, used to compute Axis C completeness. */
 interface SectionCheck {
@@ -74,4 +75,27 @@ export function gradeCompleteness(r: CardiologyResponse): {
 
   const completenessPercent = Math.round((presentCount / sections.length) * 100);
   return { completenessPercent, firedRules };
+}
+
+/**
+ * What a no-abnormality conclusion rests on (spec section 3). The management plan and the
+ * recommended follow-up are advice, not evidence, so they are not on the list.
+ */
+const conclusionItems: { label: string; recorded: (r: CardiologyResponse) => boolean }[] = [
+  { label: 'clinical summary', recorded: (r) => r.clinicalSummary.trim() !== '' },
+  { label: 'examination findings', recorded: (r) => r.examinationFindings.trim() !== '' },
+  {
+    label: 'diagnosis',
+    recorded: (r) => r.primaryDiagnosisCategory !== '' || r.diagnosisNarrative.trim() !== ''
+  },
+  {
+    // A cardiac diagnosis alone says that something is wrong, but not how severe it is.
+    label: 'structured finding behind the cardiac diagnosis',
+    recorded: (r) => !hasCardiacDiagnosis(r) || hasAnyCardiacFinding(r) || hasCriticalFinding(r)
+  }
+];
+
+/** Labels of the items still to be recorded before the response can support no abnormality. */
+export function missingForConclusion(r: CardiologyResponse): string[] {
+  return conclusionItems.filter((item) => !item.recorded(r)).map((item) => item.label);
 }

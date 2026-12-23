@@ -2,7 +2,7 @@ import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { NeurodiversityAdjustmentRequest, GradingResult } from '#lib/engine/types.js';
 import {
   eligibilityLabel,
-  impactLabel,
+  impactDisplay,
   priorityTierLabel,
   recommendationLabel,
   statusLabel,
@@ -78,7 +78,7 @@ export function buildPdfDocument(
           body: [
             [
               field('A. Eligibility', eligibilityLabel(result.eligibilityBand)),
-              field('B. Impact / wellbeing', impactLabel(result.impactBand))
+              field('B. Impact / wellbeing', impactDisplay(result))
             ],
             [
               field('C. Request completeness', `${result.completenessPercent}%`),

@@ -2,8 +2,6 @@
 
 An inline-editable text control: a `<div class="editable">` holding a native `<button>` in display mode and an `<input type="text">` in edit mode. Press Enter to confirm, Escape to cancel.
 
-Press Enter to save the draft or Escape to discard it. Both actions return focus to the display button. While composing text with an input method, these keys remain available to the input method. Disabling the component also disables an open editor. A form reset discards the draft and restores the most recently committed text. The editor stays open. Cancelling a reset keeps the draft.
-
 ## What it is
 
 `Editable` is a headless inline-edit primitive. In display mode it shows the current value inside a native `<button type="button" class="editable-button">`. Activating it (a click, or the button's own Enter and Space) swaps the button for an `<input>` that edits an internal draft value. Enter commits the draft back to `value`; Escape reverts the draft and returns to display mode.
@@ -11,10 +9,10 @@ Press Enter to save the draft or Escape to discard it. Both actions return focus
 ## What it does
 
 - Renders a `<div class="editable">` holding either a `<button class="editable-button">` (display) or an `<input class="editable-input">` (edit); focus follows the swap.
-- Starts a fresh draft when editing begins or the parent supplies a new value.
+- Uses an internal draft `$state` so cancelling reverts without losing the original.
 - Binds both `value` (committed value) and `editing` (mode flag) via `$bindable()`.
 - Handles Enter (commit), Space (start editing), and Escape (cancel).
-- Disables the active button or input when `disabled` is true.
+- Respects `disabled` by disabling the button.
 
 ## When to use it
 
@@ -30,7 +28,7 @@ Press Enter to save the draft or Escape to discard it. Both actions return focus
 
 ## How to use it
 
-Bind `value` and provide `label`, use `inputId` with a visible `<label for>`, or reference existing text with `labelledBy`. When those props are absent, the control uses `aria-label` or `aria-labelledby`. The display button includes the current value in its name. Both modes keep `aria-describedby` linked to the same instructions.
+Bind `value` and provide an accessible `label`.
 
 ```svelte
 <script lang="ts">
@@ -50,7 +48,7 @@ Bind `value` and provide `label`, use `inputId` with a visible `<label for>`, or
 | ---------- | --------- | -------- | ------------------------------------------- |
 | `class`    | `string`  | `""`     | CSS class appended to the base class.       |
 | `value`    | `string`  | `""`     | Current committed value. Bindable.          |
-| `label`    | `string`  | optional | Accessible name via `aria-label`.           |
+| `label`    | `string`  | required | Accessible name via `aria-label`.           |
 | `editing`  | `boolean` | `false`  | Whether in edit mode. Bindable.             |
 | `disabled` | `boolean` | `false`  | Whether editing is disabled.                |
 | `...rest`  | `unknown` | —        | Additional HTML attributes on the root div. |
@@ -94,10 +92,6 @@ Bind `value` and provide `label`, use `inputId` with a visible `<label for>`, or
 ### 3. Disabled
 
 ```svelte
-<script lang="ts">
-  import Editable from "./Editable.svelte";
-</script>
-
 <Editable
   label="Read-only name"
   value="System"
@@ -108,15 +102,7 @@ Bind `value` and provide `label`, use `inputId` with a visible `<label for>`, or
 ### 4. Multiple editables in a list
 
 ```svelte
-<script lang="ts">
-  import Editable from "./Editable.svelte";
-  let items = $state([
-    { id: 1, name: "First draft" },
-    { id: 2, name: "Review copy" },
-  ]);
-</script>
-
-{#each items as item (item.id)}
+{#each items as item}
   <Editable
     label={`Name for ${item.id}`}
     bind:value={item.name}
@@ -130,14 +116,15 @@ Bind `value` and provide `label`, use `inputId` with a visible `<label for>`, or
 <script lang="ts">
   import Editable from "./Editable.svelte";
   let value = $state("Alice");
-  const changed = $derived(value !== "Alice");
+  $effect(() => {
+    saveToServer(value);
+  });
 </script>
 
 <Editable
   label="Name"
   bind:value
 />
-{#if changed}<p>Unsaved changes</p>{/if}
 ```
 
 ## Accessibility

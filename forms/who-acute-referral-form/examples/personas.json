@@ -586,25 +586,25 @@
             "id": "FLAG-INF-001",
             "category": "Infection control",
             "message": "Highly infectious disease precaution flagged - receiving facility must prepare isolation and PPE.",
-            "priority": "urgent"
+            "priority": "critical"
           },
           {
             "id": "FLAG-VIT-SPO2",
             "category": "Vital signs",
             "message": "Oxygen saturation 86% is critically low (< 90%).",
-            "priority": "urgent"
+            "priority": "critical"
           },
           {
             "id": "FLAG-VIT-RR",
             "category": "Vital signs",
             "message": "Respiratory rate 36/min is outside the safe range (8-30).",
-            "priority": "urgent"
+            "priority": "critical"
           },
           {
             "id": "FLAG-VIT-GCS",
             "category": "Vital signs",
             "message": "Glasgow Coma Scale 7 indicates severely depressed consciousness (<= 8).",
-            "priority": "urgent"
+            "priority": "critical"
           },
           {
             "id": "FLAG-VIT-SBP-LOW",

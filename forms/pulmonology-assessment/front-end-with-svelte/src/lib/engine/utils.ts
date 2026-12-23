@@ -47,7 +47,7 @@ export function goldStageLabel(stage: number): string {
 }
 
 /** GOLD stage colour class. */
-export function goldStageColor(stage: number): string {
+export function goldStageColor(stage: number | null): string {
   switch (stage) {
     case 1:
       return 'bg-success text-success-content border-success';
@@ -62,7 +62,7 @@ export function goldStageColor(stage: number): string {
   }
 }
 
-/** ABCD Group label. */
+/** GOLD A/B/E group label. */
 export function abcdGroupLabel(group: string): string {
   switch (group) {
     case 'A':
@@ -76,19 +76,23 @@ export function abcdGroupLabel(group: string): string {
   }
 }
 
-/** Determine ABCD Group from symptoms (CAT/mMRC) and exacerbation history. */
-export function determineAbcdGroup(
-  catScore: number | null,
-  mmrcDyspnoea: string,
-  exacerbationsPerYear: number | null,
-  hospitalizationsPerYear: number | null
-): string {
-  const highSymptoms = (catScore !== null && catScore >= 10) || mmrcDyspnoea >= '2';
-  const highExacerbations =
-    (exacerbationsPerYear !== null && exacerbationsPerYear >= 2) ||
-    (hospitalizationsPerYear !== null && hospitalizationsPerYear >= 1);
+/** What to show for the GOLD grade, including when there is none. */
+export function goldResultLabel(status: string, stage: number | null): string {
+  if (status === 'not-copd') return 'Not COPD by GOLD spirometry (FEV1/FVC 0.70 or more)';
+  return stage === null ? 'Incomplete' : goldStageLabel(stage);
+}
 
-  if (highExacerbations) return 'E';
-  if (highSymptoms) return 'B';
-  return 'A';
+/** What to show for the GOLD group, including when there is none. */
+export function goldGroupLabel(status: string, group: string): string {
+  if (status === 'not-copd') return 'Not applicable';
+  return group === '' ? 'Incomplete' : abcdGroupLabel(group);
+}
+
+/** CAT impact band: under 10 low, 10-20 medium, 21-30 high, over 30 very high. */
+export function catImpactLabel(score: number | null): string {
+  if (score === null) return '';
+  if (score < 10) return 'Low impact';
+  if (score <= 20) return 'Medium impact';
+  if (score <= 30) return 'High impact';
+  return 'Very high impact';
 }

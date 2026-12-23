@@ -54,7 +54,6 @@
     // References:
     //   - WAI-ARIA Button Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/button/
 
-    import { disabledActivation } from "./disabled-activation";
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
@@ -95,6 +94,14 @@
 
     // Cancelling the click cancels what it would do: a submit or reset, including the click a browser sends to a form's
     // default button when Enter is pressed in one of its fields.
+    function click(event: MouseEvent) {
+        if (disabled && disabledFocusable) {
+            event.preventDefault();
+            event.stopPropagation();
+            return;
+        }
+        onclick?.(event);
+    }
 </script>
 
 <!-- Button.svelte -->
@@ -102,12 +109,11 @@
     class={["button", className]}
     {type}
     disabled={disabled && !disabledFocusable}
+    aria-disabled={disabled && disabledFocusable ? "true" : undefined}
     aria-pressed={pressed}
     aria-label={label}
-    {onclick}
+    onclick={click}
     {...restProps}
-    aria-disabled={disabled && disabledFocusable ? "true" : restProps["aria-disabled"]}
-    {...disabled ? disabledActivation(restProps) : {}}
 >
     {@render children?.()}
 </button>

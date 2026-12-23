@@ -23,16 +23,16 @@ export interface Demographics {
 }
 
 export interface AlcoholUseAudit {
-  auditQ1Frequency: number;
-  auditQ2TypicalQuantity: number;
-  auditQ3BingeFrequency: number;
-  auditQ4ImpairedControl: number;
-  auditQ5FailedExpectations: number;
-  auditQ6MorningDrinking: number;
-  auditQ7Guilt: number;
-  auditQ8Blackout: number;
-  auditQ9Injury: number;
-  auditQ10Concern: number;
+  auditQ1Frequency: number | null;
+  auditQ2TypicalQuantity: number | null;
+  auditQ3BingeFrequency: number | null;
+  auditQ4ImpairedControl: number | null;
+  auditQ5FailedExpectations: number | null;
+  auditQ6MorningDrinking: number | null;
+  auditQ7Guilt: number | null;
+  auditQ8Blackout: number | null;
+  auditQ9Injury: number | null;
+  auditQ10Concern: number | null;
 }
 
 export interface DrugUseDast {
@@ -237,11 +237,20 @@ export interface AdditionalFlag {
 }
 
 export interface GradingResult {
-  auditScore: number;
+  /** Total; null until every AUDIT item is answered. */
+  auditScore: number | null;
+  /** Points from the answered AUDIT items. */
+  auditMinimumScore: number;
   auditRiskCategory: AuditRiskCategory;
-  dastScore: number;
+  /** An unanswered item could still raise the category. */
+  auditProvisional: boolean;
+  dastScore: number | null;
+  dastMinimumScore: number;
   dastRiskCategory: DastRiskCategory;
-  overallRisk: RiskLevel;
+  dastProvisional: boolean;
+  /** '' when withheld because a question is unanswered. */
+  overallRisk: RiskLevel | '';
+  overallRiskProvisional: boolean;
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
   timestamp: string;

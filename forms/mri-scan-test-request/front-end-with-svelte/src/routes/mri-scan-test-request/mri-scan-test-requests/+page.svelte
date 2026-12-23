@@ -63,7 +63,7 @@
       id: 'mriSafetyBand',
       header: 'MRI safety',
       sortable: true,
-      format: fmt((v: string) => mriSafetyLabel(v as never))
+      format: (v: unknown) => mriSafetyLabel((v ?? '') as never)
     },
     {
       id: 'triageTier',

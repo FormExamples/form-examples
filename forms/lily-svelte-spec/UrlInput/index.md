@@ -13,8 +13,6 @@ A thin, unstyled wrapper around `<input type="url">`. The component owns no CSS,
 - Passes through `required` and `disabled` attributes.
 - Spreads any additional HTML attributes (such as `placeholder`, `name`, `id`, `pattern`, `autocomplete`) onto the native element.
 
-A form reset restores the initial text and updates `bind:value`. Supply `defaultValue` for a different reset value. Cancelling a reset preserves the edit.
-
 ## When to use it
 
 - A profile form asking for a website, portfolio, or social link.
@@ -37,7 +35,7 @@ Import the component, bind `value`, and supply an accessible `label`. Wrap in a 
 | Prop       | Type      | Default | Description                                               |
 | ---------- | --------- | ------- | --------------------------------------------------------- |
 | `class`    | `string`  | `""`    | Additional CSS class appended to the base class name.     |
-| `label`    | `string`  | —       | Optional with a visible label or `aria-labelledby`.       |
+| `label`    | `string`  | —       | Required. Accessible name set on `aria-label`.            |
 | `value`    | `string`  | `""`    | Bindable URL value. Supports `bind:value`.                |
 | `required` | `boolean` | `false` | Sets the native `required` attribute for form validation. |
 | `disabled` | `boolean` | `false` | Sets the native `disabled` attribute.                     |

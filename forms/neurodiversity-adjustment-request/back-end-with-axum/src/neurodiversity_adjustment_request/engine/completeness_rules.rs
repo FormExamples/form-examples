@@ -105,7 +105,7 @@ pub fn grade_completeness(r: &NeurodiversityAdjustmentRequest) -> Completeness {
                 field.rule_id,
                 "completeness",
                 "missing-field",
-                &format!("Mandatory field missing: {}.", field.label),
+                &format!("Missing {}.", field.label),
             ));
         }
     }

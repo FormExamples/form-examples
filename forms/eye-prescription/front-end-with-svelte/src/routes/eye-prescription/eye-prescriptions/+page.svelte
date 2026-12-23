@@ -36,7 +36,7 @@
       id: 'complexity',
       header: 'Complexity',
       sortable: true,
-      format: fmt((v: string) => complexityLabel(v as never))
+      format: (v) => complexityLabel(v as never)
     },
     {
       id: 'lensType',

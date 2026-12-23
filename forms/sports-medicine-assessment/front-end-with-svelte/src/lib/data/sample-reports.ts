@@ -56,10 +56,62 @@ function cleared(): AssessmentData {
   };
   d.musculoskeletalScreening = {
     ...d.musculoskeletalScreening,
+    uncorrectedMajorInjury: 'no',
+    jointInstability: 'no',
+    ongoingPainOrSwelling: 'no',
     fullRangeOfMotion: 'yes',
     normalStrengthBilateral: 'yes'
   };
-  d.neurologicalConcussionBaseline = { ...d.neurologicalConcussionBaseline, totalConcussions: 0 };
+  d.neurologicalConcussionBaseline = {
+    ...d.neurologicalConcussionBaseline,
+    totalConcussions: 0,
+    concussionLastSixMonths: 'no',
+    ongoingPostConcussiveSymptoms: 'no',
+    historyOfSeizures: 'no',
+    stinger: 'no'
+  };
+  d.medicalHistory = {
+    ...d.medicalHistory,
+    chronicIllness: 'no',
+    currentMedications: 'no',
+    allergiesKnown: 'no',
+    priorSurgery: 'no',
+    hospitalisedLastYear: 'no',
+    asthmaOrExerciseInducedBronchospasm: 'no',
+    diabetes: 'no',
+    sickleCellTraitOrDisease: 'no',
+    heatIllnessHistory: 'no',
+    eatingDisorderHistory: 'no'
+  };
+  d.familyHistory = {
+    ...d.familyHistory,
+    suddenCardiacDeathUnder50: 'no',
+    hypertrophicCardiomyopathy: 'no',
+    marfanSyndrome: 'no',
+    longQTSyndrome: 'no',
+    arrhythmiaOrPacemaker: 'no',
+    unexplainedSeizureOrFainting: 'no'
+  };
+  d.cardiovascularScreening = {
+    ...d.cardiovascularScreening,
+    chestPainWithExertion: 'no',
+    unexplainedSyncope: 'no',
+    excessiveBreathlessness: 'no',
+    palpitationsOrIrregularBeat: 'no',
+    highBloodPressureDiagnosis: 'no',
+    heartMurmurDetected: 'no',
+    restrictedActivityForHeart: 'no',
+    restingSystolic: 112,
+    restingDiastolic: 70,
+    restingHeartRate: 58
+  };
+  d.visionSkin = {
+    ...d.visionSkin,
+    monocularAthlete: 'no',
+    herpesGladiatorum: 'no',
+    impetigoOrMRSA: 'no',
+    openWoundsOrLesions: 'no'
+  };
   return d;
 }
 

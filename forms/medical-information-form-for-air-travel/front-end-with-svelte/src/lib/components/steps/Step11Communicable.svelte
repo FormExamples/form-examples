@@ -10,7 +10,7 @@
   <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
     <SelectField
       label="Communicable-disease status"
-      bind:value={store.data.communicable.communicableDiseaseStatus}
+      bind:value={store.data.communicableDiseaseStatus}
       options={[
         { value: 'none', label: 'None' },
         { value: 'infectious', label: 'Infectious' },
@@ -18,19 +18,9 @@
         { value: 'cleared', label: 'Cleared' }
       ]}
     />
-    <TextField
-      label="Last symptom date"
-      type="date"
-      bind:value={store.data.communicable.lastSymptomDate}
-    />
-    <YesNoField
-      label="Isolation required?"
-      bind:value={store.data.communicable.isolationRequired}
-    />
-    <TextField label="Vaccination status" bind:value={store.data.communicable.vaccinationStatus} />
-    <TextField
-      label="Current antimicrobials"
-      bind:value={store.data.communicable.currentAntimicrobials}
-    />
+    <TextField label="Last symptom date" type="date" bind:value={store.data.lastSymptomDate} />
+    <YesNoField label="Isolation required?" bind:value={store.data.isolationRequired} />
+    <TextField label="Vaccination status" bind:value={store.data.vaccinationStatus} />
+    <TextField label="Current antimicrobials" bind:value={store.data.currentAntimicrobials} />
   </div>
 </section>

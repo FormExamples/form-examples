@@ -59,8 +59,9 @@ and [`spec/index.md`](./spec/index.md) for the living domain spec.
   - `fibularHeadTenderness == 'yes'` → fibular head criterion
   - `unableToFlex90 == 'yes'` → flexion criterion
   - `unableToBearWeight == 'yes'` → weight-bearing criterion
-  - A missing input does not fire its criterion and raises a data-completeness
-    flag.
+  - A missing input leaves its criterion `null`. With no positive criterion the
+    decision is then withheld (`''`, shown as "Incomplete"), and a flag names the
+    missing findings.
 - **Engine files:** `types.ts`, `utils.ts`, `ottawa-knee-rules.ts`,
   `ottawa-knee-grader.ts`, `flagged-issues.ts`.
 - **Tests:** `ottawa-knee-grader.test.ts`, `ottawa-knee-rules.test.ts` — cover

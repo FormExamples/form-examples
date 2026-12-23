@@ -61,8 +61,10 @@
 /**
  * @typedef {Object} GaitAssessment
  * @property {TinettiScore} initiationOfGait
- * @property {TinettiScore} stepLength
- * @property {TinettiScore} stepHeight
+ * @property {TinettiScore} stepLength      Right foot.
+ * @property {TinettiScore} leftStepLength
+ * @property {TinettiScore} stepHeight      Right foot.
+ * @property {TinettiScore} leftStepHeight
  * @property {TinettiScore} stepSymmetry
  * @property {TinettiScore} stepContinuity
  * @property {TinettiScore} path
@@ -155,7 +157,9 @@
  * @property {number} tinettiTotal
  * @property {number} balanceScore
  * @property {number} gaitScore
- * @property {string} tinettiCategory
+ * @property {string} tinettiCategory  '' = withheld while items are unanswered.
+ * @property {boolean} provisional  The category is a minimum risk.
+ * @property {number} highestPossibleScore
  * @property {FiredRule[]} firedRules
  * @property {AdditionalFlag[]} additionalFlags
  * @property {string} timestamp
@@ -206,7 +210,9 @@ function emptyAssessment() {
     gaitAssessment: {
       initiationOfGait: null,
       stepLength: null,
+      leftStepLength: null,
       stepHeight: null,
+      leftStepHeight: null,
       stepSymmetry: null,
       stepContinuity: null,
       path: null,
@@ -275,11 +281,33 @@ function tinettiCategory(score) {
   return 'High fall risk';
 }
 
-/** CSS class hint for the Tinetti score badge. */
-function tinettiCategoryClass(score) {
-  if (score >= 25) return 'risk-low';
-  if (score >= 19) return 'risk-moderate';
-  return 'risk-high';
+/** CSS class hint for the Tinetti score badge. No colour while withheld. */
+function tinettiCategoryClass(category) {
+  switch (category) {
+    case 'Low fall risk': return 'risk-low';
+    case 'Moderate fall risk': return 'risk-moderate';
+    case 'High fall risk': return 'risk-high';
+    default: return '';
+  }
+}
+
+/** The total as shown to the reader: final, "at most", or incomplete. */
+function tinettiScoreText(result) {
+  if (result.tinettiTotal !== null) return `${result.tinettiTotal} / 28`;
+  return result.provisional ? `At most ${result.highestPossibleScore} / 28` : 'Incomplete';
+}
+
+/** The category as shown to the reader. A withheld category is never blank. */
+function tinettiCategoryText(result) {
+  if (result.tinettiCategory === '') return 'Fall risk withheld until every item is answered';
+  return result.provisional
+    ? `${result.tinettiCategory} (provisional: at least this risk)`
+    : result.tinettiCategory;
+}
+
+/** A subscore out of its maximum, or "Incomplete". */
+function subscoreText(score, max) {
+  return score === null ? 'Incomplete' : `${score} / ${max}`;
 }
 
 /**
@@ -297,4 +325,4 @@ function tugCategory(timeSeconds) {
   return 'Impaired mobility';
 }
 
-export { emptyAssessment, calculateAge, tinettiCategory, tinettiCategoryClass, tugCategory };
+export { emptyAssessment, calculateAge, tinettiCategory, tinettiCategoryClass, tinettiScoreText, tinettiCategoryText, subscoreText, tugCategory };

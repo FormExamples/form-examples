@@ -4,8 +4,9 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
-    riskCategoryLabel,
+    riskBasisText,
     riskCategoryBgColor,
+    riskCategoryText,
     calculateAge,
     hba1cMmolMol
   } from '#lib/engine/utils.js';
@@ -83,12 +84,17 @@
     <div
       class="mb-6 rounded-xl border-2 p-6 text-center {riskCategoryBgColor(result.riskCategory)}"
     >
-      <div class="text-3xl font-bold">{riskCategoryLabel(result.riskCategory)}</div>
-      <div class="mt-2 text-sm">10-year cardiovascular disease risk</div>
+      <div class="text-3xl font-bold">{riskCategoryText(result)}</div>
+      <div class="mt-2 text-lg font-semibold">{riskBasisText(result)}</div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>
+
+    <p class="mb-6 text-sm text-base-content/70">
+      Categories (ESC 2023): low below 5%, moderate 5-9.9%, high 10-19.9%, very high 20% or more.
+      Established cardiovascular disease or severe target-organ damage is very high without a score.
+    </p>
 
     <!-- Flagged issues -->
     {#if result.additionalFlags.length > 0}
@@ -116,7 +122,10 @@
     <!-- Fired rules -->
     {#if result.firedRules.length > 0}
       <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
-        <h2 class="mb-4 text-lg font-bold text-base-content">Risk classification justification</h2>
+        <h2 class="mb-4 text-lg font-bold text-base-content">Clinical findings</h2>
+        <p class="mb-4 text-sm text-base-content/70">
+          Findings to review. They do not set the risk category.
+        </p>
         <table class="w-full text-sm">
           <thead>
             <tr class="border-b border-base-300 text-left text-base-content/70">

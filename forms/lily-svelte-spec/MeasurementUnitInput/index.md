@@ -4,17 +4,15 @@ MeasurementUnitInput is a headless Svelte 5 text input for entering a measuremen
 
 ## What it is
 
-A thin wrapper around `<input type="text">` for capturing a measurement unit as a free-form string. It does no enumeration or validation of valid units — use `list` to suggest units or `pattern` to constrain input. Part of the Input/View pattern; pairs with `MeasurementUnitView`.
+A thin wrapper around `<input type="text">` for capturing a measurement unit as a free-form string. It does no enumeration or validation of valid units — consumers can constrain values via `list` or `pattern` attributes. Part of the Input/View pattern; pairs with `MeasurementUnitView`.
 
 ## What it does
 
 - Renders an `<input type="text">` with `class="measurement-unit-input"` plus any consumer-provided CSS class.
-- Supports a visible label, `aria-labelledby`, or a translated `label` prop.
+- Applies `aria-label` from the required `label` prop.
 - Provides a bindable `value` via `$bindable("")`.
 - Supports `required` and `disabled` HTML states.
 - Spreads `...restProps` onto the `<input>`.
-
-A form reset restores the initial `value` and updates `bind:value`. Supply `defaultValue` to choose a different reset value. Cancelling the reset preserves edits.
 
 ## When to use it
 
@@ -35,7 +33,7 @@ Import the component, pass a `label`, and bind the `value`. Optionally combine w
 ## Props
 
 - `class` (string, optional) — consumer CSS class appended to the base class.
-- `label` (string, optional) — supplies the accessible name when no visible label or `aria-labelledby` names the input.
+- `label` (string, required) — accessible name applied via `aria-label`.
 - `value` (string, optional, default `""`) — bindable measurement unit via `bind:value`.
 - `required` (boolean, optional, default `false`) — whether the input is required.
 - `disabled` (boolean, optional, default `false`) — whether the input is disabled.
@@ -108,10 +106,10 @@ Import the component, pass a `label`, and bind the `value`. Optionally combine w
   list="units"
 />
 <datalist id="units">
-  <option value="kg"></option>
-  <option value="lb"></option>
-  <option value="cm"></option>
-  <option value="in"></option>
+  <option value="kg" />
+  <option value="lb" />
+  <option value="cm" />
+  <option value="in" />
 </datalist>
 ```
 

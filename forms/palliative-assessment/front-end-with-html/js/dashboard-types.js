@@ -6,13 +6,13 @@
 // engineers can read the canonical shape of the dashboard data in one place.
 
 /**
- * ESAS-r severity band derived from the total symptom score (0-100).
+ * ESAS-r severity band derived from the total symptom score (0-90).
  *
  * Bands match the engine's grader:
  *   None      0-10
  *   Mild     11-30
  *   Moderate 31-60
- *   Severe   61-100
+ *   Severe   61-90
  *
  * @typedef {'None' | 'Mild' | 'Moderate' | 'Severe'} SeverityBand
  */
@@ -70,7 +70,7 @@
  * @property {string} id                       - UUID of the assessment record
  * @property {string} nhsNumber                - NHS number, formatted "NNN NNN NNNN"
  * @property {string} patientName              - "Surname, Given" display name
- * @property {number} esasTotal                - ESAS-r total score, 0-100
+ * @property {number} esasTotal                - ESAS-r total score, 0-90
  * @property {SeverityBand} severityBand       - Overall ESAS-r severity band
  * @property {string} primaryDiagnosis         - Free-text primary diagnosis (display)
  * @property {DiagnosisCategory} diagnosisCategory - Coarse diagnosis bucket

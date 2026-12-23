@@ -7,17 +7,26 @@ package form_examples.return_to_work;
 
 enum ReturnToWorkGradeFlagFlagCategoryEnum {
   FLAGCATEGORY_UNSPECIFIED = 0;
-  FLAGCATEGORY_SAFETY_CRITICAL_ROLE = 1;  // safety-critical-role
-  FLAGCATEGORY_DVLA_NOTIFIABLE = 2;  // dvla-notifiable
-  FLAGCATEGORY_RIDDOR_REPORTABLE = 3;  // riddor-reportable
-  FLAGCATEGORY_PHASED_RETURN_INCOMPLETE = 4;  // phased-return-incomplete
-  FLAGCATEGORY_RISK_ASSESSMENT_REQUIRED = 5;  // risk-assessment-required
-  FLAGCATEGORY_LONG_TERM_ABSENCE = 6;  // long-term-absence
-  FLAGCATEGORY_MENTAL_HEALTH_NO_FOLLOWUP = 7;  // mental-health-no-followup
-  FLAGCATEGORY_PREGNANCY_NO_MAT_B1 = 8;  // pregnancy-no-mat-b1
-  FLAGCATEGORY_CLINICIAN_LOW_CONFIDENCE = 9;  // clinician-low-confidence
-  FLAGCATEGORY_EQUALITY_ACT_ADJUSTMENT = 10;  // equality-act-adjustment
-  FLAGCATEGORY_OTHER = 11;  // other
+  FLAGCATEGORY_DVLA_NOTIFIABLE = 1;  // dvla-notifiable
+  FLAGCATEGORY_RIDDOR_REPORTABLE = 2;  // riddor-reportable
+  FLAGCATEGORY_PHASED_RETURN_INCOMPLETE = 3;  // phased-return-incomplete
+  FLAGCATEGORY_RISK_ASSESSMENT_REQUIRED = 4;  // risk-assessment-required
+  FLAGCATEGORY_LONG_TERM_ABSENCE = 5;  // long-term-absence
+  FLAGCATEGORY_MENTAL_HEALTH_NO_FOLLOWUP = 6;  // mental-health-no-followup
+  FLAGCATEGORY_PREGNANCY_NO_MAT_B1 = 7;  // pregnancy-no-mat-b1
+  FLAGCATEGORY_CLINICIAN_LOW_CONFIDENCE = 8;  // clinician-low-confidence
+  FLAGCATEGORY_EQUALITY_ACT_ADJUSTMENT = 9;  // equality-act-adjustment
+  FLAGCATEGORY_SAFETY_CRITICAL_ROLE = 10;  // Safety-critical role
+  FLAGCATEGORY_DVLA = 11;  // DVLA
+  FLAGCATEGORY_RIDDOR = 12;  // RIDDOR
+  FLAGCATEGORY_MENTAL_HEALTH = 13;  // Mental health
+  FLAGCATEGORY_PHASED_RETURN = 14;  // Phased return
+  FLAGCATEGORY_RISK_ASSESSMENT = 15;  // Risk assessment
+  FLAGCATEGORY_OCCUPATIONAL_HEALTH = 16;  // Occupational health
+  FLAGCATEGORY_MATERNITY = 17;  // Maternity
+  FLAGCATEGORY_CLINICIAN_CONFIDENCE = 18;  // Clinician confidence
+  FLAGCATEGORY_COMPLETENESS = 19;  // Completeness
+  FLAGCATEGORY_OTHER = 20;  // other
 }
 
 enum ReturnToWorkGradeFlagFlagPriorityEnum {

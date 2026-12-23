@@ -20,7 +20,7 @@ pub struct Model {
     /// Assessment id.
     pub assessment_id: Uuid,
     /// Mrc grade.
-    pub mrc_grade: i32,
+    pub mrc_grade: Option<i32>,
     /// Mrc description.
     pub mrc_description: String,
     /// Overall severity.

@@ -23,7 +23,7 @@ export interface DashboardRow {
   assessedDate: string;
   careSetting: CareSetting;
   anticoagulationStatus: AnticoagulationStatus;
-  hasBledScore: number;
+  hasBledScore: number | null;
   riskBand: RiskBand;
   highBleedingRiskFlag: boolean;
   flagCount: number;
@@ -147,7 +147,7 @@ export const sampleAssessmentRows: DashboardRow[] = sampleAssessments.map((s) =>
     anticoagulationStatus: s.data.context.anticoagulationStatus,
     hasBledScore: g.hasBledScore,
     riskBand: g.riskBand,
-    highBleedingRiskFlag: g.hasBledScore >= 3,
+    highBleedingRiskFlag: g.riskBand === 'high',
     flagCount: g.flaggedIssues.length
   };
 });

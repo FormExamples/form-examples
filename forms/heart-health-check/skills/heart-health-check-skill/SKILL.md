@@ -5,17 +5,18 @@ description: "Explains what the Heart Health Check form measures, its scoring in
 
 # Heart Health Check
 
-NHS Heart Health Check for cardiovascular risk assessment using simplified QRISK3-based scoring with 10-year CVD risk estimation and heart age calculation.
+NHS Heart Health Check: a structured record of cardiovascular risk factors and the QRISK3 inputs, with clinical findings and safety flags. It does not calculate a 10-year risk or a heart age; the QRISK3 calculator is at <https://qrisk.org>.
 
 This skill is the end-user-facing guide to this specific form; for cross-form concepts and terminology shared across the monorepo, use `form-examples-skill`. For implementation work on this form's code, use `heart-health-check-maintainer-skill` instead.
 
 ## Scoring system
 
-- **Instrument**: Simplified QRISK3-based cardiovascular risk
-- **Range**: 0.1–95.0% (10-year CVD risk percentage)
-- **Categories**: Draft (age/sex missing), Low (<10%), Moderate (10–19.9%), High (>=20%)
-- **Heart age**: Age at which an average person (non-smoker, BP 120, TC/HDL 4.0) matches the patient's risk
-- **Engine files**: `types.ts`, `risk-calculator.ts`, `risk-grader.ts`, `risk-rules.ts`, `flagged-issues.ts`, `utils.ts`
+- **Instrument**: none calculated. The NHS Health Check uses QRISK3, which is licensed software of ClinRisk Ltd. The form holds no QRISK3 coefficients and no substitute formula.
+- **Withheld**: the 10-year risk percentage, the risk category, and the heart age. The form gives no statin advice.
+- **Input status**: inputs complete, incomplete, or QRISK3 not valid (age outside 25–84)
+- **Findings and flags**: based on the recorded answers alone
+- Do not add QRISK3 coefficients or a substitute formula
+- **Engine files**: `types.ts`, `qrisk3-inputs.ts`, `risk-grader.ts`, `risk-rules.ts`, `flagged-issues.ts`, `utils.ts`
 
 ## Worked examples
 

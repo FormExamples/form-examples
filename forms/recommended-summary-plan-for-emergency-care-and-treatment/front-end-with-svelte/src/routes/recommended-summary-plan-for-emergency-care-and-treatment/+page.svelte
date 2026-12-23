@@ -6,6 +6,9 @@
 </script>
 
 <main class="mx-16 px-4 py-12">
+  <h1 class="mb-6 text-2xl font-bold text-base-content">
+    Recommended Summary Plan for Emergency Care and Treatment (ReSPECT)
+  </h1>
   <div class="grid gap-4 sm:grid-cols-2">
     <a
       href="/recommended-summary-plan-for-emergency-care-and-treatment/{plural}/new"

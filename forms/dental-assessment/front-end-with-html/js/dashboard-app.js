@@ -43,8 +43,9 @@ const columns = [
 // DMFT category helpers (mirror the SvelteKit dashboard exactly)
 // ----------------------------------------------------------------------
 
-/** @param {number} score */
+/** @param {number | null} score - null when a count is missing */
 function dmftCategory(score) {
+  if (score === null) return 'incomplete';
   if (score === 0) return 'caries-free';
   if (score <= 5) return 'very-low';
   if (score <= 10) return 'low';
@@ -53,8 +54,9 @@ function dmftCategory(score) {
   return 'very-high';
 }
 
-/** @param {number} score */
+/** @param {number | null} score */
 function dmftLabel(score) {
+  if (score === null) return 'Incomplete';
   if (score === 0) return 'Caries-Free';
   if (score <= 5) return 'Very Low';
   if (score <= 10) return 'Low';
@@ -144,7 +146,7 @@ function compareRows(a, b) {
   const bv = b[key];
 
   if (key === 'dmftScore') {
-    return ((av ?? 0) - (bv ?? 0)) * dir;
+    return ((av ?? -1) - (bv ?? -1)) * dir;
   }
 
   // Default: string compare (nhsNumber, patientName, chiefComplaint,
@@ -220,7 +222,7 @@ function renderTableBody() {
       <td>${esc(row.nhsNumber)}</td>
       <td>${esc(row.patientName)}</td>
       <td>
-        <span class="dmft-score">${esc(row.dmftScore)}</span>
+        <span class="dmft-score">${esc(row.dmftScore ?? 'No total')}</span>
         <span class="dmft-badge ${dmftClass(row.dmftScore)}">${esc(dmftLabel(row.dmftScore))}</span>
       </td>
       <td class="complaint-cell">${esc(row.chiefComplaint)}</td>

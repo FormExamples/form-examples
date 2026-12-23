@@ -1,6 +1,12 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
-import { mustRiskLabel, severityLabel, bmiCategory, calculateAge } from '#lib/engine/utils.js';
+import {
+  mustRiskLabel,
+  mustScoreText,
+  severityLabel,
+  bmiCategory,
+  calculateAge
+} from '#lib/engine/utils.js';
 
 export function buildPdfDocument(
   data: AssessmentData,
@@ -31,14 +37,14 @@ export function buildPdfDocument(
     content: [
       // Title & severity
       {
-        text: severityLabel(result.severity),
+        text: severityLabel(result.severity, result.severityProvisional),
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: `MUST score ${result.mustScore} / 6 — ${mustRiskLabel(result.mustRisk)}`,
+        text: `MUST score ${mustScoreText(result.mustScore, result.partialScore)} — ${mustRiskLabel(result.mustRisk, result.provisional)}`,
         fontSize: 12,
         alignment: 'center' as const,
         color: '#4b5563',
@@ -71,7 +77,7 @@ export function buildPdfDocument(
                 'Weight loss',
                 weightLossPct !== null ? `${weightLossPct}% of usual weight` : 'N/A'
               ),
-              field('Severity', severityLabel(result.severity))
+              field('Severity', severityLabel(result.severity, result.severityProvisional))
             ]
           ]
         },
@@ -87,13 +93,11 @@ export function buildPdfDocument(
               ul: result.additionalFlags.map((f) => ({
                 text: `[${f.priority.toUpperCase()}] ${f.category}: ${f.message}`,
                 color:
-                  f.priority === 'urgent'
+                  f.priority === 'high'
                     ? '#dc2626'
-                    : f.priority === 'high'
-                      ? '#d97706'
-                      : f.priority === 'medium'
-                        ? '#2563eb'
-                        : '#4b5563',
+                    : f.priority === 'medium'
+                      ? '#2563eb'
+                      : '#4b5563',
                 margin: [0, 2, 0, 2] as [number, number, number, number]
               })),
               margin: [0, 0, 0, 16] as [number, number, number, number]

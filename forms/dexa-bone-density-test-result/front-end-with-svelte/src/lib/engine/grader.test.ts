@@ -157,15 +157,6 @@ describe('DEXA four-axis grading engine', () => {
     expect(g.recommendation).toBe('further-imaging');
   });
 
-  it('classifies a result with no lowest T-score as inconclusive', () => {
-    const r = createNormalResult();
-    r.lowestTScore = null;
-    r.whoClassification = '';
-    const g = calculateGrade(r);
-    expect(g.resultClassification).toBe('inconclusive');
-    expect(g.firedRules.some((rule) => rule.ruleId === 'R-CLASS-INCONCLUSIVE-03')).toBe(true);
-  });
-
   it('computes partial completeness when sections are missing', () => {
     const r = createNormalResult();
     r.clinicalHistory = '';
@@ -222,5 +213,64 @@ describe('DEXA flag detection', () => {
   it('returns no flags for a normal complete report', () => {
     const flags = detectFlags(createNormalResult());
     expect(flags).toHaveLength(0);
+  });
+});
+
+describe('while the report is incomplete', () => {
+  // Every answer blank, as when the form opens.
+  const blankOf = (value: unknown) =>
+    typeof value === 'boolean' ? false : typeof value === 'string' ? '' : null;
+  const blank = Object.fromEntries(
+    Object.entries(createNormalResult()).map(([key, value]) => [key, blankOf(value)])
+  ) as unknown as DexaBoneDensityResult;
+  const incompleteFlag = (r: DexaBoneDensityResult) =>
+    detectFlags(r).find((f) => f.flagId === 'F-INCOMPLETE-REPORT-001');
+
+  it('gives a blank report no result on any axis', () => {
+    const g = calculateGrade(blank);
+    expect(g.resultClassification).toBe('');
+    expect(g.abnormalitySeverity).toBe('');
+    expect(g.reportingCategory).toBe('');
+    expect(g.followUpUrgency).toBe('');
+    expect(g.targetTimeframe).toBe('');
+    expect(g.recommendedAction).toBe('');
+    expect(g.recommendation).toBe('');
+    expect(incompleteFlag(blank)?.priority).toBe('medium');
+  });
+
+  it.each<[string, Partial<DexaBoneDensityResult>]>([
+    ['examination adequacy', { examinationAdequacy: '' }],
+    ['lowest T-score or WHO classification', { lowestTScore: null, whoClassification: '' }],
+    ['impression', { impression: '' }]
+  ])('withholds a normal result without: %s', (item, change) => {
+    const r = { ...createNormalResult(), ...change };
+    const g = calculateGrade(r);
+    expect(g.resultClassification).toBe('');
+    expect(g.followUpUrgency).toBe('');
+    expect(g.recommendation).toBe('');
+    expect(incompleteFlag(r)?.description).toBe(`Report incomplete. Not recorded: ${item}.`);
+  });
+
+  it('still reports an abnormal finding, and flags the missing impression', () => {
+    const r = { ...createOsteopeniaResult(), impression: '' };
+    const g = calculateGrade(r);
+    expect(g.resultClassification).toBe('abnormal');
+    expect(g.abnormalitySeverity).toMatch(/minor|moderate|major/);
+    expect(g.recommendation).not.toBe('');
+    expect(incompleteFlag(r)?.description).toContain('impression');
+  });
+
+  it('does not let a poor-quality study hide an abnormal finding', () => {
+    const r: DexaBoneDensityResult = {
+      ...createOsteopeniaResult(),
+      examinationAdequacy: 'limited',
+      impression: ''
+    };
+    expect(calculateGrade(r).resultClassification).toBe('abnormal');
+  });
+
+  it('raises no incomplete flag on a complete normal report', () => {
+    expect(calculateGrade(createNormalResult()).resultClassification).toBe('normal');
+    expect(incompleteFlag(createNormalResult())).toBeUndefined();
   });
 });

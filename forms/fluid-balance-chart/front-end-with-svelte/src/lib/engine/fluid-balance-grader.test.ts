@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { calculateGrade } from './fluid-balance-grader';
 import { significantBalanceThresholdMl } from './fluid-balance-rules';
+import { fluidStatusText } from './utils';
 import type { ChartData, Entry } from './types';
 
 /**
@@ -155,10 +156,11 @@ describe('fluid-balance grader — classification', () => {
     expect(significantBalanceThresholdMl(48)).toBe(2000);
 
     const d = createDefaultChart();
-    // Weight omitted so the urine rate is null and oliguria cannot pre-empt.
+    // 3000 / 60 / 48 = 1.04 mL/kg/h, so oliguria cannot pre-empt.
+    d.patient.weightKg = 60;
     d.context.chartPeriodHours = 48; // threshold now ±2000 mL
-    d.intake = [entry('2026-06-22T08:00', 'iv', 3000)];
-    d.output = [entry('2026-06-23T08:00', 'urine', 1500)];
+    d.intake = [entry('2026-06-22T08:00', 'iv', 4500)];
+    d.output = [entry('2026-06-23T08:00', 'urine', 3000)];
     const g = calculateGrade(d);
     // net +1500 over 48 h is below the +2000 threshold → balanced, not positive.
     expect(g.netBalanceMl).toBe(1500);
@@ -236,5 +238,100 @@ describe('fluid-balance grader — flagged issues', () => {
     const priorities = g.flaggedIssues.map((f) => f.priority);
     const sorted = [...priorities].sort((a, b) => order[a] - order[b]);
     expect(priorities).toEqual(sorted);
+  });
+});
+
+describe('fluid-balance grader — the KDIGO urine-output threshold', () => {
+  // 70 kg × 0.5 mL/kg/h × 24 h = 840 mL.
+  it.each([
+    [840, 'balanced'],
+    [839, 'oliguria']
+  ])('70 kg over 24 h with %i mL of urine is %s', (urineMl, expected) => {
+    const d = createDefaultChart();
+    d.patient.weightKg = 70;
+    d.intake = [entry('2026-06-22T08:00', 'oral', 1500)];
+    d.output = [entry('2026-06-22T12:00', 'urine', urineMl)];
+    const g = calculateGrade(d);
+    expect(g.fluidStatus).toBe(expected);
+    expect(g.provisional).toBe(false);
+  });
+});
+
+describe('fluid-balance grader — incomplete charts', () => {
+  const ids = (d: ChartData) => calculateGrade(d).flaggedIssues.map((f) => f.id);
+
+  /** Balanced and fully recorded: 70 kg, +100 mL, 1.13 mL/kg/h over 24 h. */
+  function completeChart(): ChartData {
+    const d = createDefaultChart();
+    d.patient.weightKg = 70;
+    d.intake = [entry('2026-06-22T08:00', 'oral', 2000)];
+    d.output = [entry('2026-06-22T12:00', 'urine', 1900)];
+    return d;
+  }
+
+  it('gives a blank chart no status, no urine rate, and no urine flags', () => {
+    const d = createDefaultChart();
+    const g = calculateGrade(d);
+    expect(g.fluidStatus).toBe('');
+    expect(g.provisional).toBe(false);
+    expect(g.urineOutputRateMlPerKgPerHour).toBeNull();
+    expect(ids(d)).toEqual(['F-INCOMPLETE-WEIGHT-001', 'F-INCOMPLETE-NO-ENTRIES-001']);
+  });
+
+  it('gives no urine rate or anuria flag when weight and period are set but nothing is recorded', () => {
+    const d = createDefaultChart();
+    d.patient.weightKg = 70;
+    const g = calculateGrade(d);
+    expect(g.urineOutputRateMlPerKgPerHour).toBeNull();
+    expect(ids(d)).toEqual(['F-INCOMPLETE-NO-ENTRIES-001']);
+  });
+
+  it('withholds balanced when any one thing is missing', () => {
+    expect(calculateGrade(completeChart()).fluidStatus).toBe('balanced');
+
+    const noWeight = completeChart();
+    noWeight.patient.weightKg = null;
+    expect(calculateGrade(noWeight).fluidStatus).toBe('');
+
+    const zeroWeight = completeChart();
+    zeroWeight.patient.weightKg = 0;
+    expect(calculateGrade(zeroWeight).fluidStatus).toBe('');
+    expect(ids(zeroWeight)).toContain('F-INCOMPLETE-WEIGHT-001');
+
+    const blankVolume = completeChart();
+    blankVolume.intake.push(entry('2026-06-22T14:00', 'iv', null));
+    expect(calculateGrade(blankVolume).fluidStatus).toBe('');
+
+    const noIntake = completeChart();
+    noIntake.intake = [];
+    noIntake.output = [entry('2026-06-22T12:00', 'urine', 900)];
+    expect(calculateGrade(noIntake).fluidStatus).toBe('');
+    expect(ids(noIntake)).toEqual(['F-INCOMPLETE-SIDE-001']);
+
+    const noPeriod = completeChart();
+    noPeriod.context.chartPeriodHours = null;
+    noPeriod.output[0].entryAt = '';
+    expect(calculateGrade(noPeriod).fluidStatus).toBe('');
+    expect(ids(noPeriod)).toEqual(['F-INCOMPLETE-PERIOD-001']);
+  });
+
+  it('counts a volume of 0 as recorded', () => {
+    const d = completeChart();
+    d.intake = [entry('2026-06-22T08:00', 'oral', 0)];
+    d.output = [entry('2026-06-22T12:00', 'urine', 900)];
+    expect(calculateGrade(d).fluidStatus).toBe('balanced');
+  });
+
+  it('still gives a status that needs action, marked provisional', () => {
+    const d = createDefaultChart();
+    d.intake = [entry('2026-06-22T08:00', 'iv', 1500)];
+    const g = calculateGrade(d);
+    expect(g.fluidStatus).toBe('positive');
+    expect(g.provisional).toBe(true);
+    expect(fluidStatusText(g.fluidStatus, g.provisional)).toBe('Positive (provisional)');
+  });
+
+  it('shows a withheld status as Incomplete', () => {
+    expect(fluidStatusText('', false)).toBe('Incomplete');
   });
 });

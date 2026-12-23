@@ -5,7 +5,14 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
   import { getRecommendedActions } from '#lib/engine/recommendations.js';
-  import { bandColor, bandLabel, recommendationCopy } from '#lib/engine/utils.js';
+  import {
+    bandColor,
+    bandShortLabel,
+    bandText,
+    finalBand,
+    recommendationCopy,
+    scoreText
+  } from '#lib/engine/utils.js';
   import { Button } from '@lilydesignsystem/svelte-headless';
 
   const plural = 'agile-consulting-scorecards-for-hiring-help';
@@ -13,6 +20,7 @@
   const id = $derived(page.params.id ?? 'new');
   const data = $derived(assessment.data);
   const grade = $derived(assessment.grade);
+  const final = $derived(finalBand(data, grade));
   const actions = $derived(getRecommendedActions(data));
 
   // Hydrate from the route id so the report works on direct navigation /
@@ -75,13 +83,23 @@
 <main class="mx-16 px-4 py-6">
   <!-- Readiness banner -->
   <div class="mb-6 rounded-xl border-2 p-6 text-center {bandColor(grade.computedBand)}">
-    <div class="text-3xl font-bold">{grade.scoreTotal} / 16</div>
-    <div class="mt-1 text-lg font-semibold">{bandLabel(grade.computedBand)}</div>
+    <div class="text-3xl font-bold">{scoreText(grade.scoreTotal, grade.missingItems)} / 16</div>
+    <div class="mt-1 text-lg font-semibold">
+      Readiness: {bandText(grade.computedBand, grade.provisional)}
+    </div>
     <div class="mt-2 flex justify-center gap-6 text-sm">
       <span>Manifesto {grade.manifestoSubtotal} / 4</span>
       <span>Principles {grade.principlesSubtotal} / 12</span>
     </div>
-    <div class="mt-2 text-sm opacity-80">{recommendationCopy(grade.computedBand)}</div>
+    <div class="mt-2 text-sm opacity-80">
+      {recommendationCopy(grade.computedBand, grade.recommendation)}
+    </div>
+    {#if final !== grade.computedBand}
+      <div class="mt-2 text-sm">
+        Final band, set by {data.signoff.signedBy}: {bandShortLabel(final)}. Reason:
+        {data.signoff.overrideReason}
+      </div>
+    {/if}
   </div>
 
   <!-- Organization & respondent -->

@@ -6,7 +6,7 @@ import type {
   Prophylaxis,
   RiskBand
 } from './types';
-import { capriniRules } from './caprini-rules';
+import { capriniRules, countUnansweredFactors } from './caprini-rules';
 import { ageBandPoints } from './utils';
 import { detectFlaggedIssues } from './flagged-issues';
 
@@ -37,8 +37,8 @@ export function evaluateFactors(data: AssessmentData): FiredFactor[] {
 
 /** Derive the risk band from the total Caprini score. */
 export function bandForScore(score: number): RiskBand {
-  if (score <= 1) return 'very-low';
-  if (score === 2) return 'low';
+  if (score === 0) return 'very-low';
+  if (score <= 2) return 'low';
   if (score <= 4) return 'moderate';
   return 'high';
 }
@@ -55,7 +55,7 @@ export function baseProphylaxisForBand(band: RiskBand): Prophylaxis {
     case 'high':
       return 'pharmacological-plus-mechanical';
     default:
-      return 'early-ambulation';
+      return '';
   }
 }
 
@@ -105,8 +105,14 @@ export function calculateCapriniGrade(data: AssessmentData): GradingResult {
     groupSubtotals['3-point'] +
     groupSubtotals['5-point'];
 
-  const capriniScore = agePoints + factorPointsTotal;
-  const riskBand = bandForScore(capriniScore);
+  const complete = countUnansweredFactors(data) === 0;
+  // An unanswered item scores 0 here: the least severe result still possible.
+  const minimumScore = agePoints + factorPointsTotal;
+  const capriniScore = complete ? minimumScore : null;
+
+  // Very low and low are withheld until every scored item is answered.
+  const riskBand: RiskBand = complete || minimumScore >= 3 ? bandForScore(minimumScore) : '';
+  const provisional = !complete && riskBand !== '';
   const baseProphylaxis = baseProphylaxisForBand(riskBand);
 
   // Bleeding-risk downgrade: any pharmacological recommendation becomes
@@ -116,14 +122,23 @@ export function calculateCapriniGrade(data: AssessmentData): GradingResult {
     baseProphylaxis === 'pharmacological-or-mechanical' ||
     baseProphylaxis === 'pharmacological-plus-mechanical';
   const bleedingDowngraded = highBleeding && isPharmacological;
-  const recommendedProphylaxis: Prophylaxis = bleedingDowngraded ? 'mechanical' : baseProphylaxis;
+  // No anticoagulant is recommended before the bleeding question is answered.
+  const bleedingUnknown = data.bleeding.highBleedingRisk === '' && isPharmacological;
+  const recommendedProphylaxis: Prophylaxis = bleedingDowngraded
+    ? 'mechanical'
+    : bleedingUnknown
+      ? ''
+      : baseProphylaxis;
 
-  const flaggedIssues = detectFlaggedIssues(data, capriniScore, riskBand);
+  const flaggedIssues = detectFlaggedIssues(data, { minimumScore, complete, riskBand });
 
   return {
     ageBandPoints: agePoints,
     groupSubtotals,
     capriniScore,
+    minimumScore,
+    complete,
+    provisional,
     riskBand,
     baseProphylaxis,
     recommendedProphylaxis,

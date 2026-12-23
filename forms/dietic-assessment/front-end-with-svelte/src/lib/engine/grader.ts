@@ -10,7 +10,8 @@
 
 import { detectFlags } from './flagged-issues';
 import { scoreGlim, scoreRefeedingRisk, scoreSarcf, scoreScoff } from './glim-rules';
-import { scoreMust } from './must-rules';
+import type { GlimResult, RefeedingResult } from './glim-rules';
+import { scoreMust, type MustResult } from './must-rules';
 import type {
   CompositeRisk,
   DieticAssessment,
@@ -47,9 +48,58 @@ export function deriveRecommendation(compositeRisk: CompositeRisk): Recommendati
       return 'dietetic-treatment-plan';
     case 'moderate':
       return 'observe-and-rescreen';
-    default:
+    case 'low':
       return 'routine-care';
+    default:
+      return '';
   }
+}
+
+/** The answers still missing before a low composite risk can be reported, in words. */
+export function missingInputs(
+  data: DieticAssessment,
+  must: MustResult,
+  glim: Pick<GlimResult, 'diagnosis'>,
+  refeeding: Pick<RefeedingResult, 'risk'>,
+  age: number | null
+): string[] {
+  const missing: string[] = [];
+  const need = (label: string, unanswered: boolean) => {
+    if (unanswered) missing.push(label);
+  };
+  need('body mass index or mid-upper-arm circumference', must.bmiScore === null);
+  need('weight loss', must.weightLossScore === null);
+  need('acute disease effect', must.acuteDiseaseScore === null);
+  need(
+    'days of little or no intake',
+    num(data.screening.daysOfNegligibleIntake) === null &&
+      data.screening.noNutritionalIntakeOver5Days !== 'no'
+  );
+  need(
+    'proportion of usual intake',
+    num(data.dietaryRecall.proportionOfUsualIntakePercent) === null
+  );
+  need(
+    'swallowing difficulty',
+    data.gastrointestinal.dysphagia === '' && data.gastrointestinal.dysphagiaScreenOutcome === ''
+  );
+  // The rest only matter where the other answers leave the result open.
+  need('acute illness', glim.diagnosis === '' && data.screening.acutelyIll === '');
+  need('date of birth', glim.diagnosis === '' && age === null);
+  const refeedingOpen = refeeding.risk === '';
+  need(
+    'measured height and weight (for refeeding risk)',
+    refeedingOpen && must.bmi === null && must.bmiScore !== null && must.bmiScore > 0
+  );
+  need(
+    'earlier weight (for refeeding risk)',
+    refeedingOpen &&
+      must.weightLossPercent === null &&
+      must.weightLossScore !== null &&
+      must.weightLossScore > 0
+  );
+  need('alcohol intake', refeedingOpen && num(data.hydration.alcoholUnitsPerWeek) === null);
+  return missing;
 }
 
 /**
@@ -96,13 +146,14 @@ export function calculateNutritionRisk(data: DieticAssessment): GradingResult {
   }
 
   // --- Composite risk (max-grade) ------------------------------------------
-  let computedCompositeRisk = mustContribution(must.risk);
+  let computedCompositeRisk: CompositeRisk = mustContribution(must.risk);
 
   if (glim.diagnosis === 'severe') computedCompositeRisk = worse(computedCompositeRisk, 'critical');
   else if (glim.diagnosis === 'moderate')
     computedCompositeRisk = worse(computedCompositeRisk, 'high');
 
-  if (refeeding.risk !== 'none') computedCompositeRisk = worse(computedCompositeRisk, 'critical');
+  if (refeeding.risk === 'high' || refeeding.risk === 'highest')
+    computedCompositeRisk = worse(computedCompositeRisk, 'critical');
 
   if (nrs2002Score !== null && nrs2002Score >= 3) {
     computedCompositeRisk = worse(computedCompositeRisk, 'high');
@@ -175,12 +226,20 @@ export function calculateNutritionRisk(data: DieticAssessment): GradingResult {
     );
   }
 
+  // Low is reassuring, so it waits for the answers that could raise it.
+  const missing = missingInputs(data, must, glim, refeeding, age);
+  if (computedCompositeRisk === 'low' && missing.length > 0) computedCompositeRisk = '';
+
   // --- Dietitian override ---------------------------------------------------
   // The override changes the risk category only. Safety flags are computed
   // independently below and are always reported.
   const override = data.plan.overrideCompositeRisk;
   const finalCompositeRisk: CompositeRisk =
     override && RISK_ORDER.includes(override) ? override : computedCompositeRisk;
+  const compositeProvisional =
+    missing.length > 0 &&
+    finalCompositeRisk === computedCompositeRisk &&
+    (computedCompositeRisk === 'moderate' || computedCompositeRisk === 'high');
   const overrideReason =
     finalCompositeRisk !== computedCompositeRisk ? data.plan.overrideReason : '';
 
@@ -190,7 +249,8 @@ export function calculateNutritionRisk(data: DieticAssessment): GradingResult {
     sarcf,
     scoff,
     refeedingRisk: refeeding.risk,
-    age
+    age,
+    missing
   });
 
   return {
@@ -198,6 +258,7 @@ export function calculateNutritionRisk(data: DieticAssessment): GradingResult {
     mustWeightLossScore: must.weightLossScore,
     mustAcuteDiseaseScore: must.acuteDiseaseScore,
     mustScore: must.total,
+    mustMinimumScore: must.minimumTotal,
     mustRisk: must.risk,
     mustIsEstimated: must.estimated,
     bmi: must.bmi,
@@ -214,6 +275,7 @@ export function calculateNutritionRisk(data: DieticAssessment): GradingResult {
     proteinRequirementG: num(data.screening.proteinRequirementG),
     computedCompositeRisk,
     finalCompositeRisk,
+    compositeProvisional,
     overrideReason,
     recommendation: deriveRecommendation(finalCompositeRisk),
     firedRules,
@@ -223,6 +285,7 @@ export function calculateNutritionRisk(data: DieticAssessment): GradingResult {
 
 /** Display labels for the composite nutrition risk bands. */
 export const COMPOSITE_RISK_LABELS: Record<CompositeRisk, string> = {
+  '': 'Incomplete',
   low: 'Low risk',
   moderate: 'Moderate risk',
   high: 'High risk',
@@ -231,6 +294,7 @@ export const COMPOSITE_RISK_LABELS: Record<CompositeRisk, string> = {
 
 /** Display labels for the MUST risk categories. */
 export const MUST_RISK_LABELS: Record<MustRisk, string> = {
+  '': 'Incomplete',
   low: 'Low risk (MUST 0)',
   medium: 'Medium risk (MUST 1)',
   high: 'High risk (MUST 2 or more)'
@@ -238,6 +302,7 @@ export const MUST_RISK_LABELS: Record<MustRisk, string> = {
 
 /** Display labels for the GLIM malnutrition diagnosis. */
 export const GLIM_DIAGNOSIS_LABELS: Record<string, string> = {
+  '': 'Incomplete',
   none: 'No GLIM malnutrition diagnosis',
   moderate: 'Moderate malnutrition (GLIM)',
   severe: 'Severe malnutrition (GLIM)'
@@ -245,9 +310,31 @@ export const GLIM_DIAGNOSIS_LABELS: Record<string, string> = {
 
 /** Display labels for the overall recommendation. */
 export const RECOMMENDATION_LABELS: Record<string, string> = {
+  '': 'Incomplete',
   'routine-care': 'Routine clinical care',
   'observe-and-rescreen': 'Observe, document intake, and rescreen',
   'dietetic-treatment-plan': 'Treat — dietetic care plan',
   'urgent-referral': 'Urgent nutrition-support referral',
   discharge: 'Discharge from the dietetic service'
 };
+
+/** Composite risk as shown, marked "at least" while missing answers could raise it. */
+export function compositeRiskDisplay(
+  result: Pick<GradingResult, 'finalCompositeRisk' | 'compositeProvisional'>
+): string {
+  const label = COMPOSITE_RISK_LABELS[result.finalCompositeRisk];
+  return result.compositeProvisional ? `At least: ${label}` : label;
+}
+
+/** MUST total as shown: a minimum while a step is not scored. */
+export function mustTotalDisplay(
+  result: Pick<GradingResult, 'mustScore' | 'mustMinimumScore'>
+): string {
+  if (result.mustScore !== null) return `${result.mustScore} / 6`;
+  return result.mustMinimumScore > 0 ? `At least ${result.mustMinimumScore} / 6` : 'Incomplete';
+}
+
+/** One MUST step score as shown. */
+export function mustStepDisplay(score: number | null): string {
+  return score === null ? 'Not answered' : String(score);
+}

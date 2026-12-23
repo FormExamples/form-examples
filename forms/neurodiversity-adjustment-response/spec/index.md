@@ -47,6 +47,21 @@ without an adequate reasonableness justification or alternatives **auto-escalate
 Axis B to *high-risk* and raises the `discrimination-risk` flag regardless of the
 other axes. Choose the least-alarming band only when no rule fires.
 
+### Unanswered decision
+
+Axes B and D and the recommendation all follow from `overallDecision`, so none of
+them is judged without it (see
+[`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md)). While
+it is `''`:
+
+- `ok` legal risk and `none` follow-up are withheld: both are `''`, shown as
+  "Incomplete" (rules `R-LEGAL-UNDECIDED` and `R-FOLLOWUP-UNDECIDED`);
+- the recommendation is `''`, never `implement`, unless the answers already justify
+  escalating or scheduling a review;
+- a `caution` legal risk (an escalation) is shown with `provisional: true`, as "At
+  least caution";
+- `F-NO-DECISION-001` (medium) asks for the decision.
+
 ### The reasonableness test
 
 Where any adjustment is declined, `decline_reason_category` records the

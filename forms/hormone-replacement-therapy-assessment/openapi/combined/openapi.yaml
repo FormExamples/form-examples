@@ -2395,38 +2395,54 @@ components:
           format: uuid
           description: Foreign key to the assessment table.
         mrsTotalScore:
-          type: integer
+          type:
+          - integer
+          - 'null'
           format: int32
-          description: MRS total score across all 11 items (0-44).
+          description: MRS total score across all 11 items (0-44). Null while an answer it needs is missing.
         somaticSubscaleScore:
-          type: integer
+          type:
+          - integer
+          - 'null'
           format: int32
-          description: Somatic subscale score (hot flushes, heart, sleep, joint/muscle), range 0-16.
+          description: Somatic subscale score (hot flushes, heart, sleep, joint/muscle), range 0-16. Null
+            while an answer it needs is missing.
         psychologicalSubscaleScore:
-          type: integer
+          type:
+          - integer
+          - 'null'
           format: int32
           description: Psychological subscale score (depressive mood, irritability, anxiety, exhaustion),
-            range 0-16.
+            range 0-16. Null while an answer it needs is missing.
         urogenitalSubscaleScore:
-          type: integer
+          type:
+          - integer
+          - 'null'
           format: int32
-          description: Urogenital subscale score (sexual, bladder, vaginal dryness), range 0-12.
+          description: Urogenital subscale score (sexual, bladder, vaginal dryness), range 0-12. Null
+            while an answer it needs is missing.
         overallSeverity:
           type: string
           enum:
-          - none
-          - mild
-          - moderate
-          - severe
-          description: 'Overall symptom severity: none, mild, moderate, or severe.'
+          - No/Minimal
+          - Mild
+          - Moderate
+          - Severe
+          - ''
+          description: 'Overall symptom severity: No/Minimal, Mild, Moderate, or Severe. Empty while an
+            answer it needs is missing.'
         hrtEligibility:
           type: string
           enum:
+          - Favourable
+          - Acceptable
+          - Cautious
+          - Contraindicated
           - eligible
           - eligible-with-caution
-          - contraindicated
           - ''
-          description: 'HRT eligibility: eligible, eligible-with-caution, contraindicated, or empty string.'
+          description: 'HRT eligibility: Favourable, Acceptable, Cautious, or Contraindicated. Empty while
+            an answer it needs is missing. Rows stored before 2026-12-23 may hold eligible or eligible-with-caution.'
         gradedAt:
           type: string
           format: date-time
@@ -2435,10 +2451,6 @@ components:
       - createdAt
       - updatedAt
       - assessmentId
-      - mrsTotalScore
-      - somaticSubscaleScore
-      - psychologicalSubscaleScore
-      - urogenitalSubscaleScore
       - overallSeverity
       - hrtEligibility
       - gradedAt

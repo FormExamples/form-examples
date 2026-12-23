@@ -5,7 +5,7 @@ CREATE TABLE contraception_assessment.grade (
     deleted_at TIMESTAMPTZ DEFAULT NULL,
     assessment_id UUID NOT NULL UNIQUE
         REFERENCES contraception_assessment.assessment(id) ON DELETE CASCADE,
-    overall_highest_ukmec_category INTEGER NOT NULL DEFAULT 1
+    overall_highest_ukmec_category INTEGER
         CHECK (overall_highest_ukmec_category >= 1 AND overall_highest_ukmec_category <= 4),
     ukmec_cocp INTEGER
         CHECK (ukmec_cocp IS NULL OR (ukmec_cocp >= 1 AND ukmec_cocp <= 4)),
@@ -42,7 +42,7 @@ COMMENT ON TABLE contraception_assessment.grade IS
 COMMENT ON COLUMN contraception_assessment.grade.assessment_id IS
     'Foreign key to the parent assessment (unique, enforcing 1:1).';
 COMMENT ON COLUMN contraception_assessment.grade.overall_highest_ukmec_category IS
-    'Highest UKMEC category across all methods (1-4).';
+    'Highest UKMEC category across all methods (1-4). Null while an answer it needs is missing.';
 COMMENT ON COLUMN contraception_assessment.grade.ukmec_cocp IS
     'UKMEC category for combined oral contraceptive pill (1-4).';
 COMMENT ON COLUMN contraception_assessment.grade.ukmec_pop IS

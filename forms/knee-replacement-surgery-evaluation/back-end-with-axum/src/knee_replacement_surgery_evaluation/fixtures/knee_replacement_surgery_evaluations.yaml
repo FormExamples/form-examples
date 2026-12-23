@@ -20,7 +20,7 @@
   oksWashingAndDrying: 1
   oksTransport: 1
   oksWalkingDistance: 1
-  oksPainSittingOrLying: 1
+  oksStandingFromChair: 1
   oksLimping: 1
   oksKneeling: 1
   oksNightPainFrequency: 1

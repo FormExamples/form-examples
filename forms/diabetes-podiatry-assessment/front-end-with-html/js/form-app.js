@@ -1,6 +1,6 @@
 import { detectFlaggedIssues } from './flags.js';
 import { calculateGrade } from './grader.js';
-import { emptyAssessment, referralLabel, reviewIntervalLabel, reviewPathwayLabel, riskClass, riskLabel, statusLabel } from './types.js';
+import { emptyAssessment, referralLabel, reviewIntervalLabel, reviewPathwayLabel, riskClass, overallRiskText, riskLabel, statusLabel } from './types.js';
 
 // Diabetes Podiatry Assessment — single-page wizard (vanilla JavaScript, no build).
 //
@@ -550,11 +550,11 @@ function renderStep5() {
 function renderLiveOutcome() {
   const grade = calculateGrade(state);
   const badge =
-    `<span class="risk-badge ${riskClass(grade.overallRisk)}">${esc(riskLabel(grade.overallRisk))}</span>`;
+    `<span class="risk-badge ${riskClass(grade.overallRisk)}">${esc(overallRiskText(grade))}</span>`;
   const feet =
     `<span class="muted"> — right ${esc(riskLabel(grade.rightFootRisk) || 'unassessed')}, left ${esc(riskLabel(grade.leftFootRisk) || 'unassessed')}</span>`;
   const pathway = `<span class="muted"> · ${esc(reviewPathwayLabel(grade.reviewPathway))}</span>`;
-  const interval = `<span class="muted"> (${esc(reviewIntervalLabel(grade.reviewIntervalMonths))})</span>`;
+  const interval = `<span class="muted"> (${esc(reviewIntervalLabel(grade.reviewIntervalMonths, grade.reviewPathway))})</span>`;
   return `${badge}${feet}${pathway}${interval} <span class="muted">[${esc(statusLabel(grade.status))}]</span>`;
 }
 
@@ -695,10 +695,12 @@ function renderReport() {
     reviewPathway === 'urgent-mdt-referral'
       ? `<p>Active ulceration or suspected Charcot foot: <strong>urgent referral to the multidisciplinary foot team (same or next working day)</strong>.</p>`
       : reviewPathway === 'high-risk-review'
-      ? `<p>High risk: <strong>referral to the multidisciplinary foot team</strong>, reviewed every ${esc(reviewIntervalLabel(reviewIntervalMonths))}.</p>`
+      ? `<p>High risk: <strong>referral to the multidisciplinary foot team</strong>, reviewed every ${esc(reviewIntervalLabel(reviewIntervalMonths, reviewPathway))}.</p>`
       : reviewPathway === 'moderate-risk-review'
       ? `<p>Moderate risk: <strong>6-monthly review by the foot protection service</strong>.</p>`
-      : `<p>Low risk: <strong>annual review</strong>.</p>`;
+      : reviewPathway === 'annual-review'
+      ? `<p>Low risk: <strong>annual review</strong>.</p>`
+      : `<p>No risk is given: the examination is incomplete. The flagged issues list what is missing.</p>`;
 
   out.innerHTML = `
     <div class="report-card">
@@ -710,7 +712,7 @@ function renderReport() {
       <div class="risk-banner ${riskClass(overallRisk)}">
         <div>
           <span class="risk-banner-label">Overall risk category</span>
-          <span class="risk-banner-value">${esc(riskLabel(overallRisk))}</span>
+          <span class="risk-banner-value">${esc(overallRiskText(lastResult))}</span>
         </div>
         <span class="risk-badge ${riskClass(overallRisk)}">${esc(statusLabel(status))}</span>
       </div>
@@ -723,10 +725,10 @@ function renderReport() {
         <tbody>
           <tr><th scope="row">Right foot risk</th><td><span class="risk-badge ${riskClass(rightFootRisk)}">${esc(riskLabel(rightFootRisk) || 'N/A')}</span></td></tr>
           <tr><th scope="row">Left foot risk</th><td><span class="risk-badge ${riskClass(leftFootRisk)}">${esc(riskLabel(leftFootRisk) || 'N/A')}</span></td></tr>
-          <tr><th scope="row">Overall risk</th><td><span class="risk-badge ${riskClass(overallRisk)}">${esc(riskLabel(overallRisk))}</span></td></tr>
+          <tr><th scope="row">Overall risk</th><td><span class="risk-badge ${riskClass(overallRisk)}">${esc(overallRiskText(lastResult))}</span></td></tr>
           <tr><th scope="row">Review pathway</th><td>${esc(reviewPathwayLabel(reviewPathway))}</td></tr>
           <tr><th scope="row">Referral</th><td>${esc(referralLabel(referral))}</td></tr>
-          <tr><th scope="row">Review interval</th><td>${esc(reviewIntervalLabel(reviewIntervalMonths))}</td></tr>
+          <tr><th scope="row">Review interval</th><td>${esc(reviewIntervalLabel(reviewIntervalMonths, reviewPathway))}</td></tr>
         </tbody>
       </table>
 
@@ -761,14 +763,7 @@ function submitForm() {
   const grade = calculateGrade(state);
   const flaggedIssues = detectFlaggedIssues(state, grade);
   lastResult = {
-    rightFootRisk: grade.rightFootRisk,
-    leftFootRisk: grade.leftFootRisk,
-    overallRisk: grade.overallRisk,
-    reviewPathway: grade.reviewPathway,
-    reviewIntervalMonths: grade.reviewIntervalMonths,
-    referral: grade.referral,
-    status: grade.status,
-    firedRules: grade.firedRules,
+    ...grade,
     flaggedIssues,
     timestamp: new Date().toISOString()
   };

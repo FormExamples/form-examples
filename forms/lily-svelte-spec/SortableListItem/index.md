@@ -8,7 +8,7 @@ SortableListItem is one item in a sortable list, with move up and move down butt
 
 - `sortable-list` renders an `<ol>`; each `sortable-list-item` renders an `<li>` with the consumer's content, then `sortable-list-item-up` and `sortable-list-item-down` buttons
 - Moving is done with buttons, never only by dragging (WCAG 2.5.7), and needs no pointer
-- Use a keyed `{#each}` block and reorder your array in the callback. After Svelte moves the row, focus stays on the same button for repeated moves.
+- In the framework catalogs the item reports the move and the consumer reorders its own list; focus is kept on the button
 - In Web Components, HTML, Nunjucks and Alpine the list moves the `<li>` itself, updates the ends and dispatches `move`
 
 ## Props
@@ -19,7 +19,7 @@ SortableListItem is one item in a sortable list, with move up and move down butt
 - `moveLastLabel`: string (optional) -- the move-to-the-bottom button's name; without it there is no such button (`sortable-list-item-last`, after move down)
 - `first`: boolean (default: false) -- the item is first, so its move-up button is `aria-disabled`
 - `last`: boolean (default: false) -- the item is last, so its move-down button is `aria-disabled`
-- `onMoveUp`, `onMoveDown`, `onMoveFirst`, `onMoveLast` — optional callbacks that move the item in the consumer’s list. Angular: `moveUp` and `moveDown` outputs. Blazor: `OnMoveUp` and `OnMoveDown`. Web Components, HTML, Nunjucks and Alpine: the list moves the item itself and dispatches `move` (detail: `{from, to}`)
+- `onMoveUp`, `onMoveDown`: callbacks (optional) -- move the item in the consumer's own list. Angular: `moveUp` and `moveDown` outputs. Blazor: `OnMoveUp` and `OnMoveDown`. Web Components, HTML, Nunjucks and Alpine: the list moves the item itself and dispatches `move` (detail: `{from, to}`)
 - `children`: slot (required) -- the item's content
 - `...restProps`: unknown -- additional attributes spread onto the `<li>`
 

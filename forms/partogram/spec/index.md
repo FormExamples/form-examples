@@ -96,9 +96,17 @@ progressClassification =
 
 - A point is "right of" a line when its dilatation is **less** than the line's
   expected dilatation for the elapsed time.
-- With no dilatation observation, or a null `activePhaseStartAt`, the
-  classification is `normal` and an incomplete-observation flag is raised; the
-  line-expected values are `null`.
+- With no timed dilatation observation, or no `activePhaseStartAt`, progress is
+  unknown: the classification is `''`, shown as "Incomplete", an incomplete flag is
+  raised, and the line-expected values are `null`. The other flags do not wait.
+- Both lines end at full dilatation, so the line-expected values are never above 10 cm.
+  A later 10 cm point is still right of a line that reached 10 cm earlier.
+- The method is the WHO modified partograph, as described in Médecins Sans Frontières,
+  *Essential obstetric and newborn care*, §5.2
+  (<https://medicalguidelines.msf.org/en/viewport/ONC/english/5-2-monitoring-labour-and-delivery-51416957.html>):
+  active phase from 4 cm, alert line 1 cm an hour, action line 4 hours to its
+  right. WHO's 2020 *Labour Care Guide* replaces these lines with time limits for each
+  centimetre from 5 cm; this form does not implement it.
 - `firedLines` lists the reference lines the latest point has crossed
   (`alert`, `action`), used by the front-ends for the plotted markers.
 
@@ -120,7 +128,8 @@ observation series, each with a priority:
 - **Maternal hypotension** (medium) — any `systolicBloodPressure < 90`.
 - **Ketonuria** (low) — any `urineKetones` not `negative`/`''`.
 - **Proteinuria** (low) — any `urineProtein` not `negative`/`''`.
-- **Incomplete observation** (low) — a plotted row missing dilatation or time.
+- **Incomplete** (medium while the classification is withheld, else low) — no active-phase
+  start time, no observations, or a row missing dilatation or time.
 
 ## 6. Inputs and outputs
 

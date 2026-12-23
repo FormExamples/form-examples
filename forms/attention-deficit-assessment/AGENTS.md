@@ -15,7 +15,7 @@ ADHD screening using the ASRS (Adult ADHD Self-Report Scale) v1.1 screener.
 
 - **Instrument**: ASRS Screener (Adult ADHD Self-Report Scale v1.1)
 - **Range**: Part A (6 questions, screener) + Part B (12 questions, supplemental)
-- **Categories**: Part A items scored against clinically validated thresholds; 4+ darkly shaded responses in Part A = highly consistent with ADHD diagnosis
+- **Categories**: 4 or more Part A answers in the darkly shaded range = symptoms highly consistent with adult ADHD; 0 to 3 = screen negative. Totals and subscores have no published cut-off and do not change the result
 - **Engine files**: `types.ts`, `asrs-grader.ts`, `asrs-rules.ts`, `flagged-issues.ts`, `utils.ts`
 - **Test file**: `asrs-grader.test.ts`
 

@@ -47,6 +47,7 @@ function emptyRequest() {
       clinicalDetails: '',
       knownCancerSite: '',
       onTreatment: false,
+      screenComplete: false,
       previousMarkerValue: null,
       previousMarkerDate: ''
     },

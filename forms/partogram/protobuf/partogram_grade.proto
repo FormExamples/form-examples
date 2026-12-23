@@ -8,8 +8,8 @@ package form_examples.partogram;
 enum PartogramGradeProgressStatusEnum {
   PROGRESSSTATUS_UNSPECIFIED = 0;
   PROGRESSSTATUS_NORMAL = 1;  // normal
-  PROGRESSSTATUS_ALERT_LINE_CROSSED = 2;  // alert-line-crossed
-  PROGRESSSTATUS_ACTION_LINE_CROSSED = 3;  // action-line-crossed
+  PROGRESSSTATUS_ALERTLINECROSSED = 2;  // alertLineCrossed
+  PROGRESSSTATUS_ACTIONLINECROSSED = 3;  // actionLineCrossed
 }
 
 message PartogramGrade {

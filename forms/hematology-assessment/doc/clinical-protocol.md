@@ -42,19 +42,14 @@ Operational protocol for the haematology assessment.
 9. **Treatment & Medications.** Current anti-thrombotic / anticoagulant,
    chemotherapy, immunomodulator, immunosuppressant, iron therapy,
    erythropoietin.
-10. **Clinical Review.** Composite severity, onward referral, monitoring
+10. **Clinical Review.** Laboratory severity, onward referral, monitoring
     plan.
 
-## Composite severity rules
+## Severity rules
 
-- **Normal**: all indices within reference range.
-- **Mild**: isolated mild abnormality (e.g. Hb 110–120 g/L in a non-
-  pregnant woman, isolated mild eosinophilia).
-- **Moderate**: multi-line abnormality or coagulation disturbance
-  requiring specialist review (e.g. bicytopenia, INR > 1.5 off
-  anticoagulant, persistent monocytosis).
-- **Severe**: pancytopenia, blast cells, active bleeding diathesis,
-  haemolysis, suspected acute leukaemia — same-day haematology referral.
+The level follows the worst entered laboratory result, as set out in
+[cbc-interpretation.md](cbc-interpretation.md). Blood film and marrow
+findings raise flags and do not change the level.
 
 ## Red flags requiring same-day haematology
 

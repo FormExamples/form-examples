@@ -24,8 +24,8 @@ How PREVENT 2023 fits in current cardiovascular prevention guidelines.
 
 ## Risk-band recommendations (translated for clinicians)
 
-Khan 2024 and the 2023 AHA scientific statement classify 10-year total CVD
-risk as:
+PREVENT was published without risk categories. This form applies the 10-year
+ASCVD cut-points of the 2019 ACC/AHA guideline to PREVENT total CVD risk:
 
 - < 5 % → emphasize lifestyle; reassess in 4–6 years.
 - 5 – < 7.5 % → lifestyle + shared decision about statin; consider risk

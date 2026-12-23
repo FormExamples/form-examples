@@ -1,5 +1,6 @@
 <script lang="ts">
   import { store } from '#lib/stores/assessment.svelte.js';
+  import { resultText } from '#lib/engine/completeness.js';
   import FlagBanner from '#lib/components/ui/FlagBanner.svelte';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Field from '@lilydesignsystem/svelte-headless/Field';
@@ -18,19 +19,31 @@
 
 <Fieldset legend="Step 16 — Summary, ASA and sign-off">
   <div class="summary-box">
-    <p><strong>Computed ASA grade:</strong> {r.computedAsaGrade}{r.asaEmergencySuffix}</p>
+    <p>
+      <strong>Computed ASA grade:</strong>
+      {r.computedAsaGrade
+        ? resultText(`${r.computedAsaGrade}${r.asaEmergencySuffix}`, r.provisional.asa)
+        : 'Incomplete'}
+    </p>
     <p><strong>Mallampati:</strong> {r.mallampatiClass || '—'}</p>
-    <p><strong>RCRI score:</strong> {r.rcriScore}</p>
-    <p><strong>STOP-BANG score:</strong> {r.stopbangScore}</p>
+    <p><strong>RCRI score:</strong> {resultText(r.rcriScore, r.provisional.rcri)}</p>
+    <p><strong>STOP-BANG score:</strong> {resultText(r.stopbangScore, r.provisional.stopbang)}</p>
     <p><strong>Clinical Frailty Scale:</strong> {r.frailtyScale ?? '—'}</p>
     <p>
       <strong>Fried Frailty Phenotype:</strong>
       {r.friedPhenotypeScore ?? '—'}{r.friedFrailtyCategory ? ` (${r.friedFrailtyCategory})` : ''}
     </p>
-    <p><strong>Composite risk:</strong> {r.compositeRisk.toUpperCase()}</p>
+    <p>
+      <strong>Composite risk:</strong>
+      {resultText(r.compositeRisk.toUpperCase(), r.provisional.compositeRisk)}
+    </p>
   </div>
 
-  <FlagBanner flags={r.additionalFlags} risk={r.compositeRisk} />
+  <FlagBanner
+    flags={r.additionalFlags}
+    risk={r.compositeRisk}
+    provisional={r.provisional.compositeRisk}
+  />
 
   {#if r.firedRules.length > 0}
     <details class="fired-rules">
@@ -46,7 +59,7 @@
   <div class="field-grid">
     <Field label="Final ASA (override)">
       <Select label="Final ASA (override)" bind:value={store.data.summary.finalAsaGrade}>
-        <option value="">Use computed ({r.computedAsaGrade})</option>
+        <option value="">Use computed ({resultText(r.computedAsaGrade, r.provisional.asa)})</option>
         <option value="I">I</option>
         <option value="II">II</option>
         <option value="III">III</option>

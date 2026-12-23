@@ -48,7 +48,8 @@ resection, or any unexpected significant abnormality **auto-escalates** Axis D t
 other axes. Confirmed malignancy classifies the result as abnormal (critical when
 unexpected), drives urgent MDT follow-up, and raises the
 `abnormal-requiring-action`, `urgent-referral`, and `unexpected-finding` flags as
-applicable. Choose the least-urgent band only when no rule fires.
+applicable. Choose the least-urgent band only when no rule fires
+and the report is complete ([rule](spec/index.md)).
 
 ## Conventions
 

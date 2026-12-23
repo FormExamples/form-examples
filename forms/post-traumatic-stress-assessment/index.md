@@ -6,11 +6,13 @@ Post-traumatic stress symptom screen based on the DSM-5-aligned PCL-5 (PTSD Chec
 
 - **Instrument**: PCL-5 (PTSD Checklist for DSM-5) — 20 items scored 0-4
 - **Range**: 0-80 total score
-- **Categories**:
-  - Minimal (0-20): Below clinical concern
-  - Mild (21-32): Sub-threshold symptoms; monitor and offer support
-  - Moderate (33-37): Probable PTSD (≥33 is the recommended provisional cut-off); diagnostic interview recommended
-  - Severe (38-80): Clinically significant PTSD; trauma-focused therapy indicated
+- **Cut-off**: a total of 33 or more is at or above the provisional PTSD cut-off
+- **DSM-5 symptom pattern**: at least 1 B, 1 C, 2 D and 2 E items rated 2 or more
+- The two results are separate screening methods; either one leads to a
+  recommendation for a structured clinical interview
+- There are no published severity bands for the PCL-5, so the form gives none
+- The cut-off result is shown as "Incomplete" until every item is answered,
+  unless the answers already reach 33
 
 ## Steps
 

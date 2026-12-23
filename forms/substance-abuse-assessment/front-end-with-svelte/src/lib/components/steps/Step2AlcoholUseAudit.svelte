@@ -1,13 +1,12 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import { calculateAuditScore, auditRiskLabel, auditRiskCategory } from '#lib/engine/utils.js';
+  import { gradeAudit, auditRiskLabel, provisionalLabel, scoreDisplay } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Field from '@lilydesignsystem/svelte-headless/Field';
 
   const a = assessment.data.alcoholUseAudit;
 
-  const score = $derived(calculateAuditScore(a));
-  const category = $derived(auditRiskCategory(score));
+  const grade = $derived(gradeAudit(a));
 
   // Standard AUDIT answer scales.
   const freqScale = [
@@ -113,12 +112,14 @@
 <Fieldset legend="Alcohol Use (AUDIT)">
   <p class="hint">
     WHO Alcohol Use Disorders Identification Test (AUDIT). Each item is scored; the total (0-40)
-    determines the risk band.
+    determines the risk band. If the answer to question 1 is "Never", go to question 9; if questions
+    2 and 3 both score 0, go from question 3 to question 9.
   </p>
 
   {#each questions as q (q.id)}
     <Field label={q.label} inputId={q.id}>
       <select class="select" id={q.id} aria-label={q.label} bind:value={a[q.key]}>
+        <option value={null}>— Select —</option>
         {#each q.options as opt (opt.value)}
           <option value={opt.value}>{opt.label} ({opt.value})</option>
         {/each}
@@ -128,7 +129,10 @@
 
   <div class="score-box">
     <strong>AUDIT score:</strong>
-    {score}/40 — {auditRiskLabel(category)}
+    {scoreDisplay(grade.score, grade.minimumScore, 40)} — {provisionalLabel(
+      auditRiskLabel(grade.category),
+      grade.provisional
+    )}
   </div>
 </Fieldset>
 

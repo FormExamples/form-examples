@@ -1,5 +1,6 @@
 """Read a form's SQL and its Axum crate's migrations, for the fleet tools."""
 
+import datetime
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -171,7 +172,13 @@ def apply_alters(tables, text):
         relaxed = re.match(r'ALTER COLUMN "?(\w+)"? DROP NOT NULL', action, re.I)
         renamed = re.match(r'RENAME COLUMN "?(\w+)"? TO "?(\w+)"?', action, re.I)
         required = re.match(r'ALTER COLUMN "?(\w+)"? SET NOT NULL', action, re.I)
-        if renamed:
+        undefault = re.match(r'ALTER COLUMN "?(\w+)"? DROP DEFAULT', action, re.I)
+        redefault = re.match(r'ALTER COLUMN "?(\w+)"? SET DEFAULT (.+)', action, re.I)
+        if undefault or redefault:
+            for column in table.columns:
+                if column.name == (undefault or redefault)[1]:
+                    column.default = redefault[2] if redefault else None
+        elif renamed:
             for column in table.columns:
                 if column.name == renamed[1]:
                     column.name = renamed[2]
@@ -201,6 +208,40 @@ def migration_tables(crate, before=None):
     return tables
 
 
+CHECK_LINE = re.compile(
+    r'ALTER TABLE\s+(?:\w+\.)?"?(?P<table>\w+)"?\s+(?:'
+    r'ADD CONSTRAINT\s+"?(?P<added>\w+)"?\s+CHECK\s*\((?P<expression>(?:[^;\']|\'(?:[^\']|\'\')*\')*)\)\s*(?:NOT VALID)?'
+    r'|DROP CONSTRAINT\s+(?:IF EXISTS\s+)?"?(?P<dropped>\w+)"?'
+    r'|RENAME COLUMN\s+"?(?P<old>\w+)"?\s+TO\s+"?(?P<new>\w+)"?'
+    r'|DROP COLUMN\s+(?:IF EXISTS\s+)?"?(?P<gone>\w+)"?)\s*;', re.I)
+
+
+def migration_checks(crate):
+    """Table -> {name: expression} of the CHECK constraints the migrations leave."""
+    found = {}
+    for path in sorted((crate / "migrations").glob("*.up.sql")):
+        text = re.sub(r"^\s*--[^\n]*$", "", path.read_text(), flags=re.M)
+        for match in CHECK_LINE.finditer(text):
+            table = found.setdefault(match["table"], {})
+            if match["added"]:
+                table[match["added"]] = match["expression"]
+            elif match["dropped"]:
+                table.pop(match["dropped"], None)
+            elif match["old"]:
+                # Postgres rewrites the expression; the constraint keeps its name.
+                for name in table:
+                    table[name] = re.sub(rf'\b{match["old"]}\b', match["new"], table[name])
+            else:
+                for name in [n for n, e in table.items() if re.search(rf'\b{match["gone"]}\b', e)]:
+                    del table[name]
+    return found
+
+
+def camel(name):
+    head, *rest = name.split("_")
+    return head + "".join(part[:1].upper() + part[1:] for part in rest)
+
+
 def resolve(name, table, migrated):
     """The crate table for a SQL table: its plural, its own name, or the same columns."""
     for candidate in (plural(name), name):
@@ -214,6 +255,18 @@ def resolve(name, table, migrated):
         if overlap > score:
             best, score = other, overlap
     return best if score > 0.9 else None
+
+
+def next_stamp(crate, wanted=None):
+    """A migration stamp after the crate's last: `wanted`, else today, or a minute later."""
+    last = max(p.name.split("_")[0] for p in (crate / "migrations").glob("*.up.sql"))
+    stamp = wanted or datetime.date.today().strftime("%Y%m%d000000")
+    if stamp > last:
+        return stamp
+    if wanted:
+        raise SystemExit(f"{crate.parent.name}: the stamp {wanted} is not after its last migration, {last}")
+    later = datetime.datetime.strptime(last, "%Y%m%d%H%M%S") + datetime.timedelta(minutes=1)
+    return later.strftime("%Y%m%d%H%M%S")
 
 
 def source_dir(crate):

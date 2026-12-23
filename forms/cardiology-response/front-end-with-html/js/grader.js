@@ -20,6 +20,8 @@ import { flatten, recommendationLabel } from './types.js';
  * classification drive the recommendation.
  */
 function deriveRecommendation(classification, severity, urgency) {
+  // No urgency was given because the response is incomplete, so no recommendation is either.
+  if (urgency === '') return '';
   if (urgency === 'critical-alert') return 'urgent-review';
   if (severity === 'major') return 'specialist-management';
   if (classification === 'inconclusive') return 'further-investigation';

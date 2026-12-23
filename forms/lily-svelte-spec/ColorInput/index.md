@@ -13,8 +13,6 @@ ColorInput renders a bare `<input type="color">` with `aria-label` for accessibi
 - Forwards `disabled`, `name`, and `id` to the input.
 - Spreads `restProps` onto the input.
 
-A form reset restores the initial `value` and updates `bind:value`. Supply `defaultValue` to choose a different reset value. Cancelling the reset preserves edits. The restored value is the colour string, such as `#114477`.
-
 ## When to use it
 
 - Settings pages where users pick a single hex color.
@@ -33,15 +31,15 @@ Bind `value` to a `$state` variable. Provide `label` for accessibility since the
 
 ## Props
 
-| Prop           | Type      | Default                                            | Description                                      |
-| -------------- | --------- | -------------------------------------------------- | ------------------------------------------------ |
-| `class`        | `string`  | `""`                                               | CSS class name appended to the base class.       |
-| `value`        | `string`  | `"#000000"` (bindable)                             | Current hex color.                               |
-| `label`        | `string`  | optional with a visible label or `aria-labelledby` | `aria-label`.                                    |
-| `disabled`     | `boolean` | `false`                                            | Disables the input.                              |
-| `name`         | `string`  | `undefined`                                        | Form field name.                                 |
-| `id`           | `string`  | `undefined`                                        | Element ID.                                      |
-| `...restProps` | `unknown` | —                                                  | Additional attributes spread onto the `<input>`. |
+| Prop           | Type      | Default                | Description                                      |
+| -------------- | --------- | ---------------------- | ------------------------------------------------ |
+| `class`        | `string`  | `""`                   | CSS class name appended to the base class.       |
+| `value`        | `string`  | `"#000000"` (bindable) | Current hex color.                               |
+| `label`        | `string`  | required               | `aria-label`.                                    |
+| `disabled`     | `boolean` | `false`                | Disables the input.                              |
+| `name`         | `string`  | `undefined`            | Form field name.                                 |
+| `id`           | `string`  | `undefined`            | Element ID.                                      |
+| `...restProps` | `unknown` | —                      | Additional attributes spread onto the `<input>`. |
 
 ## Usage
 

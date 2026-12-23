@@ -62,6 +62,7 @@ function routinePAD(): RequestData {
     irMeRJustification: 'Diagnostic CTA justified for PAD planning.'
   };
   d.triage = { ...d.triage, urgency: 'routine', setting: 'outpatient' };
+  d.bleeding.screenComplete = true;
   return d;
 }
 
@@ -98,6 +99,7 @@ function aneurysmContrastAllergy(): RequestData {
     irMeRJustification: 'CTA justified for aneurysm sizing.'
   };
   d.triage = { ...d.triage, urgency: 'urgent', setting: 'inpatient' };
+  d.bleeding.screenComplete = true;
   return d;
 }
 
@@ -140,6 +142,7 @@ function renalImpairmentMetformin(): RequestData {
     irMeRJustification: 'CTA justified for renovascular assessment.'
   };
   d.triage = { ...d.triage, urgency: 'routine', setting: 'outpatient' };
+  d.bleeding.screenComplete = true;
   return d;
 }
 
@@ -182,6 +185,7 @@ function emergencyGiBleed(): RequestData {
     irMeRJustification: 'Emergency embolisation justified for active bleeding.'
   };
   d.triage = { ...d.triage, urgency: 'urgent', setting: 'emergency' };
+  d.bleeding.screenComplete = true;
   return d;
 }
 

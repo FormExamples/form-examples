@@ -37,6 +37,28 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 
 See [`index.md`](../index.md) for the scoring instrument, ranges, and categories applicable to this form.
 
+### Incomplete responses
+
+A response with items missing must not say that nothing is wrong. This follows
+[incomplete assessments](../../../spec/incomplete-assessment/index.md). A
+conclusion of no abnormality rests on:
+
+- clinical summary
+- examination findings
+- diagnosis (category or narrative)
+- for a cardiac diagnosis, a structured finding (or LVEF below 50 %) behind it
+
+While any of these is missing, no abnormality, severity none, routine follow-up
+and the recommendation are withheld: each is empty, and shown as "Incomplete".
+A critical result, a structured cardiac finding, an LVEF below 50 % or a
+cardiac diagnosis is still classified at once, and is provisional ("at least").
+A cardiac diagnosis alone gives no severity, so its severity and follow-up are
+withheld until the finding behind it is recorded.
+
+Inconclusive means that the response is complete, but its diagnosis category is
+blank or "other" with no structured finding. The flag
+`F-INCOMPLETE-RESPONSE-001` names the missing items.
+
 ## 4. Inputs and outputs
 
 **Inputs.** A typed assessment object whose shape mirrors the SQL schema in `sql/` (9 migration files). Unanswered text and enum fields default to `''`; unanswered numeric, date, and time fields default to `null`.

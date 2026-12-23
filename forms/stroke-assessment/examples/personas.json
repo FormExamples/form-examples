@@ -5,11 +5,11 @@
   "flagsArgs": [
     "state"
   ],
-  "note": "Split engine. calculateNIHSS(state) returns { nihssScore, nihssCategoryLabel, firedRules } - the 15 NIHSS items are summed in nihssItems[] order; an item left null is silently EXCLUDED from both the total and firedRules (an untested item never lowers the category), and only items scoring > 0 appear in firedRules, so the rule count is 'items with a non-zero score', not 'items answered'. Category bands: 0 none / 1-4 minor / 5-15 moderate / 16-20 moderate-to-severe / 21-42 severe (nihssCategory in types.js). Flags are a SEPARATE export, mirrored exactly from form-app.js submitForm(): detectAdditionalFlags(state) - one argument, no grade - so flagsArgs is [\"state\"]; the detector recomputes the NIHSS total itself. Quirks verified: FLAG-SEVERE-001 fires at nihssScore > 15 (so a 15 is still 'Moderate stroke' with no severe flag); FLAG-THROMBOLYSIS-001 fires at hoursElapsed <= 4.5 inclusive, measured from the frozen clock 2026-09-03T12:00:00Z via hoursFromOnset (onsetTime is given with an explicit Z so the result does not depend on the host timezone; a future onset returns null and never flags); the bilateral-motor predicate uses ?? 0 so a null limb counts as 0; FLAG-ALLERGY-ANAPH-<i> is indexed by array position (id gaps are possible when only a later allergy is anaphylaxis) and a generic FLAG-ALLERGY-001 always accompanies any allergy list; flags are stable-sorted urgent > high > medium > low, preserving push order within a band. The grader result carries no timestamp; form-app.js adds one at render time only. Regenerate expected with: bin/test-personas stroke-assessment --update",
+  "note": "Realistic filled-in states in the scoring engine's shape. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`; it was worked out by hand first from spec/index.md §3. Times and the frozen clock have no zone, as a `datetime-local` field gives them, so the hours do not depend on the host's timezone.",
   "personas": [
     {
       "name": "Resolved TIA - no residual deficit, out of window",
-      "description": "Margaret Hollis, 68, walked in the day after a 20-minute episode of right-hand clumsiness that fully resolved. Symptoms recorded as 'improving', onset 2026-09-02T15:00Z (21 hours before the frozen clock, outside the 4.5-hour window). Every NIHSS item examined and scored 0; no vascular risk factors, no anticoagulant or antiplatelet, no allergies. Hand-derived: nihssScore 0, category 'No stroke symptoms', firedRules [], additionalFlags [].",
+      "description": "Margaret Hollis, 68, walked in the day after a 20-minute episode of right-hand clumsiness that fully resolved. Symptoms recorded as 'improving', onset 2026-09-02T15:00 (21 hours before the frozen clock) and last known well 20 minutes earlier, both outside the 4.5-hour window. Every NIHSS item examined and scored 0; no vascular risk factors, no anticoagulant or antiplatelet, no allergies. Hand-derived: nihssScore 0, category 'No stroke symptoms', firedRules [], additionalFlags [].",
       "state": {
         "demographics": {
           "firstName": "Margaret",
@@ -18,8 +18,8 @@
           "sex": "female"
         },
         "symptomOnset": {
-          "onsetTime": "2026-09-02T15:00:00Z",
-          "lastKnownWell": "2026-09-02T14:40:00Z",
+          "onsetTime": "2026-09-02T15:00",
+          "lastKnownWell": "2026-09-02T14:40",
           "symptomProgression": "improving",
           "modeOfArrival": "walk-in"
         },
@@ -77,13 +77,15 @@
       "expected": {
         "nihssScore": 0,
         "nihssCategoryLabel": "No stroke symptoms",
+        "complete": true,
+        "missingItems": [],
         "firedRules": [],
         "additionalFlags": []
       }
     },
     {
-      "name": "Moderate left hemiparesis - NIHSS 15, ataxia untestable, exactly 4.5 h",
-      "description": "Derek Ashworth, 74, brought by ambulance with fluctuating left-sided weakness; onset 2026-09-03T07:30Z, exactly 4.5 hours before the frozen clock (inclusive boundary of the thrombolysis window). Limb ataxia left null (untestable because of the weakness) - the grader excludes it. Items: loc 1, locQ 1, locC 0, gaze 1, visual 1, facial 2, leftArm 2, rightArm 0, leftLeg 2, rightLeg 0, ataxia null, sensory 2, language 1, dysarthria 1, extinction 1. Hand-derived: nihssScore 15 (top of the moderate band, so NO FLAG-SEVERE-001), category 'Moderate stroke', 11 firedRules in item order (NIHSS-1A, 1B, 2, 3, 4, 5A, 6A, 8, 9, 10, 11 - 1C, 5B, 6B are 0 and 7 is null). loc 1 and language 1 stay below their flag thresholds; only left-sided motor so no bilateral flag. Hypertension and hyperlipidaemia yes, aspirin 75 mg antiplatelet, one mild penicillin allergy. Flags after stable sort: FLAG-THROMBOLYSIS-001 (urgent, '4.5 hours ago'), FLAG-HTN-001, FLAG-ANTIPLATELET-001, FLAG-ALLERGY-001 (medium, in push order), FLAG-LIPIDS-001 (low) - 5 flags.",
+      "name": "Moderate left hemiparesis - NIHSS 15, exactly 4.5 h",
+      "description": "Reference case scored by hand from the published NIHSS item table. Derek Ashworth, 74, brought by ambulance with fluctuating left-sided weakness, witnessed at 07:30, exactly 4.5 hours before the frozen clock (the window includes 4.5). Limb ataxia is 0, as the NIHSS instructions require when there is significant weakness. Items: loc 1, questions 1, commands 0, gaze 1, visual 1, facial 2, left arm 2, right arm 0, left leg 2, right leg 0, ataxia 0, sensory 2, language 1, dysarthria 1, extinction 1 = 15, the top of the moderate band, so no severe-stroke flag.",
       "state": {
         "demographics": {
           "firstName": "Derek",
@@ -92,8 +94,8 @@
           "sex": "male"
         },
         "symptomOnset": {
-          "onsetTime": "2026-09-03T07:30:00Z",
-          "lastKnownWell": "2026-09-03T07:15:00Z",
+          "onsetTime": "2026-09-03T07:30",
+          "lastKnownWell": "2026-09-03T07:30",
           "symptomProgression": "fluctuating",
           "modeOfArrival": "ambulance"
         },
@@ -114,7 +116,7 @@
           "rightLeg": 0
         },
         "limbAtaxiaSensory": {
-          "limbAtaxia": null,
+          "limbAtaxia": 0,
           "sensory": 2
         },
         "languageDysarthria": {
@@ -167,6 +169,8 @@
       "expected": {
         "nihssScore": 15,
         "nihssCategoryLabel": "Moderate stroke",
+        "complete": true,
+        "missingItems": [],
         "firedRules": [
           {
             "id": "NIHSS-1A",
@@ -239,8 +243,8 @@
           {
             "id": "FLAG-THROMBOLYSIS-001",
             "category": "Thrombolysis Window",
-            "message": "Symptom onset 4.5 hours ago - within thrombolysis window (4.5 hours). Evaluate for IV tPA eligibility.",
-            "priority": "urgent"
+            "message": "Last known well 4.5 hours ago - within thrombolysis window (4.5 hours). Evaluate for IV thrombolysis eligibility.",
+            "priority": "high"
           },
           {
             "id": "FLAG-HTN-001",
@@ -262,16 +266,16 @@
           },
           {
             "id": "FLAG-LIPIDS-001",
-            "category": "Hyperlipidemia",
-            "message": "Hyperlipidemia present - review lipid profile and statin therapy for secondary prevention.",
+            "category": "Hyperlipidaemia",
+            "message": "Hyperlipidaemia present - review lipid profile and statin therapy for secondary prevention.",
             "priority": "low"
           }
         ]
       }
     },
     {
-      "name": "Severe brainstem syndrome - NIHSS 33 on apixaban, sudden onset 1.2 h",
-      "description": "Patricia Okonkwo-Reid, 81, known AF on apixaban with a previous stroke, sudden collapse at 2026-09-03T10:48Z (72 minutes = 1.2 h before the frozen clock). Items: loc 2, locQ 2, locC 2, gaze 2, visual 2, facial 3, leftArm 3, rightArm 3, leftLeg 3, rightLeg 2, ataxia 0 (scored 0 as untestable per NIHSS convention), sensory 2, language 3, dysarthria 2, extinction 2. Hand-derived: nihssScore 33, 'Severe stroke', 14 firedRules (every item except NIHSS-7). Three allergies with the anaphylaxis one at index 1 (so the id is FLAG-ALLERGY-ANAPH-1, not -0). Flags after stable sort, 15 in total - urgent: FLAG-ONSET-001, FLAG-SEVERE-001 ('NIHSS score 33'), FLAG-BILATERAL-001, FLAG-THROMBOLYSIS-001 ('1.2 hours ago'), FLAG-ALLERGY-ANAPH-1; high: FLAG-LOC-001, FLAG-LANGUAGE-001, FLAG-AFIB-001, FLAG-ANTICOAG-001 ('Apixaban 5 mg twice daily'); medium: FLAG-PREV-STROKE-001, FLAG-HTN-001, FLAG-DIABETES-001, FLAG-SMOKE-001, FLAG-ALLERGY-001 ('3 allergy/allergies documented.'); low: FLAG-LIPIDS-001. Antiplatelets 'no' so no antiplatelet flag.",
+      "name": "Severe brainstem syndrome - NIHSS 33 on apixaban, sudden onset",
+      "description": "Patricia Okonkwo-Reid, 81, known AF on apixaban with a previous stroke, sudden collapse at 10:48, last known well 10:45 (1.25 hours before the frozen clock). Items: 2, 2, 2, gaze 2, visual 2, facial 3, arms 3 and 3, legs 3 and 2, ataxia 0, sensory 2, language 3, dysarthria 2, extinction 2 = 33, severe stroke. Three allergies with the anaphylaxis one second, so its flag ID ends in 1. Every flag except antiplatelet use is raised.",
       "state": {
         "demographics": {
           "firstName": "Patricia",
@@ -280,8 +284,8 @@
           "sex": "female"
         },
         "symptomOnset": {
-          "onsetTime": "2026-09-03T10:48:00Z",
-          "lastKnownWell": "2026-09-03T10:45:00Z",
+          "onsetTime": "2026-09-03T10:48",
+          "lastKnownWell": "2026-09-03T10:45",
           "symptomProgression": "sudden",
           "modeOfArrival": "ambulance"
         },
@@ -370,6 +374,8 @@
       "expected": {
         "nihssScore": 33,
         "nihssCategoryLabel": "Severe stroke",
+        "complete": true,
+        "missingItems": [],
         "firedRules": [
           {
             "id": "NIHSS-1A",
@@ -461,31 +467,13 @@
             "id": "FLAG-ONSET-001",
             "category": "Acute Onset",
             "message": "Sudden symptom onset - consistent with acute stroke presentation. Activate stroke pathway.",
-            "priority": "urgent"
+            "priority": "high"
           },
           {
             "id": "FLAG-SEVERE-001",
             "category": "Severe Stroke",
             "message": "NIHSS score 33 indicates moderate to severe or severe stroke - consider urgent intervention (thrombolysis / thrombectomy as eligible).",
-            "priority": "urgent"
-          },
-          {
-            "id": "FLAG-BILATERAL-001",
-            "category": "Bilateral Motor Deficit",
-            "message": "Bilateral motor deficits detected - consider basilar artery occlusion or brainstem involvement.",
-            "priority": "urgent"
-          },
-          {
-            "id": "FLAG-THROMBOLYSIS-001",
-            "category": "Thrombolysis Window",
-            "message": "Symptom onset 1.2 hours ago - within thrombolysis window (4.5 hours). Evaluate for IV tPA eligibility.",
-            "priority": "urgent"
-          },
-          {
-            "id": "FLAG-ALLERGY-ANAPH-1",
-            "category": "Allergy",
-            "message": "ANAPHYLAXIS history: Penicillin.",
-            "priority": "urgent"
+            "priority": "high"
           },
           {
             "id": "FLAG-LOC-001",
@@ -500,6 +488,18 @@
             "priority": "high"
           },
           {
+            "id": "FLAG-BILATERAL-001",
+            "category": "Bilateral Motor Deficit",
+            "message": "Bilateral motor deficits detected - consider basilar artery occlusion or brainstem involvement.",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-THROMBOLYSIS-001",
+            "category": "Thrombolysis Window",
+            "message": "Last known well 1.3 hours ago - within thrombolysis window (4.5 hours). Evaluate for IV thrombolysis eligibility.",
+            "priority": "high"
+          },
+          {
             "id": "FLAG-AFIB-001",
             "category": "Atrial Fibrillation",
             "message": "Known atrial fibrillation - consider cardioembolic stroke aetiology and anticoagulation status.",
@@ -509,6 +509,12 @@
             "id": "FLAG-ANTICOAG-001",
             "category": "Anticoagulant Use",
             "message": "Patient on anticoagulants: Apixaban 5 mg twice daily - check INR/anti-Xa levels before thrombolysis.",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-ALLERGY-ANAPH-1",
+            "category": "Allergy",
+            "message": "ANAPHYLAXIS history: Penicillin.",
             "priority": "high"
           },
           {
@@ -543,12 +549,231 @@
           },
           {
             "id": "FLAG-LIPIDS-001",
-            "category": "Hyperlipidemia",
-            "message": "Hyperlipidemia present - review lipid profile and statin therapy for secondary prevention.",
+            "category": "Hyperlipidaemia",
+            "message": "Hyperlipidaemia present - review lipid profile and statin therapy for secondary prevention.",
             "priority": "low"
           }
         ]
       }
+    },
+    {
+      "name": "Found on the floor - last known well 10 h ago",
+      "description": "Colin Barraclough, 75, found at 11:00 (1 hour before the frozen clock), last known well at 02:00 (10 hours before). The window counts from last known well, so it is not open. NIHSS: facial 2 + left arm 2 + dysarthria 1 = 5, moderate.",
+      "state": {
+        "demographics": {
+          "firstName": "Colin",
+          "lastName": "Barraclough",
+          "dateOfBirth": "1951-05-09",
+          "sex": "male"
+        },
+        "symptomOnset": {
+          "onsetTime": "2026-09-03T11:00",
+          "lastKnownWell": "2026-09-03T02:00",
+          "symptomProgression": "sudden",
+          "modeOfArrival": "ambulance"
+        },
+        "levelOfConsciousness": {
+          "loc": 0,
+          "locQuestions": 0,
+          "locCommands": 0
+        },
+        "bestGazeVisual": {
+          "bestGaze": 0,
+          "visual": 0
+        },
+        "facialPalsy": {
+          "facialPalsy": 2,
+          "leftArm": 2,
+          "rightArm": 0,
+          "leftLeg": 0,
+          "rightLeg": 0
+        },
+        "limbAtaxiaSensory": {
+          "limbAtaxia": 0,
+          "sensory": 0
+        },
+        "languageDysarthria": {
+          "bestLanguage": 0,
+          "dysarthria": 1
+        },
+        "extinctionInattention": {
+          "extinctionInattention": 0
+        },
+        "riskFactors": {
+          "hypertension": "no",
+          "diabetes": "no",
+          "atrialFibrillation": "no",
+          "previousStroke": "no",
+          "smoking": "no",
+          "hyperlipidemia": "no",
+          "familyHistory": "no"
+        },
+        "currentMedications": {
+          "medications": [],
+          "allergies": [],
+          "anticoagulants": "no",
+          "anticoagulantDetails": "",
+          "antiplatelets": "no",
+          "antiplateletDetails": ""
+        }
+      },
+      "expected": {
+        "nihssScore": 5,
+        "nihssCategoryLabel": "Moderate stroke",
+        "complete": true,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "NIHSS-4",
+            "domain": "Facial Palsy",
+            "description": "4. Facial Palsy: 0=Normal, 1=Minor paralysis, 2=Partial paralysis, 3=Complete paralysis",
+            "score": 2
+          },
+          {
+            "id": "NIHSS-5A",
+            "domain": "Motor Arm",
+            "description": "5a. Motor Arm Left: 0=No drift, 1=Drift before 10s, 2=Some effort against gravity, 3=No effort against gravity, 4=No movement",
+            "score": 2
+          },
+          {
+            "id": "NIHSS-10",
+            "domain": "Dysarthria",
+            "description": "10. Dysarthria: 0=Normal, 1=Mild-to-moderate slurring, 2=Near unintelligible or worse",
+            "score": 1
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-ONSET-001",
+            "category": "Acute Onset",
+            "message": "Sudden symptom onset - consistent with acute stroke presentation. Activate stroke pathway.",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-LAST-WELL-001",
+            "category": "Thrombolysis Window",
+            "message": "Symptom onset recorded 1.0 hours ago but last known well 10.0 hours ago - outside the 4.5-hour thrombolysis window, which counts from last known well. Confirm both times with a witness and discuss advanced imaging and thrombectomy with the stroke team.",
+            "priority": "high"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Partly answered - NIHSS interrupted for imaging",
+      "description": "Partly answered: items 1a to 6b scored (facial 2 + left arm 4 + left leg 3 = 9), the other seven blank. The total is shown as at least 9 and the category as at least moderate. Last known well is blank, so the window flag asks whether the onset was witnessed.",
+      "state": {
+        "demographics": {
+          "firstName": "Wendy",
+          "lastName": "Lister",
+          "dateOfBirth": "1949-12-01",
+          "sex": "female"
+        },
+        "symptomOnset": {
+          "onsetTime": "2026-09-03T11:15",
+          "lastKnownWell": "",
+          "symptomProgression": "sudden",
+          "modeOfArrival": "ambulance"
+        },
+        "levelOfConsciousness": {
+          "loc": 0,
+          "locQuestions": 0,
+          "locCommands": 0
+        },
+        "bestGazeVisual": {
+          "bestGaze": null,
+          "visual": null
+        },
+        "facialPalsy": {
+          "facialPalsy": 2,
+          "leftArm": 4,
+          "rightArm": 0,
+          "leftLeg": 3,
+          "rightLeg": 0
+        },
+        "limbAtaxiaSensory": {
+          "limbAtaxia": null,
+          "sensory": null
+        },
+        "languageDysarthria": {
+          "bestLanguage": null,
+          "dysarthria": null
+        },
+        "extinctionInattention": {
+          "extinctionInattention": null
+        },
+        "riskFactors": {
+          "hypertension": "no",
+          "diabetes": "no",
+          "atrialFibrillation": "no",
+          "previousStroke": "no",
+          "smoking": "no",
+          "hyperlipidemia": "no",
+          "familyHistory": "no"
+        },
+        "currentMedications": {
+          "medications": [],
+          "allergies": [],
+          "anticoagulants": "no",
+          "anticoagulantDetails": "",
+          "antiplatelets": "no",
+          "antiplateletDetails": ""
+        }
+      },
+      "expected": {
+        "nihssScore": 9,
+        "nihssCategoryLabel": "Moderate stroke",
+        "complete": false,
+        "missingItems": [
+          "best gaze (2)",
+          "visual fields (3)",
+          "limb ataxia (7)",
+          "sensory (8)",
+          "best language (9)",
+          "dysarthria (10)",
+          "extinction and inattention (11)"
+        ],
+        "firedRules": [
+          {
+            "id": "NIHSS-4",
+            "domain": "Facial Palsy",
+            "description": "4. Facial Palsy: 0=Normal, 1=Minor paralysis, 2=Partial paralysis, 3=Complete paralysis",
+            "score": 2
+          },
+          {
+            "id": "NIHSS-5A",
+            "domain": "Motor Arm",
+            "description": "5a. Motor Arm Left: 0=No drift, 1=Drift before 10s, 2=Some effort against gravity, 3=No effort against gravity, 4=No movement",
+            "score": 4
+          },
+          {
+            "id": "NIHSS-6A",
+            "domain": "Motor Leg",
+            "description": "6a. Motor Leg Left: 0=No drift, 1=Drift before 5s, 2=Some effort against gravity, 3=No effort against gravity, 4=No movement",
+            "score": 3
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-ONSET-001",
+            "category": "Acute Onset",
+            "message": "Sudden symptom onset - consistent with acute stroke presentation. Activate stroke pathway.",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-THROMBOLYSIS-001",
+            "category": "Thrombolysis Window",
+            "message": "Symptom onset 0.8 hours ago - within thrombolysis window (4.5 hours). Evaluate for IV thrombolysis eligibility. Last known well is not recorded: confirm that the onset was witnessed.",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete Assessment",
+            "message": "NIHSS items not scored: best gaze (2), visual fields (3), limb ataxia (7), sensory (8), best language (9), dysarthria (10), extinction and inattention (11) - the true score may be higher.",
+            "priority": "medium"
+          }
+        ]
+      }
     }
-  ]
+  ],
+  "clock": "2026-09-03T12:00:00"
 }

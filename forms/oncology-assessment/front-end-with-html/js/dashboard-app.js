@@ -79,6 +79,7 @@ function esc(s) {
 }
 
 function ecogClass(value) {
+  if (value == null) return '';
   const n = Number(value);
   if (!Number.isFinite(n)) return 'ecog-0';
   return 'ecog-' + Math.max(0, Math.min(5, n));
@@ -125,7 +126,7 @@ function matchesFilters(row) {
       String(row.treatmentStatus || '').toLowerCase().includes(term);
     if (!matches) return false;
   }
-  if (filters.ecog !== '' && row.ecogStatus !== Number(filters.ecog)) {
+  if (filters.ecog !== '' && String(row.ecogStatus ?? 'incomplete') !== filters.ecog) {
     return false;
   }
   if (filters.cancerType && row.cancerType !== filters.cancerType) {
@@ -149,7 +150,7 @@ function compareRows(a, b) {
   let bv = b[key];
 
   if (key === 'ecogStatus') {
-    return ((av ?? 0) - (bv ?? 0)) * dir;
+    return ((av ?? -1) - (bv ?? -1)) * dir;
   }
 
   if (key === 'stage') {
@@ -238,7 +239,7 @@ function renderTableBody() {
     tr.innerHTML = `
       <td>${esc(row.nhsNumber)}</td>
       <td>${esc(row.patientName)}</td>
-      <td><span class="ecog-badge ${ecogClass(row.ecogStatus)}">ECOG ${esc(row.ecogStatus)}</span></td>
+      <td><span class="ecog-badge ${ecogClass(row.ecogStatus)}">${row.ecogStatus == null ? 'Incomplete' : `ECOG ${esc(row.ecogStatus)}`}</span></td>
       <td><span class="cancer-type">${esc(row.cancerType)}</span></td>
       <td><span class="stage-badge ${stageClass(row.stage)}">${esc(row.stage)}</span></td>
       <td><span class="treatment-badge ${treatmentClass(row.treatmentStatus)}">${esc(row.treatmentStatus)}</span></td>

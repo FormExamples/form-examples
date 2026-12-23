@@ -1,42 +1,62 @@
-import type { AssessmentData, ACTScore, ControlLevel, FiredRule } from './types';
+import type { ACTRule, AssessmentData, ACTScore, ControlLevel, FiredRule } from './types';
 import { actRules } from './act-rules';
 import { classifyACTScore } from './utils';
 
+/** The unanswered ACT questions, in order. */
+export function unansweredActItems(data: AssessmentData): ACTRule[] {
+  return actRules.filter((rule) => rule.evaluate(data) === 0);
+}
+
 /**
- * Pure function: evaluates all ACT rules against patient data.
- * Returns the total ACT score (5-25) and the individual question scores.
- * Questions that have not been answered (score 0) are excluded from the total.
+ * Score the 5-question Asthma Control Test, with a per-question audit trail.
+ *
+ * A high score is good, so a blank question counts for nothing in a sum but could
+ * still be worth 5. With a question blank there is no total. The control level is
+ * shown only when even the best possible total is below 20; it is then marked
+ * provisional.
  */
 export function calculateACT(data: AssessmentData): {
   actScore: ACTScore;
   controlLevel: ControlLevel;
+  provisional: boolean;
+  answeredCount: number;
   firedRules: FiredRule[];
 } {
   const firedRules: FiredRule[] = [];
-  let totalScore = 0;
-  let answeredCount = 0;
+  let total = 0;
 
   for (const rule of actRules) {
-    try {
-      const score = rule.evaluate(data);
-      if (score > 0) {
-        answeredCount++;
-        totalScore += score;
-        firedRules.push({
-          id: rule.id,
-          category: rule.category,
-          description: rule.description,
-          score
-        });
-      }
-    } catch (e) {
-      console.warn(`ACT rule ${rule.id} evaluation failed:`, e);
+    const score = rule.evaluate(data);
+    if (score > 0) {
+      total += score;
+      firedRules.push({
+        id: rule.id,
+        category: rule.category,
+        description: rule.description,
+        score
+      });
     }
   }
 
-  // If no questions answered, default to maximum score (well-controlled)
-  const actScore: ACTScore = answeredCount === 0 ? 25 : totalScore;
-  const controlLevel = classifyACTScore(actScore);
+  const answeredCount = firedRules.length;
+  const unanswered = actRules.length - answeredCount;
+  if (unanswered === 0) {
+    return {
+      actScore: total,
+      controlLevel: classifyACTScore(total),
+      provisional: false,
+      answeredCount,
+      firedRules
+    };
+  }
 
-  return { actScore, controlLevel, firedRules };
+  const bestPossible = total + unanswered * 5;
+  const provisional = bestPossible < 20;
+  return {
+    actScore: null,
+    controlLevel: provisional ? classifyACTScore(bestPossible) : '',
+    provisional,
+    answeredCount,
+    firedRules
+  };
 }

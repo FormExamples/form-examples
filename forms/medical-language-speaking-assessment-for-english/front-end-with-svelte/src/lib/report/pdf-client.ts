@@ -3,18 +3,29 @@
 // the browser with pdfmake's browser build, from the same lines the endpoint ran,
 // and returned as a Response the way the endpoint answered.
 import { buildPdfDocument } from '#lib/report/pdf-builder.js';
-import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
+import type { AssessmentData, AssessmentReport } from '#lib/engine/types.js';
 
 /** The report PDF for a request body the report page used to POST, as a Response. */
 export async function renderPdf(body: unknown): Promise<Response> {
   const { data, result } = body as {
     data: AssessmentData;
-    result: GradingResult;
+    result: AssessmentReport;
   };
   const docDefinition = buildPdfDocument(data, result);
 
   const pdfMake = await loadPdfMake();
-  const pdf = pdfMake.createPdf(docDefinition);
+  const pdf = pdfMake.createPdf({
+    ...docDefinition,
+    // spec/clinical-use-notice/: on every page of the PDF.
+    background: {
+      text: 'Example only. Not for clinical or official use. Results have not been validated.',
+      alignment: 'center',
+      fontSize: 8,
+      bold: true,
+      color: '#7a5700',
+      margin: [0, 8, 0, 0]
+    }
+  });
   return new Response(await pdf.getBlob(), { headers: { 'Content-Type': 'application/pdf' } });
 }
 

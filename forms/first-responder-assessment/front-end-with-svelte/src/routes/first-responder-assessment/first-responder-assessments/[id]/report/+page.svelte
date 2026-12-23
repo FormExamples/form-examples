@@ -5,9 +5,8 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
     competencyLabel,
-    fitnessDecisionLabel,
     fitnessDecisionColor,
-    riskLevelLabel,
+    overallDisplay,
     bmiCategory,
     calculateAge
   } from '#lib/engine/utils.js';
@@ -86,10 +85,10 @@
     <div
       class="mb-6 rounded-xl border-2 p-6 text-center {fitnessDecisionColor(result.overallFitness)}"
     >
-      <div class="text-3xl font-bold">{fitnessDecisionLabel(result.overallFitness)}</div>
+      <div class="text-3xl font-bold">{overallDisplay(result).fitness}</div>
       <div class="mt-2 flex justify-center gap-6 text-sm">
-        <span>Overall competency: {competencyLabel(result.overallCompetency)}</span>
-        <span>{riskLevelLabel(result.overallRisk)}</span>
+        <span>Overall competency: {overallDisplay(result).competency}</span>
+        <span>Risk: {overallDisplay(result).risk}</span>
       </div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}

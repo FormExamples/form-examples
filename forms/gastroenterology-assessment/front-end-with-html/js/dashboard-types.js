@@ -23,7 +23,7 @@
  * @property {string} id              - UUID of the assessment record
  * @property {string} nhsNumber       - NHS number, formatted "NNN NNN NNNN"
  * @property {string} patientName     - "Surname, Given" display name
- * @property {number} severityScore   - Composite GI severity score (0-50+)
+ * @property {number | null} severityScore   - Composite GI severity score (0-50+)
  * @property {string} primarySymptom  - Free-text primary chief complaint
  * @property {number} redFlagCount    - Number of red-flag features detected
  */

@@ -6,6 +6,10 @@
   import {
     categoryColor,
     categoryDescription,
+    categoryText,
+    scoreText,
+    clusterText,
+    dsm5Text,
     severityColor,
     priorityColor,
     calculateAge
@@ -80,16 +84,19 @@
   <main class="mx-16 px-4 py-6">
     <!-- Total score & severity banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {categoryColor(result.category)}">
-      <div class="text-4xl font-bold">{result.totalScore} / 80</div>
-      <div class="mt-1 text-xl font-semibold">{result.category}</div>
+      <div class="text-4xl font-bold">
+        {scoreText(result.totalScore, result.answeredTotal, result.provisional)}
+      </div>
+      <div class="mt-1 text-xl font-semibold">
+        {categoryText(result.category, result.provisional)}
+      </div>
       <div class="mt-1 text-sm">{categoryDescription(result.category)}</div>
-      {#if result.probableDsm5Diagnosis}
-        <div
-          class="mt-3 inline-block rounded-lg bg-base-100/70 px-3 py-2 text-sm font-medium text-base-content"
-        >
-          DSM-5 symptom pattern met — probable PTSD (provisional)
-        </div>
-      {/if}
+      <div
+        class="mt-3 inline-block rounded-lg bg-base-100/70 px-3 py-2 text-sm font-medium text-base-content"
+      >
+        {dsm5Text(result.probableDsm5Diagnosis)}
+      </div>
+      <div class="mt-2 text-sm">Based on {result.answeredCount} of 20 PCL-5 items answered.</div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
@@ -100,7 +107,7 @@
       {#each clusters as c (c.label)}
         <div class="rounded-lg border border-base-300 bg-base-100 p-3 text-center">
           <div class="text-xs uppercase text-base-content/60">{c.label}</div>
-          <div class="text-lg font-semibold text-base-content">{c.value} / {c.max}</div>
+          <div class="text-lg font-semibold text-base-content">{clusterText(c.value, c.max)}</div>
         </div>
       {/each}
     </div>

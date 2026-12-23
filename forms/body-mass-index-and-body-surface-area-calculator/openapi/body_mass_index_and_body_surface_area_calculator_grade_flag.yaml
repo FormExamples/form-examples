@@ -327,9 +327,10 @@ components:
             - asian-high-risk
             - asian-increased-risk
             - incomplete
+            - incomplete-data
             - other
             - ""
-          description: "Flag category: severe-obesity, underweight, extreme-value, asian-high-risk, asian-increased-risk, incomplete, or other."
+          description: "Flag category: severe-obesity, underweight, extreme-value, asian-high-risk, asian-increased-risk, incomplete, incomplete-data, or other."
         priority:
           type: string
           enum:

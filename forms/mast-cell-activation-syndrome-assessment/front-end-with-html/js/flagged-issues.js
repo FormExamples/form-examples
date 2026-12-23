@@ -1,3 +1,5 @@
+import { unansweredSeverityCount } from './symptom-rules.js';
+
 // Flagged-issue detection. Mirrors the SvelteKit `flagged-issues.ts`
 // reference. Independent of the MCAS symptom score, this module raises
 // safety-critical or clinically significant alerts: anaphylaxis history,
@@ -216,6 +218,17 @@ function detectAdditionalFlags(data) {
       id: 'FLAG-PGD2-001',
       category: 'Elevated Prostaglandin D2',
       message: `Prostaglandin D2 elevated at ${data.laboratoryResults.prostaglandinD2} ng/mL - supports mast cell activation diagnosis`,
+      priority: 'medium'
+    });
+  }
+
+  // ─── Unanswered symptom severities ──────────────────
+  const unanswered = unansweredSeverityCount(data);
+  if (unanswered > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Completeness',
+      message: `${unanswered} of 20 symptom severities not yet answered - "Minimal" is not given until all are answered`,
       priority: 'medium'
     });
   }

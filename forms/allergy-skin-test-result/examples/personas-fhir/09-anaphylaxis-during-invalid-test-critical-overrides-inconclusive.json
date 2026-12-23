@@ -97,18 +97,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:allergy-skin-test-result",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:allergy-skin-test-result",
                   "code": "name",
                   "display": "Name"
                 }
@@ -901,6 +889,53 @@
           {
             "action": {
               "text": "Repeat testing after an adequate washout, or arrange specific-IgE blood testing."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:62ef3ce1-97b0-5f62-8853-84d34499cce5",
+      "resource": {
+        "resourceType": "DetectedIssue",
+        "id": "62ef3ce1-97b0-5f62-8853-84d34499cce5",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+          ],
+          "lastUpdated": "2026-04-09T10:00:00+00:00"
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "urn:form-examples:allergy-skin-test-result",
+                "code": "grading-additional-flag",
+                "display": "other"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "urn:form-examples:allergy-skin-test-result:flags",
+              "code": "F-INCOMPLETE-REPORT-001",
+              "display": "other"
+            }
+          ]
+        },
+        "severity": "moderate",
+        "subject": {
+          "reference": "urn:uuid:b47f75eb-e2e9-5fff-867c-5722be48e65c"
+        },
+        "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+        "detail": "Report incomplete. Not recorded: valid positive control.",
+        "mitigation": [
+          {
+            "action": {
+              "text": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
             }
           }
         ]

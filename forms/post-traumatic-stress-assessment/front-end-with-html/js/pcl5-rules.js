@@ -1,59 +1,39 @@
-// PCL-5 (PTSD Checklist for DSM-5) clinical-summary rules.
+// Clinical-summary rules for the PCL-5, fired from the graded result.
 //
-// These rules fire based on the computed total score, severity category, and
-// DSM-5 symptom pattern. They mirror the SvelteKit reference engine
-// (`src/lib/engine/rules.ts`).
-//
-// PCL-001: Provisional PTSD cut-off — total score ≥ 33
-// PCL-002: DSM-5 symptom pattern — B ≥ 1, C ≥ 1, D ≥ 2, E ≥ 2 items rated ≥ 2
-// PCL-003: Severe symptom burden — total score ≥ 38
+// PCL-001: the total is at or above the provisional PTSD cut-off (33)
+// PCL-002: the DSM-5 symptom pattern is met
 
 /**
- * @typedef {import('./types.js').AssessmentData} AssessmentData
- * @typedef {import('./types.js').FiredRule} FiredRule
- * @typedef {import('./types.js').SeverityCategory} SeverityCategory
+ * @param {number} answeredTotal
+ * @param {import('./types.js').CutOffCategory} category
+ * @param {boolean} provisional
+ * @param {boolean | null} probableDsm5
+ * @returns {import('./types.js').FiredRule[]}
  */
+function detectFiredRules(answeredTotal, category, provisional, probableDsm5) {
+  /** @type {import('./types.js').FiredRule[]} */
+  const firedRules = [];
 
-/**
- * @param {AssessmentData} _data
- * @param {number} total
- * @param {SeverityCategory} category
- * @param {boolean} probableDsm5
- * @returns {FiredRule[]}
- */
-function detectFiredRules(_data, total, category, probableDsm5) {
-  /** @type {FiredRule[]} */
-  const fired = [];
-
-  if (total >= 33) {
-    fired.push({
+  if (category === 'At or above cut-off') {
+    firedRules.push({
       id: 'PCL-001',
       category: 'Provisional PTSD cut-off',
-      description: `Total score ${total} meets or exceeds the provisional PTSD cut-off of 33.`,
-      severity: total >= 38 ? 'high' : 'medium'
-    });
-  }
-
-  if (probableDsm5) {
-    fired.push({
-      id: 'PCL-002',
-      category: 'DSM-5 symptom pattern',
-      description:
-        'Symptom pattern meets DSM-5 criteria for probable PTSD (B ≥ 1, C ≥ 1, D ≥ 2, E ≥ 2 items rated ≥ 2).',
+      description: `${provisional ? 'The items answered so far total' : 'Total score'} ${answeredTotal}, at or above the provisional PTSD cut-off of 33.`,
       severity: 'high'
     });
   }
 
-  if (category === 'Severe') {
-    fired.push({
-      id: 'PCL-003',
-      category: 'Severe symptom burden',
-      description: 'Total score ≥ 38 indicates clinically significant PTSD.',
-      severity: 'critical'
+  if (probableDsm5) {
+    firedRules.push({
+      id: 'PCL-002',
+      category: 'DSM-5 symptom pattern',
+      description:
+        'Symptom pattern meets the DSM-5 rule for a provisional PTSD diagnosis (B ≥ 1, C ≥ 1, D ≥ 2, E ≥ 2 items rated ≥ 2).',
+      severity: 'high'
     });
   }
 
-  return fired;
+  return firedRules;
 }
 
 export { detectFiredRules };

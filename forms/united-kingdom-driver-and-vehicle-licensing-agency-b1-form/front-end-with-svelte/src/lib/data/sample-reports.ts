@@ -191,7 +191,7 @@ export const sampleAssessmentRows: DashboardRow[] = sampleAssessments.map((s) =>
     completeness:
       v.totalRequired === 0 ? 100 : Math.round((v.totalSatisfied / v.totalRequired) * 100),
     complete: v.complete,
-    highPriorityFlagCount: flags.filter((f) => f.priority === 'urgent' || f.priority === 'high')
+    highPriorityFlagCount: flags.filter((f) => f.priority === 'critical' || f.priority === 'high')
       .length,
     flagCount: flags.length
   };

@@ -145,9 +145,10 @@
 
 /**
  * @typedef {Object} GradingResult
- * @property {number} ipssScore
+ * @property {number | null} ipssScore
  * @property {string} ipssCategoryLabel
- * @property {IPSSCategoryKey} ipssCategoryKey
+ * @property {boolean} provisional
+ * @property {number} answeredTotal
  * @property {number | null} qolScore
  * @property {FiredRule[]} firedRules
  * @property {AdditionalFlag[]} additionalFlags
@@ -258,26 +259,16 @@ function ipssCategory(score) {
   return 'Severe';
 }
 
-/**
- * IPSS category CSS class hint for the score badge.
- * @param {number} score
- * @returns {string}
- */
-function ipssCategoryClass(score) {
-  if (score <= 7) return 'category-mild';
-  if (score <= 19) return 'category-moderate';
-  return 'category-severe';
+/** Category text to show, which says when answers are missing. */
+function ipssCategoryText(label, provisional) {
+  if (label === '') return 'Incomplete';
+  return provisional ? `At least: ${label}` : label;
 }
 
-/**
- * IPSS category key (machine-friendly).
- * @param {number} score
- * @returns {IPSSCategoryKey}
- */
-function ipssCategoryKey(score) {
-  if (score <= 7) return 'mild';
-  if (score <= 19) return 'moderate';
-  return 'severe';
+/** Score text to show: "8 / 35", "At least 8 / 35" or "No total". */
+function ipssScoreText(score, answeredTotal) {
+  if (score !== null) return `${score} / 35`;
+  return answeredTotal > 0 ? `At least ${answeredTotal} / 35` : 'No total';
 }
 
 /**
@@ -298,4 +289,4 @@ function qolLabel(score) {
   }
 }
 
-export { emptyAssessment, calculateAge, ipssCategory, ipssCategoryClass, ipssCategoryKey, qolLabel };
+export { emptyAssessment, calculateAge, ipssCategory, ipssCategoryText, ipssScoreText, qolLabel };

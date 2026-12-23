@@ -11,7 +11,7 @@
   <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
     <YesNoField
       label="Supplemental oxygen required?"
-      bind:value={store.data.inflightNeeds.requiresSupplementalOxygen}
+      bind:value={store.data.requiresSupplementalOxygen}
     />
     <NumberField
       label="Oxygen flow rate"
@@ -19,11 +19,11 @@
       min={0}
       max={15}
       step={0.5}
-      bind:value={store.data.inflightNeeds.oxygenFlowRateLpm}
+      bind:value={store.data.oxygenFlowRateLpm}
     />
     <SelectField
       label="Oxygen duration"
-      bind:value={store.data.inflightNeeds.oxygenDuration}
+      bind:value={store.data.oxygenDuration}
       options={[
         { value: 'continuous', label: 'Continuous' },
         { value: 'as-required', label: 'As required' },
@@ -31,43 +31,31 @@
         { value: 'sleep-only', label: 'Sleep only' }
       ]}
     />
-    <YesNoField
-      label="Portable oxygen concentrator (POC)?"
-      bind:value={store.data.inflightNeeds.requiresPoc}
-    />
-    <TextField label="POC make and model" bind:value={store.data.inflightNeeds.pocMakeModel} />
+    <YesNoField label="Portable oxygen concentrator (POC)?" bind:value={store.data.requiresPoc} />
+    <TextField label="POC make and model" bind:value={store.data.pocMakeModel} />
     <NumberField
       label="POC battery duration"
       unit="hours"
       min={0}
       max={48}
       step={0.5}
-      bind:value={store.data.inflightNeeds.pocBatteryHours}
+      bind:value={store.data.pocBatteryHours}
     />
-    <YesNoField
-      label="Stretcher required?"
-      bind:value={store.data.inflightNeeds.requiresStretcher}
-    />
-    <YesNoField
-      label="Infant incubator required?"
-      bind:value={store.data.inflightNeeds.requiresIncubator}
-    />
-    <YesNoField label="IV pump required?" bind:value={store.data.inflightNeeds.requiresIvPump} />
+    <YesNoField label="Stretcher required?" bind:value={store.data.requiresStretcher} />
+    <YesNoField label="Infant incubator required?" bind:value={store.data.requiresIncubator} />
+    <YesNoField label="IV pump required?" bind:value={store.data.requiresIvPump} />
     <YesNoField
       label="Medical escort accompanying?"
-      bind:value={store.data.inflightNeeds.requiresMedicalEscort}
+      bind:value={store.data.requiresMedicalEscort}
     />
-    <YesNoField
-      label="Extra seat required?"
-      bind:value={store.data.inflightNeeds.requiresExtraSeat}
-    />
+    <YesNoField label="Extra seat required?" bind:value={store.data.requiresExtraSeat} />
     <YesNoField
       label="Accessible lavatory required?"
-      bind:value={store.data.inflightNeeds.requiresAccessibleLavatory}
+      bind:value={store.data.requiresAccessibleLavatory}
     />
     <SelectField
       label="Wheelchair type"
-      bind:value={store.data.inflightNeeds.wheelchairType}
+      bind:value={store.data.wheelchairType}
       options={[
         { value: 'none', label: 'None' },
         { value: 'WCHR', label: 'WCHR (ramp)' },
@@ -75,9 +63,6 @@
         { value: 'WCHC', label: 'WCHC (cabin)' }
       ]}
     />
-    <YesNoField
-      label="Non-medical carer accompanying?"
-      bind:value={store.data.inflightNeeds.accompanyingCarer}
-    />
+    <YesNoField label="Non-medical carer accompanying?" bind:value={store.data.accompanyingCarer} />
   </div>
 </section>

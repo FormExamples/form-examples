@@ -309,7 +309,7 @@ function renderTableBody() {
     tr.innerHTML = `
       <td>${esc(row.nhsNumber)}</td>
       <td>${esc(row.patientName)}</td>
-      <td><span class="risk-badge ${riskClass(row.riskLevel)}">${esc(row.riskLevel)}</span></td>
+      <td><span class="risk-badge ${riskClass(row.riskLevel)}">${esc(row.riskLevel || 'Incomplete')}</span></td>
       <td><span class="concern-pill ${concernClass(row.presentingConcern)}">${esc(row.presentingConcern)}</span></td>
       <td>${renderManchesterCell(row)}</td>
       <td>${renderTyrerCuzickCell(row)}</td>

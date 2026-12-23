@@ -1,4 +1,4 @@
-import type { Severity } from './types';
+import type { GradingResult, Severity } from './types';
 
 /** Classify a CMAI total (29-203) into a severity band. */
 export function severityFromCMAI(cmai: number): Severity {
@@ -19,21 +19,35 @@ export function severityLabel(s: Severity): string {
       return 'Severe';
     case 'critical':
       return 'Critical';
+    default:
+      return '';
   }
 }
 
-/** A short clinical description of the severity band. */
+/** What the CMAI band means, as shown to the reader. */
 export function severityDescription(s: Severity): string {
-  switch (s) {
-    case 'mild':
-      return 'Occasional restlessness, redirectable (CMAI 29-45)';
-    case 'moderate':
-      return 'Daily episodes, requires intervention (CMAI 46-75)';
-    case 'severe':
-      return 'Aggressive behaviour, safety risk (CMAI 76-120)';
-    case 'critical':
-      return 'Self-harm risk, requires constant supervision (CMAI >120)';
-  }
+  if (s === '') return 'Not every CMAI item is rated, so no band is given.';
+  const range = { mild: '29-45', moderate: '46-75', severe: '76-120', critical: 'above 120' }[s];
+  return `CMAI ${range}. The bands are this form's own grouping, not a published severity scale.`;
+}
+
+/** The band as shown to the reader. */
+export function severityText(s: Severity, provisional: boolean): string {
+  if (s === '') return 'Incomplete';
+  return provisional ? `At least: ${severityLabel(s)}` : severityLabel(s);
+}
+
+/** The CMAI total as shown to the reader. */
+export function cmaiText(
+  result: Pick<GradingResult, 'cmaiScore' | 'cmaiLowestTotal' | 'provisional'>
+): string {
+  if (result.cmaiScore !== null) return `CMAI ${result.cmaiScore} / 203`;
+  return result.provisional ? `CMAI at least ${result.cmaiLowestTotal} / 203` : 'CMAI: no total';
+}
+
+/** The NPI total as shown to the reader. */
+export function npiText(npiScore: number | null): string {
+  return npiScore === null ? 'NPI: no total' : `NPI ${npiScore} / 144`;
 }
 
 /** Lily-token colour triple for a severity badge / banner. */
@@ -47,15 +61,9 @@ export function severityColor(s: Severity): string {
       return 'bg-warning text-warning-content border-warning';
     case 'critical':
       return 'bg-error text-error-content border-error';
+    default:
+      return 'bg-base-200 text-base-content border-base-300';
   }
-}
-
-/** Human-readable band label for an NPI total (0-144). */
-export function npiBandLabel(npi: number): string {
-  if (npi >= 48) return 'Markedly elevated';
-  if (npi >= 24) return 'Moderately elevated';
-  if (npi >= 12) return 'Mildly elevated';
-  return 'Within normal limits';
 }
 
 /** Calculate age (years) from a date-of-birth string. */

@@ -5,11 +5,13 @@
   import { store } from '#lib/state.svelte.js';
   import { sampleOperationNotes } from '#lib/data/sample-reports.js';
   import {
-    compositeRiskLabel,
+    compositeRiskText,
     compositeRiskColor,
     clavienDindoLabel,
-    bloodLossBandLabel
+    bloodLossBandLabel,
+    countsLabel
   } from '#lib/engine/utils.js';
+  import { teamMembers } from '#lib/report.js';
   import { Button } from '@lilydesignsystem/svelte-headless';
 
   const id = $derived(page.params.id ?? 'new');
@@ -48,6 +50,8 @@
     }
   }
 
+  const team = $derived(teamMembers(data));
+
   const priorityColor: Record<string, string> = {
     high: 'bg-error text-error-content border-error',
     medium: 'bg-warning text-warning-content border-warning',
@@ -76,21 +80,32 @@
 
 <main class="mx-16 px-4 py-6">
   <!-- Composite-risk banner -->
-  <div class="mb-6 rounded-xl border-2 p-6 text-center {compositeRiskColor(result.finalRisk)}">
-    <div class="text-3xl font-bold">{compositeRiskLabel(result.finalRisk)}</div>
+  <div class="mb-6 rounded-xl border-2 p-6 text-center {compositeRiskColor(result.compositeRisk)}">
+    <div class="text-3xl font-bold">
+      {compositeRiskText(result.compositeRisk, result.provisional && !result.surgeonOverride)}
+    </div>
     <div class="mt-2 flex flex-wrap justify-center gap-6 text-sm">
       <span>Clavien–Dindo: {clavienDindoLabel(result.clavienDindoGrade)}</span>
       <span>Blood loss: {bloodLossBandLabel(result.bloodLossBand)}</span>
-      <span>Counts: {result.countsAgreed ? 'agreed' : 'discrepancy'}</span>
+      <span>Counts: {countsLabel(result.countsAgreed)}</span>
       {#if result.asaPhysicalStatus !== null}<span>ASA {result.asaPhysicalStatus}</span>{/if}
     </div>
-    {#if result.finalRisk !== result.compositeRisk}
+    {#if result.surgeonOverride && result.surgeonOverride !== result.computedCompositeRisk}
       <div class="mt-2 text-sm opacity-80">
-        Surgeon override — computed {compositeRiskLabel(result.compositeRisk)}.
+        Surgeon override — computed {compositeRiskText(
+          result.computedCompositeRisk,
+          result.provisional
+        )}.
         {#if result.surgeonOverrideReason}Reason: {result.surgeonOverrideReason}{/if}
       </div>
     {/if}
   </div>
+
+  {#if result.missingItems.length > 0}
+    <p class="mb-6 text-sm text-base-content/80">
+      Not answered: {result.missingItems.join(', ')}.
+    </p>
+  {/if}
 
   <!-- Safety flags -->
   {#if result.additionalFlags.length > 0}
@@ -167,46 +182,42 @@
       </div>
       <div>
         <span class="font-medium text-base-content/70">Pre-op diagnosis:</span>
-        {data.diagnosesAndProcedures.preOperativeDiagnosis || '—'}
+        {data.diagnoses.preOperativeDiagnosis || '—'}
       </div>
       <div>
         <span class="font-medium text-base-content/70">Post-op diagnosis:</span>
-        {data.diagnosesAndProcedures.postOperativeDiagnosis || '—'}
+        {data.diagnoses.postOperativeDiagnosis || '—'}
       </div>
       <div class="sm:col-span-2">
         <span class="font-medium text-base-content/70">Performed:</span>
-        {data.diagnosesAndProcedures.performedProcedures || '—'}
+        {data.diagnoses.procedurePerformed || '—'}
       </div>
       <div>
         <span class="font-medium text-base-content/70">OPCS-4:</span>
-        {data.diagnosesAndProcedures.opcs4Codes || '—'}
+        {data.diagnoses.opcs4Codes || '—'}
       </div>
       <div>
         <span class="font-medium text-base-content/70">Urgency:</span>
-        {data.diagnosesAndProcedures.urgency || '—'}
+        {data.diagnoses.urgency || '—'}
       </div>
       <div>
         <span class="font-medium text-base-content/70">Recovery:</span>
-        {data.postOperativePlan.recoveryDestination || '—'}
+        {data.postOp.recoveryDestination || '—'}
       </div>
       <div>
         <span class="font-medium text-base-content/70">EBL:</span>
-        {data.safetyCountsEbl.estimatedBloodLossMl ?? '—'} mL
+        {data.safety.estimatedBloodLossMl ?? '—'} mL
       </div>
     </div>
   </div>
 
   <!-- Surgical team -->
-  {#if data.team.length > 0}
+  {#if team.length > 0}
     <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
       <h2 class="mb-4 text-lg font-bold text-base-content">Surgical team</h2>
       <ul class="list-disc space-y-1 pl-5 text-sm text-base-content/80">
-        {#each data.team as member, i (i)}
-          <li>
-            <strong>{member.role || '—'}</strong> — {member.name || '—'}
-            {#if member.registrationNumber}({member.registrationBody}
-              {member.registrationNumber}){/if}
-          </li>
+        {#each team as [role, name, gmc] (role)}
+          <li><strong>{role}</strong> — {name}{gmc ? ` (GMC ${gmc})` : ''}</li>
         {/each}
       </ul>
     </div>
@@ -215,9 +226,9 @@
   <!-- Electronic signature -->
   <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6 text-sm">
     <span class="font-medium text-base-content/70">Signed electronically:</span>
-    {data.signOff.electronicSignatureName || '—'}
-    {#if data.signOff.dictationTimestamp}<span class="ml-2 text-base-content/60">
-        ({data.signOff.dictationTimestamp})
+    {data.summary.electronicSignature || '—'}
+    {#if data.summary.dictationTimestamp}<span class="ml-2 text-base-content/60">
+        ({data.summary.dictationTimestamp})
       </span>{/if}
   </div>
 </main>

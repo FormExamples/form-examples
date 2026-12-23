@@ -325,6 +325,7 @@ function emptyAssessment() {
 
 /** Human-readable labels for the composite nutrition risk bands. */
 const COMPOSITE_RISK_LABELS = {
+  '': 'Incomplete',
   'low': 'Low risk',
   'moderate': 'Moderate risk',
   'high': 'High risk',
@@ -333,6 +334,7 @@ const COMPOSITE_RISK_LABELS = {
 
 /** Human-readable labels for the MUST risk categories. */
 const MUST_RISK_LABELS = {
+  '': 'Incomplete',
   'low': 'Low risk (MUST 0)',
   'medium': 'Medium risk (MUST 1)',
   'high': 'High risk (MUST 2 or more)'
@@ -340,6 +342,7 @@ const MUST_RISK_LABELS = {
 
 /** Human-readable labels for the GLIM malnutrition diagnosis. */
 const GLIM_DIAGNOSIS_LABELS = {
+  '': 'Incomplete',
   'none': 'No GLIM malnutrition diagnosis',
   'moderate': 'Moderate malnutrition (GLIM)',
   'severe': 'Severe malnutrition (GLIM)'
@@ -347,12 +350,34 @@ const GLIM_DIAGNOSIS_LABELS = {
 
 /** Human-readable labels for the overall recommendation. */
 const RECOMMENDATION_LABELS = {
+  '': 'Incomplete',
   'routine-care': 'Routine clinical care',
   'observe-and-rescreen': 'Observe, document intake, and rescreen',
   'dietetic-treatment-plan': 'Treat — dietetic care plan',
   'urgent-referral': 'Urgent nutrition-support referral',
   'discharge': 'Discharge from the dietetic service'
 };
+
+/** Composite risk as shown, marked "at least" while missing answers could raise it. */
+function compositeRiskDisplay(
+  result
+) {
+  const label = COMPOSITE_RISK_LABELS[result.finalCompositeRisk];
+  return result.compositeProvisional ? `At least: ${label}` : label;
+}
+
+/** MUST total as shown: a minimum while a step is not scored. */
+function mustTotalDisplay(
+  result
+) {
+  if (result.mustScore !== null) return `${result.mustScore} / 6`;
+  return result.mustMinimumScore > 0 ? `At least ${result.mustMinimumScore} / 6` : 'Incomplete';
+}
+
+/** One MUST step score as shown. */
+function mustStepDisplay(score) {
+  return score === null ? 'Not answered' : String(score);
+}
 
 /** Look up a label, falling back to the raw value. */
 function labelFor(table, value) {
@@ -362,6 +387,9 @@ function labelFor(table, value) {
 export {
   emptyAssessment,
   labelFor,
+  compositeRiskDisplay,
+  mustTotalDisplay,
+  mustStepDisplay,
   COMPOSITE_RISK_LABELS,
   MUST_RISK_LABELS,
   GLIM_DIAGNOSIS_LABELS,

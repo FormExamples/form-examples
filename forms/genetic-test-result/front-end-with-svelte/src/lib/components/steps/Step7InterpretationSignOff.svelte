@@ -24,6 +24,7 @@
 
   // Live preview of the four-axis grade as the report is edited.
   const preview = $derived(calculateGrade(d));
+  const incomplete = $derived(preview.flags.find((f) => f.flagId === 'F-INCOMPLETE-REPORT-001'));
 </script>
 
 <Fieldset legend="7. Interpretation & Sign-off">
@@ -38,6 +39,12 @@
         result directly to the referrer, arrange urgent genetics MDT / counselling, and record it
         below before signing.
       </p>
+    </Alert>
+  {/if}
+
+  {#if incomplete}
+    <Alert type="warning" role="status" heading="Report incomplete">
+      <p>{incomplete.description} Any result shown is provisional ("at least").</p>
     </Alert>
   {/if}
 

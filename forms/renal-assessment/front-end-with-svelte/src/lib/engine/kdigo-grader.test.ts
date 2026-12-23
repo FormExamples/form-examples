@@ -257,7 +257,7 @@ describe('Renal flagged-issue detection', () => {
     const flags = detectAdditionalFlags(d);
     const f = flags.find((x) => x.id === 'FLAG-K-001');
     expect(f).toBeDefined();
-    expect(f?.priority).toBe('urgent');
+    expect(f?.priority).toBe('critical');
   });
 
   it('flags kidney failure (eGFR < 15) as urgent', () => {
@@ -287,7 +287,7 @@ describe('Renal flagged-issue detection', () => {
     d.bloodTests.potassium = 6.8; // urgent
     d.ckdRiskFactors.hypertension = 'yes'; // low
     const flags = detectAdditionalFlags(d);
-    const order = { urgent: 0, high: 1, medium: 2, low: 3 };
+    const order = { critical: 0, high: 1, medium: 2, low: 3 };
     const priorities = flags.map((f) => f.priority);
     const sorted = [...priorities].sort((a, b) => order[a] - order[b]);
     expect(priorities).toEqual(sorted);

@@ -78,7 +78,8 @@ answered items is reported as `null`.
 
 **Step 3 — simplified summary scores** (`pcsApprox`, `mcsApprox`):
 unweighted mean of the 4 "physical" domains (PF, RP, BP, GH) and the 4
-"mental" domains (VT, SF, RE, MH) respectively.
+"mental" domains (VT, SF, RE, MH) respectively. A summary is `null` unless all four
+of its domains have a score.
 
 ### What is not implemented
 
@@ -121,15 +122,28 @@ percentageScore = (rawScore / (5 × answeredSections)) × 100
 (the standard "missing-section" adjustment — if all 10 sections are
 answered, this is simply `rawScore / 50 × 100`).
 
-**Interpretation bands** (standard NDI bands, Vernon & Mior 1991):
+**Interpretation bands.** The published bands apply to the 0–50 score, not to the
+percentage. The engine bands `percentageScore / 2`, which is the raw score when all ten
+sections are answered.
 
-| `percentageScore` | Band |
-| --- | --- |
-| 0–4% | No disability |
-| 5–14% | Mild disability |
-| 15–24% | Moderate disability |
-| 25–34% | Severe disability |
-| ≥35% | Complete disability |
+| Score of 50 | Percentage | Band |
+| --- | --- | --- |
+| 0–4 | 0–8% | No disability |
+| 5–14 | 10–28% | Mild disability |
+| 15–24 | 30–48% | Moderate disability |
+| 25–34 | 50–68% | Severe disability |
+| 35–50 | 70–100% | Complete disability |
+
+**Unanswered sections.** The manual allows up to two, and the score is then scaled as
+above. With three or more, `percentageScore` is `null`. The band is withheld
+(`''`, shown as "Incomplete") unless the answers already reach 5 points; then the
+band is the least possible, marked `provisional` ("At least").
+
+**Worked example.** 18 of 50 is 36%, moderate disability.
+
+**Sources.** Vernon H, Mior S (1991), and the
+[original NDI test manual](https://www.fysio.dk/globalassets/restricted/fafo/maaleredskaber/ndi_original_testmanual.pdf);
+[Vernon (2008)](https://chiro.org/Graphics_Box_LINKS/Neck_Disability_Index_2008.pdf) for scaling.
 
 ## 3. modified Japanese Orthopedic Association (mJOA)
 
@@ -160,6 +174,10 @@ between 12 and 14"):
 | 15–17 | Mild myelopathy |
 | 12–14 | Moderate myelopathy |
 | 0–11 | Severe myelopathy |
+
+**Unanswered subscales.** The total is `null`. A band is shown only when the best
+total still possible is 14 or less. It is then the least severe band possible, marked
+`provisional` ("At least"). Otherwise it is `''`, shown as "Incomplete".
 
 ## 4. EuroQol 5-Dimensions (EQ-5D-3L)
 
@@ -209,6 +227,15 @@ if health-state descriptor != "11111":
 Range: approximately −0.594 (worst imaginable state, "33333") to 1.0
 (full health, "11111"), higher = better. `vasScore` is reported as-is
 (no computation — it is a direct 0–100 patient rating).
+
+The index is `null` unless all five dimensions are answered.
+
+## 5. Flagged issues
+
+One `medium` flag for each instrument with a blank scored item: `SF36-INCOMPLETE`,
+`NDI-INCOMPLETE`, `MJOA-INCOMPLETE`, `EQ5D-INCOMPLETE`. Each gives the number of
+blank items. `healthChangeVsYearAgo` and `vasScore` do not count, because no score
+uses them. There is no flag table in `sql/`, so flags are not stored.
 
 ## Wizard
 

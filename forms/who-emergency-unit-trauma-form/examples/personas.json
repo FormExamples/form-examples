@@ -882,79 +882,79 @@
             "id": "FLAG-RED-AIRWAY",
             "category": "Triage",
             "message": "RED triage patient has no airway intervention and airway is not marked Normal — reassess airway management urgently.",
-            "priority": "urgent"
+            "priority": "critical"
           },
           {
             "id": "FLAG-RED-BREATHING",
             "category": "Triage",
             "message": "RED triage patient has no breathing / oxygen intervention and breathing is not marked Normal — escalate ventilatory support.",
-            "priority": "urgent"
+            "priority": "critical"
           },
           {
             "id": "FLAG-AVPU-AIRWAY",
             "category": "Airway",
             "message": "AVPU = U (abnormal) without any airway intervention recorded — reassess airway management.",
-            "priority": "urgent"
+            "priority": "critical"
           },
           {
             "id": "FLAG-AVPU-U",
             "category": "Neurological",
             "message": "Patient is unresponsive (AVPU = U) — manage airway, perform full neuro work-up.",
-            "priority": "urgent"
+            "priority": "critical"
           },
           {
             "id": "FLAG-GCS-LOW",
             "category": "Neurological",
             "message": "GCS 5 — severe head injury / depressed consciousness, definitive airway likely required.",
-            "priority": "urgent"
+            "priority": "critical"
           },
           {
             "id": "FLAG-SPO2-CRIT",
             "category": "Breathing",
             "message": "SpO2 82% is critically low (< 90%).",
-            "priority": "urgent"
+            "priority": "critical"
           },
           {
             "id": "FLAG-HEAVY-BLEED",
             "category": "Circulation",
             "message": "Heavy bleeding flagged with no circulation intervention recorded — apply pressure / tourniquet, secure IV access, give fluids.",
-            "priority": "urgent"
+            "priority": "critical"
           },
           {
             "id": "FLAG-VIT-RR",
             "category": "Vital signs",
             "message": "Respiratory rate 4/min is outside the safe range (8–30).",
-            "priority": "urgent"
+            "priority": "critical"
           },
           {
             "id": "FLAG-GLUC-LOW",
             "category": "Metabolic",
             "message": "Blood glucose 40 mg/dL indicates hypoglycaemia (< 65).",
-            "priority": "urgent"
+            "priority": "critical"
           },
           {
             "id": "FLAG-UNSTABLE-PELVIS",
             "category": "Circulation",
             "message": "Unstable pelvis — apply pelvic binder, anticipate massive transfusion and surgical consult.",
-            "priority": "urgent"
+            "priority": "critical"
           },
           {
             "id": "FLAG-FAST-PERIT",
             "category": "FAST",
             "message": "FAST positive: free fluid in peritoneum — surgical consultation indicated.",
-            "priority": "urgent"
+            "priority": "critical"
           },
           {
             "id": "FLAG-FAST-CHEST",
             "category": "FAST",
             "message": "FAST chest finding (pneumothorax) — emergent intervention required.",
-            "priority": "urgent"
+            "priority": "critical"
           },
           {
             "id": "FLAG-DISPO-DIED",
             "category": "Mortality",
             "message": "Patient died — record cause of death (NOT cardiopulmonary arrest).",
-            "priority": "urgent"
+            "priority": "critical"
           },
           {
             "id": "FLAG-SPO2-NOINTV",

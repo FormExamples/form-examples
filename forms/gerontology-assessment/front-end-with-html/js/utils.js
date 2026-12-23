@@ -37,21 +37,26 @@ function calculateAge(dob) {
 function cfsScoreLabel(score) {
   switch (score) {
     case 1: return 'CFS 1 - Very Fit';
-    case 2: return 'CFS 2 - Well';
+    case 2: return 'CFS 2 - Fit';
     case 3: return 'CFS 3 - Managing Well';
-    case 4: return 'CFS 4 - Vulnerable';
-    case 5: return 'CFS 5 - Mildly Frail';
-    case 6: return 'CFS 6 - Moderately Frail';
-    case 7: return 'CFS 7 - Severely Frail';
-    case 8: return 'CFS 8 - Very Severely Frail';
+    case 4: return 'CFS 4 - Living with Very Mild Frailty';
+    case 5: return 'CFS 5 - Living with Mild Frailty';
+    case 6: return 'CFS 6 - Living with Moderate Frailty';
+    case 7: return 'CFS 7 - Living with Severe Frailty';
+    case 8: return 'CFS 8 - Living with Very Severe Frailty';
     case 9: return 'CFS 9 - Terminally Ill';
-    default: return `CFS ${score}`;
+    default: return 'Clinical Frailty Scale score not recorded';
   }
+}
+
+/** Short label: "CFS 5" or "Incomplete". */
+function cfsShortLabel(score) {
+  return score === null ? 'Incomplete' : `CFS ${score}`;
 }
 
 /** CFS score CSS class hint for the badge. */
 function cfsScoreClass(score) {
-  return `cfs-${score}`;
+  return score === null ? '' : `cfs-${score}`;
 }
 
 /** Count dependent ADLs (returns count of fields marked 'dependent'). */
@@ -90,4 +95,4 @@ function countIADLsNeedingHelp(data) {
   return fields.filter((f) => f === 'needs-assistance' || f === 'dependent').length;
 }
 
-export { calculateBMI, bmiCategory, calculateAge, cfsScoreLabel, cfsScoreClass, countDependentADLs, countADLsNeedingHelp, countIADLsNeedingHelp };
+export { calculateBMI, bmiCategory, calculateAge, cfsScoreLabel, cfsShortLabel, cfsScoreClass, countDependentADLs, countADLsNeedingHelp, countIADLsNeedingHelp };

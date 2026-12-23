@@ -198,18 +198,21 @@
 
 /**
  * @typedef {Object} MethodMEC
- * @property {MECCategory} coc
- * @property {MECCategory} pop
- * @property {MECCategory} implant
- * @property {MECCategory} injection
- * @property {MECCategory} iud
- * @property {MECCategory} ius
+ * @property {MECCategory | null} coc
+ * @property {MECCategory | null} pop
+ * @property {MECCategory | null} implant
+ * @property {MECCategory | null} injection
+ * @property {MECCategory | null} iud
+ * @property {MECCategory | null} ius
  */
 
 /**
  * @typedef {Object} GradingResult
- * @property {MethodMEC} methodMEC
- * @property {RiskLevel} overallRisk
+ * @property {MethodMEC} methodMEC - null: withheld
+ * @property {Object<string, 'final' | 'at-least' | 'incomplete'>} methodStatus
+ * @property {RiskLevel} overallRisk - '' when withheld
+ * @property {boolean} provisional - the overall risk is the least it can be
+ * @property {string[]} missingItems
  * @property {FiredRule[]} firedRules
  * @property {AdditionalFlag[]} additionalFlags
  * @property {string} timestamp
@@ -269,15 +272,15 @@ function emptyAssessment() {
       migraine: '',
       migraineWithAura: '',
       migraineFrequency: '',
-      breastCancer: 'no',
+      breastCancer: '',
       cervicalCancer: '',
-      liverDisease: 'no',
+      liverDisease: '',
       gallbladderDisease: '',
       inflammatoryBowelDisease: '',
       sle: '',
       sleAntiphospholipid: '',
       epilepsy: '',
-      diabetes: 'no',
+      diabetes: '',
       diabetesComplications: '',
       sti: '',
       stiDetails: '',
@@ -390,65 +393,87 @@ function calculateAge(dob) {
   return age;
 }
 
-/** UK MEC category long label. */
-function mecCategoryLabel(mec) {
+/** MEC category short label: "MEC 3", "At least MEC 3" or "Incomplete". */
+function mecCategoryShort(mec, status) {
+  if (mec === null) return 'Incomplete';
+  return status === 'at-least' ? `At least MEC ${mec}` : `MEC ${mec}`;
+}
+
+/** UK MEC category label, with its meaning. */
+function mecCategoryLabel(mec, status) {
+  const label = mecCategoryShort(mec, status);
   switch (mec) {
-    case 1: return 'MEC 1 - No restriction';
-    case 2: return 'MEC 2 - Advantages outweigh risks';
-    case 3: return 'MEC 3 - Risks outweigh advantages';
-    case 4: return 'MEC 4 - Unacceptable health risk';
-    default: return 'Not classified';
+    case 1:
+      return `${label} - No restriction`;
+    case 2:
+      return `${label} - Advantages outweigh risks`;
+    case 3:
+      return `${label} - Risks outweigh advantages`;
+    case 4:
+      return `${label} - Unacceptable health risk`;
+    default:
+      return label;
   }
 }
 
-/** UK MEC category short label. */
-function mecCategoryShort(mec) {
-  switch (mec) {
-    case 1: return 'MEC 1';
-    case 2: return 'MEC 2';
-    case 3: return 'MEC 3';
-    case 4: return 'MEC 4';
-    default: return `MEC ${mec}`;
-  }
+/** Overall risk of a result: "High Risk", "At least High Risk" or "Incomplete". */
+function overallRiskLabel(result) {
+  const label = riskLevelLabel(result.overallRisk);
+  return result.provisional ? `At least ${label}` : label;
 }
 
 /** CSS class for a MEC category badge. */
 function mecCategoryClass(mec) {
   switch (mec) {
-    case 1: return 'mec-1';
-    case 2: return 'mec-2';
-    case 3: return 'mec-3';
-    case 4: return 'mec-4';
-    default: return '';
+    case 1:
+      return 'mec-1';
+    case 2:
+      return 'mec-2';
+    case 3:
+      return 'mec-3';
+    case 4:
+      return 'mec-4';
+    default:
+      return '';
   }
 }
 
 /** Risk level label. */
 function riskLevelLabel(risk) {
   switch (risk) {
-    case 'low': return 'Low Risk';
-    case 'moderate': return 'Moderate Risk';
-    case 'high': return 'High Risk';
-    case 'critical': return 'Critical Risk';
-    default: return '';
+    case 'low':
+      return 'Low Risk';
+    case 'moderate':
+      return 'Moderate Risk';
+    case 'high':
+      return 'High Risk';
+    case 'critical':
+      return 'Critical Risk';
+    default:
+      return 'Incomplete';
   }
 }
 
 /** Risk level CSS class. */
 function riskLevelClass(risk) {
   switch (risk) {
-    case 'low': return 'risk-low';
-    case 'moderate': return 'risk-moderate';
-    case 'high': return 'risk-high';
-    case 'critical': return 'risk-critical';
-    default: return '';
+    case 'low':
+      return 'risk-low';
+    case 'moderate':
+      return 'risk-moderate';
+    case 'high':
+      return 'risk-high';
+    case 'critical':
+      return 'risk-critical';
+    default:
+      return '';
   }
 }
 
 /** Display name for a contraceptive method key. */
 function methodDisplayName(method) {
   const names = {
-    coc: 'Combined Oral Contraception (COC)',
+    coc: 'Combined Hormonal Contraception: pill, patch, ring (CHC)',
     pop: 'Progestogen-Only Pill (POP)',
     implant: 'Contraceptive Implant',
     injection: 'Injectable Contraception',
@@ -458,4 +483,30 @@ function methodDisplayName(method) {
   return names[method] || method;
 }
 
-export { emptyAssessment, calculateBMI, bmiCategory, calculateAge, mecCategoryLabel, mecCategoryShort, mecCategoryClass, riskLevelLabel, riskLevelClass, methodDisplayName };
+/** Contraceptive method short name. */
+function methodShortName(method) {
+  const names = {
+    coc: 'CHC',
+    pop: 'POP',
+    implant: 'Implant',
+    injection: 'Injection',
+    iud: 'Cu-IUD',
+    ius: 'IUS'
+  };
+  return names[method] || method;
+}
+
+export {
+  emptyAssessment,
+  calculateBMI,
+  bmiCategory,
+  calculateAge,
+  mecCategoryLabel,
+  mecCategoryShort,
+  mecCategoryClass,
+  overallRiskLabel,
+  riskLevelLabel,
+  riskLevelClass,
+  methodDisplayName,
+  methodShortName
+};

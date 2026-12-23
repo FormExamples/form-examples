@@ -1,4 +1,4 @@
-import type { MECCategory, RiskLevel } from './types';
+import type { GradingResult, MECCategory, MECStatus, RiskLevel } from './types';
 
 /** Calculate BMI from weight (kg) and height (cm). Returns null if inputs are invalid. */
 export function calculateBMI(weightKg: number | null, heightCm: number | null): number | null {
@@ -32,34 +32,33 @@ export function calculateAge(dob: string): number | null {
   return age;
 }
 
-/** UK MEC category label. */
-export function mecCategoryLabel(mec: MECCategory | null): string {
+/** MEC category short label: "MEC 3", "At least MEC 3" or "Incomplete". */
+export function mecCategoryShort(mec: MECCategory | null, status: MECStatus = 'final'): string {
+  if (mec === null) return 'Incomplete';
+  return status === 'at-least' ? `At least MEC ${mec}` : `MEC ${mec}`;
+}
+
+/** UK MEC category label, with its meaning. */
+export function mecCategoryLabel(mec: MECCategory | null, status: MECStatus = 'final'): string {
+  const label = mecCategoryShort(mec, status);
   switch (mec) {
     case 1:
-      return 'MEC 1 - No restriction';
+      return `${label} - No restriction`;
     case 2:
-      return 'MEC 2 - Advantages outweigh risks';
+      return `${label} - Advantages outweigh risks`;
     case 3:
-      return 'MEC 3 - Risks outweigh advantages';
+      return `${label} - Risks outweigh advantages`;
     case 4:
-      return 'MEC 4 - Unacceptable health risk';
+      return `${label} - Unacceptable health risk`;
     default:
-      return 'Not classified';
+      return label;
   }
 }
 
-/** MEC category short label. */
-export function mecCategoryShort(mec: MECCategory): string {
-  switch (mec) {
-    case 1:
-      return 'MEC 1';
-    case 2:
-      return 'MEC 2';
-    case 3:
-      return 'MEC 3';
-    case 4:
-      return 'MEC 4';
-  }
+/** Overall risk of a result: "High Risk", "At least High Risk" or "Incomplete". */
+export function overallRiskLabel(result: GradingResult): string {
+  const label = riskLevelLabel(result.overallRisk);
+  return result.provisional ? `At least ${label}` : label;
 }
 
 /** Overall risk level label. */
@@ -73,11 +72,13 @@ export function riskLevelLabel(risk: RiskLevel): string {
       return 'High Risk';
     case 'critical':
       return 'Critical Risk';
+    default:
+      return 'Incomplete';
   }
 }
 
 /** MEC classification colour class (used by Badge component). */
-export function mecClassColor(mec: number): string {
+export function mecClassColor(mec: number | null): string {
   switch (mec) {
     case 1:
       return 'bg-success text-success-content border-success';
@@ -92,22 +93,6 @@ export function mecClassColor(mec: number): string {
   }
 }
 
-/** MEC classification label (used by Badge component). */
-export function mecClassLabel(mec: number): string {
-  switch (mec) {
-    case 1:
-      return 'MEC 1 - No restriction';
-    case 2:
-      return 'MEC 2 - Caution';
-    case 3:
-      return 'MEC 3 - Relative contraindication';
-    case 4:
-      return 'MEC 4 - Absolute contraindication';
-    default:
-      return `MEC ${mec}`;
-  }
-}
-
 /** Risk level colour class. */
 export function riskLevelColor(risk: RiskLevel): string {
   switch (risk) {
@@ -119,13 +104,15 @@ export function riskLevelColor(risk: RiskLevel): string {
       return 'bg-warning text-warning-content border-warning';
     case 'critical':
       return 'bg-error text-error-content border-error';
+    default:
+      return 'bg-base-300 text-base-content border-base-300';
   }
 }
 
 /** Contraceptive method display name. */
 export function methodDisplayName(method: string): string {
   const names: Record<string, string> = {
-    coc: 'Combined Oral Contraception (COC)',
+    coc: 'Combined Hormonal Contraception: pill, patch, ring (CHC)',
     pop: 'Progestogen-Only Pill (POP)',
     implant: 'Contraceptive Implant',
     injection: 'Injectable Contraception',
@@ -138,7 +125,7 @@ export function methodDisplayName(method: string): string {
 /** Contraceptive method short name. */
 export function methodShortName(method: string): string {
   const names: Record<string, string> = {
-    coc: 'COC',
+    coc: 'CHC',
     pop: 'POP',
     implant: 'Implant',
     injection: 'Injection',

@@ -1,7 +1,10 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 import {
-  mrsSeverityLabel,
+  mrsResultLabel,
+  mrsTotalLabel,
+  riskResultLabel,
+  subscaleLabel,
   riskClassificationLabel,
   bmiCategory,
   calculateAge,
@@ -36,28 +39,28 @@ export function buildPdfDocument(
     content: [
       // Title & MRS Score
       {
-        text: `MRS Total Score: ${result.mrsResult.totalScore}/44`,
+        text: `MRS Total Score: ${mrsTotalLabel(result.mrsResult)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: mrsSeverityLabel(result.mrsResult.severity),
+        text: mrsResultLabel(result.mrsResult),
         fontSize: 14,
         alignment: 'center',
         color: '#4b5563',
         margin: [0, 0, 0, 8]
       },
       {
-        text: `Somatic: ${result.mrsResult.subscales.somatic}/16 | Psychological: ${result.mrsResult.subscales.psychological}/16 | Urogenital: ${result.mrsResult.subscales.urogenital}/12`,
+        text: `Somatic: ${subscaleLabel(result.mrsResult.subscales.somatic, 16)} | Psychological: ${subscaleLabel(result.mrsResult.subscales.psychological, 16)} | Urogenital: ${subscaleLabel(result.mrsResult.subscales.urogenital, 12)}`,
         fontSize: 10,
         alignment: 'center',
         color: '#6b7280',
         margin: [0, 0, 0, 8]
       },
       {
-        text: `HRT Risk Classification: ${result.riskClassification}`,
+        text: `HRT Risk Classification: ${riskResultLabel(result)}`,
         fontSize: 16,
         bold: true,
         alignment: 'center',
@@ -68,7 +71,9 @@ export function buildPdfDocument(
               ? '#d97706'
               : result.riskClassification === 'Acceptable'
                 ? '#ca8a04'
-                : '#16a34a',
+                : result.riskClassification === 'Favourable'
+                  ? '#16a34a'
+                  : '#4b5563',
         margin: [0, 0, 0, 4]
       },
       {

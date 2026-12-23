@@ -6,7 +6,7 @@ use crate::support::prelude::*;
 
 /// One row.
 #[allow(missing_docs)]
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, sqlx::FromRow)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, sqlx::FromRow)]
 #[serde(rename_all = "camelCase")]
 pub struct Model {
     pub created_at: DateTimeWithTimeZone,
@@ -16,6 +16,21 @@ pub struct Model {
     pub deleted_at: Option<DateTimeWithTimeZone>,
     pub status: String,
     pub patient_id: Uuid,
+    pub fev1: Option<f64>,
+    pub fvc: Option<f64>,
+    pub fev1_fvc_ratio: Option<f64>,
+    pub dlco: Option<f64>,
+    pub tlc: Option<f64>,
+    pub oxygen_saturation: Option<f64>,
+    pub osa_screen_snoring: String,
+    pub osa_screen_tired: String,
+    pub osa_screen_observed_apnoea: String,
+    pub osa_screen_hypertension: String,
+    pub osa_screen_bmi_over35: String,
+    pub osa_screen_age50_plus: String,
+    pub osa_screen_neck_over40cm: String,
+    pub osa_screen_male: String,
+    pub stop_bang_score: Option<i32>,
 }
 
 impl Model {

@@ -13,8 +13,8 @@ import { scoreSeverity } from './types.js';
 //   55-69 -> 'moderate'  (well below average)
 //   <55   -> 'severe'    (significantly below average)
 //
-// If no domain has been answered, the overall severity is 'none' and
-// `lowestScore` is null.
+// While a score is missing, 'none' is withheld as '' and a raised severity is
+// provisional. `lowestScore` is null when no domain has been answered.
 
 /**
  * @typedef {import('./types.js').AssessmentData} AssessmentData
@@ -31,7 +31,7 @@ import { scoreSeverity } from './types.js';
  * @returns {Severity}
  */
 function maxSeverity(a, b) {
-  const order = { none: 0, mild: 1, moderate: 2, severe: 3 };
+  const order = { '': -1, none: 0, mild: 1, moderate: 2, severe: 3 };
   return order[a] >= order[b] ? a : b;
 }
 
@@ -45,7 +45,7 @@ function gradeDyslexia(data, additionalFlags) {
   /** @type {DomainScore[]} */
   const domainScores = [];
   /** @type {Severity} */
-  let overall = 'none';
+  let overall = '';
   /** @type {number | null} */
   let lowestScore = null;
   let answeredCount = 0;
@@ -74,8 +74,15 @@ function gradeDyslexia(data, additionalFlags) {
     }
   }
 
+  // "No dyslexia" means every score is within normal limits, so it waits for all
+  // of them; a raised severity stands, and a missing score could still raise it.
+  const complete = answeredCount === dyslexiaRules.length;
+  if (!complete && overall === 'none') overall = '';
+  const provisional = !complete && overall !== '' && overall !== 'severe';
+
   return {
     overallSeverity: overall,
+    provisional,
     lowestScore,
     answeredCount,
     domainScores,
@@ -94,8 +101,16 @@ function severityLabel(severity) {
     case 'mild': return 'Mild dyslexia';
     case 'moderate': return 'Moderate dyslexia';
     case 'severe': return 'Severe dyslexia';
-    default: return '';
+    default: return 'Incomplete';
   }
+}
+
+/** Severity as shown, marked "at least" while a missing score could raise it. */
+function overallSeverityDisplay(
+  result
+) {
+  const label = severityLabel(result.overallSeverity);
+  return result.provisional ? `At least: ${label}` : label;
 }
 
 /**
@@ -112,4 +127,4 @@ function severityClass(severity) {
   }
 }
 
-export { gradeDyslexia, severityLabel, severityClass, maxSeverity };
+export { gradeDyslexia, severityLabel, overallSeverityDisplay, severityClass, maxSeverity };

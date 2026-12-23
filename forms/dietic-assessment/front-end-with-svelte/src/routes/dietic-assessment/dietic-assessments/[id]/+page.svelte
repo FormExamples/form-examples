@@ -29,7 +29,8 @@
 
   import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
   import {
-    COMPOSITE_RISK_LABELS,
+    compositeRiskDisplay,
+    mustTotalDisplay,
     MUST_RISK_LABELS,
     RECOMMENDATION_LABELS
   } from '#lib/engine/grader.js';
@@ -229,7 +230,7 @@
         <div class="flex justify-between gap-4">
           <dt class="text-base-content/70">MUST</dt>
           <dd class="font-semibold">
-            {result.mustScore} / 6 — {MUST_RISK_LABELS[result.mustRisk]}
+            {mustTotalDisplay(result)} — {MUST_RISK_LABELS[result.mustRisk]}
           </dd>
         </div>
         <div class="flex justify-between gap-4">
@@ -244,11 +245,11 @@
         </div>
         <div class="flex justify-between gap-4">
           <dt class="text-base-content/70">GLIM</dt>
-          <dd class="font-semibold">{result.glimDiagnosis}</dd>
+          <dd class="font-semibold">{result.glimDiagnosis || 'Incomplete'}</dd>
         </div>
         <div class="flex justify-between gap-4">
           <dt class="text-base-content/70">Refeeding risk</dt>
-          <dd class="font-semibold">{result.refeedingRisk}</dd>
+          <dd class="font-semibold">{result.refeedingRisk || 'Incomplete'}</dd>
         </div>
         <div class="flex justify-between gap-4">
           <dt class="text-base-content/70">SARC-F</dt>
@@ -264,7 +265,7 @@
         </div>
         <div class="flex justify-between gap-4 border-t border-base-300 pt-2">
           <dt class="text-base-content/70">Composite risk</dt>
-          <dd class="font-semibold">{COMPOSITE_RISK_LABELS[result.finalCompositeRisk]}</dd>
+          <dd class="font-semibold">{compositeRiskDisplay(result)}</dd>
         </div>
         <div class="flex justify-between gap-4">
           <dt class="text-base-content/70">Recommendation</dt>

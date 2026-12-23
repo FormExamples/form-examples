@@ -42,7 +42,7 @@ export const sampleReports: ReportRow[] = [
     abnormalitySeverity: 'major',
     followUpUrgency: 'critical-alert',
     reportCompletenessPercent: 40,
-    flagCount: 4
+    flagCount: 5
   },
   {
     id: 'NM-2026-0004',
@@ -55,5 +55,17 @@ export const sampleReports: ReportRow[] = [
     followUpUrgency: 'urgent',
     reportCompletenessPercent: 100,
     flagCount: 0
+  },
+  {
+    id: 'NM-2026-0005',
+    patientName: 'Evelyn Wright',
+    scanType: 'bone-scan',
+    reportStatus: 'preliminary',
+    reportedDate: '2026-08-20',
+    resultClassification: '',
+    abnormalitySeverity: '',
+    followUpUrgency: '',
+    reportCompletenessPercent: 60,
+    flagCount: 2
   }
 ];

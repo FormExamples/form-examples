@@ -5,10 +5,10 @@ CREATE TABLE framingham_risk_score_for_hard_coronary_heart_disease.grade (
     deleted_at TIMESTAMPTZ DEFAULT NULL,
     assessment_id UUID NOT NULL UNIQUE
         REFERENCES framingham_risk_score_for_hard_coronary_heart_disease.assessment(id) ON DELETE CASCADE,
-    ten_year_risk_percent NUMERIC(5,1) NOT NULL DEFAULT 0
+    ten_year_risk_percent NUMERIC(5,1)
         CHECK (ten_year_risk_percent >= 0 AND ten_year_risk_percent <= 100),
-    risk_category VARCHAR(15) NOT NULL DEFAULT 'low'
-        CHECK (risk_category IN ('low', 'intermediate', 'high')),
+    risk_category VARCHAR(15) NOT NULL DEFAULT ''
+        CHECK (risk_category IN ('low', 'intermediate', 'high', '')),
     graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
@@ -22,9 +22,9 @@ COMMENT ON TABLE framingham_risk_score_for_hard_coronary_heart_disease.grade IS
 COMMENT ON COLUMN framingham_risk_score_for_hard_coronary_heart_disease.grade.assessment_id IS
     'Foreign key to the parent assessment (unique, enforcing 1:1).';
 COMMENT ON COLUMN framingham_risk_score_for_hard_coronary_heart_disease.grade.ten_year_risk_percent IS
-    'Estimated 10-year risk of hard coronary heart disease as a percentage.';
+    'Estimated 10-year risk of hard coronary heart disease as a percentage. Null while an answer it needs is missing.';
 COMMENT ON COLUMN framingham_risk_score_for_hard_coronary_heart_disease.grade.risk_category IS
-    'Risk category: low (<10%), intermediate (10-19.9%), high (>=20%).';
+    'Risk category: low (<10%), intermediate (10-19.9%), high (>=20%). Empty while an answer it needs is missing.';
 COMMENT ON COLUMN framingham_risk_score_for_hard_coronary_heart_disease.grade.graded_at IS
     'Timestamp when the risk calculation was computed.';
 

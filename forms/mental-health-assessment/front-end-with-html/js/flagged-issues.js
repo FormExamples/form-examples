@@ -1,4 +1,4 @@
-import { calculateAuditCScore, calculateGad7Score, calculatePhq9Score } from './mh-rules.js';
+import { auditCThreshold, gadKeys, phqKeys, tallyAuditC, tallyItems } from './mh-rules.js';
 
 // Flagged-issue detection. Independent of PHQ-9 / GAD-7 totals (which the
 // grader computes), this module raises clinician-facing alerts for
@@ -8,8 +8,6 @@ import { calculateAuditCScore, calculateGad7Score, calculatePhq9Score } from './
 // impairment.
 //
 // Mirrors `src/lib/engine/flagged-issues.ts` from the SvelteKit reference.
-// Suicidal ideation is escalated to the `urgent` priority tier (above
-// `high`) so it always sorts to the top of the report.
 
 /**
  * @typedef {import('./types.js').AssessmentData} AssessmentData
@@ -25,27 +23,26 @@ function detectAdditionalFlags(data) {
   const flags = [];
 
   // ─── Suicidal ideation alerts ─────────────────────────────
-  // Per spec: any suicidal-ideation finding is `urgent` priority.
   if (data.riskAssessment.suicidalIdeation === 'active-with-plan') {
     flags.push({
       id: 'FLAG-SI-001',
       category: 'Suicidal Ideation',
       message: 'ACTIVE suicidal ideation WITH PLAN - immediate safety assessment required',
-      priority: 'urgent'
+      priority: 'high'
     });
   } else if (data.riskAssessment.suicidalIdeation === 'active-no-plan') {
     flags.push({
       id: 'FLAG-SI-002',
       category: 'Suicidal Ideation',
       message: 'Active suicidal ideation without plan - safety assessment required',
-      priority: 'urgent'
+      priority: 'high'
     });
   } else if (data.riskAssessment.suicidalIdeation === 'passive') {
     flags.push({
       id: 'FLAG-SI-003',
       category: 'Suicidal Ideation',
       message: 'Passive suicidal ideation reported - monitor closely',
-      priority: 'urgent'
+      priority: 'high'
     });
   }
 
@@ -60,7 +57,7 @@ function detectAdditionalFlags(data) {
       category: 'Suicidal Ideation',
       message:
         `PHQ-9 Item 9 (thoughts of self-harm) scored ${data.phqResponses.suicidalThoughts}/3 - requires follow-up`,
-      priority: 'urgent'
+      priority: 'high'
     });
   }
 
@@ -99,15 +96,16 @@ function detectAdditionalFlags(data) {
   }
 
   // ─── Severe depression ────────────────────────────────────
-  const phq9Score = calculatePhq9Score(data.phqResponses);
-  if (phq9Score !== null && phq9Score >= 20) {
+  const phq9 = tallyItems(phqKeys.map((key) => data.phqResponses[key]));
+  const phq9Score = `${phq9.complete ? '' : 'at least '}${phq9.answeredTotal}`;
+  if (phq9.answeredTotal >= 20) {
     flags.push({
       id: 'FLAG-DEP-001',
       category: 'Depression',
       message: `Severe depression (PHQ-9: ${phq9Score}/27) - urgent clinical review recommended`,
       priority: 'high'
     });
-  } else if (phq9Score !== null && phq9Score >= 15) {
+  } else if (phq9.answeredTotal >= 15) {
     flags.push({
       id: 'FLAG-DEP-002',
       category: 'Depression',
@@ -117,8 +115,9 @@ function detectAdditionalFlags(data) {
   }
 
   // ─── Severe anxiety ───────────────────────────────────────
-  const gad7Score = calculateGad7Score(data.gadResponses);
-  if (gad7Score !== null && gad7Score >= 15) {
+  const gad7 = tallyItems(gadKeys.map((key) => data.gadResponses[key]));
+  const gad7Score = `${gad7.complete ? '' : 'at least '}${gad7.answeredTotal}`;
+  if (gad7.answeredTotal >= 15) {
     flags.push({
       id: 'FLAG-ANX-001',
       category: 'Anxiety',
@@ -128,16 +127,12 @@ function detectAdditionalFlags(data) {
   }
 
   // ─── Substance use ────────────────────────────────────────
-  const auditC = calculateAuditCScore(
-    data.substanceUse.alcoholFrequency,
-    data.substanceUse.alcoholQuantity,
-    data.substanceUse.bingeDrinking
-  );
-  if (auditC !== null && auditC >= 4) {
+  const auditC = tallyAuditC(data.substanceUse);
+  if (auditC.answeredTotal >= auditCThreshold) {
     flags.push({
       id: 'FLAG-SUB-001',
       category: 'Substance Use',
-      message: `Elevated AUDIT-C score (${auditC}/12) - hazardous drinking screen positive`,
+      message: `Elevated AUDIT-C score (${auditC.complete ? '' : 'at least '}${auditC.answeredTotal}/12) - hazardous drinking screen positive`,
       priority: 'high'
     });
   }
@@ -168,7 +163,7 @@ function detectAdditionalFlags(data) {
       id: 'FLAG-SAFETY-001',
       category: 'Safety Planning',
       message: 'Suicidal ideation present but NO safety plan in place',
-      priority: 'urgent'
+      priority: 'high'
     });
   }
 
@@ -209,8 +204,25 @@ function detectAdditionalFlags(data) {
     });
   }
 
-  // Sort: urgent > high > medium > low
-  const priorityOrder = { urgent: 0, high: 1, medium: 2, low: 3 };
+  // ─── Unanswered items ─────────────────────────────────────
+  const missing = [
+    { name: 'PHQ-9', items: 9, answered: phq9.answeredCount },
+    { name: 'GAD-7', items: 7, answered: gad7.answeredCount },
+    { name: 'AUDIT-C', items: 3, answered: auditC.answeredCount }
+  ]
+    .filter((q) => q.answered < q.items)
+    .map((q) => `${q.items - q.answered} of ${q.items} ${q.name} items`);
+  if (missing.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Incomplete Assessment',
+      message: `Unanswered: ${missing.join(', ')} - a total is given only when every item is answered`,
+      priority: 'medium'
+    });
+  }
+
+  // Sort: high > medium > low
+  const priorityOrder = { high: 0, medium: 1, low: 2 };
   flags.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
 
   return flags;

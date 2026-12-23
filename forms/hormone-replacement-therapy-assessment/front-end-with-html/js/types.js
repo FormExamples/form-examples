@@ -166,8 +166,10 @@
 
 /**
  * @typedef {Object} MRSResult
- * @property {number} totalScore
- * @property {MRSSeverity} severity
+ * @property {number | null} totalScore - null while any item is unanswered
+ * @property {number} minimumScore - the least the total can be
+ * @property {MRSSeverity} severity - '' when withheld
+ * @property {boolean} provisional - the severity is the least it can be
  * @property {MRSSubscaleResult} subscales
  */
 
@@ -190,7 +192,8 @@
 /**
  * @typedef {Object} GradingResult
  * @property {MRSResult} mrsResult
- * @property {HRTRiskClassification} riskClassification
+ * @property {HRTRiskClassification} riskClassification - '' when withheld
+ * @property {boolean} riskProvisional - the classification is the least it can be
  * @property {FiredRule[]} firedRules
  * @property {AdditionalFlag[]} additionalFlags
  * @property {string} timestamp
@@ -338,14 +341,45 @@ function calculateAge(dob) {
   return age;
 }
 
+/** MRS total: "13/44", or "At least 9/44" while items are unanswered. */
+function mrsTotalLabel(result) {
+  return result.totalScore === null
+    ? `At least ${result.minimumScore}/44`
+    : `${result.totalScore}/44`;
+}
+
+/** MRS severity of a result: "Moderate Symptoms (9-16)", "At least ..." or "Incomplete". */
+function mrsResultLabel(result) {
+  const label = mrsSeverityLabel(result.severity);
+  return result.provisional ? `At least ${label}` : label;
+}
+
+/** Subscale score: "5/16" or "Incomplete". */
+function subscaleLabel(score, maximum) {
+  return score === null ? 'Incomplete' : `${score}/${maximum}`;
+}
+
+/** HRT risk classification of a result: "Cautious", "At least Cautious" or "Incomplete". */
+function riskResultLabel(result) {
+  if (result.riskClassification === '') return 'Incomplete';
+  return result.riskProvisional
+    ? `At least ${result.riskClassification}`
+    : result.riskClassification;
+}
+
 /** MRS severity label with score range. */
 function mrsSeverityLabel(severity) {
   switch (severity) {
-    case 'No/Minimal': return 'No / Minimal Symptoms (0-4)';
-    case 'Mild':       return 'Mild Symptoms (5-8)';
-    case 'Moderate':   return 'Moderate Symptoms (9-15)';
-    case 'Severe':     return 'Severe Symptoms (16-44)';
-    default:           return severity || '';
+    case 'No/Minimal':
+      return 'No/Minimal Symptoms (0-4)';
+    case 'Mild':
+      return 'Mild Symptoms (5-8)';
+    case 'Moderate':
+      return 'Moderate Symptoms (9-16)';
+    case 'Severe':
+      return 'Severe Symptoms (17-44)';
+    default:
+      return 'Incomplete';
   }
 }
 
@@ -363,11 +397,16 @@ function mrsSeverityClass(severity) {
 /** HRT risk classification label. */
 function riskClassificationLabel(classification) {
   switch (classification) {
-    case 'Favourable':      return 'Favourable - Benefits likely outweigh risks';
-    case 'Acceptable':      return 'Acceptable - Benefits may outweigh risks with monitoring';
-    case 'Cautious':        return 'Cautious - Careful risk-benefit analysis required';
-    case 'Contraindicated': return 'Contraindicated - Absolute contraindication(s) present';
-    default:                return classification || '';
+    case 'Favourable':
+      return 'Favourable - Benefits likely outweigh risks';
+    case 'Acceptable':
+      return 'Acceptable - Benefits may outweigh risks with monitoring';
+    case 'Cautious':
+      return 'Cautious - Careful risk-benefit analysis required';
+    case 'Contraindicated':
+      return 'Contraindicated - Absolute contraindication(s) present';
+    default:
+      return 'Withheld until every contraindication and caution question is answered';
   }
 }
 
@@ -394,4 +433,4 @@ function mrsScoreLabel(score) {
   }
 }
 
-export { emptyAssessment, calculateBMI, bmiCategory, calculateAge, mrsSeverityLabel, mrsSeverityClass, riskClassificationLabel, riskClassificationClass, mrsScoreLabel };
+export { emptyAssessment, calculateBMI, bmiCategory, calculateAge, mrsTotalLabel, mrsResultLabel, subscaleLabel, riskResultLabel, mrsSeverityLabel, mrsSeverityClass, riskClassificationLabel, riskClassificationClass, mrsScoreLabel };

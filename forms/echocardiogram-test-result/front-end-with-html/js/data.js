@@ -103,7 +103,7 @@ const sampleReports = [
     abnormalitySeverity: 'none',
     followUpUrgency: 'recommended',
     reportCompletenessPercent: 50,
-    flagCount: 1
+    flagCount: 2
   },
   {
     id: 'ECHO-2026-0009',
@@ -114,6 +114,18 @@ const sampleReports = [
     resultClassification: 'inconclusive',
     abnormalitySeverity: 'none',
     followUpUrgency: 'recommended',
+    reportCompletenessPercent: 67,
+    flagCount: 3
+  },
+  {
+    id: 'ECHO-2026-0010',
+    patientName: 'Jamal Osei',
+    echoType: 'transthoracic-tte',
+    reportStatus: 'preliminary',
+    reportedDate: '2026-06-24',
+    resultClassification: '',
+    abnormalitySeverity: '',
+    followUpUrgency: '',
     reportCompletenessPercent: 67,
     flagCount: 2
   }

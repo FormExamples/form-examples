@@ -1671,7 +1671,7 @@ components:
           - type1
           - type2
           - ''
-          description: 'Diabetes status: none, type1, or type2; drives the tighter 130/80 blood-pressure
+          description: 'Diabetes status: none, type1, or type2. It does not change the blood-pressure
             target.'
         primaryCause:
           type: string
@@ -1895,7 +1895,9 @@ components:
           format: uuid
           description: Foreign key to the parent CKD review (unique, 1:1).
         gfrCategory:
-          type: string
+          type:
+          - string
+          - 'null'
           enum:
           - G1
           - G2
@@ -1904,26 +1906,33 @@ components:
           - G4
           - G5
           - ''
-          description: 'KDIGO G-stage from the current eGFR: G1, G2, G3a, G3b, G4, or G5 (empty when eGFR
+          - null
+          description: 'KDIGO G-stage from the current eGFR: G1, G2, G3a, G3b, G4, or G5 (null when eGFR
             missing).'
         albuminuriaCategory:
-          type: string
+          type:
+          - string
+          - 'null'
           enum:
           - A1
           - A2
           - A3
           - ''
-          description: 'KDIGO albuminuria stage from the urine ACR: A1, A2, or A3 (empty when ACR missing).'
+          - null
+          description: 'KDIGO albuminuria stage from the urine ACR: A1, A2, or A3 (null when ACR missing).'
         kdigoRiskZone:
-          type: string
+          type:
+          - string
+          - 'null'
           enum:
           - low
           - moderate
           - high
           - very-high
           - ''
+          - null
           description: 'KDIGO risk zone from the G-stage x albuminuria-stage heat-map: low, moderate,
-            high, or very-high (empty when either stage missing).'
+            high, or very-high (null when either stage missing).'
         reviewStatus:
           type: string
           enum:
@@ -1937,15 +1946,15 @@ components:
           - integer
           - 'null'
           format: int32
-          description: Selected systolic blood-pressure target in mmHg (130 when ACR >= 70 or diabetic,
-            else 140).
+          description: Selected systolic blood-pressure target in mmHg (130 when ACR >= 70, else 140;
+            null until the ACR is recorded).
         bloodPressureTargetDiastolic:
           type:
           - integer
           - 'null'
           format: int32
-          description: Selected diastolic blood-pressure target in mmHg (80 when ACR >= 70 or diabetic,
-            else 90).
+          description: Selected diastolic blood-pressure target in mmHg (80 when ACR >= 70, else 90; null
+            until the ACR is recorded).
         bloodPressureAtTarget:
           type:
           - boolean
@@ -1967,9 +1976,6 @@ components:
       - createdAt
       - updatedAt
       - chronicKidneyDiseaseReviewId
-      - gfrCategory
-      - albuminuriaCategory
-      - kdigoRiskZone
       - reviewStatus
       - gradedAt
       description: 'Computed KDIGO classification and completeness grading result for a CKD annual review:

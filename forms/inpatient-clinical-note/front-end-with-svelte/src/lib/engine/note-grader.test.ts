@@ -3,6 +3,7 @@ import { deriveNews2, effectiveNews2 } from './news2';
 import { assess } from './note-grader';
 import { requiredComponentKeys } from './note-rules';
 import { emptyAssessment, type AssessmentData, type Observations } from './types';
+import { acuityText } from './utils';
 
 /**
  * Covers the two engines against the worked examples and boundaries in
@@ -21,6 +22,19 @@ function normalObs(): Partial<Observations> {
     acvpu: 'alert',
     temperatureCelsius: 36.8
   };
+}
+
+/** Every acuity item answered, with nothing that raises the band. */
+function settled(d: AssessmentData): void {
+  Object.assign(d.observations, normalObs(), { news2Trend: 'stable' });
+  Object.assign(d.assessment, {
+    newOxygenRequirement: 'no',
+    newConfusion: 'no',
+    sepsisScreen: 'negative',
+    arrestCall: 'none',
+    criticalCareReferral: 'no',
+    newOrganSupport: 'none'
+  });
 }
 
 /** A note filled just enough to be gradeable, with the given overrides applied. */
@@ -111,9 +125,11 @@ describe('required-component set by note type', () => {
 });
 
 describe('acuity engine — worked examples from doc/acuity-rules.md', () => {
-  it('all-normal observations give Stable', () => {
-    const d = noteWith((x) => Object.assign(x.observations, normalObs()));
-    expect(assess(d).acuityBand).toBe('stable');
+  it('all-normal observations and no deterioration markers give Stable', () => {
+    const r = assess(noteWith(settled));
+    expect(r.acuityBand).toBe('stable');
+    expect(r.acuityProvisional).toBe(false);
+    expect(r.flags.map((f) => f.id)).not.toContain('F-ACUITY-INCOMPLETE-001');
   });
 
   it('a single parameter scoring 3 gives Watch even at a low aggregate', () => {
@@ -150,7 +166,7 @@ describe('acuity engine — worked examples from doc/acuity-rules.md', () => {
     const d = emptyAssessment();
     const acuityRules = assess(d).firedRules.filter((r) => r.engine === 'acuity');
     expect(acuityRules).toHaveLength(0);
-    expect(assess(d).acuityBand).toBe('stable');
+    expect(assess(d).acuityBand).toBe('');
   });
 
   it('an unactioned abnormal result raises the band to Escalate', () => {
@@ -176,11 +192,12 @@ describe('acuity override', () => {
     const d = noteWith((x) => (x.signOff.authorOverrideAcuity = 'critical'));
     const r = assess(d);
     expect(r.acuityOverridden).toBe(false);
-    expect(r.acuityBand).toBe('stable');
+    expect(r.acuityBand).toBe('');
   });
 
   it('applies with a reason, and retains the computed band', () => {
     const d = noteWith((x) => {
+      settled(x);
       x.signOff.authorOverrideAcuity = 'critical';
       x.signOff.authorOverrideReason = 'Clinical concern despite normal observations.';
     });
@@ -188,6 +205,103 @@ describe('acuity override', () => {
     expect(r.acuityOverridden).toBe(true);
     expect(r.acuityBand).toBe('critical');
     expect(r.computedAcuityBand).toBe('stable');
+  });
+});
+
+describe('unanswered acuity items', () => {
+  const flag = (d: AssessmentData) =>
+    assess(d).flags.find((f) => f.id === 'F-ACUITY-INCOMPLETE-001');
+
+  it('withholds the band of an empty note and names what is missing', () => {
+    const r = assess(emptyAssessment());
+    expect(r.computedAcuityBand).toBe('');
+    expect(r.acuityProvisional).toBe(false);
+    expect(acuityText(r.acuityBand, r.acuityProvisional)).toBe('Incomplete');
+    expect(flag(emptyAssessment())?.description).toBe(
+      'The acuity band is not given, because "Stable" needs every scored item. Not recorded: ' +
+        'NEWS2 total, NEWS2 trend, new oxygen requirement, new confusion, sepsis screen, ' +
+        'arrest call, critical-care referral, new organ support.'
+    );
+  });
+
+  it.each([
+    ['NEWS2 total', (x: AssessmentData) => (x.observations.temperatureCelsius = null)],
+    ['NEWS2 trend', (x: AssessmentData) => (x.observations.news2Trend = '')],
+    ['new oxygen requirement', (x: AssessmentData) => (x.assessment.newOxygenRequirement = '')],
+    ['sepsis screen', (x: AssessmentData) => (x.assessment.sepsisScreen = '')],
+    ['arrest call', (x: AssessmentData) => (x.assessment.arrestCall = '')],
+    [
+      'NEWS2 (recorded as not applicable)',
+      (x: AssessmentData) => (x.observations.news2Applicable = 'no')
+    ],
+    [
+      'whether each investigation result is abnormal',
+      (x: AssessmentData) =>
+        x.investigations.rows.push({
+          testName: 'Potassium',
+          category: 'biochemistry',
+          requestedDate: '',
+          resultDate: '',
+          resultSummary: '6.8 mmol/L',
+          abnormal: '',
+          actioned: '',
+          actionTaken: ''
+        })
+    ]
+  ] as Array<[string, (x: AssessmentData) => unknown]>)(
+    'withholds Stable when only this is missing: %s',
+    (label, blank) => {
+      const d = noteWith((x) => {
+        settled(x);
+        blank(x);
+      });
+      expect(assess(d).acuityBand).toBe('');
+      expect(flag(d)?.description.endsWith(`Not recorded: ${label}.`)).toBe(true);
+    }
+  );
+
+  it('acts on a single 3 in a part-recorded observation set', () => {
+    const d = noteWith((x) => (x.observations.respiratoryRate = 26));
+    const r = assess(d);
+    expect(r.acuityBand).toBe('watch');
+    expect(r.acuityProvisional).toBe(true);
+    expect(acuityText(r.acuityBand, r.acuityProvisional)).toBe('At least Watch');
+    expect(flag(d)?.description).toContain('The computed acuity band could still rise.');
+  });
+
+  it('uses the lowest NEWS2 still possible', () => {
+    // RR 25 -> 3, oxygen -> 2, SBP 100 -> 2: at least 7.
+    const d = noteWith((x) =>
+      Object.assign(x.observations, {
+        respiratoryRate: 25,
+        oxygenDelivery: 'nasal-cannula',
+        systolicBloodPressure: 100
+      })
+    );
+    const r = assess(d);
+    expect(r.news2Total).toBeNull();
+    expect(r.acuityBand).toBe('escalate');
+    expect(r.firedRules.find((x) => x.id === 'A-NEWS2-HIGH')?.description).toMatch(
+      /^NEWS2 at least 7 /
+    );
+  });
+
+  it('treats critical as final', () => {
+    const d = noteWith((x) => (x.assessment.arrestCall = 'cardiac'));
+    expect(assess(d).acuityProvisional).toBe(false);
+    expect(flag(d)).toBeUndefined();
+  });
+
+  it('keeps the flag when the author overrides a withheld band', () => {
+    const d = noteWith((x) => {
+      x.signOff.authorOverrideAcuity = 'stable';
+      x.signOff.authorOverrideReason = 'Reviewed at the bedside.';
+    });
+    const r = assess(d);
+    expect(r.acuityBand).toBe('stable');
+    expect(r.computedAcuityBand).toBe('');
+    expect(flag(d)).toBeDefined();
+    expect(r.firedRules.at(-1)?.description).toContain('(incomplete) to stable');
   });
 });
 

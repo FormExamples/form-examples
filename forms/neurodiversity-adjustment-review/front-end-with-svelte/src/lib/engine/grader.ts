@@ -60,6 +60,7 @@ export function calculateGrade(review: NeurodiversityAdjustmentReview): GradingR
   return {
     effectivenessBand: a.effectivenessBand,
     wellbeingRiskBand: b.wellbeingRiskBand,
+    provisional: b.provisional,
     completenessPercent: c.completenessPercent,
     nextStepUrgency: d.nextStepUrgency,
     targetTimeframe: d.targetTimeframe,
@@ -87,5 +88,7 @@ function deriveRecommendation(
     return 'adjust-adjustments';
   }
   if (r.nextReviewDate.trim() === '') return 'schedule-next-review';
+  // Without the worker's answers there is no reason to keep things as they are.
+  if (wellbeingRiskBand === '') return '';
   return 'maintain';
 }

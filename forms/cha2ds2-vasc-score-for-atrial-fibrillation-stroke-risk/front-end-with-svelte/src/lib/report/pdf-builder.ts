@@ -1,7 +1,9 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 import {
-  riskBandLabel,
+  bandText,
+  scoreText,
+  strokeRateText,
   priorityLabel,
   anticoagulationLabel,
   careSettingLabel,
@@ -37,14 +39,14 @@ export function buildPdfDocument(
     }),
     content: [
       {
-        text: `CHA2DS2-VASc score: ${result.cha2ds2VascScore} of 9`,
+        text: `CHA2DS2-VASc score: ${scoreText(result)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: `${riskBandLabel(result.riskBand)} — estimated annual stroke rate ${result.annualStrokeRatePercent}%`,
+        text: `${bandText(result)} — estimated annual stroke rate: ${strokeRateText(result)}`,
         fontSize: 12,
         alignment: 'center' as const,
         color: '#4b5563',

@@ -1,5 +1,6 @@
 import type { AssessmentData, AdditionalFlag } from './types';
-import { calculateBmi, calculateFraminghamRisk, convertMmolToMg, isSmoker } from './utils';
+import { calculateRisk } from './risk-grader';
+import { calculateBmi, convertMmolToMg, isSmoker } from './utils';
 
 /**
  * Detects additional flags that should be highlighted for the clinician,
@@ -7,6 +8,7 @@ import { calculateBmi, calculateFraminghamRisk, convertMmolToMg, isSmoker } from
  */
 export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
   const flags: AdditionalFlag[] = [];
+  const { riskCategory, provisional, missingItems } = calculateRisk(data);
 
   // Helper: get TC in mg/dL
   const tcMg =
@@ -35,7 +37,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       flags.push({
         id: 'FLAG-ELIG-001',
         category: 'Eligibility',
-        message: 'Age outside valid range (30-79) - calculator may not be applicable',
+        message: 'Age outside valid range (30-79) — calculator may not be applicable',
         priority: 'high'
       });
     }
@@ -47,7 +49,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       id: 'FLAG-ELIG-002',
       category: 'Eligibility',
       message:
-        'Patient has prior CHD - Framingham calculator not applicable for secondary prevention',
+        'Patient has prior CHD — Framingham calculator not applicable for secondary prevention',
       priority: 'high'
     });
   }
@@ -57,7 +59,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
     flags.push({
       id: 'FLAG-ELIG-003',
       category: 'Eligibility',
-      message: 'Patient has diabetes - use diabetes-specific risk calculator instead',
+      message: 'Patient has diabetes — use diabetes-specific risk calculator instead',
       priority: 'high'
     });
   }
@@ -67,7 +69,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
     flags.push({
       id: 'FLAG-BP-001',
       category: 'Blood Pressure',
-      message: 'Systolic BP >= 180 mmHg - urgent evaluation needed',
+      message: 'Systolic BP >= 180 mmHg — urgent evaluation needed',
       priority: 'high'
     });
   }
@@ -77,7 +79,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
     flags.push({
       id: 'FLAG-BP-002',
       category: 'Blood Pressure',
-      message: 'Diastolic BP >= 120 mmHg - hypertensive emergency',
+      message: 'Diastolic BP >= 120 mmHg — hypertensive emergency',
       priority: 'high'
     });
   }
@@ -87,7 +89,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
     flags.push({
       id: 'FLAG-CHOL-001',
       category: 'Cholesterol',
-      message: 'Total cholesterol >= 300 mg/dL - severe hypercholesterolemia',
+      message: 'Total cholesterol >= 300 mg/dL — severe hypercholesterolemia',
       priority: 'high'
     });
   }
@@ -97,7 +99,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
     flags.push({
       id: 'FLAG-CHOL-002',
       category: 'Cholesterol',
-      message: 'HDL < 30 mg/dL - critically low protective cholesterol',
+      message: 'HDL < 30 mg/dL — critically low protective cholesterol',
       priority: 'high'
     });
   }
@@ -107,7 +109,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
     flags.push({
       id: 'FLAG-SMOKE-001',
       category: 'Smoking',
-      message: 'Current smoker - smoking cessation counselling recommended',
+      message: 'Current smoker — smoking cessation counselling recommended',
       priority: 'medium'
     });
   }
@@ -117,7 +119,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
     flags.push({
       id: 'FLAG-BMI-001',
       category: 'Lifestyle',
-      message: 'BMI >= 40 (morbid obesity) - weight management referral recommended',
+      message: 'BMI >= 40 (morbid obesity) — weight management referral recommended',
       priority: 'high'
     });
   }
@@ -130,18 +132,17 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
     flags.push({
       id: 'FLAG-FAM-001',
       category: 'Family History',
-      message: 'Premature family CHD history - consider enhanced screening',
+      message: 'Premature family CHD history — consider enhanced screening',
       priority: 'medium'
     });
   }
 
   // ─── FLAG-MED-001: High risk but not on statin ────────
-  const riskPct = calculateFraminghamRisk(data);
-  if (riskPct >= 20.0 && data.currentMedications.onStatin !== 'yes') {
+  if (riskCategory === 'high' && data.currentMedications.onStatin !== 'yes') {
     flags.push({
       id: 'FLAG-MED-001',
       category: 'Medications',
-      message: 'High 10-year risk but not on statin therapy - consider initiating',
+      message: 'High 10-year risk but not on statin therapy — consider initiating',
       priority: 'high'
     });
   }
@@ -165,7 +166,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
     flags.push({
       id: 'FLAG-LIFE-001',
       category: 'Lifestyle',
-      message: 'Sedentary lifestyle combined with obesity - lifestyle intervention needed',
+      message: 'Sedentary lifestyle combined with obesity — lifestyle intervention needed',
       priority: 'medium'
     });
   }
@@ -175,7 +176,19 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
     flags.push({
       id: 'FLAG-AGE-001',
       category: 'Demographics',
-      message: 'Age >= 75 - limited evidence for Framingham risk prediction in this age group',
+      message: 'Age >= 75 — limited evidence for Framingham risk prediction in this age group',
+      priority: 'medium'
+    });
+  }
+
+  // ─── FLAG-INCOMPLETE-001: Items the equation still needs ──
+  if (missingItems.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Incomplete',
+      message: provisional
+        ? `No percentage yet, but the answers so far already reach this risk category. Still needed: ${missingItems.join(', ')}`
+        : `10-year risk not calculated. Still needed: ${missingItems.join(', ')}`,
       priority: 'medium'
     });
   }

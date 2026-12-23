@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { calculateCamGrade, isUnableToAssess } from './cam-grader';
 import { detectFlaggedIssues } from './flagged-issues';
 import { camRules } from './cam-rules';
+import { classificationLabel } from './utils';
 import type { AssessmentData } from './types';
 
 /**
@@ -108,11 +109,54 @@ describe('CAM classification engine', () => {
     expect(calculateCamGrade(d).classification).toBe('absent');
   });
 
-  it('treats an unset feature as absent at evaluation', () => {
+  it('withholds the result for a blank form', () => {
+    const r = calculateCamGrade(createDefaultAssessment());
+    expect(r.classification).toBe('');
+    expect(r.deliriumPresent).toBeNull();
+    expect(r.feature2Positive).toBeNull();
+    expect(classificationLabel(r.classification)).toBe('Incomplete');
+    const flag = r.flaggedIssues.find((f) => f.id === 'F-INCOMPLETE-ASSESSMENT-001');
+    expect(flag?.description).toContain('feature 1, feature 2, feature 3, feature 4');
+    expect(r.flaggedIssues.some((f) => f.id === 'F-REPEAT-SCREENING-001')).toBe(false);
+  });
+
+  it('withholds the result when 1 and 2 are present and 4 is not recorded', () => {
+    const d = createBaselinePositive();
+    d.feature3.disorganisedThinking = 'absent';
+    expect(calculateCamGrade(d).classification).toBe('');
+  });
+
+  it('is present once 1, 2 and 3 are present, with 4 not recorded', () => {
+    const d = createBaselinePositive();
+    d.feature3.disorganisedThinking = 'present';
+    expect(calculateCamGrade(d).classification).toBe('present');
+  });
+
+  it('is absent once feature 1 is absent, whatever else is blank', () => {
     const d = createDefaultAssessment();
-    const r = calculateCamGrade(d);
-    expect(r.classification).toBe('absent');
-    expect(r.positiveFeatures).toEqual([]);
+    d.feature1.acuteOnsetFluctuating = 'absent';
+    expect(calculateCamGrade(d).classification).toBe('absent');
+  });
+
+  it('reads feature 4 from the observed level: anything but alert is positive', () => {
+    const d = createBaselinePositive();
+    d.feature3.disorganisedThinking = 'absent';
+    d.feature4.alteredConsciousness = 'absent';
+    d.feature4.consciousnessLevel = 'lethargic';
+    expect(calculateCamGrade(d).classification).toBe('present');
+    d.feature4.alteredConsciousness = '';
+    d.feature4.consciousnessLevel = 'alert';
+    expect(calculateCamGrade(d).classification).toBe('absent');
+  });
+
+  it('reads feature 4 from the RASS for CAM-ICU only', () => {
+    const d = createBaselinePositive();
+    d.feature3.disorganisedThinking = 'absent';
+    d.feature4.alteredConsciousness = 'absent';
+    d.feature4.rassScore = -2;
+    expect(calculateCamGrade(d).classification).toBe('absent');
+    d.context.camVariant = 'cam-icu';
+    expect(calculateCamGrade(d).classification).toBe('present');
   });
 
   it('returns unable-to-assess for CAM-ICU RASS -4 (unrousable)', () => {

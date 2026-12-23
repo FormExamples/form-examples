@@ -27,6 +27,7 @@ Generated artefacts (`xml`, `fhir`, `protobuf`, `openapi`, the Axum setup script
 ## Scoring system
 
 - **Instrument**: GAF Scale (Global Assessment of Functioning)
+- **Method**: the clinician rates it; the engine records it and never computes it
 - **Range**: 1-100
 - **Categories**: 91-100 = Superior functioning, 51-60 = Moderate symptoms, 1-10 = Persistent danger
 - **Engine files**: `types.ts`, `gaf-grader.ts`, `gaf-rules.ts`, `flagged-issues.ts`, `utils.ts`

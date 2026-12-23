@@ -275,9 +275,9 @@ CREATE TABLE prenatal_assessment.grade (
     deleted_at TIMESTAMPTZ DEFAULT NULL,
     assessment_id UUID NOT NULL UNIQUE
         REFERENCES prenatal_assessment.assessment(id) ON DELETE CASCADE,
-    risk_level VARCHAR(10) NOT NULL DEFAULT 'low'
-        CHECK (risk_level IN ('low', 'moderate', 'high')),
-    risk_score INTEGER NOT NULL DEFAULT 0
+    risk_level VARCHAR(10) NOT NULL DEFAULT ''
+        CHECK (risk_level IN ('low', 'moderate', 'high', 'very-high', '')),
+    risk_score INTEGER
         CHECK (risk_score >= 0),
     obstetric_risk VARCHAR(10) NOT NULL DEFAULT ''
         CHECK (obstetric_risk IN ('low', 'moderate', 'high', '')),
@@ -298,9 +298,9 @@ COMMENT ON TABLE prenatal_assessment.grade IS
 COMMENT ON COLUMN prenatal_assessment.grade.assessment_id IS
     'Foreign key to the parent assessment (unique, enforcing 1:1).';
 COMMENT ON COLUMN prenatal_assessment.grade.risk_level IS
-    'Overall prenatal risk level: low, moderate, or high.';
+    'Overall prenatal risk level: low, moderate, high, or very-high. Empty while an answer it needs is missing.';
 COMMENT ON COLUMN prenatal_assessment.grade.risk_score IS
-    'Aggregate risk score across all domains.';
+    'Aggregate risk score across all domains. Null while an answer it needs is missing.';
 COMMENT ON COLUMN prenatal_assessment.grade.obstetric_risk IS
     'Risk level from obstetric history: low, moderate, high, or empty.';
 COMMENT ON COLUMN prenatal_assessment.grade.medical_risk IS

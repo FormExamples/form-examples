@@ -16,7 +16,7 @@ export interface DashboardRow {
   id: string;
   patientName: string;
   assessedDate: string;
-  ecogGrade: ECOGGrade;
+  ecogGrade: ECOGGrade | null;
   cancerType: string;
   overallStage: string;
   responseAssessment: string;
@@ -297,13 +297,36 @@ function ecog4(): AssessmentData {
   return d;
 }
 
+/** ECOG not recorded yet: the other findings do not set a grade. */
+function notGraded(): AssessmentData {
+  const d = ecog1();
+  d.demographics = {
+    ...d.demographics,
+    firstName: 'Tomasz',
+    lastName: 'Nowak',
+    ecogPerformanceStatus: ''
+  };
+  return d;
+}
+
 /** The sample assessments, keyed by stable id (used to seed the wizard). */
 export const sampleAssessments: SampleAssessment[] = [
   { id: 'OA-2026-0001', patientName: 'Smith, Eleanor', assessedDate: '2026-06-10', data: ecog0() },
   { id: 'OA-2026-0002', patientName: 'Patel, Rajesh', assessedDate: '2026-06-12', data: ecog1() },
   { id: 'OA-2026-0003', patientName: 'Jones, Margaret', assessedDate: '2026-06-15', data: ecog2() },
   { id: 'OA-2026-0004', patientName: 'Williams, David', assessedDate: '2026-06-18', data: ecog3() },
-  { id: 'OA-2026-0005', patientName: 'Evans, Catherine', assessedDate: '2026-06-20', data: ecog4() }
+  {
+    id: 'OA-2026-0005',
+    patientName: 'Evans, Catherine',
+    assessedDate: '2026-06-20',
+    data: ecog4()
+  },
+  {
+    id: 'OA-2026-0006',
+    patientName: 'Nowak, Tomasz',
+    assessedDate: '2026-06-22',
+    data: notGraded()
+  }
 ];
 
 /** Dashboard rows derived by running the shared engine over each sample. */

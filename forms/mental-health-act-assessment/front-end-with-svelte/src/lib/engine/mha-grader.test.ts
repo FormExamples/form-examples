@@ -83,7 +83,7 @@ describe('Mental Health Act classification / validation engine', () => {
     expect(sectionToClass('3')).toBe('section-3');
     expect(sectionToClass('136')).toBe('section-136');
     expect(sectionToClass('none')).toBe('none');
-    expect(sectionToClass('')).toBe('none');
+    expect(sectionToClass('')).toBe('');
   });
 
   it('classifies a fully-documented Section 2 as valid and urgent', () => {
@@ -142,10 +142,44 @@ describe('Mental Health Act classification / validation engine', () => {
     d.recommendation.recommendedSection = 'none';
     expect(gradeMentalHealthActAssessment(d).completenessStatus).toBe('incomplete');
     d.recommendation.outcome = 'informal-admission';
+    d.risk.riskImminence = 'low';
     const r = gradeMentalHealthActAssessment(d);
     expect(r.recommendedSectionClass).toBe('none');
     expect(r.completenessStatus).toBe('valid');
     expect(r.urgencyClass).toBe('routine');
+  });
+
+  it('gives no section class or urgency until they are recorded', () => {
+    const r = gradeMentalHealthActAssessment(createDefaultAssessment());
+    expect(r.recommendedSectionClass).toBe('');
+    expect(r.completenessStatus).toBe('incomplete');
+    expect(r.urgencyClass).toBe('');
+    const flag = r.flaggedIssues.find((f) => f.id === 'F-INCOMPLETE-002');
+    expect(flag?.description).toContain('recommended section, risk imminence');
+  });
+
+  it('withholds a routine urgency while the risk imminence is unanswered', () => {
+    const d = createDefaultAssessment();
+    d.recommendation.recommendedSection = 'none';
+    d.recommendation.outcome = 'community';
+    expect(gradeMentalHealthActAssessment(d).urgencyClass).toBe('');
+  });
+
+  it('marks an urgent class provisional while the risk imminence is unanswered', () => {
+    const d = createValidSection2();
+    d.risk.riskImminence = '';
+    const r = gradeMentalHealthActAssessment(d);
+    expect(r.urgencyClass).toBe('urgent');
+    expect(r.provisional).toBe(true);
+  });
+
+  it('does not ask for the risk imminence when an emergency power is recorded', () => {
+    const d = createDefaultAssessment();
+    d.recommendation.recommendedSection = '4';
+    const r = gradeMentalHealthActAssessment(d);
+    expect(r.urgencyClass).toBe('emergency');
+    expect(r.provisional).toBe(false);
+    expect(r.flaggedIssues.some((f) => f.id === 'F-INCOMPLETE-002')).toBe(false);
   });
 
   it('requires no signatories for the none class', () => {

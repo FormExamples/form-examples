@@ -22,9 +22,9 @@ pub struct Model {
     /// Risk category.
     pub risk_category: String,
     /// Ten year risk percent.
-    pub ten_year_risk_percent: f64,
+    pub ten_year_risk_percent: Option<f64>,
     /// Thirty year risk percent.
-    pub thirty_year_risk_percent: f64,
+    pub thirty_year_risk_percent: Option<f64>,
     /// Risk category override.
     pub risk_category_override: Option<String>,
     /// Override reason.

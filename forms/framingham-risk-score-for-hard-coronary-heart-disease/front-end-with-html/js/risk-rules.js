@@ -3,7 +3,7 @@ import { calculateBmi, convertMmolToMg, isSmoker } from './types.js';
 // Framingham Risk Score — declarative risk rules.
 //
 // Vanilla-JS port of `src/lib/engine/risk-rules.ts`. Each rule has an
-// `evaluate(data, riskPct)` predicate; the grader fires every rule whose
+// `evaluate(data, risk)` predicate; the grader fires every rule whose
 // predicate returns true. Pure — no side effects.
 
   
@@ -42,7 +42,7 @@ import { calculateBmi, convertMmolToMg, isSmoker } from './types.js';
         category: 'Overall Risk',
         description: '10-year CHD risk >= 20% (high risk)',
         riskLevel: 'high',
-        evaluate: (_d, riskPct) => riskPct >= 20.0
+        evaluate: (_d, risk) => risk.riskCategory === 'high'
       },
       {
         id: 'FRS-002',
@@ -92,7 +92,8 @@ import { calculateBmi, convertMmolToMg, isSmoker } from './types.js';
         category: 'Overall Risk',
         description: '10-year CHD risk 10-19.9% (intermediate risk)',
         riskLevel: 'medium',
-        evaluate: (_d, riskPct) => riskPct >= 10.0 && riskPct < 20.0
+        // Not while provisional: the finished score could still be 20% or more.
+        evaluate: (_d, risk) => risk.riskCategory === 'intermediate' && !risk.provisional
       },
       {
         id: 'FRS-007',
@@ -201,7 +202,7 @@ import { calculateBmi, convertMmolToMg, isSmoker } from './types.js';
           d.bloodPressure.systolicBp < 120.0 &&
           d.bloodPressure.diastolicBp != null &&
           d.bloodPressure.diastolicBp < 80.0 &&
-          d.bloodPressure.onBpTreatment !== 'yes'
+          d.bloodPressure.onBpTreatment === 'no'
       },
       {
         id: 'FRS-019',

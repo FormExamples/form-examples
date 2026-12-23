@@ -66,7 +66,7 @@ const stageLabels = {
   'G3b': 'G3b — Moderately to severely decreased',
   'G4': 'G4 — Severely decreased',
   'G5': 'G5 — Kidney failure',
-  'unknown': 'Unknown'
+  'unknown': 'Incomplete'
 };
 
 // ----------------------------------------------------------------------
@@ -96,7 +96,7 @@ function stageClass(stage) {
 }
 
 function stageLabel(stage) {
-  return stageLabels[stage] || 'N/A';
+  return stageLabels[stage] || 'Incomplete';
 }
 
 function settingLabel(setting) {

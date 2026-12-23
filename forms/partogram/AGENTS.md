@@ -41,7 +41,7 @@ flag tables, and [`spec/index.md`](./spec/index.md) for the living domain spec.
     elapsedHours: number | null;            // since active phase began at 4 cm
     alertLineExpectedCm: number | null;     // 4 + elapsedHours
     actionLineExpectedCm: number | null;    // elapsedHours (= 4 + (t - 4))
-    progressClassification: 'normal' | 'alertLineCrossed' | 'actionLineCrossed';
+    progressClassification: 'normal' | 'alertLineCrossed' | 'actionLineCrossed' | '';
     firedLines: FiredLine[];                // which reference lines are crossed
     flaggedIssues: FlaggedIssue[];
   }
@@ -61,7 +61,7 @@ flag tables, and [`spec/index.md`](./spec/index.md) for the living domain spec.
 
   A point is "right of" a line when its dilatation is **less** than the line's
   expected dilatation for the elapsed time. With no dilatation observation the
-  classification is `normal` and an incomplete-observation flag is raised.
+  classification is `''` (shown as "Incomplete") and an incomplete flag is raised.
 - **Engine files:** `types.ts`, `utils.ts`, `partogram-rules.ts`,
   `partogram-grader.ts`, `flagged-issues.ts`.
 - **Tests:** `partogram-grader.test.ts`, `partogram-rules.test.ts` — cover the

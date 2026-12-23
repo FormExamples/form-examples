@@ -26,7 +26,7 @@ Status: **not implemented**. Added from the
 | HTML engines, by personas | 79.7% | 32 of 378 |
 | Svelte engines, by Vitest | 90.2% | 69 of 379 |
 | Axum crates | 46.9% and 43.0% (two sampled) | not measured |
-| Mutation score, HTML engines | 52.6% | 2 of 356 |
+| Mutation score, HTML engines | 57.5% on 2026-12-23 (52.6% at the audit) | 2 of 356 at the audit |
 
 ## Verification
 

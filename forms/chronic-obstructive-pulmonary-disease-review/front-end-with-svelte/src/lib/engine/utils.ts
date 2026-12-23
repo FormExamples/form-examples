@@ -32,7 +32,7 @@ export function goldGradeLabel(grade: GoldGrade): string {
 
 /** Short GOLD grade label for badges / dashboards. */
 export function goldGradeShort(grade: GoldGrade): string {
-  return grade === null || grade === undefined ? 'N/A' : `GOLD ${grade}`;
+  return grade === null || grade === undefined ? 'Incomplete' : `GOLD ${grade}`;
 }
 
 /** Lily-token colour utility classes for the GOLD-grade badge. */
@@ -64,13 +64,20 @@ export function abeGroupLabel(group: AbeGroup): string {
     case 'E':
       return 'Group E — high exacerbation risk';
     default:
-      return 'ABE group not assigned';
+      return 'ABE group incomplete';
   }
+}
+
+/** ABE group as shown, marked "at least" while missing exacerbation counts could raise it. */
+export function abeGroupDisplay(result: { abeGroup: AbeGroup; abeProvisional: boolean }): string {
+  return result.abeProvisional
+    ? `At least group ${result.abeGroup} — exacerbation counts not complete`
+    : abeGroupLabel(result.abeGroup);
 }
 
 /** Short ABE label for badges / dashboards. */
 export function abeGroupShort(group: AbeGroup): string {
-  return group ? `Group ${group}` : 'N/A';
+  return group ? `Group ${group}` : 'Incomplete';
 }
 
 /** Lily-token colour utility classes for the ABE-group badge. */
@@ -131,12 +138,13 @@ export function axisLabel(axis: Axis): string {
     case 'low':
       return 'Low';
     default:
-      return '';
+      return 'Incomplete';
   }
 }
 
 /** Lily-token colour utility classes for an axis badge. */
 export function axisColor(axis: Axis): string {
+  if (axis === '') return 'bg-base-300 text-base-content border-base-300';
   return axis === 'high'
     ? 'bg-error text-error-content border-error'
     : 'bg-success text-success-content border-success';

@@ -4,6 +4,8 @@
 // dysphagia, missed national screening, mental-capacity concerns,
 // significant behavioural risk, and required reasonable adjustments.
 
+import { ldRules } from './rules.js';
+
 /**
  * @typedef {import('./types.js').AssessmentData} AssessmentData
  * @typedef {import('./types.js').AdditionalFlag} AdditionalFlag
@@ -27,7 +29,7 @@ function detectAdditionalFlags(data) {
         id: 'FLAG-EPI-001',
         category: 'Medical Review',
         message: `Frequent seizures (${data.medicalReview.seizuresPerMonth}/month) — review epilepsy management urgently.`,
-        priority: 'urgent'
+        priority: 'critical'
       });
     } else {
       flags.push({
@@ -281,8 +283,21 @@ function detectAdditionalFlags(data) {
     });
   }
 
-  // Sort: urgent > high > medium > low
-  const priorityOrder = { urgent: 0, high: 1, medium: 2, low: 3 };
+  // ─── Completeness ─────────────────────────────────────────
+  const missing = ldRules
+    .filter((rule) => rule.evaluate(data) === 0)
+    .map((rule) => rule.description.toLowerCase());
+  if (missing.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Completeness',
+      message: `Assessment incomplete - not answered: ${missing.join(', ')}`,
+      priority: 'low'
+    });
+  }
+
+  // Sort: critical > high > medium > low
+  const priorityOrder = { critical: 0, high: 1, medium: 2, low: 3 };
   flags.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
 
   return flags;

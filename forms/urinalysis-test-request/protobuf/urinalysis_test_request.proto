@@ -91,8 +91,9 @@ message UrinalysisTestRequest {
   bool pregnant = 29;  // BOOLEAN
   bool catheterised = 30;  // BOOLEAN
   bool current_antibiotics = 31;  // BOOLEAN
-  UrinalysisTestRequestUrgencyEnum urgency = 32;  // VARCHAR(15)
-  string supervising_consultant = 33;  // VARCHAR(255) — max 255 chars
-  string requester_contact = 34;  // VARCHAR(255) — max 255 chars
-  string notes = 35;  // VARCHAR(1000) — max 1000 chars
+  bool screen_complete = 32;  // BOOLEAN
+  UrinalysisTestRequestUrgencyEnum urgency = 33;  // VARCHAR(15)
+  string supervising_consultant = 34;  // VARCHAR(255) — max 255 chars
+  string requester_contact = 35;  // VARCHAR(255) — max 255 chars
+  string notes = 36;  // VARCHAR(1000) — max 1000 chars
 }

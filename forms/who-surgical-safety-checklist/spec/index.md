@@ -25,7 +25,37 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 
 ## 3. Scoring system
 
-See [`index.md`](../index.md) for the scoring instrument, ranges, and categories applicable to this form.
+This checklist has no score. It has a status and a list of safety flags.
+
+### Status
+
+- **Abandoned** when a reason for abandoning the case is recorded.
+- Otherwise the phases count in order. A phase is complete when its confirmations are
+  answered, its coordinator is named, and its sign-off time is recorded. All three
+  complete is **completed**, the first two **time-out-complete**, and only the first
+  **sign-in-complete**. Anything else is **not-started**.
+- A phase signed off before an earlier one does not move the status on, so that a missed
+  phase is not hidden. The report still marks each complete phase.
+- `sign-out-complete` is allowed in `sql/` but is not worked out: after Sign Out, the
+  three phases are complete and the status is **completed**.
+- The free-text and numeric prompts (Time Out items 4-7 and 9, Sign Out items 4 and 5)
+  may be blank.
+
+### Safety flags
+
+[`index.md`](../index.md) "Safety flags" gives each flag's ID, priority, and trigger. Both
+front ends give the same IDs, priorities, categories, and text, with high before medium.
+
+- **Started.** The confirmations can only be answered "yes" (or "not applicable"), so a
+  blank is the only sign that one was missed. A phase counts as started when one of its
+  items is answered, its sign-off time is recorded, or a later phase has started. An
+  untouched checklist therefore has no flags, and a phase that was skipped has all of its
+  own.
+- **Site not marked** applies to the left and the right only. A bilateral or midline
+  procedure does not need the flag.
+- **Known allergy** is high: it must be acted on before the antibiotic and the
+  anaesthetic are given. Without detail, the message says so.
+- Text that is only spaces counts as blank.
 
 ## 4. Inputs and outputs
 

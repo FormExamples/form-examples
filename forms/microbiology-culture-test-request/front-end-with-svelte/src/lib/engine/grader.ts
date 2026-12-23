@@ -11,6 +11,7 @@ import { scorePreanalytical } from './preanalytical-rules';
 import { scoreCompleteness } from './completeness-rules';
 import { scoreTriage } from './triage-rules';
 import { detectFlags } from './flagged-issues';
+import { screenBand, unansweredFlag, unansweredQuestions } from './unanswered';
 
 /**
  * Pure four-axis vetting engine for a microbiology culture request.
@@ -42,7 +43,9 @@ export function calculateGrade(data: MicrobiologyRequest): GradingResult {
 
   // Axis B — pre-analytical / specimen safety.
   const preanalytical = scorePreanalytical(data);
-  firedRules.push(...preanalytical.firedRules);
+  const missing = unansweredQuestions(data);
+  const screen = screenBand(preanalytical.band, preanalytical.firedRules, missing);
+  firedRules.push(...screen.firedRules);
 
   // Axis C — completeness.
   const completeness = scoreCompleteness(data);
@@ -52,14 +55,21 @@ export function calculateGrade(data: MicrobiologyRequest): GradingResult {
   const triage = scoreTriage(data);
   firedRules.push(...triage.firedRules);
 
-  const recommendation = deriveRecommendation(appr.band, preanalytical.band, completeness.percent);
+  const derived = deriveRecommendation(appr.band, screen.band, completeness.percent);
+  // An unanswered question is the referrer's to answer, so nothing open is accepted.
+  const open = screen.band === '' && missing.length > 0;
+  const unscored = appr.band === '';
+  const recommendation =
+    derived === 'accept' && (open || screen.provisional || unscored) ? 'query-referrer' : derived;
 
   const flags = detectFlags(data);
+  if (missing.length > 0) flags.push(unansweredFlag(missing));
 
   return {
     appropriatenessScore: appr.score,
     appropriatenessBand: appr.band,
-    preanalyticalBand: preanalytical.band,
+    preanalyticalBand: screen.band,
+    provisional: screen.provisional,
     completenessPercent: completeness.percent,
     triageTier: triage.tier,
     targetTimeframe: triage.targetTimeframe,

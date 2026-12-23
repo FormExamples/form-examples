@@ -1,0 +1,2 @@
+ALTER TABLE "nursing_care_plan_grade_flags" DROP CONSTRAINT IF EXISTS "nursing_care_plan_grade_flags_category_check";
+ALTER TABLE "nursing_care_plan_grade_flags" ADD CONSTRAINT "nursing_care_plan_grade_flags_category_check" CHECK (category IN ( 'risk-without-intervention', 'high-risk-not-actioned', 'missing-evaluation', 'unmet-goal-overdue', 'no-review-date', 'incomplete-problem', 'other', '' )) NOT VALID;

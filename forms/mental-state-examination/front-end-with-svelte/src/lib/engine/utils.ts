@@ -48,8 +48,13 @@ export function riskLevelLabel(level: RiskLevel): string {
     case 'high':
       return 'High';
     default:
-      return '';
+      return 'Incomplete';
   }
+}
+
+/** Risk level for display; "At least" while an unanswered question could raise it. */
+export function riskLevelDisplay(result: { riskLevel: RiskLevel; provisional: boolean }): string {
+  return `${result.provisional ? 'At least ' : ''}${riskLevelLabel(result.riskLevel)}`;
 }
 
 /**

@@ -1,5 +1,7 @@
 import type { PatientReportedOutcomeMeasures } from '#lib/engine/types.js';
 import { computeAllScores } from '#lib/engine/composite.js';
+import { mjoaBandLabel } from '#lib/engine/mjoa-rules.js';
+import { ndiBandLabel } from '#lib/engine/ndi-rules.js';
 import { createDefaultAssessment } from '#lib/stores/assessment.svelte.js';
 
 /** A sample visit: an identifier and the full battery the engine scores. */
@@ -20,8 +22,9 @@ export interface DashboardRow {
   sf36Mcs: number | null;
   ndiPercentage: number | null;
   ndiBand: string;
+  ndiBandLabel: string;
   mjoaTotal: number | null;
-  mjoaBand: string;
+  mjoaBandLabel: string;
   eq5dIndex: number | null;
 }
 
@@ -222,8 +225,9 @@ export const sampleVisitRows: DashboardRow[] = sampleVisits.map((s) => {
     sf36Mcs: result.sf36.mcsApprox,
     ndiPercentage: result.ndi.percentageScore,
     ndiBand: result.ndi.band,
+    ndiBandLabel: ndiBandLabel(result.ndi),
     mjoaTotal: result.mjoa.totalScore,
-    mjoaBand: result.mjoa.band,
+    mjoaBandLabel: mjoaBandLabel(result.mjoa),
     eq5dIndex: result.eq5d.ukIndexValue
   };
 });

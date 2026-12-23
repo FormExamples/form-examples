@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { calculateGrade } from './grader';
+import { createDefaultRequest } from './defaults';
 import { detectFlags } from './flagged-issues';
 import type { CtScanRequest } from './types';
 
@@ -40,7 +41,8 @@ function createRoutineRequest(): CtScanRequest {
       previousContrastReaction: 'none',
       metformin: false,
       diabetes: false,
-      renalImpairment: false
+      renalImpairment: false,
+      screenComplete: true
     },
     radiation: {
       pregnancyStatus: 'not-applicable',
@@ -193,5 +195,28 @@ describe('CT scan request flag detection', () => {
   it('returns no flags for a complete routine appropriate request', () => {
     const flags = detectFlags(createRoutineRequest());
     expect(flags).toHaveLength(0);
+  });
+});
+
+describe('unanswered questions', () => {
+  it('withholds the contrast-safety band from a blank request', () => {
+    const g = calculateGrade(createDefaultRequest());
+    expect(g.contrastSafetyBand).toBe('');
+    expect(g.provisional).toBe(false);
+    expect(g.recommendation).not.toBe('accept');
+    expect(g.firedRules.some((r) => r.ruleId === 'R-SAFETY-CONTRAST-INCOMPLETE')).toBe(true);
+    expect(g.firedRules.some((r) => r.ruleId === 'R-SAFETY-CONTRAST-OK')).toBe(false);
+    expect(g.appropriatenessScore).toBeNull();
+    expect(g.appropriatenessBand).toBe('');
+    expect(g.flags.some((f) => f.flagId === 'F-UNANSWERED-001')).toBe(true);
+  });
+
+  it('shows a raised band at once, marked provisional', () => {
+    const r = createDefaultRequest();
+    r.contrast.contrastRequired = 'iv-iodinated';
+    r.contrast.egfr = 38;
+    const g = calculateGrade(r);
+    expect(g.contrastSafetyBand).toBe('caution');
+    expect(g.provisional).toBe(true);
   });
 });

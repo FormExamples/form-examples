@@ -278,15 +278,15 @@ CREATE TABLE psychology_assessment.grade (
     depression_score INTEGER
         CHECK (depression_score IS NULL OR (depression_score >= 0 AND depression_score <= 42)),
     depression_severity VARCHAR(20) NOT NULL DEFAULT ''
-        CHECK (depression_severity IN ('normal', 'mild', 'moderate', 'severe', 'extremely_severe', '')),
+        CHECK (depression_severity IN ('normal', 'mild', 'moderate', 'severe', 'extremely-severe', '')),
     anxiety_score INTEGER
         CHECK (anxiety_score IS NULL OR (anxiety_score >= 0 AND anxiety_score <= 42)),
     anxiety_severity VARCHAR(20) NOT NULL DEFAULT ''
-        CHECK (anxiety_severity IN ('normal', 'mild', 'moderate', 'severe', 'extremely_severe', '')),
+        CHECK (anxiety_severity IN ('normal', 'mild', 'moderate', 'severe', 'extremely-severe', '')),
     stress_score INTEGER
         CHECK (stress_score IS NULL OR (stress_score >= 0 AND stress_score <= 42)),
     stress_severity VARCHAR(20) NOT NULL DEFAULT ''
-        CHECK (stress_severity IN ('normal', 'mild', 'moderate', 'severe', 'extremely_severe', '')),
+        CHECK (stress_severity IN ('normal', 'mild', 'moderate', 'severe', 'extremely-severe', '')),
     graded_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
@@ -302,15 +302,15 @@ COMMENT ON COLUMN psychology_assessment.grade.assessment_id IS
 COMMENT ON COLUMN psychology_assessment.grade.depression_score IS
     'Depression subscale score, 0-42 (raw 0-21 doubled). NULL if incomplete.';
 COMMENT ON COLUMN psychology_assessment.grade.depression_severity IS
-    'Depression severity category: normal, mild, moderate, severe, or extremely_severe.';
+    'Depression severity category: normal, mild, moderate, severe, or extremely-severe.';
 COMMENT ON COLUMN psychology_assessment.grade.anxiety_score IS
     'Anxiety subscale score, 0-42 (raw 0-21 doubled). NULL if incomplete.';
 COMMENT ON COLUMN psychology_assessment.grade.anxiety_severity IS
-    'Anxiety severity category: normal, mild, moderate, severe, or extremely_severe.';
+    'Anxiety severity category: normal, mild, moderate, severe, or extremely-severe.';
 COMMENT ON COLUMN psychology_assessment.grade.stress_score IS
     'Stress subscale score, 0-42 (raw 0-21 doubled). NULL if incomplete.';
 COMMENT ON COLUMN psychology_assessment.grade.stress_severity IS
-    'Stress severity category: normal, mild, moderate, severe, or extremely_severe.';
+    'Stress severity category: normal, mild, moderate, severe, or extremely-severe.';
 COMMENT ON COLUMN psychology_assessment.grade.graded_at IS
     'Timestamp when the DASS-21 grading was computed.';
 

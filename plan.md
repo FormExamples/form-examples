@@ -32,14 +32,22 @@ starts after the parity gate, so that new tests do not pin a wrong result. S4 ca
 run at any time; its settings changes need the maintainer. The rest of Phase 15
 (P1-03 onwards) follows S1 and S2.
 
+### Status, 2026-12-23
+
+S1, S2 and most of S4 are done, with the clinical findings A16 to A19. S3 has not
+started. No clinician has checked the corrected scores: see
+[`docs/clinical-review.md`](docs/clinical-review.md).
+
 ### Decisions for the maintainer
+
+The recommended option was taken for each, and can still be changed.
 
 1. **REBA in `ergonomic-assessment`**: implement the published tables, or rename the
    score. Recommended: implement the tables.
 2. **`urgent`**: map to `high` everywhere, or add the level to every schema.
-   Recommended: map to `high`, as `diabetes-assessment` did.
+   Done as `critical` where the form's SQL lists it, otherwise `high`.
 3. **Rust engines**: only 7 crates have one. Drop the claim that all do, or build
-   the rest. Recommended: drop the claim.
+   the rest. Done: the claim is dropped, and a test compares each of the 7.
 
 ## Round 2 (2026-08-26) — gate truth, CI completeness, professionalization
 

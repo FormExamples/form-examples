@@ -44,5 +44,5 @@ JSON-API back-end — plus `CHANGELOG.md` and `examples/`.
   value.
 - The optional `chaDsVascScore` context field lets the summary present bleeding
   risk alongside stroke risk, mirroring how the score is used in practice.
-- A missing numeric input scores 0 for its criterion and raises a
-  data-completeness flag — the score can understate risk.
+- Unanswered criteria count 0 in `minimumScore`; the total and a low band are
+  withheld until all nine are answered.

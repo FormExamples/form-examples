@@ -72,8 +72,7 @@
     {isNew ? 'New heart health check' : `Heart health check ${id}`}
   </h1>
   <p class="mt-1 text-sm text-base-content/70">
-    Complete the ten sections; the 10-year CVD risk, heart age, and risk category are computed on
-    submit.
+    Complete the ten sections; the report lists findings, flags, and any QRISK3 inputs still needed.
   </p>
   <Progress label="Check sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
   <StepList label="Check sections" current={TOTAL_STEPS}>

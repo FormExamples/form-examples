@@ -6,7 +6,9 @@ Respiratory evaluation using the MRC (Medical Research Council) Dyspnoea Scale w
 
 - **Instrument**: MRC Dyspnoea Scale
 - **Range**: 1-5
-- **Categories**: 1 = Breathless only with strenuous exercise, 2 = Short of breath hurrying, 3 = Walks slower than peers, 4 = Stops after 100m, 5 = Too breathless to leave house
+- **Grade**: the published statement the patient chose. Nothing else changes it
+- **Categories**: 1 = not troubled by breathlessness except on strenuous exercise, 2 = short of breath when hurrying on the level or walking up a slight hill, 3 = walks slower than people of the same age on the level, or has to stop for breath at own pace, 4 = stops for breath after about 100 m or a few minutes on the level, 5 = too breathless to leave the house, or breathless when dressing or undressing
+- **Second instrument**: STOP-Bang sleep apnoea screen, 0-8 (0-2 low, 3-4 intermediate, 5-8 high risk)
 
 ## Steps
 
@@ -27,7 +29,7 @@ Respiratory evaluation using the MRC (Medical Research Council) Dyspnoea Scale w
 
 ```
 respirology-assessment/
-  front-end-with-svelte/
+  front-end-with-html/
   front-end-with-svelte/
   back-end-with-axum/
 ```

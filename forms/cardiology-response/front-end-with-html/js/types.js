@@ -118,7 +118,7 @@ function hasCriticalFinding(r) {
   return r.criticalResult === true;
 }
 
-/** Whether any structured cardiac finding is present. */
+/** Whether any structured cardiac finding is present, including an LVEF below 50 %. */
 function hasAnyCardiacFinding(r) {
   return (
     r.ischaemiaOrCad ||
@@ -126,7 +126,20 @@ function hasAnyCardiacFinding(r) {
     r.reducedEjectionFraction ||
     r.significantValveDisease ||
     r.structuralAbnormality ||
-    r.uncontrolledHypertension
+    r.uncontrolledHypertension ||
+    (r.lvEjectionFractionPercent !== null && r.lvEjectionFractionPercent < 50)
+  );
+}
+
+/** Whether the diagnosis category is a cardiac one. */
+function hasCardiacDiagnosis(r) {
+  return (
+    r.primaryDiagnosisCategory === 'coronary-artery-disease' ||
+    r.primaryDiagnosisCategory === 'heart-failure' ||
+    r.primaryDiagnosisCategory === 'arrhythmia' ||
+    r.primaryDiagnosisCategory === 'valve-disease' ||
+    r.primaryDiagnosisCategory === 'hypertension' ||
+    r.primaryDiagnosisCategory === 'cardiomyopathy'
   );
 }
 
@@ -149,7 +162,7 @@ function responseClassificationLabel(value) {
     case 'cardiac-condition': return 'Cardiac condition';
     case 'critical': return 'Critical';
     case 'inconclusive': return 'Inconclusive';
-    default: return 'Not graded';
+    default: return 'Incomplete';
   }
 }
 
@@ -160,7 +173,7 @@ function severityLabel(value) {
     case 'minor': return 'Minor';
     case 'moderate': return 'Moderate';
     case 'major': return 'Major';
-    default: return 'Not graded';
+    default: return 'Incomplete';
   }
 }
 
@@ -171,7 +184,7 @@ function followUpUrgencyLabel(value) {
     case 'recommended': return 'Recommended';
     case 'urgent': return 'Urgent';
     case 'critical-alert': return 'Critical alert';
-    default: return 'Not graded';
+    default: return 'Incomplete';
   }
 }
 
@@ -222,8 +235,8 @@ function recommendationLabel(value) {
     case 'further-investigation': return 'Further investigation';
     case 'specialist-management': return 'Specialist management';
     case 'urgent-review': return 'Urgent review';
-    default: return 'Not graded';
+    default: return 'Incomplete';
   }
 }
 
-export { emptyResponse, flatten, hasCriticalFinding, hasAnyCardiacFinding, hasReducedEjectionFraction, responseClassificationLabel, severityLabel, followUpUrgencyLabel, consultationTypeLabel, responseStatusLabel, primaryDiagnosisCategoryLabel, recommendationLabel };
+export { emptyResponse, flatten, hasCriticalFinding, hasAnyCardiacFinding, hasCardiacDiagnosis, hasReducedEjectionFraction, responseClassificationLabel, severityLabel, followUpUrgencyLabel, consultationTypeLabel, responseStatusLabel, primaryDiagnosisCategoryLabel, recommendationLabel };

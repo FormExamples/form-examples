@@ -27,12 +27,12 @@ Generated artefacts (`xml`, `fhir`, `protobuf`, `openapi`, the Axum setup script
 ## Scoring system
 
 - **Instrument**: ESAS-r (10 symptoms scored 0-10)
-- **Range**: Total 0-100
+- **Range**: Total 0-90 (nine named symptoms)
 - **Categories**:
   - None (0-10)
   - Mild (11-30)
   - Moderate (31-60)
-  - Severe (61-100)
+  - Severe (61-90)
 - **Individual flag**: Any symptom ≥ 7
 - **Engine files**: `types.ts`, `esas-grader.ts`, `rules.ts`, `flagged-issues.ts`, `utils.ts`
 - **Test file**: `esas-grader.test.ts`

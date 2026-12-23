@@ -39,19 +39,28 @@ export function calculateAge(dob: string): number | null {
 }
 
 /** Friendly label for a Braden risk level. */
-export function riskLevelLabel(level: RiskLevel): string {
+export function riskLevelLabel(level: RiskLevel, provisional = false): string {
+  const prefix = provisional ? 'At least ' : '';
   switch (level) {
     case 'very-high-risk':
       return 'Very High Risk';
     case 'high-risk':
-      return 'High Risk';
+      return `${prefix}High Risk`;
     case 'moderate-risk':
-      return 'Moderate Risk';
+      return `${prefix}Moderate Risk`;
     case 'mild-risk':
-      return 'Mild Risk';
+      return `${prefix}Mild Risk`;
     case 'no-risk':
       return 'No Risk';
+    default:
+      return 'Incomplete';
   }
+}
+
+/** The Braden total as text; a maximum while subscales are missing. */
+export function bradenScoreText(bradenScore: number | null, bradenHighestPossible: number): string {
+  if (bradenScore !== null) return `${bradenScore} / 23`;
+  return bradenHighestPossible < 23 ? `At most ${bradenHighestPossible} / 23` : 'Incomplete';
 }
 
 /** Lily token colour classes for a Braden risk level. */
@@ -67,6 +76,8 @@ export function riskLevelColor(level: RiskLevel): string {
       return 'bg-error text-error-content border-error';
     case 'very-high-risk':
       return 'bg-error text-error-content border-error';
+    default:
+      return 'bg-base-300 text-base-content border-base-300';
   }
 }
 
@@ -82,9 +93,9 @@ export function subscaleColor(score: number, maxScore: number): string {
 }
 
 /** Lily token colour classes for a flag priority. */
-export function priorityColor(priority: 'urgent' | 'high' | 'medium' | 'low'): string {
+export function priorityColor(priority: 'critical' | 'high' | 'medium' | 'low'): string {
   switch (priority) {
-    case 'urgent':
+    case 'critical':
       return 'bg-error text-error-content border-error';
     case 'high':
       return 'bg-error text-error-content border-error';

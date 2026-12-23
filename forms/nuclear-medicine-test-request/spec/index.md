@@ -63,6 +63,30 @@ other axes, and a high-acuity indication auto-escalates the triage tier.
 | White-cell scan | infection localization | moderate |
 | Sentinel-node | sentinel-node mapping | low |
 
+### Unanswered questions
+
+A safety question that nobody answered is not a pass. The preparation and radiation safety band depends on:
+
+- the scan type
+- pregnancy status
+- eGFR
+- "All questions asked" (`safety.screenComplete`): the clinician confirms that the breastfeeding and recent-scan questions were asked, so that an unticked box means "no"
+
+While any of these is open:
+
+- The lowest band (`ok`) is withheld: the band is `''`, shown as "Incomplete", and `R-SAFETY-INCOMPLETE`
+  names the open questions.
+- An answer that raises the band raises it at once. Below `contraindicated` it is shown as
+  "At least" and `provisional` is true, because another answer could still raise it.
+- The request is not accepted: "accept" becomes `query-referrer`, and so does "redirect".
+- The `F-UNANSWERED-001` flag (high) lists the open questions.
+
+Appropriateness is not scored until the request says what is wanted and why: the score is
+`null` and its band `''`. The triage tier `routine` on a blank request is the default queue,
+not a finding.
+
+eGFR is asked for every scan because the form applies its low-eGFR rule to every scan.
+
 ## 4. Inputs and outputs
 
 **Inputs.** A typed assessment object whose shape mirrors the SQL schema in `sql/` (9 migration files). Unanswered text and enum fields default to `''`; unanswered numeric, date, and time fields default to `null`.

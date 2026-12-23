@@ -14,7 +14,7 @@ pub struct Params {
     #[validate(range(min = -99.99, max = 99.99))]
     pub das28_score: Option<f64>,
     pub das28_method: String,
-    pub disease_activity_level: String,
+    pub disease_activity_level: Option<String>,
     pub graded_at: DateTimeWithTimeZone,
 }
 

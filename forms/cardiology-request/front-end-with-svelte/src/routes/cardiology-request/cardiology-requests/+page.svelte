@@ -145,7 +145,7 @@
     rows={rows.map((row) => ({ ...row }))}
     rowId={(row) => String(row.id)}
     bind:sort
-    emptyValue="—"
+    emptyValue="Incomplete"
     onRowActivate={open}
     messages={{ sortAnnouncement: (header, direction) => `${header} sorted ${direction}` }}
   />

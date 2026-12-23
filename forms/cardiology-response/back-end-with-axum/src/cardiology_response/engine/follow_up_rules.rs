@@ -3,12 +3,12 @@
 //! Escalation ladder (routine → recommended → urgent → critical-alert). A
 //! critical result auto-escalates to critical-alert regardless of the other
 //! axes (the safety invariant). The least-urgent band is chosen only when no
-//! rule fires.
+//! rule fires, and is withheld while the response is incomplete.
 
 use super::types::{
     CardiologyResponse, FiredRule, FollowUpUrgency, ResponseClassification, Severity,
 };
-use super::utils::has_critical_finding;
+use super::utils::{has_critical_finding, missing_for_conclusion};
 
 /// The Axis-D outcome: urgency, target timeframe, recommended action, fired rules.
 pub struct FollowUp {
@@ -103,6 +103,24 @@ pub fn grade_follow_up(
             recommended_action:
                 "Recommend further assessment or investigation to resolve the inconclusive response."
                     .to_string(),
+            fired_rules,
+        };
+    }
+
+    // Nothing abnormal is recorded, but the evidence for that conclusion is not all there.
+    if !missing_for_conclusion(r).is_empty() {
+        fired_rules.push(FiredRule {
+            rule_id: "R-FOLLOWUP-INCOMPLETE-01".to_string(),
+            axis: "follow-up".to_string(),
+            category: "incomplete-response".to_string(),
+            description:
+                "No escalation rule fired, but the response is incomplete; follow-up advice withheld."
+                    .to_string(),
+        });
+        return FollowUp {
+            follow_up_urgency: String::new(),
+            target_timeframe: String::new(),
+            recommended_action: String::new(),
             fired_rules,
         };
     }

@@ -1726,6 +1726,10 @@ components:
         bleedingDisorder:
           type: boolean
           description: Whether the patient has a known bleeding disorder.
+        screenComplete:
+          type: boolean
+          description: Every question behind the contrast and radiation safety band was asked; unticked
+            ones do not apply.
         pregnancyStatus:
           type: string
           enum:
@@ -1783,6 +1787,7 @@ components:
       - anticoagulantAgent
       - takingAntiplatelet
       - bleedingDisorder
+      - screenComplete
       - pregnancyStatus
       - urgency
       - irMeRJustification
@@ -1973,7 +1978,7 @@ components:
           description: Foreign key to the parent grade.
         ruleId:
           type: string
-          maxLength: 40
+          maxLength: 80
           description: Stable rule identifier (e.g. R-APPROP-CORONARY-01).
         axis:
           type: string

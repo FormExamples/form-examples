@@ -20,7 +20,8 @@
     indicationLabel,
     fixativeLabel,
     settingLabel,
-    clinicianRoleLabel
+    clinicianRoleLabel,
+    atLeast
   } from '#lib/engine/utils.js';
 
   const id = $derived(page.params.id ?? 'new');
@@ -108,14 +109,16 @@
           label={appropriatenessLabel(result.appropriatenessBand)}
           color={appropriatenessColor(result.appropriatenessBand)}
         />
-        <div class="mt-1 text-xs text-base-content/60">Score {result.appropriatenessScore} / 9</div>
+        <div class="mt-1 text-xs text-base-content/60">
+          Score {result.appropriatenessScore ?? '–'} / 9
+        </div>
       </div>
       <div class="rounded-xl border border-base-300 bg-base-100 p-4 text-center">
         <div class="mb-2 text-xs font-semibold uppercase text-base-content/60">
           Specimen quality
         </div>
         <Badge
-          label={specimenQualityLabel(result.specimenQualityBand)}
+          label={atLeast(specimenQualityLabel(result.specimenQualityBand), result.provisional)}
           color={specimenQualityColor(result.specimenQualityBand)}
         />
       </div>

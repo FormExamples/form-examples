@@ -1,120 +1,152 @@
 # SignaturePad
 
-Group a typed signature, an optional drawing surface and a statement of what the signer confirms.
+A headless container for capturing handwritten signatures. Declares a `role="application"` region with an accessible label and relies on the consumer to provide the actual drawing surface (canvas, SVG, or third-party library).
 
 ## What it is
 
-`SignaturePad` renders a named group. Supply `typedNameLabel` to include a native text input that works with a keyboard. You can also supply a drawing surface as a child. Your application handles drawing, storage and the decision to record a signature.
+A Svelte 5 headless component that renders `<div class="signature-pad ...">` with `role="application"` and `aria-label`. The `children` snippet is where the consumer plugs in a `<canvas>`, `<svg>`, or any drawing implementation.
 
 ## What it does
 
-- Shows the attestation first and uses it as the group's accessible description. Additional IDs in `aria-describedby` follow it in reading order, with duplicates removed.
-- Updates `bind:typedName` as the user types. Resetting the form restores the initial name. The application handles clearing its own drawing surface.
-- Shows the outcome using your words. Typing a name leaves the outcome unchanged.
+- Declares an `application` landmark so assistive tech knows complex pointer interactions occur inside.
+- Applies the accessible name via `aria-label`.
+- Forwards `...restProps` onto the `<div>`.
+- Contains no drawing logic, no pointer handlers, and no styles.
 
 ## When to use it
 
-Use it when someone can sign by typing their name or when you need to display how a signature was recorded.
+- Contract and consent workflows that collect a handwritten signature.
+- Delivery confirmations and in-person authorizations.
+- Legal or clinical documents that demand a signature rather than a checkbox.
 
 ## When not to use it
 
-Use `CheckboxInput` for a simple acknowledgement or `ImageFileInput` for uploading an existing image.
+- Simple consent checkboxes - use `CheckboxInput`.
+- Typed-name signatures - use `TextInput`.
+- Image uploads of a pre-existing signature - use `ImageFileInput`.
+- Any place where `role="application"` is not actually needed - it suppresses screen-reader browse mode and should only be used for genuine custom input widgets.
 
 ## How to use it
 
-Provide a localized group label, the statement the user is signing and a label for the name field. Give the field a `name` to include it in a form submission.
+1. Import the component.
+2. Provide a translated `label` (for example, `"Sign to accept terms"`).
+3. Place a drawing surface inside `children`.
+4. Implement all pointer/touch/stylus handling on that surface.
 
 ## Props
 
-- `label` — required accessible name for the group.
-- `attestation` — text explaining what the signer confirms.
-- `typedNameLabel` — visible label that enables the typed signature field.
-- `typedName` — bindable string, initially empty by default.
-- `name` — form field name for the typed signature.
-- `children` — optional Svelte snippet for your drawing surface and controls.
-- `outcome` — one of `signed`, `declined`, `unable`, `verbal`, `on-paper`, `pending` or `revoked`. Also exposed as `data-outcome`.
-- `outcomeLabel` — supply visible wording whenever you set an outcome.
-- `class` — additional classes for the group. Other HTML attributes pass through to the group.
+- `class` (string, optional, default `""`) - merged with the base `signature-pad` class.
+- `label` (string, required) - accessible description via `aria-label`.
+- `children` (Snippet, required) - the drawing surface.
+- `...restProps` - spread onto the `<div>`.
 
 ## Usage
 
-### Type a name
+Canvas drawing surface:
 
 ```svelte
 <script lang="ts">
   import SignaturePad from "./SignaturePad.svelte";
-  let typedName = $state("");
 </script>
 
-<form>
-  <SignaturePad
-    label="Receipt"
-    attestation="I received the parcel."
-    typedNameLabel="Your full name"
-    name="signer"
-    bind:typedName
-  />
-  <button
-    type="reset"
-    disabled={!typedName}>Clear</button
-  >
-</form>
+<SignaturePad label="Sign here">
+  <canvas
+    width="400"
+    height="200"
+  ></canvas>
+</SignaturePad>
 ```
 
-### Offer a keyboard alternative alongside a drawing surface
+SVG surface:
 
-The application supplies the canvas drawing handlers.
+```svelte
+<script lang="ts">
+  import SignaturePad from "./SignaturePad.svelte";
+  let path = $state("");
+</script>
+
+<SignaturePad label="Your signature">
+  <svg viewBox="0 0 400 200"
+    ><path
+      d={path}
+      stroke="black"
+      fill="none"
+    /></svg
+  >
+</SignaturePad>
+```
+
+With consent text context:
+
+```svelte
+<script lang="ts">
+  import SignaturePad from "./SignaturePad.svelte";
+</script>
+
+<p>I agree to the terms above.</p>
+<SignaturePad label="Sign to accept terms">
+  <canvas
+    width="500"
+    height="150"
+  ></canvas>
+</SignaturePad>
+```
+
+With custom class:
+
+```svelte
+<script lang="ts">
+  import SignaturePad from "./SignaturePad.svelte";
+</script>
+
+<SignaturePad
+  label="Signature"
+  class="boxed"
+>
+  <canvas
+    width="400"
+    height="200"
+  ></canvas>
+</SignaturePad>
+```
+
+Paired with a clear button:
 
 ```svelte
 <script lang="ts">
   import SignaturePad from "./SignaturePad.svelte";
   let canvas = $state<HTMLCanvasElement>();
   function clear() {
-    if (canvas) canvas.getContext("2d")?.clearRect(0, 0, canvas.width, canvas.height);
+    const ctx = canvas?.getContext("2d");
+    if (ctx && canvas) ctx.clearRect(0, 0, canvas.width, canvas.height);
   }
 </script>
 
-<SignaturePad
-  label="Receipt"
-  attestation="I received the parcel."
-  typedNameLabel="Or type your name"
->
+<SignaturePad label="Signature">
   <canvas
     bind:this={canvas}
-    aria-label="Draw your signature"
     width="400"
-    height="150"
+    height="200"
   ></canvas>
-  <button
-    type="button"
-    onclick={clear}>Clear drawing</button
-  >
 </SignaturePad>
-```
-
-### Show an outcome
-
-```svelte
-<script lang="ts">
-  import SignaturePad from "./SignaturePad.svelte";
-</script>
-
-<SignaturePad
-  label="Receipt"
-  outcome="on-paper"
-  outcomeLabel="Signed on paper"
-/>
+<button onclick={clear}>Clear</button>
 ```
 
 ## Accessibility
 
-The [group role](https://www.w3.org/TR/wai-aria-1.2/#group) lets screen reader users keep their usual navigation keys. Make sure the entire signing process works without drawing. Give any custom drawing controls accessible names and keyboard support.
+- `role="application"` intentionally shifts screen readers out of browse mode for custom widgets. Use it only when genuinely needed.
+- `aria-label` must be descriptive and localized.
+- Consumers should offer a fallback (for example, typing a name) for users who cannot draw.
+
+References:
+
+- WAI-ARIA `application` role: https://www.w3.org/TR/wai-aria-1.2/#application
 
 ## Related components
 
-- `CheckboxInput` for acknowledgements.
-- `TextInput` for an ordinary name field.
-- `ImageFileInput` for an uploaded image.
+- `CheckboxInput` - consent checkbox alternative.
+- `TextInput` - typed-name signature alternative.
+- `ImageFileInput` - upload a signature image.
 
 ---
 

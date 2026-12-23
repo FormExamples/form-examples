@@ -17,13 +17,14 @@ CREATE TABLE waterlow_pressure_ulcer_risk_assessment.waterlow_pressure_ulcer_ris
     age_points INT,
     continence_points INT,
     mobility_points INT,
+    nutrition_points INT,
     tissue_malnutrition_points INT,
     neurological_deficit_points INT,
     major_surgery_trauma_points INT,
     medication_points INT,
     total_score INT,
     risk_band VARCHAR(20) NOT NULL DEFAULT ''
-        CHECK (risk_band IN ('low', 'at-risk', 'high-risk', 'very-high-risk', '')),
+        CHECK (risk_band IN ('low', 'at-risk', 'high', 'very-high', '')),
 
     prevention_actions TEXT NOT NULL DEFAULT '',
 
@@ -59,6 +60,8 @@ COMMENT ON COLUMN waterlow_pressure_ulcer_risk_assessment.waterlow_pressure_ulce
     'Points contributed by the continence category.';
 COMMENT ON COLUMN waterlow_pressure_ulcer_risk_assessment.waterlow_pressure_ulcer_risk_assessment_grade.mobility_points IS
     'Points contributed by the mobility category.';
+COMMENT ON COLUMN waterlow_pressure_ulcer_risk_assessment.waterlow_pressure_ulcer_risk_assessment_grade.nutrition_points IS
+    'Points contributed by malnutrition screening.';
 COMMENT ON COLUMN waterlow_pressure_ulcer_risk_assessment.waterlow_pressure_ulcer_risk_assessment_grade.tissue_malnutrition_points IS
     'Points contributed by the tissue malnutrition special-risk group.';
 COMMENT ON COLUMN waterlow_pressure_ulcer_risk_assessment.waterlow_pressure_ulcer_risk_assessment_grade.neurological_deficit_points IS
@@ -70,7 +73,7 @@ COMMENT ON COLUMN waterlow_pressure_ulcer_risk_assessment.waterlow_pressure_ulce
 COMMENT ON COLUMN waterlow_pressure_ulcer_risk_assessment.waterlow_pressure_ulcer_risk_assessment_grade.total_score IS
     'Summed Waterlow score across all core categories and special-risk groups (higher means higher risk).';
 COMMENT ON COLUMN waterlow_pressure_ulcer_risk_assessment.waterlow_pressure_ulcer_risk_assessment_grade.risk_band IS
-    'Derived risk band: low (< 10), at-risk (10-14), high-risk (15-19), or very-high-risk (>= 20).';
+    'Derived risk band: low (< 10), at-risk (10-14), high (15-19), or very-high (>= 20). Empty while an answer it needs is missing.';
 COMMENT ON COLUMN waterlow_pressure_ulcer_risk_assessment.waterlow_pressure_ulcer_risk_assessment_grade.prevention_actions IS
     'Recommended prevention actions (support surface, repositioning, skin care) for the derived band.';
 COMMENT ON COLUMN waterlow_pressure_ulcer_risk_assessment.waterlow_pressure_ulcer_risk_assessment_grade.graded_at IS

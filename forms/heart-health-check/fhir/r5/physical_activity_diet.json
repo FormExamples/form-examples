@@ -41,18 +41,6 @@
         "coding": [
           {
             "system": "urn:form-examples:heart-health-check",
-            "code": "deleted_at",
-            "display": "Deleted At"
-          }
-        ]
-      },
-      "valueDateTime": "2026-04-09T10:00:00+00:00"
-    },
-    {
-      "code": {
-        "coding": [
-          {
-            "system": "urn:form-examples:heart-health-check",
             "code": "physical_activity_minutes_per_week",
             "display": "Physical Activity Minutes Per Week"
           }

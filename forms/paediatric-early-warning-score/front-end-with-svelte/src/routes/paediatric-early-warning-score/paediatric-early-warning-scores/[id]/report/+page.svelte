@@ -4,7 +4,8 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
-    escalationBandLabel,
+    totalLabel,
+    gradedBandLabel,
     escalationBandColor,
     priorityLabel,
     priorityColor,
@@ -131,9 +132,11 @@
     <div
       class="mb-6 rounded-xl border-2 p-6 text-center {escalationBandColor(result.escalationBand)}"
     >
-      <div class="text-3xl font-bold">Aggregate PEWS: {result.aggregateScore}</div>
+      <div class="text-3xl font-bold">
+        Aggregate PEWS: {totalLabel(result.aggregateScore, result.complete)}
+      </div>
       <div class="mt-2 text-sm font-semibold">
-        {escalationBandLabel(result.escalationBand)}{result.singleParameterTrigger
+        {gradedBandLabel(result.escalationBand, result.complete)}{result.singleParameterTrigger
           ? ' — single parameter = 3'
           : ''}
       </div>
@@ -152,10 +155,14 @@
       <p class="mt-2 text-sm text-base-content/80">{result.recommendation}</p>
       {#if !result.complete}
         <p class="mt-2 text-sm text-error">
-          Note: one or more observations (or the age band) were not recorded — the aggregate may
-          understate risk.
+          One or more observations (or the age band) were not recorded, so this is not a full score.
+          A routine band is given only for a full observation set.
         </p>
       {/if}
+      <p class="mt-2 text-sm text-base-content/70">
+        The scores and bands are this form's own, not those of the national PEWS charts. Follow
+        local policy.
+      </p>
     </div>
 
     <!-- Override triggers -->

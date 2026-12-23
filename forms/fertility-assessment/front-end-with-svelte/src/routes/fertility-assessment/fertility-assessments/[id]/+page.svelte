@@ -74,7 +74,7 @@
     {isNew ? 'New fertility assessment' : `Fertility assessment ${id}`}
   </h1>
   <p class="mt-1 text-sm text-base-content/70">
-    Complete the ten sections; the NICE CG156 concern level and score are computed on submit.
+    Complete the ten sections; the concern level and score are computed on submit.
   </p>
   <Progress label="Assessment sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
   <StepList label="Assessment sections" current={TOTAL_STEPS}>

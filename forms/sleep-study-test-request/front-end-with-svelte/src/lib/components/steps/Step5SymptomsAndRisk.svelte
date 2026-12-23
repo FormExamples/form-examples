@@ -32,4 +32,16 @@
       </label>
     </CheckboxGroup>
   </Field>
+
+  <Field label="Questions asked">
+    <CheckboxGroup label="Questions asked">
+      <label>
+        <CheckboxInput
+          label="All symptom, driving and heart-disease questions asked: anything not ticked does not apply"
+          bind:checked={sy.screenComplete}
+        />
+        All symptom, driving and heart-disease questions asked: anything not ticked does not apply
+      </label>
+    </CheckboxGroup>
+  </Field>
 </Fieldset>

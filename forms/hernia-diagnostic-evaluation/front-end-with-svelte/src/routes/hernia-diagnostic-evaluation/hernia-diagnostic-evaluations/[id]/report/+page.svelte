@@ -7,7 +7,7 @@
   import { page } from '$app/state';
   import Alert from '#lib/components/ui/Alert.svelte';
   import { Button, Panel } from '@lilydesignsystem/svelte-headless';
-  import { RECOMMENDATION_LABELS, URGENCY_LABELS } from '#lib/engine/grader.js';
+  import { recommendationDisplay, urgencyDisplay } from '#lib/engine/grader.js';
   import { titleCase } from '#lib/engine/utils.js';
   import { evaluationStore } from '#lib/stores/assessment.svelte.js';
 
@@ -76,15 +76,15 @@
 
   {#if result.finalUrgency !== result.computedUrgency}
     <Alert type="warning" class="mt-4" heading="Clinician override">
-      Computed urgency was {URGENCY_LABELS[result.computedUrgency]}; the clinician recorded
-      {URGENCY_LABELS[result.finalUrgency]}. Reason: {result.overrideReason || 'not stated'}. The
-      safety flags below are unaffected by the override.
+      Computed urgency was {urgencyDisplay(result, result.computedUrgency)}; the clinician recorded
+      {urgencyDisplay(result, result.finalUrgency)}. Reason: {result.overrideReason ||
+        'not stated'}. The safety flags below are unaffected by the override.
     </Alert>
   {/if}
 
   <Panel label="Overall result" class="mt-6">
     <p class="text-lg font-semibold">
-      {URGENCY_LABELS[result.finalUrgency]} — {RECOMMENDATION_LABELS[result.recommendation]}
+      {urgencyDisplay(result, result.finalUrgency)} — {recommendationDisplay(result.recommendation)}
     </p>
   </Panel>
 
@@ -95,15 +95,15 @@
       <dd>{titleCase(result.herniaType) || '—'}</dd>
     </div>
     <div>
-      <dt class="text-sm text-base-content/70">EHS subtype</dt>
+      <dt class="text-sm text-base-content/70">Subtype</dt>
       <dd>{titleCase(result.herniaSubtype) || '—'}</dd>
     </div>
     <div>
-      <dt class="text-sm text-base-content/70">EHS classification</dt>
+      <dt class="text-sm text-base-content/70">Classification</dt>
       <dd>{result.ehsClassification || '—'}</dd>
     </div>
     <div>
-      <dt class="text-sm text-base-content/70">EHS size grade</dt>
+      <dt class="text-sm text-base-content/70">Size grade</dt>
       <dd>{result.ehsSizeGrade || '—'}</dd>
     </div>
     <div>

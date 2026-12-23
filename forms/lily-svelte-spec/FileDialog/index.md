@@ -155,7 +155,7 @@ Bind `open` and provide dialog content as children.
 
 - Implicit `role="dialog"` from the `<dialog>` element.
 - `aria-label` names the dialog.
-- The browser keeps focus inside the native modal. Escape closes the file dialog after any open popup has closed. Focus returns to the opener.
+- Escape closes the dialog; consumers should additionally manage focus trapping and focus return.
 
 ## Related components
 

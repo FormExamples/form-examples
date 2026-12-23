@@ -81,6 +81,7 @@
         "symptomBurden": "low",
         "exacerbationRisk": "low",
         "abeGroup": "A",
+        "abeProvisional": false,
         "reviewStatus": "complete",
         "firedRules": [
           {
@@ -190,6 +191,7 @@
         "symptomBurden": "high",
         "exacerbationRisk": "low",
         "abeGroup": "B",
+        "abeProvisional": false,
         "reviewStatus": "complete",
         "firedRules": [
           {
@@ -314,6 +316,7 @@
         "symptomBurden": "high",
         "exacerbationRisk": "high",
         "abeGroup": "E",
+        "abeProvisional": false,
         "reviewStatus": "complete",
         "firedRules": [
           {
@@ -382,6 +385,150 @@
             "priority": "medium",
             "description": "MRC dyspnoea grade 4 (≥ 3) without a completed or in-progress pulmonary-rehabilitation referral",
             "suggestedAction": "Refer for pulmonary rehabilitation — it improves exercise capacity, symptoms, and quality of life."
+          }
+        ]
+      }
+    },
+    {
+      "name": "symptomatic-exacerbation-counts-missing",
+      "description": "High symptom burden, but no exacerbation counts: at least group B, and the exacerbation axis is withheld.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "gp",
+          "reviewedAt": "",
+          "reviewType": "routine-annual",
+          "patientIdentifier": "",
+          "ageBand": "60-79",
+          "sex": "male"
+        },
+        "diagnosis": {
+          "diagnosisYear": 2015,
+          "spirometryConfirmed": "yes",
+          "exposureNotes": "Current smoker"
+        },
+        "spirometry": {
+          "fev1Litres": 1.6,
+          "fev1PercentPredicted": 62,
+          "fvcLitres": 3,
+          "fev1FvcRatio": 0.53,
+          "spirometryDate": "2026-04-22"
+        },
+        "symptoms": {
+          "mrcGrade": 3,
+          "mmrcGrade": 3,
+          "catScore": 18
+        },
+        "exacerbations": {
+          "exacerbationsLast12m": null,
+          "hospitalisationsLast12m": null,
+          "lastExacerbationDate": "",
+          "rescuePackCourses": null
+        },
+        "smoking": {
+          "smokingStatus": "current",
+          "packYears": 32,
+          "cessationSupportOffered": "yes"
+        },
+        "inhaler": {
+          "inhaledTherapy": "LABA+LAMA",
+          "deviceType": "metered-dose-inhaler",
+          "inhalerTechniqueChecked": "yes",
+          "inhalerTechniqueAdequate": "yes",
+          "adherence": "partial"
+        },
+        "vaccinations": {
+          "influenzaVaccine": "up-to-date",
+          "pneumococcalVaccine": "up-to-date",
+          "covidVaccine": "due"
+        },
+        "rehab": {
+          "pulmonaryRehabStatus": "referred",
+          "oxygenUse": "none",
+          "restingSpo2": 94
+        },
+        "selfManagement": {
+          "comorbidities": "Hypertension",
+          "selfManagementPlan": "Updated with smoking-cessation goals",
+          "rescuePackSupplied": "yes",
+          "nextReviewInterval": "6-months"
+        },
+        "note": {
+          "clinicianNote": ""
+        }
+      },
+      "expected": {
+        "goldGrade": 2,
+        "symptomBurden": "high",
+        "exacerbationRisk": "",
+        "abeGroup": "B",
+        "abeProvisional": true,
+        "reviewStatus": "incomplete",
+        "firedRules": [
+          {
+            "id": "R-GOLD-GRADE-2-01",
+            "section": "gold",
+            "category": "airflow-grading",
+            "description": "GOLD 2 (moderate): post-bronchodilator FEV₁ % predicted 50 to < 80"
+          },
+          {
+            "id": "R-SYMPTOM-HIGH-01",
+            "section": "symptom",
+            "category": "symptom-axis",
+            "description": "High symptom burden: mMRC ≥ 2 or CAT ≥ 10"
+          },
+          {
+            "id": "R-EXACERBATION-UNGRADED-01",
+            "section": "exacerbation",
+            "category": "exacerbation-axis",
+            "description": "Exacerbation counts not complete — exacerbation risk cannot be assigned"
+          },
+          {
+            "id": "R-ABE-GROUP-B-PROVISIONAL-01",
+            "section": "abe",
+            "category": "abe-grouping",
+            "description": "ABE group B at least: high symptom burden, but the exacerbation counts are not complete"
+          },
+          {
+            "id": "R-COMPLETENESS-CORE-EXACERBATION-HISTORY",
+            "section": "completeness",
+            "category": "required-component",
+            "description": "Core review element missing: Exacerbation history"
+          },
+          {
+            "id": "R-COMPLETENESS-SUPPORTING-HOSPITALISATIONS",
+            "section": "completeness",
+            "category": "supporting-component",
+            "description": "Supporting review item missing: Hospitalised-exacerbation count"
+          },
+          {
+            "id": "R-COMPLETENESS-INCOMPLETE-01",
+            "section": "completeness",
+            "category": "review-status",
+            "description": "One or more core review elements missing — review is incomplete"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-SMOKING-CESSATION-001",
+            "category": "smoking-cessation",
+            "priority": "high",
+            "description": "Patient is a current smoker — the single most effective intervention in COPD is smoking cessation",
+            "suggestedAction": "Offer very-brief advice and refer to stop-smoking support with pharmacotherapy (e.g. NRT, varenicline)."
+          },
+          {
+            "id": "F-MISSING-VACCINATIONS-001",
+            "category": "missing-vaccinations",
+            "priority": "medium",
+            "description": "Vaccination(s) not up to date: COVID-19",
+            "suggestedAction": "Offer or recall the outstanding vaccination(s); record declines with the reason."
+          },
+          {
+            "id": "F-INCOMPLETE-REVIEW-001",
+            "category": "incomplete",
+            "priority": "low",
+            "description": "Core review elements missing: Exacerbation history",
+            "suggestedAction": "Complete the missing core elements, then grade the review again."
           }
         ]
       }

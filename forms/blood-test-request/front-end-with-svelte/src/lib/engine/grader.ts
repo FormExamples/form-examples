@@ -12,6 +12,7 @@ import { scorePreanalytical } from './preanalytical-rules';
 import { scoreCompleteness } from './completeness-rules';
 import { scoreTriage } from './triage-rules';
 import { detectFlags } from './flagged-issues';
+import { screenBand, unansweredFlag, unansweredQuestions } from './unanswered';
 
 /** Human-readable label for each overall recommendation. */
 export const RECOMMENDATION_LABELS: Record<Exclude<Recommendation, ''>, string> = {
@@ -61,7 +62,9 @@ export function calculateGrade(data: BloodTestRequest): GradingResult {
 
   // Axis B — pre-analytical / specimen safety.
   const pre = scorePreanalytical(data);
-  firedRules.push(...pre.firedRules);
+  const missing = unansweredQuestions(data);
+  const screen = screenBand(pre.band, pre.firedRules, missing);
+  firedRules.push(...screen.firedRules);
 
   // Axis C — completeness.
   const completeness = scoreCompleteness(data);
@@ -73,23 +76,30 @@ export function calculateGrade(data: BloodTestRequest): GradingResult {
 
   const testsSelectedCount = countSelectedPanels(data.panels);
 
-  const recommendation = deriveRecommendation(
+  const derived = deriveRecommendation(
     appr.band,
-    pre.band,
+    screen.band,
     completeness.percent,
     testsSelectedCount
   );
+  // An unanswered question is the referrer's to answer, so nothing open is accepted.
+  const open = screen.band === '' && missing.length > 0;
+  const unscored = appr.band === '';
+  const recommendation =
+    derived === 'accept' && (open || screen.provisional || unscored) ? 'query-referrer' : derived;
 
   const flags = detectFlags(data, {
     fastingViolation: pre.fastingViolation,
-    preanalyticalBand: pre.band,
+    preanalyticalBand: screen.band,
     triageTier: triage.tier
   });
+  if (missing.length > 0) flags.push(unansweredFlag(missing));
 
   return {
     appropriatenessScore: appr.score,
     appropriatenessBand: appr.band,
-    preanalyticalBand: pre.band,
+    preanalyticalBand: screen.band,
+    provisional: screen.provisional,
     fastingViolation: pre.fastingViolation,
     completenessPercent: completeness.percent,
     triageTier: triage.tier,

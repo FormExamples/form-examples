@@ -6,6 +6,9 @@
   import {
     decisionLabel,
     decisionColor,
+    decisionReason,
+    recommendedAction,
+    criterionStateLabel,
     priorityLabel,
     priorityColor,
     criterionColor,
@@ -27,6 +30,8 @@
       goto(`/ottawa-knee-rule/ottawa-knee-rules/${id}`);
     }
   });
+
+  const action = $derived(result ? recommendedAction(result.decision) : null);
 
   let pdfError = $state('');
 
@@ -115,11 +120,7 @@
     <div class="mb-6 rounded-xl border-2 p-6 text-center {decisionColor(result.decision)}">
       <div class="text-3xl font-bold">{decisionLabel(result.decision)}</div>
       <div class="mt-2 text-sm font-semibold">
-        {#if result.xrayIndicated}
-          One or more Ottawa Knee Rule criteria are present (ANY-of).
-        {:else}
-          All five Ottawa Knee Rule criteria are absent.
-        {/if}
+        {decisionReason(result.decision)}
       </div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
@@ -129,18 +130,7 @@
     <!-- Recommended action -->
     <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
       <h2 class="mb-2 text-lg font-bold text-base-content">Recommended action</h2>
-      {#if result.xrayIndicated}
-        <p class="text-sm text-base-content/80">
-          <strong>X-ray indicated.</strong> Obtain a knee radiograph series per local protocol and manage
-          findings accordingly.
-        </p>
-      {:else}
-        <p class="text-sm text-base-content/80">
-          <strong>X-ray not indicated.</strong> A knee radiograph is not required. Provide symptomatic
-          treatment, safety-netting, and follow-up advice; re-assess if symptoms fail to settle. The rule
-          assesses the need for imaging and does not exclude a fracture on its own.
-        </p>
-      {/if}
+      <p class="text-sm text-base-content/80"><strong>{action?.lead}</strong> {action?.text}</p>
     </div>
 
     <!-- Criteria -->
@@ -165,7 +155,7 @@
                     row.present
                   )}"
                 >
-                  {row.present ? 'Present' : 'Absent'}
+                  {criterionStateLabel(row.present)}
                 </span>
               </td>
             </tr>

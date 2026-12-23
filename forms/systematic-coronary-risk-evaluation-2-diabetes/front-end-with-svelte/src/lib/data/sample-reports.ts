@@ -17,14 +17,24 @@ export interface DashboardRow {
   patientName: string;
   assessedDate: string;
   riskCategory: RiskCategory;
+  tenYearRisk: number | null;
   hba1cMmolMol: number | null;
   systolicBp: number | null;
   cvdFlag: boolean;
   flagCount: number;
 }
 
-/** A low-risk assessment: well controlled, no firing rules. */
-function lowRisk(): AssessmentData {
+/** Answers "no" to every cardiovascular history question that decides eligibility. */
+const noCardiovascularHistory = {
+  previousMi: 'no',
+  previousStroke: 'no',
+  previousTia: 'no',
+  peripheralArterialDisease: 'no',
+  heartFailure: 'no'
+};
+
+/** A moderate-risk assessment at the lower end: well controlled, no findings. */
+function wellControlled(): AssessmentData {
   const d = createDefaultAssessment();
   d.patientDemographics = {
     ...d.patientDemographics,
@@ -46,6 +56,8 @@ function lowRisk(): AssessmentData {
     fastingGlucose: 6.1,
     diabetesTreatment: 'oral'
   };
+  d.cardiovascularHistory = { ...d.cardiovascularHistory, ...noCardiovascularHistory };
+  d.riskAssessmentSummary = { ...d.riskAssessmentSummary, riskRegion: 'low' };
   d.bloodPressure = {
     ...d.bloodPressure,
     systolicBp: 122,
@@ -81,8 +93,8 @@ function lowRisk(): AssessmentData {
   return d;
 }
 
-/** A moderate-risk assessment: only low-severity rules fire. */
-function moderateRisk(): AssessmentData {
+/** A high-risk assessment: older, with only low-severity findings. */
+function olderPatient(): AssessmentData {
   const d = createDefaultAssessment();
   d.patientDemographics = {
     ...d.patientDemographics,
@@ -103,6 +115,8 @@ function moderateRisk(): AssessmentData {
     hba1cUnit: 'mmolMol',
     diabetesTreatment: 'oral'
   };
+  d.cardiovascularHistory = { ...d.cardiovascularHistory, ...noCardiovascularHistory };
+  d.riskAssessmentSummary = { ...d.riskAssessmentSummary, riskRegion: 'low' };
   d.bloodPressure = {
     ...d.bloodPressure,
     systolicBp: 132,
@@ -137,8 +151,8 @@ function moderateRisk(): AssessmentData {
   return d;
 }
 
-/** A high-risk assessment: at least one medium-severity rule fires. */
-function highRisk(): AssessmentData {
+/** A very-high-risk assessment: eGFR 45-59 with albuminuria, so no score is needed. */
+function targetOrganDamage(): AssessmentData {
   const d = createDefaultAssessment();
   d.patientDemographics = {
     ...d.patientDemographics,
@@ -160,6 +174,8 @@ function highRisk(): AssessmentData {
     diabetesTreatment: 'combined',
     insulinDurationYears: 3
   };
+  d.cardiovascularHistory = { ...d.cardiovascularHistory, ...noCardiovascularHistory };
+  d.riskAssessmentSummary = { ...d.riskAssessmentSummary, riskRegion: 'low' };
   d.bloodPressure = {
     ...d.bloodPressure,
     systolicBp: 152,
@@ -202,7 +218,7 @@ function highRisk(): AssessmentData {
 }
 
 /** A very-high-risk assessment: established CVD and severe abnormalities. */
-function veryHighRisk(): AssessmentData {
+function establishedDisease(): AssessmentData {
   const d = createDefaultAssessment();
   d.patientDemographics = {
     ...d.patientDemographics,
@@ -230,6 +246,7 @@ function veryHighRisk(): AssessmentData {
     peripheralArterialDisease: 'yes',
     currentChestPain: 'yes'
   };
+  d.riskAssessmentSummary = { ...d.riskAssessmentSummary, riskRegion: 'low' };
   d.bloodPressure = {
     ...d.bloodPressure,
     systolicBp: 185,
@@ -274,24 +291,29 @@ function veryHighRisk(): AssessmentData {
 
 /** The sample assessments, keyed by stable id (used to seed the wizard). */
 export const sampleAssessments: SampleAssessment[] = [
-  { id: 'SD-2026-0001', patientName: 'Smith, John', assessedDate: '2026-06-10', data: lowRisk() },
+  {
+    id: 'SD-2026-0001',
+    patientName: 'Smith, John',
+    assessedDate: '2026-06-10',
+    data: wellControlled()
+  },
   {
     id: 'SD-2026-0002',
     patientName: 'Patel, Priya',
     assessedDate: '2026-06-12',
-    data: moderateRisk()
+    data: olderPatient()
   },
   {
     id: 'SD-2026-0003',
     patientName: 'Jones, Margaret',
     assessedDate: '2026-06-15',
-    data: highRisk()
+    data: targetOrganDamage()
   },
   {
     id: 'SD-2026-0004',
     patientName: 'Williams, David',
     assessedDate: '2026-06-18',
-    data: veryHighRisk()
+    data: establishedDisease()
   }
 ];
 
@@ -303,6 +325,7 @@ export const sampleAssessmentRows: DashboardRow[] = sampleAssessments.map((s) =>
     patientName: s.patientName,
     assessedDate: s.assessedDate,
     riskCategory: g.riskCategory,
+    tenYearRisk: g.tenYearRiskPercent,
     hba1cMmolMol: hba1cMmolMol(s.data),
     systolicBp: s.data.bloodPressure.systolicBp,
     cvdFlag: hasEstablishedCvd(s.data),

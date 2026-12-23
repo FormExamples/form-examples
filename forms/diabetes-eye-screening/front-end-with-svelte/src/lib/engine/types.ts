@@ -38,9 +38,9 @@ export type Referral = 'none' | 'hes-routine' | 'hes-urgent' | 'slit-lamp' | '';
 export type Status = 'complete' | 'incomplete';
 
 /** Worst retinopathy grade across both eyes (never '', defaults 'R0'). */
-export type WorstRetinopathy = 'R0' | 'R1' | 'R2' | 'R3S' | 'R3A';
+export type WorstRetinopathy = 'R0' | 'R1' | 'R2' | 'R3S' | 'R3A' | '';
 /** Worst maculopathy grade across both eyes. */
-export type WorstMaculopathy = 'M0' | 'M1';
+export type WorstMaculopathy = 'M0' | 'M1' | '';
 
 /** Step 1 — grading context. */
 export interface Context {
@@ -97,6 +97,7 @@ export interface WorstEyeContext {
   worstMaculopathy: WorstMaculopathy;
   anyUngradable: boolean;
   lowRiskEligible: boolean;
+  gradingComplete: boolean;
 }
 
 /** A single evaluated / fired rule row (mirrors the grade_rule SQL table). */
@@ -140,6 +141,8 @@ export interface GradingResult {
   recallPathway: Outcome;
   recallIntervalMonths: 6 | 12 | 24 | null;
   referral: Referral;
+  /** True while a missing eye grade could still call for a more urgent pathway. */
+  provisional: boolean;
   status: Status;
   firedRules: FiredRule[];
   flaggedIssues: FlaggedIssue[];

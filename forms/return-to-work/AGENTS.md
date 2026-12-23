@@ -44,7 +44,7 @@ table.
 - **Output shape:**
   ```ts
   calculateReturnToWork(data: ReturnToWorkAssessment): {
-    fitnessStatement: 'fit' | 'may-be-fit' | 'not-fit';
+    fitnessStatement: 'fit' | 'may-be-fit' | 'not-fit' | '';
     restrictionPriority: 'routine' | 'standard' | 'restricted' | 'high-risk';
     firedRules: FiredRule[];
     additionalFlags: AdditionalFlag[];

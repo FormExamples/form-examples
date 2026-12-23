@@ -1712,6 +1712,10 @@ components:
           type: boolean
           description: Whether the patient is taking a beta-blocker (may blunt heart-rate response on
             exercise testing).
+        screenComplete:
+          type: boolean
+          description: Every question behind the contraindication band was asked; unticked ones do not
+            apply.
         urgency:
           type: string
           enum:
@@ -1754,6 +1758,7 @@ components:
       - aorticStenosis
       - uncontrolledHypertension
       - betaBlocker
+      - screenComplete
       - urgency
       - supervisingConsultant
       - requesterContact
@@ -1941,7 +1946,7 @@ components:
           description: Foreign key to the parent grade.
         ruleId:
           type: string
-          maxLength: 40
+          maxLength: 80
           description: Stable rule identifier (e.g. R-APPROP-ANGINA-01).
         axis:
           type: string

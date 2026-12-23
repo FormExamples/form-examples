@@ -97,18 +97,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:echocardiogram-test-result",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:echocardiogram-test-result",
                   "code": "name",
                   "display": "Name"
                 }
@@ -597,18 +585,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:echocardiogram-test-result",
-                  "code": "reporting_category",
-                  "display": "Reporting Category"
-                }
-              ]
-            },
-            "valueString": "General"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:echocardiogram-test-result",
                   "code": "recommended_follow_up",
                   "display": "Recommended Follow Up"
                 }
@@ -941,6 +917,53 @@
           {
             "action": {
               "text": "Add an impression that answers the clinical question."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:72eab0db-179e-5a35-bb2a-7afafe31a278",
+      "resource": {
+        "resourceType": "DetectedIssue",
+        "id": "72eab0db-179e-5a35-bb2a-7afafe31a278",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+          ],
+          "lastUpdated": "2026-04-09T10:00:00+00:00"
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "urn:form-examples:echocardiogram-test-result",
+                "code": "grading-additional-flag",
+                "display": "other"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "urn:form-examples:echocardiogram-test-result:flags",
+              "code": "F-INCOMPLETE-REPORT-001",
+              "display": "other"
+            }
+          ]
+        },
+        "severity": "moderate",
+        "subject": {
+          "reference": "urn:uuid:2561c138-9cfd-5a0d-9e25-9a1bb1dab6a7"
+        },
+        "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+        "detail": "Report incomplete. Not recorded: impression.",
+        "mitigation": [
+          {
+            "action": {
+              "text": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
             }
           }
         ]

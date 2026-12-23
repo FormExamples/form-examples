@@ -82,15 +82,21 @@ export function gradeDomain(
     });
   }
 
-  const mean = answered === 0 ? null : sum / answered;
-  const category = mean === null ? '' : classifyDomainMean(domainKey, mean);
+  // Gaps count as 5, the best answer: a category that still holds is proven.
+  const complete = answered === items.length;
+  const best = (sum + 5 * (items.length - answered)) / items.length;
+  const bestCategory = classifyDomainMean(domainKey, best);
+  const category = complete || bestCategory !== 'low' ? bestCategory : '';
+  const rounded = Math.round(best * 100) / 100;
 
   return {
     result: {
-      mean: mean === null ? null : Math.round(mean * 100) / 100,
+      mean: complete ? rounded : null,
+      meanHighestPossible: rounded,
       answeredCount: answered,
       totalCount: items.length,
-      category
+      category,
+      provisional: !complete && category !== '' && category !== 'very-high'
     },
     fired
   };
@@ -117,14 +123,16 @@ export function gradeStress(data: AssessmentData): GradingResult {
     }
   }
 
-  // If nothing has been answered yet, fall back to '' (unknown). Otherwise the
-  // worst category we observed is the overall risk.
-  const overallRisk = totalAnswered === 0 ? '' : worst;
+  // An unanswered item can only make the worst domain worse, so 'low' needs every item.
+  const complete = totalAnswered === stressItems.length;
+  const overallRisk = !complete && worst === 'low' ? '' : worst;
+  const provisional = !complete && overallRisk !== '' && overallRisk !== 'very-high';
   const additionalFlags = detectAdditionalFlags(data, domains);
 
   return {
     domains,
     overallRisk,
+    provisional,
     answeredCount: totalAnswered,
     firedRules,
     additionalFlags,

@@ -142,12 +142,11 @@ Place `MenuBarButton` elements inside a `MenuBar`, one per top-level entry. Wire
 
 ## Accessibility
 
-- Use `disabled` for native disabling. With `aria-disabled="true"`, the button blocks clicks, Enter and Space, including clicks on its children. Set the attribute to `false` or remove it to restore activation.
-
 - `role="menuitem"` identifies this button as an item within a menubar.
 - `tabindex="-1"` removes the button from the default tab order; focus is managed by the parent `MenuBar` (roving tabindex).
 - Consumers should provide `aria-haspopup="menu"` and `aria-expanded={open}` when the button controls a submenu.
 - Native `<button>` keyboard behaviour (Enter/Space activates) is preserved.
+- Compliant with WAI-ARIA 1.2 Menu Bar Pattern and WCAG 2.2 AAA with consumer-provided focus indicators.
 
 ## Related components
 

@@ -1,11 +1,11 @@
 # QRISK3 Cardiovascular Disease Risk Score — Agent Instructions
 
-Primary-prevention CVD risk calculator for UK primary care. Collects demographic,
-lifestyle, comorbidity, and measurement inputs via a single continuous
-single-page wizard, applies the sex-specific **QRISK3 Cox proportional-hazards
-model**, and returns a **10-year CVD risk percentage**, a risk band, and a
-**heart age**. A result **≥ 10 %** meets the NICE threshold at which a statin
-(atorvastatin 20 mg) plus lifestyle advice should be offered.
+Record of the QRISK3 inputs for UK primary care. Collects demographic, lifestyle,
+comorbidity, and measurement inputs via a single continuous single-page wizard,
+checks that QRISK3 is valid for the patient, lists what is missing, and raises
+safety flags. **It does not calculate QRISK3**: no percentage, risk band, heart age,
+or statin advice. It points to <https://qrisk.org>. Do not add QRISK3 coefficients
+(licensed by ClinRisk Ltd) or a substitute formula.
 
 See [`index.md`](./index.md) for the full design and the assessment-step table,
 and [`spec/index.md`](./spec/index.md) for the living domain spec.
@@ -32,40 +32,20 @@ and [`spec/index.md`](./spec/index.md) for the living domain spec.
 - **Input shape:** `Qrisk3Assessment` TypeScript type — the model inputs
   (demographics, lifestyle, cardiometabolic, history, medication) plus context,
   identification, and eligibility fields.
-- **Output shape:**
-  ```ts
-  gradeQrisk3(data: Qrisk3Assessment): {
-    linearPredictor: number;
-    tenYearRiskPercent: number;   // 0.0..99.9, one decimal
-    riskBand: 'low' | 'raised' | 'high';
-    heartAge: number | null;      // years; null when not computable
-    flaggedIssues: FlaggedIssue[];
-  }
-  ```
-- **Algorithm:** weighted risk engine (**not** an additive point sum). Select the
-  female or male coefficient set by `sex`; centre and fractional-polynomial
-  transform the continuous inputs; multiply each transformed value by its fitted
-  Cox coefficient and add age-interaction terms to form the linear predictor
-  `LP`; then `tenYearRiskPercent = 100 × (1 − S0^exp(LP))` using the model's
-  10-year baseline survival `S0`. Band at `>= 10` (`raised`) and `>= 20`
-  (`high`). Heart age inverts the risk function with modifiable factors optimal.
-  See spec §4. Optional `townsendScore` defaults to the cohort mean; a missing
-  required input blocks a valid result and raises a completeness flag.
-- **Engine files:** `types.ts`, `utils.ts`, `qrisk3-rules.ts` (coefficient tables
-  and transforms), `qrisk3-grader.ts` (linear predictor → risk % + heart age),
+- **Output shape:** see spec §6. `tenYearRiskPercent`, `heartAge`, and
+  `linearPredictor` are always `null`; `riskBand` is always `''`.
+- **Engine files:** `types.ts`, `utils.ts`, `qrisk3-inputs.ts` (the list of inputs),
+  `qrisk3-eligibility.ts` (eligibility and missing items), `qrisk3-grader.ts`,
   `flagged-issues.ts`.
-- **Tests:** `qrisk3-grader.test.ts`, `qrisk3-rules.test.ts` — cover the 10 % and
-  20 % band boundaries, the male/female model split, the optional Townsend
-  default, and the eligibility guards (age 24/25/84/85, established CVD, FH).
+- **Tests:** `qrisk3-grader.test.ts` — the withheld result, no statin advice,
+  completeness, and the eligibility guards (age 24/25/84/85, established CVD, FH).
 
 ## Flagged issues
 
-Computed independently of the numeric result (see spec §5): statin offer
-(`tenYearRiskPercent >= 10`, high), high risk (`>= 20`, high), not eligible
-(established CVD, familial hypercholesterolaemia, or age outside 25–84, high),
-missing cholesterol ratio (`cholesterolHdlRatio == null`, medium), incomplete
-assessment (any required model input missing, medium), severe hypertension
-(`systolicBloodPressure >= 180`, medium).
+Based on the recorded inputs alone (see spec §5): not eligible (established CVD,
+familial hypercholesterolaemia, or age outside 25–84, high), missing cholesterol
+ratio (`cholesterolHdlRatio == null`, medium), incomplete assessment (medium),
+severe hypertension (`systolicBloodPressure >= 180`, medium).
 
 ## Conventions
 

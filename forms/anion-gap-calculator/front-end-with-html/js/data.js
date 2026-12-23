@@ -81,7 +81,7 @@ const sampleAssessments = [
     careSetting: 'laboratory',
     anionGap: null,
     correctedAnionGap: null,
-    classification: 'unknown',
+    classification: '',
     raisedFlag: false,
     assessedAt: '2026-06-28'
   }

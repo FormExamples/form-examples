@@ -17,7 +17,7 @@ export interface DashboardRow {
   patientName: string;
   assessedDate: string;
   careSetting: CareSetting;
-  clinicalRockallScore: number;
+  clinicalRockallScore: number | null;
   fullRockallScore: number | null;
   riskBand: RiskBand;
   highFlag: boolean;

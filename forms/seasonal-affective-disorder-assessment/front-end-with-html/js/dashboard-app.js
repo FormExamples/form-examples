@@ -92,7 +92,7 @@ function severityClass(label) {
 }
 
 function severityLabel(label) {
-  if (!label) return '';
+  if (!label) return 'Incomplete';
   if (label === 'no-sad') return 'No SAD';
   // Capitalize first letter of mild/moderate/severe/critical for display
   return String(label).charAt(0).toUpperCase() + String(label).slice(1);
@@ -182,7 +182,7 @@ function compareRows(a, b) {
   }
 
   if (key === 'gssScore' || key === 'phq9Score') {
-    return ((av ?? 0) - (bv ?? 0)) * dir;
+    return ((av ?? -1) - (bv ?? -1)) * dir;
   }
 
   // Default: string compare (nhsNumber, patientName)
@@ -258,8 +258,8 @@ function renderTableBody() {
     tr.innerHTML = `
       <td>${esc(row.nhsNumber)}</td>
       <td>${esc(row.patientName)}</td>
-      <td><span class="gss-score">${esc(row.gssScore)}/24</span></td>
-      <td><span class="phq-score">${esc(row.phq9Score)}/27</span></td>
+      <td><span class="gss-score">${row.gssScore === null ? 'Incomplete' : `${esc(row.gssScore)}/24`}</span></td>
+      <td><span class="phq-score">${row.phq9Score === null ? 'Incomplete' : `${esc(row.phq9Score)}/27`}</span></td>
       <td><span class="severity-badge ${severityClass(row.combinedSeverity)}">${esc(severityLabel(row.combinedSeverity))}</span></td>
       <td><span class="season-badge ${seasonClass(row.seasonalPattern)}">${esc(row.seasonalPattern)}</span></td>
       <td><span class="treatment-badge ${treatmentClass(row.treatmentStatus)}">${esc(row.treatmentStatus)}</span></td>

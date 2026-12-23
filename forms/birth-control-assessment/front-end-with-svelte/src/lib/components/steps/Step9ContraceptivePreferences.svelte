@@ -24,7 +24,7 @@
   <Field label="Preferred method" inputId="preferredMethod">
     <Select id="preferredMethod" label="Preferred method" bind:value={p.preferredMethod}>
       <option value="">-- Select --</option>
-      <option value="coc">Combined oral contraception (COC)</option>
+      <option value="coc">Combined pill (COC)</option>
       <option value="pop">Progestogen-only pill (POP)</option>
       <option value="implant">Implant</option>
       <option value="injection">Injection</option>
@@ -76,15 +76,13 @@
     options={yesNo}
     bind:value={p.breastfeeding}
   />
-  {#if p.breastfeeding === 'yes'}
-    <NumberInput
-      label="Weeks postpartum"
-      name="postpartumWeeks"
-      min={0}
-      max={104}
-      bind:value={p.postpartumWeeks}
-    />
-  {/if}
+  <NumberInput
+    label="Weeks since giving birth (leave blank if not in the last 6 months)"
+    name="postpartumWeeks"
+    min={0}
+    max={104}
+    bind:value={p.postpartumWeeks}
+  />
 
   <TextAreaInput label="Concerns or questions" name="concerns" rows={3} bind:value={p.concerns} />
 </Fieldset>

@@ -64,7 +64,11 @@ function routineScreening(): MammographyRequest {
       clinicalQuestion: 'Routine three-yearly NHSBSP screening mammogram.',
       relevantHistory: 'No breast symptoms. Last screen normal three years ago.'
     },
-    history: { previousMammogram: 'normal', pregnancyOrLactating: 'no' },
+    history: {
+      screenComplete: true,
+      previousMammogram: 'normal',
+      pregnancyOrLactating: 'no'
+    },
     triage: { urgency: 'routine', setting: 'screening-unit', requestedByDate: '2026-07-20' }
   });
 }
@@ -96,7 +100,11 @@ function breastLumpTwoWeekWait(): MammographyRequest {
       relevantHistory: 'Noticed 3 weeks ago, no trauma. No prior imaging.'
     },
     symptoms: { symptomLump: true },
-    history: { previousMammogram: 'none', pregnancyOrLactating: 'no' },
+    history: {
+      screenComplete: true,
+      previousMammogram: 'none',
+      pregnancyOrLactating: 'no'
+    },
     triage: { urgency: 'urgent', setting: 'outpatient', requestedByDate: '2026-06-24' }
   });
 }
@@ -128,6 +136,7 @@ function familyHistorySurveillance(): MammographyRequest {
       relevantHistory: 'Mother and maternal aunt with breast cancer < 50.'
     },
     history: {
+      screenComplete: true,
       previousMammogram: 'normal',
       familyHistoryBreastCancer: true,
       pregnancyOrLactating: 'no'
@@ -160,7 +169,11 @@ function mismatchQueryReferrer(): MammographyRequest {
       clinicalQuestion: '',
       relevantHistory: 'Asymptomatic; patient requested a scan.'
     },
-    history: { previousMammogram: 'unknown', pregnancyOrLactating: 'unknown' },
+    history: {
+      screenComplete: true,
+      previousMammogram: 'unknown',
+      pregnancyOrLactating: 'unknown'
+    },
     triage: { urgency: 'routine' }
   });
 }

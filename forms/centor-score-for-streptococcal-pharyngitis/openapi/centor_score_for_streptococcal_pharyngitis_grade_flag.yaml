@@ -326,9 +326,14 @@ components:
             - test-or-antibiotic
             - stewardship
             - incomplete
+            - antibiotic-consideration
+            - testing-consideration
+            - antimicrobial-stewardship
+            - incomplete-assessment
+            - out-of-scope
             - other
             - ""
-          description: "Flag category: airway-red-flag, quinsy, test-or-antibiotic, stewardship, incomplete, or other (see CHECK constraint)."
+          description: "Flag category: airway-red-flag, quinsy, test-or-antibiotic, stewardship, incomplete, antibiotic-consideration, testing-consideration, antimicrobial-stewardship, incomplete-assessment, out-of-scope, or other."
         priority:
           type: string
           enum:

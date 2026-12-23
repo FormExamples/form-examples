@@ -1,6 +1,12 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import { DOMAIN_LABELS } from '#lib/engine/domain-rules.js';
-import { GATE_DECISION_LABELS, READINESS_LABELS, STATUS_LABELS } from '#lib/engine/labels.js';
+import {
+  GATE_DECISION_LABELS,
+  READINESS_LABELS,
+  readinessText,
+  STATUS_LABELS,
+  totalText
+} from '#lib/engine/labels.js';
 import type { GradingResult, PerioperativeOptimization } from '#lib/engine/types.js';
 import { titleCase } from '#lib/engine/utils.js';
 
@@ -107,7 +113,7 @@ export function buildPdfDocument(
         body: [
           [
             {
-              text: `${READINESS_LABELS[result.finalReadiness]}${result.gateDecision ? ` — ${GATE_DECISION_LABELS[result.gateDecision]}` : ''}`,
+              text: `${readinessText(result.finalReadiness, result.provisional)}${result.gateDecision ? ` — ${GATE_DECISION_LABELS[result.gateDecision]}` : ''}`,
               alignment: 'center',
               bold: true,
               fontSize: 13,
@@ -167,11 +173,9 @@ export function buildPdfDocument(
         body: [
           [
             'MUST',
-            result.mustScore === null
-              ? '—'
-              : `${result.mustScore} / 6 (${titleCase(result.mustRisk)})`
+            `${totalText(result.mustScore, 6, result.mustProvisional)}${result.mustRisk ? ` (${titleCase(result.mustRisk)})` : ''}`
           ],
-          ['AUDIT-C', result.auditCScore === null ? '—' : `${result.auditCScore} / 12`],
+          ['AUDIT-C', totalText(result.auditCScore, 12, result.auditCProvisional)],
           ['STOP-BANG', result.stopBangScore === null ? '—' : `${result.stopBangScore} / 8`],
           [
             'Duke Activity Status Index',
@@ -180,6 +184,10 @@ export function buildPdfDocument(
           [
             'Clinical Frailty Scale',
             result.clinicalFrailtyScale === null ? '—' : `${result.clinicalFrailtyScale} / 9`
+          ],
+          [
+            'Fried Frailty Phenotype',
+            `${totalText(result.friedPhenotypeScore, 5, result.friedProvisional)}${result.friedFrailtyCategory ? ` (${titleCase(result.friedFrailtyCategory)})` : ''}`
           ],
           ['Body mass index', result.bmi === null ? '—' : `${result.bmi} kg/m²`]
         ]

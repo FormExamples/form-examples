@@ -9,7 +9,7 @@
   import {
     outcomeClassificationLabel,
     outcomeClassificationColor,
-    legalRiskBandLabel,
+    legalRiskDisplay,
     legalRiskBandColor,
     followUpUrgencyLabel,
     followUpUrgencyColor
@@ -69,10 +69,7 @@
       <div class="mb-1 text-xs font-semibold text-base-content/60">
         Axis B — Legal / discrimination risk
       </div>
-      <Badge
-        label={legalRiskBandLabel(preview.legalRiskBand)}
-        color={legalRiskBandColor(preview.legalRiskBand)}
-      />
+      <Badge label={legalRiskDisplay(preview)} color={legalRiskBandColor(preview.legalRiskBand)} />
     </div>
     <div class="rounded-lg border border-base-300 p-3">
       <div class="mb-1 text-xs font-semibold text-base-content/60">Axis C — Completeness</div>

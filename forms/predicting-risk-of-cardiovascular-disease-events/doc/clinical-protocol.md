@@ -53,6 +53,10 @@ Optional inputs for the extended model:
 
 ## Output interpretation
 
+PREVENT was published without risk categories. The cut-points below are the
+10-year ASCVD cut-points of the 2019 ACC/AHA guideline, which this form applies
+to PREVENT total CVD risk.
+
 - 10-year total CVD ≥ 20 % → high; emphasize intensive lifestyle and
   high-intensity statin per 2018 Cholesterol Guideline.
 - 10-year total CVD 7.5 – < 20 % → intermediate; shared-decision statin.

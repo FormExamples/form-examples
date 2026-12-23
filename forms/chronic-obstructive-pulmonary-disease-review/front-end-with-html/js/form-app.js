@@ -1,6 +1,6 @@
 import { detectFlaggedIssues } from './flags.js';
 import { calculateGrade } from './grader.js';
-import { abeGroupClass, abeGroupLabel, abeGroupShort, axisClass, axisLabel, emptyAssessment, goldGradeClass, goldGradeLabel, goldGradeShort, priorityLabel, reviewStatusClass, reviewStatusLabel } from './types.js';
+import { abeGroupClass, abeGroupDisplay, abeGroupShort, axisClass, axisLabel, emptyAssessment, goldGradeClass, goldGradeLabel, goldGradeShort, priorityLabel, reviewStatusClass, reviewStatusLabel } from './types.js';
 
 // Chronic Obstructive Pulmonary Disease Review (COPD annual review) — wizard
 // (vanilla JavaScript, no build).
@@ -761,11 +761,11 @@ function renderAxisReadout(which) {
 function renderLiveClassification() {
   const grade = calculateGrade(state);
   const gold = grade.goldGrade === null
-    ? `<span class="muted">GOLD: N/A</span>`
+    ? `<span class="muted">GOLD: incomplete</span>`
     : `<span class="risk-badge ${goldGradeClass(grade.goldGrade)}">${esc(goldGradeShort(grade.goldGrade))}</span>`;
   const abe = grade.abeGroup === null
-    ? `<span class="muted">ABE: N/A</span>`
-    : `<span class="risk-badge ${abeGroupClass(grade.abeGroup)}">${esc(abeGroupShort(grade.abeGroup))}</span>`;
+    ? `<span class="muted">ABE: incomplete</span>`
+    : `<span class="risk-badge ${abeGroupClass(grade.abeGroup)}">${grade.abeProvisional ? 'At least ' : ''}${esc(abeGroupShort(grade.abeGroup))}</span>`;
   const status = `<span class="risk-badge ${reviewStatusClass(grade.reviewStatus)}">${esc(reviewStatusLabel(grade.reviewStatus))}</span>`;
   return `${gold} ${abe} ${status}`;
 }
@@ -867,7 +867,7 @@ function renderReport() {
   if (!out) return;
 
   const {
-    goldGrade, symptomBurden, exacerbationRisk, abeGroup,
+    goldGrade, symptomBurden, exacerbationRisk, abeGroup, abeProvisional,
     reviewStatus, flaggedIssues, timestamp
   } = lastResult;
 
@@ -887,10 +887,10 @@ function renderReport() {
 
   const axisRows = [
     ['GOLD airflow grade', fev1Pct === null ? 'FEV₁ % not recorded' : `FEV₁ ${fev1Pct}% predicted`,
-      goldGrade === null ? 'N/A' : goldGradeShortLocal(goldGrade), goldGradeClass(goldGrade)],
+      goldGrade === null ? 'Incomplete' : goldGradeShortLocal(goldGrade), goldGradeClass(goldGrade)],
     ['Symptom axis', symptomDetail, axisLabel(symptomBurden), axisClass(symptomBurden)],
     ['Exacerbation axis', exacerbationDetail, axisLabel(exacerbationRisk), axisClass(exacerbationRisk)],
-    ['ABE group', 'Combined symptom + exacerbation', abeGroup === null ? 'N/A' : `Group ${abeGroup}`,
+    ['ABE group', 'Combined symptom + exacerbation', abeGroup === null ? 'Incomplete' : `${abeProvisional ? 'At least group' : 'Group'} ${abeGroup}`,
       abeGroupClass(abeGroup)],
     ['Review completeness', 'Core + supporting elements', reviewStatusLabel(reviewStatus),
       reviewStatusClass(reviewStatus)]
@@ -917,11 +917,11 @@ function renderReport() {
     `;
 
   const goldText = goldGrade === null
-    ? `<span class="muted">GOLD grade not assigned</span>`
+    ? `<span class="muted">GOLD grade incomplete</span>`
     : esc(goldGradeLabel(goldGrade));
   const abeText = abeGroup === null
-    ? `<span class="muted">ABE group not assigned</span>`
-    : esc(abeGroupLabel(abeGroup));
+    ? `<span class="muted">ABE group incomplete</span>`
+    : esc(abeGroupDisplay(lastResult));
 
   const note = state.note.clinicianNote
     ? `<h3>Clinician note</h3><p>${esc(state.note.clinicianNote)}</p>`
@@ -937,7 +937,7 @@ function renderReport() {
       <div class="risk-banner ${goldGradeClass(goldGrade)}">
         <div>
           <span class="risk-banner-label">Classification</span>
-          <span class="risk-banner-value">${goldGrade === null ? 'GOLD N/A' : esc(goldGradeShortLocal(goldGrade))} · ${abeGroup === null ? 'ABE N/A' : 'Group ' + esc(abeGroup)}</span>
+          <span class="risk-banner-value">${goldGrade === null ? 'GOLD incomplete' : esc(goldGradeShortLocal(goldGrade))} · ${abeGroup === null ? 'ABE incomplete' : `${abeProvisional ? 'At least group' : 'Group'} ${esc(abeGroup)}`}</span>
         </div>
         <span class="risk-badge ${reviewStatusClass(reviewStatus)}">${esc(reviewStatusLabel(reviewStatus))} review</span>
       </div>
@@ -986,6 +986,7 @@ function submitForm() {
     symptomBurden: grade.symptomBurden,
     exacerbationRisk: grade.exacerbationRisk,
     abeGroup: grade.abeGroup,
+    abeProvisional: grade.abeProvisional,
     reviewStatus: grade.reviewStatus,
     firedRules: grade.firedRules,
     flaggedIssues,

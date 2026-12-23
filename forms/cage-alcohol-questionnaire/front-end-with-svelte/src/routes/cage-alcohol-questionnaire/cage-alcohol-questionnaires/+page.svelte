@@ -58,12 +58,12 @@
       id: 'resultBand',
       header: 'Result band',
       sortable: true,
-      format: fmt((v: string) => resultBandLabel(v as never))
+      format: (v) => resultBandLabel(v as never)
     },
     {
       id: 'positiveScreen',
       header: 'Positive',
-      format: fmt((v: boolean) => (v ? 'Yes' : 'No'))
+      format: (v) => (v === null ? 'Incomplete' : v ? 'Yes' : 'No')
     },
     { id: 'flagCount', header: 'Flags', sortable: true }
   ];

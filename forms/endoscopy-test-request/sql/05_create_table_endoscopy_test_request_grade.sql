@@ -27,10 +27,10 @@ CREATE TABLE endoscopy_test_request.endoscopy_test_request_grade (
         CHECK (completeness_percent IS NULL OR completeness_percent BETWEEN 0 AND 100),
 
     -- Axis D: pre-procedure risk
-    glasgow_blatchford_score INTEGER
-        CHECK (glasgow_blatchford_score IS NULL OR glasgow_blatchford_score BETWEEN 0 AND 23),
-    rockall_score INTEGER
-        CHECK (rockall_score IS NULL OR rockall_score BETWEEN 0 AND 11),
+    bleeding_points INTEGER
+        CHECK (bleeding_points IS NULL OR bleeding_points BETWEEN 0 AND 13),
+    comorbidity_points INTEGER
+        CHECK (comorbidity_points IS NULL OR comorbidity_points BETWEEN 0 AND 9),
     risk_band VARCHAR(10) NOT NULL DEFAULT ''
         CHECK (risk_band IN ('low', 'moderate', 'high', '')),
     anticoagulant_action VARCHAR(500) NOT NULL DEFAULT '',
@@ -73,10 +73,10 @@ COMMENT ON COLUMN endoscopy_test_request.endoscopy_test_request_grade.two_week_w
     'Rationale explaining the two-week-wait eligibility decision.';
 COMMENT ON COLUMN endoscopy_test_request.endoscopy_test_request_grade.completeness_percent IS
     'Request completeness as a percentage of mandatory fields (0-100).';
-COMMENT ON COLUMN endoscopy_test_request.endoscopy_test_request_grade.glasgow_blatchford_score IS
-    'Glasgow-Blatchford bleeding score (0-23); 0 indicates very low risk suitable for outpatient management.';
-COMMENT ON COLUMN endoscopy_test_request.endoscopy_test_request_grade.rockall_score IS
-    'Pre-endoscopy Rockall score (0-11) for upper-GI-bleed mortality / rebleed risk.';
+COMMENT ON COLUMN endoscopy_test_request.endoscopy_test_request_grade.bleeding_points IS
+    'Local bleeding points from haemoglobin, GI bleeding, anaemia, and cardiac or renal disease (0-13). Not the Glasgow-Blatchford score.';
+COMMENT ON COLUMN endoscopy_test_request.endoscopy_test_request_grade.comorbidity_points IS
+    'Local comorbidity points from the age flag, GI bleeding, cardiac or renal disease, and ASA grade (0-9). Not the Rockall score.';
 COMMENT ON COLUMN endoscopy_test_request.endoscopy_test_request_grade.risk_band IS
     'Pre-procedure risk band: low, moderate, high.';
 COMMENT ON COLUMN endoscopy_test_request.endoscopy_test_request_grade.anticoagulant_action IS

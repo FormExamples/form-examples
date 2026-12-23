@@ -96,6 +96,8 @@ export interface Context {
   clinicalDetails: string;
   knownCancerSite: string;
   onTreatment: boolean;
+  /** Every question behind the interpretation band was asked; unticked ones do not apply. */
+  screenComplete: boolean;
   previousMarkerValue: number | null;
   previousMarkerDate: string;
 }
@@ -158,10 +160,12 @@ export interface Flag {
 /** The computed four-axis vetting grade. */
 export interface GradingResult {
   // Axis A
-  appropriatenessScore: number;
+  appropriatenessScore: number | null;
   appropriatenessBand: AppropriatenessBand;
   // Axis B
   interpretationBand: InterpretationBand;
+  /** True while an unanswered question could still raise the band. */
+  provisional: boolean;
   // Axis C
   completenessPercent: number;
   // Axis D
@@ -192,7 +196,7 @@ export interface RequestRow {
   indication: Indication;
   markerCount: number;
   urgency: Urgency;
-  appropriatenessScore: number;
+  appropriatenessScore: number | null;
   appropriatenessBand: AppropriatenessBand;
   interpretationBand: InterpretationBand;
   completenessPercent: number;

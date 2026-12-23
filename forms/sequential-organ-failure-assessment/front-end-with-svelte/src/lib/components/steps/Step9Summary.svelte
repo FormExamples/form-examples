@@ -1,7 +1,13 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateSofaGrade } from '#lib/engine/sofa-grader.js';
-  import { mortalityBandLabel, mortalityBandColor } from '#lib/engine/utils.js';
+  import {
+    bandText,
+    completenessNote,
+    deltaText,
+    mortalityBandColor,
+    totalText
+  } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -18,19 +24,17 @@
 
   <Field label="Live total SOFA">
     <span class="inline-flex flex-wrap items-center gap-3">
-      <strong class="text-lg text-base-content">{grade.totalSofa} of 24</strong>
+      <strong class="text-lg text-base-content">{totalText(grade)}</strong>
       <span
         class="inline-block rounded-full border px-3 py-1 text-sm font-bold {mortalityBandColor(
           grade.mortalityBand
         )}"
       >
-        {mortalityBandLabel(grade.mortalityBand)}
+        {bandText(grade)}
       </span>
-      {#if grade.deltaSofa !== null}
-        <span class="text-sm text-base-content/70">
-          Delta-SOFA {grade.deltaSofa >= 0 ? '+' : ''}{grade.deltaSofa}
-        </span>
-      {/if}
+      <span class="text-sm text-base-content/70">
+        Delta-SOFA: {deltaText(grade, assessment.data.baseline.baselineSofaTotal)}
+      </span>
       {#if grade.sepsis3}
         <span
           class="inline-block rounded-full border border-error bg-error px-3 py-1 text-sm font-bold text-error-content"
@@ -43,7 +47,7 @@
 
   {#if !grade.complete}
     <p class="hint">
-      One or more organ systems are not yet scored — the total may understate the true risk.
+      {completenessNote(grade)}
     </p>
   {/if}
 

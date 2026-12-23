@@ -34,7 +34,7 @@ export type AirwayPlan = 'facemask' | 'lma' | 'ett' | 'awake-fibreoptic' | 'othe
 export type PostOpDestination = 'ward' | 'hdu' | 'icu' | '';
 
 /** Overall perioperative risk band. */
-export type RiskLevel = 'low' | 'medium' | 'high' | 'critical';
+export type RiskLevel = 'low' | 'medium' | 'high' | 'critical' | '';
 
 export interface Demographics {
   firstName: string;
@@ -226,6 +226,7 @@ export interface InvestigationsAndPlan {
   otherInvestigation: string;
   otherInvestigationStatus: InvestigationStatus;
   // RCRI clinician confirmations (criteria 2, 3, 4, 6)
+  rcriHighRiskSurgery: YesNo;
   rcriIschaemicHeartDisease: YesNo;
   rcriCongestiveHeartFailure: YesNo;
   rcriCerebrovascularDisease: YesNo;
@@ -282,21 +283,32 @@ export interface AirwayResult {
   mallampatiClass: MallampatiClass;
   mediumFactors: number;
   riskLevel: RiskLevel;
+  /** The risk is a minimum, because findings are unrecorded. */
+  provisional: boolean;
+  missing: string[];
   firedRules: FiredRule[];
 }
 
 /** Result of the Revised Cardiac Risk Index (Lee) sub-grader. */
 export interface RcriResult {
-  score: number;
-  macePercent: number;
+  /** `null` until every criterion is answered. */
+  score: number | null;
+  partialScore: number;
+  macePercent: number | null;
   riskLevel: RiskLevel;
+  provisional: boolean;
+  missing: string[];
   firedRules: FiredRule[];
 }
 
 /** Result of the STOP-BANG OSA screening sub-grader. */
 export interface StopbangResult {
-  score: number;
+  /** `null` until every item is answered. */
+  score: number | null;
+  partialScore: number;
   riskLevel: RiskLevel;
+  provisional: boolean;
+  missing: string[];
   firedRules: FiredRule[];
 }
 
@@ -305,7 +317,7 @@ export interface AdditionalFlag {
   id: string;
   category: string;
   message: string;
-  priority: 'urgent' | 'high' | 'medium' | 'low';
+  priority: 'critical' | 'high' | 'medium' | 'low';
 }
 
 /** Composite grading output consumed by the wizard, report, and dashboard. */
@@ -315,6 +327,8 @@ export interface GradingResult {
   rcri: RcriResult;
   stopbang: StopbangResult;
   overallRisk: RiskLevel;
+  /** The overall risk is a minimum, because an instrument is incomplete. */
+  provisional: boolean;
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
   timestamp: string;

@@ -1,5 +1,8 @@
-import { ASA_LABELS, bloodLossBandLabel, compositeRiskLabel } from './types.js';
-import { esc, formatTimestamp } from './utils.js';
+import { ASA_LABELS } from './types.js';
+import {
+  bloodLossBandLabel, clavienDindoLabel, compositeRiskLabel, compositeRiskText, countsLabel,
+  esc, formatTimestamp
+} from './utils.js';
 
 // Report renderer: HTML preview + pdfmake PDF generation.
 //
@@ -24,6 +27,8 @@ function renderReport(result, opts) {
   const {
     compositeRisk,
     computedCompositeRisk,
+    provisional,
+    missingItems,
     surgeonOverride,
     surgeonOverrideReason,
     clavienDindoGrade,
@@ -63,7 +68,7 @@ function renderReport(result, opts) {
   `).join('');
 
   const firedTable = firedRules.length === 0
-    ? `<p class="muted">No rules fired — default composite risk: Routine.</p>`
+    ? `<p class="muted">No rules fired.</p>`
     : `
       <table class="subscales">
         <thead>
@@ -82,7 +87,7 @@ function renderReport(result, opts) {
   const overrideBlock = surgeonOverride && surgeonOverride !== computedCompositeRisk
     ? `
       <p class="muted">
-        Computed grade: <strong>${esc(compositeRiskLabel(computedCompositeRisk))}</strong>
+        Computed grade: <strong>${esc(compositeRiskText(computedCompositeRisk, provisional))}</strong>
         · Surgeon override: <strong>${esc(compositeRiskLabel(surgeonOverride))}</strong>
       </p>
       ${surgeonOverrideReason ? `<p class="muted">Reason: ${esc(surgeonOverrideReason)}</p>` : ''}
@@ -103,13 +108,14 @@ function renderReport(result, opts) {
 
     <h3>Composite operative risk</h3>
     <p class="grade-summary">
-      <span class="risk-pill risk-${esc(compositeRisk)}">${esc(compositeRiskLabel(compositeRisk))}</span>
-      <span class="cd-badge cd-${esc(clavienDindoGrade)}">Clavien-Dindo ${esc(clavienDindoGrade)}</span>
+      <span class="risk-pill risk-${esc(compositeRisk || 'incomplete')}">${esc(compositeRiskText(compositeRisk, provisional && !surgeonOverride))}</span>
+      <span class="cd-badge cd-${esc(clavienDindoGrade || 'none')}">Clavien–Dindo: ${esc(clavienDindoLabel(clavienDindoGrade))}</span>
       ${asaChip}
       ${eblChip}
-      <span class="asa-chip">Counts ${countsAgreed ? 'agreed' : 'NOT agreed'}</span>
+      <span class="asa-chip">Counts: ${esc(countsLabel(countsAgreed))}</span>
     </p>
     ${overrideBlock}
+    ${missingItems.length ? `<p class="muted">Not answered: ${esc(missingItems.join(', '))}.</p>` : ''}
 
     <h3>Operative summary</h3>
     <dl class="op-summary">
@@ -155,6 +161,8 @@ function buildPdfDocument(result) {
   const {
     compositeRisk,
     computedCompositeRisk,
+    provisional,
+    missingItems,
     surgeonOverride,
     surgeonOverrideReason,
     clavienDindoGrade,
@@ -188,11 +196,11 @@ function buildPdfDocument(result) {
     ['Approach / incision',  `${data.approach.surgicalApproach || '—'} · ${data.approach.incisionType || '—'}`],
     ['EBL',                  estimatedBloodLossMl != null ? `${estimatedBloodLossMl} mL (${bloodLossBand})` : '—'],
     ['Recovery destination', `${data.postOp.recoveryDestination || '—'} (planned: ${data.postOp.preOpPlannedDestination || '—'})`],
-    ['Counts agreed',        countsAgreed ? 'Yes' : 'NO']
+    ['Counts agreed',        countsLabel(countsAgreed)]
   ];
 
   const firedTable = firedRules.length === 0
-    ? { text: 'No rules fired — default composite risk: Routine.', italics: true, margin: [0, 4, 0, 0] }
+    ? { text: 'No rules fired.', italics: true, margin: [0, 4, 0, 0] }
     : {
         table: {
           headerRows: 1,
@@ -231,7 +239,7 @@ function buildPdfDocument(result) {
         margin: [0, 4, 0, 0],
         stack: [
           { text: `Surgeon override applied.`, bold: true },
-          { text: `Computed grade: ${compositeRiskLabel(computedCompositeRisk)} · Final grade: ${compositeRiskLabel(surgeonOverride)}` },
+          { text: `Computed grade: ${compositeRiskText(computedCompositeRisk, provisional)} · Final grade: ${compositeRiskLabel(surgeonOverride)}` },
           surgeonOverrideReason ? { text: `Reason: ${surgeonOverrideReason}` } : null
         ].filter(Boolean)
       }
@@ -252,16 +260,17 @@ function buildPdfDocument(result) {
       { text: 'Composite operative risk', style: 'h2' },
       {
         columns: [
-          { text: `Final: ${compositeRiskLabel(compositeRisk)}`, bold: true, fontSize: 11 },
-          { text: `Clavien-Dindo: ${clavienDindoGrade}` },
+          { text: `Final: ${compositeRiskText(compositeRisk, provisional && !surgeonOverride)}`, bold: true, fontSize: 11 },
+          { text: `Clavien–Dindo: ${clavienDindoLabel(clavienDindoGrade)}` },
           { text: `ASA: ${asaPhysicalStatus ? ASA_LABELS[asaPhysicalStatus] : '—'}` },
-          { text: `EBL band: ${bloodLossBand}` },
-          { text: countsAgreed ? 'Counts agreed' : 'Counts NOT agreed', color: countsAgreed ? '#065f46' : '#991b1b', bold: true }
+          { text: `EBL band: ${bloodLossBandLabel(bloodLossBand)}` },
+          { text: `Counts: ${countsLabel(countsAgreed)}`, color: countsAgreed === 'yes' ? '#065f46' : '#991b1b', bold: true }
         ],
         columnGap: 8,
         margin: [0, 4, 0, 4]
       },
       overrideBlock,
+      missingItems.length ? { text: `Not answered: ${missingItems.join(', ')}.`, italics: true } : null,
 
       { text: 'Operative summary', style: 'h2' },
       {

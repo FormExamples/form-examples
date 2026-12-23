@@ -1,7 +1,7 @@
 import { detectFlaggedIssues } from './flags.js';
 import { calculateZaritGrade } from './grader.js';
 import { RESPONSE_SCALE, activeItemNumbers, maxScoreFor, zaritItems } from './rules.js';
-import { bandClass, bandLabel, emptyAssessment, instrumentFormLabel, priorityLabel } from './types.js';
+import { bandClass, bandLabel, emptyAssessment, instrumentFormLabel, priorityLabel, totalLabel } from './types.js';
 
 // Zarit Burden Interview (ZBI) — caregiver-burden wizard (vanilla JavaScript,
 // no build).
@@ -541,12 +541,12 @@ function renderStep5() {
 function renderLiveScore() {
   const grade = calculateZaritGrade(state);
   const badge =
-    `<span class="risk-badge ${bandClass(grade.burdenBand)}">${esc(bandLabel(grade.burdenBand))}</span>`;
+    `<span class="risk-badge ${bandClass(grade.burdenBand)}">${esc(bandLabel(grade.burdenBand, grade.provisional))}</span>`;
   const missing = countMissingActiveItems();
   const caveat = missing > 0
     ? ` <span class="muted">(${missing} active item${missing === 1 ? '' : 's'} still unanswered)</span>`
     : '';
-  return `<strong>${grade.totalScore} of ${grade.maxScore}</strong> ${badge}` +
+  return `<strong>${totalLabel(grade)}</strong> ${badge}` +
     ` <span class="muted">(${instrumentFormLabel(currentForm())})</span>${caveat}`;
 }
 
@@ -645,7 +645,6 @@ function updateProgress() {
 
 function priorityClass(priority) {
   switch (priority) {
-    case 'urgent': return 'flag-urgent';
     case 'high': return 'flag-high';
     case 'medium': return 'flag-medium';
     case 'low': return 'flag-low';
@@ -659,7 +658,7 @@ function renderReport() {
   if (!out) return;
 
   const {
-    itemRatings, totalScore, maxScore, burdenBand,
+    itemRatings, burdenBand, provisional,
     flaggedIssues, timestamp
   } = lastResult;
 
@@ -697,7 +696,7 @@ function renderReport() {
       </ul>
     `;
 
-  const bandAction = renderBandAction(burdenBand, totalScore, maxScore, form);
+  const bandAction = renderBandAction(burdenBand, totalLabel(lastResult));
 
   out.innerHTML = `
     <div class="report-card">
@@ -709,9 +708,9 @@ function renderReport() {
       <div class="risk-banner ${bandClass(burdenBand)}">
         <div>
           <span class="risk-banner-label">ZBI total</span>
-          <span class="risk-banner-value">${totalScore} of ${maxScore}</span>
+          <span class="risk-banner-value">${totalLabel(lastResult)}</span>
         </div>
-        <span class="risk-badge ${bandClass(burdenBand)}">${esc(bandLabel(burdenBand))}</span>
+        <span class="risk-badge ${bandClass(burdenBand)}">${esc(bandLabel(burdenBand, provisional))}</span>
       </div>
 
       <h3>Item ratings</h3>
@@ -743,8 +742,8 @@ function renderReport() {
 }
 
 /** Band-specific narrative and recommended action. */
-function renderBandAction(band, totalScore, maxScore, form) {
-  const total = `<strong>${totalScore} of ${maxScore}</strong>`;
+function renderBandAction(band, totalText) {
+  const total = `<strong>${totalText}</strong>`;
   switch (band) {
     case 'little-or-none':
       return `<p>Total ${total} is in the <strong>little or no burden</strong> band (0-21). Reassure and review; re-administer if circumstances change. A low score does not mean no support is needed — clinical judgement always applies.</p>`;
@@ -759,7 +758,7 @@ function renderBandAction(band, totalScore, maxScore, form) {
     case 'lower':
       return `<p>Total ${total} is below the ZBI-12 high-burden cut-off (< 17) — <strong>lower burden</strong>. Continue routine support and re-administer if circumstances change. A low score does not exclude a need for support.</p>`;
     default:
-      return '';
+      return '<p>There is no result yet: some scored items are unanswered. Complete them and re-score.</p>';
   }
 }
 
@@ -769,11 +768,7 @@ function submitForm() {
   const grade = calculateZaritGrade(state);
   const flaggedIssues = detectFlaggedIssues(state, grade);
   lastResult = {
-    itemRatings: grade.itemRatings,
-    totalScore: grade.totalScore,
-    maxScore: grade.maxScore,
-    burdenBand: grade.burdenBand,
-    firedItems: grade.firedItems,
+    ...grade,
     flaggedIssues,
     timestamp: new Date().toISOString()
   };

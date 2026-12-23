@@ -1,6 +1,6 @@
 import { detectFlaggedIssues } from './flags.js';
 import { calculateCha2ds2VascGrade } from './grader.js';
-import { ageBandLabel, anticoagulationLabel, emptyAssessment, priorityLabel, riskBandClass, riskBandLabel } from './types.js';
+import { ageBandLabel, anticoagulationLabel, bandText, emptyAssessment, priorityLabel, riskBandClass, scoreText, strokeRateText } from './types.js';
 
 // CHA2DS2-VASc Score for Atrial Fibrillation Stroke Risk — single-page wizard
 // (vanilla JavaScript, no build).
@@ -604,9 +604,9 @@ function renderAgeBand() {
 function renderLiveScore() {
   const grade = calculateCha2ds2VascGrade(state);
   const badge =
-    `<span class="risk-badge ${riskBandClass(grade.riskBand)}">${esc(riskBandLabel(grade.riskBand))}</span>`;
-  return `<strong>${grade.cha2ds2VascScore} of 9</strong> ${badge} ` +
-    `<span class="muted">~${grade.annualStrokeRatePercent}% annual stroke rate</span>`;
+    `<span class="risk-badge ${riskBandClass(grade.riskBand)}">${esc(bandText(grade))}</span>`;
+  return `<strong>${esc(scoreText(grade))}</strong> ${badge} ` +
+    `<span class="muted">Annual stroke rate: ${esc(strokeRateText(grade))}</span>`;
 }
 
 function refreshLiveScore() {
@@ -710,8 +710,7 @@ function renderReport() {
 
   const {
     congestiveHeartFailurePoint, hypertensionPoint, agePoint, diabetesPoint,
-    strokePoint, vascularDiseasePoint, sexPoint, cha2ds2VascScore, riskBand,
-    annualStrokeRatePercent, anticoagulationRecommendation, flaggedIssues,
+    strokePoint, vascularDiseasePoint, sexPoint, riskBand, provisional, anticoagulationRecommendation, flaggedIssues,
     timestamp
   } = lastResult;
 
@@ -753,7 +752,9 @@ function renderReport() {
       ? `<p><strong>${esc(anticoagulationLabel(anticoagulationRecommendation))}.</strong> A DOAC is preferred (or warfarin with good time-in-therapeutic-range) unless contraindicated. Before starting, complete a <strong>HAS-BLED</strong> bleeding-risk assessment and correct modifiable bleeding risks.</p>`
       : riskBand === 'intermediate'
       ? `<p><strong>${esc(anticoagulationLabel(anticoagulationRecommendation))}.</strong> Individualise on net clinical benefit and patient preference, and cross-reference bleeding risk with <strong>HAS-BLED</strong>.</p>`
-      : `<p><strong>${esc(anticoagulationLabel(anticoagulationRecommendation))}.</strong> The patient is genuinely low risk; anticoagulation is not recommended for the score alone. Re-assess if the clinical picture changes.</p>`;
+      : riskBand === ''
+      ? `<p>${esc(anticoagulationLabel(anticoagulationRecommendation))}.</p>`
+      : `<p><strong>${esc(anticoagulationLabel(anticoagulationRecommendation))}.</strong> The patient is low risk; anticoagulation is not recommended for the score alone. Re-assess if the clinical picture changes.</p>`;
 
   out.innerHTML = `
     <div class="report-card">
@@ -765,13 +766,13 @@ function renderReport() {
       <div class="risk-banner ${riskBandClass(riskBand)}">
         <div>
           <span class="risk-banner-label">CHA2DS2-VASc score</span>
-          <span class="risk-banner-value">${cha2ds2VascScore} of 9</span>
+          <span class="risk-banner-value">${esc(scoreText(lastResult))}</span>
         </div>
         <div>
           <span class="risk-banner-label">Estimated annual stroke rate</span>
-          <span class="risk-banner-value">~${annualStrokeRatePercent}%</span>
+          <span class="risk-banner-value">${esc(strokeRateText(lastResult))}</span>
         </div>
-        <span class="risk-badge ${riskBandClass(riskBand)}">${esc(riskBandLabel(riskBand))}</span>
+        <span class="risk-badge ${riskBandClass(riskBand)}">${esc(bandText(lastResult))}</span>
       </div>
 
       <h3>Criteria</h3>
@@ -787,7 +788,9 @@ function renderReport() {
       </table>
 
       <h3>Anticoagulation recommendation</h3>
-      ${recommendation}
+      ${recommendation}${provisional && riskBand === 'intermediate'
+        ? '<p>Some criteria are unanswered, so the score and risk band may be higher.</p>'
+        : ''}
 
       <h3>Flagged issues (${flaggedIssues.length})</h3>
       ${flagsList}
@@ -816,6 +819,9 @@ function submitForm() {
     vascularDiseasePoint: grade.vascularDiseasePoint,
     sexPoint: grade.sexPoint,
     cha2ds2VascScore: grade.cha2ds2VascScore,
+    minimumScore: grade.minimumScore,
+    complete: grade.complete,
+    provisional: grade.provisional,
     riskBand: grade.riskBand,
     annualStrokeRatePercent: grade.annualStrokeRatePercent,
     anticoagulationRecommendation: grade.anticoagulationRecommendation,

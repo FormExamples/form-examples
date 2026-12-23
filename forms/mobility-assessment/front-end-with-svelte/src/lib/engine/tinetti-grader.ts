@@ -1,5 +1,10 @@
-import type { AssessmentData, FiredRule, GradingResult } from './types';
-import { tinettiBalanceItems, tinettiGaitItems } from './tinetti-rules';
+import type { AssessmentData, FiredRule, GradingResult, TinettiRuleDefinition } from './types';
+import {
+  scoreDomain,
+  tinettiAnswers,
+  tinettiBalanceItems,
+  tinettiGaitItems
+} from './tinetti-rules';
 import { detectAdditionalFlags } from './flagged-issues';
 import { tinettiCategory } from './utils';
 
@@ -14,77 +19,49 @@ import { tinettiCategory } from './utils';
  *   0-18  = High fall risk
  */
 export function calculateTinetti(data: AssessmentData): {
-  tinettiTotal: number;
-  balanceScore: number;
-  gaitScore: number;
+  tinettiTotal: number | null;
+  highestPossibleScore: number;
+  balanceScore: number | null;
+  gaitScore: number | null;
   tinettiCategoryLabel: string;
+  provisional: boolean;
+  unansweredCount: number;
   firedRules: FiredRule[];
 } {
+  const answers = tinettiAnswers(data);
+  const balance = scoreDomain(tinettiBalanceItems, answers.balance);
+  const gait = scoreDomain(tinettiGaitItems, answers.gait);
+
   const firedRules: FiredRule[] = [];
-  const bal = data.balanceAssessment;
-  const gait = data.gaitAssessment;
-
-  const balanceScores: (number | null)[] = [
-    bal.sittingBalance,
-    bal.risesFromChair,
-    bal.attemptingToRise,
-    bal.immediateStandingBalance,
-    bal.standingBalance,
-    bal.nudgedBalance,
-    bal.eyesClosed,
-    bal.turning360,
-    bal.sittingDown
-  ];
-
-  const gaitScores: (number | null)[] = [
-    gait.initiationOfGait,
-    gait.stepLength,
-    gait.stepHeight,
-    gait.stepSymmetry,
-    gait.stepContinuity,
-    gait.path,
-    gait.trunk,
-    gait.walkingStance
-  ];
-
-  let balanceScore = 0;
-  for (let i = 0; i < balanceScores.length; i++) {
-    const score = balanceScores[i];
-    if (score !== null) {
-      const item = tinettiBalanceItems[i];
-      if (score > 0) {
-        firedRules.push({
-          id: item.id,
-          domain: 'Balance',
-          description: item.text,
-          score
-        });
+  const addFired = (domain: string, items: TinettiRuleDefinition[], scores: (number | null)[]) => {
+    items.forEach((item, i) => {
+      const score = scores[i];
+      if (score !== null && score > 0) {
+        firedRules.push({ id: item.id, domain, description: item.text, score });
       }
-      balanceScore += score;
-    }
-  }
+    });
+  };
+  addFired('Balance', tinettiBalanceItems, answers.balance);
+  addFired('Gait', tinettiGaitItems, answers.gait);
 
-  let gaitScore = 0;
-  for (let i = 0; i < gaitScores.length; i++) {
-    const score = gaitScores[i];
-    if (score !== null) {
-      const item = tinettiGaitItems[i];
-      if (score > 0) {
-        firedRules.push({
-          id: item.id,
-          domain: 'Gait',
-          description: item.text,
-          score
-        });
-      }
-      gaitScore += score;
-    }
-  }
+  // A lower score is worse, so an incomplete test is judged on the highest score
+  // still possible. That can prove a raised risk, but it cannot prove a low one.
+  const unansweredCount = balance.unanswered + gait.unanswered;
+  const highestPossibleScore = balance.highest + gait.highest;
+  const complete = unansweredCount === 0;
+  const best = tinettiCategory(highestPossibleScore);
+  const tinettiCategoryLabel = complete || best !== 'Low fall risk' ? best : '';
 
-  const tinettiTotal = balanceScore + gaitScore;
-  const tinettiCategoryLabel = tinettiCategory(tinettiTotal);
-
-  return { tinettiTotal, balanceScore, gaitScore, tinettiCategoryLabel, firedRules };
+  return {
+    tinettiTotal: complete ? highestPossibleScore : null,
+    highestPossibleScore,
+    balanceScore: balance.unanswered === 0 ? balance.sum : null,
+    gaitScore: gait.unanswered === 0 ? gait.sum : null,
+    tinettiCategoryLabel,
+    provisional: !complete && tinettiCategoryLabel !== '',
+    unansweredCount,
+    firedRules
+  };
 }
 
 /**
@@ -94,15 +71,11 @@ export function calculateTinetti(data: AssessmentData): {
  * aligned.
  */
 export function gradeMobility(data: AssessmentData): GradingResult {
-  const { tinettiTotal, balanceScore, gaitScore, tinettiCategoryLabel, firedRules } =
-    calculateTinetti(data);
+  const { tinettiCategoryLabel, ...tinetti } = calculateTinetti(data);
   const additionalFlags = detectAdditionalFlags(data);
   return {
-    tinettiTotal,
-    balanceScore,
-    gaitScore,
+    ...tinetti,
     tinettiCategory: tinettiCategoryLabel,
-    firedRules,
     additionalFlags,
     timestamp: new Date().toISOString()
   };

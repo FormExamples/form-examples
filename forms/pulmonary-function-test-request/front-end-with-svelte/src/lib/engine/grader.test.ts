@@ -22,6 +22,7 @@ function createRoutineRequest(): PulmonaryFunctionTestRequest {
   r.background.smokingStatus = 'ex';
   r.triage.urgency = 'routine';
   r.triage.setting = 'community';
+  r.safety.screenComplete = true;
   return r;
 }
 
@@ -148,5 +149,27 @@ describe('Pulmonary function test request flag detection', () => {
   it('returns no flags for a complete routine appropriate request', () => {
     const flags = detectFlags(createRoutineRequest());
     expect(flags).toHaveLength(0);
+  });
+});
+
+describe('unanswered questions', () => {
+  it('withholds the contraindication band from a blank request', () => {
+    const g = calculateGrade(createDefaultRequest());
+    expect(g.contraindicationBand).toBe('');
+    expect(g.provisional).toBe(false);
+    expect(g.recommendation).not.toBe('accept');
+    expect(g.firedRules.some((r) => r.ruleId === 'R-SAFETY-INCOMPLETE')).toBe(true);
+    expect(g.firedRules.some((r) => r.ruleId === 'R-SAFETY-CLEAR')).toBe(false);
+    expect(g.appropriatenessScore).toBeNull();
+    expect(g.appropriatenessBand).toBe('');
+    expect(g.flags.some((f) => f.flagId === 'F-UNANSWERED-001')).toBe(true);
+  });
+
+  it('shows a raised band at once, marked provisional', () => {
+    const r = createDefaultRequest();
+    r.safety.recentRespiratoryInfection = true;
+    const g = calculateGrade(r);
+    expect(g.contraindicationBand).toBe('caution');
+    expect(g.provisional).toBe(true);
   });
 });

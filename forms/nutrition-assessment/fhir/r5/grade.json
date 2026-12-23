@@ -17,5 +17,5 @@
   "effectiveDateTime": "2026-04-09T10:00:00+00:00",
   "date": "2026-04-09T10:00:00+00:00",
   "description": "Nutrition Assessment grading result",
-  "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Must Total Score: 5; Must Risk Category: low; Overall Risk Level: low"
+  "summary": "Must Total Score: 5; Must Risk Category: low; Overall Risk Level: low"
 }

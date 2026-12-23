@@ -4,9 +4,12 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
-    mrsSeverityLabel,
     mrsSeverityColor,
     riskClassificationLabel,
+    riskResultLabel,
+    subscaleLabel,
+    mrsResultLabel,
+    mrsTotalLabel,
     riskClassificationColor,
     bmiCategory,
     calculateAge,
@@ -81,12 +84,12 @@
     <div
       class="mb-6 rounded-xl border-2 p-6 text-center {mrsSeverityColor(result.mrsResult.severity)}"
     >
-      <div class="text-3xl font-bold">MRS Total: {result.mrsResult.totalScore}/44</div>
-      <div class="mt-1 text-lg">{mrsSeverityLabel(result.mrsResult.severity)}</div>
+      <div class="text-3xl font-bold">MRS Total: {mrsTotalLabel(result.mrsResult)}</div>
+      <div class="mt-1 text-lg">{mrsResultLabel(result.mrsResult)}</div>
       <div class="mt-3 flex justify-center gap-6 text-sm">
-        <span>Somatic: {result.mrsResult.subscales.somatic}/16</span>
-        <span>Psychological: {result.mrsResult.subscales.psychological}/16</span>
-        <span>Urogenital: {result.mrsResult.subscales.urogenital}/12</span>
+        <span>Somatic: {subscaleLabel(result.mrsResult.subscales.somatic, 16)}</span>
+        <span>Psychological: {subscaleLabel(result.mrsResult.subscales.psychological, 16)}</span>
+        <span>Urogenital: {subscaleLabel(result.mrsResult.subscales.urogenital, 12)}</span>
       </div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
@@ -99,7 +102,7 @@
         result.riskClassification
       )}"
     >
-      <div class="text-2xl font-bold">HRT Risk Classification: {result.riskClassification}</div>
+      <div class="text-2xl font-bold">HRT Risk Classification: {riskResultLabel(result)}</div>
       <div class="mt-1 text-sm">{riskClassificationLabel(result.riskClassification)}</div>
     </div>
 

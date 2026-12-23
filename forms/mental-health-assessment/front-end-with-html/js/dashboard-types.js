@@ -27,8 +27,8 @@
  * @property {string} id                       - UUID of the assessment record
  * @property {string} nhsNumber                - NHS number, formatted "NNN NNN NNNN"
  * @property {string} patientName              - "Surname, Given" display name
- * @property {number} phq9Score                - PHQ-9 total score, 0-27
- * @property {number} gad7Score                - GAD-7 total score, 0-21
+ * @property {number | null} phq9Score         - PHQ-9 total score, 0-27, null when incomplete
+ * @property {number | null} gad7Score         - GAD-7 total score, 0-21, null when incomplete
  * @property {RiskLevel} riskLevel             - Overall risk category
  * @property {boolean} allergyFlag             - True when allergy comorbidity present
  * @property {boolean} previousAdverseIncident - True when patient has a previous adverse incident on record

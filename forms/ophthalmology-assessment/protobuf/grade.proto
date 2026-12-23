@@ -8,9 +8,9 @@ package form_examples.ophthalmology_assessment;
 enum GradeVisualAcuityGradeEnum {
   VISUALACUITYGRADE_UNSPECIFIED = 0;
   VISUALACUITYGRADE_NORMAL = 1;  // normal
-  VISUALACUITYGRADE_MILD_IMPAIRMENT = 2;  // mild-impairment
-  VISUALACUITYGRADE_MODERATE_IMPAIRMENT = 3;  // moderate-impairment
-  VISUALACUITYGRADE_SEVERE_IMPAIRMENT = 4;  // severe-impairment
+  VISUALACUITYGRADE_MILD = 2;  // mild
+  VISUALACUITYGRADE_MODERATE = 3;  // moderate
+  VISUALACUITYGRADE_SEVERE = 4;  // severe
   VISUALACUITYGRADE_NEAR_BLINDNESS = 5;  // near-blindness
   VISUALACUITYGRADE_BLINDNESS = 6;  // blindness
 }

@@ -16,7 +16,7 @@ export interface DashboardRow {
   patientIdentifier: string;
   wardLocation: string;
   observedDate: string;
-  mewsScore: number;
+  mewsScore: number | null;
   riskBand: RiskBand;
   singleParameterTrigger: boolean;
   monitoringFrequency: string;

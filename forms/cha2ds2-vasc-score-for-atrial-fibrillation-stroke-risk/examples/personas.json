@@ -46,8 +46,11 @@
         "vascularDiseasePoint": 0,
         "sexPoint": 0,
         "cha2ds2VascScore": 0,
+        "minimumScore": 0,
+        "complete": true,
+        "provisional": false,
         "riskBand": "low",
-        "annualStrokeRatePercent": 0.2,
+        "annualStrokeRatePercent": 0,
         "anticoagulationRecommendation": "none",
         "firedCriteria": [
           {
@@ -55,7 +58,7 @@
             "criterion": "risk-band",
             "points": 0,
             "category": "risk-band",
-            "description": "CHA2DS2-VASc 0 of 9 — low risk; estimated annual stroke rate 0.2%"
+            "description": "CHA2DS2-VASc 0 of 9 — low risk; estimated annual stroke rate 0%"
           }
         ],
         "flaggedIssues": []
@@ -99,6 +102,9 @@
         "vascularDiseasePoint": 0,
         "sexPoint": 0,
         "cha2ds2VascScore": 1,
+        "minimumScore": 1,
+        "complete": true,
+        "provisional": false,
         "riskBand": "intermediate",
         "annualStrokeRatePercent": 1.3,
         "anticoagulationRecommendation": "consider",
@@ -159,6 +165,9 @@
         "vascularDiseasePoint": 1,
         "sexPoint": 1,
         "cha2ds2VascScore": 9,
+        "minimumScore": 9,
+        "complete": true,
+        "provisional": false,
         "riskBand": "high",
         "annualStrokeRatePercent": 15.2,
         "anticoagulationRecommendation": "recommended",
@@ -255,6 +264,254 @@
             "priority": "medium",
             "description": "Age 79 years — age >= 75 contributes 2 points and raises both stroke and fall/bleeding considerations",
             "suggestedAction": "Assess falls risk and review medications; age is not a reason to withhold anticoagulation."
+          }
+        ]
+      }
+    },
+    {
+      "name": "worked-case-score-5",
+      "description": "Worked by hand from the published table: a woman (1) of 76 (2) with hypertension (1) and diabetes (1) = 5, high risk, 6.7% a year.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "",
+          "assessedAt": "",
+          "careSetting": "",
+          "atrialFibrillationType": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageYears": 76,
+          "sex": "female"
+        },
+        "cardiac": {
+          "congestiveHeartFailure": "no",
+          "hypertension": "yes",
+          "vascularDisease": "no"
+        },
+        "metabolic": {
+          "diabetes": "yes",
+          "priorStrokeTiaThromboembolism": "no"
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "congestiveHeartFailurePoint": 0,
+        "hypertensionPoint": 1,
+        "agePoint": 2,
+        "diabetesPoint": 1,
+        "strokePoint": 0,
+        "vascularDiseasePoint": 0,
+        "sexPoint": 1,
+        "cha2ds2VascScore": 5,
+        "minimumScore": 5,
+        "complete": true,
+        "provisional": false,
+        "riskBand": "high",
+        "annualStrokeRatePercent": 6.7,
+        "anticoagulationRecommendation": "recommended",
+        "firedCriteria": [
+          {
+            "id": "R-HYPERTENSION-01",
+            "criterion": "hypertension",
+            "points": 1,
+            "category": "criterion-fired",
+            "description": "Hypertension: history of hypertension, on treatment, or BP > 140/90"
+          },
+          {
+            "id": "R-AGE-2POINT-01",
+            "criterion": "age",
+            "points": 2,
+            "category": "criterion-fired",
+            "description": "Age 75 years or older"
+          },
+          {
+            "id": "R-DIABETES-01",
+            "criterion": "diabetes",
+            "points": 1,
+            "category": "criterion-fired",
+            "description": "Diabetes mellitus: fasting glucose > 125 mg/dL (7 mmol/L) or on hypoglycaemic treatment"
+          },
+          {
+            "id": "R-SEX-FEMALE-01",
+            "criterion": "sex",
+            "points": 1,
+            "category": "criterion-fired",
+            "description": "Female sex category (risk modifier, not an independent risk factor)"
+          },
+          {
+            "id": "R-RISK-BAND-01",
+            "criterion": "risk-band",
+            "points": 0,
+            "category": "risk-band",
+            "description": "CHA2DS2-VASc 5 of 9 — high risk; estimated annual stroke rate 6.7%"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-ANTICOAGULATION-RECOMMENDED-001",
+            "category": "anticoagulation-recommended",
+            "priority": "high",
+            "description": "High CHA2DS2-VASc score (5 of 9) — oral anticoagulation is recommended unless contraindicated",
+            "suggestedAction": "Offer oral anticoagulation (DOAC preferred, or warfarin with good time-in-therapeutic-range) as part of shared decision-making."
+          },
+          {
+            "id": "F-HIGH-RISK-UNTREATED-001",
+            "category": "high-risk-untreated",
+            "priority": "high",
+            "description": "High stroke risk that may be untreated — no anticoagulation decision is recorded on this assessment",
+            "suggestedAction": "Document the anticoagulation decision (started, declined, or contraindicated) and the reasoning."
+          },
+          {
+            "id": "F-BLEEDING-RISK-CROSS-REF-001",
+            "category": "bleeding-risk-cross-ref",
+            "priority": "high",
+            "description": "Before starting anticoagulation, weigh stroke risk against bleeding risk",
+            "suggestedAction": "Complete a HAS-BLED assessment and correct modifiable bleeding risks; a high HAS-BLED score is not by itself a reason to withhold anticoagulation."
+          },
+          {
+            "id": "F-ADVANCED-AGE-001",
+            "category": "advanced-age",
+            "priority": "medium",
+            "description": "Age 76 years — age >= 75 contributes 2 points and raises both stroke and fall/bleeding considerations",
+            "suggestedAction": "Assess falls risk and review medications; age is not a reason to withhold anticoagulation."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-at-least-intermediate",
+      "description": "Hypertension (1) and age 60 are recorded, everything else is blank, including sex: at least 1 with a real risk factor, so at least intermediate.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "",
+          "assessedAt": "",
+          "careSetting": "",
+          "atrialFibrillationType": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageYears": 60,
+          "sex": ""
+        },
+        "cardiac": {
+          "congestiveHeartFailure": "",
+          "hypertension": "yes",
+          "vascularDisease": ""
+        },
+        "metabolic": {
+          "diabetes": "",
+          "priorStrokeTiaThromboembolism": ""
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "congestiveHeartFailurePoint": 0,
+        "hypertensionPoint": 1,
+        "agePoint": 0,
+        "diabetesPoint": 0,
+        "strokePoint": 0,
+        "vascularDiseasePoint": 0,
+        "sexPoint": 0,
+        "cha2ds2VascScore": null,
+        "minimumScore": 1,
+        "complete": false,
+        "provisional": true,
+        "riskBand": "intermediate",
+        "annualStrokeRatePercent": null,
+        "anticoagulationRecommendation": "consider",
+        "firedCriteria": [
+          {
+            "id": "R-HYPERTENSION-01",
+            "criterion": "hypertension",
+            "points": 1,
+            "category": "criterion-fired",
+            "description": "Hypertension: history of hypertension, on treatment, or BP > 140/90"
+          },
+          {
+            "id": "R-RISK-BAND-01",
+            "criterion": "risk-band",
+            "points": 0,
+            "category": "risk-band",
+            "description": "CHA2DS2-VASc at least 1 of 9 — at least intermediate risk"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-ASSESSMENT-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing input(s): congestive heart failure, vascular disease, diabetes, prior stroke / TIA / thromboembolism, sex — the score may understate risk",
+            "suggestedAction": "Complete every criterion and re-score."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-withheld",
+      "description": "A woman of 50 with the five clinical criteria blank: at least 1, all of it from sex, which would be low, so the band is withheld.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "",
+          "assessedAt": "",
+          "careSetting": "",
+          "atrialFibrillationType": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageYears": 50,
+          "sex": "female"
+        },
+        "cardiac": {
+          "congestiveHeartFailure": "",
+          "hypertension": "",
+          "vascularDisease": ""
+        },
+        "metabolic": {
+          "diabetes": "",
+          "priorStrokeTiaThromboembolism": ""
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "congestiveHeartFailurePoint": 0,
+        "hypertensionPoint": 0,
+        "agePoint": 0,
+        "diabetesPoint": 0,
+        "strokePoint": 0,
+        "vascularDiseasePoint": 0,
+        "sexPoint": 1,
+        "cha2ds2VascScore": null,
+        "minimumScore": 1,
+        "complete": false,
+        "provisional": false,
+        "riskBand": "",
+        "annualStrokeRatePercent": null,
+        "anticoagulationRecommendation": "",
+        "firedCriteria": [
+          {
+            "id": "R-SEX-FEMALE-01",
+            "criterion": "sex",
+            "points": 1,
+            "category": "criterion-fired",
+            "description": "Female sex category (risk modifier, not an independent risk factor)"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-ASSESSMENT-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing input(s): congestive heart failure, hypertension, vascular disease, diabetes, prior stroke / TIA / thromboembolism — the risk band is withheld",
+            "suggestedAction": "Complete every criterion and re-score."
           }
         ]
       }

@@ -34,12 +34,12 @@
     { id: 'patientName', header: 'Patient', sortable: true },
     { id: 'assessedDate', header: 'Assessed', sortable: true },
     { id: 'primarySymptom', header: 'Primary symptom' },
-    { id: 'severityScore', header: 'Score', sortable: true },
+    { id: 'severityScore', header: 'Score', sortable: true, emptyValue: 'Incomplete' },
     {
       id: 'severityLevel',
       header: 'Severity level',
       sortable: true,
-      format: fmt((v: string) => severityLabel(v as SeverityLevel))
+      format: (v: unknown) => severityLabel(String(v ?? '') as SeverityLevel)
     },
     {
       id: 'bleedingFlag',

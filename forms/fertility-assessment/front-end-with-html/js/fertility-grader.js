@@ -1,4 +1,4 @@
-import { fertilityRules } from './rules.js';
+import { fertilityRules, missingConcernAnswers } from './rules.js';
 
 // NICE CG156 Fertility grader. Pure functions: take an `AssessmentData`
 // object, fire each rule, and produce an overall concern level (Low /
@@ -51,8 +51,18 @@ function calculateConcern(data) {
     }
   }
 
-  const concernLevel = classifyConcernScore(totalScore);
-  return { concernScore: totalScore, concernLevel, firedRules };
+  // An unanswered item can only add to the score, so a raised band already stands.
+  const complete = missingConcernAnswers(data).length === 0;
+  const level = classifyConcernScore(totalScore);
+  const concernLevel = level === 'low' && !complete ? '' : level;
+  const provisional = !complete && concernLevel === 'moderate';
+  return {
+    concernScore: complete ? totalScore : null,
+    minimumScore: totalScore,
+    concernLevel,
+    provisional,
+    firedRules
+  };
 }
 
 export { classifyConcernScore, calculateConcern };

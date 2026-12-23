@@ -58,25 +58,27 @@
     {
       id: 'totalSofa',
       header: 'Total SOFA',
-      sortable: true
+      sortable: true,
+      // A withheld value is null, which the grid would otherwise show as a dash.
+      format: (v: unknown) => (v === null ? 'Incomplete' : String(v))
     },
 
     {
       id: 'deltaSofa',
       header: 'Delta',
       sortable: true,
-      format: fmt((v: number | null) => (v === null ? '—' : `${v >= 0 ? '+' : ''}${v}`))
+      format: (v: unknown) => (v === null ? 'Incomplete' : `${Number(v) > 0 ? '+' : ''}${v}`)
     },
     {
       id: 'mortalityBand',
       header: 'Mortality band',
       sortable: true,
-      format: fmt((v: string) => mortalityBandLabel(v as never))
+      format: (v: unknown) => mortalityBandLabel(v as never)
     },
     {
       id: 'sepsis3',
       header: 'Sepsis-3',
-      format: fmt((v: boolean) => (v ? 'Yes' : 'No'))
+      format: (v: unknown) => (v === null ? 'Incomplete' : v ? 'Yes' : 'No')
     },
     { id: 'flagCount', header: 'Flags', sortable: true }
   ];

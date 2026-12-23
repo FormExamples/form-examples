@@ -51,7 +51,7 @@
       id: 'riskLevel',
       header: 'Risk level',
       sortable: true,
-      format: fmt((v: string) => riskLevelShort(v as never))
+      format: (v) => riskLevelShort(v as never)
     },
     {
       id: 'urgency',

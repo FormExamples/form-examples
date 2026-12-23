@@ -84,6 +84,9 @@ resulting score is marked estimated.
 Both conditions must hold. This component applies almost exclusively to
 inpatients; in an outpatient clinic it is normally 0.
 
+A step with no answer has no score. See "Incomplete assessments" in
+[`spec/index.md`](../spec/index.md).
+
 ## Steps 4–5 — Risk category and management
 
 | MUST total | Risk | Management (BAPEN) |

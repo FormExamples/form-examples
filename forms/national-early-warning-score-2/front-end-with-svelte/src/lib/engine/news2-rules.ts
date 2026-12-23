@@ -32,7 +32,7 @@ export function scoreRespiratoryRate(rr: number | null): 0 | 1 | 2 | 3 | null {
  * Scale 2 shares the low bands (<=83 -> 3 | 84-85 -> 2 | 86-87 -> 1 |
  *   88-92 -> 0); above target the score depends on air vs oxygen:
  *     on oxygen: 93-94 -> 1 | 95-96 -> 2 | >=97 -> 3
- *     on air:    >=93 -> 1
+ *     on air:    >=93 -> 0
  */
 export function scoreSpo2(
   spo2: number | null,
@@ -52,8 +52,9 @@ export function scoreSpo2(
       if (spo2 <= 96) return 2;
       return 3;
     }
-    // On air (or not yet specified): any value >= 93 scores 1.
-    return 1;
+    // On air, 93 or more is not over-oxygenation, so it scores 0. Until air or
+    // oxygen is recorded the score is not known.
+    return onOxygen === 'air' ? 0 : null;
   }
 
   // Scale 1 (default).
@@ -63,8 +64,9 @@ export function scoreSpo2(
   return 0;
 }
 
-/** Supplemental-oxygen weighting: 2 on oxygen, otherwise 0. */
-export function scoreOxygen(onOxygen: AirOrOxygen): 0 | 2 {
+/** Supplemental-oxygen weighting: 2 on oxygen, 0 on air, null when not recorded. */
+export function scoreOxygen(onOxygen: AirOrOxygen): 0 | 2 | null {
+  if (onOxygen === '') return null;
   return onOxygen === 'oxygen' ? 2 : 0;
 }
 

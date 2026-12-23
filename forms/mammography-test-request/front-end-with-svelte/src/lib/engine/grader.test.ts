@@ -20,6 +20,7 @@ function createRoutineScreening(): MammographyRequest {
   d.history.previousMammogram = 'normal';
   d.history.pregnancyOrLactating = 'no';
   d.triage.urgency = 'routine';
+  d.history.screenComplete = true;
   return d;
 }
 
@@ -35,6 +36,7 @@ function createBreastLump(): MammographyRequest {
   d.request.clinicalQuestion = 'New firm lump left breast — characterise.';
   d.symptoms.symptomLump = true;
   d.triage.urgency = 'urgent';
+  d.history.screenComplete = true;
   return d;
 }
 
@@ -147,5 +149,27 @@ describe('Mammography flag detection', () => {
   it('returns no flags for a complete routine appropriate screening', () => {
     const flags = detectFlags(createRoutineScreening());
     expect(flags).toHaveLength(0);
+  });
+});
+
+describe('unanswered questions', () => {
+  it('withholds the clinical-priority band from a blank request', () => {
+    const g = calculateGrade(createDefaultRequest());
+    expect(g.priorityBand).toBe('');
+    expect(g.provisional).toBe(false);
+    expect(g.recommendation).not.toBe('accept');
+    expect(g.firedRules.some((r) => r.ruleId === 'R-PRIORITY-INCOMPLETE')).toBe(true);
+    expect(g.firedRules.some((r) => r.ruleId === 'R-PRIORITY-BASELINE')).toBe(false);
+    expect(g.appropriatenessScore).toBeNull();
+    expect(g.appropriatenessBand).toBe('');
+    expect(g.flags.some((f) => f.flagId === 'F-UNANSWERED-001')).toBe(true);
+  });
+
+  it('shows a raised band at once, marked provisional', () => {
+    const r = createDefaultRequest();
+    r.symptoms.symptomPain = true;
+    const g = calculateGrade(r);
+    expect(g.priorityBand).toBe('moderate');
+    expect(g.provisional).toBe(true);
   });
 });

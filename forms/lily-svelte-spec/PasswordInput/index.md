@@ -6,13 +6,13 @@ A headless password field using the native HTML `<input type="password">` elemen
 
 - Component: `PasswordInput`
 - HTML element: `<input type="password">`
-- Accessible name supplied by a visible label, `aria-labelledby` or `label`.
+- Role: implicit textbox (obscured)
 - Category: form input
 
 ## What it does
 
 - Renders a native password input that masks typed characters.
-- Exposes `bind:value` for two-way data binding. A native form reset clears both the input and the binding by default. Cancelling the reset keeps the current value.
+- Exposes `bind:value` for two-way data binding.
 - Applies `autocomplete` (default `"current-password"`) so password managers can fill credentials.
 - Forwards `required`, `disabled`, and any other attributes onto the `<input>`.
 
@@ -39,7 +39,7 @@ import PasswordInput from './PasswordInput.svelte';
 ## Props
 
 - `class` (`className`): string, default `""`. CSS class appended to `password-input`.
-- `label`: string, optional when a visible label or `aria-labelledby` names the field.
+- `label`: string, required. Accessible name via `aria-label`.
 - `value`: string, default `""`. Bindable via `bind:value`.
 - `autocomplete`: string, default `"current-password"`. Autocomplete hint.
 - `required`: boolean, default `false`.

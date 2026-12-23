@@ -20,7 +20,7 @@ pub struct Params {
     pub abnormality_level: String,
     /// Abnormality score.
     #[validate(range(min = -9999.9, max = 9999.9))]
-    pub abnormality_score: f64,
+    pub abnormality_score: Option<f64>,
     /// Abnormality level override.
     #[validate(length(max = TEXT_MAX))]
     pub abnormality_level_override: Option<String>,

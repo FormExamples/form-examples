@@ -23,6 +23,21 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
   - Cleared with Conditions: Participation permitted with named restrictions or accommodations
   - Not Cleared Pending Further Evaluation: Temporary hold pending investigation (e.g. abnormal cardiac finding)
   - Not Cleared for Sport: Significant condition contraindicating participation in chosen sport
+- The rules and their grades are this form's own reading of the PPE history and examination
+  questions; the monograph leaves the clearance decision to the clinician.
+
+### Unanswered questions
+
+"Cleared" needs an answer to every question a rule reads (see
+[`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md)), including sex,
+contact level, both blood pressure values and the total number of concussions. The RED-S
+questions are needed only when they apply, and protective eyewear only for a monocular
+athlete in a high-contact sport.
+
+- While one is missing, "Cleared" is withheld: `clearance` is `''`, shown as "Incomplete".
+- "Cleared with Conditions" and "Not Cleared Pending Further Evaluation" have
+  `provisional: true`, shown as "At best: …"; "Not Cleared for Sport" is final.
+- `FLAG-INCOMPLETE-001` (medium) names the unanswered questions.
 
 ## 4. Inputs and outputs
 

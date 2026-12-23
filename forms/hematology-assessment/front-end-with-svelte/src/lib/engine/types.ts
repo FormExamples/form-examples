@@ -146,8 +146,17 @@ export interface AdditionalFlag {
 }
 
 export interface GradingResult {
+  /** 'draft': withheld, shown as "Incomplete". */
   abnormalityLevel: AbnormalityLevel;
-  abnormalityScore: number;
+  /** True when a core result is missing, so the level could be higher. */
+  provisional: boolean;
+  /** The worst result's deviation, 0 to 100; null when the level is withheld. */
+  abnormalityScore: number | null;
+  /** The name of the worst result; '' when none is outside its range. */
+  worstResult: string;
+  answeredCount: number;
+  /** Core results not entered. */
+  missingItems: string[];
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
   timestamp: string;

@@ -7,9 +7,11 @@ General ear-nose-throat (otolaryngology) consultation assessment covering presen
 - **Instrument**: SNOT-22 (Sino-Nasal Outcome Test) + ENT Review of Systems
 - **Range**: SNOT-22 total 0-110
 - **Categories**:
-  - Mild (0-7): Minimal impact on daily life
-  - Moderate (8-19): Moderate impact; targeted management advised
-  - Severe (20+): Significant impact; consider specialist referral or surgery
+  - Normal range (0-7): as found in adults without sinonasal disease
+  - Mild (8-20): Mild impact on quality of life
+  - Moderate (21-50): Moderate impact; targeted management advised
+  - Severe (51-110): Significant impact; consider specialist referral or surgery
+- **Unanswered items**: all 22 items are needed for a final total and band
 
 ## Steps
 

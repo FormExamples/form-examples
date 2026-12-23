@@ -8,6 +8,7 @@
 </script>
 
 <main class="mx-16 px-4 py-12">
+  <h1 class="mb-6 text-2xl font-bold text-base-content">Screening Program Privacy Notice</h1>
   <div class="grid gap-4 sm:grid-cols-2">
     <a
       href="/screening-program-privacy-notice/{plural}/new"

@@ -263,6 +263,7 @@ CREATE TABLE eye_vision_test_request.eye_vision_test_request (
     -- Risk factors
     diabetes BOOLEAN NOT NULL DEFAULT FALSE,
     known_glaucoma BOOLEAN NOT NULL DEFAULT FALSE,
+    screen_complete BOOLEAN NOT NULL DEFAULT FALSE,
 
     -- Requester / triage
     urgency VARCHAR(15) NOT NULL DEFAULT 'routine'
@@ -336,6 +337,8 @@ COMMENT ON COLUMN eye_vision_test_request.eye_vision_test_request.diabetes IS
     'Whether the patient has diabetes (diabetic retinopathy risk).';
 COMMENT ON COLUMN eye_vision_test_request.eye_vision_test_request.known_glaucoma IS
     'Whether the patient has known or treated glaucoma.';
+COMMENT ON COLUMN eye_vision_test_request.eye_vision_test_request.screen_complete IS
+    'Every question behind the clinical-priority band was asked; unticked ones do not apply.';
 COMMENT ON COLUMN eye_vision_test_request.eye_vision_test_request.urgency IS
     'Requested triage urgency: routine, urgent, emergency.';
 COMMENT ON COLUMN eye_vision_test_request.eye_vision_test_request.supervising_consultant IS
@@ -446,7 +449,7 @@ CREATE TABLE eye_vision_test_request.eye_vision_test_request_grade_rule (
 
     eye_vision_test_request_grade_id UUID NOT NULL
         REFERENCES eye_vision_test_request.eye_vision_test_request_grade(id) ON DELETE CASCADE,
-    rule_id VARCHAR(40) NOT NULL,
+    rule_id VARCHAR(80) NOT NULL,
     axis VARCHAR(20) NOT NULL DEFAULT ''
         CHECK (axis IN ('appropriateness', 'urgency', 'completeness', 'priority', '')),
     category VARCHAR(50) NOT NULL DEFAULT '',

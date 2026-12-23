@@ -14,7 +14,7 @@ export function maturityLabel(maturity: Maturity): string {
     case 'ad-hoc':
       return 'Ad-hoc';
     default:
-      return 'Insufficient data';
+      return 'Incomplete';
   }
 }
 
@@ -47,7 +47,7 @@ export function bandLabel(band: Band): string {
     case 'low':
       return 'Low';
     default:
-      return 'Unanswered';
+      return 'Incomplete';
   }
 }
 
@@ -80,4 +80,21 @@ export function priorityColor(priority: 'low' | 'medium' | 'high'): string {
 /** Format a section percentage, or an em-dash when undefined. */
 export function pctOrDash(p: number | null): string {
   return p === null ? '—' : `${p.toFixed(0)}%`;
+}
+
+/** The maturity as shown: "Incomplete", "At best developing" or "Developing". */
+export function maturityText(maturity: Maturity, provisional: boolean): string {
+  const label = maturityLabel(maturity);
+  return provisional ? `At best ${label.toLowerCase()}` : label;
+}
+
+/** The section band as shown, in the same way. */
+export function bandText(band: Band, provisional: boolean): string {
+  return provisional ? `At best ${band}` : bandLabel(band);
+}
+
+/** The percentage of "yes", marked "so far" while items are blank. */
+export function percentText(percent: number | null, unansweredCount: number): string {
+  if (percent === null) return '—';
+  return unansweredCount > 0 ? `${pctOrDash(percent)} so far` : pctOrDash(percent);
 }

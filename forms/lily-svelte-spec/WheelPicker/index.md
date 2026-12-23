@@ -2,10 +2,6 @@
 
 A single-select listbox, vertical by default, where the selection follows the cursor, for choosing one of a short list by scrolling, typing or clicking.
 
-For a picker outside its form, pass the form’s ID in `form`. Reset restores the initial value and clears the type-ahead prefix. Changing `form` transfers reset handling to the new owner. A choice made immediately after a reset takes precedence.
-
-Typing starts a search from the current selection. Leaving the list, navigating with an arrow or choosing an option by clicking clears the typed prefix. Keys sent during text composition leave the selection unchanged.
-
 ## Canonical documentation
 
 See [components/wheel-picker/index.md](../../../components/wheel-picker/index.md) for the full component documentation, including ARIA, keyboard interactions, props and usage guidance.

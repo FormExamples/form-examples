@@ -420,8 +420,9 @@ CREATE TABLE psychiatry_assessment.grade (
     deleted_at TIMESTAMPTZ DEFAULT NULL,
     assessment_id UUID NOT NULL UNIQUE
         REFERENCES psychiatry_assessment.assessment(id) ON DELETE CASCADE,
-    gaf_score INTEGER NOT NULL DEFAULT 0
+    gaf_score INTEGER
         CHECK (gaf_score >= 1 AND gaf_score <= 100),
+    gaf_rationale TEXT NOT NULL DEFAULT '',
     gaf_category VARCHAR(50) NOT NULL DEFAULT ''
         CHECK (gaf_category IN (
             'superior-functioning',
@@ -455,7 +456,9 @@ COMMENT ON TABLE psychiatry_assessment.grade IS
 COMMENT ON COLUMN psychiatry_assessment.grade.assessment_id IS
     'Foreign key to the parent assessment (unique, enforcing 1:1).';
 COMMENT ON COLUMN psychiatry_assessment.grade.gaf_score IS
-    'GAF score (1-100): 91-100 superior functioning, 51-60 moderate symptoms, 1-10 persistent danger.';
+    'GAF score (1-100), as rated by the clinician: 91-100 superior functioning, 51-60 moderate symptoms, 1-10 persistent danger. Null when not rated.';
+COMMENT ON COLUMN psychiatry_assessment.grade.gaf_rationale IS
+    'Reasons the clinician gave for the GAF score.';
 COMMENT ON COLUMN psychiatry_assessment.grade.gaf_category IS
     'GAF descriptive category corresponding to the score decile.';
 COMMENT ON COLUMN psychiatry_assessment.grade.symptom_severity IS

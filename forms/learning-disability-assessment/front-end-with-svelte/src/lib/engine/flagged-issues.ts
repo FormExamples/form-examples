@@ -1,4 +1,5 @@
 import type { AssessmentData, AdditionalFlag } from './types';
+import { ldRules } from './ld-rules';
 
 /**
  * Flagged-issue detection. Independent of the adaptive-functioning score (which
@@ -17,7 +18,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
         id: 'FLAG-EPI-001',
         category: 'Medical Review',
         message: `Frequent seizures (${data.medicalReview.seizuresPerMonth}/month) — review epilepsy management urgently.`,
-        priority: 'urgent'
+        priority: 'critical'
       });
     } else {
       flags.push({
@@ -265,8 +266,21 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
     });
   }
 
-  // Sort: urgent > high > medium > low
-  const priorityOrder = { urgent: 0, high: 1, medium: 2, low: 3 };
+  // ─── Completeness ─────────────────────────────────────────
+  const missing = ldRules
+    .filter((rule) => rule.evaluate(data) === 0)
+    .map((rule) => rule.description.toLowerCase());
+  if (missing.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Completeness',
+      message: `Assessment incomplete - not answered: ${missing.join(', ')}`,
+      priority: 'low'
+    });
+  }
+
+  // Sort: critical > high > medium > low
+  const priorityOrder = { critical: 0, high: 1, medium: 2, low: 3 };
   flags.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
 
   return flags;

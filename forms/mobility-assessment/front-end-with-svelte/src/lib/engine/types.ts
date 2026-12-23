@@ -60,7 +60,9 @@ export interface BalanceAssessment {
 export interface GaitAssessment {
   initiationOfGait: TinettiScore | null;
   stepLength: TinettiScore | null;
+  leftStepLength: TinettiScore | null;
   stepHeight: TinettiScore | null;
+  leftStepHeight: TinettiScore | null;
   stepSymmetry: TinettiScore | null;
   stepContinuity: TinettiScore | null;
   path: TinettiScore | null;
@@ -162,10 +164,19 @@ export interface AdditionalFlag {
 }
 
 export interface GradingResult {
-  tinettiTotal: number;
-  balanceScore: number;
-  gaitScore: number;
+  /** Null until all 19 items are answered. */
+  tinettiTotal: number | null;
+  /** Points so far plus the maximum of every unanswered item. */
+  highestPossibleScore: number;
+  /** Null until every balance item is answered. */
+  balanceScore: number | null;
+  /** Null until every gait item is answered. */
+  gaitScore: number | null;
+  /** '' = withheld: items are unanswered and the answers do not prove a raised risk. */
   tinettiCategory: string;
+  /** The category is a minimum risk because items are unanswered. */
+  provisional: boolean;
+  unansweredCount: number;
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
   timestamp: string;

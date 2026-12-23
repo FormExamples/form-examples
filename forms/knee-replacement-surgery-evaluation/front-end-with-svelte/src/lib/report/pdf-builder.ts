@@ -1,5 +1,5 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
-import { CANDIDACY_LABELS, OKS_CATEGORY_LABELS } from '#lib/engine/grader.js';
+import { CANDIDACY_LABELS, oksCategoryText, oksTotalText } from '#lib/engine/grader.js';
 import type { GradingResult, KneeReplacementSurgeryEvaluation } from '#lib/engine/types.js';
 import { titleCase } from '#lib/engine/utils.js';
 
@@ -56,8 +56,8 @@ export function buildPdfDocument(
   if (result.finalCandidacy !== result.computedCandidacy) {
     content.push({
       text:
-        `Clinician override. Computed candidacy was ${titleCase(result.computedCandidacy)}; ` +
-        `the clinician recorded ${titleCase(result.finalCandidacy)}. ` +
+        `Clinician override. Computed candidacy was ${CANDIDACY_LABELS[result.computedCandidacy]}; ` +
+        `the clinician recorded ${CANDIDACY_LABELS[result.finalCandidacy]}. ` +
         `Reason: ${result.overrideReason || 'not stated'}. ` +
         'Safety flags below are unaffected by the override.',
       fontSize: 9,
@@ -74,7 +74,7 @@ export function buildPdfDocument(
         body: [
           [
             {
-              text: `${OKS_CATEGORY_LABELS[result.finalOksCategory]} — ${CANDIDACY_LABELS[result.finalCandidacy] ?? result.finalCandidacy}`,
+              text: `${oksCategoryText(result)} — ${CANDIDACY_LABELS[result.finalCandidacy] ?? result.finalCandidacy}`,
               alignment: 'center',
               bold: true,
               fontSize: 13,
@@ -110,12 +110,12 @@ export function buildPdfDocument(
             { text: String(result.oksItemScores.oksTransport ?? '—'), alignment: 'right' }
           ],
           [
-            '4. Walking distance before severe pain',
+            '4. Walking time before pain becomes severe',
             { text: String(result.oksItemScores.oksWalkingDistance ?? '—'), alignment: 'right' }
           ],
           [
-            '5. Pain sitting or lying',
-            { text: String(result.oksItemScores.oksPainSittingOrLying ?? '—'), alignment: 'right' }
+            '5. Pain standing up from a chair after a meal',
+            { text: String(result.oksItemScores.oksStandingFromChair ?? '—'), alignment: 'right' }
           ],
           [
             '6. Limping when walking',
@@ -149,8 +149,8 @@ export function buildPdfDocument(
             { text: String(result.oksItemScores.oksStairs ?? '—'), alignment: 'right' }
           ],
           [
-            { text: `OKS total — ${OKS_CATEGORY_LABELS[result.finalOksCategory]}`, bold: true },
-            { text: `${result.oksTotal} / 48`, bold: true, alignment: 'right' }
+            { text: `OKS total — ${oksCategoryText(result)}`, bold: true },
+            { text: oksTotalText(result), bold: true, alignment: 'right' }
           ]
         ]
       },

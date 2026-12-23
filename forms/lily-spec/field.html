@@ -53,23 +53,13 @@ const split = (value                           )           =>
 
 /** The control inside the root with the field's id, or null. */
 function findFieldControl(root         , id        )                 {
-    if (!id) return null;
-    // Label ids are local to their tree. A detached field can also be its
-    // own root, with no getElementById until it is mounted.
-    const tree = (root.getRootNode?.() ?? root.ownerDocument)                                   ;
-    if ("getElementById" in tree) {
-        const control = tree.getElementById(id);
-        return control && control !== root && root.contains(control) ? control : null;
-    }
-    return Array.from(root.querySelectorAll("[id]")).find((child) => child.id === id) ?? null;
+    const control = root.ownerDocument.getElementById(id);
+    return control && control !== root && root.contains(control) ? control : null;
 }
 
-function writeLink(
-    control         ,
-    wanted          ,
-    invalid         ,
-    memory                 ,
-)       {
+/** Put the field's ids and invalid state on the control, keeping the consumer's own ids after the field's. */
+function applyFieldLink(control         , link           , memory                 )       {
+    const wanted = split(link.describedBy);
     const own = split(control.getAttribute("aria-describedby")).filter(
         (id) => !wanted.includes(id) && !memory.ids.includes(id),
     );
@@ -79,35 +69,17 @@ function writeLink(
     else if (control.getAttribute("aria-describedby") !== next)
         control.setAttribute("aria-describedby", next);
 
-    const current = control.getAttribute("aria-invalid");
-    if (invalid) {
-        if (current !== "true") {
-            memory.previousInvalid = current;
+    if (link.invalid) {
+        if (control.getAttribute("aria-invalid") !== "true") {
             control.setAttribute("aria-invalid", "true");
             memory.invalid = true;
         }
     } else if (memory.invalid) {
         // Only the field's own aria-invalid is taken back; one the consumer set stays.
-        if (current === "true") {
-            if (memory.previousInvalid == null) control.removeAttribute("aria-invalid");
-            else control.setAttribute("aria-invalid", memory.previousInvalid);
-        }
+        if (control.getAttribute("aria-invalid") === "true")
+            control.removeAttribute("aria-invalid");
         memory.invalid = false;
-        memory.previousInvalid = undefined;
     }
-}
-
-/** A replacement control owns its own attributes, even when it reuses the old id. */
-function releaseControl(memory                 )       {
-    if (memory.control) writeLink(memory.control, [], false, memory);
-    memory.control = undefined;
-}
-
-/** Put the field's ids first, retaining the control's other descriptions. */
-function applyFieldLink(control         , link           , memory                 )       {
-    if (memory.control !== control) releaseControl(memory);
-    memory.control = control;
-    writeLink(control, split(link.describedBy), link.invalid, memory);
 }
 
 /**
@@ -119,14 +91,9 @@ function attachFieldLink(
     link           ,
     memory                 ,
 )             {
-    if (!link.describedBy && !link.invalid) {
-        releaseControl(memory);
-        return () => {};
-    }
     const apply = ()       => {
         const control = findFieldControl(root, link.id);
         if (control) applyFieldLink(control, link, memory);
-        else releaseControl(memory);
     };
     apply();
     const observer = new MutationObserver(apply);
@@ -170,7 +137,6 @@ function linkFieldMarkup(root         )             {
         const link = readFieldMarkup(root);
         const control = link ? findFieldControl(root, link.id) : null;
         if (link && control) applyFieldLink(control, link, memory);
-        else releaseControl(memory);
     };
     apply();
     const observer = new MutationObserver(apply);

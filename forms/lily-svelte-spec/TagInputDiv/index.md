@@ -11,9 +11,7 @@ A Svelte 5 headless component that renders `<div class="tag-input-div ..." role=
 - Renders a `<div role="group">` holding the consumer's tags and a native text input.
 - Applies `aria-label` to the group and the field.
 - Binds `value` two-way via `$bindable("")`.
-- Enter offers each non-empty tag to `onadd`. Returning `false` keeps that tag in the field for correction.
-- Set `inputAttributes={{ readonly: true }}` to allow selection and copying while keeping the draft unchanged. Enter and paste leave read-only and disabled fields alone.
-- An Enter already handled by the page or used to confirm an input method composition leaves the draft alone.
+- On Enter: if the trimmed value is non-empty, calls `preventDefault()`, invokes `onadd(value.trim())`, then clears the input.
 - Sets `disabled`, `placeholder`, `name` and `required` on the field.
 - Spreads `...restProps` onto the root `<div>`.
 

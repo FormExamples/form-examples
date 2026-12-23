@@ -55,12 +55,12 @@
     {
       id: 'appropriatenessBand',
       header: 'Appropriateness',
-      format: fmt((v: string) => appropriatenessLabel(v as never))
+      format: (v: unknown) => appropriatenessLabel((v ?? '') as never)
     },
     {
       id: 'specimenQualityBand',
       header: 'Specimen quality',
-      format: fmt((v: string) => specimenQualityLabel(v as never))
+      format: (v: unknown) => specimenQualityLabel((v ?? '') as never)
     },
 
     {

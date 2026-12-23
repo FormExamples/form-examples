@@ -1,4 +1,4 @@
-import { calculateHerniaEvaluation, URGENCY_LABELS, RECOMMENDATION_LABELS } from './composite-grader.js';
+import { calculateHerniaEvaluation, recommendationDisplay, redFlagDisplay, urgencyDisplay } from './composite-grader.js';
 import { createDefaultAssessment } from './types.js';
 import { labelFor, titleCase } from './utils.js';
 
@@ -605,7 +605,7 @@ function renderStep6() {
   ]));
   card.appendChild(textInput({
     label: 'Size on palpation', section: 'palpation', field: 'massSizeAsCm', type: 'number', min: 0, max: 40, step: 0.1, unit: 'cm',
-    hint: 'Contributes to the European Hernia Society size grade recorded on step 9.'
+    hint: 'Contributes to the size grade recorded on step 9.'
   }));
   card.appendChild(textArea({ label: 'Palpation notes', section: 'palpation', field: 'palpationNotes', rows: 2 }));
   return card;
@@ -663,7 +663,7 @@ function renderStep9() {
   const card = sectionCard({
     stepNumber: 9,
     title: 'Clinical classification',
-    description: 'Hernia type, European Hernia Society subtype and size grade, and laterality.'
+    description: 'Hernia type, subtype, laterality and size grade.'
   });
   card.appendChild(grid('two-col', [
     selectInput({ label: 'Hernia type', section: 'classification', field: 'herniaType', options: OPTIONS.herniaType }),
@@ -679,7 +679,7 @@ function renderStep9() {
   card.appendChild(grid('two-col', [
     selectInput({ label: 'Laterality', section: 'classification', field: 'laterality', options: OPTIONS.laterality }),
     selectInput({
-      label: 'European Hernia Society size grade', section: 'classification', field: 'ehsSizeGrade', options: OPTIONS.ehsSizeGrade,
+      label: 'Size grade', section: 'classification', field: 'ehsSizeGrade', options: OPTIONS.ehsSizeGrade,
       hint: 'Grade 3 (> 4cm) contributes to the soon urgency band.'
     })
   ]));
@@ -1080,8 +1080,8 @@ function renderReport() {
     ? `
       <div class="alert" data-type="warning" role="alert">
         <strong>Clinician override.</strong>
-        Computed urgency was <strong>${esc(labelFor(URGENCY_LABELS, r.computedUrgency))}</strong>;
-        the clinician recorded <strong>${esc(labelFor(URGENCY_LABELS, r.finalUrgency))}</strong>.
+        Computed urgency was <strong>${esc(urgencyDisplay(r, r.computedUrgency))}</strong>;
+        the clinician recorded <strong>${esc(urgencyDisplay(r, r.finalUrgency))}</strong>.
         Reason: ${esc(r.overrideReason || 'not stated')}.
         Safety flags below are unaffected by the override.
       </div>
@@ -1109,8 +1109,8 @@ function renderReport() {
     ${overrideBlock}
 
     <div class="recommendation-banner">
-      <span class="band-badge band-${esc(r.finalUrgency)}">${esc(labelFor(URGENCY_LABELS, r.finalUrgency))}</span>
-      <span class="band-badge rec-${esc(r.recommendation)}">${esc(labelFor(RECOMMENDATION_LABELS, r.recommendation))}</span>
+      <span class="band-badge band-${esc(r.finalUrgency)}">${esc(urgencyDisplay(r, r.finalUrgency))}</span>
+      <span class="band-badge rec-${esc(r.recommendation)}">${esc(recommendationDisplay(r.recommendation))}</span>
     </div>
 
     <h3>Classification</h3>
@@ -1120,11 +1120,11 @@ function renderReport() {
         <span class="axis-value"><strong>${esc(titleCase(r.herniaType) || '—')}</strong></span>
       </div>
       <div class="axis-card">
-        <span class="axis-name">EHS subtype</span>
+        <span class="axis-name">Subtype</span>
         <span class="axis-value"><strong>${esc(titleCase(r.herniaSubtype) || '—')}</strong></span>
       </div>
       <div class="axis-card">
-        <span class="axis-name">EHS classification</span>
+        <span class="axis-name">Classification</span>
         <span class="axis-value">${esc(r.ehsClassification || '—')}</span>
       </div>
       <div class="axis-card">
@@ -1137,19 +1137,19 @@ function renderReport() {
     <div class="axis-grid">
       <div class="axis-card">
         <span class="axis-name">Computed urgency</span>
-        <span class="axis-value"><span class="band-badge band-${esc(r.computedUrgency)}">${esc(labelFor(URGENCY_LABELS, r.computedUrgency))}</span></span>
+        <span class="axis-value"><span class="band-badge band-${esc(r.computedUrgency)}">${esc(urgencyDisplay(r, r.computedUrgency))}</span></span>
       </div>
       <div class="axis-card">
         <span class="axis-name">Final urgency</span>
-        <span class="axis-value"><span class="band-badge band-${esc(r.finalUrgency)}">${esc(labelFor(URGENCY_LABELS, r.finalUrgency))}</span></span>
+        <span class="axis-value"><span class="band-badge band-${esc(r.finalUrgency)}">${esc(urgencyDisplay(r, r.finalUrgency))}</span></span>
       </div>
       <div class="axis-card">
         <span class="axis-name">Any red flag positive</span>
-        <span class="axis-value"><strong>${r.anyRedFlag ? 'Yes' : 'No'}</strong></span>
+        <span class="axis-value"><strong>${redFlagDisplay(r)}</strong></span>
       </div>
       <div class="axis-card">
         <span class="axis-name">Recommendation</span>
-        <span class="axis-value"><span class="band-badge rec-${esc(r.recommendation)}">${esc(labelFor(RECOMMENDATION_LABELS, r.recommendation))}</span></span>
+        <span class="axis-value"><span class="band-badge rec-${esc(r.recommendation)}">${esc(recommendationDisplay(r.recommendation))}</span></span>
       </div>
     </div>
 

@@ -58,11 +58,23 @@
     >
       <option value="">Select…</option>
       <option value="none">None</option>
-      <option value="af">Atrial fibrillation</option>
+      <option value="atrial-fibrillation">Atrial fibrillation</option>
       <option value="svt">Supraventricular tachycardia</option>
       <option value="vt">Ventricular tachycardia</option>
       <option value="heart-block">Heart block</option>
       <option value="other">Other</option>
     </Select>
+  </Field>
+
+  <Field label="Questions asked">
+    <CheckboxGroup label="Questions asked">
+      <label>
+        <CheckboxInput
+          label="All symptom and red-flag questions asked: anything not ticked does not apply"
+          bind:checked={d.screenComplete}
+        />
+        All symptom and red-flag questions asked: anything not ticked does not apply
+      </label>
+    </CheckboxGroup>
   </Field>
 </Fieldset>

@@ -18,18 +18,24 @@ export function calculateAge(dob: string): number | null {
 export function vaGradeLabel(grade: VAGrade): string {
   switch (grade) {
     case 'normal':
-      return 'Normal - 6/6 (20/20) or better';
+      // No Snellen range here: a finding other than acuity can set the grade.
+      return 'Normal';
     case 'mild':
-      return 'Mild Impairment - 6/12 (20/40)';
+      return 'Mild Impairment';
     case 'moderate':
-      return 'Moderate Impairment - 6/18 to 6/60';
+      return 'Moderate Impairment';
     case 'severe':
-      return 'Severe Impairment - 6/60 to 3/60';
+      return 'Severe Impairment';
     case 'blindness':
-      return 'Blindness - Worse than 3/60';
+      return 'Blindness';
     default:
-      return `VA Grade: ${grade}`;
+      return 'Incomplete';
   }
+}
+
+/** Grade for display; "At least" while an unanswered finding could make it worse. */
+export function vaGradeDisplay(result: { vaGrade: VAGrade; provisional: boolean }): string {
+  return `${result.provisional ? 'At least ' : ''}${vaGradeLabel(result.vaGrade)}`;
 }
 
 /** Short Visual Acuity grade label (dashboard column). */
@@ -46,7 +52,7 @@ export function vaGradeShortLabel(grade: VAGrade): string {
     case 'blindness':
       return 'Blindness';
     default:
-      return String(grade);
+      return 'Incomplete';
   }
 }
 
@@ -68,12 +74,17 @@ export function vaGradeColor(grade: VAGrade): string {
   }
 }
 
+/** Low-vision abbreviations: counts fingers, hand movements, light perception, none. */
+const LOW_VISION = /^(CF|HM|LP|PL|NLP|NPL)\b/i;
+
 /**
  * Convert a Snellen fraction string (e.g. '6/6', '6/12', '6/60') to a
- * decimal acuity value. Returns null if the string cannot be parsed.
+ * decimal acuity value. A low-vision abbreviation reads as 0.01, which is below
+ * 1/60 and so grades as blindness. Returns null if the string cannot be parsed.
  */
 export function snellenToDecimal(snellen: string): number | null {
   if (!snellen) return null;
+  if (LOW_VISION.test(snellen.trim())) return 0.01;
   const cleaned = snellen.trim().replace(/\s+/g, '');
   const parts = cleaned.split('/');
   if (parts.length !== 2) return null;

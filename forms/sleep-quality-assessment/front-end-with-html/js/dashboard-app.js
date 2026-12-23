@@ -18,7 +18,7 @@ let patients = [];
 
 const filters = {
   search: '',
-  psqi: '',     // '', '0-5', '6-10', '11-15', '16-21'
+  psqi: '',     // '', '0-5', '6-21'
   quality: '',
   snoring: ''   // '', 'yes', 'no'
 };
@@ -42,12 +42,10 @@ const columns = [
 ];
 
 // Rank used when sorting the sleepQuality column so 'Good sleep quality' is
-// always less than 'Severe sleep disturbance' regardless of locale.
+// always less than 'Poor sleep quality' regardless of locale.
 const qualityRank = {
   'Good sleep quality': 0,
-  'Poor sleep quality': 1,
-  'Sleep disorder likely': 2,
-  'Severe sleep disturbance': 3
+  'Poor sleep quality': 1
 };
 
 // ----------------------------------------------------------------------
@@ -86,11 +84,11 @@ function hasActiveFilters() {
  * @returns {boolean}
  */
 function psqiInRange(score, range) {
+  // A questionnaire with no total belongs to no range.
+  if (score === null) return false;
   switch (range) {
     case '0-5':   return score >= 0  && score <= 5;
-    case '6-10':  return score >= 6  && score <= 10;
-    case '11-15': return score >= 11 && score <= 15;
-    case '16-21': return score >= 16 && score <= 21;
+    case '6-21':  return score >= 6  && score <= 21;
     default:      return true;
   }
 }
@@ -145,7 +143,7 @@ function compareRows(a, b) {
   }
 
   if (key === 'psqiScore') {
-    return ((av ?? 0) - (bv ?? 0)) * dir;
+    return ((av ?? -1) - (bv ?? -1)) * dir;
   }
 
   // Default: string compare (nhsNumber, patientName, primaryConcern)
@@ -212,15 +210,11 @@ function renderTableBody() {
 
   for (const row of rows) {
     const tr = document.createElement('tr');
-    if (row.sleepQuality === 'Severe sleep disturbance') {
-      tr.classList.add('row-severe-sleep-disturbance');
-    }
-
     tr.innerHTML = `
       <td>${esc(row.nhsNumber)}</td>
       <td>${esc(row.patientName)}</td>
-      <td><span class="psqi-score">${esc(row.psqiScore)}/21</span></td>
-      <td><span class="quality-badge ${qualityClass(row.sleepQuality)}">${esc(row.sleepQuality)}</span></td>
+      <td><span class="psqi-score">${row.psqiScore === null ? 'No total' : `${esc(row.psqiScore)}/21`}</span></td>
+      <td><span class="quality-badge ${qualityClass(row.sleepQuality)}">${esc(row.sleepQuality || 'Incomplete')}</span></td>
       <td class="cell-concern">${esc(row.primaryConcern)}</td>
       <td>
         <span class="snoring-badge ${row.snoringFlag ? 'snoring-yes' : 'snoring-no'}">

@@ -58,6 +58,11 @@ The threshold for a high-risk classification is **Padua ≥ 4**, associated in t
 derivation cohort with a substantially higher cumulative incidence of VTE among
 medical inpatients not receiving prophylaxis.
 
+**Partly answered forms.** The total and a low band are shown only when all
+eleven factors are answered; until then the result is "Incomplete". Four points
+or more is shown as "at least". No prophylaxis is recommended until the
+bleeding-risk questions are answered.
+
 ## Assessment steps
 
 Completed in order on a single continuous single-page wizard. Each step records

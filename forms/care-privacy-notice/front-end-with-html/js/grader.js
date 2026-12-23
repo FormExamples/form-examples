@@ -1,37 +1,17 @@
-// Grading engine — simple completeness check for acknowledgment step.
+import { detectAdditionalFlags } from './flagged-issues.js';
+import { validationRules } from './validation-rules.js';
 
-function grade(data) {
-  const firedRules = [];
+/** Check that the record is complete. Pure: no clock, no storage. */
+export function grade(data) {
+  const firedRules = validationRules
+    .filter((rule) => !rule.answered(data))
+    .map(({ id, category, description, field }) => ({ id, category, description, field }));
+  const total = validationRules.length;
 
-  if (!data.acknowledgment.checked) {
-    firedRules.push({
-      id: 'acknowledgment-not-checked',
-      message: 'Patient has not checked the acknowledgment box.'
-    });
-  }
-
-  if (
-    !data.acknowledgment.patientName ||
-    data.acknowledgment.patientName.trim() === ''
-  ) {
-    firedRules.push({
-      id: 'name-blank',
-      message: 'Patient name is required.'
-    });
-  }
-
-  if (
-    !data.acknowledgment.date ||
-    data.acknowledgment.date.trim() === ''
-  ) {
-    firedRules.push({
-      id: 'date-blank',
-      message: 'Date is required.'
-    });
-  }
-
-  const overallStatus = firedRules.length === 0 ? 'complete' : 'incomplete';
-  return { overallStatus, firedRules };
+  return {
+    overallStatus: firedRules.length === 0 ? 'complete' : 'incomplete',
+    completenessPercent: Math.round(((total - firedRules.length) / total) * 100),
+    firedRules,
+    additionalFlags: detectAdditionalFlags(data)
+  };
 }
-
-export { grade };

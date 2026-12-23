@@ -1,0 +1,2 @@
+ALTER TABLE "qrisk3_cardiovascular_disease_risk_score_grade_flags" DROP CONSTRAINT IF EXISTS "qrisk3_cardiovascular_disease_risk_score_grade_flags_c_1ca75e35";
+ALTER TABLE "qrisk3_cardiovascular_disease_risk_score_grade_flags" ADD CONSTRAINT "qrisk3_cardiovascular_disease_risk_score_grade_flags_c_1ca75e35" CHECK (category IN ( 'statin-recommended', 'severe-risk', 'not-eligible', 'missing-cholesterol', 'incomplete', 'severe-hypertension', 'other', '' )) NOT VALID;

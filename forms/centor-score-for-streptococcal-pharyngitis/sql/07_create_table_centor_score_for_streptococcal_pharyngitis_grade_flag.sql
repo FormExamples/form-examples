@@ -18,6 +18,11 @@ CREATE TABLE centor_score_for_streptococcal_pharyngitis.centor_score_for_strepto
             'test-or-antibiotic',
             'stewardship',
             'incomplete',
+            'antibiotic-consideration',
+            'testing-consideration',
+            'antimicrobial-stewardship',
+            'incomplete-assessment',
+            'out-of-scope',
             'other',
             ''
         )),
@@ -50,7 +55,7 @@ COMMENT ON COLUMN centor_score_for_streptococcal_pharyngitis.centor_score_for_st
 COMMENT ON COLUMN centor_score_for_streptococcal_pharyngitis.centor_score_for_streptococcal_pharyngitis_grade_flag.flag_id IS
     'Stable flag identifier (e.g. F-AIRWAY-RED-FLAG-001).';
 COMMENT ON COLUMN centor_score_for_streptococcal_pharyngitis.centor_score_for_streptococcal_pharyngitis_grade_flag.category IS
-    'Flag category: airway-red-flag, quinsy, test-or-antibiotic, stewardship, incomplete, or other (see CHECK constraint).';
+    'Flag category: airway-red-flag, quinsy, test-or-antibiotic, stewardship, incomplete, antibiotic-consideration, testing-consideration, antimicrobial-stewardship, incomplete-assessment, out-of-scope, or other.';
 COMMENT ON COLUMN centor_score_for_streptococcal_pharyngitis.centor_score_for_streptococcal_pharyngitis_grade_flag.priority IS
     'Priority: low, medium, high.';
 COMMENT ON COLUMN centor_score_for_streptococcal_pharyngitis.centor_score_for_streptococcal_pharyngitis_grade_flag.description IS

@@ -1,89 +1,115 @@
 import { describe, expect, it } from 'vitest';
-import { emptyCertificate, emptyEntry } from './types';
-import { validateCertificate } from './validation-rules';
+import { emptyCertificate, type Certificate } from './types';
+import { addDays, monthsBetween, validateCertificate } from './validation-rules';
 
-function yellowFever(date: string) {
-  const entry = emptyEntry(1);
-  entry.disease = 'yellow-fever';
-  entry.manufacturer = 'Sanofi';
-  entry.batchNumber = 'YF-2026-001';
-  entry.administeringClinicianSignatureDataUrl = 'data:image/png;base64,abc';
-  entry.centreStampImageDataUrl = 'data:image/png;base64,xyz';
-  entry.centreStampApplied = 'yes';
-  entry.vaccinationDate = date;
-  entry.validityStartsOn = addDays(date, 10);
-  entry.validityIsLifetime = 'yes';
-  return entry;
+function yellowFever(patch: Partial<Certificate> = {}): Certificate {
+  return {
+    ...emptyCertificate(),
+    centreName: 'Travel Clinic',
+    clinicianName: 'Dr A. Clinician',
+    patientSurname: 'Traveller',
+    patientGivenNames: 'Ada',
+    patientBirthDate: '1990-01-01',
+    patientSex: 'female',
+    patientNationalityAlpha3: 'GBR',
+    patientSignature: 'Ada Traveller',
+    declaredPregnancy: 'no',
+    declaredBreastfeeding: 'no',
+    declaredImmunosuppression: 'no',
+    entryDisease: 'yellow-fever',
+    entryVaccineName: 'Stamaril',
+    entryManufacturer: 'Sanofi',
+    entryBatchNumber: 'YF-2026-001',
+    entryVaccinationDate: '2026-01-01',
+    entryClinicianSignature: 'signature.png',
+    entryClinicianProfessionalStatus: 'RN',
+    entryValidityStartsOn: '2026-01-11',
+    entryValidityIsLifetime: 'yes',
+    entryCentreStampApplied: 'yes',
+    ...patch
+  };
 }
 
-function addDays(date: string, days: number): string {
-  const d = new Date(`${date}T00:00:00Z`);
-  d.setUTCDate(d.getUTCDate() + days);
-  return d.toISOString().slice(0, 10);
-}
+const codes = (c: Certificate) => validateCertificate(c).firedRules.map((r) => r.code);
 
 describe('validateCertificate', () => {
-  it('passes a clean yellow-fever certificate', () => {
-    const cert = emptyCertificate();
-    cert.patient.birthDate = '1990-01-01';
-    cert.entries = [yellowFever('2026-01-01')];
-    const report = validateCertificate(cert);
+  it('accepts a complete yellow-fever certificate for life', () => {
+    const report = validateCertificate(yellowFever());
     expect(report.firedRules).toEqual([]);
+    expect(report.validityStatus).toBe('valid');
+    expect(report.validUntil).toBe('lifetime');
+  });
+
+  it('never calls a blank certificate valid, nor gives it a lifetime validity', () => {
+    const report = validateCertificate(emptyCertificate());
+    expect(report.overallValid).toBe(false);
+    expect(report.validityStatus).toBe('incomplete');
+    expect(report.validUntil).toBe('');
+    expect(codes(emptyCertificate())).toEqual(['VAL005', 'VAL006', 'VAL007', 'VAL014']);
+  });
+
+  it('fires VAL006 for a missing signature even when the professional status is given', () => {
+    const report = validateCertificate(yellowFever({ entryClinicianSignature: '' }));
+    expect(report.firedRules.map((r) => [r.code, r.severity])).toEqual([['VAL006', 'error']]);
+    expect(report.overallValid).toBe(false);
+  });
+
+  it('fires VAL006 for a missing professional status even when signed', () => {
+    expect(codes(yellowFever({ entryClinicianProfessionalStatus: '' }))).toEqual(['VAL006']);
+  });
+
+  it('gives lifetime validity to yellow fever only', () => {
+    const polio = yellowFever({ entryDisease: 'polio', entryValidityIsLifetime: '' });
+    expect(validateCertificate(polio).validUntil).toBe('');
+    expect(codes(polio)).toEqual(['VAL013']);
+    const ticked = validateCertificate({ ...polio, entryValidityIsLifetime: 'yes' });
+    expect(ticked.validUntil).toBe('');
+    expect(ticked.overallValid).toBe(false);
+    const dated = validateCertificate({ ...polio, entryValidityEndsOn: '2027-01-11' });
+    expect(dated.validUntil).toBe('2027-01-11');
+    expect(dated.overallValid).toBe(true);
+  });
+
+  it('ignores a printed end date on a yellow-fever certificate', () => {
+    const report = validateCertificate(
+      yellowFever({ entryValidityEndsOn: '2036-01-11', entryValidityIsLifetime: '' })
+    );
+    expect(report.firedRules.map((r) => r.code)).toEqual(['VAL004']);
+    expect(report.validUntil).toBe('lifetime');
     expect(report.overallValid).toBe(true);
   });
 
-  it('fires VAL001 when vaccination date is in the future', () => {
-    const cert = emptyCertificate();
+  it('checks the dates', () => {
     const future = addDays(new Date().toISOString().slice(0, 10), 30);
-    cert.entries = [yellowFever(future)];
-    expect(validateCertificate(cert).firedRules.some((r) => r.code === 'VAL001')).toBe(true);
+    expect(
+      codes(
+        yellowFever({ entryVaccinationDate: future, entryValidityStartsOn: addDays(future, 10) })
+      )
+    ).toEqual(['VAL001']);
+    expect(codes(yellowFever({ entryValidityStartsOn: '2025-12-31' }))).toEqual([
+      'VAL002',
+      'VAL003'
+    ]);
+    expect(codes(yellowFever({ entryValidityStartsOn: '2026-01-10' }))).toEqual(['VAL003']);
   });
 
-  it('fires VAL003 when validity start ≠ vaccination + 10', () => {
-    const cert = emptyCertificate();
-    const entry = yellowFever('2026-01-01');
-    entry.validityStartsOn = '2026-01-05';
-    cert.entries = [entry];
-    expect(validateCertificate(cert).firedRules.some((r) => r.code === 'VAL003')).toBe(true);
+  it('counts completed months and years at the age limits', () => {
+    expect(monthsBetween('2025-04-02', '2026-01-01')).toBe(8);
+    expect(codes(yellowFever({ patientBirthDate: '2025-04-02' }))).toEqual(['VAL008']);
+    expect(codes(yellowFever({ patientBirthDate: '2025-04-01' }))).toEqual([]);
+    expect(codes(yellowFever({ patientBirthDate: '1966-01-01' }))).toEqual(['VAL009']);
+    expect(codes(yellowFever({ patientBirthDate: '1966-01-02' }))).toEqual([]);
   });
 
-  it('fires VAL005 when manufacturer is missing', () => {
-    const cert = emptyCertificate();
-    const entry = yellowFever('2026-01-01');
-    entry.manufacturer = '';
-    cert.entries = [entry];
-    expect(validateCertificate(cert).firedRules.some((r) => r.code === 'VAL005')).toBe(true);
+  it('warns about contraindications, declared or not asked about', () => {
+    expect(codes(yellowFever({ declaredPregnancy: 'yes' }))).toEqual(['VAL010']);
+    expect(codes(yellowFever({ declaredImmunosuppression: 'yes' }))).toEqual(['VAL011']);
+    expect(codes(yellowFever({ declaredImmunosuppression: '' }))).toEqual(['VAL017']);
   });
 
-  it('fires VAL006 when clinician signature is missing', () => {
-    const cert = emptyCertificate();
-    const entry = yellowFever('2026-01-01');
-    entry.administeringClinicianSignatureDataUrl = '';
-    cert.entries = [entry];
-    expect(validateCertificate(cert).firedRules.some((r) => r.code === 'VAL006')).toBe(true);
-  });
-
-  it('fires VAL007 when centre stamp is missing', () => {
-    const cert = emptyCertificate();
-    const entry = yellowFever('2026-01-01');
-    entry.centreStampImageDataUrl = '';
-    entry.centreStampApplied = '';
-    cert.entries = [entry];
-    expect(validateCertificate(cert).firedRules.some((r) => r.code === 'VAL007')).toBe(true);
-  });
-
-  it('fires VAL010 when pregnancy is declared', () => {
-    const cert = emptyCertificate();
-    cert.declaredPregnancy = 'yes';
-    cert.entries = [yellowFever('2026-01-01')];
-    expect(validateCertificate(cert).firedRules.some((r) => r.code === 'VAL010')).toBe(true);
-  });
-
-  it('fires VAL012 when neither language is English or French', () => {
-    const cert = emptyCertificate();
-    cert.primaryLanguageAsBcp47 = 'es';
-    cert.secondaryLanguageAsBcp47 = 'pt';
-    cert.entries = [yellowFever('2026-01-01')];
-    expect(validateCertificate(cert).firedRules.some((r) => r.code === 'VAL012')).toBe(true);
+  it('needs a stamp, manufacturer, batch number and a waiver reason', () => {
+    expect(codes(yellowFever({ entryCentreStampApplied: 'no' }))).toEqual(['VAL007']);
+    expect(codes(yellowFever({ entryBatchNumber: ' ' }))).toEqual(['VAL005']);
+    expect(codes(yellowFever({ medicalWaiver: 'yes' }))).toEqual(['VAL016']);
   });
 });

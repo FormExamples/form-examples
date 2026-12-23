@@ -10,7 +10,7 @@
 </script>
 
 <Fieldset legend="9. Clinical Classification">
-  <p class="hint">Hernia type, EHS subtype, laterality, and EHS size grade.</p>
+  <p class="hint">Hernia type, subtype, laterality, and size grade.</p>
 
   <Field label="Hernia type" inputId="classification-herniaType" required>
     <Select
@@ -64,14 +64,14 @@
     </Select>
   </Field>
   <Field
-    label="EHS size grade"
+    label="Size grade"
     inputId="classification-ehsSizeGrade"
     description="Grade 3 (> 4cm) contributes to the soon urgency band."
   >
     <Select
       id="classification-ehsSizeGrade"
       aria-describedby="classification-ehsSizeGrade-desc"
-      label="EHS size grade"
+      label="Size grade"
       bind:value={d.classification.ehsSizeGrade}
     >
       <option value="">— Select —</option>

@@ -47,7 +47,8 @@ export function createDefaultRequest(): BloodTestRequest {
     },
     safety: {
       knownBloodBorneVirus: false,
-      difficultVenousAccess: false
+      difficultVenousAccess: false,
+      screenComplete: false
     },
     triage: {
       urgency: '',

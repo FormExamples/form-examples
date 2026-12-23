@@ -402,6 +402,9 @@ components:
         on_treatment:
           type: boolean
           description: Whether the patient is currently on cancer treatment (affects marker interpretation).
+        screen_complete:
+          type: boolean
+          description: Every question behind the interpretation band was asked; unticked ones do not apply.
         previous_marker_value:
           type: [number, 'null']
           format: double
@@ -452,6 +455,7 @@ components:
         - clinical_details
         - known_cancer_site
         - on_treatment
+        - screen_complete
         - urgency
         - supervising_consultant
         - requester_contact

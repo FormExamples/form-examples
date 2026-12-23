@@ -10,6 +10,7 @@
   const a = assessment.data.abdominalPainAssessment;
 
   const frequencyOptions = [
+    { value: 'none', label: 'No abdominal pain' },
     { value: 'constant', label: 'Constant' },
     { value: 'intermittent', label: 'Intermittent' },
     { value: 'episodic', label: 'Episodic' }

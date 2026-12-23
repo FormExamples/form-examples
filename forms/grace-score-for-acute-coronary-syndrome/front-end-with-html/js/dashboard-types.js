@@ -6,17 +6,17 @@
 // engineers can read the canonical shape of the dashboard data in one place.
 
 /**
- * Total GRACE point total — integer (~0-350+), or null when not yet scored.
+ * GRACE point total, or null until all eight variables are answered.
  *
  * @typedef {number | null} GracePoints
  */
 
 /**
- * Derived overall risk category emitted by the scoring engine (the worse of the
- * in-hospital and 6-month mortality bands). Lower-case strings matching the
+ * Risk category from the scoring engine: the in-hospital mortality band, or ''
+ * (shown "Incomplete") when it is withheld for want of answers. Lower-case strings matching the
  * SvelteKit dashboard so the same backend payload can drive either UI.
  *
- * @typedef {'low' | 'intermediate' | 'high'} RiskCategory
+ * @typedef {'' | 'low' | 'intermediate' | 'high'} RiskCategory
  */
 
 /**

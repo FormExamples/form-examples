@@ -1,6 +1,6 @@
 import { gradeDonor } from './donation-grader.js';
 import { detectAdditionalFlags } from './flagged-issues.js';
-import { bmiCategory, calculateBMI, donorTypeLabel, eligibilityClass, eligibilityLabel, emptyAssessment, gradeClass, gradeLabel, riskLevelClass, riskLevelLabel } from './types.js';
+import { bmiCategory, calculateBMI, donorTypeLabel, eligibilityClass, eligibilityDisplay, eligibilityLabel, emptyAssessment, gradeClass, gradeLabel, riskLevelClass, riskLevelDisplay } from './types.js';
 
 // Organ Donation Assessment - donor wizard (vanilla JS, no build).
 //
@@ -1574,8 +1574,8 @@ function renderReport() {
 
     <h3>Eligibility &amp; Risk</h3>
     <p class="summary-badges">
-      <span class="summary-badge ${eligibilityClass(eligibility)}">${esc(eligibilityLabel(eligibility))}</span>
-      <span class="summary-badge ${riskLevelClass(riskLevel)}">${esc(riskLevelLabel(riskLevel))}</span>
+      <span class="summary-badge ${eligibilityClass(eligibility)}">${esc(eligibilityDisplay(lastResult))}</span>
+      <span class="summary-badge ${riskLevelClass(riskLevel)}">${esc(riskLevelDisplay(lastResult))}</span>
     </p>
     ${suggestedNote}
 
@@ -1603,6 +1603,7 @@ function submitForm() {
   lastResult = {
     eligibility: grading.eligibility,
     riskLevel: grading.riskLevel,
+    provisional: grading.provisional,
     suggestedEligibility: grading.suggestedEligibility,
     donorType: state.donorTypeRegistration.donorType,
     firedRules: grading.firedRules,

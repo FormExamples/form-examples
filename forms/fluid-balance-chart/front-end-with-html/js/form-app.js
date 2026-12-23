@@ -1,6 +1,6 @@
 import { detectFlaggedIssues } from './flags.js';
 import { gradeFluidBalance } from './grader.js';
-import { INTAKE_CATEGORIES, OUTPUT_CATEGORIES, categoryLabel, directionLabel, emptyChart, emptyEntry, fluidStatusClass, fluidStatusLabel, priorityLabel } from './types.js';
+import { INTAKE_CATEGORIES, OUTPUT_CATEGORIES, categoryLabel, directionLabel, emptyChart, emptyEntry, fluidStatusClass, fluidStatusText, priorityLabel } from './types.js';
 
 // Fluid Balance Chart — charting wizard (vanilla JavaScript, no build).
 //
@@ -557,11 +557,11 @@ function renderStep5() {
 /** Render the live balance / status summary. */
 function renderLiveSummary() {
   const g = gradeFluidBalance(state);
-  const status = `<span class="risk-badge ${fluidStatusClass(g.fluidStatus)}">${esc(fluidStatusLabel(g.fluidStatus))}</span>`;
+  const status = `<span class="risk-badge ${fluidStatusClass(g.fluidStatus)}">${esc(fluidStatusText(g.fluidStatus, g.provisional))}</span>`;
   const netCls = g.netBalanceMl > 0 ? 'warn' : (g.netBalanceMl < 0 ? 'warn' : 'ok');
   const rate = g.urineOutputRateMlPerKgPerHour;
   const rateText = rate === null
-    ? '<span class="muted">not computable (weight or hours missing)</span>'
+    ? '<span class="muted">not computable (weight, hours or volumes missing)</span>'
     : `<strong>${rate.toFixed(2)}</strong> mL/kg/h`;
   return (
     `<div class="readout-line">Intake <strong>${g.totalIntakeMl} mL</strong> &nbsp; ` +
@@ -668,11 +668,11 @@ function renderReport() {
   const {
     totalIntakeMl, totalOutputMl, netBalanceMl, intakeByCategory, outputByCategory,
     urineOutputMl, hoursObserved, weightKg, urineOutputRateMlPerKgPerHour,
-    fluidStatus, flaggedIssues, timestamp
+    fluidStatus, provisional, flaggedIssues, timestamp
   } = lastResult;
 
   const rateText = urineOutputRateMlPerKgPerHour === null
-    ? 'Not computable (weight or hours missing)'
+    ? 'Not computable (weight, hours or volumes missing)'
     : `${urineOutputRateMlPerKgPerHour.toFixed(2)} mL/kg/h`;
 
   const entryRows = state.entries.length === 0
@@ -710,7 +710,7 @@ function renderReport() {
       <div class="risk-banner ${fluidStatusClass(fluidStatus)}">
         <div>
           <span class="risk-banner-label">Fluid status</span>
-          <span class="risk-banner-value">${esc(fluidStatusLabel(fluidStatus))}</span>
+          <span class="risk-banner-value">${esc(fluidStatusText(fluidStatus, provisional))}</span>
         </div>
         <span class="risk-badge ${fluidStatusClass(fluidStatus)}">${fmtMl(netBalanceMl)}</span>
       </div>

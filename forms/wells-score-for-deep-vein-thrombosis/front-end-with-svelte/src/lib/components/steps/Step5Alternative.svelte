@@ -43,7 +43,7 @@
 
   <Field label="Adjustment from this step">
     <span class="inline-block rounded-full border px-3 py-1 text-sm font-bold {pointColor(point)}">
-      {point} points
+      {point === null ? 'Not recorded' : `${point} points`}
     </span>
   </Field>
 </Fieldset>

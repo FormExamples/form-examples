@@ -1,11 +1,11 @@
 {
   "engine": "front-end-with-html",
-  "graderHint": "classifyHRTRisk",
+  "graderHint": "evaluateHRT",
   "flagsHint": "detectAdditionalFlags",
   "flagsArgs": [
     "state"
   ],
-  "note": "Realistic filled-in states in the HRT-assessment scoring engine's shape. Graded on the HRT risk classification: absolute contraindications -> Contraindicated; >=2 relative-caution factors -> Cautious; 1 -> Acceptable; 0 -> Favourable. The auto-discovered grader already resolves to classifyHRTRisk (state-taking, deterministic); graderHint pins it explicitly. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`. Flags: this is a split engine, so the detector is pinned as expected.additionalFlags via flagsHint \"detectAdditionalFlags\" with flagsArgs [\"state\"], mirroring form-app.js's call detectAdditionalFlags(state); the wall clock is frozen at the oracle's default while grading.",
+  "note": "Realistic filled-in states in the HRT-assessment scoring engine's shape. evaluateHRT gives the MRS total, severity and subscales, and the form's own HRT risk classification: an absolute contraindication -> Contraindicated; >=2 caution factors -> Cautious; 1 -> Acceptable; 0 -> Favourable. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`. The flag detector is pinned as expected.additionalFlags, mirroring form-app.js's call detectAdditionalFlags(state); the wall clock is frozen at the oracle's default while grading.",
   "personas": [
     {
       "name": "favourable",
@@ -14,14 +14,14 @@
         "demographics": {
           "firstName": "",
           "lastName": "",
-          "dateOfBirth": "",
+          "dateOfBirth": "1975-02-08",
           "sex": "female",
           "weight": 68,
           "height": 165,
           "bmi": 25
         },
         "menopauseStatus": {
-          "menopausalStatus": "perimenopausal",
+          "menopausalStatus": "peri",
           "lastMenstrualPeriod": "",
           "ageAtMenopause": null,
           "surgicalMenopause": "no",
@@ -42,10 +42,10 @@
           "vaginalDryness": 1
         },
         "vasomotorSymptoms": {
-          "hotFlushFrequency": "daily",
+          "hotFlushFrequency": "frequent",
           "hotFlushSeverity": "severe",
           "nightSweats": "yes",
-          "nightSweatsFrequency": "nightly",
+          "nightSweatsFrequency": "every-night",
           "triggers": ""
         },
         "boneHealth": {
@@ -58,7 +58,7 @@
           "heightLossCm": null,
           "riskFactors": "",
           "calciumIntake": "adequate",
-          "vitaminDIntake": "supplement"
+          "vitaminDIntake": "supplemented"
         },
         "cardiovascularRisk": {
           "systolicBP": 122,
@@ -113,7 +113,81 @@
         }
       },
       "expected": {
-        "value": "Favourable",
+        "mrsResult": {
+          "totalScore": 17,
+          "minimumScore": 17,
+          "severity": "Severe",
+          "provisional": false,
+          "subscales": {
+            "somatic": 8,
+            "psychological": 7,
+            "urogenital": 2
+          }
+        },
+        "riskClassification": "Favourable",
+        "riskProvisional": false,
+        "firedRules": [
+          {
+            "id": "MRS-01",
+            "system": "Somatic",
+            "description": "Hot flushes, sweating",
+            "score": 3
+          },
+          {
+            "id": "MRS-02",
+            "system": "Somatic",
+            "description": "Heart discomfort (palpitations, tightness)",
+            "score": 1
+          },
+          {
+            "id": "MRS-03",
+            "system": "Somatic",
+            "description": "Sleep problems (difficulty falling asleep, waking early)",
+            "score": 3
+          },
+          {
+            "id": "MRS-04",
+            "system": "Somatic",
+            "description": "Joint and muscular discomfort",
+            "score": 1
+          },
+          {
+            "id": "MRS-05",
+            "system": "Psychological",
+            "description": "Depressive mood (feeling down, sad, tearful)",
+            "score": 2
+          },
+          {
+            "id": "MRS-06",
+            "system": "Psychological",
+            "description": "Irritability (nervousness, aggression)",
+            "score": 2
+          },
+          {
+            "id": "MRS-07",
+            "system": "Psychological",
+            "description": "Anxiety (inner restlessness, panic)",
+            "score": 1
+          },
+          {
+            "id": "MRS-08",
+            "system": "Psychological",
+            "description": "Physical and mental exhaustion (fatigue)",
+            "score": 2
+          },
+          {
+            "id": "MRS-09",
+            "system": "Urogenital",
+            "description": "Sexual problems (change in desire, activity, satisfaction)",
+            "score": 1
+          },
+          {
+            "id": "MRS-11",
+            "system": "Urogenital",
+            "description": "Dryness of vagina (sensation of dryness, burning, difficulty with intercourse)",
+            "score": 1
+          }
+        ],
         "additionalFlags": []
       }
     },
@@ -124,14 +198,14 @@
         "demographics": {
           "firstName": "",
           "lastName": "",
-          "dateOfBirth": "",
+          "dateOfBirth": "1971-05-02",
           "sex": "female",
           "weight": 82,
           "height": 162,
           "bmi": 31
         },
         "menopauseStatus": {
-          "menopausalStatus": "postmenopausal",
+          "menopausalStatus": "post",
           "lastMenstrualPeriod": "",
           "ageAtMenopause": 51,
           "surgicalMenopause": "no",
@@ -152,10 +226,10 @@
           "vaginalDryness": 2
         },
         "vasomotorSymptoms": {
-          "hotFlushFrequency": "daily",
+          "hotFlushFrequency": "frequent",
           "hotFlushSeverity": "moderate",
           "nightSweats": "yes",
-          "nightSweatsFrequency": "nightly",
+          "nightSweatsFrequency": "every-night",
           "triggers": ""
         },
         "boneHealth": {
@@ -168,7 +242,7 @@
           "heightLossCm": null,
           "riskFactors": "",
           "calciumIntake": "adequate",
-          "vitaminDIntake": "none"
+          "vitaminDIntake": "inadequate"
         },
         "cardiovascularRisk": {
           "systolicBP": 134,
@@ -180,7 +254,7 @@
           "familyHistoryCVD": "yes",
           "diabetes": "no",
           "diabetesType": "",
-          "smoking": "ex-smoker",
+          "smoking": "ex",
           "qriskScore": 8
         },
         "breastHealth": {
@@ -223,7 +297,87 @@
         }
       },
       "expected": {
-        "value": "Cautious",
+        "mrsResult": {
+          "totalScore": 24,
+          "minimumScore": 24,
+          "severity": "Severe",
+          "provisional": false,
+          "subscales": {
+            "somatic": 10,
+            "psychological": 9,
+            "urogenital": 5
+          }
+        },
+        "riskClassification": "Cautious",
+        "riskProvisional": false,
+        "firedRules": [
+          {
+            "id": "MRS-01",
+            "system": "Somatic",
+            "description": "Hot flushes, sweating",
+            "score": 3
+          },
+          {
+            "id": "MRS-02",
+            "system": "Somatic",
+            "description": "Heart discomfort (palpitations, tightness)",
+            "score": 2
+          },
+          {
+            "id": "MRS-03",
+            "system": "Somatic",
+            "description": "Sleep problems (difficulty falling asleep, waking early)",
+            "score": 3
+          },
+          {
+            "id": "MRS-04",
+            "system": "Somatic",
+            "description": "Joint and muscular discomfort",
+            "score": 2
+          },
+          {
+            "id": "MRS-05",
+            "system": "Psychological",
+            "description": "Depressive mood (feeling down, sad, tearful)",
+            "score": 2
+          },
+          {
+            "id": "MRS-06",
+            "system": "Psychological",
+            "description": "Irritability (nervousness, aggression)",
+            "score": 2
+          },
+          {
+            "id": "MRS-07",
+            "system": "Psychological",
+            "description": "Anxiety (inner restlessness, panic)",
+            "score": 2
+          },
+          {
+            "id": "MRS-08",
+            "system": "Psychological",
+            "description": "Physical and mental exhaustion (fatigue)",
+            "score": 3
+          },
+          {
+            "id": "MRS-09",
+            "system": "Urogenital",
+            "description": "Sexual problems (change in desire, activity, satisfaction)",
+            "score": 2
+          },
+          {
+            "id": "MRS-10",
+            "system": "Urogenital",
+            "description": "Bladder problems (difficulty urinating, increased need, incontinence)",
+            "score": 1
+          },
+          {
+            "id": "MRS-11",
+            "system": "Urogenital",
+            "description": "Dryness of vagina (sensation of dryness, burning, difficulty with intercourse)",
+            "score": 2
+          }
+        ],
         "additionalFlags": [
           {
             "id": "FLAG-VTE-001",
@@ -247,14 +401,14 @@
         "demographics": {
           "firstName": "",
           "lastName": "",
-          "dateOfBirth": "",
+          "dateOfBirth": "1970-03-12",
           "sex": "female",
           "weight": 70,
           "height": 168,
           "bmi": 25
         },
         "menopauseStatus": {
-          "menopausalStatus": "postmenopausal",
+          "menopausalStatus": "post",
           "lastMenstrualPeriod": "",
           "ageAtMenopause": 48,
           "surgicalMenopause": "no",
@@ -275,10 +429,10 @@
           "vaginalDryness": 3
         },
         "vasomotorSymptoms": {
-          "hotFlushFrequency": "daily",
+          "hotFlushFrequency": "frequent",
           "hotFlushSeverity": "severe",
           "nightSweats": "yes",
-          "nightSweatsFrequency": "nightly",
+          "nightSweatsFrequency": "every-night",
           "triggers": ""
         },
         "boneHealth": {
@@ -291,7 +445,7 @@
           "heightLossCm": null,
           "riskFactors": "",
           "calciumIntake": "adequate",
-          "vitaminDIntake": "supplement"
+          "vitaminDIntake": "supplemented"
         },
         "cardiovascularRisk": {
           "systolicBP": 126,
@@ -346,13 +500,433 @@
         }
       },
       "expected": {
-        "value": "Contraindicated",
+        "mrsResult": {
+          "totalScore": 20,
+          "minimumScore": 20,
+          "severity": "Severe",
+          "provisional": false,
+          "subscales": {
+            "somatic": 8,
+            "psychological": 6,
+            "urogenital": 6
+          }
+        },
+        "riskClassification": "Contraindicated",
+        "riskProvisional": false,
+        "firedRules": [
+          {
+            "id": "MRS-01",
+            "system": "Somatic",
+            "description": "Hot flushes, sweating",
+            "score": 3
+          },
+          {
+            "id": "MRS-02",
+            "system": "Somatic",
+            "description": "Heart discomfort (palpitations, tightness)",
+            "score": 1
+          },
+          {
+            "id": "MRS-03",
+            "system": "Somatic",
+            "description": "Sleep problems (difficulty falling asleep, waking early)",
+            "score": 2
+          },
+          {
+            "id": "MRS-04",
+            "system": "Somatic",
+            "description": "Joint and muscular discomfort",
+            "score": 2
+          },
+          {
+            "id": "MRS-05",
+            "system": "Psychological",
+            "description": "Depressive mood (feeling down, sad, tearful)",
+            "score": 2
+          },
+          {
+            "id": "MRS-06",
+            "system": "Psychological",
+            "description": "Irritability (nervousness, aggression)",
+            "score": 1
+          },
+          {
+            "id": "MRS-07",
+            "system": "Psychological",
+            "description": "Anxiety (inner restlessness, panic)",
+            "score": 1
+          },
+          {
+            "id": "MRS-08",
+            "system": "Psychological",
+            "description": "Physical and mental exhaustion (fatigue)",
+            "score": 2
+          },
+          {
+            "id": "MRS-09",
+            "system": "Urogenital",
+            "description": "Sexual problems (change in desire, activity, satisfaction)",
+            "score": 2
+          },
+          {
+            "id": "MRS-10",
+            "system": "Urogenital",
+            "description": "Bladder problems (difficulty urinating, increased need, incontinence)",
+            "score": 1
+          },
+          {
+            "id": "MRS-11",
+            "system": "Urogenital",
+            "description": "Dryness of vagina (sensation of dryness, burning, difficulty with intercourse)",
+            "score": 3
+          }
+        ],
         "additionalFlags": [
           {
             "id": "FLAG-BREAST-001",
             "category": "Breast Cancer",
             "message": "Breast cancer history: ER-positive invasive ductal carcinoma treated 2021, on adjuvant endocrine therapy - HRT generally CONTRAINDICATED",
             "priority": "high"
+          }
+        ]
+      }
+    },
+    {
+      "name": "mrs-band-edge-moderate-16",
+      "description": "MRS total 16 (somatic 11, psychological 5, urogenital 0): the top of the moderate band 9-16 in Heinemann et al. 2004, table 6. Previous DVT is one caution factor, so Acceptable.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "1974-06-20",
+          "sex": "female",
+          "weight": 68,
+          "height": 165,
+          "bmi": 25
+        },
+        "menopauseStatus": {
+          "menopausalStatus": "peri",
+          "lastMenstrualPeriod": "",
+          "ageAtMenopause": null,
+          "surgicalMenopause": "no",
+          "surgicalMenopauseDetails": "",
+          "prematureOvarianInsufficiency": "no"
+        },
+        "mrsSymptomScale": {
+          "hotFlushes": 4,
+          "heartDiscomfort": 0,
+          "sleepProblems": 4,
+          "jointPain": 3,
+          "depressiveMood": 2,
+          "irritability": 1,
+          "anxiety": 1,
+          "fatigue": 1,
+          "sexualProblems": 0,
+          "bladderProblems": 0,
+          "vaginalDryness": 0
+        },
+        "vasomotorSymptoms": {
+          "hotFlushFrequency": "frequent",
+          "hotFlushSeverity": "severe",
+          "nightSweats": "yes",
+          "nightSweatsFrequency": "every-night",
+          "triggers": ""
+        },
+        "boneHealth": {
+          "dexaScan": "no",
+          "dexaResult": "",
+          "dexaDate": "",
+          "fractureHistory": "no",
+          "fractureDetails": "",
+          "heightLoss": "no",
+          "heightLossCm": null,
+          "riskFactors": "",
+          "calciumIntake": "adequate",
+          "vitaminDIntake": "supplemented"
+        },
+        "cardiovascularRisk": {
+          "systolicBP": 122,
+          "diastolicBP": 78,
+          "totalCholesterol": 4.8,
+          "hdlCholesterol": 1.6,
+          "ldlCholesterol": 2.6,
+          "triglycerides": 1.1,
+          "familyHistoryCVD": "no",
+          "diabetes": "no",
+          "diabetesType": "",
+          "smoking": "never",
+          "qriskScore": 4
+        },
+        "breastHealth": {
+          "lastMammogram": "",
+          "mammogramResult": "normal",
+          "breastExamNormal": "yes",
+          "familyHistoryBreastCancer": "no",
+          "familyHistoryOvarianCancer": "no",
+          "brcaStatus": "not-tested",
+          "brcaType": ""
+        },
+        "currentMedications": {
+          "currentHRT": "no",
+          "currentHRTDetails": "",
+          "currentHRTDuration": "",
+          "previousHRT": "no",
+          "previousHRTDetails": "",
+          "previousHRTReason": "",
+          "otherMedications": [],
+          "supplements": ""
+        },
+        "contraindicationsScreen": {
+          "vteHistory": "yes",
+          "vteDetails": "DVT 2015",
+          "breastCancerHistory": "no",
+          "breastCancerDetails": "",
+          "liverDisease": "no",
+          "liverDiseaseDetails": "",
+          "undiagnosedVaginalBleeding": "no",
+          "pregnancy": "no",
+          "activeCardiovascularDisease": "no",
+          "activeCardiovascularDetails": ""
+        },
+        "treatmentPreferences": {
+          "routePreference": "transdermal",
+          "routePreferenceReason": "",
+          "concernsAboutHRT": "",
+          "lifestyleFactors": "",
+          "treatmentGoals": ""
+        }
+      },
+      "expected": {
+        "mrsResult": {
+          "totalScore": 16,
+          "minimumScore": 16,
+          "severity": "Moderate",
+          "provisional": false,
+          "subscales": {
+            "somatic": 11,
+            "psychological": 5,
+            "urogenital": 0
+          }
+        },
+        "riskClassification": "Acceptable",
+        "riskProvisional": false,
+        "firedRules": [
+          {
+            "id": "MRS-01",
+            "system": "Somatic",
+            "description": "Hot flushes, sweating",
+            "score": 4
+          },
+          {
+            "id": "MRS-03",
+            "system": "Somatic",
+            "description": "Sleep problems (difficulty falling asleep, waking early)",
+            "score": 4
+          },
+          {
+            "id": "MRS-04",
+            "system": "Somatic",
+            "description": "Joint and muscular discomfort",
+            "score": 3
+          },
+          {
+            "id": "MRS-05",
+            "system": "Psychological",
+            "description": "Depressive mood (feeling down, sad, tearful)",
+            "score": 2
+          },
+          {
+            "id": "MRS-06",
+            "system": "Psychological",
+            "description": "Irritability (nervousness, aggression)",
+            "score": 1
+          },
+          {
+            "id": "MRS-07",
+            "system": "Psychological",
+            "description": "Anxiety (inner restlessness, panic)",
+            "score": 1
+          },
+          {
+            "id": "MRS-08",
+            "system": "Psychological",
+            "description": "Physical and mental exhaustion (fatigue)",
+            "score": 1
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-VTE-001",
+            "category": "Thromboembolism",
+            "message": "VTE history reported: DVT 2015 - consider transdermal route only",
+            "priority": "high"
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered",
+      "description": "Two MRS items and four contraindication questions not answered. The other nine items sum to 6, so severity is at least mild; a family history of breast cancer makes the classification at least Acceptable.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "1976-11-14",
+          "sex": "female",
+          "weight": 68,
+          "height": 165,
+          "bmi": 25
+        },
+        "menopauseStatus": {
+          "menopausalStatus": "peri",
+          "lastMenstrualPeriod": "",
+          "ageAtMenopause": null,
+          "surgicalMenopause": "no",
+          "surgicalMenopauseDetails": "",
+          "prematureOvarianInsufficiency": "no"
+        },
+        "mrsSymptomScale": {
+          "hotFlushes": 2,
+          "heartDiscomfort": 1,
+          "sleepProblems": 1,
+          "jointPain": 1,
+          "depressiveMood": 1,
+          "irritability": 0,
+          "anxiety": 0,
+          "fatigue": 0,
+          "sexualProblems": null,
+          "bladderProblems": 0,
+          "vaginalDryness": null
+        },
+        "vasomotorSymptoms": {
+          "hotFlushFrequency": "frequent",
+          "hotFlushSeverity": "severe",
+          "nightSweats": "yes",
+          "nightSweatsFrequency": "every-night",
+          "triggers": ""
+        },
+        "boneHealth": {
+          "dexaScan": "no",
+          "dexaResult": "",
+          "dexaDate": "",
+          "fractureHistory": "no",
+          "fractureDetails": "",
+          "heightLoss": "no",
+          "heightLossCm": null,
+          "riskFactors": "",
+          "calciumIntake": "adequate",
+          "vitaminDIntake": "supplemented"
+        },
+        "cardiovascularRisk": {
+          "systolicBP": 122,
+          "diastolicBP": 78,
+          "totalCholesterol": 4.8,
+          "hdlCholesterol": 1.6,
+          "ldlCholesterol": 2.6,
+          "triglycerides": 1.1,
+          "familyHistoryCVD": "no",
+          "diabetes": "no",
+          "diabetesType": "",
+          "smoking": "never",
+          "qriskScore": 4
+        },
+        "breastHealth": {
+          "lastMammogram": "",
+          "mammogramResult": "normal",
+          "breastExamNormal": "yes",
+          "familyHistoryBreastCancer": "yes",
+          "familyHistoryOvarianCancer": "no",
+          "brcaStatus": "not-tested",
+          "brcaType": ""
+        },
+        "currentMedications": {
+          "currentHRT": "no",
+          "currentHRTDetails": "",
+          "currentHRTDuration": "",
+          "previousHRT": "no",
+          "previousHRTDetails": "",
+          "previousHRTReason": "",
+          "otherMedications": [],
+          "supplements": ""
+        },
+        "contraindicationsScreen": {
+          "vteHistory": "no",
+          "vteDetails": "",
+          "breastCancerHistory": "no",
+          "breastCancerDetails": "",
+          "liverDisease": "",
+          "liverDiseaseDetails": "",
+          "undiagnosedVaginalBleeding": "",
+          "pregnancy": "",
+          "activeCardiovascularDisease": "",
+          "activeCardiovascularDetails": ""
+        },
+        "treatmentPreferences": {
+          "routePreference": "transdermal",
+          "routePreferenceReason": "",
+          "concernsAboutHRT": "",
+          "lifestyleFactors": "",
+          "treatmentGoals": ""
+        }
+      },
+      "expected": {
+        "mrsResult": {
+          "totalScore": null,
+          "minimumScore": 6,
+          "severity": "Mild",
+          "provisional": true,
+          "subscales": {
+            "somatic": 5,
+            "psychological": 1,
+            "urogenital": null
+          }
+        },
+        "riskClassification": "Acceptable",
+        "riskProvisional": true,
+        "firedRules": [
+          {
+            "id": "MRS-01",
+            "system": "Somatic",
+            "description": "Hot flushes, sweating",
+            "score": 2
+          },
+          {
+            "id": "MRS-02",
+            "system": "Somatic",
+            "description": "Heart discomfort (palpitations, tightness)",
+            "score": 1
+          },
+          {
+            "id": "MRS-03",
+            "system": "Somatic",
+            "description": "Sleep problems (difficulty falling asleep, waking early)",
+            "score": 1
+          },
+          {
+            "id": "MRS-04",
+            "system": "Somatic",
+            "description": "Joint and muscular discomfort",
+            "score": 1
+          },
+          {
+            "id": "MRS-05",
+            "system": "Psychological",
+            "description": "Depressive mood (feeling down, sad, tearful)",
+            "score": 1
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete assessment",
+            "message": "Not answered (6). MRS items: Sexual problems (change in desire, activity, satisfaction); Dryness of vagina (sensation of dryness, burning, difficulty with intercourse). HRT risk questions: Undiagnosed vaginal bleeding; Pregnancy; Active cardiovascular disease; Liver disease",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-FAMHX-BREAST-001",
+            "category": "Family History",
+            "message": "Family history of breast cancer - discuss individual risk-benefit",
+            "priority": "medium"
           }
         ]
       }

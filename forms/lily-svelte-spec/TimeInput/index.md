@@ -14,8 +14,6 @@ A headless time input rendered as a native `<input type="time">` with `aria-labe
 - Forwards `required` and `disabled`.
 - Spreads additional HTML attributes onto the `<input>` (e.g. `min`, `max`, `step`, `id`).
 
-A form reset restores the initial `value` and updates `bind:value`. Supply `defaultValue` to choose a different reset value. Cancelling the reset preserves edits.
-
 ## When to use it
 
 - Scheduling forms (start/end times, deadlines, appointments).
@@ -36,7 +34,7 @@ Import, bind `value`, and pass a translated `label`. Optionally constrain the al
 ## Props
 
 - `class` — string, optional. Extra CSS class appended to `time-input`.
-- `label` — string, optional with a visible label or `aria-labelledby`. Accessible name via `aria-label`.
+- `label` — string, required. Accessible name via `aria-label`.
 - `value` — string, default `""`, bindable via `bind:value`. Time value in `HH:MM` format.
 - `required` — boolean, default `false`. Whether the field is required.
 - `disabled` — boolean, default `false`. Whether the field is disabled.

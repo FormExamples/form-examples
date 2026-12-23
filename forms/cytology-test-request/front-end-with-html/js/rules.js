@@ -42,13 +42,13 @@ const INDICATION_SPECIMEN_MAP = {
 function scoreAppropriateness(indication, specimenType) {
   if (!indication || !specimenType) {
     return {
-      score: 5,
-      band: 'may-be-appropriate',
+      score: null,
+      band: '',
       firedRule: {
         ruleId: 'R-APPROP-UNSPECIFIED',
         axis: 'appropriateness',
         category: indication || 'unspecified',
-        description: 'Indication or specimen type not yet specified — provisional appropriateness.'
+        description: 'Indication or specimen type not yet specified — appropriateness not scored.'
       }
     };
   }
@@ -139,9 +139,10 @@ function evaluatePreanalytical(data) {
   const collected = data.collection.specimenCollected;
 
   if (collected !== 'yes') {
-    // Specimen not yet collected: no degradation risk, but flagged elsewhere.
+    // Nothing collected means nothing to assess yet, so there is no band. When the
+    // question itself is unanswered, unanswered.js withholds the 'ok' and says so.
     return {
-      band: 'ok',
+      band: collected === 'no' ? '' : 'ok',
       firedRule: {
         ruleId: 'R-PREANALYTICAL-NOT-COLLECTED',
         axis: 'preanalytical',

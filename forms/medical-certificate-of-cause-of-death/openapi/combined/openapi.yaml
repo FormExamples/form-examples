@@ -2021,11 +2021,20 @@ components:
           - medical-examiner-scrutiny
           - missing-interval
           - incomplete-certifier
+          - certifier-not-attending
+          - trauma-in-cause
+          - prohibited-abbreviation
+          - insufficient-specificity
+          - implanted-device-present
+          - implanted-device-not-recorded
+          - ethnicity-not-recorded
+          - pregnancy-status-not-recorded
           - other
           - ''
           description: 'Flag category: coroner-referral-required, unacceptable-sole-cause, missing-part-i,
-            illogical-sequence, medical-examiner-scrutiny, missing-interval, incomplete-certifier, or
-            other.'
+            illogical-sequence, medical-examiner-scrutiny, missing-interval, incomplete-certifier, certifier-not-attending,
+            trauma-in-cause, prohibited-abbreviation, insufficient-specificity, implanted-device-present,
+            implanted-device-not-recorded, ethnicity-not-recorded, pregnancy-status-not-recorded, or other.'
         priority:
           type: string
           enum:

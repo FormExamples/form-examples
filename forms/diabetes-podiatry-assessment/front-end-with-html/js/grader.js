@@ -1,4 +1,4 @@
-import { reviewRules, deriveContext, RISK_SEVERITY } from './rules.js';
+import { reviewRules, deriveContext, missingFootItems, RISK_SEVERITY } from './rules.js';
 
 // Diabetes-podiatry-assessment grader. Pure functions: take an
 // `AssessmentData` object, classify each foot, derive the overall risk
@@ -11,11 +11,12 @@ import { reviewRules, deriveContext, RISK_SEVERITY } from './rules.js';
 // worst-foot with overrides.
 //   perFootRisk(foot) — active ulcer / suspected Charcot -> active-urgent;
 //     previous ulcer / amputation -> at least high; otherwise the
-//     risk-factor count (0 low, 1 moderate, 2+ high).
+//     NICE NG19 table; '' while the examination is unfinished and no
+//     raised risk is found.
 //   overallRisk — the worse of the two feet, raised to at least high by
 //     renal replacement therapy.
 //   reviewPathway — urgent-mdt-referral (active-urgent), high-risk-review
-//     (high; 1 month with an ulcer/amputation history, else 3 months),
+//     (high; 1 month with an ulcer/amputation history, else 2 months),
 //     moderate-risk-review (moderate; 6 months), annual-review (low; 12
 //     months).
 //
@@ -30,25 +31,21 @@ import { reviewRules, deriveContext, RISK_SEVERITY } from './rules.js';
  * @typedef {import('./types.js').FiredRule} FiredRule
  */
 
-/**
- * Completeness of one foot's examination: it must carry a neuropathy status
- * and a pulses status.
- * @param {import('./types.js').FootExam} foot
- * @returns {boolean}
- */
+/** True when every finding of one foot that the risk table uses is recorded. */
 function footComplete(foot) {
-  return foot.neuropathyStatus !== '' && foot.neuropathyStatus !== 'not-tested' &&
-    foot.pulsesStatus !== '' && foot.pulsesStatus !== 'not-tested';
+  return missingFootItems(foot).length === 0;
 }
 
 /**
- * Completeness status: complete when both feet have a neuropathy and pulses
- * status recorded (and tested); otherwise incomplete.
+ * Completeness status: complete when both feet are fully examined and renal
+ * replacement therapy is answered.
  * @param {AssessmentData} d
  * @returns {Status}
  */
 function computeStatus(d) {
-  return footComplete(d.rightFoot) && footComplete(d.leftFoot)
+  return footComplete(d.rightFoot) &&
+    footComplete(d.leftFoot) &&
+    d.riskFactors.onRenalReplacementTherapy !== ''
     ? 'complete'
     : 'incomplete';
 }
@@ -72,15 +69,33 @@ function computeOverallRisk(ctx) {
  * @returns {{ rightFootRisk: Risk,
  *             leftFootRisk: Risk,
  *             overallRisk: Risk,
+ *             provisional: boolean,
  *             reviewPathway: ReviewPathway,
- *             reviewIntervalMonths: 1 | 3 | 6 | 12 | null,
+ *             reviewIntervalMonths: 1 | 2 | 6 | 12 | null,
  *             referral: Referral,
  *             status: Status,
  *             firedRules: FiredRule[] }}
  */
 function calculateGrade(data) {
   const ctx = deriveContext(data);
-  const overallRisk = computeOverallRisk(ctx);
+  const status = computeStatus(data);
+  const worstRisk = computeOverallRisk(ctx);
+  // Renal replacement therapy alone means high risk, so low also needs its answer.
+  const overallRisk = worstRisk === 'low' && status === 'incomplete' ? '' : worstRisk;
+
+  if (overallRisk === '') {
+    return {
+      rightFootRisk: ctx.rightFootRisk,
+      leftFootRisk: ctx.leftFootRisk,
+      overallRisk,
+      provisional: false,
+      reviewPathway: '',
+      reviewIntervalMonths: null,
+      referral: '',
+      status,
+      firedRules: []
+    };
+  }
 
   /** @type {import('./rules.js').ReviewRule} */
   let winner = reviewRules[reviewRules.length - 1];
@@ -94,8 +109,6 @@ function calculateGrade(data) {
       console.warn(`Diabetes-podiatry-assessment rule ${rule.id} evaluation failed:`, e);
     }
   }
-
-  const status = computeStatus(data);
 
   /** @type {FiredRule[]} */
   const firedRules = [
@@ -111,6 +124,8 @@ function calculateGrade(data) {
     rightFootRisk: ctx.rightFootRisk,
     leftFootRisk: ctx.leftFootRisk,
     overallRisk,
+    // Active-urgent is the top category, so nothing unanswered can raise it.
+    provisional: status === 'incomplete' && overallRisk !== 'active-urgent',
     reviewPathway: winner.reviewPathway,
     reviewIntervalMonths: winner.intervalMonths,
     referral: winner.referral,

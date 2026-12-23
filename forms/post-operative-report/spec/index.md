@@ -27,6 +27,26 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
   - Grade IVa: Life-threatening, single-organ dysfunction
   - Grade IVb: Life-threatening, multi-organ dysfunction
   - Grade V: Death of the patient
+- **Source**: Dindo, Demartines and Clavien, *Ann Surg* 2004;240:205-213
+  (PMID 15273542). The published classification starts at Grade I. "Grade 0" is this
+  form's own label for "no complication".
+- **Overall grade**: the worst grade of the graded complications.
+
+### Unanswered questions
+
+Grade 0 reassures, so it is given only when someone has answered that no complication
+occurred (see [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md)).
+The assessment is incomplete while "Did any complications occur?" is unanswered, or the
+answer is yes and there is no complication listed, or a listed one has no grade. Then:
+
+- with nothing graded, `overallGrade` is `''`, shown as "Incomplete";
+- with something graded, the worst grade so far is given with `provisional: true` and
+  shown as "At least", for example "At least Grade II". Grade V cannot rise, so it is
+  never provisional;
+- `FLAG-INCOMPLETE-001` (medium) says what is missing.
+
+When the answer is no, listed rows without a grade are ignored, but a graded one still
+counts, so a recorded complication is never lost.
 
 ## 4. Inputs and outputs
 

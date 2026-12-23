@@ -63,6 +63,7 @@ function esc(s) {
 
 /** Map a NIHSS numeric score to its severity band slug + label. */
 function nihssBand(score) {
+  if (score === null)         return { slug: 'incomplete',      label: 'Incomplete' };
   if (score === 0)            return { slug: 'none',            label: 'None' };
   if (score <= 4)             return { slug: 'minor',           label: 'Minor' };
   if (score <= 15)            return { slug: 'moderate',        label: 'Moderate' };
@@ -103,6 +104,7 @@ function matchesFilters(row) {
 
   if (filters.nihss) {
     const s = row.nihssScore;
+    if (s === null) return false;
     switch (filters.nihss) {
       case 'none':
         if (s !== 0) return false;
@@ -147,7 +149,7 @@ function compareRows(a, b) {
   }
 
   if (key === 'nihssScore') {
-    return ((av ?? 0) - (bv ?? 0)) * dir;
+    return ((av ?? -1) - (bv ?? -1)) * dir;
   }
 
   // Default: string compare (nhsNumber, patientName, primaryCondition)
@@ -226,7 +228,7 @@ function renderTableBody() {
     tr.innerHTML = `
       <td>${esc(row.nhsNumber)}</td>
       <td>${esc(row.patientName)}</td>
-      <td><span class="nihss-badge nihss-${band.slug}">${esc(row.nihssScore)} (${esc(band.label)})</span></td>
+      <td><span class="nihss-badge nihss-${band.slug}">${row.nihssScore === null ? '' : `${esc(row.nihssScore)} `}(${esc(band.label)})</span></td>
       <td><span class="primary-condition">${esc(row.primaryCondition)}</span></td>
       <td><span class="risk-badge ${strokeRiskClass(row.strokeRisk)}">${esc(row.strokeRisk)}</span></td>
     `;

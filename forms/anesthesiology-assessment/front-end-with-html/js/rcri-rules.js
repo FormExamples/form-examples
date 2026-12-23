@@ -1,6 +1,6 @@
 // Revised Cardiac Risk Index (Lee Index) — 6 criteria, each worth 1 point.
 //
-// RCRI-001  High-risk surgery (auto from surgery grade major or complex)
+// RCRI-001  High-risk surgery: intraperitoneal, intrathoracic or suprainguinal vascular
 // RCRI-002  History of ischaemic heart disease (clinician-confirmed)
 // RCRI-003  History of congestive heart failure (clinician-confirmed)
 // RCRI-004  History of cerebrovascular disease — stroke or TIA
@@ -8,7 +8,7 @@
 // RCRI-006  Pre-op serum creatinine >177 µmol/L (>2 mg/dL)
 //
 // Score risk mapping: 0 = low, 1 = medium, 2 = high, >=3 = critical.
-// MACE risk per published Lee Index: 0=0.4%, 1=1.0%, 2=2.4%, >=3=5.4%.
+// Major cardiac event risk (Devereaux et al., CMAJ 2005;173:627-34): 0=0.4%, 1=1.0%, 2=2.4%, >=3=5.4%.
 
 function rcriRiskFromScore(score) {
   if (score >= 3) return 'critical';
@@ -25,18 +25,17 @@ function rcriMacePercent(score) {
 }
 
 function evaluateRcri(d) {
-  const grade = d.plannedSurgery.surgeryGrade;
   const ip = d.investigationsAndPlan;
   const meds = d.medications;
   const firedRules = [];
   let score = 0;
 
-  if (grade === 'major' || grade === 'complex') {
+  if (ip.rcriHighRiskSurgery === 'yes') {
     score++;
     firedRules.push({
       id: 'RCRI-001',
       category: 'Cardiac',
-      description: `High-risk surgery (${grade}).`,
+      description: 'High-risk surgery (intraperitoneal, intrathoracic or suprainguinal vascular).',
       riskLevel: 'medium'
     });
   }
@@ -86,10 +85,25 @@ function evaluateRcri(d) {
     });
   }
 
+  const missing = [
+    ...(ip.rcriHighRiskSurgery ? [] : ['high-risk surgery']),
+    ...(ip.rcriIschaemicHeartDisease ? [] : ['ischaemic heart disease']),
+    ...(ip.rcriCongestiveHeartFailure ? [] : ['heart failure']),
+    ...(ip.rcriCerebrovascularDisease ? [] : ['cerebrovascular disease']),
+    ...(meds.onInsulin ? [] : ['insulin']),
+    ...(ip.rcriHighCreatinine ? [] : ['creatinine'])
+  ];
+  // Unanswered criteria can only add points. From 3 the band and the event rate are final.
+  const complete = missing.length === 0;
+  const final = complete || score >= 3;
+
   return {
-    score,
-    macePercent: rcriMacePercent(score),
-    riskLevel: rcriRiskFromScore(score),
+    score: complete ? score : null,
+    partialScore: score,
+    macePercent: final ? rcriMacePercent(score) : null,
+    riskLevel: final || score > 0 ? rcriRiskFromScore(score) : '',
+    provisional: !final && score > 0,
+    missing,
     firedRules
   };
 }

@@ -11,19 +11,15 @@ import type {
   YesNo
 } from './types';
 
-/** Plan-status label for display. */
-export function statusLabel(status: PlanStatus): string {
-  switch (status) {
-    case 'planned':
-      return 'Resuscitation planned';
-    case 'overdue':
-      return 'Resuscitation overdue';
-    case 'incomplete':
-      return 'Awaiting inputs';
-    default:
-      return '';
-  }
-}
+export {
+  firstRateText,
+  formatHours,
+  formatRate,
+  formatVolume,
+  guidanceText,
+  statusLabel,
+  urineTargetText
+} from './result-text';
 
 /**
  * Lily-token colour utility classes for the status badge/banner.
@@ -184,20 +180,4 @@ export function yesNoLabel(v: YesNo): string {
     default:
       return '';
   }
-}
-
-/** Format a millilitre volume for display, or a dash when null. */
-export function formatVolume(n: number | null): string {
-  return n === null || n === undefined ? '—' : `${Math.round(n)} mL`;
-}
-
-/** Format a millilitre-per-hour rate for display, or a dash when null. */
-export function formatRate(n: number | null): string {
-  return n === null || n === undefined ? '—' : `${Math.round(n)} mL/h`;
-}
-
-/** Format an hours value for display, or a dash when null. */
-export function formatHours(n: number | null): string {
-  if (n === null || n === undefined) return '—';
-  return `${Math.round(n * 10) / 10} h`;
 }

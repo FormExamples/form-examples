@@ -114,7 +114,19 @@ medicine has a non-empty `indication` and an `adherence` other than `unknown`;
 the monitoring section is reviewed; `whatMattersToPatient` and `sharedDecisions`
 are recorded; and `reviewCompleted == 'yes'`. Otherwise `incomplete`.
 
-- A missing `anticholinergicBurdenPoints` contributes 0 to the ACB sum.
+- A missing `anticholinergicBurdenPoints` adds nothing to the ACB sum, so the sum is then a
+  minimum.
+- An ACB total of 3 or more is the published threshold for a clinically relevant burden, and
+  a medicine that is not on the scale scores 0, so record 0 for it rather than leaving it
+  blank ([bpac NZ 2024](https://bpac.org.nz/2024/docs/anticholinergic.pdf)). Reference case:
+  3 medicines scoring 1 each total 3: Significant.
+- **Unanswered questions** (see
+  [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md)): every
+  medicine needs `isRegular` and `anticholinergicBurdenPoints`, and an empty medicines list
+  is not proof that the patient takes nothing. Until then `none` (polypharmacy), `low`
+  (anticholinergic) and `low` (burden) are withheld: the band is `''`, shown as
+  "Incomplete". A `moderate` burden has `provisional: true`, shown as "At least …"; the top
+  bands are final.
 - `stopFlags[]` = one flag per medicine with a non-empty `stoppCriterion`.
 - `startFlags[]` = one flag per medicine with a non-empty `startCriterion`.
 
@@ -134,6 +146,8 @@ Emitted independently of the bands, each with a priority:
   `poor`.
 - **High-risk medicine without indication** (high) — any medicine with
   `isHighRisk == 'yes'` and (`indicationRecorded == 'no'` or empty `indication`).
+- **Burden not final** (medium, `F-BURDEN-INCOMPLETE-001`) — names the medicines with no
+  regular answer or no anticholinergic points, or says the medicines list is empty.
 - **Incomplete review** (low) — `reviewStatus == 'incomplete'`: required sections
   not finished; the burden indicator may understate risk.
 

@@ -437,4 +437,64 @@ const donationRules = [
   }
 ];
 
-export { donationRules };
+/**
+ * The answers a "suitable" or "low risk" conclusion needs and does not have.
+ * A test that is still pending counts as unanswered. The surgical, matching,
+ * psychological and legal questions apply only to a living donor.
+ */
+function unansweredDonorItems(d) {
+  const mh = d.medicalHistory;
+  const id = d.infectiousDiseaseScreening;
+  const missing = [];
+  const need = (label, value) => {
+    if (value === '' || value === null || value === 'pending') missing.push(label);
+  };
+  need('donor type', d.donorTypeRegistration.donorType);
+  need('date of birth', d.demographics.dateOfBirth);
+  need('malignancy', mh.hasMalignancy);
+  need('CJD risk', mh.hasCjdRisk);
+  need('uncontrolled sepsis', mh.hasUncontrolledSepsis);
+  need('active infection', mh.hasActiveInfection);
+  need('autoimmune disease', mh.hasAutoimmuneDisease);
+  need('diabetes', mh.hasDiabetes);
+  need('hypertension', mh.hasHypertension);
+  need('cardiovascular disease', mh.hasCardiovascularDisease);
+  need('IV drug use', mh.ivDrugUseHistory);
+  need('severe organ failure', d.organFunction.severeOrganFailure);
+  need('eGFR', d.organFunction.egfr);
+  need('HIV', id.hivStatus);
+  need('HBsAg', id.hbsAg);
+  need('anti-HBc', id.hbcAb);
+  need('hepatitis C', id.hcvAb);
+  need('HTLV', id.htlvStatus);
+  need('syphilis', id.syphilisScreen);
+  need('tuberculosis', id.tuberculosisScreen);
+  need('recent infection', id.recentInfection);
+  if (d.donorTypeRegistration.donorType === 'living') {
+    const im = d.immunologicalAssessment;
+    const su = d.surgicalAssessment;
+    const ps = d.psychologicalAssessment;
+    const el = d.ethicalLegalRequirements;
+    need('BMI', d.demographics.bmi);
+    need('ABO compatibility', im.aboCompatibility);
+    need('crossmatch', im.crossmatchResult);
+    need('donor-specific antibodies', im.donorSpecificAntibodies);
+    need('ASA grade', su.asaGrade);
+    need('anaesthetic complications', su.anaestheticComplications);
+    need('Mallampati score', su.mallampatiScore);
+    need('mental capacity', ps.mentalCapacityConfirmed);
+    need('coercion concerns', ps.coercionConcerns);
+    need('willingness to proceed', ps.willingToProceed);
+    need('ambivalence', ps.ambivalence);
+    need('understanding of the procedure', ps.understandsProcedure);
+    need('understanding of the risks', ps.understandsRisks);
+    need('HTA Act 2004 compliance', el.htaAct2004Compliant);
+    need('independent assessor review', el.independentAssessorReview);
+    need('informed consent', el.informedConsentGiven);
+    need('signed consent form', el.consentFormSigned);
+    need('financial reward check', el.financialRewardCheck);
+  }
+  return missing;
+}
+
+export { donationRules, unansweredDonorItems };

@@ -19,6 +19,30 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 - **Instrument**: Eligibility Status
 - **Range**: Categorical
 - **Categories**: Eligible, Conditional, Ineligible
+- Any absolute contraindication gives Ineligible; otherwise any relative one gives
+  Conditional; otherwise Eligible. The category is this form's own screen, not a published
+  instrument, and is stricter than the product information in places (for example, past
+  pancreatitis is a caution there and absolute here).
+- **Weight management**: BMI 30 or more, or BMI 27 to under 30 with at least one
+  weight-related comorbidity
+  ([Wegovy product monograph](https://www.novonordisk.ca/content/dam/nncorp/ca/en/products/wegovy/product-monograph/wegovy-en-pm-10-december-2025.pdf)).
+  Under 27 fires `BMI-LOW-001`. From 27 to under 30 with no comorbidity recorded fires
+  `BMI-LOW-002`; both are relative. The form records cardiovascular disease, and treatment
+  for high blood pressure, high lipids or diabetes; sleep apnoea and prediabetes are not
+  asked, so the clinician must check them.
+- Reference cases: BMI 28.4 with no comorbidity is Conditional; the same with an
+  antihypertensive is Eligible.
+
+### Unanswered questions
+
+"Eligible" needs the indication and an answer to every contraindication question (see
+[`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md)). Pregnancy and
+breastfeeding are not needed for men. Height and weight are needed for weight management.
+
+- While one is missing, "Eligible" is withheld: `eligibilityStatus` is `''`, shown as
+  "Incomplete".
+- "Conditional" has `provisional: true`, shown as "At best: …"; "Ineligible" is final.
+- `FLAG-INCOMPLETE-001` (medium) names the unanswered questions.
 
 ## 4. Inputs and outputs
 

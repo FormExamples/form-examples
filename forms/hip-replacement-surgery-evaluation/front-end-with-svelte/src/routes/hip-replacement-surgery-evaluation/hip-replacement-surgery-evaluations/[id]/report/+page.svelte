@@ -7,7 +7,7 @@
   import Alert from '#lib/components/ui/Alert.svelte';
   import { Button, Panel } from '@lilydesignsystem/svelte-headless';
   import { OHS_ITEMS } from '#lib/config/ohs-items.js';
-  import { CANDIDACY_LABELS, OHS_CATEGORY_LABELS } from '#lib/engine/grader.js';
+  import { CANDIDACY_LABELS, ohsCategoryText, ohsTotalText } from '#lib/engine/grader.js';
   import { titleCase } from '#lib/engine/utils.js';
   import { evaluationStore } from '#lib/stores/evaluation.svelte.js';
 
@@ -75,7 +75,7 @@
 
   <Panel label="Overall result" class="mt-6">
     <p class="text-lg font-semibold">
-      {CANDIDACY_LABELS[result.finalCandidacy]} — {OHS_CATEGORY_LABELS[result.ohsCategory]}
+      {CANDIDACY_LABELS[result.finalCandidacy]} — {ohsCategoryText(result)}
     </p>
   </Panel>
 
@@ -97,8 +97,8 @@
     </tbody>
     <tfoot class="data-table-foot">
       <tr class="data-table-row">
-        <td class="data-table-td">OHS total — {OHS_CATEGORY_LABELS[result.ohsCategory]}</td>
-        <td class="data-table-td">{result.ohsTotal} / 48</td>
+        <td class="data-table-td">OHS total — {ohsCategoryText(result)}</td>
+        <td class="data-table-td">{ohsTotalText(result)}</td>
       </tr>
     </tfoot>
   </table>

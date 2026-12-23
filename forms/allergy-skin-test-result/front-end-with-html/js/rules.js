@@ -63,6 +63,8 @@ function isInvalidTest(r) {
  * - inconclusive: the test was invalid / non-interpretable.
  * - abnormal: clinically relevant sensitisation or a positive reaction is present.
  * - normal: all allergens negative on a valid, interpretable test.
+ * - '' (shown as Incomplete): nothing abnormal is recorded, but an item a normal
+ *   result rests on is missing.
  *
  * Returns the classification plus the audit-trail rules that fired.
  *
@@ -115,6 +117,18 @@ function classifyResult(r) {
         'One or more positive reactions are present (sensitisation, not necessarily clinical allergy); classified as abnormal.'
     });
     return { resultClassification: 'abnormal', firedRules };
+  }
+
+  // Nothing abnormal is recorded, but the evidence for a normal result is not all there.
+  if (missingForConclusion(r).length > 0) {
+    firedRules.push({
+      ruleId: 'R-CLASS-INCOMPLETE-01',
+      axis: 'classification',
+      category: 'incomplete-report',
+      description:
+        'No abnormality is recorded, but the report is incomplete; result classification withheld.'
+    });
+    return { resultClassification: '', firedRules };
   }
 
   firedRules.push({
@@ -194,6 +208,22 @@ function gradeSeverity(r, classification) {
       description: 'Inconclusive study; abnormality severity not established.'
     });
     return { abnormalitySeverity: 'none', reportingCategory: 'indeterminate', firedRules };
+  }
+
+  // No finding grades the severity, but the report is incomplete: "none" is not yet known.
+  if (missingForConclusion(r).length > 0) {
+    firedRules.push({
+      ruleId: 'R-SEV-INCOMPLETE-01',
+      axis: 'severity',
+      category: 'incomplete-report',
+      description:
+        'No finding that grades severity is recorded, but the report is incomplete; severity withheld.'
+    });
+    return {
+      abnormalitySeverity: '',
+      reportingCategory: '',
+      firedRules
+    };
   }
 
   firedRules.push({
@@ -391,6 +421,18 @@ function gradeFollowUp(r, classification, severity) {
     };
   }
 
+  // Nothing abnormal is recorded, but the evidence for a normal result is not all there.
+  if (missingForConclusion(r).length > 0) {
+    firedRules.push({
+      ruleId: 'R-FU-INCOMPLETE-01',
+      axis: 'follow-up',
+      category: 'incomplete-report',
+      description:
+        'No escalation rule fired, but the report is incomplete; follow-up advice withheld.'
+    });
+    return { followUpUrgency: '', targetTimeframe: '', recommendedAction: '', firedRules };
+  }
+
   // ─── routine: least-urgent band, no rule fired ───
   firedRules.push({
     ruleId: 'R-FU-ROUTINE-01',
@@ -406,4 +448,35 @@ function gradeFollowUp(r, classification, severity) {
   };
 }
 
-export { hasCriticalFinding, hasAnyAbnormalFinding, isInvalidTest, classifyResult, gradeSeverity, gradeCompleteness, gradeFollowUp };
+/**
+ * What a normal result rests on (spec section 3). History and comparison are not on the
+ * list: a report without them is less complete, but its result still stands.
+ */
+const conclusionItems = [
+  {
+    label: 'valid positive control',
+    recorded: (r) => ['patch-test', 'specific-ige-blood', 'drug-provocation-challenge'].includes(r.testType) || r.positiveControlValid
+  },
+  {
+    label: 'allergens tested or measurements',
+    recorded: (r) => r.allergensTested.trim() !== '' || r.whealSizes.trim() !== '' || r.specificIgeResults.trim() !== ''
+  },
+  {
+    label: 'interpretation',
+    recorded: (r) => r.interpretation.trim() !== ''
+  },
+  {
+    label: 'impression',
+    recorded: (r) => r.impression.trim() !== ''
+  }
+];
+
+/**
+ * Labels of the items still to be recorded before the report can support a normal result.
+ * @returns {string[]}
+ */
+function missingForConclusion(r) {
+  return conclusionItems.filter((item) => !item.recorded(r)).map((item) => item.label);
+}
+
+export { hasCriticalFinding, hasAnyAbnormalFinding, isInvalidTest, classifyResult, gradeSeverity, gradeCompleteness, missingForConclusion, gradeFollowUp };

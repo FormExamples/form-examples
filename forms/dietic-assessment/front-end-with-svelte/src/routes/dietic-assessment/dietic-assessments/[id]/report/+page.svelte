@@ -7,7 +7,9 @@
   import Alert from '#lib/components/ui/Alert.svelte';
   import { Button, Panel } from '@lilydesignsystem/svelte-headless';
   import {
-    COMPOSITE_RISK_LABELS,
+    compositeRiskDisplay,
+    mustStepDisplay,
+    mustTotalDisplay,
     GLIM_DIAGNOSIS_LABELS,
     MUST_RISK_LABELS,
     RECOMMENDATION_LABELS
@@ -89,17 +91,16 @@
 
   {#if result.finalCompositeRisk !== result.computedCompositeRisk}
     <Alert type="warning" class="mt-4" heading="Dietitian override">
-      Computed risk was {titleCase(result.computedCompositeRisk)}; the dietitian recorded
-      {titleCase(result.finalCompositeRisk)}. Reason: {result.overrideReason || 'not stated'}. The
-      safety flags below are unaffected by the override.
+      Computed risk was {titleCase(result.computedCompositeRisk) || 'Incomplete'}; the dietitian
+      recorded
+      {titleCase(result.finalCompositeRisk) || 'Incomplete'}. Reason: {result.overrideReason ||
+        'not stated'}. The safety flags below are unaffected by the override.
     </Alert>
   {/if}
 
   <Panel label="Overall result" class="mt-6">
     <p class="text-lg font-semibold">
-      {COMPOSITE_RISK_LABELS[result.finalCompositeRisk]} — {RECOMMENDATION_LABELS[
-        result.recommendation
-      ]}
+      {compositeRiskDisplay(result)} — {RECOMMENDATION_LABELS[result.recommendation]}
     </p>
   </Panel>
 
@@ -114,9 +115,13 @@
     <tbody class="data-table-body">
       <tr class="data-table-row">
         <td class="data-table-td">
-          Step 1 · Body mass index{result.bmi === null ? ' (estimated)' : ` (${result.bmi} kg/m²)`}
+          Step 1 · Body mass index{result.bmi === null
+            ? result.mustBmiScore === null
+              ? ''
+              : ' (estimated)'
+            : ` (${result.bmi} kg/m²)`}
         </td>
-        <td class="data-table-td">{result.mustBmiScore}</td>
+        <td class="data-table-td">{mustStepDisplay(result.mustBmiScore)}</td>
       </tr>
       <tr class="data-table-row">
         <td class="data-table-td">
@@ -124,17 +129,17 @@
             ? ''
             : ` (${result.weightLossPercent}%)`}
         </td>
-        <td class="data-table-td">{result.mustWeightLossScore}</td>
+        <td class="data-table-td">{mustStepDisplay(result.mustWeightLossScore)}</td>
       </tr>
       <tr class="data-table-row">
         <td class="data-table-td">Step 3 · Acute disease effect</td>
-        <td class="data-table-td">{result.mustAcuteDiseaseScore}</td>
+        <td class="data-table-td">{mustStepDisplay(result.mustAcuteDiseaseScore)}</td>
       </tr>
     </tbody>
     <tfoot class="data-table-foot">
       <tr class="data-table-row">
         <td class="data-table-td">MUST total — {MUST_RISK_LABELS[result.mustRisk]}</td>
-        <td class="data-table-td">{result.mustScore} / 6</td>
+        <td class="data-table-td">{mustTotalDisplay(result)}</td>
       </tr>
     </tfoot>
   </table>
@@ -147,7 +152,7 @@
     </div>
     <div>
       <dt class="text-sm text-base-content/70">Refeeding-syndrome risk</dt>
-      <dd>{titleCase(result.refeedingRisk)}</dd>
+      <dd>{titleCase(result.refeedingRisk) || 'Incomplete'}</dd>
     </div>
     <div>
       <dt class="text-sm text-base-content/70">GLIM phenotypic criteria</dt>

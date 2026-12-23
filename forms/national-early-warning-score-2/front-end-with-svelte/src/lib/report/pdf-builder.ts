@@ -1,7 +1,8 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult, Subscores } from '#lib/engine/types.js';
 import {
-  riskBandLabel,
+  totalLabel,
+  gradedBandLabel,
   priorityLabel,
   clinicianRoleLabel,
   spo2ScaleLabel,
@@ -70,14 +71,14 @@ export function buildPdfDocument(
     }),
     content: [
       {
-        text: `Aggregate NEWS2: ${result.aggregate}`,
+        text: `Aggregate NEWS2: ${totalLabel(result.aggregate, result.complete)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: `${riskBandLabel(result.riskBand)}${result.redScore ? ' (single-parameter red score)' : ''}`,
+        text: `${gradedBandLabel(result.riskBand, result.complete)}${result.redScore ? ' (single-parameter red score)' : ''}`,
         fontSize: 12,
         alignment: 'center' as const,
         color: '#4b5563',

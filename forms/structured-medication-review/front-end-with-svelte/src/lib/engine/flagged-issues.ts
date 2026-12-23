@@ -1,4 +1,5 @@
 import type { FlaggedIssue, GradingResult, ReviewData } from './types';
+import { unansweredBurdenItems } from './structured-medication-review-rules';
 
 /**
  * Flagged-issue detection (red flags). Emitted independently of the burden
@@ -127,6 +128,18 @@ export function detectFlaggedIssues(data: ReviewData, grade: Grade): FlaggedIssu
       description: 'Required sections are not finished — the burden indicator may understate risk',
       suggestedAction:
         'Complete the problems, medicines, monitoring, goals and plan sections, then mark the review finished.'
+    });
+  }
+
+  const unanswered = unansweredBurdenItems(data);
+  if (unanswered.length > 0) {
+    flags.push({
+      id: 'F-BURDEN-INCOMPLETE-001',
+      category: 'incomplete',
+      priority: 'medium',
+      description: `Not yet answered: ${unanswered.join(', ')}`,
+      suggestedAction:
+        'Record these for every medicine; a low burden is not given until they are answered.'
     });
   }
 

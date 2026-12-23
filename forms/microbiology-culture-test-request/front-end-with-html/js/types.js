@@ -52,7 +52,8 @@ function emptyRequest() {
       currentAntibiotics: false,
       antibioticName: '',
       recentTravel: false,
-      immunocompromised: false
+      immunocompromised: false,
+      screenComplete: false
     },
     triage: {
       urgency: '',

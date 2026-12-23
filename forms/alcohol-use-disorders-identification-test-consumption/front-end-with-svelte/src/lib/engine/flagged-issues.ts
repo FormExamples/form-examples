@@ -1,62 +1,67 @@
-import type { AssessmentData, FlaggedIssue, ItemScore } from './types';
-
-/** Is an item value unanswered? */
-function isMissing(v: ItemScore): boolean {
-  return v === null || v === undefined;
-}
+import type { AssessmentData, FlaggedIssue } from './types';
+import { isMissing, toPoint } from './auditc-rules';
 
 /**
  * Detect clinician-facing safety flags (red flags), independent of the total
  * AUDIT-C score (spec §5):
  *
- *   - Positive screen / brief intervention (high) — auditcScore >= 5
- *   - Escalate to full AUDIT (high)                — auditcScore >= 8
- *   - Possible dependence (high)                   — auditcScore >= 11
+ *   - Positive screen / brief intervention (high) — minimumScore >= 5
+ *   - Escalate to full AUDIT (high)                — minimumScore >= 8
+ *   - Possible dependence (high)                   — minimumScore >= 11
  *   - Heavy episodic drinking (medium)             — heavyEpisodeFrequency >= 3
- *   - Sex-specific low-cut positive (low)          — sex == 'female' && auditcScore == 4
+ *   - Sex-specific low-cut positive (low)          — sex == 'female' && minimumScore == 4
  *   - Incomplete assessment (low)                  — any of the three items missing
  *
  * Rows mirror the `audit_c_grade_flag` SQL table (flag_id, category, priority,
  * description, suggested_action).
  */
-export function detectFlaggedIssues(data: AssessmentData, auditcScore: number): FlaggedIssue[] {
+export function detectFlaggedIssues(data: AssessmentData, minimumScore: number): FlaggedIssue[] {
   const flags: FlaggedIssue[] = [];
 
   const { frequencyOfDrinking, typicalQuantity, heavyEpisodeFrequency } = data.items;
   const sex = data.identification.sex;
+
+  // Q2 and Q3 are skipped, not missing, when Q1 is "Never" (toPoint gives 0).
+  const skipped = toPoint(frequencyOfDrinking) === 0;
+  const missing: string[] = [];
+  if (isMissing(frequencyOfDrinking)) missing.push('Q1 frequency');
+  if (isMissing(typicalQuantity) && !skipped) missing.push('Q2 typical quantity');
+  if (isMissing(heavyEpisodeFrequency) && !skipped) missing.push('Q3 heavy episodes');
+  const atLeast = missing.length > 0 ? 'at least ' : '';
+
   const heavyPoint = isMissing(heavyEpisodeFrequency) ? 0 : Number(heavyEpisodeFrequency);
 
   // ─── Positive screen / brief intervention (HIGH) ────────────
-  if (auditcScore >= 5) {
+  if (minimumScore >= 5) {
     flags.push({
       id: 'F-BRIEF-INTERVENTION-001',
       category: 'brief-intervention',
       priority: 'high',
-      description: `Positive AUDIT-C screen (score ${auditcScore} of 12, >= 5) — increasing- or higher-risk drinking`,
+      description: `Positive AUDIT-C screen (score ${atLeast}${minimumScore} of 12, >= 5) — increasing- or higher-risk drinking`,
       suggestedAction:
         'Deliver a brief structured intervention on reducing consumption and complete the full 10-item AUDIT to characterise risk.'
     });
   }
 
   // ─── Escalate to full AUDIT (HIGH) ──────────────────────────
-  if (auditcScore >= 8) {
+  if (minimumScore >= 8) {
     flags.push({
       id: 'F-ESCALATE-FULL-AUDIT-001',
       category: 'escalate-full-audit',
       priority: 'high',
-      description: `Higher-risk consumption (AUDIT-C ${auditcScore} of 12, >= 8) — high-consumption pattern`,
+      description: `Higher-risk consumption (AUDIT-C ${atLeast}${minimumScore} of 12, >= 8) — high-consumption pattern`,
       suggestedAction:
         'Complete the full 10-item AUDIT now and offer an extended brief intervention; a full-AUDIT score >= 8 indicates harmful or hazardous drinking.'
     });
   }
 
   // ─── Possible dependence indicators (HIGH) ──────────────────
-  if (auditcScore >= 11) {
+  if (minimumScore >= 11) {
     flags.push({
       id: 'F-DEPENDENCE-INDICATORS-001',
       category: 'dependence-indicators',
       priority: 'high',
-      description: `Very high AUDIT-C (score ${auditcScore} of 12, >= 11) — possible alcohol dependence`,
+      description: `Very high AUDIT-C (score ${atLeast}${minimumScore} of 12, >= 11) — possible alcohol dependence`,
       suggestedAction:
         'Complete the full AUDIT; a full-AUDIT score >= 20 or clinical features of dependence warrant referral to specialist alcohol services.'
     });
@@ -76,30 +81,25 @@ export function detectFlaggedIssues(data: AssessmentData, auditcScore: number): 
   }
 
   // ─── Sex-specific low-cut positive (LOW) ────────────────────
-  if (sex === 'female' && auditcScore === 4) {
+  if (sex === 'female' && minimumScore === 4) {
     flags.push({
       id: 'F-SEX-SPECIFIC-CUT-001',
-      category: 'sex-specific-low-cut',
+      category: 'other',
       priority: 'low',
-      description:
-        'AUDIT-C 4 in a female patient — below the default cut of 5 but at or above the sex-specific female cut of 4',
+      description: `AUDIT-C ${atLeast}4 in a female patient — at or above the sex-specific female cut of 4, although the default cut is 5`,
       suggestedAction:
         'Consider brief advice: some validations apply a lower cut (>= 4) for women to improve sensitivity.'
     });
   }
 
   // ─── Incomplete assessment (LOW) ────────────────────────────
-  const missing: string[] = [];
-  if (isMissing(frequencyOfDrinking)) missing.push('Q1 frequency');
-  if (isMissing(typicalQuantity)) missing.push('Q2 typical quantity');
-  if (isMissing(heavyEpisodeFrequency)) missing.push('Q3 heavy episodes');
   if (missing.length > 0) {
     flags.push({
       id: 'F-INCOMPLETE-001',
       category: 'incomplete',
       priority: 'low',
-      description: `Unanswered item(s): ${missing.join(', ')} — the total may understate risk`,
-      suggestedAction: 'Complete the missing item(s) and re-score before acting on the result.'
+      description: `Unanswered item(s): ${missing.join(', ')} — no total or lower-risk band is given until every item is answered`,
+      suggestedAction: 'Complete the missing item(s) and re-score before reassuring the patient.'
     });
   }
 

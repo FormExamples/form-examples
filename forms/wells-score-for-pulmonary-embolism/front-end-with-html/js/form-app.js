@@ -1,6 +1,6 @@
 import { detectFlaggedIssues } from './flags.js';
 import { calculateWellsGrade } from './grader.js';
-import { bandClass, emptyAssessment, haemodynamicStatusLabel, priorityLabel, recommendedPathwayLabel, threeLevelBandLabel, twoLevelBandLabel, yesNoLabel } from './types.js';
+import { bandClass, emptyAssessment, haemodynamicStatusLabel, priorityLabel, recommendedPathwayLabel, gradedThreeLevelBandLabel, gradedTwoLevelBandLabel, totalLabel, yesNoLabel } from './types.js';
 
 // Wells Score for Pulmonary Embolism (PE) — single-page wizard
 // (vanilla JavaScript, no build).
@@ -575,7 +575,7 @@ function renderCriteriaSubtotal() {
 function renderHeartRateReadout() {
   const hr = state.observations.heartRate;
   if (hr === null || hr === undefined) {
-    return `<strong class="ok">0</strong> <span class="muted">heart rate not recorded</span>`;
+    return `<span class="muted">Heart rate not recorded</span>`;
   }
   const fires = hr > 100;
   const cls = fires ? 'warn' : 'ok';
@@ -599,10 +599,10 @@ function renderHaemodynamicReadout() {
 function renderLiveScore() {
   const grade = calculateWellsGrade(state);
   const twoBadge =
-    `<span class="risk-badge ${bandClass(grade.twoLevelBand)}">${esc(twoLevelBandLabel(grade.twoLevelBand))}</span>`;
+    `<span class="risk-badge ${bandClass(grade.twoLevelBand)}">${esc(gradedTwoLevelBandLabel(grade.twoLevelBand, grade.complete))}</span>`;
   const threeBadge =
-    `<span class="risk-badge ${bandClass(grade.threeLevelBand)}">${esc(threeLevelBandLabel(grade.threeLevelBand))}</span>`;
-  return `<strong>${grade.wellsScore}</strong> <span class="muted">(range 0 to 12.5)</span> ${twoBadge} ${threeBadge}` +
+    `<span class="risk-badge ${bandClass(grade.threeLevelBand)}">${esc(gradedThreeLevelBandLabel(grade.threeLevelBand, grade.complete))}</span>`;
+  return `<strong>${esc(totalLabel(grade.wellsScore, grade.complete))}</strong> <span class="muted">(range 0 to 12.5)</span> ${twoBadge} ${threeBadge}` +
     `<div class="muted">Recommended next step: ${esc(recommendedPathwayLabel(grade.recommendedPathway))}</div>`;
 }
 
@@ -708,7 +708,7 @@ const REPORT_CRITERIA = [
     answer: (s) => yesNoLabel(s.criteria.dvtSigns)
   },
   {
-    name: '2 — PE is the most likely diagnosis',
+    name: '2 — PE is the number-one diagnosis, or equally likely',
     weight: 3,
     positive: (s) => s.criteria.peMostLikely === 'yes',
     answer: (s) => yesNoLabel(s.criteria.peMostLikely)
@@ -754,17 +754,18 @@ function renderReport() {
 
   const {
     wellsScore, twoLevelBand, threeLevelBand, recommendedPathway,
-    flaggedIssues, timestamp
+    complete, flaggedIssues, timestamp
   } = lastResult;
 
   const criteriaRows = REPORT_CRITERIA.map((c) => {
     const positive = c.positive(state);
     const point = positive ? c.weight : 0;
-    const pointText = point === 0 ? '0' : `+${point}`;
+    const answer = c.answer(state);
+    const pointText = answer === 'Not recorded' ? '—' : point === 0 ? '0' : `+${point}`;
     return `
       <tr>
         <th scope="row">${esc(c.name)}</th>
-        <td>${esc(c.answer(state))}</td>
+        <td>${esc(answer)}</td>
         <td class="num"><span class="grade-pill">${pointText}</span></td>
       </tr>
     `;
@@ -784,7 +785,9 @@ function renderReport() {
       </ul>
     `;
 
-  const pathway = twoLevelBand === 'likely'
+  const pathway = twoLevelBand === ''
+    ? `<p>One or more criteria have not been answered, so there is no Wells result yet. Answer every criterion and re-score. Do not read this as "PE unlikely", and do not use a D-dimer alone to exclude PE.</p>`
+    : twoLevelBand === 'likely'
     ? `<p><strong>PE likely (Wells > 4).</strong> Arrange an immediate <strong>CT pulmonary angiogram (CTPA)</strong>. Give interim anticoagulation if imaging is delayed. If the CTPA is negative, consider a proximal-leg vein ultrasound.</p>`
     : `<p><strong>PE unlikely (Wells <= 4).</strong> Arrange a <strong>D-dimer</strong> test. If positive, arrange CTPA; if negative, consider an alternative diagnosis and, where gestalt probability is low, apply the PERC rule to support ruling PE out without D-dimer.</p>`;
 
@@ -798,16 +801,16 @@ function renderReport() {
       <div class="risk-banner ${bandClass(twoLevelBand)}">
         <div>
           <span class="risk-banner-label">Wells score</span>
-          <span class="risk-banner-value">${wellsScore} <span class="muted">(range 0 to 12.5)</span></span>
+          <span class="risk-banner-value">${esc(totalLabel(wellsScore, complete))} <span class="muted">(range 0 to 12.5)</span></span>
         </div>
-        <span class="risk-badge ${bandClass(twoLevelBand)}">${esc(twoLevelBandLabel(twoLevelBand))}</span>
+        <span class="risk-badge ${bandClass(twoLevelBand)}">${esc(gradedTwoLevelBandLabel(twoLevelBand, complete))}</span>
       </div>
 
       <h3>Bands</h3>
       <p>
-        Two-level (NICE NG158): <span class="risk-badge ${bandClass(twoLevelBand)}">${esc(twoLevelBandLabel(twoLevelBand))}</span>
+        Two-level (NICE NG158): <span class="risk-badge ${bandClass(twoLevelBand)}">${esc(gradedTwoLevelBandLabel(twoLevelBand, complete))}</span>
         &nbsp;·&nbsp;
-        Three-level (original Wells): <span class="risk-badge ${bandClass(threeLevelBand)}">${esc(threeLevelBandLabel(threeLevelBand))}</span>
+        Three-level (original Wells): <span class="risk-badge ${bandClass(threeLevelBand)}">${esc(gradedThreeLevelBandLabel(threeLevelBand, complete))}</span>
       </p>
       <p>Recommended next step: <strong>${esc(recommendedPathwayLabel(recommendedPathway))}</strong></p>
 
@@ -857,6 +860,7 @@ function submitForm() {
     twoLevelBand: grade.twoLevelBand,
     threeLevelBand: grade.threeLevelBand,
     recommendedPathway: grade.recommendedPathway,
+    complete: grade.complete,
     firedCriteria: grade.firedCriteria,
     flaggedIssues,
     timestamp: new Date().toISOString()

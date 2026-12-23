@@ -328,9 +328,15 @@ components:
             - maternal-obs-abnormal
             - poor-progress
             - incomplete
+            - maternal-fever
+            - ketonuria
+            - maternal-hypertension
+            - maternal-tachycardia
+            - proteinuria
+            - maternal-hypotension
             - other
             - ""
-          description: "Flag category: action-line-crossed, alert-line-crossed, fetal-heart-abnormal, meconium, maternal-obs-abnormal, poor-progress, incomplete, or other."
+          description: "Flag category: action-line-crossed, alert-line-crossed, fetal-heart-abnormal, meconium, maternal-obs-abnormal, poor-progress, incomplete, maternal-fever, ketonuria, maternal-hypertension, maternal-tachycardia, proteinuria, maternal-hypotension, or other."
         priority:
           type: string
           enum:

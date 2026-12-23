@@ -6,7 +6,7 @@ CREATE TABLE casualty_card_form.news2_result (
     -- 1:1 relationship with casualty_card
     casualty_card_id        UUID NOT NULL UNIQUE REFERENCES casualty_card_form.casualty_card(id) ON DELETE CASCADE,
     -- Computed NEWS2 total score (sum of 7 parameter scores, range 0-20)
-    total_score             INTEGER NOT NULL
+    total_score             INTEGER
                             CHECK (total_score >= 0 AND total_score <= 20),
     -- Clinical response threshold derived from total score
     clinical_response       TEXT NOT NULL DEFAULT ''
@@ -31,7 +31,7 @@ COMMENT ON TABLE casualty_card_form.news2_result IS
 COMMENT ON COLUMN casualty_card_form.news2_result.casualty_card_id IS
     'FK to casualty_card (UNIQUE = 1:1 relationship).';
 COMMENT ON COLUMN casualty_card_form.news2_result.total_score IS
-    'NEWS2 aggregate score (0-20). Sum of 7 parameter scores.';
+    'NEWS2 aggregate score (0-20). Sum of 7 parameter scores. Null while an answer it needs is missing.';
 COMMENT ON COLUMN casualty_card_form.news2_result.clinical_response IS
     'Clinical response threshold: low (0-4), low-medium (single param 3), medium (5-6), high (>=7), or empty string if unanswered.';
 COMMENT ON COLUMN casualty_card_form.news2_result.has_any_single_score_3 IS

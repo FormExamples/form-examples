@@ -28,27 +28,27 @@
           "severityScore": 5
         },
         "upperGISymptoms": {
-          "dysphagia": "",
+          "dysphagia": "no",
           "dysphagiaDetails": "",
-          "odynophagia": "",
+          "odynophagia": "no",
           "heartburn": "yes",
           "heartburnFrequency": "",
           "nausea": "yes",
-          "vomiting": "",
+          "vomiting": "no",
           "vomitingDetails": "",
-          "earlySatiety": ""
+          "earlySatiety": "no"
         },
         "lowerGISymptoms": {
-          "bowelHabitChange": "",
+          "bowelHabitChange": "no",
           "bowelHabitDetails": "",
-          "diarrhoea": "",
+          "diarrhoea": "no",
           "diarrhoeaFrequency": "",
-          "constipation": "",
+          "constipation": "no",
           "constipationDetails": "",
-          "rectalBleeding": "",
+          "rectalBleeding": "no",
           "rectalBleedingDetails": "",
-          "tenesmus": "",
-          "bristolStoolType": ""
+          "tenesmus": "no",
+          "bristolStoolType": "4"
         },
         "abdominalPainAssessment": {
           "painLocation": "",
@@ -56,15 +56,15 @@
           "painRadiation": "",
           "aggravatingFactors": "",
           "relievingFactors": "",
-          "painFrequency": ""
+          "painFrequency": "none"
         },
         "liverPancreas": {
-          "jaundice": "",
-          "darkUrine": "",
-          "paleStools": "",
-          "alcoholIntake": "",
+          "jaundice": "no",
+          "darkUrine": "no",
+          "paleStools": "no",
+          "alcoholIntake": "none",
           "alcoholUnitsPerWeek": null,
-          "hepatitisExposure": "",
+          "hepatitisExposure": "no",
           "hepatitisDetails": ""
         },
         "previousGIHistory": {
@@ -72,15 +72,15 @@
           "endoscopyDetails": "",
           "previousColonoscopy": "",
           "colonoscopyDetails": "",
-          "previousGISurgery": "",
+          "previousGISurgery": "no",
           "surgeryDetails": "",
-          "ibd": "",
+          "ibd": "no",
           "ibdType": "",
           "ibs": "",
           "celiacDisease": "",
-          "polyps": "",
+          "polyps": "no",
           "polypDetails": "",
-          "giCancer": "",
+          "giCancer": "no",
           "giCancerDetails": ""
         },
         "currentMedications": {
@@ -90,11 +90,11 @@
           "laxatives": "",
           "laxativeDetails": "",
           "antiDiarrhoeals": "",
-          "biologics": "",
+          "biologics": "no",
           "biologicDetails": "",
-          "steroids": "",
+          "steroids": "no",
           "steroidDetails": "",
-          "nsaids": "",
+          "nsaids": "no",
           "nsaidDetails": "",
           "otherMedications": []
         },
@@ -106,20 +106,22 @@
           "lactoseIntolerance": ""
         },
         "redFlagsSocial": {
-          "unexplainedWeightLoss": "",
+          "unexplainedWeightLoss": "no",
           "weightLossAmount": "",
-          "appetiteChange": "",
+          "appetiteChange": "no",
           "appetiteDetails": "",
-          "familyGICancer": "",
+          "familyGICancer": "no",
           "familyCancerDetails": "",
-          "smoking": "",
+          "smoking": "never",
           "smokingPackYears": null,
-          "alcoholUse": ""
+          "alcoholUse": "none"
         }
       },
       "expected": {
         "severityScore": 7,
+        "partialScore": 7,
         "severityLevel": "minimal",
+        "provisional": false,
         "firedRules": [
           {
             "id": "CC-001",
@@ -166,25 +168,25 @@
         "upperGISymptoms": {
           "dysphagia": "yes",
           "dysphagiaDetails": "",
-          "odynophagia": "",
-          "heartburn": "",
+          "odynophagia": "no",
+          "heartburn": "no",
           "heartburnFrequency": "",
-          "nausea": "",
-          "vomiting": "",
+          "nausea": "no",
+          "vomiting": "no",
           "vomitingDetails": "",
-          "earlySatiety": ""
+          "earlySatiety": "no"
         },
         "lowerGISymptoms": {
-          "bowelHabitChange": "",
+          "bowelHabitChange": "no",
           "bowelHabitDetails": "",
-          "diarrhoea": "",
+          "diarrhoea": "no",
           "diarrhoeaFrequency": "",
-          "constipation": "",
+          "constipation": "no",
           "constipationDetails": "",
           "rectalBleeding": "yes",
           "rectalBleedingDetails": "",
-          "tenesmus": "",
-          "bristolStoolType": ""
+          "tenesmus": "no",
+          "bristolStoolType": "4"
         },
         "abdominalPainAssessment": {
           "painLocation": "",
@@ -195,12 +197,12 @@
           "painFrequency": "constant"
         },
         "liverPancreas": {
-          "jaundice": "",
-          "darkUrine": "",
-          "paleStools": "",
-          "alcoholIntake": "",
+          "jaundice": "no",
+          "darkUrine": "no",
+          "paleStools": "no",
+          "alcoholIntake": "none",
           "alcoholUnitsPerWeek": null,
-          "hepatitisExposure": "",
+          "hepatitisExposure": "no",
           "hepatitisDetails": ""
         },
         "previousGIHistory": {
@@ -208,15 +210,15 @@
           "endoscopyDetails": "",
           "previousColonoscopy": "",
           "colonoscopyDetails": "",
-          "previousGISurgery": "",
+          "previousGISurgery": "no",
           "surgeryDetails": "",
-          "ibd": "",
+          "ibd": "no",
           "ibdType": "",
           "ibs": "",
           "celiacDisease": "",
-          "polyps": "",
+          "polyps": "no",
           "polypDetails": "",
-          "giCancer": "",
+          "giCancer": "no",
           "giCancerDetails": ""
         },
         "currentMedications": {
@@ -226,11 +228,11 @@
           "laxatives": "",
           "laxativeDetails": "",
           "antiDiarrhoeals": "",
-          "biologics": "",
+          "biologics": "no",
           "biologicDetails": "",
-          "steroids": "",
+          "steroids": "no",
           "steroidDetails": "",
-          "nsaids": "",
+          "nsaids": "no",
           "nsaidDetails": "",
           "otherMedications": []
         },
@@ -244,18 +246,20 @@
         "redFlagsSocial": {
           "unexplainedWeightLoss": "yes",
           "weightLossAmount": "",
-          "appetiteChange": "",
+          "appetiteChange": "no",
           "appetiteDetails": "",
-          "familyGICancer": "",
+          "familyGICancer": "no",
           "familyCancerDetails": "",
-          "smoking": "",
+          "smoking": "never",
           "smokingPackYears": null,
-          "alcoholUse": ""
+          "alcoholUse": "none"
         }
       },
       "expected": {
         "severityScore": 24,
+        "partialScore": 24,
         "severityLevel": "moderate",
+        "provisional": false,
         "firedRules": [
           {
             "id": "CC-002",
@@ -334,24 +338,24 @@
           "dysphagia": "yes",
           "dysphagiaDetails": "",
           "odynophagia": "yes",
-          "heartburn": "",
+          "heartburn": "no",
           "heartburnFrequency": "",
-          "nausea": "",
+          "nausea": "no",
           "vomiting": "yes",
           "vomitingDetails": "",
-          "earlySatiety": ""
+          "earlySatiety": "no"
         },
         "lowerGISymptoms": {
-          "bowelHabitChange": "",
+          "bowelHabitChange": "no",
           "bowelHabitDetails": "",
-          "diarrhoea": "",
+          "diarrhoea": "no",
           "diarrhoeaFrequency": "",
-          "constipation": "",
+          "constipation": "no",
           "constipationDetails": "",
           "rectalBleeding": "yes",
           "rectalBleedingDetails": "",
-          "tenesmus": "",
-          "bristolStoolType": ""
+          "tenesmus": "no",
+          "bristolStoolType": "4"
         },
         "abdominalPainAssessment": {
           "painLocation": "",
@@ -363,11 +367,11 @@
         },
         "liverPancreas": {
           "jaundice": "yes",
-          "darkUrine": "",
-          "paleStools": "",
-          "alcoholIntake": "",
+          "darkUrine": "no",
+          "paleStools": "no",
+          "alcoholIntake": "none",
           "alcoholUnitsPerWeek": null,
-          "hepatitisExposure": "",
+          "hepatitisExposure": "no",
           "hepatitisDetails": ""
         },
         "previousGIHistory": {
@@ -375,15 +379,15 @@
           "endoscopyDetails": "",
           "previousColonoscopy": "",
           "colonoscopyDetails": "",
-          "previousGISurgery": "",
+          "previousGISurgery": "no",
           "surgeryDetails": "",
           "ibd": "yes",
           "ibdType": "",
           "ibs": "",
           "celiacDisease": "",
-          "polyps": "",
+          "polyps": "no",
           "polypDetails": "",
-          "giCancer": "",
+          "giCancer": "no",
           "giCancerDetails": ""
         },
         "currentMedications": {
@@ -393,11 +397,11 @@
           "laxatives": "",
           "laxativeDetails": "",
           "antiDiarrhoeals": "",
-          "biologics": "",
+          "biologics": "no",
           "biologicDetails": "",
-          "steroids": "",
+          "steroids": "no",
           "steroidDetails": "",
-          "nsaids": "",
+          "nsaids": "no",
           "nsaidDetails": "",
           "otherMedications": []
         },
@@ -411,18 +415,20 @@
         "redFlagsSocial": {
           "unexplainedWeightLoss": "yes",
           "weightLossAmount": "",
-          "appetiteChange": "",
+          "appetiteChange": "no",
           "appetiteDetails": "",
-          "familyGICancer": "",
+          "familyGICancer": "no",
           "familyCancerDetails": "",
-          "smoking": "",
+          "smoking": "never",
           "smokingPackYears": null,
-          "alcoholUse": ""
+          "alcoholUse": "none"
         }
       },
       "expected": {
         "severityScore": 43,
+        "partialScore": 43,
         "severityLevel": "very-severe",
+        "provisional": false,
         "firedRules": [
           {
             "id": "CC-003",
@@ -514,6 +520,453 @@
             "id": "FLAG-VOMIT-001",
             "category": "Upper GI",
             "message": "Vomiting reported - assess for dehydration",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "mild-hand-worked-12",
+      "description": "Hand-worked from the points table: severity 5 (3) + heartburn (2) + nausea (2) + vomiting (3) + current smoker (2) = 12, Mild.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": "",
+          "weight": null,
+          "height": null,
+          "bmi": null
+        },
+        "chiefComplaint": {
+          "primarySymptom": "",
+          "symptomLocation": "",
+          "symptomOnset": "",
+          "symptomDuration": "",
+          "severityScore": 5
+        },
+        "upperGISymptoms": {
+          "dysphagia": "no",
+          "dysphagiaDetails": "",
+          "odynophagia": "no",
+          "heartburn": "yes",
+          "heartburnFrequency": "",
+          "nausea": "yes",
+          "vomiting": "yes",
+          "vomitingDetails": "",
+          "earlySatiety": "no"
+        },
+        "lowerGISymptoms": {
+          "bowelHabitChange": "no",
+          "bowelHabitDetails": "",
+          "diarrhoea": "no",
+          "diarrhoeaFrequency": "",
+          "constipation": "no",
+          "constipationDetails": "",
+          "rectalBleeding": "no",
+          "rectalBleedingDetails": "",
+          "tenesmus": "no",
+          "bristolStoolType": "4"
+        },
+        "abdominalPainAssessment": {
+          "painLocation": "",
+          "painCharacter": "",
+          "painRadiation": "",
+          "aggravatingFactors": "",
+          "relievingFactors": "",
+          "painFrequency": "none"
+        },
+        "liverPancreas": {
+          "jaundice": "no",
+          "darkUrine": "no",
+          "paleStools": "no",
+          "alcoholIntake": "none",
+          "alcoholUnitsPerWeek": null,
+          "hepatitisExposure": "no",
+          "hepatitisDetails": ""
+        },
+        "previousGIHistory": {
+          "previousEndoscopy": "",
+          "endoscopyDetails": "",
+          "previousColonoscopy": "",
+          "colonoscopyDetails": "",
+          "previousGISurgery": "no",
+          "surgeryDetails": "",
+          "ibd": "no",
+          "ibdType": "",
+          "ibs": "",
+          "celiacDisease": "",
+          "polyps": "no",
+          "polypDetails": "",
+          "giCancer": "no",
+          "giCancerDetails": ""
+        },
+        "currentMedications": {
+          "ppis": "",
+          "ppiDetails": "",
+          "antacids": "",
+          "laxatives": "",
+          "laxativeDetails": "",
+          "antiDiarrhoeals": "",
+          "biologics": "no",
+          "biologicDetails": "",
+          "steroids": "no",
+          "steroidDetails": "",
+          "nsaids": "no",
+          "nsaidDetails": "",
+          "otherMedications": []
+        },
+        "allergiesDiet": {
+          "drugAllergies": [],
+          "foodIntolerances": "",
+          "dietaryRestrictions": "",
+          "glutenIntolerance": "",
+          "lactoseIntolerance": ""
+        },
+        "redFlagsSocial": {
+          "unexplainedWeightLoss": "no",
+          "weightLossAmount": "",
+          "appetiteChange": "no",
+          "appetiteDetails": "",
+          "familyGICancer": "no",
+          "familyCancerDetails": "",
+          "smoking": "current",
+          "smokingPackYears": null,
+          "alcoholUse": "none"
+        }
+      },
+      "expected": {
+        "severityScore": 12,
+        "partialScore": 12,
+        "severityLevel": "mild",
+        "provisional": false,
+        "firedRules": [
+          {
+            "id": "CC-001",
+            "category": "Chief Complaint",
+            "description": "Symptom severity score 4-6 (moderate)",
+            "points": 3
+          },
+          {
+            "id": "UGI-003",
+            "category": "Upper GI",
+            "description": "Heartburn present",
+            "points": 2
+          },
+          {
+            "id": "UGI-004",
+            "category": "Upper GI",
+            "description": "Nausea present",
+            "points": 2
+          },
+          {
+            "id": "UGI-005",
+            "category": "Upper GI",
+            "description": "Vomiting present",
+            "points": 3
+          },
+          {
+            "id": "RF-004",
+            "category": "Red Flags",
+            "description": "Current smoker",
+            "points": 2
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-VOMIT-001",
+            "category": "Upper GI",
+            "message": "Vomiting reported - assess for dehydration",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "partial-minimal-withheld",
+      "description": "Partly answered: heartburn (2) is the only answer. 2 points so far would be Minimal, so no level is given.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": "",
+          "weight": null,
+          "height": null,
+          "bmi": null
+        },
+        "chiefComplaint": {
+          "primarySymptom": "",
+          "symptomLocation": "",
+          "symptomOnset": "",
+          "symptomDuration": "",
+          "severityScore": null
+        },
+        "upperGISymptoms": {
+          "dysphagia": "",
+          "dysphagiaDetails": "",
+          "odynophagia": "",
+          "heartburn": "yes",
+          "heartburnFrequency": "",
+          "nausea": "",
+          "vomiting": "",
+          "vomitingDetails": "",
+          "earlySatiety": ""
+        },
+        "lowerGISymptoms": {
+          "bowelHabitChange": "",
+          "bowelHabitDetails": "",
+          "diarrhoea": "",
+          "diarrhoeaFrequency": "",
+          "constipation": "",
+          "constipationDetails": "",
+          "rectalBleeding": "",
+          "rectalBleedingDetails": "",
+          "tenesmus": "",
+          "bristolStoolType": ""
+        },
+        "abdominalPainAssessment": {
+          "painLocation": "",
+          "painCharacter": "",
+          "painRadiation": "",
+          "aggravatingFactors": "",
+          "relievingFactors": "",
+          "painFrequency": ""
+        },
+        "liverPancreas": {
+          "jaundice": "",
+          "darkUrine": "",
+          "paleStools": "",
+          "alcoholIntake": "",
+          "alcoholUnitsPerWeek": null,
+          "hepatitisExposure": "",
+          "hepatitisDetails": ""
+        },
+        "previousGIHistory": {
+          "previousEndoscopy": "",
+          "endoscopyDetails": "",
+          "previousColonoscopy": "",
+          "colonoscopyDetails": "",
+          "previousGISurgery": "",
+          "surgeryDetails": "",
+          "ibd": "",
+          "ibdType": "",
+          "ibs": "",
+          "celiacDisease": "",
+          "polyps": "",
+          "polypDetails": "",
+          "giCancer": "",
+          "giCancerDetails": ""
+        },
+        "currentMedications": {
+          "ppis": "",
+          "ppiDetails": "",
+          "antacids": "",
+          "laxatives": "",
+          "laxativeDetails": "",
+          "antiDiarrhoeals": "",
+          "biologics": "",
+          "biologicDetails": "",
+          "steroids": "",
+          "steroidDetails": "",
+          "nsaids": "",
+          "nsaidDetails": "",
+          "otherMedications": []
+        },
+        "allergiesDiet": {
+          "drugAllergies": [],
+          "foodIntolerances": "",
+          "dietaryRestrictions": "",
+          "glutenIntolerance": "",
+          "lactoseIntolerance": ""
+        },
+        "redFlagsSocial": {
+          "unexplainedWeightLoss": "",
+          "weightLossAmount": "",
+          "appetiteChange": "",
+          "appetiteDetails": "",
+          "familyGICancer": "",
+          "familyCancerDetails": "",
+          "smoking": "",
+          "smokingPackYears": null,
+          "alcoholUse": ""
+        }
+      },
+      "expected": {
+        "severityScore": null,
+        "partialScore": 2,
+        "severityLevel": "",
+        "provisional": false,
+        "firedRules": [
+          {
+            "id": "UGI-003",
+            "category": "Upper GI",
+            "description": "Heartburn present",
+            "points": 2
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete",
+            "message": "Severity score is incomplete — not answered: Symptom severity, Dysphagia, Odynophagia, Nausea, Vomiting, Early satiety, Change in bowel habit, Diarrhoea, Constipation, Rectal bleeding, Tenesmus, Bristol stool type, Pain frequency, Jaundice, Dark urine, Pale stools, Alcohol intake, Hepatitis exposure, IBD, GI cancer, Polyps, GI surgery, NSAIDs, Steroids, Biologics, Weight loss, Appetite change, Family history of GI cancer, Smoking, Alcohol use.",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "partial-at-least-mild",
+      "description": "Partly answered: severity 8 (5), dysphagia (5) and rectal bleeding (5) give 15 so far, at least Mild. Both alarm features are flagged at once.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": "",
+          "weight": null,
+          "height": null,
+          "bmi": null
+        },
+        "chiefComplaint": {
+          "primarySymptom": "",
+          "symptomLocation": "",
+          "symptomOnset": "",
+          "symptomDuration": "",
+          "severityScore": 8
+        },
+        "upperGISymptoms": {
+          "dysphagia": "yes",
+          "dysphagiaDetails": "",
+          "odynophagia": "",
+          "heartburn": "",
+          "heartburnFrequency": "",
+          "nausea": "",
+          "vomiting": "",
+          "vomitingDetails": "",
+          "earlySatiety": ""
+        },
+        "lowerGISymptoms": {
+          "bowelHabitChange": "",
+          "bowelHabitDetails": "",
+          "diarrhoea": "",
+          "diarrhoeaFrequency": "",
+          "constipation": "",
+          "constipationDetails": "",
+          "rectalBleeding": "yes",
+          "rectalBleedingDetails": "",
+          "tenesmus": "",
+          "bristolStoolType": ""
+        },
+        "abdominalPainAssessment": {
+          "painLocation": "",
+          "painCharacter": "",
+          "painRadiation": "",
+          "aggravatingFactors": "",
+          "relievingFactors": "",
+          "painFrequency": ""
+        },
+        "liverPancreas": {
+          "jaundice": "",
+          "darkUrine": "",
+          "paleStools": "",
+          "alcoholIntake": "",
+          "alcoholUnitsPerWeek": null,
+          "hepatitisExposure": "",
+          "hepatitisDetails": ""
+        },
+        "previousGIHistory": {
+          "previousEndoscopy": "",
+          "endoscopyDetails": "",
+          "previousColonoscopy": "",
+          "colonoscopyDetails": "",
+          "previousGISurgery": "",
+          "surgeryDetails": "",
+          "ibd": "",
+          "ibdType": "",
+          "ibs": "",
+          "celiacDisease": "",
+          "polyps": "",
+          "polypDetails": "",
+          "giCancer": "",
+          "giCancerDetails": ""
+        },
+        "currentMedications": {
+          "ppis": "",
+          "ppiDetails": "",
+          "antacids": "",
+          "laxatives": "",
+          "laxativeDetails": "",
+          "antiDiarrhoeals": "",
+          "biologics": "",
+          "biologicDetails": "",
+          "steroids": "",
+          "steroidDetails": "",
+          "nsaids": "",
+          "nsaidDetails": "",
+          "otherMedications": []
+        },
+        "allergiesDiet": {
+          "drugAllergies": [],
+          "foodIntolerances": "",
+          "dietaryRestrictions": "",
+          "glutenIntolerance": "",
+          "lactoseIntolerance": ""
+        },
+        "redFlagsSocial": {
+          "unexplainedWeightLoss": "",
+          "weightLossAmount": "",
+          "appetiteChange": "",
+          "appetiteDetails": "",
+          "familyGICancer": "",
+          "familyCancerDetails": "",
+          "smoking": "",
+          "smokingPackYears": null,
+          "alcoholUse": ""
+        }
+      },
+      "expected": {
+        "severityScore": null,
+        "partialScore": 15,
+        "severityLevel": "mild",
+        "provisional": true,
+        "firedRules": [
+          {
+            "id": "CC-002",
+            "category": "Chief Complaint",
+            "description": "Symptom severity score 7-8 (severe)",
+            "points": 5
+          },
+          {
+            "id": "UGI-001",
+            "category": "Upper GI",
+            "description": "Dysphagia present",
+            "points": 5
+          },
+          {
+            "id": "LGI-004",
+            "category": "Lower GI",
+            "description": "Rectal bleeding present",
+            "points": 5
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-BLEED-001",
+            "category": "GI Bleeding",
+            "message": "Rectal bleeding reported",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-DYSPH-001",
+            "category": "Dysphagia",
+            "message": "Dysphagia reported - urgent endoscopy may be required",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete",
+            "message": "Severity score is incomplete — not answered: Odynophagia, Heartburn, Nausea, Vomiting, Early satiety, Change in bowel habit, Diarrhoea, Constipation, Tenesmus, Bristol stool type, Pain frequency, Jaundice, Dark urine, Pale stools, Alcohol intake, Hepatitis exposure, IBD, GI cancer, Polyps, GI surgery, NSAIDs, Steroids, Biologics, Weight loss, Appetite change, Family history of GI cancer, Smoking, Alcohol use.",
             "priority": "medium"
           }
         ]

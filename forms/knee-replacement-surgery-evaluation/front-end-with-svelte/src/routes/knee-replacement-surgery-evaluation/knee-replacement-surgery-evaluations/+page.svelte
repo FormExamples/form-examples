@@ -193,8 +193,10 @@
             <td class="data-table-td">{row.patient}</td>
             <td class="data-table-td">{row.nhs}</td>
             <td class="data-table-td">{titleCase(row.kneeSide)}</td>
-            <td class="data-table-td">{row.oksTotal} / 48</td>
-            <td class="data-table-td">{titleCase(row.oksCategory)}</td>
+            <td class="data-table-td">
+              {row.oksTotal === null ? 'Incomplete' : `${row.oksTotal} / 48`}
+            </td>
+            <td class="data-table-td">{titleCase(row.oksCategory) || 'Incomplete'}</td>
             <td class="data-table-td">
               {CANDIDACY_LABELS[row.candidacy] ?? titleCase(row.candidacy)}
             </td>

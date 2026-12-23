@@ -1,5 +1,4 @@
 import type { NeurodiversityAdjustmentRequest, PriorityTier, FiredRule } from './types';
-import { priorityTierLabel } from './utils';
 
 /** Priority tiers in ascending urgency; the highest firing rule wins. */
 const ORDER: PriorityTier[] = ['routine', 'soon', 'urgent'];
@@ -47,7 +46,7 @@ export function gradePriority(r: NeurodiversityAdjustmentRequest): {
     firedRules.push({
       ruleId: 'R-PRIORITY-ABSENCE-RISK',
       axis: 'priority',
-      category: 'absence-risk',
+      category: 'escalation',
       description: 'Absence / burnout risk — respond urgently and without unreasonable delay.'
     });
     tier = raise(tier, 'urgent');
@@ -57,7 +56,7 @@ export function gradePriority(r: NeurodiversityAdjustmentRequest): {
     firedRules.push({
       ruleId: 'R-PRIORITY-SEVERE',
       axis: 'priority',
-      category: 'severe-impact',
+      category: 'escalation',
       description: 'Severe impact — respond urgently.'
     });
     tier = raise(tier, 'urgent');
@@ -67,7 +66,7 @@ export function gradePriority(r: NeurodiversityAdjustmentRequest): {
     firedRules.push({
       ruleId: 'R-PRIORITY-HIGH',
       axis: 'priority',
-      category: 'high-impact',
+      category: 'escalation',
       description: 'High impact — respond soon.'
     });
     tier = raise(tier, 'soon');
@@ -77,7 +76,7 @@ export function gradePriority(r: NeurodiversityAdjustmentRequest): {
     firedRules.push({
       ruleId: 'R-PRIORITY-BURNOUT',
       axis: 'priority',
-      category: 'burnout',
+      category: 'escalation',
       description: 'Burnout difficulty — respond soon.'
     });
     tier = raise(tier, 'soon');
@@ -88,7 +87,7 @@ export function gradePriority(r: NeurodiversityAdjustmentRequest): {
       ruleId: 'R-PRIORITY-REQUESTED',
       axis: 'priority',
       category: 'requested',
-      description: `Priority follows the requested urgency (${priorityTierLabel(base)}).`
+      description: `Priority follows the requested urgency (${base}).`
     });
   }
 

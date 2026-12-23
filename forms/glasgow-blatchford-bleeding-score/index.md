@@ -77,6 +77,10 @@ fixed-point markers that add only when present. The maximum total is
 | 1 – 5 | Low–moderate risk | Admit for observation and inpatient upper GI endoscopy; monitor for deterioration. |
 | ≥ 6 | High risk | Admit; high likelihood of needing intervention or transfusion. Arrange urgent upper GI endoscopy (within 24 h, or immediately after resuscitation for unstable patients) and active resuscitation. |
 
+**Partly answered forms.** The total and a very-low band are shown only when all
+eight parameters and the patient's sex are recorded; until then the result is
+"Incomplete". A band that the answers so far already reach is shown as "at least".
+
 The evidence-based discharge threshold is a score of **0** (Blatchford 2000;
 NICE CG141); some services extend the very-low-risk category to **≤ 1** where
 supported by local pathways. Increasing scores correlate with an increasing

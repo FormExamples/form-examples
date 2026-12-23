@@ -31,7 +31,8 @@ disease, and cardiac failure — each contribute points by band (spec §4). The
 total 0-23 bands into a risk level: 0 → very-low, 1-5 → low-moderate, ≥ 6 →
 high. A missing numeric input contributes 0 points; unknown / unset sex falls
 back to the female haemoglobin table. Both cases raise a data-completeness flag;
-the total is only valid once all eight parameters and sex are recorded.
+the total and a very-low band are withheld until all eight parameters and sex are
+recorded.
 
 ## Conventions
 

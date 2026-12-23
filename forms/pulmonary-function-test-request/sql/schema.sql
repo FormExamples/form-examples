@@ -265,6 +265,8 @@ CREATE TABLE pulmonary_function_test_request.pulmonary_function_test_request (
     recent_respiratory_infection BOOLEAN NOT NULL DEFAULT FALSE,
     recent_mi_or_eye_abdominal_surgery BOOLEAN NOT NULL DEFAULT FALSE,
     suspected_active_tuberculosis BOOLEAN NOT NULL DEFAULT FALSE,
+    haemoptysis BOOLEAN NOT NULL DEFAULT FALSE,
+    screen_complete BOOLEAN NOT NULL DEFAULT FALSE,
 
     -- Requester / triage
     urgency VARCHAR(15) NOT NULL DEFAULT 'routine'
@@ -332,6 +334,10 @@ COMMENT ON COLUMN pulmonary_function_test_request.pulmonary_function_test_reques
     'Whether the patient had a recent myocardial infarction or recent eye / thoracic / abdominal surgery (forced-expiration contraindication screen).';
 COMMENT ON COLUMN pulmonary_function_test_request.pulmonary_function_test_request.suspected_active_tuberculosis IS
     'Whether active tuberculosis is suspected (infection-control contraindication for shared equipment).';
+COMMENT ON COLUMN pulmonary_function_test_request.pulmonary_function_test_request.haemoptysis IS
+    'Whether the patient has haemoptysis (coughing up blood).';
+COMMENT ON COLUMN pulmonary_function_test_request.pulmonary_function_test_request.screen_complete IS
+    'Every question behind the contraindication band was asked; unticked ones do not apply.';
 COMMENT ON COLUMN pulmonary_function_test_request.pulmonary_function_test_request.urgency IS
     'Requested triage urgency: routine, urgent.';
 COMMENT ON COLUMN pulmonary_function_test_request.pulmonary_function_test_request.supervising_consultant IS
@@ -442,7 +448,7 @@ CREATE TABLE pulmonary_function_test_request.pulmonary_function_test_request_gra
 
     pulmonary_function_test_request_grade_id UUID NOT NULL
         REFERENCES pulmonary_function_test_request.pulmonary_function_test_request_grade(id) ON DELETE CASCADE,
-    rule_id VARCHAR(40) NOT NULL,
+    rule_id VARCHAR(80) NOT NULL,
     axis VARCHAR(20) NOT NULL DEFAULT ''
         CHECK (axis IN ('appropriateness', 'safety', 'completeness', 'triage', '')),
     category VARCHAR(50) NOT NULL DEFAULT '',

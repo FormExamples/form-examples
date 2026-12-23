@@ -3,7 +3,7 @@
 // Mirrors the SvelteKit dashboard's `src/lib/data.ts` so the two
 // implementations show identical demo content when the backend is offline.
 // The rows span every classification band (hypocalcaemia / normal /
-// hypercalcaemia / unknown), both severe thresholds, and several care settings.
+// hypercalcaemia / incomplete), both severe thresholds, and several care settings.
 // severeFlag is set whenever the corrected calcium is >= 3.0 or < 1.9 mmol/L.
 
 /** @type {import('./dashboard-types.js').AssessmentRow[]} */
@@ -74,7 +74,7 @@ const sampleAssessments = [
     patientName: 'Byrne, Aoife',
     careSetting: 'laboratory',
     correctedCalcium: null,
-    classification: 'unknown',
+    classification: '',
     severeFlag: false,
     assessedAt: '2026-06-28'
   }

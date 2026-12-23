@@ -270,7 +270,7 @@ function indicativeOutcome(a) {
     case 'disabled-band-reduction': return 'band-reduction';
     case 'care-leaver-relief': return 'care-leaver-relief';
     case 'council-tax-reduction': return 'means-tested-reduction';
-    default: return 'none';
+    default: return '';
   }
 }
 

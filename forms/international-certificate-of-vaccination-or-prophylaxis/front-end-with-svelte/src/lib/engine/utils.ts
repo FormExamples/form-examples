@@ -1,7 +1,4 @@
-import type { Disease, Severity } from './types';
-
-/** Overall validity status derived from the validation report. */
-export type ValidityStatus = 'valid' | 'invalid';
+import type { Disease, Severity, ValidityStatus } from './types';
 
 /** Human-readable label for a disease code. */
 export function diseaseLabel(disease: Disease | string): string {
@@ -27,14 +24,26 @@ export function diseaseLabel(disease: Disease | string): string {
 
 /** Human-readable label for the overall certificate validity. */
 export function validityStatusLabel(status: ValidityStatus): string {
-  return status === 'valid' ? 'Valid' : 'Invalid';
+  switch (status) {
+    case 'valid':
+      return 'Valid';
+    case 'invalid':
+      return 'Invalid';
+    default:
+      return 'Incomplete';
+  }
 }
 
 /** Lily-token colour triple for the overall certificate validity. */
 export function validityStatusColor(status: ValidityStatus): string {
-  return status === 'valid'
-    ? 'bg-success text-success-content border-success'
-    : 'bg-error text-error-content border-error';
+  switch (status) {
+    case 'valid':
+      return 'bg-success text-success-content border-success';
+    case 'invalid':
+      return 'bg-error text-error-content border-error';
+    default:
+      return 'bg-warning text-warning-content border-warning';
+  }
 }
 
 /** Human-readable label for a fired-rule severity. */
@@ -44,8 +53,6 @@ export function severityLabel(severity: Severity): string {
       return 'Error';
     case 'warning':
       return 'Warning';
-    case 'info':
-      return 'Info';
   }
 }
 
@@ -56,14 +63,12 @@ export function severityColor(severity: Severity): string {
       return 'bg-error text-error-content border-error';
     case 'warning':
       return 'bg-warning text-warning-content border-warning';
-    case 'info':
-      return 'bg-info text-info-content border-info';
   }
 }
 
-/** Derive the overall validity status from a list of fired-rule severities. */
-export function overallValidityStatus(overallValid: boolean): ValidityStatus {
-  return overallValid ? 'valid' : 'invalid';
+/** The validity period in words; an unknown end is never shown as lifetime. */
+export function validityPeriodLabel(validFrom: string, validUntil: string): string {
+  return `${validFrom || 'not recorded'} to ${validUntil || 'not recorded'}`;
 }
 
 /** Calculate age in whole years from a date-of-birth string. */

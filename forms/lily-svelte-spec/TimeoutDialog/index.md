@@ -11,26 +11,10 @@ See [components/timeout-dialog/index.md](../../../components/timeout-dialog/inde
 ```svelte
 <script lang="ts">
   import TimeoutDialog from "./TimeoutDialog.svelte";
-  let warning = $state(false);
 </script>
 
-<button
-  type="button"
-  onclick={() => (warning = true)}>Show warning</button
->
-<TimeoutDialog
-  label="Session ending soon"
-  bind:open={warning}
->
-  <p>Your session will end in one minute.</p>
-  <button
-    type="button"
-    onclick={() => (warning = false)}>Dismiss</button
-  >
-</TimeoutDialog>
+<TimeoutDialog />
 ```
-
-Use `bind:open` so native dismissal updates the parent before the next warning. The application handles the timer and any session extension. With `dismissible={false}`, provide an explicit way to respond.
 
 ## Files
 

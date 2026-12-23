@@ -3,7 +3,7 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import { fmsScoreColor, calculateAge } from '#lib/engine/utils.js';
+  import { calculateAge, fmsCategoryText, fmsScoreText, riskBandColor } from '#lib/engine/utils.js';
   import { Button } from '@lilydesignsystem/svelte-headless';
 
   const id = $derived(page.params.id ?? 'new');
@@ -67,9 +67,9 @@
 
   <main class="mx-16 px-4 py-6">
     <!-- FMS score banner -->
-    <div class="mb-6 rounded-xl border-2 p-6 text-center {fmsScoreColor(result.fmsScore)}">
-      <div class="text-3xl font-bold">FMS {result.fmsScore}/21</div>
-      <div class="mt-1 text-lg">{result.fmsCategory}</div>
+    <div class="mb-6 rounded-xl border-2 p-6 text-center {riskBandColor(result.riskBand)}">
+      <div class="text-3xl font-bold">FMS {fmsScoreText(result)}</div>
+      <div class="mt-1 text-lg">{fmsCategoryText(result)}</div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>

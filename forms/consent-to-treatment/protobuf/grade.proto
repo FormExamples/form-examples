@@ -7,8 +7,8 @@ package form_examples.consent_to_treatment;
 
 enum GradeCompletenessStatusEnum {
   COMPLETENESSSTATUS_UNSPECIFIED = 0;
-  COMPLETENESSSTATUS_COMPLETE = 1;  // complete
-  COMPLETENESSSTATUS_INCOMPLETE = 2;  // incomplete
+  COMPLETENESSSTATUS_COMPLETE = 1;  // Complete
+  COMPLETENESSSTATUS_INCOMPLETE = 2;  // Incomplete
 }
 
 message Grade {

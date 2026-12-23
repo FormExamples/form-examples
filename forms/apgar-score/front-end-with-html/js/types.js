@@ -7,8 +7,8 @@
 // five-sign scores). This file builds and exports the canonical empty
 // AssessmentData shape used by the wizard, so that newly-added fields
 // automatically default correctly when older saved state is rehydrated from
-// localStorage. It also exports display helpers (bandLabel, bandClass,
-// trendLabel, signScoreLabel, clinicianRoleLabel, careSettingLabel,
+// localStorage. It also exports display helpers (bandClass, trendLabel,
+// signScoreLabel, clinicianRoleLabel, careSettingLabel,
 // modeOfDeliveryLabel, sexLabel, priorityLabel).
 
 /**
@@ -72,9 +72,11 @@
 /**
  * @typedef {Object} GradedTimepoint
  * @property {number | null} timepointMinutes
- * @property {number} total                  - 0..10 (sum of the five signs)
- * @property {Band} band                     - reassuring | moderately-low | low
+ * @property {number | null} total           - 0..10; null until all five signs are answered
+ * @property {number} maxTotal               - highest total still possible
+ * @property {Band | ''} band                - '' = withheld (Incomplete)
  * @property {number} answeredCount          - how many of the five signs answered
+ * @property {string[]} missingSigns
  * @property {boolean} scored                - true when at least one sign answered
  */
 
@@ -100,6 +102,9 @@
 /**
  * @typedef {Object} GradingResult
  * @property {GradedTimepoint[]} timepoints
+ * @property {number | null} lowestTotal     - a maximum when incomplete; null = withheld
+ * @property {Band | ''} summaryBand         - band of lowestTotal; '' = withheld (Incomplete)
+ * @property {boolean} complete              - all five signs answered at every timepoint
  * @property {Trend} trend
  * @property {FiredSign[]} firedSigns
  * @property {FlaggedIssue[]} flaggedIssues
@@ -196,16 +201,6 @@ const SIGNS = [
   }
 ];
 
-/** Band label for display. */
-function bandLabel(band) {
-  switch (band) {
-    case 'reassuring': return 'Reassuring (7-10)';
-    case 'moderately-low': return 'Moderately low (4-6)';
-    case 'low': return 'Low (0-3)';
-    default: return '';
-  }
-}
-
 /** CSS class hint for the band badge (reuses the shared risk palette). */
 function bandClass(band) {
   switch (band) {
@@ -292,4 +287,4 @@ function priorityLabel(priority) {
   }
 }
 
-export { emptyAssessment, emptyTimepoint, SIGNS, bandLabel, bandClass, trendLabel, signScoreLabel, clinicianRoleLabel, careSettingLabel, modeOfDeliveryLabel, sexLabel, priorityLabel };
+export { emptyAssessment, emptyTimepoint, SIGNS, bandClass, trendLabel, signScoreLabel, clinicianRoleLabel, careSettingLabel, modeOfDeliveryLabel, sexLabel, priorityLabel };

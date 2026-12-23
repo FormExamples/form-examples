@@ -97,18 +97,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:echocardiogram-test-result",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:echocardiogram-test-result",
                   "code": "name",
                   "display": "Name"
                 }
@@ -486,18 +474,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:echocardiogram-test-result",
-                  "code": "reporting_category",
-                  "display": "Reporting Category"
-                }
-              ]
-            },
-            "valueString": "General"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:echocardiogram-test-result",
                   "code": "recommended_follow_up",
                   "display": "Recommended Follow Up"
                 }
@@ -823,6 +799,53 @@
           {
             "action": {
               "text": "Consider a contrast study or transoesophageal echo to reach diagnostic quality."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:ada4ffad-9fb4-5e09-9263-e921dc600c73",
+      "resource": {
+        "resourceType": "DetectedIssue",
+        "id": "ada4ffad-9fb4-5e09-9263-e921dc600c73",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+          ],
+          "lastUpdated": "2026-04-09T10:00:00+00:00"
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "urn:form-examples:echocardiogram-test-result",
+                "code": "grading-additional-flag",
+                "display": "other"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "urn:form-examples:echocardiogram-test-result:flags",
+              "code": "F-INCOMPLETE-REPORT-001",
+              "display": "other"
+            }
+          ]
+        },
+        "severity": "moderate",
+        "subject": {
+          "reference": "urn:uuid:279c0503-01ea-5188-a20d-b16796a4e70c"
+        },
+        "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+        "detail": "Report incomplete. Not recorded: left-ventricular function; all four valve grades.",
+        "mitigation": [
+          {
+            "action": {
+              "text": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
             }
           }
         ]

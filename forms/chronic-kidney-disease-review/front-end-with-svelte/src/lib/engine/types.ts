@@ -182,7 +182,10 @@ export interface ComponentRule {
 export interface GradingResult {
   gfrCategory: GfrCategory;
   albuminuriaCategory: AlbuminuriaCategory;
+  /** Null when withheld: a missing stage could still raise a low zone. */
   kdigoRiskZone: KdigoRiskZone;
+  /** One stage is missing, so the zone is a lower limit. */
+  kdigoRiskZoneProvisional: boolean;
   bloodPressureTarget: BpTarget | null;
   bloodPressureAtTarget: boolean | null;
   reviewStatus: ReviewStatus;

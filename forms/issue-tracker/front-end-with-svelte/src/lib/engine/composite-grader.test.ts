@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { gradeIssue } from './composite-grader';
+import { priorityDisplay } from './utils';
 import type { IssueTrackerAssessment, RawScores } from './types';
 
 function blankAssessment(scores: Partial<RawScores> = {}): IssueTrackerAssessment {
@@ -82,12 +83,12 @@ function blankAssessment(scores: Partial<RawScores> = {}): IssueTrackerAssessmen
 }
 
 describe('gradeIssue — empty assessment', () => {
-  it('grades an empty assessment as low priority with only the composite rule fired', () => {
+  it('withholds the priority and names the missing scores', () => {
     const r = gradeIssue(blankAssessment());
-    expect(r.compositePriority).toBe('low');
-    expect(r.firedRules).toHaveLength(1);
-    expect(r.firedRules[0].instrument).toBe('composite');
-    expect(r.additionalFlags).toEqual([]);
+    expect(r.compositePriority).toBe('');
+    expect(priorityDisplay(r)).toBe('Incomplete');
+    expect(r.firedRules).toHaveLength(0);
+    expect(r.additionalFlags.map((f) => f.flagId)).toEqual(['F-INCOMPLETE-001']);
   });
 });
 
@@ -120,15 +121,31 @@ describe('gradeIssue — single-dimension drives composite (max-grade)', () => {
     const r = gradeIssue(blankAssessment({ scoreByFrequencyPercent: 100 }));
     expect(r.compositePriority).toBe('critical');
   });
-  it('failure D + severity 1 + frequency 1% stays low', () => {
-    const r = gradeIssue(
-      blankAssessment({
-        scoreByFailureCondition: 'D',
-        scoreBySeverityOfImpact: 1,
-        scoreByFrequencyPercent: 1
-      })
+  const mild: RawScores = {
+    scoreByPriorityRank: 4,
+    scoreBySeverityOfImpact: 1,
+    scoreByMagnitudeOfDamage: 1,
+    scoreByHarmGrade: 0,
+    scoreByFailureCondition: 'D',
+    scoreByMoscowRequirement: 4,
+    scoreByFrequencyPercent: 1
+  };
+  it('seven low bands are low', () => {
+    expect(gradeIssue(blankAssessment(mild)).compositePriority).toBe('low');
+  });
+  it('withholds low while the harm grade is missing', () => {
+    const r = gradeIssue(blankAssessment({ ...mild, scoreByHarmGrade: null }));
+    expect(r.compositePriority).toBe('');
+    expect(r.additionalFlags[0].description).toBe(
+      'Assessment incomplete - not answered: harm grade'
     );
-    expect(r.compositePriority).toBe('low');
+  });
+  it('keeps a raised priority and marks it as provisional', () => {
+    const r = gradeIssue(
+      blankAssessment({ ...mild, scoreByHarmGrade: null, scoreByPriorityRank: 2 })
+    );
+    expect(r.compositePriority).toBe('high');
+    expect(priorityDisplay(r)).toBe('At least: High priority');
   });
 });
 

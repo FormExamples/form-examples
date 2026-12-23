@@ -41,4 +41,16 @@
       </p>
     </Alert>
   {/if}
+
+  <Field label="Questions asked">
+    <CheckboxGroup label="Questions asked">
+      <label>
+        <CheckboxInput
+          label="All seizure and red-flag questions asked: anything not ticked does not apply"
+          bind:checked={d.screenComplete}
+        />
+        All seizure and red-flag questions asked: anything not ticked does not apply
+      </label>
+    </CheckboxGroup>
+  </Field>
 </Fieldset>

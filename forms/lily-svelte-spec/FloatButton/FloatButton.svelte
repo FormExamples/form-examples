@@ -34,9 +34,7 @@
     //   - Ant Design FloatButton: https://ant.design/components/float-button
     //   - WAI-ARIA Button Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/button/
 
-    import { buttonActivation } from "../Button/disabled-activation";
     import type { SvelteHTMLElements } from "svelte/elements";
-    import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
 
     type Position = "top-left" | "top-right" | "bottom-left" | "bottom-right";
@@ -70,15 +68,6 @@
         "class" | "label" | "position" | "disabled" | "type" | "onclick" | "children"
     > = $props();
 
-    $effect(() =>
-        warnMissingName(
-            "FloatButton",
-            label,
-            restProps["aria-label"],
-            restProps["aria-labelledby"],
-        ),
-    );
-
     const positionStyle = $derived.by(() => {
         switch (position) {
             case "top-left":
@@ -104,7 +93,6 @@
     style={positionStyle}
     {onclick}
     {...restProps}
-    {...buttonActivation(restProps, disabled)}
 >
     {@render children?.()}
 </button>

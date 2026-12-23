@@ -107,7 +107,9 @@
       },
       "expected": {
         "bradenScore": 23,
+        "bradenHighestPossible": 23,
         "riskLevel": "no-risk",
+        "provisional": false,
         "answeredCount": 6,
         "firedRules": [
           {
@@ -256,7 +258,9 @@
       },
       "expected": {
         "bradenScore": 14,
+        "bradenHighestPossible": 14,
         "riskLevel": "moderate-risk",
+        "provisional": false,
         "answeredCount": 6,
         "firedRules": [
           {
@@ -424,7 +428,9 @@
       },
       "expected": {
         "bradenScore": 6,
+        "bradenHighestPossible": 6,
         "riskLevel": "very-high-risk",
+        "provisional": false,
         "answeredCount": 6,
         "firedRules": [
           {
@@ -523,6 +529,456 @@
             "id": "FLAG-CONCERN-002",
             "category": "Presenting Concern",
             "message": "Discharge from skin lesion reported — consider infection.",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "mild-risk-at-18",
+      "description": "Hand-worked at the published cut-off: 3 + 3 + 3 + 3 + 3 + 3 = 18, the highest total that is still at risk (19 is no risk).",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": "female",
+          "weight": 68,
+          "height": 166,
+          "bmi": 25
+        },
+        "presentingSkinConcern": {
+          "chiefComplaint": "Changing mole on the left forearm",
+          "onset": "gradual",
+          "duration": "6-months",
+          "location": "left-forearm",
+          "pain": "no",
+          "painScore": null,
+          "itching": "occasional",
+          "bleeding": "no",
+          "discharge": "no",
+          "aggravatingFactors": "",
+          "relievingFactors": "",
+          "priorTreatment": "none"
+        },
+        "skinInspection": {
+          "colour": "normal",
+          "moisture": "normal",
+          "integrity": "intact",
+          "turgor": "normal",
+          "temperature": "normal",
+          "lesionTypes": [
+            "macule"
+          ],
+          "lesions": [],
+          "additionalNotes": ""
+        },
+        "hairScalpExamination": {
+          "hairDistribution": "normal",
+          "hairTexture": "normal",
+          "alopecia": "no",
+          "alopeciaPattern": "",
+          "scalpLesions": "no",
+          "scalpFindings": [],
+          "scalpNotes": ""
+        },
+        "nailExamination": {
+          "nailColour": "normal",
+          "nailShape": "normal",
+          "nailCapillaryRefill": "brisk",
+          "nailFindings": [],
+          "nailNotes": ""
+        },
+        "woundAssessment": {
+          "woundPresent": "no",
+          "woundLocation": "",
+          "woundStage": "",
+          "woundLength": null,
+          "woundWidth": null,
+          "woundDepth": null,
+          "tissueType": "",
+          "infectionSigns": "",
+          "moistureBalance": "",
+          "edgeCondition": "",
+          "exudateAmount": "",
+          "exudateType": "",
+          "woundOdour": "",
+          "woundNotes": ""
+        },
+        "bradenScale": {
+          "sensoryPerception": 3,
+          "moisture": 3,
+          "activity": 3,
+          "mobility": 3,
+          "nutrition": 3,
+          "frictionShear": 3
+        },
+        "photographyDocumentation": {
+          "consentObtained": "yes",
+          "photosTaken": "yes",
+          "photos": [],
+          "documentationNotes": ""
+        },
+        "clinicalImpressionCarePlan": {
+          "clinicalImpression": "Benign melanocytic naevus, dermoscopy reassuring",
+          "differentialDiagnoses": "",
+          "carePlan": "Routine monitoring, safety-netting advice",
+          "dressingRequired": "no",
+          "dressingType": "",
+          "pressureReliefRequired": "no",
+          "referralRequired": "no",
+          "referralDetails": "",
+          "followUpDate": "",
+          "clinicianName": ""
+        }
+      },
+      "expected": {
+        "bradenScore": 18,
+        "bradenHighestPossible": 18,
+        "riskLevel": "mild-risk",
+        "provisional": false,
+        "answeredCount": 6,
+        "firedRules": [
+          {
+            "id": "BRADEN-001",
+            "category": "Sensory Perception",
+            "description": "Ability to respond meaningfully to pressure-related discomfort.",
+            "score": 3,
+            "maxScore": 4
+          },
+          {
+            "id": "BRADEN-002",
+            "category": "Moisture",
+            "description": "Degree to which skin is exposed to moisture.",
+            "score": 3,
+            "maxScore": 4
+          },
+          {
+            "id": "BRADEN-003",
+            "category": "Activity",
+            "description": "Degree of physical activity.",
+            "score": 3,
+            "maxScore": 4
+          },
+          {
+            "id": "BRADEN-004",
+            "category": "Mobility",
+            "description": "Ability to change and control body position.",
+            "score": 3,
+            "maxScore": 4
+          },
+          {
+            "id": "BRADEN-005",
+            "category": "Nutrition",
+            "description": "Usual food intake pattern.",
+            "score": 3,
+            "maxScore": 4
+          },
+          {
+            "id": "BRADEN-006",
+            "category": "Friction and Shear",
+            "description": "Friction & shear during repositioning and transfers.",
+            "score": 3,
+            "maxScore": 3
+          }
+        ],
+        "additionalFlags": []
+      }
+    },
+    {
+      "name": "partial-withheld",
+      "description": "Partly answered: three subscales at 4, three blank. The highest possible total is 23, so no risk level is given.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": "female",
+          "weight": 68,
+          "height": 166,
+          "bmi": 25
+        },
+        "presentingSkinConcern": {
+          "chiefComplaint": "Changing mole on the left forearm",
+          "onset": "gradual",
+          "duration": "6-months",
+          "location": "left-forearm",
+          "pain": "no",
+          "painScore": null,
+          "itching": "occasional",
+          "bleeding": "no",
+          "discharge": "no",
+          "aggravatingFactors": "",
+          "relievingFactors": "",
+          "priorTreatment": "none"
+        },
+        "skinInspection": {
+          "colour": "normal",
+          "moisture": "normal",
+          "integrity": "intact",
+          "turgor": "normal",
+          "temperature": "normal",
+          "lesionTypes": [
+            "macule"
+          ],
+          "lesions": [],
+          "additionalNotes": ""
+        },
+        "hairScalpExamination": {
+          "hairDistribution": "normal",
+          "hairTexture": "normal",
+          "alopecia": "no",
+          "alopeciaPattern": "",
+          "scalpLesions": "no",
+          "scalpFindings": [],
+          "scalpNotes": ""
+        },
+        "nailExamination": {
+          "nailColour": "normal",
+          "nailShape": "normal",
+          "nailCapillaryRefill": "brisk",
+          "nailFindings": [],
+          "nailNotes": ""
+        },
+        "woundAssessment": {
+          "woundPresent": "no",
+          "woundLocation": "",
+          "woundStage": "",
+          "woundLength": null,
+          "woundWidth": null,
+          "woundDepth": null,
+          "tissueType": "",
+          "infectionSigns": "",
+          "moistureBalance": "",
+          "edgeCondition": "",
+          "exudateAmount": "",
+          "exudateType": "",
+          "woundOdour": "",
+          "woundNotes": ""
+        },
+        "bradenScale": {
+          "sensoryPerception": 4,
+          "moisture": 4,
+          "activity": 4,
+          "mobility": null,
+          "nutrition": null,
+          "frictionShear": null
+        },
+        "photographyDocumentation": {
+          "consentObtained": "yes",
+          "photosTaken": "yes",
+          "photos": [],
+          "documentationNotes": ""
+        },
+        "clinicalImpressionCarePlan": {
+          "clinicalImpression": "Benign melanocytic naevus, dermoscopy reassuring",
+          "differentialDiagnoses": "",
+          "carePlan": "Routine monitoring, safety-netting advice",
+          "dressingRequired": "no",
+          "dressingType": "",
+          "pressureReliefRequired": "no",
+          "referralRequired": "no",
+          "referralDetails": "",
+          "followUpDate": "",
+          "clinicianName": ""
+        }
+      },
+      "expected": {
+        "bradenScore": null,
+        "bradenHighestPossible": 23,
+        "riskLevel": "",
+        "provisional": false,
+        "answeredCount": 3,
+        "firedRules": [
+          {
+            "id": "BRADEN-001",
+            "category": "Sensory Perception",
+            "description": "Ability to respond meaningfully to pressure-related discomfort.",
+            "score": 4,
+            "maxScore": 4
+          },
+          {
+            "id": "BRADEN-002",
+            "category": "Moisture",
+            "description": "Degree to which skin is exposed to moisture.",
+            "score": 4,
+            "maxScore": 4
+          },
+          {
+            "id": "BRADEN-003",
+            "category": "Activity",
+            "description": "Degree of physical activity.",
+            "score": 4,
+            "maxScore": 4
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete",
+            "message": "Braden Scale is incomplete — not recorded: Mobility, Nutrition, Friction and Shear.",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "partial-at-least-moderate",
+      "description": "Partly answered: sensory 1, moisture 1, activity 1, mobility and nutrition blank, friction 3. The highest possible total is 1 + 1 + 1 + 4 + 4 + 3 = 14, so at least moderate risk.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": "female",
+          "weight": 68,
+          "height": 166,
+          "bmi": 25
+        },
+        "presentingSkinConcern": {
+          "chiefComplaint": "Changing mole on the left forearm",
+          "onset": "gradual",
+          "duration": "6-months",
+          "location": "left-forearm",
+          "pain": "no",
+          "painScore": null,
+          "itching": "occasional",
+          "bleeding": "no",
+          "discharge": "no",
+          "aggravatingFactors": "",
+          "relievingFactors": "",
+          "priorTreatment": "none"
+        },
+        "skinInspection": {
+          "colour": "normal",
+          "moisture": "normal",
+          "integrity": "intact",
+          "turgor": "normal",
+          "temperature": "normal",
+          "lesionTypes": [
+            "macule"
+          ],
+          "lesions": [],
+          "additionalNotes": ""
+        },
+        "hairScalpExamination": {
+          "hairDistribution": "normal",
+          "hairTexture": "normal",
+          "alopecia": "no",
+          "alopeciaPattern": "",
+          "scalpLesions": "no",
+          "scalpFindings": [],
+          "scalpNotes": ""
+        },
+        "nailExamination": {
+          "nailColour": "normal",
+          "nailShape": "normal",
+          "nailCapillaryRefill": "brisk",
+          "nailFindings": [],
+          "nailNotes": ""
+        },
+        "woundAssessment": {
+          "woundPresent": "no",
+          "woundLocation": "",
+          "woundStage": "",
+          "woundLength": null,
+          "woundWidth": null,
+          "woundDepth": null,
+          "tissueType": "",
+          "infectionSigns": "",
+          "moistureBalance": "",
+          "edgeCondition": "",
+          "exudateAmount": "",
+          "exudateType": "",
+          "woundOdour": "",
+          "woundNotes": ""
+        },
+        "bradenScale": {
+          "sensoryPerception": 1,
+          "moisture": 1,
+          "activity": 1,
+          "mobility": null,
+          "nutrition": null,
+          "frictionShear": 3
+        },
+        "photographyDocumentation": {
+          "consentObtained": "yes",
+          "photosTaken": "yes",
+          "photos": [],
+          "documentationNotes": ""
+        },
+        "clinicalImpressionCarePlan": {
+          "clinicalImpression": "Benign melanocytic naevus, dermoscopy reassuring",
+          "differentialDiagnoses": "",
+          "carePlan": "Routine monitoring, safety-netting advice",
+          "dressingRequired": "no",
+          "dressingType": "",
+          "pressureReliefRequired": "no",
+          "referralRequired": "no",
+          "referralDetails": "",
+          "followUpDate": "",
+          "clinicianName": ""
+        }
+      },
+      "expected": {
+        "bradenScore": null,
+        "bradenHighestPossible": 14,
+        "riskLevel": "moderate-risk",
+        "provisional": true,
+        "answeredCount": 4,
+        "firedRules": [
+          {
+            "id": "BRADEN-001",
+            "category": "Sensory Perception",
+            "description": "Ability to respond meaningfully to pressure-related discomfort.",
+            "score": 1,
+            "maxScore": 4
+          },
+          {
+            "id": "BRADEN-002",
+            "category": "Moisture",
+            "description": "Degree to which skin is exposed to moisture.",
+            "score": 1,
+            "maxScore": 4
+          },
+          {
+            "id": "BRADEN-003",
+            "category": "Activity",
+            "description": "Degree of physical activity.",
+            "score": 1,
+            "maxScore": 4
+          },
+          {
+            "id": "BRADEN-006",
+            "category": "Friction and Shear",
+            "description": "Friction & shear during repositioning and transfers.",
+            "score": 3,
+            "maxScore": 3
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-BRADEN-001",
+            "category": "Braden — Sensory",
+            "message": "Severely limited sensory perception — patient may not feel pressure-related discomfort.",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-BRADEN-002",
+            "category": "Braden — Moisture",
+            "message": "Skin frequently moist — incontinence / perspiration management required.",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-BRADEN-003",
+            "category": "Braden — Activity",
+            "message": "Bedfast or chairfast — implement repositioning schedule.",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete",
+            "message": "Braden Scale is incomplete — not recorded: Mobility, Nutrition.",
             "priority": "medium"
           }
         ]

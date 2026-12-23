@@ -18,7 +18,8 @@ export type OverallOutcome =
   | 'incomplete'
   | 'declined-only-outstanding';
 
-export type ReferralStatus = 'routine' | 'repeat' | 'urgent';
+/** '' while any condition result is outstanding. */
+export type ReferralStatus = 'routine' | 'repeat' | 'urgent' | '';
 
 export type SampleTakerRole =
   'midwife' | 'health-visitor' | 'neonatal-nurse' | 'laboratory' | 'other' | '';
@@ -40,7 +41,7 @@ export type RepeatReason =
   | 'other'
   | '';
 
-export type Priority = 'urgent' | 'high' | 'medium' | 'low';
+export type Priority = 'high' | 'medium' | 'low';
 
 /** Step 1 — sample-taker and setting. */
 export interface SampleTaker {

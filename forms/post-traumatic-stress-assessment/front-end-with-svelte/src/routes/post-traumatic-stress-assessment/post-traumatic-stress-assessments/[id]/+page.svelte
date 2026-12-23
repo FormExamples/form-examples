@@ -3,7 +3,7 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
-  import { gradeAssessment } from '#lib/engine/pcl5-grader.js';
+  import { calculatePcl5 } from '#lib/engine/pcl5-grader.js';
   import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
@@ -53,7 +53,7 @@
       document.querySelector('.error-summary')?.scrollIntoView({ behavior: 'smooth' });
       return;
     }
-    assessment.result = gradeAssessment(assessment.data);
+    assessment.result = calculatePcl5(assessment.data);
     goto(`/post-traumatic-stress-assessment/post-traumatic-stress-assessments/${id}/report`);
   }
 
@@ -70,7 +70,7 @@
     {isNew ? 'New PTSD assessment' : `PTSD assessment ${id}`}
   </h1>
   <p class="mt-1 text-sm text-base-content/70">
-    Complete the six sections; the PCL-5 total score, severity category, and DSM-5 provisional
+    Complete the six sections; the PCL-5 total score, cut-off result, and DSM-5 provisional
     diagnosis are computed on submit.
   </p>
   <Progress label="Assessment sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />

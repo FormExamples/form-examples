@@ -55,7 +55,8 @@
       id: 'referralStatus',
       header: 'Referral',
       sortable: true,
-      format: fmt((v: string) => referralStatusLabel(v as never))
+      // An outstanding result has no referral status yet: name it, not a blank cell.
+      format: (v) => referralStatusLabel(v as never)
     },
     { id: 'referralCount', header: 'Referrals', sortable: true },
     { id: 'flagCount', header: 'Flags', sortable: true }

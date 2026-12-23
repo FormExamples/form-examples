@@ -1,7 +1,8 @@
 import { detectAdditionalFlags } from './flagged-issues.js';
 import { gradeOET } from './oet-grader.js';
 import { clinicalCriteria, criterionRegistry, linguisticCriteria } from './rules.js';
-import { CRITERIA, emptyAssessment, gradeClass, gradeLabel } from './types.js';
+import { emptyAssessment, gradeClass } from './types.js';
+import { gradeLabel, gradeText, scoreText } from './utils.js';
 
 // Medical Language Speaking Assessment for English — examiner wizard
 // (vanilla JavaScript, no build).
@@ -679,7 +680,7 @@ function buildTrackedFields() {
     ['rolePlay2', 'setting'],
     ['rolePlay2', 'safetyCriticality']
   ];
-  for (const c of CRITERIA) {
+  for (const c of criterionRegistry) {
     if (c.domain === 'linguistic') {
       fields.push(['linguisticRolePlay1', c.dataField]);
       fields.push(['linguisticRolePlay2', c.dataField]);
@@ -854,7 +855,7 @@ function renderReport() {
   const { grading, additionalFlags, timestamp } = lastResult;
   const {
     linguisticTotal, clinicalTotal, rawTotal, scaledScore, grade,
-    perCriterionScores, firedRules
+    perCriterionScores
   } = grading;
 
   const flagsList = additionalFlags.length === 0
@@ -934,27 +935,27 @@ function renderReport() {
 
       <h3>Overall result</h3>
       <p class="score-summary">
-        <span class="scaled-score-badge ${gradeClass(grade)}">${scaledScore} / 500</span>
-        <span class="grade-label">Grade ${esc(grade)}</span>
+        <span class="scaled-score-badge ${gradeClass(grade)}">${esc(scoreText(scaledScore, 500))}</span>
+        <span class="grade-label">${esc(gradeText(grading))}</span>
       </p>
       <p class="muted">${esc(gradeLabel(grade))}</p>
 
       <dl class="score-breakdown">
         <div class="breakdown-item">
           <dt>Linguistic total</dt>
-          <dd>${linguisticTotal} / 24</dd>
+          <dd>${esc(scoreText(linguisticTotal, 24))}</dd>
         </div>
         <div class="breakdown-item">
           <dt>Clinical total</dt>
-          <dd>${clinicalTotal} / 15</dd>
+          <dd>${esc(scoreText(clinicalTotal, 15))}</dd>
         </div>
         <div class="breakdown-item">
           <dt>Raw total</dt>
-          <dd>${rawTotal} / 39</dd>
+          <dd>${esc(scoreText(rawTotal, 39))}</dd>
         </div>
         <div class="breakdown-item">
           <dt>Scaled</dt>
-          <dd>${scaledScore} / 500</dd>
+          <dd>${esc(scoreText(scaledScore, 500))}</dd>
         </div>
       </dl>
 

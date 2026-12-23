@@ -1,105 +1,10 @@
 import { browser } from '$app/env';
+import { createDefaultAssessment } from '#lib/engine/factory.js';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 
 /** localStorage draft key for a given assessment id (defaults to `new`). */
 function storageKey(id: string): string {
   return `allergy-assessment.front-end-with-svelte.${id || 'new'}.v1`;
-}
-
-/** A blank allergy assessment with all fields at their unanswered defaults. */
-export function createDefaultAssessment(): AssessmentData {
-  return {
-    demographics: {
-      firstName: '',
-      lastName: '',
-      dateOfBirth: '',
-      nhsNumber: '',
-      sex: '',
-      weight: null,
-      height: null,
-      bmi: null
-    },
-    allergyHistory: {
-      ageOfOnset: null,
-      knownAllergens: '',
-      familyHistoryOfAtopy: '',
-      familyAtopyDetails: '',
-      familyHistoryOfAllergy: '',
-      familyAllergyDetails: ''
-    },
-    drugAllergies: {
-      hasDrugAllergies: '',
-      drugAllergies: [],
-      crossReactivityConcerns: ''
-    },
-    foodAllergies: {
-      hasFoodAllergies: '',
-      foodAllergies: [],
-      igeType: '',
-      oralAllergySyndrome: '',
-      dietaryRestrictions: ''
-    },
-    environmentalAllergies: {
-      pollenAllergy: '',
-      dustMiteAllergy: '',
-      mouldAllergy: '',
-      animalDanderAllergy: '',
-      latexAllergy: '',
-      insectStingAllergy: '',
-      insectStingSeverity: '',
-      seasonalPattern: '',
-      otherEnvironmentalAllergens: ''
-    },
-    anaphylaxisHistory: {
-      hasAnaphylaxisHistory: '',
-      numberOfEpisodes: null,
-      episodes: [],
-      adrenalineAutoInjectorPrescribed: '',
-      actionPlanInPlace: ''
-    },
-    testingResults: {
-      skinPrickTestsDone: '',
-      specificIgEDone: '',
-      componentResolvedDiagnosticsDone: '',
-      challengeTestsDone: '',
-      patchTestsDone: '',
-      testResults: []
-    },
-    currentManagement: {
-      antihistamines: '',
-      antihistamineDetails: '',
-      nasalSteroids: '',
-      adrenalineAutoInjector: '',
-      immunotherapy: '',
-      immunotherapyDetails: '',
-      biologics: '',
-      biologicDetails: '',
-      allergenAvoidanceStrategies: '',
-      otherMedications: []
-    },
-    comorbidities: {
-      asthma: '',
-      asthmaSeverity: '',
-      eczema: '',
-      eczemaSeverity: '',
-      rhinitis: '',
-      rhinitisSeverity: '',
-      eosinophilicOesophagitis: '',
-      mastCellDisorders: '',
-      mastCellDetails: '',
-      mentalHealthImpact: '',
-      mentalHealthDetails: ''
-    },
-    impactActionPlan: {
-      qualityOfLifeScore: null,
-      schoolWorkImpact: '',
-      schoolWorkImpactDetails: '',
-      emergencyActionPlanStatus: '',
-      trainingProvided: '',
-      trainingDetails: '',
-      followUpSchedule: ''
-    }
-  };
 }
 
 /**

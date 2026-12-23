@@ -17,7 +17,7 @@
  * @typedef {'female' | 'male' | 'intersex' | 'unknown' | ''} Sex
  * @typedef {'yes' | 'no' | ''} YesNo
  * @typedef {'yes' | 'no' | 'na' | ''} YesNoNa
- * @typedef {'stroke-unlikely' | 'stroke-likely'} Band
+ * @typedef {'stroke-unlikely' | 'stroke-likely' | ''} Band
  * @typedef {'high' | 'medium' | 'low'} Priority
  */
 
@@ -101,8 +101,9 @@
 
 /**
  * @typedef {Object} GradingResult
- * @property {number} rosierScore  - signed total -2..+5
+ * @property {number | null} rosierScore  - signed total -2..+5; null while withheld; a lower bound when `complete` is false
  * @property {Band} band
+ * @property {boolean} complete  - false while a criterion or the blood glucose is not recorded
  * @property {FiredCriterion[]} firedCriteria
  * @property {FlaggedIssue[]} flaggedIssues
  * @property {string} timestamp
@@ -153,8 +154,22 @@ function bandLabel(band) {
   switch (band) {
     case 'stroke-likely': return 'Stroke likely (ROSIER > 0)';
     case 'stroke-unlikely': return 'Stroke unlikely (ROSIER ≤ 0)';
-    default: return '';
+    default: return 'Incomplete';
   }
+}
+
+/** Band for display, marked provisional while inputs are unanswered. */
+function gradedBandLabel(band, complete) {
+  return band === 'stroke-likely' && !complete
+    ? 'Stroke likely (ROSIER > 0, provisional)'
+    : bandLabel(band);
+}
+
+/** Signed total for display. While inputs are unanswered it is a lower bound. */
+function scoreLabel(score, complete) {
+  if (score === null || score === undefined) return '—';
+  const text = score > 0 ? `+${score}` : String(score);
+  return complete ? text : `At least ${text}`;
 }
 
 /** CSS class hint for the band badge (reuses the shared risk palette). */
@@ -229,4 +244,4 @@ function priorityLabel(priority) {
   }
 }
 
-export { emptyAssessment, bandLabel, bandClass, clinicianRoleLabel, careSettingLabel, sexLabel, ageBandLabel, hypoglycaemiaCorrectedLabel, priorityLabel };
+export { emptyAssessment, bandLabel, gradedBandLabel, scoreLabel, bandClass, clinicianRoleLabel, careSettingLabel, sexLabel, ageBandLabel, hypoglycaemiaCorrectedLabel, priorityLabel };

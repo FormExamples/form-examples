@@ -15,6 +15,8 @@ import {
   computeFriedPhenotypeScore,
   computeMustScore,
   computeWeightLossPercent,
+  isAuditCProvisional,
+  isMustProvisional,
   mustRisk,
   num
 } from './domain-rules.js';
@@ -75,7 +77,7 @@ function calculateOptimization(data) {
   // --- Composite readiness (max-grade) --------------------------------------
   let computedReadiness = 'ready';
   for (const d of domains) {
-    computedReadiness = worse(computedReadiness, STATUS_TO_READINESS[d.status] ?? 'ready');
+    if (d.status) computedReadiness = worse(computedReadiness, STATUS_TO_READINESS[d.status]);
   }
 
   // Two findings force a deferral regardless of the time available, because
@@ -85,20 +87,33 @@ function calculateOptimization(data) {
   if (hb !== null && hb < 80) computedReadiness = 'defer-surgery';
   if (hba1c !== null && hba1c >= 69) computedReadiness = 'defer-surgery';
 
+  // "Ready" needs every domain assessed. A worse band stands, but it is the least
+  // severe still possible, except that nothing is worse than deferral.
+  const notAssessed = domains.filter((d) => d.status === '').length;
+  if (notAssessed > 0 && computedReadiness === 'ready') computedReadiness = '';
+
   // --- Clinician override -----------------------------------------------------
   // Changes the band only. Safety flags below are computed independently.
   const override = data.signoff.overrideReadiness;
-  const finalReadiness = READINESS_ORDER.includes(override) ? override : computedReadiness;
+  const overridden = READINESS_ORDER.includes(override);
+  const finalReadiness = overridden ? override : computedReadiness;
   const overrideReason = finalReadiness !== computedReadiness ? data.signoff.overrideReason : '';
+
+  const provisional =
+    !overridden && notAssessed > 0 && finalReadiness !== '' && finalReadiness !== 'defer-surgery';
 
   // --- Derived instrument scores ------------------------------------------------
   const mustScore = computeMustScore(data);
+  const mustProvisional = isMustProvisional(data);
   const auditCScore = computeAuditCScore(data);
+  const auditCProvisional = isAuditCProvisional(data);
 
   const flags = detectFlags(data, {
     domains,
     mustScore,
+    mustProvisional,
     auditCScore,
+    auditCProvisional,
     weeksToSurgery
   });
   const fried = computeFriedPhenotypeScore(data);
@@ -107,7 +122,8 @@ function calculateOptimization(data) {
     optimized: domains.filter((d) => d.status === 'optimized' || d.status === 'not-applicable').length,
     inProgress: domains.filter((d) => d.status === 'in-progress').length,
     actionRequired: domains.filter((d) => d.status === 'action-required').length,
-    insufficientTime: domains.filter((d) => d.status === 'insufficient-time').length
+    insufficientTime: domains.filter((d) => d.status === 'insufficient-time').length,
+    notAssessed
   };
 
   return {
@@ -118,15 +134,19 @@ function calculateOptimization(data) {
     bmi: computeBmi(data),
     weightLossPercent: computeWeightLossPercent(data),
     mustScore,
+    mustProvisional,
     mustRisk: mustRisk(mustScore),
     auditCScore,
+    auditCProvisional,
     stopBangScore: num(data.cardioresp.stopBangScore),
     dukeActivityStatusIndex: num(data.fitness.dukeActivityStatusIndex),
     clinicalFrailtyScale: num(data.frailty.clinicalFrailtyScale),
     friedPhenotypeScore: fried.score,
     friedFrailtyCategory: fried.category,
+    friedProvisional: fried.provisional,
     computedReadiness,
     finalReadiness,
+    provisional,
     overrideReason,
     gateDecision: data.signoff.gateDecision,
     recommendedEarliestSurgeryDate:

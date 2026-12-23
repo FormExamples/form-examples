@@ -1,7 +1,7 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 import {
-  riskBandLabel,
+  bandText,
   priorityLabel,
   careSettingLabel,
   clinicianRoleLabel,
@@ -10,7 +10,7 @@ import {
   ageBandLabel,
   yesNoLabel,
   formatPoint,
-  formatScore
+  scoreText
 } from '#lib/engine/utils.js';
 
 export function buildPdfDocument(
@@ -42,14 +42,14 @@ export function buildPdfDocument(
     }),
     content: [
       {
-        text: `Glasgow-Blatchford ${formatScore(result.gbsScore, result.complete)} — ${riskBandLabel(result.riskBand)}`,
+        text: `Glasgow-Blatchford score: ${scoreText(result)} — ${bandText(result)}`,
         fontSize: 22,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: result.recommendedManagement,
+        text: result.recommendedManagement || 'Not available until every parameter is answered.',
         fontSize: 11,
         alignment: 'center' as const,
         color: '#4b5563',
@@ -153,7 +153,7 @@ export function buildPdfDocument(
               { text: 'Glasgow-Blatchford total', fontSize: 9, bold: true },
               { text: '', fontSize: 9 },
               {
-                text: formatScore(result.gbsScore, result.complete),
+                text: scoreText(result),
                 fontSize: 9,
                 bold: true
               }

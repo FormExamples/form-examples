@@ -96,20 +96,26 @@ export interface AuditcRule {
   field: keyof Items;
   category: string;
   description: string;
-  /** 0-4 point value (0 when unanswered). */
-  points: (data: AssessmentData) => number;
+  /** 0-4 point value (null when unanswered). */
+  points: (data: AssessmentData) => number | null;
 }
 
 /** The full grading result for one assessment. */
 export interface GradingResult {
-  frequencyOfDrinkingPoint: 0 | 1 | 2 | 3 | 4;
-  typicalQuantityPoint: 0 | 1 | 2 | 3 | 4;
-  heavyEpisodeFrequencyPoint: 0 | 1 | 2 | 3 | 4;
-  /** Total 0..12. */
-  auditcScore: number;
-  riskBand: RiskBand;
-  /** auditcScore >= 5 (UK default positive-screen cut). */
-  positiveScreen: boolean;
+  /** Item points, null when unanswered. */
+  frequencyOfDrinkingPoint: ItemScore;
+  typicalQuantityPoint: ItemScore;
+  heavyEpisodeFrequencyPoint: ItemScore;
+  /** Total 0..12; null while an item is unanswered. */
+  auditcScore: number | null;
+  /** Lowest total still possible: the sum of the answered items. */
+  minimumScore: number;
+  /** '' when withheld because the screen is incomplete. */
+  riskBand: RiskBand | '';
+  /** An unanswered item could still raise the risk band. */
+  provisional: boolean;
+  /** minimumScore >= 5 (UK default cut); null while undecided. */
+  positiveScreen: boolean | null;
   firedItems: FiredItem[];
   flaggedIssues: FlaggedIssue[];
   timestamp: string;

@@ -8,7 +8,7 @@ export type PrimaryIndication =
   'type2-diabetes' | 'weight-management' | 'cardiovascular-risk-reduction' | '';
 export type MotivationLevel = 'low' | 'moderate' | 'high' | '';
 export type SelectedFormulation = 'subcutaneous-weekly' | 'oral-daily' | '';
-export type EligibilityStatus = 'Eligible' | 'Conditional' | 'Ineligible';
+export type EligibilityStatus = 'Eligible' | 'Conditional' | 'Ineligible' | '';
 
 export interface Demographics {
   firstName: string;
@@ -159,6 +159,8 @@ export interface AdditionalFlag {
 
 export interface GradingResult {
   eligibilityStatus: EligibilityStatus;
+  /** True while an unanswered question could still make the patient ineligible. */
+  provisional: boolean;
   bmi: number | null;
   bmiCategory: string;
   absoluteContraindications: FiredRule[];

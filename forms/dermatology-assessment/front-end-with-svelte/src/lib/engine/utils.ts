@@ -28,18 +28,26 @@ export function dlqiCategory(score: number): string {
   return 'Extremely large effect';
 }
 
-/** DLQI score label for display. */
-export function dlqiScoreLabel(score: number): string {
-  return `DLQI ${score}/30 - ${dlqiCategory(score)}`;
+/** Score text to show, which says when the DLQI cannot be scored. */
+export function dlqiScoreText(score: number | null): string {
+  return score === null ? 'No total' : `${score} / 30`;
 }
 
-/** DLQI score colour class. */
-export function dlqiScoreColor(score: number): string {
-  if (score <= 1) return 'bg-success text-success-content border-success';
-  if (score <= 5) return 'bg-info text-info-content border-info';
-  if (score <= 10) return 'bg-warning text-warning-content border-warning';
-  if (score <= 20) return 'bg-warning text-warning-content border-warning';
-  return 'bg-error text-error-content border-error';
+/** Banner colour class. Plain until there is a category. */
+export function dlqiCategoryColor(label: string): string {
+  switch (label) {
+    case 'No effect on life':
+      return 'bg-success text-success-content border-success';
+    case 'Small effect':
+      return 'bg-info text-info-content border-info';
+    case 'Moderate effect':
+    case 'Very large effect':
+      return 'bg-warning text-warning-content border-warning';
+    case 'Extremely large effect':
+      return 'bg-error text-error-content border-error';
+    default:
+      return 'bg-base-200 text-base-content border-base-300';
+  }
 }
 
 /** Fitzpatrick skin type label. */

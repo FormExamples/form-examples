@@ -9,7 +9,7 @@ CREATE TABLE hematology_assessment.grade (
     abnormality_level           TEXT NOT NULL
                                 CHECK (abnormality_level IN ('draft', 'normal', 'mildAbnormality', 'moderateAbnormality', 'severeAbnormality', 'critical')),
     -- Computed abnormality score (0-100 percentage)
-    abnormality_score           NUMERIC(5,1) NOT NULL CHECK (abnormality_score >= 0 AND abnormality_score <= 100),
+    abnormality_score           NUMERIC(5,1) CHECK (abnormality_score >= 0 AND abnormality_score <= 100),
     -- Clinician override: when clinical judgement differs from computed level
     abnormality_level_override  TEXT CHECK (abnormality_level_override IS NULL OR abnormality_level_override IN ('normal', 'mildAbnormality', 'moderateAbnormality', 'severeAbnormality', 'critical')),
     override_reason             TEXT NOT NULL DEFAULT ''
@@ -30,7 +30,7 @@ COMMENT ON COLUMN hematology_assessment.grade.assessment_id IS
 COMMENT ON COLUMN hematology_assessment.grade.abnormality_level IS
     'Computed abnormality level: draft (insufficient data), normal (0%), mildAbnormality (1-20%), moderateAbnormality (21-50%), severeAbnormality (51-75%), critical (76-100%).';
 COMMENT ON COLUMN hematology_assessment.grade.abnormality_score IS
-    'Composite abnormality score as percentage (0.0-100.0).';
+    'Composite abnormality score as percentage (0.0-100.0). Null while an answer it needs is missing.';
 COMMENT ON COLUMN hematology_assessment.grade.abnormality_level_override IS
     'Clinician-assigned abnormality level override. NULL means no override.';
 COMMENT ON COLUMN hematology_assessment.grade.override_reason IS

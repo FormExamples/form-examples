@@ -58,7 +58,7 @@ export function appropriatenessBandForScore(score: number): AppropriatenessBand 
  * identical across every front-end and the back-end.
  */
 export function gradeAppropriateness(r: PulmonaryFunctionTestRequest): {
-  appropriatenessScore: number;
+  appropriatenessScore: number | null;
   appropriatenessBand: AppropriatenessBand;
   firedRules: FiredRule[];
 } {
@@ -67,14 +67,14 @@ export function gradeAppropriateness(r: PulmonaryFunctionTestRequest): {
 
   if (!indication || !testType) {
     return {
-      appropriatenessScore: 5,
-      appropriatenessBand: 'may-be-appropriate',
+      appropriatenessScore: null,
+      appropriatenessBand: '',
       firedRules: [
         {
           ruleId: 'R-APPROP-UNSPECIFIED',
           axis: 'appropriateness',
           category: indication || 'unspecified',
-          description: 'Indication or test type not yet specified — provisional appropriateness.'
+          description: 'Indication or test type not yet specified — appropriateness not scored.'
         }
       ]
     };

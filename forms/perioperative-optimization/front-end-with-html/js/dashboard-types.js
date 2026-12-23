@@ -6,13 +6,13 @@
 // dashboard data in one place.
 
 /**
- * Surgical readiness band emitted by the engine.
- * @typedef {'ready' | 'optimization-in-progress' | 'optimization-required' | 'defer-surgery'} Readiness
+ * Surgical readiness band emitted by the engine; '' while incomplete.
+ * @typedef {'ready' | 'optimization-in-progress' | 'optimization-required' | 'defer-surgery' | ''} Readiness
  */
 
 /**
- * Per-domain optimization status after time-to-surgery gating.
- * @typedef {'optimized' | 'in-progress' | 'action-required' | 'insufficient-time' | 'not-applicable'} DomainStatus
+ * Per-domain optimization status after time-to-surgery gating; '' when not assessed.
+ * @typedef {'optimized' | 'in-progress' | 'action-required' | 'insufficient-time' | 'not-applicable' | ''} DomainStatus
  */
 
 /**

@@ -21,9 +21,11 @@ function createCompleteRequest(): EndoscopyRequest {
   r.request.clinicalQuestion =
     'Persistent dyspepsia unresponsive to PPI — exclude peptic ulcer / malignancy.';
   r.request.relevantHistory = 'Three months of epigastric pain.';
+  r.comorbidities.cardiacNyhaClass = 'I';
   r.comorbidities.asaGrade = 'II';
   r.triage.urgency = 'routine';
   r.triage.setting = 'outpatient';
+  r.comorbidities.screenComplete = true;
   return r;
 }
 
@@ -149,5 +151,28 @@ describe('Endoscopy request flag detection', () => {
   it('returns no flags for a complete routine appropriate request', () => {
     const flags = detectFlags(createCompleteRequest());
     expect(flags).toHaveLength(0);
+  });
+});
+
+describe('unanswered questions', () => {
+  it('withholds the pre-procedure risk band from a blank request', () => {
+    const g = calculateGrade(createDefaultRequest());
+    expect(g.riskBand).toBe('');
+    expect(g.provisional).toBe(false);
+    expect(g.recommendation).not.toBe('accept');
+    expect(g.firedRules.some((r) => r.ruleId === 'R-RISK-INCOMPLETE')).toBe(true);
+    expect(g.firedRules.some((r) => r.ruleId === 'R-RISK-POINTS-LOW')).toBe(false);
+    expect(g.appropriatenessScore).toBeNull();
+    expect(g.appropriatenessBand).toBe('');
+    expect(g.flags.some((f) => f.flagId === 'F-UNANSWERED-001')).toBe(true);
+  });
+
+  it('shows a raised band at once, marked provisional', () => {
+    const r = createDefaultRequest();
+    r.redFlags.redFlagGiBleeding = true;
+    r.comorbidities.chronicKidneyDisease = true;
+    const g = calculateGrade(r);
+    expect(g.riskBand).toBe('moderate');
+    expect(g.provisional).toBe(true);
   });
 });

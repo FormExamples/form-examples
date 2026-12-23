@@ -1,7 +1,7 @@
 import { gradeFallRisk } from './fall-risk-grader.js';
 import { detectAdditionalFlags } from './flagged-issues.js';
 import { mfsItems } from './mfs-rules.js';
-import { emptyAssessment, severityClass, severityLabel } from './types.js';
+import { emptyAssessment, mfsScoreText, severityClass, severityLabel } from './types.js';
 
 // Fall Risk Assessment - patient wizard (vanilla JavaScript, no build).
 //
@@ -1118,7 +1118,7 @@ function renderReport() {
   if (!out) return;
 
   const {
-    mfsScore, severity, criticalOverride, criticalReasons,
+    mfsScore, partialScore, severity, provisional, criticalOverride, criticalReasons,
     answeredCount, firedRules, additionalFlags, timestamp
   } = lastResult;
 
@@ -1161,7 +1161,7 @@ function renderReport() {
         <tfoot>
           <tr>
             <th colspan="3" scope="row">Total MFS</th>
-            <td class="num">${mfsScore} / 125</td>
+            <td class="num">${esc(mfsScoreText(mfsScore, partialScore))}</td>
           </tr>
         </tfoot>
       </table>
@@ -1185,8 +1185,8 @@ function renderReport() {
 
       <h3>Morse Fall Scale Total</h3>
       <p class="mfs-summary">
-        <span class="mfs-score-badge ${severityClass(severity)}">${mfsScore} / 125</span>
-        <span class="severity-label ${severityClass(severity)}">${esc(severityLabel(severity))}</span>
+        <span class="mfs-score-badge ${severityClass(severity)}">${esc(mfsScoreText(mfsScore, partialScore))}</span>
+        <span class="severity-label ${severityClass(severity)}">${esc(severityLabel(severity, provisional))}</span>
       </p>
       <p class="muted">Based on ${answeredCount} of 6 MFS items answered.</p>
       ${criticalBlock}
@@ -1213,12 +1213,7 @@ function submitForm() {
   const grading = gradeFallRisk(state);
   const additionalFlags = detectAdditionalFlags(state);
   lastResult = {
-    mfsScore: grading.mfsScore,
-    severity: grading.severity,
-    criticalOverride: grading.criticalOverride,
-    criticalReasons: grading.criticalReasons,
-    answeredCount: grading.answeredCount,
-    firedRules: grading.firedRules,
+    ...grading,
     additionalFlags,
     timestamp: new Date().toISOString()
   };

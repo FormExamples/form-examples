@@ -68,6 +68,28 @@ urgently to be seen within 2 weeks.
 | Hearing-aid assessment | Hearing-aid review / fitting |
 | Other | Indication recorded in the clinical question |
 
+### Unanswered questions
+
+A safety question that nobody answered is not a pass. The clinical-priority band depends on:
+
+- the primary indication
+- the side affected
+- the time since onset, when the onset was sudden
+- "All questions asked" (`symptoms.screenComplete`): the clinician confirms that the symptom questions were asked, so that an unticked box means "no"
+
+While any of these is open:
+
+- The lowest band (`low`) is withheld: the band is `''`, shown as "Incomplete", and `R-PRIORITY-INCOMPLETE`
+  names the open questions.
+- An answer that raises the band raises it at once. Below `high` it is shown as
+  "At least" and `provisional` is true, because another answer could still raise it.
+- The request is not accepted: "accept" becomes `query-referrer`.
+- The `F-UNANSWERED-001` flag (medium) lists the open questions.
+
+Appropriateness is not scored until the request says what is wanted and why: the score is
+`null` and its band `''`. The triage tier `routine` on a blank request is the default queue,
+not a finding.
+
 ## 4. Inputs and outputs
 
 **Inputs.** A typed assessment object whose shape mirrors the SQL schema in `sql/` (9 migration files). Unanswered text and enum fields default to `''`; unanswered numeric, date, and time fields default to `null`.

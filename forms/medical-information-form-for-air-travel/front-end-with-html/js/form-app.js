@@ -13,9 +13,8 @@
 // Field IDs use camelCase that maps 1:1 onto the snake_case SQL columns
 // in ../sql/04_create_table_medical_information_form_for_air_travel.sql.
 import {
-  BAND_RANK, BAND_LABEL, BAND_DESK_RECOMMENDATION, FIELD_NAMES,
-  isNumericField, isDateField, isAnswered, answeredCount,
-  daysAgo, isoToday, worseBand, evaluateFitness
+  FIELD_NAMES, isNumericField, isDateField, isAnswered,
+  fitnessBandLabel, fitnessBandText, evaluateFitness
 } from './engine.js';
 
 (function () {
@@ -272,19 +271,19 @@ function renderReport(data, result) {
   const root = document.getElementById('report');
   if (!root) return;
 
-  const bandLabel = BAND_LABEL[result.band];
-  const bandClass = 'band-' + result.band;
+  const bandLabel = fitnessBandText(result.band, result.provisional);
+  const bandClass = 'band-' + (result.band || 'incomplete');
 
   let rulesHtml;
   if (result.firedRules.length === 0) {
-    rulesHtml = '<p class="muted">No fitness-band rules fired. Default band: fit to fly.</p>';
+    rulesHtml = '<p class="muted">No fitness-band rules fired.</p>';
   } else {
     rulesHtml = '<table class="rules"><thead><tr>' +
       '<th>Rule ID</th><th>Band</th><th>Description</th>' +
       '</tr></thead><tbody>' +
       result.firedRules.map((r) =>
         `<tr><td><code>${esc(r.id)}</code></td>` +
-        `<td>${esc(r.band)}</td>` +
+        `<td>${esc(fitnessBandLabel(r.band))}</td>` +
         `<td>${esc(r.description)}</td></tr>`
       ).join('') +
       '</tbody></table>';
@@ -299,7 +298,7 @@ function renderReport(data, result) {
         `<li class="flag-${esc(f.priority)}">` +
         `<span class="flag-priority">${esc(f.priority)}</span>` +
         `<span class="flag-category">${esc(f.category)}</span>` +
-        `<span class="flag-message">${esc(f.message)}</span>` +
+        `<span class="flag-message">${esc(f.message)}. ${esc(f.suggestedAction)}</span>` +
         `</li>`
       ).join('') +
       '</ul>';
@@ -307,13 +306,14 @@ function renderReport(data, result) {
 
   root.innerHTML = `
     <h2>MEDIF fitness-to-fly report</h2>
-    <p class="muted">Computed ${new Date().toLocaleString()} — valid until ${esc(result.validUntil)}.</p>
+    <p class="muted">Computed ${new Date().toLocaleString()} — valid until ${esc(result.validUntil || 'not signed')}.</p>
 
     <p class="band-summary">
       <span class="band-badge ${esc(bandClass)}">${esc(bandLabel)}</span>
       <span class="muted">${esc(result.firedRules.length)} rule(s) fired, ${esc(result.safetyFlags.length)} safety flag(s).</span>
     </p>
     <p class="desk-recommendation"><strong>Airline medical desk:</strong> ${esc(result.deskRecommendation)}</p>
+    ${result.missingItems.length ? `<p class="muted">Not answered: ${esc(result.missingItems.join(', '))}.</p>` : ''}
 
     <h3>Fired rules</h3>
     ${rulesHtml}

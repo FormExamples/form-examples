@@ -1,4 +1,5 @@
 import type { AssessmentData, AdditionalFlag } from './types';
+import { listItems, unansweredItems } from './completeness';
 
 /**
  * Detects additional flags that should be highlighted for the anaesthetist,
@@ -71,7 +72,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       flags.push({
         id: `FLAG-ALLERGY-ANAPH-${i}`,
         category: 'Allergy',
-        message: `ANAPHYLAXIS history: ${allergy.allergen}`,
+        message: `ANAPHYLAXIS history: ${allergy.allergen || 'allergen not specified'}`,
         priority: 'high'
       });
     }
@@ -270,6 +271,17 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       category: 'Procedure',
       message: 'Emergency procedure - limited time for optimisation',
       priority: 'high'
+    });
+  }
+
+  // ─── Incomplete ──────────────────────────────────────────
+  const unanswered = unansweredItems(data).map((item) => item.name);
+  if (unanswered.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Incomplete',
+      message: `${unanswered.length} scored ${unanswered.length === 1 ? 'question' : 'questions'} not answered: ${listItems(unanswered)}`,
+      priority: 'medium'
     });
   }
 

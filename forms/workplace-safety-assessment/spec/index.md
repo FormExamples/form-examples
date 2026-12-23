@@ -16,13 +16,25 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 
 ## 3. Scoring system
 
-- **Instrument**: HSE Workplace Safety Audit Checklist
+- **Instrument**: HSE Workplace Safety Audit Checklist. The 56 items, their grades and the
+  30- and 90-day limits are this form's own; HSE publishes no such scored checklist.
 - **Range**: Compliant / Minor Findings / Major Findings / Critical Findings
 - **Categories**:
   - Compliant: All controls in place, no action required
   - Minor Findings: Low-risk gaps, action within 90 days
   - Major Findings: Moderate-risk gaps, action within 30 days
   - Critical Findings: Imminent risk, immediate corrective action and RIDDOR reporting if applicable
+
+### Unanswered questions
+
+"Compliant" needs an answer to all 56 checklist items; "N/A" is an answer (see
+[`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md)).
+
+- While one is missing, "Compliant" is withheld: `outcome` is `''`, shown as "Incomplete",
+  and no action time is given.
+- "Minor" and "Major Findings" have `provisional: true`, shown as "At least …"; "Critical
+  Findings" is final.
+- `FLAG-INCOMPLETE-001` (medium) names the unanswered items by category and rule ID.
 
 ## 4. Inputs and outputs
 

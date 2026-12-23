@@ -21,7 +21,7 @@
  * @typedef {'ward-to-ward' | 'inter-hospital' | 'inter-organisation' | 'community' | ''} TransferType
  * @typedef {'self' | 'wheelchair' | 'stretcher' | 'ambulance' | 'critical-care-transport' | ''} TransportMode
  * @typedef {'awake' | 'drowsy' | 'unresponsive' | ''} ConsciousLevel
- * @typedef {'urgent' | 'high' | 'medium' | 'low'} FlagPriority
+ * @typedef {'critical' | 'high' | 'medium' | 'low'} FlagPriority
  * @typedef {'complete' | 'partial' | 'incomplete'} CompletenessLevel
  */
 
@@ -316,7 +316,7 @@ function sectionLabel(section) {
 /** @param {FlagPriority} priority */
 function priorityLabel(priority) {
   switch (priority) {
-    case 'urgent': return 'Urgent';
+    case 'critical': return 'Critical';
     case 'high': return 'High';
     case 'medium': return 'Medium';
     case 'low': return 'Low';

@@ -97,18 +97,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:histopathology-test-result",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:histopathology-test-result",
                   "code": "name",
                   "display": "Name"
                 }
@@ -1106,10 +1094,57 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:347b0954-4dfd-544e-a252-5cd0236a2397",
+      "fullUrl": "urn:uuid:85ac95ad-73fc-5d20-ad75-a8497d64b46b",
       "resource": {
         "resourceType": "DetectedIssue",
-        "id": "347b0954-4dfd-544e-a252-5cd0236a2397",
+        "id": "85ac95ad-73fc-5d20-ad75-a8497d64b46b",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+          ],
+          "lastUpdated": "2026-04-09T10:00:00+00:00"
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "urn:form-examples:histopathology-test-result",
+                "code": "grading-additional-flag",
+                "display": "other"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "urn:form-examples:histopathology-test-result:flags",
+              "code": "F-INCOMPLETE-REPORT-001",
+              "display": "other"
+            }
+          ]
+        },
+        "severity": "moderate",
+        "subject": {
+          "reference": "urn:uuid:fa9efb65-a91b-5281-8023-3ad11d5007d9"
+        },
+        "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+        "detail": "Report incomplete. Not recorded: diagnosis; impression.",
+        "mitigation": [
+          {
+            "action": {
+              "text": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:fc62b212-d465-5e93-8e79-93d8921f722d",
+      "resource": {
+        "resourceType": "DetectedIssue",
+        "id": "fc62b212-d465-5e93-8e79-93d8921f722d",
         "meta": {
           "profile": [
             "http://hl7.org/fhir/StructureDefinition/DetectedIssue"

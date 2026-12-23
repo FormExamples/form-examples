@@ -57,7 +57,8 @@ A **critical finding** — severe valve disease, a valvular vegetation (suspecte
 endocarditis), a large pericardial effusion or tamponade, severe LV impairment,
 or an intracardiac thrombus — **auto-escalates** Axis D to *critical-alert* and
 raises the `critical-result-alert` flag regardless of the other axes. Choose the
-least-urgent band only when no rule fires.
+least-urgent band only when no rule fires
+and the report is complete ([rule](spec/index.md)).
 
 ### Echo type and study quality
 

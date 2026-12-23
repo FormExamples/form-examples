@@ -4,24 +4,24 @@
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { CheckboxInput, DateInput, TextInput } from '@lilydesignsystem/svelte-headless';
 
-  const ack = assessment.data.acknowledgmentSignature;
+  const ack = assessment.data.acknowledgment;
 
   // Auto-populate today's date if not yet set
-  if (!ack.patientTypedDate) {
-    ack.patientTypedDate = new Date().toISOString().slice(0, 10);
+  if (!ack.date) {
+    ack.date = new Date().toISOString().slice(0, 10);
   }
 </script>
 
 <Fieldset legend="Acknowledgment &amp; Signature">
   <p class="hint">Please confirm you have read and understood the privacy notice.</p>
 
-  <Field label="I have read and agree to the privacy notice" required inputId="agreed">
+  <Field label="I have read and agree to the privacy notice" required inputId="checked">
     <label class="checkbox-row">
       <CheckboxInput
-        id="agreed"
+        id="checked"
         label="I have read, understand, and agree to the above privacy notice."
         required
-        bind:checked={ack.agreed}
+        bind:checked={ack.checked}
       />
       <span>
         I have read, understand, and agree to the above privacy notice. I understand how my personal
@@ -31,23 +31,18 @@
     </label>
   </Field>
 
-  <Field label="Full Name" required inputId="patientTypedFullName">
+  <Field label="Full Name" required inputId="patientName">
     <TextInput
-      id="patientTypedFullName"
+      id="patientName"
       label="Full Name"
       placeholder="Type your full name"
       required
-      bind:value={ack.patientTypedFullName}
+      bind:value={ack.patientName}
     />
   </Field>
 
-  <Field label="Today's Date" required inputId="patientTypedDate">
-    <DateInput
-      id="patientTypedDate"
-      label="Today's Date"
-      required
-      bind:value={ack.patientTypedDate}
-    />
+  <Field label="Today's Date" required inputId="date">
+    <DateInput id="date" label="Today's Date" required bind:value={ack.date} />
   </Field>
 </Fieldset>
 

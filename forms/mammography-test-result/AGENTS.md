@@ -51,7 +51,8 @@ follow-up; **4a/4b** = abnormal / urgent biopsy referral; **4c/5** = critical /
 urgent biopsy referral; **0** = inconclusive / further-imaging; **6** = abnormal,
 known malignancy. A **BI-RADS 4 or 5** assessment **auto-escalates** Axis D and
 raises the `abnormal-requiring-action` / `urgent-referral` flags regardless of
-the other axes. Choose the least-urgent band only when no rule fires.
+the other axes. Choose the least-urgent band only when no rule fires
+and the report is complete ([rule](spec/index.md)).
 
 ## Conventions
 

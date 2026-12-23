@@ -1,10 +1,12 @@
 import type { AssessmentData, AdditionalFlag, SpaqBand, CombinedSeverity } from './types';
+import { phq9Items, spaqItems } from './sad-rules';
 
 /** Grading summary needed to raise flags, independent of numeric grading. */
 export interface FlagContext {
-  phq9Score: number;
-  spaqBand: SpaqBand;
-  combinedSeverity: CombinedSeverity;
+  phq9Score: number | null;
+  phq9MinimumScore: number;
+  spaqBand: SpaqBand | '';
+  combinedSeverity: CombinedSeverity | '';
 }
 
 /**
@@ -77,11 +79,24 @@ export function detectAdditionalFlags(data: AssessmentData, g: FlagContext): Add
     });
   }
 
-  if (g.phq9Score >= 20) {
+  // With three or more blanks there is no total: use the points so far.
+  const phq9Total = g.phq9Score ?? g.phq9MinimumScore;
+  if (phq9Total >= 20) {
     flags.push({
       id: 'FLAG-PHQ9-SEVERE',
       category: 'PHQ-9 Severity',
-      message: `PHQ-9 total ${g.phq9Score}/27 — severe depression; consider urgent treatment intensification.`,
+      message: `PHQ-9 total ${g.phq9Score === null ? 'at least ' : ''}${phq9Total}/27 — severe depression; consider urgent treatment intensification.`,
+      priority: 'high'
+    });
+  }
+
+  // Nobody has asked about suicidal thoughts yet: PHQ-9 item 9 and the risk question.
+  if (phq9.q9 === null && risk.suicidalIdeation === '') {
+    flags.push({
+      id: 'FLAG-RISK-UNANSWERED',
+      category: 'Risk Assessment',
+      message:
+        'PHQ-9 item 9 and the suicidal ideation question are both unanswered — ask about suicidal thoughts before relying on this result.',
       priority: 'high'
     });
   }
@@ -176,6 +191,36 @@ export function detectAdditionalFlags(data: AssessmentData, g: FlagContext): Add
     });
   }
 
+  const unanswered = [
+    ...spaqItems
+      .filter(
+        (item) =>
+          typeof (data[item.section] as unknown as Record<string, Record<string, unknown>>)[
+            item.subsection
+          ][item.field] !== 'number'
+      )
+      .map((item) => item.id),
+    ...phq9Items.filter((item) => typeof phq9[item.field] !== 'number').map((item) => item.id),
+    ...(
+      [
+        ['suicidalIdeation', 'suicidal ideation'],
+        ['suicidalIntent', 'suicidal intent'],
+        ['selfHarm', 'self-harm'],
+        ['previousAttempt', 'previous attempt']
+      ] as const
+    )
+      .filter(([field]) => risk[field] === '')
+      .map(([, label]) => label)
+  ];
+  if (unanswered.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Incomplete',
+      message: `Unanswered: ${unanswered.join(', ')} — no "No SAD" result is given until every question is answered.`,
+      priority: 'medium'
+    });
+  }
+
   // ─── LOW priority — lifestyle / contextual ───────────────
   if (typeof lx.dailyOutdoorMinutes === 'number' && lx.dailyOutdoorMinutes < 30) {
     flags.push({
@@ -222,7 +267,7 @@ export function detectAdditionalFlags(data: AssessmentData, g: FlagContext): Add
         id: 'FLAG-LIFE-005',
         category: 'Geographic',
         message:
-          'Resides at high latitude (>=50°) — short winter daylight is a known SAD risk factor.',
+          'Resides at high latitude (≥50°) — short winter daylight is a known SAD risk factor.',
         priority: 'low'
       });
     }

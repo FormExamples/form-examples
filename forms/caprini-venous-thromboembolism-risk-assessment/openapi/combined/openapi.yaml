@@ -2013,7 +2013,8 @@ components:
           - moderate
           - high
           - ''
-          description: 'Derived risk band: very-low (0-1), low (2), moderate (3-4), or high (>= 5).'
+          description: 'Derived risk band: very-low (0), low (1-2), moderate (3-4), or high (>= 5). Empty
+            while an answer it needs is missing.'
         prophylaxisRecommendation:
           type: string
           description: 'Recommended prophylaxis strategy: early-ambulation, mechanical, pharmacological-or-mechanical,
@@ -2115,7 +2116,7 @@ components:
           description: Foreign key to the parent grade.
         ruleId:
           type: string
-          maxLength: 40
+          maxLength: 80
           description: Stable rule identifier (e.g. R-HISTORY-OF-VTE-3POINT-01).
         factor:
           type: string

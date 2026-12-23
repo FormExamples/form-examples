@@ -486,6 +486,10 @@ function renderStep4() {
   card.appendChild(boolField({ label: 'Pregnant', section: 'context', field: 'pregnant' }));
   card.appendChild(boolField({ label: 'Catheterised', section: 'context', field: 'catheterised' }));
   card.appendChild(boolField({ label: 'Currently on antibiotics', section: 'context', field: 'currentAntibiotics' }));
+  card.appendChild(boolField({
+    label: 'All pregnancy, catheter and antibiotic questions asked: anything not ticked does not apply',
+    section: 'context', field: 'screenComplete'
+  }));
   return card;
 }
 
@@ -756,6 +760,12 @@ function priorityClass(priority) {
   }
 }
 
+/** A band for display: "Incomplete" when withheld, "At least" when provisional. */
+function bandLabel(band, provisional) {
+  if (!band) return 'Incomplete';
+  return provisional ? `At least: ${titleCase(band)}` : titleCase(band);
+}
+
 function titleCase(s) {
   return String(s || '')
     .replace(/[-_]/g, ' ')
@@ -777,6 +787,7 @@ function renderReport() {
     appropriatenessScore,
     appropriatenessBand,
     preanalyticalBand,
+    provisional,
     fastingOrSpecimen,
     completenessPercent,
     triageTier,
@@ -842,13 +853,13 @@ function renderReport() {
       <div class="axis-card">
         <span class="axis-name">A · Appropriateness</span>
         <span class="axis-value">
-          <span class="score-meter"><strong>${appropriatenessScore}</strong> / 9</span>
-          <span class="band-badge band-${esc(appropriatenessBand)}">${esc(titleCase(appropriatenessBand))}</span>
+          <span class="score-meter"><strong>${appropriatenessScore ?? '–'}</strong> / 9</span>
+          <span class="band-badge band-${esc(appropriatenessBand)}">${esc(bandLabel(appropriatenessBand))}</span>
         </span>
       </div>
       <div class="axis-card">
         <span class="axis-name">B · Preanalytical specimen</span>
-        <span class="axis-value"><span class="band-badge preanalytical-${esc(preanalyticalBand)}">${esc(titleCase(preanalyticalBand))}</span></span>
+        <span class="axis-value"><span class="band-badge preanalytical-${esc(preanalyticalBand)}">${esc(bandLabel(preanalyticalBand, provisional))}</span></span>
         ${fastingOrSpecimen ? `<p class="muted">${esc(fastingOrSpecimen)}</p>` : ''}
       </div>
       <div class="axis-card">

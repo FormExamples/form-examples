@@ -1,3 +1,4 @@
+import { missingSeverityAnswers } from './endo-rules.js';
 // Additional flag detector — port of `src/lib/engine/flagged-issues.ts`.
 // Returns safety alerts independent of ASRM staging, sorted by priority.
 
@@ -180,6 +181,17 @@ function detectAdditionalFlags(data) {
       category: 'Quality of Life',
       message: 'Severe mental health impact - psychology/counselling referral recommended',
       priority: 'medium'
+    });
+  }
+
+  // ─── Completeness (LOW) ─────────────────────────────────────
+  const missing = missingSeverityAnswers(data);
+  if (missing.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Completeness',
+      message: `Assessment incomplete - not answered: ${missing.join(', ')}`,
+      priority: 'low'
     });
   }
 

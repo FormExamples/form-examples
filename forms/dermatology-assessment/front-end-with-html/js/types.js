@@ -155,12 +155,12 @@
  * @property {string} id
  * @property {string} category
  * @property {string} message
- * @property {'urgent' | 'high' | 'medium' | 'low'} priority
+ * @property {'high' | 'medium' | 'low'} priority
  */
 
 /**
  * @typedef {Object} GradingResult
- * @property {number} dlqiScore
+ * @property {number | null} dlqiScore
  * @property {string} dlqiCategoryLabel
  * @property {number} answeredCount
  * @property {FiredRule[]} firedRules

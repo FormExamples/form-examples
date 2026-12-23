@@ -315,9 +315,9 @@ components:
           format: uuid
           description: Foreign key to the parent assessment (unique, enforcing 1:1).
         must_total_score:
-          type: integer
+          type: [integer, 'null']
           format: int32
-          description: MUST total score (sum of steps 1-3), range 0-6.
+          description: MUST total score (sum of steps 1-3), range 0-6. Null while an answer it needs is missing.
         must_risk_category:
           type: string
           enum:
@@ -343,7 +343,6 @@ components:
         - created_at
         - updated_at
         - assessment_id
-        - must_total_score
         - must_risk_category
         - overall_risk_level
         - graded_at

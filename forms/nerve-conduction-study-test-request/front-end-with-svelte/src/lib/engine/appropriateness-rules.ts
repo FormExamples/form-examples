@@ -38,7 +38,7 @@ const INDICATION_STUDY_MAP: Record<string, { ideal: string[]; plausible: string[
  * the indication or study type has not yet been chosen.
  */
 export function gradeAppropriateness(r: NerveConductionStudyRequest): {
-  appropriatenessScore: number;
+  appropriatenessScore: number | null;
   appropriatenessBand: AppropriatenessBand;
   firedRules: FiredRule[];
 } {
@@ -47,14 +47,14 @@ export function gradeAppropriateness(r: NerveConductionStudyRequest): {
 
   if (!indication || !studyType) {
     return {
-      appropriatenessScore: 5,
-      appropriatenessBand: 'may-be-appropriate',
+      appropriatenessScore: null,
+      appropriatenessBand: '',
       firedRules: [
         {
           ruleId: 'R-APPROP-UNSPECIFIED',
           axis: 'appropriateness',
           category: indication || 'unspecified',
-          description: 'Indication or study type not yet specified — provisional appropriateness.'
+          description: 'Indication or study type not yet specified — appropriateness not scored.'
         }
       ]
     };

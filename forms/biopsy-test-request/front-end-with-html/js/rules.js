@@ -41,13 +41,13 @@ const INDICATION_SITE_MAP = {
 function scoreAppropriateness(indication, biopsySite) {
   if (!indication || !biopsySite) {
     return {
-      score: 5,
-      band: 'may-be-appropriate',
+      score: null,
+      band: '',
       firedRule: {
         ruleId: 'R-APPROP-UNSPECIFIED',
         axis: 'appropriateness',
         category: indication || 'unspecified',
-        description: 'Indication or biopsy site not yet specified — provisional appropriateness.'
+        description: 'Indication or biopsy site not yet specified — appropriateness not scored.'
       }
     };
   }

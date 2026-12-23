@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { calculateSnot22, classifySnot22Score } from './snot22-grader';
 import { detectAdditionalFlags } from './flagged-issues';
 import { snot22Rules } from './snot22-rules';
+import { scoreText, severityText } from './utils';
 import type { AssessmentData, Snot22Key } from './types';
 import { SNOT22_ITEMS } from './types';
 
@@ -123,38 +124,60 @@ function fillSnot22(data: AssessmentData, value: number): void {
 }
 
 describe('SNOT-22 classification bands', () => {
-  it('classifies 0-7 as mild', () => {
-    expect(classifySnot22Score(0)).toBe('mild');
-    expect(classifySnot22Score(7)).toBe('mild');
+  // Toma and Hopkins, Rhinology 2016: mild 8-20, moderate >20-50, severe >50.
+  it('classifies 0-7 as the normal range', () => {
+    expect(classifySnot22Score(0)).toBe('normal');
+    expect(classifySnot22Score(7)).toBe('normal');
   });
-  it('classifies 8-19 as moderate', () => {
-    expect(classifySnot22Score(8)).toBe('moderate');
-    expect(classifySnot22Score(19)).toBe('moderate');
+  it('classifies 8-20 as mild', () => {
+    expect(classifySnot22Score(8)).toBe('mild');
+    expect(classifySnot22Score(20)).toBe('mild');
   });
-  it('classifies >=20 as severe', () => {
-    expect(classifySnot22Score(20)).toBe('severe');
+  it('classifies 21-50 as moderate', () => {
+    expect(classifySnot22Score(21)).toBe('moderate');
+    expect(classifySnot22Score(50)).toBe('moderate');
+  });
+  it('classifies 51-110 as severe', () => {
+    expect(classifySnot22Score(51)).toBe('severe');
     expect(classifySnot22Score(110)).toBe('severe');
   });
 });
 
 describe('SNOT-22 grader', () => {
-  it('returns zero total and mild for a blank assessment', () => {
+  it('withholds the total and band for a blank assessment', () => {
     const data = createDefaultAssessment();
     const result = calculateSnot22(data);
-    expect(result.totalScore).toBe(0);
+    expect(result.totalScore).toBeNull();
     expect(result.answeredCount).toBe(0);
-    expect(result.severityLevel).toBe('mild');
+    expect(result.severityLevel).toBe('');
+    expect(result.provisional).toBe(false);
+    expect(scoreText(result)).toBe('Incomplete');
     expect(result.firedRules).toHaveLength(0);
   });
 
-  it('counts only answered items and sums them', () => {
+  it('sums the answered items but withholds a band they do not prove', () => {
     const data = createDefaultAssessment();
     data.snot22.needToBlowNose = 3;
     data.snot22.nasalBlockage = 2;
     const result = calculateSnot22(data);
     expect(result.answeredCount).toBe(2);
-    expect(result.totalScore).toBe(5);
-    expect(result.severityLevel).toBe('mild');
+    expect(result.totalScore).toBeNull();
+    expect(result.partialScore).toBe(5);
+    expect(result.severityLevel).toBe('');
+  });
+
+  it('shows a raised band as provisional when items are unanswered', () => {
+    const data = createDefaultAssessment();
+    fillSnot22(data, 4);
+    data.snot22.sad = null;
+    const result = calculateSnot22(data);
+    expect(result.totalScore).toBeNull();
+    expect(result.partialScore).toBe(84);
+    expect(result.severityLevel).toBe('severe');
+    expect(result.provisional).toBe(true);
+    expect(severityText(result)).toContain('at least');
+    const flag = result.additionalFlags.find((f) => f.id === 'FLAG-INCOMPLETE-001');
+    expect(flag?.message).toContain('Sad');
   });
 
   it('computes the maximum 110 total and severe band when all items are 5', () => {
@@ -172,7 +195,7 @@ describe('SNOT-22 grader', () => {
     data.snot22.sneezing = 0;
     const result = calculateSnot22(data);
     expect(result.answeredCount).toBe(1);
-    expect(result.totalScore).toBe(0);
+    expect(result.partialScore).toBe(0);
   });
 
   it('has 22 rules with unique ids', () => {
@@ -183,8 +206,10 @@ describe('SNOT-22 grader', () => {
 });
 
 describe('SNOT-22 flagged issues detection', () => {
-  it('returns no flags for a blank assessment', () => {
+  it('raises only the incomplete flag for a blank assessment', () => {
     const data = createDefaultAssessment();
+    expect(detectAdditionalFlags(data).map((f) => f.id)).toEqual(['FLAG-INCOMPLETE-001']);
+    fillSnot22(data, 0);
     expect(detectAdditionalFlags(data)).toHaveLength(0);
   });
 
@@ -194,7 +219,7 @@ describe('SNOT-22 flagged issues detection', () => {
     const flags = detectAdditionalFlags(data);
     const f = flags.find((x) => x.id === 'FLAG-NECK-001');
     expect(f).toBeDefined();
-    expect(f?.priority).toBe('urgent');
+    expect(f?.priority).toBe('critical');
   });
 
   it('raises an urgent flag for sudden-onset hearing loss', () => {
@@ -202,7 +227,7 @@ describe('SNOT-22 flagged issues detection', () => {
     data.pastEntHistory.hearingLoss = 'yes';
     data.historyOfPresentIllness.onsetType = 'sudden';
     const flags = detectAdditionalFlags(data);
-    expect(flags.some((f) => f.id === 'FLAG-AUD-001' && f.priority === 'urgent')).toBe(true);
+    expect(flags.some((f) => f.id === 'FLAG-AUD-001' && f.priority === 'critical')).toBe(true);
   });
 
   it('flags tympanic membrane perforation per side', () => {
@@ -231,14 +256,14 @@ describe('SNOT-22 flagged issues detection', () => {
     expect(flags.some((f) => f.id === 'FLAG-SNOT-SLEEP')).toBe(true);
   });
 
-  it('sorts flags urgent > high > medium > low', () => {
+  it('sorts flags critical > high > medium > low', () => {
     const data = createDefaultAssessment();
     data.oropharyngealNeckExamination.neckMass = 'yes'; // urgent
     data.externalExamination.skinLesions = 'yes'; // low
     data.pastEntHistory.smoking = 'yes'; // medium
     data.pastEntHistory.headNeckCancer = 'yes'; // high
     const flags = detectAdditionalFlags(data);
-    const order = { urgent: 0, high: 1, medium: 2, low: 3 };
+    const order = { critical: 0, high: 1, medium: 2, low: 3 };
     const priorities = flags.map((f) => order[f.priority]);
     const sorted = [...priorities].sort((a, b) => a - b);
     expect(priorities).toEqual(sorted);

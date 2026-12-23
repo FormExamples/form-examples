@@ -17,8 +17,8 @@ export interface DashboardRow {
   patientName: string;
   assessedDate: string;
   careSetting: CareSetting;
-  centorScore: number;
-  mcIsaacScore: number;
+  centorScore: number | null;
+  mcIsaacScore: number | null;
   riskBand: RiskBand;
   redFlag: boolean;
   flagCount: number;

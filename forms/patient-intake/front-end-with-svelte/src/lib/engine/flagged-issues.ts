@@ -1,4 +1,5 @@
 import type { AssessmentData, AdditionalFlag } from './types';
+import { unansweredIntakeItems } from './intake-rules';
 
 /**
  * Detects additional flags that should be highlighted for the clinician,
@@ -167,6 +168,16 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       id: 'FLAG-GENETIC-001',
       category: 'Family History',
       message: `Genetic conditions in family: ${data.familyHistory.geneticConditionsDetails || 'details not specified'}`,
+      priority: 'medium'
+    });
+  }
+
+  const unanswered = unansweredIntakeItems(data);
+  if (unanswered.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Completeness',
+      message: `Not yet answered: ${unanswered.join(', ')}. A low risk level is not given until these are answered.`,
       priority: 'medium'
     });
   }

@@ -1,11 +1,15 @@
 <script lang="ts">
   import type { AdditionalFlag, Maturity } from '#lib/engine/types.js';
-  import { maturityColor, maturityLabel } from '#lib/engine/utils.js';
+  import { maturityColor, maturityText } from '#lib/engine/utils.js';
 
-  let { flags, maturity }: { flags: AdditionalFlag[]; maturity: Maturity } = $props();
+  let {
+    flags,
+    maturity,
+    provisional
+  }: { flags: AdditionalFlag[]; maturity: Maturity; provisional: boolean } = $props();
 
   const bannerClass = $derived(maturityColor(maturity));
-  const bannerLabel = $derived(maturityLabel(maturity).toUpperCase());
+  const bannerLabel = $derived(maturityText(maturity, provisional).toUpperCase());
 </script>
 
 <div class="border-l-4 {bannerClass} p-4 my-4 rounded">

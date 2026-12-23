@@ -238,7 +238,7 @@ describe('Flagged Issues', () => {
     const flags = detectFlaggedIssues(d);
     const fired = flags.find((f) => f.id === 'FLAG-FU-001');
     expect(fired).toBeDefined();
-    expect(fired?.priority).toBe('urgent');
+    expect(fired?.priority).toBe('critical');
   });
 
   it('flags missing deterioration instructions as urgent', () => {
@@ -247,7 +247,7 @@ describe('Flagged Issues', () => {
     const flags = detectFlaggedIssues(d);
     const fired = flags.find((f) => f.id === 'FLAG-DET-001');
     expect(fired).toBeDefined();
-    expect(fired?.priority).toBe('urgent');
+    expect(fired?.priority).toBe('critical');
   });
 
   it('flags communication breakdown as high', () => {
@@ -345,14 +345,14 @@ describe('Flagged Issues', () => {
     expect(flags.some((f) => f.id === 'FLAG-HOSP-001')).toBe(false);
   });
 
-  it('sorts flags by priority (urgent > high > medium > low)', () => {
+  it('sorts flags by priority (critical > high > medium > low)', () => {
     const d = minimalCompleteAssessment();
     d.facilityDetails.followUpTimeframe = 'urgent-within-24-hours';
     d.assessment.patientFamilyInformed = 'no';
     d.situation.icuStay = true;
     d.recommendations.pendingInvestigations = 'Lab pending';
     const flags = detectFlaggedIssues(d);
-    const order = { urgent: 0, high: 1, medium: 2, low: 3 } as const;
+    const order = { critical: 0, high: 1, medium: 2, low: 3 } as const;
     const priorities = flags.map((f) => f.priority);
     const sorted = [...priorities].sort((a, b) => order[a] - order[b]);
     expect(priorities).toEqual(sorted);

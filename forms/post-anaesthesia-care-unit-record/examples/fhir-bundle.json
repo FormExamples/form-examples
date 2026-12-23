@@ -61,18 +61,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:post-anaesthesia-care-unit-record",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:post-anaesthesia-care-unit-record",
                   "code": "name",
                   "display": "Name"
                 }
@@ -298,7 +286,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Post Anaesthesia Care Unit Record grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Activity Score: 5; Respiration Score: 5; Circulation Score: 5; Consciousness Score: 5; Oxygen Saturation Score: 5; Aldrete Total: 5; Discharge Ready: not-ready; Padss Total: 5; Padss Street Fit: yes"
+        "summary": "Activity Score: 5; Respiration Score: 5; Circulation Score: 5; Consciousness Score: 5; Oxygen Saturation Score: 5; Aldrete Total: 5; Discharge Ready: not-ready; Padss Total: 5; Padss Street Fit: yes"
       }
     },
     {

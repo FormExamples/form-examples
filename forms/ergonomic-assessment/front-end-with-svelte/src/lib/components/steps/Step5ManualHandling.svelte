@@ -43,6 +43,28 @@
     unit="metres"
   />
 
+  <RadioGroup
+    label="Is there shock, or a rapid build-up of force?"
+    name="shockForce"
+    options={yesNo}
+    bind:value={m.shockForce}
+  />
+
+  <Select
+    label="Coupling (grip on the load or tool)"
+    name="couplingQuality"
+    options={[
+      { value: 'good', label: 'Good: a well-fitting handle and a mid-range power grip' },
+      {
+        value: 'fair',
+        label: 'Fair: hand hold acceptable but not ideal, or held with another body part'
+      },
+      { value: 'poor', label: 'Poor: hand hold not acceptable, although possible' },
+      { value: 'unacceptable', label: 'Unacceptable: awkward or unsafe grip, or no handles' }
+    ]}
+    bind:value={m.couplingQuality}
+  />
+
   <Select
     label="Push/pull forces required"
     name="pushPull"

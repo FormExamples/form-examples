@@ -17,8 +17,11 @@ import type {
 export interface FlagContext {
   parqPlusClearance: ParqPlusClearance;
   auditCScore: number | null;
+  minimumAuditCScore: number | null;
   auditCBand: AuditCBand;
   age: number | null;
+  /** Answers the risk band still needs, in words. */
+  missing: string[];
 }
 
 /** Detect safety flags for a health screening questionnaire, most severe first. */
@@ -35,7 +38,7 @@ export function detectFlags(
     suggestedAction: string
   ) => flags.push({ flagId, category, priority, description, suggestedAction });
 
-  const { parqPlusClearance, auditCScore, auditCBand, age } = context;
+  const { parqPlusClearance, auditCScore, minimumAuditCScore, auditCBand, age, missing } = context;
   const s = data.symptoms;
 
   // --- Urgent cardiac symptoms --------------------------------------------
@@ -72,7 +75,7 @@ export function detectFlags(
       'F-ALCOHOL-HIGHER-RISK-001',
       'alcohol-higher-risk',
       'high',
-      `AUDIT-C score ${auditCScore} of 12 indicates higher-risk drinking.`,
+      `AUDIT-C score ${auditCScore === null ? 'at least ' : ''}${minimumAuditCScore} of 12 indicates higher-risk drinking.`,
       'Offer a brief intervention and refer to alcohol services.'
     );
   }
@@ -141,6 +144,16 @@ export function detectFlags(
       'high',
       `The respondent is ${age} years old; PAR-Q+ and AUDIT-C are not validated below 16 years.`,
       'Redirect to a paediatric-specific health-screening pathway. Treat the scores on this report as invalid.'
+    );
+  }
+
+  if (missing.length > 0) {
+    push(
+      'F-INCOMPLETE-001',
+      'other',
+      'low',
+      `Assessment incomplete - not answered: ${missing.join(', ')}`,
+      'Complete these answers before relying on the risk band.'
     );
   }
 

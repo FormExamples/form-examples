@@ -10,6 +10,7 @@
     appropriatenessLabel,
     appropriatenessColor,
     safetyLabel,
+    bandText,
     safetyColor,
     triageTierLabel,
     triageTierColor,
@@ -51,7 +52,10 @@
     </div>
     <div class="rounded-lg border border-base-300 p-3">
       <div class="mb-1 text-xs font-semibold text-base-content/60">Axis B — Safety</div>
-      <Badge label={safetyLabel(preview.safetyBand)} color={safetyColor(preview.safetyBand)} />
+      <Badge
+        label={bandText(safetyLabel(preview.safetyBand), preview.safetyBand, preview.provisional)}
+        color={safetyColor(preview.safetyBand)}
+      />
     </div>
     <div class="rounded-lg border border-base-300 p-3">
       <div class="mb-1 text-xs font-semibold text-base-content/60">Axis C — Completeness</div>
@@ -60,7 +64,11 @@
     <div class="rounded-lg border border-base-300 p-3">
       <div class="mb-1 text-xs font-semibold text-base-content/60">Axis D — Triage</div>
       <Badge
-        label={triageTierLabel(preview.triageTier)}
+        label={bandText(
+          triageTierLabel(preview.triageTier),
+          preview.triageTier,
+          preview.provisional
+        )}
         color={triageTierColor(preview.triageTier)}
       />
       <div class="mt-1 text-xs text-base-content/60">{preview.targetTimeframe}</div>
@@ -75,13 +83,17 @@
     />
   </div>
 
+  {#if preview.missingItems.length > 0}
+    <p class="hint">Safety screen not answered: {preview.missingItems.join(', ')}.</p>
+  {/if}
+
   <Field label="Notes" inputId="notes">
     <TextAreaInput
       id="notes"
       label="Notes"
       rows={3}
       placeholder="Free-text notes accompanying the referral…"
-      bind:value={d.notes}
+      bind:value={d.triage.notes}
     />
   </Field>
 </Fieldset>

@@ -2,7 +2,7 @@
   "engine": "front-end-with-html",
   "graderHint": "validateCertificate",
   "clock": "2026-09-03T12:00:00Z",
-  "note": "Three hand-authored personas for the ICVP (WHO 'yellow card') validator. validateCertificate(data) runs VAL001-VAL011 in a fixed order (VAL012, language, is not enforced in the static form) and returns { overallValid, firedRules }; overallValid is true only when no fired rule has severity 'error' (VAL004/008/009/010/011 are 'warning', the rest are 'error'). VAL001 ('vaccination date in the future') reads the real wall clock, so the oracle's frozen clock (2026-09-03T12:00:00Z, pinned explicitly here via the top-level 'clock' key) makes every date in these personas evaluated against that fixed 'today'. VAL003/VAL004/VAL008/VAL009 are gated on entryDisease === 'yellow-fever' and never fire for any other disease (persona 2 uses cholera specifically to isolate VAL002 and VAL010 from the yellow-fever-only checks). VAL002 (validity start before vaccination date) and VAL003 (yellow-fever validity start must be exactly vaccination date + 10 days) are independent checks - a state can fail one, both, or neither. addDays operates in UTC calendar days. Regenerate 'expected' with: bin/test-personas international-certificate-of-vaccination-or-prophylaxis --update",
+  "note": "Personas for the ICVP validator. validateCertificate(data) applies the rules in spec/index.md section 3 in code order. The oracle's clock is frozen at 2026-09-03T12:00:00Z because VAL001 compares the vaccination date with today. Regenerate 'expected' with bin/test-personas international-certificate-of-vaccination-or-prophylaxis --update, after working the answer out by hand.",
   "personas": [
     {
       "name": "Correctly completed yellow fever certificate",
@@ -13,7 +13,7 @@
         "whoDesignationReference": "WHO-YF-GBR-0442",
         "uniformStamp": "yes",
         "clinicianName": "Dr Farah Iqbal",
-        "clinicianProfessionalStatus": "Registered Nurse (Travel Health)",
+        "clinicianProfessionalStatus": "RN",
         "clinicianRegistrationBody": "NMC",
         "clinicianRegistrationNumber": "19X4482E",
         "patientGivenNames": "Owen",
@@ -38,11 +38,11 @@
         "entryVaccinationDate": "2026-06-01",
         "entryVaccinationTime": "10:15",
         "entryRoute": "subcutaneous",
-        "entryAnatomicalSite": "left upper arm",
-        "entryDoseAmountValue": "0.5",
+        "entryAnatomicalSite": "left-deltoid",
+        "entryDoseAmountValue": 0.5,
         "entryDoseAmountUnit": "mL",
         "entryClinicianSignature": "signed",
-        "entryClinicianProfessionalStatus": "Registered Nurse (Travel Health)",
+        "entryClinicianProfessionalStatus": "RN",
         "entryValidityStartsOn": "2026-06-11",
         "entryValidityEndsOn": "",
         "entryValidityIsLifetime": "yes",
@@ -54,25 +54,29 @@
       },
       "expected": {
         "overallValid": true,
+        "validityStatus": "valid",
+        "validFrom": "2026-06-11",
+        "validUntil": "lifetime",
+        "missingItems": [],
         "firedRules": []
       }
     },
     {
       "name": "Cholera certificate with an inconsistent validity date and a pregnancy declaration",
-      "description": "Non-critical edge case built to isolate the disease-agnostic checks from the yellow-fever-only ones. entryDisease 'cholera' (not yellow-fever), so VAL003/VAL004/VAL008/VAL009 cannot fire regardless of the dates. entryValidityStartsOn (2026-06-25) is set BEFORE entryVaccinationDate (2026-07-01), firing VAL002 (error). declaredPregnancy 'yes' fires VAL010 (warning) independently of the disease. Manufacturer, batch, clinician status, and centre stamp are all present, so VAL005-VAL007 do not fire. Expect firedRules [VAL002 (error), VAL010 (warning)] in that order, overallValid false (VAL002 is an error).",
+      "description": "Non-critical edge case built to isolate the disease-agnostic checks from the yellow-fever-only ones. entryDisease 'cholera' (not yellow-fever), so VAL003/VAL004/VAL008/VAL009 cannot fire regardless of the dates. entryValidityStartsOn (2026-06-25) is set BEFORE entryVaccinationDate (2026-07-01), firing VAL002 (error). declaredPregnancy 'yes' fires VAL010 (warning) independently of the disease. Manufacturer, batch, clinician status, and centre stamp are all present, so VAL005-VAL007 do not fire. Expect firedRules [VAL002 (error), VAL010 (warning)] in that order, overallValid false (VAL002 is an error). The entry has an end date, so VAL013 does not fire.",
       "state": {
         "centreName": "Riverside Travel Health Clinic",
         "centreCountryAlpha3": "GBR",
         "whoDesignationReference": "WHO-YF-GBR-0442",
         "uniformStamp": "yes",
         "clinicianName": "Dr Farah Iqbal",
-        "clinicianProfessionalStatus": "Registered Nurse (Travel Health)",
+        "clinicianProfessionalStatus": "RN",
         "clinicianRegistrationBody": "NMC",
         "clinicianRegistrationNumber": "19X4482E",
         "patientGivenNames": "Marisol",
         "patientSurname": "Dominguez",
         "patientBirthDate": "1985-03-14",
-        "patientSex": "male",
+        "patientSex": "female",
         "patientNationalityAlpha3": "GBR",
         "patientTravelDocumentKind": "passport",
         "patientTravelDocumentNumber": "552019284",
@@ -90,12 +94,12 @@
         "entryBatchNumber": "YF20260512A",
         "entryVaccinationDate": "2026-07-01",
         "entryVaccinationTime": "10:15",
-        "entryRoute": "subcutaneous",
-        "entryAnatomicalSite": "left upper arm",
-        "entryDoseAmountValue": "0.5",
-        "entryDoseAmountUnit": "mL",
+        "entryRoute": "oral",
+        "entryAnatomicalSite": "oral",
+        "entryDoseAmountValue": null,
+        "entryDoseAmountUnit": "",
         "entryClinicianSignature": "signed",
-        "entryClinicianProfessionalStatus": "Registered Nurse (Travel Health)",
+        "entryClinicianProfessionalStatus": "RN",
         "entryValidityStartsOn": "2026-06-25",
         "entryValidityEndsOn": "2028-07-01",
         "entryValidityIsLifetime": "no",
@@ -107,6 +111,10 @@
       },
       "expected": {
         "overallValid": false,
+        "validityStatus": "invalid",
+        "validFrom": "2026-06-25",
+        "validUntil": "2028-07-01",
+        "missingItems": [],
         "firedRules": [
           {
             "code": "VAL002",
@@ -116,7 +124,7 @@
           {
             "code": "VAL010",
             "severity": "warning",
-            "message": "Vaccinee declared pregnancy/breastfeeding; yellow-fever vaccination is contraindicated."
+            "message": "Vaccinee declared pregnancy or breastfeeding; yellow-fever vaccination needs clinician confirmation."
           }
         ]
       }
@@ -130,7 +138,7 @@
         "whoDesignationReference": "WHO-YF-GBR-0442",
         "uniformStamp": "yes",
         "clinicianName": "Dr Farah Iqbal",
-        "clinicianProfessionalStatus": "Registered Nurse (Travel Health)",
+        "clinicianProfessionalStatus": "RN",
         "clinicianRegistrationBody": "NMC",
         "clinicianRegistrationNumber": "19X4482E",
         "patientGivenNames": "Harold",
@@ -155,8 +163,8 @@
         "entryVaccinationDate": "2026-09-10",
         "entryVaccinationTime": "10:15",
         "entryRoute": "subcutaneous",
-        "entryAnatomicalSite": "left upper arm",
-        "entryDoseAmountValue": "0.5",
+        "entryAnatomicalSite": "left-deltoid",
+        "entryDoseAmountValue": 0.5,
         "entryDoseAmountUnit": "mL",
         "entryClinicianSignature": "signed",
         "entryClinicianProfessionalStatus": "",
@@ -171,6 +179,10 @@
       },
       "expected": {
         "overallValid": false,
+        "validityStatus": "invalid",
+        "validFrom": "2026-09-05",
+        "validUntil": "lifetime",
+        "missingItems": [],
         "firedRules": [
           {
             "code": "VAL001",
@@ -190,7 +202,7 @@
           {
             "code": "VAL004",
             "severity": "warning",
-            "message": "Yellow-fever validity end overridden to lifetime per 2016 IHR amendment."
+            "message": "Yellow-fever validity is for the life of the person vaccinated (IHR Annex 7); it is not marked as lifetime."
           },
           {
             "code": "VAL005",
@@ -200,7 +212,7 @@
           {
             "code": "VAL006",
             "severity": "error",
-            "message": "Supervising clinician signature/professional status is required."
+            "message": "Supervising clinician professional status required; a stamp is not accepted in place of the signature."
           },
           {
             "code": "VAL007",
@@ -210,12 +222,138 @@
           {
             "code": "VAL009",
             "severity": "warning",
-            "message": "Vaccinee is older than 60 years; yellow-fever vaccination needs clinician review."
+            "message": "Vaccinee was aged 60 years or over; yellow-fever vaccination needs clinician confirmation."
           },
           {
             "code": "VAL011",
             "severity": "warning",
             "message": "Vaccinee declared immunosuppression; yellow-fever vaccination is contraindicated."
+          }
+        ]
+      }
+    },
+    {
+      "name": "published-ihr-annex-7-lifetime",
+      "description": "IHR Annex 7: a yellow-fever certificate is valid from 10 days after vaccination and, since 11 July 2016, for the life of the person vaccinated, including certificates already issued with a 10-year end date. Vaccinated 2015-03-01, valid from 2015-03-11, printed end 2025-03-10, checked on 2026-09-03. By hand: valid, until 'lifetime', with only the VAL004 warning.",
+      "state": {
+        "centreName": "Riverside Travel Health Clinic",
+        "centreCountryAlpha3": "GBR",
+        "whoDesignationReference": "WHO-YF-GBR-0442",
+        "uniformStamp": "yes",
+        "clinicianName": "Dr Farah Iqbal",
+        "clinicianProfessionalStatus": "RN",
+        "clinicianRegistrationBody": "NMC",
+        "clinicianRegistrationNumber": "19X4482E",
+        "patientGivenNames": "Owen",
+        "patientSurname": "Bracewell",
+        "patientBirthDate": "1990-06-01",
+        "patientSex": "male",
+        "patientNationalityAlpha3": "GBR",
+        "patientTravelDocumentKind": "passport",
+        "patientTravelDocumentNumber": "552019284",
+        "patientSignature": "signed",
+        "consentedToDataSharing": "yes",
+        "declaredPregnancy": "no",
+        "declaredBreastfeeding": "no",
+        "declaredImmunosuppression": "no",
+        "destinationCountriesAlpha3": "GHA",
+        "plannedArrivalDate": "2026-07-20",
+        "purposeOfTravel": "tourism",
+        "entryDisease": "yellow-fever",
+        "entryVaccineName": "Stamaril",
+        "entryManufacturer": "Sanofi Pasteur",
+        "entryBatchNumber": "YF20260512A",
+        "entryVaccinationDate": "2015-03-01",
+        "entryVaccinationTime": "10:15",
+        "entryRoute": "subcutaneous",
+        "entryAnatomicalSite": "left-deltoid",
+        "entryDoseAmountValue": 0.5,
+        "entryDoseAmountUnit": "mL",
+        "entryClinicianSignature": "signed",
+        "entryClinicianProfessionalStatus": "RN",
+        "entryValidityStartsOn": "2015-03-11",
+        "entryValidityEndsOn": "2025-03-10",
+        "entryValidityIsLifetime": "",
+        "entryCentreStampApplied": "yes",
+        "entryCentreStampImage": "stamp.png",
+        "medicalWaiver": "no",
+        "medicalWaiverReason": "",
+        "electronicSignature": "F. Iqbal RN"
+      },
+      "expected": {
+        "overallValid": true,
+        "validityStatus": "valid",
+        "validFrom": "2015-03-11",
+        "validUntil": "lifetime",
+        "missingItems": [],
+        "firedRules": [
+          {
+            "code": "VAL004",
+            "severity": "warning",
+            "message": "Yellow-fever validity is for the life of the person vaccinated (IHR Annex 7); it is not marked as lifetime."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-no-clinician-signature",
+      "description": "The first persona without the supervising clinician's signature; the professional status is filled in. By hand: VAL006 (error) alone, so the certificate is incomplete and not valid.",
+      "state": {
+        "centreName": "Riverside Travel Health Clinic",
+        "centreCountryAlpha3": "GBR",
+        "whoDesignationReference": "WHO-YF-GBR-0442",
+        "uniformStamp": "yes",
+        "clinicianName": "Dr Farah Iqbal",
+        "clinicianProfessionalStatus": "RN",
+        "clinicianRegistrationBody": "NMC",
+        "clinicianRegistrationNumber": "19X4482E",
+        "patientGivenNames": "Owen",
+        "patientSurname": "Bracewell",
+        "patientBirthDate": "1990-06-01",
+        "patientSex": "male",
+        "patientNationalityAlpha3": "GBR",
+        "patientTravelDocumentKind": "passport",
+        "patientTravelDocumentNumber": "552019284",
+        "patientSignature": "signed",
+        "consentedToDataSharing": "yes",
+        "declaredPregnancy": "no",
+        "declaredBreastfeeding": "no",
+        "declaredImmunosuppression": "no",
+        "destinationCountriesAlpha3": "GHA",
+        "plannedArrivalDate": "2026-07-20",
+        "purposeOfTravel": "tourism",
+        "entryDisease": "yellow-fever",
+        "entryVaccineName": "Stamaril",
+        "entryManufacturer": "Sanofi Pasteur",
+        "entryBatchNumber": "YF20260512A",
+        "entryVaccinationDate": "2026-06-01",
+        "entryVaccinationTime": "10:15",
+        "entryRoute": "subcutaneous",
+        "entryAnatomicalSite": "left-deltoid",
+        "entryDoseAmountValue": 0.5,
+        "entryDoseAmountUnit": "mL",
+        "entryClinicianSignature": "",
+        "entryClinicianProfessionalStatus": "RN",
+        "entryValidityStartsOn": "2026-06-11",
+        "entryValidityEndsOn": "",
+        "entryValidityIsLifetime": "yes",
+        "entryCentreStampApplied": "yes",
+        "entryCentreStampImage": "stamp.png",
+        "medicalWaiver": "no",
+        "medicalWaiverReason": "",
+        "electronicSignature": "F. Iqbal RN"
+      },
+      "expected": {
+        "overallValid": false,
+        "validityStatus": "incomplete",
+        "validFrom": "2026-06-11",
+        "validUntil": "lifetime",
+        "missingItems": [],
+        "firedRules": [
+          {
+            "code": "VAL006",
+            "severity": "error",
+            "message": "Supervising clinician handwritten signature required; a stamp is not accepted in place of the signature."
           }
         ]
       }

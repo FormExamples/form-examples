@@ -13,7 +13,7 @@ import { maxStatus } from './types.js';
 //   TSH         0.4 - 4.0   mIU/L
 //   FT4         9   - 25    pmol/L
 //   FT3         3.5 - 6.5   pmol/L
-//   Cortisol AM 140 - 700   nmol/L (peak)
+//   Cortisol AM >300 insufficiency unlikely, 150 - 300 uncertain, <150 suspected (nmol/L)
 //   ACTH        2   - 11    pmol/L
 //   HbA1c       <42 normal, 42-47 prediabetes, >=48 diabetes (mmol/mol)
 //   Fasting glc <5.6 normal, 5.6-6.9 IFG, >=7.0 diabetes (mmol/L)
@@ -45,19 +45,29 @@ const axisRules = [
       let status = '';
       const t = d.thyroidAxis;
 
+      // One TSH result cannot show overt disease: that needs FT4 (or FT3) as well.
       if (t.tsh !== null) {
-        if (t.tsh > 10) {
-          findings.push(`TSH ${t.tsh} mIU/L — overt hypothyroidism range.`);
+        const ft4Low = t.ft4 !== null && t.ft4 < 9;
+        const thyroxineHigh = (t.ft4 !== null && t.ft4 > 25) || (t.ft3 !== null && t.ft3 > 6.5);
+        if (t.tsh > 10 && ft4Low) {
+          findings.push(`TSH ${t.tsh} mIU/L with low FT4 — overt hypothyroidism.`);
           status = maxStatus(status, 'severe');
+        } else if (t.tsh > 10) {
+          findings.push(
+            t.ft4 === null
+              ? `TSH ${t.tsh} mIU/L — markedly raised; FT4 is needed to tell overt from subclinical hypothyroidism.`
+              : `TSH ${t.tsh} mIU/L with FT4 not low — subclinical hypothyroidism range.`
+          );
+          status = maxStatus(status, 'subclinical');
         } else if (t.tsh > 4.0) {
           findings.push(`TSH ${t.tsh} mIU/L — elevated.`);
-          status = maxStatus(status, 'mild');
-        } else if (t.tsh < 0.1) {
-          findings.push(`TSH ${t.tsh} mIU/L — markedly suppressed (overt hyperthyroidism range).`);
+          status = maxStatus(status, 'subclinical');
+        } else if (t.tsh < 0.1 && thyroxineHigh) {
+          findings.push(`TSH ${t.tsh} mIU/L with raised FT4 or FT3 — overt hyperthyroidism.`);
           status = maxStatus(status, 'severe');
         } else if (t.tsh < 0.4) {
           findings.push(`TSH ${t.tsh} mIU/L — suppressed.`);
-          status = maxStatus(status, 'mild');
+          status = maxStatus(status, 'subclinical');
         }
       }
 
@@ -100,10 +110,7 @@ const axisRules = [
         findings.push('Coexisting thyroid-related symptoms.');
       }
 
-      if (!status) {
-        status = anyAnswered(t) ? 'normal' : '';
-      }
-      return { status, findings };
+      return settle(status, findings, { TSH: t.tsh });
     }
   },
   {
@@ -116,12 +123,12 @@ const axisRules = [
       const a = d.adrenalAxis;
 
       if (a.morningCortisol !== null) {
-        if (a.morningCortisol < 100) {
+        if (a.morningCortisol < 150) {
           findings.push(`Morning cortisol ${a.morningCortisol} nmol/L — adrenal insufficiency suspected.`);
           status = maxStatus(status, 'severe');
-        } else if (a.morningCortisol < 140) {
-          findings.push(`Morning cortisol ${a.morningCortisol} nmol/L — borderline, dynamic testing required.`);
-          status = maxStatus(status, 'moderate');
+        } else if (a.morningCortisol <= 300) {
+          findings.push(`Morning cortisol ${a.morningCortisol} nmol/L — uncertain (150 to 300); repeat the test.`);
+          status = maxStatus(status, 'subclinical');
         } else if (a.morningCortisol > 700) {
           findings.push(`Morning cortisol ${a.morningCortisol} nmol/L — elevated.`);
           status = maxStatus(status, 'mild');
@@ -149,8 +156,7 @@ const axisRules = [
         status = maxStatus(status, 'mild');
       }
 
-      if (!status) status = anyAnswered(a) ? 'normal' : '';
-      return { status, findings };
+      return settle(status, findings, { 'morning cortisol': a.morningCortisol });
     }
   },
   {
@@ -206,8 +212,9 @@ const axisRules = [
         status = 'mild';
       }
 
-      if (!status) status = anyAnswered(g) ? 'normal' : '';
-      return { status, findings };
+      return settle(status, findings, {
+        'HbA1c or fasting glucose': g.hba1c ?? g.fastingGlucose
+      });
     }
   },
   {
@@ -252,8 +259,14 @@ const axisRules = [
         status = maxStatus(status, 'mild');
       }
 
-      if (!status) status = anyAnswered(r) ? 'normal' : '';
-      return { status, findings };
+      return settle(status, findings, {
+        ...(d.demographics.sex === 'male'
+          ? {}
+          : { 'menstrual irregularity': r.menstrualIrregularity }),
+        infertility: r.infertility,
+        'libido change': r.libidoChange,
+        galactorrhoea: r.galactorrhoea
+      });
     }
   },
   {
@@ -298,8 +311,10 @@ const axisRules = [
         status = maxStatus(status, 'moderate');
       }
 
-      if (!status) status = anyAnswered(p) ? 'normal' : '';
-      return { status, findings };
+      return settle(status, findings, {
+        prolactin: p.prolactin,
+        'visual disturbance': p.visualDisturbance
+      });
     }
   },
   {
@@ -350,19 +365,22 @@ const axisRules = [
         status = maxStatus(status, 'mild');
       }
 
-      if (!status) status = anyAnswered(b) ? 'normal' : '';
-      return { status, findings };
+      return settle(status, findings, { 'corrected calcium': b.calciumCorrected });
     }
   }
 ];
 
-/** True if any field on a (flat) section object has a non-empty / non-null value. */
-function anyAnswered(section) {
-  for (const k of Object.keys(section)) {
-    const v = section[k];
-    if (v !== null && v !== undefined && v !== '') return true;
-  }
-  return false;
+/**
+ * Close an axis that has no abnormal finding. It is normal only when its key items
+ * are recorded; otherwise it stays ungraded, with a finding that says why.
+ */
+function settle(status, findings, keyItems) {
+  if (status) return { status, findings };
+  const values = Object.values(keyItems);
+  const isBlank = (v) => v === null || v === undefined || v === '';
+  if (values.every((v) => !isBlank(v))) return { status: 'normal', findings };
+  const missing = Object.keys(keyItems).filter((k) => isBlank(keyItems[k]));
+  return { status: '', findings: [`Not graded: ${missing.join(', ')} not recorded.`] };
 }
 
-export { axisRules, anyAnswered };
+export { axisRules };

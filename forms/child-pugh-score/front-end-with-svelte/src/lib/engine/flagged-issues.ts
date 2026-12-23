@@ -23,7 +23,8 @@ export function detectFlaggedIssues(_data: AssessmentData, grade: GradingResult)
 
   const {
     childPughClass,
-    childPughScore,
+    minimumScore,
+    provisional,
     coagulationPoint,
     ascitesPoint,
     encephalopathyPoint,
@@ -31,12 +32,12 @@ export function detectFlaggedIssues(_data: AssessmentData, grade: GradingResult)
   } = grade;
 
   // ─── Decompensated cirrhosis (HIGH) ─────────────────────────
-  if (childPughClass === 'C' && complete) {
+  if (childPughClass === 'C') {
     flags.push({
       id: 'F-CLASS-C-DECOMPENSATED-001',
       category: 'class-c-decompensated',
       priority: 'high',
-      description: `Child-Pugh Class C (score ${childPughScore}) — decompensated cirrhosis with poor prognosis (~45% one-year survival).`,
+      description: `Child-Pugh Class C (score ${provisional ? 'at least ' : ''}${minimumScore}) — decompensated cirrhosis with poor prognosis (~45% one-year survival).`,
       suggestedAction:
         'Review goals of care, optimise management of decompensation, and involve the hepatology team.'
     });
@@ -54,7 +55,7 @@ export function detectFlaggedIssues(_data: AssessmentData, grade: GradingResult)
   }
 
   // ─── Surgical risk (HIGH for C, MEDIUM for B) ────────────────
-  if (childPughClass === 'C' && complete) {
+  if (childPughClass === 'C') {
     flags.push({
       id: 'F-HIGH-SURGICAL-RISK-001',
       category: 'high-surgical-risk',
@@ -64,13 +65,14 @@ export function detectFlaggedIssues(_data: AssessmentData, grade: GradingResult)
       suggestedAction:
         'Avoid elective surgery; if surgery is unavoidable, involve senior anaesthetic and hepatology teams and counsel on risk.'
     });
-  } else if (childPughClass === 'B' && complete) {
+  } else if (childPughClass === 'B') {
     flags.push({
       id: 'F-MODERATE-SURGICAL-RISK-001',
       category: 'high-surgical-risk',
       priority: 'medium',
-      description:
-        'Moderate peri-operative mortality (~30%) — elective surgery carries raised risk in Class B.',
+      description: provisional
+        ? 'At least moderate peri-operative mortality (~30% in Class B) — the answers so far already reach Class B.'
+        : 'Moderate peri-operative mortality (~30%) — elective surgery carries raised risk in Class B.',
       suggestedAction:
         'Optimise before elective surgery, involve anaesthetics early, and discuss risk with the patient.'
     });
@@ -124,7 +126,11 @@ export function detectFlaggedIssues(_data: AssessmentData, grade: GradingResult)
       id: 'F-INCOMPLETE-ASSESSMENT-001',
       category: 'incomplete-assessment',
       priority: 'low',
-      description: `Missing parameter input(s): ${missing.join(', ')} — the score and class are provisional.`,
+      description: `Missing parameter input(s): ${missing.join(', ')} — ${
+        childPughClass === ''
+          ? 'the score and class are withheld'
+          : 'the score and class are provisional'
+      }.`,
       suggestedAction:
         'Record the missing parameter(s) and re-score; a Child-Pugh total is only valid once all five parameters are answered.'
     });

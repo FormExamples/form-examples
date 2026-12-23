@@ -47,7 +47,8 @@ A **critical finding** (obstructing or suspicious mass, perforation)
 **auto-escalates** Axis D to *critical-alert* and raises the
 `critical-result-alert` flag regardless of the other axes — typically an urgent
 MDT / colorectal-surgical referral. Choose the least-urgent band only when no
-rule fires.
+rule fires
+and the report is complete ([rule](spec/index.md)).
 
 ## Conventions
 

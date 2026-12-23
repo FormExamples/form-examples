@@ -1,5 +1,5 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
-import { RECOMMENDATION_LABELS, URGENCY_LABELS } from '#lib/engine/grader.js';
+import { recommendationDisplay, urgencyDisplay } from '#lib/engine/grader.js';
 import type { GradingResult, HerniaDiagnosticEvaluation } from '#lib/engine/types.js';
 import { titleCase } from '#lib/engine/utils.js';
 
@@ -67,8 +67,8 @@ export function buildPdfDocument(
   if (result.finalUrgency !== result.computedUrgency) {
     content.push({
       text:
-        `Clinician override. Computed urgency was ${URGENCY_LABELS[result.computedUrgency]}; ` +
-        `the clinician recorded ${URGENCY_LABELS[result.finalUrgency]}. ` +
+        `Clinician override. Computed urgency was ${urgencyDisplay(result, result.computedUrgency)}; ` +
+        `the clinician recorded ${urgencyDisplay(result, result.finalUrgency)}. ` +
         `Reason: ${result.overrideReason || 'not stated'}. ` +
         'Safety flags below are unaffected by the override.',
       fontSize: 9,
@@ -85,7 +85,7 @@ export function buildPdfDocument(
         body: [
           [
             {
-              text: `${URGENCY_LABELS[result.finalUrgency]} — ${RECOMMENDATION_LABELS[result.recommendation] ?? result.recommendation}`,
+              text: `${urgencyDisplay(result, result.finalUrgency)} — ${recommendationDisplay(result.recommendation)}`,
               alignment: 'center',
               bold: true,
               fontSize: 13,
@@ -105,9 +105,9 @@ export function buildPdfDocument(
         widths: ['*', '*'],
         body: [
           ['Hernia type', titleCase(result.herniaType) || '—'],
-          ['EHS subtype', titleCase(result.herniaSubtype) || '—'],
-          ['EHS classification', result.ehsClassification || '—'],
-          ['EHS size grade', result.ehsSizeGrade || '—'],
+          ['Subtype', titleCase(result.herniaSubtype) || '—'],
+          ['Classification', result.ehsClassification || '—'],
+          ['Size grade', result.ehsSizeGrade || '—'],
           ['Reducibility status', titleCase(result.reducibilityStatus) || '—']
         ]
       },
@@ -220,7 +220,7 @@ export function buildPdfDocument(
       bold: true
     },
     footer: (currentPage: number, pageCount: number) => ({
-      text: `Page ${currentPage} of ${pageCount} | Generated ${new Date(generatedAt).toLocaleString()} | European Hernia Society classification`,
+      text: `Page ${currentPage} of ${pageCount} | Generated ${new Date(generatedAt).toLocaleString()}`,
       alignment: 'center',
       margin: [0, 20, 0, 0],
       fontSize: 8,

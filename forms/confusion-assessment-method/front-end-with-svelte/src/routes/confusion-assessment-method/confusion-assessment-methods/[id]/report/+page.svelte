@@ -75,7 +75,12 @@
           {
             n: 4,
             label: 'Feature 4 — altered level of consciousness',
-            recorded: featureStateLabel(data.feature4.alteredConsciousness),
+            recorded: [
+              featureStateLabel(data.feature4.alteredConsciousness),
+              consciousnessLevelLabel(data.feature4.consciousnessLevel)
+            ]
+              .filter(Boolean)
+              .join('; '),
             positive: result.feature4Positive
           }
         ]
@@ -117,7 +122,7 @@
       <div class="mt-2 text-sm font-semibold">
         {result.positiveFeatures.length
           ? `Positive features: ${result.positiveFeatures.join(', ')}`
-          : 'No positive features'}
+          : 'No positive features recorded'}
       </div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
@@ -132,6 +137,11 @@
           This assessment is <strong>unable to be completed</strong>: the CAM-ICU patient is
           unrousable (RASS {data.feature4.rassScore}). The diagnostic algorithm was not evaluated.
           Provide supportive care and re-assess when arousal improves.
+        </p>
+      {:else if result.deliriumPresent === null}
+        <p class="text-sm text-base-content/80">
+          This assessment is <strong>incomplete</strong>: a feature the CAM algorithm needs is not
+          recorded, so delirium can be neither confirmed nor ruled out. Record the missing features.
         </p>
       {:else if result.deliriumPresent}
         <p class="text-sm text-base-content/80">

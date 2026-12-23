@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { gradeOttawaKnee } from '#lib/engine/ottawa-knee-grader.js';
-  import { criterionColor } from '#lib/engine/utils.js';
+  import { criterionColor, criterionStateLabel } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup } from '@lilydesignsystem/svelte-headless';
@@ -72,7 +72,7 @@
         grade.isolatedPatellarCriterion
       )}"
     >
-      {grade.isolatedPatellarCriterion ? 'Present — X-ray indicated' : 'Absent'}
+      {criterionStateLabel(grade.isolatedPatellarCriterion)}
     </span>
   </Field>
 

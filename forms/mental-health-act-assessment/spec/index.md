@@ -111,7 +111,9 @@ the section and urgency.
 
 **Step 1 — recommended section class.** Map `recommendedSection` to the class
 enum: `2→section-2`, `3→section-3`, `4→section-4`, `5-2→section-5-2`,
-`5-4→section-5-4`, `136→section-136`, `none→none`.
+`5-4→section-5-4`, `136→section-136`, `none→none`. An unanswered section has no
+class (`''`): `none` is a recorded decision that no detaining section applies, so
+a blank must not read as one.
 
 **Step 2 — required signatories per section.**
 
@@ -143,7 +145,7 @@ completenessStatus = 'valid'      when recommendedSectionClass != 'none'
                                     AND all required criteria for that class are met with evidence
                    = 'valid'      when recommendedSectionClass == 'none'
                                     AND outcome is a resolved value (informal-admission / community / no-action)
-                   = 'incomplete' otherwise
+                   = 'incomplete' otherwise (always when recommendedSectionClass == '')
 ```
 
 **Step 5 — urgency class.**
@@ -152,8 +154,15 @@ completenessStatus = 'valid'      when recommendedSectionClass != 'none'
 urgencyClass = 'emergency' when recommendedSectionClass in {section-4, section-5-2, section-5-4, section-136}
                             OR riskImminence == 'imminent'
              = 'urgent'    when recommendedSectionClass in {section-2, section-3}
+             = ''          when recommendedSection or riskImminence is unanswered
              = 'routine'   otherwise
 ```
+
+`routine` is the reassuring class, so it needs both answers (see
+[`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md)); until
+then it is withheld and shown as "Incomplete". An `urgent` class with
+`riskImminence` unanswered could still be an emergency: it is shown with
+`provisional: true`, as "At least urgent".
 
 Statutory time limits are checked for the flags in §5 (e.g. for s2/s3 the two
 medical examinations must be within **5 days** of each other; the application
@@ -185,6 +194,10 @@ Emitted independently of the completeness status, each with a priority:
   patient (Code of Practice recommends one should be, where practicable).
 - **No bed identified** (medium) — a detaining section is recommended but
   `bedIdentified` is `no`.
+- **Section or imminence not recorded** (medium, `F-INCOMPLETE-002`) — names
+  which of `recommendedSection` and `riskImminence` is unanswered.
+  `riskImminence` is not needed for s4, s5(2), s5(4) and s136, which are an
+  emergency already.
 - **Incomplete documentation** (low) — any required signatory or evidence field
   is empty; the assessment cannot yet be classified `valid`.
 
@@ -201,8 +214,9 @@ and time fields default to `null`.
   completenessStatus: 'valid' | 'incomplete';
   recommendedSectionClass:
     'section-2' | 'section-3' | 'section-4'
-    | 'section-5-2' | 'section-5-4' | 'section-136' | 'none';
-  urgencyClass: 'routine' | 'urgent' | 'emergency';
+    | 'section-5-2' | 'section-5-4' | 'section-136' | 'none' | '';
+  urgencyClass: 'routine' | 'urgent' | 'emergency' | '';
+  provisional: boolean;                     // the urgency could still rise
   requiredSignatories: RequiredSignatory[]; // present/absent per role
   criteriaSummary: CriterionResult[];       // met/not-met/not-applicable per criterion
   flaggedIssues: FlaggedIssue[];

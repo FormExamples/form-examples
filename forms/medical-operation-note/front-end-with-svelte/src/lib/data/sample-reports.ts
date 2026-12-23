@@ -2,7 +2,8 @@ import type {
   OperationNote,
   CompositeRisk,
   ClavienDindoGrade,
-  BloodLossBand
+  BloodLossBand,
+  YesNo
 } from '#lib/engine/types.js';
 import { calculateOperationGrade } from '#lib/engine/composite-grader.js';
 import { createDefaultOperationNote } from '#lib/state.svelte.js';
@@ -23,33 +24,51 @@ export interface DashboardRow {
   surgeon: string;
   procedure: string;
   urgency: string;
-  compositeRisk: CompositeRisk;
-  clavienDindoGrade: ClavienDindoGrade;
-  bloodLossBand: BloodLossBand;
+  /** '' when questions that can raise the risk are unanswered. */
+  compositeRisk: CompositeRisk | '';
+  clavienDindoGrade: ClavienDindoGrade | '';
+  bloodLossBand: BloodLossBand | '';
   estimatedBloodLossMl: number | null;
-  countsAgreed: boolean;
+  countsAgreed: YesNo;
   neverEventFlagged: boolean;
   recoveryDestination: string;
   flagCount: number;
   signed: boolean;
 }
 
-/** Lead surgeon name from the team list, or em-dash. */
+/** Lead surgeon name, or em-dash. */
 function leadSurgeon(d: OperationNote): string {
-  const lead = d.team.find((m) => m.role === 'lead-surgeon') ?? d.team[0];
-  return lead?.name || '—';
+  return d.team.leadSurgeonName || '—';
+}
+
+/** Uneventful answers to every scored question; each sample then changes some. */
+function answerScoredQuestions(d: OperationNote): void {
+  Object.assign(d.anaesthesia, { anaestheticEvent: 'none' });
+  Object.assign(d.safety, {
+    transfusionPrbcUnits: 0,
+    massiveHaemorrhageProtocolActivated: 'no',
+    intraOpComplication: 'no',
+    neverEventFlagged: 'no',
+    retainedItemSuspected: 'no',
+    conversionToOpen: 'no',
+    intraOpArrest: 'no'
+  });
+  Object.assign(d.postOp, { preOpPlannedDestination: 'ward', recoveryDestination: 'ward' });
+  d.summary.asaPhysicalStatus = 2;
 }
 
 /** Routine: clean elective laparoscopic case, all counts agreed, low EBL. */
 function routine(): OperationNote {
   const d = createDefaultOperationNote();
+  answerScoredQuestions(d);
   d.operation = {
     ...d.operation,
     hospital: 'Royal United Hospital Bath',
     theatreNumber: 'OR-3',
     listType: 'elective',
-    knifeToSkinAt: '2026-06-10T09:15',
-    endOfSurgeryAt: '2026-06-10T10:05'
+    operationDate: '2026-06-10',
+    knifeToSkinTime: '09:15',
+    endOfSurgeryTime: '10:05'
   };
   d.patient = {
     ...d.patient,
@@ -59,27 +78,20 @@ function routine(): OperationNote {
     sex: 'male',
     nhsNumber: '943 476 5919'
   };
-  d.team = [
-    {
-      role: 'lead-surgeon',
-      name: 'Miss R Adeyemi',
-      registrationBody: 'GMC',
-      registrationNumber: '7012345'
-    }
-  ];
-  d.diagnosesAndProcedures = {
-    ...d.diagnosesAndProcedures,
+  d.team = { ...d.team, leadSurgeonName: 'Miss R Adeyemi', leadSurgeonGmc: '7012345' };
+  d.diagnoses = {
+    ...d.diagnoses,
     preOperativeDiagnosis: 'Symptomatic cholelithiasis',
     postOperativeDiagnosis: 'Symptomatic cholelithiasis',
-    plannedProcedures: 'Laparoscopic cholecystectomy',
-    performedProcedures: 'Laparoscopic cholecystectomy',
+    plannedProcedure: 'Laparoscopic cholecystectomy',
+    procedurePerformed: 'Laparoscopic cholecystectomy',
     opcs4Codes: 'J18.3',
     urgency: 'elective',
     laterality: 'na'
   };
   d.anaesthesia = { ...d.anaesthesia, type: 'ga', airway: 'ett' };
-  d.safetyCountsEbl = {
-    ...d.safetyCountsEbl,
+  d.safety = {
+    ...d.safety,
     swabCountFirst: 12,
     swabCountFinal: 12,
     swabCountAgreed: 'yes',
@@ -92,30 +104,32 @@ function routine(): OperationNote {
     estimatedBloodLossMl: 50,
     clavienDindoGrade: '0'
   };
-  d.postOperativePlan = {
-    ...d.postOperativePlan,
+  d.postOp = {
+    ...d.postOp,
     recoveryDestination: 'ward',
     whoSignOutCompleted: 'yes'
   };
-  d.signOff = {
-    ...d.signOff,
+  d.summary = {
+    ...d.summary,
     asaPhysicalStatus: 2,
-    electronicSignatureName: 'R Adeyemi',
+    electronicSignature: 'R Adeyemi',
     dictationTimestamp: '2026-06-10T10:20'
   };
   return d;
 }
 
-/** Complicated: conversion to open, moderate EBL, Clavien–Dindo II. */
+/** Complicated: Clavien–Dindo II and ASA III. */
 function complicated(): OperationNote {
   const d = createDefaultOperationNote();
+  answerScoredQuestions(d);
   d.operation = {
     ...d.operation,
     hospital: 'Manchester Royal Infirmary',
     theatreNumber: 'OR-7',
     listType: 'cepod',
-    knifeToSkinAt: '2026-06-12T14:00',
-    endOfSurgeryAt: '2026-06-12T16:30'
+    operationDate: '2026-06-12',
+    knifeToSkinTime: '14:00',
+    endOfSurgeryTime: '16:30'
   };
   d.patient = {
     ...d.patient,
@@ -125,27 +139,20 @@ function complicated(): OperationNote {
     sex: 'female',
     nhsNumber: '684 328 7411'
   };
-  d.team = [
-    {
-      role: 'lead-surgeon',
-      name: 'Mr A Khan',
-      registrationBody: 'GMC',
-      registrationNumber: '6534210'
-    }
-  ];
-  d.diagnosesAndProcedures = {
-    ...d.diagnosesAndProcedures,
+  d.team = { ...d.team, leadSurgeonName: 'Mr A Khan', leadSurgeonGmc: '6534210' };
+  d.diagnoses = {
+    ...d.diagnoses,
     preOperativeDiagnosis: 'Acute appendicitis',
     postOperativeDiagnosis: 'Perforated appendicitis with localised peritonitis',
-    plannedProcedures: 'Laparoscopic appendicectomy',
-    performedProcedures: 'Appendicectomy, converted to open',
+    plannedProcedure: 'Laparoscopic appendicectomy',
+    procedurePerformed: 'Laparoscopic appendicectomy and washout',
     opcs4Codes: 'H01.1',
     urgency: 'urgent',
     laterality: 'right'
   };
   d.anaesthesia = { ...d.anaesthesia, type: 'ga', airway: 'ett' };
-  d.safetyCountsEbl = {
-    ...d.safetyCountsEbl,
+  d.safety = {
+    ...d.safety,
     swabCountFirst: 18,
     swabCountFinal: 18,
     swabCountAgreed: 'yes',
@@ -157,18 +164,18 @@ function complicated(): OperationNote {
     instrumentCountAgreed: 'yes',
     estimatedBloodLossMl: 400,
     clavienDindoGrade: 'II',
-    complicationDescription: 'Post-op ileus requiring nasogastric decompression',
-    conversionToOpen: 'yes'
+    intraOpComplication: 'yes',
+    complicationDescription: 'Hypotension after induction treated with vasopressor'
   };
-  d.postOperativePlan = {
-    ...d.postOperativePlan,
+  d.postOp = {
+    ...d.postOp,
     recoveryDestination: 'ward',
     whoSignOutCompleted: 'yes'
   };
-  d.signOff = {
-    ...d.signOff,
+  d.summary = {
+    ...d.summary,
     asaPhysicalStatus: 3,
-    electronicSignatureName: 'A Khan',
+    electronicSignature: 'A Khan',
     dictationTimestamp: '2026-06-12T16:45'
   };
   return d;
@@ -177,13 +184,15 @@ function complicated(): OperationNote {
 /** High-risk: massive haemorrhage, ≥ 4 PRBC, ASA IV, unplanned ICU. */
 function highRisk(): OperationNote {
   const d = createDefaultOperationNote();
+  answerScoredQuestions(d);
   d.operation = {
     ...d.operation,
     hospital: "St George's Hospital London",
     theatreNumber: 'OR-1',
     listType: 'trauma',
-    knifeToSkinAt: '2026-06-15T02:10',
-    endOfSurgeryAt: '2026-06-15T06:40'
+    operationDate: '2026-06-15',
+    knifeToSkinTime: '02:10',
+    endOfSurgeryTime: '06:40'
   };
   d.patient = {
     ...d.patient,
@@ -193,32 +202,25 @@ function highRisk(): OperationNote {
     sex: 'female',
     nhsNumber: '500 264 7813'
   };
-  d.team = [
-    {
-      role: 'lead-surgeon',
-      name: 'Miss L Okonkwo',
-      registrationBody: 'GMC',
-      registrationNumber: '7188902'
-    }
-  ];
-  d.diagnosesAndProcedures = {
-    ...d.diagnosesAndProcedures,
+  d.team = { ...d.team, leadSurgeonName: 'Miss L Okonkwo', leadSurgeonGmc: '7188902' };
+  d.diagnoses = {
+    ...d.diagnoses,
     preOperativeDiagnosis: 'Ruptured abdominal aortic aneurysm',
     postOperativeDiagnosis: 'Ruptured abdominal aortic aneurysm',
-    plannedProcedures: 'Open AAA repair',
-    performedProcedures: 'Open repair of ruptured abdominal aortic aneurysm with tube graft',
+    plannedProcedure: 'Open AAA repair',
+    procedurePerformed: 'Open repair of ruptured abdominal aortic aneurysm with tube graft',
     opcs4Codes: 'L19.4',
     urgency: 'immediate',
     laterality: 'midline'
   };
   d.anaesthesia = { ...d.anaesthesia, type: 'ga', airway: 'ett', bloodMl: 2000 };
-  d.materialsImplants = {
-    ...d.materialsImplants,
-    vascularGrafts: 'Dacron tube graft 20 mm',
+  d.materials = {
+    ...d.materials,
+    vascularGraft: 'yes',
     registrySubmitted: 'no'
   };
-  d.safetyCountsEbl = {
-    ...d.safetyCountsEbl,
+  d.safety = {
+    ...d.safety,
     swabCountFirst: 40,
     swabCountFinal: 40,
     swabCountAgreed: 'yes',
@@ -229,22 +231,22 @@ function highRisk(): OperationNote {
     instrumentCountFinal: 60,
     instrumentCountAgreed: 'yes',
     estimatedBloodLossMl: 2800,
-    prbcUnits: 6,
-    ffpUnits: 4,
-    plateletsUnits: 1,
+    transfusionPrbcUnits: 6,
+    transfusionFfpUnits: 4,
+    transfusionPlateletsUnits: 1,
     massiveHaemorrhageProtocolActivated: 'yes',
     clavienDindoGrade: 'II'
   };
-  d.postOperativePlan = {
-    ...d.postOperativePlan,
+  d.postOp = {
+    ...d.postOp,
     recoveryDestination: 'icu',
-    unplannedEscalation: 'yes',
+    preOpPlannedDestination: 'ward',
     whoSignOutCompleted: 'yes'
   };
-  d.signOff = {
-    ...d.signOff,
+  d.summary = {
+    ...d.summary,
     asaPhysicalStatus: 4,
-    electronicSignatureName: 'L Okonkwo',
+    electronicSignature: 'L Okonkwo',
     dictationTimestamp: '2026-06-15T07:00'
   };
   return d;
@@ -253,13 +255,15 @@ function highRisk(): OperationNote {
 /** Critical: retained foreign body never-event, count discrepancy, arrest. */
 function critical(): OperationNote {
   const d = createDefaultOperationNote();
+  answerScoredQuestions(d);
   d.operation = {
     ...d.operation,
     hospital: 'Leeds General Infirmary',
     theatreNumber: 'OR-5',
     listType: 'cepod',
-    knifeToSkinAt: '2026-06-18T20:30',
-    endOfSurgeryAt: '2026-06-19T00:15'
+    operationDate: '2026-06-18',
+    knifeToSkinTime: '20:30',
+    endOfSurgeryTime: '00:15'
   };
   d.patient = {
     ...d.patient,
@@ -269,27 +273,25 @@ function critical(): OperationNote {
     sex: 'male',
     nhsNumber: '485 777 3456'
   };
-  d.team = [
-    {
-      role: 'lead-surgeon',
-      name: 'Mr P Sharma',
-      registrationBody: 'GMC',
-      registrationNumber: '6901233'
-    }
-  ];
-  d.diagnosesAndProcedures = {
-    ...d.diagnosesAndProcedures,
+  d.team = { ...d.team, leadSurgeonName: 'Mr P Sharma', leadSurgeonGmc: '6901233' };
+  d.diagnoses = {
+    ...d.diagnoses,
     preOperativeDiagnosis: 'Generalised faecal peritonitis',
     postOperativeDiagnosis: 'Perforated sigmoid diverticulitis',
-    plannedProcedures: 'Hartmann procedure',
-    performedProcedures: 'Hartmann procedure with end colostomy',
+    plannedProcedure: 'Hartmann procedure',
+    procedurePerformed: 'Hartmann procedure with end colostomy',
     opcs4Codes: 'H33.5',
     urgency: 'immediate',
     laterality: 'na'
   };
-  d.anaesthesia = { ...d.anaesthesia, type: 'ga', airway: 'ett', events: 'failed-intubation' };
-  d.safetyCountsEbl = {
-    ...d.safetyCountsEbl,
+  d.anaesthesia = {
+    ...d.anaesthesia,
+    type: 'ga',
+    airway: 'ett',
+    anaestheticEvent: 'failed-intubation'
+  };
+  d.safety = {
+    ...d.safety,
     swabCountFirst: 25,
     swabCountFinal: 24,
     swabCountAgreed: 'no',
@@ -301,23 +303,23 @@ function critical(): OperationNote {
     instrumentCountAgreed: 'yes',
     countDiscrepancyResolution: 'X-ray pending',
     estimatedBloodLossMl: 1200,
-    prbcUnits: 2,
+    transfusionPrbcUnits: 2,
     clavienDindoGrade: 'IVa',
+    intraOpComplication: 'yes',
     complicationDescription: 'Intra-operative cardiac arrest, ROSC after 4 minutes',
-    retainedForeignBody: 'yes',
-    intraOperativeArrest: 'yes'
+    retainedItemSuspected: 'yes',
+    intraOpArrest: 'yes'
   };
-  d.postOperativePlan = {
-    ...d.postOperativePlan,
+  d.postOp = {
+    ...d.postOp,
     recoveryDestination: 'icu',
-    unplannedEscalation: 'yes',
+    preOpPlannedDestination: 'ward',
     whoSignOutCompleted: 'no'
   };
-  d.signOff = {
-    ...d.signOff,
+  d.summary = {
+    ...d.summary,
     asaPhysicalStatus: 5,
-    documentationGap: 'yes',
-    electronicSignatureName: ''
+    electronicSignature: ''
   };
   return d;
 }
@@ -354,18 +356,18 @@ export const sampleOperationNoteRows: DashboardRow[] = sampleOperationNotes.map(
     patientName: s.patientName,
     hospital: d.operation.hospital,
     surgeon: leadSurgeon(d),
-    procedure: `${d.diagnosesAndProcedures.performedProcedures}${d.diagnosesAndProcedures.opcs4Codes ? ` (${d.diagnosesAndProcedures.opcs4Codes})` : ''}`,
-    urgency: d.diagnosesAndProcedures.urgency,
-    compositeRisk: g.finalRisk,
+    procedure: `${d.diagnoses.procedurePerformed}${d.diagnoses.opcs4Codes ? ` (${d.diagnoses.opcs4Codes})` : ''}`,
+    urgency: d.diagnoses.urgency,
+    compositeRisk: g.compositeRisk,
     clavienDindoGrade: g.clavienDindoGrade,
     bloodLossBand: g.bloodLossBand,
-    estimatedBloodLossMl: d.safetyCountsEbl.estimatedBloodLossMl,
+    estimatedBloodLossMl: d.safety.estimatedBloodLossMl,
     countsAgreed: g.countsAgreed,
     neverEventFlagged: g.additionalFlags.some(
       (f) => f.category === 'never-event' || f.category === 'retained-foreign-body'
     ),
-    recoveryDestination: d.postOperativePlan.recoveryDestination,
+    recoveryDestination: d.postOp.recoveryDestination,
     flagCount: g.additionalFlags.length,
-    signed: d.signOff.electronicSignatureName.trim() !== ''
+    signed: d.summary.electronicSignature.trim() !== ''
   };
 });

@@ -55,11 +55,9 @@
       document.querySelector('.error-summary')?.scrollIntoView({ behavior: 'smooth' });
       return;
     }
-    const { severityLevel, firedRules } = calculateAllergySeverity(assessment.data);
     assessment.result = {
-      severityLevel,
+      ...calculateAllergySeverity(assessment.data),
       allergyBurdenScore: calculateAllergyBurden(assessment.data),
-      firedRules,
       additionalFlags: detectAdditionalFlags(assessment.data),
       timestamp: new Date().toISOString()
     };

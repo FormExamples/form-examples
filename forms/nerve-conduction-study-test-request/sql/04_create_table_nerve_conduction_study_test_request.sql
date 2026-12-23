@@ -41,6 +41,7 @@ CREATE TABLE nerve_conduction_study_test_request.nerve_conduction_study_test_req
     diabetes BOOLEAN NOT NULL DEFAULT FALSE,
     taking_anticoagulant BOOLEAN NOT NULL DEFAULT FALSE,
     pacemaker_or_icd BOOLEAN NOT NULL DEFAULT FALSE,
+    screen_complete BOOLEAN NOT NULL DEFAULT FALSE,
 
     -- Requester / triage
     urgency VARCHAR(15) NOT NULL DEFAULT 'routine'
@@ -112,6 +113,8 @@ COMMENT ON COLUMN nerve_conduction_study_test_request.nerve_conduction_study_tes
     'Whether the patient is taking an anticoagulant (needle-EMG bleeding-risk factor).';
 COMMENT ON COLUMN nerve_conduction_study_test_request.nerve_conduction_study_test_request.pacemaker_or_icd IS
     'Whether the patient has a pacemaker or implantable cardioverter-defibrillator (stimulation-caution factor).';
+COMMENT ON COLUMN nerve_conduction_study_test_request.nerve_conduction_study_test_request.screen_complete IS
+    'Every question behind the procedural-risk band was asked; unticked ones do not apply.';
 COMMENT ON COLUMN nerve_conduction_study_test_request.nerve_conduction_study_test_request.urgency IS
     'Requested triage urgency: routine, urgent.';
 COMMENT ON COLUMN nerve_conduction_study_test_request.nerve_conduction_study_test_request.supervising_consultant IS

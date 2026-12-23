@@ -18,8 +18,8 @@ import { stageLabel } from './types.js';
 //
 // The unrounded eGFR drives banding and every flag threshold; the value is
 // rounded to the nearest whole number for display only. When any required input
-// (ageYears, sex, serumCreatinine) is missing, the eGFR is null, there is no
-// stage, and `flags.js` raises an incomplete-assessment flag separately.
+// (ageYears, sex, serumCreatinine) is missing, or the age is under 18, the eGFR
+// is null, there is no stage, and `flags.js` raises an incomplete-assessment flag separately.
 
 /**
  * @typedef {import('./types.js').AssessmentData} AssessmentData
@@ -56,18 +56,22 @@ function calculateEgfr(data) {
   const firedRules = [];
 
   const missing =
-    scrUmol === null || scrUmol === undefined ||
+    scrUmol === null || scrUmol === undefined || scrUmol <= 0 ||
     ageYears === null || ageYears === undefined ||
     sex === '' || sex === null || sex === undefined;
 
-  if (missing) {
+  // The equation was developed in adults, so it gives no result below 18.
+  const under18 = ageYears !== null && ageYears < 18;
+
+  if (missing || under18) {
     firedRules.push({
-      id: 'R-EQUATION-INCOMPLETE-01',
+      id: under18 ? 'R-EQUATION-UNDER-18-01' : 'R-EQUATION-INCOMPLETE-01',
       instrument: 'equation',
       band: 'unknown',
-      category: 'missing-input',
-      description:
-        'eGFR not computed — serum creatinine, age, and/or sex is missing'
+      category: under18 ? 'out-of-range' : 'missing-input',
+      description: under18
+        ? 'eGFR not computed — the CKD-EPI equation is for adults aged 18 or over'
+        : 'eGFR not computed — serum creatinine, age, and/or sex is missing'
     });
     return {
       serumCreatinineMgDl: null,

@@ -1,6 +1,6 @@
 import { detectAdditionalFlags } from './flagged-issues.js';
 import { substanceRules } from './substance-rules.js';
-import { auditRiskCategory, calculateAuditScore, calculateDastScore, dastRiskCategory } from './utils.js';
+import { gradeAudit, gradeDast, unansweredQuestions } from './utils.js';
 
 // Pure scoring engine: evaluates all substance abuse rules against patient
 // data and returns AUDIT score, DAST score, overall risk level, fired
@@ -28,37 +28,40 @@ function calculateSubstanceGrade(data) {
     }
   }
 
-  const auditScore = calculateAuditScore(data.alcoholUseAudit);
-  const auditCategory = auditRiskCategory(auditScore);
+  const audit = gradeAudit(data.alcoholUseAudit);
+  const dast = gradeDast(data.drugUseDast);
 
-  const dastScore = calculateDastScore(data.drugUseDast);
-  const dastCategory = dastRiskCategory(dastScore);
-
-  const overallRisk = deriveOverallRisk(firedRules, auditScore, dastScore);
-  const additionalFlags = detectAdditionalFlags(data);
+  // The worst fired rule sets the overall risk; the AUDIT and DAST-10 bands are rules.
+  // Low is withheld ('') until every question it depends on is answered.
+  const maxGrade = firedRules.reduce((max, rule) => Math.max(max, rule.grade), 0);
+  const missing = unansweredQuestions(data);
+  const overallRisk =
+    maxGrade >= 4
+      ? 'critical'
+      : maxGrade === 3
+        ? 'high'
+        : maxGrade === 2
+          ? 'moderate'
+          : missing.length > 0
+            ? ''
+            : 'low';
+  const overallRiskProvisional = overallRisk !== '' && missing.some((m) => m.grade > maxGrade);
 
   return {
-    auditScore: auditScore,
-    auditRiskCategory: auditCategory,
-    dastScore: dastScore,
-    dastRiskCategory: dastCategory,
-    overallRisk: overallRisk,
-    firedRules: firedRules,
-    additionalFlags: additionalFlags,
+    auditScore: audit.score,
+    auditMinimumScore: audit.minimumScore,
+    auditRiskCategory: audit.category,
+    auditProvisional: audit.provisional,
+    dastScore: dast.score,
+    dastMinimumScore: dast.minimumScore,
+    dastRiskCategory: dast.category,
+    dastProvisional: dast.provisional,
+    overallRisk,
+    overallRiskProvisional,
+    firedRules,
+    additionalFlags: detectAdditionalFlags(data),
     timestamp: new Date().toISOString()
   };
-}
-
-/** Derive overall substance abuse risk from fired rules and scores. */
-function deriveOverallRisk(firedRules, auditScore, dastScore) {
-  let maxGrade = 0;
-  for (let i = 0; i < firedRules.length; i++) {
-    if (firedRules[i].grade > maxGrade) maxGrade = firedRules[i].grade;
-  }
-  if (maxGrade >= 4 || auditScore >= 20 || dastScore >= 9) return 'critical';
-  if (maxGrade >= 3 || auditScore >= 16 || dastScore >= 6) return 'high';
-  if (maxGrade >= 2 || auditScore >= 8 || dastScore >= 3) return 'moderate';
-  return 'low';
 }
 
 export { calculateSubstanceGrade };

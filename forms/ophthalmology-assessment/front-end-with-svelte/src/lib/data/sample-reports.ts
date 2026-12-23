@@ -46,6 +46,35 @@ function normalAcuity(): AssessmentData {
     distanceVaLeftCorrected: '6/6'
   };
   d.anteriorSegment = { ...d.anteriorSegment, iopRight: 15, iopLeft: 16, iopMethod: 'goldmann' };
+  d.anteriorSegment = {
+    ...d.anteriorSegment,
+    corneaNormal: 'yes',
+    lensNormal: 'yes'
+  };
+  d.posteriorSegment = {
+    ...d.posteriorSegment,
+    fundusNormal: 'yes',
+    opticDiscNormal: 'yes',
+    maculaNormal: 'yes',
+    retinalVesselsNormal: 'yes',
+    vitreousNormal: 'yes'
+  };
+  d.visualFieldPupils = {
+    ...d.visualFieldPupils,
+    visualFieldTestPerformed: 'no',
+    rapdPresent: 'no'
+  };
+  d.systemicConditions = {
+    ...d.systemicConditions,
+    diabetes: 'no',
+    thyroidEyeDisease: 'no'
+  };
+  d.functionalImpact = {
+    ...d.functionalImpact,
+    drivingStatus: 'current-driver',
+    readingAbility: 'no-difficulty',
+    fallsRisk: 'no'
+  };
   return d;
 }
 

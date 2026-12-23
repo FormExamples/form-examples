@@ -23,6 +23,7 @@
 <symptom_dizziness>true</symptom_dizziness>
 <currently_symptomatic>true</currently_symptomatic>
 <suspected_acs>true</suspected_acs>
+<screen_complete>true</screen_complete>
 <known_arrhythmia>none</known_arrhythmia>
 <relevant_medications>Paracetamol</relevant_medications>
 <urgency>routine</urgency>

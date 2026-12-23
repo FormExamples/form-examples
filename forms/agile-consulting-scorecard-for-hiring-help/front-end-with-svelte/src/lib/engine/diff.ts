@@ -5,8 +5,8 @@ import type {
   Band,
   FlagCategory,
   GradeResult
-} from './types';
-import { gradeScorecard } from './score-grader';
+} from './types.js';
+import { gradeScorecard } from './score-grader.js';
 
 /** One item's before/after answers. */
 export interface ItemDiff {

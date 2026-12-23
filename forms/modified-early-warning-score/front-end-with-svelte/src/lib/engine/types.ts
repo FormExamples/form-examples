@@ -16,7 +16,8 @@ export type AgeBand = '16-39' | '40-59' | '60-74' | '75-plus' | '';
 export type Sex = 'female' | 'male' | 'intersex' | 'unknown' | '';
 /** AVPU level of consciousness. */
 export type Avpu = 'alert' | 'voice' | 'pain' | 'unresponsive' | '';
-export type RiskBand = 'low' | 'medium' | 'high';
+/** '' while the band is withheld because observations are missing. */
+export type RiskBand = 'low' | 'medium' | 'high' | '';
 export type Priority = 'high' | 'medium' | 'low';
 
 /** Step 1 — assessment context. */
@@ -126,7 +127,8 @@ export interface Subscores {
 /** The full grading result for one assessment. */
 export interface GradingResult {
   subscores: Subscores;
-  mewsScore: number;
+  /** null while the band is withheld; a lower bound when `complete` is false. */
+  mewsScore: number | null;
   riskBand: RiskBand;
   singleParameterTrigger: boolean;
   monitoringFrequency: string;

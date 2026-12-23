@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateGbsGrade } from '#lib/engine/gbs-grader.js';
-  import { riskBandColor, riskBandLabel, formatScore } from '#lib/engine/utils.js';
+  import { bandText, riskBandColor, scoreText } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -19,23 +19,22 @@
   <Field label="Live Glasgow-Blatchford score">
     <span class="inline-flex flex-wrap items-center gap-3">
       <strong class="text-lg text-base-content">
-        {formatScore(grade.gbsScore, grade.complete)}
+        {scoreText(grade)}
       </strong>
       <span
         class="inline-block rounded-full border px-3 py-1 text-sm font-bold {riskBandColor(
           grade.riskBand
         )}"
       >
-        {riskBandLabel(grade.riskBand)}
+        {bandText(grade)}
       </span>
-      <span class="text-sm text-base-content/70">out of 23</span>
     </span>
   </Field>
 
   {#if !grade.complete}
     <p class="hint">
-      The score is provisional — a Glasgow-Blatchford total is only valid once all eight parameters
-      and the patient's sex have been answered.
+      A Glasgow-Blatchford total is only valid once all eight parameters and the patient's sex have
+      been answered. Until then a very low risk result is withheld.
     </p>
   {/if}
 

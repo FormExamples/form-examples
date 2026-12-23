@@ -20,8 +20,8 @@ import { detectAdditionalFlags } from './flagged-issues';
 //   any rule fired at grade 2 (no 3-4) -> 'minor'
 //   only grade-1 rules                 -> 'compliant'
 //
-// Rules that score 0 are unanswered and excluded entirely from the totals (so a
-// partially-completed audit does not auto-fail).
+// Rules that score 0 are unanswered: they are left out of the totals, and "compliant"
+// is withheld until there are none.
 
 /** Determine the worst outcome from a set of fired rules. */
 export function highestOutcome(firedRules: FiredRule[]): Outcome {
@@ -76,10 +76,15 @@ export function gradeSafety(data: AssessmentData): GradingResult {
     else bucket.compliant++;
   }
 
-  const outcome: Outcome = answeredCount === 0 ? 'compliant' : highestOutcome(firedRules);
+  const worst = highestOutcome(firedRules);
+  // An unanswered item could still be a finding, of any grade.
+  const incomplete = answeredCount < safetyRules.length;
+  const outcome: Outcome = incomplete && worst === 'compliant' ? '' : worst;
+  const provisional = incomplete && (worst === 'minor' || worst === 'major');
 
   return {
     outcome,
+    provisional,
     findingsByCategory,
     firedRules,
     additionalFlags: detectAdditionalFlags(data),

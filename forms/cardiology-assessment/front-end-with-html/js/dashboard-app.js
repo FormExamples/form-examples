@@ -251,7 +251,7 @@ function renderTableBody() {
       <td>${esc(row.patientName)}</td>
       <td><span class="${ccsClassName}">${esc(ccsText)}</span></td>
       <td><span class="${nyhaClassName}">${esc(nyhaText)}</span></td>
-      <td><span class="risk-badge ${riskClass(row.riskLevel)}">${esc(capitalize(row.riskLevel))}</span></td>
+      <td><span class="risk-badge ${riskClass(row.riskLevel)}">${esc(capitalize(row.riskLevel) || 'Incomplete')}</span></td>
       <td>
         <span class="flag-badge ${row.allergyFlag ? 'flag-yes' : 'flag-no'}">
           ${row.allergyFlag ? 'Yes' : 'No'}

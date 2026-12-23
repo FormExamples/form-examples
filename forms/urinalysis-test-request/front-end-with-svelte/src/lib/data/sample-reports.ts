@@ -35,6 +35,7 @@ function routineUtiRequest(): UrinalysisRequest {
   r.specimen.collectionDatetime = '2026-05-04T09:30';
   r.triage.urgency = 'routine';
   r.triage.setting = 'community';
+  r.context.screenComplete = true;
   return r;
 }
 
@@ -66,6 +67,7 @@ function haematuria2wwRequest(): UrinalysisRequest {
   r.specimen.collectionDatetime = '2026-05-05T11:00';
   r.triage.urgency = 'urgent';
   r.triage.setting = 'outpatient';
+  r.context.screenComplete = true;
   return r;
 }
 
@@ -93,6 +95,7 @@ function specimenNotCollectedRequest(): UrinalysisRequest {
   r.specimen.specimenCollected = 'no';
   r.triage.urgency = 'routine';
   r.triage.setting = 'inpatient';
+  r.context.screenComplete = true;
   return r;
 }
 
@@ -124,6 +127,7 @@ function pyelonephritisStatRequest(): UrinalysisRequest {
   r.specimen.collectionDatetime = '2026-05-06T08:15';
   r.triage.urgency = 'urgent';
   r.triage.setting = 'emergency';
+  r.context.screenComplete = true;
   return r;
 }
 

@@ -31,7 +31,7 @@ export function calculateAge(dob: string): number | null {
 }
 
 /** ECOG grade label. */
-export function ecogGradeLabel(grade: number): string {
+export function ecogGradeLabel(grade: number | null): string {
   switch (grade) {
     case 0:
       return 'ECOG 0 - Fully Active';
@@ -44,12 +44,17 @@ export function ecogGradeLabel(grade: number): string {
     case 4:
       return 'ECOG 4 - Completely Disabled';
     default:
-      return `ECOG ${grade}`;
+      return 'ECOG status not recorded';
   }
 }
 
+/** ECOG grade short label: "ECOG 2" or "Incomplete". */
+export function ecogShortLabel(grade: number | null): string {
+  return grade === null ? 'Incomplete' : `ECOG ${grade}`;
+}
+
 /** ECOG grade colour class (Lily design tokens). */
-export function ecogGradeColor(grade: number): string {
+export function ecogGradeColor(grade: number | null): string {
   switch (grade) {
     case 0:
       return 'bg-success text-success-content border-success';
@@ -204,12 +209,16 @@ export function histologyLabel(value: string): string {
   return labels[value] || value || 'N/A';
 }
 
-/** Karnofsky score to approximate ECOG mapping. */
+/**
+ * Karnofsky score to approximate ECOG mapping. Used only to spot two records that
+ * disagree, never to set the grade.
+ */
 export function karnofskyToECOG(kps: number | null): number | null {
   if (kps === null) return null;
   if (kps >= 90) return 0;
   if (kps >= 70) return 1;
   if (kps >= 50) return 2;
   if (kps >= 30) return 3;
-  return 4;
+  if (kps >= 10) return 4;
+  return 5;
 }

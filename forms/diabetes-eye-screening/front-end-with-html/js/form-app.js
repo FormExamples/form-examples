@@ -1,6 +1,6 @@
 import { detectFlaggedIssues } from './flags.js';
 import { calculateGrade } from './grader.js';
-import { emptyScreening, maculopathyLabel, outcomeClass, outcomeLabel, priorityLabel, recallIntervalLabel, referralLabel, retinopathyLabel, statusLabel } from './types.js';
+import { emptyScreening, maculopathyLabel, noWorstGrade, outcomeClass, outcomeDisplay, priorityLabel, recallIntervalDisplay, referralLabel, retinopathyLabel, statusLabel } from './types.js';
 
 // Diabetes Eye Screening record — single-page wizard (vanilla JavaScript, no build).
 //
@@ -530,11 +530,11 @@ function renderStep5() {
 function renderLiveOutcome() {
   const grade = calculateGrade(state);
   const badge =
-    `<span class="risk-badge ${outcomeClass(grade.recallPathway)}">${esc(outcomeLabel(grade.recallPathway))}</span>`;
+    `<span class="risk-badge ${outcomeClass(grade.recallPathway)}">${esc(outcomeDisplay(grade))}</span>`;
   const grades =
-    `<span class="muted"> — worst ${esc(grade.worstRetinopathy)} / ${esc(grade.worstMaculopathy)}` +
+    `<span class="muted"> — worst ${esc(grade.worstRetinopathy || noWorstGrade(grade.status))} / ${esc(grade.worstMaculopathy || noWorstGrade(grade.status))}` +
     `${grade.anyUngradable ? ', ungradable eye' : ''}</span>`;
-  const interval = `<span class="muted"> (${esc(recallIntervalLabel(grade.recallIntervalMonths))})</span>`;
+  const interval = `<span class="muted"> (${esc(recallIntervalDisplay(grade))})</span>`;
   return `${badge}${grades}${interval} <span class="muted">[${esc(statusLabel(grade.status))}]</span>`;
 }
 
@@ -624,7 +624,7 @@ function renderReport() {
 
   const {
     worstRetinopathy, worstMaculopathy, anyUngradable,
-    recallPathway, recallIntervalMonths, referral, status,
+    recallPathway, referral, status,
     firedRules, flaggedIssues, timestamp
   } = lastResult;
 
@@ -662,6 +662,8 @@ function renderReport() {
       ? `<p>Pre-proliferative retinopathy: <strong>6-monthly digital surveillance</strong>.</p>`
       : recallPathway === 'routine-24-month'
       ? `<p>No retinopathy across two consecutive R0/M0 screens: <strong>extended 24-monthly low-risk recall</strong>.</p>`
+      : recallPathway === ''
+      ? `<p>The outcome is <strong>incomplete</strong>: an eye has no R or M grade and is not marked ungradable.</p>`
       : `<p>Routine outcome: <strong>12-monthly digital screening</strong>.</p>`;
 
   out.innerHTML = `
@@ -674,7 +676,7 @@ function renderReport() {
       <div class="risk-banner ${outcomeClass(recallPathway)}">
         <div>
           <span class="risk-banner-label">Recall / referral outcome</span>
-          <span class="risk-banner-value">${esc(outcomeLabel(recallPathway))}</span>
+          <span class="risk-banner-value">${esc(outcomeDisplay(lastResult))}</span>
         </div>
         <span class="risk-badge ${outcomeClass(recallPathway)}">${esc(statusLabel(status))}</span>
       </div>
@@ -685,16 +687,16 @@ function renderReport() {
           <tr><th scope="col">Axis</th><th scope="col">Result</th></tr>
         </thead>
         <tbody>
-          <tr><th scope="row">Worst retinopathy (R)</th><td>${esc(retinopathyLabel(worstRetinopathy) || worstRetinopathy)}</td></tr>
-          <tr><th scope="row">Worst maculopathy (M)</th><td>${esc(maculopathyLabel(worstMaculopathy) || worstMaculopathy)}</td></tr>
+          <tr><th scope="row">Worst retinopathy (R)</th><td>${esc(retinopathyLabel(worstRetinopathy) || noWorstGrade(status))}</td></tr>
+          <tr><th scope="row">Worst maculopathy (M)</th><td>${esc(maculopathyLabel(worstMaculopathy) || noWorstGrade(status))}</td></tr>
           <tr><th scope="row">Any eye ungradable</th><td>${anyUngradable ? 'Yes' : 'No'}</td></tr>
           <tr><th scope="row">Referral</th><td>${esc(referralLabel(referral))}</td></tr>
-          <tr><th scope="row">Recall interval</th><td>${esc(recallIntervalLabel(recallIntervalMonths))}</td></tr>
+          <tr><th scope="row">Recall interval</th><td>${esc(recallIntervalDisplay(lastResult))}</td></tr>
         </tbody>
       </table>
 
       <h3>Recommended outcome</h3>
-      <p class="readout-value"><strong>${esc(outcomeLabel(recallPathway))}</strong></p>
+      <p class="readout-value"><strong>${esc(outcomeDisplay(lastResult))}</strong></p>
       ${outcomeNote}
 
       <h3>Classification rules</h3>
@@ -732,6 +734,7 @@ function submitForm() {
     recallPathway: grade.recallPathway,
     recallIntervalMonths: grade.recallIntervalMonths,
     referral: grade.referral,
+    provisional: grade.provisional,
     status: grade.status,
     firedRules: grade.firedRules,
     flaggedIssues,

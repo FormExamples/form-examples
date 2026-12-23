@@ -1,0 +1,2 @@
+ALTER TABLE "medication_reconciliation_grade_flags" DROP CONSTRAINT IF EXISTS "medication_reconciliation_grade_flags_category_check";
+ALTER TABLE "medication_reconciliation_grade_flags" ADD CONSTRAINT "medication_reconciliation_grade_flags_category_check" CHECK (category IN ( 'high-risk-unintentional-discrepancy', 'insufficient-sources', 'allergy-conflict', 'interaction', 'therapeutic-duplication', 'unintentional-discrepancy-outstanding', 'allergy-status-not-documented', 'other', '' )) NOT VALID;

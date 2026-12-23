@@ -1793,6 +1793,10 @@ components:
         knownGlaucoma:
           type: boolean
           description: Whether the patient has known or treated glaucoma.
+        screenComplete:
+          type: boolean
+          description: Every question behind the clinical-priority band was asked; unticked ones do not
+            apply.
         urgency:
           type: string
           enum:
@@ -1833,6 +1837,7 @@ components:
       - symptomRedEye
       - diabetes
       - knownGlaucoma
+      - screenComplete
       - urgency
       - supervisingConsultant
       - requesterContact
@@ -2020,7 +2025,7 @@ components:
           description: Foreign key to the parent grade.
         ruleId:
           type: string
-          maxLength: 40
+          maxLength: 80
           description: Stable rule identifier (e.g. R-APPROP-GLAUCOMA-01).
         axis:
           type: string

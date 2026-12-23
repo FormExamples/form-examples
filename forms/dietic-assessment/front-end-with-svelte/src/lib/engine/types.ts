@@ -18,16 +18,16 @@ export type YesNo = 'yes' | 'no' | '';
 export type AssessmentStatus = 'draft' | 'submitted' | 'reviewed' | 'urgent';
 
 /** MUST risk category (BAPEN). */
-export type MustRisk = 'low' | 'medium' | 'high';
+export type MustRisk = 'low' | 'medium' | 'high' | '';
 
 /** GLIM malnutrition diagnosis. */
-export type GlimDiagnosis = 'none' | 'moderate' | 'severe';
+export type GlimDiagnosis = 'none' | 'moderate' | 'severe' | '';
 
 /** Refeeding-syndrome risk per NICE CG32. */
-export type RefeedingRisk = 'none' | 'high' | 'highest';
+export type RefeedingRisk = 'none' | 'high' | 'highest' | '';
 
 /** Composite nutrition risk, by the max-grade algorithm. */
-export type CompositeRisk = 'low' | 'moderate' | 'high' | 'critical';
+export type CompositeRisk = 'low' | 'moderate' | 'high' | 'critical' | '';
 
 /** Overall recommendation, following the BAPEN MUST management pathway. */
 export type Recommendation =
@@ -449,10 +449,13 @@ export interface DieticAssessment {
 
 /** The engine's output, mirroring the dietic_assessment_grade table. */
 export interface GradingResult {
-  mustBmiScore: number;
-  mustWeightLossScore: number;
-  mustAcuteDiseaseScore: number;
-  mustScore: number;
+  /** A MUST step is null while its answers are missing. */
+  mustBmiScore: number | null;
+  mustWeightLossScore: number | null;
+  mustAcuteDiseaseScore: number | null;
+  /** null until all three steps are scored. */
+  mustScore: number | null;
+  mustMinimumScore: number;
   mustRisk: MustRisk;
   mustIsEstimated: boolean;
   bmi: number | null;
@@ -469,6 +472,8 @@ export interface GradingResult {
   proteinRequirementG: number | null;
   computedCompositeRisk: CompositeRisk;
   finalCompositeRisk: CompositeRisk;
+  /** True while missing answers could raise the composite risk. */
+  compositeProvisional: boolean;
   overrideReason: string;
   recommendation: Recommendation;
   firedRules: FiredRule[];
@@ -483,7 +488,7 @@ export interface AssessmentRow {
   nhs: string;
   bmi: number | null;
   weightLossPercent: number | null;
-  mustScore: number;
+  mustScore: number | null;
   mustRisk: MustRisk;
   mustIsEstimated: boolean;
   glimDiagnosis: GlimDiagnosis;

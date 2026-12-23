@@ -3,7 +3,7 @@ import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 import {
   whoSeverityLabel,
   nccMerpLabel,
-  riskLevelLabel,
+  overallRiskDisplay,
   errorTypeLabel
 } from '#lib/engine/utils.js';
 
@@ -31,7 +31,7 @@ export function buildPdfDocument(
     }),
     content: [
       {
-        text: `Overall Risk: ${riskLevelLabel(result.overallRisk)}`,
+        text: `Overall Risk: ${overallRiskDisplay(result)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',

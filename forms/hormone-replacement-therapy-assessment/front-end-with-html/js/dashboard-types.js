@@ -15,7 +15,8 @@
 /**
  * Risk classification band emitted by the HRT eligibility engine.
  *
- * @typedef {'Favourable' | 'Acceptable' | 'Cautious' | 'Contraindicated'} RiskClassification
+ * @typedef {'Favourable' | 'Acceptable' | 'Cautious' | 'Contraindicated' | ''} RiskClassification
+ *   '' when unanswered questions withhold it
  */
 
 /**
@@ -28,7 +29,7 @@
  * @property {string} id                          - UUID of the assessment record
  * @property {string} nhsNumber                   - NHS number, formatted "NNN NNN NNNN"
  * @property {string} patientName                 - "Surname, Given" display name
- * @property {number} mrsScore                    - MRS total score, 0-44
+ * @property {number | null} mrsScore             - MRS total score, 0-44; null when incomplete
  * @property {MenopauseStatus} menopauseStatus    - Menopause status category
  * @property {RiskClassification} riskClassification - HRT risk classification
  * @property {string} currentHRT                  - Free-text current HRT (or "None"/"Discontinued")

@@ -1,4 +1,4 @@
-import type { PSQIComponentDefinition } from './types';
+import type { AssessmentData, PSQIComponentDefinition } from './types';
 
 /**
  * The 7 PSQI (Pittsburgh Sleep Quality Index) components.
@@ -82,4 +82,59 @@ export function frequencyToScore(freq: string): number {
     default:
       return 0;
   }
+}
+
+/** Self-rated overall sleep quality (PSQI component 1), 0-3. */
+export const overallQualityScores: Record<string, number> = {
+  'very-good': 0,
+  'fairly-good': 1,
+  'fairly-bad': 2,
+  'very-bad': 3
+};
+
+/** How much of a problem keeping up enthusiasm has been, 0-3. */
+export const enthusiasmScores: Record<string, number> = {
+  'no-problem': 0,
+  'slight-problem': 1,
+  'somewhat-problem': 2,
+  'big-problem': 3
+};
+
+/**
+ * The scored questions, as [section, field, what the clinician calls it].
+ * "Other reasons" is not listed: a blank answer there scores 0 in the
+ * published method, because the question is optional.
+ */
+export const psqiScoredItems: [keyof AssessmentData, string, string][] = [
+  ['sleepHabits', 'overallSleepQuality', 'overall sleep quality'],
+  ['sleepHabits', 'minutesToFallAsleep', 'minutes to fall asleep'],
+  ['sleepLatency', 'timeToFallAsleep', 'trouble falling asleep within 30 minutes'],
+  ['sleepDuration', 'actualSleepHours', 'hours of actual sleep'],
+  ['sleepEfficiency', 'hoursInBed', 'hours in bed'],
+  ['sleepEfficiency', 'hoursAsleep', 'hours asleep'],
+  ['sleepDisturbances', 'wakeUpMiddleNight', 'waking in the night'],
+  ['sleepDisturbances', 'bathroomTrips', 'using the bathroom'],
+  ['sleepDisturbances', 'breathingDifficulty', 'breathing difficulty'],
+  ['sleepDisturbances', 'coughingSnoring', 'coughing or snoring'],
+  ['sleepDisturbances', 'tooHot', 'feeling too hot'],
+  ['sleepDisturbances', 'tooCold', 'feeling too cold'],
+  ['sleepDisturbances', 'badDreams', 'bad dreams'],
+  ['sleepDisturbances', 'pain', 'pain'],
+  ['sleepMedicationUse', 'frequency', 'sleep medicine use'],
+  ['daytimeDysfunction', 'troubleStayingAwake', 'trouble staying awake'],
+  ['daytimeDysfunction', 'enthusiasmProblem', 'keeping up enthusiasm']
+];
+
+/**
+ * The scored questions that have no usable answer. Zero hours in bed cannot
+ * give a sleep efficiency, so it counts as unanswered.
+ */
+export function unansweredPsqiItems(data: AssessmentData): string[] {
+  return psqiScoredItems
+    .filter(([section, field]) => {
+      const value = (data[section] as unknown as Record<string, unknown>)[field];
+      if (field === 'hoursInBed') return !(Number(value) > 0);
+      return value === '' || value === null || value === undefined;
+    })
+    .map(([, , label]) => label);
 }

@@ -40,7 +40,8 @@
         },
         "riskFactors": {
           "diabetes": false,
-          "knownGlaucoma": false
+          "knownGlaucoma": false,
+          "screenComplete": true
         },
         "triage": {
           "urgency": "routine",
@@ -56,6 +57,7 @@
         "targetTimeframe": "Within 4-6 weeks",
         "completenessPercent": 100,
         "priorityBand": "low",
+        "provisional": false,
         "recommendation": "accept",
         "recommendationLabel": "Accept and book",
         "firedRules": [
@@ -118,7 +120,8 @@
         },
         "riskFactors": {
           "diabetes": true,
-          "knownGlaucoma": false
+          "knownGlaucoma": false,
+          "screenComplete": true
         },
         "triage": {
           "urgency": "routine",
@@ -134,6 +137,7 @@
         "targetTimeframe": "Within 24-72 hours",
         "completenessPercent": 100,
         "priorityBand": "moderate",
+        "provisional": false,
         "recommendation": "accept",
         "recommendationLabel": "Accept and book",
         "firedRules": [
@@ -202,7 +206,8 @@
         },
         "riskFactors": {
           "diabetes": false,
-          "knownGlaucoma": false
+          "knownGlaucoma": false,
+          "screenComplete": true
         },
         "triage": {
           "urgency": "",
@@ -218,6 +223,7 @@
         "targetTimeframe": "Same day / immediate",
         "completenessPercent": 69,
         "priorityBand": "high",
+        "provisional": false,
         "recommendation": "query-referrer",
         "recommendationLabel": "Query the referrer",
         "firedRules": [
@@ -290,6 +296,94 @@
             "priority": "medium",
             "description": "No specific clinical question recorded.",
             "suggestedAction": "Query the referrer for the specific question the examination should answer."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-routine-cataract-assessment-visual-acuity",
+      "description": "The same request as \"routine-cataract-assessment-visual-acuity-complete\", but nobody has confirmed that the symptom and risk-factor questions were asked. An unanswered safety question is not a pass, so the clinical-priority band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer.",
+      "state": {
+        "clinician": {
+          "clinicianName": "Dr Priya Anand",
+          "clinicianRole": "optometrist",
+          "registrationBody": "GOC",
+          "registrationNumber": "01-23456",
+          "requesterContact": "p.anand@example.nhs.uk",
+          "supervisingConsultant": "",
+          "siteName": "Riverbank Eye Clinic",
+          "referralDate": "2026-08-20"
+        },
+        "patient": {
+          "firstName": "Harold",
+          "lastName": "Fenwick",
+          "dateOfBirth": "1955-03-14",
+          "nhsNumber": "943 476 5922",
+          "interpreterRequired": false
+        },
+        "request": {
+          "testType": "visual-acuity",
+          "laterality": "bilateral",
+          "primaryIndication": "cataract-assessment",
+          "clinicalQuestion": "Longstanding cataract, now listed for elective surgery — pre-operative visual acuity assessment.",
+          "relevantHistory": "Cataract diagnosed 2 years ago; now listed for elective surgery."
+        },
+        "symptoms": {
+          "reducedVision": false,
+          "suddenLoss": false,
+          "flashesFloaters": false,
+          "eyePain": false,
+          "redEye": false
+        },
+        "riskFactors": {
+          "diabetes": false,
+          "knownGlaucoma": false,
+          "screenComplete": false
+        },
+        "triage": {
+          "urgency": "routine",
+          "requestedByDate": "2026-10-01",
+          "setting": "community",
+          "notes": "Routine cataract pathway referral."
+        }
+      },
+      "expected": {
+        "appropriatenessScore": 8,
+        "appropriatenessBand": "usually-appropriate",
+        "triageTier": "routine",
+        "targetTimeframe": "Within 4-6 weeks",
+        "completenessPercent": 100,
+        "priorityBand": "",
+        "provisional": false,
+        "recommendation": "query-referrer",
+        "recommendationLabel": "Query the referrer",
+        "firedRules": [
+          {
+            "ruleId": "R-APPROP-CATARACT-ASSESSMENT-IDEAL",
+            "axis": "appropriateness",
+            "category": "cataract-assessment",
+            "description": "Requested visual-acuity test is the recommended examination for \"cataract-assessment\"."
+          },
+          {
+            "ruleId": "R-TRIAGE-REQUESTED",
+            "axis": "urgency",
+            "category": "requested",
+            "description": "No red flags; triage follows the requested urgency (routine)."
+          },
+          {
+            "ruleId": "R-PRIORITY-INCOMPLETE",
+            "axis": "priority",
+            "category": "unanswered",
+            "description": "Clinical-priority band withheld. Not answered: confirmation that the symptom and risk-factor questions were all asked."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-UNANSWERED-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "The clinical-priority band depends on questions not yet answered: confirmation that the symptom and risk-factor questions were all asked.",
+            "suggestedAction": "Answer these questions before the request is accepted."
           }
         ]
       }

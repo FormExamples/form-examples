@@ -52,9 +52,10 @@ message Grade {
   string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
   string assessment_id = 5;  // UUID — uuid
   int32 gaf_score = 6;  // INTEGER
-  GradeGafCategoryEnum gaf_category = 7;  // VARCHAR(50)
-  GradeSymptomSeverityEnum symptom_severity = 8;  // VARCHAR(10)
-  GradeFunctionalImpairmentEnum functional_impairment = 9;  // VARCHAR(10)
-  GradeRiskClassificationEnum risk_classification = 10;  // VARCHAR(10)
-  string graded_at = 11;  // TIMESTAMPTZ — iso 8601
+  string gaf_rationale = 7;  // TEXT
+  GradeGafCategoryEnum gaf_category = 8;  // VARCHAR(50)
+  GradeSymptomSeverityEnum symptom_severity = 9;  // VARCHAR(10)
+  GradeFunctionalImpairmentEnum functional_impairment = 10;  // VARCHAR(10)
+  GradeRiskClassificationEnum risk_classification = 11;  // VARCHAR(10)
+  string graded_at = 12;  // TIMESTAMPTZ — iso 8601
 }

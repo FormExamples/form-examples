@@ -1,5 +1,5 @@
 import type { ScreeningData, FlaggedIssue } from './types';
-import { isComplete } from './breast-screening-grader';
+import { missingInputs } from './breast-screening-grader';
 
 // Flagged-issue detection (red flags). Independent of the derived screening
 // outcome (which the grader produces), this module raises clinician-facing
@@ -145,14 +145,14 @@ export function detectFlaggedIssues(data: ScreeningData): FlaggedIssue[] {
   }
 
   // ─── Incomplete record (LOW) ────────────────────────────────
-  if (!isComplete(data)) {
+  const missing = missingInputs(data);
+  if (missing.length > 0) {
     flags.push({
       id: 'F-INCOMPLETE-RECORD-001',
       category: 'incomplete-record',
       priority: 'low',
-      description: 'One or more required inputs are missing — the outcome cannot be finalised',
-      suggestedAction:
-        'Complete eligibility, consent, views, image adequacy, the reading outcome, and (after a recall) the imaging classification.'
+      description: `Required answers missing: ${missing.join(', ')}`,
+      suggestedAction: 'Complete the record; a routine outcome is withheld until then.'
     });
   }
 

@@ -1,5 +1,5 @@
 import type { AssessmentData, FiredCriterion, GradingResult, RiskBand } from './types';
-import { timiRules } from './timi-rules';
+import { missingInputs, timiRules } from './timi-rules';
 import { FOURTEEN_DAY_RISK_PERCENT } from './utils';
 import { detectFlaggedIssues } from './flagged-issues';
 
@@ -67,30 +67,39 @@ export function calculateTimiGrade(data: AssessmentData): GradingResult {
   const stDeviationPoint: 0 | 1 = has('st-deviation') ? 1 : 0;
   const cardiacMarkerPoint: 0 | 1 = has('cardiac-marker') ? 1 : 0;
 
-  const timiScore = (agePoint +
+  const minimumScore = (agePoint +
     riskFactorPoint +
     knownCadPoint +
     aspirinPoint +
     anginaPoint +
     stDeviationPoint +
-    cardiacMarkerPoint) as GradingResult['timiScore'];
+    cardiacMarkerPoint) as GradingResult['minimumScore'];
 
-  const riskBand = deriveRiskBand(timiScore);
-  const fourteenDayRiskPercent = FOURTEEN_DAY_RISK_PERCENT[timiScore];
+  const complete = missingInputs(data).length === 0;
+  const timiScore = complete ? minimumScore : null;
+  const minimumBand = deriveRiskBand(minimumScore);
+  // An unanswered criterion scores 0 above, so a low band is not yet certain.
+  const riskBand: RiskBand = !complete && minimumBand === 'low' ? '' : minimumBand;
+  const provisional = !complete && riskBand !== '';
+  // A rate belongs to one total, so there is none until the total is final.
+  const fourteenDayRiskPercent = timiScore === null ? null : FOURTEEN_DAY_RISK_PERCENT[timiScore];
 
   // Record the derived risk-band decision as a `band` audit row, mirroring the
   // grade_rule table's `band` criterion.
-  firedCriteria.push({
-    id: 'R-BAND-01',
-    criterion: 'band',
-    points: 0,
-    category: 'risk-band',
-    description:
-      `TIMI ${timiScore} of 7 — ${riskBand} risk band; ` +
-      `~${fourteenDayRiskPercent}% 14-day risk of death, MI, or urgent revascularisation`
-  });
+  if (riskBand !== '') {
+    firedCriteria.push({
+      id: 'R-BAND-01',
+      criterion: 'band',
+      points: 0,
+      category: 'risk-band',
+      description: complete
+        ? `TIMI ${timiScore} of 7 — ${riskBand} risk band; ` +
+          `~${fourteenDayRiskPercent}% 14-day risk of death, MI, or urgent revascularisation`
+        : `TIMI at least ${minimumScore} of 7 — at least ${riskBand} risk band`
+    });
+  }
 
-  const flaggedIssues = detectFlaggedIssues(data, timiScore);
+  const flaggedIssues = detectFlaggedIssues(data, { minimumScore, complete, riskBand });
 
   return {
     agePoint,
@@ -101,6 +110,9 @@ export function calculateTimiGrade(data: AssessmentData): GradingResult {
     stDeviationPoint,
     cardiacMarkerPoint,
     timiScore,
+    minimumScore,
+    complete,
+    provisional,
     riskBand,
     fourteenDayRiskPercent,
     firedCriteria,

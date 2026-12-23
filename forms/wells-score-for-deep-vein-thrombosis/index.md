@@ -64,6 +64,11 @@ diagnosis is at least as likely as DVT. Total score ranges **−2 to 9**.
 | 1–2 | Moderate |
 | ≥ 3 | High |
 
+**Incomplete assessments.** An unanswered criterion is not a "no". "DVT unlikely",
+and the D-dimer pathway that goes with it, is given only when all ten questions are
+answered; until then the result reads "Incomplete". A "DVT likely" result that no
+missing answer can change is shown, marked provisional.
+
 The threshold for the primary pathway is **Wells ≥ 2 → DVT likely**. The score
 supports, but does not replace, D-dimer testing and imaging.
 

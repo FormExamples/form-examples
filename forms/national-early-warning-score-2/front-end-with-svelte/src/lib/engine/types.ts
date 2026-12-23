@@ -26,7 +26,8 @@ export type OxygenDevice =
 /** ACVPU consciousness level. */
 export type Acvpu = 'A' | 'C' | 'V' | 'P' | 'U' | '';
 export type YesNo = 'yes' | 'no' | '';
-export type RiskBand = 'low' | 'low-medium' | 'medium' | 'high';
+/** '' while the band is withheld because observations are missing. */
+export type RiskBand = 'low' | 'low-medium' | 'medium' | 'high' | '';
 export type Priority = 'high' | 'medium' | 'low';
 
 /** Step 1 — assessment context. */
@@ -149,7 +150,7 @@ export interface FlaggedIssue {
 export interface Subscores {
   respiratoryRate: 0 | 1 | 2 | 3 | null;
   spo2: 0 | 1 | 2 | 3 | null;
-  oxygen: 0 | 2;
+  oxygen: 0 | 2 | null;
   systolicBp: 0 | 1 | 2 | 3 | null;
   pulse: 0 | 1 | 2 | 3 | null;
   consciousness: 0 | 3 | null;
@@ -159,7 +160,8 @@ export interface Subscores {
 /** The full grading result for one assessment. */
 export interface GradingResult {
   subscores: Subscores;
-  aggregate: number;
+  /** null while the band is withheld; a lower bound when `complete` is false. */
+  aggregate: number | null;
   redScore: boolean;
   riskBand: RiskBand;
   monitoringFrequency: string;

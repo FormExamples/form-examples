@@ -73,6 +73,17 @@ function createHealthyPatient(): AssessmentData {
   };
 }
 
+/** The same shape with every answer removed. */
+function createDefaultAssessment(): AssessmentData {
+  const wipe = (value: unknown): unknown => {
+    if (Array.isArray(value)) return [];
+    if (value === null || typeof value === 'number') return null;
+    if (typeof value !== 'object') return '';
+    return Object.fromEntries(Object.entries(value).map(([key, v]) => [key, wipe(v)]));
+  };
+  return wipe(createHealthyPatient()) as AssessmentData;
+}
+
 describe('COPM Grading Engine', () => {
   it('returns good performance for a patient with high scores', () => {
     const data = createHealthyPatient();
@@ -109,28 +120,39 @@ describe('COPM Grading Engine', () => {
     expect(result.performanceCategoryLabel).toBe('Moderate concerns');
   });
 
-  it('handles null scores gracefully (unanswered activities)', () => {
-    const data = createHealthyPatient();
+  it('averages over the activities the patient listed', () => {
+    const data = createDefaultAssessment();
     data.performanceRatings.activity1.performanceScore = 8;
-    data.performanceRatings.activity2.performanceScore = null;
+    data.satisfactionRatings.activity1.satisfactionScore = 3;
     data.performanceRatings.activity3.performanceScore = 6;
-    data.performanceRatings.activity4.performanceScore = null;
-    data.performanceRatings.activity5.performanceScore = null;
+    data.satisfactionRatings.activity3.satisfactionScore = 4;
 
     const result = calculateCOPM(data);
     expect(result.performanceScore).toBe(7);
+    expect(result.satisfactionScore).toBe(3.5);
   });
 
-  it('returns 0 when all scores are null', () => {
-    const data = createHealthyPatient();
-    data.performanceRatings.activity1.performanceScore = null;
-    data.performanceRatings.activity2.performanceScore = null;
-    data.performanceRatings.activity3.performanceScore = null;
-    data.performanceRatings.activity4.performanceScore = null;
-    data.performanceRatings.activity5.performanceScore = null;
+  it('gives no score or category when nothing is rated', () => {
+    const result = calculateCOPM(createDefaultAssessment());
+    expect(result.performanceScore).toBeNull();
+    expect(result.performanceCategoryLabel).toBe('Incomplete');
+    expect(result.satisfactionScore).toBeNull();
+    expect(result.satisfactionCategoryLabel).toBe('Incomplete');
+  });
+
+  it('gives only the category that a missing rating cannot improve', () => {
+    const data = createDefaultAssessment();
+    data.performanceRatings.activity1.performanceScore = 8;
+    data.satisfactionRatings.activity1.satisfactionScore = 3;
+    data.performanceRatings.activity2.name = 'Cooking';
 
     const result = calculateCOPM(data);
-    expect(result.performanceScore).toBe(0);
+    expect(result.performanceScore).toBeNull();
+    expect(result.performanceCategoryLabel).toBe('Incomplete');
+    expect(result.satisfactionCategoryLabel).toBe('At least moderate concerns');
+    expect(detectAdditionalFlags(data).map((f) => f.message)).toEqual([
+      'COPM is incomplete — not rated: Activity 2 performance, Activity 2 satisfaction.'
+    ]);
   });
 
   it('detects all activity IDs are unique', () => {

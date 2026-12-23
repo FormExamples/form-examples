@@ -46,13 +46,13 @@
       id: 'eligibility',
       header: 'Eligibility',
       sortable: true,
-      format: fmt((v: string) => eligibilityLabel(v as never))
+      format: (v) => eligibilityLabel(v as never)
     },
     {
       id: 'riskLevel',
       header: 'Overall risk',
       sortable: true,
-      format: fmt((v: string) => riskLevelLabel(v as never))
+      format: (v) => riskLevelLabel(v as never)
     },
     {
       id: 'infectionFlag',

@@ -18,7 +18,19 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 
 - **Instrument**: ACT Score (Asthma Control Test)
 - **Range**: 5-25
-- **Categories**: <=15 = Not well controlled, 16-19 = Not well controlled, 20-25 = Well controlled
+- **Categories**: 5-15 = Very poorly controlled, 16-19 = Not well controlled, 20-24 = Well controlled, could be better, 25 = Well controlled
+- **Source**: Nathan RA et al. (2004), *J Allergy Clin Immunol* 113:59-65. The published cut-off is 19 or less for asthma that is not well controlled. See [`doc/act-scoring-rules.md`](../doc/act-scoring-rules.md).
+
+### Unanswered questions
+
+All five questions are needed. A high ACT score is good, so a blank question could still be worth 5.
+
+- With any question blank, `actScore` is `null`.
+- If the best total still possible is 20 or more, `controlLevel` is `''`, shown as "Incomplete".
+- If it is 19 or less, `controlLevel` is the best level still possible, and `provisional` is true ("At best").
+- `FLAG-ACT-001` (medium) names the blank questions. All other flags fire as soon as their own answer is given.
+
+**Storage.** `grade.control_level` has a `CHECK` without `''`, and defaults to `not_well_controlled`, so an incomplete result cannot be stored as such yet.
 
 ## 4. Inputs and outputs
 

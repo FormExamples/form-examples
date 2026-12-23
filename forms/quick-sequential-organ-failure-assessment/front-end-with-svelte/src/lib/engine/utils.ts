@@ -8,8 +8,31 @@ export function riskBandLabel(band: RiskBand): string {
     case 'higher':
       return 'Higher risk (qSOFA 2-3)';
     default:
-      return '';
+      return 'Incomplete';
   }
+}
+
+/** Total for display. While items are unanswered it is a lower bound, not a result. */
+export function totalLabel(total: number | null, complete: boolean): string {
+  if (total === null) return '—';
+  return complete ? String(total) : `At least ${total}`;
+}
+
+/** Band for display, marked provisional while items are unanswered. */
+export function gradedBandLabel(band: RiskBand, complete: boolean): string {
+  const label = riskBandLabel(band);
+  if (band === '' || complete) return label;
+  // The label's score range would read as the total, which is not known yet.
+  const name = label.replace(/ \(.*\)$/, '');
+  return band === 'higher'
+    ? `${name} (provisional)`
+    : `At least ${name.toLowerCase()} (provisional)`;
+}
+
+/** Point readout for one criterion. */
+export function pointLabel(point: 0 | 1 | null): string {
+  if (point === null) return 'Not recorded';
+  return `${point} point ${point === 1 ? '(positive)' : '(negative)'}`;
 }
 
 /**
@@ -28,7 +51,7 @@ export function riskBandColor(band: RiskBand): string {
 }
 
 /** Lily-token colour utility classes for a criterion point pill (1 = warning). */
-export function pointColor(point: 0 | 1): string {
+export function pointColor(point: 0 | 1 | null): string {
   return point === 1
     ? 'bg-warning text-warning-content border-warning'
     : 'bg-base-300 text-base-content border-base-300';

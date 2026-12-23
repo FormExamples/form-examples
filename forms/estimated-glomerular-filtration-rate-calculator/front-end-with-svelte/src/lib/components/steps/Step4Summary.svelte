@@ -17,7 +17,7 @@
 
   <Field label="Live eGFR">
     <span class="inline-flex items-center gap-3">
-      <strong class="text-lg text-base-content">{formatEgfr(grade.egfr)}</strong>
+      <strong class="text-lg text-base-content">{formatEgfr(grade.egfrRaw)}</strong>
       <span
         class="inline-block rounded-full border px-3 py-1 text-sm font-bold {stageColor(
           grade.egfrStage

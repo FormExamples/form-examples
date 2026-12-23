@@ -1,22 +1,19 @@
 <script lang="ts">
   import type { AdditionalFlag, CompositeRisk } from '#lib/engine/types.js';
+  import { compositeRiskColor, compositeRiskText } from '#lib/engine/utils.js';
 
-  let { flags, risk }: { flags: AdditionalFlag[]; risk: CompositeRisk } = $props();
+  let {
+    flags,
+    risk,
+    provisional = false
+  }: { flags: AdditionalFlag[]; risk: CompositeRisk | ''; provisional?: boolean } = $props();
 
-  const riskClass = $derived(
-    risk === 'critical'
-      ? 'bg-error text-error-content border-error'
-      : risk === 'high-risk'
-        ? 'bg-error text-error-content border-error'
-        : risk === 'complicated'
-          ? 'bg-warning text-warning-content border-warning'
-          : 'bg-success text-success-content border-success'
-  );
+  const riskClass = $derived(compositeRiskColor(risk));
 </script>
 
 {#if flags.length > 0}
   <div class="border-l-4 {riskClass} p-4 my-4 rounded">
-    <p class="font-semibold mb-2">Composite risk: {risk.toUpperCase()}</p>
+    <p class="font-semibold mb-2">Composite risk: {compositeRiskText(risk, provisional)}</p>
     <ul class="list-disc list-inside text-sm space-y-1">
       {#each flags as f (f.flagId)}
         <li>

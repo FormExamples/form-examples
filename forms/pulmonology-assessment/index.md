@@ -4,9 +4,11 @@ Respiratory evaluation using GOLD (Global Initiative for Chronic Obstructive Lun
 
 ## Scoring system
 
-- **Instrument**: GOLD Stage
+- **Instrument**: GOLD grade and GOLD A/B/E group
+- **Gate**: post-bronchodilator FEV1/FVC below 0.70. At 0.70 or more there is no GOLD grade
 - **Range**: I-IV
-- **Categories**: I = Mild (FEV1 >= 80%), II = Moderate (50-79%), III = Severe (30-49%), IV = Very severe (<30%)
+- **Categories**: I = Mild (FEV1 >= 80% predicted), II = Moderate (50-79%), III = Severe (30-49%), IV = Very severe (<30%)
+- **Group**: E = two or more exacerbations or any admission in the past year; otherwise B = mMRC 2 or more, or CAT 10 or more; A = neither
 
 ## Steps
 
@@ -27,7 +29,7 @@ Respiratory evaluation using GOLD (Global Initiative for Chronic Obstructive Lun
 
 ```
 pulmonology-assessment/
-  front-end-with-svelte/
+  front-end-with-html/
   front-end-with-svelte/
   back-end-with-axum/
 ```

@@ -32,11 +32,11 @@
  * @property {string} patientName         - "Surname, Given" display name
  * @property {CareSetting} careSetting     - where triage was performed
  * @property {string} presentingComplaint - chief complaint (short)
- * @property {PriorityLevel} priorityLevel - assigned MTS priority level (1-5)
+ * @property {PriorityLevel | null} priorityLevel - assigned MTS priority level (1-5); null = Incomplete
  * @property {PriorityColour} priorityColour - derived colour token
  * @property {string} priorityName        - Immediate / Very urgent / Urgent / Standard / Non-urgent
- * @property {number} targetMinutes       - target time to first assessment (0/10/60/120/240)
- * @property {number} news2Total          - supporting NEWS2 aggregate
+ * @property {number | null} targetMinutes       - target time to first assessment (0/10/60/120/240)
+ * @property {number | null} news2Total          - supporting NEWS2 aggregate
  * @property {string} triagedAt           - ISO date of triage (yyyy-mm-dd)
  */
 

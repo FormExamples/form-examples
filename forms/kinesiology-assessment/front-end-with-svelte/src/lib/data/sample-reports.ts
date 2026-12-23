@@ -1,5 +1,5 @@
 import type { AssessmentData, FMSScore } from '#lib/engine/types.js';
-import { calculateFMS } from '#lib/engine/fms-grader.js';
+import { gradeFMS } from '#lib/engine/fms-grader.js';
 import { detectAdditionalFlags } from '#lib/engine/flagged-issues.js';
 import { createDefaultAssessment } from '#lib/stores/assessment.svelte.js';
 
@@ -16,7 +16,7 @@ export interface DashboardRow {
   id: string;
   patientName: string;
   assessedDate: string;
-  fmsScore: number;
+  fmsScore: number | null;
   fmsCategory: string;
   sportActivity: string;
   painFlag: boolean;
@@ -182,13 +182,13 @@ function hasPainFlag(d: AssessmentData): boolean {
 
 /** Dashboard rows derived by running the shared engine over each sample. */
 export const sampleAssessmentRows: DashboardRow[] = sampleAssessments.map((s) => {
-  const { fmsScore, fmsCategoryLabel } = calculateFMS(s.data);
+  const { totalScore, fmsCategoryLabel } = gradeFMS(s.data);
   const flags = detectAdditionalFlags(s.data);
   return {
     id: s.id,
     patientName: s.patientName,
     assessedDate: s.assessedDate,
-    fmsScore,
+    fmsScore: totalScore,
     fmsCategory: fmsCategoryLabel,
     sportActivity: s.data.referralInfo.sportOrActivity || '—',
     painFlag: hasPainFlag(s.data),

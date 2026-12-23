@@ -1,4 +1,4 @@
-import { hasCriticalFinding, hasInvolvedMargin } from './rules.js';
+import { hasCriticalFinding, hasInvolvedMargin, missingForConclusion } from './rules.js';
 
 // Safety-flag detection. Faithful vanilla-JS port of the tested SvelteKit
 // engine module `flagged-issues.ts`.
@@ -120,6 +120,19 @@ function detectFlags(r) {
       description: 'Malignancy is reported but no histological grade was recorded.',
       suggestedAction:
         'Record the histological differentiation grade for the cancer dataset.'
+    });
+  }
+
+  // ─── incomplete report: names what a normal result still needs ───
+  const missing = missingForConclusion(r);
+  if (missing.length > 0) {
+    flags.push({
+      flagId: 'F-INCOMPLETE-REPORT-001',
+      category: 'other',
+      priority: 'medium',
+      description: `Report incomplete. Not recorded: ${missing.join('; ')}.`,
+      suggestedAction:
+        'Record the missing items. Until then a normal result is withheld, and any other result is provisional ("at least").'
     });
   }
 

@@ -7,9 +7,9 @@ package form_examples.four_a_test_for_delirium;
 
 enum FourATestForDeliriumGradeInterpretationEnum {
   INTERPRETATION_UNSPECIFIED = 0;
-  INTERPRETATION_DELIRIUM_UNLIKELY = 1;  // delirium-unlikely
-  INTERPRETATION_POSSIBLE_COGNITIVE_IMPAIRMENT = 2;  // possible-cognitive-impairment
-  INTERPRETATION_POSSIBLE_DELIRIUM = 3;  // possible-delirium
+  INTERPRETATION_UNLIKELY = 1;  // unlikely
+  INTERPRETATION_POSSIBLECOGNITIVEIMPAIRMENT = 2;  // possibleCognitiveImpairment
+  INTERPRETATION_POSSIBLEDELIRIUM = 3;  // possibleDelirium
 }
 
 message FourATestForDeliriumGrade {

@@ -1,14 +1,13 @@
 import { describe, it, expect } from 'vitest';
 import { calculateGraceGrade } from './grace-grader';
 import { detectFlaggedIssues } from './flagged-issues';
-import { bandForTotal, bandLookup, normaliseCreatinine, worseBand } from './utils';
+import { bandForTotal, bandLookup, normaliseCreatinine, riskText, scoreText } from './utils';
 import {
   AGE_BANDS,
   CREATININE_BANDS,
   HEART_RATE_BANDS,
   IN_HOSPITAL_THRESHOLDS,
   SBP_BANDS,
-  SIX_MONTH_THRESHOLDS,
   UMOL_PER_MGDL
 } from './grace-rules';
 import type { AssessmentData } from './types';
@@ -112,6 +111,18 @@ describe('GRACE creatinine normalisation', () => {
     expect(normaliseCreatinine(1.5, 'mg/dL')).toBe(1.5);
     expect(normaliseCreatinine(null, 'umol/L')).toBeNull();
   });
+
+  it('gives no value when the unit is missing', () => {
+    expect(normaliseCreatinine(120, '')).toBeNull();
+  });
+
+  it('bands µmol/L as the published µmol/L table does', () => {
+    const points = (umol: number) =>
+      bandLookup(normaliseCreatinine(umol, 'umol/L'), CREATININE_BANDS).points;
+    expect([34, 35, 70, 71, 105, 106, 140, 141, 176, 177, 353, 354].map(points)).toEqual([
+      1, 4, 4, 7, 7, 10, 10, 13, 13, 21, 21, 28
+    ]);
+  });
 });
 
 describe('GRACE mortality-band thresholds', () => {
@@ -120,20 +131,6 @@ describe('GRACE mortality-band thresholds', () => {
     expect(bandForTotal(109, IN_HOSPITAL_THRESHOLDS)).toBe('intermediate');
     expect(bandForTotal(140, IN_HOSPITAL_THRESHOLDS)).toBe('intermediate');
     expect(bandForTotal(141, IN_HOSPITAL_THRESHOLDS)).toBe('high');
-  });
-
-  it('6-month band boundaries (88 low, 89-118 intermediate, 119 high)', () => {
-    expect(bandForTotal(88, SIX_MONTH_THRESHOLDS)).toBe('low');
-    expect(bandForTotal(89, SIX_MONTH_THRESHOLDS)).toBe('intermediate');
-    expect(bandForTotal(118, SIX_MONTH_THRESHOLDS)).toBe('intermediate');
-    expect(bandForTotal(119, SIX_MONTH_THRESHOLDS)).toBe('high');
-  });
-
-  it('worseBand selects the higher-rank band (max-band rule)', () => {
-    expect(worseBand('low', 'intermediate')).toBe('intermediate');
-    expect(worseBand('intermediate', 'high')).toBe('high');
-    expect(worseBand('low', 'low')).toBe('low');
-    expect(worseBand('high', 'low')).toBe('high');
   });
 });
 
@@ -148,28 +145,28 @@ describe('GRACE grading engine (end to end)', () => {
     expect(r.killipPoints).toBe(0);
     expect(r.gracePoints).toBe(56);
     expect(r.inHospitalMortalityBand).toBe('low');
-    expect(r.sixMonthMortalityBand).toBe('low');
     expect(r.riskCategory).toBe('low');
   });
 
-  it('an intermediate total (89-118) is driven by the 6-month band', () => {
+  it('a total of 108 is low: the 6-month limits do not apply', () => {
     const d = createLowRiskPatient();
     d.identification.ageYears = 68; // 58
     d.haemodynamics.heartRate = 78; // 9
     d.haemodynamics.systolicBloodPressure = 135; // 34
     d.renal.serumCreatinine = 0.9; // 7
     d.highRiskFeatures.elevatedCardiacEnzymes = 'yes'; // 14
-    // total = 58 + 9 + 34 + 7 + 0 + 14 = 122 → high; adjust enzymes off for 108
+    // total = 58 + 9 + 34 + 7 + 0 + 14 = 122 → intermediate; enzymes off gives 108
     d.highRiskFeatures.elevatedCardiacEnzymes = 'no';
     const r = calculateGraceGrade(d);
     expect(r.gracePoints).toBe(108); // 58+9+34+7
     expect(r.inHospitalMortalityBand).toBe('low'); // 108 <= 108
-    expect(r.sixMonthMortalityBand).toBe('intermediate'); // 108 > 88
-    expect(r.riskCategory).toBe('intermediate'); // worse band
+    expect(r.riskCategory).toBe('low');
+    d.highRiskFeatures.elevatedCardiacEnzymes = 'yes';
+    expect(calculateGraceGrade(d).riskCategory).toBe('intermediate'); // 122
   });
 
   it('the yes/no contributors add 39 / 28 / 14 points', () => {
-    const base = calculateGraceGrade(createLowRiskPatient()).gracePoints;
+    const base = calculateGraceGrade(createLowRiskPatient()).minimumScore;
     const arrest = createLowRiskPatient();
     arrest.highRiskFeatures.cardiacArrestAtAdmission = 'yes';
     expect(calculateGraceGrade(arrest).arrestPoints).toBe(39);
@@ -202,10 +199,46 @@ describe('GRACE grading engine (end to end)', () => {
     expect(calculateGraceGrade(d).creatininePoints).toBe(28); // >= 4.0 mg/dL
   });
 
-  it('a fully-blank assessment scores 0 and is low risk', () => {
+  it('withholds the total and category of a blank assessment', () => {
     const r = calculateGraceGrade(createDefaultAssessment());
-    expect(r.gracePoints).toBe(0);
-    expect(r.riskCategory).toBe('low');
+    expect(r.gracePoints).toBeNull();
+    expect(r.minimumScore).toBe(1); // the lowest creatinine band scores 1
+    expect(r.riskCategory).toBe('');
+    expect(r.invasiveStrategy).toBe('');
+    expect(riskText(r)).toBe('Incomplete');
+    expect(scoreText(r)).toBe('No total yet');
+  });
+
+  it('withholds a low category when one variable is missing', () => {
+    const d = createLowRiskPatient();
+    d.highRiskFeatures.elevatedCardiacEnzymes = '';
+    expect(calculateGraceGrade(d).riskCategory).toBe('');
+  });
+
+  it('shows a category already above low as provisional', () => {
+    const d = createDefaultAssessment();
+    d.identification.ageYears = 82; // 91
+    d.haemodynamics = { heartRate: 95, systolicBloodPressure: 165 }; // 15 + 10
+    const r = calculateGraceGrade(d);
+    expect(r.gracePoints).toBeNull();
+    expect(r.minimumScore).toBe(117); // 91 + 15 + 10 + 1
+    expect(r.riskCategory).toBe('intermediate');
+    expect(r.provisional).toBe(true);
+    expect(riskText(r)).toBe('At least intermediate risk');
+    expect(scoreText(r)).toBe('At least 117 points');
+  });
+
+  it('grades a hand-worked case from the published table (195, high)', () => {
+    const d = createLowRiskPatient();
+    d.identification.ageYears = 65; // 58
+    d.haemodynamics = { heartRate: 100, systolicBloodPressure: 99 }; // 15 + 53
+    d.renal = { serumCreatinine: 1, serumCreatinineUnit: 'mg/dL' }; // 7
+    d.heartFailure.killipClass = 'II'; // 20
+    d.highRiskFeatures.stSegmentDeviation = 'yes'; // 28
+    d.highRiskFeatures.elevatedCardiacEnzymes = 'yes'; // 14
+    const r = calculateGraceGrade(d);
+    expect(r.gracePoints).toBe(195);
+    expect(r.riskCategory).toBe('high');
   });
 });
 

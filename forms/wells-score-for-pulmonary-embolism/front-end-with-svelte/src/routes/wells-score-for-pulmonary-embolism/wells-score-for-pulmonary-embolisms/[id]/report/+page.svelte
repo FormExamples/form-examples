@@ -4,9 +4,10 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
-    twoLevelBandLabel,
+    totalLabel,
+    gradedTwoLevelBandLabel,
     twoLevelBandColor,
-    threeLevelBandLabel,
+    gradedThreeLevelBandLabel,
     recommendedPathwayLabel,
     priorityLabel,
     priorityColor,
@@ -38,7 +39,7 @@
     data.observations.heartRate === null ? 'Not recorded' : `${data.observations.heartRate} bpm`
   );
   const heartRatePresent = $derived(
-    data.observations.heartRate !== null && data.observations.heartRate > 100 ? 'Yes' : 'No'
+    data.observations.heartRate === null ? '' : data.observations.heartRate > 100 ? 'Yes' : 'No'
   );
 
   // The seven scored rows, in wizard order, built in the script so no raw
@@ -122,10 +123,14 @@
   <main class="mx-16 px-4 py-6">
     <!-- Score banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {twoLevelBandColor(result.twoLevelBand)}">
-      <div class="text-3xl font-bold">Wells score {result.wellsScore}</div>
-      <div class="mt-2 text-sm font-semibold">{twoLevelBandLabel(result.twoLevelBand)}</div>
+      <div class="text-3xl font-bold">
+        Wells score {totalLabel(result.wellsScore, result.complete)}
+      </div>
+      <div class="mt-2 text-sm font-semibold">
+        {gradedTwoLevelBandLabel(result.twoLevelBand, result.complete)}
+      </div>
       <div class="mt-1 text-sm opacity-90">
-        Three-level: {threeLevelBandLabel(result.threeLevelBand)}
+        Three-level: {gradedThreeLevelBandLabel(result.threeLevelBand, result.complete)}
       </div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
@@ -135,7 +140,13 @@
     <!-- Recommended action -->
     <div class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6">
       <h2 class="mb-2 text-lg font-bold text-base-content">Recommended action</h2>
-      {#if result.twoLevelBand === 'likely'}
+      {#if result.twoLevelBand === ''}
+        <p class="text-sm text-base-content/80">
+          One or more criteria have not been answered, so there is no Wells result yet. Answer every
+          criterion and re-score. Do not read this as "PE unlikely", and do not use a D-dimer alone
+          to exclude PE.
+        </p>
+      {:else if result.twoLevelBand === 'likely'}
         <p class="text-sm text-base-content/80">
           <strong>PE likely.</strong> Arrange an immediate
           <strong>{recommendedPathwayLabel(result.recommendedPathway)}</strong>. Give interim
@@ -168,14 +179,14 @@
           {#each criteriaRows as row (row.points)}
             <tr class="border-b border-base-200">
               <td class="py-2 pr-4">{row.label}</td>
-              <td class="py-2 pr-4">{row.value}</td>
+              <td class="py-2 pr-4">{row.value || 'Not recorded'}</td>
               <td class="py-2">
                 <span
                   class="rounded-full border px-2 py-0.5 text-xs font-bold {pointColor(
                     result.criterionPoints[row.points]
                   )}"
                 >
-                  {result.criterionPoints[row.points]}
+                  {result.criterionPoints[row.points] ?? '—'}
                 </span>
               </td>
             </tr>

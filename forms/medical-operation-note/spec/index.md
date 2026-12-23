@@ -38,7 +38,8 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
   conversion to open, swab/needle/instrument count discrepancies,
   retained items, unplanned post-op disposition, and anaesthetic
   events. Algorithm is **max-grade** — the worst finding sets the
-  composite grade; Routine is the default when no rules fire.
+  composite grade; Routine needs no rule to fire and every scored
+  question answered (see Incomplete notes).
 - **Secondary instruments:**
   - **WHO Surgical Safety Checklist** sign-out items (count
     confirmed, specimen labelled, equipment problems addressed,
@@ -51,9 +52,45 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 | Band | Drivers |
 | --- | --- |
 | Routine | EBL ≤ 500 mL, no complications, counts correct, no conversion, planned disposition, Clavien–Dindo 0, ASA I–II |
-| Complicated | EBL 500–1500 mL, Clavien–Dindo I–II, minor anaesthetic event, planned step-up to enhanced care |
-| High-risk | EBL 1500–3000 mL, Clavien–Dindo IIIa–IIIb, transfusion required, conversion to open, unplanned HDU/ICU admission, ASA IV |
-| Critical | EBL > 3000 mL, Clavien–Dindo IVa–V, count discrepancy unresolved, retained foreign body suspected, never-event suspicion, intra-operative arrest, ASA V–VI |
+| Complicated | EBL 501–1500 mL, Clavien–Dindo I–II or a complication with no grade, minor anaesthetic event, planned step-up to enhanced care, ASA III |
+| High-risk | EBL 1501–3000 mL, Clavien–Dindo IIIa–IIIb, transfusion required, conversion to open, unplanned step-up (HDU or ICU), major anaesthetic event, count discrepancy explained, ASA IV |
+| Critical | EBL > 3000 mL, Clavien–Dindo IVa–V, count discrepancy unresolved, retained foreign body suspected, never-event suspicion, intra-operative arrest, malignant hyperthermia, ASA V–VI |
+
+### Rules
+
+- **Counts.** A count marked not agreed, or first and final numbers that
+  differ, is a discrepancy whatever the "agreed" answer says: `critical`. It
+  is `high-risk` only when the count is marked agreed and the resolution is
+  written down. `countsAgreed` is `yes` when all three counts are agreed,
+  `no` when any is not, and `''` while one is unanswered. A missing swab is
+  never "agreed".
+- **Never events.** A type from the list chosen while the yes/no question is
+  blank still counts. A suspected retained item is always `critical`.
+- **Anaesthetic events.** Cardiac arrest and malignant hyperthermia are
+  `critical`; failed intubation, awareness, anaphylaxis, suxamethonium apnoea
+  and aspiration are `high-risk`; dental injury, sustained hypotension and any
+  other event are `complicated`.
+- **Transfusion.** Any blood product is `high-risk`. Four or more red cell
+  units, or the massive haemorrhage protocol, also raise F-MASSIVE-TRANSFUSION.
+- **Destination.** Going anywhere more intensive than planned is `high-risk`,
+  as is HDU or ICU with no plan recorded.
+- **ASA III** is `complicated`: the table puts only ASA I–II in Routine.
+- **Surgeon override.** `compositeRisk` is the override when there is one;
+  `computedCompositeRisk` keeps the calculated band beside it.
+
+Clavien–Dindo grades are those of Dindo D, Demartines N, Clavien PA, *Ann Surg*
+2004;240(2):205–213. The mapping from each driver to a band is this form's own.
+
+### Incomplete notes
+
+The band follows [`spec/incomplete-assessment`](../../../spec/incomplete-assessment/index.md).
+The scored questions are the three "agreed" answers, blood loss, red cell units,
+massive haemorrhage protocol, complication (and its grade when there was one),
+never event, retained item, conversion, arrest, anaesthetic event, planned and
+actual destination, and ASA. While any is unanswered, Routine is withheld
+(`''`, shown as "Incomplete"); a worse band is shown at once as "At least …";
+Critical is final. `missingItems` lists the questions and F-INCOMPLETE
+(medium) names them. Safety flags never wait.
 
 ## 4. Inputs and outputs
 
@@ -92,7 +129,7 @@ Generated artefacts (XML, FHIR R5, Protocol Buffers, OpenAPI, Axum setup script)
 - `bin/lily-html-refactor --check medical-operation-note` reports no drift.
 - LocalStorage keys preserve draft state across reloads:
   - `medical-operation-note.front-end-with-html.v1` (HTML)
-  - `medical-operation-note.front-end-with-svelte.v1` (SvelteKit)
+  - `medical-operation-note.front-end-with-svelte.<id>.v2` (SvelteKit)
 
 ## 7. Compliance
 

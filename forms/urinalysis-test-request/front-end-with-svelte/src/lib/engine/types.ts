@@ -97,6 +97,8 @@ export interface ContextSection {
   pregnant: boolean;
   catheterised: boolean;
   currentAntibiotics: boolean;
+  /** Every question behind the pre-analytical band was asked; unticked ones do not apply. */
+  screenComplete: boolean;
 }
 
 /** Symptoms & red-flags section. */
@@ -177,10 +179,12 @@ export interface Flag {
 /** The computed four-axis vetting grade. */
 export interface GradingResult {
   // Axis A
-  appropriatenessScore: number;
+  appropriatenessScore: number | null;
   appropriatenessBand: AppropriatenessBand;
   // Axis B
   preanalyticalBand: PreanalyticalBand;
+  /** True while an unanswered question could still raise the band. */
+  provisional: boolean;
   specimenNote: string;
   // Axis C
   completenessPercent: number;

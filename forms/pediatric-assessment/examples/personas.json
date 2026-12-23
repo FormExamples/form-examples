@@ -107,6 +107,7 @@
       },
       "expected": {
         "overallResult": "normal",
+        "provisional": false,
         "domainResults": {
           "Gross Motor": "pass",
           "Fine Motor": "pass",
@@ -120,7 +121,7 @@
     },
     {
       "name": "Boundary values everywhere - 37 weeks, Apgar 7, 3rd centile, 4 h screen, milestones unassessed",
-      "description": "Non-critical edge case: every numeric sits exactly ON a strict threshold so nothing fires - gestational age 37 (rule is <37), 5-minute Apgar 7 (<7), weight and head-circumference percentiles 3 (<3), screen time 4 (>4). The five developmental domains are left unanswered ('') because the 8-month-old was asleep, so the grader defaults each to 'pass' in domainResults without firing any rule. Immunisations are up to date but a previous vaccine adverse reaction (fever/irritability after 8-week DTaP) is recorded, and one mild egg allergy is documented. Expect overallResult 'normal', firedRules [], domainResults all 'pass', and two medium flags in push order: FLAG-IMMUN-002 then FLAG-ALLERGY-001 ('1 allergy/allergies documented'). No anaphylaxis flag because severity is 'mild'.",
+      "description": "Non-critical edge case: every numeric sits exactly ON a strict threshold so nothing fires - gestational age 37 (rule is <37), 5-minute Apgar 7 (<7), weight and head-circumference percentiles 3 (<3), screen time 4 (>4). The five developmental domains are left unanswered ('') because the 8-month-old was asleep, so domainResults stays '' (not assessed) for each and the overall result is withheld as incomplete, never 'normal'. FLAG-INCOMPLETE-001 names the five domains. Flags that do not depend on a threshold (vaccine reaction, allergy) are still raised.",
       "state": {
         "demographics": {
           "childFirstName": "Kwame",
@@ -217,13 +218,14 @@
         }
       },
       "expected": {
-        "overallResult": "normal",
+        "overallResult": "",
+        "provisional": false,
         "domainResults": {
-          "Gross Motor": "pass",
-          "Fine Motor": "pass",
-          "Language": "pass",
-          "Social-Emotional": "pass",
-          "Cognitive": "pass"
+          "Gross Motor": "",
+          "Fine Motor": "",
+          "Language": "",
+          "Social-Emotional": "",
+          "Cognitive": ""
         },
         "firedRules": [],
         "additionalFlags": [
@@ -237,6 +239,12 @@
             "id": "FLAG-ALLERGY-001",
             "category": "Allergy",
             "message": "1 allergy/allergies documented",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Completeness",
+            "message": "Not yet answered: gross motor, fine motor, language, social-emotional, cognitive. A normal result is not given until these are answered.",
             "priority": "medium"
           }
         ]
@@ -358,6 +366,7 @@
       },
       "expected": {
         "overallResult": "developmental-delay",
+        "provisional": false,
         "domainResults": {
           "Gross Motor": "fail",
           "Fine Motor": "concern",
@@ -589,6 +598,125 @@
             "category": "Social Environment",
             "message": "Excessive screen time (6 hours/day)",
             "priority": "low"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Healthy 3-year-old - language and cognition not yet assessed",
+      "description": "Three milestone domains pass, but language and cognition are blank — expect the screen withheld as incomplete, and those two domains not assessed.",
+      "state": {
+        "demographics": {
+          "childFirstName": "Isla",
+          "childLastName": "Morrison",
+          "dateOfBirth": "2023-05-12",
+          "sex": "female",
+          "weight": 14.6,
+          "height": 96,
+          "headCircumference": 49.5,
+          "parentGuardianName": "Fiona Morrison",
+          "parentGuardianRelationship": "Mother",
+          "parentGuardianPhone": "07700 900123",
+          "parentGuardianEmail": "fiona.morrison@example.co.uk"
+        },
+        "birthHistory": {
+          "gestationalAge": 40,
+          "birthWeight": 3.45,
+          "deliveryType": "vaginal",
+          "apgarOneMinute": 9,
+          "apgarFiveMinutes": 9,
+          "nicuStay": "no",
+          "nicuDuration": null,
+          "birthComplications": "no",
+          "birthComplicationDetails": ""
+        },
+        "growthNutrition": {
+          "weightPercentile": 50,
+          "heightPercentile": 55,
+          "headCircumferencePercentile": 50,
+          "feedingType": "solid",
+          "dietaryConcerns": "no",
+          "dietaryConcernDetails": "",
+          "failureToThrive": "no"
+        },
+        "developmentalMilestones": {
+          "grossMotor": "pass",
+          "grossMotorNotes": "Runs, climbs stairs alternating feet, pedals tricycle.",
+          "fineMotor": "pass",
+          "fineMotorNotes": "Copies a circle, builds tower of 8 blocks.",
+          "language": "",
+          "languageNotes": "Interpreter not available; to complete at the next visit.",
+          "socialEmotional": "pass",
+          "socialEmotionalNotes": "Plays alongside peers, separates from parent at nursery.",
+          "cognitive": "",
+          "cognitiveNotes": ""
+        },
+        "immunizationStatus": {
+          "upToDate": "yes",
+          "missingVaccinations": "",
+          "adverseReactions": "no",
+          "adverseReactionDetails": "",
+          "exemptions": "no",
+          "exemptionDetails": ""
+        },
+        "medicalHistory": {
+          "chronicConditions": "no",
+          "chronicConditionDetails": "",
+          "previousHospitalizations": "no",
+          "hospitalizationDetails": "",
+          "previousSurgeries": "no",
+          "surgeryDetails": "",
+          "recurringInfections": "no",
+          "infectionDetails": ""
+        },
+        "currentMedications": {
+          "prescriptions": [],
+          "otcMedications": [],
+          "supplements": [
+            {
+              "name": "Vitamin D drops",
+              "dose": "10 micrograms",
+              "frequency": "once daily"
+            }
+          ],
+          "allergies": []
+        },
+        "familyHistory": {
+          "geneticConditions": "no",
+          "geneticConditionDetails": "",
+          "chronicDiseases": "no",
+          "chronicDiseaseDetails": "",
+          "developmentalDisorders": "no",
+          "developmentalDisorderDetails": "",
+          "consanguinity": "no"
+        },
+        "socialEnvironmental": {
+          "homeEnvironment": "Lives with both parents and older brother; attends nursery three mornings a week.",
+          "schoolPerformance": "not-applicable",
+          "behaviouralConcerns": "no",
+          "behaviouralConcernDetails": "",
+          "safeguardingConcerns": "no",
+          "safeguardingDetails": "",
+          "screenTimeHoursPerDay": 1
+        }
+      },
+      "expected": {
+        "overallResult": "",
+        "provisional": false,
+        "domainResults": {
+          "Gross Motor": "pass",
+          "Fine Motor": "pass",
+          "Language": "",
+          "Social-Emotional": "pass",
+          "Cognitive": ""
+        },
+        "firedRules": [],
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Completeness",
+            "message": "Not yet answered: language, cognitive. A normal result is not given until these are answered.",
+            "priority": "medium"
           }
         ]
       }

@@ -161,3 +161,16 @@ export const capriniRules: CapriniRule[] = factorDefs.map(
     };
   }
 );
+
+/**
+ * Scored items (36 factors and the age band) that are still unanswered. The
+ * bleeding question does not score, so it is counted separately.
+ */
+export function countUnansweredFactors(data: AssessmentData): number {
+  const sections = [data.onePoint, data.twoPoint, data.threePoint, data.fivePoint];
+  const blank = sections.reduce<number>(
+    (n, section) => n + Object.values(section).filter((v) => v === '').length,
+    0
+  );
+  return blank + (data.identification.ageBand === '' ? 1 : 0);
+}

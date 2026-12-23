@@ -6,7 +6,7 @@
 // engineers can read the canonical shape of the dashboard data in one place.
 
 /**
- * GAF risk-level labels emitted by the scoring engine. Used both as filter
+ * GAF risk-level labels. Used both as filter
  * values and as the badge label. `'imminent'` indicates active suicidal
  * ideation with plan or intent and triggers row-level visual emphasis.
  *
@@ -29,7 +29,7 @@
  * @property {string} id                  - UUID of the assessment record
  * @property {string} nhsNumber           - NHS number, formatted "NNN NNN NNNN"
  * @property {string} patientName         - "Surname, Given" display name
- * @property {number} gafScore            - GAF total score, 1-100
+ * @property {number | null} gafScore     - GAF as rated by the clinician, 1-100; null when not rated
  * @property {RiskLevel} riskLevel        - Suicidal/violence risk band
  * @property {LegalStatus} legalStatus    - Admission status
  * @property {string} primaryDiagnosis    - ICD-style primary diagnosis

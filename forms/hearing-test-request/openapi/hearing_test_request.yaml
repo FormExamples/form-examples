@@ -416,6 +416,9 @@ components:
         ototoxic_medication:
           type: boolean
           description: Whether the patient is on ototoxic medication requiring monitoring.
+        screen_complete:
+          type: boolean
+          description: Every question behind the clinical-priority band was asked; unticked ones do not apply.
         urgency:
           type: string
           enum:
@@ -456,6 +459,7 @@ components:
         - sudden_onset
         - ear_discharge
         - ototoxic_medication
+        - screen_complete
         - urgency
         - supervising_consultant
         - requester_contact

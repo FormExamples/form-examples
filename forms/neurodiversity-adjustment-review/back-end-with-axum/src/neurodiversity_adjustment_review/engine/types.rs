@@ -56,12 +56,30 @@ pub struct NeurodiversityAdjustmentReview {
     pub worker_department: String,
     /// Employer-assigned employee / payroll reference.
     pub worker_employee_reference: String,
+    /// Worker email address.
+    #[serde(default)]
+    pub worker_email: String,
+    /// Worker telephone number.
+    #[serde(default)]
+    pub worker_phone: String,
 
     // Manager / HR identity
     /// Manager / HR contact (reviewer) name.
     pub manager_name: String,
     /// Manager role conducting the review.
     pub manager_role: String,
+    /// Manager job title.
+    #[serde(default)]
+    pub manager_job_title: String,
+    /// Manager department.
+    #[serde(default)]
+    pub manager_department: String,
+    /// Manager email address.
+    #[serde(default)]
+    pub manager_email: String,
+    /// Manager telephone number.
+    #[serde(default)]
+    pub manager_phone: String,
 
     // Review lifecycle and provenance
     /// Review lifecycle status.
@@ -163,6 +181,9 @@ pub struct GradingResult {
     pub effectiveness_band: EffectivenessBand,
     /// Axis B — wellbeing risk band.
     pub wellbeing_risk_band: WellbeingRiskBand,
+    /// Whether the wellbeing-risk band is provisional ("at least"): an unanswered
+    /// question could still raise it.
+    pub provisional: bool,
     /// Axis C — review completeness percent (0–100).
     pub completeness_percent: i32,
     /// Axis D — next-step urgency.

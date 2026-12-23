@@ -7,15 +7,15 @@
 //   - Critical limb ischaemia (high)         — either foot's ulcerSeverity == 'critical-ischaemia'
 //   - Previous major amputation (high)       — either foot's previousAmputation == 'major'
 //   - Renal replacement therapy (high)       — onRenalReplacementTherapy == 'yes'
-//   - Combined risk factors (medium)         — either foot's risk-factor count >= 2, no active ulcer
+//   - Combined risk factors (medium)         — either foot high on the NG19 table, no active ulcer
 //   - Footwear (medium)                      — footwearAppropriate == 'no' and overall risk >= moderate
-//   - Self-care (medium)                     — selfCareAbility != 'independent' without support noted
-//   - Incomplete examination (low)           — either foot's neuropathy/pulses status not tested
+//   - Self-care (medium)                     — selfCareAbility 'partial' or 'unable' without support noted
+//   - Incomplete examination (medium)           — any finding or the renal question not recorded
 //
 // Rows here mirror the `diabetes_podiatry_assessment_grade_flag` SQL table
 // (flag_id, category, priority, description, suggested_action).
 
-import { perFootRiskFactorCount } from './rules.js';
+import { missingFootItems, perFootBaseRisk } from './rules.js';
 
 /**
  * @typedef {import('./types.js').AssessmentData} AssessmentData
@@ -97,12 +97,8 @@ function detectFlaggedIssues(data, grade) {
   }
 
   // ─── Combined risk factors (MEDIUM) ─────────────────────────
-  const rightCount = perFootRiskFactorCount(data.rightFoot);
-  const leftCount = perFootRiskFactorCount(data.leftFoot);
-  if (
-    (rightCount >= 2 && data.rightFoot.activeUlcer !== 'yes') ||
-    (leftCount >= 2 && data.leftFoot.activeUlcer !== 'yes')
-  ) {
+  const combined = (foot) => perFootBaseRisk(foot) === 'high' && foot.activeUlcer !== 'yes';
+  if (combined(data.rightFoot) || combined(data.leftFoot)) {
     flags.push({
       id: 'F-COMBINED-RISK-FACTORS-001',
       category: 'combined-risk-factors',
@@ -133,7 +129,8 @@ function detectFlaggedIssues(data, grade) {
 
   // ─── Self-care (MEDIUM) ──────────────────────────────────────
   const selfCareImpaired =
-    data.riskFactors.selfCareAbility !== 'independent' ||
+    data.riskFactors.selfCareAbility === 'partial' ||
+    data.riskFactors.selfCareAbility === 'unable' ||
     data.riskFactors.visualAcuityImpairment === 'yes';
   const supportNoted = /carer|support|family|assist/i.test(data.note.clinicalContext || '');
   if (selfCareImpaired && !supportNoted) {
@@ -148,16 +145,20 @@ function detectFlaggedIssues(data, grade) {
     });
   }
 
-  // ─── Incomplete examination (LOW) ────────────────────────────
+  // ─── Incomplete examination (MEDIUM) ────────────────────────────
   if (grade.status === 'incomplete') {
+    const missing = [
+      ...missingFootItems(data.rightFoot).map((name) => `right foot ${name}`),
+      ...missingFootItems(data.leftFoot).map((name) => `left foot ${name}`),
+      ...(data.riskFactors.onRenalReplacementTherapy === '' ? ['renal replacement therapy'] : [])
+    ];
     flags.push({
       id: 'F-INCOMPLETE-001',
       category: 'incomplete',
-      priority: 'low',
-      description:
-        'A foot is missing a neuropathy or pulses test result — the risk classification may understate risk.',
+      priority: 'medium',
+      description: `Not recorded or not tested (${missing.length}): ${missing.join(', ')}.`,
       suggestedAction:
-        'Complete the sensory neuropathy and pedal pulses test for each foot.'
+        'Complete the examination of both feet; the risk may be higher than shown.'
     });
   }
 

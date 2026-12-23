@@ -45,6 +45,7 @@ function routineRequest(): CystoscopyRequest {
     setting: 'outpatient',
     notes: ''
   };
+  r.bleeding.screenComplete = true;
   return r;
 }
 
@@ -86,6 +87,7 @@ function twoWeekWaitRequest(): CystoscopyRequest {
     setting: 'outpatient',
     notes: 'Refer on the suspected-cancer pathway.'
   };
+  r.bleeding.screenComplete = true;
   return r;
 }
 
@@ -130,6 +132,7 @@ function highRiskRequest(): CystoscopyRequest {
     setting: 'outpatient',
     notes: 'Defer until the active UTI is treated.'
   };
+  r.bleeding.screenComplete = true;
   return r;
 }
 
@@ -172,6 +175,7 @@ function queryReferrerRequest(): CystoscopyRequest {
     setting: 'inpatient',
     notes: ''
   };
+  r.bleeding.screenComplete = true;
   return r;
 }
 

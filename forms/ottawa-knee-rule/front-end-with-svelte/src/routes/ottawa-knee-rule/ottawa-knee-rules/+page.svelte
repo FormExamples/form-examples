@@ -63,7 +63,8 @@
       id: 'decision',
       header: 'Decision',
       sortable: true,
-      format: fmt((v: string) => decisionLabel(v as never))
+      // A withheld decision is '', which the grid would otherwise show as a dash.
+      format: (v: unknown) => decisionLabel(v as never)
     },
     { id: 'firedCount', header: 'Criteria', sortable: true },
     { id: 'flagCount', header: 'Flags', sortable: true }

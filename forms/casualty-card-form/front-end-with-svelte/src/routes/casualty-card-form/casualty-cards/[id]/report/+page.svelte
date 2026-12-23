@@ -4,9 +4,9 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
-    news2ResponseLabel,
+    totalLabel,
+    gradedBandLabel,
     news2ResponseColor,
-    news2ScoreColor,
     calculateAge,
     mtsCategoryLabel
   } from '#lib/engine/utils.js';
@@ -50,7 +50,8 @@
     low: 'bg-base-300 text-base-content border-base-300'
   };
 
-  function scoreCell(score: number): string {
+  function scoreCell(score: number | null): string {
+    if (score === null) return 'bg-base-300 text-base-content';
     if (score >= 3) return 'bg-error text-error-content';
     if (score >= 1) return 'bg-warning text-warning-content';
     return 'bg-success text-success-content';
@@ -80,10 +81,16 @@
   <main class="mx-16 px-4 py-6">
     <!-- NEWS2 score + clinical response banner -->
     <div
-      class="mb-6 rounded-xl border-2 p-6 text-center {news2ScoreColor(result.news2.totalScore)}"
+      class="mb-6 rounded-xl border-2 p-6 text-center {news2ResponseColor(
+        result.news2.clinicalResponse
+      )}"
     >
-      <div class="text-3xl font-bold">NEWS2: {result.news2.totalScore}</div>
-      <div class="mt-1 text-lg">{news2ResponseLabel(result.news2.clinicalResponse)}</div>
+      <div class="text-3xl font-bold">
+        NEWS2: {totalLabel(result.news2.totalScore, result.news2.complete)}
+      </div>
+      <div class="mt-1 text-lg">
+        {gradedBandLabel(result.news2.clinicalResponse, result.news2.complete)}
+      </div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
@@ -107,7 +114,7 @@
               <td class="py-2 pr-4">{ps.value}</td>
               <td class="py-2">
                 <span class="rounded px-2 py-0.5 text-xs font-bold {scoreCell(ps.score)}">
-                  {ps.score}
+                  {ps.score ?? '—'}
                 </span>
               </td>
             </tr>
@@ -119,7 +126,7 @@
           result.news2.clinicalResponse
         )}"
       >
-        Clinical response: {news2ResponseLabel(result.news2.clinicalResponse)}
+        Clinical response: {gradedBandLabel(result.news2.clinicalResponse, result.news2.complete)}
       </p>
     </div>
 

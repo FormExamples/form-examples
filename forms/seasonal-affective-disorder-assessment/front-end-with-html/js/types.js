@@ -177,11 +177,17 @@
 
 /**
  * @typedef {Object} GradingResult
- * @property {number} spaqScore
- * @property {SpaqBand} spaqBand
- * @property {number} phq9Score
- * @property {Phq9Band} phq9Band
- * @property {CombinedSeverity} combinedSeverity
+ * @property {number | null} spaqScore      - null until all six items are answered
+ * @property {number} spaqMinimumScore      - points from the answered items
+ * @property {SpaqBand | ''} spaqBand       - '' when withheld
+ * @property {boolean} spaqProvisional
+ * @property {number | null} phq9Score      - null when more than two items are blank
+ * @property {number} phq9MinimumScore
+ * @property {number} phq9SubstitutedItems  - blanks the mean stands in for, 0-2
+ * @property {Phq9Band | ''} phq9Band
+ * @property {boolean} phq9Provisional
+ * @property {CombinedSeverity | ''} combinedSeverity
+ * @property {boolean} combinedSeverityProvisional
  * @property {FiredRule[]} firedRules
  * @property {AdditionalFlag[]} additionalFlags
  * @property {string} timestamp

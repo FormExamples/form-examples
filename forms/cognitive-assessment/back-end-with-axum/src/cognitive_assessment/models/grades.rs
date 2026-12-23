@@ -14,7 +14,7 @@ pub struct Model {
     pub id: Uuid,
     #[serde(skip)]
     pub deleted_at: Option<DateTimeWithTimeZone>,
-    pub mmse_total_score: i32,
+    pub mmse_total_score: Option<i32>,
     pub cognitive_category: String,
     pub graded_at: DateTimeWithTimeZone,
     pub assessment_id: Uuid,

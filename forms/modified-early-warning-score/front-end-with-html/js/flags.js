@@ -24,8 +24,8 @@ import { avpuLabel } from './types.js';
 
 /**
  * @param {ObservationData} data
- * @param {{ mewsScore: number, singleParameterTrigger: boolean,
- *           firedParameters: import('./types.js').FiredParameter[] }} grade
+ * @param {{ subscores: import('./types.js').Subscores, singleParameterTrigger: boolean,
+ *           complete: boolean }} grade
  * @returns {FlaggedIssue[]}
  */
 function detectFlaggedIssues(data, grade) {
@@ -38,43 +38,48 @@ function detectFlaggedIssues(data, grade) {
   const temp = data.temperature.temperature;
   const avpu = data.consciousness.avpu;
   const previous = data.summary.previousMewsScore;
-  const score = grade.mewsScore;
+  const { subscores, singleParameterTrigger, complete } = grade;
+
+  // The lowest total still possible: equal to mewsScore once the set is complete.
+  const lowest = Object.values(subscores).reduce((sum, points) => sum + (points ?? 0), 0);
+  const total = complete ? lowest : `at least ${lowest}`;
 
   // ─── Aggregate escalation (HIGH) ────────────────────────────
-  if (score >= 5) {
+  if (lowest >= 5) {
     flags.push({
       id: 'F-AGGREGATE-ESCALATION-001',
       category: 'aggregate-escalation',
       priority: 'high',
-      description: `High-risk aggregate MEWS ${score} of 14 (at or above the escalation threshold of 5)`,
+      description: `High-risk aggregate MEWS ${total} of 14 (at or above the escalation threshold of 5)`,
       suggestedAction:
         'Obtain urgent medical review, consider critical-care outreach, and start continuous monitoring.'
     });
   }
 
   // ─── Single-parameter trigger (HIGH) ────────────────────────
-  if (grade.singleParameterTrigger) {
-    const which = grade.firedParameters
-      .filter((f) => f.instrument !== 'aggregate' && f.instrument !== 'single-parameter' && f.points === 3)
-      .map((f) => f.instrument)
-      .join(', ');
+  if (singleParameterTrigger) {
+    const which = [];
+    if (subscores.systolicBloodPressure === 3) which.push('systolic blood pressure');
+    if (subscores.heartRate === 3) which.push('heart rate');
+    if (subscores.respiratoryRate === 3) which.push('respiratory rate');
+    if (subscores.avpu === 3) which.push('consciousness');
     flags.push({
       id: 'F-SINGLE-PARAMETER-3-001',
       category: 'single-parameter-3',
       priority: 'high',
-      description: `A single parameter scored the maximum 3 (${which}) — critical single-axis derangement`,
+      description: `A single parameter scored the maximum 3 (${which.join(', ')}) — critical single-axis derangement`,
       suggestedAction:
         'Urgent medical review is warranted regardless of the aggregate; escalate now.'
     });
   }
 
   // ─── Deteriorating trend (HIGH) ─────────────────────────────
-  if (previous !== null && previous !== undefined && score > previous) {
+  if (previous !== null && previous !== undefined && lowest > previous) {
     flags.push({
       id: 'F-DETERIORATING-TREND-001',
       category: 'deteriorating-trend',
       priority: 'high',
-      description: `Aggregate rose from ${previous} to ${score} across observation sets — deteriorating trend`,
+      description: `Aggregate rose from ${previous} to ${total} across observation sets — deteriorating trend`,
       suggestedAction:
         'Escalate even within the same band; increase observation frequency and review the trajectory.'
     });

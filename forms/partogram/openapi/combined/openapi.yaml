@@ -2041,10 +2041,11 @@ components:
           type: string
           enum:
           - normal
-          - alert-line-crossed
-          - action-line-crossed
+          - alertLineCrossed
+          - actionLineCrossed
           - ''
-          description: 'Overall labour-progress classification: normal, alert-line-crossed, or action-line-crossed.'
+          description: 'Labour progress against the partogram lines: normal, alertLineCrossed, or actionLineCrossed.
+            Empty while an answer it needs is missing.'
         latestDilatationCm:
           type:
           - number
@@ -2097,10 +2098,17 @@ components:
           - maternal-obs-abnormal
           - poor-progress
           - incomplete
+          - maternal-fever
+          - ketonuria
+          - maternal-hypertension
+          - maternal-tachycardia
+          - proteinuria
+          - maternal-hypotension
           - other
           - ''
           description: 'Flag category: action-line-crossed, alert-line-crossed, fetal-heart-abnormal,
-            meconium, maternal-obs-abnormal, poor-progress, incomplete, or other.'
+            meconium, maternal-obs-abnormal, poor-progress, incomplete, maternal-fever, ketonuria, maternal-hypertension,
+            maternal-tachycardia, proteinuria, maternal-hypotension, or other.'
         priority:
           type: string
           enum:

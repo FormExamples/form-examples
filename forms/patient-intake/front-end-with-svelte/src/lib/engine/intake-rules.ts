@@ -1,4 +1,4 @@
-import type { IntakeRule } from './types';
+import type { AssessmentData, IntakeRule } from './types';
 
 /**
  * Declarative intake risk classification rules.
@@ -195,3 +195,26 @@ export const intakeRules: IntakeRule[] = [
     evaluate: (d) => d.consentAndPreferences.privacyAcknowledgement === 'no'
   }
 ];
+
+/**
+ * The answers a "low" risk level needs and does not have. The lists and the
+ * free-text questions cannot say "none", so an empty one is read as none.
+ */
+export function unansweredIntakeItems(d: AssessmentData): string[] {
+  const fh = d.familyHistory;
+  const items: [string, string][] = [
+    ['urgency', d.reasonForVisit.urgencyLevel],
+    ['family heart disease', fh.heartDisease],
+    ['family cancer', fh.cancer],
+    ['family diabetes', fh.diabetes],
+    ['family stroke', fh.stroke],
+    ['family mental illness', fh.mentalIllness],
+    ['family genetic conditions', fh.geneticConditions],
+    ['smoking', d.socialHistory.smokingStatus],
+    ['alcohol', d.socialHistory.alcoholFrequency],
+    ['drug use', d.socialHistory.drugUse],
+    ['consent to treatment', d.consentAndPreferences.consentToTreatment],
+    ['privacy acknowledgement', d.consentAndPreferences.privacyAcknowledgement]
+  ];
+  return items.filter(([, value]) => value === '').map(([label]) => label);
+}

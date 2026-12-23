@@ -97,13 +97,21 @@ export interface CageRule {
 
 /** The full grading result for one assessment. */
 export interface GradingResult {
-  cutDownPoint: 0 | 1;
-  annoyedPoint: 0 | 1;
-  guiltyPoint: 0 | 1;
-  eyeOpenerPoint: 0 | 1;
-  cageScore: 0 | 1 | 2 | 3 | 4;
-  resultBand: ResultBand;
-  thresholdMet: 'yes' | 'no';
+  /** Item points, null when unanswered. */
+  cutDownPoint: 0 | 1 | null;
+  annoyedPoint: 0 | 1 | null;
+  guiltyPoint: 0 | 1 | null;
+  eyeOpenerPoint: 0 | 1 | null;
+  /** Total 0..4; null while an item is unanswered. */
+  cageScore: number | null;
+  /** Lowest total still possible: the number of "yes" answers. */
+  minimumScore: number;
+  /** '' when withheld because the screen is incomplete. */
+  resultBand: ResultBand | '';
+  /** An unanswered item could still raise the result band. */
+  provisional: boolean;
+  /** minimumScore >= 2; '' while undecided. */
+  thresholdMet: 'yes' | 'no' | '';
   firedCriteria: FiredCriterion[];
   flaggedIssues: FlaggedIssue[];
   timestamp: string;

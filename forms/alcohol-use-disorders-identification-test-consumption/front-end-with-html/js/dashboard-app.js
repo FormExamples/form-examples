@@ -83,7 +83,13 @@ function bandLabel(band) {
   if (band === 'higher') return 'Higher risk';
   if (band === 'increasing') return 'Increasing risk';
   if (band === 'lower') return 'Lower risk';
-  return 'N/A';
+  return 'Incomplete';
+}
+
+/** null means the screen is incomplete and the answer is not yet decided. */
+function positiveLabel(positive) {
+  if (positive === null || positive === undefined) return 'Incomplete';
+  return positive ? 'Yes' : 'No';
 }
 
 function settingLabel(setting) {
@@ -122,7 +128,7 @@ function matchesFilters(row) {
   if (filters.setting && row.careSetting !== filters.setting) return false;
   if (filters.band && row.riskBand !== filters.band) return false;
   if (filters.positive === 'yes' && !row.positiveScreen) return false;
-  if (filters.positive === 'no' && row.positiveScreen) return false;
+  if (filters.positive === 'no' && row.positiveScreen !== false) return false;
   return true;
 }
 
@@ -237,7 +243,7 @@ function renderTableBody() {
       <td><span class="risk-badge ${bandClass(row.riskBand)}">${esc(bandLabel(row.riskBand))}</span></td>
       <td>
         <span class="flag-badge ${row.positiveScreen ? 'flag-yes' : 'flag-no'}">
-          ${row.positiveScreen ? 'Yes' : 'No'}
+          ${positiveLabel(row.positiveScreen)}
         </span>
       </td>
     `;

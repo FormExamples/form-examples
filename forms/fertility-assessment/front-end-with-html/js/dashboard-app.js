@@ -253,7 +253,7 @@ function renderTableBody() {
           ${row.semenAnalysisAbnormal ? 'Abnormal' : 'Normal'}
         </span>
       </td>
-      <td><span class="concern-badge ${concernClass(row.concernLevel)}">${esc(row.concernLevel)}</span></td>
+      <td><span class="concern-badge ${concernClass(row.concernLevel)}">${esc(row.concernLevel || 'Incomplete')}</span></td>
     `;
     body.appendChild(tr);
   }

@@ -42,7 +42,7 @@ message PregnancyUltrasoundTestRequestGrade {
   string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
   string pregnancy_ultrasound_test_request_id = 5;  // UUID — uuid
   int32 appropriateness_score = 6;  // INTEGER
-  PregnancyUltrasoundTestRequestGradeAppropriatenessBandEnum appropriateness_band = 7;  // VARCHAR(20)
+  PregnancyUltrasoundTestRequestGradeAppropriatenessBandEnum appropriateness_band = 7;  // VARCHAR(25)
   PregnancyUltrasoundTestRequestGradeGestationalAgeWindowFitEnum gestational_age_window_fit = 8;  // VARCHAR(15)
   string recommended_scan_type = 9;  // VARCHAR(30) — max 30 chars
   int32 completeness_percent = 10;  // INTEGER

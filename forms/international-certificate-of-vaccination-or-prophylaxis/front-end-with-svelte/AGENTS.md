@@ -31,8 +31,8 @@ fired-rule report, and produces a printable PDF certificate.
 export function validateCertificate(data: Certificate): ValidationReport;
 ```
 
-No side effects. No network calls. No `Date.now()` inside rules. Tests pin
-all expected outputs per rule (VAL001..VAL012).
+No side effects. No network calls. VAL001 reads today's date. Tests pin
+all expected outputs per rule (VAL001..VAL017).
 
 ## PDF report
 

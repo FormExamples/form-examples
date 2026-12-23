@@ -5,11 +5,13 @@
 //
 // Grading algorithm (spec §4):
 //   1. Score each parameter to 0-3 (temperature caps at 2).
-//   2. mewsScore = sum of the five parameter subscores (nulls contribute 0).
+//   2. mewsScore = sum of the five parameter subscores.
 //   3. riskBand = mewsScore >= 5 ? 'high' : mewsScore >= 2 ? 'medium' : 'low'.
 //   4. singleParameterTrigger = true when any single subscore == 3.
-//   5. Unanswered parameters contribute 0 to the sum but mark the grade
-//      incomplete; `flagged-issues.ts` raises a data-completeness flag separately.
+//   5. While a parameter is unrecorded, the sum is only the lowest total still
+//      possible. A low band is then withheld (riskBand '', mewsScore null); a
+//      higher band already reached is given as provisional (complete false).
+//      `flagged-issues.ts` names the missing observations.
 //
 // Both riskBand == 'high' and singleParameterTrigger indicate urgent medical
 // review / critical-care outreach.
@@ -54,6 +56,13 @@ export function aggregateBand(mewsScore: number): RiskBand {
 /** Monitoring frequency + recommendation for the final band. */
 function response(band: RiskBand): { monitoringFrequency: string; recommendation: string } {
   switch (band) {
+    case '':
+      return {
+        monitoringFrequency: 'Incomplete',
+        recommendation:
+          'Record the missing observations and re-score. Do not use the partial ' +
+          'score to continue routine observations.'
+      };
     case 'high':
       return {
         monitoringFrequency: 'Continuous monitoring',
@@ -63,7 +72,7 @@ function response(band: RiskBand): { monitoringFrequency: string; recommendation
       };
     case 'medium':
       return {
-        monitoringFrequency: 'Increased frequency (minimum 1-4 hourly)',
+        monitoringFrequency: 'Increased observation frequency',
         recommendation:
           'Increase observation frequency; inform the nurse in charge; consider ' +
           'medical review.'
@@ -84,9 +93,10 @@ function response(band: RiskBand): { monitoringFrequency: string; recommendation
  */
 function collectFiredRules(
   s: Subscores,
-  mewsScore: number,
+  mewsScore: number | null,
   singleParameterTrigger: boolean,
-  band: RiskBand
+  band: RiskBand,
+  complete: boolean
 ): FiredRule[] {
   const fired: FiredRule[] = [];
   const rows: [string, string, number | null, string][] = [
@@ -118,14 +128,16 @@ function collectFiredRules(
         'A single parameter scored the maximum 3 — urgent medical review regardless of the aggregate.'
     });
   }
-  fired.push({
-    id: 'R-AGGREGATE-01',
-    instrument: 'aggregate',
-    band,
-    points: mewsScore,
-    category: 'aggregate',
-    description: `Aggregate MEWS ${mewsScore} of 14 — ${band} risk band.`
-  });
+  if (mewsScore !== null) {
+    fired.push({
+      id: 'R-AGGREGATE-01',
+      instrument: 'aggregate',
+      band,
+      points: mewsScore,
+      category: 'aggregate',
+      description: `Aggregate MEWS ${complete ? '' : 'at least '}${mewsScore} of 14 — ${band} risk band.`
+    });
+  }
   return fired;
 }
 
@@ -133,21 +145,32 @@ function collectFiredRules(
 export function gradeMews(data: AssessmentData): GradingResult {
   const subscores = computeSubscores(data);
 
-  // Aggregate = sum of the five parameter subscores; nulls contribute 0.
-  const mewsScore = SUBSCORE_KEYS.reduce((sum, k) => sum + (subscores[k] ?? 0), 0);
-
-  const singleParameterTrigger = SUBSCORE_KEYS.some((k) => subscores[k] === 3);
-  const riskBand = aggregateBand(mewsScore);
-  const { monitoringFrequency, recommendation } = response(riskBand);
-
-  // Complete when every parameter has a recorded value.
   const complete = SUBSCORE_KEYS.every((k) => subscores[k] !== null);
 
-  const firedRules = collectFiredRules(subscores, mewsScore, singleParameterTrigger, riskBand);
-  const flaggedIssues = detectFlaggedIssues(data, {
+  // Sum of the recorded subscores. Every subscore is 0 or more, so while an
+  // observation is missing this is the lowest total still possible.
+  const lowestTotal = SUBSCORE_KEYS.reduce((sum, k) => sum + (subscores[k] ?? 0), 0);
+  const lowestBand = aggregateBand(lowestTotal);
+  const singleParameterTrigger = SUBSCORE_KEYS.some((k) => subscores[k] === 3);
+
+  // An unrecorded observation is not a normal one: the low band is given only
+  // for a full set. A band the recorded observations already reach is kept.
+  const withheld = !complete && lowestBand === 'low';
+  const riskBand: RiskBand = withheld ? '' : lowestBand;
+  const mewsScore = withheld ? null : lowestTotal;
+
+  const { monitoringFrequency, recommendation } = response(riskBand);
+  const firedRules = collectFiredRules(
     subscores,
     mewsScore,
-    singleParameterTrigger
+    singleParameterTrigger,
+    riskBand,
+    complete
+  );
+  const flaggedIssues = detectFlaggedIssues(data, {
+    subscores,
+    singleParameterTrigger,
+    complete
   });
 
   return {

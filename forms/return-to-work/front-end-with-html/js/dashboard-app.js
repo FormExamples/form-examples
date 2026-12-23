@@ -228,8 +228,8 @@ function renderTableBody() {
       <td class="data-table-td">${esc(row.id)}</td>
       <td class="data-table-td"><strong>${esc(row.patientName)}</strong></td>
       <td class="data-table-td"><span class="date-cell">${esc(row.assessedDate)}</span></td>
-      <td class="data-table-td"><span class="fitness-badge ${fitnessClass(row.fitnessStatement)}">${esc(FITNESS_LABELS[row.fitnessStatement] || row.fitnessStatement)}</span></td>
-      <td class="data-table-td"><span class="priority-badge ${priorityClass(row.restrictionPriority)}">${esc(PRIORITY_LABELS[row.restrictionPriority] || row.restrictionPriority)}</span></td>
+      <td class="data-table-td"><span class="fitness-badge ${fitnessClass(row.fitnessStatement)}">${esc(FITNESS_LABELS[row.fitnessStatement] || row.fitnessStatement || 'Incomplete')}</span></td>
+      <td class="data-table-td"><span class="priority-badge ${priorityClass(row.restrictionPriority)}">${esc(PRIORITY_LABELS[row.restrictionPriority] || row.restrictionPriority || 'Incomplete')}</span></td>
       <td class="data-table-td">${row.phasedReturnFlag ? 'Yes' : 'No'}</td>
       <td class="data-table-td"><span class="numeric-cell">${esc(row.daysAbsent ?? '—')}</span></td>
       <td class="data-table-td">${renderFlagsCell(row.flagCount)}</td>

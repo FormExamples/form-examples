@@ -6,12 +6,9 @@
 // engineers can read the canonical shape of the dashboard data in one place.
 
 /**
- * Risk category emitted by the simplified QRISK3-based scoring engine.
- * 'draft' is reserved for incomplete records (age or sex missing) but the
- * dashboard only renders submitted assessments so the visible filter values
- * are 'low' | 'moderate' | 'high'.
+ * Whether the record is ready for the QRISK3 calculator.
  *
- * @typedef {'low' | 'moderate' | 'high' | 'draft'} RiskCategory
+ * @typedef {'complete' | 'incomplete' | 'not-eligible'} InputStatus
  */
 
 /**
@@ -26,9 +23,7 @@
  * @property {string} patientName         - "Surname, Given" display name
  * @property {number} age                 - Chronological age in years
  * @property {string} sex                 - 'female' | 'male'
- * @property {RiskCategory} riskCategory  - Computed risk category
- * @property {number} tenYearRisk         - 10-year CVD risk percentage (0.1-95.0)
- * @property {number | null} heartAge     - Heart age in years, or null when undefined
+ * @property {InputStatus} inputStatus    - Whether QRISK3 can be used with the record
  * @property {number} flagCount           - Count of flagged issues raised by the engine
  * @property {string} submittedDate       - ISO-8601 date the assessment was submitted
  */

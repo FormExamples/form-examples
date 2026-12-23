@@ -4,7 +4,8 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
-    riskBandLabel,
+    bandText,
+    clinicalText,
     riskBandColor,
     priorityLabel,
     priorityColor,
@@ -16,7 +17,7 @@
     sexLabel,
     shockLabel,
     stigmataLabel,
-    formatScore
+    scoreText
   } from '#lib/engine/utils.js';
   import { Button } from '@lilydesignsystem/svelte-headless';
 
@@ -86,11 +87,11 @@
   <main class="mx-16 px-4 py-6">
     <!-- Result banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {riskBandColor(result.riskBand)}">
-      <div class="text-3xl font-bold">Rockall {formatScore(result)}</div>
-      <div class="mt-2 text-sm font-semibold">{riskBandLabel(result.riskBand)}</div>
+      <div class="text-3xl font-bold">Rockall score: {scoreText(result)}</div>
+      <div class="mt-2 text-sm font-semibold">{bandText(result)}</div>
       <div class="mt-2 text-sm opacity-75">
         {#if result.endoscopyDone}
-          Full (post-endoscopy) score · clinical component {result.clinicalRockallScore} of 7
+          Full (post-endoscopy) score · clinical component: {clinicalText(result)}
         {:else}
           Pre-endoscopy (clinical) score · full score of 11 pending endoscopy
         {/if}
@@ -118,10 +119,19 @@
           <strong>Pre-endoscopy (clinical) score only.</strong> The full score becomes available once
           endoscopy is recorded. Resuscitate, monitor, and arrange endoscopy per local pathway.
         </p>
+      {:else if result.riskBand === ''}
+        <p class="text-sm text-base-content/80">
+          Not available until every scored item is answered.
+        </p>
       {:else}
         <p class="text-sm text-base-content/80">
           <strong>Low risk.</strong> A low Rockall score supports early discharge or step-down where clinically
           appropriate. Interpret in the full clinical context.
+        </p>
+      {/if}
+      {#if result.provisional}
+        <p class="mt-2 text-sm text-base-content/80">
+          Some scored items are unanswered, so the score and risk band may be higher.
         </p>
       {/if}
     </div>
@@ -162,7 +172,7 @@
           <tr class="border-b border-base-200 font-semibold">
             <td class="py-2 pr-4">Clinical Rockall score</td>
             <td class="py-2 pr-4"></td>
-            <td class="py-2">{result.clinicalRockallScore} / 7</td>
+            <td class="py-2">{clinicalText(result)}</td>
           </tr>
           {#if result.endoscopyDone}
             <tr class="border-b border-base-200">
@@ -180,7 +190,7 @@
             <tr class="border-b border-base-200 font-semibold">
               <td class="py-2 pr-4">Full Rockall score</td>
               <td class="py-2 pr-4"></td>
-              <td class="py-2">{result.fullRockallScore} / 11</td>
+              <td class="py-2">{scoreText(result)}</td>
             </tr>
           {:else}
             <tr class="border-b border-base-200">

@@ -8,7 +8,7 @@
 //   >= 7   -> high concern
 
 import type { AssessmentData, ConcernLevel, FiredRule, GradingResult } from './types';
-import { fertilityRules } from './rules';
+import { fertilityRules, missingConcernAnswers } from './rules';
 import { detectAdditionalFlags } from './flagged-issues';
 
 /** Classify a numeric concern score into a category. */
@@ -43,12 +43,18 @@ export function calculateConcern(data: AssessmentData): GradingResult {
     }
   }
 
-  const concernLevel = classifyConcernScore(totalScore);
+  // An unanswered item can only add to the score, so a raised band already stands.
+  const complete = missingConcernAnswers(data).length === 0;
+  const level = classifyConcernScore(totalScore);
+  const concernLevel = level === 'low' && !complete ? '' : level;
+  const provisional = !complete && concernLevel === 'moderate';
   const additionalFlags = detectAdditionalFlags(data);
 
   return {
-    concernScore: totalScore,
+    concernScore: complete ? totalScore : null,
+    minimumScore: totalScore,
     concernLevel,
+    provisional,
     firedRules,
     additionalFlags,
     timestamp: new Date().toISOString()

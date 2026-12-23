@@ -16,6 +16,46 @@ for them.
 
 ## [Unreleased]
 
+Corrections from the [2026-12-22 audit](docs/audits/2026-12-22.md). No clinician has
+checked them: see [Questions for clinical review](docs/clinical-review.md).
+
+### Added
+
+- **A notice on every page and PDF**: example only, not for clinical use.
+- **Five checks, run in CI.** `bin/test-engine-parity` compares each form's HTML and
+  Svelte engines. `bin/test-blank-assessment` fails a form that reassures when nothing
+  is answered. `bin/test-flag-priority` and `bin/test-engine-sql-values` compare the
+  engines with the SQL. `bin/clinical-use-notice --check` looks for the notice.
+- CI also runs 32 drift checks it did not run before, ShellCheck, and a nightly job in
+  a real browser.
+
+### Changed
+
+- **A form with missing answers no longer gives a reassuring result.** The score or band
+  is withheld and shown as "Incomplete", and a flag names what is missing. A high result
+  that no missing answer can lower still shows, as "At least".
+- **Scores corrected to the published method**, among them Framingham, PREVENT,
+  SCORE2-Diabetes, REBA, UKMEC, NEWS2 Scale 2, PSQI, SNOT-22, the Oxford hip and knee
+  scores, the Manchester score and Waterlow. Where no published method could be
+  confirmed, the score is withheld or labelled as the form's own.
+- **QRISK3**: two forms no longer give a percentage or statin advice from invented
+  weights. They collect the inputs and link to the official calculator.
+- Flag priority `urgent` is now `critical` or `high`, as each form's SQL allows.
+- Mutation scores were recorded again: 57.5% over 380 forms, from 52.6% over 357. 18
+  corrected engines score lower, because no persona reaches their new rules yet.
+- CI actions are pinned to commit hashes, and Rust builds use `--locked`.
+
+### Fixed
+
+- Blank test-result pages showed a hidden "critical finding" alert.
+- Checkbox and radio labels spilled over the next field in 71 forms.
+- Back-end specs and guides described a one-table design, routes and scoring engines that
+  the crates do not have. `generate-axum-agents.py` now corrects them and checks for them.
+- FHIR samples no longer say that a record is deleted, or hold values the persona does
+  not have.
+- The site's deployment left out `/.well-known/security.txt`.
+- The stored Lily snapshots now match the pinned Lily commit.
+
 ## [2.1.0] - 2026-12-20
 
 Minor release adding site search, Schema.org JSON-LD markup, seven new Lily

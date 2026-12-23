@@ -497,6 +497,10 @@ function renderStep5() {
   card.appendChild(boolField({ label: 'Currently on antihistamines', section: 'safety', field: 'onAntihistamines' }));
   card.appendChild(boolField({ label: 'Currently on a beta-blocker', section: 'safety', field: 'onBetaBlocker' }));
   card.appendChild(boolField({ label: 'Active skin disease at test site (eczema, dermographism)', section: 'safety', field: 'currentSkinDisease' }));
+  card.appendChild(boolField({
+    label: 'All validity and safety questions asked: anything not ticked does not apply',
+    section: 'safety', field: 'screenComplete'
+  }));
   return card;
 }
 
@@ -764,6 +768,12 @@ function priorityClass(priority) {
   }
 }
 
+/** A band for display: "Incomplete" when withheld, "At least" when provisional. */
+function bandLabel(band, provisional) {
+  if (!band) return 'Incomplete';
+  return provisional ? `At least: ${titleCase(band)}` : titleCase(band);
+}
+
 function titleCase(s) {
   return String(s || '')
     .replace(/[-_]/g, ' ')
@@ -779,6 +789,7 @@ function renderReport() {
     appropriatenessScore,
     appropriatenessBand,
     validitySafetyBand,
+    provisional,
     completenessPercent,
     triageTier,
     targetTimeframe,
@@ -846,13 +857,13 @@ function renderReport() {
       <div class="axis-card">
         <span class="axis-name">A · Appropriateness</span>
         <span class="axis-value">
-          <span class="score-meter"><strong>${appropriatenessScore}</strong> / 9</span>
-          <span class="band-badge band-${esc(appropriatenessBand)}">${esc(titleCase(appropriatenessBand))}</span>
+          <span class="score-meter"><strong>${appropriatenessScore ?? '–'}</strong> / 9</span>
+          <span class="band-badge band-${esc(appropriatenessBand)}">${esc(bandLabel(appropriatenessBand))}</span>
         </span>
       </div>
       <div class="axis-card">
         <span class="axis-name">B · Validity &amp; safety</span>
-        <span class="axis-value"><span class="band-badge validity-${esc(validitySafetyBand)}">${esc(titleCase(validitySafetyBand))}</span></span>
+        <span class="axis-value"><span class="band-badge validity-${esc(validitySafetyBand)}">${esc(bandLabel(validitySafetyBand, provisional))}</span></span>
       </div>
       <div class="axis-card">
         <span class="axis-name">C · Completeness</span>

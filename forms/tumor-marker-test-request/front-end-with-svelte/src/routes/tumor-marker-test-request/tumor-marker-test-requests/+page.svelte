@@ -53,13 +53,13 @@
       header: 'Appropriateness',
       format: fmt(
         (v: string, row: DataGridRow) =>
-          `${appropriatenessLabel(v as never)} (${row.appropriatenessScore}/9)`
+          `${appropriatenessLabel(v as never)} (${row.appropriatenessScore ?? '–'}/9)`
       )
     },
     {
       id: 'interpretationBand',
       header: 'Interpretation',
-      format: fmt((v: string) => interpretationLabel(v as never))
+      format: (v: unknown) => interpretationLabel((v ?? '') as never)
     },
 
     {

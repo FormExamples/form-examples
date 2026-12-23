@@ -1,23 +1,10 @@
-// Flagged-issue detection. Independent of ASA grade (which the grader
-// computes), this module raises clinician-facing safety flags for
-// difficult-airway predictors, anaphylaxis, anticoagulation, malignant
-// hyperthermia history, recent MI/pacemaker, aspiration risk, OSA,
-// pregnancy, sickle cell disease, recent URTI, insulin therapy, adrenal
-// insufficiency, dental issues, and emergency procedures.
-//
-// Mirrors `front-end-with-svelte/src/lib/engine/flagged-issues.ts`.
+import { listItems, unansweredItems } from './completeness.js';
 
 /**
- * @typedef {import('./types.js').AssessmentData} AssessmentData
- * @typedef {import('./types.js').AdditionalFlag} AdditionalFlag
+ * Detects additional flags that should be highlighted for the anaesthetist,
+ * independent of ASA grade. These are safety-critical alerts.
  */
-
-/**
- * @param {AssessmentData} data
- * @returns {AdditionalFlag[]}
- */
-function detectAdditionalFlags(data) {
-  /** @type {AdditionalFlag[]} */
+export function detectAdditionalFlags(data) {
   const flags = [];
 
   // ─── Airway alerts ───────────────────────────────────────
@@ -79,13 +66,12 @@ function detectAdditionalFlags(data) {
   }
 
   // ─── Allergy alerts ──────────────────────────────────────
-  for (let i = 0; i < data.allergies.length; i++) {
-    const allergy = data.allergies[i];
-    if (allergy && allergy.severity === 'anaphylaxis') {
+  for (const [i, allergy] of data.allergies.entries()) {
+    if (allergy.severity === 'anaphylaxis') {
       flags.push({
         id: `FLAG-ALLERGY-ANAPH-${i}`,
         category: 'Allergy',
-        message: `ANAPHYLAXIS history: ${allergy.allergen || '(allergen not specified)'}`,
+        message: `ANAPHYLAXIS history: ${allergy.allergen || 'allergen not specified'}`,
         priority: 'high'
       });
     }
@@ -190,6 +176,43 @@ function detectAdditionalFlags(data) {
     });
   }
 
+  // ─── VTE history ─────────────────────────────────────────
+  if (data.haematological.personalVteHistory === 'yes') {
+    flags.push({
+      id: 'FLAG-VTE-001',
+      category: 'Haematological',
+      message: 'Personal history of DVT/PE - review VTE prophylaxis plan',
+      priority: 'high'
+    });
+  } else if (data.haematological.familyVteHistory === 'yes') {
+    flags.push({
+      id: 'FLAG-VTE-002',
+      category: 'Haematological',
+      message: 'Family history of DVT/PE - consider thrombophilia screening',
+      priority: 'medium'
+    });
+  }
+
+  // ─── Cognitive / mental health ───────────────────────────
+  if (data.cognitiveMentalHealth.dementiaDiagnosis === 'yes') {
+    flags.push({
+      id: 'FLAG-COGNITIVE-001',
+      category: 'Cognitive',
+      message: 'Dementia diagnosis - assess capacity to consent; involve family/advocate',
+      priority: 'high'
+    });
+  }
+
+  // ─── Infection control ───────────────────────────────────
+  if (data.demographics.mrsaHistory === 'yes') {
+    flags.push({
+      id: 'FLAG-INFECTION-001',
+      category: 'Infection Control',
+      message: 'History of MRSA/MSSA - screen and isolate per local policy',
+      priority: 'medium'
+    });
+  }
+
   // ─── Sickle cell ─────────────────────────────────────────
   if (data.haematological.sickleCellDisease === 'yes') {
     flags.push({
@@ -250,11 +273,20 @@ function detectAdditionalFlags(data) {
     });
   }
 
+  // ─── Incomplete ──────────────────────────────────────────
+  const unanswered = unansweredItems(data).map((item) => item.name);
+  if (unanswered.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Incomplete',
+      message: `${unanswered.length} scored ${unanswered.length === 1 ? 'question' : 'questions'} not answered: ${listItems(unanswered)}`,
+      priority: 'medium'
+    });
+  }
+
   // Sort: high > medium > low
   const priorityOrder = { high: 0, medium: 1, low: 2 };
   flags.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
 
   return flags;
 }
-
-export { detectAdditionalFlags };

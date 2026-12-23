@@ -4,6 +4,7 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
+    bradenScoreText,
     riskLevelLabel,
     riskLevelColor,
     priorityColor,
@@ -69,8 +70,12 @@
   <main class="mx-16 px-4 py-6">
     <!-- Braden score + risk banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {riskLevelColor(result.riskLevel)}">
-      <div class="text-3xl font-bold">{result.bradenScore} / 23</div>
-      <div class="mt-2 text-lg font-semibold">{riskLevelLabel(result.riskLevel)}</div>
+      <div class="text-3xl font-bold">
+        {bradenScoreText(result.bradenScore, result.bradenHighestPossible)}
+      </div>
+      <div class="mt-2 text-lg font-semibold">
+        {riskLevelLabel(result.riskLevel, result.provisional)}
+      </div>
       <div class="mt-2 text-sm opacity-75">
         Based on {result.answeredCount} of 6 Braden subscales answered · Generated {new Date(
           result.timestamp

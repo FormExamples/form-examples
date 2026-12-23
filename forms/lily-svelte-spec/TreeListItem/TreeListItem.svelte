@@ -57,15 +57,12 @@
 
     // ArrowRight/ArrowLeft (WAI-ARIA tree pattern). Only for the focused item itself, not a
     // nested one the event bubbled up from. Swapped in right-to-left layouts.
-    function onkeydown(event: KeyboardEvent & { currentTarget: HTMLLIElement }) {
-        restProps.onkeydown?.(event);
-        if (event.defaultPrevented || event.isComposing || event.keyCode === 229) return;
+    function onkeydown(event: KeyboardEvent) {
         // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
         if (event.altKey || event.ctrlKey || event.metaKey) return;
-        const item = event.currentTarget;
-        if (event.target !== item || item.matches('[aria-disabled="true"]')) return;
-        if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
-        const rtl = item.ownerDocument.defaultView?.getComputedStyle(item).direction === "rtl";
+        const item = event.currentTarget as HTMLElement;
+        if (event.target !== item) return;
+        const rtl = getComputedStyle(item).direction === "rtl";
         const open = rtl ? "ArrowLeft" : "ArrowRight";
         const close = rtl ? "ArrowRight" : "ArrowLeft";
         if (event.key === open) {
@@ -73,15 +70,7 @@
                 event.preventDefault();
                 expanded = true;
             } else if (expanded === true) {
-                const child = Array.from(
-                    item.querySelectorAll<HTMLElement>('[role="treeitem"]'),
-                ).find(
-                    (node) =>
-                        node.parentElement?.closest('[role="treeitem"],[role="tree"]') === item &&
-                        !node.closest(
-                            '[hidden],[inert],[aria-hidden="true"],[aria-disabled="true"],[disabled]',
-                        ),
-                );
+                const child = item.querySelector<HTMLElement>("[role='treeitem']");
                 if (child) {
                     event.preventDefault();
                     child.focus();
@@ -92,10 +81,8 @@
                 event.preventDefault();
                 expanded = false;
             } else {
-                const parent = item.parentElement?.closest<HTMLElement>(
-                    '[role="treeitem"],[role="tree"]',
-                );
-                if (parent?.matches('[role="treeitem"]')) {
+                const parent = item.parentElement?.closest<HTMLElement>("[role='treeitem']");
+                if (parent) {
                     event.preventDefault();
                     parent.focus();
                 }
@@ -111,8 +98,8 @@
     tabindex="-1"
     aria-label={label}
     aria-expanded={expanded}
-    {...restProps}
     {onkeydown}
+    {...restProps}
 >
     {@render children?.()}
 </li>

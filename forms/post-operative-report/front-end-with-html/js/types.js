@@ -220,12 +220,13 @@
  * @property {string} id
  * @property {string} category
  * @property {string} message
- * @property {'urgent' | 'high' | 'medium' | 'low'} priority
+ * @property {'critical' | 'high' | 'medium' | 'low'} priority
  */
 
 /**
  * @typedef {Object} GradingResult
- * @property {ClavienDindoGradeKey} overallGrade
+ * @property {ClavienDindoGradeKey} overallGrade - '' while Grade 0 cannot be given
+ * @property {boolean} provisional - the grade is the lowest still possible
  * @property {number} complicationCount
  * @property {FiredRule[]} firedRules
  * @property {AdditionalFlag[]} additionalFlags

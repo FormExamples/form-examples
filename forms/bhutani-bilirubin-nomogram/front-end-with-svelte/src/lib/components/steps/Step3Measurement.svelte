@@ -1,7 +1,12 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { gradeBhutani } from '#lib/engine/bhutani-grader.js';
-  import { riskZoneColor, riskZoneLabel, gestationBandLabel } from '#lib/engine/utils.js';
+  import {
+    riskZoneColor,
+    riskZoneText,
+    thresholdStatus,
+    thresholdText
+  } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
@@ -19,7 +24,7 @@
 
   <Field
     label="Age at measurement (hours)"
-    description="Hours since birth (0–168 h). The nomogram x-axis."
+    description="Hours since birth. The nomogram covers 12 to 148 hours; the NICE thresholds apply from birth."
     required
     inputId="measurement-ageHours"
   >
@@ -67,38 +72,33 @@
   </Field>
 
   <Field label="Live risk zone and thresholds">
-    {#if grade.riskZone === null}
-      <span class="text-sm text-base-content/60">Enter age and TSB to see the risk zone.</span>
-    {:else}
-      <div class="space-y-2">
-        <span
-          class="inline-block rounded-full border px-3 py-1 text-sm font-bold {riskZoneColor(
-            grade.riskZone
-          )}"
-        >
-          {riskZoneLabel(grade.riskZone)}
-        </span>
-        <ul class="text-sm text-base-content/80">
-          <li>
-            Phototherapy threshold ({gestationBandLabel(grade.gestationBand)}):
-            <strong>{grade.phototherapyThreshold} µmol/L</strong> — TSB
-            {#if grade.abovePhototherapy}<strong class="text-error">at/above</strong>{:else}<span
-                class="text-success"
-              >
-                below
-              </span>{/if}
-          </li>
-          <li>
-            Exchange threshold ({gestationBandLabel(grade.gestationBand)}):
-            <strong>{grade.exchangeThreshold} µmol/L</strong> — TSB
-            {#if grade.aboveExchange}<strong class="text-error">at/above</strong>{:else}<span
-                class="text-success"
-              >
-                below
-              </span>{/if}
-          </li>
-        </ul>
-      </div>
-    {/if}
+    <div class="space-y-2">
+      <span
+        class="inline-block rounded-full border px-3 py-1 text-sm font-bold {riskZoneColor(
+          grade.riskZone
+        )}"
+      >
+        {riskZoneText(grade)}
+      </span>
+      {#if grade.missingItems.length > 0}
+        <p class="text-sm text-base-content/80">Still needed: {grade.missingItems.join(', ')}.</p>
+      {/if}
+      <ul class="text-sm text-base-content/80">
+        <li>
+          Phototherapy threshold:
+          <strong>{thresholdText(grade.phototherapyThreshold, grade.provisional)}</strong> — TSB
+          <strong class={grade.abovePhototherapy ? 'text-error' : ''}>
+            {thresholdStatus(grade.abovePhototherapy).toLowerCase()}
+          </strong>
+        </li>
+        <li>
+          Exchange threshold:
+          <strong>{thresholdText(grade.exchangeThreshold, grade.provisional)}</strong> — TSB
+          <strong class={grade.aboveExchange ? 'text-error' : ''}>
+            {thresholdStatus(grade.aboveExchange).toLowerCase()}
+          </strong>
+        </li>
+      </ul>
+    </div>
   </Field>
 </Fieldset>

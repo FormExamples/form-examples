@@ -16,7 +16,8 @@ export interface DashboardRow {
   id: string;
   patientName: string;
   assessedDate: string;
-  nihssScore: number;
+  /** null and '' = withheld (Incomplete) */
+  nihssScore: number | null;
   strokeSeverity: string;
   atrialFibrillationFlag: boolean;
   anticoagulantFlag: boolean;

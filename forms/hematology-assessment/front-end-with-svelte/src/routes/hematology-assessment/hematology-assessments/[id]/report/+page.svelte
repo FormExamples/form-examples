@@ -3,7 +3,7 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import { abnormalityLevelLabel, abnormalityLevelColor } from '#lib/engine/utils.js';
+  import { abnormalityResultLabel, abnormalityLevelColor } from '#lib/engine/utils.js';
 
   import { Button } from '@lilydesignsystem/svelte-headless';
 
@@ -79,10 +79,20 @@
         result.abnormalityLevel
       )}"
     >
-      <div class="text-3xl font-bold">{result.abnormalityScore}%</div>
-      <div class="mt-1 text-lg">{abnormalityLevelLabel(result.abnormalityLevel)}</div>
+      <div class="text-3xl font-bold">
+        {abnormalityResultLabel(result.abnormalityLevel, result.provisional)}
+      </div>
+      {#if result.worstResult}
+        <div class="mt-1 text-lg">
+          Worst result: {result.worstResult} ({result.abnormalityScore} / 100 from the reference range)
+        </div>
+      {/if}
+      <div class="mt-1 text-sm">
+        Based on {result.answeredCount} laboratory results only. Read it with the flags.
+        {#if result.missingItems.length > 0}Not entered: {result.missingItems.join(', ')}.{/if}
+      </div>
       <div class="mt-2 text-sm opacity-75">
-        Composite abnormality score | Generated {new Date(result.timestamp).toLocaleString()}
+        Generated {new Date(result.timestamp).toLocaleString()}
       </div>
     </div>
 

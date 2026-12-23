@@ -49,9 +49,9 @@ const MENU = '[role="menu"],[role="menubar"]';
 
 // A hidden or inert item cannot take focus, so an arrow that went to it would stall (the Roadmaps audit, 2026-12-16).
 const usable = (el             )          =>
-    !el.matches(":disabled") &&
+    !(el                     ).disabled &&
     el.getAttribute("aria-disabled") !== "true" &&
-    !el.closest('[hidden],[inert],[aria-hidden="true"]');
+    !el.closest("[hidden],[inert]");
 
 /** The menu a container is, or the first one in it: a popup's wrapper holds the consumer's menu, or bare items. */
 const menuOf = (container         )                 =>
@@ -113,12 +113,10 @@ function popupMenuKeydown(
     leave            ,
 )       {
     // Handled already by a submenu, or the browser's own: Alt, Ctrl and Meta arrows (tasks.md P69-T2).
-    if (event.defaultPrevented || event.isComposing || event.keyCode === 229) return;
+    if (event.defaultPrevented || event.isComposing) return;
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     const items = ownItems(menu);
-    // The document sees the shadow host. Look for the item in the menu's own tree.
-    const root = menu.getRootNode()                         ;
-    const current = root.activeElement                      ;
+    const current = menu.ownerDocument.activeElement                      ;
     const index = items.indexOf(current               );
     const go = (item                         )       => {
         event.preventDefault();

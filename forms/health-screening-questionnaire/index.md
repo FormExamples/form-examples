@@ -80,8 +80,8 @@ See [`spec/index.md`](spec/index.md) §2.1 for the full differentiation.
 
   | Band | Drivers |
   | --- | --- |
-  | Low | PAR-Q+ cleared, no red-flag symptoms, AUDIT-C low — routine pathway |
-  | Moderate | PAR-Q+ further-assessment-required, or AUDIT-C increasing-risk, or a single chronic condition without a red-flag symptom |
+  | Low | every needed question answered, PAR-Q+ cleared, no red-flag symptoms, no chronic condition, AUDIT-C low — routine pathway |
+  | Moderate | PAR-Q+ further-assessment-required, or AUDIT-C increasing-risk, or any chronic condition without a red-flag symptom |
   | High | any red-flag symptom, or AUDIT-C higher-risk, or family history of a premature cardiac event with a current chronic condition |
   | Refer urgently | unexplained chest pain or fainting/loss-of-consciousness — same-day medical attention, not a routine screening pathway |
 

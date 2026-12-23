@@ -18,7 +18,7 @@
 
 /**
  * @param {AssessmentData} data
- * @param {number} qsofaScore  - total 0-3 from the grader
+ * @param {number | null} qsofaScore  - total 0-3 from the grader; null while withheld
  * @returns {FlaggedIssue[]}
  */
 function detectFlaggedIssues(data, qsofaScore) {
@@ -30,13 +30,19 @@ function detectFlaggedIssues(data, qsofaScore) {
   const altered = data.mentation.mentationAltered;
   const sbp = data.circulation.systolicBloodPressure;
 
+  const missing = [];
+  if (rr === null) missing.push('respiratory rate');
+  if (gcs === null && altered === '') missing.push('mentation (GCS or altered-mentation flag)');
+  if (sbp === null) missing.push('systolic blood pressure');
+
   // ─── Sepsis escalation (HIGH) ───────────────────────────────
-  if (qsofaScore >= 2) {
+  if (qsofaScore !== null && qsofaScore >= 2) {
+    const score = missing.length > 0 ? `at least ${qsofaScore}` : qsofaScore;
     flags.push({
       id: 'F-SEPSIS-ESCALATION-001',
       category: 'sepsis-escalation',
       priority: 'high',
-      description: `Positive qSOFA screen (score ${qsofaScore} of 3) — higher risk of a poor outcome`,
+      description: `Positive qSOFA screen (score ${score} of 3) — higher risk of a poor outcome`,
       suggestedAction:
         'Escalate: obtain senior / critical-care review, calculate a full SOFA score, and initiate a sepsis workup (cultures, lactate, fluids, antibiotics per local policy).'
     });
@@ -83,10 +89,6 @@ function detectFlaggedIssues(data, qsofaScore) {
   }
 
   // ─── Incomplete assessment (LOW) ────────────────────────────
-  const missing = [];
-  if (rr === null) missing.push('respiratory rate');
-  if (gcs === null && altered === '') missing.push('mentation (GCS or altered-mentation flag)');
-  if (sbp === null) missing.push('systolic blood pressure');
   if (missing.length > 0) {
     flags.push({
       id: 'F-INCOMPLETE-ASSESSMENT-001',

@@ -4,7 +4,10 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
-    riskLevelLabel,
+    MANCHESTER_NOTE,
+    bethesdaDisplay,
+    manchesterDisplay,
+    riskLevelDisplay,
     riskLevelColor,
     priorityColor,
     calculateAge
@@ -68,7 +71,7 @@
   <main class="mx-16 px-4 py-6">
     <!-- Overall risk banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {riskLevelColor(result.riskLevel)}">
-      <div class="text-3xl font-bold">{riskLevelLabel(result.riskLevel)}</div>
+      <div class="text-3xl font-bold">{riskLevelDisplay(result)}</div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>
@@ -88,12 +91,14 @@
         <tbody>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">Manchester Score</td>
-            <td class="py-2 pr-4 font-bold">{result.manchesterScore}</td>
-            <td class="py-2 text-base-content/70">&ge;15 consider; &ge;20 moderate; &ge;30 high</td>
+            <td class="py-2 pr-4 font-bold">{manchesterDisplay(result)}</td>
+            <td class="py-2 text-base-content/70">
+              &ge;15 consider; &ge;20 moderate; &ge;30 high. {MANCHESTER_NOTE}
+            </td>
           </tr>
           <tr class="border-b border-base-200">
             <td class="py-2 pr-4">Bethesda criteria met</td>
-            <td class="py-2 pr-4 font-bold">{result.bethesdaMet} / 5</td>
+            <td class="py-2 pr-4 font-bold">{bethesdaDisplay(result)}</td>
             <td class="py-2 text-base-content/70">&ge;1 indicates MMR IHC / MSI testing</td>
           </tr>
           <tr class="border-b border-base-200">

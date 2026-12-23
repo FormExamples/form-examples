@@ -254,9 +254,9 @@ function renderTableBody() {
       <td>${esc(row.surgeryType)}</td>
       <td><span class="asa-badge ${asaClass(row.asaGrade)}">ASA ${esc(row.asaGrade)}</span></td>
       <td><span class="mallampati-badge ${mallampatiClass(row.mallampatiClass)}">${esc(row.mallampatiClass)}</span></td>
-      <td><span class="score-cell">${esc(row.rcriScore)}/6</span></td>
-      <td><span class="score-cell">${esc(row.stopBangScore)}/8</span></td>
-      <td><span class="risk-badge ${riskClass(row.compositeRisk)}">${esc(row.compositeRisk)}</span></td>
+      <td><span class="score-cell">${row.rcriScore === null ? 'Incomplete' : `${esc(row.rcriScore)}/6`}</span></td>
+      <td><span class="score-cell">${row.stopBangScore === null ? 'Incomplete' : `${esc(row.stopBangScore)}/8`}</span></td>
+      <td><span class="risk-badge ${riskClass(row.compositeRisk)}">${esc(row.compositeRisk || 'Incomplete')}</span></td>
       <td>
         <span class="airway-badge ${row.difficultAirwayFlag ? 'airway-yes' : 'airway-no'}">
           ${row.difficultAirwayFlag ? 'Yes' : 'No'}

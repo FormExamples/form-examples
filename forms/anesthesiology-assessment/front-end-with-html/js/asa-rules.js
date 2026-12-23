@@ -4,7 +4,8 @@
 // class to a four-band perioperative risk level used by the composite
 // grader.
 //
-// ASA-001 — class I-II = low; III = medium; IV = high; V-VI = critical.
+// ASA-001 — class I-II = low; III = medium; IV = high; V-VI = critical (this form's own
+// mapping; the ASA publishes no risk bands).
 
 /** Friendly long label for an ASA class. */
 function asaClassLabel(klass) {
@@ -19,7 +20,7 @@ function asaClassLabel(klass) {
   }
 }
 
-/** Risk level for a given ASA class. Returns 'low' for empty class. */
+/** Risk level for a given ASA class. '' when no class is recorded. */
 function asaRiskFromClass(klass) {
   switch (klass) {
     case 'i':
@@ -33,7 +34,7 @@ function asaRiskFromClass(klass) {
     case 'vi':
       return 'critical';
     default:
-      return 'low';
+      return '';
   }
 }
 

@@ -10,7 +10,7 @@
  * @typedef {'male' | 'female' | 'other' | ''} Sex
  * @typedef {'not-competent' | 'developing' | 'competent' | 'expert' | ''} CompetencyLevel
  * @typedef {'fit-for-duty' | 'fit-with-restrictions' | 'temporarily-unfit' | 'permanently-unfit' | ''} FitnessDecision
- * @typedef {'low' | 'moderate' | 'high' | 'critical'} RiskLevel
+ * @typedef {'low' | 'moderate' | 'high' | 'critical' | ''} RiskLevel
  */
 
 /**
@@ -418,7 +418,7 @@ function competencyLabel(level) {
     case 'developing': return 'Developing';
     case 'competent': return 'Competent';
     case 'expert': return 'Expert';
-    default: return 'Not assessed';
+    default: return 'Incomplete';
   }
 }
 
@@ -440,7 +440,7 @@ function fitnessDecisionLabel(decision) {
     case 'fit-with-restrictions': return 'Fit with Restrictions';
     case 'temporarily-unfit': return 'Temporarily Unfit';
     case 'permanently-unfit': return 'Permanently Unfit';
-    default: return 'Not determined';
+    default: return 'Incomplete';
   }
 }
 
@@ -462,7 +462,7 @@ function riskLevelLabel(risk) {
     case 'moderate': return 'Moderate Risk';
     case 'high': return 'High Risk';
     case 'critical': return 'Critical Risk';
-    default: return '';
+    default: return 'Incomplete';
   }
 }
 
@@ -500,7 +500,8 @@ function gradeClass(grade) {
 }
 
 /**
- * Aggregate an array of competency levels into a single domain level (worst).
+ * Aggregate competency levels into one, the lowest (worst). A level of competent or
+ * better needs every item, so it is '' while one is unanswered; a lower level stands.
  * @param {CompetencyLevel[]} levels
  * @returns {CompetencyLevel}
  */
@@ -509,6 +510,7 @@ function aggregateCompetency(levels) {
   if (valid.length === 0) return '';
   const nums = valid.map(competencyToNumber);
   const minVal = Math.min.apply(null, nums);
+  if (minVal >= 3 && valid.length < levels.length) return '';
   switch (minVal) {
     case 1: return 'not-competent';
     case 2: return 'developing';
@@ -518,4 +520,15 @@ function aggregateCompetency(levels) {
   }
 }
 
-export { emptyAssessment, calculateBMI, bmiCategory, calculateAge, competencyToNumber, competencyLabel, competencyClass, fitnessDecisionLabel, fitnessDecisionClass, riskLevelLabel, riskLevelClass, gradeLabel, gradeClass, aggregateCompetency };
+/** The three overall results as shown, marked while a missing answer could worsen them. */
+function overallDisplay(result) {
+  const { provisional } = result;
+  const risk = riskLevelLabel(result.overallRisk);
+  return {
+    competency: `${provisional.competency ? 'At best: ' : ''}${competencyLabel(result.overallCompetency)}`,
+    fitness: `${provisional.fitness ? 'At best: ' : ''}${fitnessDecisionLabel(result.overallFitness)}`,
+    risk: `${provisional.risk ? 'At least: ' : ''}${risk}`
+  };
+}
+
+export { emptyAssessment, overallDisplay, calculateBMI, bmiCategory, calculateAge, competencyToNumber, competencyLabel, competencyClass, fitnessDecisionLabel, fitnessDecisionClass, riskLevelLabel, riskLevelClass, gradeLabel, gradeClass, aggregateCompetency };

@@ -7,7 +7,7 @@
     completenessStatusLabel,
     completenessStatusColor,
     sectionClassLabel,
-    urgencyLabel,
+    urgencyDisplay,
     urgencyColor,
     criterionLabel,
     criterionColor,
@@ -99,7 +99,7 @@
             result.urgencyClass
           )}"
         >
-          Urgency: {urgencyLabel(result.urgencyClass)}
+          Urgency: {urgencyDisplay(result)}
         </span>
       </div>
       <div class="mt-2 text-sm text-base-content/70">
@@ -117,6 +117,11 @@
           is met with evidence. This is a documentation and validation result only — the decision to make
           an application and detain rests with the professionals, and the prescribed statutory forms remain
           the definitive legal record.
+        </p>
+      {:else if result.recommendedSectionClass === ''}
+        <p class="text-sm text-base-content/80">
+          No recommended section is recorded, so the required signatories and criteria are not yet
+          known. Record the section (or None) before relying on this result.
         </p>
       {:else}
         <p class="text-sm text-base-content/80">
@@ -160,7 +165,9 @@
         </table>
       {:else}
         <p class="text-sm text-base-content/70">
-          No statutory signatories are required for this outcome.
+          {result.recommendedSectionClass === ''
+            ? 'Not known until a section is recorded.'
+            : 'No statutory signatories are required for this outcome.'}
         </p>
       {/if}
     </div>
@@ -197,7 +204,9 @@
         </table>
       {:else}
         <p class="text-sm text-base-content/70">
-          No statutory criteria are required for this outcome.
+          {result.recommendedSectionClass === ''
+            ? 'Not known until a section is recorded.'
+            : 'No statutory criteria are required for this outcome.'}
         </p>
       {/if}
     </div>

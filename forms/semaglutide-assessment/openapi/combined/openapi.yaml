@@ -1717,11 +1717,11 @@ components:
         eligibilityStatus:
           type: string
           enum:
-          - eligible
-          - conditional
-          - ineligible
+          - Eligible
+          - Conditional
+          - Ineligible
           - ''
-          description: 'Eligibility classification: eligible, conditional, ineligible, or empty string
+          description: 'Eligibility classification: Eligible, Conditional, Ineligible, or empty string
             if not yet graded.'
         absoluteContraindicationCount:
           type: integer

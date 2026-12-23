@@ -1,4 +1,4 @@
-import type { AxisStatus } from './types';
+import type { AxisStatus, GradingResult } from './types';
 
 /** Calculate BMI from weight (kg) and height (cm). Returns null if inputs are invalid. */
 export function calculateBMI(weightKg: number | null, heightCm: number | null): number | null {
@@ -48,6 +48,15 @@ export function axisStatusLabel(status: AxisStatus): string {
     default:
       return 'Not assessed';
   }
+}
+
+/** The overall status as shown to the reader. A withheld status is never blank. */
+export function overallStatusText(
+  result: Pick<GradingResult, 'overallStatus' | 'provisional'>
+): string {
+  if (result.overallStatus === '') return 'Incomplete';
+  const label = axisStatusLabel(result.overallStatus);
+  return result.provisional ? `At least ${label.toLowerCase()} (provisional)` : label;
 }
 
 /**

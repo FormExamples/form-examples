@@ -48,7 +48,7 @@ export const INDICATION_TYPE_MAP: Record<string, { ideal: string[]; plausible: s
 };
 
 export interface AppropriatenessResult {
-  score: number;
+  score: number | null;
   band: AppropriatenessBand;
   firedRule: FiredRule | null;
 }
@@ -64,14 +64,14 @@ export function scoreAppropriateness(
 ): AppropriatenessResult {
   if (!indication || !angiographyType) {
     return {
-      score: 5,
-      band: 'may-be-appropriate',
+      score: null,
+      band: '',
       firedRule: {
         ruleId: 'R-APPROP-UNSPECIFIED',
         axis: 'appropriateness',
         category: indication || 'unspecified',
         description:
-          'Indication or angiography type not yet specified — provisional appropriateness.'
+          'Indication or angiography type not yet specified — appropriateness not scored.'
       }
     };
   }

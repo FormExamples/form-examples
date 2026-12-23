@@ -7,9 +7,9 @@
 // table). This file builds and exports the canonical empty AssessmentData shape
 // used by the wizard, so that newly-added fields automatically default
 // correctly when older saved state is rehydrated from localStorage. It also
-// exports display helpers (priority level → colour / name / target time, plus
-// ACVPU, air-or-oxygen, care-setting, arrival-mode, age-band, sex, yes/no, and
-// flag-priority labels).
+// exports display helpers (priority level → CSS class, plus ACVPU,
+// air-or-oxygen, care-setting, arrival-mode, age-band, sex, yes/no, and
+// flag-priority labels). Result wording is in `result-text.js`.
 //
 // This is a CLASSIFICATION form: the engine selects the most urgent Manchester
 // Triage System (MTS) level justified by the findings; it does NOT sum a total.
@@ -133,7 +133,7 @@
  * @typedef {Object} Subscores
  * @property {0|1|2|3|null} respiratoryRate
  * @property {0|1|2|3|null} spo2
- * @property {0|2} oxygen
+ * @property {0|2|null} oxygen
  * @property {0|1|2|3|null} systolicBp
  * @property {0|1|2|3|null} pulse
  * @property {0|3|null} consciousness
@@ -143,13 +143,17 @@
 /**
  * @typedef {Object} TriageResult
  * @property {Subscores} subscores
- * @property {number} news2Total
+ * @property {boolean} news2Applies            - false under 16
+ * @property {number | null} news2Total
+ * @property {boolean} news2Complete           - false = news2Total is a minimum
  * @property {boolean} news2AnyParameterThree
  * @property {FiredDiscriminator[]} firedDiscriminators
- * @property {PriorityLevel} priorityLevel
- * @property {PriorityColour} priorityColour
+ * @property {PriorityLevel | null} priorityLevel - null = withheld (Incomplete)
+ * @property {PriorityColour | ''} priorityColour
  * @property {string} priorityName
- * @property {0|10|60|120|240} targetMinutes
+ * @property {0|10|60|120|240|null} targetMinutes
+ * @property {boolean} provisional             - the level is a minimum
+ * @property {string[]} missingItems
  * @property {boolean} complete
  * @property {Flag[]} flaggedIssues
  * @property {string} timestamp
@@ -216,48 +220,6 @@ function emptyAssessment() {
 
 // ─── Priority (MTS level) display helpers ───────────────────────────
 
-/** MTS priority colour token for a level. */
-function priorityColour(level) {
-  switch (level) {
-    case 1: return 'red';
-    case 2: return 'orange';
-    case 3: return 'yellow';
-    case 4: return 'green';
-    case 5: return 'blue';
-    default: return 'green';
-  }
-}
-
-/** MTS priority name for a level. */
-function priorityName(level) {
-  switch (level) {
-    case 1: return 'Immediate';
-    case 2: return 'Very urgent';
-    case 3: return 'Urgent';
-    case 4: return 'Standard';
-    case 5: return 'Non-urgent';
-    default: return '';
-  }
-}
-
-/** Target time to first clinical assessment (minutes) for a level. */
-function targetMinutes(level) {
-  switch (level) {
-    case 1: return 0;
-    case 2: return 10;
-    case 3: return 60;
-    case 4: return 120;
-    case 5: return 240;
-    default: return 120;
-  }
-}
-
-/** Human-friendly target-time label. */
-function targetLabel(level) {
-  const m = targetMinutes(level);
-  return m === 0 ? 'Immediately (0 min)' : `Within ${m} min`;
-}
-
 /**
  * CSS class hint for the priority badge. MTS levels 1-5 map onto the shared
  * risk palette in severity order (critical > high > medium > moderate > low).
@@ -269,7 +231,7 @@ function priorityClass(level) {
     case 3: return 'risk-medium';
     case 4: return 'risk-moderate';
     case 5: return 'risk-low';
-    default: return 'risk-low';
+    default: return '';
   }
 }
 
@@ -298,9 +260,9 @@ function arrivalModeLabel(value) {
 /** Age-band label. */
 function ageBandLabel(value) {
   switch (value) {
-    case 'paediatric': return 'Paediatric';
-    case 'adult': return 'Adult';
-    case 'older-adult': return 'Older adult';
+    case 'paediatric': return 'Paediatric (under 16)';
+    case 'adult': return 'Adult (16 to 64)';
+    case 'older-adult': return 'Older adult (65 or over)';
     default: return '';
   }
 }
@@ -355,4 +317,4 @@ function priorityLabel(priority) {
   }
 }
 
-export { emptyAssessment, priorityColour, priorityName, targetMinutes, targetLabel, priorityClass, careSettingLabel, arrivalModeLabel, ageBandLabel, sexLabel, onOxygenLabel, acvpuLabel, yesNoLabel, priorityLabel };
+export { emptyAssessment, priorityClass, careSettingLabel, arrivalModeLabel, ageBandLabel, sexLabel, onOxygenLabel, acvpuLabel, yesNoLabel, priorityLabel };

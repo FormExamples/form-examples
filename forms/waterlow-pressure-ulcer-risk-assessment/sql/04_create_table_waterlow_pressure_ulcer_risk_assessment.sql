@@ -29,22 +29,25 @@ CREATE TABLE waterlow_pressure_ulcer_risk_assessment.waterlow_pressure_ulcer_ris
     build_weight_for_height VARCHAR(20) NOT NULL DEFAULT '' CHECK (build_weight_for_height IN ('average', 'above-average', 'obese', 'below-average', '')),
 
     -- Step 3: core category — skin type / visual risk areas
-    skin_type VARCHAR(20) NOT NULL DEFAULT '' CHECK (skin_type IN ('healthy', 'tissue-paper', 'dry', 'oedematous', 'clammy-pyrexial', 'discoloured', 'broken', '')),
+    skin_type VARCHAR(100) NOT NULL DEFAULT '' CHECK (skin_type ~ '^((healthy|tissue-paper|dry|oedematous|clammy-pyrexial|discoloured|broken)(,(healthy|tissue-paper|dry|oedematous|clammy-pyrexial|discoloured|broken))*)?$'),
 
     -- Step 4: core category — continence
     continence VARCHAR(30) NOT NULL DEFAULT '' CHECK (continence IN ('complete-catheterised', 'incontinent-urine', 'incontinent-faeces', 'doubly-incontinent', '')),
 
     -- Step 5: core category — mobility
-    mobility VARCHAR(20) NOT NULL DEFAULT '' CHECK (mobility IN ('fully-mobile', 'restless', 'apathetic', 'restricted', 'bedbound', 'chairbound', '')),
+    mobility VARCHAR(100) NOT NULL DEFAULT '' CHECK (mobility ~ '^((fully-mobile|restless|apathetic|restricted|bedbound|chairbound)(,(fully-mobile|restless|apathetic|restricted|bedbound|chairbound))*)?$'),
+    recent_weight_loss VARCHAR(10) NOT NULL DEFAULT '' CHECK (recent_weight_loss IN ('no', 'yes', 'unsure', '')),
+    weight_loss_amount VARCHAR(20) NOT NULL DEFAULT '' CHECK (weight_loss_amount IN ('0-5-to-5-kg', '5-to-10-kg', '10-to-15-kg', 'over-15-kg', 'unsure', '')),
+    eating_poorly VARCHAR(5) NOT NULL DEFAULT '' CHECK (eating_poorly IN ('no', 'yes', '')),
 
     -- Step 6: special-risk group — tissue malnutrition
-    tissue_malnutrition VARCHAR(30) NOT NULL DEFAULT '' CHECK (tissue_malnutrition IN ('none', 'smoking', 'anaemia', 'peripheral-vascular-disease', 'single-organ-failure', 'multiple-organ-failure', 'terminal-cachexia', '')),
+    tissue_malnutrition VARCHAR(150) NOT NULL DEFAULT '' CHECK (tissue_malnutrition ~ '^((none|smoking|anaemia|peripheral-vascular-disease|single-organ-failure|multiple-organ-failure|terminal-cachexia)(,(none|smoking|anaemia|peripheral-vascular-disease|single-organ-failure|multiple-organ-failure|terminal-cachexia))*)?$'),
 
     -- Step 7: special-risk group — neurological deficit
     neurological_deficit VARCHAR(20) NOT NULL DEFAULT '' CHECK (neurological_deficit IN ('none', 'mild', 'moderate', 'severe', '')),
 
     -- Step 8: special-risk group — major surgery or trauma
-    major_surgery_trauma VARCHAR(30) NOT NULL DEFAULT '' CHECK (major_surgery_trauma IN ('none', 'orthopaedic-spinal', 'on-table-over-2h', 'on-table-over-6h', '')),
+    major_surgery_trauma VARCHAR(100) NOT NULL DEFAULT '' CHECK (major_surgery_trauma ~ '^((none|orthopaedic-spinal|on-table-over-2h|on-table-over-6h)(,(none|orthopaedic-spinal|on-table-over-2h|on-table-over-6h))*)?$'),
 
     -- Step 9: special-risk group — medication
     medication VARCHAR(50) NOT NULL DEFAULT '' CHECK (medication IN ('none', 'high-dose-steroids-cytotoxics-anti-inflammatory', '')),
@@ -99,17 +102,23 @@ COMMENT ON COLUMN waterlow_pressure_ulcer_risk_assessment.waterlow_pressure_ulce
 COMMENT ON COLUMN waterlow_pressure_ulcer_risk_assessment.waterlow_pressure_ulcer_risk_assessment.build_weight_for_height IS
     'Core category — build / weight for height (BMI proxy): average, above-average, obese, or below-average.';
 COMMENT ON COLUMN waterlow_pressure_ulcer_risk_assessment.waterlow_pressure_ulcer_risk_assessment.skin_type IS
-    'Core category — skin type / visual risk area: healthy, tissue-paper, dry, oedematous, clammy-pyrexial, discoloured, or broken.';
+    'Core category — skin type / visual risk area: healthy, tissue-paper, dry, oedematous, clammy-pyrexial, discoloured, or broken. Several can apply, as a comma-separated list.';
 COMMENT ON COLUMN waterlow_pressure_ulcer_risk_assessment.waterlow_pressure_ulcer_risk_assessment.continence IS
     'Core category — continence: complete-catheterised, incontinent-urine, incontinent-faeces, or doubly-incontinent.';
 COMMENT ON COLUMN waterlow_pressure_ulcer_risk_assessment.waterlow_pressure_ulcer_risk_assessment.mobility IS
-    'Core category — mobility: fully-mobile, restless, apathetic, restricted, bedbound, or chairbound.';
+    'Core category — mobility: fully-mobile, restless, apathetic, restricted, bedbound, or chairbound. Several can apply, as a comma-separated list.';
+COMMENT ON COLUMN waterlow_pressure_ulcer_risk_assessment.waterlow_pressure_ulcer_risk_assessment.recent_weight_loss IS
+    'Malnutrition screening: recent weight loss (no, yes, or unsure).';
+COMMENT ON COLUMN waterlow_pressure_ulcer_risk_assessment.waterlow_pressure_ulcer_risk_assessment.weight_loss_amount IS
+    'Malnutrition screening: amount of weight lost (0-5-to-5-kg is 0.5 to 5 kg).';
+COMMENT ON COLUMN waterlow_pressure_ulcer_risk_assessment.waterlow_pressure_ulcer_risk_assessment.eating_poorly IS
+    'Malnutrition screening: eating poorly or lack of appetite (no or yes).';
 COMMENT ON COLUMN waterlow_pressure_ulcer_risk_assessment.waterlow_pressure_ulcer_risk_assessment.tissue_malnutrition IS
-    'Special-risk group — tissue malnutrition: none, smoking, anaemia, peripheral-vascular-disease, single-organ-failure, multiple-organ-failure, or terminal-cachexia.';
+    'Special-risk group — tissue malnutrition: none, smoking, anaemia, peripheral-vascular-disease, single-organ-failure, multiple-organ-failure, or terminal-cachexia. Several can apply, as a comma-separated list.';
 COMMENT ON COLUMN waterlow_pressure_ulcer_risk_assessment.waterlow_pressure_ulcer_risk_assessment.neurological_deficit IS
     'Special-risk group — neurological deficit: none, mild, moderate, or severe.';
 COMMENT ON COLUMN waterlow_pressure_ulcer_risk_assessment.waterlow_pressure_ulcer_risk_assessment.major_surgery_trauma IS
-    'Special-risk group — major surgery or trauma: none, orthopaedic-spinal, on-table-over-2h, or on-table-over-6h.';
+    'Special-risk group — major surgery or trauma: none, orthopaedic-spinal, on-table-over-2h, or on-table-over-6h. Several can apply, as a comma-separated list.';
 COMMENT ON COLUMN waterlow_pressure_ulcer_risk_assessment.waterlow_pressure_ulcer_risk_assessment.medication IS
     'Special-risk group — medication: none, or high-dose-steroids-cytotoxics-anti-inflammatory.';
 COMMENT ON COLUMN waterlow_pressure_ulcer_risk_assessment.waterlow_pressure_ulcer_risk_assessment.existing_pressure_damage IS

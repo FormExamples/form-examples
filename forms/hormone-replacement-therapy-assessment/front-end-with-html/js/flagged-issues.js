@@ -1,23 +1,10 @@
-import { calculateAge } from './types.js';
-
-// Flagged-issue detection for the HRT assessment.
-//
-// Independent of the MRS score (handled by the grader), this module raises
-// clinician-facing flags for absolute contraindications, relative
-// contraindications, and notable lifestyle / cardiovascular / breast / bone
-// risk modifiers that affect HRT prescribing.
+import { missingMRSItems, missingRiskQuestions, yearsSinceMenopause } from './mrs-grader.js';
 
 /**
- * @typedef {import('./types.js').AssessmentData} AssessmentData
- * @typedef {import('./types.js').AdditionalFlag} AdditionalFlag
- */
-
-/**
- * @param {AssessmentData} data
- * @returns {AdditionalFlag[]}
+ * Detects additional flags that should be highlighted for the clinician,
+ * independent of MRS score. These are safety-critical alerts for HRT prescribing.
  */
 function detectAdditionalFlags(data) {
-  /** @type {AdditionalFlag[]} */
   const flags = [];
 
   // ─── VTE history (HIGH) ─────────────────────────────────
@@ -90,23 +77,31 @@ function detectAdditionalFlags(data) {
     });
   }
 
+  // ─── Unanswered questions (MEDIUM) ──────────────────────
+  const missingItems = missingMRSItems(data);
+  const missingRisk = missingRiskQuestions(data);
+  if (missingItems.length + missingRisk.length > 0) {
+    const parts = [
+      missingItems.length > 0 ? `MRS items: ${missingItems.join('; ')}` : '',
+      missingRisk.length > 0 ? `HRT risk questions: ${missingRisk.join('; ')}` : ''
+    ].filter(Boolean);
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Incomplete assessment',
+      message: `Not answered (${missingItems.length + missingRisk.length}). ${parts.join('. ')}`,
+      priority: 'medium'
+    });
+  }
+
   // ─── >10 years post-menopause (MEDIUM) ──────────────────
-  if (
-    data.menopauseStatus.ageAtMenopause !== null &&
-    data.demographics.dateOfBirth
-  ) {
-    const age = calculateAge(data.demographics.dateOfBirth);
-    if (age !== null && data.menopauseStatus.ageAtMenopause > 0) {
-      const yearsSinceMenopause = age - data.menopauseStatus.ageAtMenopause;
-      if (yearsSinceMenopause > 10) {
-        flags.push({
-          id: 'FLAG-LATE-001',
-          category: 'Timing',
-          message: `>10 years post-menopause (${yearsSinceMenopause} years) - increased CVD risk with HRT initiation`,
-          priority: 'medium'
-        });
-      }
-    }
+  const yearsSince = yearsSinceMenopause(data);
+  if (yearsSince !== null && yearsSince > 10) {
+    flags.push({
+      id: 'FLAG-LATE-001',
+      category: 'Timing',
+      message: `>10 years post-menopause (${yearsSince} years) - increased CVD risk with HRT initiation`,
+      priority: 'medium'
+    });
   }
 
   // ─── Premature ovarian insufficiency (MEDIUM) ───────────
@@ -114,7 +109,8 @@ function detectAdditionalFlags(data) {
     flags.push({
       id: 'FLAG-POI-001',
       category: 'Premature Menopause',
-      message: 'Premature ovarian insufficiency - HRT recommended at least until average age of menopause (51)',
+      message:
+        'Premature ovarian insufficiency - HRT recommended at least until average age of menopause (51)',
       priority: 'medium'
     });
   }
@@ -129,7 +125,7 @@ function detectAdditionalFlags(data) {
     });
   }
 
-  // ─── Family history breast / ovarian cancer (MEDIUM) ────
+  // ─── Family history breast/ovarian cancer (MEDIUM) ──────
   if (data.breastHealth.familyHistoryBreastCancer === 'yes') {
     flags.push({
       id: 'FLAG-FAMHX-BREAST-001',
@@ -153,16 +149,14 @@ function detectAdditionalFlags(data) {
     flags.push({
       id: 'FLAG-OSTEO-001',
       category: 'Bone Health',
-      message: 'Osteoporosis on DEXA - HRT beneficial for bone protection, consider alongside other treatments',
+      message:
+        'Osteoporosis on DEXA - HRT beneficial for bone protection, consider alongside other treatments',
       priority: 'medium'
     });
   }
 
   // ─── High cardiovascular risk (MEDIUM) ──────────────────
-  if (
-    data.cardiovascularRisk.qriskScore !== null &&
-    data.cardiovascularRisk.qriskScore > 10
-  ) {
+  if (data.cardiovascularRisk.qriskScore !== null && data.cardiovascularRisk.qriskScore > 10) {
     flags.push({
       id: 'FLAG-QRISK-001',
       category: 'Cardiovascular',

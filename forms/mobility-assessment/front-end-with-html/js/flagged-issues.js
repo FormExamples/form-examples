@@ -1,3 +1,10 @@
+import {
+  scoreDomain,
+  tinettiAnswers,
+  tinettiBalanceItems,
+  tinettiGaitItems
+} from './tinetti-rules.js';
+
 // Flagged-issue detection. Independent of the Tinetti score (which the
 // grader computes), this module raises clinician-facing flags for high
 // fall risk, recurrent falls, abnormal TUG time, balance/gait deficits,
@@ -17,28 +24,31 @@ function detectAdditionalFlags(data) {
   /** @type {AdditionalFlag[]} */
   const flags = [];
 
-  const bal = data.balanceAssessment;
-  const gait = data.gaitAssessment;
-  const balanceScores = [
-    bal.sittingBalance, bal.risesFromChair, bal.attemptingToRise,
-    bal.immediateStandingBalance, bal.standingBalance, bal.nudgedBalance,
-    bal.eyesClosed, bal.turning360, bal.sittingDown
-  ];
-  const gaitScores = [
-    gait.initiationOfGait, gait.stepLength, gait.stepHeight,
-    gait.stepSymmetry, gait.stepContinuity, gait.path,
-    gait.trunk, gait.walkingStance
-  ];
-  const totalTinetti = [...balanceScores, ...gaitScores]
-    .filter((s) => s !== null && s !== undefined)
-    .reduce((sum, s) => sum + s, 0);
+  const answers = tinettiAnswers(data);
+  const balance = scoreDomain(tinettiBalanceItems, answers.balance);
+  const gait = scoreDomain(tinettiGaitItems, answers.gait);
+  // A lower score is worse: with items unanswered, only the highest score still
+  // possible can prove a deficit.
+  const highestTinetti = balance.highest + gait.highest;
+  const unanswered = balance.unanswered + gait.unanswered;
+  const atMost = (count) => (count > 0 ? 'at most ' : '');
+
+  // ─── Incomplete test ────────────────────────────────────
+  if (unanswered > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Incomplete',
+      message: `Tinetti test incomplete - ${balance.unanswered} of 9 balance and ${gait.unanswered} of 10 gait items unanswered, no final score`,
+      priority: 'medium'
+    });
+  }
 
   // ─── High fall risk (Tinetti 0-18) ──────────────────────
-  if (totalTinetti <= 18) {
+  if (highestTinetti <= 18) {
     flags.push({
       id: 'FLAG-FALLRISK-001',
       category: 'Fall Risk',
-      message: `Tinetti score ${totalTinetti}/28 indicates high fall risk - implement fall prevention protocol`,
+      message: `Tinetti score ${atMost(unanswered)}${highestTinetti}/28 indicates high fall risk - implement fall prevention protocol`,
       priority: 'high'
     });
   }
@@ -67,27 +77,21 @@ function detectAdditionalFlags(data) {
   }
 
   // ─── Balance deficits ───────────────────────────────────
-  const balanceTotal = balanceScores
-    .filter((s) => s !== null && s !== undefined)
-    .reduce((sum, s) => sum + s, 0);
-  if (balanceTotal <= 10 && balanceScores.some((s) => s !== null && s !== undefined)) {
+  if (balance.highest <= 10) {
     flags.push({
       id: 'FLAG-BALANCE-001',
       category: 'Balance Deficit',
-      message: `Balance subscore ${balanceTotal}/16 indicates significant balance impairment`,
+      message: `Balance subscore ${atMost(balance.unanswered)}${balance.highest}/16 indicates significant balance impairment`,
       priority: 'medium'
     });
   }
 
   // ─── Gait abnormalities ─────────────────────────────────
-  const gaitTotal = gaitScores
-    .filter((s) => s !== null && s !== undefined)
-    .reduce((sum, s) => sum + s, 0);
-  if (gaitTotal <= 8 && gaitScores.some((s) => s !== null && s !== undefined)) {
+  if (gait.highest <= 8) {
     flags.push({
       id: 'FLAG-GAIT-001',
       category: 'Gait Abnormality',
-      message: `Gait subscore ${gaitTotal}/12 indicates gait abnormalities`,
+      message: `Gait subscore ${atMost(gait.unanswered)}${gait.highest}/12 indicates gait abnormalities`,
       priority: 'medium'
     });
   }
@@ -157,7 +161,7 @@ function detectAdditionalFlags(data) {
 
   // ─── No assistive device when needed ────────────────────
   if (
-    totalTinetti <= 18 &&
+    highestTinetti <= 18 &&
     data.assistiveDevices.currentDevices.length === 0
   ) {
     flags.push({

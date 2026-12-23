@@ -41,7 +41,8 @@
           "knownCancerSite": "Breast",
           "onTreatment": false,
           "previousMarkerValue": 22,
-          "previousMarkerDate": "2026-05-20"
+          "previousMarkerDate": "2026-05-20",
+          "screenComplete": true
         },
         "triage": {
           "urgency": "routine",
@@ -54,6 +55,7 @@
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
         "interpretationBand": "ok",
+        "provisional": false,
         "completenessPercent": 100,
         "triageTier": "routine",
         "targetTimeframe": "Within 4-6 weeks",
@@ -120,7 +122,8 @@
           "knownCancerSite": "",
           "onTreatment": true,
           "previousMarkerValue": null,
-          "previousMarkerDate": ""
+          "previousMarkerDate": "",
+          "screenComplete": true
         },
         "triage": {
           "urgency": "routine",
@@ -133,6 +136,7 @@
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
         "interpretationBand": "caution",
+        "provisional": false,
         "completenessPercent": 100,
         "triageTier": "two-week-wait",
         "targetTimeframe": "Within 14 days (suspected-cancer pathway)",
@@ -213,7 +217,8 @@
           "knownCancerSite": "",
           "onTreatment": false,
           "previousMarkerValue": null,
-          "previousMarkerDate": ""
+          "previousMarkerDate": "",
+          "screenComplete": true
         },
         "triage": {
           "urgency": "",
@@ -226,6 +231,7 @@
         "appropriatenessScore": 3,
         "appropriatenessBand": "usually-not-appropriate",
         "interpretationBand": "misuse-risk",
+        "provisional": false,
         "completenessPercent": 67,
         "triageTier": "routine",
         "targetTimeframe": "Within 4-6 weeks",
@@ -331,7 +337,8 @@
           "knownCancerSite": "Breast",
           "onTreatment": false,
           "previousMarkerValue": 22,
-          "previousMarkerDate": "2026-05-20"
+          "previousMarkerDate": "2026-05-20",
+          "screenComplete": true
         },
         "triage": {
           "urgency": "routine",
@@ -343,7 +350,8 @@
       "expected": {
         "appropriatenessScore": 1,
         "appropriatenessBand": "usually-not-appropriate",
-        "interpretationBand": "ok",
+        "interpretationBand": "",
+        "provisional": false,
         "completenessPercent": 80,
         "triageTier": "routine",
         "targetTimeframe": "Within 4-6 weeks",
@@ -357,10 +365,10 @@
             "description": "No tumour marker has been selected; the request cannot be actioned."
           },
           {
-            "ruleId": "R-INTERP-OK",
+            "ruleId": "R-INTERP-INCOMPLETE",
             "axis": "interpretation",
-            "category": "ok",
-            "description": "No interpretation-safety concerns identified."
+            "category": "unanswered",
+            "description": "Interpretation band withheld. Not answered: tumour markers requested."
           },
           {
             "ruleId": "R-COMPLETE-MARKER",
@@ -382,6 +390,102 @@
             "priority": "high",
             "description": "No tumour marker has been selected on the request.",
             "suggestedAction": "Reject or query the referrer; specify at least one marker before processing."
+          },
+          {
+            "flagId": "F-UNANSWERED-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "The interpretation band depends on questions not yet answered: tumour markers requested.",
+            "suggestedAction": "Answer these questions before the request is accepted."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-routine-cancer-monitoring-ca15-3-with-baseline",
+      "description": "The same request as \"routine-cancer-monitoring-ca15-3-with-baseline-complete\", but nobody has confirmed that the treatment question was asked. An unanswered safety question is not a pass, so the interpretation band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer.",
+      "state": {
+        "clinician": {
+          "clinicianName": "Dr Priya Anand",
+          "clinicianRole": "oncologist",
+          "registrationBody": "GMC",
+          "registrationNumber": "7123456",
+          "requesterContact": "p.anand@example.nhs.uk",
+          "supervisingConsultant": "",
+          "siteName": "Riverbank Oncology Centre",
+          "referralDate": "2026-08-20"
+        },
+        "patient": {
+          "firstName": "Susan",
+          "lastName": "Whitfield",
+          "dateOfBirth": "1968-04-22",
+          "nhsNumber": "943 476 5922"
+        },
+        "markers": {
+          "psa": false,
+          "ca125": false,
+          "ca19_9": false,
+          "carcinoembryonicAntigenCea": false,
+          "alphaFetoproteinAfp": false,
+          "betaHcg": false,
+          "ca15_3": true,
+          "lactateDehydrogenaseLdh": false,
+          "calcitonin": false,
+          "chromograninA": false
+        },
+        "context": {
+          "primaryIndication": "cancer-monitoring",
+          "clinicalDetails": "Known breast cancer, 18 months post-treatment — routine CA15-3 monitoring per oncology follow-up protocol.",
+          "knownCancerSite": "Breast",
+          "onTreatment": false,
+          "previousMarkerValue": 22,
+          "previousMarkerDate": "2026-05-20",
+          "screenComplete": false
+        },
+        "triage": {
+          "urgency": "routine",
+          "requestedByDate": "2026-09-15",
+          "setting": "outpatient",
+          "notes": "Routine 3-monthly oncology follow-up bloods."
+        }
+      },
+      "expected": {
+        "appropriatenessScore": 8,
+        "appropriatenessBand": "usually-appropriate",
+        "interpretationBand": "",
+        "provisional": false,
+        "completenessPercent": 100,
+        "triageTier": "routine",
+        "targetTimeframe": "Within 4-6 weeks",
+        "recommendation": "query-referrer",
+        "recommendationLabel": "Query the referrer",
+        "firedRules": [
+          {
+            "ruleId": "R-APPROP-CA15-3-MATCH",
+            "axis": "appropriateness",
+            "category": "ca15_3",
+            "description": "CA15-3 matches the recorded indication \"cancer-monitoring\"."
+          },
+          {
+            "ruleId": "R-INTERP-INCOMPLETE",
+            "axis": "interpretation",
+            "category": "unanswered",
+            "description": "Interpretation band withheld. Not answered: confirmation that the treatment question was asked."
+          },
+          {
+            "ruleId": "R-TRIAGE-REQUESTED",
+            "axis": "urgency",
+            "category": "requested",
+            "description": "No escalation; triage follows the requested urgency (routine)."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-UNANSWERED-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "The interpretation band depends on questions not yet answered: confirmation that the treatment question was asked.",
+            "suggestedAction": "Answer these questions before the request is accepted."
           }
         ]
       }

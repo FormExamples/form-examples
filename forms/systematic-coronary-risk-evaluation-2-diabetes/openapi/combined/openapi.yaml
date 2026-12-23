@@ -1721,7 +1721,16 @@ components:
           - moderate
           - high
           - veryHigh
-          description: 'Overall risk classification: low, moderate, high, or veryHigh.'
+          - ''
+          description: 'Overall risk classification: low, moderate, high, or veryHigh. Empty while an
+            answer it needs is missing.'
+        tenYearRiskPercent:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: SCORE2-Diabetes 10-year risk of cardiovascular disease, as a percentage. Null while
+            an answer it needs is missing, or where the score does not apply.
         gradedAt:
           type: string
           format: date-time

@@ -60,7 +60,8 @@ correctedAnionGap = anionGap + 0.25 × (40 − albumin)          // albumin in g
 
 The corrected gap is only computed when a serum albumin is entered. When
 albumin is normal (≈ 40 g/L) the correction is negligible; when albumin is low
-the corrected gap can be substantially higher than the raw gap.
+the corrected gap can be substantially higher than the raw gap. A normal gap with
+no albumin recorded is flagged for that reason.
 
 ### Normal ranges and classification
 

@@ -64,7 +64,7 @@
       id: 'classification',
       header: 'Classification',
       sortable: true,
-      format: fmt((v: string) => classificationLabel(v as never))
+      format: (v) => classificationLabel(v as never)
     },
     {
       id: 'motoricSubtype',
@@ -75,7 +75,7 @@
     {
       id: 'deliriumFlag',
       header: 'Delirium',
-      format: fmt((v: boolean) => (v ? 'Yes' : 'No'))
+      format: (v) => (v === null ? 'Not known' : v ? 'Yes' : 'No')
     },
     { id: 'positiveCount', header: 'Positive', sortable: true },
     { id: 'flagCount', header: 'Flags', sortable: true }

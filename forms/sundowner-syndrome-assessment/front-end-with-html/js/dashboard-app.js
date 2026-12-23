@@ -43,7 +43,7 @@ const columns = [
   { key: 'age',                label: 'Age' },
   { key: 'cmaiScore',          label: 'CMAI' },
   { key: 'npiScore',           label: 'NPI' },
-  { key: 'severity',           label: 'Severity' },
+  { key: 'severity',           label: 'CMAI band' },
   { key: 'dementiaType',       label: 'Dementia Type' },
   { key: 'residentialSetting', label: 'Setting' },
   { key: 'managementPlan',     label: 'Management Plan' }
@@ -128,7 +128,7 @@ function matchesFilters(row) {
       row.patientName.toLowerCase().includes(term);
     if (!matches) return false;
   }
-  if (filters.severity && row.severity !== filters.severity) {
+  if (filters.severity && (row.severity || 'incomplete') !== filters.severity) {
     return false;
   }
   if (filters.dementia && row.dementiaType !== filters.dementia) {
@@ -250,9 +250,9 @@ function renderTableBody() {
       <td>${esc(row.nhsNumber)}</td>
       <td>${esc(row.patientName)}</td>
       <td>${esc(row.age)}</td>
-      <td><span class="cmai-score">${esc(row.cmaiScore)}/203</span></td>
-      <td><span class="npi-score">${esc(row.npiScore)}/144</span></td>
-      <td><span class="severity-badge ${severityClass(row.severity)}">${esc(row.severity)}</span></td>
+      <td><span class="cmai-score">${row.cmaiScore === null ? 'No total' : `${esc(row.cmaiScore)}/203`}</span></td>
+      <td><span class="npi-score">${row.npiScore === null ? 'No total' : `${esc(row.npiScore)}/144`}</span></td>
+      <td><span class="severity-badge ${severityClass(row.severity)}">${esc(row.severity || 'Incomplete')}</span></td>
       <td><span class="${dementiaClass(row.dementiaType)}">${esc(row.dementiaType)}</span></td>
       <td><span class="setting-badge">${esc(row.residentialSetting)}</span></td>
       <td class="plan-cell">${esc(row.managementPlan)}</td>

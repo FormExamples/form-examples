@@ -16,9 +16,22 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 
 ## 3. Scoring system
 
-- **Instrument**: GI Symptom Severity Score
-- **Range**: Composite severity score
-- **Categories**: Based on symptom frequency, intensity, and red flag presence
+- **Instrument**: GI Symptom Severity Score, this form's own composite, not a published instrument
+- **Range**: 0 upwards; points are added for each finding
+- **Bands**: Minimal 0-10, Mild 11-20, Moderate 21-30, Severe 31-40, Very Severe 41 or more (this form's own)
+
+The score needs 31 answers: symptom severity, the upper and lower GI symptoms, Bristol stool type,
+pain frequency (which has a "No abdominal pain" answer), the liver and pancreas questions, IBD, GI
+cancer, polyps, GI surgery, NSAIDs, steroids, biologics, and the red-flag and social questions.
+While one is missing:
+
+- `severityScore` is `null`; `partialScore` holds the points so far.
+- Minimal is withheld (`''`, shown "Incomplete"). Mild to Severe are shown as "At least …"
+  (`provisional`). Very Severe is final.
+- `FLAG-INCOMPLETE-001` (medium) names the missing answers. Other flags do not wait.
+
+The band is not a referral decision. An alarm feature, such as dysphagia or rectal bleeding, raises
+its own high-priority flag whatever the band.
 
 ## 4. Inputs and outputs
 

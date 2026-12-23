@@ -221,7 +221,7 @@ function renderTableBody() {
       <td class="data-table-td">${esc(row.nhsNumber)}</td>
       <td class="data-table-td">${esc(row.patientName)}</td>
       <td class="data-table-td">${esc(row.procedure)}</td>
-      <td class="data-table-td"><span class="asa-badge ${asaClass(row.asaGrade)}">ASA ${esc(row.asaGrade)}</span></td>
+      <td class="data-table-td"><span class="asa-badge ${asaClass(row.asaGrade)}">${row.asaGrade ? `ASA ${esc(row.asaGrade)}` : 'Incomplete'}</span></td>
       <td class="data-table-td"><span class="flag-count ${fcClass}">${esc(row.flagCount)}</span></td>
       <td class="data-table-td">
         <span class="flag-badge ${row.allergyFlag ? 'flag-yes' : 'flag-no'}">

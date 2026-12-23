@@ -7,9 +7,10 @@ package form_examples.advance_statement_about_care;
 
 enum GradeCompletenessLevelEnum {
   COMPLETENESSLEVEL_UNSPECIFIED = 0;
-  COMPLETENESSLEVEL_COMPLETE = 1;  // complete
+  COMPLETENESSLEVEL_INCOMPLETE = 1;  // incomplete
   COMPLETENESSLEVEL_PARTIAL = 2;  // partial
-  COMPLETENESSLEVEL_INCOMPLETE = 3;  // incomplete
+  COMPLETENESSLEVEL_COMPLETE = 3;  // complete
+  COMPLETENESSLEVEL_VERIFIED = 4;  // verified
 }
 
 message Grade {

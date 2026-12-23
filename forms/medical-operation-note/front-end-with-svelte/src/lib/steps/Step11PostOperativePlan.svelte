@@ -8,95 +8,91 @@
 
 <Fieldset legend="Step 11 — Post-operative plan">
   <div class="field-grid">
-    <Field label="Recovery destination">
+    <Field label="Pre-op planned destination">
       <Select
-        label="Recovery destination"
-        bind:value={store.data.postOperativePlan.recoveryDestination}
+        label="Pre-op planned destination"
+        bind:value={store.data.postOp.preOpPlannedDestination}
       >
-        <option value="">—</option>
-        <option value="pacu">PACU</option>
-        <option value="ward">Ward</option>
-        <option value="enhanced-care">Enhanced care</option>
-        <option value="hdu">HDU</option>
-        <option value="icu">ICU</option>
-        <option value="day-case-discharge">Day-case discharge</option>
+        <option value="">—</option><option value="day-case">Day-case discharge</option><option
+          value="ward"
+        >
+          Ward
+        </option><option value="pacu">PACU</option><option value="enhanced-care">
+          Enhanced care
+        </option><option value="hdu">HDU</option><option value="icu">ICU</option>
       </Select>
     </Field>
-    <Field label="Unplanned escalation of disposition">
+    <Field label="Actual recovery destination">
       <Select
-        label="Unplanned escalation of disposition"
-        bind:value={store.data.postOperativePlan.unplannedEscalation}
+        label="Actual recovery destination"
+        bind:value={store.data.postOp.recoveryDestination}
       >
-        <option value="">—</option>
-        <option value="yes">Yes</option>
-        <option value="no">No</option>
+        <option value="">—</option><option value="day-case">Day-case discharge</option><option
+          value="ward"
+        >
+          Ward
+        </option><option value="pacu">PACU</option><option value="enhanced-care">
+          Enhanced care
+        </option><option value="hdu">HDU</option><option value="icu">ICU</option>
       </Select>
     </Field>
     <Field label="Monitoring frequency">
-      <TextInput
-        label="Monitoring frequency"
-        bind:value={store.data.postOperativePlan.monitoringFrequency}
-      />
+      <TextInput label="Monitoring frequency" bind:value={store.data.postOp.monitoringFrequency} />
     </Field>
-    <Field label="IV fluids plan">
-      <TextInput label="IV fluids plan" bind:value={store.data.postOperativePlan.ivFluidsPlan} />
+    <Field label="IV fluids plan" class="field-span-2">
+      <TextAreaInput label="IV fluids plan" rows={2} bind:value={store.data.postOp.ivFluidsPlan} />
     </Field>
     <Field label="Analgesia plan" class="field-span-2">
+      <TextAreaInput label="Analgesia plan" rows={2} bind:value={store.data.postOp.analgesiaPlan} />
+    </Field>
+    <Field label="Antibiotics plan" class="field-span-2">
       <TextAreaInput
-        label="Analgesia plan"
-        rows={2}
-        bind:value={store.data.postOperativePlan.analgesiaPlan}
-      />
-    </Field>
-    <Field label="Antibiotics plan">
-      <TextInput
         label="Antibiotics plan"
-        bind:value={store.data.postOperativePlan.antibioticsPlan}
+        rows={2}
+        bind:value={store.data.postOp.antibioticsPlan}
       />
     </Field>
-    <Field label="VTE prophylaxis">
-      <TextInput label="VTE prophylaxis" bind:value={store.data.postOperativePlan.vteProphylaxis} />
-    </Field>
-    <Field label="Diet">
-      <TextInput label="Diet" bind:value={store.data.postOperativePlan.diet} />
-    </Field>
-    <Field label="Mobilisation">
-      <TextInput label="Mobilisation" bind:value={store.data.postOperativePlan.mobilisation} />
-    </Field>
-    <Field label="Wound care" class="field-span-2">
-      <TextInput label="Wound care" bind:value={store.data.postOperativePlan.woundCare} />
-    </Field>
-    <Field label="Drain removal plan" class="field-span-2">
-      <TextInput
-        label="Drain removal plan"
-        bind:value={store.data.postOperativePlan.drainRemovalPlan}
+    <Field label="VTE prophylaxis plan" class="field-span-2">
+      <TextAreaInput
+        label="VTE prophylaxis plan"
+        rows={2}
+        bind:value={store.data.postOp.vteProphylaxisPlan}
       />
+    </Field>
+    <Field label="Diet plan">
+      <TextInput label="Diet plan" bind:value={store.data.postOp.dietPlan} />
+    </Field>
+    <Field label="Mobilisation plan">
+      <TextInput label="Mobilisation plan" bind:value={store.data.postOp.mobilisationPlan} />
+    </Field>
+    <Field label="Wound care plan" class="field-span-2">
+      <TextAreaInput
+        label="Wound care plan"
+        rows={2}
+        bind:value={store.data.postOp.woundCarePlan}
+      />
+    </Field>
+    <Field label="Drain removal plan">
+      <TextInput label="Drain removal plan" bind:value={store.data.postOp.drainRemovalPlan} />
     </Field>
     <Field label="Follow-up plan" class="field-span-2">
-      <TextInput label="Follow-up plan" bind:value={store.data.postOperativePlan.followUpPlan} />
+      <TextAreaInput label="Follow-up plan" rows={2} bind:value={store.data.postOp.followUpPlan} />
     </Field>
     <Field label="Special instructions" class="field-span-2">
       <TextAreaInput
         label="Special instructions"
         rows={2}
-        bind:value={store.data.postOperativePlan.specialInstructions}
+        bind:value={store.data.postOp.specialInstructions}
       />
     </Field>
-    <Field label="WHO Sign-Out completed">
-      <Select
-        label="WHO Sign-Out completed"
-        bind:value={store.data.postOperativePlan.whoSignOutCompleted}
-      >
-        <option value="">—</option>
-        <option value="yes">Yes</option>
-        <option value="no">No</option>
+    <Field label="WHO Sign-Out completed?">
+      <Select label="WHO Sign-Out completed?" bind:value={store.data.postOp.whoSignOutCompleted}>
+        <option value="">—</option><option value="yes">Yes</option><option value="no">No</option>
       </Select>
     </Field>
-    <Field label="Debrief completed">
-      <Select label="Debrief completed" bind:value={store.data.postOperativePlan.debriefCompleted}>
-        <option value="">—</option>
-        <option value="yes">Yes</option>
-        <option value="no">No</option>
+    <Field label="Team debrief completed?">
+      <Select label="Team debrief completed?" bind:value={store.data.postOp.debriefCompleted}>
+        <option value="">—</option><option value="yes">Yes</option><option value="no">No</option>
       </Select>
     </Field>
   </div>

@@ -3,6 +3,7 @@ import type {
   AgeBand,
   CareSetting,
   ClinicianRole,
+  GradingResult,
   ItemOption,
   Priority,
   RiskBand,
@@ -10,7 +11,7 @@ import type {
 } from './types';
 
 /** Risk-band label for display. */
-export function riskBandLabel(band: RiskBand): string {
+export function riskBandLabel(band: RiskBand | ''): string {
   switch (band) {
     case 'lower':
       return 'Lower risk (0-4)';
@@ -21,15 +22,31 @@ export function riskBandLabel(band: RiskBand): string {
     case 'possible-dependence':
       return 'Possible dependence (11-12)';
     default:
-      return '';
+      return 'Incomplete';
   }
+}
+
+/** Risk band of a grade, marked "At least" while an unanswered item could raise it. */
+export function riskBandDisplay(grade: Pick<GradingResult, 'riskBand' | 'provisional'>): string {
+  return `${grade.provisional ? 'At least: ' : ''}${riskBandLabel(grade.riskBand)}`;
+}
+
+/** Total of a grade, or the lowest total still possible when incomplete. */
+export function scoreDisplay(grade: Pick<GradingResult, 'auditcScore' | 'minimumScore'>): string {
+  if (grade.auditcScore !== null) return `${grade.auditcScore} of 12`;
+  return grade.minimumScore > 0 ? `At least ${grade.minimumScore} of 12` : 'Incomplete';
+}
+
+/** Positive-screen answer; null means it is not yet decided. */
+export function positiveScreenLabel(positive: boolean | null): string {
+  return positive === null ? 'Incomplete' : positive ? 'Yes' : 'No';
 }
 
 /**
  * Lily-token colour utility classes for the risk-band badge/banner.
  * lower → success; increasing → warning; higher → error; dependence → error.
  */
-export function riskBandColor(band: RiskBand): string {
+export function riskBandColor(band: RiskBand | ''): string {
   switch (band) {
     case 'lower':
       return 'bg-success text-success-content border-success';
@@ -45,7 +62,8 @@ export function riskBandColor(band: RiskBand): string {
 }
 
 /** Lily-token colour utility classes for a 0-4 item point pill. */
-export function pointColor(point: number): string {
+export function pointColor(point: number | null): string {
+  if (point === null) return 'bg-base-300 text-base-content border-base-300';
   if (point >= 3) return 'bg-error text-error-content border-error';
   if (point >= 1) return 'bg-warning text-warning-content border-warning';
   return 'bg-base-300 text-base-content border-base-300';
@@ -188,7 +206,7 @@ export const FREQUENCY_OPTIONS: ItemOption[] = [
 
 /** Q2 — UK units on a typical day when drinking. */
 export const QUANTITY_OPTIONS: ItemOption[] = [
-  { value: 0, label: '1-2 units' },
+  { value: 0, label: '0-2 units' },
   { value: 1, label: '3-4 units' },
   { value: 2, label: '5-6 units' },
   { value: 3, label: '7-9 units' },

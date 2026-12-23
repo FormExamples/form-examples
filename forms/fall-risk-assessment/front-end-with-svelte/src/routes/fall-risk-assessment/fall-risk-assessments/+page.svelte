@@ -47,12 +47,12 @@
       sortable: true,
       format: fmt((v: string) => careSettingLabel(v))
     },
-    { id: 'mfsScore', header: 'MFS score', sortable: true },
+    { id: 'mfsScore', header: 'MFS score', sortable: true, emptyValue: 'Incomplete' },
     {
       id: 'severity',
       header: 'Risk level',
       sortable: true,
-      format: fmt((v: string) => severityLabel(v as never))
+      format: (v: unknown) => severityLabel(String(v ?? '') as never)
     },
     {
       id: 'anticoagulantFlag',

@@ -1788,6 +1788,10 @@ components:
         recentStrokeTia:
           type: boolean
           description: Whether the patient has had a recent stroke or TIA (AF-detection driver).
+        screenComplete:
+          type: boolean
+          description: Every question behind the clinical-priority band was asked; unticked ones do not
+            apply.
         relevantMedications:
           type: string
           maxLength: 1000
@@ -1831,6 +1835,7 @@ components:
       - symptomFrequency
       - knownArrhythmia
       - recentStrokeTia
+      - screenComplete
       - relevantMedications
       - urgency
       - supervisingConsultant
@@ -2018,7 +2023,7 @@ components:
           description: Foreign key to the parent grade.
         ruleId:
           type: string
-          maxLength: 40
+          maxLength: 80
           description: Stable rule identifier (e.g. R-APPROP-PALPITATIONS-01).
         axis:
           type: string

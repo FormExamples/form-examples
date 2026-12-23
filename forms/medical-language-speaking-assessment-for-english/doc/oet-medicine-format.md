@@ -26,8 +26,8 @@ The two role-plays in this form mirror the OET structure exactly:
 ## Scoring — linguistic criteria
 
 OET Speaking is double-marked on **nine criteria** comprising four
-*Linguistic* and five *Clinical Communication* criteria. Each is
-banded 0–6 with the band descriptors published by OET.
+*Linguistic* criteria, each marked 0–6, and five *Clinical Communication*
+criteria, each marked 0–3, against the descriptors published by OET.
 
 ### Linguistic criteria (four)
 
@@ -50,8 +50,8 @@ banded 0–6 with the band descriptors published by OET.
 
 ## Grade mapping
 
-OET converts the raw scores into a letter grade with the published
-mapping (current at time of writing — verify against the OET site):
+OET does not publish how raw marks become the 0–500 score. It publishes
+the grade bands (current at time of writing — verify against the OET site):
 
 | Grade | Numeric range | Equivalence |
 | --- | --- | --- |

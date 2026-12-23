@@ -1,17 +1,11 @@
-import type {
-  AssessmentData,
-  ADHDClassification,
-  ADHDSubtype,
-  FiredRule,
-  GradingResult
-} from './types';
+import type { AssessmentData, FiredRule, GradingResult } from './types';
 import { asrsRules } from './asrs-rules';
-import { sumScores, countPartAShadedItems, classifyFromTotal, determineSubtype } from './utils';
+import { classifyPartA, completeSum, countPartAShadedItems } from './utils';
 import { detectAdditionalFlags } from './flagged-issues';
 
 /**
  * Pure function: evaluates all ASRS rules against patient data.
- * Returns the ASRS scores, classification, subtype, fired rules, and flags.
+ * Returns the ASRS scores, screening result, fired rules, and flags.
  */
 export function calculateASRS(data: AssessmentData): GradingResult {
   // Calculate Part A score (6 items, 0-24)
@@ -23,7 +17,7 @@ export function calculateASRS(data: AssessmentData): GradingResult {
     data.asrsPartA.fidgeting,
     data.asrsPartA.overlyActive
   ];
-  const partAScore = sumScores(partAScores);
+  const partAScore = completeSum(partAScores);
 
   // Calculate Part B score (12 items, 0-48)
   const partBScores = [
@@ -40,10 +34,10 @@ export function calculateASRS(data: AssessmentData): GradingResult {
     data.asrsPartB.difficultyWaiting,
     data.asrsPartB.interruptingOthers
   ];
-  const partBScore = sumScores(partBScores);
+  const partBScore = completeSum(partBScores);
 
   // Total ASRS score (0-72)
-  const asrsTotal = partAScore + partBScore;
+  const asrsTotal = partAScore === null || partBScore === null ? null : partAScore + partBScore;
 
   // Part A Screener: count items in shaded range
   const shadedCount = countPartAShadedItems(
@@ -54,13 +48,13 @@ export function calculateASRS(data: AssessmentData): GradingResult {
     data.asrsPartA.fidgeting,
     data.asrsPartA.overlyActive
   );
-  const partAScreenerPositive = shadedCount >= 4;
 
-  // Inattentive subscore (Part A Q1-3 + Part B Q7-11): 8 items
-  const inattentiveSubscore = sumScores([
+  // Inattentive subscore (Part A Q1-4 + Part B Q7-11): 9 items
+  const inattentiveSubscore = completeSum([
     data.asrsPartA.focusDifficulty,
     data.asrsPartA.organizationDifficulty,
     data.asrsPartA.rememberingDifficulty,
+    data.asrsPartA.avoidingTasks,
     data.asrsPartB.carelessMistakes,
     data.asrsPartB.attentionDifficulty,
     data.asrsPartB.concentrationDifficulty,
@@ -68,9 +62,8 @@ export function calculateASRS(data: AssessmentData): GradingResult {
     data.asrsPartB.distractedByNoise
   ]);
 
-  // Hyperactive-Impulsive subscore (Part A Q4-6 + Part B Q12-18): 10 items
-  const hyperactiveImpulsiveSubscore = sumScores([
-    data.asrsPartA.avoidingTasks,
+  // Hyperactive-Impulsive subscore (Part A Q5-6 + Part B Q12-18): 9 items
+  const hyperactiveImpulsiveSubscore = completeSum([
     data.asrsPartA.fidgeting,
     data.asrsPartA.overlyActive,
     data.asrsPartB.leavingSeat,
@@ -82,15 +75,10 @@ export function calculateASRS(data: AssessmentData): GradingResult {
     data.asrsPartB.interruptingOthers
   ]);
 
-  // Determine classification
-  const classification: ADHDClassification = classifyFromTotal(asrsTotal, partAScreenerPositive);
-
-  // Determine subtype
-  const subtype: ADHDSubtype = determineSubtype(
-    inattentiveSubscore,
-    hyperactiveImpulsiveSubscore,
-    classification
-  );
+  const partAComplete = partAScore !== null;
+  const classification = classifyPartA(shadedCount, partAComplete);
+  const partAScreenerPositive = classification === '' ? null : shadedCount >= 4;
+  const provisional = shadedCount >= 4 && !partAComplete;
 
   // Evaluate declarative rules
   const firedRules: FiredRule[] = [];
@@ -100,8 +88,7 @@ export function calculateASRS(data: AssessmentData): GradingResult {
         firedRules.push({
           id: rule.id,
           domain: rule.domain,
-          description: rule.description,
-          classification: rule.classification
+          description: rule.description
         });
       }
     } catch (e) {
@@ -119,8 +106,9 @@ export function calculateASRS(data: AssessmentData): GradingResult {
     inattentiveSubscore,
     hyperactiveImpulsiveSubscore,
     partAScreenerPositive,
+    shadedCount,
     classification,
-    subtype,
+    provisional,
     firedRules,
     additionalFlags,
     timestamp: new Date().toISOString()

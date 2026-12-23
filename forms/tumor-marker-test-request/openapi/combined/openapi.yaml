@@ -1900,6 +1900,9 @@ components:
         onTreatment:
           type: boolean
           description: Whether the patient is currently on cancer treatment (affects marker interpretation).
+        screenComplete:
+          type: boolean
+          description: Every question behind the interpretation band was asked; unticked ones do not apply.
         previousMarkerValue:
           type:
           - number
@@ -1954,6 +1957,7 @@ components:
       - clinicalDetails
       - knownCancerSite
       - onTreatment
+      - screenComplete
       - urgency
       - supervisingConsultant
       - requesterContact

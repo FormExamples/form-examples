@@ -48,7 +48,7 @@ export const fouratRules: FourATRule[] = [
     item: 'attention',
     points: 1,
     category: 'four-at-item',
-    description: 'Attention — starts months backwards but scores under 7, or refuses to start',
+    description: 'Attention — starts months backwards but scores < 7, or refuses to start',
     evaluate: (d) => d.item3.attentionMonths === 'startsButUnderSevenOrRefuses'
   },
   {

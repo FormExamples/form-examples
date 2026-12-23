@@ -97,12 +97,13 @@
  * @typedef {Object} GradingResult
  * @property {EyeGrade} rightEyeGrade
  * @property {EyeGrade} leftEyeGrade
- * @property {'R0' | 'R1' | 'R2' | 'R3S' | 'R3A'} worstRetinopathy
- * @property {'M0' | 'M1'} worstMaculopathy
+ * @property {'R0' | 'R1' | 'R2' | 'R3S' | 'R3A' | ''} worstRetinopathy
+ * @property {'M0' | 'M1' | ''} worstMaculopathy
  * @property {boolean} anyUngradable
  * @property {Outcome} recallPathway
  * @property {6 | 12 | 24 | null} recallIntervalMonths
  * @property {Referral} referral
+ * @property {boolean} provisional
  * @property {Status} status
  * @property {FiredRule[]} firedRules
  * @property {FlaggedIssue[]} flaggedIssues
@@ -181,7 +182,7 @@ function outcomeLabel(outcome) {
     case 'surveillance-6-month': return '6-monthly digital surveillance';
     case 'routine-12-month': return 'Routine 12-monthly digital screening';
     case 'routine-24-month': return 'Routine 24-monthly (extended, low-risk) screening';
-    default: return '';
+    default: return 'Incomplete';
   }
 }
 
@@ -205,7 +206,7 @@ function referralLabel(referral) {
     case 'hes-routine': return 'Hospital eye service (routine)';
     case 'hes-urgent': return 'Ophthalmology (urgent / fast-track)';
     case 'slit-lamp': return 'Slit-lamp biomicroscopy';
-    default: return '';
+    default: return 'Incomplete';
   }
 }
 
@@ -215,6 +216,26 @@ function recallIntervalLabel(months) {
   if (months === 12) return '12 months';
   if (months === 24) return '24 months';
   return 'No routine recall (referral pathway)';
+}
+
+/** Outcome as shown, marked "at least" while a missing eye grade could raise it. */
+function outcomeDisplay(result) {
+  const label = outcomeLabel(result.recallPathway);
+  return result.provisional ? `At least: ${label}` : label;
+}
+
+/** Recall interval as shown for a result. */
+function recallIntervalDisplay(
+  result
+) {
+  return result.recallPathway === ''
+    ? 'Incomplete'
+    : recallIntervalLabel(result.recallIntervalMonths);
+}
+
+/** Text for a worst-eye grade that is not available. */
+function noWorstGrade(status) {
+  return status === 'incomplete' ? 'Incomplete' : 'Not graded (ungradable)';
 }
 
 /** Grader-role label. */
@@ -312,4 +333,4 @@ function priorityLabel(priority) {
   }
 }
 
-export { emptyScreening, retinopathyLabel, maculopathyLabel, outcomeLabel, outcomeClass, referralLabel, recallIntervalLabel, graderRoleLabel, imagingMediaLabel, ageBandLabel, diabetesTypeLabel, previousScreenResultLabel, ungradableLabel, photocoagulationLabel, statusLabel, priorityLabel };
+export { emptyScreening, retinopathyLabel, maculopathyLabel, outcomeLabel, outcomeClass, referralLabel, recallIntervalLabel, outcomeDisplay, recallIntervalDisplay, noWorstGrade, graderRoleLabel, imagingMediaLabel, ageBandLabel, diabetesTypeLabel, previousScreenResultLabel, ungradableLabel, photocoagulationLabel, statusLabel, priorityLabel };

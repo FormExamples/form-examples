@@ -17,5 +17,5 @@
   "effectiveDateTime": "2026-04-09T10:00:00+00:00",
   "date": "2026-04-09T10:00:00+00:00",
   "description": "Hematology Assessment grading result",
-  "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Abnormality Level: draft; Abnormality Score: 5.0; Abnormality Level Override: normal; Override Reason: Example text."
+  "summary": "Abnormality Level: draft; Abnormality Score: 5.0; Abnormality Level Override: normal; Override Reason: Example text."
 }

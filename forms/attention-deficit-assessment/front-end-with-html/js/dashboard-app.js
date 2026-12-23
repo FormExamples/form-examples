@@ -6,7 +6,7 @@ import { samplePatients } from './data.js';
 // On boot we fetch the patient list from the backend; on any failure (or
 // empty response) we fall back to sample data and show a small banner. The
 // rendered table is sortable (click any column header) and filterable
-// (search box + classification dropdown + subtype dropdown +
+// (search box + classification dropdown +
 // comorbidity-presence dropdown).
 
 // ----------------------------------------------------------------------
@@ -19,12 +19,11 @@ let patients = [];
 const filters = {
   search: '',
   classification: '',
-  subtype: '',
   comorbidity: '' // '', 'yes', 'no'
 };
 
-// Default sort: ASRS score descending. Highest score = highly-likely ADHD =
-// top of the list, surfacing the patients who most need clinical attention.
+// Default sort: ASRS score descending. Missing
+// totals sort last.
 const sortState = {
   key: 'asrsScore',
   direction: 'desc' // 'asc' | 'desc'
@@ -37,40 +36,21 @@ const columns = [
   { key: 'patientName',   label: 'Patient Name' },
   { key: 'asrsScore',     label: 'ASRS Score' },
   { key: 'classification', label: 'Classification' },
-  { key: 'subtype',       label: 'Subtype' },
+  { key: 'shadedCount',   label: 'Part A Shaded' },
   { key: 'comorbidities', label: 'Comorbidities' }
 ];
 
-// Rank used when sorting the classification column so 'unlikely' is always
-// less than 'highly-likely' regardless of locale.
+// Rank used when sorting the classification column, so a negative screen
+// always sorts below a positive one.
 const classificationRank = {
   'unlikely': 0,
-  'possible': 1,
-  'likely': 2,
-  'highly-likely': 3
-};
-
-// Rank used when sorting the subtype column.
-const subtypeRank = {
-  'unspecified': 0,
-  'inattentive': 1,
-  'hyperactive-impulsive': 2,
-  'combined': 3
+  'highly-consistent': 1
 };
 
 // Display labels for kebab-case enum values.
 const classificationLabel = {
-  'unlikely': 'Unlikely',
-  'possible': 'Possible',
-  'likely': 'Likely',
-  'highly-likely': 'Highly Likely'
-};
-
-const subtypeLabel = {
-  'inattentive': 'Inattentive',
-  'hyperactive-impulsive': 'Hyperactive-Impulsive',
-  'combined': 'Combined',
-  'unspecified': 'Unspecified'
+  'unlikely': 'Screen negative',
+  'highly-consistent': 'Highly consistent with ADHD'
 };
 
 // ----------------------------------------------------------------------
@@ -92,11 +72,6 @@ function classificationClass(value) {
   return 'classification-' + String(value).toLowerCase();
 }
 
-function subtypeClass(value) {
-  if (!value) return '';
-  return 'subtype-' + String(value).toLowerCase();
-}
-
 function hasComorbidities(row) {
   const c = row.comorbidities;
   return !!c && c.trim() !== '' && c.trim().toLowerCase() !== 'none';
@@ -106,7 +81,6 @@ function hasActiveFilters() {
   return (
     filters.search !== '' ||
     filters.classification !== '' ||
-    filters.subtype !== '' ||
     filters.comorbidity !== ''
   );
 }
@@ -131,9 +105,6 @@ function matchesFilters(row) {
   if (filters.classification && row.classification !== filters.classification) {
     return false;
   }
-  if (filters.subtype && row.subtype !== filters.subtype) {
-    return false;
-  }
   if (filters.comorbidity === 'yes' && !hasComorbidities(row)) return false;
   if (filters.comorbidity === 'no' && hasComorbidities(row)) return false;
   return true;
@@ -153,12 +124,6 @@ function compareRows(a, b) {
   if (key === 'classification') {
     av = classificationRank[av] ?? -1;
     bv = classificationRank[bv] ?? -1;
-    return (av - bv) * dir;
-  }
-
-  if (key === 'subtype') {
-    av = subtypeRank[av] ?? -1;
-    bv = subtypeRank[bv] ?? -1;
     return (av - bv) * dir;
   }
 
@@ -230,12 +195,11 @@ function renderTableBody() {
 
   for (const row of rows) {
     const tr = document.createElement('tr');
-    if (row.classification === 'highly-likely') {
-      tr.classList.add('row-highly-likely');
+    if (row.classification === 'highly-consistent') {
+      tr.classList.add('row-highly-consistent');
     }
 
-    const classificationText = classificationLabel[row.classification] || row.classification;
-    const subtypeText = subtypeLabel[row.subtype] || row.subtype;
+    const classificationText = classificationLabel[row.classification] || 'Incomplete';
     const comorbiditiesValue = row.comorbidities && row.comorbidities.trim() !== ''
       ? row.comorbidities
       : 'None';
@@ -244,9 +208,9 @@ function renderTableBody() {
     tr.innerHTML = `
       <td>${esc(row.nhsNumber)}</td>
       <td>${esc(row.patientName)}</td>
-      <td><span class="asrs-score">${esc(row.asrsScore)}/72</span></td>
+      <td><span class="asrs-score">${row.asrsScore === null ? 'No total' : `${esc(row.asrsScore)}/72`}</span></td>
       <td><span class="classification-badge ${classificationClass(row.classification)}">${esc(classificationText)}</span></td>
-      <td><span class="subtype-badge ${subtypeClass(row.subtype)}">${esc(subtypeText)}</span></td>
+      <td>${esc(row.shadedCount)}/6</td>
       <td class="comorbidities-cell ${comorbiditiesIsNone ? 'comorbidities-none' : ''}">${esc(comorbiditiesValue)}</td>
     `;
     body.appendChild(tr);
@@ -304,7 +268,6 @@ function onSortClick(key) {
 function bindFilterInputs() {
   const search = document.getElementById('filter-search');
   const classification = document.getElementById('filter-classification');
-  const subtype = document.getElementById('filter-subtype');
   const comorbidity = document.getElementById('filter-comorbidity');
   const clearBtn = document.getElementById('filter-clear-btn');
 
@@ -320,12 +283,6 @@ function bindFilterInputs() {
       renderAll();
     });
   }
-  if (subtype) {
-    subtype.addEventListener('change', () => {
-      filters.subtype = subtype.value;
-      renderAll();
-    });
-  }
   if (comorbidity) {
     comorbidity.addEventListener('change', () => {
       filters.comorbidity = comorbidity.value;
@@ -336,11 +293,9 @@ function bindFilterInputs() {
     clearBtn.addEventListener('click', () => {
       filters.search = '';
       filters.classification = '';
-      filters.subtype = '';
       filters.comorbidity = '';
       if (search) search.value = '';
       if (classification) classification.value = '';
-      if (subtype) subtype.value = '';
       if (comorbidity) comorbidity.value = '';
       renderAll();
     });

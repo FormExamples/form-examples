@@ -69,7 +69,7 @@ export function appropriatenessBand(score: number): AppropriatenessBand {
  * identical across every front-end and the back-end.
  */
 export function gradeAppropriateness(r: UrinalysisRequest): {
-  score: number;
+  score: number | null;
   appropriatenessBand: AppropriatenessBand;
   firedRules: FiredRule[];
 } {
@@ -78,15 +78,15 @@ export function gradeAppropriateness(r: UrinalysisRequest): {
 
   if (!indication || selected.length === 0) {
     return {
-      score: 5,
-      appropriatenessBand: 'may-be-appropriate',
+      score: null,
+      appropriatenessBand: '',
       firedRules: [
         {
           ruleId: 'R-APPROP-UNSPECIFIED',
           axis: 'appropriateness',
           category: indication || 'unspecified',
           description:
-            'Indication or requested tests not yet specified — provisional appropriateness.'
+            'Indication or requested tests not yet specified — appropriateness not scored.'
         }
       ]
     };

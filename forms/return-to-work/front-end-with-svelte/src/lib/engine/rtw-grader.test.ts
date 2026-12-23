@@ -129,11 +129,13 @@ describe('Return-to-Work grading engine', () => {
     expect(result.overridden).toBe(false);
   });
 
-  it('defaults to not-fit when no outcome is recorded', () => {
+  it('gives no statement when no outcome is recorded', () => {
     const data = createFitRecord();
     data.fitness.outcome = '';
     const result = calculateReturnToWork(data);
-    expect(result.computedFitness).toBe('not-fit');
+    expect(result.computedFitness).toBe('');
+    expect(result.fitnessStatement).toBe('');
+    expect(result.restrictionPriority).toBe('');
   });
 
   it('grades a phased return as standard priority', () => {
@@ -246,5 +248,40 @@ describe('Return-to-Work flagged issues', () => {
     const priorities = flags.map((f) => f.priority);
     const sorted = [...priorities].sort((a, b) => order[a] - order[b]);
     expect(priorities).toEqual(sorted);
+  });
+});
+
+describe('unanswered questions', () => {
+  it('withholds routine for "may be fit" with no adjustment recorded, and says so', () => {
+    const data = createFitRecord();
+    data.fitness.outcome = 'may-be-fit';
+    const result = calculateReturnToWork(data);
+    expect(result.fitnessStatement).toBe('may-be-fit');
+    expect(result.restrictionPriority).toBe('');
+    const flag = result.additionalFlags.find((f) => f.id === 'FLAG-INCOMPLETE-001');
+    expect(flag?.message).toContain('Not yet answered: workplace adjustments.');
+  });
+
+  it('marks a priority provisional while the safety-critical role is not answered', () => {
+    const data = createFitRecord();
+    data.fitness.outcome = 'may-be-fit';
+    data.adjustments.noHeavyLifting = true;
+    data.job.safetyCritical = '';
+    expect(calculateReturnToWork(data)).toMatchObject({
+      restrictionPriority: 'restricted',
+      provisional: true
+    });
+    data.job.safetyCritical = 'yes';
+    expect(calculateReturnToWork(data)).toMatchObject({
+      restrictionPriority: 'high-risk',
+      provisional: false
+    });
+  });
+
+  it('does not ask about a phased return when the outcome is not fit', () => {
+    const data = createFitRecord();
+    data.fitness.outcome = 'not-fit';
+    data.phasedReturn.applicable = '';
+    expect(calculateReturnToWork(data).restrictionPriority).toBe('routine');
   });
 });

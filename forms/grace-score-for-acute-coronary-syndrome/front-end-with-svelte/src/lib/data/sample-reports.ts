@@ -17,7 +17,7 @@ export interface DashboardRow {
   patientName: string;
   assessedDate: string;
   careSetting: CareSetting;
-  gracePoints: number;
+  gracePoints: number | null;
   riskCategory: RiskBand;
   escalationFlag: boolean;
   flagCount: number;
@@ -46,7 +46,7 @@ function lowRisk(): AssessmentData {
   return d;
 }
 
-/** Intermediate risk — NSTEMI with elevated enzymes, stable haemodynamics (~105 points). */
+/** Intermediate risk — NSTEMI with elevated enzymes, stable haemodynamics (122 points). */
 function intermediateRisk(): AssessmentData {
   const d = createDefaultAssessment();
   d.context = {
@@ -56,7 +56,7 @@ function intermediateRisk(): AssessmentData {
     careSetting: 'acute-medical-unit',
     presentationType: 'nstemi'
   };
-  d.identification = { patientIdentifier: 'AMU-2041', ageYears: 58, sex: 'male' };
+  d.identification = { patientIdentifier: 'AMU-2041', ageYears: 64, sex: 'male' };
   d.haemodynamics = { heartRate: 78, systolicBloodPressure: 135 };
   d.renal = { serumCreatinine: 0.9, serumCreatinineUnit: 'mg/dL' };
   d.heartFailure = { killipClass: 'I' };

@@ -315,23 +315,25 @@ components:
           format: uuid
           description: Foreign key to the parent assessment (unique, 1:1).
         risk_zone:
-          type: string
+          type: [string, 'null']
           enum:
             - low
             - low-intermediate
             - high-intermediate
             - high
             - ""
-          description: "Percentile risk zone assigned by the nomogram: low, low-intermediate, high-intermediate, or high (empty when age or TSB is missing)."
+            - null
+          description: "Percentile risk zone assigned by the nomogram: low, low-intermediate, high-intermediate, or high (null when age or TSB is missing)."
         percentile_band:
-          type: string
+          type: [string, 'null']
           enum:
             - <40
             - 40-75
             - 75-95
             - ">=95"
             - ""
-          description: "Percentile band mirroring the risk zone: <40, 40-75, 75-95, or >=95."
+            - null
+          description: "Percentile band mirroring the risk zone: <40, 40-75, 75-95, or >=95. Null while an answer it needs is missing."
         phototherapy_threshold_umol_l:
           type: [number, 'null']
           format: double
@@ -362,8 +364,6 @@ components:
         - created_at
         - updated_at
         - bhutani_bilirubin_nomogram_id
-        - risk_zone
-        - percentile_band
         - above_phototherapy_threshold
         - above_exchange_threshold
         - graded_at

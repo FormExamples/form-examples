@@ -1,5 +1,6 @@
 import type { CardiologyResponse, Flag, FlagPriority } from './types';
 import { hasCriticalFinding, hasReducedEjectionFraction } from './utils';
+import { missingForConclusion } from './completeness-rules';
 
 /**
  * Detects safety-critical flags independently of the four axes. Flag
@@ -83,18 +84,20 @@ export function detectFlags(r: CardiologyResponse): Flag[] {
   }
 
   // ─── incomplete-response ───
-  const missingSections =
-    (r.clinicalSummary.trim() === '' ? 1 : 0) +
-    (r.examinationFindings.trim() === '' ? 1 : 0) +
-    (r.managementPlan.trim() === '' ? 1 : 0) +
-    (r.recommendedFollowUp.trim() === '' ? 1 : 0);
-  if (missingSections > 0) {
+  const missingEvidence = missingForConclusion(r);
+  const missing = [...missingEvidence];
+  if (r.managementPlan.trim() === '') missing.push('management plan');
+  if (r.recommendedFollowUp.trim() === '') missing.push('recommended follow-up');
+  if (missing.length > 0) {
     flags.push({
       flagId: 'F-INCOMPLETE-RESPONSE-001',
       category: 'incomplete-response',
-      priority: missingSections >= 2 ? 'medium' : 'low',
-      description: `One or more mandatory response sections are missing (${missingSections} of summary / examination / management / follow-up).`,
-      suggestedAction: 'Complete the missing response sections before finalising the reply.'
+      priority: missingEvidence.length > 0 || missing.length >= 2 ? 'medium' : 'low',
+      description: `Response incomplete. Not recorded: ${missing.join('; ')}.`,
+      suggestedAction:
+        missingEvidence.length > 0
+          ? 'Record the missing items. Until then a no-abnormality result is withheld, and any other result is provisional ("at least").'
+          : 'Complete the missing response sections before finalising the reply.'
     });
   }
 

@@ -1,145 +1,95 @@
 import { mmseDomains } from './mmse-rules.js';
 import { mmseCategory } from './types.js';
 
-// MMSE grader. Pure functions: take an `AssessmentData` object and return
-// the total MMSE score (0-30), category label, and per-item fired rules.
+// MMSE grader. Pure functions: take an `AssessmentData` object and return the
+// MMSE total (0-30), its category and the items scored correct.
 //
-// Mirrors the SvelteKit `mmse-grader.ts` reference. Items the patient has
-// not answered (null) contribute 0 to the total but are not listed in
-// firedRules. Items scored 0 (incorrect) likewise are not listed.
+// A total is given only when all 30 items are answered. An unanswered item can
+// only raise the total, so before that "Normal cognition" is withheld, and an
+// impairment category is shown as soon as the highest total still possible is
+// inside it.
 
 /**
- * @typedef {import('./types.js').AssessmentData} AssessmentData
- * @typedef {import('./types.js').FiredRule} FiredRule
+ * The 30 item scores, in the order of `mmseDomains`. The two naming items are
+ * recorded in `languageScores` (step 7), the other language items in
+ * `repetitionCommands` (step 8).
+ * @param {import('./types.js').AssessmentData} data
+ * @returns {(0 | 1 | null)[]}
  */
-
-/**
- * Pure function: calculates the MMSE score from patient assessment data.
- * Returns the total score (0-30), its category label, and fired rules
- * for each item that scored 1 (correct).
- *
- * @param {AssessmentData} data
- * @returns {{ mmseScore: number, mmseCategoryLabel: string, firedRules: FiredRule[] }}
- */
-function calculateMMSE(data) {
-  /** @type {FiredRule[]} */
-  const firedRules = [];
-
-  /** @type {{ domainIndex: number, score: 0 | 1 | null }[]} */
-  const allScores = [];
-
-  // Orientation - Time (5 items, indices 0..4)
-  const ot = data.orientationScores;
-  allScores.push(
-    { domainIndex: 0, score: ot.year },
-    { domainIndex: 1, score: ot.season },
-    { domainIndex: 2, score: ot.date },
-    { domainIndex: 3, score: ot.day },
-    { domainIndex: 4, score: ot.month }
-  );
-
-  // Orientation - Place (5 items, indices 5..9)
-  allScores.push(
-    { domainIndex: 5, score: ot.country },
-    { domainIndex: 6, score: ot.county },
-    { domainIndex: 7, score: ot.town },
-    { domainIndex: 8, score: ot.hospital },
-    { domainIndex: 9, score: ot.floor }
-  );
-
-  // Registration (3 items, indices 10..12)
+function mmseItemScores(data) {
+  const o = data.orientationScores;
   const reg = data.registrationScores;
-  allScores.push(
-    { domainIndex: 10, score: reg.object1 },
-    { domainIndex: 11, score: reg.object2 },
-    { domainIndex: 12, score: reg.object3 }
-  );
-
-  // Attention & Calculation (5 items, indices 13..17)
   const att = data.attentionScores;
-  allScores.push(
-    { domainIndex: 13, score: att.serial1 },
-    { domainIndex: 14, score: att.serial2 },
-    { domainIndex: 15, score: att.serial3 },
-    { domainIndex: 16, score: att.serial4 },
-    { domainIndex: 17, score: att.serial5 }
-  );
-
-  // Recall (3 items, indices 18..20)
   const rec = data.recallScores;
-  allScores.push(
-    { domainIndex: 18, score: rec.object1 },
-    { domainIndex: 19, score: rec.object2 },
-    { domainIndex: 20, score: rec.object3 }
-  );
-
-  // Language - uses repetitionCommands (mirrors Svelte engine), indices 21..28
+  const naming = data.languageScores;
   const lang = data.repetitionCommands;
-  allScores.push(
-    { domainIndex: 21, score: lang.naming1 },
-    { domainIndex: 22, score: lang.naming2 },
-    { domainIndex: 23, score: lang.repetition },
-    { domainIndex: 24, score: lang.command1 },
-    { domainIndex: 25, score: lang.command2 },
-    { domainIndex: 26, score: lang.command3 },
-    { domainIndex: 27, score: lang.reading },
-    { domainIndex: 28, score: lang.writing }
-  );
-
-  // Visuospatial (1 item, index 29)
-  const vis = data.visuospatialScores;
-  allScores.push({ domainIndex: 29, score: vis.copying });
-
-  let mmseScore = 0;
-
-  for (const { domainIndex, score } of allScores) {
-    if (score !== null && score > 0) {
-      const def = mmseDomains[domainIndex];
-      firedRules.push({
-        id: def.id,
-        domain: def.domain,
-        description: def.item,
-        score
-      });
-      mmseScore += score;
-    }
-  }
-
-  const mmseCategoryLabel = mmseCategory(mmseScore);
-
-  return { mmseScore, mmseCategoryLabel, firedRules };
-}
-
-/**
- * Sum points scored by domain (high-level grouping for the report).
- * @param {AssessmentData} data
- * @returns {{ domain: string, scored: number, max: number }[]}
- */
-function domainBreakdown(data) {
-  const sumItems = (obj) =>
-    Object.values(obj).reduce((s, v) => s + (v === 1 ? 1 : 0), 0);
-
-  const ot = data.orientationScores;
-  const orientationScored = [
-    ot.year, ot.season, ot.date, ot.day, ot.month,
-    ot.country, ot.county, ot.town, ot.hospital, ot.floor
-  ].reduce((s, v) => s + (v === 1 ? 1 : 0), 0);
-
-  const lang = data.repetitionCommands;
-  const languageScored = [
-    lang.naming1, lang.naming2, lang.repetition,
-    lang.command1, lang.command2, lang.command3,
-    lang.reading, lang.writing
-  ].reduce((s, v) => s + (v === 1 ? 1 : 0), 0);
-
   return [
-    { domain: 'Orientation', scored: orientationScored, max: 10 },
-    { domain: 'Registration', scored: sumItems(data.registrationScores), max: 3 },
-    { domain: 'Attention & Calculation', scored: sumItems(data.attentionScores), max: 5 },
-    { domain: 'Recall', scored: sumItems(data.recallScores), max: 3 },
-    { domain: 'Language', scored: languageScored, max: 8 },
-    { domain: 'Visuospatial', scored: sumItems(data.visuospatialScores), max: 1 }
+    ...[o.year, o.season, o.date, o.day, o.month],
+    ...[o.country, o.county, o.town, o.hospital, o.floor],
+    ...[reg.object1, reg.object2, reg.object3],
+    ...[att.serial1, att.serial2, att.serial3, att.serial4, att.serial5],
+    ...[rec.object1, rec.object2, rec.object3],
+    ...[naming.naming1, naming.naming2, lang.repetition],
+    ...[lang.command1, lang.command2, lang.command3, lang.reading, lang.writing],
+    data.visuospatialScores.copying
   ];
 }
 
-export { calculateMMSE, domainBreakdown };
+/**
+ * Count the correct items, and the most that could still be correct.
+ * @param {(0 | 1 | null)[]} scores
+ */
+function tally(scores) {
+  const correct = scores.filter((s) => s === 1).length;
+  const answered = scores.filter((s) => s === 0 || s === 1).length;
+  return { correct, answered, highest: correct + scores.length - answered };
+}
+
+/**
+ * Scores by domain. `scored` is `null` while an item of the domain is
+ * unanswered; `highest` is the most the domain could still score.
+ * @param {import('./types.js').AssessmentData} data
+ * @returns {import('./types.js').MMSEDomainScore[]}
+ */
+function domainBreakdown(data) {
+  const items = mmseItemScores(data);
+  const domain = (name, from, to) => {
+    const { correct, answered, highest } = tally(items.slice(from, to));
+    return { domain: name, scored: answered === to - from ? correct : null, highest, max: to - from };
+  };
+  return [
+    domain('Orientation (Time)', 0, 5),
+    domain('Orientation (Place)', 5, 10),
+    domain('Registration', 10, 13),
+    domain('Attention & Calculation', 13, 18),
+    domain('Recall', 18, 21),
+    domain('Language', 21, 29),
+    domain('Visuospatial', 29, 30)
+  ];
+}
+
+/**
+ * Grade the MMSE.
+ * @param {import('./types.js').AssessmentData} data
+ * @returns {import('./types.js').MMSEScore & { firedRules: import('./types.js').FiredRule[] }}
+ */
+function calculateMMSE(data) {
+  const items = mmseItemScores(data);
+  const { correct, answered, highest } = tally(items);
+  const complete = answered === items.length;
+  const mildestCategory = mmseCategory(highest);
+  const mmseCategoryLabel = complete || highest < 24 ? mildestCategory : '';
+  const firedRules = mmseDomains
+    .filter((_, i) => items[i] === 1)
+    .map((def) => ({ id: def.id, domain: def.domain, description: def.item, score: 1 }));
+  return {
+    mmseScore: complete ? correct : null,
+    highestTotal: highest,
+    answeredCount: answered,
+    mmseCategoryLabel,
+    provisional: !complete && mmseCategoryLabel !== '',
+    firedRules
+  };
+}
+
+export { calculateMMSE, domainBreakdown, mmseItemScores };

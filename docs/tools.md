@@ -2,7 +2,7 @@
 
 Auto-generated from each tool's source header by `bin/generate-tools-doc.py` — do not hand-edit. Run the generator after adding or re-documenting a tool.
 
-134 tools.
+140 tools.
 
 - [`bin/axum-api-namespace`](#axum-api-namespace)
 - [`bin/axum-axa-0-10`](#axum-axa-0-10)
@@ -30,12 +30,14 @@ Auto-generated from each tool's source header by `bin/generate-tools-doc.py` —
 - [`bin/axum-request-validation`](#axum-request-validation)
 - [`bin/axum-soft-delete`](#axum-soft-delete)
 - [`bin/axum-sql-columns`](#axum-sql-columns)
+- [`bin/axum-sql-constraints`](#axum-sql-constraints)
 - [`bin/axum-tests-main`](#axum-tests-main)
 - [`bin/benchmark-engines`](#benchmark-engines)
 - [`bin/benchmark-gates`](#benchmark-gates)
 - [`bin/browser-color-scheme-refactor`](#browser-color-scheme-refactor)
 - [`bin/browser-storage-namespace`](#browser-storage-namespace)
 - [`bin/clean`](#clean)
+- [`bin/clinical-use-notice`](#clinical-use-notice)
 - [`bin/consolidate-front-end-html`](#consolidate-front-end-html)
 - [`bin/create-form`](#create-form)
 - [`bin/es-modules-decomment`](#es-modules-decomment)
@@ -113,11 +115,15 @@ Auto-generated from each tool's source header by `bin/generate-tools-doc.py` —
 - [`bin/test-axum-project`](#test-axum-project)
 - [`bin/test-axum-routes`](#test-axum-routes)
 - [`bin/test-benchmarks`](#test-benchmarks)
+- [`bin/test-blank-assessment`](#test-blank-assessment)
 - [`bin/test-coverage`](#test-coverage)
 - [`bin/test-crypto-inventory`](#test-crypto-inventory)
 - [`bin/test-e2e`](#test-e2e)
+- [`bin/test-engine-parity`](#test-engine-parity)
+- [`bin/test-engine-sql-values`](#test-engine-sql-values)
 - [`bin/test-engines`](#test-engines)
 - [`bin/test-examples-conformance`](#test-examples-conformance)
+- [`bin/test-flag-priority`](#test-flag-priority)
 - [`bin/test-form`](#test-form)
 - [`bin/test-form-namespacing`](#test-form-namespacing)
 - [`bin/test-personas`](#test-personas)
@@ -654,10 +660,11 @@ A second migration, `20261107700000_length_constraints`, holds the lengths of
 `sql/`'s `VARCHAR(n)` and `CHAR(n)` columns as `char_length(column) <= n` checks,
 `NOT VALID` likewise, because the crates' columns were migrated without a length.
 
-A CHECK naming a column the crate's table lacks is skipped and counted. The tool
-reads only the migrations older than its own, so a column added later never
-rewrites a migration a database has already run: that column's CHECKs go in the
-migration that adds it (see bin/axum-sql-columns).
+A CHECK naming a column the crate's table lacks is skipped and counted.
+
+Both migrations are written once. A database may have run them, so they are left
+as they are when `sql/` changes: bin/axum-sql-constraints writes the difference as
+a new migration, and its --check compares the CHECKs.
 
 Usage:
   bin/axum-check-constraints <slug>...          # named forms
@@ -758,7 +765,7 @@ are. Run bin/axum-soft-delete afterwards; it owns the delete and filter SQL.
 
 ```text
 bin/axum-fixture-checks — make each Axum crate's seed fixtures and test rows
-satisfy the CHECK constraints that bin/axum-check-constraints migrates.
+satisfy the CHECK constraints its migrations leave in the database.
 
 The fixtures (`src/<form>/fixtures/*.yaml`) and the literal `INSERT`s in
 `tests/` were written before the crates had CHECK constraints, with values such
@@ -922,7 +929,7 @@ the failed fields in camelCase and the rule codes, never the values:
 
 It writes `support/validation.rs` (identical in every crate) and registers it in
 `support/mod.rs`. A `Params` with none of those columns is left alone. Idempotent:
-a controller already deriving `Validate` is skipped.
+a controller already deriving `Validate` only gains rules for its new fields.
 
 Usage:
   bin/axum-request-validation <slug>...          # named forms
@@ -956,14 +963,16 @@ A statement the tool cannot classify is listed for a person to read.
 bin/axum-sql-columns — give each form's `back-end-with-axum/` every column its
 `sql/` declares, under the name `sql/` gives it.
 
-bin/axum-sql-columns [--check] [--root DIR] [--all|<slug>...]
+bin/axum-sql-columns [--check] [--stamp YYYYMMDDHHMMSS] [--root DIR] [--all|<slug>...]
 
 The scaffold left some `sql/` columns out of the crates, so the API dropped what
 the form collected (outpatient-outcome's EQ-5D-5L and PROMIS answers), and it
 named some foreign keys after the parent table rather than as `sql/` does. The
 renames were done once, by hand, in `20261109000000_sql_column_names`; this tool
-adds what is still missing, in one migration per crate,
-`20261109100000_sql_columns`:
+adds what is still missing, in one new migration per crate, `<stamp>_sql_columns`
+(first `20261109100000_sql_columns`; a migration already written is never changed,
+because a database may have run it). Run bin/axum-sql-constraints first: it renames
+columns and brings the old columns' CHECKs up to date.
 
   migrations   ADD COLUMN in the fleet's type mapping, then each `sql/` CHECK
                and VARCHAR(n) length on those columns, NOT VALID, named as
@@ -979,6 +988,45 @@ reported for a person to decide.
 
 --check lists every `sql/` column a crate's table lacks, and exits 1 if there
 is one.
+```
+
+<h2 id="axum-sql-constraints"><code>bin/axum-sql-constraints</code></h2>
+
+```text
+bin/axum-sql-constraints — bring each form's `back-end-with-axum/` database to
+the CHECKs, lengths, NOT NULLs and defaults its `sql/` now declares.
+
+bin/axum-check-constraints and bin/axum-sql-columns wrote what `sql/` said on one
+day. A database may have run those migrations, so when `sql/` changes they must not
+be edited. This follows every migration of a crate, compares where they end with
+`sql/`, and writes the difference as one new migration, `<stamp>_sql_constraints`:
+
+  rows         a word that left a CHECK's list is updated to the word that took
+               its place, if they differ only in spelling (moderately_severe,
+               moderately-severe) or --word names it; else the tool refuses
+  constraints  dropped and added, NOT VALID as in bin/axum-check-constraints
+  columns      DROP or SET NOT NULL, SET or DROP DEFAULT, RENAME COLUMN
+  Rust         a column that became nullable is an Option in Model and Params;
+               a renamed one is renamed in the models, controllers, fixtures and
+               tests
+
+With no difference it writes nothing, so a second run changes nothing. A column
+that `sql/` makes NOT NULL is refused: stored nulls need a person. The down
+migration puts the old rules back, but SET NOT NULL fails while a row holds a
+null, because a score that was never worked out cannot be invented.
+
+Run it before bin/axum-sql-columns, which adds new columns; then
+bin/axum-fixture-checks, which mends fixtures the new CHECKs refuse.
+
+Usage:
+  bin/axum-sql-constraints [--stamp YYYYMMDDHHMMSS] [--word MAP]... [--rename MAP]... --all|<slug>...
+  bin/axum-sql-constraints --check --all        # CI drift check (non-zero on drift)
+  bin/axum-sql-constraints --root DIR --all     # a copy of the repo at DIR
+
+  --word <slug>:<table>.<column>:<old>=<new>    what a stored word becomes
+  --rename <slug>:<table>.<old>=<new>           a column renamed in sql/
+  Tables are named as in sql/. The default stamp is today at midnight,
+  or a minute after the crate's last migration.
 ```
 
 <h2 id="axum-tests-main"><code>bin/axum-tests-main</code></h2>
@@ -1098,6 +1146,29 @@ Usage:
 <h2 id="clean"><code>bin/clean</code></h2>
 
 _No header documentation._
+
+<h2 id="clinical-use-notice"><code>bin/clinical-use-notice</code></h2>
+
+```text
+bin/clinical-use-notice -- put the "not for clinical use" notice on every page.
+
+Per spec/clinical-use-notice/index.md. For each form it adds the same notice to:
+
+  front-end-with-html/*.html       an <aside class="clinical-use-notice"> after the
+                                   page header
+  front-end-with-html/css/style.css, css/dashboard.css
+                                   its rules, once
+  front-end-with-svelte/src/routes/<slug>/+layout.svelte
+                                   the same <aside> above every page
+  front-end-with-svelte/src/lib/report/pdf-client.ts
+                                   a short form at the top of every PDF page
+
+Idempotent. The notice is not dismissible and is printed.
+
+Usage:
+  bin/clinical-use-notice --all|<slug>...
+  bin/clinical-use-notice --check --all|<slug>...   # CI drift check (no writes)
+```
 
 <h2 id="consolidate-front-end-html"><code>bin/consolidate-front-end-html</code></h2>
 
@@ -1560,7 +1631,8 @@ patient, clinician, a single main <slug>_result table, and a
 shape", verified fleet-wide 2026-09-06). Reuses
 bin/fhir-r5/generate-fhir-r5-representations.py's SQL column parser and
 value-typing helpers, substituting persona state/expected values in place
-of its generic guess_fhir_value() placeholders.
+of its generic guess_fhir_value() placeholders. A column and a persona field match
+when they are the same without underscores and case, as in `ca19_9` and `ca199`.
 
 Mapping (deliberately not fhir-r5's per-entity classify_table() — this is a
 different, persona-driven artefact, not a schema-level template):
@@ -1569,10 +1641,8 @@ different, persona-driven artefact, not a schema-level template):
                           in this form family)
   main <slug>_result    -> Observation, one component per column with a
                           non-empty persona.state value (an unanswered `''`
-                          / `null` field is omitted, not fabricated; a
-                          column absent from state falls back to the
-                          generic guessed example, as a schema-drift safety
-                          net)
+                          / `null` field, or a column with no persona field, is
+                          omitted, not fabricated)
   <table>_grade         -> ClinicalImpression summary built from
                           persona.expected's four-axis fields
   <table>_grade_rule    -> one DetectedIssue per persona.expected.firedRules
@@ -1734,6 +1804,17 @@ axe-core) against each token's own actual rendered *-bg background:
    these forms) — #666668 -> #58585b, 5.47:1 against the warning tint
    and *better* against white (7.09:1 vs 5.73:1 before), confirmed via
    the same oklab conversion used for the other three tokens.
+
+4. White text on the "high" flag label's #ea580c is 3.55:1. Darkened to
+   #c2410c (5.18:1) wherever it is a fill or a text colour, in style.css and
+   dashboard.css. Borders keep #ea580c.
+
+5. Theme CSS sets `display` on alerts and fields, which shows elements marked
+   `hidden`. A style.css without a rule for them gets `[hidden]`.
+
+6. Theme CSS gives `.checkbox-input` and `.radio-input` a fixed box, meant for
+   the input. 71 forms have the class on the label too, so its text spilled over
+   the next field. Every style.css gets a rule that frees the label.
 
 Usage:
   bin/html-error-message-contrast-fix [--check] [--dry-run]
@@ -2043,7 +2124,7 @@ Per component, the following files are snapshotted:
 Usage:
   bin/lily-svelte-sync                 # snapshot from default checkout
   bin/lily-svelte-sync --lily-dir PATH # alternate checkout
-  bin/lily-svelte-sync --check         # verify snapshot matches upstream (no writes)
+  bin/lily-svelte-sync --check         # verify snapshot matches the pinned commit (no writes)
 
 Idempotent: re-running with no upstream change is a no-op.
 ```
@@ -2107,7 +2188,7 @@ external checkout. See forms/AGENTS-front-end-html.md §2 for context.
 Usage:
   bin/lily-sync                 # snapshot from default Lily checkout
   bin/lily-sync --lily-dir PATH # use a different Lily checkout location
-  bin/lily-sync --check         # verify snapshot matches upstream (no writes)
+  bin/lily-sync --check         # verify snapshot matches the pinned commit (no writes)
 
 The tool is idempotent: re-running with no upstream changes is a no-op.
 ```
@@ -2971,10 +3052,9 @@ decision -- see lily-svelte-helpers-version.md) and every non-catalogue
 local component (StepNName.svelte, FormField.svelte, domain entities like
 MedicationEntry.svelte, etc.) are untouched.
 
-Diff-check reference: the real published packages, downloaded once via
-`npm pack` and cached under `<scratchpad>/lily-npm-ref/`. Pass
---ref-dir to point at a different extraction (each package under
-`<name>-<version>/package/`).
+Diff-check reference: the published svelte-headless package, which `npm pack`
+downloads to a temporary directory on each run. Pass --ref-dir to use an
+extraction you already have (each package under `<name>-<version>/package/`).
 
 Usage:
   bin/svelte-lily-pnpm-migrate <slug>...        # named forms
@@ -3491,6 +3571,10 @@ bin/test-benchmarks — run every benchmark in the repository. Delegate of
    bin/test-benchmarks <slug>…      # both kinds, named forms
 ```
 
+<h2 id="test-blank-assessment"><code>bin/test-blank-assessment</code></h2>
+
+_No header documentation._
+
 <h2 id="test-coverage"><code>bin/test-coverage</code></h2>
 
 ```text
@@ -3550,6 +3634,14 @@ bin/test-e2e — run the Playwright smoke + accessibility sweep over form
  (cd e2e && pnpm exec playwright install chromium).
 ```
 
+<h2 id="test-engine-parity"><code>bin/test-engine-parity</code></h2>
+
+_No header documentation._
+
+<h2 id="test-engine-sql-values"><code>bin/test-engine-sql-values</code></h2>
+
+_No header documentation._
+
 <h2 id="test-engines"><code>bin/test-engines</code></h2>
 
 _No header documentation._
@@ -3579,6 +3671,32 @@ Usage:
 
 Exit status is non-zero if any fixture does not conform, with one line per
 problem.
+```
+
+<h2 id="test-flag-priority"><code>bin/test-flag-priority</code></h2>
+
+```text
+bin/test-flag-priority -- check that every safety-flag priority a form's
+engines can emit is one its SQL accepts.
+
+Per spec/flag-priority/index.md. For each form, the allowed values come from the
+`CHECK (priority IN (...))` of its sql/*flag*.sql tables. They are compared with:
+
+  - every literal `priority: '...'` in the HTML and Svelte scoring engines,
+    including both sides of a `cond ? 'a' : 'b'`;
+  - every flag priority in examples/personas.json "expected";
+  - every value in a `Priority` type or `priority` property type.
+
+Forms with no flag table, or no CHECK on it, are skipped and counted.
+
+Usage:
+  bin/test-flag-priority [--fix] [<slug>...]
+
+  --fix   where the CHECK omits 'urgent', rewrite it to the CHECK's own top level
+          ('critical' if listed, else 'high') in the engines and their types. Regenerate the personas
+          afterwards with bin/test-personas --update and review the diff.
+
+Exits 1 if any form emits a priority its SQL rejects.
 ```
 
 <h2 id="test-form"><code>bin/test-form</code></h2>
@@ -3914,6 +4032,17 @@ Historically many of these docs described an obsolete design — a single
 `assessments` table with a JSONB `data` column and an `/api/assessments`
 controller. That design no longer exists; this generator replaces such stale
 docs with an accurate description derived from the crate's real controllers.
+
+It also corrects three claims that came from the same obsolete text:
+
+- an "Engine" section in a crate that has no engine/ directory;
+- a link and a `cd` to a crate folder below back-end-with-axum/, which is itself
+  the crate;
+- a README (back-end-with-axum/index.md) that names an /assessments resource and
+  a /dashboard the crate does not serve;
+- a back-end-with-axum/spec/index.md that describes one JSONB table.
+
+A hand-written document without that text is left alone.
 
 Usage:
   bin/back-end-with-axum/generate-axum-agents.py <slug> ...   # named forms

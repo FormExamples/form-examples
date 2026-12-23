@@ -29,13 +29,13 @@ Immunization bundle.
 
 | Misuse | Mitigation |
 | --- | --- |
-| Typed clinician signature accepted in place of handwritten | VAL006 hard-error blocks save |
-| Missing centre uniform stamp | VAL007 hard-error blocks save |
+| Typed clinician signature accepted in place of handwritten | VAL006 error: the certificate is not valid |
+| Missing centre uniform stamp | VAL007 error: the certificate is not valid |
 | Yellow fever validity start ≠ vaccination + 10 days | VAL003 hard-error |
 | Yellow fever booster recorded with expiry < lifetime | VAL004 warning + operator override flag |
 | YF vaccine given to <9 m or >60 y without clinician confirmation | VAL008 / VAL009 warnings |
 | Pregnancy / immunosuppression + YF | VAL010 / VAL011 warnings |
-| Certificate issued only in one language | VAL012 hard-error requires English + French + national language |
+| Certificate issued only in one language | VAL012 is not automated: the operator checks the printed certificate |
 
 ## Regulatory framework
 

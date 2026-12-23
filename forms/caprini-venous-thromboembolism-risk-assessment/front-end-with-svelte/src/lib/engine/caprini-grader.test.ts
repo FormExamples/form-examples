@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { calculateCapriniGrade, bandForScore } from './caprini-grader';
 import { detectFlaggedIssues } from './flagged-issues';
 import { capriniRules } from './caprini-rules';
+import { bandText, prophylaxisText } from './utils';
 import type { AssessmentData } from './types';
 
 /**
@@ -116,14 +117,18 @@ describe('Caprini grading engine', () => {
     }
   });
 
-  it('band boundary very-low/low at score 1 vs 2', () => {
-    const d1 = createNegativePatient(); // 41-60 = 1 point
-    d1.identification.ageBand = '41-60';
-    expect(bandForScore(calculateCapriniGrade(d1).capriniScore)).toBe('very-low');
-
-    const d2 = createNegativePatient();
-    d2.identification.ageBand = '61-74'; // 2 points
-    expect(calculateCapriniGrade(d2).riskBand).toBe('low');
+  it('bands 0 as very low, 1-2 as low and 3-4 as moderate (ACCP 2012)', () => {
+    expect([0, 1, 2, 3, 4, 5].map(bandForScore)).toEqual([
+      'very-low',
+      'low',
+      'low',
+      'moderate',
+      'moderate',
+      'high'
+    ]);
+    const d = createNegativePatient();
+    d.identification.ageBand = '41-60'; // 1 point
+    expect(calculateCapriniGrade(d).recommendedProphylaxis).toBe('mechanical');
   });
 
   it('band boundary moderate/high at score 4 vs 5', () => {
@@ -189,11 +194,32 @@ describe('Caprini grading engine', () => {
     expect(r.firedFactors[0].points).toBe(2);
   });
 
-  it('a missing input contributes 0 points', () => {
+  it('withholds the total, band and recommendation on a blank form', () => {
+    const r = calculateCapriniGrade(createDefaultAssessment());
+    expect(r.capriniScore).toBeNull();
+    expect(r.riskBand).toBe('');
+    expect(r.recommendedProphylaxis).toBe('');
+    expect(bandText(r)).toBe('Incomplete');
+    expect(prophylaxisText(r)).toBe('Not available until every risk factor is answered');
+  });
+
+  it('withholds a low band while one factor is unanswered', () => {
+    const d = createNegativePatient();
+    d.identification.ageBand = '41-60';
+    d.twoPoint.malignancy = '';
+    expect(calculateCapriniGrade(d).riskBand).toBe('');
+  });
+
+  it('is high risk as soon as the answers so far reach 5, but waits for the bleeding question', () => {
     const d = createDefaultAssessment();
+    d.fivePoint.hipPelvisLegFracture = 'yes';
     const r = calculateCapriniGrade(d);
-    expect(r.capriniScore).toBe(0);
-    expect(r.riskBand).toBe('very-low');
+    expect(r.riskBand).toBe('high');
+    expect(r.provisional).toBe(true);
+    expect(r.recommendedProphylaxis).toBe('');
+    expect(r.flaggedIssues[0].description).toContain('at least 5');
+    d.bleeding.highBleedingRisk = 'no';
+    expect(calculateCapriniGrade(d).recommendedProphylaxis).toBe('pharmacological-plus-mechanical');
   });
 
   it('all rule IDs are unique', () => {
@@ -209,19 +235,31 @@ describe('Caprini grading engine', () => {
 describe('Caprini flagged-issue detection', () => {
   it('raises no red flags for a complete very-low negative patient', () => {
     const d = createNegativePatient();
-    const flags = detectFlaggedIssues(d, 0, 'very-low');
+    const flags = detectFlaggedIssues(d, {
+      minimumScore: 0,
+      complete: true,
+      riskBand: 'very-low'
+    });
     expect(flags).toHaveLength(0);
   });
 
   it('raises the high-VTE-risk flag when the score is 5 or more', () => {
-    const flags = detectFlaggedIssues(createNegativePatient(), 6, 'high');
+    const flags = detectFlaggedIssues(createNegativePatient(), {
+      minimumScore: 6,
+      complete: true,
+      riskBand: 'high'
+    });
     expect(flags.some((f) => f.id === 'F-HIGH-VTE-RISK-001')).toBe(true);
   });
 
   it('raises the bleeding-contraindication flag on high bleeding + moderate/high band', () => {
     const d = createNegativePatient();
     d.bleeding.highBleedingRisk = 'yes';
-    const flags = detectFlaggedIssues(d, 4, 'moderate');
+    const flags = detectFlaggedIssues(d, {
+      minimumScore: 4,
+      complete: true,
+      riskBand: 'moderate'
+    });
     expect(flags.some((f) => f.id === 'F-BLEEDING-CONTRAINDICATION-001')).toBe(true);
   });
 
@@ -229,14 +267,22 @@ describe('Caprini flagged-issue detection', () => {
     const d = createNegativePatient();
     d.threePoint.historyOfVte = 'yes';
     d.threePoint.factorVLeiden = 'yes';
-    const flags = detectFlaggedIssues(d, 6, 'high');
+    const flags = detectFlaggedIssues(d, {
+      minimumScore: 6,
+      complete: true,
+      riskBand: 'high'
+    });
     expect(flags.some((f) => f.id === 'F-PRIOR-VTE-001')).toBe(true);
     expect(flags.some((f) => f.id === 'F-KNOWN-THROMBOPHILIA-001')).toBe(true);
   });
 
   it('raises the incomplete-assessment flag when inputs are missing', () => {
     const d = createDefaultAssessment();
-    const flags = detectFlaggedIssues(d, 0, 'very-low');
+    const flags = detectFlaggedIssues(d, {
+      minimumScore: 0,
+      complete: true,
+      riskBand: 'very-low'
+    });
     expect(flags.some((f) => f.id === 'F-INCOMPLETE-ASSESSMENT-001')).toBe(true);
   });
 
@@ -244,7 +290,11 @@ describe('Caprini flagged-issue detection', () => {
     const d = createNegativePatient();
     d.threePoint.historyOfVte = 'yes'; // medium
     d.bleeding.highBleedingRisk = 'yes'; // high (with high band)
-    const flags = detectFlaggedIssues(d, 6, 'high');
+    const flags = detectFlaggedIssues(d, {
+      minimumScore: 6,
+      complete: true,
+      riskBand: 'high'
+    });
     const order: Record<string, number> = { high: 0, medium: 1, low: 2 };
     const priorities = flags.map((f) => f.priority);
     const sorted = [...priorities].sort((a, b) => order[a] - order[b]);

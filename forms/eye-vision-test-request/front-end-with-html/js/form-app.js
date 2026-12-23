@@ -461,6 +461,10 @@ function renderStep6() {
   });
   card.appendChild(boolField({ label: 'Diabetes (retinopathy risk)', section: 'riskFactors', field: 'diabetes' }));
   card.appendChild(boolField({ label: 'Known / treated glaucoma', section: 'riskFactors', field: 'knownGlaucoma' }));
+  card.appendChild(boolField({
+    label: 'All symptom and risk-factor questions asked: anything not ticked does not apply',
+    section: 'riskFactors', field: 'screenComplete'
+  }));
   return card;
 }
 
@@ -688,6 +692,12 @@ function priorityClass(priority) {
   }
 }
 
+/** A band for display: "Incomplete" when withheld, "At least" when provisional. */
+function bandLabel(band, provisional) {
+  if (!band) return 'Incomplete';
+  return provisional ? `At least: ${titleCase(band)}` : titleCase(band);
+}
+
 function titleCase(s) {
   return String(s || '')
     .replace(/[-_]/g, ' ')
@@ -706,6 +716,7 @@ function renderReport() {
     targetTimeframe,
     completenessPercent,
     priorityBand,
+    provisional,
     recommendation,
     recommendationLabel,
     firedRules,
@@ -767,8 +778,8 @@ function renderReport() {
       <div class="axis-card">
         <span class="axis-name">A · Appropriateness</span>
         <span class="axis-value">
-          <span class="score-meter"><strong>${appropriatenessScore}</strong> / 9</span>
-          <span class="band-badge band-${esc(appropriatenessBand)}">${esc(titleCase(appropriatenessBand))}</span>
+          <span class="score-meter"><strong>${appropriatenessScore ?? '–'}</strong> / 9</span>
+          <span class="band-badge band-${esc(appropriatenessBand)}">${esc(bandLabel(appropriatenessBand))}</span>
         </span>
       </div>
       <div class="axis-card">
@@ -782,7 +793,7 @@ function renderReport() {
       </div>
       <div class="axis-card">
         <span class="axis-name">D · Clinical priority</span>
-        <span class="axis-value"><span class="band-badge priority-${esc(priorityBand)}">${esc(titleCase(priorityBand))}</span></span>
+        <span class="axis-value"><span class="band-badge priority-${esc(priorityBand)}">${esc(bandLabel(priorityBand, provisional))}</span></span>
       </div>
     </div>
 

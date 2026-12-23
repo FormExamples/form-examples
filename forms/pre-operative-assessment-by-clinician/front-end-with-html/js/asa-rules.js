@@ -224,7 +224,7 @@ const ASA_RULES = [
       return (
         d.respiratory.copd === 'severe' ||
         (fev !== null && fev < 50) ||
-        (sp !== null && sp < 92 && d.vitals.onRoomAir === 'yes')
+        (sp !== null && sp < 92 && d.vitals.onRoomAir !== 'no')
       );
     }
   },

@@ -58,12 +58,14 @@
       id: 'childPughClass',
       header: 'Class',
       sortable: true,
+      emptyValue: 'Incomplete',
       format: fmt((v: string) => childPughClassLabel(v as never))
     },
     {
       id: 'surgicalRisk',
       header: 'Surgical risk',
       sortable: true,
+      emptyValue: 'Incomplete',
       format: fmt((v: string) => surgicalRiskLabel(v as never))
     },
     {

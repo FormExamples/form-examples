@@ -167,7 +167,7 @@
  */
 
 /**
- * @typedef {'mild' | 'moderate' | 'severe'} SeverityLevel
+ * @typedef {'normal' | 'mild' | 'moderate' | 'severe' | ''} SeverityLevel
  *
  * @typedef {Object} FiredRule
  * @property {string} id
@@ -179,11 +179,13 @@
  * @property {string} id
  * @property {string} category
  * @property {string} message
- * @property {'urgent' | 'high' | 'medium' | 'low'} priority
+ * @property {'critical' | 'high' | 'medium' | 'low'} priority
  *
  * @typedef {Object} GradingResult
- * @property {number} totalScore
+ * @property {number|null} totalScore  Null until all 22 items are answered.
+ * @property {number} partialScore  Sum of the items answered so far.
  * @property {SeverityLevel} severityLevel
+ * @property {boolean} provisional  The band is a minimum; items are unanswered.
  * @property {number} answeredCount
  * @property {FiredRule[]} firedRules
  * @property {AdditionalFlag[]} additionalFlags

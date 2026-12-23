@@ -6,7 +6,7 @@
 // and exports the canonical empty AssessmentData shape used by the wizard,
 // so that newly-added fields automatically default correctly when older
 // saved state is rehydrated from localStorage. It also exports display
-// helpers (riskLabel, riskClass, reviewPathwayLabel, referralLabel,
+// helpers (riskLabel, overallRiskText, riskClass, reviewPathwayLabel, referralLabel,
 // reviewIntervalLabel, neuropathyStatusLabel, pulsesStatusLabel,
 // ulcerSeverityLabel, previousAmputationLabel, assessmentSettingLabel,
 // diabetesTypeLabel, selfCareAbilityLabel, statusLabel, priorityLabel).
@@ -100,8 +100,9 @@
  * @property {Risk} rightFootRisk
  * @property {Risk} leftFootRisk
  * @property {Risk} overallRisk
+ * @property {boolean} provisional  The risk is a minimum: the examination is unfinished.
  * @property {ReviewPathway} reviewPathway
- * @property {1 | 3 | 6 | 12 | null} reviewIntervalMonths
+ * @property {1 | 2 | 6 | 12 | null} reviewIntervalMonths
  * @property {Referral} referral
  * @property {Status} status
  * @property {FiredRule[]} firedRules
@@ -165,8 +166,14 @@ function riskLabel(risk) {
     case 'moderate': return 'Moderate risk';
     case 'high': return 'High risk';
     case 'active-urgent': return 'Active / urgent';
-    default: return '';
+    default: return 'Incomplete';
   }
+}
+
+/** The overall risk as shown to the reader, marked when it is only a minimum. */
+function overallRiskText(result) {
+  const label = riskLabel(result.overallRisk);
+  return result.provisional ? `At least ${label.toLowerCase()} (provisional)` : label;
 }
 
 /** CSS class hint for the risk badge (reuses the shared risk palette). */
@@ -187,7 +194,7 @@ function reviewPathwayLabel(pathway) {
     case 'high-risk-review': return 'High-risk review by multidisciplinary foot team';
     case 'moderate-risk-review': return 'Moderate-risk review by foot protection service';
     case 'annual-review': return 'Annual review';
-    default: return '';
+    default: return 'Not decided: examination incomplete';
   }
 }
 
@@ -198,14 +205,15 @@ function referralLabel(referral) {
     case 'foot-protection-service': return 'Foot protection service';
     case 'multidisciplinary-foot-team': return 'Multidisciplinary foot team';
     case 'urgent-mdt': return 'Urgent multidisciplinary foot team (same/next working day)';
-    default: return '';
+    default: return 'Not decided';
   }
 }
 
 /** Review-interval label. */
-function reviewIntervalLabel(months) {
+function reviewIntervalLabel(months, pathway) {
+  if (pathway === '') return 'Not decided';
   if (months === 1) return '1 month';
-  if (months === 3) return '3 months';
+  if (months === 2) return '2 months';
   if (months === 6) return '6 months';
   if (months === 12) return '12 months';
   return 'No routine interval (urgent referral)';
@@ -305,4 +313,4 @@ function priorityLabel(priority) {
   }
 }
 
-export { emptyAssessment, riskLabel, riskClass, reviewPathwayLabel, referralLabel, reviewIntervalLabel, neuropathyStatusLabel, pulsesStatusLabel, ulcerSeverityLabel, previousAmputationLabel, assessmentSettingLabel, diabetesTypeLabel, selfCareAbilityLabel, statusLabel, priorityLabel };
+export { emptyAssessment, riskLabel, overallRiskText, riskClass, reviewPathwayLabel, referralLabel, reviewIntervalLabel, neuropathyStatusLabel, pulsesStatusLabel, ulcerSeverityLabel, previousAmputationLabel, assessmentSettingLabel, diabetesTypeLabel, selfCareAbilityLabel, statusLabel, priorityLabel };

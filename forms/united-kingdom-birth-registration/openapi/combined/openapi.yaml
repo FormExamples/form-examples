@@ -2221,7 +2221,7 @@ components:
           description: 'Priority: low, medium, high.'
         description:
           type: string
-          maxLength: 500
+          maxLength: 1000
           description: Human-readable description of what fired the flag.
         suggestedAction:
           type: string

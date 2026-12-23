@@ -224,3 +224,62 @@ describe('NCS / EMG flag detection', () => {
     expect(flags).toHaveLength(0);
   });
 });
+
+describe('while the report is incomplete', () => {
+  // Every answer blank, as when the form opens.
+  const blankOf = (value: unknown) =>
+    typeof value === 'boolean' ? false : typeof value === 'string' ? '' : null;
+  const blank = Object.fromEntries(
+    Object.entries(createNormalResult()).map(([key, value]) => [key, blankOf(value)])
+  ) as unknown as NerveConductionStudyResult;
+  const incompleteFlag = (r: NerveConductionStudyResult) =>
+    detectFlags(r).find((f) => f.flagId === 'F-INCOMPLETE-REPORT-001');
+
+  it('gives a blank report no result on any axis', () => {
+    const g = calculateGrade(blank);
+    expect(g.resultClassification).toBe('');
+    expect(g.abnormalitySeverity).toBe('');
+    expect(g.reportingCategory).toBe('');
+    expect(g.followUpUrgency).toBe('');
+    expect(g.targetTimeframe).toBe('');
+    expect(g.recommendedAction).toBe('');
+    expect(g.recommendation).toBe('');
+    expect(incompleteFlag(blank)?.priority).toBe('medium');
+  });
+
+  it.each<[string, Partial<NerveConductionStudyResult>]>([
+    ['study adequacy', { studyAdequacy: '' }],
+    ['nerve conduction or EMG findings', { nerveConductionFindings: '', emgFindings: '' }],
+    ['impression', { impression: '' }]
+  ])('withholds a normal result without: %s', (item, change) => {
+    const r = { ...createNormalResult(), ...change };
+    const g = calculateGrade(r);
+    expect(g.resultClassification).toBe('');
+    expect(g.followUpUrgency).toBe('');
+    expect(g.recommendation).toBe('');
+    expect(incompleteFlag(r)?.description).toBe(`Report incomplete. Not recorded: ${item}.`);
+  });
+
+  it('still reports an abnormal finding, and flags the missing impression', () => {
+    const r = { ...createAbnormalResult(), impression: '' };
+    const g = calculateGrade(r);
+    expect(g.resultClassification).toBe('abnormal');
+    expect(g.abnormalitySeverity).toMatch(/minor|moderate|major/);
+    expect(g.recommendation).not.toBe('');
+    expect(incompleteFlag(r)?.description).toContain('impression');
+  });
+
+  it('does not let a poor-quality study hide an abnormal finding', () => {
+    const r: NerveConductionStudyResult = {
+      ...createAbnormalResult(),
+      studyAdequacy: 'limited',
+      impression: ''
+    };
+    expect(calculateGrade(r).resultClassification).toBe('abnormal');
+  });
+
+  it('raises no incomplete flag on a complete normal report', () => {
+    expect(calculateGrade(createNormalResult()).resultClassification).toBe('normal');
+    expect(incompleteFlag(createNormalResult())).toBeUndefined();
+  });
+});

@@ -1,7 +1,8 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 import {
-  severityLabel,
+  adaptiveScoreDisplay,
+  severityDisplay,
   severityDescription,
   severityIqBand,
   supportLevelLabel,
@@ -37,14 +38,14 @@ export function buildPdfDocument(
     content: [
       // Title & severity
       {
-        text: severityLabel(result.severityCategory),
+        text: severityDisplay(result),
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: `Mean adaptive support ${result.adaptiveScore.toFixed(2)} / 3 · IQ band ${severityIqBand(result.severityCategory)}`,
+        text: `Mean adaptive support ${adaptiveScoreDisplay(result)} · Usual IQ range (not measured) ${severityIqBand(result.severityCategory)}`,
         fontSize: 12,
         alignment: 'center' as const,
         color: '#4b5563',
@@ -90,7 +91,7 @@ export function buildPdfDocument(
               ul: result.additionalFlags.map((f) => ({
                 text: `[${f.priority.toUpperCase()}] ${f.category}: ${f.message}`,
                 color:
-                  f.priority === 'urgent' || f.priority === 'high'
+                  f.priority === 'critical' || f.priority === 'high'
                     ? '#dc2626'
                     : f.priority === 'medium'
                       ? '#d97706'

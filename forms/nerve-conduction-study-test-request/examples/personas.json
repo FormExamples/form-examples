@@ -45,7 +45,8 @@
         "safety": {
           "diabetes": false,
           "takingAnticoagulant": false,
-          "pacemakerOrIcd": false
+          "pacemakerOrIcd": false,
+          "screenComplete": true
         },
         "triage": {
           "urgency": "routine",
@@ -57,6 +58,7 @@
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
         "proceduralRiskBand": "low",
+        "provisional": false,
         "completenessPercent": 100,
         "triageTier": "routine",
         "targetTimeframe": "Within 6-12 weeks",
@@ -127,7 +129,8 @@
         "safety": {
           "diabetes": false,
           "takingAnticoagulant": false,
-          "pacemakerOrIcd": true
+          "pacemakerOrIcd": true,
+          "screenComplete": true
         },
         "triage": {
           "urgency": "routine",
@@ -139,6 +142,7 @@
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
         "proceduralRiskBand": "moderate",
+        "provisional": false,
         "completenessPercent": 100,
         "triageTier": "urgent",
         "targetTimeframe": "Within 1-2 weeks",
@@ -236,7 +240,8 @@
         "safety": {
           "diabetes": false,
           "takingAnticoagulant": true,
-          "pacemakerOrIcd": false
+          "pacemakerOrIcd": false,
+          "screenComplete": true
         },
         "triage": {
           "urgency": "",
@@ -248,6 +253,7 @@
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
         "proceduralRiskBand": "high",
+        "provisional": false,
         "completenessPercent": 72,
         "triageTier": "routine",
         "targetTimeframe": "Within 6-12 weeks",
@@ -305,6 +311,98 @@
             "priority": "medium",
             "description": "No specific clinical question recorded.",
             "suggestedAction": "Query the referrer for the specific question the study should answer."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-routine-carpal-tunnel-nerve-conduction",
+      "description": "The same request as \"routine-carpal-tunnel-nerve-conduction-complete\", but nobody has confirmed that the procedural-safety questions were asked. An unanswered safety question is not a pass, so the procedural-risk band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer.",
+      "state": {
+        "clinician": {
+          "clinicianName": "Dr Priya Anand",
+          "clinicianRole": "gp",
+          "registrationBody": "GMC",
+          "registrationNumber": "7123456",
+          "requesterContact": "p.anand@example.nhs.uk",
+          "supervisingConsultant": "",
+          "siteName": "Riverbank Medical Practice",
+          "referralDate": "2026-08-20"
+        },
+        "patient": {
+          "firstName": "Harold",
+          "lastName": "Fenwick",
+          "dateOfBirth": "1975-03-14",
+          "nhsNumber": "943 476 5922",
+          "interpreterRequired": false
+        },
+        "study": {
+          "studyType": "nerve-conduction",
+          "region": "upper-limb",
+          "laterality": "right",
+          "requestedByDate": "2026-09-20"
+        },
+        "request": {
+          "primaryIndication": "carpal-tunnel",
+          "clinicalQuestion": "Nocturnal right hand numbness and tingling in the median nerve distribution for 4 months — confirm carpal tunnel syndrome and grade severity.",
+          "relevantHistory": "No diabetes. Manual occupation (warehouse work)."
+        },
+        "symptoms": {
+          "symptomNumbness": true,
+          "symptomWeakness": false,
+          "symptomPain": false,
+          "symptomTingling": true,
+          "symptomDuration": "3-to-12-months"
+        },
+        "safety": {
+          "diabetes": false,
+          "takingAnticoagulant": false,
+          "pacemakerOrIcd": false,
+          "screenComplete": false
+        },
+        "triage": {
+          "urgency": "routine",
+          "setting": "outpatient",
+          "notes": "Conservative treatment (splinting) tried without improvement."
+        }
+      },
+      "expected": {
+        "appropriatenessScore": 8,
+        "appropriatenessBand": "usually-appropriate",
+        "proceduralRiskBand": "",
+        "provisional": false,
+        "completenessPercent": 100,
+        "triageTier": "routine",
+        "targetTimeframe": "Within 6-12 weeks",
+        "recommendation": "query-referrer",
+        "recommendationLabel": "Query the referrer",
+        "firedRules": [
+          {
+            "ruleId": "R-APPROP-CARPAL-TUNNEL-IDEAL",
+            "axis": "appropriateness",
+            "category": "carpal-tunnel",
+            "description": "Requested nerve-conduction study is the recommended examination for \"carpal-tunnel\"."
+          },
+          {
+            "ruleId": "R-RISK-INCOMPLETE",
+            "axis": "risk",
+            "category": "unanswered",
+            "description": "Procedural-risk band withheld. Not answered: confirmation that the procedural-safety questions were all asked."
+          },
+          {
+            "ruleId": "R-TRIAGE-REQUESTED",
+            "axis": "triage",
+            "category": "requested",
+            "description": "No red flags; triage follows the requested urgency (routine)."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-UNANSWERED-001",
+            "category": "other",
+            "priority": "high",
+            "description": "The procedural-risk band depends on questions not yet answered: confirmation that the procedural-safety questions were all asked.",
+            "suggestedAction": "Answer these questions before the request is accepted."
           }
         ]
       }

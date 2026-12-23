@@ -15,7 +15,8 @@
     examTypeLabel,
     indicationLabel,
     lateralityLabel,
-    ageInYears
+    ageInYears,
+    atLeast
   } from '#lib/engine/utils.js';
   import Badge from '#lib/components/ui/Badge.svelte';
   import { Button } from '@lilydesignsystem/svelte-headless';
@@ -107,7 +108,7 @@
         <div class="text-sm font-medium text-base-content/70">A · Appropriateness</div>
         <div class="mt-2 flex items-center gap-3">
           <span class="text-2xl font-bold text-base-content">
-            {result.appropriatenessScore} / 9
+            {result.appropriatenessScore ?? '–'} / 9
           </span>
           <Badge
             label={appropriatenessLabel(result.appropriatenessBand)}
@@ -138,7 +139,7 @@
         <div class="text-sm font-medium text-base-content/70">D · Clinical priority</div>
         <div class="mt-2">
           <Badge
-            label={priorityLabel(result.priorityBand)}
+            label={atLeast(priorityLabel(result.priorityBand), result.provisional)}
             color={priorityBandColor(result.priorityBand)}
           />
         </div>

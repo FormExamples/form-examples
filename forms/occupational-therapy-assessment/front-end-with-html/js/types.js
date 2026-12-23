@@ -90,7 +90,13 @@
     return 'Good performance';
   }
 
+  /** A COPM score out of 10, or "Incomplete" while an activity is unrated. */
+  function copmScoreText(score) {
+    return score === null ? 'Incomplete' : `${score} / 10`;
+  }
+
   function copmCategoryClass(score) {
+    if (score === null) return '';
     if (score < 5) return 'copm-significant';
     if (score <= 7) return 'copm-moderate';
     return 'copm-good';
@@ -99,4 +105,4 @@
   
   
 
-export { emptyAssessment, difficultyLabel, copmPerformanceCategory, copmCategoryClass };
+export { emptyAssessment, difficultyLabel, copmPerformanceCategory, copmScoreText, copmCategoryClass };

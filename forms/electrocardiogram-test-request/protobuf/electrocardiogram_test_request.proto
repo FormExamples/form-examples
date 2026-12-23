@@ -88,10 +88,11 @@ message ElectrocardiogramTestRequest {
   bool symptom_dizziness = 20;  // BOOLEAN
   bool currently_symptomatic = 21;  // BOOLEAN
   bool suspected_acs = 22;  // BOOLEAN
-  ElectrocardiogramTestRequestKnownArrhythmiaEnum known_arrhythmia = 23;  // VARCHAR(25)
-  string relevant_medications = 24;  // VARCHAR(1000) — max 1000 chars
-  ElectrocardiogramTestRequestUrgencyEnum urgency = 25;  // VARCHAR(15)
-  string supervising_consultant = 26;  // VARCHAR(255) — max 255 chars
-  string requester_contact = 27;  // VARCHAR(255) — max 255 chars
-  string notes = 28;  // VARCHAR(1000) — max 1000 chars
+  bool screen_complete = 23;  // BOOLEAN
+  ElectrocardiogramTestRequestKnownArrhythmiaEnum known_arrhythmia = 24;  // VARCHAR(25)
+  string relevant_medications = 25;  // VARCHAR(1000) — max 1000 chars
+  ElectrocardiogramTestRequestUrgencyEnum urgency = 26;  // VARCHAR(15)
+  string supervising_consultant = 27;  // VARCHAR(255) — max 255 chars
+  string requester_contact = 28;  // VARCHAR(255) — max 255 chars
+  string notes = 29;  // VARCHAR(1000) — max 1000 chars
 }

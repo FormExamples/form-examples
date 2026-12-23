@@ -320,7 +320,8 @@ components:
             - fit
             - may-be-fit
             - not-fit
-          description: "Engine-computed fitness statement: fit, may-be-fit, or not-fit."
+            - ""
+          description: "Engine-computed fitness statement: fit, may-be-fit, or not-fit. Empty while an answer it needs is missing."
         restriction_priority:
           type: string
           enum:
@@ -328,7 +329,8 @@ components:
             - standard
             - restricted
             - high-risk
-          description: "Composite restriction-priority grade: routine, standard, restricted, or high-risk."
+            - ""
+          description: "Composite restriction-priority grade: routine, standard, restricted, or high-risk. Empty while an answer it needs is missing."
         rule_count:
           type: integer
           format: int32

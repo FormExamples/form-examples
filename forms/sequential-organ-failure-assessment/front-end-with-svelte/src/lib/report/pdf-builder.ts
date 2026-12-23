@@ -1,7 +1,11 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult, SubScore } from '#lib/engine/types.js';
 import {
-  mortalityBandLabel,
+  bandText,
+  completenessNote,
+  deltaText,
+  sepsisText,
+  totalText,
   priorityLabel,
   careLocationLabel,
   roleLabel,
@@ -48,14 +52,14 @@ export function buildPdfDocument(
     }),
     content: [
       {
-        text: `Total SOFA: ${result.totalSofa} of 24`,
+        text: `Total SOFA: ${totalText(result)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: `${mortalityBandLabel(result.mortalityBand)} mortality-risk band${result.sepsis3 ? ' · Meets Sepsis-3' : ''}`,
+        text: `Mortality-risk band: ${bandText(result)}${result.sepsis3 ? ' · Meets Sepsis-3' : ''}`,
         fontSize: 12,
         alignment: 'center' as const,
         color: '#4b5563',
@@ -85,7 +89,7 @@ export function buildPdfDocument(
               field(
                 'Baseline SOFA',
                 data.baseline.baselineSofaTotal === null
-                  ? 'N/A'
+                  ? 'Not recorded (assumed 0)'
                   : String(data.baseline.baselineSofaTotal)
               )
             ]
@@ -192,17 +196,18 @@ export function buildPdfDocument(
       {
         text: [
           { text: 'Total SOFA: ', bold: true },
-          { text: `${result.totalSofa} of 24` },
+          { text: totalText(result) },
           { text: '   Delta-SOFA: ', bold: true },
-          {
-            text:
-              result.deltaSofa === null
-                ? 'N/A'
-                : `${result.deltaSofa >= 0 ? '+' : ''}${result.deltaSofa}`
-          },
+          { text: deltaText(result, data.baseline.baselineSofaTotal) },
           { text: '   Mortality band: ', bold: true },
-          { text: mortalityBandLabel(result.mortalityBand) }
+          { text: bandText(result) }
         ],
+        fontSize: 10,
+        margin: [0, 0, 0, 16] as [number, number, number, number]
+      },
+
+      {
+        text: [sepsisText(result), completenessNote(result)].filter(Boolean).join(' '),
         fontSize: 10,
         margin: [0, 0, 0, 16] as [number, number, number, number]
       },

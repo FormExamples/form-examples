@@ -31,18 +31,21 @@ Generated artefacts (`xml`, `fhir`, `protobuf`, `openapi`, the Axum setup script
 - **Output shape:**
   ```ts
   gradeQsofa(data: QsofaAssessment): {
-    respiratoryRatePoint: 0 | 1;
-    mentationPoint: 0 | 1;
-    systolicBloodPressurePoint: 0 | 1;
-    qsofaScore: 0 | 1 | 2 | 3;
-    riskBand: 'lower' | 'higher';
+    respiratoryRatePoint: 0 | 1 | null;   // null when not recorded
+    mentationPoint: 0 | 1 | null;
+    systolicBloodPressurePoint: 0 | 1 | null;
+    qsofaScore: 0 | 1 | 2 | 3 | null;     // null while the band is withheld
+    riskBand: 'lower' | 'higher' | '';
+    thresholdMet: 'yes' | 'no' | '';
+    complete: boolean;
     firedCriteria: FiredCriterion[];
     flaggedIssues: FlaggedIssue[];
   }
   ```
 - **Algorithm:** additive — each criterion contributes 0 or 1; the total 0–3
-  determines the risk band (`≥ 2` → `higher`). See spec §4. A missing numeric
-  input contributes 0 points and raises a data-completeness flag.
+  determines the risk band (`≥ 2` → `higher`). See spec §4. While a
+  criterion is unrecorded, a score below 2 is withheld, a score of 2 or 3 is
+  provisional, and a data-completeness flag names what is missing.
   - respiratory rate ≥ 22 → 1
   - GCS < 15 (or "mentation altered" = yes) → 1
   - systolic BP ≤ 100 → 1

@@ -1,3 +1,4 @@
+import { missingScreeningAnswers } from './donor-rules';
 import type { AssessmentData, AdditionalFlag } from './types';
 import { calculateAgeYears } from './utils';
 
@@ -17,7 +18,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       id: 'FLAG-AGE-001',
       category: 'Donor Demographics',
       message: `Donor under 17 (${age} y) — minimum donation age not met.`,
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
   if (age != null && age >= 65 && data.donorDemographics.donorType === 'first-time') {
@@ -43,7 +44,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       id: 'FLAG-HEALTH-001',
       category: 'General Health',
       message: 'Donor reports feeling faint or unwell — do not draw.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
   if (data.generalHealth.feelingWellToday === 'no') {
@@ -66,7 +67,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       category: 'Medical History',
       message:
         'Self-reported transfusion-transmissible infection — permanent deferral and counselling required.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
   if (
@@ -181,7 +182,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       id: 'FLAG-TRAVEL-TX-001',
       category: 'Travel History',
       message: 'Received UK blood transfusion since 1980 — permanent deferral.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -191,7 +192,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       id: 'FLAG-LIFE-IVDU-001',
       category: 'Lifestyle Risk',
       message: 'IV drug use ever — permanent deferral.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
   const sexualRiskCount = [
@@ -235,7 +236,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       id: 'FLAG-PREG-001',
       category: 'Pregnancy & Transfusion',
       message: 'Currently pregnant — donation contraindicated.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
   if (data.pregnancyTransfusion.pregnancyPastSixMonths === 'yes') {
@@ -259,7 +260,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       id: 'FLAG-PREG-TX-001',
       category: 'Pregnancy & Transfusion',
       message: 'Prior blood transfusion (UK) — permanent deferral.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
   if (data.pregnancyTransfusion.receivedTransplantEver === 'yes') {
@@ -267,7 +268,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       id: 'FLAG-PREG-TR-001',
       category: 'Pregnancy & Transfusion',
       message: 'Prior organ/tissue transplant — permanent deferral.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -335,7 +336,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       id: 'FLAG-CONS-001',
       category: 'Informed Consent',
       message: 'Donor refuses mandatory infection testing — cannot donate.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
   if (data.informedConsent.understoodInformation === 'no') {
@@ -355,8 +356,19 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
     });
   }
 
-  // Sort: urgent > high > medium > low
-  const priorityOrder = { urgent: 0, high: 1, medium: 2, low: 3 };
+  // ─── Completeness ───────────────────────────────────────
+  const missing = missingScreeningAnswers(data);
+  if (missing.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Completeness',
+      message: `Assessment incomplete - screening questions not answered: ${missing.join(', ')}`,
+      priority: 'low'
+    });
+  }
+
+  // Sort: critical > high > medium > low
+  const priorityOrder = { critical: 0, high: 1, medium: 2, low: 3 };
   flags.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
 
   return flags;

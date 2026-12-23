@@ -1760,9 +1760,11 @@ components:
           type: string
           enum:
           - negative
+          - low
           - positive
           - ''
-          description: 'Derived binary interpretation: positive (total >= 2) or negative (total < 2).'
+          description: 'Derived interpretation: negative (total 0), low (total 1), or positive (total
+            >= 2). Empty while an answer it needs is missing.'
         gradedAt:
           type: string
           format: date-time

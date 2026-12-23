@@ -477,6 +477,10 @@ function renderStep5() {
   card.appendChild(boolField({ label: 'Taking metformin', section: 'contrast', field: 'metformin' }));
   card.appendChild(boolField({ label: 'Diabetes', section: 'contrast', field: 'diabetes' }));
   card.appendChild(boolField({ label: 'Known renal impairment', section: 'contrast', field: 'renalImpairment' }));
+  card.appendChild(boolField({
+    label: 'All contrast and renal questions asked: anything not ticked does not apply',
+    section: 'contrast', field: 'screenComplete'
+  }));
   return card;
 }
 
@@ -730,6 +734,12 @@ function priorityClass(priority) {
   }
 }
 
+/** A band for display: "Incomplete" when withheld, "At least" when provisional. */
+function bandLabel(band, provisional) {
+  if (!band) return 'Incomplete';
+  return provisional ? `At least: ${titleCase(band)}` : titleCase(band);
+}
+
 function titleCase(s) {
   return String(s || '')
     .replace(/[-_]/g, ' ')
@@ -745,6 +755,7 @@ function renderReport() {
     appropriatenessScore,
     appropriatenessBand,
     contrastSafetyBand,
+    provisional,
     estimatedDoseBand,
     renalRisk,
     completenessPercent,
@@ -758,14 +769,14 @@ function renderReport() {
   } = lastResult;
 
   const contrastValue = contrastSafetyBand
-    ? `<span class="band-badge contrast-${esc(contrastSafetyBand)}">${esc(titleCase(contrastSafetyBand))}</span>${
+    ? `<span class="band-badge contrast-${esc(contrastSafetyBand)}">${esc(bandLabel(contrastSafetyBand, provisional))}</span>${
         renalRisk ? ' <span class="muted">renal risk</span>' : ''
       }`
-    : '<span class="muted">Not assessed</span>';
+    : '<span class="muted">Incomplete</span>';
 
   const doseValue = estimatedDoseBand
     ? `<span class="band-badge dose-${esc(estimatedDoseBand)}">${esc(titleCase(estimatedDoseBand))}</span>`
-    : '<span class="muted">Not assessed</span>';
+    : '<span class="muted">Incomplete</span>';
 
   const flagsList = flags.length === 0
     ? `<p class="muted">No safety flags raised.</p>`
@@ -821,8 +832,8 @@ function renderReport() {
       <div class="axis-card">
         <span class="axis-name">A · Appropriateness</span>
         <span class="axis-value">
-          <span class="score-meter"><strong>${appropriatenessScore}</strong> / 9</span>
-          <span class="band-badge band-${esc(appropriatenessBand)}">${esc(titleCase(appropriatenessBand))}</span>
+          <span class="score-meter"><strong>${appropriatenessScore ?? '–'}</strong> / 9</span>
+          <span class="band-badge band-${esc(appropriatenessBand)}">${esc(bandLabel(appropriatenessBand))}</span>
         </span>
       </div>
       <div class="axis-card">

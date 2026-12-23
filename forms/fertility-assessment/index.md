@@ -4,7 +4,7 @@ Fertility (sub-fertility) assessment aligned with NICE CG156, capturing reproduc
 
 ## Scoring system
 
-- **Instrument**: NICE CG156 Fertility Assessment
+- **Instrument**: a concern score of this form's own, not a published instrument. The clinical thresholds follow NICE CG156 and the WHO 2021 semen-analysis limits
 - **Range**: Low / Moderate / High concern
 - **Categories**:
   - Low concern: Normal cycles, duration trying < 12 months (< 6 months if female partner ≥ 36), normal ovarian reserve, normal partner factors — advise continued attempts and lifestyle optimization

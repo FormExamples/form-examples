@@ -53,19 +53,7 @@ src/
 
 `evaluateFp92a(data: Fp92aApplication)` returns:
 
-```ts
-{
-  outcome: 'eligible' | 'ineligible' | 'requires-clarification';
-  eligibleConditions: EligibleConditionCode[];
-  firedRules: FiredRule[];
-  additionalFlags: AdditionalFlag[];
-  validFrom: string;   // ISO date
-  validUntil: string;  // ISO date (validFrom + 5 years)
-  redirectTo: '' | 'FW8' | 'age-exemption' | 'low-income-scheme' | 'hc1' | 'hc2';
-  ageYears: number | null;
-  timestamp: string;
-}
-```
+See `../spec/index.md` §3 for the rules and `engine/types.ts` for the result.
 
 Rules live in `engine/fp92a-rules.ts` as pure predicates over the application
 data. Advisory flags live in `engine/flagged-issues.ts`.

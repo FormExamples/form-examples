@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { calculateNutritionGrade } from './nutrition-grader';
 import { detectAdditionalFlags } from './flagged-issues';
 import { mustRules } from './must-rules';
+import { suggestBmiCategory, suggestWeightLossCategory } from './utils';
 import type { AssessmentData } from './types';
 
 /**
@@ -197,6 +198,42 @@ describe('Nutrition MUST Grading Engine', () => {
     expect(result.firedRules).toHaveLength(1);
   });
 
+  it('withholds low risk while a step is unanswered', () => {
+    const result = calculateNutritionGrade(blank());
+    expect(result).toMatchObject({ mustScore: null, mustRisk: '', severity: '' });
+    expect(result.additionalFlags.map((f) => f.id)).toEqual(['FLAG-INCOMPLETE-001']);
+  });
+
+  it('shows medium as a minimum and high as final', () => {
+    const d = blank();
+    d.nutritionalScreening.bmiCategory = '18.5-20';
+    expect(calculateNutritionGrade(d)).toMatchObject({ mustRisk: 'medium', provisional: true });
+    d.nutritionalScreening.bmiCategory = '<18.5';
+    expect(calculateNutritionGrade(d)).toMatchObject({
+      mustScore: null,
+      partialScore: 2,
+      mustRisk: 'high',
+      provisional: false,
+      severity: 'high',
+      severityProvisional: true
+    });
+  });
+
+  it('puts the BMI and weight-loss boundaries where MUST has them', () => {
+    expect([18.4, 18.5, 20, 20.1].map(suggestBmiCategory)).toEqual([
+      '<18.5',
+      '18.5-20',
+      '18.5-20',
+      '>=20'
+    ]);
+    expect([4.9, 5, 10, 10.1].map(suggestWeightLossCategory)).toEqual([
+      '<5',
+      '5-10',
+      '5-10',
+      '>10'
+    ]);
+  });
+
   it('has unique MUST rule IDs', () => {
     const ids = mustRules.map((r) => r.id);
     expect(new Set(ids).size).toBe(ids.length);
@@ -215,14 +252,14 @@ describe('Nutrition Flagged Issues Detection', () => {
     const d = wellNourished();
     d.anthropometricMeasurements.bmi = 15;
     const flags = detectAdditionalFlags(d);
-    expect(flags.some((f) => f.id === 'FLAG-BMI-001' && f.priority === 'urgent')).toBe(true);
+    expect(flags.some((f) => f.id === 'FLAG-BMI-001' && f.priority === 'high')).toBe(true);
   });
 
   it('flags choking episodes as urgent', () => {
     const d = wellNourished();
     d.swallowingOralHealth.chokingEpisodes = 'yes';
     const flags = detectAdditionalFlags(d);
-    expect(flags.some((f) => f.id === 'FLAG-SWAL-001' && f.priority === 'urgent')).toBe(true);
+    expect(flags.some((f) => f.id === 'FLAG-SWAL-001' && f.priority === 'high')).toBe(true);
   });
 
   it('flags anaphylaxis food allergy as urgent', () => {
@@ -231,9 +268,9 @@ describe('Nutrition Flagged Issues Detection', () => {
       { allergen: 'Peanuts', reaction: 'Anaphylaxis', severity: 'anaphylaxis' }
     ];
     const flags = detectAdditionalFlags(d);
-    expect(
-      flags.some((f) => f.id.startsWith('FLAG-ALLERGY-ANAPH') && f.priority === 'urgent')
-    ).toBe(true);
+    expect(flags.some((f) => f.id.startsWith('FLAG-ALLERGY-ANAPH') && f.priority === 'high')).toBe(
+      true
+    );
   });
 
   it('flags parenteral nutrition', () => {
@@ -248,7 +285,7 @@ describe('Nutrition Flagged Issues Detection', () => {
     d.anthropometricMeasurements.bmi = 15; // urgent
     d.gastrointestinalFunction.constipation = 'yes'; // low
     const flags = detectAdditionalFlags(d);
-    const order = { urgent: 0, high: 1, medium: 2, low: 3 };
+    const order = { high: 0, medium: 1, low: 2 };
     const priorities = flags.map((f) => f.priority);
     const sorted = [...priorities].sort((a, b) => order[a] - order[b]);
     expect(priorities).toEqual(sorted);

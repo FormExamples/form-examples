@@ -247,11 +247,11 @@ function renderTableBody() {
     tr.innerHTML = `
       <td>${esc(row.nhsNumber)}</td>
       <td>${esc(row.patientName)}</td>
-      <td><span class="audit-score">${esc(row.auditScore)}/40</span></td>
-      <td><span class="audit-badge ${auditClass(row.auditCategory)}">${esc(row.auditCategory)}</span></td>
-      <td><span class="dast-score">${esc(row.dastScore)}/10</span></td>
-      <td><span class="dast-badge ${dastClass(row.dastCategory)}">${esc(row.dastCategory)}</span></td>
-      <td><span class="severity-badge ${severityClass(row.combinedSeverity)}">${esc(row.combinedSeverity)}</span></td>
+      <td><span class="audit-score">${row.auditScore === null ? 'Incomplete' : `${esc(row.auditScore)}/40`}</span></td>
+      <td><span class="audit-badge ${auditClass(row.auditCategory)}">${esc(row.auditCategory || 'Incomplete')}</span></td>
+      <td><span class="dast-score">${row.dastScore === null ? 'Incomplete' : `${esc(row.dastScore)}/10`}</span></td>
+      <td><span class="dast-badge ${dastClass(row.dastCategory)}">${esc(row.dastCategory || 'Incomplete')}</span></td>
+      <td><span class="severity-badge ${severityClass(row.combinedSeverity)}">${esc(row.combinedSeverity || 'Incomplete')}</span></td>
       <td>
         <span class="withdrawal-badge ${row.withdrawalRisk ? 'withdrawal-yes' : 'withdrawal-no'}">
           ${row.withdrawalRisk ? 'Yes' : 'No'}

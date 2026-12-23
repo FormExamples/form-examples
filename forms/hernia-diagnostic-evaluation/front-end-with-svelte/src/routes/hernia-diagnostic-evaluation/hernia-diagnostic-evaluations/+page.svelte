@@ -8,7 +8,7 @@
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import Select from '#lib/components/ui/Select.svelte';
   import { sampleEvaluations } from '#lib/data/sample-reports.js';
-  import { RECOMMENDATION_LABELS, URGENCY_LABELS } from '#lib/engine/grader.js';
+  import { URGENCY_LABELS, recommendationDisplay } from '#lib/engine/grader.js';
   import type { EvaluationRow } from '#lib/engine/types.js';
   import { titleCase } from '#lib/engine/utils.js';
 
@@ -203,7 +203,7 @@
             <td class="data-table-td">{titleCase(row.reducibilityStatus)}</td>
             <td class="data-table-td">{URGENCY_LABELS[row.finalUrgency]}</td>
             <td class="data-table-td">
-              {RECOMMENDATION_LABELS[row.recommendation] ?? titleCase(row.recommendation)}
+              {recommendationDisplay(row.recommendation)}
             </td>
             <td class="data-table-td">
               {row.flags.length === 0 ? '—' : row.flags.map((f) => titleCase(f)).join(', ')}

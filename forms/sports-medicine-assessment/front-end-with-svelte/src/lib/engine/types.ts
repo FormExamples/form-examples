@@ -184,6 +184,8 @@ export interface AdditionalFlag {
 
 export interface GradingResult {
   clearance: Clearance;
+  /** True while an unanswered question could still stop clearance. */
+  provisional: boolean;
   answeredCount: number;
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];

@@ -20,7 +20,7 @@
   const rows = $derived(
     sampleAssessmentRows.filter(
       (r) =>
-        (ukmecFilter === '' || String(r.ukmecCategory) === ukmecFilter) &&
+        (ukmecFilter === '' || String(r.ukmecCategory ?? 'incomplete') === ukmecFilter) &&
         (flaggedFilter === '' ||
           (flaggedFilter === 'flagged' ? r.flagCount > 0 : r.flagCount === 0))
     )
@@ -47,7 +47,10 @@
       id: 'ukmecCategory',
       header: 'Overall UKMEC',
       sortable: true,
-      format: fmt((v: number) => `UKMEC ${v} — ${ukmecCategory(v as 1 | 2 | 3 | 4)}`)
+      format: (v: unknown, row: DataGridRow) =>
+        v
+          ? `${row.provisional ? 'At least ' : ''}UKMEC ${v} — ${ukmecCategory(v as 1 | 2 | 3 | 4)}`
+          : 'Incomplete'
     },
 
     {
@@ -103,6 +106,7 @@
         <option value="2">UKMEC 2 — Advantages outweigh risks</option>
         <option value="3">UKMEC 3 — Risks outweigh advantages</option>
         <option value="4">UKMEC 4 — Unacceptable health risk</option>
+        <option value="incomplete">Incomplete</option>
       </select>
     </label>
     <label class="text-sm">

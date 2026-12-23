@@ -1,4 +1,4 @@
-import { QTC_PROLONGED_MS, hasAbnormalRhythm, hasCriticalFinding } from './rules.js';
+import { QTC_PROLONGED_MS, hasAbnormalRhythm, hasCriticalFinding, missingForConclusion } from './rules.js';
 
 // Safety-critical flag detection for the Electrocardiogram Test Result.
 //
@@ -130,6 +130,19 @@ function detectFlags(r) {
       priority: 'low',
       description: 'QTc is borderline prolonged (' + r.qtcMs + ' ms) but below the critical threshold.',
       suggestedAction: 'Review medications and electrolytes; consider repeat ECG for QTc surveillance.'
+    });
+  }
+
+  // ─── incomplete report: names what a normal result still needs ───
+  const missing = missingForConclusion(r);
+  if (missing.length > 0) {
+    flags.push({
+      flagId: 'F-INCOMPLETE-REPORT-001',
+      category: 'other',
+      priority: 'medium',
+      description: `Report incomplete. Not recorded: ${missing.join('; ')}.`,
+      suggestedAction:
+        'Record the missing items. Until then a normal result is withheld, and any other result is provisional ("at least").'
     });
   }
 

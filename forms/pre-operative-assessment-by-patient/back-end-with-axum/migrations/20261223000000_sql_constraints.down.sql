@@ -1,0 +1,4 @@
+ALTER TABLE "grading_additional_flags" DROP CONSTRAINT IF EXISTS "grading_additional_flags_category_check";
+UPDATE "grading_additional_flags" SET "category" = 'pregnancy' WHERE "category" = 'Pregnancy';
+UPDATE "grading_additional_flags" SET "category" = 'malignant-hyperthermia' WHERE "category" = 'Malignant Hyperthermia';
+ALTER TABLE "grading_additional_flags" ADD CONSTRAINT "grading_additional_flags_category_check" CHECK (category IN ( 'difficult-airway', 'severe-cardiac', 'severe-respiratory', 'severe-renal', 'severe-hepatic', 'severe-anaemia', 'coagulopathy', 'uncontrolled-diabetes', 'severe-frailty', 'recent-covid-19', 'fasting-violation', 'missing-crossmatch', 'high-risk-medication', 'capacity-concern', 'paediatric', 'pregnancy', 'safeguarding', 'malignant-hyperthermia', 'latex-allergy', 'sux-apnoea', 'pseudocholinesterase-deficiency', 'malnutrition-risk', 'other', '' )) NOT VALID;

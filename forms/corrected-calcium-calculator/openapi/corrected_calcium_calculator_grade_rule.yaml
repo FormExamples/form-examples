@@ -334,7 +334,7 @@ components:
             - hypercalcaemia
             - unknown
             - ""
-          description: "Classification band contributed by this rule: hypocalcaemia, normal, hypercalcaemia, or unknown."
+          description: "Classification band contributed by this rule: hypocalcaemia, normal, or hypercalcaemia. Empty while an answer it needs is missing. Rows stored before 2026-12-23 may hold unknown."
         category:
           type: string
           maxLength: 50

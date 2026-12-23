@@ -29,7 +29,7 @@ A headless Svelte 5 component that renders a wrapper `<div class="contextual-hel
 - `label` — string, **required**. `aria-label` for the trigger.
 - `triggerLabel` — string, **required**, no default. The trigger's visible text, such as `?` or `؟`.
 - `expanded` — boolean, default `false`.
-- `onclick` — `(event: MouseEvent) => void`, optional. Called before toggling. Use `preventDefault()` to cancel.
+- `onclick` — `(event: MouseEvent) => void`, optional. Trigger click handler.
 - `children` — `Snippet`, optional. Popover content.
 
 ## Usage
@@ -43,8 +43,8 @@ A headless Svelte 5 component that renders a wrapper `<div class="contextual-hel
 
 <ContextualHelp
   label="Help with this field"
-  triggerLabel="?"
-  bind:expanded={open}
+  expanded={open}
+  onclick={() => (open = !open)}
 >
   <p>Why we ask: this helps verify your account.</p>
 </ContextualHelp>
@@ -54,7 +54,7 @@ A headless Svelte 5 component that renders a wrapper `<div class="contextual-hel
 
 - Trigger has `aria-haspopup="dialog"`, `aria-expanded`, `aria-controls`.
 - Panel has `role="dialog"` and a stable id; closed, the popover is not displayed, which removes it from the accessibility tree.
-- Escape and outside presses also close the panel in the `hidden` fallback. Escape returns focus from the panel to its trigger. An outside press leaves focus where the user moved it.
+- Consumer is responsible for focus management when the dialog opens.
 
 ## Related components
 

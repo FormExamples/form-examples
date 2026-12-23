@@ -6,6 +6,9 @@
 </script>
 
 <main class="mx-16 px-4 py-12">
+  <h1 class="mb-6 text-2xl font-bold text-base-content">
+    Predicting Risk of Cardiovascular Disease Events
+  </h1>
   <div class="grid gap-4 sm:grid-cols-2">
     <a
       href="/predicting-risk-of-cardiovascular-disease-events/{plural}/new"
@@ -14,7 +17,7 @@
       <h2 class="text-lg font-semibold">Start a new assessment</h2>
       <p class="mt-2 text-sm text-primary-content/80">
         Open the step-by-step assessment form. One continuous single-page wizard that grades the
-        patient's CVD risk as you complete it.
+        patient's CVD risk when you submit it.
       </p>
       <span class="mt-4 inline-block text-sm font-semibold">Open the form →</span>
     </a>

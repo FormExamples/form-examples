@@ -97,18 +97,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:cardiac-stress-test-result",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:cardiac-stress-test-result",
                   "code": "name",
                   "display": "Name"
                 }
@@ -616,7 +604,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Cardiac Stress Test Result grading result \u2014 positive-ecg-missing-duke-score",
-        "summary": "Result Classification: abnormal; Abnormality Severity: none; Reporting Category: normal; Report Completeness Percent: 100; Follow Up Urgency: routine; Target Timeframe: no specific follow-up; Recommended Action: No specific cardiac follow-up required; manage per usual care.; Recommendation: routine-follow-up"
+        "summary": "Result Classification: abnormal; Report Completeness Percent: 100"
       }
     },
     {
@@ -660,10 +648,10 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:e26369f2-2d1c-5582-b7aa-2793b34c2b94",
+      "fullUrl": "urn:uuid:6650626f-28ca-54af-b7da-5a8c4c3f2c00",
       "resource": {
         "resourceType": "DetectedIssue",
-        "id": "e26369f2-2d1c-5582-b7aa-2793b34c2b94",
+        "id": "6650626f-28ca-54af-b7da-5a8c4c3f2c00",
         "meta": {
           "profile": [
             "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
@@ -677,7 +665,7 @@
               {
                 "system": "urn:form-examples:cardiac-stress-test-result",
                 "code": "grading-fired-rule",
-                "display": "no-abnormal-finding"
+                "display": "incomplete-report"
               }
             ]
           }
@@ -686,7 +674,7 @@
           "coding": [
             {
               "system": "urn:form-examples:cardiac-stress-test-result:rules",
-              "code": "R-SEV-NONE-01",
+              "code": "R-SEV-INCOMPLETE-01",
               "display": "severity"
             }
           ]
@@ -696,14 +684,14 @@
           "reference": "urn:uuid:71bd7451-a94d-5501-9c0e-5b2464211da0"
         },
         "identifiedDateTime": "2026-04-09T10:00:00+00:00",
-        "detail": "No abnormal finding; abnormality severity graded none."
+        "detail": "No finding that grades severity is recorded, but the report is incomplete; severity withheld."
       }
     },
     {
-      "fullUrl": "urn:uuid:ccc8587a-19ae-5e5e-945e-f1d6125dd744",
+      "fullUrl": "urn:uuid:97e37ca4-37f9-5196-a689-dc1eeef967bb",
       "resource": {
         "resourceType": "DetectedIssue",
-        "id": "ccc8587a-19ae-5e5e-945e-f1d6125dd744",
+        "id": "97e37ca4-37f9-5196-a689-dc1eeef967bb",
         "meta": {
           "profile": [
             "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
@@ -717,7 +705,7 @@
               {
                 "system": "urn:form-examples:cardiac-stress-test-result",
                 "code": "grading-fired-rule",
-                "display": "normal"
+                "display": "incomplete-report"
               }
             ]
           }
@@ -726,7 +714,7 @@
           "coding": [
             {
               "system": "urn:form-examples:cardiac-stress-test-result:rules",
-              "code": "R-FU-ROUTINE-01",
+              "code": "R-FU-INCOMPLETE-01",
               "display": "follow-up"
             }
           ]
@@ -736,14 +724,61 @@
           "reference": "urn:uuid:71bd7451-a94d-5501-9c0e-5b2464211da0"
         },
         "identifiedDateTime": "2026-04-09T10:00:00+00:00",
-        "detail": "No escalation rule fired; routine follow-up only."
+        "detail": "No escalation rule fired, but the report is incomplete; follow-up advice withheld."
       }
     },
     {
-      "fullUrl": "urn:uuid:33c8b456-16b1-52c9-9c22-6f6207a49eb4",
+      "fullUrl": "urn:uuid:acbeb725-2d80-5e5c-9f9c-f265f961ed02",
       "resource": {
         "resourceType": "DetectedIssue",
-        "id": "33c8b456-16b1-52c9-9c22-6f6207a49eb4",
+        "id": "acbeb725-2d80-5e5c-9f9c-f265f961ed02",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+          ],
+          "lastUpdated": "2026-04-09T10:00:00+00:00"
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "urn:form-examples:cardiac-stress-test-result",
+                "code": "grading-additional-flag",
+                "display": "other"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "urn:form-examples:cardiac-stress-test-result:flags",
+              "code": "F-INCOMPLETE-REPORT-001",
+              "display": "other"
+            }
+          ]
+        },
+        "severity": "moderate",
+        "subject": {
+          "reference": "urn:uuid:71bd7451-a94d-5501-9c0e-5b2464211da0"
+        },
+        "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+        "detail": "Report incomplete. Not recorded: finding that made the test positive, or Duke treadmill score.",
+        "mitigation": [
+          {
+            "action": {
+              "text": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:884f268b-9a4e-52bf-97fd-091fd1c8ddba",
+      "resource": {
+        "resourceType": "DetectedIssue",
+        "id": "884f268b-9a4e-52bf-97fd-091fd1c8ddba",
         "meta": {
           "profile": [
             "http://hl7.org/fhir/StructureDefinition/DetectedIssue"

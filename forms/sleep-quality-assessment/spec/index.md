@@ -18,7 +18,21 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 
 - **Instrument**: PSQI (Pittsburgh Sleep Quality Index)
 - **Range**: 0-21
-- **Categories**: 0-5 = Good sleep quality, 6-10 = Poor sleep quality, 11-21 = Very poor sleep quality
+- **Categories**: 0-5 = Good sleep quality, 6-21 = Poor sleep quality. This is the one published cut-point (global score above 5, Buysse 1989); the form gives no severity grades above it
+- **Component 1** is the person's own rating of overall sleep quality (very good to very bad). The bedroom environment is recorded but never scored.
+- **Component 5** sums nine causes: the eight listed and "other reasons" (`otherDisturbancesFrequency`).
+- **Component formulas**: [`doc/psqi-scoring-rules.md`](../doc/psqi-scoring-rules.md). Exactly 7 hours of sleep and exactly 85% efficiency score 0.
+
+### Incomplete questionnaires
+
+Follows [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/).
+
+- Seventeen questions are scored items (`psqiScoredItems` in the engine). "Other reasons" is optional: a blank answer scores 0, as in the published scoring.
+- While a scored item is unanswered, `psqiScore` is `null` and `answeredPoints` holds the lowest score the answers allow.
+- If `answeredPoints` is 5 or less, the category is `''`, shown as "Incomplete". Above 5 it is "Poor sleep quality" with `provisional: true`, because more answers can only add points.
+- `FLAG-INCOMPLETE-001` (medium) counts and names the unanswered questions. Other flags do not wait for a complete form.
+
+**Reference.** Buysse DJ, Reynolds CF, Monk TH, Berman SR, Kupfer DJ. The Pittsburgh Sleep Quality Index. Psychiatry Research 1989;28:193-213.
 
 ## 4. Inputs and outputs
 

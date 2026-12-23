@@ -7,6 +7,7 @@
 </script>
 
 <main class="mx-16 px-4 py-12">
+  <h1 class="mb-6 text-2xl font-bold text-base-content">Endoscopy Test Request</h1>
   <div class="grid gap-4 sm:grid-cols-2">
     <a
       href="/endoscopy-test-request/{plural}/new"
@@ -57,8 +58,8 @@
         <dt class="font-semibold text-base-content">Documentation</dt>
         <dd class="mt-1 text-base-content/70">
           Aligned with NICE NG12 suspected-cancer referral, NICE DG56 FIT triage, BSG / ESGE
-          anticoagulation guidance, the Glasgow-Blatchford and Rockall bleeding scores, ASA
-          physical-status grading, and the ACR / ASGE Appropriate Use Criteria.
+          anticoagulation guidance, ASA physical-status grading, and the ACR / ASGE Appropriate Use
+          Criteria.
         </dd>
       </div>
     </dl>

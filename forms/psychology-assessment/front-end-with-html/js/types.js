@@ -21,7 +21,7 @@
 
 /**
  * DASS-21 severity category for a subscale.
- * @typedef {'normal' | 'mild' | 'moderate' | 'severe' | 'extremely-severe'} DassSeverity
+ * @typedef {'normal' | 'mild' | 'moderate' | 'severe' | 'extremely-severe' | ''} DassSeverity
  */
 
 /**
@@ -149,7 +149,7 @@
  * @property {string} id
  * @property {string} category
  * @property {string} message
- * @property {'urgent' | 'high' | 'medium' | 'low'} priority
+ * @property {'high' | 'medium' | 'low'} priority
  */
 
 /**

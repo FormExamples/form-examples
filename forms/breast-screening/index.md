@@ -76,7 +76,8 @@ RCR breast imaging classification and the BI-RADS family):
 **Eligibility rules** (derived): *eligible* when age 50–70 and the episode is a
 routine recall; *outside age range* below 50 or above 70 for a routine episode;
 *higher-risk surveillance* when flagged on the surveillance pathway;
-*symptomatic referral* when a symptom is reported. *Overdue* when the last screen
+*symptomatic referral* when a symptom is reported. Eligibility is not stated until the
+answers it depends on are given. *Overdue* when the last screen
 was more than the recall interval (≈ 36 months) ago.
 
 ## Assessment steps

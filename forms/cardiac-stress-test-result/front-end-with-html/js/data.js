@@ -31,7 +31,7 @@ const sampleReports = [
     abnormalitySeverity: 'moderate',
     followUpUrgency: 'recommended',
     reportCompletenessPercent: 80,
-    flagCount: 2
+    flagCount: 3
   },
   {
     id: 'CST-2026-0003',
@@ -55,7 +55,7 @@ const sampleReports = [
     abnormalitySeverity: 'major',
     followUpUrgency: 'critical-alert',
     reportCompletenessPercent: 80,
-    flagCount: 5
+    flagCount: 6
   },
   {
     id: 'CST-2026-0005',
@@ -67,7 +67,7 @@ const sampleReports = [
     abnormalitySeverity: 'major',
     followUpUrgency: 'critical-alert',
     reportCompletenessPercent: 80,
-    flagCount: 4
+    flagCount: 5
   },
   {
     id: 'CST-2026-0006',
@@ -103,7 +103,7 @@ const sampleReports = [
     abnormalitySeverity: 'none',
     followUpUrgency: 'recommended',
     reportCompletenessPercent: 60,
-    flagCount: 2
+    flagCount: 3
   },
   {
     id: 'CST-2026-0009',
@@ -112,10 +112,22 @@ const sampleReports = [
     reportStatus: 'final',
     reportedDate: '2026-07-01',
     resultClassification: 'abnormal',
-    abnormalitySeverity: 'none',
-    followUpUrgency: 'routine',
+    abnormalitySeverity: '',
+    followUpUrgency: '',
     reportCompletenessPercent: 100,
-    flagCount: 1
+    flagCount: 2
+  },
+  {
+    id: 'CST-2026-0010',
+    patientName: 'Jamal Osei',
+    testType: 'exercise-treadmill-ecg',
+    reportStatus: 'preliminary',
+    reportedDate: '2026-06-24',
+    resultClassification: '',
+    abnormalitySeverity: '',
+    followUpUrgency: '',
+    reportCompletenessPercent: 60,
+    flagCount: 2
   }
 ];
 

@@ -125,6 +125,8 @@ export interface PreanalyticalSection {
 export interface SafetySection {
   knownBloodBorneVirus: boolean;
   difficultVenousAccess: boolean;
+  /** Every question behind the pre-analytical band was asked; unticked ones do not apply. */
+  screenComplete: boolean;
 }
 
 /** Triage and submission details. */
@@ -198,10 +200,12 @@ export interface FlagContext {
 /** The computed four-axis vetting grade. */
 export interface GradingResult {
   // Axis A
-  appropriatenessScore: number;
+  appropriatenessScore: number | null;
   appropriatenessBand: AppropriatenessBand;
   // Axis B
   preanalyticalBand: PreanalyticalBand;
+  /** True while an unanswered question could still raise the band. */
+  provisional: boolean;
   fastingViolation: boolean;
   // Axis C
   completenessPercent: number;

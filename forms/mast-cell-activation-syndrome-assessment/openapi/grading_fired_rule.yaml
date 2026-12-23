@@ -316,7 +316,7 @@ components:
           description: Foreign key to the parent grading result.
         rule_id:
           type: string
-          maxLength: 20
+          maxLength: 40
           description: Identifier of the rule that fired (e.g. MCAS-DERM-001, MCAS-CV-002).
         category:
           type: string

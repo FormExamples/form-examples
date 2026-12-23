@@ -1,6 +1,11 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
-import { nihssSeverityLabel, mrsLabel, calculateAge } from '#lib/engine/utils.js';
+import {
+  nihssScoreDisplay,
+  nihssSeverityDisplay,
+  mrsLabel,
+  calculateAge
+} from '#lib/engine/utils.js';
 
 export function buildPdfDocument(
   data: AssessmentData,
@@ -29,14 +34,14 @@ export function buildPdfDocument(
     content: [
       // Title & NIHSS Score
       {
-        text: `NIHSS Score: ${result.nihssScore}`,
+        text: `NIHSS Score: ${nihssScoreDisplay(result.nihssScore, result.minimumScore)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: nihssSeverityLabel(result.nihssScore),
+        text: nihssSeverityDisplay(result.nihssSeverity, result.provisional),
         fontSize: 14,
         alignment: 'center',
         color: '#4b5563',

@@ -40,24 +40,24 @@ export function classifyACTScore(score: number): ControlLevel {
   return 'very-poorly-controlled';
 }
 
-/** ACT score label for display. */
-export function actScoreLabel(score: number): string {
-  if (score === 25) return 'Well Controlled (25)';
-  if (score >= 20) return `Well Controlled, Could Be Better (${score})`;
-  if (score >= 16) return `Not Well Controlled (${score})`;
-  return `Very Poorly Controlled (${score})`;
-}
-
-/** ACT score colour class. */
-export function actScoreColor(score: number): string {
-  if (score === 25) return 'bg-success text-success-content border-success';
-  if (score >= 20) return 'bg-warning text-warning-content border-warning';
-  if (score >= 16) return 'bg-warning text-warning-content border-warning';
-  return 'bg-error text-error-content border-error';
+/** Control level colour class. */
+export function controlLevelColor(level: ControlLevel): string {
+  switch (level) {
+    case 'well-controlled':
+      return 'bg-success text-success-content border-success';
+    case 'well-controlled-but-could-be-better':
+    case 'not-well-controlled':
+      return 'bg-warning text-warning-content border-warning';
+    case 'very-poorly-controlled':
+      return 'bg-error text-error-content border-error';
+    default:
+      return 'bg-base-300 text-base-content border-base-300';
+  }
 }
 
 /** Control level label for display. */
-export function controlLevelLabel(level: ControlLevel): string {
+export function controlLevelLabel(level: ControlLevel, provisional = false): string {
+  if (provisional) return `At best: ${controlLevelLabel(level)}`;
   switch (level) {
     case 'well-controlled':
       return 'Well Controlled';
@@ -67,6 +67,8 @@ export function controlLevelLabel(level: ControlLevel): string {
       return 'Not Well Controlled';
     case 'very-poorly-controlled':
       return 'Very Poorly Controlled';
+    default:
+      return 'Incomplete';
   }
 }
 

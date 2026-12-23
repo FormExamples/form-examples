@@ -16,22 +16,30 @@ export function calculateAge(dob: string): number | null {
  * AQ-10 score category label.
  *   0-5  = Below threshold
  *   6-10 = At or above threshold
+ *   ''   = withheld: items are unanswered and the points so far are below 6
  */
-export function aq10Category(score: number): string {
-  if (score <= 5) return 'Below threshold';
-  return 'At or above threshold';
+export function aq10Category(score: number | null, minimumScore: number): string {
+  if (minimumScore >= 6) return 'At or above threshold';
+  return score === null ? '' : 'Below threshold';
+}
+
+/** Score for display: "N / 10", "At least N / 10", or "Incomplete". */
+export function aq10ScoreDisplay(score: number | null, minimumScore: number): string {
+  if (score !== null) return `${score} / 10`;
+  return minimumScore > 0 ? `At least ${minimumScore} / 10` : 'Incomplete';
 }
 
 /** AQ-10 score label for display. */
-export function aq10ScoreLabel(score: number): string {
-  return `AQ-10 ${score}/10 - ${aq10Category(score)}`;
+export function aq10ScoreLabel(score: number | null, minimumScore: number): string {
+  return `AQ-10 ${aq10ScoreDisplay(score, minimumScore)} - ${aq10Category(score, minimumScore) || 'Incomplete'}`;
 }
 
 /** AQ-10 score colour class. */
-export function aq10ScoreColor(score: number): string {
-  if (score <= 3) return 'bg-success text-success-content border-success';
-  if (score <= 5) return 'bg-warning text-warning-content border-warning';
-  if (score <= 8) return 'bg-warning text-warning-content border-warning';
+export function aq10ScoreColor(score: number | null, minimumScore: number): string {
+  if (score === null && minimumScore < 6) return 'bg-base-300 text-base-content border-base-300';
+  if (minimumScore <= 3) return 'bg-success text-success-content border-success';
+  if (minimumScore <= 5) return 'bg-warning text-warning-content border-warning';
+  if (minimumScore <= 8) return 'bg-warning text-warning-content border-warning';
   return 'bg-error text-error-content border-error';
 }
 

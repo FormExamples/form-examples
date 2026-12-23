@@ -54,14 +54,15 @@ general discriminators used here are grouped by the classic categories:
 - **Circulation** — shock, major haemorrhage, or markedly abnormal heart rate /
   blood pressure → Immediate (1) or Very urgent (2).
 - **Consciousness (disability)** — unresponsive or markedly reduced conscious
-  level (low GCS, or "P"/"U" on AVPU), new seizure, focal neurology → Immediate
+  level (GCS 8 or less, or "U" on ACVPU, is Immediate; GCS 9–14, or "C"/"V"/"P", is
+  Very urgent), new seizure, focal neurology → Immediate
   (1) or Very urgent (2).
 - **Temperature** — very high or very low temperature, or features of sepsis →
   Very urgent (2) or Urgent (3).
 - **Pain** — severe pain (score ≥ 7/10) → Very urgent (2); moderate pain (4–6/10)
   → Urgent (3).
 
-**NEWS2 support.** For adults, the engine also computes a **NEWS2** aggregate
+**NEWS2 support.** For patients aged 16 or over, the engine also computes a **NEWS2** aggregate
 from the recorded vital signs (respiratory rate, `SpO₂`, oxygen supplementation,
 systolic blood pressure, pulse, consciousness, temperature). A high NEWS2
 (aggregate ≥ 7, or any single parameter scoring 3) escalates the recommended
@@ -70,7 +71,10 @@ replace, the MTS category.
 
 **Classification rule.** The assigned category is the most urgent of: (a) the
 highest MTS discriminator satisfied, and (b) any escalation forced by a NEWS2
-red flag. The target time follows directly from the assigned level.
+red flag. The target time follows directly from the assigned level. Standard (4) and
+Non-urgent (5) are given only when every finding has been recorded; until then, and for
+patients under 16, whose vital signs this form cannot score, the category is shown as
+"Incomplete" unless a finding already forces a more urgent one.
 
 ## Assessment steps
 

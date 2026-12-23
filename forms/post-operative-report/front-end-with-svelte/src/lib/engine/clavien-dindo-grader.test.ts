@@ -2,7 +2,8 @@ import { describe, it, expect } from 'vitest';
 import { calculateClavienDindo } from './clavien-dindo-grader';
 import { detectAdditionalFlags } from './flagged-issues';
 import { clavienDindoRules } from './clavien-dindo-rules';
-import type { AssessmentData } from './types';
+import { overallGradeText } from './utils';
+import type { AssessmentData, ClavienDindoGradeKey } from './types';
 
 /**
  * Build a documented, uncomplicated report. Inlined here (rather than imported
@@ -162,14 +163,14 @@ describe('Clavien-Dindo grading engine', () => {
     expect(result.complicationCount).toBe(3);
   });
 
-  it('skips unanswered complication grades', () => {
+  it('gives no grade when the only complication has none', () => {
     const d = uncomplicated();
     d.complicationsAssessment.complicationsOccurred = 'yes';
     d.complicationsAssessment.complications = [
       { description: 'Pending review', grade: '', interventionRequired: '', timing: '' }
     ];
     const result = calculateClavienDindo(d);
-    expect(result.overallGrade).toBe('grade-0');
+    expect(result.overallGrade).toBe('');
     expect(result.complicationCount).toBe(0);
   });
 
@@ -197,6 +198,58 @@ describe('Clavien-Dindo grading engine', () => {
   });
 });
 
+describe('unanswered questions', () => {
+  const row = (grade: ClavienDindoGradeKey) => ({
+    description: '',
+    grade,
+    interventionRequired: '',
+    timing: ''
+  });
+  const graded = (occurred: 'yes' | 'no' | '', ...grades: ClavienDindoGradeKey[]) => {
+    const d = uncomplicated();
+    d.complicationsAssessment.complicationsOccurred = occurred;
+    d.complicationsAssessment.complications = grades.map(row);
+    return calculateClavienDindo(d);
+  };
+  const message = (r: ReturnType<typeof graded>) =>
+    r.additionalFlags.find((f) => f.id === 'FLAG-INCOMPLETE-001')?.message;
+
+  it('withholds Grade 0 until the complications question is answered', () => {
+    const r = graded('');
+    expect(r.overallGrade).toBe('');
+    expect(r.provisional).toBe(false);
+    expect(overallGradeText(r.overallGrade, r.provisional)).toBe('Incomplete');
+    expect(message(r)).toContain('is not answered');
+  });
+
+  it('withholds the grade when complications occurred but none is listed', () => {
+    const r = graded('yes');
+    expect(r.overallGrade).toBe('');
+    expect(message(r)).toContain('none is listed');
+  });
+
+  it('gives the worst grade so far as a lower bound while another has no grade', () => {
+    const r = graded('yes', 'grade-i', '', 'grade-ii');
+    expect(r.overallGrade).toBe('grade-ii');
+    expect(r.provisional).toBe(true);
+    expect(overallGradeText(r.overallGrade, r.provisional)).toBe('At least Grade II');
+    expect(message(r)).toContain('1 listed complication has no Clavien-Dindo grade');
+  });
+
+  it('treats Grade V as final, because it cannot rise', () => {
+    expect(graded('yes', 'grade-v', '')).toMatchObject({
+      overallGrade: 'grade-v',
+      provisional: false
+    });
+  });
+
+  it('takes "no" as a complete answer, but never drops a graded complication', () => {
+    expect(graded('no', '')).toMatchObject({ overallGrade: 'grade-0', provisional: false });
+    expect(message(graded('no', ''))).toBeUndefined();
+    expect(graded('no', 'grade-ii').overallGrade).toBe('grade-ii');
+  });
+});
+
 describe('Post-operative flagged issues', () => {
   it('raises no clinical flags for a documented uncomplicated case', () => {
     const flags = detectAdditionalFlags(uncomplicated());
@@ -210,7 +263,7 @@ describe('Post-operative flagged issues', () => {
       { description: 'Death', grade: 'grade-v', interventionRequired: '', timing: 'POD 4' }
     ];
     const flags = detectAdditionalFlags(d);
-    expect(flags.some((f) => f.id === 'FLAG-CD-V' && f.priority === 'urgent')).toBe(true);
+    expect(flags.some((f) => f.id === 'FLAG-CD-V' && f.priority === 'critical')).toBe(true);
   });
 
   it('flags massive blood loss', () => {
@@ -252,7 +305,7 @@ describe('Post-operative flagged issues', () => {
     d.immediatePostopStatus.systolicBp = 80; // urgent
     d.patientDetails.asaGrade = 'III'; // medium
     const flags = detectAdditionalFlags(d);
-    const order = { urgent: 0, high: 1, medium: 2, low: 3 };
+    const order = { critical: 0, high: 1, medium: 2, low: 3 };
     const priorities = flags.map((f) => f.priority);
     expect(priorities).toEqual([...priorities].sort((a, b) => order[a] - order[b]));
   });

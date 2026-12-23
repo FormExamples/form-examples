@@ -1,6 +1,6 @@
 import { detectFlaggedIssues } from './flags.js';
 import { COMPONENTS, albuminuriaCategory, bloodPressureAtTarget, gfrCategory, kdigoRiskZone, selectBpTarget } from './rules.js';
-import { albuminuriaCategoryLabel, gfrCategoryLabel, kdigoRiskZoneLabel, reviewStatusLabel } from './types.js';
+import { albuminuriaCategoryLabel, gfrCategoryLabel, bpTargetText, reviewStatusLabel, zoneText } from './types.js';
 
 // Chronic kidney disease review KDIGO-classification and completeness grader.
 // Pure functions: take an `AssessmentData` object and derive the documentation
@@ -67,7 +67,7 @@ function gradeReviewStatus(componentStatuses) {
 function review(data) {
   const g = gfrCategory(data.renal.egfr);
   const a = albuminuriaCategory(data.albuminuria.acr);
-  const zone = kdigoRiskZone(g, a);
+  const { zone, provisional } = kdigoRiskZone(g, a);
 
   const { target, group } = selectBpTarget(data);
   const atTarget = bloodPressureAtTarget(data, target);
@@ -110,7 +110,10 @@ function review(data) {
     section: 'risk-zone',
     category: 'heat-map',
     description: zone
-      ? `${g} × ${a} → KDIGO ${kdigoRiskZoneLabel(zone)}`
+      ? `${g ?? 'G-stage unknown'} × ${a ?? 'A-stage unknown'} → KDIGO ${zoneText({
+          kdigoRiskZone: zone,
+          kdigoRiskZoneProvisional: provisional
+        })}`
       : 'KDIGO risk zone not determined (eGFR and/or ACR missing)'
   });
 
@@ -119,9 +122,9 @@ function review(data) {
     section: 'bp-target',
     category: 'target-selection',
     description:
-      `Blood-pressure target ${target.systolic}/${target.diastolic} mmHg (${group})` +
+      `Blood-pressure target ${bpTargetText(target)} (${group})` +
       (atTarget === null
-        ? ' — blood pressure not recorded'
+        ? ' — not known whether blood pressure is at target'
         : atTarget
         ? ' — recorded blood pressure at target'
         : ' — recorded blood pressure above target')
@@ -143,6 +146,7 @@ function review(data) {
     gfrCategory: g,
     albuminuriaCategory: a,
     kdigoRiskZone: zone,
+    kdigoRiskZoneProvisional: provisional,
     bloodPressureTarget: target,
     bloodPressureAtTarget: atTarget,
     reviewStatus,

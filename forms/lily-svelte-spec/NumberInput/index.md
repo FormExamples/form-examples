@@ -16,8 +16,6 @@ A headless numeric input that wraps a native `<input type="number">` with an acc
 - Exposes a bindable `value: number | undefined` (defaults to `undefined`, not `0`, so empty fields don't coerce to zero).
 - Forwards `required`, `disabled`, and any other attributes (e.g. `placeholder`) to the `<input>`.
 
-A form reset restores the initial `value` and updates `bind:value`. Supply `defaultValue` to choose a different reset value. Cancelling the reset preserves edits. Clearing the field sets the binding to `undefined`. Zero remains a valid value.
-
 ## When to use it
 
 - Quantity selectors, age inputs, price fields, and any configuration value entered as a number.
@@ -42,7 +40,7 @@ import NumberInput from './NumberInput.svelte';
 ## Props
 
 - `class` (`className`): string, default `""`. CSS class appended to `number-input`.
-- `label`: string, optional with a visible label or `aria-labelledby`. Accessible name via `aria-label`.
+- `label`: string, required. Accessible name via `aria-label`.
 - `value`: `number | undefined`, default `undefined`. Bindable with `bind:value`.
 - `min`: number, optional. Minimum allowed value.
 - `max`: number, optional. Maximum allowed value.

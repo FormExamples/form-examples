@@ -27,7 +27,8 @@ export function hasAnyAbnormalFinding(r: CystoscopyResult): boolean {
     r.bladderStones ||
     r.urethralStricture ||
     r.trabeculation ||
-    r.prostaticEnlargement
+    r.prostaticEnlargement ||
+    (r.tumourSizeMm !== null && r.tumourSizeMm >= 30)
   );
 }
 
@@ -59,7 +60,7 @@ export function resultClassificationLabel(value: string): string {
     case 'inconclusive':
       return 'Inconclusive';
     default:
-      return 'Not graded';
+      return 'Incomplete';
   }
 }
 
@@ -75,7 +76,7 @@ export function abnormalitySeverityLabel(value: string): string {
     case 'major':
       return 'Major';
     default:
-      return 'Not graded';
+      return 'Incomplete';
   }
 }
 
@@ -91,7 +92,7 @@ export function followUpUrgencyLabel(value: string): string {
     case 'critical-alert':
       return 'Critical alert';
     default:
-      return 'Not graded';
+      return 'Incomplete';
   }
 }
 

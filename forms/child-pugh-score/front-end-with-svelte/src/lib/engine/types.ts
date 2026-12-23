@@ -18,8 +18,9 @@ export type AgeBand = '16-39' | '40-59' | '60-74' | '75-plus' | '';
 export type Sex = 'female' | 'male' | 'intersex' | 'unknown' | '';
 export type Ascites = 'none' | 'mild' | 'moderate-severe' | '';
 export type Encephalopathy = 'none' | 'grade-1-2' | 'grade-3-4' | '';
-export type ChildPughClass = 'A' | 'B' | 'C';
-export type SurgicalRisk = 'low' | 'moderate' | 'high';
+/** '' = withheld: not enough answers to rule out a higher class. */
+export type ChildPughClass = '' | 'A' | 'B' | 'C';
+export type SurgicalRisk = '' | 'low' | 'moderate' | 'high';
 export type Priority = 'high' | 'medium' | 'low';
 
 /** A per-parameter point award (1-3), or null when the parameter is unanswered. */
@@ -136,14 +137,18 @@ export interface GradingResult {
   coagulationPoint: ParameterPoint;
   ascitesPoint: ParameterPoint;
   encephalopathyPoint: ParameterPoint;
-  /** 5..15 when complete; a partial sum over the answered parameters otherwise. */
-  childPughScore: number;
+  /** 5..15; null until all five parameters are answered. */
+  childPughScore: number | null;
+  /** The total with every unanswered parameter counted as 1. */
+  minimumScore: number;
   childPughClass: ChildPughClass;
   oneYearSurvival: string;
   twoYearSurvival: string;
   surgicalRisk: SurgicalRisk;
   /** True only once all five parameters are answered. */
   complete: boolean;
+  /** Incomplete, but the answers so far already reach Class B or C. */
+  provisional: boolean;
   firedRules: FiredRule[];
   flaggedIssues: FlaggedIssue[];
   timestamp: string;

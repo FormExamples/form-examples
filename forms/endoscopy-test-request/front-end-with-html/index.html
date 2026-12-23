@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Endoscopy Test Request — clinician referral</title>
-  <meta name="description" content="Clinician-driven GI endoscopy procedure request with four-axis grading: appropriateness (ACR/ASGE), cancer-pathway urgency (NICE NG12/DG56), request completeness, and pre-procedure risk (Glasgow-Blatchford / Rockall / BSG-ESGE), plus safety flags.">
+  <meta name="description" content="Clinician-driven GI endoscopy procedure request with four-axis grading: appropriateness (ACR/ASGE), cancer-pathway urgency (NICE NG12/DG56), request completeness, and pre-procedure risk (local bleeding and comorbidity points / BSG-ESGE), plus safety flags.">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" id="theme-stylesheet" href="css/themes/light.css">
   <script>
@@ -122,6 +122,12 @@
     </div>
   </header>
 
+  <aside class="clinical-use-notice" aria-label="Important notice">
+    <strong>Example only. Not for clinical or official use.</strong>
+    Results have not been validated. Do not use them to make decisions, and do not
+    enter real patient or personal data.
+  </aside>
+
   <main>
     <div class="intro">
       <p>
@@ -200,8 +206,7 @@
     <footer class="page-footer">
       <p>
         Grading is aligned with NICE NG12 suspected-cancer referral, NICE DG56
-        FIT triage, the BSG / ESGE anticoagulation guidance, the
-        Glasgow-Blatchford and pre-endoscopy Rockall bleeding scores, ASA
+        FIT triage, the BSG / ESGE anticoagulation guidance, ASA
         physical-status grading, and the ACR / ASGE Appropriate Use Criteria.
         This screening tool is for clinical decision support; the final triage
         and booking decision remains the responsibility of the vetting

@@ -96,11 +96,14 @@
 
 /**
  * @typedef {Object} GradingResult
- * @property {number[]} itemScores   - ten entries, each 0..3 (reverse-corrected)
- * @property {number} totalScore     - 0..30
- * @property {Band} band
- * @property {number} item10Score    - item 10 reverse-corrected score 0..3
- * @property {boolean} selfHarmFlag  - item10Score > 0 (independent of total)
+ * @property {(number|null)[]} itemScores - ten entries, each 0..3 (reverse-corrected); null when unanswered
+ * @property {number | null} totalScore     - 0..30; null until all ten items are answered
+ * @property {number} minimumScore          - points from the answered items
+ * @property {Band | ''} band               - '' when withheld
+ * @property {boolean} provisional          - an unanswered item could raise the band
+ * @property {number | null} item10Score    - item 10 reverse-corrected score 0..3
+ * @property {boolean | null} selfHarmFlag  - item10Score > 0 (independent of total); null when unanswered
+ * @property {number | null} anxietySubscale - items 3, 4 and 5, 0..9
  * @property {FiredItem[]} firedItems
  * @property {FlaggedIssue[]} flaggedIssues
  * @property {string} timestamp
@@ -152,8 +155,19 @@ function bandLabel(band) {
     case 'lower': return 'Lower likelihood (0-9)';
     case 'possible': return 'Possible depression (10-12)';
     case 'likely': return 'Likely depression (13-30)';
-    default: return '';
+    default: return 'Incomplete';
   }
+}
+
+/** Total for display: "N of 30", "At least N of 30", or "Incomplete". */
+function scoreDisplay(grade) {
+  if (grade.totalScore !== null) return `${grade.totalScore} of 30`;
+  return grade.minimumScore > 0 ? `At least ${grade.minimumScore} of 30` : 'Incomplete';
+}
+
+/** Band for display, marked "At least" while an unanswered item could raise it. */
+function bandDisplay(grade) {
+  return `${grade.provisional ? 'At least: ' : ''}${bandLabel(grade.band)}`;
 }
 
 /** CSS class hint for the band badge (reuses the shared risk palette). */
@@ -232,4 +246,4 @@ function priorityLabel(priority) {
   }
 }
 
-export { emptyAssessment, bandLabel, bandClass, clinicianRoleLabel, careSettingLabel, perinatalStageLabel, ageBandLabel, assistanceNeededLabel, priorityLabel };
+export { emptyAssessment, bandLabel, bandDisplay, scoreDisplay, bandClass, clinicianRoleLabel, careSettingLabel, perinatalStageLabel, ageBandLabel, assistanceNeededLabel, priorityLabel };

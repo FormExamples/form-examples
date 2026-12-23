@@ -9,16 +9,8 @@
 //               'imaging' | 'counts' | 'specimen' | 'equipment'
 //   message   — human-readable description
 //
-// Note: a Sign-In item answered with "yes" (the safe answer) does NOT raise
-// a flag. The "Identity not confirmed" flag fires when item 1 is left
-// unanswered OR has any value other than 'yes'. The other "yes"-only items
-// (anaesthesia check, pulse oximeter) only fire when the item was reviewed
-// and explicitly marked non-compliant via the optional "no" choice — but
-// the SQL CHECK constraint only allows 'yes' or ''. To preserve the spirit
-// of the spec we treat the unanswered state as "not yet confirmed" only
-// for item 1 (identity), and treat the others as informational once
-// signed off. Bottom line: items that are simple yes-or-empty raise no
-// medium/high flag while empty — they're caught by phase completion.
+// The confirmations can only be answered "yes" (or "not-applicable"), so a blank is the
+// only sign that one was missed. They are flagged once their phase has started.
 
 /**
  * Compute the full list of safety flags for a given checklist state.
@@ -26,13 +18,17 @@
  */
 function computeFlags(c) {
   const flags = [];
+  // A phase that was skipped has started if a later one has.
+  const signOutStarted = hasAnySignOutAnswer(c.signOut);
+  const timeOutStarted = signOutStarted || hasAnyTimeOutAnswer(c.timeOut);
+  const signInStarted = timeOutStarted || hasAnySignInAnswer(c.signIn);
 
   // ----- Sign In -----
   const s = c.signIn;
   const cd = c.caseDetails;
 
   // Identity not confirmed — high
-  if (s.identitySiteProcedureConsent !== 'yes') {
+  if (s.identitySiteProcedureConsent !== 'yes' && signInStarted) {
     flags.push({
       id: 'F-IDENTITY-NOT-CONFIRMED',
       priority: 'high',
@@ -46,7 +42,7 @@ function computeFlags(c) {
   // (not bilateral / midline / na). Spec: index.md "Safety flags" row 2.
   const lateralityRequiresMark =
     cd.laterality === 'left' || cd.laterality === 'right';
-  if (s.siteMarked === '' && lateralityRequiresMark) {
+  if (s.siteMarked === '' && lateralityRequiresMark && signInStarted) {
     flags.push({
       id: 'F-SITE-NOT-MARKED',
       priority: 'high',
@@ -57,7 +53,7 @@ function computeFlags(c) {
   }
 
   // Anaesthesia machine and medication check incomplete — high
-  if (s.anaesthesiaCheckComplete === '' && hasAnySignInAnswer(s)) {
+  if (s.anaesthesiaCheckComplete !== 'yes' && signInStarted) {
     flags.push({
       id: 'F-ANAESTHESIA-CHECK-INCOMPLETE',
       priority: 'high',
@@ -68,7 +64,7 @@ function computeFlags(c) {
   }
 
   // Pulse oximeter not functioning — high
-  if (s.pulseOximeterOnPatient === '' && hasAnySignInAnswer(s)) {
+  if (s.pulseOximeterOnPatient !== 'yes' && signInStarted) {
     flags.push({
       id: 'F-PULSE-OXIMETER-NOT-FUNCTIONING',
       priority: 'high',
@@ -78,12 +74,12 @@ function computeFlags(c) {
     });
   }
 
-  // Known allergy flagged — medium
+  // Known allergy flagged — high
   if (s.knownAllergy === 'yes') {
     const detail = (s.knownAllergyDetail || '').trim();
     flags.push({
       id: 'F-KNOWN-ALLERGY',
-      priority: 'medium',
+      priority: 'high',
       category: 'allergy',
       message:
         'Patient has a known allergy' +
@@ -118,14 +114,10 @@ function computeFlags(c) {
   const t = c.timeOut;
 
   // Antibiotic prophylaxis missed — high
-  // Trigger: explicitly missed (we model this as the value being '' after
-  // other Time Out items have been completed AND 'not-applicable' was not
-  // selected). The SQL CHECK allows yes/not-applicable/''. There is no
-  // explicit 'no'; we follow the spec literally: flag when the value is
-  // neither 'yes' nor 'not-applicable' after Time Out has started.
   if (
-    t.antibioticProphylaxisWithin60Min === '' &&
-    hasAnyTimeOutAnswer(t)
+    t.antibioticProphylaxisWithin60Min !== 'yes' &&
+    t.antibioticProphylaxisWithin60Min !== 'not-applicable' &&
+    timeOutStarted
   ) {
     flags.push({
       id: 'F-ANTIBIOTIC-PROPHYLAXIS-MISSED',
@@ -137,7 +129,7 @@ function computeFlags(c) {
   }
 
   // Sterility not confirmed — high
-  if (t.nursingSterilityConfirmed === '' && hasAnyTimeOutAnswer(t)) {
+  if (t.nursingSterilityConfirmed !== 'yes' && timeOutStarted) {
     flags.push({
       id: 'F-STERILITY-NOT-CONFIRMED',
       priority: 'high',
@@ -148,7 +140,11 @@ function computeFlags(c) {
   }
 
   // Imaging missing — medium
-  if (t.essentialImagingDisplayed === '' && hasAnyTimeOutAnswer(t)) {
+  if (
+    t.essentialImagingDisplayed !== 'yes' &&
+    t.essentialImagingDisplayed !== 'not-applicable' &&
+    timeOutStarted
+  ) {
     flags.push({
       id: 'F-IMAGING-MISSING',
       priority: 'medium',
@@ -210,7 +206,8 @@ function hasAnySignInAnswer(s) {
     s.pulseOximeterOnPatient !== '' ||
     s.knownAllergy !== '' ||
     s.difficultAirwayAspirationRisk !== '' ||
-    s.bloodLossRisk !== ''
+    s.bloodLossRisk !== '' ||
+    s.completedAt !== ''
   );
 }
 
@@ -219,13 +216,25 @@ function hasAnyTimeOutAnswer(t) {
     t.teamIntroductionsConfirmed !== '' ||
     t.patientProcedureIncisionConfirmed !== '' ||
     t.antibioticProphylaxisWithin60Min !== '' ||
-    (t.surgeonCriticalSteps && t.surgeonCriticalSteps.trim() !== '') ||
+    t.surgeonCriticalSteps.trim() !== '' ||
     t.surgeonCaseDurationMinutes !== null ||
     t.surgeonAnticipatedBloodLossMl !== null ||
-    (t.anaesthetistPatientConcerns && t.anaesthetistPatientConcerns.trim() !== '') ||
+    t.anaesthetistPatientConcerns.trim() !== '' ||
     t.nursingSterilityConfirmed !== '' ||
-    (t.nursingEquipmentConcerns && t.nursingEquipmentConcerns.trim() !== '') ||
-    t.essentialImagingDisplayed !== ''
+    t.nursingEquipmentConcerns.trim() !== '' ||
+    t.essentialImagingDisplayed !== '' ||
+    t.completedAt !== ''
+  );
+}
+
+function hasAnySignOutAnswer(o) {
+  return (
+    o.procedureNameConfirmed !== '' ||
+    o.countsConfirmed !== '' ||
+    o.specimensLabelled !== '' ||
+    o.equipmentProblems.trim() !== '' ||
+    o.recoveryConcerns.trim() !== '' ||
+    o.completedAt !== ''
   );
 }
 

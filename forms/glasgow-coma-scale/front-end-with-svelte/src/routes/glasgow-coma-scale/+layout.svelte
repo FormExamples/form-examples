@@ -87,5 +87,14 @@
     </div>
   </nav>
 
+  <aside
+    aria-label="Important notice"
+    class="border-b-4 border-warning bg-base-100 px-4 py-2 text-center text-sm text-base-content"
+  >
+    <strong>Example only. Not for clinical or official use.</strong>
+    Results have not been validated. Do not use them to make decisions, and do not enter real patient
+    or personal data.
+  </aside>
+
   {@render children()}
 </div>

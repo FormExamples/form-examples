@@ -88,6 +88,7 @@ function referralClass(label) {
 }
 
 function aq10InRange(score, range) {
+  if (score === null) return false;
   switch (range) {
     case '0-3':  return score >= 0 && score <= 3;
     case '4-5':  return score >= 4 && score <= 5;
@@ -239,7 +240,7 @@ function renderTableBody() {
     tr.innerHTML = `
       <td>${esc(row.nhsNumber)}</td>
       <td>${esc(row.patientName)}</td>
-      <td><span class="aq10-score">${esc(row.aq10Score)}/10</span></td>
+      <td><span class="aq10-score">${row.aq10Score === null ? 'Incomplete' : `${esc(row.aq10Score)}/10`}</span></td>
       <td><span class="outcome-badge ${outcomeClass(row.screeningOutcome)}">${esc(row.screeningOutcome)}</span></td>
       <td><span class="age-badge">${esc(row.ageGroup)}</span></td>
       <td><span class="referral-badge ${referralClass(row.referralStatus)}">${esc(row.referralStatus)}</span></td>

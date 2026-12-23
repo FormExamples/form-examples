@@ -56,8 +56,8 @@ const sampleQuestionnaires = [
     parqPlusClearance: 'cleared',
     auditCScore: null,
     auditCBand: '',
-    riskBand: 'low',
-    recommendation: 'clear-to-proceed',
+    riskBand: '',
+    recommendation: '',
     assessor: 'R Singh (occupational health nurse)',
     flags: []
   },

@@ -7,10 +7,10 @@ package form_examples.alcohol_use_disorders_identification_test_consumption;
 
 enum AuditCGradeRuleItemEnum {
   ITEM_UNSPECIFIED = 0;
-  ITEM_FREQUENCY = 1;  // frequency
-  ITEM_QUANTITY = 2;  // quantity
-  ITEM_BINGE_FREQUENCY = 3;  // binge-frequency
-  ITEM_BAND = 4;  // band
+  ITEM_FREQUENCY_OF_DRINKING = 1;  // frequency-of-drinking
+  ITEM_TYPICAL_QUANTITY = 2;  // typical-quantity
+  ITEM_HEAVY_EPISODE_FREQUENCY = 3;  // heavy-episode-frequency
+  ITEM_TOTAL = 4;  // total
 }
 
 message AuditCGradeRule {
@@ -20,7 +20,7 @@ message AuditCGradeRule {
   string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
   string audit_c_grade_id = 5;  // UUID — uuid
   string rule_id = 6;  // VARCHAR(40) — max 40 chars
-  AuditCGradeRuleItemEnum item = 7;  // VARCHAR(20)
+  AuditCGradeRuleItemEnum item = 7;  // VARCHAR(30)
   int32 points = 8;  // INT
   string category = 9;  // VARCHAR(50) — max 50 chars
   string description = 10;  // VARCHAR(500) — max 500 chars

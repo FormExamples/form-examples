@@ -80,6 +80,8 @@ function acceptRoutine(): NuclearMedicineRequest {
     requestedByDate: '2026-06-15',
     setting: 'outpatient'
   };
+  d.safety.screenComplete = true;
+  d.safety.egfr = 85;
   return d;
 }
 
@@ -128,6 +130,7 @@ function rejectPregnancy(): NuclearMedicineRequest {
     requestedByDate: '2026-06-01',
     setting: 'outpatient'
   };
+  d.safety.screenComplete = true;
   return d;
 }
 
@@ -177,6 +180,8 @@ function redirectBreastfeeding(): NuclearMedicineRequest {
     requestedByDate: '2026-06-05',
     setting: 'outpatient'
   };
+  d.safety.screenComplete = true;
+  d.safety.egfr = 105;
   return d;
 }
 
@@ -227,6 +232,8 @@ function emergencyPulmonaryEmbolism(): NuclearMedicineRequest {
     requestedByDate: '2026-05-06',
     setting: 'emergency'
   };
+  d.safety.screenComplete = true;
+  d.safety.egfr = 72;
   return d;
 }
 

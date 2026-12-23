@@ -23,7 +23,7 @@ export function detectAdditionalFlags(data: AssessmentData): AdditionalFlag[] {
       category: 'Mental Health',
       message:
         'Anxiety or depression with suicidal thoughts or impairment reported - urgent professional review required before DVLA decision.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 

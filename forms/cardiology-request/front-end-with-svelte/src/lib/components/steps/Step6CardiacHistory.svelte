@@ -15,25 +15,27 @@
       <label>
         <CheckboxInput
           label="Known coronary artery disease"
-          bind:checked={d.knownCoronaryArteryDisease}
+          bind:checked={d.history.knownCoronaryArteryDisease}
         /> Known coronary artery disease
       </label>
       <label>
-        <CheckboxInput label="Previous myocardial infarction" bind:checked={d.previousMi} /> Previous
+        <CheckboxInput label="Previous myocardial infarction" bind:checked={d.history.previousMi} /> Previous
         myocardial infarction
       </label>
       <label>
-        <CheckboxInput label="Established heart failure" bind:checked={d.heartFailure} /> Established
+        <CheckboxInput label="Established heart failure" bind:checked={d.history.heartFailure} /> Established
         heart failure
       </label>
       <label>
-        <CheckboxInput label="Valve disease" bind:checked={d.valveDisease} /> Valve disease
+        <CheckboxInput label="Valve disease" bind:checked={d.history.valveDisease} /> Valve disease
       </label>
-      <label><CheckboxInput label="Arrhythmia" bind:checked={d.arrhythmia} /> Arrhythmia</label>
       <label>
-        <CheckboxInput label="Hypertension" bind:checked={d.hypertension} /> Hypertension
+        <CheckboxInput label="Arrhythmia" bind:checked={d.history.arrhythmia} /> Arrhythmia
       </label>
-      <label><CheckboxInput label="Diabetes" bind:checked={d.diabetes} /> Diabetes</label>
+      <label>
+        <CheckboxInput label="Hypertension" bind:checked={d.history.hypertension} /> Hypertension
+      </label>
+      <label><CheckboxInput label="Diabetes" bind:checked={d.history.diabetes} /> Diabetes</label>
     </CheckboxGroup>
   </Field>
 
@@ -43,7 +45,7 @@
       label="Current medications"
       rows={3}
       placeholder="Current cardiac and other relevant medications…"
-      bind:value={d.currentMedications}
+      bind:value={d.history.currentMedications}
     />
   </Field>
 </Fieldset>

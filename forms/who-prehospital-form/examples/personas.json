@@ -900,43 +900,43 @@
             "id": "FLAG-MASS-CASUALTY",
             "category": "Scene",
             "message": "Mass casualty incident — alert receiving facility and incident command.",
-            "priority": "urgent"
+            "priority": "critical"
           },
           {
             "id": "FLAG-AVPU-U",
             "category": "Neurological",
             "message": "Patient is unresponsive (AVPU = U) — secure airway, escalate care.",
-            "priority": "urgent"
+            "priority": "critical"
           },
           {
             "id": "FLAG-SPO2-CRIT",
             "category": "Breathing",
             "message": "SpO2 82% is critically low (< 90%).",
-            "priority": "urgent"
+            "priority": "critical"
           },
           {
             "id": "FLAG-VIT-RR",
             "category": "Vital signs",
             "message": "Respiratory rate 4/min is outside the safe range (8–30).",
-            "priority": "urgent"
+            "priority": "critical"
           },
           {
             "id": "FLAG-GLUC-LOW",
             "category": "Metabolic",
             "message": "Blood glucose 2 mmol/L indicates hypoglycaemia (< 3.5).",
-            "priority": "urgent"
+            "priority": "critical"
           },
           {
             "id": "FLAG-BLEEDING-NOCTL",
             "category": "Circulation",
             "message": "Heavy / active bleeding with no haemorrhage control recorded — apply pressure / tourniquet immediately.",
-            "priority": "urgent"
+            "priority": "critical"
           },
           {
             "id": "FLAG-PREG-HIGH-RISK",
             "category": "Obstetric",
             "message": "Pregnant with high-risk findings — alert obstetric and emergency teams immediately.",
-            "priority": "urgent"
+            "priority": "critical"
           },
           {
             "id": "FLAG-VIT-HR",

@@ -358,11 +358,11 @@ CREATE TABLE predicting_risk_of_cardiovascular_disease_events.grade (
     -- 1:1 relationship with assessment
     assessment_id               UUID NOT NULL UNIQUE REFERENCES predicting_risk_of_cardiovascular_disease_events.assessment(id) ON DELETE CASCADE,
     -- Risk category determined by 10-year risk percentage
-    risk_category               TEXT NOT NULL
-                                CHECK (risk_category IN ('draft', 'low', 'borderline', 'intermediate', 'high')),
+    risk_category               TEXT NOT NULL DEFAULT ''
+                                CHECK (risk_category IN ('low', 'borderline', 'intermediate', 'high', '')),
     -- Computed risk estimates
-    ten_year_risk_percent       NUMERIC(4,1) NOT NULL CHECK (ten_year_risk_percent >= 0 AND ten_year_risk_percent <= 95),
-    thirty_year_risk_percent    NUMERIC(4,1) NOT NULL CHECK (thirty_year_risk_percent >= 0 AND thirty_year_risk_percent <= 95),
+    ten_year_risk_percent       NUMERIC(4,1) CHECK (ten_year_risk_percent >= 0 AND ten_year_risk_percent <= 95),
+    thirty_year_risk_percent    NUMERIC(4,1) CHECK (thirty_year_risk_percent >= 0 AND thirty_year_risk_percent <= 95),
     -- Clinician override: when clinical judgement differs from computed category
     risk_category_override      TEXT CHECK (risk_category_override IS NULL OR risk_category_override IN ('low', 'borderline', 'intermediate', 'high')),
     override_reason             TEXT NOT NULL DEFAULT ''
@@ -381,11 +381,11 @@ COMMENT ON TABLE predicting_risk_of_cardiovascular_disease_events.grade IS
 COMMENT ON COLUMN predicting_risk_of_cardiovascular_disease_events.grade.assessment_id IS
     'FK to assessment (UNIQUE = 1:1 relationship).';
 COMMENT ON COLUMN predicting_risk_of_cardiovascular_disease_events.grade.risk_category IS
-    'Computed risk category: draft (insufficient data), low (<5%), borderline (5-7.4%), intermediate (7.5-19.9%), high (>=20%).';
+    'Computed risk category: low (<5%), borderline (5-7.4%), intermediate (7.5-19.9%), or high (>=20%). Empty while an answer it needs is missing.';
 COMMENT ON COLUMN predicting_risk_of_cardiovascular_disease_events.grade.ten_year_risk_percent IS
-    'Estimated 10-year CVD risk percentage (0.0-95.0).';
+    'Estimated 10-year CVD risk percentage (0.0-95.0). Null while an answer it needs is missing.';
 COMMENT ON COLUMN predicting_risk_of_cardiovascular_disease_events.grade.thirty_year_risk_percent IS
-    'Estimated 30-year CVD risk percentage (0.0-95.0). Calculated as 10-year risk * 2.5, capped at 95%.';
+    'Estimated 30-year CVD risk percentage (0.0-95.0). Calculated as 10-year risk * 2.5, capped at 95%. Null while an answer it needs is missing.';
 COMMENT ON COLUMN predicting_risk_of_cardiovascular_disease_events.grade.risk_category_override IS
     'Clinician-assigned risk category override. NULL means no override.';
 COMMENT ON COLUMN predicting_risk_of_cardiovascular_disease_events.grade.override_reason IS

@@ -46,7 +46,8 @@ A **critical finding** — ST-segment elevation (STEMI), ventricular tachycardia
 complete heart block, or markedly prolonged QTc (≥ 500 ms) — **auto-escalates**
 Axis D to *critical-alert* and raises the `critical-result-alert` flag
 regardless of the other axes, implying an urgent same-hour communication. Choose
-the least-urgent band only when no rule fires.
+the least-urgent band only when no rule fires
+and the report is complete ([rule](spec/index.md)).
 
 ## Conventions
 

@@ -596,4 +596,117 @@ const dsgRules = [
   }
 ];
 
-export { dsgRules };
+/**
+ * The answers eligibility depends on, by section: each question a deferral rule
+ * reads. Height, planned donation, consent to contact, travel details, and
+ * blood pressure, pulse and temperature (checked when recorded) are not needed.
+ */
+const SCREENING_ANSWERS = [
+  {
+    section: 'donorDemographics',
+    label: 'Donor Demographics',
+    fields: ['dateOfBirth', 'sex', 'weight', 'donorType']
+  },
+  {
+    section: 'generalHealth',
+    label: 'General Health',
+    fields: ['feelingWellToday', 'adequateSleep', 'adequateMealAndFluids', 'feelingFaintOrUnwell']
+  },
+  {
+    section: 'medicalHistory',
+    label: 'Medical History',
+    fields: [
+      'heartOrCirculatoryDisease',
+      'cancer',
+      'bleedingOrClottingDisorder',
+      'diabetesOnInsulin',
+      'epilepsyOrSeizures',
+      'hivPositive',
+      'hepatitisBOrC',
+      'htlv',
+      'cjdFamilyHistory',
+      'receivedPituitaryHormone',
+      'receivedDuraMaterGraft'
+    ]
+  },
+  {
+    section: 'recentIllness',
+    label: 'Recent Illness',
+    fields: [
+      'feverPastTwoWeeks',
+      'infectionPastTwoWeeks',
+      'antibioticsPastSevenDays',
+      'dentalWorkPastWeek',
+      'surgeryPastSixMonths',
+      'covidPositivePastTwentyEightDays',
+      'vaccinationPastFourWeeks'
+    ]
+  },
+  {
+    section: 'travelHistory',
+    label: 'Travel History',
+    fields: [
+      'malariaAreaPastTwelveMonths',
+      'westNileVirusAreaPastTwentyEightDays',
+      'ukResidence1980To1996Over12Months',
+      'bloodTransfusionInUk'
+    ]
+  },
+  {
+    section: 'lifestyleRisk',
+    label: 'Lifestyle Risk',
+    fields: [
+      'ivDrugUseEver',
+      'sexWithIvDrugUser',
+      'sexInExchangePastTwelveMonths',
+      'sexWithNewPartnerPastThreeMonths',
+      'multipleSexualPartnersPastThreeMonths',
+      'tattooOrPiercingPastFourMonths',
+      'acupuncturePastFourMonths',
+      'bodyOrEarPiercingPastFourMonths',
+      'incarceratedPastTwelveMonths'
+    ]
+  },
+  {
+    section: 'pregnancyTransfusion',
+    label: 'Pregnancy & Transfusion',
+    fields: [
+      'currentlyPregnant',
+      'pregnancyPastSixMonths',
+      'breastfeeding',
+      'receivedTransfusionEver',
+      'receivedTransplantEver'
+    ]
+  },
+  { section: 'vitalSigns', label: 'Vital Signs', fields: ['hemoglobin'] },
+  {
+    section: 'informedConsent',
+    label: 'Informed Consent',
+    fields: ['understoodInformation', 'consentToDonate', 'consentToTesting']
+  }
+];
+
+const PREGNANCY_FIELDS = ['currentlyPregnant', 'pregnancyPastSixMonths', 'breastfeeding'];
+
+/** Sections with unanswered screening questions, each with its count: "Medical History (3)". */
+function missingScreeningAnswers(d) {
+  const missing = [];
+  for (const { section, label, fields } of SCREENING_ANSWERS) {
+    const answers = d[section];
+    const count = fields.filter((field) => {
+      if (d.donorDemographics.sex === 'male' && PREGNANCY_FIELDS.includes(field)) return false;
+      return answers[field] === '' || answers[field] === null || answers[field] === undefined;
+    }).length;
+    // Only a regular donor's last donation is recent enough to matter.
+    const interval =
+      section === 'donorDemographics' &&
+      d.donorDemographics.donorType === 'regular' &&
+      !d.donorDemographics.lastDonationDate
+        ? 1
+        : 0;
+    if (count + interval > 0) missing.push(`${label} (${count + interval})`);
+  }
+  return missing;
+}
+
+export { dsgRules, missingScreeningAnswers };

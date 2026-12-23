@@ -17,5 +17,5 @@
   "effectiveDateTime": "2026-04-09T10:00:00+00:00",
   "date": "2026-04-09T10:00:00+00:00",
   "description": "Diabetes Eye Screening grading result",
-  "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Worst Retinopathy: R0; Worst Maculopathy: M0; Any Ungradable: yes; Outcome: refer-hes-urgent; Referral: none; Recall Interval Months: 1; Status: complete"
+  "summary": "Worst Retinopathy: R0; Worst Maculopathy: M0; Any Ungradable: yes; Outcome: refer-hes-urgent; Referral: none; Recall Interval Months: 1; Status: complete"
 }

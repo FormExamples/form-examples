@@ -5,12 +5,12 @@ CREATE TABLE ergonomic_assessment.grade (
     deleted_at TIMESTAMPTZ DEFAULT NULL,
     assessment_id           UUID NOT NULL UNIQUE REFERENCES ergonomic_assessment.assessment(id) ON DELETE CASCADE,
     -- Computed REBA score (1-15)
-    reba_score              INTEGER NOT NULL CHECK (reba_score >= 1 AND reba_score <= 15),
+    reba_score              INTEGER CHECK (reba_score >= 1 AND reba_score <= 15),
     -- Risk level derived from REBA score
-    risk_level              TEXT NOT NULL
+    risk_level              TEXT NOT NULL DEFAULT ''
                             CHECK (risk_level IN (
-                                'Negligible risk', 'Low risk', 'Medium risk',
-                                'High risk', 'Very high risk'
+                                'Negligible risk', 'Low risk', 'Medium risk', 'High risk',
+                                'Very high risk', ''
                             )),
     -- Optional clinician override
     reba_score_override     INTEGER CHECK (reba_score_override IS NULL OR (reba_score_override >= 1 AND reba_score_override <= 15)),
@@ -30,9 +30,9 @@ CREATE TRIGGER trigger_grade_updated_at
 COMMENT ON TABLE ergonomic_assessment.grade IS
     'Computed REBA grading result for an assessment. Includes optional clinician override.';
 COMMENT ON COLUMN ergonomic_assessment.grade.reba_score IS
-    'Computed REBA score (1-15), sum of fired rule scores clamped to range.';
+    'Computed REBA score (1-15) from REBA tables A, B and C. Null while an answer it needs is missing.';
 COMMENT ON COLUMN ergonomic_assessment.grade.risk_level IS
-    'Risk level derived from REBA score: Negligible, Low, Medium, High, or Very high risk.';
+    'Risk level derived from REBA score: Negligible, Low, Medium, High, or Very high risk. Empty while an answer it needs is missing.';
 COMMENT ON COLUMN ergonomic_assessment.grade.reba_score_override IS
     'Clinician override of the computed REBA score. NULL if no override.';
 COMMENT ON COLUMN ergonomic_assessment.grade.override_reason IS

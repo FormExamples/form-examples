@@ -37,19 +37,16 @@ table. The 57 items are sourced verbatim from [`seed.md`](./seed.md).
   ```ts
   calculateMaturity(data: AgileChecklist): {
     answeredCount: number;            // 0..57
-    teamsPercent: number | null;      // 0..100, null if section unanswered
-    stakeholdersPercent: number | null;
-    practicesPercent: number | null;
-    overallPercent: number | null;    // unweighted mean of the three sections
+    teams: SectionScore;              // counts, percent, band, provisional
+    stakeholders: SectionScore;
+    practices: SectionScore;
+    overallPercent: number | null;    // mean of the three sections, null if withheld
     maturity: 'optimising' | 'mature' | 'developing' | 'initial'
-            | 'ad-hoc' | 'insufficient-data';
-    sectionBands: {
-      teams: 'high' | 'mid' | 'low' | 'unanswered';
-      stakeholders: 'high' | 'mid' | 'low' | 'unanswered';
-      practices: 'high' | 'mid' | 'low' | 'unanswered';
-    };
+            | 'ad-hoc' | 'insufficient-data';   // the last is shown as "Incomplete"
+    provisional: boolean;             // maturity is an upper limit only
+    missingItems: string[];           // ids of the blank items
     firedRules: FiredRule[];
-    additionalFlags: AdditionalFlag[];
+    additionalFlags: AdditionalFlag[];  // high priority first
   }
   ```
 - **Algorithm:** per-section percentage of `yes` answers over
@@ -58,7 +55,8 @@ table. The 57 items are sourced verbatim from [`seed.md`](./seed.md).
   composite. Thresholds in `index.md`.
 - **Engine files:** `types.ts`, `factory.ts`, `items.ts` (the 57 items
   with section, ordinal, slug, text), `maturity-rules.ts`,
-  `flagged-issues.ts`, `composite-grader.ts`.
+  `flagged-issues.ts`, `composite-grader.ts`, `utils.ts`. The modules of the same
+  name in `front-end-with-html/js/` must give the same results.
 - **Tests:** `composite-grader.test.ts`, `maturity-rules.test.ts`.
 
 ## Conventions

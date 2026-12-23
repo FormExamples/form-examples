@@ -38,6 +38,7 @@ CREATE TABLE ct_scan_test_request.ct_scan_test_request (
     metformin BOOLEAN NOT NULL DEFAULT FALSE,
     diabetes BOOLEAN NOT NULL DEFAULT FALSE,
     renal_impairment BOOLEAN NOT NULL DEFAULT FALSE,
+    screen_complete BOOLEAN NOT NULL DEFAULT FALSE,
     weight_kg NUMERIC(5,1)
         CHECK (weight_kg IS NULL OR weight_kg BETWEEN 0 AND 500),
     relevant_previous_imaging VARCHAR(1000) NOT NULL DEFAULT '',
@@ -108,6 +109,8 @@ COMMENT ON COLUMN ct_scan_test_request.ct_scan_test_request.diabetes IS
     'Whether the patient has diabetes.';
 COMMENT ON COLUMN ct_scan_test_request.ct_scan_test_request.renal_impairment IS
     'Whether the patient has known renal impairment.';
+COMMENT ON COLUMN ct_scan_test_request.ct_scan_test_request.screen_complete IS
+    'Every question behind the contrast-safety band was asked; unticked ones do not apply.';
 COMMENT ON COLUMN ct_scan_test_request.ct_scan_test_request.weight_kg IS
     'Patient weight in kilograms, affecting dose and scanner table limits.';
 COMMENT ON COLUMN ct_scan_test_request.ct_scan_test_request.relevant_previous_imaging IS

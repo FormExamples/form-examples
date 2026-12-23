@@ -22,7 +22,22 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
   - Step 2: Unplanned weight loss in past 3-6 months (0 = <5%, 1 = 5-10%, 2 = >10%)
   - Step 3: Acute disease effect score (0 = none, 2 = acutely ill with no nutritional intake >5 days)
 - **Total score**: 0 = low risk, 1 = medium risk, >=2 = high risk
-- **Severity levels**: low (well-nourished), moderate (at risk), high (malnourished), critical (severe malnutrition with complications)
+- **Severity levels**: low (well-nourished), moderate (at risk), high (malnourished), critical (severe malnutrition with complications). This form's own addition to MUST
+
+Source: BAPEN, *Malnutrition Universal Screening Tool* and its Explanatory Booklet
+(<https://www.bapen.org.uk/screening-and-must/must>). A BMI of exactly 20 scores 1.
+
+The BMI and weight-loss categories follow the measurements as they are typed or corrected,
+until the clinician chooses a different category.
+
+While a MUST step is unanswered:
+
+- `mustScore` is `null`; `partialScore` holds the points so far.
+- Low risk is withheld (`''`, shown "Incomplete"). Medium is shown as "At least …"
+  (`provisional`). High risk is final.
+- The severity is withheld with a low risk; moderate and high are shown as "At least …"
+  (`severityProvisional`), because the acute disease step can make it critical.
+- `FLAG-INCOMPLETE-001` (medium) names the missing steps. Other flags do not wait.
 
 ## 4. Inputs and outputs
 

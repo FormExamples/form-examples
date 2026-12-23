@@ -101,4 +101,16 @@
       <p>Correct coagulopathy / thrombocytopenia and discuss with haematology before LP.</p>
     </Alert>
   {/if}
+
+  <Field label="Questions asked">
+    <CheckboxGroup label="Questions asked">
+      <label>
+        <CheckboxInput
+          label="All neurological and bleeding safety questions asked: anything not ticked does not apply"
+          bind:checked={d.screenComplete}
+        />
+        All neurological and bleeding safety questions asked: anything not ticked does not apply
+      </label>
+    </CheckboxGroup>
+  </Field>
 </Fieldset>

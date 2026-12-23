@@ -2,7 +2,7 @@ import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 import {
   goldGradeLabel,
-  abeGroupLabel,
+  abeGroupDisplay,
   reviewStatusLabel,
   axisLabel,
   priorityLabel,
@@ -36,7 +36,7 @@ export function buildPdfDocument(
     }),
     content: [
       {
-        text: `${goldGradeLabel(result.goldGrade)} · ${abeGroupLabel(result.abeGroup)}`,
+        text: `${goldGradeLabel(result.goldGrade)} · ${abeGroupDisplay(result)}`,
         fontSize: 16,
         bold: true,
         alignment: 'center',
@@ -109,7 +109,7 @@ export function buildPdfDocument(
             ],
             [
               { text: 'ABE assessment group', fontSize: 9 },
-              { text: abeGroupLabel(result.abeGroup), fontSize: 9 }
+              { text: abeGroupDisplay(result), fontSize: 9 }
             ],
             [
               { text: 'Review completeness', fontSize: 9 },

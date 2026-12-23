@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { calculateConcern, classifyConcernScore } from './fertility-grader';
 import { detectAdditionalFlags } from './flagged-issues';
-import { fertilityRules } from './rules';
+import { fertilityRules, missingConcernAnswers } from './rules';
 import type { AssessmentData } from './types';
 
 /** A young couple with normal investigations: should score zero and raise no flags. */
@@ -147,6 +147,44 @@ describe('Fertility Grading Engine', () => {
     expect(result.firedRules).toHaveLength(0);
   });
 
+  it('withholds low concern and the score while a needed answer is missing', () => {
+    const data = createHealthyPatient();
+    data.medicalSurgicalHistory.endometriosis = '';
+    const result = calculateConcern(data);
+    expect(result.concernLevel).toBe('');
+    expect(result.concernScore).toBeNull();
+    expect(result.minimumScore).toBe(0);
+    expect(result.additionalFlags.map((f) => f.message)).toContain(
+      'Assessment incomplete - not answered: endometriosis'
+    );
+  });
+
+  it('needs tests only once investigation is due', () => {
+    const data = createHealthyPatient();
+    data.partnerSemen.semenAnalysisDone = 'no';
+    data.hormoneProfile.amh = null;
+    data.hormoneProfile.fsh = null;
+    data.investigations.antralFollicleCount = null;
+    data.reproductiveHistory.durationTryingMonths = 11;
+    expect(missingConcernAnswers(data)).toEqual([]);
+    data.reproductiveHistory.durationTryingMonths = 12;
+    expect(missingConcernAnswers(data)).toEqual([
+      'semen analysis',
+      'an ovarian reserve test (AMH, FSH or antral follicle count)'
+    ]);
+  });
+
+  it('uses the NICE CG156 low-response limits: AMH 5.4 pmol/L and 4 follicles', () => {
+    const fired = (amh: number, afc: number) => {
+      const data = createHealthyPatient();
+      data.hormoneProfile.amh = amh;
+      data.investigations.antralFollicleCount = afc;
+      return calculateConcern(data).firedRules.map((r) => r.id);
+    };
+    expect(fired(5.4, 4)).toEqual(['FERT-OR-001', 'FERT-OR-004']);
+    expect(fired(5.5, 5)).toEqual(['FERT-OR-002']);
+  });
+
   it('returns moderate concern for irregular cycles plus PCOS', () => {
     const data = createHealthyPatient();
     data.menstrualCycle.cycleRegularity = 'irregular'; // +2
@@ -190,7 +228,7 @@ describe('Fertility Flagged Issues Detection', () => {
     const data = createHealthyPatient();
     data.demographics.patientDateOfBirth = '1983-01-01';
     const flags = detectAdditionalFlags(data);
-    expect(flags.some((f) => f.id === 'FLAG-AGE-001' && f.priority === 'urgent')).toBe(true);
+    expect(flags.some((f) => f.id === 'FLAG-AGE-001' && f.priority === 'critical')).toBe(true);
   });
 
   it('flags missing semen analysis when not yet completed', () => {
@@ -212,7 +250,7 @@ describe('Fertility Flagged Issues Detection', () => {
     data.demographics.patientDateOfBirth = '1983-01-01'; // urgent
     data.medicationsSupplements.folicAcid = 'no'; // low
     const flags = detectAdditionalFlags(data);
-    const order = { urgent: 0, high: 1, medium: 2, low: 3 };
+    const order = { critical: 0, high: 1, medium: 2, low: 3 };
     const priorities = flags.map((f) => order[f.priority]);
     const sorted = [...priorities].sort((a, b) => a - b);
     expect(priorities).toEqual(sorted);

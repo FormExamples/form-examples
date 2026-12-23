@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { calculateDMFT } from './dmft-grader';
+import { dmftCategoryText, dmftScoreText } from './utils';
 import { detectAdditionalFlags } from './flagged-issues';
 import { dmftRules } from './dmft-rules';
 import type { AssessmentData } from './types';
@@ -144,6 +145,43 @@ describe('DMFT Grading Engine', () => {
     const result = calculateDMFT(data);
     expect(result.dmftScore).toBe(25);
     expect(result.dmftCategory).toBe('very-high');
+  });
+
+  it('gives no total and no group while the counts are blank', () => {
+    const data = createHealthyPatient();
+    data.dmftAssessment.decayedTeeth = null;
+    data.dmftAssessment.missingTeeth = null;
+    data.dmftAssessment.filledTeeth = null;
+    const result = calculateDMFT(data);
+    expect(result.dmftScore).toBeNull();
+    expect(result.dmftCategory).toBe('');
+    expect(result.firedRules).toHaveLength(0);
+    expect(dmftScoreText(result)).toBe('No total');
+    expect(dmftCategoryText(result.dmftCategory, result.provisional)).toBe('Incomplete');
+    expect(detectAdditionalFlags(data).map((f) => f.id)).toEqual(['FLAG-INCOMPLETE-001']);
+  });
+
+  it('withholds a low group, and shows a higher one as provisional, while a count is blank', () => {
+    const data = createHealthyPatient();
+    data.dmftAssessment.missingTeeth = null;
+    data.dmftAssessment.decayedTeeth = 3;
+    expect(calculateDMFT(data).dmftCategory).toBe('');
+    data.dmftAssessment.decayedTeeth = 11;
+    const result = calculateDMFT(data);
+    expect(result.dmftScore).toBeNull();
+    expect(result.dmftCategory).toBe('moderate');
+    expect(result.provisional).toBe(true);
+    expect(dmftScoreText(result)).toBe('At least 11');
+  });
+
+  it('gives no total for more teeth than are counted', () => {
+    const data = createHealthyPatient();
+    data.dmftAssessment.decayedTeeth = 20;
+    data.dmftAssessment.filledTeeth = 9;
+    const result = calculateDMFT(data);
+    expect(result.dmftScore).toBeNull();
+    expect(result.dmftCategory).toBe('');
+    expect(detectAdditionalFlags(data).map((f) => f.id)).toContain('FLAG-DMFT-RANGE-001');
   });
 
   it('fires periodontal rules when gum bleeding and mobility present', () => {

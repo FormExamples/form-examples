@@ -1,5 +1,5 @@
 import { calculateErrorGrade } from './error-grader.js';
-import { emptyAssessment, errorTypeLabel, nccMerpLabel, riskLevelClass, riskLevelLabel, whoSeverityLabel } from './types.js';
+import { emptyAssessment, errorTypeLabel, nccMerpLabel, overallRiskDisplay, riskLevelClass, whoSeverityLabel } from './types.js';
 
 // Medical Error Report - reporter wizard (vanilla JavaScript, no build).
 //
@@ -1266,7 +1266,7 @@ function renderReport() {
 
     <h3>Overall Risk</h3>
     <p class="risk-summary">
-      <span class="risk-badge ${riskLevelClass(overallRisk)}">${esc(riskLevelLabel(overallRisk))}</span>
+      <span class="risk-badge ${riskLevelClass(overallRisk)}">${esc(overallRiskDisplay(lastResult))}</span>
     </p>
 
     <h3>Reporter Classification</h3>

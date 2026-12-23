@@ -18,7 +18,27 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 
 - **Instrument**: MRC Dyspnoea Scale
 - **Range**: 1-5
-- **Categories**: 1 = Breathless only with strenuous exercise, 2 = Short of breath hurrying, 3 = Walks slower than peers, 4 = Stops after 100m, 5 = Too breathless to leave house
+- **Grade**: the published statement the patient chose. Nothing else changes it
+- **Categories**: 1 = not troubled by breathlessness except on strenuous exercise, 2 = short of breath when hurrying on the level or walking up a slight hill, 3 = walks slower than people of the same age on the level, or has to stop for breath at own pace, 4 = stops for breath after about 100 m or a few minutes on the level, 5 = too breathless to leave the house, or breathless when dressing or undressing
+- **Second instrument**: STOP-Bang sleep apnoea screen, 0-8 (0-2 low, 3-4 intermediate, 5-8 high risk)
+
+Rules:
+
+- `mrcGrade` is the recorded statement (`MRC-GRADE-1` to `MRC-GRADE-5`). With none recorded it
+  is `null`, never 1, and both UIs show "Incomplete". See
+  [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md).
+- Spirometry, oxygen saturation, diagnoses, treatment, smoking, BMI and functional status do
+  not change the grade. They raise flags. `fev1FvcRatio` is a percentage.
+- STOP-Bang has eight yes/no items, one point each: snoring, tiredness, observed apnoea, high
+  blood pressure, BMI over 35, age over 50, neck over 40 cm, male sex. `stopBangScore` is
+  `null` until all eight are answered. A low band is withheld and an intermediate band is
+  provisional until then; a high band is final.
+- `FLAG-INCOMPLETE-001` names a missing MRC grade, and missing STOP-Bang items once that screen
+  is started.
+
+Sources: Fletcher CM et al., BMJ 1959;2:257-66 (MRC scale); Chung F et al., Anesthesiology
+2008;108:812-21, with items and bands as listed at
+<https://www.sleepapnea.org/obstructive-sleep-apnea/stop-bang-score/>.
 
 ## 4. Inputs and outputs
 

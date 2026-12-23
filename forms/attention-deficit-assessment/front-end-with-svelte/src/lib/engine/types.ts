@@ -9,11 +9,8 @@ export type AllergySeverity = 'mild' | 'moderate' | 'anaphylaxis' | '';
 /** ASRS frequency score: 0=Never, 1=Rarely, 2=Sometimes, 3=Often, 4=Very Often */
 export type ASRSScore = 0 | 1 | 2 | 3 | 4 | null;
 
-/** ADHD Classification based on ASRS total and Part A screener */
-export type ADHDClassification = 'unlikely' | 'possible' | 'likely' | 'highly-likely';
-
-/** ADHD Subtype based on subscore analysis */
-export type ADHDSubtype = 'inattentive' | 'hyperactive-impulsive' | 'combined' | 'unspecified';
+/** Part A screening result; '' while it cannot be known. */
+export type ADHDClassification = 'highly-consistent' | 'unlikely' | '';
 
 export interface Demographics {
   firstName: string;
@@ -159,7 +156,6 @@ export interface ASRSRule {
   id: string;
   domain: string;
   description: string;
-  classification: ADHDClassification;
   evaluate: (data: AssessmentData) => boolean;
 }
 
@@ -167,7 +163,6 @@ export interface FiredRule {
   id: string;
   domain: string;
   description: string;
-  classification: ADHDClassification;
 }
 
 export interface AdditionalFlag {
@@ -178,14 +173,18 @@ export interface AdditionalFlag {
 }
 
 export interface GradingResult {
-  asrsTotal: number;
-  partAScore: number;
-  partBScore: number;
-  inattentiveSubscore: number;
-  hyperactiveImpulsiveSubscore: number;
-  partAScreenerPositive: boolean;
+  /** null while any question it adds up is unanswered. */
+  asrsTotal: number | null;
+  partAScore: number | null;
+  partBScore: number | null;
+  inattentiveSubscore: number | null;
+  hyperactiveImpulsiveSubscore: number | null;
+  shadedCount: number;
+  /** null while the result cannot be known. */
+  partAScreenerPositive: boolean | null;
   classification: ADHDClassification;
-  subtype: ADHDSubtype;
+  /** True when Part A is positive but not every question in it is answered. */
+  provisional: boolean;
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
   timestamp: string;

@@ -11,7 +11,7 @@ use crate::models::grades::Model;
 pub struct Params {
     pub assessment_id: Uuid,
     pub risk_level: String,
-    pub risk_score: i32,
+    pub risk_score: Option<i32>,
     pub obstetric_risk: String,
     pub medical_risk: String,
     pub mental_health_risk: String,

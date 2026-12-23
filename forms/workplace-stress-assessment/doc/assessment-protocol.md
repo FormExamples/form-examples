@@ -39,18 +39,15 @@ The HSE Indicator Tool is a 35-item validated questionnaire scored
 (Schedule per HSE Indicator Tool manual; manager support and peer
 support are conventionally separated within the "Support" standard.)
 
-Score interpretation against HSE benchmarks (from the Indicator Tool
-user manual):
+Score interpretation, from the HSE Analysis Tool user manual, appendix B, table 2. The
+cut-offs differ by domain; see [`spec/index.md`](../spec/index.md) §3 for all of them.
 
-| Mean score range | Action |
+| Centile of the HSE 2004 national survey | Action |
 | --- | --- |
-| ≥ 4.0 (Demands reverse) / ≥ 4.0 others | doing very well; maintain |
-| 3.5–3.9 | better than average; maintain |
-| 3.0–3.4 | clear need for improvement |
-| < 3.0 | urgent action required |
-
-(The Indicator Tool manual is the authoritative source for exact
-benchmark values; this table is illustrative of bands.)
+| 80th and over | doing very well; maintain |
+| 50th to 80th | good, but improvement needed |
+| 20th to 50th | clear need for improvement |
+| below the 20th | urgent action required |
 
 ## Cohort analysis
 

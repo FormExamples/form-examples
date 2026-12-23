@@ -262,10 +262,10 @@ CREATE TABLE hip_replacement_surgery_evaluation.hip_replacement_surgery_evaluati
     ohs_shopping SMALLINT CHECK (ohs_shopping IS NULL OR ohs_shopping BETWEEN 0 AND 4),
     ohs_walking_pain SMALLINT CHECK (ohs_walking_pain IS NULL OR ohs_walking_pain BETWEEN 0 AND 4),
     ohs_limping SMALLINT CHECK (ohs_limping IS NULL OR ohs_limping BETWEEN 0 AND 4),
-    ohs_kneeling SMALLINT CHECK (ohs_kneeling IS NULL OR ohs_kneeling BETWEEN 0 AND 4),
+    ohs_standing_from_chair SMALLINT CHECK (ohs_standing_from_chair IS NULL OR ohs_standing_from_chair BETWEEN 0 AND 4),
     ohs_night_pain SMALLINT CHECK (ohs_night_pain IS NULL OR ohs_night_pain BETWEEN 0 AND 4),
     ohs_work_interference SMALLINT CHECK (ohs_work_interference IS NULL OR ohs_work_interference BETWEEN 0 AND 4),
-    ohs_giving_way SMALLINT CHECK (ohs_giving_way IS NULL OR ohs_giving_way BETWEEN 0 AND 4),
+    ohs_sudden_pain SMALLINT CHECK (ohs_sudden_pain IS NULL OR ohs_sudden_pain BETWEEN 0 AND 4),
     ohs_stairs SMALLINT CHECK (ohs_stairs IS NULL OR ohs_stairs BETWEEN 0 AND 4),
 
     -- Step 5: functional limitations
@@ -414,19 +414,19 @@ COMMENT ON COLUMN hip_replacement_surgery_evaluation.hip_replacement_surgery_eva
 COMMENT ON COLUMN hip_replacement_surgery_evaluation.hip_replacement_surgery_evaluation.ohs_shopping IS
     'Oxford Hip Score item 5: ability to do the household shopping on your own, 0 (worst) to 4 (best).';
 COMMENT ON COLUMN hip_replacement_surgery_evaluation.hip_replacement_surgery_evaluation.ohs_walking_pain IS
-    'Oxford Hip Score item 6: pain experienced walking, 0 (worst) to 4 (best).';
+    'Oxford Hip Score: how long you can walk before the pain in your hip becomes severe, 0 (worst) to 4 (best).';
 COMMENT ON COLUMN hip_replacement_surgery_evaluation.hip_replacement_surgery_evaluation.ohs_limping IS
     'Oxford Hip Score item 7: limping when walking because of your hip, 0 (worst) to 4 (best).';
-COMMENT ON COLUMN hip_replacement_surgery_evaluation.hip_replacement_surgery_evaluation.ohs_kneeling IS
-    'Oxford Hip Score item 8: difficulty kneeling and getting up again afterwards because of your hip, 0 (worst) to 4 (best).';
+COMMENT ON COLUMN hip_replacement_surgery_evaluation.hip_replacement_surgery_evaluation.ohs_standing_from_chair IS
+    'Oxford Hip Score: how painful it is to stand up from a chair after a meal because of your hip, 0 (worst) to 4 (best).';
 COMMENT ON COLUMN hip_replacement_surgery_evaluation.hip_replacement_surgery_evaluation.ohs_night_pain IS
     'Oxford Hip Score item 9: how often has hip pain troubled you in bed at night, 0 (worst) to 4 (best).';
 COMMENT ON COLUMN hip_replacement_surgery_evaluation.hip_replacement_surgery_evaluation.ohs_work_interference IS
     'Oxford Hip Score item 10: how much has hip pain interfered with your usual work, 0 (worst) to 4 (best).';
-COMMENT ON COLUMN hip_replacement_surgery_evaluation.hip_replacement_surgery_evaluation.ohs_giving_way IS
-    'Oxford Hip Score item 11: how often has the hip felt like it might suddenly give way or let you down, 0 (worst) to 4 (best).';
+COMMENT ON COLUMN hip_replacement_surgery_evaluation.hip_replacement_surgery_evaluation.ohs_sudden_pain IS
+    'Oxford Hip Score: sudden, severe pain (shooting, stabbing or spasms) from the affected hip, 0 (worst) to 4 (best).';
 COMMENT ON COLUMN hip_replacement_surgery_evaluation.hip_replacement_surgery_evaluation.ohs_stairs IS
-    'Oxford Hip Score item 12: ability to walk down a flight of stairs, 0 (worst) to 4 (best).';
+    'Oxford Hip Score: ability to climb a flight of stairs, 0 (worst) to 4 (best).';
 COMMENT ON COLUMN hip_replacement_surgery_evaluation.hip_replacement_surgery_evaluation.walking_distance_before_pain IS
     'Walking distance before pain forces a stop: unlimited, over 1km, 100m to 1km, under 100m, or housebound.';
 COMMENT ON COLUMN hip_replacement_surgery_evaluation.hip_replacement_surgery_evaluation.shoes_and_socks_difficulty IS

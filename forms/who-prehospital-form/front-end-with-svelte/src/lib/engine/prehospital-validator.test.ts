@@ -274,14 +274,14 @@ describe('Flagged issues', () => {
     const d = minimalCompleteAssessment();
     d.disability.avpu = 'U';
     const flags = detectFlaggedIssues(d);
-    expect(flags.some((f) => f.id === 'FLAG-AVPU-U' && f.priority === 'urgent')).toBe(true);
+    expect(flags.some((f) => f.id === 'FLAG-AVPU-U' && f.priority === 'critical')).toBe(true);
   });
 
   it('flags AVPU = P as urgent', () => {
     const d = minimalCompleteAssessment();
     d.disability.avpu = 'P';
     const flags = detectFlaggedIssues(d);
-    expect(flags.some((f) => f.id === 'FLAG-AVPU-P' && f.priority === 'urgent')).toBe(true);
+    expect(flags.some((f) => f.id === 'FLAG-AVPU-P' && f.priority === 'critical')).toBe(true);
   });
 
   it('flags GCS < 8 without airway intervention as urgent', () => {
@@ -298,14 +298,14 @@ describe('Flagged issues', () => {
     d.airway.interventionBvm = false;
     d.airway.interventionEtt = false;
     const flags = detectFlaggedIssues(d);
-    expect(flags.some((f) => f.id === 'FLAG-GCS-AIRWAY' && f.priority === 'urgent')).toBe(true);
+    expect(flags.some((f) => f.id === 'FLAG-GCS-AIRWAY' && f.priority === 'critical')).toBe(true);
   });
 
   it('flags critically low SpO2 (< 90) as urgent', () => {
     const d = minimalCompleteAssessment();
     d.chiefComplaintAndVitals.initialVitals.spo2 = 85;
     const flags = detectFlaggedIssues(d);
-    expect(flags.some((f) => f.id === 'FLAG-SPO2-CRIT' && f.priority === 'urgent')).toBe(true);
+    expect(flags.some((f) => f.id === 'FLAG-SPO2-CRIT' && f.priority === 'critical')).toBe(true);
   });
 
   it('flags SpO2 < 92 with no breathing intervention as high', () => {
@@ -326,28 +326,30 @@ describe('Flagged issues', () => {
     const d = minimalCompleteAssessment();
     d.chiefComplaintAndVitals.initialVitals.rr = 35;
     const flags = detectFlaggedIssues(d);
-    expect(flags.some((f) => f.id === 'FLAG-VIT-RR' && f.priority === 'urgent')).toBe(true);
+    expect(flags.some((f) => f.id === 'FLAG-VIT-RR' && f.priority === 'critical')).toBe(true);
   });
 
   it('flags stridor as urgent', () => {
     const d = minimalCompleteAssessment();
     d.highRiskSigns.stridor = true;
     const flags = detectFlaggedIssues(d);
-    expect(flags.some((f) => f.id === 'FLAG-STRIDOR' && f.priority === 'urgent')).toBe(true);
+    expect(flags.some((f) => f.id === 'FLAG-STRIDOR' && f.priority === 'critical')).toBe(true);
   });
 
   it('flags hypoglycaemia as urgent', () => {
     const d = minimalCompleteAssessment();
     d.disability.bloodGlucose = 2.5;
     const flags = detectFlaggedIssues(d);
-    expect(flags.some((f) => f.id === 'FLAG-GLUC-LOW' && f.priority === 'urgent')).toBe(true);
+    expect(flags.some((f) => f.id === 'FLAG-GLUC-LOW' && f.priority === 'critical')).toBe(true);
   });
 
   it('flags heavy bleeding without control as urgent', () => {
     const d = minimalCompleteAssessment();
     d.highRiskSigns.heavyBleeding = true;
     const flags = detectFlaggedIssues(d);
-    expect(flags.some((f) => f.id === 'FLAG-BLEEDING-NOCTL' && f.priority === 'urgent')).toBe(true);
+    expect(flags.some((f) => f.id === 'FLAG-BLEEDING-NOCTL' && f.priority === 'critical')).toBe(
+      true
+    );
   });
 
   it('flags pregnancy as medium', () => {
@@ -361,7 +363,9 @@ describe('Flagged issues', () => {
     const d = minimalCompleteAssessment();
     d.callerAndScene.massCasualty = true;
     const flags = detectFlaggedIssues(d);
-    expect(flags.some((f) => f.id === 'FLAG-MASS-CASUALTY' && f.priority === 'urgent')).toBe(true);
+    expect(flags.some((f) => f.id === 'FLAG-MASS-CASUALTY' && f.priority === 'critical')).toBe(
+      true
+    );
   });
 
   it('flags severe pain (≥ 7) as medium', () => {
@@ -378,7 +382,7 @@ describe('Flagged issues', () => {
     d.chiefComplaintAndVitals.pregnant = 'yes';
     d.disposition.planDiscussedWithPatient = 'no';
     const flags = detectFlaggedIssues(d);
-    const order = { urgent: 0, high: 1, medium: 2, low: 3 } as const;
+    const order = { critical: 0, high: 1, medium: 2, low: 3 } as const;
     const priorities = flags.map((f) => f.priority);
     const sorted = [...priorities].sort((a, b) => order[a] - order[b]);
     expect(priorities).toEqual(sorted);

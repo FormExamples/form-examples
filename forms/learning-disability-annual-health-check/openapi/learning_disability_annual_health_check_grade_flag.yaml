@@ -328,9 +328,11 @@ components:
             - reasonable-adjustments-not-recorded
             - dysphagia-constipation-risk
             - incomplete
+            - dysphagia-risk
+            - constipation-risk
             - other
             - ""
-          description: "Flag category: stomp, missing-screening-uptake, unaddressed-physical-health, no-health-action-plan, reasonable-adjustments-not-recorded, dysphagia-constipation-risk, incomplete, or other."
+          description: "Flag category: stomp, missing-screening-uptake, unaddressed-physical-health, no-health-action-plan, reasonable-adjustments-not-recorded, dysphagia-constipation-risk, incomplete, dysphagia-risk, constipation-risk, or other."
         priority:
           type: string
           enum:

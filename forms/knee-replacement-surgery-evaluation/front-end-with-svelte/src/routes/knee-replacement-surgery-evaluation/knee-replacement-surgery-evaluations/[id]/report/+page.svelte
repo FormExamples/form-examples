@@ -7,7 +7,7 @@
   import { page } from '$app/state';
   import Alert from '#lib/components/ui/Alert.svelte';
   import { Button, Panel } from '@lilydesignsystem/svelte-headless';
-  import { CANDIDACY_LABELS, OKS_CATEGORY_LABELS } from '#lib/engine/grader.js';
+  import { CANDIDACY_LABELS, oksCategoryText, oksTotalText } from '#lib/engine/grader.js';
   import { titleCase } from '#lib/engine/utils.js';
   import { evaluationStore } from '#lib/stores/evaluation.svelte.js';
 
@@ -76,7 +76,7 @@
 
   <Panel label="Overall result" class="mt-6">
     <p class="text-lg font-semibold">
-      {OKS_CATEGORY_LABELS[result.finalOksCategory]} — {CANDIDACY_LABELS[result.finalCandidacy]}
+      {oksCategoryText(result)} — {CANDIDACY_LABELS[result.finalCandidacy]}
     </p>
   </Panel>
 
@@ -102,12 +102,12 @@
         <td class="data-table-td">{result.oksItemScores.oksTransport ?? '—'}</td>
       </tr>
       <tr class="data-table-row">
-        <td class="data-table-td">4. Walking distance before severe pain</td>
+        <td class="data-table-td">4. Walking time before pain becomes severe</td>
         <td class="data-table-td">{result.oksItemScores.oksWalkingDistance ?? '—'}</td>
       </tr>
       <tr class="data-table-row">
-        <td class="data-table-td">5. Pain sitting or lying</td>
-        <td class="data-table-td">{result.oksItemScores.oksPainSittingOrLying ?? '—'}</td>
+        <td class="data-table-td">5. Pain standing up from a chair after a meal</td>
+        <td class="data-table-td">{result.oksItemScores.oksStandingFromChair ?? '—'}</td>
       </tr>
       <tr class="data-table-row">
         <td class="data-table-td">6. Limping when walking</td>
@@ -140,8 +140,8 @@
     </tbody>
     <tfoot class="data-table-foot">
       <tr class="data-table-row">
-        <td class="data-table-td">OKS total — {OKS_CATEGORY_LABELS[result.finalOksCategory]}</td>
-        <td class="data-table-td">{result.oksTotal} / 48</td>
+        <td class="data-table-td">OKS total — {oksCategoryText(result)}</td>
+        <td class="data-table-td">{oksTotalText(result)}</td>
       </tr>
     </tfoot>
   </table>

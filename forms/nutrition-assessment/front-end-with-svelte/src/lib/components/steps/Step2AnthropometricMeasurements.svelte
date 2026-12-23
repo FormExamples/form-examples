@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { untrack } from 'svelte';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
     calculateBMI,
@@ -15,16 +16,23 @@
   const a = assessment.data.anthropometricMeasurements;
   const screen = assessment.data.nutritionalScreening;
 
-  // Recompute derived values and auto-prefill MUST screening suggestions.
+  // Recompute derived values and fill in the MUST categories. A category follows the
+  // measurement as it is typed or corrected, until the clinician chooses a different one.
   $effect(() => {
-    a.bmi = calculateBMI(a.weightKg, a.heightCm);
-    a.weightLossPercent = calculateWeightLossPercent(a.weightLossKg, a.usualWeightKg);
-    if (a.bmi !== null && screen.bmiCategory === '') {
-      screen.bmiCategory = suggestBmiCategory(a.bmi);
-    }
-    if (a.weightLossPercent !== null && screen.weightLossCategory === '') {
-      screen.weightLossCategory = suggestWeightLossCategory(a.weightLossPercent);
-    }
+    const bmi = calculateBMI(a.weightKg, a.heightCm);
+    const weightLossPercent = calculateWeightLossPercent(a.weightLossKg, a.usualWeightKg);
+    untrack(() => {
+      if (['', suggestBmiCategory(a.bmi)].includes(screen.bmiCategory)) {
+        screen.bmiCategory = suggestBmiCategory(bmi);
+      }
+      if (
+        ['', suggestWeightLossCategory(a.weightLossPercent)].includes(screen.weightLossCategory)
+      ) {
+        screen.weightLossCategory = suggestWeightLossCategory(weightLossPercent);
+      }
+      a.bmi = bmi;
+      a.weightLossPercent = weightLossPercent;
+    });
   });
 </script>
 

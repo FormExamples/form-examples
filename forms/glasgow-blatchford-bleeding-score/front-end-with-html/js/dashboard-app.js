@@ -83,7 +83,7 @@ function bandCss(band) {
 }
 
 function bandLabel(band) {
-  return bandLabels[band] || band || 'N/A';
+  return bandLabels[band] || band || 'Incomplete';
 }
 
 function settingLabel(setting) {

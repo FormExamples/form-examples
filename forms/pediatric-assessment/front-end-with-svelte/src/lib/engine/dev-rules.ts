@@ -1,4 +1,4 @@
-import type { DevScreenRule } from './types';
+import type { AssessmentData, DevScreenRule } from './types';
 
 /**
  * Declarative developmental screening rules.
@@ -209,3 +209,30 @@ export const devScreenRules: DevScreenRule[] = [
     evaluate: (d) => d.medicalHistory.recurringInfections === 'yes'
   }
 ];
+
+/**
+ * The answers a "normal" screen needs and does not have. The Apgar score, head
+ * circumference centile, school performance and screen time are not listed: they
+ * are often not known, or do not apply at every age.
+ */
+export function unansweredScreenItems(d: AssessmentData): string[] {
+  const dm = d.developmentalMilestones;
+  const items: [string, string | number | null][] = [
+    ['gross motor', dm.grossMotor],
+    ['fine motor', dm.fineMotor],
+    ['language', dm.language],
+    ['social-emotional', dm.socialEmotional],
+    ['cognitive', dm.cognitive],
+    ['failure to thrive', d.growthNutrition.failureToThrive],
+    ['weight centile', d.growthNutrition.weightPercentile],
+    ['gestational age', d.birthHistory.gestationalAge],
+    ['NICU stay', d.birthHistory.nicuStay],
+    ['family developmental disorders', d.familyHistory.developmentalDisorders],
+    ['consanguinity', d.familyHistory.consanguinity],
+    ['immunizations up to date', d.immunizationStatus.upToDate],
+    ['behavioural concerns', d.socialEnvironmental.behaviouralConcerns],
+    ['chronic conditions', d.medicalHistory.chronicConditions],
+    ['recurring infections', d.medicalHistory.recurringInfections]
+  ];
+  return items.filter(([, value]) => value === '' || value === null).map(([label]) => label);
+}

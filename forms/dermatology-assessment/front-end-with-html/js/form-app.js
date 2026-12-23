@@ -1,4 +1,4 @@
-import { calculateDLQI, dlqiCategory, dlqiCategoryClass, dlqiQuestions, dlqiResponseOptions } from './dlqi-grader.js';
+import { calculateDLQI, dlqiCategoryClass, dlqiQuestions, dlqiResponseOptions, dlqiWorkOptions } from './dlqi-grader.js';
 import { detectAdditionalFlags } from './flagged-issues.js';
 import { emptyAssessment, fitzpatrickLabel } from './types.js';
 
@@ -515,7 +515,7 @@ function dlqiQuestionBlock(index) {
 
   const list = document.createElement('div');
   list.className = 'radio-options';
-  for (const opt of dlqiResponseOptions) {
+  for (const opt of key === 'q7' ? dlqiWorkOptions : dlqiResponseOptions) {
     const radioId = `dlqi-${key}-${opt.value}`;
     const label = document.createElement('label');
     label.className = 'radio-option';
@@ -1208,7 +1208,6 @@ function renderErrorSummary(errors) {
 
 function priorityClass(priority) {
   switch (priority) {
-    case 'urgent': return 'flag-urgent';
     case 'high': return 'flag-high';
     case 'medium': return 'flag-medium';
     case 'low': return 'flag-low';
@@ -1250,7 +1249,7 @@ function renderReport() {
   `).join('');
 
   const firedTable = firedRules.length === 0
-    ? `<p class="muted">No DLQI questions answered.</p>`
+    ? `<p class="muted">No DLQI question scored above 0.</p>`
     : `
       <table class="subscales">
         <thead>
@@ -1274,8 +1273,8 @@ function renderReport() {
 
       <h3>DLQI Total Score</h3>
       <p class="dlqi-summary">
-        <span class="dlqi-score-badge ${dlqiCategoryClass(dlqiScore)}">${dlqiScore} / 30</span>
-        <span class="dlqi-category-label">${esc(dlqiCategoryLabel)}</span>
+        <span class="dlqi-score-badge ${dlqiCategoryClass(dlqiCategoryLabel)}">${dlqiScore === null ? 'No total' : `${dlqiScore} / 30`}</span>
+        <span class="dlqi-category-label">${esc(dlqiCategoryLabel || 'Incomplete')}</span>
       </p>
       <p class="muted">Based on ${answeredCount} of 10 DLQI questions answered.</p>
 

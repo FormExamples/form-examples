@@ -53,9 +53,11 @@ the AHC template:
 
 The grading engine produces:
 
-- `severityBand` — `mild` / `moderate` / `severe` / `profound`.
-- `conceptualScore`, `socialScore`, `practicalScore` — qualitative
-  ratings per domain.
+- `severityCategory` — `mild` / `moderate` / `severe` / `profound`, or `''` while an item
+  that could change it is missing.
+- `adaptiveScore` — the mean of the ten items (0-3), `null` until all are answered;
+  `minimumScore` counts a missing item as 0. The items and the cut-offs (1.0, 2.0, 2.6) are
+  the form's own, not a published scale.
 - Flagged issues: STOMP/STAMP medication-overuse concerns,
   epilepsy review overdue, missing mental capacity assessment,
   communication needs unmet, behavioural distress not investigated.

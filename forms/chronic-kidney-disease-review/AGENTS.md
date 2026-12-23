@@ -50,11 +50,11 @@ See [`index.md`](./index.md) for the full design and the section table, and
 - **Algorithm:** classification, not additive scoring. `egfr` maps to a G-stage,
   `acr` maps to an A-stage, and the pair indexes the KDIGO heat-map to a risk
   zone. A separate completeness grader counts documented bundle items. See
-  spec §4. A missing staging input yields a `null` category/zone and a
-  data-completeness flag.
+  spec §4. A missing staging input yields a `null` category, a zone that is
+  withheld or provisional, and a data-completeness flag.
   - eGFR ≥ 90 → G1; 60–89 → G2; 45–59 → G3a; 30–44 → G3b; 15–29 → G4; < 15 → G5
   - ACR < 3 → A1; 3–30 → A2; > 30 → A3
-  - BP target < 130/80 when ACR ≥ 70 or diabetes; else < 140/90
+  - BP target < 130/80 when ACR ≥ 70; else < 140/90 (not known without an ACR)
 - **Engine files:** `types.ts`, `utils.ts`, `review-rules.ts`,
   `review-grader.ts`, `flagged-issues.ts`.
 - **Tests:** `review-grader.test.ts`, `review-rules.test.ts` — cover each
@@ -67,7 +67,7 @@ See [`index.md`](./index.md) for the full design and the section table, and
 Computed independently of the risk zone (see spec §5): very-high-risk referral
 (`kdigoRiskZone == 'very-high'`, high), eGFR < 30 referral (G4/G5, high), ACR ≥ 70
 referral (high), rapid eGFR decline (high), hyperkalaemia (`potassium >= 6.0`
-high; `5.5–5.9` medium), anaemia of CKD (`haemoglobin < 110`, medium),
+high; `5.5–5.9` medium), anaemia of CKD (`haemoglobin <= 110`, medium),
 uncontrolled BP (`bloodPressureAtTarget == false`, medium), nephrotoxic drug
 without dose adjustment (high), missing ACR (medium), incomplete review (low).
 

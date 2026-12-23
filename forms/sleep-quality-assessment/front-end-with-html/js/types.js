@@ -31,6 +31,7 @@
  * @property {number | null} minutesToFallAsleep
  * @property {number | null} hoursOfSleep
  * @property {SleepEnvironment} sleepEnvironment
+ * @property {'very-good'|'fairly-good'|'fairly-bad'|'very-bad'|''} overallSleepQuality
  *
  * @typedef {Object} SleepLatency
  * @property {FrequencyOption} timeToFallAsleep
@@ -56,10 +57,11 @@
  * @property {FrequencyOption} badDreams
  * @property {FrequencyOption} pain
  * @property {string} otherDisturbances
+ * @property {FrequencyOption} otherDisturbancesFrequency
  *
  * @typedef {Object} DaytimeDysfunction
  * @property {FrequencyOption} troubleStayingAwake
- * @property {FrequencyOption} enthusiasmProblem
+ * @property {'no-problem'|'slight-problem'|'somewhat-problem'|'big-problem'|''} enthusiasmProblem
  * @property {YesNo} drivingDrowsiness
  *
  * @typedef {Object} SleepMedicationUse
@@ -127,7 +129,8 @@ function emptyAssessment() {
       usualWakeTime: '',
       minutesToFallAsleep: null,
       hoursOfSleep: null,
-      sleepEnvironment: ''
+      sleepEnvironment: '',
+      overallSleepQuality: ''
     },
     sleepLatency: {
       timeToFallAsleep: '',
@@ -152,7 +155,8 @@ function emptyAssessment() {
       tooCold: '',
       badDreams: '',
       pain: '',
-      otherDisturbances: ''
+      otherDisturbances: '',
+      otherDisturbancesFrequency: ''
     },
     daytimeDysfunction: {
       troubleStayingAwake: '',
@@ -177,30 +181,35 @@ function emptyAssessment() {
 }
 
 /**
- * PSQI score category label.
- *   0-5   = Good sleep quality
- *   6-10  = Poor sleep quality
- *   11-15 = Sleep disorder likely
- *   16-21 = Severe sleep disturbance
+ * PSQI category: 0-5 is a good sleeper, more than 5 a poor sleeper.
+ * The published method grades no further than that (Buysse 1989).
  * @param {number} score
  * @returns {string}
  */
 function psqiCategory(score) {
-  if (score <= 5) return 'Good sleep quality';
-  if (score <= 10) return 'Poor sleep quality';
-  if (score <= 15) return 'Sleep disorder likely';
-  return 'Severe sleep disturbance';
+  return score <= 5 ? 'Good sleep quality' : 'Poor sleep quality';
+}
+
+/** Category text to show, which says when answers are missing. */
+function psqiCategoryText(label, provisional) {
+  if (label === '') return 'Incomplete';
+  return provisional ? `Provisional: ${label}` : label;
+}
+
+/** Score text to show: "8 / 21", "At least 8 / 21" or "No total". */
+function psqiScoreText(score, answeredPoints) {
+  if (score !== null) return `${score} / 21`;
+  return answeredPoints > 0 ? `At least ${answeredPoints} / 21` : 'No total';
 }
 
 /**
- * CSS class hint for the PSQI score badge.
- * @param {number} score
+ * CSS class hint for the PSQI score badge. No colour without a category.
+ * @param {string} label
  */
-function psqiCategoryClass(score) {
-  if (score <= 5) return 'psqi-good';
-  if (score <= 10) return 'psqi-poor';
-  if (score <= 15) return 'psqi-disorder';
-  return 'psqi-severe';
+function psqiCategoryClass(label) {
+  if (label === 'Good sleep quality') return 'psqi-good';
+  if (label === 'Poor sleep quality') return 'psqi-poor';
+  return '';
 }
 
 /**
@@ -216,4 +225,11 @@ function sleepEfficiencyCalc(hoursAsleep, hoursInBed) {
   return (hoursAsleep / hoursInBed) * 100;
 }
 
-export { emptyAssessment, psqiCategory, psqiCategoryClass, sleepEfficiencyCalc };
+export {
+  emptyAssessment,
+  psqiCategory,
+  psqiCategoryClass,
+  psqiCategoryText,
+  psqiScoreText,
+  sleepEfficiencyCalc
+};

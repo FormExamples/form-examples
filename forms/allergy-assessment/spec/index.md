@@ -16,9 +16,56 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 
 ## 3. Scoring system
 
-- **Instrument**: Allergy Severity
-- **Range**: Four-level categorical
-- **Categories**: Low, Moderate, High, Critical
+- **Instrument**: Allergy severity, this form's own three levels. It is not a published scale.
+- **Engine**: `calculateAllergySeverity` gives the severity and the rules behind it, `calculateAllergyBurden` the burden score, and `detectAdditionalFlags` the flags. Both front-ends have the same engine and the same state shape.
+
+| Level | Meaning | Ring and Messmer grade of the reaction |
+| --- | --- | --- |
+| `mild` | Localized reactions only, or no allergy recorded | I |
+| `moderate` | Systemic but not life-threatening reactions, or a raised risk | II |
+| `severe` | A severe reaction, any anaphylaxis, severe asthma, or a mast cell disorder | III and IV |
+
+The severity is the highest level among the rules that fire. The database, both engines and both front-ends use these three levels. (Earlier text named four, low to critical; `severe` covers high and critical, and high-priority flags mark the critical cases.)
+
+### Rules
+
+- **Severe**: `AN-001` to `AN-005` anaphylaxis (history, two or more episodes, or to a drug, food or sting); `DA-001`, `FA-001`, `EA-003` a severe drug, food or sting reaction; `CM-002` severe asthma; `CM-003` mast cell disorder; `MG-001` anaphylaxis and no auto-injector prescribed.
+- **Moderate**: `DA-002`, `FA-002` three or more drug or food allergies; `DA-003` cross-reactivity concerns; `DA-004`, `FA-003`, `EA-006` a moderate drug, food or sting reaction; `FA-004` IgE-mediated food allergy; `EA-001` latex; `EA-002` four or more environmental allergies; `CM-001` asthma; `CM-004` eosinophilic oesophagitis; `HB-001` six or more allergens.
+- **Mild**: `DA-005` a mild drug reaction; `EA-004` pollen; `EA-005` dust mite.
+
+### Unanswered questions
+
+This follows [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md). The questions that can raise the severity are: drug allergies and food allergies (with a severity for each one listed, and the IgE type of a food allergy), the six environmental allergies (with the severity of a sting reaction), history of anaphylaxis (with whether an auto-injector is prescribed), asthma and its severity, eosinophilic oesophagitis, and mast cell disorder. While one of them is blank:
+
+- `mild` is withheld (`''`, shown as "Incomplete");
+- `moderate` is provisional ("At least moderate");
+- `severe` is final;
+- the burden score is a minimum ("At least 5"), and `FLAG-INCOMPLETE-001` names the missing answers.
+
+### Allergy burden score
+
+Each drug and food allergy, and an insect sting allergy, counts 1 (mild or not stated), 2 (moderate), 3 (severe) or 4 (anaphylaxis). Pollen, dust mite, mould and animal dander count 1 each, latex 2. The weights are this form's own, and no band is drawn from the total.
+
+### Flags
+
+| Flag | When | Priority |
+| --- | --- | --- |
+| `FLAG-ANAPH-001` | History of anaphylaxis | high |
+| `FLAG-ANAPH-002` | Anaphylaxis and no auto-injector prescribed | high |
+| `FLAG-MEDS-001` | Anaphylaxis, and a listed medicine is a beta-blocker or ACE inhibitor (name ends in -lol or -pril) | high |
+| `FLAG-DRUG-<n>` | Allergy to a commonly used drug | high |
+| `FLAG-DRUG-ANAPH-<n>`, `FLAG-FOOD-ANAPH-<n>` | Anaphylaxis to that drug or food | high |
+| `FLAG-DRUG-MULTI-001` | Three or more drug allergies | medium |
+| `FLAG-FOOD-001` | Three or more food allergies | medium |
+| `FLAG-FOOD-ASTHMA-001` | Food allergy and asthma | high |
+| `FLAG-LATEX-001`, `FLAG-MAST-001` | Latex allergy; mast cell disorder | high |
+| `FLAG-INSECT-001` | Anaphylaxis to an insect sting | high |
+| `FLAG-INSECT-002` | Severe reaction to an insect sting | high |
+| `FLAG-PLAN-001`, `-002`, `-003` | No action plan after anaphylaxis; emergency plan not in place; plan needs updating | medium |
+| `FLAG-ASTHMA-001`, `FLAG-MENTAL-001`, `FLAG-QOL-001` | Asthma; effect on mental health; quality of life 3 or less of 10 | medium |
+| `FLAG-INCOMPLETE-001` | A question that can raise the severity is blank | medium |
+
+Sources: Ring J, Messmer K. *Lancet* 1977;1:466-9, for the grades; [`doc/grading-rules.md`](../doc/grading-rules.md) for the rest.
 
 ## 4. Inputs and outputs
 

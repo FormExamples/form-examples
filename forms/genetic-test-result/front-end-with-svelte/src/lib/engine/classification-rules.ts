@@ -1,5 +1,6 @@
 import type { GeneticResult, ResultClassification, FiredRule } from './types';
-import { hasPathogenicVariant, hasVus, isNegativeResult } from './utils';
+import { hasPathogenicVariant, hasVus } from './utils';
+import { missingForConclusion } from './completeness-rules';
 
 /**
  * Axis A — result classification.
@@ -10,6 +11,8 @@ import { hasPathogenicVariant, hasVus, isNegativeResult } from './utils';
  * - abnormal: a positive carrier status, or a secondary / incidental finding.
  * - inconclusive: a variant of uncertain significance (VUS).
  * - normal: a negative / benign result, or no clinically significant variant.
+ * - '' (shown as Incomplete): nothing abnormal is recorded, but an item a normal
+ *   result rests on is missing.
  *
  * Returns the classification plus the audit-trail rules that fired.
  * Rule IDs are stable and identical across every front-end and the back-end.
@@ -63,22 +66,25 @@ export function classifyResult(r: GeneticResult): {
     return { resultClassification: 'inconclusive', firedRules };
   }
 
-  if (isNegativeResult(r)) {
+  // Nothing abnormal is recorded, but the evidence for a normal result is not all there.
+  if (missingForConclusion(r).length > 0) {
     firedRules.push({
-      ruleId: 'R-CLASS-NORMAL-01',
+      ruleId: 'R-CLASS-INCOMPLETE-01',
       axis: 'classification',
-      category: 'no-significant-variant',
+      category: 'incomplete-report',
       description:
-        'A negative / benign result with no clinically significant variant; classified as normal.'
+        'No abnormality is recorded, but the report is incomplete; result classification withheld.'
     });
-    return { resultClassification: 'normal', firedRules };
+    return { resultClassification: '', firedRules };
   }
 
+  // A variant classification is recorded, and it is not one of those above: a negative result.
   firedRules.push({
-    ruleId: 'R-CLASS-NORMAL-02',
+    ruleId: 'R-CLASS-NORMAL-01',
     axis: 'classification',
-    category: 'no-abnormal-finding',
-    description: 'No actionable variant or finding recorded; classified as normal.'
+    category: 'no-significant-variant',
+    description:
+      'A negative / benign result with no clinically significant variant; classified as normal.'
   });
   return { resultClassification: 'normal', firedRules };
 }

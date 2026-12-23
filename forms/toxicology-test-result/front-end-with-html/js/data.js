@@ -43,7 +43,7 @@ const sampleReports = [
     abnormalitySeverity: 'major',
     followUpUrgency: 'critical-alert',
     reportCompletenessPercent: 100,
-    flagCount: 3
+    flagCount: 4
   },
   {
     id: 'TOX-2026-0004',
@@ -55,7 +55,7 @@ const sampleReports = [
     abnormalitySeverity: 'major',
     followUpUrgency: 'critical-alert',
     reportCompletenessPercent: 100,
-    flagCount: 3
+    flagCount: 4
   },
   {
     id: 'TOX-2026-0005',
@@ -67,7 +67,7 @@ const sampleReports = [
     abnormalitySeverity: 'major',
     followUpUrgency: 'critical-alert',
     reportCompletenessPercent: 100,
-    flagCount: 3
+    flagCount: 4
   },
   {
     id: 'TOX-2026-0006',
@@ -79,7 +79,7 @@ const sampleReports = [
     abnormalitySeverity: 'none',
     followUpUrgency: 'recommended',
     reportCompletenessPercent: 80,
-    flagCount: 2
+    flagCount: 3
   },
   {
     id: 'TOX-2026-0007',
@@ -87,11 +87,11 @@ const sampleReports = [
     suspectedAgent: '',
     reportStatus: 'preliminary',
     reportedDate: '2026-06-30',
-    resultClassification: 'inconclusive',
-    abnormalitySeverity: 'none',
-    followUpUrgency: 'recommended',
+    resultClassification: '',
+    abnormalitySeverity: '',
+    followUpUrgency: '',
     reportCompletenessPercent: 60,
-    flagCount: 1
+    flagCount: 2
   },
   {
     id: 'TOX-2026-0008',
@@ -111,11 +111,23 @@ const sampleReports = [
     suspectedAgent: 'Paracetamol',
     reportStatus: 'final',
     reportedDate: '2026-07-01',
-    resultClassification: 'normal',
+    resultClassification: '',
     abnormalitySeverity: 'minor',
-    followUpUrgency: 'routine',
+    followUpUrgency: '',
     reportCompletenessPercent: 100,
-    flagCount: 0
+    flagCount: 1
+  },
+  {
+    id: 'TOX-2026-0010',
+    patientName: 'Jamal Osei',
+    suspectedAgent: 'Unknown, screening panel requested',
+    reportStatus: 'preliminary',
+    reportedDate: '2026-06-30',
+    resultClassification: '',
+    abnormalitySeverity: '',
+    followUpUrgency: '',
+    reportCompletenessPercent: 80,
+    flagCount: 2
   }
 ];
 

@@ -1,130 +1,63 @@
 # Agile Consulting Scorecard — Running the system
 
-Every piece of this form runs standalone — no shared database, no
-service mesh, no orchestration. Pick whichever component you want
-and follow the section below.
+Run every command from `forms/agile-consulting-scorecard-for-hiring-help/`.
 
-## The whole pipeline in one command
+## HTML front end
+
+No build step. Serve the folder, because the scripts are ES modules and a browser
+does not load those from `file://`:
 
 ```sh
-scripts/demo.sh
+python3 -m http.server 8000 --directory front-end-with-html
 ```
 
-Boots the Rust axum server on a free port, exercises every one of the
-nine HTTP endpoints with the golden sample (grade, recommendations,
-pre-tender, submit, bulk-import, stats), and tears the server down on
-exit. Requires `cargo`, `curl`, `python3`.
+- `index.html` — the six-step questionnaire with a live score and downloads
+- `report.html` — the printable report
+- `dashboard.html` — the reviewer's table
 
-## SvelteKit wizard (form-with-svelte)
-
-The 6-step wizard with the live score preview, the `/report` page
-(with PDF export + pre-tender JSON download + "submit to backend"
-button), and the `/diff` page (compare against a prior snapshot).
+## Svelte front end
 
 ```sh
 cd front-end-with-svelte
 pnpm install
-pnpm run dev            # http://localhost:5173 by default
-pnpm run check          # svelte-check + 64 Vitest cases
-pnpm run build          # production build
+pnpm run dev      # http://localhost:5173
+pnpm run check    # types
+pnpm run test     # unit tests, including the golden sample
 ```
 
-Engine + zod schema + pdfmake + recommendations + pre-tender + diff +
-bulk-import all live under `src/lib/engine/`. The PDF endpoint is
-`/report/pdf` (server-only `+server.ts`).
+The questionnaire is at `/agile-consulting-scorecard-for-hiring-help/` and the
+dashboard below it at `agile-consulting-scorecards-for-hiring-help/`.
 
-## SvelteKit dashboard (dashboard-with-svelte)
+## Back end
 
-The reviewer dashboard with the SVAR DataGrid, the stats panel, the
-per-scorecard report drilldown at `/report/[id]`, and the
-`/import` bulk-import UI.
-
-```sh
-cd front-end-with-svelte
-pnpm install
-pnpm run dev            # http://localhost:5173 by default
-pnpm run check          # svelte-check + 13 Vitest cases
-pnpm run build
-```
-
-By default the dashboard fetches from its own same-origin
-`+server.ts` endpoints (`/api/agile-consulting-scorecard-for-hiring-help/dashboard/scorecards`,
-`/api/agile-consulting-scorecard-for-hiring-help/scorecards/[id]`, `/api/agile-consulting-scorecard-for-hiring-help/stats`), which return the bundled sample
-data. To point at the Rust backend instead, pass a base URL into
-`fetchScorecards(base)` etc. (see `src/lib/api.ts`).
-
-## Rust axum backend (back-end-with-axum)
-
-The HTTP server with all nine endpoints, the in-memory `ScorecardStore`,
-and the CLI grader.
+A Rust JSON API over PostgreSQL. It stores and serves scorecards. It does not grade
+them. Set `DB_URL` first, as [the consume-the-API tutorial](../../../docs/tutorials/05-consume-the-api.md)
+shows.
 
 ```sh
 cd back-end-with-axum
-cargo run --bin agile-consulting-scorecard-server     # http://127.0.0.1:5150
-cargo run --bin agile-consulting-scorecard-cli        # stdin JSON → stdout grade JSON
-cargo test                                            # 43 tests (30 unit + 13 integration)
-PORT=15500 cargo run --bin agile-consulting-scorecard-server   # override port
+cargo run -- db migrate
+cargo run -- start
+cargo test
 ```
 
-The endpoints are documented in [`api-reference.md`](./api-reference.md).
+The contract is [`openapi/combined/openapi.yaml`](../openapi/combined/openapi.yaml),
+which the server also serves at
+`/api/agile-consulting-scorecard-for-hiring-help/openapi.yaml`.
 
-## Static HTML triple (no build step)
+## Checks
 
-Three single-file pages that work without any dev server, framework,
-or backend:
-
-- `front-end-with-html/index.html` — the 6-step wizard with a
-  sticky live preview and JSON export.
-- `front-end-with-html/report.html` — printable readiness report
-  (file-input / paste-JSON / load-sample, `@media print` stylesheet).
-- `front-end-with-html/index.html` — sortable / filterable
-  11-column table with 12 inline samples.
-
-Open any of them directly in a browser:
-
-```sh
-open front-end-with-html/index.html
-open front-end-with-html/report.html
-open front-end-with-html/index.html
-```
-
-## Test everything
-
-From the form root:
+From the repository root:
 
 ```sh
 bin/test-form agile-consulting-scorecard-for-hiring-help
+bin/test-personas agile-consulting-scorecard-for-hiring-help
+bin/test-engine-parity agile-consulting-scorecard-for-hiring-help
 ```
 
-This runs the structural checks plus `pnpm run check` and
-`cargo test` for every subdirectory. Expect ~120 passing tests and
-zero `Error:` lines.
+## The golden sample
 
-## Schema regeneration
-
-If you change the SQL migrations:
-
-```sh
-bin/xml-representations/generate-xml-representations.py
-bin/fhir-r5/generate-fhir-r5-representations.py
-```
-
-Both scripts run across every form in the monorepo; the
-agile-consulting-scorecard-for-hiring-help entry produces XML+DTD
-and FHIR R5 JSON for each of its 7 SQL tables.
-
-## Engine-parity regeneration
-
-The golden grade in `samples/sample-grade.json` is produced by the
-Rust CLI:
-
-```sh
-cd back-end-with-axum
-cargo run --quiet --bin agile-consulting-scorecard-cli \
-    < ../samples/sample-assessment.json \
-    > ../samples/sample-grade.json
-```
-
-The TypeScript Vitest suite (`src/lib/engine/parity.test.ts`) and the
-Rust `matches_golden_sample` test both load this file and assert
-their output equals it — so any divergence breaks CI.
+`samples/sample-grade.json` is the grade of `samples/sample-assessment.json`.
+`front-end-with-svelte/src/lib/engine/parity.test.ts` compares it with the engine.
+When a rule changes on purpose, update the file by hand from the test's output, after
+checking the new grade against [`scoring-protocol.md`](./scoring-protocol.md).

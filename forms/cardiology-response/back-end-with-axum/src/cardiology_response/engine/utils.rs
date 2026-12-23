@@ -15,7 +15,7 @@ pub fn has_critical_finding(r: &CardiologyResponse) -> bool {
     r.critical_result
 }
 
-/// Whether any structured cardiac finding is present.
+/// Whether any structured cardiac finding is present, including an LVEF below 50 %.
 #[must_use]
 pub fn has_any_cardiac_finding(r: &CardiologyResponse) -> bool {
     r.ischaemia_or_cad
@@ -24,12 +24,49 @@ pub fn has_any_cardiac_finding(r: &CardiologyResponse) -> bool {
         || r.significant_valve_disease
         || r.structural_abnormality
         || r.uncontrolled_hypertension
+        || matches!(r.lv_ejection_fraction_percent, Some(ef) if ef < 50.0)
+}
+
+/// Whether the diagnosis category is a cardiac one.
+#[must_use]
+pub fn has_cardiac_diagnosis(r: &CardiologyResponse) -> bool {
+    matches!(
+        r.primary_diagnosis_category.as_str(),
+        "coronary-artery-disease"
+            | "heart-failure"
+            | "arrhythmia"
+            | "valve-disease"
+            | "hypertension"
+            | "cardiomyopathy"
+    )
 }
 
 /// Reduced ejection fraction is present if the flag is set or LVEF < 40 %.
 #[must_use]
 pub fn has_reduced_ejection_fraction(r: &CardiologyResponse) -> bool {
     r.reduced_ejection_fraction || matches!(r.lv_ejection_fraction_percent, Some(ef) if ef < 40.0)
+}
+
+/// Labels of the items still to be recorded before the response can support no
+/// abnormality (spec section 3). The management plan and the recommended follow-up
+/// are advice, not evidence, so they are not on the list.
+#[must_use]
+pub fn missing_for_conclusion(r: &CardiologyResponse) -> Vec<&'static str> {
+    let mut missing = Vec::new();
+    if r.clinical_summary.trim().is_empty() {
+        missing.push("clinical summary");
+    }
+    if r.examination_findings.trim().is_empty() {
+        missing.push("examination findings");
+    }
+    if r.primary_diagnosis_category.is_empty() && r.diagnosis_narrative.trim().is_empty() {
+        missing.push("diagnosis");
+    }
+    // A cardiac diagnosis alone says that something is wrong, but not how severe it is.
+    if has_cardiac_diagnosis(r) && !has_any_cardiac_finding(r) && !has_critical_finding(r) {
+        missing.push("structured finding behind the cardiac diagnosis");
+    }
+    missing
 }
 
 // ──────────────────────────────────────────────
@@ -44,7 +81,7 @@ pub fn response_classification_label(value: &str) -> String {
         "cardiac-condition" => "Cardiac condition",
         "critical" => "Critical",
         "inconclusive" => "Inconclusive",
-        _ => "Not graded",
+        _ => "Incomplete",
     }
     .to_string()
 }
@@ -57,7 +94,7 @@ pub fn severity_label(value: &str) -> String {
         "minor" => "Minor",
         "moderate" => "Moderate",
         "major" => "Major",
-        _ => "Not graded",
+        _ => "Incomplete",
     }
     .to_string()
 }
@@ -70,7 +107,7 @@ pub fn follow_up_urgency_label(value: &str) -> String {
         "recommended" => "Recommended",
         "urgent" => "Urgent",
         "critical-alert" => "Critical alert",
-        _ => "Not graded",
+        _ => "Incomplete",
     }
     .to_string()
 }
@@ -116,6 +153,20 @@ pub fn primary_diagnosis_category_label(value: &str) -> String {
         "no-abnormality" => "No abnormality",
         "other" => "Other",
         _ => "Unspecified",
+    }
+    .to_string()
+}
+
+/// Overall-recommendation display label.
+#[must_use]
+pub fn recommendation_label(value: &str) -> String {
+    match value {
+        "no-action" => "No action",
+        "routine-follow-up" => "Routine follow-up",
+        "further-investigation" => "Further investigation",
+        "specialist-management" => "Specialist management",
+        "urgent-review" => "Urgent review",
+        _ => "Incomplete",
     }
     .to_string()
 }

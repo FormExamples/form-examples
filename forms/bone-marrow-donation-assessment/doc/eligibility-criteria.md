@@ -64,7 +64,8 @@ donor-suitability documents:
 
 Common permanent contraindications include:
 
-- HIV, HTLV-I/II, chronic active hepatitis B or C
+- HIV, HTLV-I/II, chronic active hepatitis B or C (a positive hepatitis B core
+  antibody with a negative surface antigen needs a risk assessment first)
 - Active malignancy
 - Significant cardiovascular disease (ischaemic heart disease, recent MI,
   uncontrolled arrhythmia)

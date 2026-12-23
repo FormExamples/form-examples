@@ -11,8 +11,9 @@ import { ANURIA_ABSOLUTE_ML, ANURIA_MIN_HOURS, ANURIA_RATE_ML_PER_KG_PER_HOUR, O
 //   - anuria                    (high)   — urineRate < 0.05 mL/kg/h, or
 //                                          urineOutputMl < 100 mL over >= 12 h
 //   - incomplete-recording      (low/medium) — weight missing (medium), no
-//                                          entries (medium), any volumeMl
-//                                          missing (low)
+//                                          entries (medium), no volume on one
+//                                          side (medium), no charting period
+//                                          (medium), any volumeMl missing (low)
 
 /**
  * @typedef {import('./types.js').ChartData} ChartData
@@ -30,6 +31,9 @@ function detectFlaggedIssues(data, grade) {
   const flags = [];
   const entries = data.entries || [];
   const rate = grade.urineOutputRateMlPerKgPerHour;
+  const recorded = (rows) => rows.some((e) => num(e.volumeMl) !== null);
+  const intakeRecorded = recorded(entries.filter((e) => e.direction === 'intake'));
+  const outputRecorded = recorded(entries.filter((e) => e.direction === 'output'));
 
   // ─── Fluid-overload risk (HIGH) ─────────────────────────────
   if (grade.netBalanceMl >= grade.positiveThresholdMl) {
@@ -74,7 +78,9 @@ function detectFlaggedIssues(data, grade) {
   // ─── Anuria (HIGH) ──────────────────────────────────────────
   const anuriaByRate = rate !== null && rate < ANURIA_RATE_ML_PER_KG_PER_HOUR;
   const anuriaByAbsolute =
-    grade.hoursObserved >= ANURIA_MIN_HOURS && grade.urineOutputMl < ANURIA_ABSOLUTE_ML;
+    (intakeRecorded || outputRecorded) &&
+    grade.hoursObserved >= ANURIA_MIN_HOURS &&
+    grade.urineOutputMl < ANURIA_ABSOLUTE_ML;
   if (anuriaByRate || anuriaByAbsolute) {
     const parts = [];
     if (anuriaByRate) parts.push(`urine output rate ${rate.toFixed(2)} mL/kg/h (< ${ANURIA_RATE_ML_PER_KG_PER_HOUR})`);
@@ -90,7 +96,7 @@ function detectFlaggedIssues(data, grade) {
   }
 
   // ─── Incomplete recording (MEDIUM / LOW) ────────────────────
-  if (num(data.patient.weightKg) === null) {
+  if (!((num(data.patient.weightKg) ?? 0) > 0)) {
     flags.push({
       id: 'F-INCOMPLETE-WEIGHT-001',
       category: 'incomplete-recording',
@@ -121,6 +127,28 @@ function detectFlaggedIssues(data, grade) {
           'Enter a volume in millilitres for every recorded intake and output line, or remove the empty rows.'
       });
     }
+  }
+
+  if (entries.length > 0 && !(intakeRecorded && outputRecorded)) {
+    const side =
+      intakeRecorded || outputRecorded ? (intakeRecorded ? 'output' : 'intake') : 'intake or output';
+    flags.push({
+      id: 'F-INCOMPLETE-SIDE-001',
+      category: 'incomplete-recording',
+      priority: 'medium',
+      description: `No ${side} volume has been recorded — the balance is not complete`,
+      suggestedAction: 'Record the intake and the output, entering 0 mL where there was none.'
+    });
+  }
+  if (!(grade.hoursObserved > 0)) {
+    flags.push({
+      id: 'F-INCOMPLETE-PERIOD-001',
+      category: 'incomplete-recording',
+      priority: 'medium',
+      description:
+        'The charting period is missing — the balance thresholds and the urine output rate cannot be applied',
+      suggestedAction: 'Enter the charting period in hours, or the time of each entry.'
+    });
   }
 
   // Sort: high > medium > low.

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateMseGrade } from '#lib/engine/mse-grader.js';
-  import { statusLabel, statusColor, riskLevelLabel, riskLevelColor } from '#lib/engine/utils.js';
+  import { statusLabel, statusColor, riskLevelDisplay, riskLevelColor } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -31,7 +31,7 @@
           grade.riskLevel
         )}"
       >
-        Risk: {riskLevelLabel(grade.riskLevel)}
+        Risk: {riskLevelDisplay(grade)}
       </span>
       <span class="text-sm text-base-content/70">
         {documented} of {grade.domainStatuses.length} ASEPTIC domains documented ({grade.completenessPercent}%);

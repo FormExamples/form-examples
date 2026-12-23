@@ -7,7 +7,13 @@
   import Alert from '#lib/components/ui/Alert.svelte';
   import { Button, Panel } from '@lilydesignsystem/svelte-headless';
   import { DOMAIN_LABELS } from '#lib/engine/domain-rules.js';
-  import { GATE_DECISION_LABELS, READINESS_LABELS, STATUS_LABELS } from '#lib/engine/labels.js';
+  import {
+    GATE_DECISION_LABELS,
+    READINESS_LABELS,
+    readinessText,
+    STATUS_LABELS,
+    totalText
+  } from '#lib/engine/labels.js';
   import { titleCase } from '#lib/engine/utils.js';
   import { assessmentStore } from '#lib/stores/assessment.svelte.js';
 
@@ -97,7 +103,7 @@
 
   <Panel label="Overall result" class="mt-6">
     <p class="text-lg font-semibold">
-      {READINESS_LABELS[result.finalReadiness]}
+      {readinessText(result.finalReadiness, result.provisional)}
       {#if result.gateDecision}— {GATE_DECISION_LABELS[result.gateDecision]}{/if}
     </p>
   </Panel>
@@ -139,14 +145,13 @@
     <div>
       <dt class="text-sm text-base-content/70">MUST</dt>
       <dd>
-        {result.mustScore === null
-          ? '—'
-          : `${result.mustScore} / 6 (${titleCase(result.mustRisk)})`}
+        {totalText(result.mustScore, 6, result.mustProvisional)}
+        {#if result.mustRisk}({titleCase(result.mustRisk)}){/if}
       </dd>
     </div>
     <div>
       <dt class="text-sm text-base-content/70">AUDIT-C</dt>
-      <dd>{result.auditCScore === null ? '—' : `${result.auditCScore} / 12`}</dd>
+      <dd>{totalText(result.auditCScore, 12, result.auditCProvisional)}</dd>
     </div>
     <div>
       <dt class="text-sm text-base-content/70">STOP-BANG</dt>
@@ -159,6 +164,13 @@
     <div>
       <dt class="text-sm text-base-content/70">Clinical Frailty Scale</dt>
       <dd>{result.clinicalFrailtyScale === null ? '—' : `${result.clinicalFrailtyScale} / 9`}</dd>
+    </div>
+    <div>
+      <dt class="text-sm text-base-content/70">Fried Frailty Phenotype</dt>
+      <dd>
+        {totalText(result.friedPhenotypeScore, 5, result.friedProvisional)}
+        {#if result.friedFrailtyCategory}({titleCase(result.friedFrailtyCategory)}){/if}
+      </dd>
     </div>
     <div>
       <dt class="text-sm text-base-content/70">Body mass index</dt>

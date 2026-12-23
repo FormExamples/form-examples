@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """bin/axum-fixture-checks — make each Axum crate's seed fixtures and test rows
-satisfy the CHECK constraints that bin/axum-check-constraints migrates.
+satisfy the CHECK constraints its migrations leave in the database.
 
 The fixtures (`src/<form>/fixtures/*.yaml`) and the literal `INSERT`s in
 `tests/` were written before the crates had CHECK constraints, with values such
@@ -33,9 +33,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
 import axum_crate as ac  # noqa: E402
 
-STAMPS = ("20261107600000_check_constraints.up.sql", "20261107700000_length_constraints.up.sql")
 LENGTH = re.compile(r"char_length\((\w+)\) <= (\d+)")
-CONSTRAINT = re.compile(r'^ALTER TABLE "(\w+)" ADD CONSTRAINT "(\w+)" CHECK \((.*)\) NOT VALID;$', re.M)
 STRING = re.compile(r"'(?:[^']|'')*'")
 NUMBER = re.compile(r"(?<![\w.])-?\d+(?:\.\d+)?(?![\w.])")
 NUMERIC = {"integer", "bigint", "smallint", "double precision", "real", "numeric", "decimal"}
@@ -250,14 +248,9 @@ def candidates(expression: str, kind: str, nullable: bool) -> list[str]:
 # --- the crate ------------------------------------------------------------------
 
 def crate_rows(crate: Path):
-    ups = [crate / "migrations" / stamp for stamp in STAMPS]
-    if not any(up.is_file() for up in ups):
+    checks = {t: list(found.items()) for t, found in ac.migration_checks(crate).items() if found}
+    if not checks:
         return {}, {}, []
-    checks: dict[str, list[tuple[str, str]]] = {}
-    for up in ups:
-        if up.is_file():
-            for table, name, expression in CONSTRAINT.findall(up.read_text()):
-                checks.setdefault(table, []).append((name, expression))
     tables = ac.migration_tables(crate)
     sources = []
     fixtures = next(iter(crate.glob("src/*/fixtures")), None)

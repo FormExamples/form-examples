@@ -14,7 +14,7 @@ pub struct Model {
     pub id: Uuid,
     #[serde(skip)]
     pub deleted_at: Option<DateTimeWithTimeZone>,
-    pub ten_year_risk_percent: f64,
+    pub ten_year_risk_percent: Option<f64>,
     pub risk_category: String,
     pub graded_at: DateTimeWithTimeZone,
     pub assessment_id: Uuid,

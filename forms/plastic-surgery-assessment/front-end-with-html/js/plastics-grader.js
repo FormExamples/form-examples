@@ -1,5 +1,5 @@
 import { detectAdditionalFlags } from './flagged-issues.js';
-import { plasticsRules } from './plastics-rules.js';
+import { plasticsRules, unansweredRiskItems } from './plastics-rules.js';
 
 // Pure plastic surgery grading engine. Mirrors the SvelteKit reference
 // `plastics-grader.ts`: derives ASA class, wound class, complexity score,
@@ -92,7 +92,10 @@ function calculatePlasticsGrade(data) {
   const asaClass = deriveASAClass(data);
   const woundClass = deriveWoundClass(data);
   const complexityScore = deriveComplexityScore(data);
-  const overallRisk = deriveOverallRisk(firedRules, asaClass, woundClass, complexityScore);
+  const worst = deriveOverallRisk(firedRules, asaClass, woundClass, complexityScore);
+  const incomplete = unansweredRiskItems(data).length > 0;
+  const overallRisk = incomplete && worst === 'low' ? '' : worst;
+  const provisional = incomplete && (worst === 'moderate' || worst === 'high');
   const additionalFlags = detectAdditionalFlags(data);
 
   return {
@@ -100,6 +103,7 @@ function calculatePlasticsGrade(data) {
     woundClass,
     complexityScore,
     overallRisk,
+    provisional,
     firedRules,
     additionalFlags,
     timestamp: new Date().toISOString()

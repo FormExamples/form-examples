@@ -276,7 +276,7 @@ CREATE TABLE semaglutide_assessment.grade (
     assessment_id UUID NOT NULL UNIQUE
         REFERENCES semaglutide_assessment.assessment(id) ON DELETE CASCADE,
     eligibility_status VARCHAR(20) NOT NULL DEFAULT ''
-        CHECK (eligibility_status IN ('eligible', 'conditional', 'ineligible', '')),
+        CHECK (eligibility_status IN ('Eligible', 'Conditional', 'Ineligible', '')),
     absolute_contraindication_count INTEGER NOT NULL DEFAULT 0
         CHECK (absolute_contraindication_count >= 0),
     relative_contraindication_count INTEGER NOT NULL DEFAULT 0
@@ -294,7 +294,7 @@ COMMENT ON TABLE semaglutide_assessment.grade IS
 COMMENT ON COLUMN semaglutide_assessment.grade.assessment_id IS
     'Foreign key to the parent assessment (unique, enforcing 1:1).';
 COMMENT ON COLUMN semaglutide_assessment.grade.eligibility_status IS
-    'Eligibility classification: eligible, conditional, ineligible, or empty string if not yet graded.';
+    'Eligibility classification: Eligible, Conditional, Ineligible, or empty string if not yet graded.';
 COMMENT ON COLUMN semaglutide_assessment.grade.absolute_contraindication_count IS
     'Number of absolute contraindications identified.';
 COMMENT ON COLUMN semaglutide_assessment.grade.relative_contraindication_count IS

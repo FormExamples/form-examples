@@ -49,7 +49,21 @@ const sampleReports = [
     abnormalitySeverity: 'major',
     followUpUrgency: 'critical-alert',
     reportCompletenessPercent: 40,
-    flagCount: 9
+    flagCount: 10
+  },
+  {
+    id: 'MAM-2026-0004',
+    patientName: 'David Müller',
+    examType: 'screening',
+    laterality: 'bilateral',
+    biRadsCategory: '',
+    reportStatus: 'preliminary',
+    reportedDate: '2026-08-20',
+    resultClassification: '',
+    abnormalitySeverity: '',
+    followUpUrgency: '',
+    reportCompletenessPercent: 80,
+    flagCount: 2
   }
 ];
 

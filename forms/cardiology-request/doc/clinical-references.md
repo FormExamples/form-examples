@@ -39,6 +39,6 @@ are not patient-facing.
 
 ## Triage (Axis D)
 
-- Red flags (suspected ACS, exertional syncope, new-onset heart failure) and an
-  emergency setting escalate the triage tier (routine → urgent → emergency) with
+- Red flags (suspected ACS, exertional syncope, new-onset heart failure), NYHA
+  class III or IV, syncope, a raised BNP and an emergency setting escalate the triage tier (routine → urgent → emergency) with
   an associated target timeframe.

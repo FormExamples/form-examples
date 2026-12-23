@@ -315,17 +315,17 @@ components:
           format: uuid
           description: Foreign key to the parent assessment (unique, enforcing 1:1).
         balance_score:
-          type: integer
+          type: [integer, 'null']
           format: int32
-          description: Tinetti Balance sub-score (0-16).
+          description: Tinetti Balance sub-score (0-16). Null while an answer it needs is missing.
         gait_score:
-          type: integer
+          type: [integer, 'null']
           format: int32
-          description: Tinetti Gait sub-score (0-12).
+          description: Tinetti Gait sub-score (0-12). Null while an answer it needs is missing.
         total_tinetti_score:
-          type: integer
+          type: [integer, 'null']
           format: int32
-          description: Total Tinetti score (balance + gait, 0-28). <19 = high risk, 19-24 = moderate, 25-28 = low.
+          description: Total Tinetti score (balance + gait, 0-28). <19 = high risk, 19-24 = moderate, 25-28 = low. Null while an answer it needs is missing.
         fall_risk_category:
           type: string
           enum:
@@ -354,9 +354,6 @@ components:
         - created_at
         - updated_at
         - assessment_id
-        - balance_score
-        - gait_score
-        - total_tinetti_score
         - fall_risk_category
         - tug_risk_category
         - graded_at

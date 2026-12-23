@@ -5,7 +5,8 @@ import {
   interpretationLabel,
   triageTierLabel,
   recommendationLabel,
-  urgencyLabel
+  urgencyLabel,
+  atLeast
 } from '#lib/engine/utils.js';
 import { MARKERS, indicationLabel } from '#lib/engine/markers.js';
 
@@ -78,9 +79,12 @@ export function buildPdfDocument(
             [
               field(
                 'A. Appropriateness',
-                `${appropriatenessLabel(result.appropriatenessBand)} (${result.appropriatenessScore}/9)`
+                `${appropriatenessLabel(result.appropriatenessBand)} (${result.appropriatenessScore ?? '–'}/9)`
               ),
-              field('B. Interpretation safety', interpretationLabel(result.interpretationBand))
+              field(
+                'B. Interpretation safety',
+                atLeast(interpretationLabel(result.interpretationBand), result.provisional)
+              )
             ],
             [
               field('C. Request completeness', `${result.completenessPercent}%`),

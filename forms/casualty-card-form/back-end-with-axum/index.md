@@ -4,12 +4,12 @@ Server-side Rust JSON API for the Casualty Card Form form. Pure back-end: no HTM
 rendering, no Tera templates, no HTMX, no Alpine.js, no CSS, no Lily
 Design System.
 
-The HTTP contract is `/api/casualty-card-form/assessments` (list, create, read, update,
-submit, result) plus `/api/casualty-card-form/dashboard`. The companion front-ends in
-`../front-end-with-svelte/` and `../front-end-with-html/`
-consume this API.
+The HTTP contract is one REST resource per table in [`../sql/`](../sql/), under
+`/api/casualty-card-form/`. The crate serves its OpenAPI document at
+`/api/casualty-card-form/openapi.yaml`
+([`../openapi/combined/openapi.yaml`](../openapi/combined/openapi.yaml)).
 
-See [AGENTS.md](AGENTS.md) for the planned project layout, [spec.md](spec.md)
+See [AGENTS.md](AGENTS.md) for the project layout, [spec/index.md](spec/index.md)
 for the JSON API contract, and the parent
 [AGENTS/back-end-with-axum.md](../../../AGENTS/back-end-with-axum.md) for
 the canonical back-end stack and conventions.

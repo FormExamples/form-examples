@@ -161,6 +161,8 @@ export interface GradingResult {
   effectivenessBand: EffectivenessBand;
   // Axis B
   wellbeingRiskBand: WellbeingRiskBand;
+  /** True while an unanswered question could still raise the wellbeing risk. */
+  provisional: boolean;
   // Axis C
   completenessPercent: number;
   // Axis D

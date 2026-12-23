@@ -4,7 +4,7 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
-    vaGradeLabel,
+    vaGradeDisplay,
     vaGradeColor,
     calculateAge,
     iopStatusLabel,
@@ -75,7 +75,7 @@
   <main class="mx-16 px-4 py-6">
     <!-- VA grade banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {vaGradeColor(result.vaGrade)}">
-      <div class="text-3xl font-bold">{vaGradeLabel(result.vaGrade)}</div>
+      <div class="text-3xl font-bold">Vision grade: {vaGradeDisplay(result)}</div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>

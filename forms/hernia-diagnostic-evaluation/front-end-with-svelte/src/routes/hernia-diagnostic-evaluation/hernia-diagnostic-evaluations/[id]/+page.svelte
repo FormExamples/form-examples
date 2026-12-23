@@ -27,7 +27,7 @@
   import Step14SummaryAndSignOff from '#lib/components/steps/Step14SummaryAndSignOff.svelte';
 
   import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
-  import { RECOMMENDATION_LABELS, URGENCY_LABELS } from '#lib/engine/grader.js';
+  import { recommendationDisplay, urgencyDisplay } from '#lib/engine/grader.js';
   import { evaluationStore } from '#lib/stores/assessment.svelte.js';
 
   const id = $derived(page.params.id ?? 'new');
@@ -232,7 +232,7 @@
           <dd class="font-semibold">{result.herniaType || '—'}</dd>
         </div>
         <div class="flex justify-between gap-4">
-          <dt class="text-base-content/70">EHS classification</dt>
+          <dt class="text-base-content/70">Classification</dt>
           <dd class="font-semibold">{result.ehsClassification || '—'}</dd>
         </div>
         <div class="flex justify-between gap-4">
@@ -241,11 +241,11 @@
         </div>
         <div class="flex justify-between gap-4 border-t border-base-300 pt-2">
           <dt class="text-base-content/70">Urgency</dt>
-          <dd class="font-semibold">{URGENCY_LABELS[result.finalUrgency]}</dd>
+          <dd class="font-semibold">{urgencyDisplay(result, result.finalUrgency)}</dd>
         </div>
         <div class="flex justify-between gap-4">
           <dt class="text-base-content/70">Recommendation</dt>
-          <dd class="font-semibold">{RECOMMENDATION_LABELS[result.recommendation]}</dd>
+          <dd class="font-semibold">{recommendationDisplay(result.recommendation)}</dd>
         </div>
       </dl>
 

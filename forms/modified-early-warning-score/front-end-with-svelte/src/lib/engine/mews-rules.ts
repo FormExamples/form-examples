@@ -3,7 +3,7 @@
 // MEWS maps each of five physiological parameters to a sub-score of 0-3 by a
 // value-range table. Each pure scoring function below maps a measured value to
 // its subscore per the published bands; `null` means the input was not recorded
-// (contributes 0 to the aggregate but marks the grade incomplete). These band
+// (the grade is then incomplete). These band
 // tables mirror the `modified_early_warning_score_grade_rule` SQL instrument
 // rows. The grader (`mews-grader.ts`) sums the subscores into the aggregate,
 // derives the risk band, and detects the single-parameter=3 trigger.

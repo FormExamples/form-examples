@@ -42,6 +42,18 @@ export const sampleReports: ReportRow[] = [
     abnormalitySeverity: 'major',
     followUpUrgency: 'critical-alert',
     reportCompletenessPercent: 40,
-    flagCount: 5
+    flagCount: 6
+  },
+  {
+    id: 'PET-2026-0004',
+    patientName: 'David Müller',
+    scanType: 'fdg-pet-ct',
+    reportStatus: 'preliminary',
+    reportedDate: '2026-08-20',
+    resultClassification: '',
+    abnormalitySeverity: '',
+    followUpUrgency: '',
+    reportCompletenessPercent: 60,
+    flagCount: 2
   }
 ];

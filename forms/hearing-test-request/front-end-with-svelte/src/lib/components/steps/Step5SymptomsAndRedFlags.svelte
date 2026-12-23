@@ -57,8 +57,20 @@
       >
         <option value="">Select…</option>
         <option value="within-30-days">Within the past 30 days</option>
-        <option value="more-than-30-days">More than 30 days ago</option>
+        <option value="over-30-days">More than 30 days ago</option>
       </Select>
     </Field>
   {/if}
+
+  <Field label="Questions asked">
+    <CheckboxGroup label="Questions asked">
+      <label>
+        <CheckboxInput
+          label="All symptom questions asked: anything not ticked does not apply"
+          bind:checked={d.screenComplete}
+        />
+        All symptom questions asked: anything not ticked does not apply
+      </label>
+    </CheckboxGroup>
+  </Field>
 </Fieldset>

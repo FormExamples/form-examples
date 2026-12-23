@@ -35,10 +35,9 @@ Maximum total = 125.
 | 25–44 | Moderate risk |
 | ≥ 45 | High risk |
 
-Cut-points used in the form match the bands published in Morse (1989) and
-re-stated in Preventing Patient Falls (2009). Individual institutions
-sometimes re-calibrate cut-points to local incidence; the form documents
-the chosen cut-points in its export.
+45 is Morse's cut-off for high risk. 25 for moderate risk is in common use; some
+hospitals use 0–24, 25–50 and ≥ 51. Morse advises each unit to set its own
+cut-off from its own patients.
 
 ## Royal College of Physicians — Fallsafe care bundle
 
@@ -49,6 +48,9 @@ For inpatient settings:
   Index: https://www.rcp.ac.uk/improving-care/programmes/national-audit-inpatient-falls/
 
 ## NICE CG161 — Falls in older people
+
+NICE NG249 (April 2025) has updated this guidance. It asks for a multifactorial
+assessment and does not rely on a risk score.
 
 - NICE CG161 *Falls in older people: assessing risk and prevention.*
   https://www.nice.org.uk/guidance/cg161

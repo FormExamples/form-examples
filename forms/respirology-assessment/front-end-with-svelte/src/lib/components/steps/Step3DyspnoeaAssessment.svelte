@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { MRC_STATEMENTS } from '#lib/engine/utils.js';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Field from '@lilydesignsystem/svelte-headless/Field';
@@ -12,13 +13,10 @@
     { value: 'yes', label: 'Yes' },
     { value: 'no', label: 'No' }
   ];
-  const mrcOptions = [
-    { value: '1', label: 'Grade 1 - Breathless only on strenuous exercise' },
-    { value: '2', label: 'Grade 2 - Breathless when hurrying on level / walking up slight hill' },
-    { value: '3', label: 'Grade 3 - Walks slower than peers on level / stops after ~15 min' },
-    { value: '4', label: 'Grade 4 - Stops for breath after ~100 yards on level' },
-    { value: '5', label: 'Grade 5 - Too breathless to leave house / breathless dressing' }
-  ];
+  const mrcOptions = Object.entries(MRC_STATEMENTS).map(([value, statement]) => ({
+    value,
+    label: `Grade ${value} - ${statement}`
+  }));
 </script>
 
 <Fieldset legend="Dyspnoea Assessment">

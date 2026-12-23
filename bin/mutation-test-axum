@@ -25,6 +25,6 @@ for slug in "$@"; do
   crate="$root/forms/$slug/back-end-with-axum"
   [ -d "$crate" ] || { echo "no such crate: $slug" >&2; exit 2; }
   echo "== $slug"
-  ( cd "$crate" && RUSTC_WRAPPER= cargo mutants --config "$root/etc/cargo-mutants.toml" $list ) || status=$?
+  ( cd "$crate" && RUSTC_WRAPPER='' cargo mutants --config "$root/etc/cargo-mutants.toml" $list ) || status=$?
 done
 exit $status

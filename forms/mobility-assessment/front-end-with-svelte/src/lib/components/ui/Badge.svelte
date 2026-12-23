@@ -1,16 +1,15 @@
 <script lang="ts">
-  import { tinettiScoreLabel, tinettiScoreColor } from '#lib/engine/utils.js';
+  import { tinettiCategoryColor } from '#lib/engine/utils.js';
 
   let {
-    score
+    category
   }: {
-    score: number;
+    category: string;
   } = $props();
 
-  const colorClass = $derived(tinettiScoreColor(score));
-  const label = $derived(tinettiScoreLabel(score));
+  const colorClass = $derived(tinettiCategoryColor(category));
 </script>
 
 <span class="inline-block rounded-full border px-4 py-1.5 text-sm font-bold {colorClass}">
-  {label}
+  {category || 'Incomplete'}
 </span>

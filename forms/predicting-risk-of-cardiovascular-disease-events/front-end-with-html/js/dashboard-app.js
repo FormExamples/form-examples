@@ -210,8 +210,8 @@ function renderTableBody() {
       tr.classList.add('row-high-risk');
     }
 
-    const riskLabel = capitalize(row.riskCategory);
-    const tenYearStr = (row.tenYearRisk ?? 0).toFixed(1) + '%';
+    const riskLabel = capitalize(row.riskCategory) || 'Incomplete';
+    const tenYearStr = row.tenYearRisk == null ? '—' : row.tenYearRisk.toFixed(1) + '%';
 
     tr.innerHTML = `
       <td class="data-table-td">${esc(row.nhsNumber)}</td>

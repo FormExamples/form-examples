@@ -18,10 +18,16 @@ import type { AssessmentData, Subscores, FlaggedIssue } from './types';
 
 export function detectFlaggedIssues(
   data: AssessmentData,
-  grade: { subscores: Subscores; aggregate: number; redScore: boolean }
+  grade: {
+    subscores: Subscores;
+    aggregate: number | null;
+    redScore: boolean;
+    complete: boolean;
+  }
 ): FlaggedIssue[] {
   const flags: FlaggedIssue[] = [];
-  const { subscores, aggregate, redScore } = grade;
+  const { subscores, aggregate, redScore, complete } = grade;
+  const total = complete ? aggregate : `at least ${aggregate}`;
 
   const scale = data.context.spo2Scale;
   const spo2 = data.oxygenSaturation.spo2;
@@ -49,22 +55,22 @@ export function detectFlaggedIssues(
   }
 
   // ─── Aggregate high (HIGH) ──────────────────────────────────
-  if (aggregate >= 7) {
+  if (aggregate !== null && aggregate >= 7) {
     flags.push({
       id: 'F-HIGH-SCORE-ESCALATE-001',
       category: 'aggregate-high',
       priority: 'high',
-      description: `Aggregate NEWS2 total ${aggregate} (>= 7) — high clinical risk.`,
+      description: `Aggregate NEWS2 total ${total} (≥ 7) — high clinical risk.`,
       suggestedAction:
         'Emergency assessment by a critical-care-competent team; continuous vital-sign monitoring; consider transfer to a higher level of care.'
     });
-  } else if (aggregate >= 5) {
+  } else if (aggregate !== null && aggregate >= 5) {
     // ─── Aggregate medium (MEDIUM) ────────────────────────────
     flags.push({
       id: 'F-HIGH-SCORE-ESCALATE-002',
       category: 'aggregate-medium',
       priority: 'medium',
-      description: `Aggregate NEWS2 total ${aggregate} (5-6) — medium clinical risk.`,
+      description: `Aggregate NEWS2 total ${total} (5–6) — medium clinical risk.`,
       suggestedAction:
         'Urgent review by a clinician or team competent in acute illness; monitor at least 1-hourly.'
     });
@@ -90,7 +96,7 @@ export function detectFlaggedIssues(
         id: 'F-HYPOXIA-001',
         category: 'hypoxia',
         priority: 'high',
-        description: `Oxygen saturation ${spo2}% below the target range for ${scale === 'scale-2' ? 'Scale 2 (88-92%)' : 'Scale 1 (>= 96%)'}.`,
+        description: `Oxygen saturation ${spo2}% below the target range for ${scale === 'scale-2' ? 'Scale 2 (88–92%)' : 'Scale 1 (≥ 96%)'}.`,
         suggestedAction:
           'Assess airway and breathing, titrate oxygen to the prescribed target range, and reassess.'
       });

@@ -19,6 +19,27 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 - **Instrument**: PHQ-9 + GAD-7
 - **Range**: PHQ-9 (0-27), GAD-7 (0-21)
 - **Categories**: PHQ-9: 0-4 Minimal, 5-9 Mild, 10-14 Moderate, 15-19 Moderately severe, 20-27 Severe. GAD-7: 0-4 Minimal, 5-9 Mild, 10-14 Moderate, 15-21 Severe
+- **Alcohol screen**: AUDIT-C (0-12), positive at 4 or more
+
+Rules for the engines:
+
+- A total is `null` until every item of its questionnaire is answered. While
+  items are unanswered, "minimal" is withheld (`''`, shown as "Incomplete"); a
+  higher severity is shown as soon as the answers given reach it, with
+  `provisional: true` and "At least".
+- Missing answers are not filled in. The NHS Data Dictionary allows one or two
+  missing PHQ-9 items to be replaced by the mean of the others; this form does
+  not, because the missing item may be item 9 (thoughts of self-harm).
+- AUDIT-C: a person who never drinks is not asked the other two questions and
+  scores 0 (WHO AUDIT manual). The severity and alcohol flags fire as soon as the
+  answers given reach their limit.
+- `FLAG-INCOMPLETE-001` (medium) counts the unanswered PHQ-9, GAD-7 and AUDIT-C
+  items. Risk flags do not wait for it.
+
+Sources: PHQ-9, Kroenke, Spitzer and Williams (2001); GAD-7, Spitzer et al.
+(2006); AUDIT-C, Bush et al. (1998), with 4 as the published cut-off for men.
+Other published AUDIT-C cut-offs are 3 for women and, on the UK government form,
+5 for everyone.
 
 ## 4. Inputs and outputs
 

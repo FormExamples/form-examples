@@ -16,7 +16,7 @@ pub struct Params {
     /// Assessment id.
     pub assessment_id: Uuid,
     /// Reba score.
-    pub reba_score: i32,
+    pub reba_score: Option<i32>,
     /// Risk level.
     #[validate(length(max = TEXT_MAX))]
     pub risk_level: String,

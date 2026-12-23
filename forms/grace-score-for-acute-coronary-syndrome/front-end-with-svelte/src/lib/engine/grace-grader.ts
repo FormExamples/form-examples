@@ -8,15 +8,14 @@ import {
   IN_HOSPITAL_THRESHOLDS,
   KILLIP_POINTS,
   SBP_BANDS,
-  SIX_MONTH_THRESHOLDS,
   ST_DEVIATION_POINTS
 } from './grace-rules';
 import {
   bandForTotal,
   bandLookup,
   invasiveStrategyText,
-  normaliseCreatinine,
-  worseBand
+  missingGraceVariables,
+  normaliseCreatinine
 } from './utils';
 import { detectFlaggedIssues } from './flagged-issues';
 
@@ -25,9 +24,8 @@ import { detectFlaggedIssues } from './flagged-issues';
  *
  * Algorithm (spec §4) — map each of the eight admission variables through its
  * weighted, banded point lookup (see `grace-rules.ts`), sum the points into the
- * GRACE total, read that total against the in-hospital and 6-month mortality-band
- * thresholds, and derive the overall risk category as the worse of the two bands
- * (max-band rule):
+ * GRACE total, and read that total against the in-hospital mortality limits
+ * (108 / 140), which also set the risk category and the timing of angiography:
  *
  *   creatinine_mgdl  = umol/L ? value / 88.4 : value
  *   agePoints        = bandLookup(ageYears,        AGE_BANDS)
@@ -40,11 +38,12 @@ import { detectFlaggedIssues } from './flagged-issues';
  *   enzymePoints     = elevatedCardiacEnzymes  == 'yes' ? 14 : 0
  *   gracePoints = sum of the above
  *   inHospitalMortalityBand = bandForTotal(gracePoints, {108, 140})
- *   sixMonthMortalityBand   = bandForTotal(gracePoints, { 88, 118})
- *   riskCategory = worseOf(inHospital, sixMonth)
+ *   riskCategory = inHospitalMortalityBand
  *
- * A missing numeric input contributes 0 points for that variable (absent, not
- * zero-risk); `flagged-issues.ts` raises a data-completeness flag separately.
+ * An unanswered variable counts at the fewest points it can add, which gives the
+ * least severe result still possible. If that is already Intermediate or High the
+ * category is shown as "at least"; if it is Low the category is withheld ('').
+ * The total is final, and not null, only when all eight variables are answered.
  */
 export function calculateGraceGrade(data: AssessmentData): GradingResult {
   const ageYears = data.identification.ageYears;
@@ -73,7 +72,9 @@ export function calculateGraceGrade(data: AssessmentData): GradingResult {
   const stPoints = stDeviation === 'yes' ? ST_DEVIATION_POINTS : 0;
   const enzymePoints = enzymes === 'yes' ? ELEVATED_ENZYMES_POINTS : 0;
 
-  const gracePoints =
+  const complete = missingGraceVariables(data).length === 0;
+  // Every creatinine band scores at least 1 point; the other variables can score 0.
+  const minimumScore =
     agePoints +
     heartRatePoints +
     sbpPoints +
@@ -81,12 +82,19 @@ export function calculateGraceGrade(data: AssessmentData): GradingResult {
     killipPoints +
     arrestPoints +
     stPoints +
-    enzymePoints;
+    enzymePoints +
+    (creatinineMgdl === null ? CREATININE_BANDS[0].points : 0);
 
-  const inHospitalMortalityBand: RiskBand = bandForTotal(gracePoints, IN_HOSPITAL_THRESHOLDS);
-  const sixMonthMortalityBand: RiskBand = bandForTotal(gracePoints, SIX_MONTH_THRESHOLDS);
-  const riskCategory: RiskBand = worseBand(inHospitalMortalityBand, sixMonthMortalityBand);
-  const invasiveStrategy = invasiveStrategyText(riskCategory);
+  const minimumBand = bandForTotal(minimumScore, IN_HOSPITAL_THRESHOLDS);
+  const riskCategory: RiskBand = !complete && minimumBand === 'low' ? '' : minimumBand;
+  const inHospitalMortalityBand: RiskBand = riskCategory;
+  const provisional = !complete && riskCategory !== '';
+  const gracePoints = complete ? minimumScore : null;
+  const invasiveStrategy =
+    invasiveStrategyText(riskCategory) +
+    (provisional && riskCategory === 'intermediate'
+      ? ' Provisional: the variables not yet recorded may raise the risk category.'
+      : '');
 
   // Per-variable audit rows (mirror the grade_rule table). Only variables that
   // contribute points, or the yes/no contributors when present, are recorded.
@@ -156,14 +164,17 @@ export function calculateGraceGrade(data: AssessmentData): GradingResult {
   }
 
   // Record the derived risk-category decision as a `band` audit row.
+  const bandDescription = complete
+    ? `GRACE ${gracePoints} — in-hospital mortality risk ${riskCategory}`
+    : provisional
+      ? `GRACE at least ${minimumScore} — in-hospital mortality risk ${riskCategory === 'high' ? 'high' : `at least ${riskCategory}`}`
+      : 'GRACE incomplete — risk category withheld until every variable is recorded';
   firedContributors.push({
     id: 'R-BAND-01',
     variable: 'band',
     points: 0,
     category: 'risk-band',
-    description:
-      `GRACE ${gracePoints} — in-hospital ${inHospitalMortalityBand}, ` +
-      `6-month ${sixMonthMortalityBand}; overall ${riskCategory} (worse band).`
+    description: bandDescription
   });
 
   return {
@@ -176,8 +187,10 @@ export function calculateGraceGrade(data: AssessmentData): GradingResult {
     stPoints,
     enzymePoints,
     gracePoints,
+    minimumScore,
+    complete,
+    provisional,
     inHospitalMortalityBand,
-    sixMonthMortalityBand,
     riskCategory,
     invasiveStrategy,
     firedContributors,

@@ -255,6 +255,10 @@
       "types": "./package/engine/appropriateness-rules.d.ts",
       "default": "./package/engine/appropriateness-rules.js"
     },
+    "./engine/completeness": {
+      "types": "./package/engine/completeness.d.ts",
+      "default": "./package/engine/completeness.js"
+    },
     "./engine/completeness-rules": {
       "types": "./package/engine/completeness-rules.d.ts",
       "default": "./package/engine/completeness-rules.js"
@@ -263,13 +267,13 @@
       "types": "./package/engine/flagged-issues.d.ts",
       "default": "./package/engine/flagged-issues.js"
     },
-    "./engine/grader.test": {
-      "types": "./package/engine/grader.test.d.ts",
-      "default": "./package/engine/grader.test.js"
-    },
     "./engine/grader": {
       "types": "./package/engine/grader.d.ts",
       "default": "./package/engine/grader.js"
+    },
+    "./engine/grader.test": {
+      "types": "./package/engine/grader.test.d.ts",
+      "default": "./package/engine/grader.test.js"
     },
     "./engine/safety-rules": {
       "types": "./package/engine/safety-rules.d.ts",

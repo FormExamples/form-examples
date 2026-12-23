@@ -61,18 +61,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:has-bled-score-for-major-bleeding-risk",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:has-bled-score-for-major-bleeding-risk",
                   "code": "name",
                   "display": "Name"
                 }
@@ -259,7 +247,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Has Bled Score For Major Bleeding Risk grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Hypertension Points: 1; Renal Points: 1; Liver Points: 1; Stroke Points: 1; Bleeding Points: 1; Labile Inr Points: 1; Elderly Points: 1; Drugs Points: 1; Alcohol Points: 1; Total Score: 5; Risk Band: low; Modifiable Factors: Example Modifiable Factors"
+        "summary": "Hypertension Points: 1; Renal Points: 1; Liver Points: 1; Stroke Points: 1; Bleeding Points: 1; Labile Inr Points: 1; Elderly Points: 1; Drugs Points: 1; Alcohol Points: 1; Total Score: 5; Risk Band: low; Modifiable Factors: Example Modifiable Factors"
       }
     },
     {

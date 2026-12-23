@@ -1,68 +1,11 @@
 import { browser } from '$app/env';
-import type {
-  AgileConsultingScorecardAssessment,
-  ChecklistItem,
-  GradeResult
-} from '#lib/engine/types.js';
+import { createDefaultAssessment } from '#lib/engine/factory.js';
+import type { AgileConsultingScorecardAssessment, GradeResult } from '#lib/engine/types.js';
 import { gradeScorecard } from '#lib/engine/score-grader.js';
 
 /** localStorage draft key for a given scorecard id (defaults to `new`). */
 function storageKey(id: string): string {
-  return `agile-consulting-scorecard-for-hiring-help.front-end-with-svelte.${id || 'new'}.v1`;
-}
-
-function blankItem(): ChecklistItem {
-  return { done: null, evidence: '' };
-}
-
-/** A blank scorecard with all fields at their unanswered defaults. */
-export function createDefaultAssessment(): AgileConsultingScorecardAssessment {
-  return {
-    organization: {
-      organizationName: '',
-      legalName: '',
-      sector: '',
-      sizeBand: '',
-      headcount: null,
-      country: '',
-      region: '',
-      website: ''
-    },
-    respondent: {
-      respondentName: '',
-      respondentEmail: '',
-      respondentPhone: '',
-      role: '',
-      department: '',
-      seniority: '',
-      timezone: '',
-      preferredContact: ''
-    },
-    assessment: {
-      assessmentDate: '',
-      status: 'draft'
-    },
-    manifesto: {
-      m1: blankItem(),
-      m2: blankItem(),
-      m3: blankItem(),
-      m4: blankItem()
-    },
-    principles: {
-      p1: blankItem(),
-      p2: blankItem(),
-      p3: blankItem(),
-      p4: blankItem(),
-      p5: blankItem(),
-      p6: blankItem(),
-      p7: blankItem(),
-      p8: blankItem(),
-      p9: blankItem(),
-      p10: blankItem(),
-      p11: blankItem(),
-      p12: blankItem()
-    }
-  };
+  return `agile-consulting-scorecard-for-hiring-help.front-end-with-svelte.${id || 'new'}.v2`;
 }
 
 /** Number of wizard sections. */

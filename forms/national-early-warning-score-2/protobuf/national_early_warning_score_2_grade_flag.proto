@@ -12,7 +12,15 @@ enum NationalEarlyWarningScore2GradeFlagCategoryEnum {
   CATEGORY_DETERIORATING_TREND = 3;  // deteriorating-trend
   CATEGORY_OUT_OF_SCOPE_POPULATION = 4;  // out-of-scope-population
   CATEGORY_INCOMPLETE_OBSERVATION = 5;  // incomplete-observation
-  CATEGORY_OTHER = 6;  // other
+  CATEGORY_RED_SCORE = 6;  // red-score
+  CATEGORY_AGGREGATE_HIGH = 7;  // aggregate-high
+  CATEGORY_AGGREGATE_MEDIUM = 8;  // aggregate-medium
+  CATEGORY_NEW_CONFUSION = 9;  // new-confusion
+  CATEGORY_HYPOXIA = 10;  // hypoxia
+  CATEGORY_HYPOTENSION = 11;  // hypotension
+  CATEGORY_ON_OXYGEN = 12;  // on-oxygen
+  CATEGORY_OUT_OF_SCOPE = 13;  // out-of-scope
+  CATEGORY_OTHER = 14;  // other
 }
 
 enum NationalEarlyWarningScore2GradeFlagPriorityEnum {

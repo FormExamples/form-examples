@@ -198,7 +198,7 @@ export function classifyPhq9(score: number): Phq9Band {
 }
 
 /** Friendly label for a SPAQ band. */
-export function spaqBandLabel(band: SpaqBand): string {
+export function spaqBandLabel(band: SpaqBand | ''): string {
   switch (band) {
     case 'no-sad':
       return 'No SAD';
@@ -207,12 +207,12 @@ export function spaqBandLabel(band: SpaqBand): string {
     case 'sad-likely':
       return 'SAD likely';
     default:
-      return '';
+      return 'Incomplete';
   }
 }
 
 /** Friendly label for a PHQ-9 band. */
-export function phq9BandLabel(band: Phq9Band): string {
+export function phq9BandLabel(band: Phq9Band | ''): string {
   switch (band) {
     case 'minimal':
       return 'Minimal depression';
@@ -225,12 +225,12 @@ export function phq9BandLabel(band: Phq9Band): string {
     case 'severe':
       return 'Severe depression';
     default:
-      return '';
+      return 'Incomplete';
   }
 }
 
 /** Friendly label for a combined severity. */
-export function combinedSeverityLabel(severity: CombinedSeverity): string {
+export function combinedSeverityLabel(severity: CombinedSeverity | ''): string {
   switch (severity) {
     case 'no-sad':
       return 'No SAD';
@@ -243,6 +243,23 @@ export function combinedSeverityLabel(severity: CombinedSeverity): string {
     case 'critical':
       return 'Critical — urgent review';
     default:
-      return '';
+      return 'Incomplete';
   }
+}
+
+/** Score for display: "N / max", "At least N / max", or "Incomplete". */
+export function scoreDisplay(score: number | null, minimumScore: number, maximum: number): string {
+  if (score !== null) return `${score} / ${maximum}`;
+  return minimumScore > 0 ? `At least ${minimumScore} / ${maximum}` : 'Incomplete';
+}
+
+/** A band label, marked "At least" while an unanswered question could raise it. */
+export function provisionalLabel(label: string, provisional: boolean): string {
+  return provisional ? `At least: ${label}` : label;
+}
+
+/** Says when the mean stands in for blank PHQ-9 items; '' when it does not. */
+export function phq9SubstitutionNote(items: number): string {
+  if (items === 0) return '';
+  return `Estimated: ${items} blank PHQ-9 item${items === 1 ? '' : 's'} counted as the mean of the answered items.`;
 }

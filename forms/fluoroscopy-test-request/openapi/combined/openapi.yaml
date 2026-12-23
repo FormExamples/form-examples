@@ -1780,6 +1780,9 @@ components:
         diabetes:
           type: boolean
           description: Whether the patient has diabetes.
+        screenComplete:
+          type: boolean
+          description: Every question behind the safety band was asked; unticked ones do not apply.
         urgency:
           type: string
           enum:
@@ -1821,6 +1824,7 @@ components:
       - contrastAllergy
       - aspirationRisk
       - diabetes
+      - screenComplete
       - urgency
       - irMeRJustification
       - supervisingConsultant
@@ -2019,7 +2023,7 @@ components:
           description: Foreign key to the parent grade.
         ruleId:
           type: string
-          maxLength: 40
+          maxLength: 80
           description: Stable rule identifier (e.g. R-APPROP-DYSPHAGIA-01).
         axis:
           type: string

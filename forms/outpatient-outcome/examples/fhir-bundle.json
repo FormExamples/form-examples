@@ -61,18 +61,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:outpatient-outcome",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:outpatient-outcome",
                   "code": "name",
                   "display": "Name"
                 }
@@ -295,18 +283,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:outpatient-outcome",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:outpatient-outcome",
                   "code": "presenting_complaint",
                   "display": "Presenting Complaint"
                 }
@@ -401,18 +377,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:outpatient-outcome",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [
@@ -525,18 +489,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:outpatient-outcome",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:outpatient-outcome",
                   "code": "disposition",
                   "display": "Disposition"
                 }
@@ -612,7 +564,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Outpatient Outcome grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Overall Grade: A; Clinical Grade: A; Prom Grade: A; Prem Grade: A; Operational Grade: A; Result Notes: Example text."
+        "summary": "Overall Grade: A; Clinical Grade: A; Prom Grade: A; Prem Grade: A; Operational Grade: A; Result Notes: Example text."
       }
     },
     {
@@ -740,18 +692,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:outpatient-outcome",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:outpatient-outcome",
                   "code": "referral_date",
                   "display": "Referral Date"
                 }
@@ -863,18 +803,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:outpatient-outcome",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:outpatient-outcome",
                   "code": "fft_response",
                   "display": "Fft Response"
                 }
@@ -943,21 +871,7 @@
         "encounter": {
           "reference": "urn:uuid:270f5e8a-854c-5ea2-8759-e7f883d6ead2"
         },
-        "effectiveDateTime": "2026-04-09T10:00:00+00:00",
-        "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:outpatient-outcome",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          }
-        ]
+        "effectiveDateTime": "2026-04-09T10:00:00+00:00"
       }
     },
     {
@@ -1000,18 +914,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:outpatient-outcome",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [
@@ -1085,21 +987,7 @@
         "encounter": {
           "reference": "urn:uuid:270f5e8a-854c-5ea2-8759-e7f883d6ead2"
         },
-        "effectiveDateTime": "2026-04-09T10:00:00+00:00",
-        "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:outpatient-outcome",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          }
-        ]
+        "effectiveDateTime": "2026-04-09T10:00:00+00:00"
       }
     },
     {
@@ -1142,18 +1030,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:outpatient-outcome",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [

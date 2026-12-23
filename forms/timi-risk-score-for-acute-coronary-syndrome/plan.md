@@ -34,12 +34,11 @@ JSON-API back-end — plus `CHANGELOG.md` and `examples/`.
 
 - Seven scored inputs, all present/absent; the wizard groups them into 7 steps
   but must remain one continuous single-page wizard.
-- Criterion 2 is a **derived count**: it fires when ≥ 3 of five risk factors are
-  present. Surface the running count (0–5) and the ≥ 3 threshold in the UI.
+- Criterion 2 is one yes/no question: at least three of the five risk factors.
 - The 14-day composite-event risk is a fixed lookup by score (§4); keep the table
   in one place (`timi-rules.ts`) so front-ends and back-end stay consistent.
 - This is the **UA/NSTEMI** score. STEMI presentations use the separate TIMI
   STEMI instrument and are out of scope; make the working-diagnosis field and
   the summary make this explicit.
-- A missing input scores 0 for its criterion and raises a data-completeness flag
-  — the score can understate risk.
+- Unanswered criteria count 0 in `minimumScore`; the total, the event risk and a
+  low band are withheld until all seven are answered.

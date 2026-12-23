@@ -1,5 +1,5 @@
 import type { AssessmentData, Eligibility, FiredRule, GradingResult, RiskLevel } from './types';
-import { donationRules } from './donation-rules';
+import { donationRules, unansweredDonorItems } from './donation-rules';
 import { detectAdditionalFlags } from './flagged-issues';
 
 /**
@@ -38,7 +38,12 @@ function evaluateRules(data: AssessmentData): FiredRule[] {
 function classifyEligibility(
   firedRules: FiredRule[],
   data: AssessmentData
-): { eligibility: Eligibility; suggestedEligibility: Eligibility; riskLevel: RiskLevel } {
+): {
+  eligibility: Eligibility;
+  suggestedEligibility: Eligibility;
+  riskLevel: RiskLevel;
+  provisional: boolean;
+} {
   const positiveIdealIds = new Set(['SU-001']);
 
   const flagged = firedRules.filter((r) => !positiveIdealIds.has(r.id));
@@ -60,10 +65,17 @@ function classifyEligibility(
     riskLevel = 'moderate';
   }
 
+  const incomplete = unansweredDonorItems(data).length > 0;
+  if (incomplete && riskLevel === 'low') {
+    suggestedEligibility = '';
+    riskLevel = '';
+  }
+  const provisional = incomplete && (riskLevel === 'moderate' || riskLevel === 'high');
+
   const assessorDecision = data.eligibilityAllocation.eligibilityDecision;
   const eligibility: Eligibility = assessorDecision || suggestedEligibility;
 
-  return { eligibility, suggestedEligibility, riskLevel };
+  return { eligibility, suggestedEligibility, riskLevel, provisional };
 }
 
 /**
@@ -72,13 +84,17 @@ function classifyEligibility(
  */
 export function gradeDonor(data: AssessmentData): GradingResult {
   const firedRules = evaluateRules(data);
-  const { eligibility, suggestedEligibility, riskLevel } = classifyEligibility(firedRules, data);
+  const { eligibility, suggestedEligibility, riskLevel, provisional } = classifyEligibility(
+    firedRules,
+    data
+  );
   const additionalFlags = detectAdditionalFlags(data);
 
   return {
     eligibility,
     suggestedEligibility,
     riskLevel,
+    provisional,
     firedRules,
     additionalFlags,
     timestamp: new Date().toISOString()

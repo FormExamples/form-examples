@@ -207,8 +207,10 @@
 
 /**
  * @typedef {Object} GradingResult
- * @property {number} esasTotal
- * @property {SeverityBand} severityBand
+ * @property {number | null} esasTotal - null until the nine named symptoms are rated
+ * @property {number} partialTotal
+ * @property {SeverityBand | ''} severityBand - '' when withheld
+ * @property {boolean} provisional - the band is a minimum
  * @property {number} answeredCount
  * @property {FiredRule[]} firedRules
  * @property {IndividualFlag[]} individualFlags
@@ -362,8 +364,8 @@ const ESAS_ITEMS = [
 ];
 
 /**
- * Classify a numeric ESAS-r total (0-100) into a severity band.
- * Bands: None 0-10, Mild 11-30, Moderate 31-60, Severe 61-100.
+ * Classify a numeric ESAS-r total (0-90) into a severity band.
+ * Bands: None 0-10, Mild 11-30, Moderate 31-60, Severe 61-90.
  * @param {number} total
  * @returns {SeverityBand}
  */
@@ -378,14 +380,26 @@ function classifyESASTotal(total) {
  * Friendly label for a severity band.
  * @param {SeverityBand} band
  */
-function severityBandLabel(band) {
+function severityBandLabel(band, provisional = false) {
+  const prefix = provisional ? 'At least ' : '';
   switch (band) {
-    case 'none':     return 'None / Minimal';
-    case 'mild':     return 'Mild';
-    case 'moderate': return 'Moderate';
-    case 'severe':   return 'Severe';
-    default:         return '';
+    case 'none':
+      return 'None / Minimal';
+    case 'mild':
+      return `${prefix}Mild`;
+    case 'moderate':
+      return `${prefix}Moderate`;
+    case 'severe':
+      return 'Severe';
+    default:
+      return 'Incomplete';
   }
+}
+
+/** The ESAS-r total as text; a minimum while symptoms are unrated. */
+function esasTotalText(esasTotal, partialTotal) {
+  if (esasTotal !== null) return `${esasTotal} / 90`;
+  return partialTotal > 0 ? `At least ${partialTotal} / 90` : 'Incomplete';
 }
 
 /**
@@ -419,4 +433,4 @@ function classifyIndividualSymptom(score) {
   return 'severe';
 }
 
-export { emptyAssessment, ESAS_ITEMS, classifyESASTotal, severityBandLabel, severityBandClass, classifyIndividualSymptom };
+export { emptyAssessment, ESAS_ITEMS, esasTotalText, classifyESASTotal, severityBandLabel, severityBandClass, classifyIndividualSymptom };

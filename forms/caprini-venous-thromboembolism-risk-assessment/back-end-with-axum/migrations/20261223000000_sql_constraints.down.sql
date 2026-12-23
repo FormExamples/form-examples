@@ -1,0 +1,2 @@
+ALTER TABLE "caprini_venous_thromboembolism_risk_assessment_grade_rules" DROP CONSTRAINT IF EXISTS "caprini_venous_thromboembolism_risk_assessment_grade_r_05c37896";
+ALTER TABLE "caprini_venous_thromboembolism_risk_assessment_grade_rules" ADD CONSTRAINT "caprini_venous_thromboembolism_risk_assessment_grade_r_05c37896" CHECK (char_length(rule_id) <= 40) NOT VALID;

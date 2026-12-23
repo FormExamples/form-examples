@@ -58,18 +58,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:united-states-vehicle-title-and-registration-application",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-states-vehicle-title-and-registration-application",
                   "code": "name",
                   "display": "Name"
                 }
@@ -246,18 +234,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:united-states-vehicle-title-and-registration-application",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-states-vehicle-title-and-registration-application",
                   "code": "name",
                   "display": "Name"
                 }
@@ -417,18 +393,6 @@
         },
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "component": [
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:united-states-vehicle-title-and-registration-application",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
           {
             "code": {
               "coding": [

@@ -326,7 +326,7 @@ function clearanceLabel(c) {
     case 'conditional': return 'Cleared with Conditions';
     case 'pending': return 'Not Cleared Pending Further Evaluation';
     case 'not-cleared': return 'Not Cleared for Sport';
-    default: return '';
+    default: return 'Incomplete';
   }
 }
 

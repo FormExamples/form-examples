@@ -1,6 +1,6 @@
 import { detectFlaggedIssues } from './flags.js';
 import { calculateCentorGrade } from './grader.js';
-import { ageModifierLabel, emptyAssessment, priorityLabel, riskBandClass, riskBandLabel } from './types.js';
+import { ageModifierLabel, emptyAssessment, gradedBandLabel, pointLabel, priorityLabel, riskBandClass, totalLabel } from './types.js';
 
 // Centor Score for Streptococcal Pharyngitis — sore-throat wizard
 // (vanilla JavaScript, no build).
@@ -575,28 +575,26 @@ function renderPointReadout(criterion) {
     : criterion === 'tender-nodes' ? grade.tenderNodesPoint
     : criterion === 'fever' ? grade.feverPoint
     : grade.coughAbsentPoint;
+  if (point === null) return `<span class="muted">${esc(pointLabel(point))}</span>`;
   const cls = point === 1 ? 'warn' : 'ok';
-  const note = point === 1 ? '(positive)' : '(negative)';
-  return `<strong class="${cls}">${point} point</strong> <span class="muted">${note}</span>`;
+  return `<strong class="${cls}">${esc(pointLabel(point))}</strong>`;
 }
 
 /** Render the McIsaac age-modifier readout. */
 function renderAgeModifierReadout() {
   const grade = calculateCentorGrade(state);
-  const sign = grade.ageModifier > 0 ? '+' : '';
-  return `<strong>${sign}${grade.ageModifier}</strong> <span class="muted">${esc(ageModifierLabel(grade.ageModifier))}</span>`;
+  return `<strong>${esc(ageModifierLabel(grade.ageModifier))}</strong>`;
 }
 
 /** Render the live overall Centor total, McIsaac score, and band. */
 function renderLiveScore() {
   const grade = calculateCentorGrade(state);
-  const sign = grade.ageModifier > 0 ? '+' : '';
   const badge =
-    `<span class="risk-badge ${riskBandClass(grade.riskBand)}">${esc(riskBandLabel(grade.riskBand))}</span>`;
+    `<span class="risk-badge ${riskBandClass(grade.riskBand)}">${esc(gradedBandLabel(grade.riskBand, grade.complete))}</span>`;
   return (
-    `<strong>Centor ${grade.centorScore} of 4</strong> ` +
-    `<span class="muted">age modifier ${sign}${grade.ageModifier}</span> ` +
-    `<strong>→ McIsaac ${grade.mcIsaacScore}</strong> ${badge}`
+    `<strong>Centor ${grade.centorScore ?? '—'} of 4</strong> ` +
+    `<span class="muted">age modifier: ${esc(ageModifierLabel(grade.ageModifier))}</span> ` +
+    `<strong>→ McIsaac ${esc(totalLabel(grade.mcIsaacScore, grade.complete))}</strong> ${badge}`
   );
 }
 
@@ -701,7 +699,7 @@ function renderReport() {
 
   const {
     tonsillarExudatePoint, tenderNodesPoint, feverPoint, coughAbsentPoint,
-    centorScore, ageModifier, mcIsaacScore, riskBand,
+    centorScore, ageModifier, mcIsaacScore, riskBand, complete,
     flaggedIssues, timestamp
   } = lastResult;
 
@@ -720,11 +718,11 @@ function renderReport() {
     <tr>
       <th scope="row">${esc(name)}</th>
       <td>${esc(value)}</td>
-      <td class="num"><span class="grade-pill">${point} point</span></td>
+      <td class="num"><span class="grade-pill">${point ?? '—'} point</span></td>
     </tr>
   `).join('');
 
-  const sign = ageModifier > 0 ? '+' : '';
+  const mcIsaacText = totalLabel(mcIsaacScore, complete);
   const ageValue = state.identification.ageYears === null
     ? 'Not recorded'
     : `${state.identification.ageYears} years`;
@@ -744,11 +742,15 @@ function renderReport() {
     `;
 
   const management =
-    riskBand === 'high'
-      ? `<p>A <strong>high</strong> modified McIsaac score (${mcIsaacScore}) indicates a high probability of streptococcal pharyngitis. Consider a rapid antigen detection test (RADT) or throat swab, or empirical antibiotics under antimicrobial-stewardship principles, with safety-netting.</p>`
+    riskBand === ''
+      ? complete
+        ? `<p>The McIsaac score is defined from 3 years of age, so no score is given. Assess clinically, following local guidance for young children.</p>`
+        : `<p>One or more criteria or the age have not been recorded, so there is no McIsaac result yet. Complete the assessment and re-score. Do not read this as a low probability.</p>`
+      : riskBand === 'high'
+      ? `<p>A <strong>high</strong> modified McIsaac score (${esc(mcIsaacText)}) indicates a high probability of streptococcal pharyngitis. Consider a rapid antigen detection test (RADT) or throat swab, or empirical antibiotics under antimicrobial-stewardship principles, with safety-netting.</p>`
       : riskBand === 'moderate'
-        ? `<p>A <strong>moderate</strong> modified McIsaac score (${mcIsaacScore}) indicates an intermediate probability. Consider a RADT or throat swab and treat with antibiotics only if positive or clinically indicated.</p>`
-        : `<p>A <strong>low</strong> modified McIsaac score (${mcIsaacScore}) indicates a low probability. Neither a throat swab nor an antibiotic is needed; give self-care and safety-netting advice, as most sore throats are viral and self-limiting.</p>`;
+        ? `<p>A <strong>moderate</strong> modified McIsaac score (${esc(mcIsaacText)}) indicates an intermediate probability. Consider a RADT or throat swab and treat with antibiotics only if positive or clinically indicated.</p>`
+        : `<p>A <strong>low</strong> modified McIsaac score (${esc(mcIsaacText)}) indicates a low probability. Neither a throat swab nor an antibiotic is needed; give self-care and safety-netting advice, as most sore throats are viral and self-limiting.</p>`;
 
   out.innerHTML = `
     <div class="report-card">
@@ -760,9 +762,9 @@ function renderReport() {
       <div class="risk-banner ${riskBandClass(riskBand)}">
         <div>
           <span class="risk-banner-label">Modified McIsaac score</span>
-          <span class="risk-banner-value">${mcIsaacScore} (of −1 to 5)</span>
+          <span class="risk-banner-value">${esc(mcIsaacText)} (of −1 to 5)</span>
         </div>
-        <span class="risk-badge ${riskBandClass(riskBand)}">${esc(riskBandLabel(riskBand))}</span>
+        <span class="risk-badge ${riskBandClass(riskBand)}">${esc(gradedBandLabel(riskBand, complete))}</span>
       </div>
 
       <h3>Centor criteria</h3>
@@ -780,11 +782,11 @@ function renderReport() {
       <h3>Score summary</h3>
       <table class="subscales">
         <tbody>
-          <tr><th scope="row">Centor total</th><td>${centorScore} of 4</td></tr>
+          <tr><th scope="row">Centor total</th><td>${centorScore ?? '—'} of 4</td></tr>
           <tr><th scope="row">Patient age</th><td>${esc(ageValue)}</td></tr>
-          <tr><th scope="row">McIsaac age modifier</th><td>${sign}${ageModifier}</td></tr>
-          <tr><th scope="row">Modified McIsaac score</th><td>${mcIsaacScore}</td></tr>
-          <tr><th scope="row">Risk band</th><td>${esc(riskBandLabel(riskBand))}</td></tr>
+          <tr><th scope="row">McIsaac age modifier</th><td>${esc(ageModifierLabel(ageModifier))}</td></tr>
+          <tr><th scope="row">Modified McIsaac score</th><td>${esc(mcIsaacText)}</td></tr>
+          <tr><th scope="row">Risk band</th><td>${esc(gradedBandLabel(riskBand, complete))}</td></tr>
         </tbody>
       </table>
 
@@ -818,6 +820,7 @@ function submitForm() {
     ageModifier: grade.ageModifier,
     mcIsaacScore: grade.mcIsaacScore,
     riskBand: grade.riskBand,
+    complete: grade.complete,
     firedCriteria: grade.firedCriteria,
     flaggedIssues,
     timestamp: new Date().toISOString()

@@ -34,6 +34,24 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
   - H: Error required intervention to sustain life
   - I: Error contributed to patient death
 
+### Overall risk and unanswered questions
+
+`overallRisk` is this form's own summary, not part of either instrument: the highest grade among the fired rules, the WHO severity and the NCC MERP category (1–2 low, 3 moderate, 4 high, 5 critical).
+
+A low risk is a conclusion about the whole incident, so it needs every answer that could raise it (see [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md)):
+
+- error type, WHO severity, NCC MERP category, preventability and recurrence likelihood;
+- whether harm reached the patient, harm level, extended stay, readmission, permanent disability and death, unless no patient was involved or no harm reached the patient;
+- whether duty of candour applies, and if so whether it is complete, unless no patient was involved;
+- the contributing factors, while three or more could still be present;
+- similar incidents.
+
+While any of these is unanswered:
+
+- a low risk is withheld: `overallRisk` is `''`, shown as "Incomplete";
+- a moderate or high risk is shown with `provisional: true`, as "At least …";
+- `FLAG-INCOMPLETE-001` (medium) names the unanswered questions.
+
 ## 4. Inputs and outputs
 
 **Inputs.** A typed assessment object whose shape mirrors the SQL schema in `sql/` (9 migration files). Unanswered text and enum fields default to `''`; unanswered numeric, date, and time fields default to `null`.

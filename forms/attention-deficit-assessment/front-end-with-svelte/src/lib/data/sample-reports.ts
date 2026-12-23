@@ -1,4 +1,4 @@
-import type { AssessmentData, ADHDClassification, ADHDSubtype } from '#lib/engine/types.js';
+import type { AssessmentData, ADHDClassification } from '#lib/engine/types.js';
 import { calculateASRS } from '#lib/engine/asrs-grader.js';
 import { createDefaultAssessment } from '#lib/stores/assessment.svelte.js';
 
@@ -15,16 +15,15 @@ export interface DashboardRow {
   id: string;
   patientName: string;
   assessedDate: string;
-  asrsTotal: number;
-  partAScreenerPositive: boolean;
+  asrsTotal: number | null;
+  shadedCount: number;
   classification: ADHDClassification;
-  subtype: ADHDSubtype;
   comorbidityFlag: boolean;
   flagCount: number;
 }
 
-/** Low scores throughout — unlikely ADHD. */
-function unlikely(): AssessmentData {
+/** Low scores throughout: negative screen. */
+function negativeScreen(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
@@ -61,8 +60,8 @@ function unlikely(): AssessmentData {
   return d;
 }
 
-/** Moderate scores — screener negative but elevated total: possible ADHD. */
-function possible(): AssessmentData {
+/** Moderate scores: negative screen, because no Part A answer is shaded. */
+function moderateScores(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
@@ -111,8 +110,8 @@ function possible(): AssessmentData {
   return d;
 }
 
-/** Screener positive with a high total — likely ADHD, inattentive presentation. */
-function likely(): AssessmentData {
+/** Positive screen from the inattentive questions. */
+function inattentivePositive(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
@@ -169,8 +168,8 @@ function likely(): AssessmentData {
   return d;
 }
 
-/** Screener positive with a very high total — highly likely, combined presentation. */
-function highlyLikely(): AssessmentData {
+/** Positive screen with frequent symptoms throughout. */
+function frequentThroughout(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
@@ -236,20 +235,25 @@ export const sampleAssessments: SampleAssessment[] = [
     id: 'AD-2026-0001',
     patientName: 'Walker, Susan',
     assessedDate: '2026-06-10',
-    data: unlikely()
+    data: negativeScreen()
   },
   {
     id: 'AD-2026-0002',
     patientName: 'Davies, Helen',
     assessedDate: '2026-06-12',
-    data: possible()
+    data: moderateScores()
   },
-  { id: 'AD-2026-0003', patientName: 'Patel, Priya', assessedDate: '2026-06-15', data: likely() },
+  {
+    id: 'AD-2026-0003',
+    patientName: 'Patel, Priya',
+    assessedDate: '2026-06-15',
+    data: inattentivePositive()
+  },
   {
     id: 'AD-2026-0004',
     patientName: 'Clark, George',
     assessedDate: '2026-06-18',
-    data: highlyLikely()
+    data: frequentThroughout()
   }
 ];
 
@@ -274,9 +278,8 @@ export const sampleAssessmentRows: DashboardRow[] = sampleAssessments.map((s) =>
     patientName: s.patientName,
     assessedDate: s.assessedDate,
     asrsTotal: g.asrsTotal,
-    partAScreenerPositive: g.partAScreenerPositive,
+    shadedCount: g.shadedCount,
     classification: g.classification,
-    subtype: g.subtype,
     comorbidityFlag: hasComorbidity(s.data),
     flagCount: g.additionalFlags.length
   };

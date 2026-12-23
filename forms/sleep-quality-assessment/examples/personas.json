@@ -22,11 +22,12 @@
           "usualWakeTime": "06:30",
           "minutesToFallAsleep": 10,
           "hoursOfSleep": 7.5,
-          "sleepEnvironment": "good"
+          "sleepEnvironment": "good",
+          "overallSleepQuality": "fairly-good"
         },
         "sleepLatency": {
           "timeToFallAsleep": "not-during-past-month",
-          "wakeUpDuringNight": "no"
+          "wakeUpDuringNight": "not-during-past-month"
         },
         "sleepDuration": {
           "actualSleepHours": 7.5,
@@ -47,12 +48,13 @@
           "tooCold": "not-during-past-month",
           "badDreams": "not-during-past-month",
           "pain": "not-during-past-month",
-          "otherDisturbances": "not-during-past-month"
+          "otherDisturbances": "",
+          "otherDisturbancesFrequency": "not-during-past-month"
         },
         "daytimeDysfunction": {
           "troubleStayingAwake": "not-during-past-month",
-          "enthusiasmProblem": "not-during-past-month",
-          "drivingDrowsiness": "not-during-past-month"
+          "enthusiasmProblem": "no-problem",
+          "drivingDrowsiness": "no"
         },
         "sleepMedicationUse": {
           "prescriptionSleepMeds": "no",
@@ -72,11 +74,14 @@
       "expected": {
         "psqiScore": 2,
         "psqiCategoryLabel": "Good sleep quality",
+        "provisional": false,
+        "answeredPoints": 2,
+        "unansweredItems": [],
         "firedRules": [
           {
             "id": "PSQI-C1",
             "component": "Subjective sleep quality",
-            "description": "Subjective sleep quality rated as good",
+            "description": "Subjective sleep quality rated as fairly good",
             "score": 1
           },
           {
@@ -104,11 +109,12 @@
           "usualWakeTime": "07:30",
           "minutesToFallAsleep": 40,
           "hoursOfSleep": 6,
-          "sleepEnvironment": "fair"
+          "sleepEnvironment": "fair",
+          "overallSleepQuality": "fairly-bad"
         },
         "sleepLatency": {
           "timeToFallAsleep": "once-or-twice-week",
-          "wakeUpDuringNight": "yes"
+          "wakeUpDuringNight": "three-or-more-week"
         },
         "sleepDuration": {
           "actualSleepHours": 6,
@@ -129,12 +135,13 @@
           "tooCold": "not-during-past-month",
           "badDreams": "not-during-past-month",
           "pain": "not-during-past-month",
-          "otherDisturbances": "not-during-past-month"
+          "otherDisturbances": "",
+          "otherDisturbancesFrequency": "not-during-past-month"
         },
         "daytimeDysfunction": {
           "troubleStayingAwake": "less-than-once-week",
-          "enthusiasmProblem": "once-or-twice-week",
-          "drivingDrowsiness": "not-during-past-month"
+          "enthusiasmProblem": "somewhat-problem",
+          "drivingDrowsiness": "no"
         },
         "sleepMedicationUse": {
           "prescriptionSleepMeds": "no",
@@ -154,11 +161,14 @@
       "expected": {
         "psqiScore": 9,
         "psqiCategoryLabel": "Poor sleep quality",
+        "provisional": false,
+        "answeredPoints": 9,
+        "unansweredItems": [],
         "firedRules": [
           {
             "id": "PSQI-C1",
             "component": "Subjective sleep quality",
-            "description": "Subjective sleep quality rated as fair",
+            "description": "Subjective sleep quality rated as fairly bad",
             "score": 2
           },
           {
@@ -197,7 +207,7 @@
     },
     {
       "name": "severe-disturbance",
-      "description": "Poor sleep, 75 min to fall asleep, 4 h sleep at 44% efficiency, nightly disturbances, nightly hypnotics and marked daytime dysfunction: PSQI global 21 — severe sleep disturbance.",
+      "description": "Poor sleep, 75 min to fall asleep, 4 h sleep at 44% efficiency, nightly disturbances, nightly hypnotics and marked daytime dysfunction: PSQI global 21 — poor sleep quality.",
       "state": {
         "demographics": {
           "firstName": "",
@@ -210,11 +220,12 @@
           "usualWakeTime": "08:00",
           "minutesToFallAsleep": 75,
           "hoursOfSleep": 4,
-          "sleepEnvironment": "poor"
+          "sleepEnvironment": "poor",
+          "overallSleepQuality": "very-bad"
         },
         "sleepLatency": {
           "timeToFallAsleep": "three-or-more-week",
-          "wakeUpDuringNight": "yes"
+          "wakeUpDuringNight": "three-or-more-week"
         },
         "sleepDuration": {
           "actualSleepHours": 4,
@@ -235,12 +246,13 @@
           "tooCold": "not-during-past-month",
           "badDreams": "three-or-more-week",
           "pain": "three-or-more-week",
-          "otherDisturbances": "once-or-twice-week"
+          "otherDisturbances": "Noise from the street",
+          "otherDisturbancesFrequency": "once-or-twice-week"
         },
         "daytimeDysfunction": {
           "troubleStayingAwake": "three-or-more-week",
-          "enthusiasmProblem": "three-or-more-week",
-          "drivingDrowsiness": "once-or-twice-week"
+          "enthusiasmProblem": "big-problem",
+          "drivingDrowsiness": "yes"
         },
         "sleepMedicationUse": {
           "prescriptionSleepMeds": "yes",
@@ -259,12 +271,15 @@
       },
       "expected": {
         "psqiScore": 21,
-        "psqiCategoryLabel": "Severe sleep disturbance",
+        "psqiCategoryLabel": "Poor sleep quality",
+        "provisional": false,
+        "answeredPoints": 21,
+        "unansweredItems": [],
         "firedRules": [
           {
             "id": "PSQI-C1",
             "component": "Subjective sleep quality",
-            "description": "Subjective sleep quality rated as poor",
+            "description": "Subjective sleep quality rated as very bad",
             "score": 3
           },
           {
@@ -288,7 +303,7 @@
           {
             "id": "PSQI-C5",
             "component": "Sleep disturbances",
-            "description": "Sleep disturbances composite score: 20 (component score: 3/3)",
+            "description": "Sleep disturbances composite score: 22 (component score: 3/3)",
             "score": 3
           },
           {
@@ -330,6 +345,12 @@
             "priority": "high"
           },
           {
+            "id": "FLAG-EDS-002",
+            "category": "Excessive Daytime Sleepiness",
+            "message": "Reports drowsiness while driving - immediate safety concern, advise against driving until assessed",
+            "priority": "high"
+          },
+          {
             "id": "FLAG-MEDS-002",
             "category": "High Medication Use",
             "message": "Sleep medication used 3+ times per week - assess for medication dependence",
@@ -351,6 +372,238 @@
             "id": "FLAG-PAIN-001",
             "category": "Pain-Related Sleep Disruption",
             "message": "Pain disrupts sleep 3+ times per week - review pain management strategy",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hand-scored-components",
+      "description": "Scored by hand from Buysse 1989: rated fairly bad (C1 2) in an excellent bedroom; 25 minutes and trouble less than once a week, 1+1 (C2 1); 6.5 h (C3 1); 6.5/8 h = 81% (C4 1); disturbances 3+3+2 and other reasons 2 = 10 (C5 2); no medicine (C6 0); 1+1 (C7 1). Global score 8, poor sleep quality.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": "female"
+        },
+        "sleepHabits": {
+          "usualBedtime": "22:45",
+          "usualWakeTime": "06:30",
+          "minutesToFallAsleep": 25,
+          "hoursOfSleep": 6.5,
+          "sleepEnvironment": "excellent",
+          "overallSleepQuality": "fairly-bad"
+        },
+        "sleepLatency": {
+          "timeToFallAsleep": "less-than-once-week",
+          "wakeUpDuringNight": "not-during-past-month"
+        },
+        "sleepDuration": {
+          "actualSleepHours": 6.5,
+          "feelEnoughSleep": "no"
+        },
+        "sleepEfficiency": {
+          "bedtime": "22:45",
+          "wakeTime": "06:30",
+          "hoursInBed": 8,
+          "hoursAsleep": 6.5
+        },
+        "sleepDisturbances": {
+          "wakeUpMiddleNight": "three-or-more-week",
+          "bathroomTrips": "three-or-more-week",
+          "breathingDifficulty": "not-during-past-month",
+          "coughingSnoring": "not-during-past-month",
+          "tooHot": "once-or-twice-week",
+          "tooCold": "not-during-past-month",
+          "badDreams": "not-during-past-month",
+          "pain": "not-during-past-month",
+          "otherDisturbances": "Noise from the street",
+          "otherDisturbancesFrequency": "once-or-twice-week"
+        },
+        "daytimeDysfunction": {
+          "troubleStayingAwake": "less-than-once-week",
+          "enthusiasmProblem": "slight-problem",
+          "drivingDrowsiness": "no"
+        },
+        "sleepMedicationUse": {
+          "prescriptionSleepMeds": "no",
+          "otcSleepAids": "no",
+          "frequency": "not-during-past-month"
+        },
+        "medicalLifestyle": {
+          "caffeineIntake": "",
+          "alcoholUse": "",
+          "exerciseFrequency": "",
+          "screenTimeBeforeBed": "",
+          "shiftWork": "",
+          "medicalConditions": "",
+          "currentMedications": ""
+        }
+      },
+      "expected": {
+        "psqiScore": 8,
+        "psqiCategoryLabel": "Poor sleep quality",
+        "provisional": false,
+        "answeredPoints": 8,
+        "unansweredItems": [],
+        "firedRules": [
+          {
+            "id": "PSQI-C1",
+            "component": "Subjective sleep quality",
+            "description": "Subjective sleep quality rated as fairly bad",
+            "score": 2
+          },
+          {
+            "id": "PSQI-C2",
+            "component": "Sleep latency",
+            "description": "Sleep latency score 1/3 (minutes to fall asleep: 25, difficulty frequency: less-than-once-week)",
+            "score": 1
+          },
+          {
+            "id": "PSQI-C3",
+            "component": "Sleep duration",
+            "description": "Sleep duration: 6.5 hours per night",
+            "score": 1
+          },
+          {
+            "id": "PSQI-C4",
+            "component": "Sleep efficiency",
+            "description": "Sleep efficiency: 81.3%",
+            "score": 1
+          },
+          {
+            "id": "PSQI-C5",
+            "component": "Sleep disturbances",
+            "description": "Sleep disturbances composite score: 10 (component score: 2/3)",
+            "score": 2
+          },
+          {
+            "id": "PSQI-C7",
+            "component": "Daytime dysfunction",
+            "description": "Daytime dysfunction score 1/3 (trouble staying awake + enthusiasm problems)",
+            "score": 1
+          }
+        ],
+        "additionalFlags": []
+      }
+    },
+    {
+      "name": "partly-answered",
+      "description": "Only three scored questions answered: very bad (3), 75 minutes (3, so C2 is at least 2) and 4.5 h (3). At least 8 with 14 of 17 unanswered: no global score, and poor sleep quality is provisional.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "",
+          "sex": ""
+        },
+        "sleepHabits": {
+          "usualBedtime": "",
+          "usualWakeTime": "",
+          "minutesToFallAsleep": 75,
+          "hoursOfSleep": null,
+          "sleepEnvironment": "",
+          "overallSleepQuality": "very-bad"
+        },
+        "sleepLatency": {
+          "timeToFallAsleep": "",
+          "wakeUpDuringNight": ""
+        },
+        "sleepDuration": {
+          "actualSleepHours": 4.5,
+          "feelEnoughSleep": ""
+        },
+        "sleepEfficiency": {
+          "bedtime": "",
+          "wakeTime": "",
+          "hoursInBed": null,
+          "hoursAsleep": null
+        },
+        "sleepDisturbances": {
+          "wakeUpMiddleNight": "",
+          "bathroomTrips": "",
+          "breathingDifficulty": "",
+          "coughingSnoring": "",
+          "tooHot": "",
+          "tooCold": "",
+          "badDreams": "",
+          "pain": "",
+          "otherDisturbances": "",
+          "otherDisturbancesFrequency": ""
+        },
+        "daytimeDysfunction": {
+          "troubleStayingAwake": "",
+          "enthusiasmProblem": "",
+          "drivingDrowsiness": ""
+        },
+        "sleepMedicationUse": {
+          "prescriptionSleepMeds": "",
+          "otcSleepAids": "",
+          "frequency": ""
+        },
+        "medicalLifestyle": {
+          "caffeineIntake": "",
+          "alcoholUse": "",
+          "exerciseFrequency": "",
+          "screenTimeBeforeBed": "",
+          "shiftWork": "",
+          "medicalConditions": "",
+          "currentMedications": ""
+        }
+      },
+      "expected": {
+        "psqiScore": null,
+        "psqiCategoryLabel": "Poor sleep quality",
+        "provisional": true,
+        "answeredPoints": 8,
+        "unansweredItems": [
+          "trouble falling asleep within 30 minutes",
+          "hours in bed",
+          "hours asleep",
+          "waking in the night",
+          "using the bathroom",
+          "breathing difficulty",
+          "coughing or snoring",
+          "feeling too hot",
+          "feeling too cold",
+          "bad dreams",
+          "pain",
+          "sleep medicine use",
+          "trouble staying awake",
+          "keeping up enthusiasm"
+        ],
+        "firedRules": [
+          {
+            "id": "PSQI-C1",
+            "component": "Subjective sleep quality",
+            "description": "Subjective sleep quality rated as very bad",
+            "score": 3
+          },
+          {
+            "id": "PSQI-C2",
+            "component": "Sleep latency",
+            "description": "Sleep latency score 2/3 (minutes to fall asleep: 75, difficulty frequency: N/A)",
+            "score": 2
+          },
+          {
+            "id": "PSQI-C3",
+            "component": "Sleep duration",
+            "description": "Sleep duration: 4.5 hours per night",
+            "score": 3
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-INSOMNIA-001",
+            "category": "Severe Insomnia",
+            "message": "Takes over 60 minutes to fall asleep (75 min) - evaluate for chronic insomnia disorder",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete Questionnaire",
+            "message": "14 of 17 scored questions unanswered, so there is no PSQI global score: trouble falling asleep within 30 minutes, hours in bed, hours asleep, waking in the night, using the bathroom, breathing difficulty, coughing or snoring, feeling too hot, feeling too cold, bad dreams, pain, sleep medicine use, trouble staying awake, keeping up enthusiasm",
             "priority": "medium"
           }
         ]

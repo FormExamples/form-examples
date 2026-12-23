@@ -10,80 +10,93 @@
 <Fieldset legend="Step 6 — Position, prep and approach">
   <div class="field-grid">
     <Field label="Patient position">
-      <Select label="Patient position" bind:value={store.data.positionPrepApproach.patientPosition}>
-        <option value="">—</option>
-        <option value="supine">Supine</option>
-        <option value="prone">Prone</option>
-        <option value="lateral">Lateral</option>
-        <option value="lithotomy">Lithotomy</option>
-        <option value="beach-chair">Beach chair</option>
-        <option value="jack-knife">Jack-knife</option>
+      <Select label="Patient position" bind:value={store.data.approach.patientPosition}>
+        <option value="">—</option><option value="supine">Supine</option><option value="prone">
+          Prone
+        </option><option value="lateral">Lateral</option><option value="lithotomy">
+          Lithotomy
+        </option><option value="jackknife">Jackknife</option><option value="beach-chair">
+          Beach chair
+        </option><option value="trendelenburg">Trendelenburg</option><option
+          value="reverse-trendelenburg"
+        >
+          Reverse Trendelenburg
+        </option>
       </Select>
     </Field>
     <Field label="Pressure-area protection">
       <TextInput
         label="Pressure-area protection"
-        bind:value={store.data.positionPrepApproach.pressureAreaProtection}
+        bind:value={store.data.approach.pressureAreaProtection}
       />
     </Field>
     <Field label="Prep solution">
-      <Select label="Prep solution" bind:value={store.data.positionPrepApproach.prepSolution}>
-        <option value="">—</option>
-        <option value="chlorhexidine">Chlorhexidine</option>
-        <option value="povidone-iodine">Povidone-iodine</option>
-        <option value="alcohol">Alcohol-only</option>
-        <option value="other">Other</option>
-      </Select>
+      <TextInput label="Prep solution" bind:value={store.data.approach.prepSolution} />
     </Field>
     <Field label="Drapes">
-      <TextInput label="Drapes" bind:value={store.data.positionPrepApproach.drapes} />
+      <TextInput label="Drapes" bind:value={store.data.approach.drapes} />
     </Field>
-    <Field label="Surgical approach" class="field-span-2">
-      <TextInput
-        label="Surgical approach"
-        bind:value={store.data.positionPrepApproach.surgicalApproach}
-      />
+    <Field label="Surgical approach">
+      <Select label="Surgical approach" bind:value={store.data.approach.surgicalApproach}>
+        <option value="">—</option><option value="open">Open</option><option value="laparoscopic">
+          Laparoscopic
+        </option><option value="endoscopic">Endoscopic</option><option value="arthroscopic">
+          Arthroscopic
+        </option><option value="robotic">Robotic-assisted</option><option value="percutaneous">
+          Percutaneous
+        </option>
+      </Select>
     </Field>
     <Field label="Incision type">
-      <TextInput label="Incision type" bind:value={store.data.positionPrepApproach.incisionType} />
+      <TextInput label="Incision type" bind:value={store.data.approach.incisionType} />
     </Field>
     <Field label="Incision length (cm)">
       <NumberInput
         label="Incision length (cm)"
-        step="0.1"
-        bind:value={store.data.positionPrepApproach.incisionLengthCm}
+        min={0}
+        max={100}
+        step={0.1}
+        bind:value={store.data.approach.incisionLengthCm}
       />
     </Field>
     <Field label="Table tilt">
-      <TextInput label="Table tilt" bind:value={store.data.positionPrepApproach.tableTilt} />
+      <TextInput label="Table tilt" bind:value={store.data.approach.tableTilt} />
     </Field>
-    <Field label="Tourniquet site">
-      <TextInput
-        label="Tourniquet site"
-        bind:value={store.data.positionPrepApproach.tourniquetSite}
-      />
-    </Field>
-    <Field label="Tourniquet pressure (mmHg)">
-      <NumberInput
-        label="Tourniquet pressure (mmHg)"
-        bind:value={store.data.positionPrepApproach.tourniquetPressureMmHg}
-      />
-    </Field>
-    <Field label="Tourniquet time on">
-      <input
-        class="time-input"
-        type="time"
-        aria-label="Tourniquet time on"
-        bind:value={store.data.positionPrepApproach.tourniquetTimeOnAt}
-      />
-    </Field>
-    <Field label="Tourniquet time off">
-      <input
-        class="time-input"
-        type="time"
-        aria-label="Tourniquet time off"
-        bind:value={store.data.positionPrepApproach.tourniquetTimeOffAt}
-      />
+    <Field label="Tourniquet used?">
+      <Select label="Tourniquet used?" bind:value={store.data.approach.tourniquetUsed}>
+        <option value="">—</option><option value="yes">Yes</option><option value="no">No</option>
+      </Select>
     </Field>
   </div>
+  {#if store.data.approach.tourniquetUsed === 'yes'}
+    <div class="field-grid">
+      <Field label="Tourniquet site">
+        <TextInput label="Tourniquet site" bind:value={store.data.approach.tourniquetSite} />
+      </Field>
+      <Field label="Tourniquet pressure (mmHg)">
+        <NumberInput
+          label="Tourniquet pressure (mmHg)"
+          min={0}
+          max={500}
+          bind:value={store.data.approach.tourniquetPressureMmHg}
+        />
+      </Field>
+      <Field label="Time on">
+        <input
+          class="text-input"
+          type="time"
+          aria-label="Time on"
+          bind:value={store.data.approach.tourniquetTimeOn}
+        />
+      </Field>
+      <Field label="Time off">
+        <input
+          class="text-input"
+          type="time"
+          aria-label="Time off"
+          bind:value={store.data.approach.tourniquetTimeOff}
+        />
+      </Field>
+    </div>
+  {/if}
 </Fieldset>

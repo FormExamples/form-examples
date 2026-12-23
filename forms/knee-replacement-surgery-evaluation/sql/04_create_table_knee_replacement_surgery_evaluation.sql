@@ -37,7 +37,7 @@ CREATE TABLE knee_replacement_surgery_evaluation.knee_replacement_surgery_evalua
     oks_washing_and_drying SMALLINT CHECK (oks_washing_and_drying IS NULL OR oks_washing_and_drying BETWEEN 0 AND 4),
     oks_transport SMALLINT CHECK (oks_transport IS NULL OR oks_transport BETWEEN 0 AND 4),
     oks_walking_distance SMALLINT CHECK (oks_walking_distance IS NULL OR oks_walking_distance BETWEEN 0 AND 4),
-    oks_pain_sitting_or_lying SMALLINT CHECK (oks_pain_sitting_or_lying IS NULL OR oks_pain_sitting_or_lying BETWEEN 0 AND 4),
+    oks_standing_from_chair SMALLINT CHECK (oks_standing_from_chair IS NULL OR oks_standing_from_chair BETWEEN 0 AND 4),
     oks_limping SMALLINT CHECK (oks_limping IS NULL OR oks_limping BETWEEN 0 AND 4),
     oks_kneeling SMALLINT CHECK (oks_kneeling IS NULL OR oks_kneeling BETWEEN 0 AND 4),
     oks_night_pain_frequency SMALLINT CHECK (oks_night_pain_frequency IS NULL OR oks_night_pain_frequency BETWEEN 0 AND 4),
@@ -177,8 +177,8 @@ COMMENT ON COLUMN knee_replacement_surgery_evaluation.knee_replacement_surgery_e
     'Oxford Knee Score item 3: difficulty getting in or out of a car, or using public transport, 0 (worst) to 4 (best).';
 COMMENT ON COLUMN knee_replacement_surgery_evaluation.knee_replacement_surgery_evaluation.oks_walking_distance IS
     'Oxford Knee Score item 4: walking distance before knee pain becomes severe, 0 (worst) to 4 (best).';
-COMMENT ON COLUMN knee_replacement_surgery_evaluation.knee_replacement_surgery_evaluation.oks_pain_sitting_or_lying IS
-    'Oxford Knee Score item 5: pain sitting or lying, 0 (worst) to 4 (best).';
+COMMENT ON COLUMN knee_replacement_surgery_evaluation.knee_replacement_surgery_evaluation.oks_standing_from_chair IS
+    'Oxford Knee Score item 5: how painful it is to stand up from a chair after a meal because of your knee, 0 (worst) to 4 (best).';
 COMMENT ON COLUMN knee_replacement_surgery_evaluation.knee_replacement_surgery_evaluation.oks_limping IS
     'Oxford Knee Score item 6: limping when walking, 0 (worst) to 4 (best).';
 COMMENT ON COLUMN knee_replacement_surgery_evaluation.knee_replacement_surgery_evaluation.oks_kneeling IS

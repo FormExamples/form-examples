@@ -1,4 +1,4 @@
-import type { CompetencyLevel, FitnessDecision, RiskLevel } from './types';
+import type { CompetencyLevel, FitnessDecision, GradingResult, RiskLevel } from './types';
 
 /** Calculate BMI from weight (kg) and height (cm). Returns null if inputs are invalid. */
 export function calculateBMI(weightKg: number | null, heightCm: number | null): number | null {
@@ -60,7 +60,7 @@ export function competencyLabel(level: CompetencyLevel): string {
     case 'expert':
       return 'Expert';
     default:
-      return 'Not assessed';
+      return 'Incomplete';
   }
 }
 
@@ -92,7 +92,7 @@ export function fitnessDecisionLabel(decision: FitnessDecision): string {
     case 'permanently-unfit':
       return 'Permanently Unfit';
     default:
-      return 'Not determined';
+      return 'Incomplete';
   }
 }
 
@@ -123,6 +123,8 @@ export function riskLevelLabel(risk: RiskLevel): string {
       return 'High Risk';
     case 'critical':
       return 'Critical Risk';
+    default:
+      return 'Incomplete';
   }
 }
 
@@ -137,6 +139,8 @@ export function riskLevelColor(risk: RiskLevel): string {
       return 'bg-warning text-warning-content border-warning';
     case 'critical':
       return 'bg-error text-error-content border-error';
+    default:
+      return 'bg-base-300 text-base-content border-base-300';
   }
 }
 
@@ -172,12 +176,16 @@ export function gradeColor(grade: number): string {
   }
 }
 
-/** Aggregate an array of competency levels into a single domain level. Uses the lowest (worst) competency. */
+/**
+ * Aggregate competency levels into one, the lowest (worst). A level of competent or
+ * better needs every item, so it is '' while one is unanswered; a lower level stands.
+ */
 export function aggregateCompetency(levels: CompetencyLevel[]): CompetencyLevel {
   const valid = levels.filter((l) => l !== '');
   if (valid.length === 0) return '';
   const nums = valid.map(competencyToNumber);
   const minVal = Math.min(...nums);
+  if (minVal >= 3 && valid.length < levels.length) return '';
   switch (minVal) {
     case 1:
       return 'not-competent';
@@ -190,4 +198,20 @@ export function aggregateCompetency(levels: CompetencyLevel[]): CompetencyLevel 
     default:
       return '';
   }
+}
+
+/** The three overall results as shown, marked while a missing answer could worsen them. */
+export function overallDisplay(
+  result: Pick<
+    GradingResult,
+    'overallCompetency' | 'overallFitness' | 'overallRisk' | 'provisional'
+  >
+): { competency: string; fitness: string; risk: string } {
+  const { provisional } = result;
+  const risk = riskLevelLabel(result.overallRisk);
+  return {
+    competency: `${provisional.competency ? 'At best: ' : ''}${competencyLabel(result.overallCompetency)}`,
+    fitness: `${provisional.fitness ? 'At best: ' : ''}${fitnessDecisionLabel(result.overallFitness)}`,
+    risk: `${provisional.risk ? 'At least: ' : ''}${risk}`
+  };
 }

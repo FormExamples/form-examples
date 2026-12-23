@@ -22,9 +22,9 @@ export interface DashboardRow {
   patientName: string;
   wardUnit: string;
   camVariant: CamVariant;
-  classification: Classification;
+  classification: Classification | '';
   motoricSubtype: MotoricSubtype;
-  deliriumFlag: boolean;
+  deliriumFlag: boolean | null;
   positiveCount: number;
   flagCount: number;
   assessedDate: string;
@@ -221,7 +221,7 @@ export const sampleAssessmentRows: DashboardRow[] = sampleAssessments.map((s) =>
     camVariant: s.data.context.camVariant,
     classification: g.classification,
     motoricSubtype: g.motoricSubtype,
-    deliriumFlag: g.classification === 'present',
+    deliriumFlag: g.deliriumPresent,
     positiveCount: g.positiveFeatures.length,
     flagCount: g.flaggedIssues.length,
     assessedDate: s.assessedDate

@@ -25,7 +25,8 @@ CREATE TABLE waterlow_pressure_ulcer_risk_assessment.waterlow_pressure_ulcer_ris
             'neurological-deficit',
             'major-surgery-trauma',
             'medication',
-            'band'
+            'band',
+            'nutrition'
         )),
     points INT,
     label VARCHAR(100) NOT NULL DEFAULT '',
@@ -55,7 +56,7 @@ COMMENT ON COLUMN waterlow_pressure_ulcer_risk_assessment.waterlow_pressure_ulce
 COMMENT ON COLUMN waterlow_pressure_ulcer_risk_assessment.waterlow_pressure_ulcer_risk_assessment_grade_rule.rule_id IS
     'Stable rule identifier (e.g. R-MOBILITY-BEDBOUND-01).';
 COMMENT ON COLUMN waterlow_pressure_ulcer_risk_assessment.waterlow_pressure_ulcer_risk_assessment_grade_rule.category IS
-    'Scored category the rule belongs to: build, skin, sex, age, continence, mobility, tissue-malnutrition, neurological-deficit, major-surgery-trauma, medication, or band.';
+    'Scored category the rule belongs to: build, skin, sex, age, continence, mobility, tissue-malnutrition, neurological-deficit, major-surgery-trauma, medication, band, or nutrition.';
 COMMENT ON COLUMN waterlow_pressure_ulcer_risk_assessment.waterlow_pressure_ulcer_risk_assessment_grade_rule.points IS
     'Points contributed by this rule for its category.';
 COMMENT ON COLUMN waterlow_pressure_ulcer_risk_assessment.waterlow_pressure_ulcer_risk_assessment_grade_rule.label IS

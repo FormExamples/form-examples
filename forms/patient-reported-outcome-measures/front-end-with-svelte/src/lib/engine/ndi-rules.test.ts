@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { computeNdi } from './ndi-rules';
+import { computeNdi, NDI_FIELDS, ndiBandLabel } from './ndi-rules';
 import type { NdiResponse } from './types';
 
 function emptyNdi(): NdiResponse {
@@ -15,6 +15,17 @@ function emptyNdi(): NdiResponse {
     sleeping: null,
     recreation: null
   };
+}
+
+/** All ten sections answered, adding up to `total`. */
+function withRawScore(total: number): NdiResponse {
+  let left = total;
+  const entries = NDI_FIELDS.map((field) => {
+    const value = Math.min(5, left);
+    left -= value;
+    return [field, value] as const;
+  });
+  return Object.fromEntries(entries) as unknown as NdiResponse;
 }
 
 describe('computeNdi', () => {
@@ -58,17 +69,34 @@ describe('computeNdi', () => {
     expect(result.band).toBe('no-disability');
   });
 
-  it('computes the missing-section-adjusted percentage for a partial (3 of 10) response', () => {
-    const data = emptyNdi();
-    data.painIntensity = 3;
-    data.personalCare = 3;
-    data.lifting = 3;
+  it('scales the score when one or two sections are blank', () => {
+    // Recreation blank: 16 of 45 = 35.6%, which is 17.8 of 50.
+    const data = withRawScore(16);
+    data.recreation = null;
     const result = computeNdi(data);
-    // rawScore = 9, answeredSections = 3 -> 9 / (5*3) * 100 = 60%
-    expect(result.rawScore).toBe(9);
-    expect(result.answeredSections).toBe(3);
-    expect(result.percentageScore).toBe(60);
-    expect(result.band).toBe('complete');
+    expect(result.answeredSections).toBe(9);
+    expect(result.percentageScore).toBeCloseTo(35.56, 2);
+    expect(result.band).toBe('moderate');
+    expect(result.provisional).toBe(false);
+  });
+
+  it('withholds the percentage when three or more sections are blank', () => {
+    const data = emptyNdi();
+    data.painIntensity = 1;
+    data.personalCare = 1;
+    const low = computeNdi(data);
+    expect(low.percentageScore).toBeNull();
+    expect(low.band).toBe('');
+    expect(ndiBandLabel(low)).toBe('Incomplete');
+
+    // 12 points from three sections is already mild, whatever the rest say.
+    data.painIntensity = 4;
+    data.personalCare = 4;
+    data.lifting = 4;
+    const raised = computeNdi(data);
+    expect(raised.percentageScore).toBeNull();
+    expect(raised.band).toBe('mild');
+    expect(ndiBandLabel(raised)).toBe('At least: Mild disability');
   });
 
   it('returns a null percentage and empty band when nothing is answered', () => {
@@ -79,60 +107,21 @@ describe('computeNdi', () => {
     expect(result.band).toBe('');
   });
 
-  it('reports the correct band at each threshold boundary', () => {
-    // Each case picks an answered-section count and a raw-score split (all
-    // values valid 0-5 section scores) that lands percentageScore exactly on
-    // or just off a band boundary: percentageScore = rawScore / (5*n) * 100.
-    const NDI_ALL: Array<keyof NdiResponse> = [
-      'painIntensity',
-      'personalCare',
-      'lifting',
-      'reading',
-      'headache',
-      'concentration',
-      'work',
-      'driving',
-      'sleeping',
-      'recreation'
-    ];
-    function withSections(values: number[]): NdiResponse {
-      const entries = NDI_ALL.map(
-        (field, i) => [field, i < values.length ? values[i] : null] as const
-      );
-      return Object.fromEntries(entries) as unknown as NdiResponse;
-    }
-
-    expect(computeNdi(withSections([1, 0, 0, 0, 0])).percentageScore).toBeCloseTo(4, 9); // 1/25*100
-    expect(computeNdi(withSections([1, 0, 0, 0, 0])).band).toBe('no-disability');
-
-    expect(computeNdi(withSections([1, 0, 0, 0])).percentageScore).toBeCloseTo(5, 9); // 1/20*100
-    expect(computeNdi(withSections([1, 0, 0, 0])).band).toBe('mild');
-
-    expect(computeNdi(withSections([5, 2, 0, 0, 0, 0, 0, 0, 0, 0])).percentageScore).toBeCloseTo(
-      14,
-      9
-    ); // 7/50*100
-    expect(computeNdi(withSections([5, 2, 0, 0, 0, 0, 0, 0, 0, 0])).band).toBe('mild');
-
-    expect(computeNdi(withSections([3, 0, 0, 0])).percentageScore).toBeCloseTo(15, 9); // 3/20*100
-    expect(computeNdi(withSections([3, 0, 0, 0])).band).toBe('moderate');
-
-    expect(computeNdi(withSections([5, 5, 2, 0, 0, 0, 0, 0, 0, 0])).percentageScore).toBeCloseTo(
-      24,
-      9
-    ); // 12/50*100
-    expect(computeNdi(withSections([5, 5, 2, 0, 0, 0, 0, 0, 0, 0])).band).toBe('moderate');
-
-    expect(computeNdi(withSections([5, 0, 0, 0])).percentageScore).toBeCloseTo(25, 9); // 5/20*100
-    expect(computeNdi(withSections([5, 0, 0, 0])).band).toBe('severe');
-
-    expect(computeNdi(withSections([5, 5, 5, 2, 0, 0, 0, 0, 0, 0])).percentageScore).toBeCloseTo(
-      34,
-      9
-    ); // 17/50*100
-    expect(computeNdi(withSections([5, 5, 5, 2, 0, 0, 0, 0, 0, 0])).band).toBe('severe');
-
-    expect(computeNdi(withSections([5, 2, 0, 0])).percentageScore).toBeCloseTo(35, 9); // 7/20*100
-    expect(computeNdi(withSections([5, 2, 0, 0])).band).toBe('complete');
+  // Bands published by Vernon and Mior for the 0-50 score.
+  it.each([
+    [4, 'no-disability'],
+    [5, 'mild'],
+    [14, 'mild'],
+    [15, 'moderate'],
+    [18, 'moderate'],
+    [24, 'moderate'],
+    [25, 'severe'],
+    [34, 'severe'],
+    [35, 'complete']
+  ])('puts a raw score of %i of 50 in the %s band', (raw, band) => {
+    const result = computeNdi(withRawScore(raw));
+    expect(result.rawScore).toBe(raw);
+    expect(result.percentageScore).toBeCloseTo(raw * 2, 9);
+    expect(result.band).toBe(band);
   });
 });

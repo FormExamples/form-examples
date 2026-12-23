@@ -16,13 +16,27 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 
 ## 3. Scoring system
 
-- **Instrument**: NHS England Annual Health Check + Adaptive Behaviour Scale
+- **Instrument**: NHS England Annual Health Check, with the form's own ten-item adaptive-functioning rating
 - **Range**: Mild / Moderate / Severe / Profound
 - **Categories (DSM-5-TR aligned)**:
   - Mild (IQ ~50-69 with limited adaptive deficits): Independent with support in complex tasks
   - Moderate (IQ ~35-49): Needs significant support with daily living
   - Severe (IQ ~20-34): Needs substantial support; limited communication
   - Profound (IQ < 20): Very limited understanding and communication; intensive support
+
+**Score.** Ten adaptive-functioning items are each rated 0 (independent), 1 (some support),
+2 (significant support) or 3 (full support). The mean gives the level: below 1.0 mild, 1.0 to
+below 2.0 moderate, 2.0 to below 2.6 severe, 2.6 or more profound. The items and cut-offs are
+the form's own. They are not a published adaptive behaviour scale, and DSM-5-TR gives no
+cut-off scores; it asks for clinical judgement in the conceptual, social and practical
+domains. The IQ range shown beside the level is the range usually quoted for it. The form
+does not measure IQ.
+
+**Incomplete assessments.** Per [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md), an unanswered item is not a normal answer. The level needs all ten
+items. An unanswered item could be 0 or 3, so `minimumScore` counts it as 0. While an item is
+missing, `adaptiveScore` is `null`, "mild" is withheld (`''`, shown as "Incomplete"), and a
+higher level that `minimumScore` already reaches is marked "at least" (`provisional`). The
+low-priority flag `FLAG-INCOMPLETE-001` names the missing items.
 
 ## 4. Inputs and outputs
 

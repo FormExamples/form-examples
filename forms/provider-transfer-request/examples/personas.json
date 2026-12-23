@@ -895,37 +895,37 @@
             "id": "FLAG-URG-EMERG",
             "category": "Urgency",
             "message": "Emergent transfer urgency - receiving team must accept and prepare immediately.",
-            "priority": "urgent"
+            "priority": "critical"
           },
           {
             "id": "FLAG-STAB-NO",
             "category": "Clinical stability",
             "message": "Patient flagged as not clinically stable for transfer - escalate before departure.",
-            "priority": "urgent"
+            "priority": "critical"
           },
           {
             "id": "FLAG-LOC-UNRESP",
             "category": "Conscious level",
             "message": "Patient unresponsive - airway protection and critical-care escort likely required.",
-            "priority": "urgent"
+            "priority": "critical"
           },
           {
             "id": "FLAG-VIT-SPO2",
             "category": "Vital signs",
             "message": "Oxygen saturation 85% is critically low (< 90%).",
-            "priority": "urgent"
+            "priority": "critical"
           },
           {
             "id": "FLAG-VIT-RR",
             "category": "Vital signs",
             "message": "Respiratory rate 35/min is outside the safe range (8-30).",
-            "priority": "urgent"
+            "priority": "critical"
           },
           {
             "id": "FLAG-VIT-NEWS-HIGH",
             "category": "Vital signs",
             "message": "NEWS2 8 indicates high clinical risk - urgent review required.",
-            "priority": "urgent"
+            "priority": "critical"
           },
           {
             "id": "FLAG-VIT-SBP-LOW",

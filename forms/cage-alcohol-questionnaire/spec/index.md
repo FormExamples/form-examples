@@ -52,44 +52,54 @@ A single logical assessment record. Fields default to `''` (text/enum) or `null`
 | `eyeOpener` | E | morning drink to steady nerves or cure a hangover |
 
 **Derived (never stored as input).** `cutDownPoint`, `annoyedPoint`,
-`guiltyPoint`, `eyeOpenerPoint`, `cageScore`, `resultBand`, `positiveItems[]`,
+`guiltyPoint`, `eyeOpenerPoint`, `cageScore`, `minimumScore`, `resultBand`,
+`provisional`, `thresholdMet`, `positiveItems[]`,
 `flaggedIssues[]`.
 
 ## 4. Grading algorithm
 
-Pure function, no I/O. Each criterion contributes 0 or 1:
+Pure function, no I/O. Each answered criterion contributes 0 or 1. An incomplete
+screen follows
+[`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md):
 
 ```
-cutDownPoint   = cutDown   == 'yes' ? 1 : 0
-annoyedPoint   = annoyed   == 'yes' ? 1 : 0
-guiltyPoint    = guilty    == 'yes' ? 1 : 0
-eyeOpenerPoint = eyeOpener == 'yes' ? 1 : 0
+point(item)  = 'yes' → 1, 'no' → 0, '' → null
 
-cageScore  = cutDownPoint + annoyedPoint + guiltyPoint + eyeOpenerPoint   // 0..4
-resultBand = cageScore >= 2 ? 'positive'
-           : cageScore == 1 ? 'low'
-           :                  'negative'
+minimumScore = number of 'yes' answers                      // 0..4
+cageScore    = minimumScore when every item is answered, else null
+
+resultBand   = minimumScore >= 2       ? 'positive'
+             : minimumScore == 1       ? 'low'
+             : an item is unanswered   ? ''
+             :                           'negative'
+provisional  = resultBand == 'low' and an item is unanswered
+thresholdMet = minimumScore >= 2 ? 'yes' : an item is unanswered ? '' : 'no'
 ```
 
-- An unanswered item (`''`) contributes 0 points (treated as "no" for scoring)
-  and raises a data-completeness flag.
+- Each "yes" scores 1 and a total of 2 or more is clinically significant (Ewing
+  1984, as given on the
+  [Virginia DBHDS sheet](https://dbhds.virginia.gov/library/mental%20health%20services/scrn-olderad-cage-questionnaire.pdf)
+  and in [NCBI Bookshelf NBK64830](https://www.ncbi.nlm.nih.gov/sites/books/NBK64830/)).
+- An unanswered item is never scored as "no". A withheld result is shown as
+  "Incomplete"; a provisional one as "At least: …".
 - The eye-opener item is scored identically to the others but carries additional
   clinical weight as a dependence marker (see §5).
 
 ## 5. Flagged issues (red flags)
 
-Emitted independently of the total, each with a priority:
+Emitted independently of the total, each with a priority. The score flags use
+`minimumScore`, so an unanswered item never hides a positive screen:
 
-- **Positive screen** (high) — `cageScore >= 2`: clinically significant; undertake
+- **Positive screen** (high) — `minimumScore >= 2`: clinically significant; undertake
   a fuller assessment of consumption, dependence, and harm and consider a brief
   intervention or referral.
 - **Eye-opener positive** (high) — `eyeOpener == 'yes'`: morning drinking to
   steady nerves or relieve a hangover is a marker of physical dependence; warrants
   attention even when the total is below 2.
-- **Sub-threshold positive** (medium) — `cageScore == 1`: one positive item;
+- **Sub-threshold positive** (medium) — `minimumScore == 1`: one positive item;
   below the standard cut-off but warrants further inquiry into drinking patterns.
-- **Incomplete assessment** (low) — any of the four items unanswered: the score
-  may understate risk; complete the questionnaire.
+- **Incomplete assessment** (low) — any of the four items unanswered: names
+  the items; complete the questionnaire.
 
 ## 6. Inputs and outputs
 
@@ -101,12 +111,15 @@ and time fields default to `null`.
 
 ```ts
 {
-  cutDownPoint: 0 | 1;
-  annoyedPoint: 0 | 1;
-  guiltyPoint: 0 | 1;
-  eyeOpenerPoint: 0 | 1;
-  cageScore: 0 | 1 | 2 | 3 | 4;
-  resultBand: 'negative' | 'low' | 'positive';
+  cutDownPoint: 0 | 1 | null; // null = unanswered
+  annoyedPoint: 0 | 1 | null;
+  guiltyPoint: 0 | 1 | null;
+  eyeOpenerPoint: 0 | 1 | null;
+  cageScore: number | null;   // 0..4; null while incomplete
+  minimumScore: number;       // lowest total still possible
+  resultBand: 'negative' | 'low' | 'positive' | '';
+  provisional: boolean;
+  thresholdMet: 'yes' | 'no' | '';
   positiveItems: PositiveItem[];
   flaggedIssues: FlaggedIssue[];
 }

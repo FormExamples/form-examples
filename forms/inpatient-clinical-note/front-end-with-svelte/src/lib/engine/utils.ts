@@ -97,8 +97,13 @@ export function acuityLabel(band: AcuityBand | ''): string {
     case 'critical':
       return 'Critical';
     default:
-      return '';
+      return 'Incomplete';
   }
+}
+
+/** The band as shown, for example "At least Watch" while an item is missing. */
+export function acuityText(band: AcuityBand | '', provisional: boolean): string {
+  return `${provisional ? 'At least ' : ''}${acuityLabel(band)}`;
 }
 
 /**

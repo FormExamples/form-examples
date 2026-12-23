@@ -1,4 +1,4 @@
-import type { HasBledRule } from './types';
+import type { AssessmentData, HasBledRule } from './types';
 
 /**
  * Declarative HAS-BLED grading rules.
@@ -106,3 +106,18 @@ export const hasBledRules: HasBledRule[] = [
       d.drugsAlcohol.alcoholUnitsPerWeek !== null && d.drugsAlcohol.alcoholUnitsPerWeek >= 8
   }
 ];
+
+/** The nine criteria that are still unanswered, by name. */
+export function missingInputs(data: AssessmentData): string[] {
+  const missing: string[] = [];
+  if (data.hypertension.hypertensionUncontrolled === '') missing.push('hypertension');
+  if (data.organFunction.abnormalRenalFunction === '') missing.push('abnormal renal function');
+  if (data.organFunction.abnormalLiverFunction === '') missing.push('abnormal liver function');
+  if (data.stroke.strokeHistory === '') missing.push('stroke history');
+  if (data.bleeding.bleedingHistory === '') missing.push('bleeding history');
+  if (data.labileInr.labileInr === '') missing.push('labile INR');
+  if (data.identification.ageYears === null) missing.push('age (elderly criterion)');
+  if (data.drugsAlcohol.antiplateletOrNsaid === '') missing.push('drugs (antiplatelets/NSAIDs)');
+  if (data.drugsAlcohol.alcoholUnitsPerWeek === null) missing.push('alcohol units per week');
+  return missing;
+}

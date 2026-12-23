@@ -48,7 +48,6 @@ A headless Svelte 5 component inspired by [Ant Design Transfer](https://ant.desi
   {#snippet source()}
     <ul
       role="listbox"
-      tabindex="0"
       aria-label="Available"
     >
       …
@@ -57,19 +56,16 @@ A headless Svelte 5 component inspired by [Ant Design Transfer](https://ant.desi
   {#snippet actions()}
     <button
       type="button"
-      data-transfer-to="target"
-      aria-label="Add to selected">→</button
+      aria-label="Move right">→</button
     >
     <button
       type="button"
-      data-transfer-to="source"
-      aria-label="Return to available">←</button
+      aria-label="Move left">←</button
     >
   {/snippet}
   {#snippet target()}
     <ul
       role="listbox"
-      tabindex="0"
       aria-label="Selected"
     >
       …
@@ -77,12 +73,6 @@ A headless Svelte 5 component inspired by [Ant Design Transfer](https://ant.desi
   {/snippet}
 </TransferList>
 ```
-
-## Focus after a move
-
-Mark the button that adds items with `data-transfer-to="target"` and the button that returns them with `data-transfer-to="source"`. The application moves the items. Keep the button enabled while another move is possible. Disable or remove it when the action is complete.
-
-When the button becomes unavailable, focus follows the moved items to the destination listbox or the first available control there. Make each listbox focusable and give it an accessible name. If the application already moved focus, that choice takes priority.
 
 ## Accessibility
 

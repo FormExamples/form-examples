@@ -154,13 +154,14 @@ export interface AssessmentData {
 // ACT scoring types
 // ──────────────────────────────────────────────
 
-export type ACTScore = number; // 5-25
+export type ACTScore = number | null; // 5-25; null while a question is unanswered
 
 export type ControlLevel =
   | 'well-controlled'
   | 'well-controlled-but-could-be-better'
   | 'not-well-controlled'
-  | 'very-poorly-controlled';
+  | 'very-poorly-controlled'
+  | '';
 
 export interface ACTRule {
   id: string;
@@ -186,6 +187,9 @@ export interface AdditionalFlag {
 export interface GradingResult {
   actScore: ACTScore;
   controlLevel: ControlLevel;
+  /** True when the level is the best still possible, because a question is unanswered. */
+  provisional: boolean;
+  answeredCount: number;
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
   timestamp: string;

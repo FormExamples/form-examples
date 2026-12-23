@@ -315,16 +315,17 @@ components:
           format: uuid
           description: Foreign key to the parent assessment (unique, enforcing 1:1).
         ten_year_risk_percent:
-          type: number
+          type: [number, 'null']
           format: double
-          description: Estimated 10-year risk of hard coronary heart disease as a percentage.
+          description: Estimated 10-year risk of hard coronary heart disease as a percentage. Null while an answer it needs is missing.
         risk_category:
           type: string
           enum:
             - low
             - intermediate
             - high
-          description: "Risk category: low (<10%), intermediate (10-19.9%), high (>=20%)."
+            - ""
+          description: "Risk category: low (<10%), intermediate (10-19.9%), high (>=20%). Empty while an answer it needs is missing."
         graded_at:
           type: string
           format: date-time
@@ -333,7 +334,6 @@ components:
         - created_at
         - updated_at
         - assessment_id
-        - ten_year_risk_percent
         - risk_category
         - graded_at
       description: Computed Framingham Risk Score grading result. One-to-one child of assessment.

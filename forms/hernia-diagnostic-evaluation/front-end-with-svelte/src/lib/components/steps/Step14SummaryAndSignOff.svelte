@@ -10,7 +10,7 @@
   import { Panel, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
   import { OPTIONS } from '#lib/config/options.js';
-  import { URGENCY_LABELS, RECOMMENDATION_LABELS } from '#lib/engine/grader.js';
+  import { recommendationDisplay, urgencyDisplay } from '#lib/engine/grader.js';
   import { titleCase } from '#lib/engine/utils.js';
   import { evaluationStore } from '#lib/stores/assessment.svelte.js';
 
@@ -40,15 +40,15 @@
         <dd class="font-semibold">{titleCase(result.herniaType) || '—'}</dd>
       </div>
       <div>
-        <dt class="text-sm text-base-content/70">EHS subtype</dt>
+        <dt class="text-sm text-base-content/70">Subtype</dt>
         <dd class="font-semibold">{titleCase(result.herniaSubtype) || '—'}</dd>
       </div>
       <div>
-        <dt class="text-sm text-base-content/70">EHS classification</dt>
+        <dt class="text-sm text-base-content/70">Classification</dt>
         <dd class="font-semibold">{result.ehsClassification || '—'}</dd>
       </div>
       <div>
-        <dt class="text-sm text-base-content/70">EHS size grade</dt>
+        <dt class="text-sm text-base-content/70">Size grade</dt>
         <dd class="font-semibold">{result.ehsSizeGrade || '—'}</dd>
       </div>
       <div>
@@ -57,29 +57,33 @@
       </div>
       <div>
         <dt class="text-sm text-base-content/70">Recommendation</dt>
-        <dd class="font-semibold">{RECOMMENDATION_LABELS[result.recommendation] ?? '—'}</dd>
+        <dd class="font-semibold">{recommendationDisplay(result.recommendation)}</dd>
       </div>
     </dl>
   </Panel>
 
   <Alert
     type={URGENCY_ALERT_TYPE[result.finalUrgency] ?? 'info'}
-    heading={`Urgency band: ${URGENCY_LABELS[result.finalUrgency]}`}
+    heading={`Urgency band: ${urgencyDisplay(result, result.finalUrgency)}`}
     class="mt-4"
   >
     {#if result.anyRedFlag}
       At least one red flag is positive. Any positive red flag requires same-day clinical escalation
       regardless of what this software displays.
     {:else if result.finalUrgency === 'urgent'}
-      The hernia is irreducible or incarcerated with no red flags currently present.
+      The hernia is irreducible or incarcerated, and no red flag is recorded as positive.
     {:else if result.finalUrgency === 'soon'}
-      Reducible but symptomatic, or European Hernia Society size grade 3.
+      Reducible but symptomatic, or size grade 3.
+    {:else if result.finalUrgency === 'routine'}
+      Reducible and asymptomatic or mildly symptomatic, with no red flag.
     {:else}
-      Reducible and asymptomatic or mildly symptomatic, with a normal examination.
+      The band is withheld until the red-flag screen, reducibility, pain score and size grade are
+      answered.
     {/if}
     {#if isOverridden}
-      <br />Computed urgency was {URGENCY_LABELS[result.computedUrgency]}; the clinician recorded
-      {URGENCY_LABELS[result.finalUrgency]}.
+      <br />Computed urgency was {urgencyDisplay(result, result.computedUrgency)}; the clinician
+      recorded
+      {urgencyDisplay(result, result.finalUrgency)}.
     {/if}
   </Alert>
 

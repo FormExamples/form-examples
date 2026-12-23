@@ -53,8 +53,9 @@ Source: World Health Organization Oral Health Country/Area Profile
 Programme (CAPP). https://capp.mau.se
 
 For individual-patient banding the WHO does not publish equivalent
-cut-offs; the engine reports DMFT verbatim and uses the WHO levels for
-informative context only.
+cut-offs. The form therefore shows its own caries-experience groups
+(caries-free 0, very low 1-5, low 6-10, moderate 11-15, high 16-20, very
+high 21-28) and says that they are its own.
 
 ## Periodontal assessment — BPE
 
@@ -95,8 +96,8 @@ verbatim from the dentist.
 
 | Rule ID | Behaviour |
 | --- | --- |
-| R-DMFT-MISS | Missing tooth-level assessment → DMFT = null. |
-| R-DMFT-RANGE | DMFT validated within 0-32 (or 0-28 if third molars excluded). |
+| R-DMFT-MISS | Any of the three counts not entered → DMFT = null. |
+| R-DMFT-RANGE | Third molars excluded: a total above 28 → DMFT = null and a flag. |
 | R-BPE-3-4 | Any sextant with BPE 3 or 4 raises a periodontal-treatment flag. |
 | R-BPE-* | Any sextant marked * (furcation) raises an urgent periodontal flag. |
 | R-ORAL-CANCER | Any suspicious lesion (lump, non-healing ulcer > 3 weeks, red/white patch) raises 2-week-wait flag per NICE NG12 head-and-neck section. |

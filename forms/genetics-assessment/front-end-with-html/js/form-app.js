@@ -1,6 +1,6 @@
 import { detectAdditionalFlags } from './flagged-issues.js';
-import { calculateManchesterScore, countBethesdaMet, gradeGenetics } from './genetics-grader.js';
-import { calculateAge, emptyAssessment, emptyRelative, riskLevelClass, riskLevelLabel } from './types.js';
+import { gradeGenetics } from './genetics-grader.js';
+import { MANCHESTER_NOTE, bethesdaDisplay, calculateAge, emptyAssessment, emptyRelative, manchesterDisplay, riskLevelClass, riskLevelDisplay } from './types.js';
 
 // Genetics Assessment - clinical wizard (vanilla JavaScript, no build).
 //
@@ -1091,7 +1091,7 @@ function renderStep6() {
   card.appendChild(subHeader('Manchester Score for BRCA1/2', true));
   const manHint = document.createElement('p');
   manHint.className = 'pedigree-tier-hint';
-  manHint.textContent = 'Enter a count for each cancer category in the proband and in first/second-degree relatives. Each entry contributes pre-defined points; summed across both columns the total is the Manchester score.';
+  manHint.textContent = 'Enter a count for each cancer category in the proband and in first/second-degree relatives. Each entry contributes pre-defined points; summed across both columns the total is the Manchester score. Enter 0 where there is no such cancer; a blank count leaves the score incomplete. ' + MANCHESTER_NOTE;
   card.appendChild(manHint);
 
   const manGrid1 = document.createElement('div');
@@ -1217,7 +1217,7 @@ function renderStep6() {
   live.innerHTML = `
     <h4>Live computed scores</h4>
     <div class="live-scores-grid">
-      <div class="live-score-row"><span class="label">Manchester Score (BRCA1/2)</span><span class="value" id="live-manchester">0</span></div>
+      <div class="live-score-row"><span class="label">Manchester Score (BRCA1/2)</span><span class="value" id="live-manchester">—</span></div>
       <div class="live-score-row"><span class="label">Bethesda criteria met</span><span class="value" id="live-bethesda">0 / 5</span></div>
       <div class="live-score-row"><span class="label">PREMM5 (external)</span><span class="value" id="live-premm5">—</span></div>
       <div class="live-score-row"><span class="label">Tyrer-Cuzick lifetime (external)</span><span class="value" id="live-tc">—</span></div>
@@ -1431,15 +1431,16 @@ function refreshLiveScores() {
   const liveTC = document.getElementById('live-tc');
   if (!liveMan && !liveBet && !livePremm && !liveTC) return;
 
-  const m = calculateManchesterScore(state);
+  const live = gradeGenetics(state);
+  const m = live.manchesterMinimum;
   if (liveMan) {
-    liveMan.textContent = String(m);
+    liveMan.textContent = manchesterDisplay(live);
     liveMan.classList.toggle('alert', m >= 15);
   }
 
-  const b = countBethesdaMet(state);
+  const b = live.bethesdaMinimum;
   if (liveBet) {
-    liveBet.textContent = `${b} / 5`;
+    liveBet.textContent = bethesdaDisplay(live);
     liveBet.classList.toggle('alert', b >= 1);
   }
 
@@ -1561,8 +1562,6 @@ function renderReport() {
 
   const {
     riskLevel,
-    manchesterScore,
-    bethesdaMet,
     premm5Score,
     tyrerCuzickLifetime,
     firedRules,
@@ -1615,8 +1614,8 @@ function renderReport() {
         <tr><th scope="col">Instrument</th><th scope="col">Result</th><th scope="col">Threshold</th></tr>
       </thead>
       <tbody>
-        <tr><th scope="row">Manchester Score</th><td>${manchesterScore}</td><td>>=15 consider; >=20 moderate; >=30 high</td></tr>
-        <tr><th scope="row">Bethesda criteria met</th><td>${bethesdaMet} / 5</td><td>>=1 indicates MMR IHC / MSI testing</td></tr>
+        <tr><th scope="row">Manchester Score</th><td>${esc(manchesterDisplay(lastResult))}</td><td>>=15 consider; >=20 moderate; >=30 high. ${esc(MANCHESTER_NOTE)}</td></tr>
+        <tr><th scope="row">Bethesda criteria met</th><td>${esc(bethesdaDisplay(lastResult))}</td><td>>=1 indicates MMR IHC / MSI testing</td></tr>
         <tr><th scope="row">PREMM5 (external)</th><td>${premm5Score === null ? '—' : `${premm5Score}%`}</td><td>>=5% indicates Lynch testing</td></tr>
         <tr><th scope="row">Tyrer-Cuzick lifetime (external)</th><td>${tyrerCuzickLifetime ? `${tyrerCuzickLifetime}%` : '—'}</td><td>>=17% moderate; >=30% high (NICE FH)</td></tr>
       </tbody>
@@ -1632,7 +1631,7 @@ function renderReport() {
 
       <h3>Overall Risk Level</h3>
       <p class="risk-summary">
-        <span class="risk-level-badge ${riskLevelClass(riskLevel)}">${esc(riskLevelLabel(riskLevel))}</span>
+        <span class="risk-level-badge ${riskLevelClass(riskLevel)}">${esc(riskLevelDisplay(lastResult))}</span>
       </p>
       <p class="muted">Risk level is the maximum severity of any rule that fired below.</p>
 
@@ -1658,15 +1657,9 @@ function renderReport() {
 function submitForm() {
   const errs = validateForm();
   if (errs.length > 0) return;
-  const grading = gradeGenetics(state);
   const additionalFlags = detectAdditionalFlags(state);
   lastResult = {
-    riskLevel: grading.riskLevel,
-    manchesterScore: grading.manchesterScore,
-    bethesdaMet: grading.bethesdaMet,
-    premm5Score: grading.premm5Score,
-    tyrerCuzickLifetime: grading.tyrerCuzickLifetime,
-    firedRules: grading.firedRules,
+    ...gradeGenetics(state),
     additionalFlags,
     timestamp: new Date().toISOString()
   };

@@ -11,7 +11,7 @@
  * @typedef {'yes' | 'no' | ''} YesNo
  * @typedef {'left' | 'right' | 'both' | ''} AffectedEye
  * @typedef {'mild' | 'moderate' | 'anaphylaxis' | ''} AllergySeverity
- * @typedef {'normal' | 'mild' | 'moderate' | 'severe' | 'blindness'} VAGrade
+ * @typedef {'normal' | 'mild' | 'moderate' | 'severe' | 'blindness' | ''} VAGrade
  */
 
 /**
@@ -324,14 +324,19 @@ function emptyAssessment() {
   };
 }
 
+/** Low-vision abbreviations: counts fingers, hand movements, light perception, none. */
+const LOW_VISION = /^(CF|HM|LP|PL|NLP|NPL)\b/i;
+
 /**
  * Convert a Snellen fraction string (e.g. '6/6', '6/12', '6/60') to a
- * decimal acuity value. Returns null if the string cannot be parsed.
+ * decimal acuity value. A low-vision abbreviation reads as 0.01, which is below
+ * 1/60 and so grades as blindness. Returns null if the string cannot be parsed.
  * @param {string} snellen
  * @returns {number | null}
  */
 function snellenToDecimal(snellen) {
   if (!snellen) return null;
+  if (LOW_VISION.test(String(snellen).trim())) return 0.01;
   const cleaned = String(snellen).trim().replace(/\s+/g, '');
   const parts = cleaned.split('/');
   if (parts.length !== 2) return null;
@@ -347,12 +352,13 @@ function snellenToDecimal(snellen) {
  */
 function vaGradeLabel(grade) {
   switch (grade) {
-    case 'normal':    return 'Normal — 6/6 (20/20) or better';
-    case 'mild':      return 'Mild Impairment — around 6/12 (20/40)';
-    case 'moderate':  return 'Moderate Impairment — 6/18 to 6/60';
-    case 'severe':    return 'Severe Impairment — 6/60 to 3/60';
-    case 'blindness': return 'Blindness — Worse than 3/60';
-    default:          return `VA Grade: ${grade}`;
+    // No Snellen range here: a finding other than acuity can set the grade.
+    case 'normal':    return 'Normal';
+    case 'mild':      return 'Mild Impairment';
+    case 'moderate':  return 'Moderate Impairment';
+    case 'severe':    return 'Severe Impairment';
+    case 'blindness': return 'Blindness';
+    default:          return 'Incomplete';
   }
 }
 

@@ -2,7 +2,8 @@ import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 import {
   eligibilityLabel,
-  riskLevelLabel,
+  eligibilityDisplay,
+  riskLevelDisplay,
   donorTypeLabel,
   bmiCategory,
   calculateAge
@@ -36,14 +37,14 @@ export function buildPdfDocument(
     content: [
       // Title — eligibility & risk
       {
-        text: `Eligibility: ${eligibilityLabel(result.eligibility)}`,
+        text: `Eligibility: ${eligibilityDisplay(result)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: `${riskLevelLabel(result.riskLevel)} · ${donorTypeLabel(data.donorTypeRegistration.donorType)}`,
+        text: `${riskLevelDisplay(result)} · ${donorTypeLabel(data.donorTypeRegistration.donorType)}`,
         fontSize: 12,
         alignment: 'center',
         color: '#4b5563',

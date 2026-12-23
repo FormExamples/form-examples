@@ -33,8 +33,8 @@
  * @property {string} patientName           - "Surname, Given" display name
  * @property {CareSetting} careSetting        - where the assessment was performed
  * @property {InjuredSide} injuredSide        - injured side (left / right)
- * @property {boolean} ankleXrayIndicated    - ankle X-ray decision (yes/no)
- * @property {boolean} footXrayIndicated     - foot X-ray decision (yes/no)
+ * @property {boolean | null} ankleXrayIndicated - ankle X-ray decision; null = Incomplete
+ * @property {boolean | null} footXrayIndicated  - foot X-ray decision; null = Incomplete
  * @property {string} assessedAt             - ISO date of assessment (yyyy-mm-dd)
  */
 

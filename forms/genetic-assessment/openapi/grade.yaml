@@ -317,14 +317,15 @@ components:
         risk_level:
           type: string
           enum:
-            - low
-            - moderate
-            - high
-          description: "Overall risk classification: low, moderate, or high."
+            - Low
+            - Moderate
+            - High
+            - ""
+          description: "Overall risk classification: Low, Moderate, or High. Empty while an answer it needs is missing."
         total_risk_score:
-          type: integer
+          type: [integer, 'null']
           format: int32
-          description: Total weighted risk score across all genetics domains (0-6+).
+          description: Total weighted risk score across all genetics domains (0-6+). Null while an answer it needs is missing.
         cancer_genetics_score:
           type: integer
           format: int32
@@ -350,7 +351,6 @@ components:
         - updated_at
         - assessment_id
         - risk_level
-        - total_risk_score
         - cancer_genetics_score
         - cardiovascular_genetics_score
         - neurogenetics_score

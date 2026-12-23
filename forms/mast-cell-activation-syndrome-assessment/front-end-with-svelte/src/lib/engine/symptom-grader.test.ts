@@ -2,7 +2,8 @@ import { describe, it, expect } from 'vitest';
 import { calculateMCASScore } from './symptom-grader';
 import { detectAdditionalFlags } from './flagged-issues';
 import { symptomDomains } from './symptom-rules';
-import type { AssessmentData } from './types';
+import type { AssessmentData, SymptomSeverity } from './types';
+import { mcasCategoryText, mcasScoreText } from './utils';
 
 function createHealthyPatient(): AssessmentData {
   return {
@@ -69,6 +70,20 @@ function createHealthyPatient(): AssessmentData {
       epinephrine: 'no'
     }
   };
+}
+
+function patientWithEverySeverity(severity: SymptomSeverity | null): AssessmentData {
+  const data = createHealthyPatient();
+  for (const section of [
+    data.dermatologicalSymptoms,
+    data.gastrointestinalSymptoms,
+    data.cardiovascularSymptoms,
+    data.respiratorySymptoms,
+    data.neurologicalSymptoms
+  ]) {
+    for (const symptom of Object.values(section)) symptom.severity = severity;
+  }
+  return data;
 }
 
 describe('MCAS Symptom Grading Engine', () => {
@@ -155,14 +170,52 @@ describe('MCAS Symptom Grading Engine', () => {
     expect(uniqueIds.size).toBe(ids.length);
   });
 
-  it('handles null severities gracefully (unanswered symptoms)', () => {
+  it('scores 20 (Mild) when all twenty symptoms are mild', () => {
+    const result = calculateMCASScore(patientWithEverySeverity(1));
+    expect(result.symptomScore).toBe(20);
+    expect(result.mcasCategoryLabel).toBe('Mild');
+    expect(result.provisional).toBe(false);
+  });
+});
+
+describe('unanswered questions', () => {
+  it('gives no score or category for a blank form', () => {
+    const result = calculateMCASScore(patientWithEverySeverity(null));
+    expect(result.symptomScore).toBeNull();
+    expect(result.mcasCategoryLabel).toBe('');
+    expect(mcasScoreText(result.symptomScore, result.provisional)).toBe('Incomplete');
+    expect(mcasCategoryText(result.mcasCategoryLabel, result.provisional)).toBe('Incomplete');
+  });
+
+  it('withholds "Minimal" when one severity is unanswered', () => {
     const data = createHealthyPatient();
     data.dermatologicalSymptoms.flushing.severity = 2;
     data.dermatologicalSymptoms.urticaria.severity = null;
-    data.dermatologicalSymptoms.pruritus.severity = 1;
-
     const result = calculateMCASScore(data);
-    expect(result.symptomScore).toBe(3);
+    expect(result.symptomScore).toBeNull();
+    expect(result.mcasCategoryLabel).toBe('');
+    const flag = detectAdditionalFlags(data).find((f) => f.id === 'FLAG-INCOMPLETE-001');
+    expect(flag?.message).toContain('1 of 20');
+  });
+
+  it('shows a higher category as a lower bound', () => {
+    const data = patientWithEverySeverity(1);
+    data.neurologicalSymptoms.fatigue.severity = null;
+    const result = calculateMCASScore(data);
+    expect(result.symptomScore).toBe(19);
+    expect(result.provisional).toBe(true);
+    expect(mcasScoreText(result.symptomScore, result.provisional)).toBe('At least 19/40');
+    expect(mcasCategoryText(result.mcasCategoryLabel, result.provisional)).toBe(
+      'At least mild symptom burden'
+    );
+  });
+
+  it('treats a score at the cap as final', () => {
+    const data = patientWithEverySeverity(3);
+    data.neurologicalSymptoms.fatigue.severity = null;
+    const result = calculateMCASScore(data);
+    expect(result.symptomScore).toBe(40);
+    expect(result.provisional).toBe(false);
   });
 });
 

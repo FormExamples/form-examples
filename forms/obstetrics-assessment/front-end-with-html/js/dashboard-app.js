@@ -249,7 +249,7 @@ function renderTableBody() {
         ${tLabel ? `<span class="trimester-tag">(${esc(tLabel)})</span>` : ''}
       </td>
       <td><span class="edd">${esc(row.estimatedDeliveryDate)}</span></td>
-      <td><span class="risk-badge ${riskClass(row.riskLevel)}">${esc(row.riskLevel)}</span></td>
+      <td><span class="risk-badge ${riskClass(row.riskLevel)}">${esc(row.riskLevel || 'Incomplete')}</span></td>
       <td><span class="pathway-badge ${pathwayClass(row.carePathway)}">${esc(row.carePathway)}</span></td>
       <td>
         <span class="mental-badge ${row.mentalHealthFlag ? 'mental-yes' : 'mental-no'}">

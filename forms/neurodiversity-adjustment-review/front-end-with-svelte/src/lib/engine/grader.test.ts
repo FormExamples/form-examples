@@ -183,3 +183,37 @@ describe('Neurodiversity adjustment review — four-axis grading engine', () => 
     expect(priorities).toEqual(sorted);
   });
 });
+
+describe('unanswered wellbeing questions', () => {
+  it('withholds an ok wellbeing risk and the advice to maintain', () => {
+    const g = calculateGrade({
+      ...createEffectiveReview(),
+      workerSatisfied: '',
+      wellbeingChange: ''
+    });
+    expect(g.wellbeingRiskBand).toBe('');
+    expect(g.recommendation).toBe('');
+    const flag = g.flags.find((f) => f.flagId === 'F-WELLBEING-UNANSWERED-001');
+    expect(flag?.description).toBe('Not yet answered: worker satisfaction, wellbeing change.');
+  });
+
+  it('gives no next step when nothing is scheduled and wellbeing is not judged', () => {
+    const g = calculateGrade({
+      ...createEffectiveReview(),
+      wellbeingChange: '',
+      nextReviewDate: ''
+    });
+    expect(g.nextStepUrgency).toBe('');
+    expect(g.recommendation).toBe('schedule-next-review');
+  });
+
+  it('keeps a caution, marked provisional while it could still rise', () => {
+    const g = calculateGrade({
+      ...createEffectiveReview(),
+      workerSatisfied: 'partially',
+      wellbeingChange: ''
+    });
+    expect(g.wellbeingRiskBand).toBe('caution');
+    expect(g.provisional).toBe(true);
+  });
+});

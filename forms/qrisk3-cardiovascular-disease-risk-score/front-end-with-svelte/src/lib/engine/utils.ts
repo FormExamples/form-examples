@@ -4,38 +4,49 @@ import type {
   ClinicianRole,
   DiabetesStatus,
   Ethnicity,
+  GradingResult,
+  InputStatus,
   Priority,
-  RiskBand,
   Sex,
   SmokingStatus
 } from './types';
 
-/** Risk-band label for display. */
-export function riskBandLabel(band: RiskBand): string {
-  switch (band) {
-    case 'low':
-      return 'Low / not raised (< 10%)';
-    case 'raised':
-      return 'Raised (>= 10%) — offer statin';
-    case 'high':
-      return 'High (>= 20%) — prioritise statin';
+/** Input-status label for display. */
+export function inputStatusLabel(status: InputStatus): string {
+  switch (status) {
+    case 'not-eligible':
+      return 'QRISK3 not valid';
+    case 'complete':
+      return 'Inputs complete';
     default:
-      return '';
+      return 'Incomplete';
   }
 }
 
-/**
- * Lily-token colour utility classes for the risk-band badge/banner.
- * Low → success; raised → warning; high → error.
- */
-export function riskBandColor(band: RiskBand): string {
-  switch (band) {
-    case 'low':
-      return 'bg-success text-success-content border-success';
-    case 'raised':
-      return 'bg-warning text-warning-content border-warning';
-    case 'high':
+/** Why there is no percentage. The form never shows one. */
+export const RESULT_TEXT = 'Not calculated by this form';
+export const QRISK3_URL = 'https://qrisk.org';
+
+/** What to do instead, for the report. */
+export function nextStepText(
+  grade: Pick<GradingResult, 'inputStatus' | 'eligibilityReasons' | 'missingItems'>
+): string {
+  if (grade.inputStatus === 'not-eligible') {
+    return `QRISK3 is not valid for this patient (${grade.eligibilityReasons.join(', ')}). Do not use a QRISK3 result; assess by the appropriate pathway.`;
+  }
+  if (grade.inputStatus === 'incomplete') {
+    return `Still needed: ${grade.missingItems.join(', ')}. Record these, then enter the inputs in the QRISK3 calculator at ${QRISK3_URL}.`;
+  }
+  return `Enter the recorded inputs in the QRISK3 calculator at ${QRISK3_URL}, and write its result in the clinical note.`;
+}
+
+/** Lily-token colour utility classes for the input-status badge. */
+export function inputStatusColor(status: InputStatus): string {
+  switch (status) {
+    case 'not-eligible':
       return 'bg-error text-error-content border-error';
+    case 'incomplete':
+      return 'bg-warning text-warning-content border-warning';
     default:
       return 'bg-base-300 text-base-content border-base-300';
   }

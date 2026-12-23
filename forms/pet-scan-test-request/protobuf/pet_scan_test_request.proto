@@ -86,10 +86,11 @@ message PetScanTestRequest {
   double egfr = 21;  // NUMERIC(5,1) — numeric(5,1)
   string recent_chemo_radiotherapy = 22;  // VARCHAR(1000) — max 1000 chars
   bool claustrophobia = 23;  // BOOLEAN
-  double weight_kg = 24;  // NUMERIC(5,1) — numeric(5,1)
-  PetScanTestRequestUrgencyEnum urgency = 25;  // VARCHAR(15)
-  string ir_me_r_justification = 26;  // VARCHAR(1000) — max 1000 chars
-  string supervising_consultant = 27;  // VARCHAR(255) — max 255 chars
-  string requester_contact = 28;  // VARCHAR(255) — max 255 chars
-  string notes = 29;  // VARCHAR(1000) — max 1000 chars
+  bool screen_complete = 24;  // BOOLEAN
+  double weight_kg = 25;  // NUMERIC(5,1) — numeric(5,1)
+  PetScanTestRequestUrgencyEnum urgency = 26;  // VARCHAR(15)
+  string ir_me_r_justification = 27;  // VARCHAR(1000) — max 1000 chars
+  string supervising_consultant = 28;  // VARCHAR(255) — max 255 chars
+  string requester_contact = 29;  // VARCHAR(255) — max 255 chars
+  string notes = 30;  // VARCHAR(1000) — max 1000 chars
 }

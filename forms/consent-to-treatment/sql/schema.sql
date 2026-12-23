@@ -275,8 +275,8 @@ CREATE TABLE consent_to_treatment.grade (
     deleted_at TIMESTAMPTZ DEFAULT NULL,
     assessment_id UUID NOT NULL UNIQUE
         REFERENCES consent_to_treatment.assessment(id) ON DELETE CASCADE,
-    completeness_status VARCHAR(20) NOT NULL DEFAULT 'incomplete'
-        CHECK (completeness_status IN ('complete', 'incomplete')),
+    completeness_status VARCHAR(20) NOT NULL DEFAULT 'Incomplete'
+        CHECK (completeness_status IN ('Complete', 'Incomplete')),
     sections_complete INTEGER NOT NULL DEFAULT 0
         CHECK (sections_complete >= 0 AND sections_complete <= 8),
     sections_total INTEGER NOT NULL DEFAULT 8
@@ -294,7 +294,7 @@ COMMENT ON TABLE consent_to_treatment.grade IS
 COMMENT ON COLUMN consent_to_treatment.grade.assessment_id IS
     'Foreign key to the parent assessment (unique, enforcing 1:1).';
 COMMENT ON COLUMN consent_to_treatment.grade.completeness_status IS
-    'Overall form completeness: complete or incomplete.';
+    'Overall form completeness: Complete or Incomplete.';
 COMMENT ON COLUMN consent_to_treatment.grade.sections_complete IS
     'Number of sections that pass completeness validation (0-8).';
 COMMENT ON COLUMN consent_to_treatment.grade.sections_total IS

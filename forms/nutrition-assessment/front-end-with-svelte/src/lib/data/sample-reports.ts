@@ -15,7 +15,7 @@ export interface DashboardRow {
   id: string;
   patientName: string;
   assessedDate: string;
-  mustScore: number;
+  mustScore: number | null;
   mustRisk: MUSTRisk;
   severity: SeverityLevel;
   bmi: number | null;

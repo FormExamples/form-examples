@@ -1,8 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import { calculateMECGrade } from './mec-grader';
 import { detectAdditionalFlags } from './flagged-issues';
-import { mecRules } from './mec-rules';
+import { mecRows } from './mec-rules';
 import type { AssessmentData } from './types';
+import { overallRiskLabel } from './utils';
 
 function createHealthyPatient(): AssessmentData {
   return {
@@ -141,6 +142,132 @@ function createHealthyPatient(): AssessmentData {
   };
 }
 
+/** Categories in UKMEC column order: Cu-IUD, LNG-IUS, IMP, DMPA, POP, CHC. */
+function columns(data: AssessmentData) {
+  const { iud, ius, implant, injection, pop, coc } = calculateMECGrade(data).methodMEC;
+  return [iud, ius, implant, injection, pop, coc];
+}
+
+describe('UKMEC 2016 (amended 2019) summary table', () => {
+  // Copied by hand from the published table, each row in column order.
+  it.each<[string, (d: AssessmentData) => void, number[]]>([
+    [
+      'breast cancer over 5 years ago',
+      (d) => (d.medicalHistory.breastCancer = 'past-over-5-years'),
+      [1, 3, 3, 3, 3, 3]
+    ],
+    [
+      'breast cancer within 5 years',
+      (d) => (d.medicalHistory.breastCancer = 'past-5-years'),
+      [1, 3, 3, 3, 3, 3]
+    ],
+    [
+      'controlled hypertension',
+      (d) => (d.cardiovascularRisk.hypertension = 'yes'),
+      [1, 1, 1, 2, 1, 3]
+    ],
+    [
+      'blood pressure 150/85, hypertension not answered yes',
+      (d) => (d.cardiovascularRisk.systolicBP = 150),
+      [1, 1, 1, 1, 1, 3]
+    ],
+    ['diastolic 104', (d) => (d.cardiovascularRisk.diastolicBP = 104), [1, 1, 1, 2, 1, 4]],
+    ['liver tumour', (d) => (d.medicalHistory.liverDisease = 'liver-tumour'), [1, 3, 3, 3, 3, 4]],
+    ['severe cirrhosis', (d) => (d.medicalHistory.liverDisease = 'cirrhosis'), [1, 3, 3, 3, 3, 4]],
+    [
+      'ischaemic heart disease',
+      (d) => (d.cardiovascularRisk.ischaemicHeartDisease = 'yes'),
+      [1, 2, 2, 3, 2, 4]
+    ],
+    ['stroke', (d) => (d.cardiovascularRisk.strokeHistory = 'yes'), [1, 2, 2, 3, 2, 4]],
+    ['previous PE', (d) => (d.thromboembolismRisk.previousPE = 'yes'), [1, 2, 2, 2, 2, 4]],
+    [
+      'thrombophilia',
+      (d) => (d.thromboembolismRisk.knownThrombophilia = 'yes'),
+      [1, 2, 2, 2, 2, 4]
+    ],
+    ['migraine without aura', (d) => (d.medicalHistory.migraine = 'yes'), [1, 2, 2, 2, 1, 2]],
+    ['SLE', (d) => (d.medicalHistory.sle = 'yes'), [1, 2, 2, 2, 2, 2]],
+    ['type 1 diabetes', (d) => (d.medicalHistory.diabetes = 'type-1'), [1, 2, 2, 2, 2, 2]],
+    [
+      'past gestational diabetes',
+      (d) => (d.medicalHistory.diabetes = 'gestational'),
+      [1, 1, 1, 1, 1, 1]
+    ],
+    [
+      'inflammatory bowel disease',
+      (d) => (d.medicalHistory.inflammatoryBowelDisease = 'yes'),
+      [1, 1, 1, 1, 2, 2]
+    ],
+    [
+      'gallbladder disease',
+      (d) => (d.medicalHistory.gallbladderDisease = 'yes'),
+      [1, 2, 2, 2, 2, 3]
+    ],
+    ['BMI 31', (d) => (d.demographics.bmi = 31), [1, 1, 1, 1, 1, 2]]
+  ])('%s', (_name, answer, expected) => {
+    const data = createHealthyPatient();
+    data.medicalHistory.migraineWithAura = 'no';
+    data.medicalHistory.sleAntiphospholipid = 'no';
+    data.medicalHistory.diabetesComplications = 'no';
+    answer(data);
+    expect(columns(data)).toEqual(expected);
+  });
+
+  it('uses the weeks after delivery whether or not the patient breastfeeds', () => {
+    const data = createHealthyPatient();
+    data.contraceptivePreferences.postpartumWeeks = 2;
+    expect(columns(data)).toEqual([3, 3, 1, 2, 1, 4]);
+    data.contraceptivePreferences.breastfeeding = 'yes';
+    data.contraceptivePreferences.postpartumWeeks = 10;
+    expect(columns(data)).toEqual([1, 1, 1, 1, 1, 2]);
+  });
+});
+
+describe('Incomplete answers', () => {
+  it('withholds MEC 1 while a question that could raise it is unanswered', () => {
+    const data = createHealthyPatient();
+    data.medicalHistory.breastCancer = '';
+    const result = calculateMECGrade(data);
+    expect(columns(data)).toEqual([1, null, null, null, null, null]);
+    expect(result.overallRisk).toBe('');
+    expect(overallRiskLabel(result)).toBe('Incomplete');
+    expect(result.missingItems).toEqual(['Breast cancer']);
+    expect(result.additionalFlags.map((f) => f.id)).toEqual(['FLAG-INCOMPLETE-001']);
+  });
+
+  it('shows a higher category as the least it can be', () => {
+    const data = createHealthyPatient();
+    data.demographics.bmi = 37;
+    data.cardiovascularRisk.strokeHistory = '';
+    const result = calculateMECGrade(data);
+    expect(result.methodMEC.coc).toBe(3);
+    expect(result.methodStatus.coc).toBe('at-least');
+    expect(overallRiskLabel(result)).toBe('At least High Risk');
+  });
+
+  it('asks how many cigarettes a smoker aged 35 or over has', () => {
+    const data = createHealthyPatient();
+    data.demographics.dateOfBirth = '1985-01-01';
+    data.lifestyleAssessment.smoking = 'current';
+    const result = calculateMECGrade(data);
+    expect(result.methodMEC.coc).toBe(3);
+    expect(result.missingItems).toEqual(['Cigarettes per day']);
+  });
+
+  it('gives no category to a blank assessment', () => {
+    const blank = JSON.parse(
+      JSON.stringify(createHealthyPatient(), (_key, value) =>
+        typeof value === 'string' ? '' : typeof value === 'number' ? null : value
+      )
+    ) as AssessmentData;
+    const result = calculateMECGrade(blank);
+    expect(result.overallRisk).toBe('');
+    expect(Object.values(result.methodMEC)).toEqual([null, null, null, null, null, null]);
+    expect(result.firedRules).toEqual([]);
+  });
+});
+
 describe('UK MEC Grading Engine', () => {
   it('returns low risk and MEC 1 for all methods for a healthy patient', () => {
     const data = createHealthyPatient();
@@ -222,9 +349,11 @@ describe('UK MEC Grading Engine', () => {
   });
 
   it('detects all rule IDs are unique', () => {
-    const ids = mecRules.map((r) => r.id);
+    const ids = Object.values(mecRows).map((r) => r.code);
     const uniqueIds = new Set(ids);
     expect(uniqueIds.size).toBe(ids.length);
+    // Rule IDs are "MEC-<code>-<category>" and are stored in 20 characters.
+    expect(ids.every((id) => id.length <= 14)).toBe(true);
   });
 });
 

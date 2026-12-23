@@ -24,7 +24,7 @@ export interface DashboardRow {
   assessedDate: string;
   careSetting: CareSetting;
   instrumentForm: InstrumentForm;
-  totalScore: number;
+  totalScore: number | null;
   maxScore: number;
   burdenBand: Band;
   flagCount: number;
@@ -151,21 +151,21 @@ function shortFormHigh(): AssessmentData {
   };
   d.recipient = { recipientIdentifier: 'REC-77-2211', recipientCondition: 'disability' };
   // Only the twelve short-form items are recorded (others left unanswered).
-  // Subset 1,2,3,6,9,10,11,12,17,20,21 at 2 (=22) + item22 at 3 → total 25 (>= 17 high).
+  // Eleven of the twelve at 2 (22) and item 21 at 3: total 25 (>= 17, high).
   d.items = {
     ...fillItems(null),
-    item1: 2,
     item2: 2,
     item3: 2,
+    item5: 2,
     item6: 2,
     item9: 2,
     item10: 2,
     item11: 2,
     item12: 2,
     item17: 2,
+    item19: 2,
     item20: 2,
-    item21: 2,
-    item22: 3
+    item21: 3
   };
   d.note.clinicalNote =
     'ZBI-12 short-form screen; high burden (>= 17). Offer support and mental-health screening.';

@@ -156,6 +156,13 @@
             "priority": "medium",
             "description": "Test was terminated early or submaximal (target heart rate not reached); diagnostic confidence may be reduced.",
             "suggestedAction": "Consider repeating the test to a maximal endpoint or supplementing with imaging."
+          },
+          {
+            "flagId": "F-INCOMPLETE-REPORT-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Report incomplete. Not recorded: test outcome (positive, negative or inconclusive).",
+            "suggestedAction": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
           }
         ]
       }
@@ -344,6 +351,13 @@
             "suggestedAction": "Consider repeating the test to a maximal endpoint or supplementing with imaging."
           },
           {
+            "flagId": "F-INCOMPLETE-REPORT-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Report incomplete. Not recorded: test outcome (positive, negative or inconclusive).",
+            "suggestedAction": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
+          },
+          {
             "flagId": "F-MISSING-MEASUREMENT-001",
             "category": "missing-measurement",
             "priority": "low",
@@ -445,6 +459,13 @@
             "priority": "medium",
             "description": "Test was terminated early or submaximal (target heart rate not reached); diagnostic confidence may be reduced.",
             "suggestedAction": "Consider repeating the test to a maximal endpoint or supplementing with imaging."
+          },
+          {
+            "flagId": "F-INCOMPLETE-REPORT-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Report incomplete. Not recorded: test outcome (positive, negative or inconclusive).",
+            "suggestedAction": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
           },
           {
             "flagId": "F-UNEXPECTED-FINDING-001",
@@ -713,13 +734,20 @@
             "priority": "medium",
             "description": "No impression / conclusion has been recorded.",
             "suggestedAction": "Add an impression that answers the clinical question."
+          },
+          {
+            "flagId": "F-INCOMPLETE-REPORT-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Report incomplete. Not recorded: test outcome (positive, negative or inconclusive); impression.",
+            "suggestedAction": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
           }
         ]
       }
     },
     {
       "name": "positive-ecg-missing-duke-score",
-      "description": "Overall conclusion marked positive by symptom/clinical criteria with no corroborating ST-segment change, chest pain, or arrhythmia, and no Duke treadmill score calculated — an edge case where the classification is abnormal but the independently-graded severity lands at none, surfacing the missing-measurement flag for the reporting clinician to resolve.",
+      "description": "A test marked positive, with no ST change, chest pain or arrhythmia recorded and no Duke treadmill score. It is abnormal at once, but nothing recorded grades it, so severity, follow-up and recommendation are withheld and the incomplete-report flag names the gap.",
       "state": {
         "reportingClinician": "Dr Ingrid Solberg",
         "originatingRequestReference": "CST-REQ-101115",
@@ -755,13 +783,13 @@
       },
       "expected": {
         "resultClassification": "abnormal",
-        "abnormalitySeverity": "none",
-        "reportingCategory": "normal",
+        "abnormalitySeverity": "",
+        "reportingCategory": "",
         "reportCompletenessPercent": 100,
-        "followUpUrgency": "routine",
-        "targetTimeframe": "no specific follow-up",
-        "recommendedAction": "No specific cardiac follow-up required; manage per usual care.",
-        "recommendation": "routine-follow-up",
+        "followUpUrgency": "",
+        "targetTimeframe": "",
+        "recommendedAction": "",
+        "recommendation": "",
         "firedRules": [
           {
             "ruleId": "R-CLASS-ABNORMAL-01",
@@ -770,25 +798,127 @@
             "description": "One or more abnormal structured findings are present; classified as abnormal."
           },
           {
-            "ruleId": "R-SEV-NONE-01",
+            "ruleId": "R-SEV-INCOMPLETE-01",
             "axis": "severity",
-            "category": "no-abnormal-finding",
-            "description": "No abnormal finding; abnormality severity graded none."
+            "category": "incomplete-report",
+            "description": "No finding that grades severity is recorded, but the report is incomplete; severity withheld."
           },
           {
-            "ruleId": "R-FU-ROUTINE-01",
+            "ruleId": "R-FU-INCOMPLETE-01",
             "axis": "follow-up",
-            "category": "normal",
-            "description": "No escalation rule fired; routine follow-up only."
+            "category": "incomplete-report",
+            "description": "No escalation rule fired, but the report is incomplete; follow-up advice withheld."
           }
         ],
         "flags": [
+          {
+            "flagId": "F-INCOMPLETE-REPORT-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Report incomplete. Not recorded: finding that made the test positive, or Duke treadmill score.",
+            "suggestedAction": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
+          },
           {
             "flagId": "F-MISSING-MEASUREMENT-001",
             "category": "missing-measurement",
             "priority": "low",
             "description": "An exercise treadmill ECG with an abnormal finding has no Duke treadmill score recorded.",
             "suggestedAction": "Record the Duke treadmill score for prognostic risk stratification."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-result-withheld",
+      "description": "A preliminary report saved part-way: test outcome (positive, negative or inconclusive) and the impression are not recorded, and nothing abnormal is. Every axis but completeness is withheld, and the incomplete-report flag names what is missing.",
+      "state": {
+        "reportingClinician": "Dr Elena Vasquez",
+        "originatingRequestReference": "CST-REQ-100221",
+        "reportStatus": "preliminary",
+        "performedDate": "2026-06-24",
+        "reportedDate": "2026-06-24",
+        "testType": "exercise-treadmill-ecg",
+        "protocol": "Bruce protocol",
+        "clinicalHistory": "Atypical chest pain, low pre-test probability of coronary artery disease",
+        "comparisonWithPrevious": "No previous study for comparison",
+        "maximumHeartRateBpm": 165,
+        "percentPredictedHeartRate": 96,
+        "exerciseDurationMinutes": 11,
+        "metsAchieved": 12,
+        "peakBloodPressure": "168/82",
+        "bloodPressureResponse": "normal",
+        "ischaemicStChanges": false,
+        "chestPainInduced": false,
+        "arrhythmiaInduced": false,
+        "terminatedEarly": false,
+        "testPositive": false,
+        "testNegative": false,
+        "testInconclusive": false,
+        "reasonForTermination": "Target heart rate achieved",
+        "dukeTreadmillScore": 11,
+        "impression": "",
+        "reportingCategory": "",
+        "recommendedFollowUp": "None required",
+        "criticalResultCommunicated": false,
+        "reportedTo": "",
+        "clinicianNotes": "",
+        "signed": false
+      },
+      "expected": {
+        "resultClassification": "",
+        "abnormalitySeverity": "",
+        "reportingCategory": "",
+        "reportCompletenessPercent": 60,
+        "followUpUrgency": "",
+        "targetTimeframe": "",
+        "recommendedAction": "",
+        "recommendation": "",
+        "firedRules": [
+          {
+            "ruleId": "R-CLASS-INCOMPLETE-01",
+            "axis": "classification",
+            "category": "incomplete-report",
+            "description": "No abnormality is recorded, but the report is incomplete; result classification withheld."
+          },
+          {
+            "ruleId": "R-SEV-INCOMPLETE-01",
+            "axis": "severity",
+            "category": "incomplete-report",
+            "description": "No finding that grades severity is recorded, but the report is incomplete; severity withheld."
+          },
+          {
+            "ruleId": "R-COMP-FINDINGS-01",
+            "axis": "completeness",
+            "category": "findings",
+            "description": "Mandatory report section missing: structured findings."
+          },
+          {
+            "ruleId": "R-COMP-IMPRESSION-01",
+            "axis": "completeness",
+            "category": "impression",
+            "description": "Mandatory report section missing: impression."
+          },
+          {
+            "ruleId": "R-FU-INCOMPLETE-01",
+            "axis": "follow-up",
+            "category": "incomplete-report",
+            "description": "No escalation rule fired, but the report is incomplete; follow-up advice withheld."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-MISSING-IMPRESSION-001",
+            "category": "missing-impression",
+            "priority": "medium",
+            "description": "No impression / conclusion has been recorded.",
+            "suggestedAction": "Add an impression that answers the clinical question."
+          },
+          {
+            "flagId": "F-INCOMPLETE-REPORT-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Report incomplete. Not recorded: test outcome (positive, negative or inconclusive); impression.",
+            "suggestedAction": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
           }
         ]
       }

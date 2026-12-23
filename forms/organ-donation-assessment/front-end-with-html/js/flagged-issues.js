@@ -1,3 +1,4 @@
+import { unansweredDonorItems } from './donation-rules.js';
 import { calculateAge } from './types.js';
 
 // Flagged-issue detection for the Organ Donation Assessment.
@@ -475,6 +476,16 @@ function detectAdditionalFlags(data) {
       id: 'FLAG-EA-002',
       category: 'Eligibility',
       message: `Assessor recorded CONDITIONALLY SUITABLE: ${ea.eligibilityConditions || 'conditions not specified'}.`,
+      priority: 'medium'
+    });
+  }
+
+  const unanswered = unansweredDonorItems(data);
+  if (unanswered.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Completeness',
+      message: `Not yet answered: ${unanswered.join(', ')}. A suitable or low-risk result is not given until these are answered.`,
       priority: 'medium'
     });
   }

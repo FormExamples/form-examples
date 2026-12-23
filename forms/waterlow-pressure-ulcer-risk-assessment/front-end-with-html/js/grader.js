@@ -1,30 +1,10 @@
-import { CATEGORY_DEFS, pointsFor } from './rules.js';
+import { CATEGORY_DEFS, chosenOptions, pointsFor, scoredOptions } from './rules.js';
 import { optionLabel, preventionActionLabel } from './types.js';
 
-// Waterlow grader. Pure functions: take an `AssessmentData` object, map each
-// core category and each special-risk group to its points, sum every
-// contribution into the Waterlow total, derive the risk band, and build the
-// contributing-categories breakdown for the summary.
-//
-// Grading algorithm (spec §4) — a summed weighted score (higher = worse):
-//   buildPoints        = map[buildWeightForHeight]
-//   skinPoints         = map[skinType]
-//   sexPoints          = map[sex]
-//   agePoints          = map[ageBand]
-//   continencePoints   = map[continence]
-//   mobilityPoints     = map[mobility]
-//   tissueMalnutritionPoints  = map[tissueMalnutrition]
-//   neurologicalDeficitPoints = map[neurologicalDeficit]
-//   majorSurgeryTraumaPoints  = map[majorSurgeryTrauma]
-//   medicationPoints          = map[medication]
-//   waterlowScore = sum of all the above
-//   riskBand = score >= 20 ? 'very-high'
-//            : score >= 15 ? 'high'
-//            : score >= 10 ? 'at-risk'
-//            :               'low'
-//
-// An unanswered enum ('') contributes 0 points for that category (the total can
-// then understate risk); `flags.js` raises a data-completeness flag separately.
+// Waterlow grader. Pure functions: take an `AssessmentData` object, add up the
+// points of every category (spec §4), derive the risk band, and build the
+// contributing-categories breakdown for the summary. A higher score is worse.
+// With a category blank there is no total, and the low band is withheld.
 
 /**
  * @typedef {import('./types.js').AssessmentData} AssessmentData
@@ -45,64 +25,94 @@ function bandForScore(score) {
   return 'low';
 }
 
+/** Points and wording for the malnutrition screening section of the card. */
+function gradeNutrition(nutrition) {
+  const { recentWeightLoss, weightLossAmount, eatingPoorly } = nutrition;
+  // The amount is asked only after a "yes", so a stale answer must not score.
+  const amount = recentWeightLoss === 'yes' ? weightLossAmount : '';
+  const parts = [
+    ['recentWeightLoss', recentWeightLoss],
+    ['weightLossAmount', amount],
+    ['eatingPoorly', eatingPoorly]
+  ];
+  const scored = parts.filter(([field, value]) => pointsFor(field, value) > 0);
+  return {
+    points: scored.reduce((sum, [field, value]) => sum + pointsFor(field, value), 0),
+    text: scored.map(([field, value]) => optionLabel(field, value)).join('; '),
+    complete:
+      recentWeightLoss !== '' &&
+      eatingPoorly !== '' &&
+      (recentWeightLoss !== 'yes' || weightLossAmount !== '')
+  };
+}
+
 /**
  * Compute the full Waterlow grade for the supplied assessment data.
  * @param {AssessmentData} data
  * @returns {GradingResult}
  */
 function calculateWaterlowGrade(data) {
-  /** @type {Object<string, number>} */
-  const points = {};
+  const points = {
+    buildPoints: 0,
+    skinPoints: 0,
+    sexPoints: 0,
+    agePoints: 0,
+    continencePoints: 0,
+    mobilityPoints: 0,
+    nutritionPoints: 0,
+    tissueMalnutritionPoints: 0,
+    neurologicalDeficitPoints: 0,
+    majorSurgeryTraumaPoints: 0,
+    medicationPoints: 0
+  };
   /** @type {ContributingCategory[]} */
   const contributingCategories = [];
+  /** @type {string[]} */
+  const unansweredCategories = [];
+
+  const nutrition = gradeNutrition(data.nutrition);
+  points.nutritionPoints = nutrition.points;
+  if (nutrition.points > 0) {
+    contributingCategories.push({
+      key: 'nutrition',
+      label: 'Malnutrition screening',
+      optionLabel: nutrition.text,
+      points: nutrition.points
+    });
+  }
+  if (!nutrition.complete) unansweredCategories.push('Malnutrition screening');
 
   for (const def of CATEGORY_DEFS) {
-    const section = data[def.section] || {};
-    const value = section[def.field] ?? '';
-    const p = pointsFor(def.map, value);
+    const value = data[def.section][def.field];
+    if (chosenOptions(value).length === 0) unansweredCategories.push(def.label);
+    const scored = scoredOptions(def.map, value);
+    const p = scored.reduce((sum, v) => sum + pointsFor(def.map, v), 0);
     points[def.pointsField] = p;
     if (p > 0) {
       contributingCategories.push({
         key: def.key,
         label: def.label,
-        optionLabel: optionLabel(def.field, value),
+        optionLabel: scored.map((v) => optionLabel(def.field, v)).join('; '),
         points: p
       });
     }
   }
 
-  const buildPoints = points.buildPoints || 0;
-  const skinPoints = points.skinPoints || 0;
-  const sexPoints = points.sexPoints || 0;
-  const agePoints = points.agePoints || 0;
-  const continencePoints = points.continencePoints || 0;
-  const mobilityPoints = points.mobilityPoints || 0;
-  const tissueMalnutritionPoints = points.tissueMalnutritionPoints || 0;
-  const neurologicalDeficitPoints = points.neurologicalDeficitPoints || 0;
-  const majorSurgeryTraumaPoints = points.majorSurgeryTraumaPoints || 0;
-  const medicationPoints = points.medicationPoints || 0;
-
-  const waterlowScore =
-    buildPoints + skinPoints + sexPoints + agePoints + continencePoints +
-    mobilityPoints + tissueMalnutritionPoints + neurologicalDeficitPoints +
-    majorSurgeryTraumaPoints + medicationPoints;
-
-  /** @type {RiskBand} */
-  const riskBand = bandForScore(waterlowScore);
+  // Every category adds risk, so the answered ones give the lowest total still
+  // possible. Its band is shown as "at least", unless it is "low", which is withheld.
+  const answeredPoints = Object.values(points).reduce((sum, p) => sum + p, 0);
+  const complete = unansweredCategories.length === 0;
+  const lowestBand = bandForScore(answeredPoints);
+  const provisional = !complete && lowestBand !== 'low';
+  const riskBand = complete || provisional ? lowestBand : '';
 
   return {
-    buildPoints,
-    skinPoints,
-    sexPoints,
-    agePoints,
-    continencePoints,
-    mobilityPoints,
-    tissueMalnutritionPoints,
-    neurologicalDeficitPoints,
-    majorSurgeryTraumaPoints,
-    medicationPoints,
-    waterlowScore,
+    ...points,
+    answeredPoints,
+    waterlowScore: complete ? answeredPoints : null,
     riskBand,
+    provisional,
+    unansweredCategories,
     preventionAction: preventionActionLabel(riskBand),
     contributingCategories,
     flaggedIssues: [],

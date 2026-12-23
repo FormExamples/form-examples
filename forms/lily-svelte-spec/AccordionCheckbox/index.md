@@ -4,8 +4,6 @@ A compound disclosure widget that pairs a checkbox option with a revealable pane
 
 Unlike `Details`, which uses a `<summary>` toggle, this component uses a real form control. The `checked` prop is the source of truth and is bindable, so the parent can drive or react to the state.
 
-Resetting the form restores the initial `checked` value and updates `bind:checked`. Cancelling the reset keeps the current choice. The panel follows the checkbox. If it closes while focus is inside, focus returns to the checkbox.
-
 ## When to use it
 
 - Conditional follow-up questions in a form ("I have additional comments" → text-area-input)

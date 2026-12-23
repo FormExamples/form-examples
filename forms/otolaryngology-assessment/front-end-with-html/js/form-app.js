@@ -1,5 +1,5 @@
 import { detectAdditionalFlags } from './flagged-issues.js';
-import { calculateSnot22, classifySnot22Score, severityClass, severityLabel } from './snot22-grader.js';
+import { calculateSnot22, scoreText, severityClass, severityText } from './snot22-grader.js';
 import { SNOT22_ITEMS, SNOT22_OPTIONS, emptyAssessment } from './types.js';
 
 // Otolaryngology Assessment — patient/clinician wizard (vanilla JS, no build).
@@ -829,14 +829,15 @@ function updateConditionalSections() {
 }
 
 function renderSnot22Readout() {
-  const { totalScore, severityLevel, answeredCount } = calculateSnot22(state);
+  const result = calculateSnot22(state);
+  const { severityLevel, answeredCount } = result;
   if (answeredCount === 0) {
     return `<div class="snot22-readout-empty"><span class="muted">SNOT-22: 0 of 22 items answered.</span></div>`;
   }
   return `
     <div class="snot22-readout-row">
-      <span class="snot22-total ${severityClass(severityLevel)}">${totalScore} / 110</span>
-      <span class="snot22-severity">${esc(severityLabel(severityLevel))}</span>
+      <span class="snot22-total ${severityClass(severityLevel)}">${esc(scoreText(result))}</span>
+      <span class="snot22-severity">${esc(severityText(result))}</span>
       <span class="muted">${answeredCount} of 22 items answered</span>
     </div>
   `;
@@ -1089,7 +1090,7 @@ function renderErrorSummary(errors) {
 
 function priorityClass(priority) {
   switch (priority) {
-    case 'urgent': return 'flag-urgent';
+    case 'critical': return 'flag-critical';
     case 'high': return 'flag-high';
     case 'medium': return 'flag-medium';
     case 'low': return 'flag-low';
@@ -1102,7 +1103,7 @@ function renderReport() {
   const out = document.getElementById('report');
   if (!out) return;
 
-  const { totalScore, severityLevel, answeredCount, firedRules, additionalFlags, timestamp } = lastResult;
+  const { severityLevel, answeredCount, firedRules, additionalFlags, timestamp } = lastResult;
 
   const flagsList = additionalFlags.length === 0
     ? `<p class="muted">No additional flags raised.</p>`
@@ -1150,8 +1151,8 @@ function renderReport() {
 
       <h3>SNOT-22 Total</h3>
       <p class="snot-summary">
-        <span class="snot-score-badge ${severityClass(severityLevel)}">${totalScore} / 110</span>
-        <span class="severity-level">${esc(severityLabel(severityLevel))}</span>
+        <span class="snot-score-badge ${severityClass(severityLevel)}">${esc(scoreText(lastResult))}</span>
+        <span class="severity-level">${esc(severityText(lastResult))}</span>
       </p>
       <p class="muted">Based on ${answeredCount} of 22 SNOT-22 items answered.</p>
 
@@ -1174,14 +1175,9 @@ function renderReport() {
 function submitForm() {
   const errors = validateForm();
   if (errors.length > 0) return;
-  const { totalScore, severityLevel, answeredCount, firedRules } = calculateSnot22(state);
-  const additionalFlags = detectAdditionalFlags(state);
   lastResult = {
-    totalScore,
-    severityLevel,
-    answeredCount,
-    firedRules,
-    additionalFlags,
+    ...calculateSnot22(state),
+    additionalFlags: detectAdditionalFlags(state),
     timestamp: new Date().toISOString()
   };
   renderReport();

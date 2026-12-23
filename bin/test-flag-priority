@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""bin/test-flag-priority -- check that every safety-flag priority a form's
+engines can emit is one its SQL accepts.
+
+Per spec/flag-priority/index.md. For each form, the allowed values come from the
+`CHECK (priority IN (...))` of its sql/*flag*.sql tables. They are compared with:
+
+  - every literal `priority: '...'` in the HTML and Svelte scoring engines,
+    including both sides of a `cond ? 'a' : 'b'`;
+  - every flag priority in examples/personas.json "expected";
+  - every value in a `Priority` type or `priority` property type.
+
+Forms with no flag table, or no CHECK on it, are skipped and counted.
+
+Usage:
+  bin/test-flag-priority [--fix] [<slug>...]
+
+  --fix   where the CHECK omits 'urgent', rewrite it to the CHECK's own top level
+          ('critical' if listed, else 'high') in the engines and their types. Regenerate the personas
+          afterwards with bin/test-personas --update and review the diff.
+
+Exits 1 if any form emits a priority its SQL rejects.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+FORMS_DIR = REPO_ROOT / "forms"
+
+CHECK_RE = re.compile(r"CHECK\s*\(\s*priority\s+IN\s*\(([^)]*)\)", re.I)
+LITERAL = r"""['"]([a-z][a-z-]*)['"]"""
+# priority: 'high'  |  priority: cond ? 'high' : 'low'
+EMIT_RE = re.compile(r"\bpriority:\s*(?:[^,;{}\n?]*\?\s*" + LITERAL + r"\s*:\s*)?" + LITERAL)
+TYPE_RE = re.compile(
+    r"(?:type\s+(?:Flag|Issue)?Priority\s*=|\bpriority\??\s*:|@property\s*\{(?=[^}]*\}\s*\[?priority\b)"
+    r"|@typedef\s*\{(?=[^}]*\}\s*(?:Flag|Issue)?Priority\b))"
+    r"([^;\n]*'(?:high|medium|low)'[^;\n]*)"
+)
+UI_FILES = {"form-app.js", "dashboard-app.js"}
+
+
+def allowed(form: Path, table: str = "flag") -> set[str]:
+    found: set[str] = set()
+    for sql in sorted((form / "sql").glob(f"*{table}*.sql")):
+        for m in CHECK_RE.finditer(sql.read_text(encoding="utf-8")):
+            found |= set(re.findall(r"'([^']+)'", m.group(1)))
+    return found
+
+
+def sources(form: Path) -> list[Path]:
+    out = [p for p in sorted((form / "front-end-with-html" / "js").glob("*.js"))
+           if p.name not in UI_FILES]
+    lib = form / "front-end-with-svelte" / "src" / "lib"
+    return out + sorted(
+        p for p in (lib / "engine").rglob("*.ts") if not p.name.endswith(".test.ts"))
+
+
+def flag_priorities(node, in_flags=False):
+    """Yield the priority of every object inside a flag/issue array."""
+    if isinstance(node, list):
+        for v in node:
+            yield from flag_priorities(v, in_flags)
+    elif isinstance(node, dict):
+        if in_flags and isinstance(node.get("priority"), str):
+            yield node["priority"]
+        for k, v in node.items():
+            yield from flag_priorities(v, bool(re.search(r"flag|issue", k, re.I)))
+
+
+def type_line(line: str) -> bool:
+    return bool(TYPE_RE.search(line)) and "'high'" in line and "'low'" in line
+
+
+def fix_file(path: Path, target: str) -> bool:
+    before = path.read_text(encoding="utf-8")
+    lines = []
+    for line in before.split("\n"):
+        new = EMIT_RE.sub(lambda m: re.sub(r"(['\"])urgent\1", rf"\1{target}\1", m.group(0)), line)
+        if type_line(new) and "'urgent'" in new:
+            if target == "high" or "'critical'" in new:
+                new = re.sub(r"'urgent'\s*\|\s*|\s*\|\s*'urgent'", "", new)
+            else:
+                new = new.replace("'urgent'", f"'{target}'")
+        if target == "high":
+            new = re.sub(r"\burgent:\s*0,\s*high:\s*1,\s*medium:\s*2,\s*low:\s*3",
+                         "high: 0, medium: 1, low: 2", new)
+            new = new.replace("urgent > high", "high")
+        else:
+            new = re.sub(r"\burgent:(\s*0,\s*high:)", rf"{target}:\1", new)
+            new = new.replace("urgent > high", f"{target} > high")
+        lines.append(new)
+    after = "\n".join(lines)
+    if after != before:
+        path.write_text(after, encoding="utf-8")
+    return after != before
+
+
+def main() -> int:
+    args = sys.argv[1:]
+    if "-h" in args or "--help" in args:
+        print(__doc__)
+        return 0
+    fix = "--fix" in args
+    slugs = [a for a in args if not a.startswith("-")]
+    forms = [FORMS_DIR / s for s in slugs] if slugs else sorted(
+        p.parent for p in FORMS_DIR.glob("*/sql"))
+    bad: list[str] = []
+    changed = skipped = checked = 0
+    for form in forms:
+        ok = allowed(form)
+        if not ok:
+            skipped += 1
+            continue
+        checked += 1
+        rule_ok = allowed(form, "rule")  # a rule may have its own priority list
+        problems: dict[str, set[str]] = {}
+
+        def scan() -> None:
+            problems.clear()
+            for path in sources(form):
+                for line in path.read_text(encoding="utf-8").split("\n"):
+                    values = {v for m in EMIT_RE.finditer(line) for v in m.groups() if v}
+                    if type_line(line):
+                        values |= set(re.findall(r"'([a-z-]+)'", TYPE_RE.search(line).group(1)))
+                    extra = values - (ok | rule_ok if "rule" in path.name else ok)
+                    if extra:
+                        problems.setdefault(str(path.relative_to(form)), set()).update(extra)
+
+        scan()
+        if fix and "urgent" not in ok and any("urgent" in v for v in problems.values()):
+            for path in sources(form):
+                changed += fix_file(path, "critical" if "critical" in ok else "high")
+            scan()
+        personas = form / "examples" / "personas.json"
+        if personas.exists():
+            for p in json.loads(personas.read_text(encoding="utf-8")).get("personas", []):
+                extra = set(flag_priorities(p.get("expected"))) - ok
+                if extra:
+                    problems.setdefault("examples/personas.json", set()).update(extra)
+        for where, values in problems.items():
+            bad.append(f"{form.name}: {where}: {', '.join(sorted(values))} not in SQL CHECK ({', '.join(sorted(ok))})")
+    for line in bad:
+        print(line)
+    if fix:
+        print(f"fixed {changed} file(s)")
+    print(f"test-flag-priority: {checked} form(s) checked, {skipped} skipped (no flag-table CHECK), "
+          f"{len({b.split(':')[0] for b in bad})} with a rejected priority")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

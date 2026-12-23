@@ -1,5 +1,5 @@
 import { detectAdditionalFlags } from './flagged-issues.js';
-import { calculateNIHSS, nihssSeverityClass, nihssSeverityLabel } from './nihss-grader.js';
+import { calculateNIHSS, nihssScoreDisplay, nihssSeverityClass, nihssSeverityDisplay } from './nihss-grader.js';
 import { emptyAssessment, mrsLabel } from './types.js';
 
 // Neurology Assessment - patient wizard (vanilla JavaScript, no build).
@@ -1688,7 +1688,10 @@ function renderReport() {
   const out = document.getElementById('report');
   if (!out) return;
 
-  const { nihssScore, nihssSeverity, firedRules, additionalFlags, timestamp } = lastResult;
+  const {
+    nihssScore, minimumScore, nihssSeverity, provisional,
+    firedRules, additionalFlags, timestamp
+  } = lastResult;
 
   const flagsList = additionalFlags.length === 0
     ? `<p class="muted">No additional flags raised.</p>`
@@ -1735,8 +1738,8 @@ function renderReport() {
 
     <h3>NIHSS Total Score</h3>
     <p class="nihss-summary">
-      <span class="nihss-score-badge ${nihssSeverityClass(nihssScore)}">${nihssScore} / 42</span>
-      <span class="severity-label">${esc(nihssSeverity)}</span>
+      <span class="nihss-score-badge ${nihssSeverityClass(nihssScore, minimumScore)}">${esc(nihssScoreDisplay(nihssScore, minimumScore))}</span>
+      <span class="severity-label">${esc(nihssSeverityDisplay(nihssSeverity, provisional))}</span>
     </p>
 
     <h3>Items scoring above zero</h3>
@@ -1757,13 +1760,9 @@ function renderReport() {
 function submitForm() {
   const errs = validateForm();
   if (errs.length > 0) return;
-  const { nihssScore, nihssSeverity, firedRules } = calculateNIHSS(state);
-  const additionalFlags = detectAdditionalFlags(state);
   lastResult = {
-    nihssScore,
-    nihssSeverity,
-    firedRules,
-    additionalFlags,
+    ...calculateNIHSS(state),
+    additionalFlags: detectAdditionalFlags(state),
     timestamp: new Date().toISOString()
   };
   renderReport();

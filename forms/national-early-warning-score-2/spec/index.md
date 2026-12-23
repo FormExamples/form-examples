@@ -36,8 +36,8 @@ Pure function `gradeNews2(data) -> News2Result`. Deterministic; no I/O.
 
 1. Score each parameter to 0–3 via the published bands in [`index.md`](../index.md) §Parameter point allocation:
    - `respiration_rate`, `systolic_bp`, `pulse`, `temperature` use fixed numeric bands.
-   - `spo2` is scored against **Scale 1** or **Scale 2** per `spo2_scale`; Scale 2 additionally depends on `air_or_oxygen` (on-air vs on-oxygen sub-rows).
-   - `air_or_oxygen` scores **2** when `oxygen`, else **0**.
+   - `spo2` is scored against **Scale 1** or **Scale 2** per `spo2_scale`; Scale 2 additionally depends on `air_or_oxygen`: at 93 % or more it scores **0** on air and 1, 2 or 3 on oxygen (RCP 2017, chart 1: "≥ 93 on air" is in the 0 column). An unset scale means Scale 1, the RCP default.
+   - `air_or_oxygen` scores **2** when `oxygen`, **0** when `air`, and `null` when unrecorded.
    - `consciousness` scores **3** for any value other than `alert`; `alert` scores **0**.
 2. `aggregate` = sum of the six parameter subscores + the air-or-oxygen subscore (0–20+).
 3. `redScore` = true if **any single parameter** subscore = 3.
@@ -48,7 +48,9 @@ Pure function `gradeNews2(data) -> News2Result`. Deterministic; no I/O.
    - `aggregate 5–6` → **medium**, 1-hourly, urgent review by acute-illness-competent team.
    - `aggregate >= 7` → **high**, continuous monitoring, emergency critical-care assessment.
    - The band is the **worst** of the aggregate band and the red-score band (max-severity).
-5. Unanswered required parameters do not contribute a score but yield an `incomplete` recommendation until supplied.
+5. Incomplete sets follow [`spec/incomplete-assessment`](../../../spec/incomplete-assessment/index.md). The scored items are the seven parameters above. While any is unrecorded (`complete` false), the sum is the lowest total still possible:
+   - if that gives the **low** band, `riskBand` is `''`, `aggregate` is `null`, the `R-AGGREGATE-01` rule is not written, and monitoring reads "Incomplete";
+   - otherwise the band and total already reached are given, and both UIs mark them provisional ("At least 5", "At least medium risk (provisional)").
 
 ## 5. Flagged issues / safety-escalation rules
 
@@ -62,6 +64,9 @@ Computed independently of the band; priority high / medium / low. Rule IDs are i
 - `hypotension` (high) — systolic BP ≤ 90 mmHg.
 - `on-oxygen` (medium) — supplemental oxygen in use; interpret SpO₂ against target.
 - `out-of-scope` (high) — age < 16, pregnancy, or spinal-cord injury; NEWS2 not validated.
+- `incomplete-observation` (low) — names each scored parameter not yet recorded.
+
+Flags do not wait for a complete set: one recorded observation is enough to raise the flag it justifies.
 
 ## 6. Inputs and outputs
 
@@ -109,7 +114,8 @@ Inherits the monorepo compliance baseline: MDCG 2019-11 Rev.1 (EU MDR), UK Medic
 - [`tasks.md`](../tasks.md) — task tracking
 - [`/spec.md`](../../../spec.md) — system-level specification
 - [`/AGENTS.md`](../../../AGENTS.md) — cross-cutting agent instructions
-- Royal College of Physicians. *NEWS2* (2017).
+- Royal College of Physicians. *National Early Warning Score (NEWS) 2*, updated report of a working party, December 2017. <https://www.rcp.ac.uk/media/a4ibkkbf/news2-final-report_0_0.pdf> (bands, Scale 2 rows, monitoring and response).
+- Reference case, NEWS2 13: clinical trial protocol WA42380, NCT04320615, NEWS2 appendix. <https://cdn.clinicaltrials.gov/large-docs/15/NCT04320615/Prot_000.pdf> (persona `published-case-score-13`).
 
 ## 11. Verify
 

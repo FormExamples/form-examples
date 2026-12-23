@@ -8,8 +8,9 @@
 // tables (Granger 2003; Fox 2006/2014) and are calibrated so the total reads
 // against the documented mortality-band thresholds:
 //   in-hospital:  <= 108 low | 109-140 intermediate | > 140 high
-//   6-month:      <=  88 low |  89-118 intermediate | > 118 high
-// The overall risk category is the WORSE of the two bands (max-band rule).
+// The point table is the in-hospital model, so only the in-hospital limits apply.
+// The 88 / 118 limits belong to the separate GRACE discharge-to-6-months model,
+// which has other variables and points, and are not used here.
 //
 // Each band table is an ordered list of `{ upTo, points, label }` rows; the
 // first row whose `upTo` is >= the value supplies the points. The final row
@@ -81,21 +82,24 @@ const ELEVATED_ENZYMES_POINTS = 14;
 
 // ─── Mortality-band thresholds (spec §4) ──────────────────────────────
 const IN_HOSPITAL_THRESHOLDS = { low: 108, intermediate: 140 };
-const SIX_MONTH_THRESHOLDS = { low: 88, intermediate: 118 };
 
 // ─── Creatinine unit normalisation ────────────────────────────────────
 const UMOL_PER_MGDL = 88.4;
 
 /**
- * Normalise a serum-creatinine value to mg/dL. µmol/L is divided by 88.4;
- * mg/dL (or an unspecified unit) is passed through unchanged.
+ * Normalise a serum-creatinine value to mg/dL, to the two decimal places of the
+ * point table: 70 µmol/L is 0.79 mg/dL, not a value between two bands. A value
+ * without a unit cannot be read (1.2 mg/dL and 120 µmol/L differ 88-fold), so it
+ * counts as unanswered.
  * @param {number | null} value
  * @param {string} unit
  * @returns {number | null}
  */
 function normaliseCreatinine(value, unit) {
   if (value === null || value === undefined) return null;
-  return unit === 'umol/L' ? value / UMOL_PER_MGDL : value;
+  if (unit !== 'umol/L' && unit !== 'mg/dL') return null;
+  const mgdl = unit === 'umol/L' ? value / UMOL_PER_MGDL : value;
+  return Math.round(mgdl * 100) / 100;
 }
 
 /**
@@ -129,15 +133,28 @@ function bandForTotal(points, thresholds) {
   return 'high';
 }
 
-/** Rank the three bands so the worse of two can be chosen. */
-const BAND_RANK = { low: 0, intermediate: 1, high: 2 };
-
-/** Return the worse (higher-rank) of two bands — the max-band rule. */
-function worseBand(a, b) {
-  return BAND_RANK[a] >= BAND_RANK[b] ? a : b;
+/**
+ * The GRACE variables with no usable answer, by name.
+ * @param {import('./types.js').AssessmentData} data
+ * @returns {string[]}
+ */
+function missingGraceVariables(data) {
+  const features = data.highRiskFeatures;
+  const missing = [];
+  if (data.identification.ageYears === null) missing.push('age');
+  if (data.haemodynamics.heartRate === null) missing.push('heart rate');
+  if (data.haemodynamics.systolicBloodPressure === null) missing.push('systolic blood pressure');
+  if (normaliseCreatinine(data.renal.serumCreatinine, data.renal.serumCreatinineUnit) === null) {
+    missing.push('serum creatinine (value and unit)');
+  }
+  if (data.heartFailure.killipClass === '') missing.push('Killip class');
+  if (features.cardiacArrestAtAdmission === '') missing.push('cardiac arrest at admission');
+  if (features.stSegmentDeviation === '') missing.push('ST-segment deviation');
+  if (features.elevatedCardiacEnzymes === '') missing.push('elevated cardiac enzymes');
+  return missing;
 }
 
-/** Derived invasive-strategy recommendation keyed on the overall risk category. */
+/** Derived invasive-strategy recommendation keyed on the risk category. */
 function invasiveStrategyText(category) {
   switch (category) {
     case 'high':
@@ -151,4 +168,4 @@ function invasiveStrategyText(category) {
   }
 }
 
-export { AGE_BANDS, HEART_RATE_BANDS, SBP_BANDS, CREATININE_BANDS, KILLIP_POINTS, CARDIAC_ARREST_POINTS, ST_DEVIATION_POINTS, ELEVATED_ENZYMES_POINTS, IN_HOSPITAL_THRESHOLDS, SIX_MONTH_THRESHOLDS, UMOL_PER_MGDL, normaliseCreatinine, bandLookup, bandForTotal, worseBand, invasiveStrategyText };
+export { AGE_BANDS, HEART_RATE_BANDS, SBP_BANDS, CREATININE_BANDS, KILLIP_POINTS, CARDIAC_ARREST_POINTS, ST_DEVIATION_POINTS, ELEVATED_ENZYMES_POINTS, IN_HOSPITAL_THRESHOLDS, UMOL_PER_MGDL, normaliseCreatinine, bandLookup, bandForTotal, missingGraceVariables, invasiveStrategyText };

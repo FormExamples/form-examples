@@ -70,7 +70,7 @@
       id: 'burdenBand',
       header: 'Burden',
       sortable: true,
-      format: fmt((v: string) => burdenBandLabel(v as never))
+      format: (v) => burdenBandLabel(v as never)
     },
     {
       id: 'reviewStatus',

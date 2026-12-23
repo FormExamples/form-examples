@@ -15,7 +15,7 @@ import { anticholinergicBandLabel, burdenBandLabel, polypharmacyBandLabel, revie
 //   stopFlags[]                = one per medicine with a non-empty stoppCriterion
 //   startFlags[]               = one per medicine with a non-empty startCriterion
 //
-// A missing `anticholinergicBurdenPoints` contributes 0 to the ACB sum. The
+// A missing `anticholinergicBurdenPoints` adds nothing, so the sum is then a minimum. The
 // firedRules audit trail mirrors the grade_rule SQL table.
 
 /**
@@ -76,9 +76,20 @@ function calculateSmrGrade(data) {
     medicines.filter((m) => m.isRegular === 'yes').length;
   const anticholinergicBurdenScore = sumAnticholinergicBurden(medicines);
 
-  const polypharmacyBand = polypharmacyBandFor(regularMedicineCount);
-  const anticholinergicBand = anticholinergicBandFor(anticholinergicBurdenScore);
-  const burdenBand = burdenBandFor(regularMedicineCount, anticholinergicBurdenScore);
+  // Answers still missing can only add medicines or points, so a low band is
+  // withheld and a higher one is a minimum.
+  const listed = medicines.length > 0;
+  const regularKnown = listed && medicines.every((m) => m.isRegular !== '');
+  const pointsKnown = listed && medicines.every((m) => m.anticholinergicBurdenPoints !== null);
+
+  let polypharmacyBand = polypharmacyBandFor(regularMedicineCount);
+  if (polypharmacyBand === 'none' && !regularKnown) polypharmacyBand = '';
+  let anticholinergicBand = anticholinergicBandFor(anticholinergicBurdenScore);
+  if (anticholinergicBand === 'low' && !pointsKnown) anticholinergicBand = '';
+  let burdenBand = burdenBandFor(regularMedicineCount, anticholinergicBurdenScore);
+  const incomplete = !regularKnown || !pointsKnown;
+  const provisional = incomplete && burdenBand === 'moderate';
+  if (incomplete && burdenBand === 'low') burdenBand = '';
 
   const reviewStatus = requiredSectionsComplete(data) ? 'complete' : 'incomplete';
 
@@ -101,7 +112,10 @@ function calculateSmrGrade(data) {
     {
       id: 'R-BURDEN-BAND-01',
       category: 'burden-band',
-      description: `Composite ${burdenBandLabel(burdenBand)} (worse of polypharmacy and anticholinergic bands)`
+      description:
+        burdenBand === ''
+          ? 'Composite burden not given yet: medicine answers are missing'
+          : `Composite ${burdenBandLabel(burdenBand)} (worse of polypharmacy and anticholinergic bands)`
     },
     {
       id: 'R-REVIEW-STATUS-01',
@@ -131,6 +145,7 @@ function calculateSmrGrade(data) {
     polypharmacyBand,
     anticholinergicBand,
     burdenBand,
+    provisional,
     reviewStatus,
     stopFlags,
     startFlags,

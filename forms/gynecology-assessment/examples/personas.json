@@ -9,7 +9,7 @@
   "personas": [
     {
       "name": "minimal-isolated-mild-period-pain",
-      "description": "A young, regular cycle with only mild period pain (rated 1/3), no other menstrual or gynaecological symptoms: the derived impact score rounds down to 0, so only the single pain-severity rating contributes — expect symptomScore 1, category Minimal.",
+      "description": "Regular cycle, light flow, and mild period pain only: 1 + 0 + 0 + 0 + 0 + 0 = 1 of 18, Minimal.",
       "state": {
         "demographics": {
           "firstName": "Aisha",
@@ -83,7 +83,10 @@
       },
       "expected": {
         "symptomScore": 1,
+        "partialScore": 1,
         "symptomCategoryLabel": "Minimal",
+        "provisional": false,
+        "missing": [],
         "firedRules": [
           {
             "id": "SYM-01",
@@ -97,7 +100,7 @@
     },
     {
       "name": "moderate-worsening-heavy-painful-periods",
-      "description": "Increasingly heavy, painful periods with intermenstrual spotting and suspected fibroids on a previous ultrasound, worsening over 8 months despite tranexamic acid: pain (3), flow (very-heavy, 3), pelvic pain (2), and abnormal bleeding (1) sum to a physical burden of 9, deriving an impact score of round(9/6)=2 applied to all four impact items — expect symptomScore 17, category Moderate.",
+      "description": "Heavy, painful periods with some spotting, worsening: pain 3 + flow 3 + pelvic pain 2 + abnormal bleeding 1 = 9 of 18, Moderate.",
       "state": {
         "demographics": {
           "firstName": "Grace",
@@ -170,8 +173,11 @@
         }
       },
       "expected": {
-        "symptomScore": 17,
+        "symptomScore": 9,
+        "partialScore": 9,
         "symptomCategoryLabel": "Moderate",
+        "provisional": false,
+        "missing": [],
         "firedRules": [
           {
             "id": "SYM-01",
@@ -196,30 +202,6 @@
             "domain": "Abnormal bleeding",
             "description": "Do you experience bleeding between periods or after intercourse?",
             "score": 1
-          },
-          {
-            "id": "SYM-07",
-            "domain": "Daily activities",
-            "description": "How much do your gynaecological symptoms interfere with daily activities?",
-            "score": 2
-          },
-          {
-            "id": "SYM-08",
-            "domain": "Work and school",
-            "description": "How much do your symptoms affect your ability to work or study?",
-            "score": 2
-          },
-          {
-            "id": "SYM-09",
-            "domain": "Relationships",
-            "description": "How much do your symptoms affect your relationships or sexual life?",
-            "score": 2
-          },
-          {
-            "id": "SYM-10",
-            "domain": "Emotional wellbeing",
-            "description": "How much do your symptoms affect your emotional wellbeing or mood?",
-            "score": 2
           }
         ],
         "additionalFlags": [
@@ -240,7 +222,7 @@
     },
     {
       "name": "severe-fibroids-anaemia-worsening-multi-domain",
-      "description": "Severe pelvic pain, very heavy irregular periods with intermenstrual bleeding, discharge, and urinary frequency on a background of known 6cm fibroids and iron-deficiency anaemia, worsening over a year despite a Mirena coil trial: near-maximal physical scores (pain 3, flow 3, pelvic pain 3, abnormal bleeding 3, discharge 2, urinary 1 — physical burden 15) derive an impact score of round(15/6)=3 (the ceiling) applied to all four impact items — expect symptomScore 27 (15 physical + 4x3 impact), category Severe.",
+      "description": "Severe multi-domain symptoms with known fibroids: 3 + 3 + 3 + 3 + 2 + 1 = 15 of 18, Severe.",
       "state": {
         "demographics": {
           "firstName": "Fatima",
@@ -313,8 +295,11 @@
         }
       },
       "expected": {
-        "symptomScore": 27,
+        "symptomScore": 15,
+        "partialScore": 15,
         "symptomCategoryLabel": "Severe",
+        "provisional": false,
+        "missing": [],
         "firedRules": [
           {
             "id": "SYM-01",
@@ -351,30 +336,6 @@
             "domain": "Urinary symptoms",
             "description": "Do you experience urinary frequency, urgency, or incontinence?",
             "score": 1
-          },
-          {
-            "id": "SYM-07",
-            "domain": "Daily activities",
-            "description": "How much do your gynaecological symptoms interfere with daily activities?",
-            "score": 3
-          },
-          {
-            "id": "SYM-08",
-            "domain": "Work and school",
-            "description": "How much do your symptoms affect your ability to work or study?",
-            "score": 3
-          },
-          {
-            "id": "SYM-09",
-            "domain": "Relationships",
-            "description": "How much do your symptoms affect your relationships or sexual life?",
-            "score": 3
-          },
-          {
-            "id": "SYM-10",
-            "domain": "Emotional wellbeing",
-            "description": "How much do your symptoms affect your emotional wellbeing or mood?",
-            "score": 3
           }
         ],
         "additionalFlags": [
@@ -419,6 +380,228 @@
             "category": "Vaccination",
             "message": "No HPV vaccination received - discuss vaccination if age-appropriate",
             "priority": "low"
+          }
+        ]
+      }
+    },
+    {
+      "name": "partial-minimal-withheld",
+      "description": "Partly answered: only period pain (1) and flow (light) recorded. 1 point so far would be Minimal, so the band is withheld.",
+      "state": {
+        "demographics": {
+          "firstName": "Aisha",
+          "lastName": "Bello",
+          "dateOfBirth": "1998-04-12",
+          "sex": "female",
+          "menopausalStatus": "pre-menopausal"
+        },
+        "chiefComplaint": {
+          "primaryConcern": "Occasional mild period pain",
+          "duration": "6 months",
+          "progression": "stable",
+          "previousTreatments": "Over-the-counter ibuprofen as needed, effective."
+        },
+        "menstrualHistory": {
+          "cycleLength": 28,
+          "cycleDuration": 5,
+          "flowHeaviness": "light",
+          "painSeverity": 1,
+          "regularity": "regular",
+          "lastMenstrualPeriod": "2026-08-05"
+        },
+        "gynecologicalSymptoms": {
+          "pelvicPain": null,
+          "abnormalBleeding": null,
+          "discharge": null,
+          "urinarySymptoms": null
+        },
+        "cervicalScreening": {
+          "lastSmearDate": "2025-06-10",
+          "lastSmearResult": "normal",
+          "hpvVaccination": "complete"
+        },
+        "obstetricHistory": {
+          "gravida": 0,
+          "para": 0,
+          "complications": ""
+        },
+        "sexualHealth": {
+          "sexuallyActive": "no",
+          "contraceptionMethod": "",
+          "stiHistory": "no",
+          "stiDetails": ""
+        },
+        "medicalHistory": {
+          "previousGynConditions": "",
+          "chronicDiseases": "",
+          "surgicalHistory": "",
+          "autoimmuneDiseases": "no",
+          "autoimmuneDiseaseDetails": ""
+        },
+        "currentMedications": {
+          "hormonal": [],
+          "nonHormonal": [
+            {
+              "name": "Ibuprofen",
+              "dose": "400mg",
+              "frequency": "As needed for pain"
+            }
+          ],
+          "supplements": ""
+        },
+        "familyHistory": {
+          "breastCancer": "no",
+          "ovarianCancer": "no",
+          "cervicalCancer": "no",
+          "endometriosis": "no",
+          "pcos": "no",
+          "otherDetails": ""
+        }
+      },
+      "expected": {
+        "symptomScore": null,
+        "partialScore": 1,
+        "symptomCategoryLabel": "",
+        "provisional": false,
+        "missing": [
+          "Pelvic pain",
+          "Abnormal bleeding",
+          "Vaginal discharge",
+          "Urinary symptoms"
+        ],
+        "firedRules": [
+          {
+            "id": "SYM-01",
+            "domain": "Menstrual pain",
+            "description": "How severe is your menstrual pain (dysmenorrhoea)?",
+            "score": 1
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete",
+            "message": "Symptom score incomplete - not recorded: Pelvic pain, Abnormal bleeding, Vaginal discharge, Urinary symptoms",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "partial-postmenopausal-bleeding",
+      "description": "Post-menopausal, so period pain and flow are not needed. Abnormal bleeding 3 and pelvic pain 1 with discharge and urinary blank: at least 4, at least Mild; the bleeding flags are raised at once.",
+      "state": {
+        "demographics": {
+          "firstName": "Aisha",
+          "lastName": "Bello",
+          "dateOfBirth": "1998-04-12",
+          "sex": "female",
+          "menopausalStatus": "post-menopausal"
+        },
+        "chiefComplaint": {
+          "primaryConcern": "Occasional mild period pain",
+          "duration": "6 months",
+          "progression": "stable",
+          "previousTreatments": "Over-the-counter ibuprofen as needed, effective."
+        },
+        "menstrualHistory": {
+          "cycleLength": null,
+          "cycleDuration": null,
+          "flowHeaviness": "",
+          "painSeverity": null,
+          "regularity": "absent",
+          "lastMenstrualPeriod": ""
+        },
+        "gynecologicalSymptoms": {
+          "pelvicPain": 1,
+          "abnormalBleeding": 3,
+          "discharge": null,
+          "urinarySymptoms": null
+        },
+        "cervicalScreening": {
+          "lastSmearDate": "2025-06-10",
+          "lastSmearResult": "normal",
+          "hpvVaccination": "complete"
+        },
+        "obstetricHistory": {
+          "gravida": 0,
+          "para": 0,
+          "complications": ""
+        },
+        "sexualHealth": {
+          "sexuallyActive": "no",
+          "contraceptionMethod": "",
+          "stiHistory": "no",
+          "stiDetails": ""
+        },
+        "medicalHistory": {
+          "previousGynConditions": "",
+          "chronicDiseases": "",
+          "surgicalHistory": "",
+          "autoimmuneDiseases": "no",
+          "autoimmuneDiseaseDetails": ""
+        },
+        "currentMedications": {
+          "hormonal": [],
+          "nonHormonal": [
+            {
+              "name": "Ibuprofen",
+              "dose": "400mg",
+              "frequency": "As needed for pain"
+            }
+          ],
+          "supplements": ""
+        },
+        "familyHistory": {
+          "breastCancer": "no",
+          "ovarianCancer": "no",
+          "cervicalCancer": "no",
+          "endometriosis": "no",
+          "pcos": "no",
+          "otherDetails": ""
+        }
+      },
+      "expected": {
+        "symptomScore": null,
+        "partialScore": 4,
+        "symptomCategoryLabel": "Mild",
+        "provisional": true,
+        "missing": [
+          "Vaginal discharge",
+          "Urinary symptoms"
+        ],
+        "firedRules": [
+          {
+            "id": "SYM-03",
+            "domain": "Pelvic pain",
+            "description": "Do you experience pelvic pain outside of menstruation?",
+            "score": 1
+          },
+          {
+            "id": "SYM-04",
+            "domain": "Abnormal bleeding",
+            "description": "Do you experience bleeding between periods or after intercourse?",
+            "score": 3
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-BLEED-001",
+            "category": "Abnormal Bleeding",
+            "message": "Moderate to severe abnormal bleeding reported - investigate for endometrial pathology",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-PMB-001",
+            "category": "Post-menopausal Bleeding",
+            "message": "Post-menopausal bleeding detected - urgent referral for endometrial assessment required",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete",
+            "message": "Symptom score incomplete - not recorded: Vaginal discharge, Urinary symptoms",
+            "priority": "medium"
           }
         ]
       }

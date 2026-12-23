@@ -17,7 +17,9 @@ export interface DashboardRow {
   assessedDate: string;
   specimenType: string;
   abnormalityLevel: AbnormalityLevel;
-  abnormalityScore: number;
+  provisional: boolean;
+  /** null when the level is withheld. */
+  abnormalityScore: number | null;
   flagCount: number;
   transfusionFlag: boolean;
   anticoagFlag: boolean;
@@ -65,7 +67,7 @@ function normal(): AssessmentData {
   return d;
 }
 
-/** A mild abnormality: borderline anaemia, otherwise unremarkable. */
+/** Slightly abnormal: borderline anaemia, otherwise unremarkable. */
 function mild(): AssessmentData {
   const d = createDefaultAssessment();
   d.patientInformation = {
@@ -107,7 +109,7 @@ function mild(): AssessmentData {
   return d;
 }
 
-/** A moderate abnormality: iron-deficiency anaemia with low platelets. */
+/** Iron-deficiency anaemia with low white cells and platelets. */
 function moderate(): AssessmentData {
   const d = createDefaultAssessment();
   d.patientInformation = {
@@ -219,6 +221,22 @@ function critical(): AssessmentData {
   return d;
 }
 
+/** Normal so far, but no white cell or platelet count yet. */
+function partPanel(): AssessmentData {
+  const d = createDefaultAssessment();
+  d.patientInformation = {
+    ...d.patientInformation,
+    patientName: 'Nowak, Tomasz',
+    dateOfBirth: '1966-05-19',
+    medicalRecordNumber: 'MRN-102118',
+    referringPhysician: 'Dr Ellis',
+    clinicalIndication: 'Pre-operative check',
+    specimenType: 'edtaBlood'
+  };
+  d.bloodCountAnalysis = { ...d.bloodCountAnalysis, hemoglobin: 14.6, hematocrit: 43 };
+  return d;
+}
+
 /** The sample assessments, keyed by stable id (used to seed the wizard). */
 export const sampleAssessments: SampleAssessment[] = [
   { id: 'HA-2026-0001', patientName: 'Smith, John', assessedDate: '2026-06-10', data: normal() },
@@ -234,6 +252,12 @@ export const sampleAssessments: SampleAssessment[] = [
     patientName: 'Williams, David',
     assessedDate: '2026-06-18',
     data: critical()
+  },
+  {
+    id: 'HA-2026-0005',
+    patientName: 'Nowak, Tomasz',
+    assessedDate: '2026-06-20',
+    data: partPanel()
   }
 ];
 
@@ -246,6 +270,7 @@ export const sampleAssessmentRows: DashboardRow[] = sampleAssessments.map((s) =>
     assessedDate: s.assessedDate,
     specimenType: s.data.patientInformation.specimenType,
     abnormalityLevel: g.abnormalityLevel,
+    provisional: g.provisional,
     abnormalityScore: g.abnormalityScore,
     flagCount: g.additionalFlags.length,
     transfusionFlag:

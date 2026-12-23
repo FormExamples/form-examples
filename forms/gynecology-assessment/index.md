@@ -4,9 +4,12 @@ Gynaecological symptom assessment covering menstrual history, cervical screening
 
 ## Scoring system
 
-- **Instrument**: Symptom Severity Score
-- **Range**: Composite severity score
-- **Categories**: Based on symptom frequency, intensity, and clinical significance
+- **Instrument**: Symptom Severity Score. This form's own sum, not a published instrument:
+  there is no gynaecology symptom score in general use
+- **Range**: 0 to 18: six ratings of 0 to 3 (menstrual pain, menstrual flow, pelvic pain,
+  abnormal bleeding, vaginal discharge, urinary symptoms). Flow: light 0, moderate 1, heavy 2,
+  very heavy 3
+- **Categories**: Minimal 0 to 2, Mild 3 to 6, Moderate 7 to 12, Severe 13 to 18
 
 ## Steps
 

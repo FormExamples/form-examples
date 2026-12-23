@@ -1,7 +1,7 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateOttawaDecision } from '#lib/engine/ottawa-ankle-grader.js';
-  import { weightBearingColor } from '#lib/engine/utils.js';
+  import { weightBearingColor, weightBearingLabel, weightBearingNote } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { RadioGroup } from '@lilydesignsystem/svelte-headless';
@@ -9,11 +9,6 @@
 
   const w = assessment.data.weightBearing;
   const unable = $derived(calculateOttawaDecision(assessment.data).unableToBearWeight);
-  const note = $derived(
-    unable
-      ? 'cannot take four steps both immediately and now — feeds both decisions'
-      : 'able at either time point, or not yet answered'
-  );
 </script>
 
 <Fieldset legend="Step 7 of 8 — Weight-bearing">
@@ -70,8 +65,8 @@
 
   <Field label="Unable to bear weight">
     <span class="inline-flex flex-wrap items-center gap-3">
-      <Badge label={unable ? 'Yes' : 'No'} colorClass={weightBearingColor(unable)} />
-      <span class="text-sm text-base-content/60">({note})</span>
+      <Badge label={weightBearingLabel(unable)} colorClass={weightBearingColor(unable)} />
+      <span class="text-sm text-base-content/60">({weightBearingNote(unable)})</span>
     </span>
   </Field>
 </Fieldset>

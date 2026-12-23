@@ -12,7 +12,7 @@
  * @typedef {'adapted-advised' | 'adapted-self' | 'not-adapted' | ''} MonocularAdaptation
  * @typedef {'brain-tumour' | 'head-injury' | 'stroke' | 'other' | ''} VisualFieldCause
  * @typedef {'email' | 'sms' | ''} ContactPreference
- * @typedef {'urgent' | 'high' | 'medium' | 'low'} FlagPriority
+ * @typedef {'critical' | 'high' | 'medium' | 'low'} FlagPriority
  */
 
 /**
@@ -323,7 +323,7 @@ function sectionLabel(section) {
 
 function priorityLabel(priority) {
   switch (priority) {
-    case 'urgent': return 'Urgent';
+    case 'critical': return 'Critical';
     case 'high':   return 'High';
     case 'medium': return 'Medium';
     case 'low':    return 'Low';

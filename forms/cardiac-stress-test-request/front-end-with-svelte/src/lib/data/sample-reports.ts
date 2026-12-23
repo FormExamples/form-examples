@@ -52,7 +52,8 @@ function routineRequest(): StressTestRequest {
     recentAcuteCoronarySyndrome: false,
     aorticStenosis: 'none',
     uncontrolledHypertension: false,
-    betaBlocker: true
+    betaBlocker: true,
+    screenComplete: true
   };
   r.triage = {
     urgency: 'routine',
@@ -105,7 +106,8 @@ function urgentChestPainRequest(): StressTestRequest {
     recentAcuteCoronarySyndrome: false,
     aorticStenosis: 'none',
     uncontrolledHypertension: false,
-    betaBlocker: false
+    betaBlocker: false,
+    screenComplete: true
   };
   r.triage = {
     urgency: 'routine',
@@ -158,7 +160,8 @@ function redirectUnableToExerciseRequest(): StressTestRequest {
     recentAcuteCoronarySyndrome: false,
     aorticStenosis: 'mild',
     uncontrolledHypertension: false,
-    betaBlocker: true
+    betaBlocker: true,
+    screenComplete: true
   };
   r.triage = {
     urgency: 'routine',
@@ -211,7 +214,8 @@ function contraindicatedAcsRequest(): StressTestRequest {
     recentAcuteCoronarySyndrome: true,
     aorticStenosis: 'none',
     uncontrolledHypertension: true,
-    betaBlocker: true
+    betaBlocker: true,
+    screenComplete: true
   };
   r.triage = {
     urgency: 'urgent',

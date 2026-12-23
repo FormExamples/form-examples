@@ -1,77 +1,51 @@
 import { apgarRules, signPoints } from './rules.js';
-
-// Apgar grader. Pure functions: take an `AssessmentData` object, and for each
-// repeated timepoint sum the five signs (each 0/1/2) into a total of 0-10,
-// derive the band, then compare consecutive scored timepoints for the trend.
-//
-// Grading algorithm (spec §4):
-//   total(t) = appearance + pulse + grimace + activity + respiration        // 0..10
-//   band(t)  = total >= 7 ? 'reassuring'
-//            : total >= 4 ? 'moderately-low'
-//            :              'low'
-//   trend    = < 2 scored timepoints            -> 'insufficient'
-//            | latest total > previous total    -> 'improving'
-//            | latest total < previous total    -> 'falling'
-//            | otherwise                        -> 'static'
-//
-// A missing sign contributes 0 to that timepoint's total (absent, not scored);
-// `flags.js` raises a data-completeness flag separately. Trend and the derived
-// flags operate on *scored* timepoints only (a timepoint with at least one sign
-// answered), sorted by minutes after birth.
-
-/**
- * @typedef {import('./types.js').AssessmentData} AssessmentData
- * @typedef {import('./types.js').Timepoint} Timepoint
- * @typedef {import('./types.js').GradedTimepoint} GradedTimepoint
- * @typedef {import('./types.js').Band} Band
- * @typedef {import('./types.js').Trend} Trend
- * @typedef {import('./types.js').FiredSign} FiredSign
- */
+import { detectFlaggedIssues } from './flags.js';
 
 /** Band for a per-timepoint total (0-10). */
-function bandForTotal(total) {
+export function bandForTotal(total) {
   return total >= 7 ? 'reassuring' : total >= 4 ? 'moderately-low' : 'low';
 }
 
 /**
- * Grade a single timepoint: sum the five signs, derive band, and record how
- * many signs were answered.
- * @param {Timepoint} t
- * @returns {GradedTimepoint}
+ * Grade a single timepoint. Each missing sign is worth 0, 1 or 2, so the total
+ * is null until all five are answered. A band still stands if the highest
+ * possible total is below 7, because no answer could then make it reassuring.
  */
-function gradeTimepoint(t) {
-  let total = 0;
-  let answeredCount = 0;
-  for (const rule of apgarRules) {
-    total += rule.score(t);
-    if (t[rule.sign] !== '' && t[rule.sign] != null) answeredCount++;
-  }
+export function gradeTimepoint(t) {
+  const missingSigns = apgarRules.filter((r) => t[r.sign] === '').map((r) => r.sign);
+  const sum = apgarRules.reduce((acc, rule) => acc + rule.score(t), 0);
+  const maxTotal = sum + 2 * missingSigns.length;
+  const complete = missingSigns.length === 0;
   return {
     timepointMinutes: t.timepointMinutes,
-    total,
-    band: bandForTotal(total),
-    answeredCount,
-    scored: answeredCount > 0
+    total: complete ? sum : null,
+    maxTotal,
+    band: complete || maxTotal < 7 ? bandForTotal(maxTotal) : '',
+    answeredCount: apgarRules.length - missingSigns.length,
+    missingSigns,
+    scored: missingSigns.length < apgarRules.length
   };
+}
+
+/** Sort graded timepoints by minutes after birth (nulls last). */
+function byMinutes(a, b) {
+  const am = a.timepointMinutes == null ? Infinity : a.timepointMinutes;
+  const bm = b.timepointMinutes == null ? Infinity : b.timepointMinutes;
+  return am - bm;
 }
 
 /**
  * Collect the signs that scored below 2 (contributing to a reduced total) at
  * each scored timepoint. These are the "fired" signs surfaced in the report.
- * @param {AssessmentData} data
- * @returns {FiredSign[]}
  */
-function evaluateFiredSigns(data) {
-  /** @type {FiredSign[]} */
+export function evaluateFiredSigns(data) {
   const fired = [];
   for (const t of data.timepoints) {
-    const anyAnswered = apgarRules.some(
-      (r) => t[r.sign] !== '' && t[r.sign] != null
-    );
+    const anyAnswered = apgarRules.some((r) => t[r.sign] !== '');
     if (!anyAnswered) continue;
     for (const rule of apgarRules) {
       const raw = t[rule.sign];
-      if (raw === '' || raw == null) continue;
+      if (raw === '') continue;
       const points = signPoints(raw);
       if (points < 2) {
         fired.push({
@@ -88,41 +62,53 @@ function evaluateFiredSigns(data) {
   return fired;
 }
 
+/** Trend across the last two scored timepoints; both totals must be complete. */
+export function trendFor(scored) {
+  if (scored.length < 2) return 'insufficient';
+  const latest = scored[scored.length - 1].total;
+  const previous = scored[scored.length - 2].total;
+  if (latest === null || previous === null) return 'insufficient';
+  return latest > previous ? 'improving' : latest < previous ? 'falling' : 'static';
+}
+
 /**
- * Compute the full Apgar grade for the supplied assessment data.
- * @param {AssessmentData} data
- * @returns {{ timepoints: GradedTimepoint[], trend: Trend, firedSigns: FiredSign[] }}
+ * Pure function: compute the full Apgar grade for the supplied assessment data.
+ *
+ * Algorithm (spec §4):
+ *   total(t) = appearance + pulse + grimace + activity + respiration        // 0..10
+ *   band(t)  = total >= 7 ? 'reassuring' : total >= 4 ? 'moderately-low' : 'low'
+ *   trend    = < 2 scored timepoints -> 'insufficient'
+ *            | latest > previous     -> 'improving'
+ *            | latest < previous     -> 'falling'
+ *            | otherwise             -> 'static'
+ *
+ * A total needs all five signs. The summary takes the lowest total or highest
+ * possible total; a reassuring summary is withheld while any sign is missing.
  */
-function calculateApgarGrade(data) {
+export function calculateApgarGrade(data) {
   const timepoints = (data.timepoints || []).map(gradeTimepoint);
 
-  // Scored timepoints only, ordered by minutes after birth (nulls last).
   const scored = timepoints
     .filter((g) => g.scored)
     .slice()
-    .sort((a, b) => {
-      const am = a.timepointMinutes == null ? Infinity : a.timepointMinutes;
-      const bm = b.timepointMinutes == null ? Infinity : b.timepointMinutes;
-      return am - bm;
-    });
+    .sort(byMinutes);
+  const trend = trendFor(scored);
+  const firedSigns = evaluateFiredSigns(data);
+  const flaggedIssues = detectFlaggedIssues(data, timepoints);
 
-  /** @type {Trend} */
-  let trend;
-  if (scored.length < 2) {
-    trend = 'insufficient';
-  } else {
-    const latest = scored[scored.length - 1].total;
-    const previous = scored[scored.length - 2].total;
-    trend = latest > previous ? 'improving'
-      : latest < previous ? 'falling'
-      : 'static';
-  }
+  const complete = timepoints.length > 0 && timepoints.every((g) => g.total !== null);
+  const known = timepoints.filter((g) => g.band !== '').map((g) => g.maxTotal);
+  const lowest = known.length > 0 ? Math.min(...known) : null;
+  const lowestTotal = lowest !== null && (complete || lowest < 7) ? lowest : null;
 
   return {
     timepoints,
+    lowestTotal,
+    summaryBand: lowestTotal === null ? '' : bandForTotal(lowestTotal),
+    complete,
     trend,
-    firedSigns: evaluateFiredSigns(data)
+    firedSigns,
+    flaggedIssues,
+    timestamp: new Date().toISOString()
   };
 }
-
-export { bandForTotal, gradeTimepoint, evaluateFiredSigns, calculateApgarGrade };

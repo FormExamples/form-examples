@@ -5,8 +5,9 @@ import type { AssessmentData, FlaggedIssue } from './types';
  * interpretation band (spec §5):
  *
  *   - Self-harm risk (urgent)      — item 10 score > 0; overrides every band
- *   - Likely depression (high)     — totalScore >= 13
- *   - Possible depression (medium) — totalScore 10-12 (sensitive threshold)
+ *   - Likely depression (high)     — minimumScore >= 13
+ *   - Possible depression (medium) — minimumScore 10-12 (sensitive threshold)
+ *   - Self-harm unanswered (high)  — item 10 blank
  *   - Elevated anxiety (low)       — anxiety subscale (items 3, 4, 5) >= 4
  *   - Incomplete assessment (low)  — any of the ten item responses missing
  *
@@ -17,19 +18,19 @@ import type { AssessmentData, FlaggedIssue } from './types';
 export function detectFlaggedIssues(
   data: AssessmentData,
   grade: {
-    itemScores: number[];
-    totalScore: number;
-    item10Score: number;
-    selfHarmFlag: boolean;
-    anxietySubscale: number;
+    itemScores: (number | null)[];
+    minimumScore: number;
+    item10Score: number | null;
   }
 ): FlaggedIssue[] {
   const flags: FlaggedIssue[] = [];
 
-  const { totalScore, item10Score, selfHarmFlag, anxietySubscale } = grade;
+  const { minimumScore, itemScores, item10Score } = grade;
+  const missing = itemScores.flatMap((score, i) => (score === null ? [String(i + 1)] : []));
+  const atLeast = missing.length > 0 ? 'at least ' : '';
 
   // ─── Self-harm risk (URGENT) — overrides everything ─────────
-  if (selfHarmFlag) {
+  if (item10Score !== null && item10Score > 0) {
     flags.push({
       id: 'F-SELF-HARM-URGENT-001',
       category: 'self-harm-urgent',
@@ -42,13 +43,25 @@ export function detectFlaggedIssues(
     });
   }
 
+  // ─── Self-harm item unanswered (HIGH) ───────────────────────
+  if (item10Score === null) {
+    flags.push({
+      id: 'F-SELF-HARM-UNANSWERED-001',
+      category: 'incomplete',
+      priority: 'high',
+      description:
+        'Item 10 (thoughts of self-harm) is unanswered — the self-harm risk is not known, whatever the total score',
+      suggestedAction: 'Ask item 10 now, in person, before the contact ends.'
+    });
+  }
+
   // ─── Likely depression (HIGH) ───────────────────────────────
-  if (totalScore >= 13) {
+  if (minimumScore >= 13) {
     flags.push({
       id: 'F-LIKELY-DEPRESSION-001',
       category: 'likely-depression',
       priority: 'high',
-      description: `Total EPDS score ${totalScore} of 30 is at or above the specific threshold (>= 13) — likely depressive illness`,
+      description: `Total EPDS score ${atLeast}${minimumScore} of 30 is at or above the specific threshold (>= 13) — likely depressive illness`,
       suggestedAction:
         'Arrange assessment by an appropriately qualified clinician and refer per the local perinatal mental-health pathway. This is a screen, not a diagnosis.'
     });
@@ -56,41 +69,38 @@ export function detectFlaggedIssues(
 
   // ─── Possible depression (MEDIUM) ───────────────────────────
   // Fires in the sensitive band only (10-12); the likely flag covers >= 13.
-  if (totalScore >= 10 && totalScore < 13) {
+  if (minimumScore >= 10 && minimumScore < 13) {
     flags.push({
       id: 'F-POSSIBLE-DEPRESSION-001',
       category: 'possible-depression',
       priority: 'medium',
-      description: `Total EPDS score ${totalScore} of 30 is at or above the sensitive threshold (>= 10) — possible depression`,
+      description: `Total EPDS score ${atLeast}${minimumScore} of 30 is at or above the sensitive threshold (>= 10) — possible depression`,
       suggestedAction:
         'Arrange further assessment / clinical review and repeat the EPDS in 2-4 weeks, or refer per the local pathway.'
     });
   }
 
   // ─── Elevated anxiety subscale (LOW) ────────────────────────
-  if (anxietySubscale >= 4) {
+  const anxietyItems = itemScores.slice(2, 5);
+  const anxietyMinimum = anxietyItems.reduce<number>((sum, score) => sum + (score ?? 0), 0);
+  if (anxietyMinimum >= 4) {
     flags.push({
       id: 'F-ELEVATED-ANXIETY-001',
       category: 'elevated-anxiety',
       priority: 'low',
-      description: `Anxiety subscale (items 3, 4, 5) scored ${anxietySubscale} of 9 (EPDS-3A >= 4) — features of perinatal anxiety`,
+      description: `Anxiety subscale (items 3, 4, 5) scored ${anxietyItems.includes(null) ? 'at least ' : ''}${anxietyMinimum} of 9 (EPDS-3A >= 4) — features of perinatal anxiety`,
       suggestedAction:
         'Consider perinatal anxiety alongside the depression screen when planning assessment and support.'
     });
   }
 
   // ─── Incomplete assessment (LOW) ────────────────────────────
-  const missing: string[] = [];
-  for (let i = 1; i <= 10; i++) {
-    const v = data.items[`item${i}` as keyof AssessmentData['items']];
-    if (v === null || v === undefined) missing.push(String(i));
-  }
   if (missing.length > 0) {
     flags.push({
       id: 'F-INCOMPLETE-ASSESSMENT-001',
       category: 'incomplete',
       priority: 'low',
-      description: `Missing response(s) for item(s): ${missing.join(', ')} — the total may understate risk`,
+      description: `Missing response(s) for item(s): ${missing.join(', ')} — no total or lower-likelihood band is given until every item is answered`,
       suggestedAction:
         'Re-administer the missing item(s) and re-score. Review item 10 in every case, regardless of the total.'
     });

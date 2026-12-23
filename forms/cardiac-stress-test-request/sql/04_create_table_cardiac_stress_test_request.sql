@@ -39,6 +39,7 @@ CREATE TABLE cardiac_stress_test_request.cardiac_stress_test_request (
         CHECK (aortic_stenosis IN ('none', 'mild', 'moderate', 'severe', 'unknown', '')),
     uncontrolled_hypertension BOOLEAN NOT NULL DEFAULT FALSE,
     beta_blocker BOOLEAN NOT NULL DEFAULT FALSE,
+    screen_complete BOOLEAN NOT NULL DEFAULT FALSE,
 
     -- Requester / triage
     urgency VARCHAR(15) NOT NULL DEFAULT 'routine'
@@ -110,6 +111,8 @@ COMMENT ON COLUMN cardiac_stress_test_request.cardiac_stress_test_request.uncont
     'Whether the patient has uncontrolled hypertension (relative contraindication).';
 COMMENT ON COLUMN cardiac_stress_test_request.cardiac_stress_test_request.beta_blocker IS
     'Whether the patient is taking a beta-blocker (may blunt heart-rate response on exercise testing).';
+COMMENT ON COLUMN cardiac_stress_test_request.cardiac_stress_test_request.screen_complete IS
+    'Every question behind the contraindication band was asked; unticked ones do not apply.';
 COMMENT ON COLUMN cardiac_stress_test_request.cardiac_stress_test_request.urgency IS
     'Requested triage urgency: routine, urgent, emergency.';
 COMMENT ON COLUMN cardiac_stress_test_request.cardiac_stress_test_request.supervising_consultant IS

@@ -81,6 +81,8 @@ export function appropriatenessBandLabel(band: AppropriatenessBand): string {
       return 'May be appropriate';
     case 'usually-not-appropriate':
       return 'Usually not appropriate';
+    default:
+      return 'Incomplete';
   }
 }
 
@@ -92,6 +94,8 @@ export function appropriatenessBandColor(band: AppropriatenessBand): string {
       return 'bg-warning text-warning-content border-warning';
     case 'usually-not-appropriate':
       return 'bg-error text-error-content border-error';
+    default:
+      return 'bg-base-300 text-base-content border-base-300';
   }
 }
 
@@ -107,6 +111,8 @@ export function suitabilityBandLabel(band: SuitabilityBand): string {
       return 'Caution';
     case 'limited':
       return 'Limited';
+    default:
+      return 'Incomplete';
   }
 }
 
@@ -118,6 +124,8 @@ export function suitabilityBandColor(band: SuitabilityBand): string {
       return 'bg-warning text-warning-content border-warning';
     case 'limited':
       return 'bg-error text-error-content border-error';
+    default:
+      return 'bg-base-300 text-base-content border-base-300';
   }
 }
 
@@ -177,4 +185,9 @@ export function priorityColor(priority: FlagPriority): string {
     case 'low':
       return 'bg-base-300 text-base-content border-base-300';
   }
+}
+
+/** A band reached before every question is answered is the least it can be. */
+export function atLeast(label: string, provisional: boolean): string {
+  return provisional ? `At least: ${label}` : label;
 }

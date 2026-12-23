@@ -66,7 +66,7 @@
       id: 'riskLevel',
       header: 'Overall risk',
       sortable: true,
-      format: fmt((v: string) => riskLevelLabel(v as never))
+      format: (v) => riskLevelLabel(v as never)
     },
 
     {

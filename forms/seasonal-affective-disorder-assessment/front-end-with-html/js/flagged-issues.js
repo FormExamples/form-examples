@@ -1,3 +1,5 @@
+import { phq9Items, spaqItems } from './sad-rules.js';
+
 // Flagged-issue detection for the Seasonal Affective Disorder Assessment.
 // Independent of the numeric grading (which `gradeSAD` does), this module
 // raises clinician-facing flags prioritised as high / medium / low.
@@ -28,7 +30,8 @@
  * Detect prioritised flagged issues for a given assessment + grading.
  *
  * @param {AssessmentData} data
- * @param {{ phq9Score: number, spaqBand: string, combinedSeverity: string }} g
+ * @param {{ phq9Score: (number|null), phq9MinimumScore: number, spaqBand: string,
+ *           combinedSeverity: string }} g
  * @returns {AdditionalFlag[]}
  */
 function detectAdditionalFlags(data, g) {
@@ -96,11 +99,24 @@ function detectAdditionalFlags(data, g) {
     });
   }
 
-  if (g && g.phq9Score >= 20) {
+  // With three or more blanks there is no total: use the points so far.
+  const phq9Total = g.phq9Score ?? g.phq9MinimumScore;
+  if (phq9Total >= 20) {
     flags.push({
       id: 'FLAG-PHQ9-SEVERE',
       category: 'PHQ-9 Severity',
-      message: `PHQ-9 total ${g.phq9Score}/27 — severe depression; consider urgent treatment intensification.`,
+      message: `PHQ-9 total ${g.phq9Score === null ? 'at least ' : ''}${phq9Total}/27 — severe depression; consider urgent treatment intensification.`,
+      priority: 'high'
+    });
+  }
+
+  // Nobody has asked about suicidal thoughts yet: PHQ-9 item 9 and the risk question.
+  if (phq9.q9 === null && risk.suicidalIdeation === '') {
+    flags.push({
+      id: 'FLAG-RISK-UNANSWERED',
+      category: 'Risk Assessment',
+      message:
+        'PHQ-9 item 9 and the suicidal ideation question are both unanswered — ask about suicidal thoughts before relying on this result.',
       priority: 'high'
     });
   }
@@ -195,6 +211,29 @@ function detectAdditionalFlags(data, g) {
       category: 'Safety Planning',
       message:
         'Risk indicators present but no safety plan in place — develop and document a safety plan now.',
+      priority: 'medium'
+    });
+  }
+
+  const unanswered = [
+    ...spaqItems
+      .filter((item) => typeof data[item.section]?.[item.subsection]?.[item.field] !== 'number')
+      .map((item) => item.id),
+    ...phq9Items.filter((item) => typeof phq9[item.field] !== 'number').map((item) => item.id),
+    ...[
+        ['suicidalIdeation', 'suicidal ideation'],
+        ['suicidalIntent', 'suicidal intent'],
+        ['selfHarm', 'self-harm'],
+        ['previousAttempt', 'previous attempt']
+      ]
+      .filter(([field]) => risk[field] === '')
+      .map(([, label]) => label)
+  ];
+  if (unanswered.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Incomplete',
+      message: `Unanswered: ${unanswered.join(', ')} — no "No SAD" result is given until every question is answered.`,
       priority: 'medium'
     });
   }

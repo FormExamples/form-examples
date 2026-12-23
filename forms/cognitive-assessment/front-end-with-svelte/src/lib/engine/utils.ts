@@ -1,3 +1,5 @@
+import type { MMSECategory, MMSEScore } from './types';
+
 /** Calculate age from date of birth string. */
 export function calculateAge(dob: string): number | null {
   if (!dob) return null;
@@ -13,30 +15,41 @@ export function calculateAge(dob: string): number | null {
 }
 
 /**
- * MMSE score category label.
- *   24-30 = Normal cognition
- *   18-23 = Mild cognitive impairment
- *   10-17 = Moderate cognitive impairment
- *    0-9  = Severe cognitive impairment
+ * MMSE category (Tombaugh and McIntyre, 1992): 24-30 normal cognition, 18-23
+ * mild impairment, 0-17 severe impairment.
  */
-export function mmseCategory(score: number): string {
+export function mmseCategory(score: number): MMSECategory {
   if (score >= 24) return 'Normal cognition';
   if (score >= 18) return 'Mild cognitive impairment';
-  if (score >= 10) return 'Moderate cognitive impairment';
   return 'Severe cognitive impairment';
 }
 
-/** MMSE score label for display. */
-export function mmseScoreLabel(score: number): string {
-  return `MMSE ${score}/30 - ${mmseCategory(score)}`;
+/** The MMSE category as shown to the reader. */
+export function mmseCategoryText(category: MMSECategory | '', provisional: boolean): string {
+  if (category === '') return 'Incomplete';
+  return provisional ? `At least: ${category}` : category;
 }
 
-/** MMSE score colour class (Lily design-system tokens). */
-export function mmseScoreColor(score: number): string {
-  if (score >= 24) return 'bg-success text-success-content border-success';
-  if (score >= 18) return 'bg-warning text-warning-content border-warning';
-  if (score >= 10) return 'bg-warning text-warning-content border-warning';
-  return 'bg-error text-error-content border-error';
+/** The MMSE total as shown to the reader. */
+export function mmseScoreText(
+  result: Pick<MMSEScore, 'mmseScore' | 'highestTotal' | 'provisional'>
+): string {
+  if (result.mmseScore !== null) return `${result.mmseScore} / 30`;
+  return result.provisional ? `At most ${result.highestTotal} / 30` : 'No total';
+}
+
+/** MMSE category colour class (Lily design-system tokens). */
+export function mmseCategoryColor(category: MMSECategory | ''): string {
+  switch (category) {
+    case 'Normal cognition':
+      return 'bg-success text-success-content border-success';
+    case 'Mild cognitive impairment':
+      return 'bg-warning text-warning-content border-warning';
+    case 'Severe cognitive impairment':
+      return 'bg-error text-error-content border-error';
+    default:
+      return 'bg-base-200 text-base-content border-base-300';
+  }
 }
 
 /** Referral source label. */

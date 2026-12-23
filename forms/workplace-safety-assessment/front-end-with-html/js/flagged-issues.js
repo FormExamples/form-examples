@@ -1,3 +1,5 @@
+import { unansweredChecklistItems } from './rules.js';
+
 // Flagged-issue detection. Independent of the grade aggregation (which the
 // safety-grader computes), this module raises auditor-facing flags
 // prioritised as high / medium / low for the kinds of finding that warrant
@@ -216,8 +218,18 @@ function detectAdditionalFlags(data) {
     });
   }
 
-  // Sort: urgent > high > medium > low
-  const priorityOrder = { urgent: 0, high: 1, medium: 2, low: 3 };
+  const unanswered = unansweredChecklistItems(data);
+  if (unanswered.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Completeness',
+      message: `Not yet answered: ${unanswered.join('; ')}. "Compliant" is not given until every item is answered.`,
+      priority: 'medium'
+    });
+  }
+
+  // Sort: critical > high > medium > low
+  const priorityOrder = { critical: 0, high: 1, medium: 2, low: 3 };
   flags.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
 
   return flags;

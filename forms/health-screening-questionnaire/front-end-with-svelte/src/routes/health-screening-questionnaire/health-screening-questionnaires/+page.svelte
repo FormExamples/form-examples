@@ -198,9 +198,15 @@
               {row.auditCScore === null ? '—' : `${row.auditCScore} / 12`}
             </td>
             <td class="data-table-td">{row.auditCBand ? titleCase(row.auditCBand) : '—'}</td>
-            <td class="data-table-td">{row.riskBand ? titleCase(row.riskBand) : 'Paediatric'}</td>
             <td class="data-table-td">
-              {row.recommendation ? RECOMMENDATION_LABELS[row.recommendation] : '—'}
+              {row.riskBand
+                ? titleCase(row.riskBand)
+                : row.recommendation
+                  ? 'Paediatric'
+                  : 'Incomplete'}
+            </td>
+            <td class="data-table-td">
+              {row.recommendation ? RECOMMENDATION_LABELS[row.recommendation] : 'Incomplete'}
             </td>
             <td class="data-table-td">
               {row.flags.length === 0 ? '—' : row.flags.map((f) => titleCase(f)).join(', ')}

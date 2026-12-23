@@ -1785,6 +1785,10 @@ components:
           type: boolean
           description: Whether the patient had another recent radionuclide study (residual activity may
             interfere with imaging).
+        screenComplete:
+          type: boolean
+          description: Every question behind the preparation and radiation safety band was asked; unticked
+            ones do not apply.
         weightKg:
           type:
           - number
@@ -1830,6 +1834,7 @@ components:
       - pregnancyStatus
       - breastfeeding
       - recentOtherNuclearScan
+      - screenComplete
       - urgency
       - irMeRJustification
       - supervisingConsultant
@@ -2027,7 +2032,7 @@ components:
           description: Foreign key to the parent grade.
         ruleId:
           type: string
-          maxLength: 40
+          maxLength: 80
           description: Stable rule identifier (e.g. R-APPROP-BONE-01).
         axis:
           type: string

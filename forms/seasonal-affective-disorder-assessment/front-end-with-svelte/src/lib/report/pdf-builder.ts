@@ -1,7 +1,14 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 import { calculateAge } from '#lib/engine/utils.js';
-import { combinedSeverityLabel, spaqBandLabel, phq9BandLabel } from '#lib/engine/sad-rules.js';
+import {
+  combinedSeverityLabel,
+  phq9BandLabel,
+  phq9SubstitutionNote,
+  provisionalLabel,
+  scoreDisplay,
+  spaqBandLabel
+} from '#lib/engine/sad-rules.js';
 
 export function buildPdfDocument(
   data: AssessmentData,
@@ -29,14 +36,19 @@ export function buildPdfDocument(
     }),
     content: [
       {
-        text: `Combined severity: ${combinedSeverityLabel(result.combinedSeverity)}`,
+        text: `Combined severity: ${provisionalLabel(combinedSeverityLabel(result.combinedSeverity), result.combinedSeverityProvisional)}`,
         fontSize: 22,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 6]
       },
       {
-        text: `SPAQ GSS ${result.spaqScore}/24 — ${spaqBandLabel(result.spaqBand)}    •    PHQ-9 ${result.phq9Score}/27 — ${phq9BandLabel(result.phq9Band)}`,
+        text: [
+          `SPAQ GSS ${scoreDisplay(result.spaqScore, result.spaqMinimumScore, 24)} — ${provisionalLabel(spaqBandLabel(result.spaqBand), result.spaqProvisional)}    •    PHQ-9 ${scoreDisplay(result.phq9Score, result.phq9MinimumScore, 27)} — ${provisionalLabel(phq9BandLabel(result.phq9Band), result.phq9Provisional)}`,
+          phq9SubstitutionNote(result.phq9SubstitutedItems)
+        ]
+          .filter(Boolean)
+          .join('\n'),
         fontSize: 12,
         alignment: 'center',
         color: '#4b5563',

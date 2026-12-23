@@ -22,11 +22,11 @@ function avpuLabel(avpu: Avpu): string {
     case 'alert':
       return 'Alert';
     case 'voice':
-      return 'responds to voice';
+      return 'Responds to voice';
     case 'pain':
-      return 'responds to pain';
+      return 'Responds to pain';
     case 'unresponsive':
-      return 'unresponsive';
+      return 'Unresponsive';
     default:
       return '';
   }
@@ -34,10 +34,10 @@ function avpuLabel(avpu: Avpu): string {
 
 export function detectFlaggedIssues(
   data: AssessmentData,
-  grade: { subscores: Subscores; mewsScore: number; singleParameterTrigger: boolean }
+  grade: { subscores: Subscores; singleParameterTrigger: boolean; complete: boolean }
 ): FlaggedIssue[] {
   const flags: FlaggedIssue[] = [];
-  const { subscores, mewsScore, singleParameterTrigger } = grade;
+  const { subscores, singleParameterTrigger, complete } = grade;
 
   const sbp = data.bloodPressure.systolicBloodPressure;
   const hr = data.heartRate.heartRate;
@@ -46,13 +46,17 @@ export function detectFlaggedIssues(
   const avpu = data.consciousness.avpu;
   const previous = data.summary.previousMewsScore;
 
+  // The lowest total still possible: equal to mewsScore once the set is complete.
+  const lowest = Object.values(subscores).reduce<number>((sum, points) => sum + (points ?? 0), 0);
+  const total = complete ? lowest : `at least ${lowest}`;
+
   // ─── Aggregate escalation (HIGH) ────────────────────────────
-  if (mewsScore >= 5) {
+  if (lowest >= 5) {
     flags.push({
       id: 'F-AGGREGATE-ESCALATION-001',
       category: 'aggregate-escalation',
       priority: 'high',
-      description: `High-risk aggregate MEWS ${mewsScore} of 14 (at or above the escalation threshold of 5).`,
+      description: `High-risk aggregate MEWS ${total} of 14 (at or above the escalation threshold of 5)`,
       suggestedAction:
         'Obtain urgent medical review, consider critical-care outreach, and start continuous monitoring.'
     });
@@ -69,19 +73,19 @@ export function detectFlaggedIssues(
       id: 'F-SINGLE-PARAMETER-3-001',
       category: 'single-parameter-3',
       priority: 'high',
-      description: `A single parameter scored the maximum 3 (${which.join(', ')}) — critical single-axis derangement.`,
+      description: `A single parameter scored the maximum 3 (${which.join(', ')}) — critical single-axis derangement`,
       suggestedAction:
         'Urgent medical review is warranted regardless of the aggregate; escalate now.'
     });
   }
 
   // ─── Deteriorating trend (HIGH) ─────────────────────────────
-  if (previous !== null && previous !== undefined && mewsScore > previous) {
+  if (previous !== null && previous !== undefined && lowest > previous) {
     flags.push({
       id: 'F-DETERIORATING-TREND-001',
       category: 'deteriorating-trend',
       priority: 'high',
-      description: `Aggregate rose from ${previous} to ${mewsScore} across observation sets — deteriorating trend.`,
+      description: `Aggregate rose from ${previous} to ${total} across observation sets — deteriorating trend`,
       suggestedAction:
         'Escalate even within the same band; increase observation frequency and review the trajectory.'
     });
@@ -93,7 +97,7 @@ export function detectFlaggedIssues(
       id: 'F-HYPOTENSION-001',
       category: 'hypotension',
       priority: 'high',
-      description: `Systolic blood pressure ${sbp} mmHg at or below 100 mmHg — risk of shock.`,
+      description: `Systolic blood pressure ${sbp} mmHg at or below 100 mmHg — risk of shock`,
       suggestedAction:
         'Reassess perfusion, consider fluid resuscitation and continuous blood-pressure monitoring.'
     });
@@ -105,7 +109,7 @@ export function detectFlaggedIssues(
       id: 'F-REDUCED-CONSCIOUSNESS-001',
       category: 'reduced-consciousness',
       priority: 'high',
-      description: `Level of consciousness reduced (${avpuLabel(avpu)}) — not alert.`,
+      description: `Level of consciousness reduced (${avpuLabel(avpu)}) — not alert`,
       suggestedAction:
         'Assess airway and neurology, check glucose, and consider causes of reduced consciousness.'
     });
@@ -118,7 +122,7 @@ export function detectFlaggedIssues(
       id: 'F-TACHYPNOEA-BRADYPNOEA-001',
       category: 'tachypnoea-bradypnoea',
       priority: 'medium',
-      description: `${kind}: respiratory rate ${rr} breaths/min outside the 9-20 range.`,
+      description: `${kind}: respiratory rate ${rr} breaths/min outside the 9-20 range`,
       suggestedAction:
         'Check oxygen saturation and work of breathing; consider respiratory support.'
     });
@@ -131,7 +135,7 @@ export function detectFlaggedIssues(
       id: 'F-TACHYCARDIA-BRADYCARDIA-001',
       category: 'tachycardia-bradycardia',
       priority: 'medium',
-      description: `${kind}: heart rate ${hr} bpm outside the 41-110 range.`,
+      description: `${kind}: heart rate ${hr} bpm outside the 41-110 range`,
       suggestedAction:
         'Obtain a rhythm strip / ECG and review perfusion; treat the underlying cause.'
     });
@@ -144,7 +148,7 @@ export function detectFlaggedIssues(
       id: 'F-PYREXIA-HYPOTHERMIA-001',
       category: 'pyrexia-hypothermia',
       priority: 'medium',
-      description: `${kind}: temperature ${temp} °C outside the 35.0-38.4 °C range.`,
+      description: `${kind}: temperature ${temp} °C outside the 35.0-38.4 °C range`,
       suggestedAction:
         'Consider infection / sepsis screen and active warming or cooling as appropriate.'
     });
@@ -162,7 +166,7 @@ export function detectFlaggedIssues(
       id: 'F-INCOMPLETE-OBSERVATION-001',
       category: 'incomplete-observation',
       priority: 'low',
-      description: `Missing parameter input(s): ${missing.join(', ')} — the aggregate may understate risk.`,
+      description: `Missing parameter input(s): ${missing.join(', ')} — the aggregate may understate risk`,
       suggestedAction: 'Record the missing bedside observation(s) and re-score.'
     });
   }

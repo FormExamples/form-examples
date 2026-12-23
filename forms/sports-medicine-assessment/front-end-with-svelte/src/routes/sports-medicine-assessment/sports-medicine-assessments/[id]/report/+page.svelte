@@ -3,7 +3,13 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import { clearanceLabel, clearanceColor, bmiCategory, calculateAge } from '#lib/engine/utils.js';
+  import {
+    clearanceDisplay,
+    clearanceLabel,
+    clearanceColor,
+    bmiCategory,
+    calculateAge
+  } from '#lib/engine/utils.js';
   import Badge from '#lib/components/ui/Badge.svelte';
   import { Button } from '@lilydesignsystem/svelte-headless';
 
@@ -69,7 +75,7 @@
   <main class="mx-16 px-4 py-6">
     <!-- Clearance banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {clearanceColor(result.clearance)}">
-      <div class="text-3xl font-bold">{clearanceLabel(result.clearance)}</div>
+      <div class="text-3xl font-bold">{clearanceDisplay(result)}</div>
       <div class="mt-2 text-sm opacity-75">
         Based on {result.answeredCount} field{result.answeredCount === 1 ? '' : 's'} answered and
         {result.firedRules.length} rule{result.firedRules.length === 1 ? '' : 's'} fired · generated {new Date(
@@ -132,7 +138,7 @@
       <div
         class="mb-6 rounded-xl border border-base-300 bg-base-100 p-6 text-sm text-base-content/70"
       >
-        No PPE rules fired — no clearance concerns identified.
+        No PPE rules fired on the answers given.
       </div>
     {/if}
 

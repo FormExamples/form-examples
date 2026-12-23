@@ -22,7 +22,7 @@ The grading engine uses a **declarative, rule-based architecture**:
 2. On submission, every rule is evaluated against the complete patient dataset.
 3. Rules that return `true` are recorded as "fired rules".
 4. The final ASA grade is the **maximum grade** among all fired rules.
-5. If no rules fire, the patient is classified as **ASA I** (healthy).
+5. If no rules fire and every scored question is answered, the patient is classified as **ASA I** (healthy). Until then the grade is "Incomplete" (see [`../spec/index.md`](../spec/index.md) §3).
 
 This maximum-grade approach reflects the clinical reality that the patient's most severe comorbidity sets the floor for their ASA classification.
 
@@ -43,13 +43,14 @@ The cardiovascular rules cover the most common cardiac conditions encountered in
 | CV-001 | Controlled hypertension | II | Hypertension = yes AND controlled = yes |
 | CV-002 | Uncontrolled hypertension | III | Hypertension = yes AND controlled = no |
 | CV-003 | Stable ischaemic heart disease | II | IHD = yes AND no recent MI |
-| CV-004 | Recent myocardial infarction (<3 months) | IV | Recent MI = yes AND weeks < 12 |
+| CV-004 | Recent myocardial infarction (<3 months) | IV | Recent MI = yes AND weeks < 12, or weeks not given |
 | CV-005 | Heart failure NYHA I-II | II | Heart failure = yes AND NYHA class 1 or 2 |
 | CV-006 | Heart failure NYHA III | III | Heart failure = yes AND NYHA class 3 |
 | CV-007 | Heart failure NYHA IV | IV | Heart failure = yes AND NYHA class 4 |
 | CV-008 | Valvular heart disease | III | Valvular disease = yes |
 | CV-009 | Arrhythmia | II | Arrhythmia = yes |
 | CV-010 | Pacemaker/ICD in situ | II | Pacemaker = yes |
+| CV-011 | Myocardial infarction more than 3 months ago | III | Recent MI = yes AND weeks >= 12 |
 
 **Clinical Notes:**
 - **CV-004** represents one of the highest-risk conditions. Current guidelines recommend postponing elective surgery for at least 60 days after MI, with optimal delay being 6 months. The 12-week (3-month) threshold in this rule is a pragmatic compromise.
@@ -213,10 +214,10 @@ Substance use affects anaesthetic management, drug interactions, and post-operat
 | ASA Grade | Number of Rules | Systems Covered |
 |-----------|----------------|-----------------|
 | II | 21 rules | Cardiovascular, Respiratory, Renal, Hepatic, Endocrine, Neurological, Haematological, Obesity, Demographics, Social |
-| III | 17 rules | Cardiovascular, Respiratory, Renal, Hepatic, Endocrine, Neurological, Haematological, Obesity, Functional Capacity |
+| III | 18 rules | Cardiovascular, Respiratory, Renal, Hepatic, Endocrine, Neurological, Haematological, Obesity, Functional Capacity |
 | IV | 4 rules | Cardiovascular (recent MI, NYHA IV), Hepatic (Child-Pugh B/C), Neurological (raised ICP) |
 
-**Total: 42 rules** across 11 body systems/categories (10 Cardiovascular + 7 Respiratory + 3 Renal + 3 Hepatic + 4 Endocrine + 5 Neurological + 4 Haematological + 2 Obesity + 1 Functional Capacity + 1 Demographics + 2 Social History).
+**Total: 43 rules** across 11 body systems/categories (11 Cardiovascular + 7 Respiratory + 3 Renal + 3 Hepatic + 4 Endocrine + 5 Neurological + 4 Haematological + 2 Obesity + 1 Functional Capacity + 1 Demographics + 2 Social History).
 
 ## Limitations and Clinical Judgement
 

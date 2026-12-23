@@ -1,4 +1,4 @@
-import type { AssessmentData } from './types';
+import type { AssessmentData, RiskCategory } from './types';
 import { calculateBmi, convertMmolToMg, isSmoker } from './utils';
 
 /** A declarative risk rule. */
@@ -7,7 +7,10 @@ export interface RiskRule {
   category: string;
   description: string;
   riskLevel: string;
-  evaluate: (data: AssessmentData, riskPct: number) => boolean;
+  evaluate: (
+    data: AssessmentData,
+    risk: { riskCategory: RiskCategory; provisional: boolean }
+  ) => boolean;
 }
 
 /** Helper: get total cholesterol in mg/dL. */
@@ -45,7 +48,7 @@ export function allRules(): RiskRule[] {
       category: 'Overall Risk',
       description: '10-year CHD risk >= 20% (high risk)',
       riskLevel: 'high',
-      evaluate: (_d, riskPct) => riskPct >= 20.0
+      evaluate: (_d, risk) => risk.riskCategory === 'high'
     },
     {
       id: 'FRS-002',
@@ -94,7 +97,8 @@ export function allRules(): RiskRule[] {
       category: 'Overall Risk',
       description: '10-year CHD risk 10-19.9% (intermediate risk)',
       riskLevel: 'medium',
-      evaluate: (_d, riskPct) => riskPct >= 10.0 && riskPct < 20.0
+      // Not while provisional: the finished score could still be 20% or more.
+      evaluate: (_d, risk) => risk.riskCategory === 'intermediate' && !risk.provisional
     },
     {
       id: 'FRS-007',
@@ -143,7 +147,7 @@ export function allRules(): RiskRule[] {
     {
       id: 'FRS-012',
       category: 'Family History',
-      description: 'Family history of premature CHD (onset < 55 male, < 65 female)',
+      description: 'Family history of premature CHD (onset < 55)',
       riskLevel: 'medium',
       evaluate: (d) =>
         d.familyHistory.familyChdHistory === 'yes' &&
@@ -202,7 +206,7 @@ export function allRules(): RiskRule[] {
         d.bloodPressure.systolicBp < 120.0 &&
         d.bloodPressure.diastolicBp !== null &&
         d.bloodPressure.diastolicBp < 80.0 &&
-        d.bloodPressure.onBpTreatment !== 'yes'
+        d.bloodPressure.onBpTreatment === 'no'
     },
     {
       id: 'FRS-019',

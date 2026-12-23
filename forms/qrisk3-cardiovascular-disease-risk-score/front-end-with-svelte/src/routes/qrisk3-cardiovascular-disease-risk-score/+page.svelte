@@ -6,6 +6,9 @@
 </script>
 
 <main class="mx-16 px-4 py-12">
+  <h1 class="mb-6 text-2xl font-bold text-base-content">
+    QRISK3 Cardiovascular Disease Risk Score
+  </h1>
   <div class="grid gap-4 sm:grid-cols-2">
     <a
       href="/qrisk3-cardiovascular-disease-risk-score/{plural}/new"
@@ -13,8 +16,8 @@
     >
       <h2 class="text-lg font-semibold">Start a new assessment</h2>
       <p class="mt-2 text-sm text-primary-content/80">
-        Open the step-by-step QRISK3 calculator. One continuous single-page wizard that scores the
-        patient as you complete it.
+        Record the QRISK3 inputs in one continuous single-page wizard that checks eligibility and
+        shows what is missing.
       </p>
       <span class="mt-4 inline-block text-sm font-semibold">Open the form →</span>
     </a>
@@ -24,8 +27,7 @@
     >
       <h2 class="text-lg font-semibold">Clinician dashboard</h2>
       <p class="mt-2 text-sm text-base-content/70">
-        Browse assessed patients with their computed 10-year risk and risk band, and filter by care
-        setting and risk band.
+        Browse recorded patients, and filter by care setting and input status.
       </p>
       <span class="mt-4 inline-block text-sm font-semibold text-primary">Open the dashboard →</span>
     </a>
@@ -37,24 +39,24 @@
       <div>
         <dt class="font-semibold text-base-content">Purpose</dt>
         <dd class="mt-1 text-base-content/70">
-          Capture the QRISK3 inputs — demographic, lifestyle, comorbidity, and measurement — and
-          produce a graded report — 10-year risk %, risk band, heart age, and flagged issues — to
-          support the NICE statin-offer decision: a result &ge; 10% meets the threshold at which a
-          statin plus lifestyle advice should be offered.
+          Capture the QRISK3 inputs — demographic, lifestyle, comorbidity, and measurement — with
+          flags for ineligible patients, missing items, and severe hypertension. The form does not
+          calculate the QRISK3 percentage; the calculator is at
+          <a class="underline" href="https://qrisk.org">https://qrisk.org</a>.
         </dd>
       </div>
       <div>
         <dt class="font-semibold text-base-content">Specification</dt>
         <dd class="mt-1 text-base-content/70">
-          Spec-driven: the living domain spec defines the data model, the weighted risk engine, and
-          the flag rules. The same engine grades both the form and the dashboard.
+          Spec-driven: the living domain spec defines the data model, the eligibility and
+          completeness checks, and the flag rules. The same engine serves both the form and the
+          dashboard.
         </dd>
       </div>
       <div>
         <dt class="font-semibold text-base-content">Documentation</dt>
         <dd class="mt-1 text-base-content/70">
-          Drawn from QRISK3 (Hippisley-Cox et al., BMJ 2017) and NICE NG238. A representative model,
-          not clinically authoritative.
+          Drawn from QRISK3 (Hippisley-Cox et al., BMJ 2017) and NICE NG238.
         </dd>
       </div>
     </dl>

@@ -4,7 +4,7 @@
   import { Panel, TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
   import Select from '#lib/components/ui/Select.svelte';
   import { OPTIONS } from '#lib/config/options.js';
-  import { CANDIDACY_LABELS, OKS_CATEGORY_LABELS } from '#lib/engine/grader.js';
+  import { CANDIDACY_LABELS, oksCategoryText, oksTotalText } from '#lib/engine/grader.js';
   import { evaluationStore } from '#lib/stores/evaluation.svelte.js';
 
   const d = evaluationStore.data;
@@ -23,7 +23,7 @@
       <div class="flex justify-between gap-4">
         <dt class="text-base-content/70">Oxford Knee Score</dt>
         <dd class="font-semibold">
-          {result.oksTotal} / 48 — {OKS_CATEGORY_LABELS[result.computedOksCategory]}
+          {oksTotalText(result)} — {oksCategoryText(result)}
         </dd>
       </div>
       <div class="flex justify-between gap-4">

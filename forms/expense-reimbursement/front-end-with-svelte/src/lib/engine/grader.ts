@@ -18,7 +18,8 @@ import { claimTotals, scoreApproval, scoreCompleteness, scoreCompliance } from '
 
 /**
  * Derive an overall handling recommendation from the axes. An incomplete claim
- * is sent back; a claim with an ineligible line is rejected; a claim needing
+ * is sent back, as is one whose compliance cannot be checked yet; a claim with an
+ * ineligible line is rejected; a claim needing
  * review or finance sign-off is escalated; otherwise it is approved.
  * First match wins.
  */
@@ -29,6 +30,7 @@ export function deriveRecommendation(
 ): Recommendation {
   if (completenessPercent < 70) return 'request-more-information';
   if (complianceBand === 'likely-ineligible') return 'reject';
+  if (complianceBand === '') return 'request-more-information';
   if (complianceBand === 'needs-review' || approvalTier === 'finance-review') return 'escalate';
   return 'approve';
 }

@@ -7,6 +7,12 @@ export function gradeLabel(grade: ClavienDindoGradeKey): string {
   return rule ? rule.label : '';
 }
 
+/** The overall grade as shown: "At least" while it could still rise. */
+export function overallGradeText(grade: ClavienDindoGradeKey, provisional: boolean): string {
+  if (!grade) return 'Incomplete';
+  return `${provisional ? 'At least ' : ''}${gradeLabel(grade)}`;
+}
+
 /** Short label (Roman numeral) for a Clavien-Dindo grade key (e.g. "IIIb"). */
 export function gradeShortLabel(grade: ClavienDindoGradeKey): string {
   const rule = clavienDindoRuleByGrade[grade];
@@ -48,7 +54,7 @@ export function gradeBadgeColor(grade: ClavienDindoGradeKey): string {
 /** Lily token colour triple for a flag priority. */
 export function priorityColor(priority: AdditionalFlag['priority']): string {
   switch (priority) {
-    case 'urgent':
+    case 'critical':
       return 'bg-error text-error-content border-error';
     case 'high':
       return 'bg-error text-error-content border-error';

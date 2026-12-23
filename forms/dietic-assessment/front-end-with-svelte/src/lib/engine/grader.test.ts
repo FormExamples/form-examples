@@ -34,9 +34,35 @@ function withWeightLoss(pct: number): DieticAssessment {
   return withAnthro({ heightAsCm: 170, weightAsKg, usualWeightAsKg });
 }
 
-describe('empty assessment', () => {
-  it('scores zero and raises nothing', () => {
+/** Fill the answers a low result needs with values that raise nothing. */
+function answered(a: DieticAssessment): DieticAssessment {
+  a.patient.birthDate ||= '1970-01-01';
+  a.dietitian.assessmentDate ||= '2026-06-01';
+  a.anthropometry.heightAsCm ??= 170;
+  a.anthropometry.weightAsKg ??= 70;
+  a.anthropometry.usualWeightAsKg ??= a.anthropometry.weightAsKg;
+  a.screening.acutelyIll ||= 'no';
+  a.screening.noNutritionalIntakeOver5Days ||= 'no';
+  a.dietaryRecall.proportionOfUsualIntakePercent ??= 100;
+  a.gastrointestinal.dysphagia ||= 'no';
+  a.hydration.alcoholUnitsPerWeek ??= 0;
+  return a;
+}
+
+describe('incomplete assessment', () => {
+  it('withholds every reassuring result while blank', () => {
     const r = calculateNutritionRisk(blank());
+    expect(r.mustScore).toBeNull();
+    expect(r.mustRisk).toBe('');
+    expect(r.glimDiagnosis).toBe('');
+    expect(r.refeedingRisk).toBe('');
+    expect(r.computedCompositeRisk).toBe('');
+    expect(r.recommendation).toBe('');
+    expect(r.flags.map((f) => f.flagId)).toEqual(['F-INCOMPLETE-ASSESSMENT-001']);
+  });
+
+  it('gives the low results once the answers are complete', () => {
+    const r = calculateNutritionRisk(answered(blank()));
     expect(r.mustScore).toBe(0);
     expect(r.mustRisk).toBe('low');
     expect(r.glimDiagnosis).toBe('none');
@@ -44,6 +70,40 @@ describe('empty assessment', () => {
     expect(r.computedCompositeRisk).toBe('low');
     expect(r.recommendation).toBe('routine-care');
     expect(r.flags).toHaveLength(0);
+  });
+
+  it('reports a raised MUST risk as a minimum', () => {
+    const r = calculateNutritionRisk(withBmi(19));
+    expect(r.mustScore).toBeNull();
+    expect(r.mustMinimumScore).toBe(1);
+    expect(r.mustRisk).toBe('medium');
+    expect(r.computedCompositeRisk).toBe('moderate');
+    expect(r.compositeProvisional).toBe(true);
+  });
+
+  it('names the one missing answer', () => {
+    const a = answered(blank());
+    a.gastrointestinal.dysphagia = '';
+    const r = calculateNutritionRisk(a);
+    expect(r.computedCompositeRisk).toBe('');
+    expect(r.flags[0].description).toBe('Required answers missing: swallowing difficulty.');
+  });
+
+  it('completes without weighing, from arm circumference and loose clothing', () => {
+    const a = answered(blank());
+    Object.assign(a.anthropometry, {
+      measurementMethod: 'declined',
+      heightAsCm: null,
+      weightAsKg: null,
+      usualWeightAsKg: null,
+      midUpperArmCircumferenceAsCm: 28,
+      clothesOrJewelleryLooser: 'no'
+    });
+    const r = calculateNutritionRisk(a);
+    expect(r.mustScore).toBe(0);
+    expect(r.mustIsEstimated).toBe(true);
+    expect(r.refeedingRisk).toBe('none');
+    expect(r.computedCompositeRisk).toBe('low');
   });
 });
 
@@ -87,9 +147,10 @@ describe('MUST step 1 — mid-upper-arm-circumference fallback', () => {
     expect(r.mustBmiScore).toBe(expected);
   });
 
-  it('never blocks completion when weighing is declined and no MUAC is given', () => {
+  it('withholds the score when weighing is declined and no MUAC is given', () => {
     const r = calculateNutritionRisk(withAnthro({ measurementMethod: 'declined' }));
-    expect(r.mustScore).toBe(0);
+    expect(r.mustScore).toBeNull();
+    expect(r.mustRisk).toBe('');
     expect(r.mustIsEstimated).toBe(true);
   });
 });
@@ -131,6 +192,8 @@ describe('MUST step 3 — acute disease effect', () => {
   it('requires both conditions', () => {
     const a = blank();
     a.screening.acutelyIll = 'yes';
+    expect(calculateNutritionRisk(a).mustAcuteDiseaseScore).toBeNull();
+    a.screening.noNutritionalIntakeOver5Days = 'no';
     expect(calculateNutritionRisk(a).mustAcuteDiseaseScore).toBe(0);
     a.screening.noNutritionalIntakeOver5Days = 'yes';
     expect(calculateNutritionRisk(a).mustAcuteDiseaseScore).toBe(2);
@@ -145,7 +208,7 @@ describe('MUST risk category', () => {
   ])('total %i is %s risk', (total, expected) => {
     // BMI alone can produce 0, 1, or 2; add the acute component for 2+.
     const a = total === 0 ? withBmi(25) : total === 1 ? withBmi(19) : withBmi(17);
-    expect(calculateNutritionRisk(a).mustRisk).toBe(expected);
+    expect(calculateNutritionRisk(answered(a)).mustRisk).toBe(expected);
   });
 });
 
@@ -162,7 +225,8 @@ describe('oedema adjustment', () => {
 describe('GLIM', () => {
   it('needs both a phenotypic and an etiologic criterion', () => {
     const noEtiology = withAnthro({ heightAsCm: 170, weightAsKg: 55, usualWeightAsKg: 62 });
-    expect(calculateNutritionRisk(noEtiology).glimDiagnosis).toBe('none');
+    expect(calculateNutritionRisk(noEtiology).glimDiagnosis).toBe('');
+    expect(calculateNutritionRisk(answered(noEtiology)).glimDiagnosis).toBe('none');
   });
 
   it('diagnoses at the worst phenotypic band', () => {
@@ -214,7 +278,8 @@ describe('refeeding-syndrome risk (NICE CG32)', () => {
   });
 
   it('is none on a single minor criterion', () => {
-    expect(calculateNutritionRisk(withBmi(18.0)).refeedingRisk).toBe('none');
+    expect(calculateNutritionRisk(withBmi(18.0)).refeedingRisk).toBe('');
+    expect(calculateNutritionRisk(answered(withBmi(18.0))).refeedingRisk).toBe('none');
   });
 
   it('fires on a low pre-feeding electrolyte', () => {
@@ -228,7 +293,7 @@ describe('refeeding-syndrome risk (NICE CG32)', () => {
 
 describe('composite risk is max-grade', () => {
   it('escalates to critical on an unassessed swallow even at MUST 0', () => {
-    const a = blank();
+    const a = answered(blank());
     a.gastrointestinal.dysphagia = 'yes';
     const r = calculateNutritionRisk(a);
     expect(r.mustScore).toBe(0);
@@ -237,7 +302,7 @@ describe('composite risk is max-grade', () => {
   });
 
   it('clears the escalation once speech and language therapy is involved', () => {
-    const a = blank();
+    const a = answered(blank());
     a.gastrointestinal.dysphagia = 'yes';
     a.gastrointestinal.speechAndLanguageTherapy = 'yes';
     expect(calculateNutritionRisk(a).computedCompositeRisk).toBe('low');
@@ -272,7 +337,8 @@ describe('SCOFF', () => {
     a.behavioural.scoffFoodDominates = 'yes';
     a.behavioural.scoffMakeYourselfSick = 'no';
     const r = calculateNutritionRisk(a);
-    expect(r.scoffScore).toBe(2);
+    // Two answers already reach the threshold; the total waits for the others.
+    expect(r.scoffScore).toBeNull();
     expect(r.flags.map((f) => f.category)).toContain('disordered-eating-concern');
   });
 });
@@ -314,7 +380,7 @@ describe('dietitian override', () => {
   });
 
   it('records no reason when the override matches the computed value', () => {
-    const a = blank();
+    const a = answered(blank());
     a.plan.overrideCompositeRisk = 'low';
     a.plan.overrideReason = 'Not needed.';
     expect(calculateNutritionRisk(a).overrideReason).toBe('');

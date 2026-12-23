@@ -6,7 +6,7 @@
     "state",
     "result"
   ],
-  "note": "Realistic filled-in chart states in the Fluid Balance engine's shape. `gradeFluidBalance` sums timed intake and output volumes, computes netBalanceMl = intake - output, the urine output rate (mL/kg/h), and classifies fluidStatus with precedence oliguria (urine rate < 0.5 mL/kg/h over >= 6 h), then positive (net >= +threshold), negative (net <= -threshold), else balanced. Threshold defaults to +/-1000 mL per 24 h. `gradeFluidBalance` is deterministic (the full grade appends a timestamp separately). `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`. Flags: this is a split engine, so the detector is pinned as expected.flaggedIssues via flagsHint \"detectFlaggedIssues\" with flagsArgs [\"state\",\"result\"], mirroring form-app.js's call detectFlaggedIssues(state, grade); the wall clock is frozen at the oracle's default while grading.",
+  "note": "Realistic filled-in chart states in the Fluid Balance engine's shape. `gradeFluidBalance` sums timed intake and output volumes, computes netBalanceMl = intake - output, the urine output rate (mL/kg/h), and classifies fluidStatus with precedence oliguria (urine rate < 0.5 mL/kg/h over >= 6 h), then positive (net >= +threshold), negative (net <= -threshold), else balanced; balanced is withheld as '' while the chart is incomplete, and any other status is then provisional (spec/index.md section 4). Threshold defaults to +/-1000 mL per 24 h. `gradeFluidBalance` is deterministic (the full grade appends a timestamp separately). `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`. Flags: this is a split engine, so the detector is pinned as expected.flaggedIssues via flagsHint \"detectFlaggedIssues\" with flagsArgs [\"state\",\"result\"], mirroring form-app.js's call detectFlaggedIssues(state, grade); the wall clock is frozen at the oracle's default while grading.",
   "personas": [
     {
       "name": "balanced",
@@ -126,6 +126,7 @@
         "positiveThresholdMl": 1000,
         "negativeThresholdMl": 1000,
         "fluidStatus": "balanced",
+        "provisional": false,
         "firedRules": [
           {
             "id": "R-TOTALS-01",
@@ -295,6 +296,7 @@
         "positiveThresholdMl": 1000,
         "negativeThresholdMl": 1000,
         "fluidStatus": "positive",
+        "provisional": false,
         "firedRules": [
           {
             "id": "R-TOTALS-01",
@@ -449,6 +451,7 @@
         "positiveThresholdMl": 1000,
         "negativeThresholdMl": 1000,
         "fluidStatus": "negative",
+        "provisional": false,
         "firedRules": [
           {
             "id": "R-TOTALS-01",
@@ -488,6 +491,254 @@
             "priority": "high",
             "description": "Significant negative balance (net -1600 mL, at or below the -1000 mL threshold)",
             "suggestedAction": "Review perfusion and volume status; consider fluid replacement and investigate ongoing losses."
+          }
+        ]
+      }
+    },
+    {
+      "name": "kdigo-oliguria-boundary",
+      "description": "KDIGO 2012 urine-output criterion (< 0.5 mL/kg/h), worked by hand: 70 kg x 0.5 x 24 h = 840 mL, so 839 mL of urine (0.4994 mL/kg/h) is just inside oliguria. Net +661 mL is below the 1000 mL threshold, so oliguria is the only high flag. Every volume, the weight and the period are recorded, so the status is not provisional.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "nurse",
+          "patientIdentifier": "",
+          "wardOrUnit": "ward-2a",
+          "chartStartAt": "2026-07-12T08:00:00Z",
+          "chartPeriodHours": 24
+        },
+        "patient": {
+          "weightKg": 70
+        },
+        "entries": [
+          {
+            "entryAt": "2026-07-12T08:00:00Z",
+            "direction": "intake",
+            "category": "oral",
+            "description": "Water",
+            "volumeMl": 750
+          },
+          {
+            "entryAt": "2026-07-12T14:00:00Z",
+            "direction": "intake",
+            "category": "oral",
+            "description": "Tea",
+            "volumeMl": 750
+          },
+          {
+            "entryAt": "2026-07-12T12:00:00Z",
+            "direction": "output",
+            "category": "urine",
+            "description": "Void",
+            "volumeMl": 439
+          },
+          {
+            "entryAt": "2026-07-12T20:00:00Z",
+            "direction": "output",
+            "category": "urine",
+            "description": "Void",
+            "volumeMl": 400
+          }
+        ],
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "totalIntakeMl": 1500,
+        "totalOutputMl": 839,
+        "netBalanceMl": 661,
+        "intakeByCategory": {
+          "oral": 1500
+        },
+        "outputByCategory": {
+          "urine": 839
+        },
+        "runningBalance": [
+          {
+            "entryAt": "2026-07-12T08:00:00Z",
+            "balanceMl": 750
+          },
+          {
+            "entryAt": "2026-07-12T12:00:00Z",
+            "balanceMl": 311
+          },
+          {
+            "entryAt": "2026-07-12T14:00:00Z",
+            "balanceMl": 1061
+          },
+          {
+            "entryAt": "2026-07-12T20:00:00Z",
+            "balanceMl": 661
+          }
+        ],
+        "urineOutputMl": 839,
+        "hoursObserved": 24,
+        "weightKg": 70,
+        "urineOutputRateMlPerKgPerHour": 0.4994047619047619,
+        "positiveThresholdMl": 1000,
+        "negativeThresholdMl": 1000,
+        "fluidStatus": "oliguria",
+        "provisional": false,
+        "firedRules": [
+          {
+            "id": "R-TOTALS-01",
+            "category": "totals",
+            "description": "Intake 1500 mL, output 839 mL"
+          },
+          {
+            "id": "R-NET-BALANCE-01",
+            "category": "net-balance",
+            "description": "Net balance +661 mL over 24 h"
+          },
+          {
+            "id": "R-URINE-RATE-01",
+            "category": "urine-rate",
+            "description": "Urine output rate 0.50 mL/kg/h"
+          },
+          {
+            "id": "R-FLUID-STATUS-01",
+            "category": "fluid-status",
+            "description": "Fluid status: Oliguria"
+          },
+          {
+            "id": "R-INTAKE-SUBTOTAL-01",
+            "category": "intake-subtotal",
+            "description": "Oral intake 1500 mL"
+          },
+          {
+            "id": "R-OUTPUT-SUBTOTAL-01",
+            "category": "output-subtotal",
+            "description": "Urine output 839 mL"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-OLIGURIA-001",
+            "category": "oliguria",
+            "priority": "high",
+            "description": "Urine output 0.50 mL/kg/h is below the KDIGO oliguria threshold of 0.5 mL/kg/h over 24 h",
+            "suggestedAction": "Assess for acute kidney injury; review fluid status, catheter patency, and nephrotoxic medicines."
+          }
+        ]
+      }
+    },
+    {
+      "name": "part-recorded",
+      "description": "A chart still being filled in: 500 mL in, 900 mL of urine out, one intake line with no volume and no weight. Net -400 mL is inside the threshold, but balanced is withheld (fluidStatus is empty, shown as Incomplete) because oliguria cannot be ruled out without a weight and a volume is missing. Expected flags: missing weight (medium), then missing volume (low). No urine rate.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "nurse",
+          "patientIdentifier": "",
+          "wardOrUnit": "ward-2a",
+          "chartStartAt": "2026-07-12T08:00:00Z",
+          "chartPeriodHours": 24
+        },
+        "patient": {
+          "weightKg": null
+        },
+        "entries": [
+          {
+            "entryAt": "2026-07-12T08:00:00Z",
+            "direction": "intake",
+            "category": "oral",
+            "description": "Water",
+            "volumeMl": 500
+          },
+          {
+            "entryAt": "2026-07-12T10:00:00Z",
+            "direction": "intake",
+            "category": "iv",
+            "description": "0.9% saline",
+            "volumeMl": null
+          },
+          {
+            "entryAt": "2026-07-12T12:00:00Z",
+            "direction": "output",
+            "category": "urine",
+            "description": "Void",
+            "volumeMl": 900
+          }
+        ],
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "totalIntakeMl": 500,
+        "totalOutputMl": 900,
+        "netBalanceMl": -400,
+        "intakeByCategory": {
+          "oral": 500
+        },
+        "outputByCategory": {
+          "urine": 900
+        },
+        "runningBalance": [
+          {
+            "entryAt": "2026-07-12T08:00:00Z",
+            "balanceMl": 500
+          },
+          {
+            "entryAt": "2026-07-12T12:00:00Z",
+            "balanceMl": -400
+          }
+        ],
+        "urineOutputMl": 900,
+        "hoursObserved": 24,
+        "weightKg": null,
+        "urineOutputRateMlPerKgPerHour": null,
+        "positiveThresholdMl": 1000,
+        "negativeThresholdMl": 1000,
+        "fluidStatus": "",
+        "provisional": false,
+        "firedRules": [
+          {
+            "id": "R-TOTALS-01",
+            "category": "totals",
+            "description": "Intake 500 mL, output 900 mL"
+          },
+          {
+            "id": "R-NET-BALANCE-01",
+            "category": "net-balance",
+            "description": "Net balance -400 mL over 24 h"
+          },
+          {
+            "id": "R-URINE-RATE-01",
+            "category": "urine-rate",
+            "description": "Urine output rate not computable (weight, hours or volumes missing)"
+          },
+          {
+            "id": "R-FLUID-STATUS-01",
+            "category": "fluid-status",
+            "description": "Fluid status: Incomplete"
+          },
+          {
+            "id": "R-INTAKE-SUBTOTAL-01",
+            "category": "intake-subtotal",
+            "description": "Oral intake 500 mL"
+          },
+          {
+            "id": "R-OUTPUT-SUBTOTAL-01",
+            "category": "output-subtotal",
+            "description": "Urine output 900 mL"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-WEIGHT-001",
+            "category": "incomplete-recording",
+            "priority": "medium",
+            "description": "Patient weight is missing — the urine output rate in mL/kg/h cannot be computed",
+            "suggestedAction": "Record the patient weight to enable the weight-indexed urine-output calculation."
+          },
+          {
+            "id": "F-INCOMPLETE-MISSING-VOLUME-001",
+            "category": "incomplete-recording",
+            "priority": "low",
+            "description": "1 entry / entries have no recorded volume and contribute nothing to the balance",
+            "suggestedAction": "Enter a volume in millilitres for every recorded intake and output line, or remove the empty rows."
           }
         ]
       }

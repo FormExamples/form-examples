@@ -88,8 +88,9 @@ message HearingTestRequest {
   bool sudden_onset = 21;  // BOOLEAN
   bool ear_discharge = 22;  // BOOLEAN
   bool ototoxic_medication = 23;  // BOOLEAN
-  HearingTestRequestUrgencyEnum urgency = 24;  // VARCHAR(15)
-  string supervising_consultant = 25;  // VARCHAR(255) — max 255 chars
-  string requester_contact = 26;  // VARCHAR(255) — max 255 chars
-  string notes = 27;  // VARCHAR(1000) — max 1000 chars
+  bool screen_complete = 24;  // BOOLEAN
+  HearingTestRequestUrgencyEnum urgency = 25;  // VARCHAR(15)
+  string supervising_consultant = 26;  // VARCHAR(255) — max 255 chars
+  string requester_contact = 27;  // VARCHAR(255) — max 255 chars
+  string notes = 28;  // VARCHAR(1000) — max 1000 chars
 }

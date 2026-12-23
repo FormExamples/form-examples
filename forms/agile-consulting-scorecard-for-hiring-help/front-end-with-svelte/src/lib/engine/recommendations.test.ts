@@ -51,7 +51,8 @@ function blankAssessment(): AgileConsultingScorecardAssessment {
       p10: blankItem(),
       p11: blankItem(),
       p12: blankItem()
-    }
+    },
+    signoff: { override: '', overrideReason: '', signedBy: '' }
   };
 }
 

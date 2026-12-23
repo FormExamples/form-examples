@@ -2,7 +2,7 @@ import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { NeurodiversityAdjustmentReview, GradingResult } from '#lib/engine/types.js';
 import {
   effectivenessBandLabel,
-  wellbeingRiskBandLabel,
+  wellbeingRiskDisplay,
   nextStepUrgencyLabel,
   effectivenessRatingLabel,
   workerSatisfiedLabel,
@@ -83,7 +83,7 @@ export function buildPdfDocument(
           body: [
             [
               field('A. Effectiveness', effectivenessBandLabel(result.effectivenessBand)),
-              field('B. Wellbeing risk', wellbeingRiskBandLabel(result.wellbeingRiskBand))
+              field('B. Wellbeing risk', wellbeingRiskDisplay(result))
             ],
             [
               field('C. Review completeness', `${result.completenessPercent}%`),

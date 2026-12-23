@@ -13,7 +13,7 @@ obtained". The notice satisfies each item as follows:
 | Art. 13 item | Where satisfied in the notice |
 | --- | --- |
 | 13(1)(a) identity and contact details of the controller | "Practice contact" block in the printable notice. |
-| 13(1)(a) DPO contact details | "Data Protection Officer" block. |
+| 13(1)(b) DPO contact details | "Data Protection Officer" block. |
 | 13(1)(c) purposes and legal basis for processing | "Why we hold information about you" section, citing Art. 6(1)(e) and Art. 9(2)(h). |
 | 13(1)(e) recipients or categories of recipient | "Who we share information with" section. |
 | 13(2)(a) storage period | "How long we keep information" section, referencing the NHS Records Management Code. |

@@ -641,6 +641,7 @@ function axisBadge(cls, label) {
 function renderAxisPreview() {
   const g = calculateGrade(state);
   return `
+    ${incompleteNotice(g)}
     <div class="score-card">
       <h4>Axis A — Classification</h4>
       <p class="score-value">${axisBadge(resultClassificationClass(g.resultClassification), resultClassificationLabel(g.resultClassification))}</p>
@@ -764,6 +765,13 @@ function axisLabel(axis) {
   }
 }
 
+/** Shown above the grade while the report is incomplete. */
+function incompleteNotice(g) {
+  const flag = g.flags.find((f) => f.flagId === 'F-INCOMPLETE-REPORT-001');
+  if (!flag) return '';
+  return `<div class="alert" data-type="warning"><p>${esc(flag.description)} Any result shown is provisional ("at least").</p></div>`;
+}
+
 function renderReport() {
   if (!lastResult) return;
   const out = document.getElementById('report');
@@ -845,6 +853,7 @@ function renderReport() {
         <span class="risk-badge ${followUpUrgencyClass(g.followUpUrgency)}">${esc(followUpUrgencyLabel(g.followUpUrgency))}</span>
       </div>
 
+      ${incompleteNotice(g)}
       <h3>Four-axis interpretation grade</h3>
       <table class="subscales">
         <thead>
@@ -857,7 +866,7 @@ function renderReport() {
       </table>
 
       <h3>Recommended action</h3>
-      <p>${esc(g.recommendedAction)}</p>
+      <p>${esc(g.recommendedAction || 'Incomplete: record the missing items first.')}</p>
       ${state.recommendedFollowUp ? `<p class="muted">Clinician follow-up plan: ${esc(state.recommendedFollowUp)}</p>` : ''}
 
       <h3>Report details</h3>

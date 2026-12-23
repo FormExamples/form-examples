@@ -23,6 +23,27 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
   - Subclinical: Biochemical abnormality without symptoms
   - Mild / Moderate / Severe: Progressive symptomatic disturbance requiring treatment escalation
 
+This is the form's own per-axis review, not a published composite score. The rules below follow published guidance.
+
+**Thyroid.** One TSH result does not make a diagnosis of overt disease, and does not justify starting treatment. Overt hypothyroidism is a raised TSH with FT4 below its range; a raised TSH with FT4 in range is subclinical (NICE NG145, *Thyroid disease: assessment and management*). NG145 1.5 considers levothyroxine for adults with subclinical hypothyroidism whose TSH is 10 mIU/L or higher on 2 separate occasions 3 months apart. So:
+
+| TSH | FT4 | Thyroid status |
+| --- | --- | --- |
+| Over 10 | Under 9 | Severe: overt hypothyroidism |
+| Over 10 | In range or not measured | Subclinical; `FLAG-THY-002` asks for FT4, or for a repeat after 3 months |
+| Over 4 to 10 | Under 9 | Moderate |
+| Over 4 to 10 | In range or not measured | Subclinical |
+| Under 0.1 | FT4 over 25, or FT3 over 6.5 | Severe: overt hyperthyroidism (`FLAG-THY-001`) |
+| Under 0.4 | Both in range or not measured | Subclinical |
+
+Thyroid symptoms raise subclinical to mild.
+
+**Adrenal.** Morning cortisol follows NICE NG243, *Adrenal insufficiency: identification and management*, for people aged 16 and over: below 150 nmol/L is suspected adrenal insufficiency (severe, `FLAG-ADR-001`: refer to endocrinology); 150 to 300 is uncertain (subclinical, `FLAG-ADR-004`: consider repeating the test, and seek advice if it stays there); above 300 makes it very unlikely.
+
+**Unanswered items** ([`/spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md)). An abnormal finding grades its axis at once. An axis is `normal` only when its key items are recorded: thyroid TSH; adrenal morning cortisol; glucose HbA1c or fasting glucose; reproductive infertility, libido change, galactorrhoea, and (unless the patient is male) menstrual irregularity; pituitary prolactin and visual disturbance; bone corrected calcium. Otherwise the axis is `''` ("Not assessed"). The key items are this form's choice.
+
+`overallStatus` is the most severe axis. While any of the six axes is not graded, an overall `normal` is withheld (`''`, shown as "Incomplete") and any other status is shown with `provisional: true`. `FLAG-INCOMPLETE-001` (medium) names the axes.
+
 ## 4. Inputs and outputs
 
 **Inputs.** A typed assessment object whose shape mirrors the SQL schema in `sql/` (9 migration files). Unanswered text and enum fields default to `''`; unanswered numeric, date, and time fields default to `null`.

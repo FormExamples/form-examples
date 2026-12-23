@@ -1,7 +1,12 @@
 <script lang="ts">
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateCssrsGrade } from '#lib/engine/cssrs-grader.js';
-  import { riskTierLabel, riskTierColor, ideationLevelLabel } from '#lib/engine/utils.js';
+  import {
+    behaviourSummary,
+    riskTierDisplay,
+    riskTierColor,
+    ideationLevelLabel
+  } from '#lib/engine/utils.js';
   import Fieldset from '#lib/components/ui/Fieldset.svelte';
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput } from '@lilydesignsystem/svelte-headless';
@@ -23,7 +28,7 @@
           grade.riskTier
         )}"
       >
-        {riskTierLabel(grade.riskTier)}
+        {riskTierDisplay(grade)}
       </span>
       <span class="text-sm text-base-content/70">{ideationLevelLabel(grade.ideationLevel)}</span>
     </span>
@@ -31,11 +36,7 @@
 
   <Field label="Behaviour and lethality summary">
     <span class="text-sm text-base-content/70">
-      {grade.suicidalBehaviourPresent
-        ? grade.recentBehaviour
-          ? 'Suicidal behaviour present, within the past 3 months.'
-          : 'Suicidal behaviour present, more than 3 months ago / lifetime.'
-        : 'No suicidal behaviour recorded.'}
+      {behaviourSummary(grade)}
       {grade.highLethality ? ' High-lethality attempt.' : ''}
     </span>
   </Field>

@@ -12,22 +12,21 @@
     (value: unknown, row: DataGridRow): string =>
       value === null || value === undefined || value === '' ? '' : template(value as T, row);
   import { sampleAssessmentRows } from '#lib/data/sample-reports.js';
-  import { riskCategoryLabel } from '#lib/engine/utils.js';
+  import { inputStatusLabel } from '#lib/engine/qrisk3-inputs.js';
 
-  let riskFilter = $state('');
+  let statusFilter = $state('');
   let sexFilter = $state('');
 
   const rows = $derived(
     sampleAssessmentRows.filter(
       (r) =>
-        (riskFilter === '' || r.riskCategory === riskFilter) &&
+        (statusFilter === '' || r.inputStatus === statusFilter) &&
         (sexFilter === '' || r.sex === sexFilter)
     )
   );
 
-  // SVAR DataGrid columns. The 10-year risk, heart age, and risk category
-  // render through the shared engine output so the dashboard and report stay
-  // aligned.
+  // The input status and flag count come from the shared engine, so the dashboard
+  // and the report stay aligned.
   const columns: DataGridColumn[] = [
     { id: 'id', header: 'Check' },
     { id: 'patientName', header: 'Patient', sortable: true },
@@ -35,22 +34,10 @@
     { id: 'age', header: 'Age', sortable: true },
     { id: 'sex', header: 'Sex', sortable: true },
     {
-      id: 'riskCategory',
-      header: 'Risk category',
+      id: 'inputStatus',
+      header: 'Input status',
       sortable: true,
-      format: fmt((v: string) => riskCategoryLabel(v))
-    },
-    {
-      id: 'tenYearRisk',
-      header: '10-yr CVD risk',
-      sortable: true,
-      format: fmt((v: number) => `${v}%`)
-    },
-    {
-      id: 'heartAge',
-      header: 'Heart age',
-      sortable: true,
-      format: fmt((v: number | null) => (v == null ? '—' : String(v)))
+      format: fmt((v: string) => inputStatusLabel(v))
     },
     { id: 'flagCount', header: 'Flags', sortable: true }
   ];
@@ -71,8 +58,8 @@
     <div>
       <h1 class="text-2xl font-bold text-base-content">Heart Health Check dashboard</h1>
       <p class="mt-1 text-sm text-base-content/70">
-        10-year cardiovascular risk, heart age, and risk category for assessed patients, computed by
-        the shared engine. Select a row to open the check.
+        QRISK3 input status and flags for assessed patients. This form does not calculate the
+        10-year risk. Select a row to open the check.
       </p>
     </div>
     <a href="/heart-health-check/heart-health-checks/new" class="button" data-variant="primary">
@@ -82,12 +69,12 @@
 
   <div class="mb-4 flex flex-wrap gap-4">
     <label class="text-sm">
-      <span class="mr-2 font-medium text-base-content/80">Risk category</span>
-      <select class="select inline-block w-auto" bind:value={riskFilter}>
+      <span class="mr-2 font-medium text-base-content/80">Input status</span>
+      <select class="select inline-block w-auto" bind:value={statusFilter}>
         <option value="">All</option>
-        <option value="low">Low</option>
-        <option value="moderate">Moderate</option>
-        <option value="high">High</option>
+        <option value="complete">Inputs complete</option>
+        <option value="incomplete">Incomplete</option>
+        <option value="not-eligible">QRISK3 not valid</option>
       </select>
     </label>
     <label class="text-sm">

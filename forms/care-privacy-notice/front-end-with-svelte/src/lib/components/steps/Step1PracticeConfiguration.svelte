@@ -4,7 +4,7 @@
   import Field from '@lilydesignsystem/svelte-headless/Field';
   import { TextAreaInput, TextInput } from '@lilydesignsystem/svelte-headless';
 
-  const pc = assessment.data.practiceConfiguration;
+  const pc = assessment.data.config;
 </script>
 
 <Fieldset legend="Practice Configuration">

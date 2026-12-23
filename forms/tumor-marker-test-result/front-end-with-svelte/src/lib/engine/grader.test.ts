@@ -130,15 +130,6 @@ describe('Tumour-marker four-axis grading engine', () => {
     expect(g.followUpUrgency).toBe('critical-alert');
   });
 
-  it('classifies a result with no measured marker as inconclusive', () => {
-    const r = createNormalResult();
-    r.carcinoembryonicAntigenCea = null;
-    const g = calculateGrade(r);
-    expect(g.resultClassification).toBe('inconclusive');
-    expect(g.followUpUrgency).toBe('recommended');
-    expect(g.recommendation).toBe('repeat-marker');
-  });
-
   it('computes partial completeness when sections are missing', () => {
     const r = createNormalResult();
     r.clinicalHistory = '';
@@ -200,5 +191,62 @@ describe('Tumour-marker flag detection', () => {
   it('returns no flags for a normal complete report', () => {
     const flags = detectFlags(createNormalResult());
     expect(flags).toHaveLength(0);
+  });
+});
+
+describe('while the report is incomplete', () => {
+  // Every answer blank, as when the form opens.
+  const blankOf = (value: unknown) =>
+    typeof value === 'boolean' ? false : typeof value === 'string' ? '' : null;
+  const blank = Object.fromEntries(
+    Object.entries(createNormalResult()).map(([key, value]) => [key, blankOf(value)])
+  ) as unknown as TumorMarkerResult;
+  const noValues = () =>
+    Object.fromEntries(
+      Object.entries(createNormalResult())
+        .filter(([, value]) => typeof value === 'number')
+        .map(([key]) => [key, null])
+    ) as Partial<TumorMarkerResult>;
+  const incompleteFlag = (r: TumorMarkerResult) =>
+    detectFlags(r).find((f) => f.flagId === 'F-INCOMPLETE-REPORT-001');
+
+  it('gives a blank report no result on any axis', () => {
+    const g = calculateGrade(blank);
+    expect(g.resultClassification).toBe('');
+    expect(g.abnormalitySeverity).toBe('');
+    expect(g.reportingCategory).toBe('');
+    expect(g.followUpUrgency).toBe('');
+    expect(g.targetTimeframe).toBe('');
+    expect(g.recommendedAction).toBe('');
+    expect(g.recommendation).toBe('');
+    expect(incompleteFlag(blank)?.priority).toBe('medium');
+  });
+
+  it.each<[string, Partial<TumorMarkerResult>]>([
+    ['specimen condition', { specimenCondition: '' }],
+    ['measured marker values', { ...noValues() }],
+    ['overall result status', { overallResultStatus: '' }],
+    ['impression', { impression: '' }]
+  ])('withholds a normal result without: %s', (item, change) => {
+    const r = { ...createNormalResult(), ...change };
+    const g = calculateGrade(r);
+    expect(g.resultClassification).toBe('');
+    expect(g.followUpUrgency).toBe('');
+    expect(g.recommendation).toBe('');
+    expect(incompleteFlag(r)?.description).toBe(`Report incomplete. Not recorded: ${item}.`);
+  });
+
+  it('still reports an abnormal finding, and flags the missing impression', () => {
+    const r = { ...createAbnormalResult(), impression: '' };
+    const g = calculateGrade(r);
+    expect(g.resultClassification).toBe('abnormal');
+    expect(g.abnormalitySeverity).toMatch(/minor|moderate|major/);
+    expect(g.recommendation).not.toBe('');
+    expect(incompleteFlag(r)?.description).toContain('impression');
+  });
+
+  it('raises no incomplete flag on a complete normal report', () => {
+    expect(calculateGrade(createNormalResult()).resultClassification).toBe('normal');
+    expect(incompleteFlag(createNormalResult())).toBeUndefined();
   });
 });

@@ -40,6 +40,7 @@ function routineCopdRequest(): PulmonaryFunctionTestRequest {
   r.background.currentInhalers = 'Salbutamol PRN.';
   r.triage.urgency = 'routine';
   r.triage.setting = 'community';
+  r.safety.screenComplete = true;
   return r;
 }
 
@@ -75,6 +76,7 @@ function preOperativeRequest(): PulmonaryFunctionTestRequest {
   r.triage.urgency = 'routine';
   r.triage.requestedByDate = '2026-07-01';
   r.triage.setting = 'outpatient';
+  r.safety.screenComplete = true;
   return r;
 }
 
@@ -110,6 +112,7 @@ function haemoptysisRequest(): PulmonaryFunctionTestRequest {
   r.safety.haemoptysis = true;
   r.triage.urgency = 'urgent';
   r.triage.setting = 'outpatient';
+  r.safety.screenComplete = true;
   return r;
 }
 
@@ -131,6 +134,7 @@ function mismatchRequest(): PulmonaryFunctionTestRequest {
   r.request.clinicalQuestion = 'Query restrictive lung disease.';
   r.triage.urgency = 'routine';
   r.triage.setting = 'community';
+  r.safety.screenComplete = true;
   return r;
 }
 

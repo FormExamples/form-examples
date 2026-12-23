@@ -104,18 +104,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:occupational-therapy-assessment",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:occupational-therapy-assessment",
                   "code": "name",
                   "display": "Name"
                 }
@@ -271,7 +259,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "Occupational Therapy Assessment grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Performance Mean Score: 5.0; Satisfaction Mean Score: 5.0; Performance Category: significant-issues; Satisfaction Category: significant-issues"
+        "summary": "Performance Mean Score: 5.0; Satisfaction Mean Score: 5.0; Performance Category: significant-issues; Satisfaction Category: significant-issues"
       }
     },
     {

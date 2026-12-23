@@ -16,8 +16,8 @@ export interface DashboardRow {
   id: string;
   patientName: string;
   assessedDate: string;
-  dmftScore: number;
-  dmftCategory: DMFTCategory;
+  dmftScore: number | null;
+  dmftCategory: DMFTCategory | '';
   periodontalStatus: string;
   anticoagulantFlag: boolean;
   flagCount: number;

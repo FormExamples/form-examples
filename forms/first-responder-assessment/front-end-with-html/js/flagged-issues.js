@@ -1,3 +1,4 @@
+import { missingFitnessAnswers } from './responder-rules.js';
 // Flagged-issue detection. Independent of the rule-based grading: this
 // module raises clinician-facing safety flags that the assessor should see
 // regardless of overall competency. Ported directly from
@@ -162,6 +163,17 @@ function detectAdditionalFlags(data) {
       id: 'FLAG-CPD-001',
       category: 'Training',
       message: `CPD shortfall: ${data.cpdTraining.cpdHoursLastYear} of ${data.cpdTraining.cpdHoursRequired} required hours completed`,
+      priority: 'low'
+    });
+  }
+
+  // ─── Completeness (LOW) ────────────────────────────────────
+  const missing = missingFitnessAnswers(data);
+  if (missing.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Completeness',
+      message: `Assessment incomplete - not answered: ${missing.join(', ')}`,
       priority: 'low'
     });
   }

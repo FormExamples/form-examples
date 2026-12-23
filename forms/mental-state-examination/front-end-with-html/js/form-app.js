@@ -1,5 +1,5 @@
 import { assess } from './grader.js';
-import { emptyAssessment, priorityLabel, riskLevelClass, riskLevelLabel, statusClass, statusLabel } from './types.js';
+import { emptyAssessment, priorityLabel, riskLevelClass, riskLevelDisplay, statusClass, statusLabel } from './types.js';
 
 // Mental State Examination (MSE) — single-page wizard (vanilla JavaScript,
 // no build).
@@ -685,7 +685,7 @@ function renderLiveSummary() {
   const statusBadge =
     `<span class="risk-badge ${statusClass(g.status)}">${esc(statusLabel(g.status))}</span>`;
   const riskBadge =
-    `<span class="risk-badge ${riskLevelClass(g.riskLevel)}">Risk: ${esc(riskLevelLabel(g.riskLevel))}</span>`;
+    `<span class="risk-badge ${riskLevelClass(g.riskLevel)}">Risk: ${esc(riskLevelDisplay(g))}</span>`;
   const pctCls = g.completenessPercent === 100 ? 'ok' : 'warn';
   const documented = g.domainStatuses.filter((d) => d.documented).length;
   return (
@@ -811,7 +811,9 @@ function renderReport() {
       : riskLevel === 'moderate'
       ? `<p>This examination raised a <strong>moderate-priority safety flag</strong>. Document a safety plan and arrange appropriate review and follow-up.</p>`
       : riskLevel === 'low'
-      ? `<p>Only low-priority findings were flagged. Continue routine monitoring and complete any outstanding domains.</p>`
+      ? `<p>Only low-priority findings were flagged. Continue routine monitoring.</p>`
+      : riskLevel === ''
+      ? `<p>The risk indicator is <strong>withheld</strong>: safety questions or domains are unanswered. Complete them before drawing any conclusion about risk.</p>`
       : `<p>No safety flags were raised. Continue routine care and clinical judgement.</p>`;
 
   const completenessAdvice =
@@ -837,7 +839,7 @@ function renderReport() {
       <div class="risk-banner ${riskLevelClass(riskLevel)}">
         <div>
           <span class="risk-banner-label">Risk indicator</span>
-          <span class="risk-banner-value">${esc(riskLevelLabel(riskLevel))}</span>
+          <span class="risk-banner-value">${esc(riskLevelDisplay(lastResult))}</span>
         </div>
         <span class="risk-badge ${riskLevelClass(riskLevel)}">${flags.length} flag${flags.length === 1 ? '' : 's'}</span>
       </div>

@@ -1,6 +1,6 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
-import { severityLabel, calculateAge } from '#lib/engine/utils.js';
+import { scoreText, severityText, calculateAge } from '#lib/engine/utils.js';
 
 export function buildPdfDocument(
   data: AssessmentData,
@@ -29,14 +29,14 @@ export function buildPdfDocument(
     content: [
       // Title & SNOT-22 result
       {
-        text: `SNOT-22 Total: ${result.totalScore} / 110`,
+        text: `SNOT-22 Total: ${scoreText(result)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: severityLabel(result.severityLevel),
+        text: severityText(result),
         fontSize: 12,
         alignment: 'center' as const,
         color: '#4b5563',
@@ -89,7 +89,7 @@ export function buildPdfDocument(
               ul: result.additionalFlags.map((f) => ({
                 text: `[${f.priority.toUpperCase()}] ${f.category}: ${f.message}`,
                 color:
-                  f.priority === 'urgent'
+                  f.priority === 'critical'
                     ? '#dc2626'
                     : f.priority === 'high'
                       ? '#d97706'

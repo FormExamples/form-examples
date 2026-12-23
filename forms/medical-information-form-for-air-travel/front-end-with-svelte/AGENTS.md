@@ -30,14 +30,11 @@ src/
     engine/
       types.ts                                MedifAssessment, FiredRule, SafetyFlag
       factory.ts                              createEmptyAssessment()
-      utils.ts                                maxBand, daysBetween, addDaysIso
-      equipment-rules.ts                      Step 12 / 13 equipment rules
-      recent-event-rules.ts                   Step 9 recent surgery / events
-      cardiorespiratory-rules.ts              Steps 7, 8 + Hb anaemia
-      pregnancy-rules.ts                      Step 10 gestation thresholds
-      communicable-rules.ts                   Step 11 infectious-disease rules
+      utils.ts                                daysBetween, addDaysIso, band labels
+      fitness-rules.ts                        every rule of doc/fitness-band-rules.md
+      completeness.ts                         questions a "fit" band needs answered
       flagged-issues.ts                       safety-flag emitter
-      composite-grader.ts                     `evaluateFitnessToFly(data)`
+      composite-grader.ts                     `evaluateFitness(data)`
       composite-grader.test.ts                Vitest unit tests
     components/
       ProgressBar.svelte
@@ -66,17 +63,19 @@ src/
 ## Engine contract
 
 ```ts
-evaluateFitnessToFly(data: MedifAssessment): {
-  fitnessBand: 'fit' | 'fit-with-conditions' | 'requires-review' | 'unfit-to-fly';
+evaluateFitness(data: MedifAssessment): {
+  band: 'fit' | 'fit-with-conditions' | 'requires-review' | 'unfit-to-fly' | ''; // '' = incomplete
+  provisional: boolean;
+  missingItems: string[];
   firedRules: FiredRule[];
   safetyFlags: SafetyFlag[];
   deskRecommendation: string;
-  validUntil: string; // ISO 8601 date, signatureDate + 14 days
+  validUntil: string; // ISO 8601 date, signature + 10 days
 }
 ```
 
 The algorithm is *max-grade*: the worst-band fired rule sets the overall
-band; `fit` is the default when no rules fire. Safety flags are computed
+band; `fit` needs no rule to fire and every scored question answered. Safety flags are computed
 independently of the fitness band.
 
 ## Conventions

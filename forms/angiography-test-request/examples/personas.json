@@ -43,7 +43,8 @@
           "takingAnticoagulant": false,
           "anticoagulantAgent": "",
           "takingAntiplatelet": false,
-          "bleedingDisorder": false
+          "bleedingDisorder": false,
+          "screenComplete": true
         },
         "pregnancy": {
           "pregnancyStatus": "not-applicable",
@@ -60,6 +61,7 @@
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
         "safetyBand": "ok",
+        "provisional": false,
         "completenessPercent": 100,
         "triageTier": "routine",
         "targetTimeframe": "Within 4-6 weeks",
@@ -128,7 +130,8 @@
           "takingAnticoagulant": false,
           "anticoagulantAgent": "",
           "takingAntiplatelet": true,
-          "bleedingDisorder": false
+          "bleedingDisorder": false,
+          "screenComplete": true
         },
         "pregnancy": {
           "pregnancyStatus": "not-applicable",
@@ -145,6 +148,7 @@
         "appropriatenessScore": 5,
         "appropriatenessBand": "may-be-appropriate",
         "safetyBand": "caution",
+        "provisional": false,
         "completenessPercent": 100,
         "triageTier": "urgent",
         "targetTimeframe": "Within 24-72 hours",
@@ -227,7 +231,8 @@
           "takingAnticoagulant": false,
           "anticoagulantAgent": "",
           "takingAntiplatelet": false,
-          "bleedingDisorder": false
+          "bleedingDisorder": false,
+          "screenComplete": true
         },
         "pregnancy": {
           "pregnancyStatus": "not-applicable",
@@ -244,6 +249,7 @@
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
         "safetyBand": "contraindicated",
+        "provisional": false,
         "completenessPercent": 71,
         "triageTier": "emergency",
         "targetTimeframe": "Same day / immediate",
@@ -308,6 +314,101 @@
             "priority": "low",
             "description": "No IR(ME)R justification recorded for an ionising-radiation examination.",
             "suggestedAction": "Record the IR(ME)R justification before the exposure is authorised."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-routine-suspected-cad",
+      "description": "The same request as \"routine-suspected-cad-complete\", but nobody has confirmed that the contrast, metformin and bleeding questions were asked. An unanswered safety question is not a pass, so the contrast and radiation safety band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer.",
+      "state": {
+        "clinician": {
+          "clinicianName": "Dr Priya Anand",
+          "clinicianRole": "gp",
+          "registrationBody": "GMC",
+          "registrationNumber": "7123456",
+          "requesterContact": "p.anand@example.nhs.uk",
+          "supervisingConsultant": "",
+          "siteName": "Riverbank Medical Practice",
+          "referralDate": "2026-08-20"
+        },
+        "patient": {
+          "firstName": "Harold",
+          "lastName": "Fenwick",
+          "dateOfBirth": "1958-03-14",
+          "nhsNumber": "943 476 5922",
+          "bodyMassIndex": 26.1,
+          "interpreterRequired": false
+        },
+        "request": {
+          "angiographyType": "ct-angiography",
+          "bodyRegion": "coronary",
+          "primaryIndication": "suspected-coronary-disease",
+          "clinicalQuestion": "Exertional chest tightness with an intermediate pre-test probability of coronary artery disease — assess for obstructive CAD.",
+          "relevantHistory": "Three months of exertional chest tightness, resolves with rest. No red flags. ECG and troponin normal in primary care."
+        },
+        "contrast": {
+          "contrastRequired": "iodinated",
+          "egfr": 82,
+          "contrastAllergy": false,
+          "diabetes": false,
+          "metformin": false
+        },
+        "bleeding": {
+          "takingAnticoagulant": false,
+          "anticoagulantAgent": "",
+          "takingAntiplatelet": false,
+          "bleedingDisorder": false,
+          "screenComplete": false
+        },
+        "pregnancy": {
+          "pregnancyStatus": "not-applicable",
+          "irMeRJustification": "Intermediate pre-test probability CAD per NICE CG95 — CT coronary angiography is first-line; justified under IR(ME)R by the requesting radiologist."
+        },
+        "triage": {
+          "urgency": "routine",
+          "requestedByDate": "2026-10-01",
+          "setting": "outpatient",
+          "notes": "Patient has no mobility issues; any weekday appointment suitable."
+        }
+      },
+      "expected": {
+        "appropriatenessScore": 8,
+        "appropriatenessBand": "usually-appropriate",
+        "safetyBand": "",
+        "provisional": false,
+        "completenessPercent": 100,
+        "triageTier": "routine",
+        "targetTimeframe": "Within 4-6 weeks",
+        "recommendation": "query-referrer",
+        "recommendationLabel": "Query the referrer",
+        "firedRules": [
+          {
+            "ruleId": "R-APPROP-SUSPECTED-CORONARY-DISEASE-IDEAL",
+            "axis": "appropriateness",
+            "category": "suspected-coronary-disease",
+            "description": "Requested ct-angiography is a recommended examination for \"suspected-coronary-disease\"."
+          },
+          {
+            "ruleId": "R-SAFETY-INCOMPLETE",
+            "axis": "safety",
+            "category": "unanswered",
+            "description": "Contrast and radiation safety band withheld. Not answered: confirmation that the contrast, metformin and bleeding questions were all asked."
+          },
+          {
+            "ruleId": "R-TRIAGE-REQUESTED",
+            "axis": "triage",
+            "category": "requested",
+            "description": "No acuity escalation; triage follows the requested urgency (routine)."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-UNANSWERED-001",
+            "category": "other",
+            "priority": "high",
+            "description": "The contrast and radiation safety band depends on questions not yet answered: confirmation that the contrast, metformin and bleeding questions were all asked.",
+            "suggestedAction": "Answer these questions before the request is accepted."
           }
         ]
       }

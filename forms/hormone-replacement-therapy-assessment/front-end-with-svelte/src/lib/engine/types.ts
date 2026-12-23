@@ -7,7 +7,9 @@ export type Sex = 'male' | 'female' | 'other' | '';
 export type MenopauseStatus = 'pre' | 'peri' | 'post' | '';
 export type MRSItemScore = 0 | 1 | 2 | 3 | 4;
 export type HRTRoute = 'oral' | 'transdermal' | 'vaginal' | '';
-export type HRTRiskClassification = 'Favourable' | 'Acceptable' | 'Cautious' | 'Contraindicated';
+/** '' when unanswered questions withhold it. */
+export type HRTRiskClassification =
+  'Favourable' | 'Acceptable' | 'Cautious' | 'Contraindicated' | '';
 
 export interface Demographics {
   firstName: string;
@@ -146,17 +148,24 @@ export interface AssessmentData {
 // MRS grading types
 // ──────────────────────────────────────────────
 
-export type MRSSeverity = 'No/Minimal' | 'Mild' | 'Moderate' | 'Severe';
+/** '' when unanswered items withhold it. */
+export type MRSSeverity = 'No/Minimal' | 'Mild' | 'Moderate' | 'Severe' | '';
 
+/** null: the subscale has an unanswered item. */
 export interface MRSSubscaleResult {
-  somatic: number;
-  psychological: number;
-  urogenital: number;
+  somatic: number | null;
+  psychological: number | null;
+  urogenital: number | null;
 }
 
 export interface MRSResult {
-  totalScore: number;
+  /** null while any item is unanswered. */
+  totalScore: number | null;
+  /** Sum of the answered items: the least the total can be. */
+  minimumScore: number;
   severity: MRSSeverity;
+  /** The severity is the least it can be. */
+  provisional: boolean;
   subscales: MRSSubscaleResult;
 }
 
@@ -174,10 +183,15 @@ export interface AdditionalFlag {
   priority: 'high' | 'medium' | 'low';
 }
 
-export interface GradingResult {
+export interface HRTEvaluation {
   mrsResult: MRSResult;
   riskClassification: HRTRiskClassification;
+  /** The classification is the least it can be. */
+  riskProvisional: boolean;
   firedRules: FiredRule[];
+}
+
+export interface GradingResult extends HRTEvaluation {
   additionalFlags: AdditionalFlag[];
   timestamp: string;
 }

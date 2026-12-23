@@ -64,8 +64,9 @@ minute timepoints are always present, `10` (and further) is conditional on the
 | `activity` | enum score (0/1/2) | A — muscle tone |
 | `respiration` | enum score (0/1/2) | R — respiration |
 
-**Derived (never stored as input).** Per timepoint: `total` (0–10), `band`
-(`reassuring` / `moderately-low` / `low`). Across timepoints: `trend`
+**Derived (never stored as input).** Per timepoint: `total` (0–10, or `null`),
+`band` (`reassuring` / `moderately-low` / `low`, or `''` when withheld), and the
+missing signs. Overall: `lowestTotal` and `summaryBand`. Across timepoints: `trend`
 (`improving` / `static` / `falling` / `insufficient`), `firedSigns[]`,
 `flaggedIssues[]`.
 
@@ -81,36 +82,52 @@ band(t)  = total(t) >= 7 ? 'reassuring'
          :                 'low'
 ```
 
-Trend compares consecutive available timepoints (1 → 5 → 10 …):
+The bands follow the American Academy of Pediatrics and the American College of
+Obstetricians and Gynecologists, *The Apgar Score* (Committee Opinion 644,
+2015), which calls 4–6 "moderately abnormal". They describe the 5-minute score in
+term and late-preterm infants; this form uses them at every timepoint.
+
+**Missing signs.** A missing sign may be worth 0, 1 or 2. It is not 0.
+
+- `total` is `null` until all five signs are recorded.
+- `maxTotal` counts each missing sign as 2. When `maxTotal` is below 7, no answer
+  can make the total reassuring, so the band of `maxTotal` is given, shown as "at
+  most N of 10". Otherwise the band is withheld and shown as "Incomplete".
+- `lowestTotal` and `summaryBand` come from the lowest total or `maxTotal`. A
+  reassuring summary is withheld until every timepoint is complete.
+- The trend needs two complete totals.
+
+Trend compares the last two scored timepoints (1 → 5 → 10 …):
 
 ```
-trend = fewer than 2 scored timepoints            -> 'insufficient'
+trend = fewer than 2 scored, or either incomplete -> 'insufficient'
       | latest total > previous total             -> 'improving'
       | latest total < previous total             -> 'falling'
       | otherwise                                  -> 'static'
 ```
 
-- Each sign is an explicit 0/1/2 selection; a missing sign contributes 0 to that
-  timepoint's total and raises a data-completeness flag.
+- Each sign is an explicit 0/1/2 selection; a missing sign raises a
+  data-completeness flag that names it.
 - The 10-minute (and later) timepoint is expected — not optional — whenever the
   5-minute total is below 7.
 
 ## 5. Flagged issues (red flags)
 
-Emitted independently of the totals, each with a priority:
+Each has a priority. With signs missing, "total" below means `maxTotal`, so a
+flag is raised only when it is certain:
 
-- **Resuscitation required** (high) — any timepoint total ≤ 3: newborn severely
-  depressed; commence active resuscitation and obtain neonatal support.
+- **Resuscitation required** (high) — any timepoint total ≤ 3, or an absent
+  pulse or respiration at a timepoint that is not complete: commence active resuscitation and obtain neonatal support.
 - **Continue scoring** (high) — 5-minute total < 7: repeat scoring at 10 minutes
-  (and every 5 minutes thereafter) until the newborn stabilizes.
-- **Falling trend** (high) — a later total is lower than an earlier total: the
-  newborn is deteriorating; escalate.
+  and every 5 minutes thereafter, up to 20 minutes, while the total is below 7.
+- **Falling trend** (high) — a later complete total is lower than an earlier one;
+  the flag gives the largest fall. Escalate.
 - **Support and stimulation** (medium) — any timepoint total 4–6: provide
   support, stimulation, and oxygen as indicated; reassess.
 - **Missing 10-minute score** (medium) — 5-minute total < 7 but no 10-minute
   timepoint recorded: the required follow-up score is absent.
-- **Incomplete assessment** (low) — any of the five signs missing at a scored
-  timepoint: total may understate depression; complete the record.
+- **Incomplete assessment** (low) — any of the five signs missing at any
+  timepoint; the flag names them.
 
 ## 6. Inputs and outputs
 
@@ -125,9 +142,16 @@ fields default to `''`; unanswered numeric, date, and time fields default to
 {
   timepoints: Array<{
     timepointMinutes: number;
-    total: number;                                   // 0..10
-    band: 'reassuring' | 'moderately-low' | 'low';
+    total: number | null;                            // 0..10; null = incomplete
+    maxTotal: number;
+    band: 'reassuring' | 'moderately-low' | 'low' | ''; // '' = withheld
+    answeredCount: number;
+    missingSigns: string[];
+    scored: boolean;
   }>;
+  lowestTotal: number | null;
+  summaryBand: 'reassuring' | 'moderately-low' | 'low' | '';
+  complete: boolean;
   trend: 'improving' | 'static' | 'falling' | 'insufficient';
   firedSigns: FiredSign[];
   flaggedIssues: FlaggedIssue[];
@@ -189,4 +213,3 @@ the baseline.
 ```sh
 bin/test-form apgar-score
 ```
-</content>

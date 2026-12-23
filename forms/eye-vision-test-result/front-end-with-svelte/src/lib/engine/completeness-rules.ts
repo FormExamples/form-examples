@@ -79,3 +79,32 @@ export function gradeCompleteness(r: EyeVisionResult): {
   const reportCompletenessPercent = Math.round((presentCount / sections.length) * 100);
   return { reportCompletenessPercent, firedRules };
 }
+
+/**
+ * What a normal result rests on (spec section 3). History and comparison are not on the
+ * list: a report without them is less complete, but its result still stands.
+ */
+const conclusionItems: { label: string; recorded: (r: EyeVisionResult) => boolean }[] = [
+  {
+    label: 'measurements (visual acuity, intraocular pressure or visual fields)',
+    recorded: (r) =>
+      r.visualAcuityRight.trim() !== '' ||
+      r.visualAcuityLeft.trim() !== '' ||
+      r.intraocularPressureRightMmhg !== null ||
+      r.intraocularPressureLeftMmhg !== null ||
+      r.visualFieldResult !== ''
+  },
+  {
+    label: 'findings narrative',
+    recorded: (r) => r.findingsNarrative.trim() !== ''
+  },
+  {
+    label: 'impression',
+    recorded: (r) => r.impression.trim() !== ''
+  }
+];
+
+/** Labels of the items still to be recorded before the report can support a normal result. */
+export function missingForConclusion(r: EyeVisionResult): string[] {
+  return conclusionItems.filter((item) => !item.recorded(r)).map((item) => item.label);
+}

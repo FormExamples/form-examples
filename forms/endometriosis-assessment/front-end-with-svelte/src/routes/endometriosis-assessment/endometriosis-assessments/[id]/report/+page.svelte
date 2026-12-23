@@ -6,7 +6,7 @@
   import {
     asrmStageLabel,
     ehp30Label,
-    severityLabel,
+    severityDisplay,
     severityColor,
     bmiCategory,
     calculateAge
@@ -76,13 +76,14 @@
   <main class="mx-16 px-4 py-6">
     <!-- Overall severity banner -->
     <div class="mb-6 rounded-xl border-2 p-6 text-center {severityColor(result.overallSeverity)}">
-      <div class="text-3xl font-bold">{severityLabel(result.overallSeverity)} severity</div>
+      <div class="text-3xl font-bold">Severity: {severityDisplay(result)}</div>
       <div class="mt-2 flex flex-wrap justify-center gap-6 text-sm">
-        <span>{asrmStageLabel(result.asrmStage)}</span>
-        <span>ASRM points: {result.asrmPoints}</span>
-        {#if result.ehp30Score !== null}<span>
-            EHP-30: {result.ehp30Score} ({ehp30Label(result.ehp30Score)})
-          </span>{/if}
+        <span>ASRM stage at surgery: {asrmStageLabel(result.asrmStage)}</span>
+        <span>
+          EHP-30 mean: {result.ehp30Score === null
+            ? 'Incomplete'
+            : `${result.ehp30Score} (${ehp30Label(result.ehp30Score)})`}
+        </span>
       </div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}

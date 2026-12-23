@@ -1,5 +1,6 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { CardiologyResponse, GradingResult } from '#lib/engine/types.js';
+import { missingForConclusion } from '#lib/engine/completeness-rules.js';
 import {
   responseClassificationLabel,
   severityLabel,
@@ -24,6 +25,11 @@ export function buildPdfDocument(
         : result.responseClassification === 'cardiac-condition'
           ? '#d97706'
           : '#4b5563';
+
+  const incomplete =
+    missingForConclusion(data).length > 0
+      ? result.flags.find((f) => f.flagId === 'F-INCOMPLETE-RESPONSE-001')
+      : undefined;
 
   return {
     pageSize: 'A4',
@@ -67,6 +73,16 @@ export function buildPdfDocument(
         margin: [0, 0, 0, 16] as Margin
       },
 
+      ...(incomplete
+        ? [
+            {
+              text: `${incomplete.description} Any result shown is provisional ("at least").`,
+              bold: true,
+              margin: [0, 0, 0, 16] as Margin
+            }
+          ]
+        : []),
+
       // Four-axis interpretation grade
       sectionHeader('Interpretation grade (four axes)'),
       {
@@ -88,8 +104,8 @@ export function buildPdfDocument(
               field('D. Follow-up urgency', followUpUrgencyLabel(result.followUpUrgency))
             ],
             [
-              field('Target timeframe', result.targetTimeframe || 'N/A'),
-              field('Recommendation', result.recommendation || 'N/A')
+              field('Target timeframe', result.targetTimeframe || 'Incomplete'),
+              field('Recommendation', result.recommendation || 'Incomplete')
             ]
           ]
         },
@@ -97,7 +113,7 @@ export function buildPdfDocument(
         margin: [0, 0, 0, 8] as Margin
       },
       {
-        text: `Recommended action: ${result.recommendedAction || 'N/A'}`,
+        text: `Recommended action: ${result.recommendedAction || 'Incomplete'}`,
         margin: [0, 0, 0, 16] as Margin
       },
 

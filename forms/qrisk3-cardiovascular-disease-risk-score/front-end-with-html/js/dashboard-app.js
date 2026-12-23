@@ -6,7 +6,7 @@ import { sampleAssessments } from './data.js';
 // On boot we fetch the assessment list from the backend; on any failure (or
 // empty response) we fall back to sample data and show a small banner. The
 // rendered table is sortable (click any column header) and filterable (search
-// box + care-setting dropdown + risk-band dropdown + statin-flag dropdown).
+// box + care-setting dropdown + input-status dropdown).
 
 // ----------------------------------------------------------------------
 // State
@@ -18,8 +18,7 @@ let assessments = [];
 const filters = {
   search: '',
   setting: '',  // '' | 'general-practice' | 'pharmacy' | 'nhs-health-check' | 'other'
-  band: '',     // '' | 'low' | 'raised' | 'high'
-  statin: ''    // '' | 'yes' | 'no'
+  status: ''    // '' | 'complete' | 'incomplete' | 'not-eligible'
 };
 
 // Default sort: patient name ascending, matching the SvelteKit dashboard.
@@ -34,18 +33,9 @@ const columns = [
   { key: 'patientIdentifier',  label: 'Patient ID' },
   { key: 'patientName',        label: 'Patient Name' },
   { key: 'careSetting',        label: 'Setting' },
-  { key: 'tenYearRiskPercent', label: '10-yr Risk' },
-  { key: 'riskBand',           label: 'Risk Band' },
-  { key: 'statinFlag',         label: 'Statin' }
+  { key: 'inputStatus',        label: 'Input Status' },
+  { key: 'flagCount',          label: 'Flags' }
 ];
-
-// Rank used when sorting the riskBand column so 'low' < 'raised' < 'high'
-// regardless of locale.
-const bandRank = {
-  'low': 0,
-  'raised': 1,
-  'high': 2
-};
 
 const settingLabels = {
   'general-practice': 'General practice',
@@ -54,10 +44,10 @@ const settingLabels = {
   'other': 'Other'
 };
 
-const bandLabels = {
-  'low': 'Low',
-  'raised': 'Raised',
-  'high': 'High'
+const statusLabels = {
+  'complete': 'Inputs complete',
+  'incomplete': 'Incomplete',
+  'not-eligible': 'QRISK3 not valid'
 };
 
 // ----------------------------------------------------------------------
@@ -74,33 +64,25 @@ function esc(s) {
     .replace(/'/g, '&#39;');
 }
 
-function bandClass(band) {
-  switch (band) {
-    case 'high': return 'risk-critical';
-    case 'raised': return 'risk-high';
-    case 'low': return 'risk-low';
-    default: return '';
-  }
+function statusClass(status) {
+  if (status === 'not-eligible') return 'risk-critical';
+  return status === 'complete' ? '' : 'risk-high';
 }
 
-function bandLabel(band) {
-  return bandLabels[band] || 'N/A';
+/** A row without a status, as an older back end sends, is not known to be complete. */
+function statusLabel(status) {
+  return statusLabels[status] || 'Incomplete';
 }
 
 function settingLabel(setting) {
   return settingLabels[setting] || setting || 'N/A';
 }
 
-function riskLabel(risk) {
-  return (risk === null || risk === undefined) ? 'N/A' : `${risk}%`;
-}
-
 function hasActiveFilters() {
   return (
     filters.search !== '' ||
     filters.setting !== '' ||
-    filters.band !== '' ||
-    filters.statin !== ''
+    filters.status !== ''
   );
 }
 
@@ -121,42 +103,21 @@ function matchesFilters(row) {
     if (!matches) return false;
   }
   if (filters.setting && row.careSetting !== filters.setting) return false;
-  if (filters.band && row.riskBand !== filters.band) return false;
-  if (filters.statin === 'yes' && !row.statinFlag) return false;
-  if (filters.statin === 'no' && row.statinFlag) return false;
+  if (filters.status && row.inputStatus !== filters.status) return false;
   return true;
 }
 
 /**
- * Compare two rows for the active sort column. The risk-band column uses its
- * rank table; the nullable risk percentage sorts nulls last; the statin boolean
- * sorts false<true; everything else uses a locale-aware string compare.
+ * Compare two rows for the active sort column. The flag count is numeric;
+ * everything else uses a locale-aware string compare.
  */
 function compareRows(a, b) {
   const key = sortState.key;
   const dir = sortState.direction === 'asc' ? 1 : -1;
-  let av = a[key];
-  let bv = b[key];
+  const av = a[key];
+  const bv = b[key];
 
-  if (key === 'riskBand') {
-    av = bandRank[av] ?? -1;
-    bv = bandRank[bv] ?? -1;
-    return (av - bv) * dir;
-  }
-
-  if (key === 'tenYearRiskPercent') {
-    // Sort nulls last in both directions so scored rows cluster at the top.
-    const aNull = av === null || av === undefined;
-    const bNull = bv === null || bv === undefined;
-    if (aNull && bNull) return 0;
-    if (aNull) return 1;
-    if (bNull) return -1;
-    return (av - bv) * dir;
-  }
-
-  if (key === 'statinFlag') {
-    return ((av === bv) ? 0 : (av ? 1 : -1)) * dir;
-  }
+  if (key === 'flagCount') return (av - bv) * dir;
 
   // Default: string compare (patientIdentifier, patientName, careSetting)
   return String(av).localeCompare(String(bv)) * dir;
@@ -222,25 +183,16 @@ function renderTableBody() {
 
   for (const row of rows) {
     const tr = document.createElement('tr');
-    if (row.riskBand === 'high') {
+    if (row.inputStatus === 'not-eligible') {
       tr.classList.add('row-critical');
     }
-
-    const riskClassName = row.tenYearRiskPercent === null
-      ? 'class-cell class-cell-na'
-      : 'class-cell';
 
     tr.innerHTML = `
       <td>${esc(row.patientIdentifier)}</td>
       <td>${esc(row.patientName)}</td>
       <td>${esc(settingLabel(row.careSetting))}</td>
-      <td><span class="${riskClassName}">${esc(riskLabel(row.tenYearRiskPercent))}</span></td>
-      <td><span class="risk-badge ${bandClass(row.riskBand)}">${esc(bandLabel(row.riskBand))}</span></td>
-      <td>
-        <span class="flag-badge ${row.statinFlag ? 'flag-yes' : 'flag-no'}">
-          ${row.statinFlag ? 'Yes' : 'No'}
-        </span>
-      </td>
+      <td><span class="risk-badge ${statusClass(row.inputStatus)}">${esc(statusLabel(row.inputStatus))}</span></td>
+      <td>${esc(row.flagCount)}</td>
     `;
     body.appendChild(tr);
   }
@@ -297,8 +249,7 @@ function onSortClick(key) {
 function bindFilterInputs() {
   const search = document.getElementById('filter-search');
   const setting = document.getElementById('filter-setting');
-  const band = document.getElementById('filter-band');
-  const statin = document.getElementById('filter-statin');
+  const status = document.getElementById('filter-status');
   const clearBtn = document.getElementById('filter-clear-btn');
 
   if (search) {
@@ -313,15 +264,9 @@ function bindFilterInputs() {
       renderAll();
     });
   }
-  if (band) {
-    band.addEventListener('change', () => {
-      filters.band = band.value;
-      renderAll();
-    });
-  }
-  if (statin) {
-    statin.addEventListener('change', () => {
-      filters.statin = statin.value;
+  if (status) {
+    status.addEventListener('change', () => {
+      filters.status = status.value;
       renderAll();
     });
   }
@@ -329,12 +274,10 @@ function bindFilterInputs() {
     clearBtn.addEventListener('click', () => {
       filters.search = '';
       filters.setting = '';
-      filters.band = '';
-      filters.statin = '';
+      filters.status = '';
       if (search) search.value = '';
       if (setting) setting.value = '';
-      if (band) band.value = '';
-      if (statin) statin.value = '';
+      if (status) status.value = '';
       renderAll();
     });
   }

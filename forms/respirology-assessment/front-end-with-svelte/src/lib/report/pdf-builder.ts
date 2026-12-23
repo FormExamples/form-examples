@@ -30,7 +30,7 @@ export function buildPdfDocument(
     content: [
       // Title & MRC Grade
       {
-        text: `MRC Dyspnoea Grade: ${result.mrcGrade}`,
+        text: `MRC Dyspnoea Grade: ${result.mrcGrade ?? 'Incomplete'}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',

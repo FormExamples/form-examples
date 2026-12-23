@@ -1,4 +1,4 @@
-<!ELEMENT mammography_test_request (id,created_at,updated_at,deleted_at,patient_id,clinician_id,status,site_name,setting,referral_date,requested_by_date,exam_type,primary_indication,clinical_question,relevant_history,laterality,symptom_lump,symptom_pain,symptom_nipple_discharge,symptom_skin_change,symptom_nipple_inversion,previous_mammogram,previous_mammogram_date,family_history_breast_cancer,breast_implants,pregnancy_or_lactating,hormone_replacement_therapy,urgency,supervising_consultant,requester_contact,notes)>
+<!ELEMENT mammography_test_request (id,created_at,updated_at,deleted_at,patient_id,clinician_id,status,site_name,setting,referral_date,requested_by_date,exam_type,primary_indication,clinical_question,relevant_history,laterality,symptom_lump,symptom_pain,symptom_nipple_discharge,symptom_skin_change,symptom_nipple_inversion,previous_mammogram,previous_mammogram_date,family_history_breast_cancer,breast_implants,pregnancy_or_lactating,hormone_replacement_therapy,screen_complete,urgency,supervising_consultant,requester_contact,notes)>
 <!ATTLIST mammography_test_request xmlns CDATA #FIXED "https://formexamples.github.io/mammography-test-request/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
@@ -27,6 +27,7 @@
 <!ELEMENT breast_implants (#PCDATA)>
 <!ELEMENT pregnancy_or_lactating (#PCDATA)>
 <!ELEMENT hormone_replacement_therapy (#PCDATA)>
+<!ELEMENT screen_complete (#PCDATA)>
 <!ELEMENT urgency (#PCDATA)>
 <!ELEMENT supervising_consultant (#PCDATA)>
 <!ELEMENT requester_contact (#PCDATA)>

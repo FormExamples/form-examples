@@ -74,24 +74,38 @@ Band assignment:
 - `totalScore === 0` → `unlikely` ("delirium or severe cognitive impairment
   unlikely; still possible if item 4 information incomplete").
 
-The engine is pure: no I/O, no side effects, deterministic. Unanswered items are
-treated as unscored; the report indicates incompleteness rather than assuming 0.
+The engine is pure: no I/O, no side effects, deterministic.
+
+**Unanswered items**, per
+[`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md). An
+unanswered item scores `null`, not 0, and `totalScore` is then `null`.
+`minimumScore` is the sum of the answered items and gives the band:
+
+- `minimumScore >= 4` → `possibleDelirium`, final whatever else is blank;
+- 1–3 → `possibleCognitiveImpairment`, `provisional` ("At least") when the blank
+  items could still bring the total to 4;
+- 0 with a blank item → `''`, shown as "Incomplete".
+
+**Published exceptions.** "Untestable" is an answer: AMT4 and attention then score 2
+each, so a patient too drowsy to try reaches 4 on those two items alone. When the
+history for item 4 is not available the guide says to score 0 for now and record
+that it is incomplete: answer "no" with source "none".
 
 ## 5. Flagged issues
 
 Computed independently of the band, each with `priority` (high / medium / low):
 
-- **possibleDelirium** (high) — `totalScore >= 4`; full delirium work-up and
+- **possibleDelirium** (high) — `minimumScore >= 4`; full delirium work-up and
   precipitant search.
 - **abnormalAlertness** (high) — `alertness === 'abnormal'`; urgent clinical
   review regardless of total.
 - **acuteChangePresent** (high) — `acuteChange === 'yes'`; strong delirium
   pointer.
-- **possibleCognitiveImpairment** (medium) — `totalScore` in 1–3; further
+- **possibleCognitiveImpairment** (medium) — `minimumScore` in 1–3; further
   cognitive assessment and collateral history.
-- **incompleteAcuteChange** (medium) — `acuteChange === ''` or
-  `acuteChangeSource === 'none'` with `totalScore === 0`; score of 0 does not
-  exclude delirium.
+- **incompleteAcuteChange** (medium) — `acuteChange === ''` below 4 points, or
+  `acuteChangeSource` blank or `'none'` with 0 points; delirium is not excluded.
+- **incompleteAssessment** (medium) — item 1, 2 or 3 unanswered; names each one.
 
 ## 6. Inputs and outputs
 
@@ -103,12 +117,14 @@ date, and time fields default to `null`.
 
 ```ts
 scoreFourAT(data: FourATAssessment): {
-  item1Score: 0 | 4;
-  item2Score: 0 | 1 | 2;
-  item3Score: 0 | 1 | 2;
-  item4Score: 0 | 4;
-  totalScore: number; // 0..12
-  interpretationBand: 'unlikely' | 'possibleCognitiveImpairment' | 'possibleDelirium';
+  item1Score: 0 | 4 | null;
+  item2Score: 0 | 1 | 2 | null;
+  item3Score: 0 | 1 | 2 | null;
+  item4Score: 0 | 4 | null;
+  totalScore: number | null; // 0..12
+  minimumScore: number;      // points from the answered items
+  interpretationBand: 'unlikely' | 'possibleCognitiveImpairment' | 'possibleDelirium' | '';
+  provisional: boolean;
   firedRules: FiredRule[];
   flaggedIssues: FlaggedIssue[];
 }
@@ -154,6 +170,8 @@ AI as a Medical Device.
 ## 10. References
 
 - [`index.md`](../index.md) — form description and scoring details
+- 4AT, [Guide to using the 4AT](https://www.the4at.com/4atguide) — item points,
+  bands, untestable patients, and missing item 4 history
 - [`AGENTS.md`](../AGENTS.md) — agent instructions
 - [`plan.md`](../plan.md) — implementation roadmap
 - [`tasks.md`](../tasks.md) — task tracking

@@ -22,8 +22,8 @@
  * @property {string} id           - UUID of the assessment record
  * @property {string} nhsNumber    - NHS number, formatted "NNN NNN NNNN"
  * @property {string} patientName  - "Surname, Given" display name
- * @property {number} rebaScore    - REBA total score, 1-15
- * @property {RiskLevel} riskLevel - REBA risk band
+ * @property {number | null} rebaScore - REBA total score, 1-15; null while incomplete
+ * @property {RiskLevel} riskLevel - REBA risk band; '' while incomplete
  * @property {string} occupation   - Patient's job title / role
  * @property {number} painSeverity - 0-10 numeric rating scale
  * @property {string} keyFinding   - One-line clinician-facing summary

@@ -6,12 +6,27 @@
 // central neurological signs), high handicap scores, fall risk, and
 // findings that warrant ENT or neurology referral.
 //
-// Priority levels: urgent > high > medium > low.
+// Priority levels: critical > high > medium > low.
+
+/** The scored answers still missing, in words. */
+function missingAnswers(data, result) {
+  const missing = [];
+  for (const side of ['right', 'left']) {
+    const { hz500, hz1000, hz2000, hz4000 } = data.pureToneAudiometry[`${side}Ear`].airConduction;
+    const count = [hz500, hz1000, hz2000, hz4000].filter((v) => v === null).length;
+    if (count > 0) missing.push(`${count} of 4 air-conduction thresholds, ${side} ear`);
+  }
+  const items = result.dhiFiredItems.length;
+  if (result.dhiAnsweredCount < items) {
+    missing.push(`${items - result.dhiAnsweredCount} of ${items} DHI items`);
+  }
+  return missing;
+}
 
 /**
  * @param {object} data    AssessmentData
  * @param {object} result  GradingResult from `grade(data)`
- * @returns {{id:string, category:string, message:string, priority:'urgent'|'high'|'medium'|'low'}[]}
+ * @returns {{id:string, category:string, message:string, priority:'critical'|'high'|'medium'|'low'}[]}
  */
 function detectAdditionalFlags(data, result) {
   const flags = [];
@@ -25,7 +40,7 @@ function detectAdditionalFlags(data, result) {
       id: 'FLAG-RED-001',
       category: 'Red Flag',
       message: 'Sudden hearing loss reported - possible sudden sensorineural hearing loss; same-day ENT review and consider corticosteroids.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -34,7 +49,7 @@ function detectAdditionalFlags(data, result) {
       id: 'FLAG-RED-002',
       category: 'Red Flag',
       message: 'Associated neurological symptoms (weakness, diplopia, dysarthria, etc.) - urgent neurology evaluation.',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -48,7 +63,7 @@ function detectAdditionalFlags(data, result) {
       id: 'FLAG-RED-003',
       category: 'Red Flag',
       message: 'Acute vertigo with normal HIT and nystagmus - consider central cause (HINTS: refer for neurology / posterior circulation imaging).',
-      priority: 'urgent'
+      priority: 'critical'
     });
   }
 
@@ -180,18 +195,19 @@ function detectAdditionalFlags(data, result) {
   }
 
   // ─── DHI severity ────────────────────────────────────────────────
+  const dhiScore = `${result.dhiTotal === null ? 'at least ' : ''}${result.dhiMinimumTotal}`;
   if (result.dhiHandicapLevel === 'severe') {
     flags.push({
       id: 'FLAG-DHI-001',
       category: 'DHI',
-      message: `DHI ${result.dhiTotal}/100 - severe perceived handicap; vestibular rehabilitation strongly indicated.`,
+      message: `DHI ${dhiScore}/100 - severe perceived handicap; vestibular rehabilitation strongly indicated.`,
       priority: 'high'
     });
   } else if (result.dhiHandicapLevel === 'moderate') {
     flags.push({
       id: 'FLAG-DHI-002',
       category: 'DHI',
-      message: `DHI ${result.dhiTotal}/100 - moderate perceived handicap; consider vestibular rehabilitation.`,
+      message: `DHI ${dhiScore}/100 - moderate perceived handicap; consider vestibular rehabilitation.`,
       priority: 'medium'
     });
   }
@@ -241,8 +257,19 @@ function detectAdditionalFlags(data, result) {
     });
   }
 
-  // Sort: urgent > high > medium > low
-  const priorityOrder = { urgent: 0, high: 1, medium: 2, low: 3 };
+  // ─── Completeness ────────────────────────────────────────────────
+  const missing = missingAnswers(data, result);
+  if (missing.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Completeness',
+      message: `Assessment incomplete - not answered: ${missing.join('; ')}.`,
+      priority: 'low'
+    });
+  }
+
+  // Sort: critical > high > medium > low
+  const priorityOrder = { critical: 0, high: 1, medium: 2, low: 3 };
   flags.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
 
   return flags;

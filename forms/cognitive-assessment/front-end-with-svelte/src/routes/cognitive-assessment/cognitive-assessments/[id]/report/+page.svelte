@@ -4,7 +4,9 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import {
-    mmseScoreColor,
+    mmseCategoryColor,
+    mmseCategoryText,
+    mmseScoreText,
     calculateAge,
     educationLabel,
     adlLabel,
@@ -74,9 +76,14 @@
 
   <main class="mx-16 px-4 py-6">
     <!-- MMSE Score Banner -->
-    <div class="mb-6 rounded-xl border-2 p-6 text-center {mmseScoreColor(result.mmseScore)}">
-      <div class="text-3xl font-bold">MMSE {result.mmseScore}/30</div>
-      <div class="mt-1 text-lg">{result.mmseCategory}</div>
+    <div
+      class="mb-6 rounded-xl border-2 p-6 text-center {mmseCategoryColor(result.mmseCategoryLabel)}"
+    >
+      <div class="text-3xl font-bold">MMSE: {mmseScoreText(result)}</div>
+      <div class="mt-1 text-lg">
+        {mmseCategoryText(result.mmseCategoryLabel, result.provisional)}
+      </div>
+      <div class="mt-1 text-sm">Based on {result.answeredCount} of 30 items answered.</div>
       <div class="mt-2 text-sm opacity-75">
         Generated {new Date(result.timestamp).toLocaleString()}
       </div>

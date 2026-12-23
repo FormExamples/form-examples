@@ -62,14 +62,20 @@ Optional add-ons for total CVD risk (Khan 2024 Table 4):
 - 10-year risk of heart failure (subset).
 - 30-year analogues of all three.
 
-## Risk bands (10-year total CVD)
+## Risk bands
 
-Khan 2024 / 2023 AHA scientific statement:
+PREVENT does not define risk bands. This form keeps the four bands of the 2019
+ACC/AHA primary prevention guideline (Arnett 2019) and applies them to 10-year
+total CVD risk:
 
 - Low: < 5 %
 - Borderline: 5 – < 7.5 %
 - Intermediate: 7.5 – < 20 %
 - High: ≥ 20 %
+
+The guideline set these for 10-year **ASCVD** risk from the Pooled Cohort
+Equations, not for total CVD risk from PREVENT. Newer guidance built on PREVENT
+uses other cut-points, on PREVENT ASCVD risk. The report says so beside the band.
 
 ## Calculator
 
@@ -78,13 +84,54 @@ Khan 2024 / 2023 AHA scientific statement:
 - MDCalc PREVENT calculator:
   <https://www.mdcalc.com/calc/10491/predicting-risk-cardiovascular-disease-events-prevent>
 
-## Coefficients
+## Equations used in this form
 
-Sex-stratified Cox-proportional-hazards coefficients are published in
-Khan 2024 Supplemental Tables S6–S11. Implementations must replicate the
-exact transformations (age centring, log-transform of eGFR, etc.) used in
-the paper. Refer to the AHA PREVENT calculator source rather than
-hand-typing coefficients.
+The form calculates the **base** model for total CVD, ASCVD and heart failure at 10
+and 30 years. It does not calculate the models that add HbA1c, UACR or the social
+deprivation index: selecting the full model raises `FLAG-MODEL-001`.
+
+Risk is logistic: `risk = 1 / (1 + exp(-L))`, where L is the constant plus the sum of
+each coefficient times its term.
+
+| Term | Value |
+| --- | --- |
+| Age | (age − 55) / 10 |
+| Age squared | the age term squared, 30-year models only |
+| Non-HDL cholesterol | (total − HDL) in mmol/L − 3.5 |
+| HDL cholesterol | (HDL in mmol/L − 1.3) / 0.3 |
+| Systolic below 110 | (min(SBP, 110) − 110) / 20 |
+| Systolic 110 and above | (max(SBP, 110) − 130) / 20 |
+| BMI below 30 | (min(BMI, 30) − 25) / 5, heart failure only |
+| BMI 30 and above | (max(BMI, 30) − 30) / 5, heart failure only |
+| eGFR below 60 | (min(eGFR, 60) − 60) / −15 |
+| eGFR 60 and above | (max(eGFR, 60) − 90) / −15 |
+| Diabetes, current smoker, blood pressure treatment, statin | 1 for yes, 0 for no |
+| Interactions | treatment × systolic 110 and above; statin × non-HDL; age × each of non-HDL, HDL, systolic 110 and above, diabetes, smoker, BMI 30 and above, eGFR below 60 |
+
+mg/dL × 0.02586 = mmol/L.
+
+The coefficients are in `front-end-with-html/js/prevent-equations.js` and
+`front-end-with-svelte/src/lib/engine/prevent-equations.ts`. They are those of the
+supplement to Khan 2024, checked against the transcription in the PooledCohort R
+package (<https://github.com/bcjaeger/PooledCohort>, `data-raw/coefs_prevent.xlsx`).
+
+### Reference case
+
+From the preventr R package (Mayer M, <https://martingmayer.com/preventr/>): woman, 50,
+SBP 160 on treatment, total cholesterol 200 mg/dL, HDL 45 mg/dL, no statin, diabetes,
+non-smoker, eGFR 90, BMI 35.
+
+| Outcome | 10 years | 30 years |
+| --- | --- | --- |
+| Total CVD | 14.7 % | 53.0 % |
+| ASCVD | 9.2 % | 35.4 % |
+| Heart failure | 8.1 % | 39.0 % |
+
+### Limits
+
+There is no result outside these limits, or with known CVD: age 30–79, total
+cholesterol 130–320 mg/dL, HDL 20–100 mg/dL, SBP 90–200 mmHg, eGFR 15–140. Heart
+failure also needs a BMI from 18.5 to below 40. 30-year risk is given for ages 30–59.
 
 ## Differences from PCE 2013
 
@@ -97,6 +144,9 @@ hand-typing coefficients.
 
 ## References
 
+- Arnett DK et al. *2019 ACC/AHA Guideline on the Primary Prevention of
+  Cardiovascular Disease.* Circulation 2019;140(11):e596-e646.
+  DOI: 10.1161/CIR.0000000000000678.
 - Khan SS et al. *Development and validation of the American Heart
   Association's PREVENT equations.* Circulation 2024;149(6):430-449.
   DOI: 10.1161/CIRCULATIONAHA.123.067626.

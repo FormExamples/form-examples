@@ -340,10 +340,9 @@ COMMENT ON COLUMN grace_score_for_acute_coronary_syndrome.grace_score_for_acute_
 -- ========================================================================
 
 -- Computed GRACE grading result. Stores the weighted point total, the
--- in-hospital and 6-month mortality risk bands, the overall risk
--- category (worse of the two, max-band rule), and the derived
--- invasive-strategy recommendation.
-
+-- in-hospital mortality risk band, the overall risk category (the same
+-- band), and the derived invasive-strategy recommendation. The six-month
+-- band is always empty.
 CREATE TABLE grace_score_for_acute_coronary_syndrome.grace_score_for_acute_coronary_syndrome_grade (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
@@ -387,9 +386,9 @@ COMMENT ON COLUMN grace_score_for_acute_coronary_syndrome.grace_score_for_acute_
 COMMENT ON COLUMN grace_score_for_acute_coronary_syndrome.grace_score_for_acute_coronary_syndrome_grade.in_hospital_risk_band IS
     'In-hospital mortality band: low (<=108), intermediate (109-140), or high (>140).';
 COMMENT ON COLUMN grace_score_for_acute_coronary_syndrome.grace_score_for_acute_coronary_syndrome_grade.six_month_risk_band IS
-    'Six-month mortality band: low (<=88), intermediate (89-118), or high (>118).';
+    'Always empty: the engine gives no six-month band, because its limits (88 and 118) belong to the separate GRACE discharge-to-six-months model.';
 COMMENT ON COLUMN grace_score_for_acute_coronary_syndrome.grace_score_for_acute_coronary_syndrome_grade.overall_band IS
-    'Overall risk category: the worse of the in-hospital and six-month bands (max-band rule).';
+    'Overall risk category, the same as the in-hospital band: low, intermediate, or high. Empty while an answer it needs is missing.';
 COMMENT ON COLUMN grace_score_for_acute_coronary_syndrome.grace_score_for_acute_coronary_syndrome_grade.invasive_strategy IS
     'Derived invasive-strategy recommendation keyed on the overall risk category (e.g. early angiography within 24 h for high risk).';
 COMMENT ON COLUMN grace_score_for_acute_coronary_syndrome.grace_score_for_acute_coronary_syndrome_grade.graded_at IS
@@ -418,8 +417,8 @@ CREATE TABLE grace_score_for_acute_coronary_syndrome.grace_score_for_acute_coron
         REFERENCES grace_score_for_acute_coronary_syndrome.grace_score_for_acute_coronary_syndrome_grade(id) ON DELETE CASCADE,
 
     rule_id VARCHAR(40) NOT NULL,
-    variable VARCHAR(20) NOT NULL
-        CHECK (variable IN ('age', 'heart-rate', 'systolic-bp', 'creatinine', 'killip', 'cardiac-arrest', 'st-deviation', 'cardiac-enzymes', 'band')),
+    variable VARCHAR(30) NOT NULL
+        CHECK (variable IN ('age', 'heart-rate', 'systolic-blood-pressure', 'creatinine', 'killip', 'cardiac-arrest', 'st-deviation', 'elevated-enzymes', 'band')),
     points INT,
     category VARCHAR(50) NOT NULL DEFAULT '',
     description VARCHAR(500) NOT NULL DEFAULT ''
@@ -448,7 +447,7 @@ COMMENT ON COLUMN grace_score_for_acute_coronary_syndrome.grace_score_for_acute_
 COMMENT ON COLUMN grace_score_for_acute_coronary_syndrome.grace_score_for_acute_coronary_syndrome_grade_rule.rule_id IS
     'Stable rule identifier (e.g. R-AGE-BAND-04).';
 COMMENT ON COLUMN grace_score_for_acute_coronary_syndrome.grace_score_for_acute_coronary_syndrome_grade_rule.variable IS
-    'GRACE variable the contributor belongs to: age, heart-rate, systolic-bp, creatinine, killip, cardiac-arrest, st-deviation, cardiac-enzymes, or band.';
+    'GRACE variable the contributor belongs to: age, heart-rate, systolic-blood-pressure, creatinine, killip, cardiac-arrest, st-deviation, elevated-enzymes, or band.';
 COMMENT ON COLUMN grace_score_for_acute_coronary_syndrome.grace_score_for_acute_coronary_syndrome_grade_rule.points IS
     'Weighted points contributed by this variable to the GRACE total.';
 COMMENT ON COLUMN grace_score_for_acute_coronary_syndrome.grace_score_for_acute_coronary_syndrome_grade_rule.category IS

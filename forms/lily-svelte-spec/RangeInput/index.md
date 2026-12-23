@@ -17,10 +17,6 @@ A headless slider using the native `<input type="range">` element. Supports `min
 - Supports `disabled` and any additional HTML attributes.
 - Provides keyboard support natively: Left/Right/Up/Down arrows, Home, End, Page Up, Page Down.
 
-If you narrow the range, the browser moves the thumb inside the new limits and `bind:value` follows it. The current limits also apply on reset.
-
-A form reset restores the initial `value` and updates `bind:value`. Supply `defaultValue` to choose a different reset value. Cancelling the reset preserves edits.
-
 ## When to use it
 
 - Volume, brightness, zoom, and other continuous numeric controls.
@@ -45,7 +41,7 @@ import RangeInput from './RangeInput.svelte';
 ## Props
 
 - `class` (`className`): string, default `""`. CSS class appended to `range-input`.
-- `label`: string, optional with a visible label or `aria-labelledby`. Accessible name via `aria-label`.
+- `label`: string, required. Accessible name via `aria-label`.
 - `value`: number, default `50`. Bindable with `bind:value`.
 - `min`: number, default `0`.
 - `max`: number, default `100`.

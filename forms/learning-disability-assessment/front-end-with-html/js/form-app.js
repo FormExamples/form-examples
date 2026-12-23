@@ -1,5 +1,5 @@
 import { detectAdditionalFlags } from './flagged-issues.js';
-import { calculateLD, severityClass, severityDescription, severityLabel } from './ld-grader.js';
+import { adaptiveScoreDisplay, calculateLD, severityClass, severityDescription, severityDisplay } from './ld-grader.js';
 import { bmiCategory, calculateBMI, emptyAssessment } from './types.js';
 
 // Learning Disability Assessment - patient wizard (vanilla JS, no build).
@@ -1202,7 +1202,7 @@ function renderErrorSummary(errors) {
 
 function priorityClass(priority) {
   switch (priority) {
-    case 'urgent': return 'flag-urgent';
+    case 'critical': return 'flag-critical';
     case 'high': return 'flag-high';
     case 'medium': return 'flag-medium';
     case 'low': return 'flag-low';
@@ -1226,7 +1226,7 @@ function renderReport() {
   if (!out) return;
 
   const {
-    adaptiveScore, severityCategory, answeredCount,
+    severityCategory, answeredCount,
     firedRules, additionalFlags, timestamp
   } = lastResult;
 
@@ -1278,8 +1278,8 @@ function renderReport() {
 
       <h3>Severity Classification</h3>
       <p class="severity-summary">
-        <span class="severity-badge ${severityClass(severityCategory)}">${esc(severityLabel(severityCategory))}</span>
-        <span class="severity-score">Mean adaptive support: <strong>${adaptiveScore.toFixed(2)}</strong> / 3</span>
+        <span class="severity-badge ${severityClass(severityCategory)}">${esc(severityDisplay(lastResult))}</span>
+        <span class="severity-score">Mean adaptive support: <strong>${esc(adaptiveScoreDisplay(lastResult))}</strong></span>
       </p>
       <p class="muted">${esc(severityDescription(severityCategory))}</p>
       <p class="muted">Based on ${answeredCount} of 10 adaptive-functioning items answered.</p>
@@ -1304,13 +1304,9 @@ function submitForm() {
   const errs = validateForm();
   if (errs.length > 0) return;
   recomputeDerived();
-  const { adaptiveScore, severityCategory, answeredCount, firedRules } = calculateLD(state);
   const additionalFlags = detectAdditionalFlags(state);
   lastResult = {
-    adaptiveScore,
-    severityCategory,
-    answeredCount,
-    firedRules,
+    ...calculateLD(state),
     additionalFlags,
     timestamp: new Date().toISOString()
   };

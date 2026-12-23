@@ -92,25 +92,34 @@ A single logical assessment record. Fields default to `''` (text/enum) or `null`
 
 ## 4. Classification algorithm
 
-Pure function, no I/O.
+Pure function, no I/O. An incomplete screen follows
+[`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md).
 
 ```
-ideationLevel = highest N in 1..5 whose ideation item == 'yes', else 0
+unanswered = the inputs below that are blank
+
+ideationLevel = highest N in 1..5 whose ideation item == 'yes';
+                else null if an ideation item is unanswered, else 0
 
 suicidalBehaviourPresent =
     behaviourActualAttempt == 'yes'
  || behaviourInterruptedAttempt == 'yes'
  || behaviourAbortedAttempt == 'yes'
  || behaviourPreparatoryActs == 'yes'
+                   (null if none is 'yes' and one is unanswered)
 
 recentBehaviour  = suicidalBehaviourPresent && behaviourRecency == 'within-3-months'
+                   (null if behaviour is present and its recency is unanswered)
 highLethality    = (actualLethality != null && actualLethality >= 3)
                  || (potentialLethality != null && potentialLethality == 2)
 
 riskTier =
     HIGH      if ideationLevel >= 4 || recentBehaviour || highLethality
     MODERATE  else if ideationLevel == 3 || suicidalBehaviourPresent
+    ''        else if unanswered is not empty   // withheld, shown as "Incomplete"
     LOW       otherwise            // ideationLevel 1–2 with no behaviour, or none
+
+provisional = riskTier == MODERATE and an unanswered input could make it HIGH
 ```
 
 - Non-suicidal self-injury (`behaviourNonSuicidalSelfInjury`) does **not**
@@ -118,8 +127,15 @@ riskTier =
 - `ideationLevel` is the maximum affirmative item, so a "yes" at level 4 sets the
   level to 4 even if level 3 is "no" (items are asked in ascending order but each
   is recorded independently).
-- Missing ideation items are treated as "no" for levelling but raise a
-  data-completeness flag when the assessment is otherwise sparse.
+- **Inputs the tier needs:** Q1 and Q2; Q3, Q4 and Q5 unless Q2 is "no"; the four
+  suicidal-behaviour items; recency when any of them is "yes"; and, for an actual
+  attempt in the full version, lethality (potential lethality when actual is 0).
+  A blank is never read as "no".
+- **Published exception.** The Columbia screener says "If NO to 2, go directly to
+  question 6", so blank Q3–Q5 are then not missing.
+- The tiers match the published triage points: Q4, Q5 or behaviour within 3 months
+  is High; Q3 or older behaviour is Moderate; Q1 or Q2 alone is Low. High lethality
+  as a High trigger is this form's own addition.
 
 ## 5. Flagged issues (red flags)
 
@@ -139,8 +155,8 @@ Emitted independently of the tier, each with a priority:
   within the past 3 months.
 - **Non-suicidal self-injury** (medium) — `behaviourNonSuicidalSelfInjury ==
   'yes'`: recorded separately from suicidal behaviour.
-- **Incomplete assessment** (low) — required ideation or behaviour fields
-  missing: the tier may understate risk; re-assess.
+- **Incomplete assessment** (medium) — an input the tier needs is unanswered: names
+  each one; ask now, before the person leaves.
 
 ## 6. Inputs and outputs
 
@@ -152,10 +168,12 @@ and time fields default to `null`.
 
 ```ts
 {
-  ideationLevel: 0 | 1 | 2 | 3 | 4 | 5;
-  suicidalBehaviourPresent: boolean;
-  recentBehaviour: boolean;
-  riskTier: 'low' | 'moderate' | 'high';
+  ideationLevel: 0 | 1 | 2 | 3 | 4 | 5 | null;    // null = not known
+  suicidalBehaviourPresent: boolean | null;
+  recentBehaviour: boolean | null;
+  highLethality: boolean;
+  riskTier: 'low' | 'moderate' | 'high' | '';     // '' = withheld
+  provisional: boolean;
   firedCriteria: FiredCriterion[];
   flaggedIssues: FlaggedIssue[];
   managementRecommendation: string;
@@ -206,6 +224,9 @@ the baseline.
 ## 10. References
 
 - [`index.md`](../index.md) — form description and scoring details
+- Columbia Lighthouse Project, [C-SSRS Screener with triage points](https://cssrs.columbia.edu/wp-content/uploads/C-SSRS-Screener-with-triage-points-2026.pdf)
+  and [the emergency-department version](https://cssrs.columbia.edu/wp-content/uploads/C-SSRS-Screener-with-Triage-Points-for-ED-2026.pdf)
+  (skip rule and triage by item)
 - [`AGENTS.md`](../AGENTS.md) — agent instructions
 - [`plan.md`](../plan.md) — implementation roadmap
 - [`tasks.md`](../tasks.md) — task tracking

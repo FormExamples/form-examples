@@ -5,11 +5,11 @@
   "flagsArgs": [
     "state"
   ],
-  "note": "Realistic filled-in states in the DMFT scoring engine's shape. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`. Flags: this is a split engine, so the detector is pinned as expected.additionalFlags via flagsHint \"detectAdditionalFlags\" with flagsArgs [\"state\"], mirroring form-app.js's call detectAdditionalFlags(state); the wall clock is frozen at the oracle's default while grading. Flags: this is a split engine, so the detector is pinned as expected.additionalFlags via flagsHint \"detectAdditionalFlags\" with flagsArgs [\"state\"], mirroring form-app.js's call detectAdditionalFlags(state); the wall clock is frozen at the oracle's default while grading.",
+  "note": "Realistic filled-in states in the DMFT scoring engine's shape. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`. Flags: this is a split engine, so the detector is pinned as expected.additionalFlags via flagsHint \"detectAdditionalFlags\" with flagsArgs [\"state\"], mirroring form-app.js's call detectAdditionalFlags(state); the wall clock is frozen at the oracle's default while grading.",
   "personas": [
     {
       "name": "very-low-caries",
-      "description": "Well-maintained dentition with one small cavity and two old fillings (DMFT 3): very-low caries experience.",
+      "description": "Hand-worked from the DMFT definition: 1 decayed + 0 missing + 2 filled teeth = 3. Well-maintained dentition.",
       "state": {
         "demographics": {
           "firstName": "",
@@ -94,7 +94,9 @@
       },
       "expected": {
         "dmftScore": 3,
+        "enteredTotal": 3,
         "dmftCategory": "very-low",
+        "provisional": false,
         "firedRules": [
           {
             "id": "DMFT-002",
@@ -108,7 +110,7 @@
     },
     {
       "name": "moderate-caries",
-      "description": "Multiple decayed and filled teeth with gingival bleeding (DMFT 12): moderate caries experience.",
+      "description": "Hand-worked from the DMFT definition: 3 decayed + 2 missing + 7 filled teeth = 12, with gingival bleeding.",
       "state": {
         "demographics": {
           "firstName": "",
@@ -193,7 +195,9 @@
       },
       "expected": {
         "dmftScore": 12,
+        "enteredTotal": 12,
         "dmftCategory": "moderate",
+        "provisional": false,
         "firedRules": [
           {
             "id": "DMFT-004",
@@ -219,7 +223,7 @@
     },
     {
       "name": "very-high-caries",
-      "description": "Extensive decay, several missing teeth and periodontal breakdown with poorly-controlled diabetes (DMFT 25): very-high caries experience.",
+      "description": "Extensive decay, several missing teeth and periodontal breakdown with poorly-controlled diabetes: 9 + 6 + 10 = 25.",
       "state": {
         "demographics": {
           "firstName": "",
@@ -304,7 +308,9 @@
       },
       "expected": {
         "dmftScore": 25,
+        "enteredTotal": 25,
         "dmftCategory": "very-high",
+        "provisional": false,
         "firedRules": [
           {
             "id": "DMFT-006",
@@ -396,6 +402,126 @@
             "id": "FLAG-MOBILITY-001",
             "category": "Periodontal",
             "message": "Tooth mobility detected - advanced periodontal assessment recommended",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered",
+      "description": "Missing teeth not entered: the decayed and filled counts already make 6 + 5 = 11, so the group is at least moderate and there is no total.",
+      "state": {
+        "demographics": {
+          "firstName": "",
+          "lastName": "",
+          "dateOfBirth": "1979-08-23",
+          "sex": "male",
+          "emergencyContactName": "",
+          "emergencyContactPhone": ""
+        },
+        "chiefComplaint": {
+          "primaryConcern": "Sensitivity to cold and occasional aching",
+          "painLocation": "Lower right quadrant",
+          "painSeverity": 4,
+          "painOnset": "gradual",
+          "painDuration": "several weeks"
+        },
+        "dentalHistory": {
+          "lastDentalVisit": "2022-03-15",
+          "visitFrequency": "rarely",
+          "brushingFrequency": "once-daily",
+          "flossingFrequency": "rarely",
+          "dentalAnxietyLevel": "mild"
+        },
+        "dmftAssessment": {
+          "decayedTeeth": 6,
+          "missingTeeth": null,
+          "filledTeeth": 5,
+          "toothChartNotes": ""
+        },
+        "periodontalAssessment": {
+          "gumBleeding": "yes",
+          "pocketDepthsAboveNormal": "no",
+          "pocketDepthDetails": "",
+          "gumRecession": "no",
+          "gumRecessionDetails": "",
+          "toothMobility": "no",
+          "mobilityDetails": "",
+          "furcationInvolvement": "no",
+          "furcationDetails": ""
+        },
+        "oralExamination": {
+          "softTissueFindings": "Generalised marginal gingivitis",
+          "tmjPain": "no",
+          "tmjClicking": "no",
+          "tmjLimitedOpening": "no",
+          "occlusion": "class-I",
+          "oralHygieneIndex": "fair"
+        },
+        "medicalHistory": {
+          "cardiovascularDisease": "no",
+          "cardiovascularDetails": "",
+          "diabetes": "no",
+          "diabetesType": "",
+          "diabetesControlled": "",
+          "bleedingDisorder": "no",
+          "bleedingDetails": "",
+          "bisphosphonateUse": "no",
+          "bisphosphonateDetails": "",
+          "radiationTherapyHeadNeck": "no",
+          "radiationDetails": "",
+          "immunosuppression": "no",
+          "immunosuppressionDetails": ""
+        },
+        "currentMedications": {
+          "anticoagulantUse": "no",
+          "anticoagulantType": "",
+          "bisphosphonateCurrentUse": "no",
+          "bisphosphonateName": "",
+          "immunosuppressantUse": "no",
+          "immunosuppressantName": "",
+          "allergyToAnaesthetics": "no",
+          "anaestheticAllergyDetails": "",
+          "otherMedications": ""
+        },
+        "radiographicFindings": {
+          "panoramicFindings": "Interproximal radiolucencies posteriorly",
+          "periapicalFindings": "",
+          "bitewingFindings": "Caries into dentine on 17 and 47",
+          "boneLossPattern": "horizontal",
+          "boneLossDetails": "Mild horizontal bone loss posteriorly"
+        }
+      },
+      "expected": {
+        "dmftScore": null,
+        "enteredTotal": 11,
+        "dmftCategory": "moderate",
+        "provisional": true,
+        "firedRules": [
+          {
+            "id": "PERIO-001",
+            "system": "Periodontal",
+            "description": "Gum bleeding present",
+            "category": "low"
+          },
+          {
+            "id": "RAD-001",
+            "system": "Radiographic",
+            "description": "Bone loss detected",
+            "category": "moderate"
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-DECAY-001",
+            "category": "Caries",
+            "message": "6 actively decayed teeth - urgent treatment plan needed",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete DMFT",
+            "message": "Not entered: missing teeth - the DMFT total is given only when all three counts are entered",
             "priority": "medium"
           }
         ]

@@ -1,6 +1,6 @@
 import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
-import { severityLabel, bmiCategory, calculateAge } from '#lib/engine/utils.js';
+import { severityLabel, severityScoreText, bmiCategory, calculateAge } from '#lib/engine/utils.js';
 
 export function buildPdfDocument(
   data: AssessmentData,
@@ -30,14 +30,14 @@ export function buildPdfDocument(
     content: [
       // Title & Severity Score
       {
-        text: `GI Severity Score: ${result.severityScore}`,
+        text: `GI Severity Score: ${severityScoreText(result.severityScore, result.partialScore)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: severityLabel(result.severityLevel),
+        text: severityLabel(result.severityLevel, result.provisional),
         fontSize: 14,
         alignment: 'center',
         color: '#4b5563',

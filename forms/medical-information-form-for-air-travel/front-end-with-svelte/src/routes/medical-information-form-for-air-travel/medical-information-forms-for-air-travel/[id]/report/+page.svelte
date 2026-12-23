@@ -3,7 +3,12 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { store } from '#lib/stores/assessment.svelte.js';
-  import { fitnessBandColor, fitnessBandLabel, priorityColor } from '#lib/engine/utils.js';
+  import {
+    fitnessBandColor,
+    fitnessBandLabel,
+    fitnessBandText,
+    priorityColor
+  } from '#lib/engine/utils.js';
   import { Button } from '@lilydesignsystem/svelte-headless';
 
   const id = $derived(page.params.id ?? 'new');
@@ -29,7 +34,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `medif-${data.passenger.lastName || id}.pdf`;
+        a.download = `medif-${data.passengerName || id}.pdf`;
         a.click();
         URL.revokeObjectURL(url);
       } else {
@@ -66,10 +71,13 @@
 
   <main class="mx-16 px-4 py-6">
     <!-- Fitness band banner -->
-    <div class="mb-6 rounded-xl border-2 p-6 text-center {fitnessBandColor(result.fitnessBand)}">
-      <div class="text-3xl font-bold">{fitnessBandLabel(result.fitnessBand)}</div>
+    <div class="mb-6 rounded-xl border-2 p-6 text-center {fitnessBandColor(result.band)}">
+      <div class="text-3xl font-bold">{fitnessBandText(result.band, result.provisional)}</div>
       <div class="mt-2 text-sm">{result.deskRecommendation}</div>
-      <div class="mt-2 text-sm opacity-75">Valid until {result.validUntil || '—'}</div>
+      <div class="mt-2 text-sm opacity-75">Valid until {result.validUntil || 'not signed'}</div>
+      {#if result.missingItems.length > 0}
+        <div class="mt-2 text-sm">Not answered: {result.missingItems.join(', ')}</div>
+      {/if}
     </div>
 
     <!-- Safety flags -->
@@ -77,7 +85,7 @@
       <div class="mb-6 rounded-xl border border-error/40 bg-base-100 p-6">
         <h2 class="mb-4 text-lg font-bold text-error">Safety flags for the medical desk</h2>
         <div class="space-y-2">
-          {#each result.safetyFlags as flag (flag.flagId)}
+          {#each result.safetyFlags as flag (flag.id)}
             <div
               class="flex items-start gap-3 rounded-lg border p-3 {priorityColor(flag.priority)}"
             >
@@ -90,7 +98,7 @@
               </span>
               <div>
                 <span class="font-medium">{flag.category}:</span>
-                {flag.description}
+                {flag.message}
                 <div class="text-sm opacity-80">{flag.suggestedAction}</div>
               </div>
             </div>
@@ -113,9 +121,9 @@
             </tr>
           </thead>
           <tbody>
-            {#each result.firedRules as rule (rule.ruleId)}
+            {#each result.firedRules as rule (rule.id)}
               <tr class="border-b border-base-200">
-                <td class="py-2 pr-4 font-mono text-xs text-base-content/60">{rule.ruleId}</td>
+                <td class="py-2 pr-4 font-mono text-xs text-base-content/60">{rule.id}</td>
                 <td class="py-2 pr-4">{rule.category}</td>
                 <td class="py-2 pr-4">{rule.description}</td>
                 <td class="py-2">{fitnessBandLabel(rule.band)}</td>
@@ -132,37 +140,36 @@
       <div class="grid grid-cols-1 gap-4 text-sm sm:grid-cols-2">
         <div>
           <span class="font-medium text-base-content/70">Passenger:</span>
-          {data.passenger.firstName}
-          {data.passenger.lastName}
+          {data.passengerName}
         </div>
         <div>
           <span class="font-medium text-base-content/70">Date of birth:</span>
-          {data.passenger.dateOfBirth || '—'}
+          {data.passengerDateOfBirth || '—'}
         </div>
         <div>
           <span class="font-medium text-base-content/70">Airline:</span>
-          {data.trip.airlineName || '—'}
+          {data.airlineName || '—'}
         </div>
         <div>
           <span class="font-medium text-base-content/70">Flight:</span>
-          {data.trip.outboundFlightNumber || '—'} ({data.trip.outboundOriginIata || '?'} → {data
-            .trip.outboundDestinationIata || '?'})
+          {data.outboundFlightNumber || '—'} ({data.outboundOriginIata || '?'} → {data.outboundDestinationIata ||
+            '?'})
         </div>
         <div>
           <span class="font-medium text-base-content/70">Departure:</span>
-          {data.trip.outboundDate || '—'}
+          {data.outboundDate || '—'}
         </div>
         <div>
           <span class="font-medium text-base-content/70">Physician:</span>
-          {data.physician.physicianName || '—'}
+          {data.physicianName || '—'}
         </div>
         <div>
           <span class="font-medium text-base-content/70">Primary diagnosis:</span>
-          {data.diagnosis.primaryDiagnosis || '—'}
+          {data.primaryDiagnosis || '—'}
         </div>
         <div>
           <span class="font-medium text-base-content/70">Physician declaration:</span>
-          {data.signoff.physicianDeclaration || '—'}
+          {data.physicianDeclaration || '—'}
         </div>
       </div>
     </div>

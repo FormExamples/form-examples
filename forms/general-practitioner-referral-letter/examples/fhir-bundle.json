@@ -61,18 +61,6 @@
               "coding": [
                 {
                   "system": "urn:form-examples:general-practitioner-referral-letter",
-                  "code": "deleted_at",
-                  "display": "Deleted At"
-                }
-              ]
-            },
-            "valueDateTime": "2026-04-09T10:00:00+00:00"
-          },
-          {
-            "code": {
-              "coding": [
-                {
-                  "system": "urn:form-examples:general-practitioner-referral-letter",
                   "code": "name",
                   "display": "Name"
                 }
@@ -259,7 +247,7 @@
         "effectiveDateTime": "2026-04-09T10:00:00+00:00",
         "date": "2026-04-09T10:00:00+00:00",
         "description": "General Practitioner Referral Letter grading result",
-        "summary": "Deleted At: 2026-04-09T10:00:00+00:00; Status: Complete; Urgency: routine; Completeness Percent: 1"
+        "summary": "Status: Complete; Urgency: routine; Completeness Percent: 1"
       }
     },
     {

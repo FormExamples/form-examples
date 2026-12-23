@@ -4,7 +4,8 @@
 // implementations show identical demo content when the backend is offline.
 // The rows span several care settings, adult and child patients, and a range of
 // %TBSA values. total24hVolumeMl = 4 × weight × %TBSA. majorBurnFlag is true
-// when %TBSA meets the age-band referral threshold (adult ≥ 15%, child ≥ 10%).
+// when %TBSA meets the age-band referral threshold (adult ≥ 3%, child ≥ 2%), and
+// null when %TBSA is not recorded.
 
 /** @type {import('./dashboard-types.js').AssessmentRow[]} */
 const sampleAssessments = [
@@ -25,7 +26,7 @@ const sampleAssessments = [
     careSetting: 'emergency-department',
     tbsaPercent: 8,
     total24hVolumeMl: 2560,
-    majorBurnFlag: false,
+    majorBurnFlag: true,
     assessedAt: '2026-06-25'
   },
   {
@@ -53,8 +54,8 @@ const sampleAssessments = [
     patientIdentifier: 'PED-100713',
     patientName: 'Fletcher, Rosemary',
     careSetting: 'burns-unit',
-    tbsaPercent: 6,
-    total24hVolumeMl: 360,
+    tbsaPercent: 1,
+    total24hVolumeMl: 60,
     majorBurnFlag: false,
     assessedAt: '2026-06-26'
   },
@@ -75,7 +76,7 @@ const sampleAssessments = [
     careSetting: 'retrieval',
     tbsaPercent: null,
     total24hVolumeMl: null,
-    majorBurnFlag: false,
+    majorBurnFlag: null,
     assessedAt: '2026-06-28'
   }
 ];

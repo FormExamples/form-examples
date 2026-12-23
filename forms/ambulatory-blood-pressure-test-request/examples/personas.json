@@ -40,7 +40,8 @@
           "symptomDizziness": false,
           "symptomHeadache": false,
           "atrialFibrillation": false,
-          "pregnant": false
+          "pregnant": false,
+          "screenComplete": true
         },
         "triage": {
           "urgency": "routine",
@@ -53,6 +54,7 @@
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
         "suitabilityBand": "ok",
+        "provisional": false,
         "completenessPercent": 100,
         "triageTier": "routine",
         "targetTimeframe": "Within 2-4 weeks",
@@ -118,7 +120,8 @@
           "symptomDizziness": false,
           "symptomHeadache": false,
           "atrialFibrillation": true,
-          "pregnant": false
+          "pregnant": false,
+          "screenComplete": true
         },
         "triage": {
           "urgency": "routine",
@@ -131,6 +134,7 @@
         "appropriatenessScore": 8,
         "appropriatenessBand": "usually-appropriate",
         "suitabilityBand": "limited",
+        "provisional": false,
         "completenessPercent": 100,
         "triageTier": "routine",
         "targetTimeframe": "Within 2-4 weeks",
@@ -204,7 +208,8 @@
           "symptomDizziness": false,
           "symptomHeadache": false,
           "atrialFibrillation": false,
-          "pregnant": false
+          "pregnant": false,
+          "screenComplete": true
         },
         "triage": {
           "urgency": "",
@@ -217,6 +222,7 @@
         "appropriatenessScore": 4,
         "appropriatenessBand": "may-be-appropriate",
         "suitabilityBand": "ok",
+        "provisional": false,
         "completenessPercent": 88,
         "triageTier": "urgent",
         "targetTimeframe": "Within 24-72 hours / same-day specialist review",
@@ -261,6 +267,94 @@
             "priority": "high",
             "description": "Clinic BP >=180/120 mmHg (severe hypertension).",
             "suggestedAction": "Arrange same-day specialist review (NICE NG136); same-day assessment takes priority over routine ABPM booking."
+          }
+        ]
+      }
+    },
+    {
+      "name": "partly-answered-routine-diagnose-hypertension-stage1",
+      "description": "The same request as \"routine-diagnose-hypertension-stage1-complete\", but nobody has confirmed that the symptom and history questions were asked. An unanswered safety question is not a pass, so the suitability band is withheld (empty, shown as \"Incomplete\"), the request is not accepted, and the open question is named — expect no band + query-referrer.",
+      "state": {
+        "clinician": {
+          "clinicianName": "Dr Priya Anand",
+          "clinicianRole": "gp",
+          "registrationBody": "GMC",
+          "registrationNumber": "7123456",
+          "requesterContact": "p.anand@example.nhs.uk",
+          "supervisingConsultant": "",
+          "siteName": "Riverbank Medical Practice",
+          "referralDate": "2026-08-20"
+        },
+        "patient": {
+          "firstName": "Harold",
+          "lastName": "Fenwick",
+          "dateOfBirth": "1968-03-14",
+          "nhsNumber": "943 476 5922",
+          "bodyMassIndex": 27.2
+        },
+        "request": {
+          "testType": "24-hour-abpm",
+          "primaryIndication": "diagnose-hypertension",
+          "clinicalQuestion": "Clinic BP 148/94 on two separate occasions — confirm or exclude a diagnosis of hypertension before starting treatment.",
+          "relevantHistory": "No previous cardiovascular history. Family history of hypertension."
+        },
+        "bloodPressure": {
+          "clinicBpSystolic": 148,
+          "clinicBpDiastolic": 94,
+          "onAntihypertensives": false,
+          "currentMedications": ""
+        },
+        "symptoms": {
+          "symptomDizziness": false,
+          "symptomHeadache": false,
+          "atrialFibrillation": false,
+          "pregnant": false,
+          "screenComplete": false
+        },
+        "triage": {
+          "urgency": "routine",
+          "requestedByDate": "2026-09-10",
+          "setting": "outpatient",
+          "notes": "Monitor to be fitted and returned to the practice nurse."
+        }
+      },
+      "expected": {
+        "appropriatenessScore": 8,
+        "appropriatenessBand": "usually-appropriate",
+        "suitabilityBand": "",
+        "provisional": false,
+        "completenessPercent": 100,
+        "triageTier": "routine",
+        "targetTimeframe": "Within 2-4 weeks",
+        "recommendation": "query-referrer",
+        "recommendationLabel": "Query the referrer",
+        "firedRules": [
+          {
+            "ruleId": "R-APPROP-CONFIRM-DIAGNOSIS",
+            "axis": "appropriateness",
+            "category": "diagnose-hypertension",
+            "description": "Clinic BP >=140/90 confirming a new diagnosis — ABPM is the recommended confirmation method (NICE NG136)."
+          },
+          {
+            "ruleId": "R-SUIT-INCOMPLETE",
+            "axis": "suitability",
+            "category": "unanswered",
+            "description": "Suitability band withheld. Not answered: confirmation that the symptom and history questions were all asked."
+          },
+          {
+            "ruleId": "R-TRIAGE-REQUESTED",
+            "axis": "triage",
+            "category": "requested",
+            "description": "No escalation triggers; triage follows the requested urgency (routine)."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-UNANSWERED-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "The suitability band depends on questions not yet answered: confirmation that the symptom and history questions were all asked.",
+            "suggestedAction": "Answer these questions before the request is accepted."
           }
         ]
       }

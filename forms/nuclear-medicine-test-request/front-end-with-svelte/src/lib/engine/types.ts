@@ -115,6 +115,8 @@ export interface SafetySection {
   breastfeeding: boolean;
   egfr: number | null;
   recentOtherNuclearScan: boolean;
+  /** Every question behind the preparation and radiation safety band was asked; unticked ones do not apply. */
+  screenComplete: boolean;
 }
 
 /** IR(ME)R justification (step 5). */
@@ -182,10 +184,12 @@ export interface Flag {
 /** The computed four-axis vetting grade. */
 export interface GradingResult {
   // Axis A
-  appropriatenessScore: number;
+  appropriatenessScore: number | null;
   appropriatenessBand: AppropriatenessBand;
   // Axis B
   prepSafetyBand: PrepSafetyBand;
+  /** True while an unanswered question could still raise the band. */
+  provisional: boolean;
   radiationDoseBand: RadiationDoseBand;
   // Axis C
   completenessPercent: number;

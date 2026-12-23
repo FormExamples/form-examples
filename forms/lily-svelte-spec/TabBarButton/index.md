@@ -13,12 +13,10 @@ A Svelte 5 headless component that renders a single `<button class="tab-bar-butt
 
 ## What it does
 
-The button defaults to `type="button"` so activating it inside a form leaves the form unsubmitted.
-
 - Declares itself as a tab.
 - Reflects selection state via `aria-selected`.
 - Links to its tabpanel via `aria-controls` (required id of the panel element).
-- The selected tab is the usual entry point. If it becomes unavailable, `TabBar` makes the first usable tab reachable without changing the selection.
+- Uses roving tabindex so only the active tab participates in Tab order.
 - Renders `children` as the visible label.
 - Spreads `...restProps` onto the `<button>` (for example, `onclick`).
 
@@ -178,8 +176,6 @@ Disabled/non-interactive via attribute spread:
 ```
 
 ## Accessibility
-
-- Use `disabled` for native disabling. With `aria-disabled="true"`, the button blocks clicks, Enter and Space, including clicks on its children. Set the attribute to `false` or remove it to restore activation.
 
 - `role="tab"` + `aria-selected` + `aria-controls` implement the Tabs pattern.
 - Roving tabindex ensures only one tab is in the tab order.

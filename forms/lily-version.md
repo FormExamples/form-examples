@@ -13,7 +13,7 @@ model.
 |------------------|------------------------------------------------------------------------|
 | Repository       | `lilydesignsystem/lily-design-system` (subdir `lily-design-system-html-headless`) |
 | Pinned commit    | `91880e7f9f`                                                             |
-| Date pinned      | 2026-12-20                                                             |
+| Date pinned      | 2026-12-22                                                             |
 | Snapshot         | [`lily-spec/`](lily-spec/) — one file per component spec               |
 
 This pin is the contract our forms build against. Newer Lily HTML commits

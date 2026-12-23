@@ -1,5 +1,5 @@
 import type { SubstanceRule } from './types';
-import { calculateAuditScore, calculateDastScore } from './utils';
+import { gradeAudit, gradeDast } from './utils';
 
 /**
  * Declarative substance abuse grading rules.
@@ -14,8 +14,8 @@ export const substanceRules: SubstanceRule[] = [
     description: 'AUDIT score low risk (0-7)',
     grade: 1,
     evaluate: (d) => {
-      const score = calculateAuditScore(d.alcoholUseAudit);
-      return score >= 1 && score <= 7;
+      const audit = gradeAudit(d.alcoholUseAudit);
+      return audit.category === 'low-risk' && audit.minimumScore >= 1;
     }
   },
   {
@@ -23,44 +23,35 @@ export const substanceRules: SubstanceRule[] = [
     category: 'Alcohol',
     description: 'AUDIT score hazardous (8-15)',
     grade: 2,
-    evaluate: (d) => {
-      const score = calculateAuditScore(d.alcoholUseAudit);
-      return score >= 8 && score <= 15;
-    }
+    evaluate: (d) => gradeAudit(d.alcoholUseAudit).category === 'hazardous'
   },
   {
     id: 'AUDIT-003',
     category: 'Alcohol',
     description: 'AUDIT score harmful (16-19)',
     grade: 3,
-    evaluate: (d) => {
-      const score = calculateAuditScore(d.alcoholUseAudit);
-      return score >= 16 && score <= 19;
-    }
+    evaluate: (d) => gradeAudit(d.alcoholUseAudit).category === 'harmful'
   },
   {
     id: 'AUDIT-004',
     category: 'Alcohol',
     description: 'AUDIT score dependence likely (20-40)',
     grade: 4,
-    evaluate: (d) => {
-      const score = calculateAuditScore(d.alcoholUseAudit);
-      return score >= 20;
-    }
+    evaluate: (d) => gradeAudit(d.alcoholUseAudit).category === 'dependence-likely'
   },
   {
     id: 'AUDIT-005',
     category: 'Alcohol',
     description: 'Morning drinking (AUDIT Q6 elevated)',
     grade: 3,
-    evaluate: (d) => d.alcoholUseAudit.auditQ6MorningDrinking >= 2
+    evaluate: (d) => (d.alcoholUseAudit.auditQ6MorningDrinking ?? 0) >= 2
   },
   {
     id: 'AUDIT-006',
     category: 'Alcohol',
     description: 'Alcohol-related injury (AUDIT Q9 positive)',
     grade: 3,
-    evaluate: (d) => d.alcoholUseAudit.auditQ9Injury >= 2
+    evaluate: (d) => (d.alcoholUseAudit.auditQ9Injury ?? 0) >= 2
   },
 
   // ─── DAST-10 DRUG SCREENING ──────────────────────────────────
@@ -69,40 +60,28 @@ export const substanceRules: SubstanceRule[] = [
     category: 'Drug',
     description: 'DAST score low level (1-2)',
     grade: 1,
-    evaluate: (d) => {
-      const score = calculateDastScore(d.drugUseDast);
-      return score >= 1 && score <= 2;
-    }
+    evaluate: (d) => gradeDast(d.drugUseDast).category === 'low'
   },
   {
     id: 'DAST-002',
     category: 'Drug',
     description: 'DAST score moderate level (3-5)',
     grade: 2,
-    evaluate: (d) => {
-      const score = calculateDastScore(d.drugUseDast);
-      return score >= 3 && score <= 5;
-    }
+    evaluate: (d) => gradeDast(d.drugUseDast).category === 'moderate'
   },
   {
     id: 'DAST-003',
     category: 'Drug',
     description: 'DAST score substantial level (6-8)',
     grade: 3,
-    evaluate: (d) => {
-      const score = calculateDastScore(d.drugUseDast);
-      return score >= 6 && score <= 8;
-    }
+    evaluate: (d) => gradeDast(d.drugUseDast).category === 'substantial'
   },
   {
     id: 'DAST-004',
     category: 'Drug',
     description: 'DAST score severe level (9-10)',
     grade: 4,
-    evaluate: (d) => {
-      const score = calculateDastScore(d.drugUseDast);
-      return score >= 9;
-    }
+    evaluate: (d) => gradeDast(d.drugUseDast).category === 'severe'
   },
   {
     id: 'DAST-005',

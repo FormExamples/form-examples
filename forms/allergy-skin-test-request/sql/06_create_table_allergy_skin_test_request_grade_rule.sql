@@ -8,7 +8,7 @@ CREATE TABLE allergy_skin_test_request.allergy_skin_test_request_grade_rule (
 
     allergy_skin_test_request_grade_id UUID NOT NULL
         REFERENCES allergy_skin_test_request.allergy_skin_test_request_grade(id) ON DELETE CASCADE,
-    rule_id VARCHAR(40) NOT NULL,
+    rule_id VARCHAR(80) NOT NULL,
     axis VARCHAR(20) NOT NULL DEFAULT ''
         CHECK (axis IN ('appropriateness', 'validity', 'completeness', 'triage', '')),
     category VARCHAR(50) NOT NULL DEFAULT '',

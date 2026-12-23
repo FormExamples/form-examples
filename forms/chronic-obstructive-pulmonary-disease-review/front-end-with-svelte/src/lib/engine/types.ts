@@ -27,7 +27,8 @@ export type OxygenUse = 'none' | 'long-term' | 'ambulatory' | '';
 /** GOLD airflow-limitation grade (banded from FEV₁ % predicted); null when unrecorded. */
 export type GoldGrade = 1 | 2 | 3 | 4 | null;
 /** A symptom or exacerbation axis value. */
-export type Axis = 'low' | 'high';
+/** '' means the axis is withheld because an answer it needs is missing. */
+export type Axis = 'low' | 'high' | '';
 /** The combined ABE assessment group; null when no axis data recorded. */
 export type AbeGroup = 'A' | 'B' | 'E' | null;
 /** The review-completeness grade. */
@@ -178,6 +179,8 @@ export interface GradingResult {
   symptomBurden: Axis;
   exacerbationRisk: Axis;
   abeGroup: AbeGroup;
+  /** True for a group B that missing exacerbation counts could make group E. */
+  abeProvisional: boolean;
   reviewStatus: ReviewStatus;
   firedRules: FiredRule[];
   flags: FlaggedIssue[];

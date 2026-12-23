@@ -93,7 +93,7 @@ function bandClass(band) {
 }
 
 function bandLabel(band) {
-  return bandLabels[band] || 'N/A';
+  return bandLabels[band] || 'Incomplete';
 }
 
 function locationLabel(loc) {
@@ -101,11 +101,11 @@ function locationLabel(loc) {
 }
 
 function scoreLabel(score) {
-  return (score === null || score === undefined) ? 'N/A' : String(score);
+  return (score === null || score === undefined) ? 'Incomplete' : String(score);
 }
 
 function deltaLabel(delta) {
-  if (delta === null || delta === undefined) return 'N/A';
+  if (delta === null || delta === undefined) return 'Incomplete';
   return delta > 0 ? `+${delta}` : String(delta);
 }
 
@@ -137,14 +137,14 @@ function matchesFilters(row) {
   if (filters.location && row.careLocation !== filters.location) return false;
   if (filters.band && row.mortalityBand !== filters.band) return false;
   if (filters.sepsis === 'yes' && !row.sepsis3Flag) return false;
-  if (filters.sepsis === 'no' && row.sepsis3Flag) return false;
+  if (filters.sepsis === 'no' && row.sepsis3Flag !== false) return false;
   return true;
 }
 
 /**
  * Compare two rows for the active sort column. The mortality-band column uses
  * its rank table; nullable numeric columns sort nulls last; the Sepsis-3
- * boolean sorts false<true; everything else uses a locale-aware string compare.
+ * flag sorts withheld<no<yes; everything else uses a locale-aware string compare.
  */
 function compareRows(a, b) {
   const key = sortState.key;
@@ -169,7 +169,8 @@ function compareRows(a, b) {
   }
 
   if (key === 'sepsis3Flag') {
-    return ((av === bv) ? 0 : (av ? 1 : -1)) * dir;
+    const rank = (v) => (v === null ? 0 : v ? 2 : 1); // withheld, no, yes
+    return (rank(av) - rank(bv)) * dir;
   }
 
   // Default: string compare (patientIdentifier, patientName, careLocation)
@@ -253,7 +254,7 @@ function renderTableBody() {
       <td><span class="risk-badge ${bandClass(row.mortalityBand)}">${esc(bandLabel(row.mortalityBand))}</span></td>
       <td>
         <span class="flag-badge ${row.sepsis3Flag ? 'flag-yes' : 'flag-no'}">
-          ${row.sepsis3Flag ? 'Yes' : 'No'}
+          ${row.sepsis3Flag === null ? 'Incomplete' : row.sepsis3Flag ? 'Yes' : 'No'}
         </span>
       </td>
     `;

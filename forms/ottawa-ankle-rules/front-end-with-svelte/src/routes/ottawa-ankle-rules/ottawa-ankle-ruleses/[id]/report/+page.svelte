@@ -7,7 +7,9 @@
     decisionLabel,
     decisionColor,
     decisionSummaryLabel,
+    pathwayText,
     weightBearingColor,
+    weightBearingLabel,
     priorityLabel,
     priorityColor,
     careSettingLabel,
@@ -27,6 +29,27 @@
       goto(`/ottawa-ankle-rules/ottawa-ankle-ruleses/${id}`);
     }
   });
+
+  // Red when either region is indicated; neutral while either decision is withheld.
+  const bannerColor = $derived(
+    result
+      ? decisionColor(
+          result.ankleXrayIndicated || result.footXrayIndicated
+            ? true
+            : result.missingItems.length > 0
+              ? null
+              : false
+        )
+      : ''
+  );
+  const pathways = $derived(
+    result
+      ? [
+          pathwayText('ankle', result.ankleXrayIndicated),
+          pathwayText('foot', result.footXrayIndicated)
+        ]
+      : []
+  );
 
   let pdfError = $state('');
 
@@ -118,11 +141,7 @@
 
   <main class="mx-16 px-4 py-6">
     <!-- Decision banner -->
-    <div
-      class="mb-6 rounded-xl border-2 p-6 text-center {decisionColor(
-        result.ankleXrayIndicated || result.footXrayIndicated
-      )}"
-    >
+    <div class="mb-6 rounded-xl border-2 p-6 text-center {bannerColor}">
       <div class="text-3xl font-bold">
         {decisionSummaryLabel(result.ankleXrayIndicated, result.footXrayIndicated)}
       </div>
@@ -149,7 +168,7 @@
             result.unableToBearWeight
           )}"
         >
-          {result.unableToBearWeight ? 'Yes' : 'No'}
+          {weightBearingLabel(result.unableToBearWeight)}
         </span>
       </div>
       <div class="mt-2 text-sm opacity-75">
@@ -162,33 +181,11 @@
       <h2 class="mb-2 text-lg font-bold text-base-content">Recommended pathway</h2>
       <p class="text-sm text-base-content/80">
         This is a boolean decision rule, not a score. The two decisions are independent; "unable to
-        bear weight" is
-        <strong>{result.unableToBearWeight ? 'present' : 'absent'}</strong> and, when present, drives
-        both regions.
+        bear weight" is part of both.
       </p>
-      {#if result.ankleXrayIndicated}
-        <p class="mt-3 text-sm text-base-content/80">
-          <strong>Ankle X-ray indicated.</strong> Malleolar-zone pain with malleolus tenderness or
-          inability to bear weight — request an <strong>ankle radiograph series</strong>.
-        </p>
-      {:else}
-        <p class="mt-3 text-sm text-base-content/80">
-          <strong>Ankle X-ray not indicated.</strong> A clinically significant ankle fracture is unlikely
-          — manage as a soft-tissue injury, safety-net, and review if not improving.
-        </p>
-      {/if}
-      {#if result.footXrayIndicated}
-        <p class="mt-3 text-sm text-base-content/80">
-          <strong>Foot X-ray indicated.</strong> Midfoot-zone pain with fifth-metatarsal-base or
-          navicular tenderness or inability to bear weight — request a
-          <strong>foot radiograph series</strong>.
-        </p>
-      {:else}
-        <p class="mt-3 text-sm text-base-content/80">
-          <strong>Foot X-ray not indicated.</strong> A clinically significant midfoot fracture is unlikely
-          — manage conservatively and safety-net.
-        </p>
-      {/if}
+      {#each pathways as p (p.lead)}
+        <p class="mt-3 text-sm text-base-content/80"><strong>{p.lead}</strong> {p.text}</p>
+      {/each}
     </div>
 
     <!-- Criteria -->

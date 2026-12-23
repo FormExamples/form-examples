@@ -24,8 +24,8 @@
  * @property {string} mrn                   - Medical record number
  * @property {string} specimenDate          - ISO 8601 date (YYYY-MM-DD)
  * @property {string} referringPhysician    - Referring clinician name
- * @property {AbnormalityLevel} abnormalityLevel - Composite haematological category
- * @property {number} abnormalityScore      - Composite score, 0-100
+ * @property {AbnormalityLevel} abnormalityLevel - Level of the worst laboratory result
+ * @property {number | null} abnormalityScore - Worst result's deviation, 0-100; null when not graded
  * @property {string} diagnosis             - Free-text diagnosis summary
  * @property {number} flagCount             - Number of flagged clinical issues
  */

@@ -493,6 +493,9 @@ components:
         neutropenia:
           type: boolean
           description: Whether the patient is neutropenic (antibiotic-prophylaxis / infection consideration).
+        screen_complete:
+          type: boolean
+          description: Every question behind the pre-procedure risk band was asked; unticked ones do not apply.
         asa_grade:
           type: string
           enum:
@@ -596,6 +599,7 @@ components:
         - chronic_kidney_disease
         - sleep_apnoea
         - neutropenia
+        - screen_complete
         - asa_grade
         - vcjd_risk
         - cpe_carriage

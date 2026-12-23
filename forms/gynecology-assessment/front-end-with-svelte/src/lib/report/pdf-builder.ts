@@ -1,6 +1,6 @@
 import type { Content, TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
-import { calculateAge, menopausalStatusLabel } from '#lib/engine/utils.js';
+import { calculateAge, menopausalStatusLabel, categoryText, scoreText } from '#lib/engine/utils.js';
 
 export function buildPdfDocument(
   data: AssessmentData,
@@ -29,14 +29,14 @@ export function buildPdfDocument(
     content: [
       // Title & Symptom Score
       {
-        text: `Symptom Score: ${result.symptomScore}/30`,
+        text: `Symptom Score: ${scoreText(result.symptomScore, result.partialScore)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: result.symptomCategory,
+        text: categoryText(result.symptomCategory, result.provisional),
         fontSize: 14,
         alignment: 'center',
         color: '#4b5563',

@@ -2,13 +2,15 @@
     // CurrencyInput component
     //
     // A currency input rendered as a native <input type="text" inputmode="decimal">.
-    // Typed text keeps its separators and trailing zeros. Programmatic values
-    // use the locale's digits and decimal mark. The consumer picks the currency
-    // and supplies any surrounding symbol.
+    // The component does not format the displayed value; formatting
+    // (Intl.NumberFormat, separators, currency symbol placement) is the consumer's
+    // responsibility. currencyCode is exposed as data-currency-code so the
+    // consumer can pass it to Intl.NumberFormat. It is REQUIRED and never
+    // defaulted: the component does not pick a currency.
     //
     // Props:
     //   class        — string, optional. CSS class name.
-    //   label        — string, optional with a visible label. Accessible name via aria-label.
+    //   label        — string, required. Accessible name via aria-label.
     //   value        — number | undefined, bindable. Parsed numeric value.
     //   currencyCode — string, required, no default. ISO 4217 currency code.
     //   locale       — string, optional. A BCP 47 locale: the text is read with its separators ("12,50" in fr-FR is 12.5,
@@ -28,7 +30,6 @@
     //   - Never default currencyCode (AGENTS/internationalization.md)
 
     import type { SvelteHTMLElements } from "svelte/elements";
-    import { afterFormReset, formOwner } from "../after-form-reset";
     import { untrack } from "svelte";
     import { formatAmountText, readCurrencyText, watchAmountRange } from "../amount-text";
 
@@ -74,37 +75,24 @@
     > = $props();
 
     let invalid: "not-a-number" | "decimals" | undefined = $state(undefined);
-    const initialValue = untrack(() => value);
-    const defaultText = $derived(formatAmountText(initialValue, locale));
-    let text = $state(untrack(() => defaultText));
-    let lastRead = initialValue;
+    // The text on screen is what the person typed, kept even when it cannot be read; it is replaced only when `value` is
+    // set from outside to something the text does not already say.
+    // The first text only; later changes of `value` are followed below.
+    let text = $state(untrack(() => formatAmountText(value, locale)));
+    let lastRead: number | undefined = value;
     let lastLocale = untrack(() => locale);
-    let lastCode = untrack(() => currencyCode);
-    let edited = false;
-
-    function readText(next: string) {
-        text = next;
-        const read = readCurrencyText(next, locale, currencyCode);
-        lastRead = read.value;
-        value = read.value;
-        invalid = read.invalid;
-    }
-
     $effect.pre(() => {
         if (value !== lastRead) {
             lastRead = value;
             text = formatAmountText(value, locale);
             invalid = undefined;
-            edited = false;
-        } else {
-            if (locale !== lastLocale && invalid === undefined && value !== undefined) {
-                text = formatAmountText(value, locale);
-            }
-            // A draft can have too many decimals for the newly selected currency.
-            if (edited && currencyCode !== lastCode) readText(text);
+        } else if (locale !== lastLocale && invalid === undefined && value !== undefined) {
+            // A new locale writes the same amount with its own separators ("12.5" becomes "12,5" in fr-FR), so the
+            // text reads back as the value it shows. Text that could not be read stays as typed (the Roadmaps audit,
+            // 2026-12-16).
+            text = formatAmountText(value, locale);
         }
         lastLocale = locale;
-        lastCode = currencyCode;
     });
 
     let field: HTMLInputElement;
@@ -114,15 +102,13 @@
         return watchAmountRange(field, { locale, min, max, minError, maxError });
     });
 
-    $effect(() => {
-        const owner = formOwner(field, restProps.form ?? undefined);
-        if (!owner) return;
-        return afterFormReset(owner, () => {
-            if (field.value !== field.defaultValue) return;
-            edited = false;
-            readText(field.value);
-        });
-    });
+    function oninput(event: Event) {
+        text = (event.currentTarget as HTMLInputElement).value;
+        const read = readCurrencyText(text, locale, currencyCode);
+        lastRead = read.value;
+        value = read.value;
+        invalid = read.invalid;
+    }
 </script>
 
 <!-- CurrencyInput.svelte -->
@@ -139,11 +125,6 @@
     {max}
     {required}
     {disabled}
-    defaultValue={defaultText}
+    {oninput}
     {...restProps}
-    oninput={(event) => {
-        edited = true;
-        readText(event.currentTarget.value);
-        restProps.oninput?.(event);
-    }}
 />

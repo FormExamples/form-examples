@@ -1,4 +1,4 @@
-import { donationRules } from './donation-rules.js';
+import { donationRules, unansweredDonorItems } from './donation-rules.js';
 
 // Donor eligibility grader. Pure functions: take an `AssessmentData`
 // object, evaluate every declarative rule from `donation-rules.js`, then
@@ -72,10 +72,17 @@ function classifyEligibility(firedRules, data) {
     riskLevel = 'moderate';
   }
 
+  const incomplete = unansweredDonorItems(data).length > 0;
+  if (incomplete && riskLevel === 'low') {
+    suggestedEligibility = '';
+    riskLevel = '';
+  }
+  const provisional = incomplete && (riskLevel === 'moderate' || riskLevel === 'high');
+
   const assessorDecision = data.eligibilityAllocation.eligibilityDecision;
   const eligibility = assessorDecision || suggestedEligibility;
 
-  return { eligibility, riskLevel, suggestedEligibility };
+  return { eligibility, riskLevel, suggestedEligibility, provisional };
 }
 
 /**
@@ -85,13 +92,14 @@ function classifyEligibility(firedRules, data) {
  */
 function gradeDonor(data) {
   const firedRules = evaluateRules(data);
-  const { eligibility, riskLevel, suggestedEligibility } =
+  const { eligibility, riskLevel, suggestedEligibility, provisional } =
     classifyEligibility(firedRules, data);
 
   return {
     eligibility,
     riskLevel,
     suggestedEligibility,
+    provisional,
     firedRules
   };
 }

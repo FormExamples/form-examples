@@ -1,4 +1,5 @@
 import type { AssessmentData, FlaggedIssue, ReviewStatus, SeizureControl } from './types';
+import { missingReviewItems } from './epilepsy-review-rules';
 import { present } from './utils';
 
 /**
@@ -20,7 +21,7 @@ import { present } from './utils';
  *   - Poor adherence (medium)           — asmAdherence == 'poor'
  *   - ASM side effects (medium)         — asmSideEffects == 'significant'
  *   - Folic acid missing (medium)       — woman of childbearing potential, no folic acid
- *   - Review incomplete / overdue (low) — reviewStatus != 'complete' or > 12 months
+ *   - Review incomplete / overdue (low) — an answer is missing or > 12 months
  */
 export function detectFlaggedIssues(
   data: AssessmentData,
@@ -33,7 +34,6 @@ export function detectFlaggedIssues(
   const cb = data.childbearing;
   const woman = cb.womanOfChildbearingPotential === 'yes';
   const seizureControl = grade ? grade.seizureControl : undefined;
-  const reviewStatus = grade ? grade.reviewStatus : undefined;
 
   // ─── Specialist review (HIGH) ──────────────────────────────
   if (seizureControl === 'uncontrolled' || s.seizureTrend === 'increasing') {
@@ -159,14 +159,18 @@ export function detectFlaggedIssues(
   // ─── Review incomplete / overdue (LOW) ─────────────────────
   const overdue =
     present(data.context.monthsSinceLastReview) && data.context.monthsSinceLastReview > 12;
-  if ((reviewStatus && reviewStatus !== 'complete') || overdue) {
+  const missing = grade ? missingReviewItems(data) : [];
+  if (missing.length > 0 || overdue) {
     flags.push({
       id: 'F-INCOMPLETE-001',
       category: 'incomplete',
       priority: 'low',
-      description: overdue
-        ? 'Review is overdue (more than 12 months since the last review)'
-        : 'Required review domains are not fully documented',
+      description: [
+        overdue ? 'Review is overdue (more than 12 months since the last review)' : '',
+        missing.length > 0 ? `Not documented: ${missing.join(', ')}` : ''
+      ]
+        .filter((part) => part !== '')
+        .join('. '),
       suggestedAction: 'Complete the outstanding review domains and set the next review interval.'
     });
   }

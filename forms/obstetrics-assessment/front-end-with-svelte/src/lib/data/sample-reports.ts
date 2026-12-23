@@ -47,7 +47,41 @@ function lowRisk(): AssessmentData {
     previousNeonatalDeaths: 0,
     previousPretermBirth: 'no',
     previousPreEclampsia: 'no',
-    previousCaesarean: 'no'
+    previousGestationalDiabetes: 'no',
+    previousCaesarean: 'no',
+    previousShoulderDystocia: 'no',
+    previousPostpartumHaemorrhage: 'no',
+    previousCongenitalAnomaly: 'no'
+  };
+  d.medicalHistory = {
+    ...d.medicalHistory,
+    cardiacDisease: 'no',
+    preExistingDiabetes: 'no',
+    chronicHypertension: 'no',
+    renalDisease: 'no',
+    previousVte: 'no',
+    thrombophilia: 'no',
+    hivPositive: 'no',
+    autoimmuneDisease: 'no',
+    epilepsy: 'no',
+    thyroidDisease: 'no',
+    hepatitis: 'no',
+    bariatricSurgery: 'no'
+  };
+  d.screeningResults = {
+    ...d.screeningResults,
+    antibodyScreenPositive: 'no',
+    infectionScreenAbnormal: 'no'
+  };
+  d.mentalHealthAssessment = {
+    ...d.mentalHealthAssessment,
+    whooley1: 'no',
+    whooley2: 'no',
+    gad2Q1: 'not-at-all',
+    gad2Q2: 'not-at-all',
+    previousPostnatalDepression: 'no',
+    previousSevereMentalIllness: 'no',
+    selfHarmIdeation: 'no'
   };
   d.currentPregnancy = {
     ...d.currentPregnancy,
@@ -60,7 +94,12 @@ function lowRisk(): AssessmentData {
     ...d.lifestyleSocialFactors,
     smokingStatus: 'never',
     alcoholUse: 'none',
-    substanceUse: 'none'
+    substanceUse: 'none',
+    domesticAbuse: 'no',
+    safeguardingConcerns: 'no',
+    femaleGenitalMutilation: 'no',
+    asylumOrRefugee: 'no',
+    housingInsecurity: 'no'
   };
   return d;
 }

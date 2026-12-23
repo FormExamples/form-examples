@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { calculateEpdsGrade } from './epds-grader';
 import { detectFlaggedIssues } from './flagged-issues';
 import { epdsItems, scoreForOption } from './epds-rules';
+import { bandDisplay, scoreDisplay } from './utils';
 import type { AssessmentData } from './types';
 
 /**
@@ -114,14 +115,14 @@ describe('EPDS grading engine', () => {
 
   it('band thresholds fire at 10 (possible) and 13 (likely)', () => {
     // Build a total of 9 via item1 (normal): max 3 each. 3+3+3 = 9.
-    const d9 = createDefaultAssessment();
+    const d9 = createNegativeAssessment();
     d9.items.item1 = 3;
     d9.items.item2 = 3;
     d9.items.item4 = 3;
     expect(calculateEpdsGrade(d9).band).toBe('lower');
 
     // Total 10 → possible. Add item3 (reverse) option 2 → score 1.
-    const d10 = createDefaultAssessment();
+    const d10 = createNegativeAssessment();
     d10.items.item1 = 3;
     d10.items.item2 = 3;
     d10.items.item4 = 3;
@@ -130,7 +131,7 @@ describe('EPDS grading engine', () => {
     expect(calculateEpdsGrade(d10).band).toBe('possible');
 
     // Total 13 → likely.
-    const d13 = createDefaultAssessment();
+    const d13 = createNegativeAssessment();
     d13.items.item1 = 3;
     d13.items.item2 = 3;
     d13.items.item4 = 3;
@@ -175,10 +176,48 @@ describe('EPDS grading engine', () => {
     expect(r.flaggedIssues[0].priority).toBe('urgent');
   });
 
-  it('a missing item response contributes 0 to the total', () => {
+  it('withholds the total, band and self-harm answer for a blank form', () => {
     const r = calculateEpdsGrade(createDefaultAssessment());
-    expect(r.totalScore).toBe(0);
-    expect(r.band).toBe('lower');
+    expect(r.itemScores.every((s) => s === null)).toBe(true);
+    expect(r.totalScore).toBeNull();
+    expect(r.band).toBe('');
+    expect(r.selfHarmFlag).toBeNull();
+    expect(scoreDisplay(r)).toBe('Incomplete');
+    expect(bandDisplay(r)).toBe('Incomplete');
+  });
+
+  it('never reads a blank item 10 as "no self-harm"', () => {
+    const d = createNegativeAssessment();
+    d.items.item10 = null;
+    const r = calculateEpdsGrade(d);
+    expect(r.band).toBe('');
+    expect(r.selfHarmFlag).toBeNull();
+    expect(r.flaggedIssues[0]).toMatchObject({
+      id: 'F-SELF-HARM-UNANSWERED-001',
+      priority: 'high'
+    });
+  });
+
+  it('raises the urgent flag when only item 10 is answered', () => {
+    const d = createDefaultAssessment();
+    d.items.item10 = 2; // "Hardly ever"
+    const r = calculateEpdsGrade(d);
+    expect(r.band).toBe('');
+    expect(r.flaggedIssues[0].id).toBe('F-SELF-HARM-URGENT-001');
+  });
+
+  it('shows "at least possible" when the answered items already reach 10', () => {
+    const d = createDefaultAssessment();
+    d.items.item1 = 3;
+    d.items.item2 = 3;
+    d.items.item4 = 3;
+    d.items.item3 = 2; // reverse: 1
+    const r = calculateEpdsGrade(d);
+    expect(r.totalScore).toBeNull();
+    expect(r.minimumScore).toBe(10);
+    expect(r.provisional).toBe(true);
+    expect(scoreDisplay(r)).toBe('At least 10 of 30');
+    expect(bandDisplay(r)).toBe('At least: Possible depression (10-12)');
   });
 
   it('all fired-item audit ids are unique', () => {
@@ -213,11 +252,9 @@ describe('EPDS flagged-issue detection', () => {
 
   it('raises the incomplete-assessment flag when an item is missing', () => {
     const flags = detectFlaggedIssues(createDefaultAssessment(), {
-      itemScores: new Array(10).fill(0),
-      totalScore: 0,
-      item10Score: 0,
-      selfHarmFlag: false,
-      anxietySubscale: 0
+      itemScores: new Array(10).fill(null),
+      minimumScore: 0,
+      item10Score: null
     });
     expect(flags.some((f) => f.id === 'F-INCOMPLETE-ASSESSMENT-001')).toBe(true);
   });

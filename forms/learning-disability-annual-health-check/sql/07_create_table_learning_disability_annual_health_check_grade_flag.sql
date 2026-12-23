@@ -20,6 +20,8 @@ CREATE TABLE learning_disability_annual_health_check.learning_disability_annual_
             'reasonable-adjustments-not-recorded',
             'dysphagia-constipation-risk',
             'incomplete',
+            'dysphagia-risk',
+            'constipation-risk',
             'other',
             ''
         )),
@@ -52,7 +54,7 @@ COMMENT ON COLUMN learning_disability_annual_health_check.learning_disability_an
 COMMENT ON COLUMN learning_disability_annual_health_check.learning_disability_annual_health_check_grade_flag.flag_id IS
     'Stable flag identifier (e.g. F-STOMP-001).';
 COMMENT ON COLUMN learning_disability_annual_health_check.learning_disability_annual_health_check_grade_flag.category IS
-    'Flag category: stomp, missing-screening-uptake, unaddressed-physical-health, no-health-action-plan, reasonable-adjustments-not-recorded, dysphagia-constipation-risk, incomplete, or other.';
+    'Flag category: stomp, missing-screening-uptake, unaddressed-physical-health, no-health-action-plan, reasonable-adjustments-not-recorded, dysphagia-constipation-risk, incomplete, dysphagia-risk, constipation-risk, or other.';
 COMMENT ON COLUMN learning_disability_annual_health_check.learning_disability_annual_health_check_grade_flag.priority IS
     'Priority: low, medium, high.';
 COMMENT ON COLUMN learning_disability_annual_health_check.learning_disability_annual_health_check_grade_flag.description IS

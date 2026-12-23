@@ -21,7 +21,7 @@ export type PrognosisHorizon = 'days' | 'weeks' | 'months' | 'years' | 'uncertai
 export type SymptomControl = 'good' | 'partial' | 'poor' | '';
 export type CarerStrainLevel = 'low' | 'moderate' | 'high' | 'overwhelmed' | '';
 
-/** ESAS-r severity band derived from the total symptom score (0-100). */
+/** ESAS-r severity band derived from the total symptom score (0-90). */
 export type SeverityBand = 'none' | 'mild' | 'moderate' | 'severe';
 
 export interface Demographics {
@@ -218,8 +218,13 @@ export interface AdditionalFlag {
 
 /** The complete grading result produced by the engine. */
 export interface GradingResult {
-  esasTotal: number;
-  severityBand: SeverityBand;
+  /** `null` until the nine named symptoms are rated. */
+  esasTotal: number | null;
+  partialTotal: number;
+  /** `''` when withheld. */
+  severityBand: SeverityBand | '';
+  /** The band is a minimum, because symptoms are unrated. */
+  provisional: boolean;
   answeredCount: number;
   firedRules: FiredRule[];
   individualFlags: IndividualFlag[];

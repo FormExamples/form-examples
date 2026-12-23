@@ -15,6 +15,9 @@ Structured post-operative (operation note) report documenting the procedure, int
   - Grade IVa: Life-threatening, single-organ dysfunction
   - Grade IVb: Life-threatening, multi-organ dysfunction
   - Grade V: Death of the patient
+- **Incomplete**: no grade is given until the complications question is answered, and
+  "At least" is shown while a listed complication has no grade; see
+  [`spec/`](spec/index.md) §3
 
 ## Steps
 

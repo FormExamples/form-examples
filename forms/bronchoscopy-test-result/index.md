@@ -56,7 +56,8 @@ A **critical finding** (e.g. a suspected endobronchial tumour, massive
 haemoptysis, or a procedural pneumothorax) **auto-escalates** Axis D to
 *critical-alert*, raises the `critical-result-alert` flag, and triggers an urgent
 lung-cancer MDT referral where appropriate — regardless of the other axes. Choose
-the least-urgent band only when no rule fires.
+the least-urgent band only when no rule fires
+and the report is complete ([rule](spec/index.md)).
 
 ### Structured findings
 

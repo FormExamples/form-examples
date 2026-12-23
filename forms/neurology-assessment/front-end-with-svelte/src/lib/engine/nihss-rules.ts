@@ -12,7 +12,7 @@ export const nihssRules: NIHSSRule[] = [
     category: 'Consciousness',
     description: 'Level of consciousness',
     field: 'consciousness',
-    evaluate: (d) => d.nihssAssessment.consciousness ?? 0
+    evaluate: (d) => d.nihssAssessment.consciousness
   },
   // ─── 1b. LOC Questions ──────────────────────────────────
   {
@@ -20,7 +20,7 @@ export const nihssRules: NIHSSRule[] = [
     category: 'Consciousness',
     description: 'LOC questions (month, age)',
     field: 'consciousnessQuestions',
-    evaluate: (d) => d.nihssAssessment.consciousnessQuestions ?? 0
+    evaluate: (d) => d.nihssAssessment.consciousnessQuestions
   },
   // ─── 1c. LOC Commands ───────────────────────────────────
   {
@@ -28,7 +28,7 @@ export const nihssRules: NIHSSRule[] = [
     category: 'Consciousness',
     description: 'LOC commands (open/close eyes, grip/release)',
     field: 'consciousnessCommands',
-    evaluate: (d) => d.nihssAssessment.consciousnessCommands ?? 0
+    evaluate: (d) => d.nihssAssessment.consciousnessCommands
   },
   // ─── 2. Best Gaze ───────────────────────────────────────
   {
@@ -36,7 +36,7 @@ export const nihssRules: NIHSSRule[] = [
     category: 'Cranial Nerves',
     description: 'Best gaze (horizontal eye movement)',
     field: 'gaze',
-    evaluate: (d) => d.nihssAssessment.gaze ?? 0
+    evaluate: (d) => d.nihssAssessment.gaze
   },
   // ─── 3. Visual Fields ───────────────────────────────────
   {
@@ -44,7 +44,7 @@ export const nihssRules: NIHSSRule[] = [
     category: 'Cranial Nerves',
     description: 'Visual fields',
     field: 'visual',
-    evaluate: (d) => d.nihssAssessment.visual ?? 0
+    evaluate: (d) => d.nihssAssessment.visual
   },
   // ─── 4. Facial Palsy ────────────────────────────────────
   {
@@ -52,7 +52,7 @@ export const nihssRules: NIHSSRule[] = [
     category: 'Cranial Nerves',
     description: 'Facial palsy',
     field: 'facialPalsy',
-    evaluate: (d) => d.nihssAssessment.facialPalsy ?? 0
+    evaluate: (d) => d.nihssAssessment.facialPalsy
   },
   // ─── 5a. Motor Arm Left ─────────────────────────────────
   {
@@ -60,7 +60,7 @@ export const nihssRules: NIHSSRule[] = [
     category: 'Motor',
     description: 'Motor arm - left',
     field: 'motorLeftArm',
-    evaluate: (d) => d.nihssAssessment.motorLeftArm ?? 0
+    evaluate: (d) => d.nihssAssessment.motorLeftArm
   },
   // ─── 5b. Motor Arm Right ────────────────────────────────
   {
@@ -68,7 +68,7 @@ export const nihssRules: NIHSSRule[] = [
     category: 'Motor',
     description: 'Motor arm - right',
     field: 'motorRightArm',
-    evaluate: (d) => d.nihssAssessment.motorRightArm ?? 0
+    evaluate: (d) => d.nihssAssessment.motorRightArm
   },
   // ─── 6a. Motor Leg Left ─────────────────────────────────
   {
@@ -76,7 +76,7 @@ export const nihssRules: NIHSSRule[] = [
     category: 'Motor',
     description: 'Motor leg - left',
     field: 'motorLeftLeg',
-    evaluate: (d) => d.nihssAssessment.motorLeftLeg ?? 0
+    evaluate: (d) => d.nihssAssessment.motorLeftLeg
   },
   // ─── 6b. Motor Leg Right ────────────────────────────────
   {
@@ -84,7 +84,7 @@ export const nihssRules: NIHSSRule[] = [
     category: 'Motor',
     description: 'Motor leg - right',
     field: 'motorRightLeg',
-    evaluate: (d) => d.nihssAssessment.motorRightLeg ?? 0
+    evaluate: (d) => d.nihssAssessment.motorRightLeg
   },
   // ─── 7. Limb Ataxia ────────────────────────────────────
   {
@@ -92,7 +92,7 @@ export const nihssRules: NIHSSRule[] = [
     category: 'Coordination',
     description: 'Limb ataxia',
     field: 'limbAtaxia',
-    evaluate: (d) => d.nihssAssessment.limbAtaxia ?? 0
+    evaluate: (d) => d.nihssAssessment.limbAtaxia
   },
   // ─── 8. Sensory ────────────────────────────────────────
   {
@@ -100,7 +100,7 @@ export const nihssRules: NIHSSRule[] = [
     category: 'Sensory',
     description: 'Sensory',
     field: 'sensory',
-    evaluate: (d) => d.nihssAssessment.sensory ?? 0
+    evaluate: (d) => d.nihssAssessment.sensory
   },
   // ─── 9. Best Language ──────────────────────────────────
   {
@@ -108,7 +108,7 @@ export const nihssRules: NIHSSRule[] = [
     category: 'Language',
     description: 'Best language (aphasia)',
     field: 'language',
-    evaluate: (d) => d.nihssAssessment.language ?? 0
+    evaluate: (d) => d.nihssAssessment.language
   },
   // ─── 10. Dysarthria ────────────────────────────────────
   {
@@ -116,7 +116,7 @@ export const nihssRules: NIHSSRule[] = [
     category: 'Language',
     description: 'Dysarthria',
     field: 'dysarthria',
-    evaluate: (d) => d.nihssAssessment.dysarthria ?? 0
+    evaluate: (d) => d.nihssAssessment.dysarthria
   },
   // ─── 11. Extinction and Inattention ────────────────────
   {
@@ -124,6 +124,6 @@ export const nihssRules: NIHSSRule[] = [
     category: 'Neglect',
     description: 'Extinction and inattention',
     field: 'extinctionInattention',
-    evaluate: (d) => d.nihssAssessment.extinctionInattention ?? 0
+    evaluate: (d) => d.nihssAssessment.extinctionInattention
   }
 ];

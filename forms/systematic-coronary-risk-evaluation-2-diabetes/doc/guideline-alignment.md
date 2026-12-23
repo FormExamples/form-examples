@@ -45,16 +45,16 @@ diabetes.
 
 | Form step | SCORE2-Diabetes predictor |
 | --- | --- |
-| 1 Patient Demographics | age, sex, country (risk region) |
+| 1 Patient Demographics | age, sex |
 | 2 Diabetes History | age at diagnosis of T2D, HbA1c |
 | 3 Cardiovascular History | exclusion check (prior CVD → very high risk by category) |
 | 4 Blood Pressure | systolic BP |
-| 5 Lipid Profile | non-HDL cholesterol (total − HDL) |
+| 5 Lipid Profile | total and HDL cholesterol |
 | 6 Renal Function | eGFR (CKD-EPI 2021) |
 | 7 Lifestyle Factors | current smoking |
 | 8 Current Medications | (contextual) |
 | 9 Complications Screening | target-organ damage → very high risk by category |
-| 10 Risk Assessment Summary | computed SCORE2-Diabetes 10-year risk |
+| 10 Risk Assessment Summary | risk region; computed SCORE2-Diabetes 10-year risk |
 
 ## Treatment thresholds (ESC 2023 diabetes guidelines)
 

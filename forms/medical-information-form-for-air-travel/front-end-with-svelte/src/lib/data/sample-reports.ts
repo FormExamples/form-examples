@@ -1,5 +1,5 @@
 import type { FitnessBand, MedifAssessment } from '#lib/engine/types.js';
-import { evaluateFitnessToFly } from '#lib/engine/composite-grader.js';
+import { evaluateFitness } from '#lib/engine/composite-grader.js';
 import { createDefaultAssessment } from '#lib/stores/assessment.svelte.js';
 
 /** A sample MEDIF: an identifier and the full data the engine grades. */
@@ -19,32 +19,56 @@ export interface DashboardRow {
   airline: string;
   flight: string;
   outboundDate: string;
-  band: FitnessBand;
+  band: FitnessBand | '';
   flagCount: number;
   highFlagCount: number;
   oxygenFlag: boolean;
   pregnancyFlag: boolean;
 }
 
+/** Every question that can change the band, answered with nothing to declare. */
+const ROUTINE_ANSWERS = {
+  reasonEquipment: 'no',
+  reasonRecentAcuteEvent: 'no',
+  reasonUnstableCondition: 'no',
+  reasonCommunicableDisease: 'no',
+  reasonPregnancy: 'no',
+  reasonMobilityEscort: 'no',
+  reasonPsychiatric: 'no',
+  unstableAngina: 'no',
+  nyhaClass: 'I',
+  restingSpo2Percent: 98,
+  asthmaSeverity: 'none',
+  copdSeverity: 'none',
+  cabinGasRisk: 'none',
+  recentFractureCast: 'no',
+  scubaDivingWithin24h: 'no',
+  isPregnant: 'no',
+  communicableDiseaseStatus: 'none',
+  isolationRequired: 'no',
+  requiresSupplementalOxygen: 'no',
+  requiresPoc: 'no',
+  requiresStretcher: 'no',
+  requiresIncubator: 'no',
+  requiresIvPump: 'no',
+  requiresMedicalEscort: 'no',
+  dangerousGoodsBatteryDeclaration: 'no',
+  physicianDeclaration: 'fit'
+} satisfies Partial<MedifAssessment>;
+
 /** Fit: stable, routine wheelchair assistance only. */
 function fitCase(): MedifAssessment {
-  const d = createDefaultAssessment();
-  d.submitter = {
-    ...d.submitter,
+  return {
+    ...createDefaultAssessment(),
+    ...ROUTINE_ANSWERS,
     submitterName: 'Alice Smith',
     submitterRole: 'passenger',
-    airlineBookingReference: 'BA-7K2Q9X'
-  };
-  d.passenger = {
-    ...d.passenger,
-    firstName: 'Alice',
-    lastName: 'Smith',
-    dateOfBirth: '1965-04-12',
-    sex: 'female',
-    nationality: 'British'
-  };
-  d.trip = {
-    ...d.trip,
+    airlineBookingReference: 'BA-7K2Q9X',
+    passengerName: 'Alice Smith',
+
+    passengerDateOfBirth: '1965-04-12',
+    passengerSex: 'female',
+    passengerNationality: 'British',
     airlineIataCode: 'BA',
     airlineName: 'British Airways',
     outboundFlightNumber: 'BA117',
@@ -52,46 +76,33 @@ function fitCase(): MedifAssessment {
     outboundOriginIata: 'LHR',
     outboundDestinationIata: 'JFK',
     cabinClass: 'economy',
-    sectorDurationMinutes: 420
-  };
-  d.physician = {
-    ...d.physician,
+    sectorDurationMinutes: 420,
     physicianName: 'Dr R Okafor',
-    specialty: 'General practice',
-    registrationBody: 'GMC',
-    registrationNumber: '7654321',
-    signatureDate: '2026-06-20'
-  };
-  d.diagnosis = {
-    ...d.diagnosis,
+    physicianSpecialty: 'General practice',
+    physicianRegistrationNumber: '7654321',
+    physicianSignatureDate: '2026-06-28',
     primaryDiagnosis: 'Stable osteoarthritis',
-    diagnosisDate: '2024-01-10'
+    diagnosisDate: '2024-01-10',
+    wheelchairType: 'WCHR',
+    requiresMedicalEscort: 'no',
+    reasonMobilityEscort: 'yes'
   };
-  d.inflightNeeds = { ...d.inflightNeeds, wheelchairType: 'WCHR', requiresMedicalEscort: 'no' };
-  d.reasons = { ...d.reasons, reasonMobilityEscort: 'yes' };
-  return d;
 }
 
 /** Fit with conditions: supplemental oxygen at a moderate flow rate. */
 function fitWithConditionsCase(): MedifAssessment {
-  const d = createDefaultAssessment();
-  d.submitter = {
-    ...d.submitter,
+  return {
+    ...createDefaultAssessment(),
+    ...ROUTINE_ANSWERS,
     submitterName: 'Bob Jones',
     submitterRole: 'agent',
     submitterOrganisation: 'AccessAir Travel',
-    airlineBookingReference: 'EK-44LMN2'
-  };
-  d.passenger = {
-    ...d.passenger,
-    firstName: 'Bob',
-    lastName: 'Jones',
-    dateOfBirth: '1952-09-30',
-    sex: 'male',
-    nationality: 'British'
-  };
-  d.trip = {
-    ...d.trip,
+    airlineBookingReference: 'EK-44LMN2',
+    passengerName: 'Bob Jones',
+
+    passengerDateOfBirth: '1952-09-30',
+    passengerSex: 'male',
+    passengerNationality: 'British',
     airlineIataCode: 'EK',
     airlineName: 'Emirates',
     outboundFlightNumber: 'EK002',
@@ -99,56 +110,40 @@ function fitWithConditionsCase(): MedifAssessment {
     outboundOriginIata: 'LGW',
     outboundDestinationIata: 'DXB',
     cabinClass: 'business',
-    sectorDurationMinutes: 420
-  };
-  d.physician = {
-    ...d.physician,
+    sectorDurationMinutes: 420,
     physicianName: 'Dr H Mensah',
-    specialty: 'Respiratory medicine',
-    registrationBody: 'GMC',
-    registrationNumber: '6543210',
-    signatureDate: '2026-06-21'
-  };
-  d.diagnosis = { ...d.diagnosis, primaryDiagnosis: 'COPD, moderate', diagnosisDate: '2022-05-03' };
-  d.respiratory = {
-    ...d.respiratory,
+    physicianSpecialty: 'Respiratory medicine',
+    physicianRegistrationNumber: '6543210',
+    physicianSignatureDate: '2026-06-29',
+    primaryDiagnosis: 'COPD, moderate',
+    diagnosisDate: '2022-05-03',
     restingSpo2Percent: 92,
     copdSeverity: 'moderate',
-    hypoxicChallengeResult: 'borderline'
-  };
-  d.inflightNeeds = {
-    ...d.inflightNeeds,
+    hypoxicChallengeResult: 'borderline',
     requiresSupplementalOxygen: 'yes',
     oxygenFlowRateLpm: 2,
     oxygenDuration: 'continuous',
     requiresPoc: 'yes',
     pocMakeModel: 'Inogen One G5',
-    pocBatteryHours: 9
+    pocBatteryHours: 9,
+    reasonEquipment: 'yes',
+    dangerousGoodsBatteryDeclaration: 'yes'
   };
-  d.reasons = { ...d.reasons, reasonEquipment: 'yes' };
-  d.cabinMeds = { ...d.cabinMeds, dangerousGoodsBatteryDeclaration: 'yes' };
-  return d;
 }
 
 /** Requires review: late-term singleton pregnancy and high-flow oxygen. */
 function requiresReviewCase(): MedifAssessment {
-  const d = createDefaultAssessment();
-  d.submitter = {
-    ...d.submitter,
+  return {
+    ...createDefaultAssessment(),
+    ...ROUTINE_ANSWERS,
     submitterName: 'Carol Lee',
     submitterRole: 'clinician',
-    airlineBookingReference: 'QR-9XQ7TT'
-  };
-  d.passenger = {
-    ...d.passenger,
-    firstName: 'Carol',
-    lastName: 'Lee',
-    dateOfBirth: '1994-02-18',
-    sex: 'female',
-    nationality: 'Irish'
-  };
-  d.trip = {
-    ...d.trip,
+    airlineBookingReference: 'QR-9XQ7TT',
+    passengerName: 'Carol Lee',
+
+    passengerDateOfBirth: '1994-02-18',
+    passengerSex: 'female',
+    passengerNationality: 'Irish',
     airlineIataCode: 'QR',
     airlineName: 'Qatar Airways',
     outboundFlightNumber: 'QR010',
@@ -156,51 +151,34 @@ function requiresReviewCase(): MedifAssessment {
     outboundOriginIata: 'DUB',
     outboundDestinationIata: 'DOH',
     cabinClass: 'economy',
-    sectorDurationMinutes: 430
-  };
-  d.physician = {
-    ...d.physician,
+    sectorDurationMinutes: 430,
     physicianName: 'Dr P Sharma',
-    specialty: 'Obstetrics',
-    registrationBody: 'GMC',
-    registrationNumber: '5432109',
-    signatureDate: '2026-06-22'
-  };
-  d.diagnosis = {
-    ...d.diagnosis,
+    physicianSpecialty: 'Obstetrics',
+    physicianRegistrationNumber: '5432109',
+    physicianSignatureDate: '2026-06-30',
     primaryDiagnosis: 'Uncomplicated singleton pregnancy',
-    diagnosisDate: '2025-12-01'
-  };
-  d.pregnancy = {
-    ...d.pregnancy,
+    diagnosisDate: '2025-12-01',
     isPregnant: 'yes',
     gestationWeeks: 31,
     pregnancyType: 'singleton',
-    expectedDeliveryDate: '2026-09-10'
+    expectedDeliveryDate: '2026-09-10',
+    reasonPregnancy: 'yes'
   };
-  d.reasons = { ...d.reasons, reasonPregnancy: 'yes' };
-  return d;
 }
 
 /** Unfit to fly: recent MI and active infectious communicable disease. */
 function unfitCase(): MedifAssessment {
-  const d = createDefaultAssessment();
-  d.submitter = {
-    ...d.submitter,
+  return {
+    ...createDefaultAssessment(),
+    ...ROUTINE_ANSWERS,
     submitterName: 'David Brown',
     submitterRole: 'family-member',
-    airlineBookingReference: 'LO-22ABCD'
-  };
-  d.passenger = {
-    ...d.passenger,
-    firstName: 'David',
-    lastName: 'Brown',
-    dateOfBirth: '1948-11-03',
-    sex: 'male',
-    nationality: 'Polish'
-  };
-  d.trip = {
-    ...d.trip,
+    airlineBookingReference: 'LO-22ABCD',
+    passengerName: 'David Brown',
+
+    passengerDateOfBirth: '1948-11-03',
+    passengerSex: 'male',
+    passengerNationality: 'Polish',
     airlineIataCode: 'LO',
     airlineName: 'LOT Polish Airlines',
     outboundFlightNumber: 'LO281',
@@ -208,43 +186,26 @@ function unfitCase(): MedifAssessment {
     outboundOriginIata: 'WAW',
     outboundDestinationIata: 'ORD',
     cabinClass: 'economy',
-    sectorDurationMinutes: 600
-  };
-  d.physician = {
-    ...d.physician,
+    sectorDurationMinutes: 600,
     physicianName: 'Dr K Nowak',
-    specialty: 'Cardiology',
-    registrationBody: 'other',
-    registrationNumber: 'PL-99221',
-    signatureDate: '2026-06-23'
-  };
-  d.diagnosis = {
-    ...d.diagnosis,
+    physicianSpecialty: 'Cardiology',
+    physicianRegistrationNumber: 'PL-99221',
+    physicianSignatureDate: '2026-07-02',
     primaryDiagnosis: 'Acute myocardial infarction',
     diagnosisDate: '2026-06-19',
-    lastAdmissionDate: '2026-06-19'
-  };
-  d.cardiovascular = {
-    ...d.cardiovascular,
+    lastAdmissionDate: '2026-06-19',
     recentMiDate: '2026-06-19',
     nyhaClass: 'IV',
-    unstableAngina: 'yes'
-  };
-  d.respiratory = { ...d.respiratory, restingSpo2Percent: 84 };
-  d.communicable = {
-    ...d.communicable,
+    unstableAngina: 'yes',
+    restingSpo2Percent: 84,
     communicableDiseaseStatus: 'infectious',
     isolationRequired: 'yes',
-    lastSymptomDate: '2026-06-22'
-  };
-  d.cabinMeds = { ...d.cabinMeds, haemoglobinGPerL: 70 };
-  d.reasons = {
-    ...d.reasons,
+    lastSymptomDate: '2026-06-22',
+    haemoglobinGPerL: 70,
     reasonRecentAcuteEvent: 'yes',
     reasonCommunicableDisease: 'yes',
     reasonUnstableCondition: 'yes'
   };
-  return d;
 }
 
 /** The sample MEDIFs, keyed by stable id (used to seed the wizard). */
@@ -285,17 +246,17 @@ export const sampleAssessments: SampleAssessment[] = [
 
 /** Dashboard rows derived by running the shared engine over each sample. */
 export const sampleAssessmentRows: DashboardRow[] = sampleAssessments.map((s) => {
-  const g = evaluateFitnessToFly(s.data);
+  const g = evaluateFitness(s.data);
   return {
     id: s.id,
     passengerName: s.passengerName,
     airline: s.airline,
     flight: s.flight,
     outboundDate: s.outboundDate,
-    band: g.fitnessBand,
+    band: g.band,
     flagCount: g.safetyFlags.length,
     highFlagCount: g.safetyFlags.filter((f) => f.priority === 'high').length,
-    oxygenFlag: s.data.inflightNeeds.requiresSupplementalOxygen === 'yes',
-    pregnancyFlag: s.data.pregnancy.isPregnant === 'yes'
+    oxygenFlag: s.data.requiresSupplementalOxygen === 'yes',
+    pregnancyFlag: s.data.isPregnant === 'yes'
   };
 });

@@ -1,5 +1,5 @@
 import type { AssessmentData, FiredRule, RiskLevel } from './types';
-import { riskRules } from './risk-rules';
+import { riskRules, unansweredRiskItems } from './risk-rules';
 import { riskCategory } from './utils';
 
 /**
@@ -14,12 +14,13 @@ import { riskCategory } from './utils';
  *   10+   = Very high risk
  */
 export function calculateRisk(data: AssessmentData): {
-  riskScore: number;
+  riskScore: number | null;
   riskLevel: RiskLevel;
+  provisional: boolean;
   firedRules: FiredRule[];
 } {
   const firedRules: FiredRule[] = [];
-  let riskScore = 0;
+  let points = 0;
 
   // ─── Obstetric history ────────────────────────────
   if (data.obstetricHistory.previousComplications.preeclampsia === 'yes') {
@@ -30,7 +31,7 @@ export function calculateRisk(data: AssessmentData): {
       description: rule.description,
       weight: rule.weight
     });
-    riskScore += rule.weight;
+    points += rule.weight;
   }
 
   if (data.obstetricHistory.previousComplications.gestationalDiabetes === 'yes') {
@@ -41,7 +42,7 @@ export function calculateRisk(data: AssessmentData): {
       description: rule.description,
       weight: rule.weight
     });
-    riskScore += rule.weight;
+    points += rule.weight;
   }
 
   if (data.obstetricHistory.previousComplications.pretermBirth === 'yes') {
@@ -52,7 +53,7 @@ export function calculateRisk(data: AssessmentData): {
       description: rule.description,
       weight: rule.weight
     });
-    riskScore += rule.weight;
+    points += rule.weight;
   }
 
   if (data.obstetricHistory.previousComplications.cesareanSection === 'yes') {
@@ -63,7 +64,7 @@ export function calculateRisk(data: AssessmentData): {
       description: rule.description,
       weight: rule.weight
     });
-    riskScore += rule.weight;
+    points += rule.weight;
   }
 
   // ─── Medical history ──────────────────────────────
@@ -75,7 +76,7 @@ export function calculateRisk(data: AssessmentData): {
       description: rule.description,
       weight: rule.weight
     });
-    riskScore += rule.weight;
+    points += rule.weight;
   }
 
   if (data.medicalHistory.diabetes === 'yes') {
@@ -86,7 +87,7 @@ export function calculateRisk(data: AssessmentData): {
       description: rule.description,
       weight: rule.weight
     });
-    riskScore += rule.weight;
+    points += rule.weight;
   }
 
   if (data.medicalHistory.autoimmune === 'yes') {
@@ -97,7 +98,7 @@ export function calculateRisk(data: AssessmentData): {
       description: rule.description,
       weight: rule.weight
     });
-    riskScore += rule.weight;
+    points += rule.weight;
   }
 
   if (data.medicalHistory.thyroid === 'yes') {
@@ -108,7 +109,7 @@ export function calculateRisk(data: AssessmentData): {
       description: rule.description,
       weight: rule.weight
     });
-    riskScore += rule.weight;
+    points += rule.weight;
   }
 
   // ─── Pregnancy details ────────────────────────────
@@ -120,7 +121,7 @@ export function calculateRisk(data: AssessmentData): {
       description: rule.description,
       weight: rule.weight
     });
-    riskScore += rule.weight;
+    points += rule.weight;
   }
 
   if (
@@ -134,7 +135,7 @@ export function calculateRisk(data: AssessmentData): {
       description: rule.description,
       weight: rule.weight
     });
-    riskScore += rule.weight;
+    points += rule.weight;
   }
 
   if (
@@ -148,7 +149,7 @@ export function calculateRisk(data: AssessmentData): {
       description: rule.description,
       weight: rule.weight
     });
-    riskScore += rule.weight;
+    points += rule.weight;
   }
 
   // ─── Vital signs ─────────────────────────────────
@@ -165,7 +166,7 @@ export function calculateRisk(data: AssessmentData): {
       description: rule.description,
       weight: rule.weight
     });
-    riskScore += rule.weight;
+    points += rule.weight;
   }
 
   if (data.vitalSigns.bmi !== null && data.vitalSigns.bmi >= 30) {
@@ -176,7 +177,7 @@ export function calculateRisk(data: AssessmentData): {
       description: rule.description,
       weight: rule.weight
     });
-    riskScore += rule.weight;
+    points += rule.weight;
   }
 
   if (
@@ -190,7 +191,7 @@ export function calculateRisk(data: AssessmentData): {
       description: rule.description,
       weight: rule.weight
     });
-    riskScore += rule.weight;
+    points += rule.weight;
   }
 
   // ─── Laboratory results ──────────────────────────
@@ -202,7 +203,7 @@ export function calculateRisk(data: AssessmentData): {
       description: rule.description,
       weight: rule.weight
     });
-    riskScore += rule.weight;
+    points += rule.weight;
   }
 
   if (data.laboratoryResults.hemoglobin !== null && data.laboratoryResults.hemoglobin < 11) {
@@ -213,7 +214,7 @@ export function calculateRisk(data: AssessmentData): {
       description: rule.description,
       weight: rule.weight
     });
-    riskScore += rule.weight;
+    points += rule.weight;
   }
 
   if (data.laboratoryResults.glucose !== null && data.laboratoryResults.glucose > 7.8) {
@@ -224,7 +225,7 @@ export function calculateRisk(data: AssessmentData): {
       description: rule.description,
       weight: rule.weight
     });
-    riskScore += rule.weight;
+    points += rule.weight;
   }
 
   if (data.laboratoryResults.gbs === 'yes') {
@@ -235,7 +236,7 @@ export function calculateRisk(data: AssessmentData): {
       description: rule.description,
       weight: rule.weight
     });
-    riskScore += rule.weight;
+    points += rule.weight;
   }
 
   // ─── Lifestyle ───────────────────────────────────
@@ -247,7 +248,7 @@ export function calculateRisk(data: AssessmentData): {
       description: rule.description,
       weight: rule.weight
     });
-    riskScore += rule.weight;
+    points += rule.weight;
   }
 
   if (data.lifestyleNutrition.alcohol === 'yes') {
@@ -258,7 +259,7 @@ export function calculateRisk(data: AssessmentData): {
       description: rule.description,
       weight: rule.weight
     });
-    riskScore += rule.weight;
+    points += rule.weight;
   }
 
   if (data.lifestyleNutrition.drugs === 'yes') {
@@ -269,7 +270,7 @@ export function calculateRisk(data: AssessmentData): {
       description: rule.description,
       weight: rule.weight
     });
-    riskScore += rule.weight;
+    points += rule.weight;
   }
 
   if (data.lifestyleNutrition.folicAcid === 'no') {
@@ -280,7 +281,7 @@ export function calculateRisk(data: AssessmentData): {
       description: rule.description,
       weight: rule.weight
     });
-    riskScore += rule.weight;
+    points += rule.weight;
   }
 
   // ─── Mental health ───────────────────────────────
@@ -295,7 +296,7 @@ export function calculateRisk(data: AssessmentData): {
       description: rule.description,
       weight: rule.weight
     });
-    riskScore += rule.weight;
+    points += rule.weight;
   }
 
   if (data.mentalHealthScreening.anxietyLevel === 'severe') {
@@ -306,7 +307,7 @@ export function calculateRisk(data: AssessmentData): {
       description: rule.description,
       weight: rule.weight
     });
-    riskScore += rule.weight;
+    points += rule.weight;
   }
 
   if (data.mentalHealthScreening.domesticViolenceScreen === 'yes') {
@@ -317,7 +318,7 @@ export function calculateRisk(data: AssessmentData): {
       description: rule.description,
       weight: rule.weight
     });
-    riskScore += rule.weight;
+    points += rule.weight;
   }
 
   // ─── Current symptoms ────────────────────────────
@@ -329,7 +330,7 @@ export function calculateRisk(data: AssessmentData): {
       description: rule.description,
       weight: rule.weight
     });
-    riskScore += rule.weight;
+    points += rule.weight;
   }
 
   if (data.currentSymptoms.reducedFetalMovement === 'yes') {
@@ -340,7 +341,7 @@ export function calculateRisk(data: AssessmentData): {
       description: rule.description,
       weight: rule.weight
     });
-    riskScore += rule.weight;
+    points += rule.weight;
   }
 
   if (data.currentSymptoms.visionChanges === 'yes') {
@@ -351,7 +352,7 @@ export function calculateRisk(data: AssessmentData): {
       description: rule.description,
       weight: rule.weight
     });
-    riskScore += rule.weight;
+    points += rule.weight;
   }
 
   if (data.currentSymptoms.headache === 'yes') {
@@ -362,10 +363,15 @@ export function calculateRisk(data: AssessmentData): {
       description: rule.description,
       weight: rule.weight
     });
-    riskScore += rule.weight;
+    points += rule.weight;
   }
 
-  const riskLevel = riskCategory(riskScore);
-
-  return { riskScore, riskLevel, firedRules };
+  const worst = riskCategory(points);
+  const incomplete = unansweredRiskItems(data).length > 0;
+  // Every rule adds points, so a partial total can only rise.
+  if (incomplete && worst === 'low') {
+    return { riskScore: null, riskLevel: '', provisional: false, firedRules };
+  }
+  const provisional = incomplete && worst !== 'very-high';
+  return { riskScore: points, riskLevel: worst, provisional, firedRules };
 }

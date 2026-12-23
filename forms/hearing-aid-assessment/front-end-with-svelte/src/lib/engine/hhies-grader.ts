@@ -1,5 +1,5 @@
 import type { AssessmentData, FiredRule } from './types';
-import { hhiesQuestions } from './hhies-rules';
+import { hhiesQuestions, unansweredHhiesQuestions } from './hhies-rules';
 import { hhiesCategory } from './utils';
 
 /**
@@ -9,12 +9,16 @@ import { hhiesCategory } from './utils';
  *
  * HHIE-S Scoring:
  *   0-8   = No handicap
- *   10-22 = Mild to moderate handicap
- *   24-40 = Significant handicap
+ *   10-24 = Mild to moderate handicap
+ *   26-40 = Significant handicap
+ *
+ * While a question is unanswered, "No handicap" and its total are withheld and
+ * a higher band is provisional (spec §3).
  */
 export function calculateHHIES(data: AssessmentData): {
-  hhiesScore: number;
+  hhiesScore: number | null;
   hhiesCategoryLabel: string;
+  provisional: boolean;
   firedRules: FiredRule[];
 } {
   const firedRules: FiredRule[] = [];
@@ -22,7 +26,8 @@ export function calculateHHIES(data: AssessmentData): {
 
   const scores: (number | null)[] = [q.q1, q.q2, q.q3, q.q4, q.q5, q.q6, q.q7, q.q8, q.q9, q.q10];
 
-  let hhiesScore = 0;
+  // The lowest total still possible: an unanswered question can only add to it.
+  let total = 0;
 
   for (let i = 0; i < scores.length; i++) {
     const score = scores[i];
@@ -34,13 +39,15 @@ export function calculateHHIES(data: AssessmentData): {
         description: question.text,
         score
       });
-      hhiesScore += score;
-    } else if (score !== null) {
-      hhiesScore += score;
+      total += score;
     }
   }
 
+  const incomplete = unansweredHhiesQuestions(data).length > 0;
+  // "No handicap" needs all ten answers.
+  const hhiesScore = incomplete && total <= 8 ? null : total;
+  const provisional = incomplete && hhiesScore !== null;
   const hhiesCategoryLabel = hhiesCategory(hhiesScore);
 
-  return { hhiesScore, hhiesCategoryLabel, firedRules };
+  return { hhiesScore, hhiesCategoryLabel, provisional, firedRules };
 }

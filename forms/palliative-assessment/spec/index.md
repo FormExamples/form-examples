@@ -17,13 +17,25 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 ## 3. Scoring system
 
 - **Instrument**: Edmonton Symptom Assessment System-revised (ESAS-r)
-- **Range**: 10 symptoms rated 0-10; total 0-100
+- **Range**: nine named symptoms rated 0-10, total 0-90; a tenth, optional symptom is rated but not added
 - **Categories**:
   - None (0-10): Minimal symptom burden
   - Mild (11-30): Low symptom burden; routine review
   - Moderate (31-60): Meaningful symptom burden; escalation of symptom control
-  - Severe (61-100): High symptom burden; urgent review / hospice referral
+  - Severe (61-90): High symptom burden; urgent review / hospice referral
 - **Individual flag**: Any symptom ≥ 7 → urgent single-symptom review regardless of total
+
+The published total symptom distress score is the sum of the nine named symptoms, 0 to 90 (Hui and
+Bruera, *J Pain Symptom Manage* 2017;53:630-43). The per-symptom bands (0, 1 to 3, 4 to 6, 7 to
+10) are in general use; 4 and 7 are the cut-points of Selby et al., *J Pain Symptom Manage*
+2010;39:241-9. No bands are published for the total: the four above are this form's own.
+
+While a named symptom is unrated:
+
+- `esasTotal` is `null`; `partialTotal` holds the sum so far.
+- None is withheld (`''`, shown "Incomplete"). Mild and Moderate are shown as "At least …"
+  (`provisional`). Severe is final.
+- `FLAG-PALL-INCOMPLETE` (medium) names the unrated symptoms. Other flags do not wait.
 
 ## 4. Inputs and outputs
 

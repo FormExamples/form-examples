@@ -59,6 +59,7 @@
       id: 'riskLevel',
       header: 'Overall risk',
       sortable: true,
+      emptyValue: 'Incomplete',
       format: fmt((v: string) => riskLevelLabel(v as never))
     },
 

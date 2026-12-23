@@ -13,7 +13,7 @@ export type DietQuality = 'poor' | 'average' | 'good' | 'excellent' | '';
 export type AllergySeverity = 'mild' | 'moderate' | 'anaphylaxis' | '';
 export type AllergyType = 'drug' | 'food' | 'environmental' | 'latex' | 'other' | '';
 export type CommunicationPreference = 'phone' | 'email' | 'text' | 'post' | '';
-export type RiskLevel = 'low' | 'medium' | 'high';
+export type RiskLevel = 'low' | 'medium' | 'high' | '';
 
 export interface PersonalInformation {
   fullName: string;
@@ -161,6 +161,8 @@ export interface AdditionalFlag {
 
 export interface GradingResult {
   riskLevel: RiskLevel;
+  /** True while an unanswered question could still raise the risk level. */
+  provisional: boolean;
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];
   timestamp: string;

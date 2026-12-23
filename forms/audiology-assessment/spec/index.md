@@ -20,6 +20,14 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 - **Range**: Multi-level categorical based on pure tone average
 - **Categories**: Normal (<=25 dB), Mild (26-40 dB), Moderate (41-55 dB), Moderately Severe (56-70 dB), Severe (71-90 dB), Profound (>90 dB)
 
+### Incomplete assessments
+
+Per [`spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md), an unanswered item is not a normal answer.
+
+- The grade needs the pure tone average of both ears. An ear with no average has no grade (`''`).
+- While an ear is unmeasured, "normal" is withheld (`''`, shown as "Incomplete"). A loss already found, in the other ear or by another rule, is reported and marked provisional ("At least: …").
+- `FLAG-INCOMPLETE-001` (low) names the missing averages. Other flags do not wait for them.
+
 ## 4. Inputs and outputs
 
 **Inputs.** A typed assessment object whose shape mirrors the SQL schema in `sql/` (9 migration files). Unanswered text and enum fields default to `''`; unanswered numeric, date, and time fields default to `null`.

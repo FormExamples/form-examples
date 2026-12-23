@@ -197,17 +197,13 @@
       "types": "./package/data/sample-reports.d.ts",
       "default": "./package/data/sample-reports.js"
     },
+    "./engine/factory": {
+      "types": "./package/engine/factory.d.ts",
+      "default": "./package/engine/factory.js"
+    },
     "./engine/flagged-issues": {
       "types": "./package/engine/flagged-issues.d.ts",
       "default": "./package/engine/flagged-issues.js"
-    },
-    "./engine/form-validator.test": {
-      "types": "./package/engine/form-validator.test.d.ts",
-      "default": "./package/engine/form-validator.test.js"
-    },
-    "./engine/form-validator": {
-      "types": "./package/engine/form-validator.d.ts",
-      "default": "./package/engine/form-validator.js"
     },
     "./engine/grader": {
       "types": "./package/engine/grader.d.ts",

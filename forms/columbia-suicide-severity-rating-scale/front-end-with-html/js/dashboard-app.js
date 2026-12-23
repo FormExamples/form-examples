@@ -83,7 +83,7 @@ function tierLabel(tier) {
   if (tier === 'high') return 'High';
   if (tier === 'moderate') return 'Moderate';
   if (tier === 'low') return 'Low';
-  return 'N/A';
+  return 'Incomplete';
 }
 
 function settingLabel(setting) {

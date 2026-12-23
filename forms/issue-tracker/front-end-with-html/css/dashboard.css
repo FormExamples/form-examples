@@ -7,7 +7,7 @@
   --color-accent: #2563eb;
   --color-low: #15803d;
   --color-moderate: #ca8a04;
-  --color-high: #ea580c;
+  --color-high: #c2410c;
   --color-critical: #b91c1c;
 }
 
@@ -216,4 +216,11 @@ tbody tr:hover { background: #fafafa; }
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* clinical-use-notice v1 — spec/clinical-use-notice/; printed on purpose. */
+.clinical-use-notice {
+  padding: 0.625rem 1rem; font-size: 0.875rem; line-height: 1.4; text-align: center;
+  color: var(--color-text, #1f2937); background: var(--color-surface, #ffffff);
+  border-bottom: 3px solid var(--color-warning, #976d00);
 }

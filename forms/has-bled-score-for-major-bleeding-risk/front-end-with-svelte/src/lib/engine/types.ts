@@ -11,7 +11,8 @@ export type CareSetting =
 export type AnticoagulationStatus = 'on' | 'considering' | '';
 export type Sex = 'female' | 'male' | 'intersex' | 'unknown' | '';
 export type YesNo = 'yes' | 'no' | '';
-export type RiskBand = 'low' | 'moderate' | 'high';
+/** '' = withheld: not enough answers to rule out a higher band. */
+export type RiskBand = '' | 'low' | 'moderate' | 'high';
 export type Priority = 'high' | 'medium' | 'low';
 
 /** Step 1 — assessment context. */
@@ -141,7 +142,14 @@ export interface GradingResult {
   elderlyPoint: 0 | 1;
   drugsPoint: 0 | 1;
   alcoholPoint: 0 | 1;
-  hasBledScore: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
+  /** Null until all nine criteria are answered. */
+  hasBledScore: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | null;
+  /** The total with every unanswered criterion counted as 0. */
+  minimumScore: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
+  /** All nine criteria are answered. */
+  complete: boolean;
+  /** Incomplete, but the answers so far already rule out a low band. */
+  provisional: boolean;
   riskBand: RiskBand;
   /** Semicolon-joined summary of correctable bleeding-risk factors present. */
   modifiableFactors: string;

@@ -535,6 +535,14 @@ CREATE TABLE medical_certificate_of_cause_of_death.medical_certificate_of_cause_
             'medical-examiner-scrutiny',
             'missing-interval',
             'incomplete-certifier',
+            'certifier-not-attending',
+            'trauma-in-cause',
+            'prohibited-abbreviation',
+            'insufficient-specificity',
+            'implanted-device-present',
+            'implanted-device-not-recorded',
+            'ethnicity-not-recorded',
+            'pregnancy-status-not-recorded',
             'other',
             ''
         )),
@@ -567,7 +575,7 @@ COMMENT ON COLUMN medical_certificate_of_cause_of_death.medical_certificate_of_c
 COMMENT ON COLUMN medical_certificate_of_cause_of_death.medical_certificate_of_cause_of_death_grade_flag.flag_id IS
     'Stable flag identifier (e.g. F-CORONER-REFERRAL-REQUIRED-001).';
 COMMENT ON COLUMN medical_certificate_of_cause_of_death.medical_certificate_of_cause_of_death_grade_flag.category IS
-    'Flag category: coroner-referral-required, unacceptable-sole-cause, missing-part-i, illogical-sequence, medical-examiner-scrutiny, missing-interval, incomplete-certifier, or other.';
+    'Flag category: coroner-referral-required, unacceptable-sole-cause, missing-part-i, illogical-sequence, medical-examiner-scrutiny, missing-interval, incomplete-certifier, certifier-not-attending, trauma-in-cause, prohibited-abbreviation, insufficient-specificity, implanted-device-present, implanted-device-not-recorded, ethnicity-not-recorded, pregnancy-status-not-recorded, or other.';
 COMMENT ON COLUMN medical_certificate_of_cause_of_death.medical_certificate_of_cause_of_death_grade_flag.priority IS
     'Priority: low, medium, high.';
 COMMENT ON COLUMN medical_certificate_of_cause_of_death.medical_certificate_of_cause_of_death_grade_flag.description IS

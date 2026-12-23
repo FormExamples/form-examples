@@ -109,6 +109,9 @@
         {:else if result.seizureControl === 'controlled'}
           Seizures are present but <strong>stable or decreasing</strong>. Continue current
           management and monitor.
+        {:else if result.seizureControl === ''}
+          Seizure control is <strong>not classified</strong> until seizure frequency, seizure trend and
+          status epilepticus are all answered.
         {:else}
           The patient is <strong>seizure-free</strong> on the current regimen. Continue management and
           routine recall.

@@ -5,6 +5,7 @@ import {
   isAboDiscrepancy,
   isTwoSampleRuleUnmet
 } from './utils';
+import { missingForConclusion } from './completeness-rules';
 
 /**
  * Axis A — result classification.
@@ -17,6 +18,8 @@ import {
  * - inconclusive: crossmatch not performed and grouping incomplete, with no
  *   confident impression recorded.
  * - normal: a compatible result on a complete, concordant work-up.
+ * - '' (shown as Incomplete): nothing abnormal is recorded, but an item a normal
+ *   result rests on is missing.
  *
  * Returns the classification plus the audit-trail rules that fired.
  * Rule IDs are stable and identical across every front-end and the back-end.
@@ -49,17 +52,6 @@ export function classifyResult(r: BloodCrossMatchResult): {
     return { resultClassification: 'abnormal', firedRules };
   }
 
-  if (r.crossmatchResult === 'not-performed' && r.aboGroup === '' && r.impression.trim() === '') {
-    firedRules.push({
-      ruleId: 'R-CLASS-INCONCLUSIVE-01',
-      axis: 'classification',
-      category: 'incomplete-workup',
-      description:
-        'Crossmatch not performed and grouping incomplete with no impression recorded; classified as inconclusive.'
-    });
-    return { resultClassification: 'inconclusive', firedRules };
-  }
-
   if (hasAnyAbnormalFinding(r)) {
     firedRules.push({
       ruleId: 'R-CLASS-ABNORMAL-02',
@@ -80,6 +72,29 @@ export function classifyResult(r: BloodCrossMatchResult): {
       description: 'A critical result is present; classified as critical.'
     });
     return { resultClassification: 'critical', firedRules };
+  }
+
+  if (r.crossmatchResult === 'not-performed' && r.aboGroup === '' && r.impression.trim() === '') {
+    firedRules.push({
+      ruleId: 'R-CLASS-INCONCLUSIVE-01',
+      axis: 'classification',
+      category: 'incomplete-workup',
+      description:
+        'Crossmatch not performed and grouping incomplete with no impression recorded; classified as inconclusive.'
+    });
+    return { resultClassification: 'inconclusive', firedRules };
+  }
+
+  // Nothing abnormal is recorded, but the evidence for a normal result is not all there.
+  if (missingForConclusion(r).length > 0) {
+    firedRules.push({
+      ruleId: 'R-CLASS-INCOMPLETE-01',
+      axis: 'classification',
+      category: 'incomplete-report',
+      description:
+        'No abnormality is recorded, but the report is incomplete; result classification withheld.'
+    });
+    return { resultClassification: '', firedRules };
   }
 
   firedRules.push({

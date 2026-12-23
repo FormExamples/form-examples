@@ -24,10 +24,13 @@ This skill is the end-user-facing guide to this specific form; for cross-form co
     strokePoint: 0 | 2;
     vascularDiseasePoint: 0 | 1;
     sexPoint: 0 | 1;
-    cha2ds2VascScore: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
-    riskBand: 'low' | 'intermediate' | 'high';
-    annualStrokeRatePercent: number;
-    anticoagulationRecommendation: 'none' | 'consider' | 'recommended';
+    cha2ds2VascScore: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | null;
+    minimumScore: number;              // unanswered criteria counted as 0
+    complete: boolean;
+    provisional: boolean;
+    riskBand: '' | 'low' | 'intermediate' | 'high';  // '' = withheld
+    annualStrokeRatePercent: number | null;
+    anticoagulationRecommendation: '' | 'none' | 'consider' | 'recommended';
     firedCriteria: FiredCriterion[];
     flaggedIssues: FlaggedIssue[];
   }
@@ -38,12 +41,12 @@ This skill is the end-user-facing guide to this specific form; for cross-form co
   - age ≥ 75 → 2; age 65–74 → 1; age < 75 and ≥ 65 handled as a single band
     (never both)
   - female sex → 1
-  - total 0–9 → risk band, with the edge cases: male total 0 = low, female total 1
-    (sex point only) = low, male total 1 = intermediate, otherwise high
+  - total 0–9 → risk band, with the edge cases: no point apart from sex = low, total 1 without a sex
+    point = intermediate, otherwise high
   - `annualStrokeRatePercent` is a fixed lookup indexed by total score
-    (0→0.2, 1→1.3, 2→2.2, 3→3.2, 4→4.0, 5→6.7, 6→9.8, 7→9.6, 8→6.7, 9→15.2)
-  - A missing enum input is treated as absent (`no`) and raises a
-    data-completeness flag; missing `ageYears` scores 0 for age and flags.
+    (0→0, 1→1.3, 2→2.2, 3→3.2, 4→4.0, 5→6.7, 6→9.8, 7→9.6, 8→6.7, 9→15.2)
+  - An unanswered criterion counts 0 in `minimumScore`; the total, the rate and a
+    low band are withheld until every criterion is answered.
 - **Engine files:** `types.ts`, `utils.ts`, `cha2ds2vasc-rules.ts`,
   `cha2ds2vasc-grader.ts`, `flagged-issues.ts`.
 - **Tests:** `cha2ds2vasc-grader.test.ts`, `cha2ds2vasc-rules.test.ts` — cover the

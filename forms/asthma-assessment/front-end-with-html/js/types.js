@@ -150,7 +150,7 @@
 
 /**
  * @typedef {'well-controlled' | 'well-controlled-but-could-be-better' |
- *           'not-well-controlled' | 'very-poorly-controlled'} ControlLevel
+ *           'not-well-controlled' | 'very-poorly-controlled' | ''} ControlLevel
  */
 
 /**
@@ -166,13 +166,14 @@
  * @property {string} id
  * @property {string} category
  * @property {string} message
- * @property {'urgent' | 'high' | 'medium' | 'low'} priority
+ * @property {'high' | 'medium' | 'low'} priority
  */
 
 /**
  * @typedef {Object} GradingResult
- * @property {number} actScore
+ * @property {number | null} actScore
  * @property {ControlLevel} controlLevel
+ * @property {boolean} provisional - the level is the best still possible
  * @property {number} answeredCount
  * @property {FiredRule[]} firedRules
  * @property {AdditionalFlag[]} additionalFlags

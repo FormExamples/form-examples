@@ -1,0 +1,6 @@
+ALTER TABLE "body_mass_index_and_body_surface_area_calculator_grade_flags" DROP CONSTRAINT IF EXISTS "body_mass_index_and_body_surface_area_calculator_grade_0a21de6d";
+ALTER TABLE "body_mass_index_and_body_surface_area_calculator_grade_rules" DROP CONSTRAINT IF EXISTS "body_mass_index_and_body_surface_area_calculator_grade_e1bc9c93";
+ALTER TABLE "body_mass_index_and_body_surface_area_calculator_grade_rules" DROP CONSTRAINT IF EXISTS "body_mass_index_and_body_surface_area_calculator_grade_305c9c48";
+ALTER TABLE "body_mass_index_and_body_surface_area_calculator_grade_rules" ADD CONSTRAINT "body_mass_index_and_body_surface_area_calculator_grade_305c9c48" CHECK (instrument IN ('bmi', 'bsa', 'classification', 'threshold', 'composite')) NOT VALID;
+ALTER TABLE "body_mass_index_and_body_surface_area_calculator_grade_rules" ADD CONSTRAINT "body_mass_index_and_body_surface_area_calculator_grade_e1bc9c93" CHECK (band IN ('underweight', 'normal', 'overweight', 'obese-class-1', 'obese-class-2', 'obese-class-3', '')) NOT VALID;
+ALTER TABLE "body_mass_index_and_body_surface_area_calculator_grade_flags" ADD CONSTRAINT "body_mass_index_and_body_surface_area_calculator_grade_0a21de6d" CHECK (category IN ( 'severe-obesity', 'underweight', 'extreme-value', 'asian-high-risk', 'asian-increased-risk', 'incomplete', 'other', '' )) NOT VALID;

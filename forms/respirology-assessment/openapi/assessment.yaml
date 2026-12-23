@@ -322,9 +322,101 @@ components:
             - reviewed
             - urgent
           description: "Lifecycle status: draft, submitted, reviewed, or urgent."
+        fev1:
+          type: [number, 'null']
+          format: double
+          description: FEV1 as a percentage of the predicted value.
+        fvc:
+          type: [number, 'null']
+          format: double
+          description: FVC as a percentage of the predicted value.
+        fev1_fvc_ratio:
+          type: [number, 'null']
+          format: double
+          description: FEV1/FVC ratio as a percentage.
+        dlco:
+          type: [number, 'null']
+          format: double
+          description: Gas transfer (DLCO) as a percentage of the predicted value.
+        tlc:
+          type: [number, 'null']
+          format: double
+          description: Total lung capacity as a percentage of the predicted value.
+        oxygen_saturation:
+          type: [number, 'null']
+          format: double
+          description: Oxygen saturation (SpO2) as a percentage.
+        osa_screen_snoring:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "STOP-Bang item: loud snoring (yes, no, or empty string if unanswered)."
+        osa_screen_tired:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "STOP-Bang item: tired or sleepy in the daytime (yes, no, or empty string if unanswered)."
+        osa_screen_observed_apnoea:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "STOP-Bang item: observed to stop breathing in sleep (yes, no, or empty string if unanswered)."
+        osa_screen_hypertension:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "STOP-Bang item: high blood pressure (yes, no, or empty string if unanswered)."
+        osa_screen_bmi_over35:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "STOP-Bang item: BMI over 35 kg/m2 (yes, no, or empty string if unanswered)."
+        osa_screen_age50_plus:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "STOP-Bang item: aged 50 or over (yes, no, or empty string if unanswered)."
+        osa_screen_neck_over40cm:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "STOP-Bang item: neck circumference over 40 cm (yes, no, or empty string if unanswered)."
+        osa_screen_male:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "STOP-Bang item: male (yes, no, or empty string if unanswered)."
+        stop_bang_score:
+          type: [integer, 'null']
+          format: int32
+          description: STOP-Bang total (0-8). Null while an answer it needs is missing.
       required:
         - created_at
         - updated_at
         - patient_id
         - status
+        - osa_screen_snoring
+        - osa_screen_tired
+        - osa_screen_observed_apnoea
+        - osa_screen_hypertension
+        - osa_screen_bmi_over35
+        - osa_screen_age50_plus
+        - osa_screen_neck_over40cm
+        - osa_screen_male
       description: Respirology assessment form. Parent entity for all sections covering the MRC (Medical Research Council) Dyspnoea Scale evaluation.

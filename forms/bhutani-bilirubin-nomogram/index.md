@@ -25,8 +25,8 @@ used alongside the NICE treatment-threshold charts (NICE CG98 /
 - **Users:** midwives, neonatal and paediatric nurses, paediatricians, neonatal
   nurse practitioners, and other clinicians assessing newborn jaundice.
 - **Patients:** newborn infants, principally **term and near-term** (≥ 35 weeks'
-  gestation), in the first days of life (the nomogram is defined for roughly
-  0–168 hours of age).
+  gestation), in the first days of life. The nomogram covers 12 to 148 hours. The
+  NICE thresholds cover 23 weeks' gestation and above, from birth to 28 days.
 - **Not for:** a definitive diagnosis of the cause of jaundice; infants below the
   gestational range of the local threshold charts without specialist input; a
   substitute for clinical judgement, direct (conjugated) bilirubin assessment, or
@@ -57,7 +57,9 @@ The zone predicts **risk of a future significant rise**; it is distinct from the
   emergency.
 
 Both threshold lines rise with postnatal age and are set **lower for lower
-gestational age**. The tool therefore takes **gestational age** as an input and
+gestational age**: the NICE CG98 table for 38 weeks or more, and the NICE formula
+(weeks × 10 − 100 for phototherapy, weeks × 10 for exchange, from 72 hours) below
+that. The values are in [`spec/index.md`](spec/index.md) §4. The tool therefore takes **gestational age** as an input and
 selects the appropriate threshold curve. Recognized **risk factors** that lower
 the effective concern threshold and warrant earlier / closer assessment include:
 

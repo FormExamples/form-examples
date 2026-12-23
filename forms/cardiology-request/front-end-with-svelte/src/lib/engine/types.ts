@@ -71,70 +71,64 @@ export type Recommendation = 'accept' | 'query-referrer' | 'redirect' | 'reject'
 
 // ─── The request record (sql/04) ───
 
-/**
- * The cardiology referral / consult request — the source-of-truth record the
- * four-axis vetting grade is computed from.
- */
+/** The referral, in the same sections as the HTML form. */
 export interface CardiologyRequest {
-  // Referring clinician
-  referringClinician: string;
-  referrerRole: string;
-  registrationBody: string;
-  registrationNumber: string;
-  supervisingConsultant: string;
-  requesterContact: string;
-  referralDate: string;
-
-  // Patient identification
-  nhsNumber: string;
-  patientName: string;
-  dateOfBirth: string;
-
-  // Referral lifecycle / setting
-  status: RequestStatus;
-  siteName: string;
-  setting: Setting;
-  requestedByDate: string;
-
-  // Requested service and reason
-  requestedService: RequestedService;
-  referralReason: ReferralReason;
-  clinicalQuestion: string;
-  relevantHistory: string;
-
-  // Symptoms
-  symptomChestPain: boolean;
-  chestPainCharacter: ChestPainCharacter;
-  symptomBreathlessness: boolean;
-  nyhaClass: NyhaClass;
-  symptomPalpitations: boolean;
-  symptomSyncope: boolean;
-  symptomOedema: boolean;
-
-  // Red flags / acuity
-  suspectedAcs: boolean;
-  exertionalSyncope: boolean;
-  newOnsetHeartFailure: boolean;
-
-  // Investigations already performed
-  ecgDone: boolean;
-  ecgFindings: string;
-  troponinStatus: InvestigationStatus;
-  bnpStatus: InvestigationStatus;
-
-  // Cardiac history and risk factors
-  knownCoronaryArteryDisease: boolean;
-  previousMi: boolean;
-  heartFailure: boolean;
-  valveDisease: boolean;
-  arrhythmia: boolean;
-  hypertension: boolean;
-  diabetes: boolean;
-  currentMedications: string;
-
-  // Triage
-  urgency: Urgency;
-  notes: string;
+  clinician: {
+    clinicianName: string;
+    clinicianRole: string;
+    registrationBody: string;
+    registrationNumber: string;
+    requesterContact: string;
+    supervisingConsultant: string;
+    siteName: string;
+    referralDate: string;
+  };
+  patient: {
+    firstName: string;
+    lastName: string;
+    dateOfBirth: string;
+    nhsNumber: string;
+  };
+  request: {
+    requestedService: RequestedService;
+    referralReason: ReferralReason;
+    clinicalQuestion: string;
+    relevantHistory: string;
+    setting: Setting;
+  };
+  symptoms: {
+    symptomChestPain: boolean;
+    chestPainCharacter: ChestPainCharacter;
+    symptomBreathlessness: boolean;
+    nyhaClass: NyhaClass;
+    symptomPalpitations: boolean;
+    symptomSyncope: boolean;
+    symptomOedema: boolean;
+  };
+  redFlags: {
+    suspectedAcs: boolean;
+    exertionalSyncope: boolean;
+    newOnsetHeartFailure: boolean;
+    ecgDone: boolean;
+    ecgFindings: string;
+    troponinStatus: InvestigationStatus;
+    bnpStatus: InvestigationStatus;
+  };
+  history: {
+    knownCoronaryArteryDisease: boolean;
+    previousMi: boolean;
+    heartFailure: boolean;
+    valveDisease: boolean;
+    arrhythmia: boolean;
+    hypertension: boolean;
+    diabetes: boolean;
+    currentMedications: string;
+  };
+  triage: {
+    urgency: Urgency;
+    requestedByDate: string;
+    notes: string;
+  };
 }
 
 // ─── Grading types (sql/05, sql/06, sql/07) ───
@@ -188,9 +182,11 @@ export interface GradingResult {
   targetTimeframe: string;
   // Overall
   recommendation: Recommendation;
+  /** True while an unanswered question could still raise safety or triage. */
+  provisional: boolean;
+  missingItems: string[];
   firedRules: FiredRule[];
   flags: Flag[];
-  gradedAt: string;
 }
 
 // ─── Step configuration ───

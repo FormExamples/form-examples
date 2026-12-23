@@ -104,8 +104,12 @@ message EchocardiogramTestRequest {
   double ejection_fraction_known = 27;  // NUMERIC(4,1) — numeric(4,1)
   bool on_cardiotoxic_chemotherapy = 28;  // BOOLEAN
   string relevant_medications = 29;  // VARCHAR(1000) — max 1000 chars
-  EchocardiogramTestRequestUrgencyEnum urgency = 30;  // VARCHAR(15)
-  string supervising_consultant = 31;  // VARCHAR(255) — max 255 chars
-  string requester_contact = 32;  // VARCHAR(255) — max 255 chars
-  string notes = 33;  // VARCHAR(1000) — max 1000 chars
+  bool suspected_endocarditis = 30;  // BOOLEAN
+  bool severe_symptomatic_valve = 31;  // BOOLEAN
+  bool acute_heart_failure = 32;  // BOOLEAN
+  bool screen_complete = 33;  // BOOLEAN
+  EchocardiogramTestRequestUrgencyEnum urgency = 34;  // VARCHAR(15)
+  string supervising_consultant = 35;  // VARCHAR(255) — max 255 chars
+  string requester_contact = 36;  // VARCHAR(255) — max 255 chars
+  string notes = 37;  // VARCHAR(1000) — max 1000 chars
 }

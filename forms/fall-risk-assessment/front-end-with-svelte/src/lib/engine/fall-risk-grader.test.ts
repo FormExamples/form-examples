@@ -127,6 +127,8 @@ function lowRiskPatient(): AssessmentData {
     gaitTransferring: 0,
     mentalStatus: 0
   };
+  d.fallHistory.hasFallenInPastYear = 'no';
+  d.medicationReview.anticoagulants = 'no';
   return d;
 }
 
@@ -202,8 +204,28 @@ describe('Fall Risk Grading Engine', () => {
     const d = blankAssessment(); // all null
     d.mfs.historyOfFalling = 25;
     const result = calculateFallRiskGrade(d);
-    expect(result.answeredCount).toBe(1);
-    expect(result.mfsScore).toBe(25);
+    expect(result).toMatchObject({
+      answeredCount: 1,
+      mfsScore: null,
+      partialScore: 25,
+      severity: 'moderate',
+      provisional: true
+    });
+  });
+
+  it('withholds low while an answer that could raise it is missing', () => {
+    expect(calculateFallRiskGrade(blankAssessment()).severity).toBe('');
+    const d = lowRiskPatient();
+    d.medicationReview.anticoagulants = '';
+    const result = calculateFallRiskGrade(d);
+    expect(result).toMatchObject({ mfsScore: 0, severity: '', provisional: false });
+    expect(result.additionalFlags.map((f) => f.id)).toEqual(['FLAG-INCOMPLETE-001']);
+  });
+
+  it('gives critical at once for an anticoagulated patient', () => {
+    const d = blankAssessment();
+    d.medicationReview.anticoagulants = 'yes';
+    expect(calculateFallRiskGrade(d)).toMatchObject({ severity: 'critical', provisional: false });
   });
 
   it('has six unique MFS item ids', () => {

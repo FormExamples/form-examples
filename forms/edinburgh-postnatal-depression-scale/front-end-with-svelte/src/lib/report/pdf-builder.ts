@@ -2,7 +2,8 @@ import type { TDocumentDefinitions } from 'pdfmake/interfaces';
 import type { AssessmentData, GradingResult } from '#lib/engine/types.js';
 import { epdsItems } from '#lib/engine/epds-rules.js';
 import {
-  bandLabel,
+  bandDisplay,
+  scoreDisplay,
   priorityLabel,
   careSettingLabel,
   clinicianRoleLabel,
@@ -35,14 +36,14 @@ export function buildPdfDocument(
     }),
     content: [
       {
-        text: `EPDS total: ${result.totalScore} of 30`,
+        text: `EPDS total: ${scoreDisplay(result)}`,
         fontSize: 24,
         bold: true,
         alignment: 'center',
         margin: [0, 0, 0, 4]
       },
       {
-        text: bandLabel(result.band),
+        text: bandDisplay(result),
         fontSize: 12,
         alignment: 'center' as const,
         color: '#4b5563',
@@ -59,7 +60,18 @@ export function buildPdfDocument(
               margin: [0, 0, 0, 16] as [number, number, number, number]
             }
           ]
-        : [{ text: '', margin: [0, 0, 0, 8] as [number, number, number, number] }]),
+        : result.selfHarmFlag === null
+          ? [
+              {
+                text: 'ITEM 10 (SELF-HARM) IS UNANSWERED — the self-harm risk is not known; ask it now, whatever the total.',
+                fontSize: 10,
+                bold: true,
+                alignment: 'center' as const,
+                color: '#b45309',
+                margin: [0, 0, 0, 16] as [number, number, number, number]
+              }
+            ]
+          : [{ text: '', margin: [0, 0, 0, 8] as [number, number, number, number] }]),
 
       sectionHeader('Assessment context'),
       {
@@ -126,7 +138,7 @@ export function buildPdfDocument(
                 fontSize: 9
               },
               { text: item.statement, fontSize: 9 },
-              { text: `${result.itemScores[i]} / 3`, fontSize: 9, bold: true }
+              { text: `${result.itemScores[i] ?? '—'} / 3`, fontSize: 9, bold: true }
             ])
           ]
         },

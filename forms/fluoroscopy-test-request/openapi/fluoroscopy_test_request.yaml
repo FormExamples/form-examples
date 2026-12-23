@@ -406,6 +406,9 @@ components:
         diabetes:
           type: boolean
           description: Whether the patient has diabetes.
+        screen_complete:
+          type: boolean
+          description: Every question behind the safety band was asked; unticked ones do not apply.
         urgency:
           type: string
           enum:
@@ -446,6 +449,7 @@ components:
         - contrast_allergy
         - aspiration_risk
         - diabetes
+        - screen_complete
         - urgency
         - ir_me_r_justification
         - supervising_consultant

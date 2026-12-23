@@ -1,4 +1,5 @@
 import { gradeGenetics } from './genetics-grader.js';
+import { missingRiskAnswers } from './rules.js';
 
 // Genetics Assessment — additional flagged issues.
 //
@@ -24,7 +25,12 @@ function detectAdditionalFlags(data) {
   const flags = [];
 
   const grading = gradeGenetics(data);
-  const { manchesterScore, bethesdaMet, premm5Score, tyrerCuzickLifetime } = grading;
+  const {
+    manchesterMinimum: manchesterScore,
+    bethesdaMinimum: bethesdaMet,
+    premm5Score,
+    tyrerCuzickLifetime
+  } = grading;
 
   // ─── HIGH priority ────────────────────────────────────────
 
@@ -300,6 +306,16 @@ function detectAdditionalFlags(data) {
       id: 'FLAG-CONSENT-001',
       category: 'Consent',
       message: 'Patient currently declines testing — document and offer further information.',
+      priority: 'low'
+    });
+  }
+
+  const missing = missingRiskAnswers(data);
+  if (missing.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Completeness',
+      message: `Assessment incomplete - not answered: ${missing.join(', ')}`,
       priority: 'low'
     });
   }

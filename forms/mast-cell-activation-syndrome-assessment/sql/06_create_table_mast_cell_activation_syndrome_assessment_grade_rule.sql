@@ -5,7 +5,7 @@ CREATE TABLE mast_cell_activation_syndrome_assessment.grading_fired_rule (
     deleted_at TIMESTAMPTZ DEFAULT NULL,
     grade_id UUID NOT NULL
         REFERENCES mast_cell_activation_syndrome_assessment.grade(id) ON DELETE CASCADE,
-    rule_id VARCHAR(20) NOT NULL,
+    rule_id VARCHAR(40) NOT NULL,
     category VARCHAR(100) NOT NULL DEFAULT '',
     description TEXT NOT NULL DEFAULT '',
     severity_level VARCHAR(10) NOT NULL DEFAULT ''

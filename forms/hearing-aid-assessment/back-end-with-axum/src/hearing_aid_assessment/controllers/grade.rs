@@ -11,7 +11,7 @@ use crate::models::grades::Model;
 pub struct Params {
     pub assessment_id: Uuid,
     pub handicap_level: String,
-    pub hhies_total_score: i32,
+    pub hhies_total_score: Option<i32>,
     pub hearing_aid_candidacy: String,
     pub left_ear_recommendation: String,
     pub right_ear_recommendation: String,

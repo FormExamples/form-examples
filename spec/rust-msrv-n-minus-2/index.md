@@ -47,7 +47,7 @@ toolchain the code in this workspace may assume.
 | ------------------------------------ | ------------------------------------------------------ |
 | `Cargo.toml` (`[workspace.package]`) | `rust-version = "1.(N-2)"`                             |
 | each `crates/*/Cargo.toml`           | `rust-version.workspace = true`                        |
-| `.github/workflows/ci.yml`           | an `msrv` job pinning `dtolnay/rust-toolchain@1.(N-2)` |
+| `.github/workflows/ci.yml`           | an `msrv` job pinning the commit of the `dtolnay/rust-toolchain` branch `1.(N-2)`, named in a comment |
 
 `rust-version` is the single source of truth inside the workspace: `cargo`
 refuses to build a crate with a toolchain older than it, and downstream
@@ -85,6 +85,6 @@ started requiring a newer toolchain than the policy allows.
 
 As of the most recent update to this document (2026-11-17), stable Rust is
 **1.100**, so the MSRV is **1.98**: every Axum crate's `rust-version`, and the CI
-`msrv` job's `dtolnay/rust-toolchain@1.98`. If stable has moved on since, this document is stale in its
+`msrv` job's `dtolnay/rust-toolchain` 1.98. If stable has moved on since, this document is stale in its
 example only — the rule above is what binds, and `Cargo.toml` must be brought
 back in line with it.

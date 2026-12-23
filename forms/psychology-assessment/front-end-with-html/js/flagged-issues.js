@@ -1,3 +1,5 @@
+import { unansweredDassItems } from './dass21-rules.js';
+
 // Flagged-issue detection. Independent of DASS-21 severity (which is
 // computed by the grader), this module raises clinician-facing flags for
 // risk-screen positives, severe/extremely-severe subscale scores, severe
@@ -29,7 +31,7 @@ function detectAdditionalFlags(data, depression, anxiety, stress) {
       category: 'Risk Screen',
       message:
         'Suicidal ideation reported - urgent clinician review required before next session.',
-      priority: 'urgent'
+      priority: 'high'
     });
   }
 
@@ -39,7 +41,7 @@ function detectAdditionalFlags(data, depression, anxiety, stress) {
       category: 'Risk Screen',
       message:
         'Thoughts of harming others reported - urgent clinician review and risk assessment.',
-      priority: 'urgent'
+      priority: 'high'
     });
   }
 
@@ -183,8 +185,33 @@ function detectAdditionalFlags(data, depression, anxiety, stress) {
     });
   }
 
-  // Sort: urgent > high > medium > low
-  const priorityOrder = { urgent: 0, high: 1, medium: 2, low: 3 };
+  const unanswered = unansweredDassItems(data);
+  if (unanswered.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Completeness',
+      message: `Not yet answered: ${unanswered.join('; ')}. A normal result is not given for a subscale until all seven of its items are answered.`,
+      priority: 'medium'
+    });
+  }
+
+  const riskScreenItems = [
+    ['suicidal ideation', data.riskScreen.suicidalIdeation],
+    ['self-harm', data.riskScreen.selfHarm],
+    ['harm to others', data.riskScreen.harmToOthers]
+  ];
+  const riskUnanswered = riskScreenItems.filter(([, value]) => value === '').map(([label]) => label);
+  if (riskUnanswered.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-002',
+      category: 'Risk Screen',
+      message: `Risk screen not answered: ${riskUnanswered.join(', ')}. No answer does not mean no risk.`,
+      priority: 'medium'
+    });
+  }
+
+  // Sort: high > medium > low
+  const priorityOrder = { high: 0, medium: 1, low: 2 };
   flags.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
 
   return flags;

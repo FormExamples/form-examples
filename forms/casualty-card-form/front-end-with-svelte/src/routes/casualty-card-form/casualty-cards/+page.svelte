@@ -36,7 +36,8 @@
       id: 'news2Response',
       header: 'Clinical response',
       sortable: true,
-      format: fmt((v: string) => news2ResponseLabel(v as never))
+      // A withheld response is '', which must read as "Incomplete", not as a dash.
+      format: (v: unknown) => news2ResponseLabel((v ?? '') as never)
     },
     {
       id: 'mtsCategory',

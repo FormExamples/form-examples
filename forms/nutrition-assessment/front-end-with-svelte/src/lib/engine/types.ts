@@ -157,10 +157,10 @@ export interface AssessmentData {
 // ──────────────────────────────────────────────
 
 /** Malnutrition Universal Screening Tool risk band. */
-export type MUSTRisk = 'low' | 'medium' | 'high';
+export type MUSTRisk = 'low' | 'medium' | 'high' | '';
 
 /** Overall clinical severity level. */
-export type SeverityLevel = 'low' | 'moderate' | 'high' | 'critical';
+export type SeverityLevel = 'low' | 'moderate' | 'high' | 'critical' | '';
 
 export interface MUSTRule {
   id: string;
@@ -181,13 +181,20 @@ export interface AdditionalFlag {
   id: string;
   category: string;
   message: string;
-  priority: 'urgent' | 'high' | 'medium' | 'low';
+  priority: 'high' | 'medium' | 'low';
 }
 
 export interface GradingResult {
-  mustScore: number;
+  /** `null` until all three MUST steps are answered. */
+  mustScore: number | null;
+  partialScore: number;
+  /** `''` when withheld. */
   mustRisk: MUSTRisk;
+  /** The MUST risk is a minimum, because a step is unanswered. */
+  provisional: boolean;
   severity: SeverityLevel;
+  /** The severity is a minimum, because a step is unanswered. */
+  severityProvisional: boolean;
   answeredCount: number;
   firedRules: FiredRule[];
   additionalFlags: AdditionalFlag[];

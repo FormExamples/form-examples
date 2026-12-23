@@ -1,5 +1,6 @@
 import type { SleepStudyResult, ResultClassification, FiredRule } from './types';
 import { hasCriticalFinding, hasAnyAbnormalFinding, hasOnlyPeriodicLimbMovements } from './utils';
+import { missingForConclusion } from './completeness-rules';
 
 /**
  * Axis A — result classification.
@@ -11,6 +12,8 @@ import { hasCriticalFinding, hasAnyAbnormalFinding, hasOnlyPeriodicLimbMovements
  * - abnormal: any abnormal structured finding (sleep-disordered breathing) is
  *   present, or periodic limb movements only.
  * - normal: no abnormal finding and an adequate study.
+ * - '' (shown as Incomplete): nothing abnormal is recorded, but an item a normal
+ *   result rests on is missing.
  *
  * Returns the classification plus the audit-trail rules that fired.
  * Rule IDs are stable and identical across every front-end and the back-end.
@@ -42,16 +45,6 @@ export function classifyResult(r: SleepStudyResult): {
     return { resultClassification: 'inconclusive', firedRules };
   }
 
-  if (r.studyAdequacy === 'limited' && r.impression.trim() === '') {
-    firedRules.push({
-      ruleId: 'R-CLASS-INCONCLUSIVE-02',
-      axis: 'classification',
-      category: 'limited-no-impression',
-      description: 'Study was limited and no impression was recorded; classified as inconclusive.'
-    });
-    return { resultClassification: 'inconclusive', firedRules };
-  }
-
   if (hasAnyAbnormalFinding(r)) {
     firedRules.push({
       ruleId: 'R-CLASS-ABNORMAL-01',
@@ -71,6 +64,28 @@ export function classifyResult(r: SleepStudyResult): {
         'Periodic limb movements only (no sleep-disordered breathing); classified as abnormal (not a normal study).'
     });
     return { resultClassification: 'abnormal', firedRules };
+  }
+
+  if (r.studyAdequacy === 'limited' && r.impression.trim() === '') {
+    firedRules.push({
+      ruleId: 'R-CLASS-INCONCLUSIVE-02',
+      axis: 'classification',
+      category: 'limited-no-impression',
+      description: 'Study was limited and no impression was recorded; classified as inconclusive.'
+    });
+    return { resultClassification: 'inconclusive', firedRules };
+  }
+
+  // Nothing abnormal is recorded, but the evidence for a normal result is not all there.
+  if (missingForConclusion(r).length > 0) {
+    firedRules.push({
+      ruleId: 'R-CLASS-INCOMPLETE-01',
+      axis: 'classification',
+      category: 'incomplete-report',
+      description:
+        'No abnormality is recorded, but the report is incomplete; result classification withheld.'
+    });
+    return { resultClassification: '', firedRules };
   }
 
   firedRules.push({
