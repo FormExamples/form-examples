@@ -104,6 +104,9 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: '3.12'
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+        with:
+          version: '12'
       # bin/test-personas' exact-JSON comparison is sensitive to V8's
       # floating-point output for non-integer Math.pow()/sqrt() exponents,
       # which is not guaranteed bit-identical across Node versions (see
@@ -175,6 +178,16 @@ jobs:
 
       - name: Authored personas match engine output
         run: bin/test-personas
+
+      # The engine gates below load the Svelte engines with plain Node. A few
+      # engines import zod, so install the packages of those front-ends only.
+      - name: Install packages for the Svelte engines that import zod
+        run: |
+          files=$(grep -rlE "from ['\"]zod" forms/*/front-end-with-svelte/src/lib/engine)
+          for dir in $(echo "$files" | cut -d/ -f1-3 | sort -u); do
+            echo "$dir"
+            (cd "$dir" && pnpm install --frozen-lockfile --ignore-scripts)
+          done
 
       - name: HTML and Svelte engines give the same results
         run: bin/test-engine-parity
