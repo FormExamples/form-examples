@@ -8,8 +8,8 @@
       "description": "Every substantive section thoughtfully filled in (values, care preferences, treatment wishes, practical matters) but the statement was never signed or witnessed — expect partial, not complete, since signature is a required section.",
       "state": {
         "personalInformation": {
-          "firstName": "Eileen",
-          "lastName": "Marsh",
+          "givenName": "Eileen",
+          "familyName": "Marsh",
           "dateOfBirth": "1938-06-02",
           "nhsNumber": "943 476 5936",
           "address": "9 Cypress Grove, Leeds",
@@ -187,8 +187,8 @@
       "description": "Fully signed and witnessed, but no healthcare professional has acknowledged it yet — expect complete, one level short of verified.",
       "state": {
         "personalInformation": {
-          "firstName": "Walter",
-          "lastName": "Byrne",
+          "givenName": "Walter",
+          "familyName": "Byrne",
           "dateOfBirth": "1945-01-19",
           "nhsNumber": "943 476 5936",
           "address": "9 Cypress Grove, Leeds",
@@ -336,8 +336,8 @@
       "description": "Signed, witnessed, AND acknowledged by the GP with a review date — the engine's top tier — expect verified.",
       "state": {
         "personalInformation": {
-          "firstName": "Grace",
-          "lastName": "Okonkwo",
+          "givenName": "Grace",
+          "familyName": "Okonkwo",
           "dateOfBirth": "1950-09-27",
           "nhsNumber": "943 476 5936",
           "address": "9 Cypress Grove, Leeds",

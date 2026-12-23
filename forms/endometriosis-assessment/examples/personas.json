@@ -12,8 +12,8 @@
       "description": "Irregular cycles and mild cyclical bloating only; no significant pain or organ involvement — ASRM Stage I, mild severity.",
       "state": {
         "demographics": {
-          "firstName": "Hannah",
-          "lastName": "Price",
+          "givenName": "Hannah",
+          "familyName": "Price",
           "dateOfBirth": "1996-05-14",
           "sex": "female",
           "weight": 64,
@@ -178,8 +178,8 @@
       "description": "Moderate dysmenorrhoea with painful defecation and a documented endometrioma; worst rule grade 2 — ASRM Stage II, moderate severity.",
       "state": {
         "demographics": {
-          "firstName": "Priya",
-          "lastName": "Kaur",
+          "givenName": "Priya",
+          "familyName": "Kaur",
           "dateOfBirth": "1992-11-02",
           "sex": "female",
           "weight": 70,
@@ -362,8 +362,8 @@
       "description": "Severe constant pelvic pain (VAS 9), unable to work, and cyclical bowel-obstruction symptoms; worst rule grade 4 — ASRM Stage IV, critical severity.",
       "state": {
         "demographics": {
-          "firstName": "Rebecca",
-          "lastName": "Osei",
+          "givenName": "Rebecca",
+          "familyName": "Osei",
           "dateOfBirth": "1988-07-19",
           "sex": "female",
           "weight": 62,
@@ -781,8 +781,8 @@
       "description": "Same patient, but the bowel obstruction question and two EHP-30 domains are unanswered: \"mild\" and the EHP-30 mean are withheld.",
       "state": {
         "demographics": {
-          "firstName": "Hannah",
-          "lastName": "Price",
+          "givenName": "Hannah",
+          "familyName": "Price",
           "dateOfBirth": "1996-05-14",
           "sex": "female",
           "weight": 64,

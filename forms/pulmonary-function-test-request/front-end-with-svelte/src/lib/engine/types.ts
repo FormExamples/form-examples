@@ -72,8 +72,8 @@ export interface ClinicianSection {
 
 /** Patient identification and anthropometry section. */
 export interface PatientSection {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   nhsNumber: string;
   heightCm: number | null;

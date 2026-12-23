@@ -10,8 +10,8 @@ function storageKey(id: string): string {
 export function createDefaultAssessment(): AssessmentData {
   return {
     patientIdentification: {
-      patientLastName: '',
-      patientFirstName: '',
+      patientFamilyName: '',
+      patientGivenName: '',
       dateOfBirth: '',
       sex: '',
       patientContactInformation: '',

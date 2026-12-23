@@ -97,8 +97,8 @@ function eligible(): AssessmentData {
   const d = baseDonor();
   d.donorDemographics = {
     ...d.donorDemographics,
-    firstName: 'Jane',
-    lastName: 'Smith',
+    givenName: 'Jane',
+    familyName: 'Smith',
     dateOfBirth: '1986-03-14',
     sex: 'female',
     weight: 68,
@@ -121,8 +121,8 @@ function temporaryLowHb(): AssessmentData {
   const d = baseDonor();
   d.donorDemographics = {
     ...d.donorDemographics,
-    firstName: 'Priya',
-    lastName: 'Patel',
+    givenName: 'Priya',
+    familyName: 'Patel',
     dateOfBirth: '1992-07-22',
     sex: 'female',
     weight: 59,
@@ -148,8 +148,8 @@ function permanentInfection(): AssessmentData {
   const d = baseDonor();
   d.donorDemographics = {
     ...d.donorDemographics,
-    firstName: 'Margaret',
-    lastName: 'Jones',
+    givenName: 'Margaret',
+    familyName: 'Jones',
     dateOfBirth: '1968-11-05',
     sex: 'female',
     weight: 72,
@@ -173,8 +173,8 @@ function temporaryPregnancy(): AssessmentData {
   const d = baseDonor();
   d.donorDemographics = {
     ...d.donorDemographics,
-    firstName: 'David',
-    lastName: 'Williams',
+    givenName: 'David',
+    familyName: 'Williams',
     dateOfBirth: '1979-02-18',
     sex: 'male',
     weight: 88,

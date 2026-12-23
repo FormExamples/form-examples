@@ -12,8 +12,8 @@ export type DomainResult = 'pass' | 'concern' | 'fail' | '';
 export type OverallResult = 'normal' | 'developmental-concern' | 'developmental-delay' | '';
 
 export interface Demographics {
-  childFirstName: string;
-  childLastName: string;
+  childGivenName: string;
+  childFamilyName: string;
   dateOfBirth: string;
   sex: Sex;
   weight: number | null;

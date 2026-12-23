@@ -12,8 +12,8 @@ function createRoutineRequest(): LumbarPunctureRequest {
   r.clinician.registrationBody = 'GMC';
   r.clinician.registrationNumber = '7012345';
   r.clinician.referralDate = '2026-06-10';
-  r.patient.firstName = 'Margaret';
-  r.patient.lastName = 'Hughes';
+  r.patient.givenName = 'Margaret';
+  r.patient.familyName = 'Hughes';
   r.patient.dateOfBirth = '1986-03-14';
   r.patient.nhsNumber = '485 777 3456';
   r.procedure.procedureIntent = 'diagnostic';

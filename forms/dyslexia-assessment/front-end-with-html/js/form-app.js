@@ -431,8 +431,8 @@ function renderStep1() {
 
   const grid = document.createElement('div');
   grid.className = 'two-col';
-  grid.appendChild(textInput({ label: 'First name', section: 'demographics', field: 'firstName', required: true }));
-  grid.appendChild(textInput({ label: 'Last name', section: 'demographics', field: 'lastName', required: true }));
+  grid.appendChild(textInput({ label: 'Given name', section: 'demographics', field: 'givenName', required: true }));
+  grid.appendChild(textInput({ label: 'Family name', section: 'demographics', field: 'familyName', required: true }));
   card.appendChild(grid);
 
   const dobAge = document.createElement('div');
@@ -1131,8 +1131,8 @@ function refreshScoreReadouts() {
 
 const TRACKED_FIELDS = [
   // Demographics
-  ['demographics', 'firstName'],
-  ['demographics', 'lastName'],
+  ['demographics', 'givenName'],
+  ['demographics', 'familyName'],
   ['demographics', 'dateOfBirth'],
   ['demographics', 'sex'],
   ['demographics', 'ageYears'],

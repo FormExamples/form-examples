@@ -12,8 +12,8 @@
       "description": "Fit ASA I patient, class I airway, no cardiac risk factors, STOP-BANG 0, every item recorded: overall low perioperative risk.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "1990-05-14",
           "sex": "female",
           "nhsNumber": "",
@@ -230,8 +230,8 @@
       "description": "ASA III with hypertension and ischaemic heart disease, class III airway, one RCRI factor: overall medium perioperative risk.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "1980-05-14",
           "sex": "male",
           "nhsNumber": "",
@@ -511,8 +511,8 @@
       "description": "ASA IV major vascular surgery, class IV airway, and positive STOP-BANG: overall high perioperative risk.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "1960-05-14",
           "sex": "male",
           "nhsNumber": "",
@@ -907,8 +907,8 @@
       "description": "Reference case, Devereaux et al., CMAJ 2005;173:627-34: two criteria (heart failure and creatinine over 177) give RCRI 2 and a 2.4% major cardiac event rate. This form calls that high.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "1990-05-14",
           "sex": "female",
           "nhsNumber": "",
@@ -1150,8 +1150,8 @@
       "description": "Partly answered: ASA I and a class I airway, but airway distances, the RCRI surgery question, hypertension, BMI, age and neck size are blank. Airway, RCRI, STOP-BANG and the overall risk are withheld.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female",
           "nhsNumber": "",
@@ -1384,8 +1384,8 @@
       "description": "Partly answered: snoring, tired and hypertension are yes and the other STOP-BANG items blank. At least 3 of 8, so at least moderate, and the overall risk is at least moderate.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "",
           "nhsNumber": "",

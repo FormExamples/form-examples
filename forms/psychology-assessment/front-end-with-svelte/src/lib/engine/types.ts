@@ -16,8 +16,8 @@ export type AssessmentReason =
   'self-referral' | 'gp-referral' | 'employer-referral' | 'follow-up' | 'screening' | 'other' | '';
 
 export interface Demographics {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   sex: Sex;
   occupation: string;

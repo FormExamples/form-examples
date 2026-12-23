@@ -12,8 +12,8 @@
       "description": "ECOG 0 recorded in both sections, Stage I disease, complete response, normal labs, Karnofsky 100 and no distress: ECOG 0 and no flags.",
       "state": {
         "demographics": {
-          "firstName": "Elise",
-          "lastName": "Toussaint",
+          "givenName": "Elise",
+          "familyName": "Toussaint",
           "dateOfBirth": "1978-03-22",
           "sex": "female",
           "weight": 68,
@@ -132,8 +132,8 @@
       "description": "ECOG 2 recorded in both sections. Karnofsky 70 maps to about ECOG 1, one grade away, so it raises no flag. Three flags: distress score 8, progressive disease, and Hb 95.",
       "state": {
         "demographics": {
-          "firstName": "Werner",
-          "lastName": "Sandoval",
+          "givenName": "Werner",
+          "familyName": "Sandoval",
           "dateOfBirth": "1965-11-08",
           "sex": "male",
           "weight": 62,
@@ -271,8 +271,8 @@
       "description": "ECOG 4 recorded in both sections, with metastatic breast cancer, grade 4 toxicity and severe laboratory changes. The findings raise flags; the grade is the recorded one.",
       "state": {
         "demographics": {
-          "firstName": "Yusuf",
-          "lastName": "Karimov",
+          "givenName": "Yusuf",
+          "familyName": "Karimov",
           "dateOfBirth": "1959-06-30",
           "sex": "male",
           "weight": 48,
@@ -554,8 +554,8 @@
       "description": "Oken et al. 1982: grade 1 is \"restricted in physically strenuous activity but ambulatory and able to carry out work of a light or sedentary nature, e.g. office work\". Stage IV disease does not change that. Karnofsky 80 fits ECOG 1. One low flag, for the stage.",
       "state": {
         "demographics": {
-          "firstName": "Grace",
-          "lastName": "Mensah",
+          "givenName": "Grace",
+          "familyName": "Mensah",
           "dateOfBirth": "1978-03-22",
           "sex": "female",
           "weight": 68,
@@ -681,8 +681,8 @@
       "description": "ECOG 1 in demographics and 3 in the functional section: the higher is used, with flags to check both and to check Karnofsky 90 (about ECOG 0).",
       "state": {
         "demographics": {
-          "firstName": "Pavel",
-          "lastName": "Horak",
+          "givenName": "Pavel",
+          "familyName": "Horak",
           "dateOfBirth": "1978-03-22",
           "sex": "female",
           "weight": 68,
@@ -820,8 +820,8 @@
       "description": "Stage III disease, NRS 8 pain and Hb 95, but no ECOG grade. The grade stays blank; the severe pain flag does not wait for it.",
       "state": {
         "demographics": {
-          "firstName": "Lidia",
-          "lastName": "Costa",
+          "givenName": "Lidia",
+          "familyName": "Costa",
           "dateOfBirth": "1965-11-08",
           "sex": "male",
           "weight": 62,
@@ -949,6 +949,707 @@
             "category": "Haematological",
             "message": "Anaemia (Hb 95 g/L)",
             "priority": "low"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Results exactly at the review limits",
+      "description": "Platelets 20 and Hb 80 give the lower-priority flags, not the bleeding or severe anaemia ones. Pain 7 is severe. The other results are at their limit, which does not raise a flag.",
+      "state": {
+        "demographics": {
+          "givenName": "Elise",
+          "familyName": "Toussaint",
+          "dateOfBirth": "1978-03-22",
+          "sex": "female",
+          "weight": 68,
+          "height": 170,
+          "ecogPerformanceStatus": "0"
+        },
+        "cancerDiagnosis": {
+          "cancerType": "breast",
+          "cancerTypeOther": "",
+          "primarySite": "Left breast",
+          "histology": "invasive-ductal-carcinoma",
+          "histologyOther": "",
+          "stageT": "1",
+          "stageN": "0",
+          "stageM": "0",
+          "overallStage": "I",
+          "grade": "1",
+          "dateOfDiagnosis": "2026-05-10"
+        },
+        "treatmentHistory": {
+          "previousSurgery": "yes",
+          "surgeryDetails": "Lumpectomy with sentinel node biopsy",
+          "previousChemotherapy": "no",
+          "chemotherapyRegimens": "",
+          "previousRadiation": "no",
+          "radiationDetails": "",
+          "previousImmunotherapy": "no",
+          "immunotherapyDetails": "",
+          "previousTargetedTherapy": "no",
+          "targetedTherapyDetails": "",
+          "clinicalTrialParticipation": "no",
+          "clinicalTrialDetails": ""
+        },
+        "currentTreatment": {
+          "activeRegimen": "Adjuvant tamoxifen",
+          "cycleNumber": 1,
+          "lastTreatmentDate": "2026-08-15",
+          "responseAssessment": "complete-response"
+        },
+        "symptomAssessment": {
+          "painNRS": 7,
+          "fatigue": "none",
+          "nausea": "none",
+          "appetite": "normal",
+          "weightChange": "stable",
+          "esasScore": 60
+        },
+        "sideEffects": {
+          "neuropathy": "0",
+          "neuropathyDetails": "",
+          "mucositis": "0",
+          "skinReactions": "0",
+          "skinReactionDetails": "",
+          "myelosuppression": "no",
+          "neutropenia": "no",
+          "thrombocytopenia": "no",
+          "anaemia": "no",
+          "organToxicityGrade": "0",
+          "organToxicityDetails": ""
+        },
+        "laboratoryResults": {
+          "wbc": 6,
+          "haemoglobin": 80,
+          "platelets": 20,
+          "neutrophils": 1,
+          "creatinine": 200,
+          "alt": 20,
+          "ast": 20,
+          "bilirubin": 50,
+          "albumin": 25,
+          "calcium": 2.8,
+          "ldh": 480,
+          "tumourMarker": "",
+          "tumourMarkerValue": "",
+          "inr": 1.5
+        },
+        "functionalNutritional": {
+          "ecogDetailed": "0",
+          "karnofskyScore": 100,
+          "nutritionalStatus": "well-nourished",
+          "weightTrajectory": "stable",
+          "dietaryIntake": "normal",
+          "nutritionalSupportRequired": "no"
+        },
+        "psychosocial": {
+          "distressThermometer": 7,
+          "anxiety": "none",
+          "depression": "none",
+          "copingAbility": "coping-well",
+          "supportSystem": "strong",
+          "advanceCarePlanning": "no",
+          "advanceCareDetails": ""
+        }
+      },
+      "expected": {
+        "ecogGrade": 0,
+        "firedRules": [
+          {
+            "id": "PS-INITIAL",
+            "system": "Performance Status",
+            "description": "ECOG 0 recorded in the demographics section",
+            "grade": 0
+          },
+          {
+            "id": "PS-DETAILED",
+            "system": "Performance Status",
+            "description": "ECOG 0 recorded in the functional assessment section",
+            "grade": 0
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-PAIN-001",
+            "category": "Symptoms",
+            "message": "Severe pain (NRS 7/10) - urgent pain management review",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-PLATELETS-001",
+            "category": "Haematological",
+            "message": "Low platelets (20) - bleeding risk",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-ANAEMIA-002",
+            "category": "Haematological",
+            "message": "Anaemia (Hb 80 g/L)",
+            "priority": "low"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Results one step past the review limits",
+      "description": "Platelets 50 and Hb 100 raise nothing. Albumin, creatinine, bilirubin, LDH, ESAS and distress each raise their flag. Neutropenia ticked is enough without a low count. The grade stays ECOG 0.",
+      "state": {
+        "demographics": {
+          "givenName": "Elise",
+          "familyName": "Toussaint",
+          "dateOfBirth": "1978-03-22",
+          "sex": "female",
+          "weight": 68,
+          "height": 170,
+          "ecogPerformanceStatus": "0"
+        },
+        "cancerDiagnosis": {
+          "cancerType": "breast",
+          "cancerTypeOther": "",
+          "primarySite": "Left breast",
+          "histology": "invasive-ductal-carcinoma",
+          "histologyOther": "",
+          "stageT": "1",
+          "stageN": "0",
+          "stageM": "0",
+          "overallStage": "I",
+          "grade": "1",
+          "dateOfDiagnosis": "2026-05-10"
+        },
+        "treatmentHistory": {
+          "previousSurgery": "yes",
+          "surgeryDetails": "Lumpectomy with sentinel node biopsy",
+          "previousChemotherapy": "no",
+          "chemotherapyRegimens": "",
+          "previousRadiation": "no",
+          "radiationDetails": "",
+          "previousImmunotherapy": "no",
+          "immunotherapyDetails": "",
+          "previousTargetedTherapy": "no",
+          "targetedTherapyDetails": "",
+          "clinicalTrialParticipation": "no",
+          "clinicalTrialDetails": ""
+        },
+        "currentTreatment": {
+          "activeRegimen": "Adjuvant tamoxifen",
+          "cycleNumber": 1,
+          "lastTreatmentDate": "2026-08-15",
+          "responseAssessment": "complete-response"
+        },
+        "symptomAssessment": {
+          "painNRS": 6,
+          "fatigue": "none",
+          "nausea": "none",
+          "appetite": "normal",
+          "weightChange": "stable",
+          "esasScore": 61
+        },
+        "sideEffects": {
+          "neuropathy": "0",
+          "neuropathyDetails": "",
+          "mucositis": "0",
+          "skinReactions": "0",
+          "skinReactionDetails": "",
+          "myelosuppression": "no",
+          "neutropenia": "yes",
+          "thrombocytopenia": "no",
+          "anaemia": "no",
+          "organToxicityGrade": "0",
+          "organToxicityDetails": ""
+        },
+        "laboratoryResults": {
+          "wbc": 6,
+          "haemoglobin": 100,
+          "platelets": 50,
+          "neutrophils": 3.5,
+          "creatinine": 201,
+          "alt": 20,
+          "ast": 20,
+          "bilirubin": 51,
+          "albumin": 24,
+          "calcium": 2.3,
+          "ldh": 481,
+          "tumourMarker": "",
+          "tumourMarkerValue": "",
+          "inr": 1
+        },
+        "functionalNutritional": {
+          "ecogDetailed": "0",
+          "karnofskyScore": 100,
+          "nutritionalStatus": "well-nourished",
+          "weightTrajectory": "stable",
+          "dietaryIntake": "normal",
+          "nutritionalSupportRequired": "no"
+        },
+        "psychosocial": {
+          "distressThermometer": 8,
+          "anxiety": "none",
+          "depression": "severe",
+          "copingAbility": "coping-well",
+          "supportSystem": "strong",
+          "advanceCarePlanning": "no",
+          "advanceCareDetails": ""
+        }
+      },
+      "expected": {
+        "ecogGrade": 0,
+        "firedRules": [
+          {
+            "id": "PS-INITIAL",
+            "system": "Performance Status",
+            "description": "ECOG 0 recorded in the demographics section",
+            "grade": 0
+          },
+          {
+            "id": "PS-DETAILED",
+            "system": "Performance Status",
+            "description": "ECOG 0 recorded in the functional assessment section",
+            "grade": 0
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-NEUTRO-001",
+            "category": "Haematological",
+            "message": "Neutropenic fever risk - monitor temperature, consider prophylactic antibiotics",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-DISTRESS-001",
+            "category": "Psychosocial",
+            "message": "High distress score (8/10) - psycho-oncology referral recommended",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-ESAS-001",
+            "category": "Symptoms",
+            "message": "High total ESAS score (61) - symptom control review",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-ALBUMIN-001",
+            "category": "Laboratory",
+            "message": "Low albumin (24 g/L)",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-RENAL-001",
+            "category": "Laboratory",
+            "message": "Raised creatinine (201 umol/L) - check drug doses",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-HEPATIC-001",
+            "category": "Laboratory",
+            "message": "Raised bilirubin (51 umol/L) - check drug doses",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-MOOD-001",
+            "category": "Psychosocial",
+            "message": "Severe anxiety or depression - assess mood and safety",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-LDH-001",
+            "category": "Laboratory",
+            "message": "Raised LDH (481 U/L)",
+            "priority": "low"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Karnofsky two grades from ECOG 2",
+      "description": "Karnofsky 100 maps to ECOG 0, two grades from the recorded ECOG 2, so the clinician is asked to check both.",
+      "state": {
+        "demographics": {
+          "givenName": "Elise",
+          "familyName": "Toussaint",
+          "dateOfBirth": "1978-03-22",
+          "sex": "female",
+          "weight": 68,
+          "height": 170,
+          "ecogPerformanceStatus": "2"
+        },
+        "cancerDiagnosis": {
+          "cancerType": "breast",
+          "cancerTypeOther": "",
+          "primarySite": "Left breast",
+          "histology": "invasive-ductal-carcinoma",
+          "histologyOther": "",
+          "stageT": "1",
+          "stageN": "0",
+          "stageM": "0",
+          "overallStage": "I",
+          "grade": "1",
+          "dateOfDiagnosis": "2026-05-10"
+        },
+        "treatmentHistory": {
+          "previousSurgery": "yes",
+          "surgeryDetails": "Lumpectomy with sentinel node biopsy",
+          "previousChemotherapy": "no",
+          "chemotherapyRegimens": "",
+          "previousRadiation": "no",
+          "radiationDetails": "",
+          "previousImmunotherapy": "no",
+          "immunotherapyDetails": "",
+          "previousTargetedTherapy": "no",
+          "targetedTherapyDetails": "",
+          "clinicalTrialParticipation": "no",
+          "clinicalTrialDetails": ""
+        },
+        "currentTreatment": {
+          "activeRegimen": "Adjuvant tamoxifen",
+          "cycleNumber": 1,
+          "lastTreatmentDate": "2026-08-15",
+          "responseAssessment": "complete-response"
+        },
+        "symptomAssessment": {
+          "painNRS": 0,
+          "fatigue": "none",
+          "nausea": "none",
+          "appetite": "normal",
+          "weightChange": "stable",
+          "esasScore": 10
+        },
+        "sideEffects": {
+          "neuropathy": "0",
+          "neuropathyDetails": "",
+          "mucositis": "0",
+          "skinReactions": "0",
+          "skinReactionDetails": "",
+          "myelosuppression": "no",
+          "neutropenia": "no",
+          "thrombocytopenia": "no",
+          "anaemia": "no",
+          "organToxicityGrade": "0",
+          "organToxicityDetails": ""
+        },
+        "laboratoryResults": {
+          "wbc": 6,
+          "haemoglobin": 140,
+          "platelets": 250,
+          "neutrophils": 3.5,
+          "creatinine": 70,
+          "alt": 20,
+          "ast": 20,
+          "bilirubin": 10,
+          "albumin": 42,
+          "calcium": 2.3,
+          "ldh": 200,
+          "tumourMarker": "",
+          "tumourMarkerValue": "",
+          "inr": 1
+        },
+        "functionalNutritional": {
+          "ecogDetailed": "2",
+          "karnofskyScore": 100,
+          "nutritionalStatus": "well-nourished",
+          "weightTrajectory": "stable",
+          "dietaryIntake": "normal",
+          "nutritionalSupportRequired": "no"
+        },
+        "psychosocial": {
+          "distressThermometer": 1,
+          "anxiety": "none",
+          "depression": "none",
+          "copingAbility": "coping-well",
+          "supportSystem": "strong",
+          "advanceCarePlanning": "no",
+          "advanceCareDetails": ""
+        }
+      },
+      "expected": {
+        "ecogGrade": 2,
+        "firedRules": [
+          {
+            "id": "PS-INITIAL",
+            "system": "Performance Status",
+            "description": "ECOG 2 recorded in the demographics section",
+            "grade": 2
+          },
+          {
+            "id": "PS-DETAILED",
+            "system": "Performance Status",
+            "description": "ECOG 2 recorded in the functional assessment section",
+            "grade": 2
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-ECOG-003",
+            "category": "Performance Status",
+            "message": "Karnofsky 100 does not fit ECOG 2 - check both",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Metastatic disease in the spine",
+      "description": "A spinal primary with M1 disease raises the cord compression flag, and M1 alone raises the stage flag. The grade stays ECOG 0.",
+      "state": {
+        "demographics": {
+          "givenName": "Elise",
+          "familyName": "Toussaint",
+          "dateOfBirth": "1978-03-22",
+          "sex": "female",
+          "weight": 68,
+          "height": 170,
+          "ecogPerformanceStatus": "0"
+        },
+        "cancerDiagnosis": {
+          "cancerType": "other",
+          "cancerTypeOther": "Chordoma",
+          "primarySite": "Thoracic spine",
+          "histology": "invasive-ductal-carcinoma",
+          "histologyOther": "",
+          "stageT": "1",
+          "stageN": "0",
+          "stageM": "1",
+          "overallStage": "",
+          "grade": "1",
+          "dateOfDiagnosis": "2026-05-10"
+        },
+        "treatmentHistory": {
+          "previousSurgery": "yes",
+          "surgeryDetails": "Lumpectomy with sentinel node biopsy",
+          "previousChemotherapy": "no",
+          "chemotherapyRegimens": "",
+          "previousRadiation": "no",
+          "radiationDetails": "",
+          "previousImmunotherapy": "no",
+          "immunotherapyDetails": "",
+          "previousTargetedTherapy": "no",
+          "targetedTherapyDetails": "",
+          "clinicalTrialParticipation": "no",
+          "clinicalTrialDetails": ""
+        },
+        "currentTreatment": {
+          "activeRegimen": "Adjuvant tamoxifen",
+          "cycleNumber": 1,
+          "lastTreatmentDate": "2026-08-15",
+          "responseAssessment": "complete-response"
+        },
+        "symptomAssessment": {
+          "painNRS": 0,
+          "fatigue": "none",
+          "nausea": "none",
+          "appetite": "normal",
+          "weightChange": "stable",
+          "esasScore": 10
+        },
+        "sideEffects": {
+          "neuropathy": "0",
+          "neuropathyDetails": "",
+          "mucositis": "0",
+          "skinReactions": "0",
+          "skinReactionDetails": "",
+          "myelosuppression": "no",
+          "neutropenia": "no",
+          "thrombocytopenia": "no",
+          "anaemia": "no",
+          "organToxicityGrade": "0",
+          "organToxicityDetails": ""
+        },
+        "laboratoryResults": {
+          "wbc": 6,
+          "haemoglobin": 140,
+          "platelets": 250,
+          "neutrophils": 3.5,
+          "creatinine": 70,
+          "alt": 20,
+          "ast": 20,
+          "bilirubin": 10,
+          "albumin": 42,
+          "calcium": 2.3,
+          "ldh": 200,
+          "tumourMarker": "",
+          "tumourMarkerValue": "",
+          "inr": 1
+        },
+        "functionalNutritional": {
+          "ecogDetailed": "0",
+          "karnofskyScore": 100,
+          "nutritionalStatus": "well-nourished",
+          "weightTrajectory": "stable",
+          "dietaryIntake": "normal",
+          "nutritionalSupportRequired": "no"
+        },
+        "psychosocial": {
+          "distressThermometer": 1,
+          "anxiety": "none",
+          "depression": "none",
+          "copingAbility": "coping-well",
+          "supportSystem": "strong",
+          "advanceCarePlanning": "no",
+          "advanceCareDetails": ""
+        }
+      },
+      "expected": {
+        "ecogGrade": 0,
+        "firedRules": [
+          {
+            "id": "PS-INITIAL",
+            "system": "Performance Status",
+            "description": "ECOG 0 recorded in the demographics section",
+            "grade": 0
+          },
+          {
+            "id": "PS-DETAILED",
+            "system": "Performance Status",
+            "description": "ECOG 0 recorded in the functional assessment section",
+            "grade": 0
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-CORD-001",
+            "category": "Oncological Emergency",
+            "message": "Potential cord compression - urgent MRI and neurosurgical review",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-STAGE-001",
+            "category": "Cancer Stage",
+            "message": "Stage IV disease or distant metastases recorded",
+            "priority": "low"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Thrombocytopenia ticked, platelet count not back",
+      "description": "With no count, the ticked side effect raises the platelet flag. Rapid weight loss is flagged from the nutrition section alone.",
+      "state": {
+        "demographics": {
+          "givenName": "Elise",
+          "familyName": "Toussaint",
+          "dateOfBirth": "1978-03-22",
+          "sex": "female",
+          "weight": 68,
+          "height": 170,
+          "ecogPerformanceStatus": "0"
+        },
+        "cancerDiagnosis": {
+          "cancerType": "breast",
+          "cancerTypeOther": "",
+          "primarySite": "Left breast",
+          "histology": "invasive-ductal-carcinoma",
+          "histologyOther": "",
+          "stageT": "1",
+          "stageN": "0",
+          "stageM": "0",
+          "overallStage": "I",
+          "grade": "1",
+          "dateOfDiagnosis": "2026-05-10"
+        },
+        "treatmentHistory": {
+          "previousSurgery": "yes",
+          "surgeryDetails": "Lumpectomy with sentinel node biopsy",
+          "previousChemotherapy": "no",
+          "chemotherapyRegimens": "",
+          "previousRadiation": "no",
+          "radiationDetails": "",
+          "previousImmunotherapy": "no",
+          "immunotherapyDetails": "",
+          "previousTargetedTherapy": "no",
+          "targetedTherapyDetails": "",
+          "clinicalTrialParticipation": "no",
+          "clinicalTrialDetails": ""
+        },
+        "currentTreatment": {
+          "activeRegimen": "Adjuvant tamoxifen",
+          "cycleNumber": 1,
+          "lastTreatmentDate": "2026-08-15",
+          "responseAssessment": "complete-response"
+        },
+        "symptomAssessment": {
+          "painNRS": 0,
+          "fatigue": "none",
+          "nausea": "none",
+          "appetite": "normal",
+          "weightChange": "stable",
+          "esasScore": 10
+        },
+        "sideEffects": {
+          "neuropathy": "0",
+          "neuropathyDetails": "",
+          "mucositis": "0",
+          "skinReactions": "0",
+          "skinReactionDetails": "",
+          "myelosuppression": "no",
+          "neutropenia": "no",
+          "thrombocytopenia": "yes",
+          "anaemia": "no",
+          "organToxicityGrade": "0",
+          "organToxicityDetails": ""
+        },
+        "laboratoryResults": {
+          "wbc": 6,
+          "haemoglobin": 140,
+          "platelets": null,
+          "neutrophils": 3.5,
+          "creatinine": 70,
+          "alt": 20,
+          "ast": 20,
+          "bilirubin": 10,
+          "albumin": 42,
+          "calcium": 2.3,
+          "ldh": 200,
+          "tumourMarker": "",
+          "tumourMarkerValue": "",
+          "inr": 1
+        },
+        "functionalNutritional": {
+          "ecogDetailed": "0",
+          "karnofskyScore": 100,
+          "nutritionalStatus": "well-nourished",
+          "weightTrajectory": "decreasing-rapidly",
+          "dietaryIntake": "normal",
+          "nutritionalSupportRequired": "no"
+        },
+        "psychosocial": {
+          "distressThermometer": 1,
+          "anxiety": "none",
+          "depression": "none",
+          "copingAbility": "coping-well",
+          "supportSystem": "strong",
+          "advanceCarePlanning": "no",
+          "advanceCareDetails": ""
+        }
+      },
+      "expected": {
+        "ecogGrade": 0,
+        "firedRules": [
+          {
+            "id": "PS-INITIAL",
+            "system": "Performance Status",
+            "description": "ECOG 0 recorded in the demographics section",
+            "grade": 0
+          },
+          {
+            "id": "PS-DETAILED",
+            "system": "Performance Status",
+            "description": "ECOG 0 recorded in the functional assessment section",
+            "grade": 0
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-WEIGHT-002",
+            "category": "Nutritional",
+            "message": "Weight loss of 5-10%, or weight falling rapidly - nutritional assessment",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-PLATELETS-001",
+            "category": "Haematological",
+            "message": "Low platelets (count not entered) - bleeding risk",
+            "priority": "medium"
           }
         ]
       }

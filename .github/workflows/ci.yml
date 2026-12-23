@@ -192,6 +192,12 @@ jobs:
       - name: HTML and Svelte engines give the same results
         run: bin/test-engine-parity
 
+      - name: Example cases cover no less of the engines
+        run: bin/test-engine-coverage --check-baseline
+
+      - name: Names in two parts are given and family names
+        run: bin/given-family-names --check --all
+
       - name: A blank form gives no reassuring result
         run: bin/test-blank-assessment
 

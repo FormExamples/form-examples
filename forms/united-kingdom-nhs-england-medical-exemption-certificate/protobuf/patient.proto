@@ -45,8 +45,8 @@ message Patient {
   string updated_at = 3;  // TIMESTAMPTZ — iso 8601
   string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
   PatientTitleEnum title = 5;  // TEXT
-  string surname = 6;  // VARCHAR(255) — max 255 chars
-  string forenames = 7;  // VARCHAR(255) — max 255 chars
+  string family_name = 6;  // VARCHAR(255) — max 255 chars
+  string given_name = 7;  // VARCHAR(255) — max 255 chars
   string name = 8;  // VARCHAR(255) — max 255 chars
   string birth_date = 9;  // DATE — iso 8601 date
   PatientSexEnum sex = 10;  // TEXT

@@ -22,7 +22,7 @@ export type DfppStatus = 'pre-dfpp' | 'post-dfpp' | 'no-dfpp' | '';
 
 export interface Recipient {
   familyName: string;
-  givenNames: string;
+  givenName: string;
   previousName: string;
   birthDate: string;
   sex: string;

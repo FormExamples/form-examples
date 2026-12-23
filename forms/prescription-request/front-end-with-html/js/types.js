@@ -15,8 +15,8 @@
 
 /**
  * @typedef {Object} PatientInformation
- * @property {string} firstName
- * @property {string} lastName
+ * @property {string} givenName
+ * @property {string} familyName
  * @property {string} phone
  * @property {string} email
  * @property {string} nhsNumber
@@ -24,8 +24,8 @@
 
 /**
  * @typedef {Object} ClinicianInformation
- * @property {string} firstName
- * @property {string} lastName
+ * @property {string} givenName
+ * @property {string} familyName
  * @property {string} phone
  * @property {string} email
  * @property {string} nhsEmployeeNumber
@@ -97,15 +97,15 @@
 function emptyAssessment() {
   return {
     patientInformation: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       phone: '',
       email: '',
       nhsNumber: ''
     },
     clinicianInformation: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       phone: '',
       email: '',
       nhsEmployeeNumber: ''

@@ -130,8 +130,8 @@ class OperationNoteStore {
   validate(): ValidationErrors {
     const e: ValidationErrors = {};
     if (!this.data.operation.hospital) e['step-1-hospital'] = 'Enter the hospital name';
-    if (!this.data.patient.firstName) e['step-2-first-name'] = 'Enter the patient first name';
-    if (!this.data.patient.lastName) e['step-2-last-name'] = 'Enter the patient last name';
+    if (!this.data.patient.givenName) e['step-2-given-name'] = 'Enter the patient given name';
+    if (!this.data.patient.familyName) e['step-2-family-name'] = 'Enter the patient family name';
     if (!this.data.team.leadSurgeonName) e['step-3-lead-surgeon-name'] = 'Enter the lead surgeon';
     if (!this.data.diagnoses.procedurePerformed)
       e['step-4-procedure-performed'] = 'Document the procedure(s) actually performed';

@@ -294,3 +294,33 @@ it('withholds severity and follow-up for a positive test with nothing to grade i
   expect(g.abnormalitySeverity).toBe('');
   expect(g.followUpUrgency).toBe('');
 });
+
+describe('a positive test graded by its Duke score alone', () => {
+  const positive = (dukeTreadmillScore: number): CardiacStressResult => ({
+    ...createNormalResult(),
+    testPositive: true,
+    testNegative: false,
+    dukeTreadmillScore,
+    impression: 'Positive exercise treadmill ECG.'
+  });
+
+  it('is minor, with follow-up, when the score is low risk', () => {
+    const g = calculateGrade(positive(5));
+    expect(g.resultClassification).toBe('abnormal');
+    expect(g.abnormalitySeverity).toBe('minor');
+    expect(g.followUpUrgency).toBe('recommended');
+    expect(g.targetTimeframe).toBe('within 6 weeks');
+    expect(g.recommendation).toBe('routine-follow-up');
+    expect(g.flags.map((f) => f.flagId)).toEqual(['F-ABNORMAL-ACTION-002']);
+  });
+
+  it('is moderate, with further imaging, when the score is intermediate risk', () => {
+    for (const score of [4, -10]) {
+      const g = calculateGrade(positive(score));
+      expect(g.abnormalitySeverity).toBe('moderate');
+      expect(g.followUpUrgency).toBe('recommended');
+      expect(g.targetTimeframe).toBe('within 2 weeks');
+      expect(g.recommendation).toBe('further-imaging');
+    }
+  });
+});

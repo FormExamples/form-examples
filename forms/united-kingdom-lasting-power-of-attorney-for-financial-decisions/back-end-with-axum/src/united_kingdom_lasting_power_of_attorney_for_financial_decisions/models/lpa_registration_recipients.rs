@@ -38,9 +38,9 @@ pub struct Model {
     /// Contact email.
     pub contact_email: String,
     /// Other first names.
-    pub other_first_names: String,
+    pub other_given_name: String,
     /// Other last name.
-    pub other_last_name: String,
+    pub other_family_name: String,
     /// Other address line 1.
     pub other_address_line_1: String,
     /// Other address line 2.

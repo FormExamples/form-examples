@@ -23,15 +23,15 @@
   {#if d.anonymousReport !== 'yes'}
     <div class="grid grid-cols-1 gap-x-4 sm:grid-cols-2">
       <TextInput
-        label="Reporter First Name"
-        name="reporterFirstName"
-        bind:value={d.reporterFirstName}
+        label="Reporter Given Name"
+        name="reporterGivenName"
+        bind:value={d.reporterGivenName}
         required
       />
       <TextInput
-        label="Reporter Last Name"
-        name="reporterLastName"
-        bind:value={d.reporterLastName}
+        label="Reporter Family Name"
+        name="reporterFamilyName"
+        bind:value={d.reporterFamilyName}
         required
       />
     </div>

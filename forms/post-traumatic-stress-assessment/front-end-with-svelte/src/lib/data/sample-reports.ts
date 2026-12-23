@@ -29,8 +29,8 @@ export interface DashboardRow {
 function minimal(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
-    firstName: 'John',
-    lastName: 'Smith',
+    givenName: 'John',
+    familyName: 'Smith',
     dateOfBirth: '1986-04-12',
     sex: 'male'
   };
@@ -74,8 +74,8 @@ function minimal(): AssessmentData {
 function mild(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
-    firstName: 'Priya',
-    lastName: 'Patel',
+    givenName: 'Priya',
+    familyName: 'Patel',
     dateOfBirth: '1979-09-30',
     sex: 'female'
   };
@@ -119,8 +119,8 @@ function mild(): AssessmentData {
 function moderate(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
-    firstName: 'Margaret',
-    lastName: 'Jones',
+    givenName: 'Margaret',
+    familyName: 'Jones',
     dateOfBirth: '1968-01-22',
     sex: 'female'
   };
@@ -164,8 +164,8 @@ function moderate(): AssessmentData {
 function severe(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
-    firstName: 'David',
-    lastName: 'Williams',
+    givenName: 'David',
+    familyName: 'Williams',
     dateOfBirth: '1990-11-03',
     sex: 'male'
   };

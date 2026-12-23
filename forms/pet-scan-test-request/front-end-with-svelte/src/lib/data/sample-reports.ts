@@ -23,8 +23,8 @@ function routineStaging(): PetScanRequest {
   r.clinician.requesterContact = 'sarah.owen@nhs.net · 01865 000000';
   r.clinician.siteName = 'Churchill Hospital Oncology';
   r.clinician.referralDate = '2026-06-10';
-  r.patient.firstName = 'Margaret';
-  r.patient.lastName = 'Hughes';
+  r.patient.givenName = 'Margaret';
+  r.patient.familyName = 'Hughes';
   r.patient.dateOfBirth = '1958-03-14';
   r.patient.nhsNumber = '485 777 3456';
   r.patient.weightKg = 68;
@@ -58,8 +58,8 @@ function urgentRestaging(): PetScanRequest {
   r.clinician.requesterContact = 'james.carter@nhs.net · 0121 000000';
   r.clinician.siteName = 'Queen Elizabeth Hospital';
   r.clinician.referralDate = '2026-06-12';
-  r.patient.firstName = 'Derek';
-  r.patient.lastName = 'Mensah';
+  r.patient.givenName = 'Derek';
+  r.patient.familyName = 'Mensah';
   r.patient.dateOfBirth = '1949-11-02';
   r.patient.nhsNumber = '402 118 9921';
   r.patient.weightKg = 81;
@@ -92,8 +92,8 @@ function pregnantContraindicated(): PetScanRequest {
   r.clinician.requesterContact = 'ED bleep 1234';
   r.clinician.siteName = 'City General';
   r.clinician.referralDate = '2026-06-13';
-  r.patient.firstName = 'Aisha';
-  r.patient.lastName = 'Rahman';
+  r.patient.givenName = 'Aisha';
+  r.patient.familyName = 'Rahman';
   r.patient.dateOfBirth = '1992-07-21';
   r.patient.nhsNumber = '309 552 0148';
   r.patient.weightKg = 64;
@@ -120,8 +120,8 @@ function incompleteUncontrolledGlucose(): PetScanRequest {
   r.clinician.clinicianRole = 'gp';
   r.clinician.registrationBody = 'GMC';
   r.clinician.referralDate = '2026-06-14';
-  r.patient.firstName = 'George';
-  r.patient.lastName = 'Patel';
+  r.patient.givenName = 'George';
+  r.patient.familyName = 'Patel';
   r.patient.dateOfBirth = '1955-02-09';
   r.patient.nhsNumber = '610 224 7788';
   r.patient.setting = 'community';

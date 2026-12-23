@@ -17,8 +17,8 @@
           "assessmentTime": ""
         },
         "patient": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "nhsNumber": "",
           "hospitalNumber": "",
@@ -360,8 +360,8 @@
           "assessmentTime": ""
         },
         "patient": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "nhsNumber": "",
           "hospitalNumber": "",
@@ -752,8 +752,8 @@
           "assessmentTime": ""
         },
         "patient": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "nhsNumber": "",
           "hospitalNumber": "",
@@ -1264,8 +1264,8 @@
           "assessmentTime": ""
         },
         "patient": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "nhsNumber": "",
           "hospitalNumber": "",
@@ -1621,8 +1621,8 @@
           "assessmentTime": ""
         },
         "patient": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "nhsNumber": "",
           "hospitalNumber": "",
@@ -1999,8 +1999,8 @@
           "assessmentTime": ""
         },
         "patient": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "nhsNumber": "",
           "hospitalNumber": "",

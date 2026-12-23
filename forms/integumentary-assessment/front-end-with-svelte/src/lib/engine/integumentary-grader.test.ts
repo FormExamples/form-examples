@@ -8,8 +8,8 @@ import type { AssessmentData } from './types';
 function baseData(): AssessmentData {
   return {
     demographics: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: '',
       sex: '',
       weight: null,

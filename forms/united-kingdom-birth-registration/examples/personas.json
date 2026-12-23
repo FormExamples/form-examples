@@ -12,8 +12,8 @@
       "description": "Married parents; the mother registers 12 days after the birth at the local register office with a passport and orders two standard certificates. Expect ready-to-submit, 12 days, not late, no missing items, and no flags.",
       "state": {
         "child": {
-          "childForenames": "Amara Grace",
-          "childSurname": "Ellis",
+          "childGivenName": "Amara Grace",
+          "childFamilyName": "Ellis",
           "sex": "female",
           "dateOfBirth": "2026-08-01",
           "timeOfBirth": "09:15",
@@ -75,8 +75,8 @@
       "description": "Unmarried parents register jointly (the father's name goes on the entry), twins, red book not brought. Expect ready-to-submit with only the low-priority multiple-birth and red-book flags.",
       "state": {
         "child": {
-          "childForenames": "Amara Grace",
-          "childSurname": "Ellis",
+          "childGivenName": "Amara Grace",
+          "childFamilyName": "Ellis",
           "sex": "female",
           "dateOfBirth": "2026-08-01",
           "timeOfBirth": "09:15",
@@ -153,8 +153,8 @@
       "description": "Several required items are blank (forenames, mother's name, maiden surname and address, informant name, registration date, delivery address, payment). Expect incomplete with a missing-required flag.",
       "state": {
         "child": {
-          "childForenames": "",
-          "childSurname": "Ellis",
+          "childGivenName": "",
+          "childFamilyName": "Ellis",
           "sex": "female",
           "dateOfBirth": "2026-08-01",
           "timeOfBirth": "09:15",
@@ -231,8 +231,8 @@
       "description": "Unmarried parents, father included, but the basis is none and the mother registers alone. Expect needs-additional-evidence with the paternity-route flag.",
       "state": {
         "child": {
-          "childForenames": "Amara Grace",
-          "childSurname": "Ellis",
+          "childGivenName": "Amara Grace",
+          "childFamilyName": "Ellis",
           "sex": "female",
           "dateOfBirth": "2026-08-01",
           "timeOfBirth": "09:15",
@@ -302,8 +302,8 @@
       "description": "Registration 63 days after the birth; only one secondary identity document and not originals. Expect needs-additional-evidence, late registration yes, with the late, identity-evidence and originals flags.",
       "state": {
         "child": {
-          "childForenames": "Amara Grace",
-          "childSurname": "Ellis",
+          "childGivenName": "Amara Grace",
+          "childFamilyName": "Ellis",
           "sex": "female",
           "dateOfBirth": "2026-08-01",
           "timeOfBirth": "09:15",
@@ -387,8 +387,8 @@
       "description": "The birth took place in Scotland, which has its own register. Expect out-of-scope with the out-of-scope flag.",
       "state": {
         "child": {
-          "childForenames": "Amara Grace",
-          "childSurname": "Ellis",
+          "childGivenName": "Amara Grace",
+          "childFamilyName": "Ellis",
           "sex": "female",
           "dateOfBirth": "2026-08-01",
           "timeOfBirth": "09:15",
@@ -458,8 +458,8 @@
       "description": "The child was born dead after the 24th week. Expect out-of-scope (a stillbirth is registered separately).",
       "state": {
         "child": {
-          "childForenames": "Amara Grace",
-          "childSurname": "Ellis",
+          "childGivenName": "Amara Grace",
+          "childFamilyName": "Ellis",
           "sex": "female",
           "dateOfBirth": "2026-08-01",
           "timeOfBirth": "09:15",
@@ -529,8 +529,8 @@
       "description": "Unmarried female couple treated at a UK licensed clinic; the second mother is recorded through a signed statutory declaration held by the informant. Registration is 40 days after the birth, inside a week of the deadline. Expect ready-to-submit with the deadline-approaching flag.",
       "state": {
         "child": {
-          "childForenames": "Amara Grace",
-          "childSurname": "Ellis",
+          "childGivenName": "Amara Grace",
+          "childFamilyName": "Ellis",
           "sex": "female",
           "dateOfBirth": "2026-08-01",
           "timeOfBirth": "09:15",
@@ -600,8 +600,8 @@
       "description": "A male couple with a statutory declaration instead of a parental order, document not in hand, the father informant. Expect needs-additional-evidence with paternity-route and paternity-evidence flags.",
       "state": {
         "child": {
-          "childForenames": "Amara Grace",
-          "childSurname": "Ellis",
+          "childGivenName": "Amara Grace",
+          "childFamilyName": "Ellis",
           "sex": "female",
           "dateOfBirth": "2026-08-01",
           "timeOfBirth": "09:15",
@@ -678,8 +678,8 @@
       "description": "The informant is the child's grandmother, who was not present, and the parents are able to register. Expect needs-additional-evidence with the informant-not-qualified flag.",
       "state": {
         "child": {
-          "childForenames": "Amara Grace",
-          "childSurname": "Ellis",
+          "childGivenName": "Amara Grace",
+          "childFamilyName": "Ellis",
           "sex": "female",
           "dateOfBirth": "2026-08-01",
           "timeOfBirth": "09:15",
@@ -749,8 +749,8 @@
       "description": "Registration 396 days after the birth. Expect needs-additional-evidence and late registration yes with the Registrar General's authority wording.",
       "state": {
         "child": {
-          "childForenames": "Amara Grace",
-          "childSurname": "Ellis",
+          "childGivenName": "Amara Grace",
+          "childFamilyName": "Ellis",
           "sex": "female",
           "dateOfBirth": "2026-08-01",
           "timeOfBirth": "09:15",
@@ -820,8 +820,8 @@
       "description": "Registration date before the birth and the mother's date of birth after the child's. Expect incomplete with two date-inconsistent flags.",
       "state": {
         "child": {
-          "childForenames": "Amara Grace",
-          "childSurname": "Ellis",
+          "childGivenName": "Amara Grace",
+          "childFamilyName": "Ellis",
           "sex": "female",
           "dateOfBirth": "2026-08-01",
           "timeOfBirth": "09:15",
@@ -898,8 +898,8 @@
       "description": "The mother registers alone with the father's details left off, orders no certificate, 37 days after the birth. Expect ready-to-submit with the unmarried-father and deadline-approaching flags.",
       "state": {
         "child": {
-          "childForenames": "Amara Grace",
-          "childSurname": "Ellis",
+          "childGivenName": "Amara Grace",
+          "childFamilyName": "Ellis",
           "sex": "female",
           "dateOfBirth": "2026-08-01",
           "timeOfBirth": "09:15",
@@ -976,8 +976,8 @@
       "description": "Unmarried parents choose joint registration but only the mother is the informant; card payment not confirmed. Expect needs-additional-evidence with the paternity-joint and certificate-payment flags.",
       "state": {
         "child": {
-          "childForenames": "Amara Grace",
-          "childSurname": "Ellis",
+          "childGivenName": "Amara Grace",
+          "childFamilyName": "Ellis",
           "sex": "female",
           "dateOfBirth": "2026-08-01",
           "timeOfBirth": "09:15",
@@ -1054,8 +1054,8 @@
       "description": "Unmarried female couple, joint registration, but no licensed-clinic parenthood agreement. Expect needs-additional-evidence with the paternity-clinic flag.",
       "state": {
         "child": {
-          "childForenames": "Amara Grace",
-          "childSurname": "Ellis",
+          "childGivenName": "Amara Grace",
+          "childFamilyName": "Ellis",
           "sex": "female",
           "dateOfBirth": "2026-08-01",
           "timeOfBirth": "09:15",
@@ -1125,8 +1125,8 @@
       "description": "Parents recorded as mother only yet a second parent is included, and the informant is someone present at the birth while the parents are able to register. Expect needs-additional-evidence with the mother-only and parents-able flags.",
       "state": {
         "child": {
-          "childForenames": "Amara Grace",
-          "childSurname": "Ellis",
+          "childGivenName": "Amara Grace",
+          "childFamilyName": "Ellis",
           "sex": "female",
           "dateOfBirth": "2026-08-01",
           "timeOfBirth": "09:15",
@@ -1203,8 +1203,8 @@
       "description": "Married parents but the informant is the father while no second parent is recorded. Expect needs-additional-evidence with the informant-second-parent flag.",
       "state": {
         "child": {
-          "childForenames": "Amara Grace",
-          "childSurname": "Ellis",
+          "childGivenName": "Amara Grace",
+          "childFamilyName": "Ellis",
           "sex": "female",
           "dateOfBirth": "2026-08-01",
           "timeOfBirth": "09:15",

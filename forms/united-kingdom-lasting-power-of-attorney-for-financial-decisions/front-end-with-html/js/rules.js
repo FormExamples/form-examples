@@ -49,7 +49,7 @@ function personEquals(a, b) {
   if (!a.dateOfBirth || !b.dateOfBirth) return false;
   if (a.dateOfBirth !== b.dateOfBirth) return false;
   return (
-    namesEqual(a.firstNames, b.firstNames) && namesEqual(a.lastName, b.lastName)
+    namesEqual(a.givenName, b.givenName) && namesEqual(a.familyName, b.familyName)
   );
 }
 
@@ -57,8 +57,8 @@ function personEquals(a, b) {
 function personIsPopulated(p) {
   if (!p) return false;
   return (
-    !!String(p.firstNames || '').trim() ||
-    !!String(p.lastName || '').trim() ||
+    !!String(p.givenName || '').trim() ||
+    !!String(p.familyName || '').trim() ||
     !!p.dateOfBirth ||
     !!p.email ||
     !!String(p.address.addressLine1 || '').trim()
@@ -584,8 +584,8 @@ function computeValidityBand(lpa) {
   }
 
   const ready =
-    !!String(lpa.donor.firstNames || '').trim() &&
-    !!String(lpa.donor.lastName || '').trim() &&
+    !!String(lpa.donor.givenName || '').trim() &&
+    !!String(lpa.donor.familyName || '').trim() &&
     !!lpa.donor.dateOfBirth &&
     lpa.attorneys.length > 0 &&
     !!lpa.decisionMode &&

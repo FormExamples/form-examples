@@ -22,8 +22,8 @@ export type IncontinenceFrequency = 'none' | 'occasional' | 'frequent' | 'contin
 export type SkinIntegrity = 'intact' | 'impaired' | 'wound-present' | '';
 
 export interface Demographics {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   sex: Sex;
   weight: number | null;

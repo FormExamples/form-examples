@@ -8,8 +8,8 @@
       "description": "Healthy 24-year-old non-smoker with no medical, cardiovascular, or thromboembolic risk factors — UK MEC 1, low risk.",
       "state": {
         "demographics": {
-          "firstName": "Emily",
-          "lastName": "Turner",
+          "givenName": "Emily",
+          "familyName": "Turner",
           "dateOfBirth": "2001-03-18",
           "sex": "female",
           "weight": 62,
@@ -167,8 +167,8 @@
       "description": "38-year-old with a first-degree family history of venous thromboembolism — combined hormonal contraception reaches UK MEC 3, high risk.",
       "state": {
         "demographics": {
-          "firstName": "Laura",
-          "lastName": "Bennett",
+          "givenName": "Laura",
+          "familyName": "Bennett",
           "dateOfBirth": "1987-06-09",
           "sex": "female",
           "weight": 68,
@@ -336,8 +336,8 @@
       "description": "32-year-old with migraine with aura — combined hormonal contraception is UK MEC 4 (unacceptable risk), critical.",
       "state": {
         "demographics": {
-          "firstName": "Zara",
-          "lastName": "Hussain",
+          "givenName": "Zara",
+          "familyName": "Hussain",
           "dateOfBirth": "1993-01-27",
           "sex": "female",
           "weight": 66,
@@ -524,8 +524,8 @@
       "description": "UKMEC 2016 table row \"breast cancer, past\": breast cancer 8 years ago is category 3 for every hormonal method and 1 for the copper IUD.",
       "state": {
         "demographics": {
-          "firstName": "Moira",
-          "lastName": "Dunn",
+          "givenName": "Moira",
+          "familyName": "Dunn",
           "dateOfBirth": "1987-02-11",
           "sex": "female",
           "weight": 68,
@@ -697,8 +697,8 @@
       "description": "UKMEC 2016 table row \"adequately controlled hypertension\": category 3 for combined hormonal contraception, 2 for the injection, 1 for the rest.",
       "state": {
         "demographics": {
-          "firstName": "Asha",
-          "lastName": "Verma",
+          "givenName": "Asha",
+          "familyName": "Verma",
           "dateOfBirth": "1996-10-02",
           "sex": "female",
           "weight": 62,
@@ -875,8 +875,8 @@
       "description": "40-year-old smoking 20 a day with BMI 36.2. UKMEC 2016: heavy smoker aged 35 or over is category 4 for combined hormonal contraception; two cardiovascular risk factors make the injection 3 and the other progestogen methods 2.",
       "state": {
         "demographics": {
-          "firstName": "Carol",
-          "lastName": "Reid",
+          "givenName": "Carol",
+          "familyName": "Reid",
           "dateOfBirth": "1986-01-10",
           "sex": "female",
           "weight": 98.5,
@@ -1096,8 +1096,8 @@
       "description": "Medical, heart and clot history not answered. BMI 31 makes combined hormonal contraception at least category 2; every category 1 is withheld.",
       "state": {
         "demographics": {
-          "firstName": "Nina",
-          "lastName": "Osei",
+          "givenName": "Nina",
+          "familyName": "Osei",
           "dateOfBirth": "1998-04-21",
           "sex": "female",
           "weight": 84,

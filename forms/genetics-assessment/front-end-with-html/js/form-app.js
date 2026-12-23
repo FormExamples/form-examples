@@ -435,7 +435,7 @@ function fixedRelativeEditor(opts) {
       <div class="relative-grid">
         <label class="relative-cell">
           <span>Name (optional)</span>
-          <input type="text" class="text-input" data-key="name" value="${esc(r.name)}" placeholder="Initials or first name">
+          <input type="text" class="text-input" data-key="name" value="${esc(r.name)}" placeholder="Initials or given name">
         </label>
         <label class="relative-cell">
           <span>Affected with cancer?</span>
@@ -803,8 +803,8 @@ function renderStep1() {
 
   const grid = document.createElement('div');
   grid.className = 'two-col';
-  grid.appendChild(textInput({ label: 'First name', section: 'probandDemographics', field: 'firstName', required: true }));
-  grid.appendChild(textInput({ label: 'Last name', section: 'probandDemographics', field: 'lastName', required: true }));
+  grid.appendChild(textInput({ label: 'Given name', section: 'probandDemographics', field: 'givenName', required: true }));
+  grid.appendChild(textInput({ label: 'Family name', section: 'probandDemographics', field: 'familyName', required: true }));
   card.appendChild(grid);
 
   const grid2 = document.createElement('div');
@@ -1469,8 +1469,8 @@ function refreshLiveScores() {
 
 const TRACKED_FIELDS = [
   // Step 1: Demographics
-  ['probandDemographics', 'firstName'],
-  ['probandDemographics', 'lastName'],
+  ['probandDemographics', 'givenName'],
+  ['probandDemographics', 'familyName'],
   ['probandDemographics', 'dateOfBirth'],
   ['probandDemographics', 'sex'],
   // Step 2: Presenting Concern

@@ -87,7 +87,7 @@ export function buildPdfDocument(
           widths: ['*', '*'],
           body: [
             [
-              field('Donor', `${data.donor.givenNames} ${data.donor.familyName}`),
+              field('Donor', `${data.donor.givenName} ${data.donor.familyName}`),
               field(
                 'Date of birth',
                 `${data.donor.birthDate || 'N/A'}${age ? ` (Age ${age})` : ''}`
@@ -106,7 +106,7 @@ export function buildPdfDocument(
               ),
               field(
                 'Recipient',
-                `${data.recipient.givenNames} ${data.recipient.familyName}`.trim() || 'None'
+                `${data.recipient.givenName} ${data.recipient.familyName}`.trim() || 'None'
               )
             ]
           ]

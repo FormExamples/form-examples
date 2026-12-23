@@ -8,8 +8,8 @@ import { mcasCategoryText, mcasScoreText } from './utils';
 function createHealthyPatient(): AssessmentData {
   return {
     demographics: {
-      firstName: 'Jane',
-      lastName: 'Smith',
+      givenName: 'Jane',
+      familyName: 'Smith',
       dateOfBirth: '1985-06-15',
       sex: 'female'
     },

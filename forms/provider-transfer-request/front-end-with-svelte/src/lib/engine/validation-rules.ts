@@ -119,18 +119,18 @@ export const validationRules: ValidationRule[] = [
   {
     id: 'PAT-01',
     section: 'patientDemographics',
-    description: 'Patient first name is required.',
+    description: 'Patient given name is required.',
     mandatory: true,
     applies: () => true,
-    isSatisfied: (d) => hasText(d.patientDemographics.firstName)
+    isSatisfied: (d) => hasText(d.patientDemographics.givenName)
   },
   {
     id: 'PAT-02',
     section: 'patientDemographics',
-    description: 'Patient last name is required.',
+    description: 'Patient family name is required.',
     mandatory: true,
     applies: () => true,
-    isSatisfied: (d) => hasText(d.patientDemographics.lastName)
+    isSatisfied: (d) => hasText(d.patientDemographics.familyName)
   },
   {
     id: 'PAT-03',

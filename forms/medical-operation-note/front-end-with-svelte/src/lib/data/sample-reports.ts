@@ -72,8 +72,8 @@ function routine(): OperationNote {
   };
   d.patient = {
     ...d.patient,
-    firstName: 'John',
-    lastName: 'Smith',
+    givenName: 'John',
+    familyName: 'Smith',
     dateOfBirth: '1968-04-12',
     sex: 'male',
     nhsNumber: '943 476 5919'
@@ -133,8 +133,8 @@ function complicated(): OperationNote {
   };
   d.patient = {
     ...d.patient,
-    firstName: 'Priya',
-    lastName: 'Patel',
+    givenName: 'Priya',
+    familyName: 'Patel',
     dateOfBirth: '1959-09-30',
     sex: 'female',
     nhsNumber: '684 328 7411'
@@ -196,8 +196,8 @@ function highRisk(): OperationNote {
   };
   d.patient = {
     ...d.patient,
-    firstName: 'Margaret',
-    lastName: 'Jones',
+    givenName: 'Margaret',
+    familyName: 'Jones',
     dateOfBirth: '1948-01-22',
     sex: 'female',
     nhsNumber: '500 264 7813'
@@ -267,8 +267,8 @@ function critical(): OperationNote {
   };
   d.patient = {
     ...d.patient,
-    firstName: 'David',
-    lastName: 'Williams',
+    givenName: 'David',
+    familyName: 'Williams',
     dateOfBirth: '1955-11-03',
     sex: 'male',
     nhsNumber: '485 777 3456'

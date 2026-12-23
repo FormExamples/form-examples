@@ -40,8 +40,8 @@
     <Field label="Family name" required inputId="subject-familyName">
       <TextInput id="subject-familyName" label="Family name" required bind:value={d.familyName} />
     </Field>
-    <Field label="Given names" inputId="subject-givenNames">
-      <TextInput id="subject-givenNames" label="Given names" bind:value={d.givenNames} />
+    <Field label="Given names" inputId="subject-givenName">
+      <TextInput id="subject-givenName" label="Given names" bind:value={d.givenName} />
     </Field>
   </div>
 

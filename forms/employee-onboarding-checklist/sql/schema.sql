@@ -81,7 +81,8 @@ CREATE TABLE employee_onboarding_checklist.patient (
     updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     deleted_at TIMESTAMPTZ DEFAULT NULL,
 
-    name VARCHAR(255) NOT NULL,
+    given_name VARCHAR(255) NOT NULL DEFAULT '',
+    family_name VARCHAR(255) NOT NULL,
     birth_date DATE NOT NULL,
     email TEXT,
     phone TEXT,
@@ -112,8 +113,10 @@ COMMENT ON COLUMN employee_onboarding_checklist.patient.updated_at IS
     'Timestamp when the record was updated most-recently.';
 COMMENT ON COLUMN employee_onboarding_checklist.patient.updated_at IS
     'Timestamp when the record was deleted a.k.a. soft-deleted.';
-COMMENT ON COLUMN employee_onboarding_checklist.patient.name IS
-    'Name.';
+COMMENT ON COLUMN employee_onboarding_checklist.patient.given_name IS
+    'Given name or names. Blank if not recorded, or if the person has only one name.';
+COMMENT ON COLUMN employee_onboarding_checklist.patient.family_name IS
+    'Family name, or the whole name if the person has only one name.';
 COMMENT ON COLUMN employee_onboarding_checklist.patient.birth_date IS
     'Birth date.';
 COMMENT ON COLUMN employee_onboarding_checklist.patient.email IS
@@ -142,7 +145,7 @@ COMMENT ON COLUMN employee_onboarding_checklist.patient.vo2_max IS
 CREATE INDEX patient_index_gto
     ON employee_onboarding_checklist.patient
     USING GIN ((
-        name
+        given_name || ' ' || family_name
     ) gin_trgm_ops);
 
 COMMENT ON COLUMN employee_onboarding_checklist.patient.deleted_at IS
@@ -234,8 +237,8 @@ CREATE TABLE employee_onboarding_checklist.employee (
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     deleted_at TIMESTAMPTZ DEFAULT NULL,
-    first_name VARCHAR(255) NOT NULL,
-    last_name VARCHAR(255) NOT NULL,
+    given_name VARCHAR(255) NOT NULL,
+    family_name VARCHAR(255) NOT NULL,
     date_of_birth DATE NOT NULL,
     nhs_number VARCHAR(20) UNIQUE,
     email VARCHAR(255) NOT NULL DEFAULT '',
@@ -252,9 +255,9 @@ CREATE TRIGGER trigger_employee_updated_at
 
 COMMENT ON TABLE employee_onboarding_checklist.employee IS
     'Employee demographic information for healthcare staff onboarding.';
-COMMENT ON COLUMN employee_onboarding_checklist.employee.first_name IS
+COMMENT ON COLUMN employee_onboarding_checklist.employee.given_name IS
     'Employee given name.';
-COMMENT ON COLUMN employee_onboarding_checklist.employee.last_name IS
+COMMENT ON COLUMN employee_onboarding_checklist.employee.family_name IS
     'Employee family name.';
 COMMENT ON COLUMN employee_onboarding_checklist.employee.date_of_birth IS
     'Employee date of birth.';

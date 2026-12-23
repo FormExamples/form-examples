@@ -34,8 +34,8 @@ function noSymptoms(): AssessmentData['snot22'] {
 function normalRange(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
-    firstName: 'John',
-    lastName: 'Smith',
+    givenName: 'John',
+    familyName: 'Smith',
     dateOfBirth: '1986-04-12',
     sex: 'male',
     occupation: 'Teacher'
@@ -92,8 +92,8 @@ function normalRange(): AssessmentData {
 function mild(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
-    firstName: 'Priya',
-    lastName: 'Patel',
+    givenName: 'Priya',
+    familyName: 'Patel',
     dateOfBirth: '1972-09-30',
     sex: 'female',
     occupation: 'Accountant'
@@ -145,8 +145,8 @@ function mild(): AssessmentData {
 function severe(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
-    firstName: 'Margaret',
-    lastName: 'Jones',
+    givenName: 'Margaret',
+    familyName: 'Jones',
     dateOfBirth: '1958-01-22',
     sex: 'female',
     occupation: 'Retired'
@@ -224,8 +224,8 @@ function severe(): AssessmentData {
 function partlyAnswered(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
-    firstName: 'David',
-    lastName: 'Williams',
+    givenName: 'David',
+    familyName: 'Williams',
     dateOfBirth: '1955-11-03',
     sex: 'male',
     occupation: 'Former welder'

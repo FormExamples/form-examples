@@ -12,8 +12,8 @@
       "description": "Health-centre nurse refers a 31-year-old man with a closed mid-shaft femur fracture after a motorbike crash to the district hospital for orthopaedic fixation. Every required field filled, all ABCDE rows recorded (Normal/None or finding + intervention), no precautions ticked, pregnancy 'no', normal vital signs, ground transfer, receipt section untouched. Expect complete true, totalRequired 27 (REC-02 and all RFR rules gated off), totalSatisfied 27, seven section buckets (no receipt bucket), empty missing, and zero flaggedIssues.",
       "state": {
         "patientIdentification": {
-          "patientLastName": "Mwangi",
-          "patientFirstName": "Daniel",
+          "patientFamilyName": "Mwangi",
+          "patientGivenName": "Daniel",
           "dateOfBirth": "1995-04-12",
           "sex": "male",
           "patientContactInformation": "+254 700 112 334",
@@ -181,8 +181,8 @@
       "description": "Island dispensary refers a 24-year-old woman at 34 weeks with suspected severe malaria by air; every vital sign sits exactly on a silent boundary (HR 130, RR 30, SBP 90, SpO2 90, GCS 9) except temperature 39.0, which fires at >= 39. 'Other' precaution ticked with no details; receiving facility has entered only the arrival time. Expect complete false, totalRequired 30 (27 + REC-02 + RFR-01 + RFR-02; RFR-03 stays gated off because provider name and signature are blank), totalSatisfied 27, missing in order REC-02, RFR-01, RFR-02, an eighth 'referralFacilityReceipt' bucket with required 2 / satisfied 0. flaggedIssues sorted: FLAG-VIT-TEMP (high), FLAG-PREG (high), FLAG-MODE (low, 'AIR'); no FLAG-PRC-OTHER because otherDetails is blank.",
       "state": {
         "patientIdentification": {
-          "patientLastName": "Juma",
-          "patientFirstName": "Halima",
+          "patientFamilyName": "Juma",
+          "patientGivenName": "Halima",
           "dateOfBirth": "2002-09-05",
           "sex": "female",
           "patientContactInformation": "None - no phone",
@@ -408,8 +408,8 @@
       "description": "Rural health post refers a 27-year-old woman at 30 weeks with suspected Lassa fever, in shock with depressed consciousness, by ground ambulance; highly infectious, aspiration and fall precautions ticked plus an 'Other' precaution with details, anticipated deterioration and therapy cautions documented. Departure time was not recorded in the rush. Expect complete false, totalRequired 28 (27 + REC-02, receipt untouched), totalSatisfied 27, missing = FT-08 only. flaggedIssues (13) stable-sorted: urgent FLAG-INF-001, FLAG-VIT-SPO2 (86), FLAG-VIT-RR (36), FLAG-VIT-GCS (7); high FLAG-VIT-SBP-LOW (74), FLAG-VIT-HR (142), FLAG-VIT-TEMP (40.1), FLAG-PRC-ASP, FLAG-PREG, FLAG-WORSEN; medium FLAG-PRC-FALL, FLAG-PRC-OTHER, FLAG-CAUTION.",
       "state": {
         "patientIdentification": {
-          "patientLastName": "Okoro",
-          "patientFirstName": "Ngozi",
+          "patientFamilyName": "Okoro",
+          "patientGivenName": "Ngozi",
           "dateOfBirth": "1999-01-20",
           "sex": "female",
           "patientContactInformation": "+234 803 445 6677 (husband's phone)",

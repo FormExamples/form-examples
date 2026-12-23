@@ -10,8 +10,8 @@ function storageKey(id: string): string {
 export function createDefaultAssessment(): AssessmentData {
   return {
     demographics: {
-      childFirstName: '',
-      childLastName: '',
+      childGivenName: '',
+      childFamilyName: '',
       dateOfBirth: '',
       sex: '',
       weight: null,

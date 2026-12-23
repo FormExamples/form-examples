@@ -23,8 +23,8 @@ function routineChestRequest(): XRayRequest {
   d.clinician.requesterContact = 'h.iqbal@nhs.net';
   d.clinician.siteName = 'Headington Medical Practice';
   d.clinician.referralDate = '2026-05-04';
-  d.patient.firstName = 'Amara';
-  d.patient.lastName = 'Okafor';
+  d.patient.givenName = 'Amara';
+  d.patient.familyName = 'Okafor';
   d.patient.dateOfBirth = '1979-08-22';
   d.patient.nhsNumber = '401 234 5678';
   d.request.bodyRegion = 'chest';
@@ -55,8 +55,8 @@ function emergencyPneumothoraxRequest(): XRayRequest {
   d.clinician.requesterContact = 'ED bleep 1234';
   d.clinician.siteName = 'City General ED';
   d.clinician.referralDate = '2026-05-09';
-  d.patient.firstName = 'Yuki';
-  d.patient.lastName = 'Tanaka';
+  d.patient.givenName = 'Yuki';
+  d.patient.familyName = 'Tanaka';
   d.patient.dateOfBirth = '1991-01-30';
   d.patient.nhsNumber = '410 123 4567';
   d.request.bodyRegion = 'chest';
@@ -88,8 +88,8 @@ function pregnantPelvisTraumaRequest(): XRayRequest {
   d.clinician.requesterContact = 'k.mensah@nhs.net';
   d.clinician.siteName = 'City General ED';
   d.clinician.referralDate = '2026-05-06';
-  d.patient.firstName = 'Layla';
-  d.patient.lastName = 'Hassan';
+  d.patient.givenName = 'Layla';
+  d.patient.familyName = 'Hassan';
   d.patient.dateOfBirth = '1996-04-17';
   d.patient.nhsNumber = '404 567 8901';
   d.request.bodyRegion = 'pelvis';
@@ -119,8 +119,8 @@ function cautionLumbarSpineRequest(): XRayRequest {
   d.clinician.requesterContact = 'r.ahmed@nhs.net';
   d.clinician.siteName = 'Riverside Surgery';
   d.clinician.referralDate = '2026-05-07';
-  d.patient.firstName = 'Elin';
-  d.patient.lastName = 'Andersson';
+  d.patient.givenName = 'Elin';
+  d.patient.familyName = 'Andersson';
   d.patient.dateOfBirth = '1968-12-03';
   d.patient.nhsNumber = '407 890 1234';
   d.request.bodyRegion = 'spine-lumbar';

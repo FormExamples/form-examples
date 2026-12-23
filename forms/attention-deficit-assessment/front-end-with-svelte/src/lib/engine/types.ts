@@ -13,8 +13,8 @@ export type ASRSScore = 0 | 1 | 2 | 3 | 4 | null;
 export type ADHDClassification = 'highly-consistent' | 'unlikely' | '';
 
 export interface Demographics {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   sex: Sex;
   occupation: string;

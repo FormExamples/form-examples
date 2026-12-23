@@ -12,8 +12,8 @@
       "description": "Fit repeat donor, normal vitals, no medical, travel, or lifestyle risk factors: eligible to donate.",
       "state": {
         "donorDemographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "1985-04-12",
           "sex": "male",
           "weight": 80,
@@ -110,8 +110,8 @@
       "description": "Otherwise-fit donor with a tattoo in the past four months: temporarily deferred.",
       "state": {
         "donorDemographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "1985-04-12",
           "sex": "female",
           "weight": 65,
@@ -223,8 +223,8 @@
       "description": "Donor with a history of hepatitis B or C: permanently deferred.",
       "state": {
         "donorDemographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "1985-04-12",
           "sex": "male",
           "weight": 80,
@@ -335,8 +335,8 @@
       "description": "No deferral found, but two medical history questions and haemoglobin are unanswered: eligibility is withheld.",
       "state": {
         "donorDemographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "1985-04-12",
           "sex": "male",
           "weight": 80,

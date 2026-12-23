@@ -7,8 +7,8 @@ import type { AssessmentData } from './types';
 function createCompleteEmployee(): AssessmentData {
   return {
     demographics: {
-      firstName: 'Jane',
-      lastName: 'Smith',
+      givenName: 'Jane',
+      familyName: 'Smith',
       dateOfBirth: '1990-03-15',
       email: 'jane.smith@nhs.net',
       phone: '07700 900123',
@@ -153,8 +153,8 @@ function createCompleteEmployee(): AssessmentData {
 function createEmptyEmployee(): AssessmentData {
   return {
     demographics: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: '',
       email: '',
       phone: '',

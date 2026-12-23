@@ -13,8 +13,8 @@
       "description": "Competent candidate performs every checklist step correctly with no critical omissions — 40/40 points (100%), well above the 80% threshold: outcome Pass.",
       "state": {
         "candidateExaminerScenario": {
-          "candidateFirstName": "Maria",
-          "candidateLastName": "Alvarez",
+          "candidateGivenName": "Maria",
+          "candidateFamilyName": "Alvarez",
           "candidateId": "EMT-10421",
           "attempt": "first-attempt",
           "examinerName": "R. Okafor",
@@ -479,8 +479,8 @@
       "description": "All critical criteria met but several non-critical items missed (incomplete OPQRST, partial focused exam, gaps in reassessment) — 33/40 points (82.5%), just above the 80% threshold: outcome Pass.",
       "state": {
         "candidateExaminerScenario": {
-          "candidateFirstName": "Devon",
-          "candidateLastName": "Pierce",
+          "candidateGivenName": "Devon",
+          "candidateFamilyName": "Pierce",
           "candidateId": "EMT-10877",
           "attempt": "first-attempt",
           "examinerName": "R. Okafor",
@@ -957,8 +957,8 @@
       "description": "Otherwise strong performance but candidate fails to provide oxygen to a hypoxic patient — a critical-criterion failure that forces an automatic Fail regardless of points earned: outcome Fail.",
       "state": {
         "candidateExaminerScenario": {
-          "candidateFirstName": "Tyler",
-          "candidateLastName": "Nguyen",
+          "candidateGivenName": "Tyler",
+          "candidateFamilyName": "Nguyen",
           "candidateId": "EMT-11093",
           "attempt": "retest",
           "examinerName": "R. Okafor",

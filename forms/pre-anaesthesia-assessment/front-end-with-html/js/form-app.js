@@ -631,8 +631,8 @@ function renderStep2() {
 
   const name = document.createElement('div');
   name.className = 'two-col';
-  name.appendChild(textInput({ label: 'First name', section: 'patient', field: 'firstName', required: true }));
-  name.appendChild(textInput({ label: 'Last name', section: 'patient', field: 'lastName', required: true }));
+  name.appendChild(textInput({ label: 'Given name', section: 'patient', field: 'givenName', required: true }));
+  name.appendChild(textInput({ label: 'Family name', section: 'patient', field: 'familyName', required: true }));
   card.appendChild(name);
 
   const id = document.createElement('div');
@@ -2007,7 +2007,7 @@ const TRACKED_FIELDS = [
   ['clinician', 'clinicianName'], ['clinician', 'clinicianRole'],
   ['clinician', 'siteName'], ['clinician', 'assessmentDate'],
   // Patient (2)
-  ['patient', 'firstName'], ['patient', 'lastName'],
+  ['patient', 'givenName'], ['patient', 'familyName'],
   ['patient', 'dateOfBirth'], ['patient', 'sex'],
   ['patient', 'weightKg'], ['patient', 'heightCm'],
   // Surgery (2)

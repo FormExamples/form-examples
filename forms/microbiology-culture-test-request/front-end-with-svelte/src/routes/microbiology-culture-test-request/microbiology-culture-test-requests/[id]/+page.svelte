@@ -42,8 +42,8 @@
     if (d.clinician.clinicianName.trim() === '') {
       found.push({ id: 'clinicianName', message: 'Requesting clinician name is required.' });
     }
-    if (d.patient.firstName.trim() === '' || d.patient.lastName.trim() === '') {
-      found.push({ id: 'firstName', message: 'Patient first and last name are required.' });
+    if (d.patient.givenName.trim() === '' || d.patient.familyName.trim() === '') {
+      found.push({ id: 'givenName', message: 'Patient given and family name are required.' });
     }
     if (d.specimen.specimenType === '') {
       found.push({ id: 'specimenType', message: 'Specimen type is required.' });

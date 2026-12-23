@@ -54,8 +54,10 @@ pub struct CardiologyResponse {
     pub responded_date: String,
 
     // Patient identification
-    /// Patient name.
-    pub patient_name: String,
+    /// Patient given name.
+    pub patient_given_name: String,
+    /// Patient family name.
+    pub patient_family_name: String,
     /// Patient NHS number.
     pub patient_nhs_number: String,
     /// Patient birth date.

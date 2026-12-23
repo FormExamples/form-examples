@@ -28,8 +28,8 @@ function complete(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Jane',
-    lastName: 'Smith',
+    givenName: 'Jane',
+    familyName: 'Smith',
     dateOfBirth: '1990-03-15',
     email: 'jane.smith@nhs.net',
     phone: '07700 900123',
@@ -149,8 +149,8 @@ function mostlyComplete(): AssessmentData {
   const d = complete();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Tomasz',
-    lastName: 'Kowalski',
+    givenName: 'Tomasz',
+    familyName: 'Kowalski',
     dateOfBirth: '1985-07-22',
     email: 'tomasz.kowalski@nhs.net',
     jobTitle: 'Physiotherapist',
@@ -174,8 +174,8 @@ function inProgress(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Aisha',
-    lastName: 'Khan',
+    givenName: 'Aisha',
+    familyName: 'Khan',
     dateOfBirth: '1996-11-04',
     email: 'aisha.khan@nhs.net',
     jobTitle: 'Healthcare Assistant',
@@ -240,8 +240,8 @@ function critical(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'David',
-    lastName: 'Owen',
+    givenName: 'David',
+    familyName: 'Owen',
     dateOfBirth: '1979-02-18',
     email: 'david.owen@nhs.net',
     jobTitle: 'Locum Doctor',

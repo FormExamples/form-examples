@@ -50,8 +50,8 @@ function acceptRoutine(): MriRequest {
   };
   d.patient = {
     ...d.patient,
-    firstName: 'John',
-    lastName: 'Smith',
+    givenName: 'John',
+    familyName: 'Smith',
     dateOfBirth: '1986-04-12',
     nhsNumber: '485 777 3456',
     weightKg: 78
@@ -87,8 +87,8 @@ function redirectContrast(): MriRequest {
   };
   d.patient = {
     ...d.patient,
-    firstName: 'Priya',
-    lastName: 'Patel',
+    givenName: 'Priya',
+    familyName: 'Patel',
     dateOfBirth: '1959-09-30',
     nhsNumber: '402 118 9043',
     weightKg: 82
@@ -130,8 +130,8 @@ function queryReferrer(): MriRequest {
   };
   d.patient = {
     ...d.patient,
-    firstName: 'Margaret',
-    lastName: 'Jones',
+    givenName: 'Margaret',
+    familyName: 'Jones',
     dateOfBirth: '1948-01-22',
     nhsNumber: '311 904 5562',
     weightKg: 70
@@ -167,8 +167,8 @@ function rejectContraindicated(): MriRequest {
   };
   d.patient = {
     ...d.patient,
-    firstName: 'David',
-    lastName: 'Williams',
+    givenName: 'David',
+    familyName: 'Williams',
     dateOfBirth: '1955-11-03',
     nhsNumber: '270 553 1188',
     weightKg: 95

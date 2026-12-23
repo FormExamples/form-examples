@@ -51,8 +51,8 @@ function passRecord(): AssessmentData {
   const d = competentBase();
   d.traineeDetails = {
     ...d.traineeDetails,
-    firstName: 'Yusuf',
-    lastName: 'Ahmed',
+    givenName: 'Yusuf',
+    familyName: 'Ahmed',
     traineeId: 'FAW-2025-0042',
     role: 'workplace-first-aider',
     sessionDate: '2026-06-02',
@@ -68,8 +68,8 @@ function needsDevelopmentRecord(): AssessmentData {
   const d = competentBase();
   d.traineeDetails = {
     ...d.traineeDetails,
-    firstName: 'Marcus',
-    lastName: 'Brown',
+    givenName: 'Marcus',
+    familyName: 'Brown',
     traineeId: 'FAW-2026-0014',
     role: 'first-aider',
     sessionDate: '2026-06-05',
@@ -88,8 +88,8 @@ function failCriticalRecord(): AssessmentData {
   const d = competentBase();
   d.traineeDetails = {
     ...d.traineeDetails,
-    firstName: 'Rohan',
-    lastName: 'Patel',
+    givenName: 'Rohan',
+    familyName: 'Patel',
     traineeId: 'FAW-2026-0008',
     role: 'security-officer',
     sessionDate: '2026-06-08',
@@ -109,8 +109,8 @@ function failDeficienciesRecord(): AssessmentData {
   const d = competentBase();
   d.traineeDetails = {
     ...d.traineeDetails,
-    firstName: 'Aleksander',
-    lastName: 'Kowalski',
+    givenName: 'Aleksander',
+    familyName: 'Kowalski',
     traineeId: 'FAW-2026-0035',
     role: 'volunteer',
     sessionDate: '2026-06-11',

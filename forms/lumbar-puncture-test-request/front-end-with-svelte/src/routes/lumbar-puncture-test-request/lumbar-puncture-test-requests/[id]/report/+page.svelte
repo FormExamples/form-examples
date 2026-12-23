@@ -55,7 +55,7 @@
     }
   }
 
-  const patientName = $derived(`${data.patient.firstName} ${data.patient.lastName}`.trim());
+  const patientName = $derived(`${data.patient.givenName} ${data.patient.familyName}`.trim());
 
   function neuroList() {
     const list: string[] = [];

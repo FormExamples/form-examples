@@ -12,19 +12,19 @@
   <p class="hint">Identifying details for the candidate, examiner, and the assessment scenario.</p>
 
   <div class="field-grid">
-    <Field label="Candidate first name" inputId="candidateFirstName">
+    <Field label="Candidate first name" inputId="candidateGivenName">
       <TextInput
-        id="candidateFirstName"
+        id="candidateGivenName"
         label="Candidate first name"
-        bind:value={c.candidateFirstName}
+        bind:value={c.candidateGivenName}
       />
     </Field>
-    <Field label="Candidate last name" required inputId="candidateLastName">
+    <Field label="Candidate last name" required inputId="candidateFamilyName">
       <TextInput
-        id="candidateLastName"
+        id="candidateFamilyName"
         label="Candidate last name"
         required
-        bind:value={c.candidateLastName}
+        bind:value={c.candidateFamilyName}
       />
     </Field>
   </div>

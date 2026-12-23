@@ -74,7 +74,7 @@ export type SubmissionChannel = 'post' | 'opg-digital' | 'solicitor-portal' | ''
 
 export interface Donor {
   title: string;
-  givenNames: string;
+  givenName: string;
   familyName: string;
   otherNamesUsed: string;
   birthDate: string;
@@ -92,7 +92,7 @@ export interface Donor {
 
 export interface Attorney {
   title: string;
-  givenNames: string;
+  givenName: string;
   familyName: string;
   birthDate: string;
   email: string;
@@ -111,7 +111,7 @@ export interface ReplacementAttorney extends Attorney {
 
 export interface CertificateProvider {
   title: string;
-  givenNames: string;
+  givenName: string;
   familyName: string;
   email: string;
   phone: string;
@@ -130,7 +130,7 @@ export interface CertificateProvider {
 
 export interface PersonToNotify {
   title: string;
-  givenNames: string;
+  givenName: string;
   familyName: string;
   email: string;
   phone: string;

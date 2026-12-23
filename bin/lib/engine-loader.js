@@ -341,7 +341,11 @@ async function loadEngine(repoRoot, slug) {
     ESM_RE.test(fs.readFileSync(path.join(jsDir, f), 'utf8')));
   const base = esm ? await loadEsm(jsDir, files) : loadClassic(jsDir, files);
   if (base.error) return { esm, error: base.error };
-  return { ...base, ...discover(base.ns) };
+  // bin/test-engine-coverage listens: lines that only ran in between do not count.
+  process.emit('engine-imported', 'html');
+  const found = discover(base.ns);
+  process.emit('engine-loaded', 'html');
+  return { ...base, ...found };
 }
 
 module.exports = { loadEngine, discover };

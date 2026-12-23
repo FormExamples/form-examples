@@ -11,8 +11,8 @@ export type SeasonalPattern =
 export type IgEType = 'IgE-mediated' | 'non-IgE-mediated' | 'mixed' | 'unknown' | '';
 
 export interface Demographics {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   nhsNumber: string;
   sex: Sex;

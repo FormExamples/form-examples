@@ -24,8 +24,8 @@ export type HearingLossGrade =
 export type DhiHandicapLevel = 'no-handicap' | 'mild' | 'moderate' | 'severe' | '';
 
 export interface Demographics {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   sex: Sex;
   assessmentDate: string;

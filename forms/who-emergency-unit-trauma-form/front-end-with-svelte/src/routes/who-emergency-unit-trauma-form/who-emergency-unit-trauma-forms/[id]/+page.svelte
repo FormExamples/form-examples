@@ -49,11 +49,11 @@
   function validate(): boolean {
     const d = assessment.data;
     const found: { id: string; message: string }[] = [];
-    if (d.patientRegistration.surname.trim() === '') {
-      found.push({ id: 'surname', message: 'Patient surname is required.' });
+    if (d.patientRegistration.familyName.trim() === '') {
+      found.push({ id: 'familyName', message: 'Patient surname is required.' });
     }
-    if (d.patientRegistration.firstName.trim() === '') {
-      found.push({ id: 'firstName', message: 'Patient first name is required.' });
+    if (d.patientRegistration.givenName.trim() === '') {
+      found.push({ id: 'givenName', message: 'Patient given name is required.' });
     }
     if (d.disposition.emergencyUnitProvider.trim() === '') {
       found.push({

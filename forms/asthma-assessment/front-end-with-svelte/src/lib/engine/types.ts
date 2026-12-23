@@ -10,8 +10,8 @@ export type SmokingStatus = 'current' | 'ex' | 'never' | '';
 export type VapingStatus = 'current' | 'ex' | 'never' | '';
 
 export interface Demographics {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   sex: Sex;
   weight: number | null;

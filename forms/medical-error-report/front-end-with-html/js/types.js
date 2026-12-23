@@ -58,8 +58,8 @@
 function emptyAssessment() {
   return {
     demographics: {
-      reporterFirstName: '',
-      reporterLastName: '',
+      reporterGivenName: '',
+      reporterFamilyName: '',
       reporterRole: '',
       reporterDepartment: '',
       reporterContactPhone: '',
@@ -84,8 +84,8 @@ function emptyAssessment() {
     },
     patientInvolvement: {
       patientInvolved: '',
-      patientFirstName: '',
-      patientLastName: '',
+      patientGivenName: '',
+      patientFamilyName: '',
       patientNhsNumber: '',
       patientDateOfBirth: '',
       patientSex: '',

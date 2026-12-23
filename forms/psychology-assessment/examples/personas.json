@@ -15,8 +15,8 @@
       "description": "Adjustment stress with sub-clinical mood: DASS-21 depression scaled 8, anxiety scaled 6, stress scaled 12 — all in the Normal range.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female",
           "occupation": "Teacher"
@@ -260,8 +260,8 @@
       "description": "Depressive-anxious presentation: DASS-21 depression scaled 16, anxiety scaled 12, stress scaled 22 — all in the Moderate range.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "male",
           "occupation": "Accountant"
@@ -505,8 +505,8 @@
       "description": "Severe distress presentation: DASS-21 depression scaled 30, anxiety scaled 22, stress scaled 36 — all in the Extremely Severe range.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female",
           "occupation": "Unemployed"
@@ -787,8 +787,8 @@
       "description": "Low scores on every answered item, but depression item 21 (life was meaningless) and the suicidal ideation question were skipped — expect the depression result withheld, and anxiety and stress normal.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female",
           "occupation": "Teacher"

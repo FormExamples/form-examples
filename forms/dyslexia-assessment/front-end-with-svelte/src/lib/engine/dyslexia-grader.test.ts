@@ -11,8 +11,8 @@ import type { AssessmentData } from './types';
 function base(): AssessmentData {
   return {
     demographics: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: '',
       sex: '',
       ageYears: null,

@@ -43,8 +43,8 @@
     if (d.clinician.clinicianName.trim() === '') {
       found.push({ id: 'clinicianName', message: 'Requesting clinician name is required.' });
     }
-    if (d.patient.lastName.trim() === '') {
-      found.push({ id: 'lastName', message: 'Patient last name is required.' });
+    if (d.patient.familyName.trim() === '') {
+      found.push({ id: 'familyName', message: 'Patient family name is required.' });
     }
     if (d.procedure.biopsySite === '') {
       found.push({ id: 'biopsySite', message: 'Biopsy site is required.' });

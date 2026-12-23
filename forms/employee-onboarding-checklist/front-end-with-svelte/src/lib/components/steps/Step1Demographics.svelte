@@ -12,8 +12,8 @@
   description="Identity and contact information for the new starter."
 >
   <div class="field-grid">
-    <TextInput name="firstName" label="First name" required bind:value={d.firstName} />
-    <TextInput name="lastName" label="Last name" required bind:value={d.lastName} />
+    <TextInput name="givenName" label="Given name" required bind:value={d.givenName} />
+    <TextInput name="familyName" label="Family name" required bind:value={d.familyName} />
   </div>
 
   <div class="field-grid">

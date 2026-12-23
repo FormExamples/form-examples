@@ -20,21 +20,21 @@
     />
   </Field>
 
-  <Field label="First name" inputId="firstName">
+  <Field label="Given name" inputId="givenName">
     <TextInput
-      id="firstName"
-      label="First name"
-      placeholder="First name"
-      bind:value={d.patient.firstName}
+      id="givenName"
+      label="Given name"
+      placeholder="Given name"
+      bind:value={d.patient.givenName}
     />
   </Field>
 
-  <Field label="Last name" inputId="lastName">
+  <Field label="Family name" inputId="familyName">
     <TextInput
-      id="lastName"
-      label="Last name"
-      placeholder="Last name"
-      bind:value={d.patient.lastName}
+      id="familyName"
+      label="Family name"
+      placeholder="Family name"
+      bind:value={d.patient.familyName}
     />
   </Field>
 

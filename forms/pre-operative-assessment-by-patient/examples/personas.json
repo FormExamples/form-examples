@@ -12,8 +12,8 @@
       "description": "Baseline / best case: a never-smoker with no comorbidity, BMI 23.4 (70 kg / 173 cm), vigorous exercise (10 METs), occasional alcohol, no allergies, one uneventful previous anaesthetic, no airway predictors, not pregnant. Expect asaGrade 1, firedRules [] and additionalFlags [].",
       "state": {
         "demographics": {
-          "firstName": "Sophie",
-          "lastName": "Hartley",
+          "givenName": "Sophie",
+          "familyName": "Hartley",
           "dateOfBirth": "1992-03-18",
           "sex": "female",
           "weight": 70,
@@ -190,8 +190,8 @@
       "description": "Partly answered edge case. Born 1946-09-03, so on the frozen clock (2026-09-03) he is exactly 80 and AG-001 (> 80) is silent. A heart attack 20 weeks ago is ASA III (CV-011), with FLAG-CARDIAC-002. Controlled hypertension fires CV-001 and OSA on CPAP fires RS-006. COPD severity and diabetes control are not answered, so the grade is provisional ('at least') and FLAG-INCOMPLETE-001 names them. BMI 29.8 is just under OB-001; 4 METs is just outside FC-001. By hand: ASA 3, provisional; CV-001, CV-011, RS-006; flags FLAG-CARDIAC-002 (high), FLAG-ALLERGY-001, FLAG-OSA-001, FLAG-INCOMPLETE-001 (medium), FLAG-DENTAL-001 (low).",
       "state": {
         "demographics": {
-          "firstName": "Arthur",
-          "lastName": "Pemberton",
+          "givenName": "Arthur",
+          "familyName": "Pemberton",
           "dateOfBirth": "1946-09-03",
           "sex": "male",
           "weight": 86,
@@ -457,8 +457,8 @@
       "description": "Critical / highest-severity persona: uncontrolled hypertension (CV-002), MI 6 weeks ago (CV-004 grade 4; CV-003 suppressed), NYHA IV heart failure (CV-007 grade 4), valvular disease (CV-008), AF (CV-009), pacemaker (CV-010), severe-persistent asthma (RS-002), severe COPD (RS-005), OSA without CPAP (RS-006), current smoker (RS-007), CKD stage 5 on haemodialysis (RN-002, RN-003), Child-Pugh C cirrhosis (HP-003 grade 4; HP-001 suppressed), poorly controlled insulin-treated T2DM (EN-002), hypothyroidism (EN-003), adrenal insufficiency (EN-004), previous stroke (NR-001), uncontrolled epilepsy (NR-003), von Willebrand disease (HM-001), warfarin (HM-002), anaemia (HM-004), BMI 42.5 (OB-002; 120 kg / 168 cm), unable to exercise = 1 MET (FC-001), heavy alcohol (SH-001); age 68 so AG-001 silent. Expect asaGrade 4 and 24 fired rules in that catalogue order. Airway: previous difficult airway, limited mouth opening, limited neck movement, Mallampati 4, cervical spine disease and rheumatoid arthritis; allergies penicillin (anaphylaxis, index 0) and latex (mild); family MH history; previous anaesthetic problem; GORD; recent URTI; loose teeth; emergency urgency. Expect 23 flags after the stable sort - 14 high in push order: FLAG-AIRWAY-001, -002, -003, -004 ('Mallampati Class 4'), FLAG-ALLERGY-ANAPH-0, FLAG-ANTICOAG-001 ('Warfarin'), FLAG-HAEM-001, FLAG-MH-001, FLAG-ANAES-001, FLAG-CARDIAC-001, FLAG-CARDIAC-002 ('6 weeks ago'), FLAG-VTE-001 (personal clot history), FLAG-ADRENAL-001, FLAG-EMERG-001; then 8 medium: FLAG-AIRWAY-005, FLAG-AIRWAY-006, FLAG-ALLERGY-001 ('2 allergy/allergies documented'), FLAG-GI-001, FLAG-OSA-001 ('(no CPAP)'), FLAG-URTI-001, FLAG-INFECTION-001 (MRSA), FLAG-INSULIN-001; then low FLAG-DENTAL-001.",
       "state": {
         "demographics": {
-          "firstName": "Raymond",
-          "lastName": "Kaminski",
+          "givenName": "Raymond",
+          "familyName": "Kaminski",
           "dateOfBirth": "1958-01-27",
           "sex": "male",
           "weight": 120,
@@ -955,8 +955,8 @@
       "description": "Published reference case: the ASA classification (amended 2020) gives current smoker, obesity (30 < BMI < 40) and well-controlled diabetes as examples of ASA II. By hand: RS-007, EN-001 and OB-001, ASA 2, complete, no flags.",
       "state": {
         "demographics": {
-          "firstName": "Sophie",
-          "lastName": "Hartley",
+          "givenName": "Sophie",
+          "familyName": "Hartley",
           "dateOfBirth": "1992-03-18",
           "sex": "female",
           "weight": 96,

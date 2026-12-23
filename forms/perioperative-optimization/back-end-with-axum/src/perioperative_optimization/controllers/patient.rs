@@ -10,7 +10,8 @@ use crate::support::validation::{TEXT_MAX, plausible_date, unprocessable};
 #[derive(Clone, Debug, Serialize, Deserialize, Validate)]
 #[serde(rename_all = "camelCase")]
 pub struct Params {
-    pub name: String,
+    pub given_name: String,
+    pub family_name: String,
     #[validate(custom(function = "plausible_date"))]
     pub birth_date: Option<Date>,
     pub sex: String,
@@ -46,14 +47,15 @@ impl Params {
     /// Insert a row.
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
-            "INSERT INTO patients (name, birth_date, sex, email, phone, \
-            postal_address_as_full_text, country_as_iso_3166_1_alpha_2, postcode, \
+            "INSERT INTO patients (given_name, family_name, birth_date, sex, email, \
+            phone, postal_address_as_full_text, country_as_iso_3166_1_alpha_2, postcode, \
             united_kingdom_nhs_number, height_as_cm, weight_as_kg, body_mass_index, \
             waist_as_cm, mid_upper_arm_circumference_as_cm, calf_circumference_as_cm, \
             preferred_language, ethnicity) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, \
-            $10, $11, $12, $13, $14, $15, $16, $17) RETURNING *",
+            $10, $11, $12, $13, $14, $15, $16, $17, $18) RETURNING *",
         )
-        .bind(&self.name)
+        .bind(&self.given_name)
+        .bind(&self.family_name)
         .bind(self.birth_date)
         .bind(&self.sex)
         .bind(&self.email)
@@ -77,16 +79,17 @@ impl Params {
     /// Update the row with this id, if there is one.
     async fn update(&self, db: &PgPool, id: Uuid) -> sqlx::Result<Option<Model>> {
         sqlx::query_as(
-            "UPDATE patients SET name = $2, birth_date = $3, sex = $4, email = $5, phone \
-            = $6, postal_address_as_full_text = $7, country_as_iso_3166_1_alpha_2 = $8, \
-            postcode = $9, united_kingdom_nhs_number = $10, height_as_cm = $11, \
-            weight_as_kg = $12, body_mass_index = $13, waist_as_cm = $14, \
-            mid_upper_arm_circumference_as_cm = $15, calf_circumference_as_cm = $16, \
-            preferred_language = $17, ethnicity = $18, updated_at = now() WHERE id = $1 \
-            AND deleted_at IS NULL RETURNING *",
+            "UPDATE patients SET given_name = $2, family_name = $3, birth_date = $4, sex \
+            = $5, email = $6, phone = $7, postal_address_as_full_text = $8, \
+            country_as_iso_3166_1_alpha_2 = $9, postcode = $10, \
+            united_kingdom_nhs_number = $11, height_as_cm = $12, weight_as_kg = $13, \
+            body_mass_index = $14, waist_as_cm = $15, mid_upper_arm_circumference_as_cm \
+            = $16, calf_circumference_as_cm = $17, preferred_language = $18, ethnicity = \
+            $19, updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
-        .bind(&self.name)
+        .bind(&self.given_name)
+        .bind(&self.family_name)
         .bind(self.birth_date)
         .bind(&self.sex)
         .bind(&self.email)

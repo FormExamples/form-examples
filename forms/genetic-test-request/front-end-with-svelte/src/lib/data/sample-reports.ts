@@ -24,8 +24,8 @@ function routineEligibleRequest(): GeneticTestRequest {
   r.clinician.requesterContact = 'sarah.owen@nhs.net · 01865 000000';
   r.clinician.siteName = 'Oxford Clinical Genetics';
   r.clinician.referralDate = '2026-06-10';
-  r.patient.firstName = 'Margaret';
-  r.patient.lastName = 'Hughes';
+  r.patient.givenName = 'Margaret';
+  r.patient.familyName = 'Hughes';
   r.patient.dateOfBirth = '1958-03-14';
   r.patient.nhsNumber = '485 777 3456';
   r.patient.addressLine = '12 Headington Road, Oxford';
@@ -61,8 +61,8 @@ function predictiveBlockedRequest(): GeneticTestRequest {
   r.clinician.requesterContact = 'james.carter@nhs.net';
   r.clinician.siteName = 'Birmingham Clinical Genetics';
   r.clinician.referralDate = '2026-06-12';
-  r.patient.firstName = 'Derek';
-  r.patient.lastName = 'Mensah';
+  r.patient.givenName = 'Derek';
+  r.patient.familyName = 'Mensah';
   r.patient.dateOfBirth = '1990-11-02';
   r.patient.nhsNumber = '402 118 9921';
   r.request.testType = 'predictive-presymptomatic';
@@ -92,8 +92,8 @@ function prenatalTimeCriticalRequest(): GeneticTestRequest {
   r.clinician.requesterContact = 'fetal.medicine@nhs.net';
   r.clinician.siteName = 'City General Fetal Medicine';
   r.clinician.referralDate = '2026-06-13';
-  r.patient.firstName = 'Aisha';
-  r.patient.lastName = 'Khan';
+  r.patient.givenName = 'Aisha';
+  r.patient.familyName = 'Khan';
   r.patient.dateOfBirth = '1994-07-21';
   r.patient.nhsNumber = '309 552 0148';
   r.request.testType = 'prenatal';
@@ -125,8 +125,8 @@ function mismatchQueryRequest(): GeneticTestRequest {
   r.clinician.requesterContact = 'helen.patel@nhs.net';
   r.clinician.siteName = 'Leeds Paediatrics';
   r.clinician.referralDate = '2026-06-14';
-  r.patient.firstName = 'Thomas';
-  r.patient.lastName = 'Reid';
+  r.patient.givenName = 'Thomas';
+  r.patient.familyName = 'Reid';
   r.patient.dateOfBirth = '2021-02-09';
   r.patient.nhsNumber = '518 233 7740';
   r.request.testType = 'karyotype';

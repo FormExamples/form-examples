@@ -12,8 +12,8 @@
       "description": "Occasional low interest and disturbed sleep only: PHQ-9 total 2 — minimal depression. Never drinks, so AUDIT-C is complete at 0.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female",
           "emergencyContactName": "",
@@ -203,8 +203,8 @@
       "description": "Most-days low mood, anhedonia, poor sleep and low energy: PHQ-9 total 11 — moderate depression. Never drinks, so AUDIT-C is complete at 0.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "male",
           "emergencyContactName": "",
@@ -394,8 +394,8 @@
       "description": "Nearly-every-day symptoms across most items with passive suicidal thoughts: PHQ-9 total 23 — severe depression.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female",
           "emergencyContactName": "",
@@ -616,8 +616,8 @@
       "description": "Reference case for the published cut-offs of 10 (PHQ-9: Kroenke 2001; GAD-7: Spitzer 2006). PHQ-9 2+2+2+2+1+1 = 10, moderate. GAD-7 2+2+2+2+1+1 = 10, moderate. AUDIT-C 3 + 0 + 1 = 4, a positive screen.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female",
           "emergencyContactName": "",
@@ -814,8 +814,8 @@
       "description": "Five PHQ-9 items at 3 = 15, so at least moderately severe with four items blank. Two GAD-7 items at 1 = 2: no severity is given. AUDIT-C is blank.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female",
           "emergencyContactName": "",

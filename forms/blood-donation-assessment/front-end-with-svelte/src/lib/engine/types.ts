@@ -8,8 +8,8 @@ export type DonorType = 'first-time' | 'regular' | 'lapsed' | '';
 export type DonationType = 'whole-blood' | 'plasma' | 'platelets' | 'red-cells' | '';
 
 export interface DonorDemographics {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   sex: Sex;
   weight: number | null;

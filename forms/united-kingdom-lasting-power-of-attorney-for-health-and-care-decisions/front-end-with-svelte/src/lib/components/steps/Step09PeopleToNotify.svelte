@@ -45,7 +45,7 @@
         </button>
       </header>
       <div class="grid gap-3 sm:grid-cols-2">
-        <FormField label="Given names" bind:value={p.givenNames} onchange={changed} />
+        <FormField label="Given names" bind:value={p.givenName} onchange={changed} />
         <FormField label="Family name" bind:value={p.familyName} onchange={changed} />
         <SelectField
           label="Relationship to donor"

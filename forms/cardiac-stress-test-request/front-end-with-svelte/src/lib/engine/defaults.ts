@@ -19,8 +19,8 @@ export function createDefaultRequest(): StressTestRequest {
       referralDate: ''
     },
     patient: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: '',
       nhsNumber: '',
       bodyMassIndex: null

@@ -7,8 +7,8 @@ export type Sex = 'male' | 'female' | 'other' | '';
 export type Urgency = 'routine' | 'urgent' | 'emergency' | '';
 
 export interface Demographics {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   sex: Sex;
 }

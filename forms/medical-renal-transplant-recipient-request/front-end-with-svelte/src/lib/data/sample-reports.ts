@@ -43,7 +43,7 @@ function routineListRegistrationComplete(): RenalRecipientRequest {
   return {
     recipient: {
       familyName: 'Fenwick',
-      givenNames: 'Harold',
+      givenName: 'Harold',
       previousName: '',
       birthDate: '1968-03-14',
       sex: 'male',
@@ -129,7 +129,7 @@ function dayOfTransplantStat(): RenalRecipientRequest {
   return {
     recipient: {
       familyName: 'Okonkwo',
-      givenNames: 'Adaeze',
+      givenName: 'Adaeze',
       previousName: '',
       birthDate: '1968-03-14',
       sex: 'male',
@@ -215,7 +215,7 @@ function virtualCrossmatchWithoutAntibodyMonitoring(): RenalRecipientRequest {
   return {
     recipient: {
       familyName: 'Lindqvist',
-      givenNames: 'Maja',
+      givenName: 'Maja',
       previousName: '',
       birthDate: '1968-03-14',
       sex: 'male',
@@ -301,7 +301,7 @@ function rejectionInvestigationNoTransplant(): RenalRecipientRequest {
   return {
     recipient: {
       familyName: 'Haddad',
-      givenNames: 'Samir',
+      givenName: 'Samir',
       previousName: '',
       birthDate: '1968-03-14',
       sex: 'male',
@@ -387,7 +387,7 @@ function tooFewIdentifiersReject(): RenalRecipientRequest {
   return {
     recipient: {
       familyName: 'Whitcombe',
-      givenNames: 'Eleanor',
+      givenName: 'Eleanor',
       previousName: '',
       birthDate: '1968-03-14',
       sex: 'male',
@@ -473,7 +473,7 @@ function aboIncompatibleWithoutDfpp(): RenalRecipientRequest {
   return {
     recipient: {
       familyName: 'Tran',
-      givenNames: 'Minh',
+      givenName: 'Minh',
       previousName: '',
       birthDate: '1968-03-14',
       sex: 'male',

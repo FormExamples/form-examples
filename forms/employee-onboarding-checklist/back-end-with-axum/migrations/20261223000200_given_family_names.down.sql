@@ -1,0 +1,12 @@
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_given_name_length";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_family_name_length";
+ALTER TABLE "employees" DROP CONSTRAINT IF EXISTS "employees_given_name_length";
+ALTER TABLE "employees" DROP CONSTRAINT IF EXISTS "employees_family_name_length";
+ALTER TABLE "employees" RENAME COLUMN "family_name" TO "last_name";
+ALTER TABLE "employees" RENAME COLUMN "given_name" TO "first_name";
+UPDATE "patients" SET "family_name" = trim("given_name" || ' ' || "family_name");
+ALTER TABLE "patients" DROP COLUMN "given_name";
+ALTER TABLE "patients" RENAME COLUMN "family_name" TO "name";
+ALTER TABLE "patients" ADD CONSTRAINT "patients_name_length" CHECK (char_length(name) <= 255) NOT VALID;
+ALTER TABLE "employees" ADD CONSTRAINT "employees_first_name_length" CHECK (char_length(first_name) <= 255) NOT VALID;
+ALTER TABLE "employees" ADD CONSTRAINT "employees_last_name_length" CHECK (char_length(last_name) <= 255) NOT VALID;

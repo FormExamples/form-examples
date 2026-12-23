@@ -27,8 +27,8 @@ function routineUrineRequest(): MicrobiologyRequest {
     referralDate: '2026-06-10'
   };
   r.patient = {
-    firstName: 'Margaret',
-    lastName: 'Hughes',
+    givenName: 'Margaret',
+    familyName: 'Hughes',
     dateOfBirth: '1958-03-14',
     nhsNumber: '485 777 3456'
   };
@@ -70,8 +70,8 @@ function sepsisBloodCultureRequest(): MicrobiologyRequest {
     referralDate: '2026-06-13'
   };
   r.patient = {
-    firstName: 'Anthony',
-    lastName: 'Brooks',
+    givenName: 'Anthony',
+    familyName: 'Brooks',
     dateOfBirth: '1965-07-21',
     nhsNumber: '309 552 0148'
   };
@@ -115,8 +115,8 @@ function bloodCultureOnAntibioticsRequest(): MicrobiologyRequest {
     referralDate: '2026-06-12'
   };
   r.patient = {
-    firstName: 'Derek',
-    lastName: 'Mensah',
+    givenName: 'Derek',
+    familyName: 'Mensah',
     dateOfBirth: '1949-11-02',
     nhsNumber: '402 118 9921'
   };
@@ -159,8 +159,8 @@ function incompleteWoundRequest(): MicrobiologyRequest {
     referralDate: ''
   };
   r.patient = {
-    firstName: 'Lewis',
-    lastName: 'Grant',
+    givenName: 'Lewis',
+    familyName: 'Grant',
     dateOfBirth: '',
     nhsNumber: ''
   };

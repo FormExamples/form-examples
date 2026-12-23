@@ -8,8 +8,8 @@
       "description": "Occasional social drinking (AUDIT 4: 2-4 times a month, 1-2 drinks, rare binge), no drug use at all, no withdrawal, mental-health, physical, or social risk factors — only the AUDIT low-risk band rule fires — expect auditScore 4 (low-risk), dastScore 0 (no-problems), overallRisk low, no flags.",
       "state": {
         "demographics": {
-          "firstName": "Priya",
-          "lastName": "Anand",
+          "givenName": "Priya",
+          "familyName": "Anand",
           "dateOfBirth": "1991-05-14",
           "sex": "female",
           "weight": 62,
@@ -188,8 +188,8 @@
       "description": "Harmful drinking (AUDIT 17) with daily cannabis use for over ten years, moderate depression, and fatty liver, but no withdrawal, no overdose, no suicidality, no IV use, and no safeguarding issue: the strongest rule that fires is grade 3 (harmful AUDIT band, daily use), so 'critical' is never reached — 'high' comes from the AUDIT total crossing 16 and the grade-3 rules together, with the DAST only moderate (4) — expect auditScore 17 (harmful), dastScore 4 (moderate), overallRisk high, and no flags (every flag needs a grade-4-class finding or a specific medium-tier item this case lacks).",
       "state": {
         "demographics": {
-          "firstName": "Sam",
-          "lastName": "Okoro",
+          "givenName": "Sam",
+          "familyName": "Okoro",
           "dateOfBirth": "1984-11-02",
           "sex": "male",
           "weight": 92,
@@ -398,8 +398,8 @@
       "description": "Alcohol dependence (AUDIT 32) with severe poly-drug use (DAST 10), currently in withdrawal with a seizure history, two previous opioid overdoses, current suicidal ideation with prior attempts, IV use with needle sharing, hepatitis C, severe depression, homelessness, and no social support: every route to 'critical' is hit at once (multiple grade-4 rules, AUDIT >= 20, DAST >= 9) — expect auditScore 32 (dependence-likely), dastScore 10 (severe), overallRisk critical, twenty-one fired rules, and eight high-priority plus three medium-priority flags.",
       "state": {
         "demographics": {
-          "firstName": "Alex",
-          "lastName": "Morgan",
+          "givenName": "Alex",
+          "familyName": "Morgan",
           "dateOfBirth": "1979-03-27",
           "sex": "male",
           "weight": 58,
@@ -765,8 +765,8 @@
       "description": "Worked by hand from the WHO AUDIT manual (Babor et al. 2001): 3+2+2+1+1+0+1+0+2+4 = 16, the lowest score in zone III (16-19, harmful). DAST-10 is 0. The harmful band and the injury item (Q9) are grade 3, so the overall risk is high.",
       "state": {
         "demographics": {
-          "firstName": "Priya",
-          "lastName": "Anand",
+          "givenName": "Priya",
+          "familyName": "Anand",
           "dateOfBirth": "1991-05-14",
           "sex": "female",
           "weight": 62,
@@ -951,8 +951,8 @@
       "description": "Partly answered: AUDIT Q4, DAST-10 item 8 and the suicidal ideation questions are blank. AUDIT is 4 so far and Q4 could make it 8, so neither screen gives its lowest band and the overall risk is withheld.",
       "state": {
         "demographics": {
-          "firstName": "Priya",
-          "lastName": "Anand",
+          "givenName": "Priya",
+          "familyName": "Anand",
           "dateOfBirth": "1991-05-14",
           "sex": "female",
           "weight": 62,
@@ -1131,8 +1131,8 @@
       "description": "Partly answered: AUDIT Q1 to Q5 score 4 each and Q6 to Q10 are blank. 20 points already reach the top band, which no further answer can raise.",
       "state": {
         "demographics": {
-          "firstName": "Priya",
-          "lastName": "Anand",
+          "givenName": "Priya",
+          "familyName": "Anand",
           "dateOfBirth": "1991-05-14",
           "sex": "female",
           "weight": 62,

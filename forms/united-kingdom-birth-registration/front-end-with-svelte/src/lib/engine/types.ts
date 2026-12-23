@@ -60,8 +60,8 @@ export type Priority = 'high' | 'medium' | 'low';
 
 /** Step 1 — the child. */
 export interface Child {
-  childForenames: string;
-  childSurname: string;
+  childGivenName: string;
+  childFamilyName: string;
   sex: Sex;
   /** ISO date; null when unset. */
   dateOfBirth: string | null;

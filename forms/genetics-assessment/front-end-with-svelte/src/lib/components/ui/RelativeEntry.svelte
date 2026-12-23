@@ -19,7 +19,7 @@
         type="text"
         bind:value={relative.name}
         class="text-input"
-        placeholder="Initials or first name"
+        placeholder="Initials or given name"
       />
     </label>
     {#if showSex}

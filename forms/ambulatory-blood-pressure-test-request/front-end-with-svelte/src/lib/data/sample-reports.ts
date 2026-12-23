@@ -44,8 +44,8 @@ function diagnoseRoutine(): AbpmRequest {
   };
   d.patient = {
     ...d.patient,
-    firstName: 'Amara',
-    lastName: 'Okafor',
+    givenName: 'Amara',
+    familyName: 'Okafor',
     dateOfBirth: '1979-02-11',
     nhsNumber: '401 234 5678',
     bodyMassIndex: 27.4
@@ -81,8 +81,8 @@ function severeUrgent(): AbpmRequest {
   };
   d.patient = {
     ...d.patient,
-    firstName: 'Sofia',
-    lastName: 'Bianchi',
+    givenName: 'Sofia',
+    familyName: 'Bianchi',
     dateOfBirth: '1962-07-19',
     nhsNumber: '402 345 6789',
     bodyMassIndex: 29.1
@@ -119,8 +119,8 @@ function afLimited(): AbpmRequest {
   };
   d.patient = {
     ...d.patient,
-    firstName: 'Petra',
-    lastName: 'Novak',
+    givenName: 'Petra',
+    familyName: 'Novak',
     dateOfBirth: '1955-03-02',
     nhsNumber: '403 456 7890',
     bodyMassIndex: 31.8
@@ -158,8 +158,8 @@ function incompleteQuery(): AbpmRequest {
   };
   d.patient = {
     ...d.patient,
-    firstName: 'Niamh',
-    lastName: 'Connolly',
+    givenName: 'Niamh',
+    familyName: 'Connolly',
     dateOfBirth: '1971-11-23',
     nhsNumber: '405 678 9012',
     bodyMassIndex: 24.0

@@ -23,8 +23,8 @@ function routineCopdRequest(): PulmonaryFunctionTestRequest {
   r.clinician.requesterContact = 'sarah.owen@nhs.net · 01865 000000';
   r.clinician.siteName = 'Headington Medical Practice';
   r.clinician.referralDate = '2026-06-10';
-  r.patient.firstName = 'Margaret';
-  r.patient.lastName = 'Hughes';
+  r.patient.givenName = 'Margaret';
+  r.patient.familyName = 'Hughes';
   r.patient.dateOfBirth = '1958-03-14';
   r.patient.nhsNumber = '485 777 3456';
   r.patient.heightCm = 162;
@@ -59,8 +59,8 @@ function preOperativeRequest(): PulmonaryFunctionTestRequest {
   r.clinician.supervisingConsultant = 'Mr A Shah';
   r.clinician.siteName = 'City General Pre-operative Assessment';
   r.clinician.referralDate = '2026-06-12';
-  r.patient.firstName = 'Derek';
-  r.patient.lastName = 'Mensah';
+  r.patient.givenName = 'Derek';
+  r.patient.familyName = 'Mensah';
   r.patient.dateOfBirth = '1949-11-02';
   r.patient.nhsNumber = '402 118 9921';
   r.patient.heightCm = 178;
@@ -94,8 +94,8 @@ function haemoptysisRequest(): PulmonaryFunctionTestRequest {
   r.clinician.requesterContact = 'respiratory clinic · ext 4400';
   r.clinician.siteName = 'City General Respiratory Clinic';
   r.clinician.referralDate = '2026-06-13';
-  r.patient.firstName = 'Anthony';
-  r.patient.lastName = 'Brooks';
+  r.patient.givenName = 'Anthony';
+  r.patient.familyName = 'Brooks';
   r.patient.dateOfBirth = '1965-07-21';
   r.patient.nhsNumber = '309 552 0148';
   r.patient.heightCm = 175;
@@ -126,8 +126,8 @@ function mismatchRequest(): PulmonaryFunctionTestRequest {
   r.clinician.clinicianName = 'Dr Helen Ward';
   r.clinician.clinicianRole = 'gp';
   r.clinician.registrationBody = 'GMC';
-  r.patient.firstName = 'Susan';
-  r.patient.lastName = 'Clarke';
+  r.patient.givenName = 'Susan';
+  r.patient.familyName = 'Clarke';
   r.patient.nhsNumber = '517 220 6643';
   r.request.testType = 'peak-flow';
   r.request.primaryIndication = 'restrictive-disease';

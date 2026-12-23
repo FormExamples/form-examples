@@ -9,11 +9,11 @@ import type { RenalLivingDonorRequest } from './types';
 function safeDirected(): RenalLivingDonorRequest {
   const d = createDefaultRequest();
   d.donor.familyName = 'Doe';
-  d.donor.givenNames = 'Jane';
+  d.donor.givenName = 'Jane';
   d.donor.birthDate = '1975-02-02';
   d.donor.nationalHealthIdentifier = '900 000 0002';
   d.recipient.familyName = 'Doe';
-  d.recipient.givenNames = 'John';
+  d.recipient.givenName = 'John';
   d.recipient.birthDate = '1972-03-04';
   d.pathway.donationPathway = 'directed';
   d.pathway.relationshipOfDonorToRecipient = 'Spouse';

@@ -12,8 +12,8 @@ export function createEmptyAssessment(): ClinicianAssessment {
       assessmentTime: ''
     },
     patient: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: '',
       nhsNumber: '',
       hospitalNumber: '',

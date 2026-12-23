@@ -41,7 +41,7 @@ function recipientComplete(): HsctTypingRequest {
   return {
     subject: {
       familyName: 'Brennan',
-      givenNames: 'Tomas',
+      givenName: 'Tomas',
       previousName: '',
       birthDate: '1975-04-11',
       sex: 'male',
@@ -68,7 +68,7 @@ function recipientComplete(): HsctTypingRequest {
     },
     recipient: {
       recipientFamilyName: '',
-      recipientGivenNames: '',
+      recipientGivenName: '',
       recipientMedicalRecordNumber: '',
       recipientBirthDate: '',
       relationshipToRecipient: ''
@@ -107,7 +107,7 @@ function matchedSiblingDonorComplete(): HsctTypingRequest {
   return {
     subject: {
       familyName: 'Brennan',
-      givenNames: 'Aoife',
+      givenName: 'Aoife',
       previousName: '',
       birthDate: '1978-09-23',
       sex: 'female',
@@ -135,7 +135,7 @@ function matchedSiblingDonorComplete(): HsctTypingRequest {
     },
     recipient: {
       recipientFamilyName: 'Brennan',
-      recipientGivenNames: 'Tomas',
+      recipientGivenName: 'Tomas',
       recipientMedicalRecordNumber: 'H201010',
       recipientBirthDate: '1975-04-11',
       relationshipToRecipient: 'Sister'
@@ -174,7 +174,7 @@ function donorWithoutRecipient(): HsctTypingRequest {
   return {
     subject: {
       familyName: 'Brennan',
-      givenNames: 'Aoife',
+      givenName: 'Aoife',
       previousName: '',
       birthDate: '1978-09-23',
       sex: 'female',
@@ -202,7 +202,7 @@ function donorWithoutRecipient(): HsctTypingRequest {
     },
     recipient: {
       recipientFamilyName: '',
-      recipientGivenNames: '',
+      recipientGivenName: '',
       recipientMedicalRecordNumber: '',
       recipientBirthDate: '',
       relationshipToRecipient: ''
@@ -241,7 +241,7 @@ function unrelatedVolunteerWithRelationship(): HsctTypingRequest {
   return {
     subject: {
       familyName: 'Brennan',
-      givenNames: 'Aoife',
+      givenName: 'Aoife',
       previousName: '',
       birthDate: '1978-09-23',
       sex: 'female',
@@ -269,7 +269,7 @@ function unrelatedVolunteerWithRelationship(): HsctTypingRequest {
     },
     recipient: {
       recipientFamilyName: 'Brennan',
-      recipientGivenNames: 'Tomas',
+      recipientGivenName: 'Tomas',
       recipientMedicalRecordNumber: 'H201010',
       recipientBirthDate: '1975-04-11',
       relationshipToRecipient: 'Sister'
@@ -308,7 +308,7 @@ function urgentNoReasonNoDetails(): HsctTypingRequest {
   return {
     subject: {
       familyName: 'Brennan',
-      givenNames: 'Tomas',
+      givenName: 'Tomas',
       previousName: '',
       birthDate: '1975-04-11',
       sex: 'male',
@@ -335,7 +335,7 @@ function urgentNoReasonNoDetails(): HsctTypingRequest {
     },
     recipient: {
       recipientFamilyName: '',
-      recipientGivenNames: '',
+      recipientGivenName: '',
       recipientMedicalRecordNumber: '',
       recipientBirthDate: '',
       relationshipToRecipient: ''
@@ -374,7 +374,7 @@ function insufficientVolumes(): HsctTypingRequest {
   return {
     subject: {
       familyName: 'Brennan',
-      givenNames: 'Tomas',
+      givenName: 'Tomas',
       previousName: '',
       birthDate: '1975-04-11',
       sex: 'male',
@@ -401,7 +401,7 @@ function insufficientVolumes(): HsctTypingRequest {
     },
     recipient: {
       recipientFamilyName: '',
-      recipientGivenNames: '',
+      recipientGivenName: '',
       recipientMedicalRecordNumber: '',
       recipientBirthDate: '',
       relationshipToRecipient: ''
@@ -440,7 +440,7 @@ function tooFewIdentifiersReject(): HsctTypingRequest {
   return {
     subject: {
       familyName: 'Brennan',
-      givenNames: 'Tomas',
+      givenName: 'Tomas',
       previousName: '',
       birthDate: '1975-04-11',
       sex: 'male',
@@ -467,7 +467,7 @@ function tooFewIdentifiersReject(): HsctTypingRequest {
     },
     recipient: {
       recipientFamilyName: '',
-      recipientGivenNames: '',
+      recipientGivenName: '',
       recipientMedicalRecordNumber: '',
       recipientBirthDate: '',
       relationshipToRecipient: ''

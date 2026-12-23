@@ -406,11 +406,11 @@ function renderStep1() {
     description: 'Who was born, when and where. A birth in England or Wales must be registered within 42 days.'
   });
   card.appendChild(textInput({
-    label: "Child's forename(s)", section: 'child', field: 'childForenames', required: true,
+    label: "Child's forename(s)", section: 'child', field: 'childGivenName', required: true,
     placeholder: 'First and middle names'
   }));
   card.appendChild(textInput({
-    label: "Child's surname", section: 'child', field: 'childSurname', required: true
+    label: "Child's surname", section: 'child', field: 'childFamilyName', required: true
   }));
   card.appendChild(selectInput({ label: 'Sex', section: 'child', field: 'sex', options: sexOptions }));
   card.appendChild(textInput({ label: 'Date of birth', section: 'child', field: 'dateOfBirth', type: 'date' }));
@@ -626,7 +626,7 @@ function updateConditionalSections() {
 // Each section maps to one or more progress "slots". A slot counts as answered
 // when ANY of its fields is answered.
 const STEP_SLOTS = {
-  child: [['childForenames', 'childSurname'], ['sex'], ['dateOfBirth'], ['placeOfBirth'], ['birthCountry'], ['stillbirth']],
+  child: [['childGivenName', 'childFamilyName'], ['sex'], ['dateOfBirth'], ['placeOfBirth'], ['birthCountry'], ['stillbirth']],
   mother: [['motherName'], ['motherMaidenSurname'], ['motherDateOfBirth'], ['motherAddress']],
   parentage: [['parentsRelationship'], ['secondParentIncluded']],
   informant: [['informantRelationship'], ['registrationDate'], ['identityPrimaryDocument', 'identitySecondaryCount']],
@@ -697,7 +697,7 @@ function renderReport() {
   const o = state.certificate;
 
   const rows = [
-    ['Child', [c.childForenames, c.childSurname].filter(Boolean).join(' ')],
+    ['Child', [c.childGivenName, c.childFamilyName].filter(Boolean).join(' ')],
     ['Sex', sexLabel(c.sex)],
     ['Date of birth', c.dateOfBirth],
     ['Place and country of birth', [c.placeOfBirth, birthCountryLabel(c.birthCountry)].filter(Boolean).join(', ')],

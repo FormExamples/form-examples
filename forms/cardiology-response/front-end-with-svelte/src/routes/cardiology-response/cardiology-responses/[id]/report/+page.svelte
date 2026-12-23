@@ -195,7 +195,7 @@
         </div>
         <div>
           <dt class="font-medium text-base-content/70">Patient</dt>
-          <dd>{data.patientName || 'N/A'}</dd>
+          <dd>{`${data.patientGivenName} ${data.patientFamilyName}`.trim() || 'N/A'}</dd>
         </div>
         <div>
           <dt class="font-medium text-base-content/70">NHS number</dt>

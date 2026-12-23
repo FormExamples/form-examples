@@ -52,8 +52,8 @@ export function createDefaultRequest(): ToxicologyRequest {
       referralDate: ''
     },
     patient: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: '',
       nhsNumber: ''
     },

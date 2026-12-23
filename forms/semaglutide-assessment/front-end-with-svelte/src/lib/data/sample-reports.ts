@@ -30,8 +30,8 @@ function eligible(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'John',
-    lastName: 'Smith',
+    givenName: 'John',
+    familyName: 'Smith',
     dob: '1968-03-15',
     sex: 'male'
   };
@@ -116,8 +116,8 @@ function conditionalGI(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Priya',
-    lastName: 'Patel',
+    givenName: 'Priya',
+    familyName: 'Patel',
     dob: '1975-07-22',
     sex: 'female'
   };
@@ -208,8 +208,8 @@ function conditionalMH(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Margaret',
-    lastName: 'Jones',
+    givenName: 'Margaret',
+    familyName: 'Jones',
     dob: '1952-11-08',
     sex: 'female'
   };
@@ -295,8 +295,8 @@ function ineligible(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'David',
-    lastName: 'Williams',
+    givenName: 'David',
+    familyName: 'Williams',
     dob: '1980-01-30',
     sex: 'male'
   };

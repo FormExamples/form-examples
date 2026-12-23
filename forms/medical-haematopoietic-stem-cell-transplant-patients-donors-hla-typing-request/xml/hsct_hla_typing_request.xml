@@ -19,7 +19,7 @@
 <copy_of_report_to></copy_of_report_to>
 <report_email></report_email>
 <recipient_family_name>Example</recipient_family_name>
-<recipient_given_names>Example</recipient_given_names>
+<recipient_given_name>Example</recipient_given_name>
 <recipient_medical_record_number></recipient_medical_record_number>
 <recipient_birth_date>2026-01-15</recipient_birth_date>
 <relationship_to_recipient>Spouse</relationship_to_recipient>

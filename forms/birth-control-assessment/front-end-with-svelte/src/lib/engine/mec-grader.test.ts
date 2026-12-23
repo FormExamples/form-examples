@@ -8,8 +8,8 @@ import { overallRiskLabel } from './utils';
 function createHealthyPatient(): AssessmentData {
   return {
     demographics: {
-      firstName: 'Jane',
-      lastName: 'Smith',
+      givenName: 'Jane',
+      familyName: 'Smith',
       dateOfBirth: '1995-03-15',
       sex: 'female',
       weight: 65,

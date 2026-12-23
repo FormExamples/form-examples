@@ -50,7 +50,10 @@ export function buildPdfDocument(
           widths: ['*', '*'],
           body: [
             [
-              field('Name', `${data.candidateDetails.firstName} ${data.candidateDetails.lastName}`),
+              field(
+                'Name',
+                `${data.candidateDetails.givenName} ${data.candidateDetails.familyName}`
+              ),
               field('Candidate ID', data.candidateDetails.candidateId || 'N/A')
             ],
             [

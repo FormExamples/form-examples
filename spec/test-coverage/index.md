@@ -1,6 +1,7 @@
 # Test coverage
 
-Status: **not implemented**. Added from the
+Status: **rules 3 and 4 implemented** for the engines, by `bin/test-engine-coverage`; the
+targets are not met. Added from the
 [2026-12-22 audit](../../docs/audits/2026-12-22.md), findings A8 and A9.
 
 ## Rules
@@ -23,17 +24,22 @@ Status: **not implemented**. Added from the
 
 | Code | Line coverage | Forms at 99% or more |
 | --- | --- | --- |
-| HTML engines, by personas | 79.7% | 32 of 378 |
+| HTML engines, by personas | 79.7% (83.4% on 2026-12-23) | 32 of 378 (45 of 379) |
 | Svelte engines, by Vitest | 90.2% | 69 of 379 |
+| Svelte engines, by personas | 86.7% on 2026-12-23 | 49 of 380 |
 | Axum crates | 46.9% and 43.0% (two sampled) | not measured |
 | Mutation score, HTML engines | 57.5% on 2026-12-23 (52.6% at the audit) | 2 of 356 at the audit |
 
 ## Verification
 
+- `bin/test-engine-coverage [--check-baseline|--update-baseline] [<slug>…]` measures
+  both engines and applies rule 3. It counts the lines the example cases run, because
+  those results are checked: `bin/test-personas` checks the HTML engine and
+  `bin/test-engine-parity` the Svelte one. Vitest is not counted. The figures are in
+  `etc/engine-coverage-baseline.tsv`.
+
 To build:
 
-- `bin/test-engine-coverage [--check-baseline|--update-baseline] [<slug>…]` measures
-  both engines and applies rule 3.
 - `bin/test-coverage` (exists) measures the crates. It must find the LLVM tools by
   itself, or stop with a clear message before it builds.
 - A nightly CI job runs crate coverage on a sample of forms, changing each night.

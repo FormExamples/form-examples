@@ -11,7 +11,7 @@ use crate::support::validation::{TEXT_MAX, plausible_date, unprocessable};
 #[serde(rename_all = "camelCase")]
 pub struct Params {
     pub title: String,
-    pub given_names: String,
+    pub given_name: String,
     pub family_name: String,
     #[validate(custom(function = "plausible_date"))]
     pub birth_date: Option<Date>,
@@ -33,13 +33,13 @@ impl Params {
     /// Insert a row.
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
-            "INSERT INTO attorneys (title, given_names, family_name, birth_date, email, \
+            "INSERT INTO attorneys (title, given_name, family_name, birth_date, email, \
             phone, postal_address_as_full_text, country_as_iso_3166_1_alpha_2, postcode, \
             relationship_to_donor, is_bankrupt, capacity_declared) VALUES ($1, $2, $3, \
             $4, $5, $6, $7, $8, $9, $10, $11, $12) RETURNING *",
         )
         .bind(&self.title)
-        .bind(&self.given_names)
+        .bind(&self.given_name)
         .bind(&self.family_name)
         .bind(self.birth_date)
         .bind(&self.email)
@@ -57,7 +57,7 @@ impl Params {
     /// Update the row with this id, if there is one.
     async fn update(&self, db: &PgPool, id: Uuid) -> sqlx::Result<Option<Model>> {
         sqlx::query_as(
-            "UPDATE attorneys SET title = $2, given_names = $3, family_name = $4, \
+            "UPDATE attorneys SET title = $2, given_name = $3, family_name = $4, \
             birth_date = $5, email = $6, phone = $7, postal_address_as_full_text = $8, \
             country_as_iso_3166_1_alpha_2 = $9, postcode = $10, relationship_to_donor = \
             $11, is_bankrupt = $12, capacity_declared = $13, updated_at = now() WHERE id \
@@ -65,7 +65,7 @@ impl Params {
         )
         .bind(id)
         .bind(&self.title)
-        .bind(&self.given_names)
+        .bind(&self.given_name)
         .bind(&self.family_name)
         .bind(self.birth_date)
         .bind(&self.email)

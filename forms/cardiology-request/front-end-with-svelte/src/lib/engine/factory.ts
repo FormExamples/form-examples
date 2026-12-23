@@ -14,8 +14,8 @@ export function createDefaultRequest(): CardiologyRequest {
       referralDate: ''
     },
     patient: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: '',
       nhsNumber: ''
     },

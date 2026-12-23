@@ -102,7 +102,7 @@ export function buildPdfDocument(
           widths: ['*', '*'],
           body: [
             [
-              field('Name', `${data.patient.firstName} ${data.patient.lastName}`),
+              field('Name', `${data.patient.givenName} ${data.patient.familyName}`),
               field(
                 'DOB',
                 `${data.patient.dateOfBirth || 'N/A'}${age !== null ? ` (Age ${age})` : ''}`

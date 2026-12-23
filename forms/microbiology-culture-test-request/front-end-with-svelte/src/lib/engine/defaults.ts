@@ -19,8 +19,8 @@ export function createDefaultRequest(): MicrobiologyRequest {
       referralDate: ''
     },
     patient: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: '',
       nhsNumber: ''
     },

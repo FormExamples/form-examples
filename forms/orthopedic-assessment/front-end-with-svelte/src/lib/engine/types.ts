@@ -14,8 +14,8 @@ export type PainFrequency =
   'constant' | 'intermittent' | 'activity-related' | 'night-only' | 'morning-stiffness' | '';
 
 export interface Demographics {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   sex: Sex;
   occupation: string;

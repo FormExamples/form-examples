@@ -4,7 +4,12 @@ import type {
   AbnormalitySeverity,
   FiredRule
 } from './types';
-import { hasCriticalResult, dukeRiskBand, DUKE_LOW_RISK_MIN } from './utils';
+import {
+  hasCriticalResult,
+  isPositiveByDukeScoreOnly,
+  dukeRiskBand,
+  DUKE_LOW_RISK_MIN
+} from './utils';
 import { missingForConclusion } from './completeness-rules';
 
 /**
@@ -15,8 +20,10 @@ import { missingForConclusion } from './completeness-rules';
  * - major: a critical result (strongly positive, exertional hypotension,
  *   ischaemia at low workload, or a high-risk Duke score).
  * - moderate: an actionable abnormal finding (induced ischaemia, chest pain,
- *   arrhythmia) without a critical trigger.
- * - minor: an isolated minor finding (e.g. early termination only).
+ *   arrhythmia) without a critical trigger, or a positive test with an
+ *   intermediate-risk Duke score.
+ * - minor: a positive test with a low-risk Duke score, or an isolated minor finding
+ *   (e.g. early termination only).
  * - none: a negative / normal test.
  *
  * The `reportingCategory` carries the structured risk label — the Duke
@@ -60,6 +67,24 @@ export function gradeSeverity(
     return {
       abnormalitySeverity: 'moderate',
       reportingCategory: dukeBand || 'actionable-finding',
+      firedRules
+    };
+  }
+
+  // A positive test is never graded "none": the Duke score sets how severe it is.
+  if (isPositiveByDukeScoreOnly(r)) {
+    const lowRisk = dukeBand === 'duke-low-risk';
+    firedRules.push({
+      ruleId: lowRisk ? 'R-SEV-MINOR-02' : 'R-SEV-MODERATE-02',
+      axis: 'severity',
+      category: 'positive-test',
+      description: lowRisk
+        ? 'Positive test with a low-risk Duke treadmill score and no other finding recorded; severity graded minor.'
+        : 'Positive test with an intermediate-risk Duke treadmill score and no other finding recorded; severity graded moderate.'
+    });
+    return {
+      abnormalitySeverity: lowRisk ? 'minor' : 'moderate',
+      reportingCategory: dukeBand,
       firedRules
     };
   }

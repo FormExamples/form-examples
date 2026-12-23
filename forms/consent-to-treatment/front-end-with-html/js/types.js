@@ -13,8 +13,8 @@
 
 /**
  * @typedef {Object} PatientInformation
- * @property {string} firstName
- * @property {string} lastName
+ * @property {string} givenName
+ * @property {string} familyName
  * @property {string} dob
  * @property {Sex} sex
  * @property {string} nhsNumber
@@ -135,8 +135,8 @@
   function emptyAssessment() {
     return {
       patientInformation: {
-        firstName: '',
-        lastName: '',
+        givenName: '',
+        familyName: '',
         dob: '',
         sex: '',
         nhsNumber: '',

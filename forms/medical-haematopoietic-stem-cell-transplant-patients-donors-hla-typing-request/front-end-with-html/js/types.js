@@ -17,7 +17,7 @@ function emptyRequest() {
   return {
     subject: {
       familyName: '',
-      givenNames: '',
+      givenName: '',
       previousName: '',
       birthDate: '',
       sex: '',
@@ -44,7 +44,7 @@ function emptyRequest() {
     },
     recipient: {
       recipientFamilyName: '',
-      recipientGivenNames: '',
+      recipientGivenName: '',
       recipientMedicalRecordNumber: '',
       recipientBirthDate: '',
       relationshipToRecipient: ''

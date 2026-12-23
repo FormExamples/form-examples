@@ -11,11 +11,11 @@
 <Fieldset legend="Personal Information">
   <p class="hint">Your basic details for identification and contact purposes</p>
   <div class="grid grid-cols-1 gap-x-4 sm:grid-cols-2">
-    <Field label="First Name" required inputId="firstName">
-      <TextInput id="firstName" label="First Name" required bind:value={p.firstName} />
+    <Field label="Given Name" required inputId="givenName">
+      <TextInput id="givenName" label="Given Name" required bind:value={p.givenName} />
     </Field>
-    <Field label="Last Name" required inputId="lastName">
-      <TextInput id="lastName" label="Last Name" required bind:value={p.lastName} />
+    <Field label="Family Name" required inputId="familyName">
+      <TextInput id="familyName" label="Family Name" required bind:value={p.familyName} />
     </Field>
   </div>
 

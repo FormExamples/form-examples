@@ -23,8 +23,8 @@ function routineUtiRequest(): UrinalysisRequest {
   r.clinician.requesterContact = 'h.iqbal@nhs.net';
   r.clinician.siteName = 'Headington Medical Practice';
   r.clinician.referralDate = '2026-05-04';
-  r.patient.firstName = 'Amara';
-  r.patient.lastName = 'Okafor';
+  r.patient.givenName = 'Amara';
+  r.patient.familyName = 'Okafor';
   r.patient.dateOfBirth = '1979-02-11';
   r.patient.nhsNumber = '401 234 5678';
   r.tests.dipstick = true;
@@ -52,8 +52,8 @@ function haematuria2wwRequest(): UrinalysisRequest {
   r.clinician.requesterContact = 'k.mensah@nhs.net';
   r.clinician.siteName = 'Selly Oak Surgery';
   r.clinician.referralDate = '2026-05-05';
-  r.patient.firstName = 'Sofia';
-  r.patient.lastName = 'Bianchi';
+  r.patient.givenName = 'Sofia';
+  r.patient.familyName = 'Bianchi';
   r.patient.dateOfBirth = '1958-08-22';
   r.patient.nhsNumber = '402 345 6789';
   r.tests.microscopyCultureSensitivity = true;
@@ -84,8 +84,8 @@ function specimenNotCollectedRequest(): UrinalysisRequest {
   r.clinician.requesterContact = 'ward bleep 4521';
   r.clinician.siteName = 'City General Ward 7';
   r.clinician.referralDate = '2026-05-05';
-  r.patient.firstName = 'Petra';
-  r.patient.lastName = 'Novak';
+  r.patient.givenName = 'Petra';
+  r.patient.familyName = 'Novak';
   r.patient.dateOfBirth = '1990-12-03';
   r.patient.nhsNumber = '403 456 7890';
   r.tests.microscopyCultureSensitivity = true;
@@ -112,8 +112,8 @@ function pyelonephritisStatRequest(): UrinalysisRequest {
   r.clinician.requesterContact = 'ED bleep 1234';
   r.clinician.siteName = 'City General ED';
   r.clinician.referralDate = '2026-05-06';
-  r.patient.firstName = 'Layla';
-  r.patient.lastName = 'Hassan';
+  r.patient.givenName = 'Layla';
+  r.patient.familyName = 'Hassan';
   r.patient.dateOfBirth = '1972-04-17';
   r.patient.nhsNumber = '404 567 8901';
   r.tests.microscopyCultureSensitivity = true;

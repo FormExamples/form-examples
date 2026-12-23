@@ -376,8 +376,8 @@ function renderStep2() {
     description: 'Patient demographics. Age drives the NICE NG12 two-week-wait thresholds.'
   });
   card.appendChild(grid('two-col', [
-    textInput({ label: 'First name', section: 'patient', field: 'firstName', required: true }),
-    textInput({ label: 'Last name', section: 'patient', field: 'lastName', required: true })
+    textInput({ label: 'Given name', section: 'patient', field: 'givenName', required: true }),
+    textInput({ label: 'Family name', section: 'patient', field: 'familyName', required: true })
   ]));
   card.appendChild(grid('two-col', [
     textInput({ label: 'Date of birth', section: 'patient', field: 'dateOfBirth', type: 'date' }),
@@ -490,7 +490,7 @@ const TRACKED_FIELDS = [
   ['clinician', 'clinicianName'], ['clinician', 'clinicianRole'],
   ['clinician', 'referralDate'],
   // 2 Patient
-  ['patient', 'firstName'], ['patient', 'lastName'],
+  ['patient', 'givenName'], ['patient', 'familyName'],
   ['patient', 'dateOfBirth'], ['patient', 'age'], ['patient', 'nhsNumber'],
   // 3 Request
   ['request', 'procedure'], ['request', 'primaryIndication'],

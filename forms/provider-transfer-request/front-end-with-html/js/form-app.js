@@ -596,13 +596,13 @@ function renderStep3() {
   });
   card.appendChild(twoCol(
     textInput({
-      label: 'First name',
-      path: 'patientDemographics.firstName',
+      label: 'Given name',
+      path: 'patientDemographics.givenName',
       required: true
     }),
     textInput({
-      label: 'Last name',
-      path: 'patientDemographics.lastName',
+      label: 'Family name',
+      path: 'patientDemographics.familyName',
       required: true
     })
   ));

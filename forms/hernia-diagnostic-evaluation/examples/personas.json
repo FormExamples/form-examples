@@ -18,8 +18,8 @@
           "siteName": "Riverside Health Centre"
         },
         "patient": {
-          "firstName": "David",
-          "lastName": "Chen",
+          "givenName": "David",
+          "familyName": "Chen",
           "birthDate": "1985-06-15",
           "sex": "male",
           "nhsNumber": "",
@@ -173,8 +173,8 @@
           "siteName": "City General Hospital — Surgical Assessment Unit"
         },
         "patient": {
-          "firstName": "Margaret",
-          "lastName": "Wallis",
+          "givenName": "Margaret",
+          "familyName": "Wallis",
           "birthDate": "1952-02-10",
           "sex": "female",
           "nhsNumber": "",
@@ -354,8 +354,8 @@
           "siteName": "City General Hospital — Emergency Department"
         },
         "patient": {
-          "firstName": "Thomas",
-          "lastName": "Reyes",
+          "givenName": "Thomas",
+          "familyName": "Reyes",
           "birthDate": "1965-09-01",
           "sex": "male",
           "nhsNumber": "",
@@ -596,8 +596,8 @@
           "siteName": "Riverside Health Centre"
         },
         "patient": {
-          "firstName": "David",
-          "lastName": "Chen",
+          "givenName": "David",
+          "familyName": "Chen",
           "birthDate": "1985-06-15",
           "sex": "male",
           "nhsNumber": "",

@@ -10,8 +10,8 @@ import type { AssessmentData } from './types';
 function blankAssessment(): AssessmentData {
   return {
     demographics: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: '',
       sex: '',
       nhsOrMrnNumber: '',

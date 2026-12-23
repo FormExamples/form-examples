@@ -19,8 +19,8 @@ export function createDefaultRequest(): CrossMatchRequest {
       referralDate: ''
     },
     patient: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: '',
       nhsNumber: '',
       positivePatientIdConfirmed: false

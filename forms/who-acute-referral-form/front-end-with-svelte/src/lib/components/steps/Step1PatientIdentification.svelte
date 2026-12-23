@@ -19,16 +19,16 @@
 >
   <div class="grid grid-cols-1 gap-x-4 sm:grid-cols-2">
     <TextInput
-      label="Patient last name (family name)"
-      name="patientLastName"
-      bind:value={p.patientLastName}
+      label="Patient family name"
+      name="patientFamilyName"
+      bind:value={p.patientFamilyName}
       placeholder="DOE"
       required
     />
     <TextInput
-      label="Patient first name (given name)"
-      name="patientFirstName"
-      bind:value={p.patientFirstName}
+      label="Patient given name"
+      name="patientGivenName"
+      bind:value={p.patientGivenName}
       placeholder="Jane"
       required
     />

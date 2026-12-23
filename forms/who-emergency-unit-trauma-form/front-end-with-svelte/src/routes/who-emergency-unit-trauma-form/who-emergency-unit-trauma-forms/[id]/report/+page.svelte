@@ -34,7 +34,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        const who = data.patientRegistration.surname || id;
+        const who = data.patientRegistration.familyName || id;
         a.download = `who-emergency-unit-trauma-${who}.pdf`;
         a.click();
         URL.revokeObjectURL(url);
@@ -71,7 +71,7 @@
   );
 
   const fullName = $derived(
-    [data.patientRegistration.surname, data.patientRegistration.firstName]
+    [data.patientRegistration.familyName, data.patientRegistration.givenName]
       .filter(Boolean)
       .join(', ') || '—'
   );

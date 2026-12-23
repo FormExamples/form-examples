@@ -26,7 +26,8 @@ function emptyResponse() {
       respondedDate: ''
     },
     patient: {
-      patientName: '',
+      patientGivenName: '',
+      patientFamilyName: '',
       patientNhsNumber: '',
       patientBirthDate: ''
     },
@@ -77,7 +78,8 @@ function flatten(s) {
     assessedDate: s.identification.assessedDate,
     respondedDate: s.identification.respondedDate,
 
-    patientName: s.patient.patientName,
+    patientGivenName: s.patient.patientGivenName,
+    patientFamilyName: s.patient.patientFamilyName,
     patientNhsNumber: s.patient.patientNhsNumber,
     patientBirthDate: s.patient.patientBirthDate,
 

@@ -6,7 +6,8 @@ CREATE TABLE prescription_request.clinician (
     updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     deleted_at TIMESTAMPTZ DEFAULT NULL,
 
-    name TEXT NOT NULL,
+    given_name TEXT NOT NULL DEFAULT '',
+    family_name TEXT NOT NULL,
     email TEXT,
     phone TEXT,
     postal_address_as_full_text TEXT,
@@ -31,8 +32,10 @@ COMMENT ON COLUMN prescription_request.clinician.created_at IS
     'Timestamp when the record was created.';
 COMMENT ON COLUMN prescription_request.clinician.updated_at IS
     'Timestamp when the record was updated most-recently.';
-COMMENT ON COLUMN prescription_request.clinician.name IS
-    'Name.';
+COMMENT ON COLUMN prescription_request.clinician.given_name IS
+    'Given name or names. Blank if not recorded, or if the person has only one name.';
+COMMENT ON COLUMN prescription_request.clinician.family_name IS
+    'Family name, or the whole name if the person has only one name.';
 COMMENT ON COLUMN prescription_request.clinician.email IS
     'Email address.';
 COMMENT ON COLUMN prescription_request.clinician.phone IS
@@ -55,7 +58,7 @@ COMMENT ON COLUMN prescription_request.clinician.united_kingdom_nhs_number IS
 CREATE INDEX clinician_index_gto
     ON prescription_request.clinician
     USING GIN ((
-        name
+        given_name || ' ' || family_name
     ) gin_trgm_ops);
 
 COMMENT ON COLUMN prescription_request.clinician.deleted_at IS

@@ -10,12 +10,12 @@
 <Fieldset legend="2. Patient Identification">
   <p class="hint">The patient the tissue specimen was taken from.</p>
 
-  <Field label="First name" inputId="firstName">
-    <TextInput id="firstName" label="First name" bind:value={d.firstName} />
+  <Field label="Given name" inputId="givenName">
+    <TextInput id="givenName" label="Given name" bind:value={d.givenName} />
   </Field>
 
-  <Field label="Last name" inputId="lastName">
-    <TextInput id="lastName" label="Last name" bind:value={d.lastName} />
+  <Field label="Family name" inputId="familyName">
+    <TextInput id="familyName" label="Family name" bind:value={d.familyName} />
   </Field>
 
   <Field label="Date of birth" inputId="dateOfBirth">

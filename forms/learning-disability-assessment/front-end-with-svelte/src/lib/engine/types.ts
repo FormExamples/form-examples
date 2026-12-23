@@ -11,8 +11,8 @@ export type SeverityCategory = 'mild' | 'moderate' | 'severe' | 'profound' | '';
 export type VerbalAbility = 'verbal' | 'limited-verbal' | 'non-verbal' | '';
 
 export interface Demographics {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   sex: Sex;
   nhsNumber: string;

@@ -139,8 +139,8 @@ export function donationTypeLabel(
 
 /** The progress-tracked fields, used for the answered-count readout. */
 const TRACKED_FIELDS: [keyof AssessmentData, string][] = [
-  ['donorDemographics', 'firstName'],
-  ['donorDemographics', 'lastName'],
+  ['donorDemographics', 'givenName'],
+  ['donorDemographics', 'familyName'],
   ['donorDemographics', 'dateOfBirth'],
   ['donorDemographics', 'sex'],
   ['donorDemographics', 'weight'],

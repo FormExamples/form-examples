@@ -28,10 +28,13 @@
       <TextInput bind:value={person.title} placeholder="Mr / Mrs / Mx / Dr" />
     </Field>
     <Field label="First names">
-      <TextInput bind:value={person.firstNames} />
+      <TextInput bind:value={person.givenName} />
     </Field>
     <Field label="Last name">
-      <TextInput id={idPrefix ? `${idPrefix}-lastName` : undefined} bind:value={person.lastName} />
+      <TextInput
+        id={idPrefix ? `${idPrefix}-familyName` : undefined}
+        bind:value={person.familyName}
+      />
     </Field>
     <Field label="Other names known by">
       <TextInput bind:value={person.otherNames} />

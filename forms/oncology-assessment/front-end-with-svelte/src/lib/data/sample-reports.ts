@@ -28,8 +28,8 @@ function ecog0(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Eleanor',
-    lastName: 'Smith',
+    givenName: 'Eleanor',
+    familyName: 'Smith',
     dateOfBirth: '1972-03-18',
     sex: 'female',
     weight: 68,
@@ -65,8 +65,8 @@ function ecog1(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Rajesh',
-    lastName: 'Patel',
+    givenName: 'Rajesh',
+    familyName: 'Patel',
     dateOfBirth: '1958-11-05',
     sex: 'male',
     weight: 74,
@@ -114,8 +114,8 @@ function ecog2(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Margaret',
-    lastName: 'Jones',
+    givenName: 'Margaret',
+    familyName: 'Jones',
     dateOfBirth: '1951-06-28',
     sex: 'female',
     weight: 61,
@@ -176,8 +176,8 @@ function ecog3(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'David',
-    lastName: 'Williams',
+    givenName: 'David',
+    familyName: 'Williams',
     dateOfBirth: '1949-02-14',
     sex: 'male',
     weight: 58,
@@ -252,8 +252,8 @@ function ecog4(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Catherine',
-    lastName: 'Evans',
+    givenName: 'Catherine',
+    familyName: 'Evans',
     dateOfBirth: '1944-08-09',
     sex: 'female',
     weight: 52,
@@ -302,8 +302,8 @@ function notGraded(): AssessmentData {
   const d = ecog1();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Tomasz',
-    lastName: 'Nowak',
+    givenName: 'Tomasz',
+    familyName: 'Nowak',
     ecogPerformanceStatus: ''
   };
   return d;

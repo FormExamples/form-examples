@@ -42,8 +42,11 @@
   function validate(): boolean {
     const d = assessment.data;
     const found: { id: string; message: string }[] = [];
-    if (d.demographics.patientLastName.trim() === '') {
-      found.push({ id: 'demographics-patientLastName', message: 'Patient last name is required.' });
+    if (d.demographics.patientFamilyName.trim() === '') {
+      found.push({
+        id: 'demographics-patientFamilyName',
+        message: 'Patient family name is required.'
+      });
     }
     if (d.demographics.patientDateOfBirth === '') {
       found.push({ id: 'demographics-patientDateOfBirth', message: 'Date of birth is required.' });

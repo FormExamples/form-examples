@@ -20,12 +20,12 @@
     />
   </Field>
 
-  <Field label="First name" inputId="firstName">
-    <TextInput id="firstName" label="First name" bind:value={p.firstName} />
+  <Field label="Given name" inputId="givenName">
+    <TextInput id="givenName" label="Given name" bind:value={p.givenName} />
   </Field>
 
-  <Field label="Last name" inputId="lastName" required>
-    <TextInput id="lastName" label="Last name" bind:value={p.lastName} required />
+  <Field label="Family name" inputId="familyName" required>
+    <TextInput id="familyName" label="Family name" bind:value={p.familyName} required />
   </Field>
 
   <Field label="Date of birth" inputId="dob" required>

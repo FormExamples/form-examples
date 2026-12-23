@@ -10,8 +10,8 @@ import type { AssessmentData } from './types';
 
 function healthyPatient(): AssessmentData {
   const d = createDefaultAssessment();
-  d.demographics.firstName = 'Test';
-  d.demographics.lastName = 'Patient';
+  d.demographics.givenName = 'Test';
+  d.demographics.familyName = 'Patient';
   d.demographics.dateOfBirth = '1990-01-01';
   d.demographics.sex = 'female';
   d.medicalHistory.hypertension = 'no';

@@ -7,8 +7,8 @@ import { cfsScoreLabel, cfsSeverityBand, cfsShortLabel } from './utils';
 function createFitElderly(): AssessmentData {
   return {
     demographics: {
-      firstName: 'Margaret',
-      lastName: 'Thompson',
+      givenName: 'Margaret',
+      familyName: 'Thompson',
       dateOfBirth: '1955-03-15',
       sex: 'female',
       weight: 65,

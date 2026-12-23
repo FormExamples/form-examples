@@ -81,8 +81,8 @@ function fillComplete(d: AssessmentData): AssessmentData {
 /** A benign, fully-complete walk-in: discharged, no flagged issues. */
 function benignComplete(): AssessmentData {
   const d = fillComplete(createDefaultAssessment());
-  d.patientRegistration.surname = 'Chen';
-  d.patientRegistration.firstName = 'Wei';
+  d.patientRegistration.familyName = 'Chen';
+  d.patientRegistration.givenName = 'Wei';
   d.patientRegistration.sex = 'female';
   d.patientRegistration.dateOfBirth = '1995-07-15';
   d.chiefComplaintAndVitals.chiefComplaint = 'Lower abdominal pain, nausea';
@@ -95,8 +95,8 @@ function benignComplete(): AssessmentData {
  */
 function pregnantAdmit(): AssessmentData {
   const d = fillComplete(createDefaultAssessment());
-  d.patientRegistration.surname = 'Fernandes';
-  d.patientRegistration.firstName = 'Carla';
+  d.patientRegistration.familyName = 'Fernandes';
+  d.patientRegistration.givenName = 'Carla';
   d.patientRegistration.dateOfBirth = '1988-06-09';
   d.patientRegistration.arrivalMode = 'ambulance';
   d.patientRegistration.ambulanceLevel = 'basic';
@@ -122,8 +122,8 @@ function pregnantAdmit(): AssessmentData {
  */
 function criticalTransfer(): AssessmentData {
   const d = fillComplete(createDefaultAssessment());
-  d.patientRegistration.surname = 'Engström';
-  d.patientRegistration.firstName = 'Lars';
+  d.patientRegistration.familyName = 'Engström';
+  d.patientRegistration.givenName = 'Lars';
   d.patientRegistration.sex = 'male';
   d.patientRegistration.dateOfBirth = '1949-02-18';
   d.patientRegistration.arrivalMode = 'ambulance';
@@ -158,8 +158,8 @@ function criticalTransfer(): AssessmentData {
  */
 function criticalIncomplete(): AssessmentData {
   const d = createDefaultAssessment();
-  d.patientRegistration.surname = 'Goldberg';
-  d.patientRegistration.firstName = 'Daniel';
+  d.patientRegistration.familyName = 'Goldberg';
+  d.patientRegistration.givenName = 'Daniel';
   d.patientRegistration.sex = 'male';
   d.patientRegistration.dateOfBirth = '1965-11-27';
   d.patientRegistration.dateOfArrival = '2026-04-18';

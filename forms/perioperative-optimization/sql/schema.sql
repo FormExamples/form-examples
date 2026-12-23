@@ -84,7 +84,8 @@ CREATE TABLE perioperative_optimization.patient (
     updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     deleted_at TIMESTAMPTZ DEFAULT NULL,
 
-    name VARCHAR(255) NOT NULL,
+    given_name VARCHAR(255) NOT NULL DEFAULT '',
+    family_name VARCHAR(255) NOT NULL,
     birth_date DATE,
     sex VARCHAR(20) NOT NULL DEFAULT '' CHECK (sex IN ('female', 'male', 'intersex', 'prefer-not-to-say', '')),
     email TEXT,
@@ -118,8 +119,10 @@ COMMENT ON COLUMN perioperative_optimization.patient.updated_at IS
     'Timestamp when the record was updated most-recently.';
 COMMENT ON COLUMN perioperative_optimization.patient.deleted_at IS
     'Timestamp when the record was deleted a.k.a. soft-removed.';
-COMMENT ON COLUMN perioperative_optimization.patient.name IS
-    'Name.';
+COMMENT ON COLUMN perioperative_optimization.patient.given_name IS
+    'Given name or names. Blank if not recorded, or if the person has only one name.';
+COMMENT ON COLUMN perioperative_optimization.patient.family_name IS
+    'Family name, or the whole name if the person has only one name.';
 COMMENT ON COLUMN perioperative_optimization.patient.birth_date IS
     'Birth date, such as for calculating age and for the paediatric safety flag.';
 COMMENT ON COLUMN perioperative_optimization.patient.sex IS
@@ -156,7 +159,7 @@ COMMENT ON COLUMN perioperative_optimization.patient.ethnicity IS
 CREATE INDEX patient_index_gto
     ON perioperative_optimization.patient
     USING GIN ((
-        name
+        given_name || ' ' || family_name
     ) gin_trgm_ops);
 
 -- ========================================================================

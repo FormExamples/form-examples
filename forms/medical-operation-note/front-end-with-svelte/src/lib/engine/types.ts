@@ -34,8 +34,8 @@ export interface OperationIdentification {
 export interface PatientIdentification {
   nhsNumber: string;
   mrn: string;
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string | null;
   sex: 'male' | 'female' | 'intersex' | 'unknown' | '';
   weightKg: number | null;

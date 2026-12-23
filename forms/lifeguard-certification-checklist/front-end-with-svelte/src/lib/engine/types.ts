@@ -23,8 +23,8 @@ export type AssessmentType =
 export type Outcome = 'pass' | 'needs-development' | 'fail' | '';
 
 export interface CandidateDetails {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   candidateId: string;
   dateOfBirth: string;
   venueType: VenueType;

@@ -15,8 +15,8 @@ export type SpaqBand = 'no-sad' | 'subsyndromal' | 'sad-likely';
 export type Phq9Band = 'minimal' | 'mild' | 'moderate' | 'moderately-severe' | 'severe';
 
 export interface Demographics {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   sex: Sex;
   /** e.g. '54.5N' (free-text, optional). */

@@ -28,8 +28,8 @@ function lowRisk(): AssessmentData {
   const d = createDefaultAssessment();
   d.probandDemographics = {
     ...d.probandDemographics,
-    firstName: 'Emma',
-    lastName: 'Clarke',
+    givenName: 'Emma',
+    familyName: 'Clarke',
     dateOfBirth: '1985-03-18',
     sex: 'female',
     mrn: 'MRN-1001',
@@ -50,8 +50,8 @@ function moderateRisk(): AssessmentData {
   const d = createDefaultAssessment();
   d.probandDemographics = {
     ...d.probandDemographics,
-    firstName: 'Sophie',
-    lastName: 'Nguyen',
+    givenName: 'Sophie',
+    familyName: 'Nguyen',
     dateOfBirth: '1972-11-02',
     sex: 'female',
     mrn: 'MRN-1002'
@@ -74,8 +74,8 @@ function highRiskManchester(): AssessmentData {
   const d = createDefaultAssessment();
   d.probandDemographics = {
     ...d.probandDemographics,
-    firstName: 'Hannah',
-    lastName: 'Roberts',
+    givenName: 'Hannah',
+    familyName: 'Roberts',
     dateOfBirth: '1968-07-25',
     sex: 'female',
     mrn: 'MRN-1003'
@@ -105,8 +105,8 @@ function highRiskLynch(): AssessmentData {
   const d = createDefaultAssessment();
   d.probandDemographics = {
     ...d.probandDemographics,
-    firstName: 'Daniel',
-    lastName: 'O’Brien',
+    givenName: 'Daniel',
+    familyName: 'O’Brien',
     dateOfBirth: '1979-01-09',
     sex: 'male',
     mrn: 'MRN-1004'

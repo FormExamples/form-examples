@@ -18,8 +18,8 @@ export function createDefaultRequest(): EchoRequest {
       referralDate: ''
     },
     patient: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: '',
       nhsNumber: '',
       heightAsCm: null,

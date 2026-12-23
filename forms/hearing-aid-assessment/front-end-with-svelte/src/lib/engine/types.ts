@@ -19,8 +19,8 @@ export type WillingnessLevel = 'very-willing' | 'willing' | 'uncertain' | 'reluc
 export type ConcernLevel = 'none' | 'mild' | 'moderate' | 'significant' | '';
 
 export interface Demographics {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   sex: Sex;
 }

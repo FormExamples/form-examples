@@ -13,8 +13,8 @@ import type { AssessmentData, ClavienDindoGradeKey } from './types';
 function uncomplicated(): AssessmentData {
   return {
     patientDetails: {
-      firstName: 'John',
-      lastName: 'Doe',
+      givenName: 'John',
+      familyName: 'Doe',
       dateOfBirth: '1970-01-01',
       mrn: 'MRN-0001',
       sex: 'male',

@@ -13,8 +13,8 @@
       "description": "Returning patient at a rheumatology follow-up, every item 4 or 5. Sum 92 over 19 items -> compositeScore 4.84, category 'Excellent', answeredCount 19. Domain means: Access & Scheduling 4.33 (5,4,4), Communication 5, Staff & Professionalism 5, Care Quality 5, Environment 4.67 (5,4,5), Overall Satisfaction 5. No item rated 1 or 2, composite above every flag threshold, not a first visit -> zero flags.",
       "state": {
         "demographics": {
-          "firstName": "Margaret",
-          "lastName": "Ellison",
+          "givenName": "Margaret",
+          "familyName": "Ellison",
           "dateOfBirth": "1958-04-22",
           "sex": "female"
         },
@@ -210,8 +210,8 @@
       "description": "First-time urgent-care walk-in who skipped the two scheduling items (no appointment), treatment-plan explanation and privacy (not applicable), leaving 15 answers summing to 52 -> compositeScore 3.47, category 'Fair', answeredCount 15. Domain means: Access & Scheduling 2 (only the waiting-room item), Communication 3.5, Staff & Professionalism 4, Care Quality 3.5, Environment 3, Overall Satisfaction 3.67. Flags: exactly one - FLAG-DIS-waitInWaitingRoom (medium, rated 2, not a communication field). FLAG-FIRST-VISIT-FAIR does NOT fire even though firstVisit is 'yes' and the category is Fair, because 3.47 > 3.4 (the flag/category threshold gap).",
       "state": {
         "demographics": {
-          "firstName": "Jamal",
-          "lastName": "Hussain",
+          "givenName": "Jamal",
+          "familyName": "Hussain",
           "dateOfBirth": "1994-11-03",
           "sex": "male"
         },
@@ -394,8 +394,8 @@
       "description": "First-visit specialist referral that went badly: eight items rated 1, three communication items rated 2, five other items rated 2. Sum 33 over 19 -> compositeScore 1.74, category 'Poor', answeredCount 19. Domain means: Access 1.33, Communication 1.75, Staff 2, Care Quality 1.67, Environment 2.67, Overall 1. Flags (17): high FLAG-VDIS for easeOfScheduling, waitInWaitingRoom, explainingCondition, respectShown, treatmentPlanExplanation, overallRating, likelyToRecommend, likelyToReturn (SECTIONS order), then high FLAG-COMM for listening, answeringQuestions, timeSpent; then medium FLAG-DIS for waitForAppointment, nursingCourtesy, involvementInDecisions, confidenceInCare, privacy (communication 2s excluded), then FLAG-POOR-OVERALL ('1.7/5.0'). No low flag: firstVisit is 'yes' but the composite is far below the 2.5 Fair floor.",
       "state": {
         "demographics": {
-          "firstName": "Deborah",
-          "lastName": "Kowalczyk",
+          "givenName": "Deborah",
+          "familyName": "Kowalczyk",
           "dateOfBirth": "1971-07-15",
           "sex": "female"
         },

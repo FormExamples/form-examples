@@ -15,17 +15,22 @@
 <Fieldset legend="2. Patient Identification">
   <p class="hint">Identify the patient the ECG is requested for.</p>
 
-  <Field label="First name" inputId="firstName">
+  <Field label="Given name" inputId="givenName">
     <TextInput
-      id="firstName"
-      label="First name"
+      id="givenName"
+      label="Given name"
       placeholder="e.g. Margaret"
-      bind:value={d.firstName}
+      bind:value={d.givenName}
     />
   </Field>
 
-  <Field label="Last name" inputId="lastName">
-    <TextInput id="lastName" label="Last name" placeholder="e.g. Hughes" bind:value={d.lastName} />
+  <Field label="Family name" inputId="familyName">
+    <TextInput
+      id="familyName"
+      label="Family name"
+      placeholder="e.g. Hughes"
+      bind:value={d.familyName}
+    />
   </Field>
 
   <Field label="Date of birth" inputId="dateOfBirth">

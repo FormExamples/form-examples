@@ -7,7 +7,8 @@
 <deleted_at>2026-04-09T10:00:00Z</deleted_at>
 <patient_id>c0e095b1-fc23-5ec7-9076-eff9e70f2cc7</patient_id>
 <status>draft</status>
-<full_name>Example</full_name>
+<given_name>Jane</given_name>
+<family_name>Doe</family_name>
 <address>123 Example Street</address>
 <postcode>SW1A 1AA</postcode>
 <date_of_birth>1965-06-15</date_of_birth>

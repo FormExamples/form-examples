@@ -23,7 +23,7 @@ This comprehensive two-page form captures patient registration, initial vital si
 | --- | --- |
 | Place Sticker or Hospital Registration Number | Text |
 | Patient Surname | Text |
-| Patient First Name | Text |
+| Patient Given Name | Text |
 | Date of Birth (DD/MM/YY) | Date |
 | Age (if unavailable, circle: Infant / Child / Adult) | Number / Category |
 | Sex | Male / Female / Other |

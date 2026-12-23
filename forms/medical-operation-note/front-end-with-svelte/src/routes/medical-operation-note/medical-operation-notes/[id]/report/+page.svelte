@@ -39,7 +39,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `operation-note-${data.patient.lastName || id}.pdf`;
+        a.download = `operation-note-${data.patient.familyName || id}.pdf`;
         a.click();
         URL.revokeObjectURL(url);
       } else {
@@ -173,8 +173,8 @@
       </div>
       <div>
         <span class="font-medium text-base-content/70">Patient:</span>
-        {data.patient.firstName}
-        {data.patient.lastName}
+        {data.patient.givenName}
+        {data.patient.familyName}
       </div>
       <div>
         <span class="font-medium text-base-content/70">NHS / MRN:</span>

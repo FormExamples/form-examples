@@ -117,7 +117,7 @@ export function buildPdfDocument(data: XRayRequest, result: GradingResult): TDoc
           widths: ['*', '*'],
           body: [
             [
-              field('Name', `${data.patient.firstName} ${data.patient.lastName}`.trim() || 'N/A'),
+              field('Name', `${data.patient.givenName} ${data.patient.familyName}`.trim() || 'N/A'),
               field('DOB', data.patient.dateOfBirth || 'N/A')
             ],
             [

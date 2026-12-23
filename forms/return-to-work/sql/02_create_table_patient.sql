@@ -6,7 +6,8 @@ CREATE TABLE return_to_work.patient (
     updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     deleted_at TIMESTAMPTZ DEFAULT NULL,
 
-    name VARCHAR(255) NOT NULL,
+    given_name VARCHAR(255) NOT NULL DEFAULT '',
+    family_name VARCHAR(255) NOT NULL,
     birth_date DATE NOT NULL,
     sex VARCHAR(20) NOT NULL DEFAULT '' CHECK (sex IN ('female', 'male', 'intersex', 'unknown', 'prefer-not-to-say', '')),
     email TEXT,
@@ -39,8 +40,10 @@ COMMENT ON COLUMN return_to_work.patient.updated_at IS
     'Timestamp when the record was updated most-recently.';
 COMMENT ON COLUMN return_to_work.patient.deleted_at IS
     'Timestamp when the record was deleted a.k.a. soft-removed.';
-COMMENT ON COLUMN return_to_work.patient.name IS
-    'Full legal name as it appears on identification.';
+COMMENT ON COLUMN return_to_work.patient.given_name IS
+    'Given name or names. Blank if not recorded, or if the person has only one name.';
+COMMENT ON COLUMN return_to_work.patient.family_name IS
+    'Family name, or the whole name if the person has only one name.';
 COMMENT ON COLUMN return_to_work.patient.birth_date IS
     'Date of birth.';
 COMMENT ON COLUMN return_to_work.patient.sex IS
@@ -75,5 +78,5 @@ COMMENT ON COLUMN return_to_work.patient.dvla_group_2_licence_held IS
 CREATE INDEX patient_index_gto
     ON return_to_work.patient
     USING GIN ((
-        name
+        given_name || ' ' || family_name
     ) gin_trgm_ops);

@@ -54,8 +54,8 @@ export function emptyRelative(opts: {
 export function createDefaultAssessment(): AssessmentData {
   return {
     probandDemographics: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: '',
       sex: '',
       mrn: '',

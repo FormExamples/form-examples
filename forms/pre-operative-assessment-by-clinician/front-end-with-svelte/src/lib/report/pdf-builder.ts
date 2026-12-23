@@ -28,7 +28,7 @@ export function buildPdfDoc(data: ClinicianAssessment, result: GradingResult) {
           ],
           [
             {
-              text: `Patient: ${data.patient.firstName} ${data.patient.lastName}`,
+              text: `Patient: ${data.patient.givenName} ${data.patient.familyName}`,
               bold: true
             },
             `NHS ${data.patient.nhsNumber}`,

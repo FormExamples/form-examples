@@ -84,8 +84,8 @@ function cleanPass(): AssessmentData {
   const d = allItems('yes');
   d.traineeDetails = {
     ...d.traineeDetails,
-    firstName: 'Aisha',
-    lastName: 'Khan',
+    givenName: 'Aisha',
+    familyName: 'Khan',
     traineeId: 'BLS-1042',
     role: 'nurse',
     sessionDate: '2026-06-10',
@@ -99,8 +99,8 @@ function passWithDeficiencies(): AssessmentData {
   const d = allItems('yes');
   d.traineeDetails = {
     ...d.traineeDetails,
-    firstName: 'Tom',
-    lastName: 'Becker',
+    givenName: 'Tom',
+    familyName: 'Becker',
     traineeId: 'BLS-1077',
     role: 'first-responder',
     sessionDate: '2026-06-12',
@@ -117,8 +117,8 @@ function failCritical(): AssessmentData {
   const d = allItems('yes');
   d.traineeDetails = {
     ...d.traineeDetails,
-    firstName: 'Maria',
-    lastName: 'Santos',
+    givenName: 'Maria',
+    familyName: 'Santos',
     traineeId: 'BLS-1090',
     role: 'paramedic',
     priorCertificationExpiry: '2025-01-01',
@@ -137,8 +137,8 @@ function failMultiDeficiency(): AssessmentData {
   const d = allItems('yes');
   d.traineeDetails = {
     ...d.traineeDetails,
-    firstName: 'James',
-    lastName: 'Doyle',
+    givenName: 'James',
+    familyName: 'Doyle',
     traineeId: 'BLS-1105',
     role: 'other',
     sessionDate: '2026-06-18',

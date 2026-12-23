@@ -13,8 +13,8 @@ import type { AssessmentData } from './types';
 function blankAssessment(): AssessmentData {
   return {
     maternalDemographics: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: '',
       ageAtBooking: null,
       ethnicity: '',
@@ -154,8 +154,8 @@ function blankAssessment(): AssessmentData {
 /** A low-risk pregnancy: no obstetric, medical, or social risk factors. */
 function lowRiskPregnancy(): AssessmentData {
   const d = blankAssessment();
-  d.maternalDemographics.firstName = 'Anna';
-  d.maternalDemographics.lastName = 'Brown';
+  d.maternalDemographics.givenName = 'Anna';
+  d.maternalDemographics.familyName = 'Brown';
   d.maternalDemographics.dateOfBirth = '1996-03-20';
   d.maternalDemographics.ageAtBooking = 30;
   d.maternalDemographics.bmi = 23;

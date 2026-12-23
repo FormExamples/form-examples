@@ -388,8 +388,8 @@ function renderStep1() {
 
   const nameGrid = document.createElement('div');
   nameGrid.className = 'two-col';
-  nameGrid.appendChild(textInput({ label: 'First Name', section: 'demographics', field: 'firstName' }));
-  nameGrid.appendChild(textInput({ label: 'Last Name', section: 'demographics', field: 'lastName' }));
+  nameGrid.appendChild(textInput({ label: 'Given Name', section: 'demographics', field: 'givenName' }));
+  nameGrid.appendChild(textInput({ label: 'Family Name', section: 'demographics', field: 'familyName' }));
   card.appendChild(nameGrid);
 
   card.appendChild(textInput({
@@ -750,8 +750,8 @@ function updateConditionalSections() {
 
 const TRACKED_FIELDS = [
   // Demographics (8 - all optional but counted)
-  ['demographics', 'firstName'],
-  ['demographics', 'lastName'],
+  ['demographics', 'givenName'],
+  ['demographics', 'familyName'],
   ['demographics', 'dateOfBirth'],
   ['demographics', 'sex'],
   ['demographics', 'ageRange'],

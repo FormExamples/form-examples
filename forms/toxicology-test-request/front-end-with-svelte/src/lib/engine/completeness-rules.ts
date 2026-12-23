@@ -45,7 +45,7 @@ const fields: FieldCheck[] = [
     ruleId: 'R-COMPLETE-PATIENT-NAME',
     label: 'patient name',
     weight: 1,
-    present: (r) => !!r.patient.firstName && !!r.patient.lastName
+    present: (r) => !!r.patient.givenName && !!r.patient.familyName
   },
   {
     ruleId: 'R-COMPLETE-NHS-NUMBER',

@@ -390,8 +390,8 @@ function renderStep2() {
     description: 'Patient demographics and access needs.'
   });
   card.appendChild(grid('two-col', [
-    textInput({ label: 'First name', section: 'patient', field: 'firstName', required: true }),
-    textInput({ label: 'Last name', section: 'patient', field: 'lastName', required: true })
+    textInput({ label: 'Given name', section: 'patient', field: 'givenName', required: true }),
+    textInput({ label: 'Family name', section: 'patient', field: 'familyName', required: true })
   ]));
   card.appendChild(grid('two-col', [
     textInput({ label: 'Date of birth', section: 'patient', field: 'dateOfBirth', type: 'date' }),
@@ -519,7 +519,7 @@ const TRACKED_FIELDS = [
   ['clinician', 'clinicianName'], ['clinician', 'clinicianRole'],
   ['clinician', 'referralDate'],
   // 2 Patient
-  ['patient', 'firstName'], ['patient', 'lastName'],
+  ['patient', 'givenName'], ['patient', 'familyName'],
   ['patient', 'dateOfBirth'], ['patient', 'nhsNumber'],
   // 3 Examination
   ['request', 'bodyRegion'], ['request', 'laterality'],
@@ -559,7 +559,7 @@ function updateProgress() {
 
 const STEP_DEFINITIONS = [
   { step: 1, title: 'Clinician',   fields: [['clinician', 'clinicianName'], ['clinician', 'clinicianRole'], ['clinician', 'referralDate']] },
-  { step: 2, title: 'Patient',     fields: [['patient', 'firstName'], ['patient', 'lastName'], ['patient', 'dateOfBirth'], ['patient', 'nhsNumber']] },
+  { step: 2, title: 'Patient',     fields: [['patient', 'givenName'], ['patient', 'familyName'], ['patient', 'dateOfBirth'], ['patient', 'nhsNumber']] },
   { step: 3, title: 'Examination', fields: [['request', 'bodyRegion'], ['request', 'laterality'], ['request', 'primaryIndication']] },
   { step: 4, title: 'Clinical detail', fields: [['request', 'clinicalQuestion'], ['request', 'relevantHistory']] },
   { step: 5, title: 'Preparation', fields: [] },

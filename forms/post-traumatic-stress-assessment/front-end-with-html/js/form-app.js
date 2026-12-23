@@ -368,10 +368,10 @@ function renderStep1() {
   const grid = document.createElement('div');
   grid.className = 'two-col';
   grid.appendChild(textInput({
-    label: 'First name', section: 'demographics', field: 'firstName', required: true
+    label: 'Given name', section: 'demographics', field: 'givenName', required: true
   }));
   grid.appendChild(textInput({
-    label: 'Last name', section: 'demographics', field: 'lastName', required: true
+    label: 'Family name', section: 'demographics', field: 'familyName', required: true
   }));
   card.appendChild(grid);
 
@@ -579,8 +579,8 @@ function renderStep6() {
 // 4 demographics + 2 trauma-event (description, date) + 20 PCL items = 26.
 // `isOngoing` is excluded because false is its valid default value.
 const TRACKED_FIELDS = [
-  ['demographics', 'firstName'],
-  ['demographics', 'lastName'],
+  ['demographics', 'givenName'],
+  ['demographics', 'familyName'],
   ['demographics', 'dateOfBirth'],
   ['demographics', 'sex'],
   ['traumaEvent', 'eventDescription'],

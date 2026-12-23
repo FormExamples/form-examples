@@ -43,7 +43,7 @@ export function applyDonorRules(app: LpaApplication): FiredRule[] {
     });
   }
 
-  if (!donor.givenNames || !donor.familyName) {
+  if (!donor.givenName || !donor.familyName) {
     fired.push({
       ruleId: 'R-MCA-DONOR-NAME',
       severity: 'high',

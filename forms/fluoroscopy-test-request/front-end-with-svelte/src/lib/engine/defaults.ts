@@ -19,8 +19,8 @@ export function createDefaultRequest(): FluoroscopyRequest {
       referralDate: ''
     },
     patient: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: '',
       nhsNumber: '',
       bodyMassIndex: null

@@ -29,8 +29,8 @@ export type CapacityDecision =
   'has-capacity' | 'lacks-capacity' | 'fluctuating' | 'not-assessed' | '';
 
 export interface Demographics {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   sex: Sex;
   emergencyContactName: string;

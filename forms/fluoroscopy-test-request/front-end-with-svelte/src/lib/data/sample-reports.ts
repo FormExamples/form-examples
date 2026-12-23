@@ -27,8 +27,8 @@ function routineRequest(): FluoroscopyRequest {
     referralDate: '2026-06-10'
   };
   r.patient = {
-    firstName: 'Margaret',
-    lastName: 'Hughes',
+    givenName: 'Margaret',
+    familyName: 'Hughes',
     dateOfBirth: '1958-03-14',
     nhsNumber: '485 777 3456',
     bodyMassIndex: 24.5
@@ -73,8 +73,8 @@ function urgentObstructionRequest(): FluoroscopyRequest {
     referralDate: '2026-06-12'
   };
   r.patient = {
-    firstName: 'Derek',
-    lastName: 'Mensah',
+    givenName: 'Derek',
+    familyName: 'Mensah',
     dateOfBirth: '1949-11-02',
     nhsNumber: '402 118 9921',
     bodyMassIndex: 28.1
@@ -120,8 +120,8 @@ function perforationRequest(): FluoroscopyRequest {
     referralDate: '2026-06-13'
   };
   r.patient = {
-    firstName: 'Anthony',
-    lastName: 'Brooks',
+    givenName: 'Anthony',
+    familyName: 'Brooks',
     dateOfBirth: '1965-07-21',
     nhsNumber: '309 552 0148',
     bodyMassIndex: 26.0
@@ -167,8 +167,8 @@ function pregnancyContraindicatedRequest(): FluoroscopyRequest {
     referralDate: '2026-06-15'
   };
   r.patient = {
-    firstName: 'Aisha',
-    lastName: 'Rahman',
+    givenName: 'Aisha',
+    familyName: 'Rahman',
     dateOfBirth: '1994-02-09',
     nhsNumber: '512 004 7781',
     bodyMassIndex: null

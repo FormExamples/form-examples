@@ -537,19 +537,19 @@
                 }
               ]
             },
-            "valueString": "Example"
+            "valueString": "Doe"
           },
           {
             "code": {
               "coding": [
                 {
                   "system": "urn:form-examples:medical-haematopoietic-stem-cell-transplant-patients-donors-hla-typing-request",
-                  "code": "given_names",
-                  "display": "Given Names"
+                  "code": "given_name",
+                  "display": "Given Name"
                 }
               ]
             },
-            "valueString": "Example"
+            "valueString": "Jane"
           },
           {
             "code": {

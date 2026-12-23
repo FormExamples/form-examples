@@ -52,7 +52,10 @@ export function buildPdfDocument(
           widths: ['*', '*'],
           body: [
             [
-              field('Candidate', candidateName(c.candidateFirstName, c.candidateLastName) || 'N/A'),
+              field(
+                'Candidate',
+                candidateName(c.candidateGivenName, c.candidateFamilyName) || 'N/A'
+              ),
               field('Candidate ID', c.candidateId || 'N/A')
             ],
             [field('Attempt', attempt), field('Examiner', c.examinerName || 'N/A')],

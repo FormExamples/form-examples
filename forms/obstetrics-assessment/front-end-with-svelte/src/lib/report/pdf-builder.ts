@@ -54,7 +54,7 @@ export function buildPdfDocument(
           widths: ['*', '*'],
           body: [
             [
-              field('Name', `${dem.firstName} ${dem.lastName}`),
+              field('Name', `${dem.givenName} ${dem.familyName}`),
               field('DOB', `${dem.dateOfBirth}${age ? ` (Age ${age})` : ''}`)
             ],
             [

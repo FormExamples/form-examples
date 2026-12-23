@@ -13,8 +13,8 @@ CREATE TABLE united_kingdom_lasting_power_of_attorney_for_financial_decisions.pe
     deleted_at TIMESTAMPTZ DEFAULT NULL,
 
     title TEXT NOT NULL DEFAULT '',
-    first_names TEXT NOT NULL DEFAULT '',
-    last_name TEXT NOT NULL DEFAULT '',
+    given_name TEXT NOT NULL DEFAULT '',
+    family_name TEXT NOT NULL DEFAULT '',
     other_names TEXT NOT NULL DEFAULT '',
     date_of_birth DATE,
     email TEXT NOT NULL DEFAULT '',
@@ -47,9 +47,9 @@ COMMENT ON COLUMN united_kingdom_lasting_power_of_attorney_for_financial_decisio
     'Timestamp when the record was deleted a.k.a. soft-removed.';
 COMMENT ON COLUMN united_kingdom_lasting_power_of_attorney_for_financial_decisions.person.title IS
     'Honorific title such as Mr, Mrs, Ms, Mx, Dr.';
-COMMENT ON COLUMN united_kingdom_lasting_power_of_attorney_for_financial_decisions.person.first_names IS
+COMMENT ON COLUMN united_kingdom_lasting_power_of_attorney_for_financial_decisions.person.given_name IS
     'First name(s) including any middle names, as written on the LP1F deed.';
-COMMENT ON COLUMN united_kingdom_lasting_power_of_attorney_for_financial_decisions.person.last_name IS
+COMMENT ON COLUMN united_kingdom_lasting_power_of_attorney_for_financial_decisions.person.family_name IS
     'Last name (surname / family name) as written on the LP1F deed.';
 COMMENT ON COLUMN united_kingdom_lasting_power_of_attorney_for_financial_decisions.person.other_names IS
     'Other names the person is or has been known by, such as a maiden name.';

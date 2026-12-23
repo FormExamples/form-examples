@@ -381,10 +381,10 @@ function renderStep1() {
   const nameRow = document.createElement('div');
   nameRow.className = 'two-col';
   nameRow.appendChild(textInput({
-    label: 'First name', section: 'employeeDetails', field: 'firstName', required: true
+    label: 'Given name', section: 'employeeDetails', field: 'givenName', required: true
   }));
   nameRow.appendChild(textInput({
-    label: 'Last name', section: 'employeeDetails', field: 'lastName', required: true
+    label: 'Family name', section: 'employeeDetails', field: 'familyName', required: true
   }));
   card.appendChild(nameRow);
 
@@ -1041,8 +1041,8 @@ function updateConditionalSections() {
 // commonly-collected employee-detail fields.
 const TRACKED_FIELDS = [
   // Employee details (5)
-  ['employeeDetails', 'firstName'],
-  ['employeeDetails', 'lastName'],
+  ['employeeDetails', 'givenName'],
+  ['employeeDetails', 'familyName'],
   ['employeeDetails', 'jobTitle'],
   ['employeeDetails', 'lastWorkingDay'],
   ['employeeDetails', 'reasonForLeaving'],

@@ -47,8 +47,8 @@ export type LabResult = 'pos' | 'neg' | 'pending' | '';
 
 export interface PatientRegistration {
   hospitalRegistrationNumber: string;
-  surname: string;
-  firstName: string;
+  familyName: string;
+  givenName: string;
   sex: Sex;
   dateOfBirth: string;
   age: number | null;

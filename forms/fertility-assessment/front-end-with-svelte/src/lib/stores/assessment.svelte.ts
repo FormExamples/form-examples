@@ -10,12 +10,12 @@ function storageKey(id: string): string {
 export function createDefaultAssessment(): AssessmentData {
   return {
     demographics: {
-      patientFirstName: '',
-      patientLastName: '',
+      patientGivenName: '',
+      patientFamilyName: '',
       patientDateOfBirth: '',
       patientSex: '',
-      partnerFirstName: '',
-      partnerLastName: '',
+      partnerGivenName: '',
+      partnerFamilyName: '',
       partnerDateOfBirth: '',
       partnerSex: '',
       relationshipDuration: null,

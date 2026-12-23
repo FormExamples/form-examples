@@ -10,8 +10,8 @@ model Patient {
   createdAt: utcDateTime;
   updatedAt: utcDateTime;
   deletedAt?: utcDateTime;
-  surname: string;
-  givenNames: string;
+  familyName: string;
+  givenName: string;
   birthDate?: plainDate;
   sex: "male" | "female" | "other" | "unspecified" | "";
   nationalityAsIso31661Alpha3: string;

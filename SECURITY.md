@@ -64,7 +64,7 @@ intends to adopt [Trusted Publishing](https://crates.io/docs/trusted-publishing)
 publish time, rather than a static API token stored indefinitely in repository
 secrets — for any future package this project or a future one publishes from
 CI, once it is production-ready across the code forges actually in use here
-(GitHub, Codeberg, GitLab) and whichever registry a publish would target.
+(GitHub, Codefloe, GitLab) and whichever registry a publish would target.
 Recorded as policy in [`spec/trusted-publishing/`](spec/trusted-publishing/).
 
 ## Supported versions

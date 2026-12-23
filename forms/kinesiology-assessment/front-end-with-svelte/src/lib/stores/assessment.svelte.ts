@@ -20,8 +20,8 @@ function createDefaultPatternScore() {
 export function createDefaultAssessment(): AssessmentData {
   return {
     demographics: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: '',
       sex: ''
     },

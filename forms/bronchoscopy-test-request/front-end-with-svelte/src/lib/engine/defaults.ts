@@ -21,8 +21,8 @@ export function createDefaultRequest(): BronchoscopyRequest {
       referralDate: ''
     },
     patient: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: '',
       nhsNumber: '',
       bodyMassIndex: null,

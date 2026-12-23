@@ -29,8 +29,8 @@ function lowRisk(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Emma',
-    lastName: 'Carter',
+    givenName: 'Emma',
+    familyName: 'Carter',
     dateOfBirth: '1996-03-18'
   };
   d.pregnancyDetails = {
@@ -110,8 +110,8 @@ function moderateRisk(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Sofia',
-    lastName: 'Nguyen',
+    givenName: 'Sofia',
+    familyName: 'Nguyen',
     dateOfBirth: '1989-07-25'
   };
   d.pregnancyDetails = {
@@ -176,8 +176,8 @@ function highRisk(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Amara',
-    lastName: 'Okafor',
+    givenName: 'Amara',
+    familyName: 'Okafor',
     dateOfBirth: '1985-11-09'
   };
   d.pregnancyDetails = {
@@ -244,8 +244,8 @@ function veryHighRisk(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Helen',
-    lastName: 'Robertson',
+    givenName: 'Helen',
+    familyName: 'Robertson',
     dateOfBirth: '1981-02-14'
   };
   d.pregnancyDetails = {

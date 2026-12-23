@@ -24,11 +24,11 @@
   <p class="hint">Basic patient information.</p>
 
   <div class="field-grid">
-    <Field label="First name" required inputId="firstName">
-      <TextInput id="firstName" label="First name" required bind:value={d.firstName} />
+    <Field label="Given name" required inputId="givenName">
+      <TextInput id="givenName" label="Given name" required bind:value={d.givenName} />
     </Field>
-    <Field label="Last name" required inputId="lastName">
-      <TextInput id="lastName" label="Last name" required bind:value={d.lastName} />
+    <Field label="Family name" required inputId="familyName">
+      <TextInput id="familyName" label="Family name" required bind:value={d.familyName} />
     </Field>
   </div>
 

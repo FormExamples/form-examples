@@ -18,8 +18,8 @@ function createRoutineScreening(): CytologyRequest {
     referralDate: '2026-06-10'
   };
   r.patient = {
-    firstName: 'Margaret',
-    lastName: 'Hughes',
+    givenName: 'Margaret',
+    familyName: 'Hughes',
     dateOfBirth: '1979-03-14',
     nhsNumber: '485 777 3456',
     interpreterRequired: false

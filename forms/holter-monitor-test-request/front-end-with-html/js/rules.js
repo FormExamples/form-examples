@@ -334,7 +334,7 @@ const COMPLETENESS_FIELDS = [
   { weight: 3, present: (d) => !!d.request.clinicalQuestion && d.request.clinicalQuestion.trim() !== '', ruleId: 'R-COMPLETE-CLINICAL-QUESTION', label: 'clinical question' },
   { weight: 2, present: (d) => !!d.request.monitorType, ruleId: 'R-COMPLETE-MONITOR-TYPE', label: 'monitor type' },
   { weight: 2, present: (d) => !!d.symptoms.symptomFrequency, ruleId: 'R-COMPLETE-SYMPTOM-FREQUENCY', label: 'symptom frequency' },
-  { weight: 1, present: (d) => !!d.patient.firstName && !!d.patient.lastName, ruleId: 'R-COMPLETE-PATIENT-NAME', label: 'patient name' },
+  { weight: 1, present: (d) => !!d.patient.givenName && !!d.patient.familyName, ruleId: 'R-COMPLETE-PATIENT-NAME', label: 'patient name' },
   { weight: 1, present: (d) => !!d.patient.nhsNumber, ruleId: 'R-COMPLETE-NHS-NUMBER', label: 'NHS number' },
   { weight: 1, present: (d) => !!d.patient.dateOfBirth, ruleId: 'R-COMPLETE-DOB', label: 'date of birth' },
   { weight: 1, present: (d) => !!d.clinician.clinicianName, ruleId: 'R-COMPLETE-CLINICIAN', label: 'requesting clinician' },

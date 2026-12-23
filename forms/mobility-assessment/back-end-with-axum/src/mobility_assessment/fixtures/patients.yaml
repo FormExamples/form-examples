@@ -2,7 +2,8 @@
   updatedAt: "2026-01-01T00:00:00Z"
   id: "00000000-0000-4000-8000-00000005272f"
   deletedAt: null
-  name: "Test Patient"
+  givenName: "Test"
+  familyName: "Patient"
   birthDate: "1990-01-01"
   email: "test.patient@example.com"
   phone: "+441234567890"

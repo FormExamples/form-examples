@@ -28,8 +28,8 @@ export interface ProviderDetails {
 }
 
 export interface PatientDemographics {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   sex: Sex;
   nhsNumber: string;

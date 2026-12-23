@@ -25,12 +25,12 @@
 function emptyAssessment() {
   return {
     demographics: {
-      patientFirstName: '',
-      patientLastName: '',
+      patientGivenName: '',
+      patientFamilyName: '',
       patientDateOfBirth: '',
       patientSex: '',
-      partnerFirstName: '',
-      partnerLastName: '',
+      partnerGivenName: '',
+      partnerFamilyName: '',
       partnerDateOfBirth: '',
       partnerSex: '',
       relationshipDuration: null,

@@ -14,8 +14,8 @@
 
 /**
  * @typedef {Object} PersonalInformation
- * @property {string} firstName
- * @property {string} lastName
+ * @property {string} givenName
+ * @property {string} familyName
  * @property {string} dateOfBirth
  * @property {string} nhsNumber
  * @property {string} address
@@ -172,8 +172,8 @@
 function emptyStatement() {
   return {
     personalInformation: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: '',
       nhsNumber: '',
       address: '',

@@ -12,8 +12,8 @@
       "description": "Healthy first pregnancy with every risk question answered and no risk factor: low, midwifery-led care.",
       "state": {
         "maternalDemographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "ageAtBooking": 28,
           "ethnicity": "",
@@ -161,8 +161,8 @@
       "description": "Partly answered: older mother with raised BMI and previous gestational diabetes. At least moderate, because the unanswered questions could still raise it.",
       "state": {
         "maternalDemographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "ageAtBooking": 37,
           "ethnicity": "",
@@ -348,8 +348,8 @@
       "description": "Advanced maternal age, obesity, chronic hypertension and a twin pregnancy: overall antenatal risk high — consultant-led multidisciplinary care.",
       "state": {
         "maternalDemographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "ageAtBooking": 41,
           "ethnicity": "",
@@ -547,8 +547,8 @@
       "description": "Partly answered first pregnancy: no risk factor so far, but most questions are blank, so no level is given.",
       "state": {
         "maternalDemographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "ageAtBooking": 28,
           "ethnicity": "",
@@ -703,8 +703,8 @@
       "description": "The same person with every risk question answered: moderate, not provisional.",
       "state": {
         "maternalDemographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "ageAtBooking": 37,
           "ethnicity": "",
@@ -884,8 +884,8 @@
       "description": "Hand-worked case: 21+0 weeks is past the NICE NG201 anomaly scan window (18+0 to 20+6), and no findings are recorded, so one question is unanswered and low is withheld.",
       "state": {
         "maternalDemographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "ageAtBooking": 28,
           "ethnicity": "",

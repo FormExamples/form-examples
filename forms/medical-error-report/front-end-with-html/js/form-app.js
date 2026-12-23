@@ -333,8 +333,8 @@ function renderStep1() {
   reporterDetails.dataset.conditionalNot = 'demographics.anonymousReport=yes';
   const grid = document.createElement('div');
   grid.className = 'two-col';
-  grid.appendChild(textInput({ label: 'Reporter First Name', section: 'demographics', field: 'reporterFirstName', required: true }));
-  grid.appendChild(textInput({ label: 'Reporter Last Name', section: 'demographics', field: 'reporterLastName', required: true }));
+  grid.appendChild(textInput({ label: 'Reporter Given Name', section: 'demographics', field: 'reporterGivenName', required: true }));
+  grid.appendChild(textInput({ label: 'Reporter Family Name', section: 'demographics', field: 'reporterFamilyName', required: true }));
   reporterDetails.appendChild(grid);
 
   reporterDetails.appendChild(selectInput({
@@ -460,8 +460,8 @@ function renderStep3() {
 
   const nameGrid = document.createElement('div');
   nameGrid.className = 'two-col';
-  nameGrid.appendChild(textInput({ label: 'Patient First Name', section: 'patientInvolvement', field: 'patientFirstName' }));
-  nameGrid.appendChild(textInput({ label: 'Patient Last Name', section: 'patientInvolvement', field: 'patientLastName' }));
+  nameGrid.appendChild(textInput({ label: 'Patient Given Name', section: 'patientInvolvement', field: 'patientGivenName' }));
+  nameGrid.appendChild(textInput({ label: 'Patient Family Name', section: 'patientInvolvement', field: 'patientFamilyName' }));
   host.appendChild(nameGrid);
 
   host.appendChild(textInput({ label: 'NHS Number / MRN', section: 'patientInvolvement', field: 'patientNhsNumber' }));

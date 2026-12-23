@@ -38,8 +38,8 @@
   function validate(): boolean {
     const d = request.data;
     const found: { id: string; message: string }[] = [];
-    if (d.patient.lastName.trim() === '') {
-      found.push({ id: 'lastName', message: 'Patient last name is required.' });
+    if (d.patient.familyName.trim() === '') {
+      found.push({ id: 'familyName', message: 'Patient family name is required.' });
     }
     if (d.request.angiographyType === '') {
       found.push({ id: 'angiographyType', message: 'Angiography type is required.' });

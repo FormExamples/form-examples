@@ -6,12 +6,12 @@
 
 <Fieldset legend="Vaccinee identity" description="The traveller named on the certificate.">
   <div class="field">
-    <label class="label" for="surname">Surname</label>
-    <input id="surname" class="text-input" bind:value={c.patientSurname} />
+    <label class="label" for="familyName">Surname</label>
+    <input id="familyName" class="text-input" bind:value={c.patientFamilyName} />
   </div>
   <div class="field">
-    <label class="label" for="givenNames">Given names</label>
-    <input id="givenNames" class="text-input" bind:value={c.patientGivenNames} />
+    <label class="label" for="givenName">Given names</label>
+    <input id="givenName" class="text-input" bind:value={c.patientGivenName} />
   </div>
   <div class="field">
     <label class="label" for="birthDate">Date of birth</label>

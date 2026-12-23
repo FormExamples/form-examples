@@ -63,10 +63,10 @@
     {#if donorSig.witness}
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
         <Field label="Witness first names">
-          <TextInput bind:value={donorSig.witness.person.firstNames} />
+          <TextInput bind:value={donorSig.witness.person.givenName} />
         </Field>
         <Field label="Witness last name">
-          <TextInput bind:value={donorSig.witness.person.lastName} />
+          <TextInput bind:value={donorSig.witness.person.familyName} />
         </Field>
       </div>
       <AddressInput bind:address={donorSig.witness.person.address} />

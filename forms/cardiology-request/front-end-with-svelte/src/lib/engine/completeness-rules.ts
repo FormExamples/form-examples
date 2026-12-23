@@ -33,7 +33,7 @@ const FIELDS: TrackedField[] = [
     ruleId: 'R-COMPLETE-PATIENT-NAME',
     label: 'patient name',
     weight: 1,
-    present: (d) => filled(d.patient.firstName) && filled(d.patient.lastName)
+    present: (d) => filled(d.patient.givenName) && filled(d.patient.familyName)
   },
   {
     ruleId: 'R-COMPLETE-NHS-NUMBER',

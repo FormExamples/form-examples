@@ -28,8 +28,8 @@ function routineScreeningRequest(): DexaRequest {
     referralDate: '2026-06-10'
   };
   r.patient = {
-    firstName: 'Margaret',
-    lastName: 'Hughes',
+    givenName: 'Margaret',
+    familyName: 'Hughes',
     dateOfBirth: '1958-03-14',
     nhsNumber: '485 777 3456',
     pregnancyStatus: 'not-applicable'
@@ -72,8 +72,8 @@ function fragilityFractureRequest(): DexaRequest {
     referralDate: '2026-06-12'
   };
   r.patient = {
-    firstName: 'Derek',
-    lastName: 'Mensah',
+    givenName: 'Derek',
+    familyName: 'Mensah',
     dateOfBirth: '1949-11-02',
     nhsNumber: '402 118 9921',
     pregnancyStatus: 'not-applicable'
@@ -115,8 +115,8 @@ function pregnancyDeferRequest(): DexaRequest {
     referralDate: '2026-06-13'
   };
   r.patient = {
-    firstName: 'Amelia',
-    lastName: 'Brooks',
+    givenName: 'Amelia',
+    familyName: 'Brooks',
     dateOfBirth: '1992-07-21',
     nhsNumber: '309 552 0148',
     pregnancyStatus: 'possible'
@@ -158,8 +158,8 @@ function incompleteRequest(): DexaRequest {
     referralDate: '2026-06-15'
   };
   r.patient = {
-    firstName: 'Helen',
-    lastName: 'Carter',
+    givenName: 'Helen',
+    familyName: 'Carter',
     dateOfBirth: '1969-02-09',
     nhsNumber: '',
     pregnancyStatus: 'not-pregnant'

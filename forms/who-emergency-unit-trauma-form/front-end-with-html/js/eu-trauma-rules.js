@@ -25,14 +25,14 @@ const euTraumaRules = [
     section: 'patientRegistration',
     description: 'Patient surname (family name) is required.',
     applies: function () { return true; },
-    isSatisfied: function (d) { return hasText(d.patientRegistration.surname); }
+    isSatisfied: function (d) { return hasText(d.patientRegistration.familyName); }
   },
   {
     id: 'PR-02',
     section: 'patientRegistration',
-    description: 'Patient first name (given name) is required.',
+    description: 'Patient given name is required.',
     applies: function () { return true; },
-    isSatisfied: function (d) { return hasText(d.patientRegistration.firstName); }
+    isSatisfied: function (d) { return hasText(d.patientRegistration.givenName); }
   },
   {
     id: 'PR-03',

@@ -9,8 +9,8 @@ function safeGroupAndSave(): CrossMatchRequest {
   const d = createDefaultRequest();
   d.clinician.clinicianName = 'Dr A Singh';
   d.clinician.referralDate = '2026-06-20';
-  d.patient.firstName = 'Jane';
-  d.patient.lastName = 'Doe';
+  d.patient.givenName = 'Jane';
+  d.patient.familyName = 'Doe';
   d.patient.dateOfBirth = '1980-02-02';
   d.patient.nhsNumber = '943 476 5919';
   d.patient.positivePatientIdConfirmed = true;

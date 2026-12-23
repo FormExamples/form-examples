@@ -24,7 +24,7 @@ export function buildPdfDocument(data: AssessmentData, result: GradingResult) {
     { text: 'Patient', style: 'h2' },
     {
       columns: [
-        field('Name', `${d.firstName} ${d.lastName}`.trim() || 'N/A'),
+        field('Name', `${d.givenName} ${d.familyName}`.trim() || 'N/A'),
         field('DOB', `${d.dateOfBirth || 'N/A'}${age ? ` (Age ${age})` : ''}`)
       ]
     },

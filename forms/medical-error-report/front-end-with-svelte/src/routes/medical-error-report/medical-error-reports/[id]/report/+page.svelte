@@ -159,7 +159,7 @@
           <span class="font-medium text-base-content/70">Reporter:</span>
           {data.demographics.anonymousReport === 'yes'
             ? 'Anonymous'
-            : `${data.demographics.reporterFirstName} ${data.demographics.reporterLastName}`.trim() ||
+            : `${data.demographics.reporterGivenName} ${data.demographics.reporterFamilyName}`.trim() ||
               'N/A'}
         </div>
         <div>

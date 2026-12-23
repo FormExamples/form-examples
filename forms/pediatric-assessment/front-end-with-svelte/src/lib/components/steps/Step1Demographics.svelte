@@ -18,20 +18,20 @@
 
   <h3 class="step-subhead">Child Information</h3>
   <div class="field-grid">
-    <Field label="Child's First Name" required inputId="childFirstName">
+    <Field label="Child's Given Name" required inputId="childGivenName">
       <TextInput
-        id="childFirstName"
-        label="Child's first name"
+        id="childGivenName"
+        label="Child's given name"
         required
-        bind:value={d.childFirstName}
+        bind:value={d.childGivenName}
       />
     </Field>
-    <Field label="Child's Last Name" required inputId="childLastName">
+    <Field label="Child's Family Name" required inputId="childFamilyName">
       <TextInput
-        id="childLastName"
-        label="Child's last name"
+        id="childFamilyName"
+        label="Child's family name"
         required
-        bind:value={d.childLastName}
+        bind:value={d.childFamilyName}
       />
     </Field>
   </div>

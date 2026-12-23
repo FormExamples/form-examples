@@ -18,8 +18,8 @@ export function createDefaultRequest(): XRayRequest {
       referralDate: ''
     },
     patient: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: '',
       nhsNumber: '',
       bodyMassIndex: null

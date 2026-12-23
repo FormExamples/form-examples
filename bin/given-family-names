@@ -1,0 +1,477 @@
+#!/usr/bin/env python3
+"""bin/given-family-names — call the two parts of a person's name given_name and
+family_name in every layer, never first_name and last_name.
+
+bin/given-family-names [--check] [--root DIR] --all|<slug>...
+
+Which part comes first depends on the culture, so "first" and "last" are wrong for
+many people. A form that asks for the two parts must store the two parts: the API
+cannot see that one is missing when the database has a single name column.
+
+  names        firstName, first_name, givenNames, given_names, forenames become
+               givenName, given_name; lastName, last_name, surname become familyName,
+               family_name; with any prefix (childFirstName), in the front ends,
+               examples, docs, sql/ and crates
+  labels       "First name" becomes "Given name", "Last name" becomes "Family name"
+  sql/         in a form whose front end asks for the two parts, the patient's single
+               name column (and SPLIT below) becomes given_name and family_name
+  crate        the same, in the models, controllers, fixtures and tests, with one new
+               migration, <stamp>_given_family_names; earlier migrations never change,
+               because a database may have run them. A stored single name moves to
+               family_name, because no rule can divide it; given_name starts blank, so
+               a person can put it right
+
+Not changed: a form that asks for one full name; a clinician's name, unless SPLIT lists
+it; and SKIP and KEEP_LABELS below. Afterwards regenerate what is derived from sql/.
+
+--check lists what is left, and exits 1 if there is any.
+"""
+
+import argparse
+import importlib.machinery
+import importlib.util
+import re
+import subprocess
+import sys
+from functools import cache
+from pathlib import Path
+
+BIN = Path(__file__).resolve().parent
+sys.path.insert(0, str(BIN / "lib"))
+import axum_crate as ac  # noqa: E402
+
+
+def load(name):
+    loader = importlib.machinery.SourceFileLoader(name.replace("-", "_"), str(BIN / name))
+    spec = importlib.util.spec_from_loader(loader.name, loader)
+    module = importlib.util.module_from_spec(spec)
+    loader.exec_module(module)
+    return module
+
+
+checks = load("axum-check-constraints")
+soft = load("axum-soft-delete")
+
+STAMP = "20261223000200"
+NAME = "given_family_names"
+
+# executor_first_name is the name of the first executor, beside executor_second_name.
+SKIP = {"united-kingdom-last-will-and-testament"}
+# These labels follow a printed form, or a rule about what a document must show.
+KEEP_LABELS = {
+    "united-kingdom-lasting-power-of-attorney-for-financial-decisions",
+    "international-certificate-of-vaccination-or-prophylaxis",
+    "united-kingdom-nhs-england-medical-exemption-certificate",
+    "united-kingdom-birth-registration",
+    "emergency-medical-technician-psychomotor-examination",
+    "first-aid-training-checklist",
+}
+# Single name columns outside the patient table that hold the two parts asked for.
+SPLIT = {
+    "advance-statement-about-care": [("assessment", "full_name")],
+    "prescription-request": [("clinician", "name")],
+}
+
+CODE = [
+    (re.compile(r"(?<![a-z])(first|given)Names?(?![a-z])"), "givenName"),
+    (re.compile(r"(?<=[a-z])(First|Given)Names?(?![a-z])"), "GivenName"),
+    (re.compile(r"(?<![a-z])lastName(?![a-z])"), "familyName"),
+    (re.compile(r"(?<=[a-z])LastName(?![a-z])"), "FamilyName"),
+    (re.compile(r"(?<![A-Za-z])(first|given)_names?(?![a-z])"), "given_name"),
+    (re.compile(r"(?<![A-Za-z])last_name(?![a-z])"), "family_name"),
+    (re.compile(r"(?<=[a-z])Surname(?![a-z])"), "FamilyName"),
+    (re.compile(r"(?<=[a-z])Forenames?(?![a-z])"), "GivenName"),
+    (re.compile(r"(?<=_)surname(?![a-z])"), "family_name"),
+    (re.compile(r"(?<=_)forenames?(?![a-z])"), "given_name"),
+]
+KEEP = re.compile(r"[mM]aiden_?[sS]urname")  # the mother's name at birth, a name of its own
+# A bare word that is a field, not prose: a key, a member, a quoted name, a column.
+BARE = [
+    (r"surname", "familyName", "family_name"),
+    (r"forenames?", "givenName", "given_name"),
+]
+LABELS = [
+    (re.compile(r"\b([Ff])irst ([Nn])ame \(given name\)"), lambda m: g(m) + f"iven {m[2]}ame"),
+    (re.compile(r"\b([Ll])ast ([Nn])ame \(family name\)"), lambda m: fam(m) + f"amily {m[2]}ame"),
+    (re.compile(r"\b([Ff])irst and last ([Nn]ames?)\b"), lambda m: g(m) + f"iven and family {m[2]}"),
+    (re.compile(r"\b([Ff])irst([ -])([Nn]ames?)\b"), lambda m: g(m) + f"iven{m[2]}{m[3]}"),
+    (re.compile(r"\b([Ll])ast([ -])([Nn]ames?)\b"), lambda m: fam(m) + f"amily{m[2]}{m[3]}"),
+]
+OUTSIDE = re.compile(
+    r"/(migrations|xml|fhir|protobuf|personas-fhir|skills)/|/openapi/(?!hand/)"
+    r"|/(CHANGELOG\.md|llms\.txt|pnpm-lock\.yaml|Cargo\.lock|schema\.sql)$")
+TEXT = re.compile(r"\.(js|ts|svelte|html|json|csv|tsv|md|sql|rs|yaml|yml|http|tsp)$")
+
+
+def g(match):
+    return "G" if match[1].isupper() else "g"
+
+
+def fam(match):
+    return "F" if match[1].isupper() else "f"
+
+
+@cache
+def listed(root):
+    """Form -> its files, from one call to git."""
+    out = subprocess.run(["git", "ls-files", "-co", "--exclude-standard", "forms"],
+                         cwd=root, text=True, capture_output=True, check=True).stdout
+    found = {}
+    for name in out.splitlines():
+        found.setdefault(name.split("/")[1], []).append(name)
+    return found
+
+
+def read(path):
+    """The text as it is: an exported CSV keeps its line endings."""
+    return path.read_bytes().decode()
+
+
+def write(path, text):
+    path.write_bytes(text.encode())
+
+
+def tracked(root, slug):
+    for name in listed(root).get(slug, []):
+        path = root / name
+        if TEXT.search(name) and not OUTSIDE.search("/" + name) and path.is_file() and not path.is_symlink():
+            yield path
+
+
+def reworded(text, slug, suffix):
+    if slug in SKIP:
+        return text
+    kept = []
+
+    def hide(match):
+        kept.append(match[0])
+        return f"\0{len(kept) - 1}\0"
+
+    text = KEEP.sub(hide, text)
+    for pattern, to in CODE:
+        text = pattern.sub(to, text)
+    for word, camel, snake in BARE:
+        to = snake if suffix in (".sql", ".rs") else camel
+        if suffix == ".sql":
+            text = re.sub(rf"(?m)^(\s+){word}(?= +(?:VARCHAR|TEXT))|(?<=\.){word}(?= IS\b)|(?<=^        ){word}(?= \|\|)",
+                          lambda m: (m[1] or "") + to, text)
+        elif suffix == ".rs":
+            # A quoted name is a key of the API's JSON.
+            text = re.sub(rf'(?<="){word}(?=")', camel, text)
+            text = re.sub(rf"\b{word}\b(?=\s*[:,=)])|(?<=\.){word}\b", to, text)
+        elif suffix == ".json":
+            text = re.sub(rf'"{word}"(?=:)', f'"{to}"', text)
+        elif suffix != ".md":
+            text = re.sub(rf"(?<=\w\.){word}\b|(?<!label: ['\"])(?<=['\"]){word}(?=['\"])|(?m:^(\s*)){word}(?=\??:)",
+                          lambda m: (m[1] or "") + to, text)
+    if slug not in KEEP_LABELS:
+        for pattern, to in LABELS:
+            text = pattern.sub(to, text)
+    return re.sub(r"\0(\d+)\0", lambda m: kept[int(m[1])], text)
+
+
+def two_part(root, slug):
+    """Whether a front end asks for the two parts of a name."""
+    if slug in SKIP:
+        return False
+    for path in tracked(root, slug):
+        if "/front-end-with-" in str(path) and path.suffix in (".js", ".ts") \
+                and re.search(r"[gG]ivenName\b", read(path)):
+            return True
+    return False
+
+
+def table_file(form, table):
+    found = sorted((form / "sql").glob("[0-9]*_create_table_*.sql"))
+    return next((p for p in found if re.search(rf"CREATE TABLE \w+\.{table} \(", p.read_text())), None)
+
+
+def to_split(root, form):
+    """(table, column) for each single name column the form should hold as two."""
+    if not two_part(root, form.name):
+        return []
+    wanted = [("patient", "name")] + SPLIT.get(form.name, [])
+    found = []
+    for table, column in wanted:
+        path = table_file(form, table)
+        if path is None:
+            continue
+        text = read(path)
+        if re.search(rf"(?m)^    {column} (?:VARCHAR|TEXT)", text) \
+                and not re.search(r"(?m)^    family_name ", text):
+            found.append((table, column))
+    return found
+
+
+def split_sql(form, table, column):
+    path = table_file(form, table)
+    text = read(path)
+    line = re.search(rf"(?m)^    {column} ((?:VARCHAR\(\d+\)|TEXT)) NOT NULL( DEFAULT '')?,\n", text)
+    if line is None:
+        raise SystemExit(f"{path}: cannot read the {column} column")
+    text = text.replace(line[0], f"    given_name {line[1]} NOT NULL DEFAULT '',\n"
+                                 f"    family_name {line[1]} NOT NULL{line[2] or ''},\n", 1)
+    comment = re.compile(rf"COMMENT ON COLUMN (\w+\.{table})\.{column} IS\n    '(?:[^']|'')*';\n")
+    text, count = comment.subn(
+        lambda m: f"COMMENT ON COLUMN {m[1]}.given_name IS\n"
+                  "    'Given name or names. Blank if not recorded, or if the person has only one name.';\n"
+                  f"COMMENT ON COLUMN {m[1]}.family_name IS\n"
+                  "    'Family name, or the whole name if the person has only one name.';\n", text)
+    if count != 1:
+        raise SystemExit(f"{path}: found {count} comments on {column}")
+    text = re.sub(rf"(USING GIN \(\(\n(?:.*\n)*?\s+){column}(?=\s)", r"\1given_name || ' ' || family_name", text)
+    text = text.replace(f"USING GIN ({column} gin_trgm_ops)",
+                        "USING GIN ((given_name || ' ' || family_name) gin_trgm_ops)")
+    for index in re.findall(r"CREATE (?:UNIQUE )?INDEX[^;]*;", text):
+        if re.search(rf"(?<![.\w]){column}(?!\w)", index):
+            raise SystemExit(f"{path}: an index still uses {column}")
+    write(path, text)
+
+
+def split_statement(sql, table, column):
+    """One insert or update of the table, with two columns where there was one."""
+    insert = re.fullmatch(rf"INSERT INTO {table} \((.*?)\) VALUES \((.*?)\)(.*)", sql, re.S)
+    update = re.match(rf"UPDATE {table} SET ", sql)
+    if insert:
+        names, marks = insert[1].split(", "), ac.split_top(insert[2])
+        marks = [m.strip() for m in marks]
+        if column not in names:
+            return sql, None
+        at = names.index(column)
+        hole = re.search(r"\$(\d+)", marks[at])
+        if hole:
+            sql = re.sub(r"\$(\d+)", lambda m: f"${int(m[1]) + (int(m[1]) > int(hole[1]))}", insert[2])
+            marks = [m.strip() for m in ac.split_top(sql)]
+            second = marks[at].replace(f"${hole[1]}", f"${int(hole[1]) + 1}")
+        else:
+            second = marks[at]
+        names[at:at + 1] = ["given_name", "family_name"]
+        marks[at + 1:at + 1] = [second]
+        return f"INSERT INTO {table} ({', '.join(names)}) VALUES ({', '.join(marks)}){insert[3]}", bool(hole)
+    if update:
+        part = re.search(rf"(?<=[ ,]){column} = (\$(\d+)|COALESCE\(\$(\d+), {column}\))", sql)
+        if not part:
+            return sql, None
+        n = int(part[2] or part[3])
+        sql = re.sub(r"\$(\d+)", lambda m: f"${int(m[1]) + (int(m[1]) > n)}", sql)
+        one = f"{column} = {part[1]}"
+        new = ", ".join(re.sub(rf"\b{column}\b", c, one).replace(f"${n}", f"${n + i}")
+                        for i, c in enumerate(("given_name", "family_name")))
+        return sql.replace(one, new, 1), True
+    return sql, None
+
+
+LITERAL = re.compile(r'"((?:[^"\\]|\\.|\\\n)*)"', re.S)
+
+
+def split_rust(text, table, column):
+    """A source file with every statement on the table, and its binds, in two parts."""
+    bound = False
+
+    def rewrite(match):
+        nonlocal bound
+        flat = re.sub(r"\\\n\s*", "", match[1])
+        sql, binds = split_statement(flat, table, column)
+        if binds is None:
+            return match[0]
+        bound = bound or binds
+        return soft.literal(sql) if "\\\n" in match[0] or len(sql) > 60 else f'"{sql}"'
+
+    text = LITERAL.sub(rewrite, text)
+    if bound:
+        text = re.sub(rf"(?m)^( *)\.bind\((&?)self\.{column}\)\n",
+                      r"\1.bind(\2self.given_name)\n\1.bind(\2self.family_name)\n", text)
+    return text
+
+
+def split_request_test(form, table, column):
+    """The body and the read-back in the request tests that post to the table."""
+    tests = form / "back-end-with-axum" / "tests" / "requests"
+    for path in (tests / f"{table}.rs", tests / "problem.rs"):
+        if path.is_file() and re.search(rf'post\("[^"]*/{table}s?"\)', read(path)):
+            split_request_body(path, column)
+
+
+def split_request_body(path, column):
+    key = ac.camel(column)
+    text = re.sub(rf'(?m)^( *)"{key}": "Test ([^"]*)",$',
+                  r'\1"givenName": "Test",\n\1"familyName": "\2",', read(path))
+    text = re.sub(rf'(?m)^( *)assert_eq!\((\w+)\["{key}"\], "Test ([^"]*)"\);$',
+                  r'\1assert_eq!(\2["givenName"], "Test");\n\1assert_eq!(\2["familyName"], "\3");', text)
+    write(path, text)
+
+
+def split_field(text, struct, column):
+    match = re.search(rf"pub struct {struct} \{{\n(.*?)\n\}}", text, re.S)
+    if not match:
+        return text
+    field = re.search(rf"(?m)((?:^    (?:///|#\[).*\n)*)^    pub {column}: (.+),$", match[1])
+    if not field:
+        return text
+    above = "".join(l for l in field[1].splitlines(True) if "///" not in l)
+    doc = "///" in field[1]
+    new = "\n".join(f"{f'    /// {w}.' + chr(10) if doc else ''}{above}    pub {c}: {field[2]},"
+                    for w, c in (("Given name", "given_name"), ("Family name", "family_name")))
+    begin = match.start(1)
+    return text[:begin + field.start()] + new + text[begin + field.end():]
+
+
+def split_fixture(text, column):
+    def two(match):
+        words = match[2].strip('"').split(" ", 1)
+        given, family = words if len(words) == 2 else ("", words[0])
+        return f'{match[1]}givenName: "{given}"\n{" " * len(match[1])}familyName: "{family}"'
+    return re.sub(rf"(?m)^([ -]+){ac.camel(column)}: (.*)$", two, text)
+
+
+def standing_checks(crate, table):
+    """Named CHECKs in force on the table, with their expressions."""
+    return load("axum-sql-constraints").standing(crate).get(table, {})
+
+
+def split_example(form, table, column):
+    """The two parts in examples/assessment.json, in the table's own object."""
+    path = form / "examples" / "assessment.json"
+    if not path.is_file():
+        return
+    text = read(path)
+    write(path, re.sub(
+        rf'(?m)(^  "{ac.camel(table)}": \{{\n(?:    .*\n)*?)    "{ac.camel(column)}": (".*?"),\n',
+        lambda m: f'{m[1]}    "givenName": "",\n    "familyName": {m[2]},\n', text, count=1))
+
+
+def migrate(form, crate, splits, before, targets):
+    """The migration from the columns the crate had to those sql/ now has."""
+    up, down, late, early = [], [], [], []
+    now, migrated = ac.sql_tables(form), ac.migration_tables(crate)
+    moves = []
+    for table, columns in before.items():
+        target = targets[table]
+        if target is None:
+            continue
+        have = {c.name for c in migrated[target].columns}
+        for old in columns:
+            new = None
+            if (table, old) in splits:
+                new = "family_name"
+            elif old not in {c.name for c in now[table].columns}:
+                new = renamed_column(old)
+            if new and old in have:
+                moves.append((table, target, old, new, (table, old) in splits))
+    for table, target, old, new, split in moves:
+        for name, expression in standing_checks(crate, target).items():
+            if re.search(rf"\b{old}\b", expression):
+                up.append(f'ALTER TABLE "{target}" DROP CONSTRAINT IF EXISTS "{name}";')
+                late.append(f'ALTER TABLE "{target}" ADD CONSTRAINT "{name}" CHECK ({expression}) NOT VALID;')
+        up.append(f'ALTER TABLE "{target}" RENAME COLUMN "{old}" TO "{new}";')
+        back = [f'ALTER TABLE "{target}" RENAME COLUMN "{new}" TO "{old}";']
+        fresh = [new]
+        if split:
+            kind = next(c.sql for c in now[table].columns if c.name == "given_name")
+            up.append(f'ALTER TABLE "{target}" ADD COLUMN "given_name" {kind} DEFAULT \'\' NOT NULL;')
+            back = [f'UPDATE "{target}" SET "family_name" = trim("given_name" || \' \' || "family_name");',
+                    f'ALTER TABLE "{target}" DROP COLUMN "given_name";'] + back
+            fresh = ["given_name", new]
+        down = back + down
+        for t, column, length in checks.sql_lengths(form):
+            if t == table and column in fresh:
+                name = checks.name_for(f"{target}_{column}_length")
+                up.append(f'ALTER TABLE "{target}" ADD CONSTRAINT "{name}" '
+                          f'CHECK (char_length("{column}") <= {length}) NOT VALID;')
+                early.append(f'ALTER TABLE "{target}" DROP CONSTRAINT IF EXISTS "{name}";')
+    if not up:
+        return False
+    base = crate / "migrations" / f"{ac.next_stamp(crate, STAMP)}_{NAME}"
+    head = "-- The parts of a name are given_name and family_name."
+    note = (" A stored single name moves\n-- to family_name, because no rule can divide it.\n"
+            if any(m[4] for m in moves) else "\n")
+    write(base.with_name(base.name + ".up.sql"), head + note + "\n".join(up) + "\n")
+    write(base.with_name(base.name + ".down.sql"), "\n".join(early + down + late) + "\n")
+    return True
+
+
+def renamed_column(old):
+    new = old
+    for pattern, to in ((r"(first|given)_names?$|forenames?$", "given_name"), (r"(last_name|surname)$", "family_name")):
+        new = re.sub(pattern, to, new)
+    return None if new == old or KEEP.search(old) else new
+
+
+def convert(root, slug):
+    form = root / "forms" / slug
+    crate = form / "back-end-with-axum"
+    was = ac.sql_tables(form)
+    before = {t: [c.name for c in table.columns] for t, table in was.items()}
+    # Found by the old names: a table with a plural of its own is known by its columns.
+    has_crate = (crate / "migrations").is_dir()
+    migrated = ac.migration_tables(crate) if has_crate else {}
+    known = {t: ac.resolve(t, table, migrated) for t, table in was.items()} if has_crate else {}
+    changed = 0
+    for path in tracked(root, slug):
+        text = read(path)
+        new = reworded(text, slug, path.suffix)
+        if new != text:
+            write(path, new)
+            changed += 1
+    splits = to_split(root, form)
+    targets = {s: known[s[0]] for s in splits} if has_crate else {}
+    for table, column in splits:
+        split_sql(form, table, column)
+        split_example(form, table, column)
+        split_request_test(form, table, column)
+    if has_crate and (targets or any(renamed_column(c) for cs in before.values() for c in cs)):
+        migrate(form, crate, set(splits), before, known)
+    source = ac.source_dir(crate) if targets else None
+    for (table, column), target in targets.items():
+        model = source / "models" / f"{target}.rs"
+        write(model, split_field(read(model), "Model", column))
+        fixture = source / "fixtures" / f"{target}.yaml"
+        if fixture.is_file():
+            write(fixture, split_fixture(read(fixture), column))
+        for path in [*source.glob("controllers/*.rs"), *(crate / "tests").rglob("*.rs")]:
+            text = read(path)
+            new = split_rust(text, target, column)
+            if new != text and path.parent.name == "controllers":
+                new = split_field(new, "Params", column)
+            if new != text:
+                write(path, new)
+    return changed, splits
+
+
+def left(root, slug):
+    form = root / "forms" / slug
+    for path in tracked(root, slug):
+        text = read(path)
+        if reworded(text, slug, path.suffix) != text:
+            yield f"{path.relative_to(root)}: first or last name"
+    for table, column in to_split(root, form):
+        yield f"{slug}: {table}.{column} holds in one column the two parts the front end asks for"
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("slugs", nargs="*")
+    parser.add_argument("--all", action="store_true")
+    parser.add_argument("--check", action="store_true")
+    parser.add_argument("--root", type=Path, default=BIN.parent)
+    args = parser.parse_args()
+    if not args.all and not args.slugs:
+        parser.error("name forms, or pass --all")
+    slugs = args.slugs or sorted(p.name for p in (args.root / "forms").iterdir() if (p / "sql").is_dir())
+    found = 0
+    for slug in slugs:
+        if args.check:
+            for line in left(args.root, slug):
+                print(line)
+                found += 1
+            continue
+        changed, splits = convert(args.root, slug)
+        if changed or splits:
+            found += 1
+            print(f"{slug}: {changed} files" + "".join(f", {t}.{c} split" for t, c in splits))
+    print(f"{found} left" if args.check else f"{found} forms changed")
+    return 1 if args.check and found else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

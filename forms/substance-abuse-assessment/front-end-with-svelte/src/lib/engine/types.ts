@@ -13,8 +13,8 @@ export type AuditRiskCategory = 'low-risk' | 'hazardous' | 'harmful' | 'dependen
 export type DastRiskCategory = 'no-problems' | 'low' | 'moderate' | 'substantial' | 'severe' | '';
 
 export interface Demographics {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   sex: Sex;
   weight: number | null;

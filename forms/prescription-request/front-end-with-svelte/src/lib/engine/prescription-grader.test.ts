@@ -7,15 +7,15 @@ import type { AssessmentData } from './types';
 function createRoutineRequest(): AssessmentData {
   return {
     patientInformation: {
-      firstName: 'Jane',
-      lastName: 'Doe',
+      givenName: 'Jane',
+      familyName: 'Doe',
       phone: '07700 900000',
       email: 'jane@example.com',
       nhsNumber: '943 476 5919'
     },
     clinicianInformation: {
-      firstName: 'Dr',
-      lastName: 'Smith',
+      givenName: 'Dr',
+      familyName: 'Smith',
       phone: '020 7946 0958',
       email: 'dr.smith@nhs.net',
       nhsEmployeeNumber: 'C1234567'

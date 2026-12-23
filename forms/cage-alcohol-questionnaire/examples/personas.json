@@ -420,6 +420,213 @@
           }
         ]
       }
+    },
+    {
+      "name": "reference-one-positive",
+      "description": "One yes, three no: CAGE 1 of 4, below the cut-off of 2. Not a positive screen, but one positive item asks for further assessment.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "nurse",
+          "assessedAt": "",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "40-59",
+          "sex": "female"
+        },
+        "criteria": {
+          "cutDown": "yes",
+          "annoyed": "no",
+          "guilty": "no",
+          "eyeOpener": "no"
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "cutDownPoint": 1,
+        "annoyedPoint": 0,
+        "guiltyPoint": 0,
+        "eyeOpenerPoint": 0,
+        "cageScore": 1,
+        "minimumScore": 1,
+        "resultBand": "low",
+        "provisional": false,
+        "thresholdMet": "no",
+        "firedCriteria": [
+          {
+            "id": "R-CUT-DOWN-1POINT-01",
+            "criterion": "cut-down",
+            "points": 1,
+            "category": "criterion-positive",
+            "description": "Felt they should cut down on their drinking"
+          },
+          {
+            "id": "R-TOTAL-BAND-01",
+            "criterion": "total",
+            "points": 0,
+            "category": "total-band",
+            "description": "CAGE 1 of 4 — one positive item; below the standard cut-off"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-FURTHER-ASSESSMENT-001",
+            "category": "further-assessment",
+            "priority": "medium",
+            "description": "One positive item (CAGE 1 of 4) — below the standard cut-off but not reassuring",
+            "suggestedAction": "Make further inquiry into drinking patterns; consider AUDIT-C for earlier at-risk detection."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-one-positive",
+      "description": "One yes, two no, one blank: the total is 1 or 2, so the band is provisional and the cut-off is undecided.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "doctor",
+          "assessedAt": "",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "40-59",
+          "sex": "male"
+        },
+        "criteria": {
+          "cutDown": "",
+          "annoyed": "no",
+          "guilty": "yes",
+          "eyeOpener": "no"
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "cutDownPoint": null,
+        "annoyedPoint": 0,
+        "guiltyPoint": 1,
+        "eyeOpenerPoint": 0,
+        "cageScore": null,
+        "minimumScore": 1,
+        "resultBand": "low",
+        "provisional": true,
+        "thresholdMet": "",
+        "firedCriteria": [
+          {
+            "id": "R-GUILTY-1POINT-01",
+            "criterion": "guilty",
+            "points": 1,
+            "category": "criterion-positive",
+            "description": "Felt bad or guilty about their drinking"
+          },
+          {
+            "id": "R-TOTAL-BAND-01",
+            "criterion": "total",
+            "points": 0,
+            "category": "total-band",
+            "description": "CAGE incomplete — 1 of 4 items unanswered, 1 positive so far"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-FURTHER-ASSESSMENT-001",
+            "category": "further-assessment",
+            "priority": "medium",
+            "description": "One positive item so far, with items unanswered — one more \"yes\" makes this a positive screen",
+            "suggestedAction": "Make further inquiry into drinking patterns; consider AUDIT-C for earlier at-risk detection."
+          },
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete",
+            "priority": "low",
+            "description": "Unanswered item(s): cut down — no total or negative result is given until every item is answered",
+            "suggestedAction": "Complete the questionnaire and re-score."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-one-blank-positive",
+      "description": "Two yes, one no, one blank: already a positive screen, shown as \"at least 2\" because one item is blank.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "doctor",
+          "assessedAt": "",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "40-59",
+          "sex": "male"
+        },
+        "criteria": {
+          "cutDown": "yes",
+          "annoyed": "",
+          "guilty": "yes",
+          "eyeOpener": "no"
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "cutDownPoint": 1,
+        "annoyedPoint": null,
+        "guiltyPoint": 1,
+        "eyeOpenerPoint": 0,
+        "cageScore": null,
+        "minimumScore": 2,
+        "resultBand": "positive",
+        "provisional": false,
+        "thresholdMet": "yes",
+        "firedCriteria": [
+          {
+            "id": "R-CUT-DOWN-1POINT-01",
+            "criterion": "cut-down",
+            "points": 1,
+            "category": "criterion-positive",
+            "description": "Felt they should cut down on their drinking"
+          },
+          {
+            "id": "R-GUILTY-1POINT-01",
+            "criterion": "guilty",
+            "points": 1,
+            "category": "criterion-positive",
+            "description": "Felt bad or guilty about their drinking"
+          },
+          {
+            "id": "R-TOTAL-BAND-01",
+            "criterion": "total",
+            "points": 0,
+            "category": "total-band",
+            "description": "CAGE at least 2 of 4 (>= 2) — positive screen"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-POSITIVE-SCREEN-001",
+            "category": "positive-screen",
+            "priority": "high",
+            "description": "Positive CAGE screen (score at least 2 of 4) — clinically significant, suggesting problematic use or dependence",
+            "suggestedAction": "Undertake a fuller assessment of consumption, dependence, and harm, and consider a brief intervention or referral."
+          },
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete",
+            "priority": "low",
+            "description": "Unanswered item(s): annoyed — no total or negative result is given until every item is answered",
+            "suggestedAction": "Complete the questionnaire and re-score."
+          }
+        ]
+      }
     }
   ]
 }

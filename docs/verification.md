@@ -18,6 +18,8 @@ page lists each gate, what it proves, and how it runs in CI
 | Back-end AGENTS.md | `bin/back-end-with-axum/generate-axum-agents.py --list-stale` | No crate's `AGENTS.md`, `index.md` or `spec/index.md` describes the obsolete single-table-JSONB design, or a scoring engine the crate does not have. |
 | Personas | `bin/test-personas` | Each form's hand-authored `examples/personas.json` state grades to the exact `expected` recorded against its actual scoring engine — including, for split engines, the flags from the separate detector called with its `form-app.js` contract (`flagsHint` / `flagsArgs`), under a frozen clock. The summary counts forms and personas. |
 | Engine parity | `bin/test-engine-parity` | Each form's HTML and Svelte engines give the same scores, bands, rules and flags for every persona, the blank form and 300 generated answer sets. Exceptions are in `etc/engine-parity-baseline.tsv`. |
+| Engine coverage | `bin/test-engine-coverage --check-baseline` | The example cases run no smaller share of either engine's lines than `etc/engine-coverage-baseline.tsv` records; a new form must reach 99%. |
+| Person names | `bin/given-family-names --check --all` | A name asked for in two parts is `given_name` and `family_name` in every layer. |
 | Blank forms | `bin/test-blank-assessment` | A form with nothing answered gives no reassuring result. |
 | Flag priority | `bin/test-flag-priority` | Every flag priority an engine or persona uses is in the form's SQL `CHECK`. |
 | Engine results in SQL | `bin/test-engine-sql-values` | The form's grade, rule and flag tables can store every result both engines give: withheld scores and bands, words and lengths. Exceptions are in `etc/engine-sql-values-allowed.tsv`. |

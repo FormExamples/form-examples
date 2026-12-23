@@ -12,8 +12,8 @@
       "description": "Falls asleep quickly, sleeps 7.5 h with high efficiency and few disturbances: PSQI global 2 — good sleep quality.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female"
         },
@@ -99,8 +99,8 @@
       "description": "Fair sleep, 40 min to fall asleep, 6 h sleep at 75% efficiency with some disturbances and daytime dysfunction: PSQI global 9 — poor sleep quality.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "male"
         },
@@ -210,8 +210,8 @@
       "description": "Poor sleep, 75 min to fall asleep, 4 h sleep at 44% efficiency, nightly disturbances, nightly hypnotics and marked daytime dysfunction: PSQI global 21 — poor sleep quality.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female"
         },
@@ -382,8 +382,8 @@
       "description": "Scored by hand from Buysse 1989: rated fairly bad (C1 2) in an excellent bedroom; 25 minutes and trouble less than once a week, 1+1 (C2 1); 6.5 h (C3 1); 6.5/8 h = 81% (C4 1); disturbances 3+3+2 and other reasons 2 = 10 (C5 2); no medicine (C6 0); 1+1 (C7 1). Global score 8, poor sleep quality.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female"
         },
@@ -493,8 +493,8 @@
       "description": "Only three scored questions answered: very bad (3), 75 minutes (3, so C2 is at least 2) and 4.5 h (3). At least 8 with 14 of 17 unanswered: no global score, and poor sleep quality is provisional.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": ""
         },

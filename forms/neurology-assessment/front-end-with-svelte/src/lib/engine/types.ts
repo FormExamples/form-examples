@@ -7,8 +7,8 @@ export type Severity = 'mild' | 'moderate' | 'severe' | '';
 export type Sex = 'male' | 'female' | 'other' | '';
 
 export interface Demographics {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   sex: Sex;
   weight: number | null;

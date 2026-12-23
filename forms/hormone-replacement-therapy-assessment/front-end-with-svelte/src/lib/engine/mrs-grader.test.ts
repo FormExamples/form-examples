@@ -8,8 +8,8 @@ import { mrsResultLabel, mrsTotalLabel, riskResultLabel } from './utils';
 function createAsymptomaticPatient(): AssessmentData {
   return {
     demographics: {
-      firstName: 'Jane',
-      lastName: 'Smith',
+      givenName: 'Jane',
+      familyName: 'Smith',
       dateOfBirth: '1970-06-15',
       sex: 'female',
       weight: 65,

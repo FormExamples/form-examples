@@ -5,15 +5,15 @@
   "flagsArgs": [
     "state"
   ],
-  "note": "Three hand-authored personas for the Pediatric Assessment developmental-screen engine. calculateDevelopmentalScreen(state) returns overallResult ('developmental-delay' if any fired rule has result 'fail', else 'developmental-concern' if any has 'concern', else 'normal'), domainResults for the five core domains, and firedRules in catalogue order (GM, FM, LG, SE, CG, GR, BH, FH, IM, SB, MH). Split engine: form-app.js calls detectAdditionalFlags(state) separately, so flags are pinned as expected.additionalFlags with flagsArgs [\"state\"]; the detector pushes in source order then stable-sorts high > medium > low. Quirks verified: an unanswered ('') developmental domain is reported as 'pass' in domainResults (grader default) and fires no rule; every threshold is strict (<37 weeks, <32 weeks, <7 Apgar, <3rd percentile, >4 h screen time), so 37 / 7 / 3 / 4 are all silent; overallResult ignores the flags entirely, so a form can be 'normal' while carrying medium-priority flags; anaphylaxis flags are indexed by allergy array position (FLAG-ALLERGY-ANAPH-<i>) and are followed by an unconditional FLAG-ALLERGY-001 count flag whenever any allergy exists; nicuDuration 0 is falsy so the NICU message omits the day count. Regenerate expected with: bin/test-personas pediatric-assessment --update",
+  "note": "calculateDevelopmentalScreen(state) returns overallResult, provisional, domainResults for the five core domains, and firedRules in catalogue order (GM, FM, LG, SE, CG, GR, BH, FH, IM, SB, MH). overallResult is 'developmental-delay' if a fired rule has result 'fail', else 'developmental-concern' if one has 'concern', else 'normal'. While a required answer is missing, 'normal' is withheld (''), a concern is provisional, and FLAG-INCOMPLETE-001 names what is missing. A domain that was not assessed stays '' in domainResults. Split engine: form-app.js calls detectAdditionalFlags(state) separately, so flags are pinned as expected.additionalFlags with flagsArgs [\"state\"], sorted high, medium, low. Every threshold is strict (under 37 weeks, under 32 weeks, Apgar under 7, under the 3rd centile, over 4 hours of screen time), so 37, 32, 7, 3 and 4 do not fire it. overallResult ignores the flags, so a 'normal' result can carry medium flags. Each anaphylaxis flag is numbered by the allergy's position in the list, and FLAG-ALLERGY-001 follows whenever there is an allergy. A nicuDuration of 0 leaves the day count out of the NICU message. Regenerate expected with: bin/test-personas pediatric-assessment --update",
   "personas": [
     {
       "name": "Healthy 3-year-old - routine development review, nothing fires",
       "description": "Baseline / best case: a term (40-week) child with Apgar 9/9, no NICU, growth on the 50th centiles, every developmental domain 'pass', immunisations up to date, no medical, family, or social concerns, no allergies, screen time 1 h/day. Expect overallResult 'normal', domainResults all 'pass', firedRules [] and additionalFlags [].",
       "state": {
         "demographics": {
-          "childFirstName": "Isla",
-          "childLastName": "Morrison",
+          "childGivenName": "Isla",
+          "childFamilyName": "Morrison",
           "dateOfBirth": "2023-05-12",
           "sex": "female",
           "weight": 14.6,
@@ -124,8 +124,8 @@
       "description": "Non-critical edge case: every numeric sits exactly ON a strict threshold so nothing fires - gestational age 37 (rule is <37), 5-minute Apgar 7 (<7), weight and head-circumference percentiles 3 (<3), screen time 4 (>4). The five developmental domains are left unanswered ('') because the 8-month-old was asleep, so domainResults stays '' (not assessed) for each and the overall result is withheld as incomplete, never 'normal'. FLAG-INCOMPLETE-001 names the five domains. Flags that do not depend on a threshold (vaccine reaction, allergy) are still raised.",
       "state": {
         "demographics": {
-          "childFirstName": "Kwame",
-          "childLastName": "Boateng",
+          "childGivenName": "Kwame",
+          "childFamilyName": "Boateng",
           "dateOfBirth": "2025-12-28",
           "sex": "male",
           "weight": 7.1,
@@ -255,8 +255,8 @@
       "description": "Critical / highest-severity persona: born at 30 weeks (fires BOTH BH-002 preterm and BH-003 very-preterm), 45-day NICU stay, 5-minute Apgar 5, birth complications, weight on the 1st and head circumference on the 2nd centile with failure to thrive, gross motor and language 'fail', fine motor and social-emotional 'concern', cognitive 'pass', immunisations behind, chronic BPD, recurring chest infections, penicillin anaphylaxis (index 0) plus mild egg allergy, family genetic condition, family developmental disorder, consanguinity, behavioural concerns, an open safeguarding concern and 6 h/day screen time. Expect overallResult 'developmental-delay'; domainResults GM fail / FM concern / LG fail / SE concern / CG pass; 18 fired rules in catalogue order GM-002, FM-001, LG-002, SE-001, GR-001, GR-002, GR-003, BH-001, BH-002, BH-003, BH-004, FH-001, FH-002, IM-001, SB-001, SB-003, MH-001, MH-002 (SB-002 silent because schoolPerformance is 'not-applicable'); and 19 flags after the stable sort - high: FLAG-FTT-001, FLAG-GROWTH-001, FLAG-GROWTH-002, FLAG-DEV-001, FLAG-SAFEGUARD-001, FLAG-PRETERM-001 (high because <32), FLAG-ALLERGY-ANAPH-0; medium: FLAG-IMMUN-001, FLAG-DEV-002, FLAG-NICU-001 ('(45 days)'), FLAG-APGAR-001, FLAG-BIRTH-001, FLAG-ALLERGY-001, FLAG-CHRONIC-001, FLAG-INFECTION-001, FLAG-GENETIC-001, FLAG-CONSANG-001, FLAG-BEHAV-001; low: FLAG-SCREEN-001.",
       "state": {
         "demographics": {
-          "childFirstName": "Aisha",
-          "childLastName": "Rahman",
+          "childGivenName": "Aisha",
+          "childFamilyName": "Rahman",
           "dateOfBirth": "2024-06-15",
           "sex": "female",
           "weight": 8.9,
@@ -607,8 +607,8 @@
       "description": "Three milestone domains pass, but language and cognition are blank — expect the screen withheld as incomplete, and those two domains not assessed.",
       "state": {
         "demographics": {
-          "childFirstName": "Isla",
-          "childLastName": "Morrison",
+          "childGivenName": "Isla",
+          "childFamilyName": "Morrison",
           "dateOfBirth": "2023-05-12",
           "sex": "female",
           "weight": 14.6,
@@ -716,6 +716,432 @@
             "id": "FLAG-INCOMPLETE-001",
             "category": "Completeness",
             "message": "Not yet answered: language, cognitive. A normal result is not given until these are answered.",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Born at 32 weeks, Apgar 6, one answer missing",
+      "description": "32 weeks is preterm but not very preterm (below 32), and Apgar 6 is low: a concern, not a delay. One blank answer makes it provisional. The safeguarding flag does not wait.",
+      "state": {
+        "demographics": {
+          "childGivenName": "Isla",
+          "childFamilyName": "Morrison",
+          "dateOfBirth": "2023-05-12",
+          "sex": "female",
+          "weight": 14.6,
+          "height": 96,
+          "headCircumference": 49.5,
+          "parentGuardianName": "Fiona Morrison",
+          "parentGuardianRelationship": "Mother",
+          "parentGuardianPhone": "07700 900123",
+          "parentGuardianEmail": "fiona.morrison@example.co.uk"
+        },
+        "birthHistory": {
+          "gestationalAge": 32,
+          "birthWeight": 3.45,
+          "deliveryType": "vaginal",
+          "apgarOneMinute": 9,
+          "apgarFiveMinutes": 6,
+          "nicuStay": "no",
+          "nicuDuration": null,
+          "birthComplications": "no",
+          "birthComplicationDetails": ""
+        },
+        "growthNutrition": {
+          "weightPercentile": 50,
+          "heightPercentile": 55,
+          "headCircumferencePercentile": 50,
+          "feedingType": "solid",
+          "dietaryConcerns": "no",
+          "dietaryConcernDetails": "",
+          "failureToThrive": "no"
+        },
+        "developmentalMilestones": {
+          "grossMotor": "pass",
+          "grossMotorNotes": "Runs, climbs stairs alternating feet, pedals tricycle.",
+          "fineMotor": "pass",
+          "fineMotorNotes": "Copies a circle, builds tower of 8 blocks.",
+          "language": "pass",
+          "languageNotes": "Three-word sentences, speech mostly intelligible to strangers.",
+          "socialEmotional": "pass",
+          "socialEmotionalNotes": "Plays alongside peers, separates from parent at nursery.",
+          "cognitive": "pass",
+          "cognitiveNotes": "Sorts by colour, follows two-step instructions."
+        },
+        "immunizationStatus": {
+          "upToDate": "yes",
+          "missingVaccinations": "",
+          "adverseReactions": "no",
+          "adverseReactionDetails": "",
+          "exemptions": "no",
+          "exemptionDetails": ""
+        },
+        "medicalHistory": {
+          "chronicConditions": "",
+          "chronicConditionDetails": "",
+          "previousHospitalizations": "no",
+          "hospitalizationDetails": "",
+          "previousSurgeries": "no",
+          "surgeryDetails": "",
+          "recurringInfections": "no",
+          "infectionDetails": ""
+        },
+        "currentMedications": {
+          "prescriptions": [],
+          "otcMedications": [],
+          "supplements": [
+            {
+              "name": "Vitamin D drops",
+              "dose": "10 micrograms",
+              "frequency": "once daily"
+            }
+          ],
+          "allergies": []
+        },
+        "familyHistory": {
+          "geneticConditions": "no",
+          "geneticConditionDetails": "",
+          "chronicDiseases": "no",
+          "chronicDiseaseDetails": "",
+          "developmentalDisorders": "no",
+          "developmentalDisorderDetails": "",
+          "consanguinity": "no"
+        },
+        "socialEnvironmental": {
+          "homeEnvironment": "Lives with both parents and older brother; attends nursery three mornings a week.",
+          "schoolPerformance": "not-applicable",
+          "behaviouralConcerns": "no",
+          "behaviouralConcernDetails": "",
+          "safeguardingConcerns": "yes",
+          "safeguardingDetails": "",
+          "screenTimeHoursPerDay": 1
+        }
+      },
+      "expected": {
+        "overallResult": "developmental-concern",
+        "provisional": true,
+        "domainResults": {
+          "Gross Motor": "pass",
+          "Fine Motor": "pass",
+          "Language": "pass",
+          "Social-Emotional": "pass",
+          "Cognitive": "pass"
+        },
+        "firedRules": [
+          {
+            "id": "BH-002",
+            "domain": "Birth History",
+            "description": "Preterm birth (<37 weeks)",
+            "result": "concern"
+          },
+          {
+            "id": "BH-004",
+            "domain": "Birth History",
+            "description": "Low APGAR score at 5 minutes (<7)",
+            "result": "concern"
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-SAFEGUARD-001",
+            "category": "Safeguarding",
+            "message": "Safeguarding concern: details not specified - IMMEDIATE ACTION REQUIRED",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-PRETERM-001",
+            "category": "Birth History",
+            "message": "Preterm birth at 32 weeks gestation",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-APGAR-001",
+            "category": "Birth History",
+            "message": "Low 5-minute APGAR score (6)",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Completeness",
+            "message": "Not yet answered: chronic conditions. A normal result is not given until these are answered.",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Five hours of screen time a day",
+      "description": "Screen time above 4 hours is a concern with a low flag, listed after the medium flag for consanguinity.",
+      "state": {
+        "demographics": {
+          "childGivenName": "Isla",
+          "childFamilyName": "Morrison",
+          "dateOfBirth": "2023-05-12",
+          "sex": "female",
+          "weight": 14.6,
+          "height": 96,
+          "headCircumference": 49.5,
+          "parentGuardianName": "Fiona Morrison",
+          "parentGuardianRelationship": "Mother",
+          "parentGuardianPhone": "07700 900123",
+          "parentGuardianEmail": "fiona.morrison@example.co.uk"
+        },
+        "birthHistory": {
+          "gestationalAge": 40,
+          "birthWeight": 3.45,
+          "deliveryType": "vaginal",
+          "apgarOneMinute": 9,
+          "apgarFiveMinutes": 9,
+          "nicuStay": "no",
+          "nicuDuration": null,
+          "birthComplications": "no",
+          "birthComplicationDetails": ""
+        },
+        "growthNutrition": {
+          "weightPercentile": 50,
+          "heightPercentile": 55,
+          "headCircumferencePercentile": 50,
+          "feedingType": "solid",
+          "dietaryConcerns": "no",
+          "dietaryConcernDetails": "",
+          "failureToThrive": "no"
+        },
+        "developmentalMilestones": {
+          "grossMotor": "pass",
+          "grossMotorNotes": "Runs, climbs stairs alternating feet, pedals tricycle.",
+          "fineMotor": "pass",
+          "fineMotorNotes": "Copies a circle, builds tower of 8 blocks.",
+          "language": "pass",
+          "languageNotes": "Three-word sentences, speech mostly intelligible to strangers.",
+          "socialEmotional": "pass",
+          "socialEmotionalNotes": "Plays alongside peers, separates from parent at nursery.",
+          "cognitive": "pass",
+          "cognitiveNotes": "Sorts by colour, follows two-step instructions."
+        },
+        "immunizationStatus": {
+          "upToDate": "yes",
+          "missingVaccinations": "",
+          "adverseReactions": "no",
+          "adverseReactionDetails": "",
+          "exemptions": "no",
+          "exemptionDetails": ""
+        },
+        "medicalHistory": {
+          "chronicConditions": "no",
+          "chronicConditionDetails": "",
+          "previousHospitalizations": "no",
+          "hospitalizationDetails": "",
+          "previousSurgeries": "no",
+          "surgeryDetails": "",
+          "recurringInfections": "no",
+          "infectionDetails": ""
+        },
+        "currentMedications": {
+          "prescriptions": [],
+          "otcMedications": [],
+          "supplements": [
+            {
+              "name": "Vitamin D drops",
+              "dose": "10 micrograms",
+              "frequency": "once daily"
+            }
+          ],
+          "allergies": []
+        },
+        "familyHistory": {
+          "geneticConditions": "no",
+          "geneticConditionDetails": "",
+          "chronicDiseases": "no",
+          "chronicDiseaseDetails": "",
+          "developmentalDisorders": "no",
+          "developmentalDisorderDetails": "",
+          "consanguinity": "yes"
+        },
+        "socialEnvironmental": {
+          "homeEnvironment": "Lives with both parents and older brother; attends nursery three mornings a week.",
+          "schoolPerformance": "not-applicable",
+          "behaviouralConcerns": "no",
+          "behaviouralConcernDetails": "",
+          "safeguardingConcerns": "no",
+          "safeguardingDetails": "",
+          "screenTimeHoursPerDay": 5
+        }
+      },
+      "expected": {
+        "overallResult": "developmental-concern",
+        "provisional": false,
+        "domainResults": {
+          "Gross Motor": "pass",
+          "Fine Motor": "pass",
+          "Language": "pass",
+          "Social-Emotional": "pass",
+          "Cognitive": "pass"
+        },
+        "firedRules": [
+          {
+            "id": "FH-002",
+            "domain": "Family History",
+            "description": "Consanguinity",
+            "result": "concern"
+          },
+          {
+            "id": "SB-003",
+            "domain": "Social-Behavioural",
+            "description": "Excessive screen time (>4 hours/day)",
+            "result": "concern"
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-CONSANG-001",
+            "category": "Family History",
+            "message": "Consanguinity reported - consider genetic counselling",
+            "priority": "medium"
+          },
+          {
+            "id": "FLAG-SCREEN-001",
+            "category": "Social Environment",
+            "message": "Excessive screen time (5 hours/day)",
+            "priority": "low"
+          }
+        ]
+      }
+    },
+    {
+      "name": "One failed domain and one concern",
+      "description": "One failed domain is enough for developmental delay. The failed domain and the concern each raise their own flag.",
+      "state": {
+        "demographics": {
+          "childGivenName": "Isla",
+          "childFamilyName": "Morrison",
+          "dateOfBirth": "2023-05-12",
+          "sex": "female",
+          "weight": 14.6,
+          "height": 96,
+          "headCircumference": 49.5,
+          "parentGuardianName": "Fiona Morrison",
+          "parentGuardianRelationship": "Mother",
+          "parentGuardianPhone": "07700 900123",
+          "parentGuardianEmail": "fiona.morrison@example.co.uk"
+        },
+        "birthHistory": {
+          "gestationalAge": 40,
+          "birthWeight": 3.45,
+          "deliveryType": "vaginal",
+          "apgarOneMinute": 9,
+          "apgarFiveMinutes": 9,
+          "nicuStay": "no",
+          "nicuDuration": null,
+          "birthComplications": "no",
+          "birthComplicationDetails": ""
+        },
+        "growthNutrition": {
+          "weightPercentile": 50,
+          "heightPercentile": 55,
+          "headCircumferencePercentile": 50,
+          "feedingType": "solid",
+          "dietaryConcerns": "no",
+          "dietaryConcernDetails": "",
+          "failureToThrive": "no"
+        },
+        "developmentalMilestones": {
+          "grossMotor": "concern",
+          "grossMotorNotes": "Runs, climbs stairs alternating feet, pedals tricycle.",
+          "fineMotor": "fail",
+          "fineMotorNotes": "Copies a circle, builds tower of 8 blocks.",
+          "language": "pass",
+          "languageNotes": "Three-word sentences, speech mostly intelligible to strangers.",
+          "socialEmotional": "pass",
+          "socialEmotionalNotes": "Plays alongside peers, separates from parent at nursery.",
+          "cognitive": "pass",
+          "cognitiveNotes": "Sorts by colour, follows two-step instructions."
+        },
+        "immunizationStatus": {
+          "upToDate": "yes",
+          "missingVaccinations": "",
+          "adverseReactions": "no",
+          "adverseReactionDetails": "",
+          "exemptions": "no",
+          "exemptionDetails": ""
+        },
+        "medicalHistory": {
+          "chronicConditions": "no",
+          "chronicConditionDetails": "",
+          "previousHospitalizations": "no",
+          "hospitalizationDetails": "",
+          "previousSurgeries": "no",
+          "surgeryDetails": "",
+          "recurringInfections": "no",
+          "infectionDetails": ""
+        },
+        "currentMedications": {
+          "prescriptions": [],
+          "otcMedications": [],
+          "supplements": [
+            {
+              "name": "Vitamin D drops",
+              "dose": "10 micrograms",
+              "frequency": "once daily"
+            }
+          ],
+          "allergies": []
+        },
+        "familyHistory": {
+          "geneticConditions": "no",
+          "geneticConditionDetails": "",
+          "chronicDiseases": "no",
+          "chronicDiseaseDetails": "",
+          "developmentalDisorders": "no",
+          "developmentalDisorderDetails": "",
+          "consanguinity": "no"
+        },
+        "socialEnvironmental": {
+          "homeEnvironment": "Lives with both parents and older brother; attends nursery three mornings a week.",
+          "schoolPerformance": "not-applicable",
+          "behaviouralConcerns": "no",
+          "behaviouralConcernDetails": "",
+          "safeguardingConcerns": "no",
+          "safeguardingDetails": "",
+          "screenTimeHoursPerDay": 1
+        }
+      },
+      "expected": {
+        "overallResult": "developmental-delay",
+        "provisional": false,
+        "domainResults": {
+          "Gross Motor": "concern",
+          "Fine Motor": "fail",
+          "Language": "pass",
+          "Social-Emotional": "pass",
+          "Cognitive": "pass"
+        },
+        "firedRules": [
+          {
+            "id": "GM-001",
+            "domain": "Gross Motor",
+            "description": "Gross motor concern reported",
+            "result": "concern"
+          },
+          {
+            "id": "FM-002",
+            "domain": "Fine Motor",
+            "description": "Fine motor fail reported",
+            "result": "fail"
+          }
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-DEV-001",
+            "category": "Developmental Delay",
+            "message": "Developmental delay identified in: Fine Motor",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-DEV-002",
+            "category": "Developmental Concern",
+            "message": "Developmental concern noted in: Gross Motor",
             "priority": "medium"
           }
         ]

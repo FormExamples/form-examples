@@ -606,8 +606,8 @@ function renderStep1() {
   });
   const grid = document.createElement('div');
   grid.className = 'two-col';
-  grid.appendChild(textInput({ label: 'First name', section: 'demographics', field: 'firstName' }));
-  grid.appendChild(textInput({ label: 'Last name', section: 'demographics', field: 'lastName' }));
+  grid.appendChild(textInput({ label: 'Given name', section: 'demographics', field: 'givenName' }));
+  grid.appendChild(textInput({ label: 'Family name', section: 'demographics', field: 'familyName' }));
   card.appendChild(grid);
 
   card.appendChild(textInput({
@@ -1079,8 +1079,8 @@ function updateConditionalSections() {
 
 const TRACKED_FIELDS = [
   // Demographics
-  ['demographics', 'firstName'],
-  ['demographics', 'lastName'],
+  ['demographics', 'givenName'],
+  ['demographics', 'familyName'],
   ['demographics', 'dateOfBirth'],
   ['demographics', 'sex'],
   ['demographics', 'ageYears'],

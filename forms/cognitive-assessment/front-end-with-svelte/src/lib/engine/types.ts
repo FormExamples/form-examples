@@ -23,8 +23,8 @@ export type ADLIndependence =
   'independent' | 'needs-some-help' | 'needs-significant-help' | 'fully-dependent' | '';
 
 export interface Demographics {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   sex: Sex;
   educationLevel: EducationLevel;

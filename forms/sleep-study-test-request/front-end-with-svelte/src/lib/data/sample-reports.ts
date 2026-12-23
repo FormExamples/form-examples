@@ -28,8 +28,8 @@ function routineRequest(): SleepStudyRequest {
       referralDate: '2026-06-10'
     },
     patient: {
-      firstName: 'Margaret',
-      lastName: 'Hughes',
+      givenName: 'Margaret',
+      familyName: 'Hughes',
       dateOfBirth: '1958-03-14',
       nhsNumber: '485 777 3456',
       bodyMassIndex: 31.2,
@@ -70,8 +70,8 @@ function driverRequest(): SleepStudyRequest {
       referralDate: '2026-06-12'
     },
     patient: {
-      firstName: 'Derek',
-      lastName: 'Mensah',
+      givenName: 'Derek',
+      familyName: 'Mensah',
       dateOfBirth: '1971-11-02',
       nhsNumber: '402 118 9921',
       bodyMassIndex: 36.4,
@@ -113,8 +113,8 @@ function narcolepsyRequest(): SleepStudyRequest {
       referralDate: '2026-06-13'
     },
     patient: {
-      firstName: 'Anthony',
-      lastName: 'Brooks',
+      givenName: 'Anthony',
+      familyName: 'Brooks',
       dateOfBirth: '1996-07-21',
       nhsNumber: '309 552 0148',
       bodyMassIndex: 24.1,
@@ -157,8 +157,8 @@ function incompleteRequest(): SleepStudyRequest {
       referralDate: '2026-06-14'
     },
     patient: {
-      firstName: 'Joanne',
-      lastName: 'Reid',
+      givenName: 'Joanne',
+      familyName: 'Reid',
       dateOfBirth: '1983-02-09',
       nhsNumber: '',
       bodyMassIndex: null,

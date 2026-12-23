@@ -19,8 +19,8 @@ export function createDefaultAssessment(): AssessmentData {
     },
     patient: {
       nhsNumber: '',
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: '',
       sex: '',
       phone: '',

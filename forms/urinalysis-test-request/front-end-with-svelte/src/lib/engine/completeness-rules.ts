@@ -41,7 +41,7 @@ const COMPLETENESS_FIELDS: FieldCheck[] = [
   },
   {
     weight: 1,
-    present: (d) => !!d.patient.firstName && !!d.patient.lastName,
+    present: (d) => !!d.patient.givenName && !!d.patient.familyName,
     ruleId: 'R-COMPLETE-PATIENT-NAME',
     label: 'patient name'
   },

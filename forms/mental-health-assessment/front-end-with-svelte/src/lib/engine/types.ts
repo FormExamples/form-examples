@@ -46,8 +46,8 @@ export type SupportLevel = 'strong' | 'moderate' | 'limited' | 'none' | '';
 export type FunctionalImpairment = 'none' | 'mild' | 'moderate' | 'severe' | '';
 
 export interface Demographics {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   sex: Sex;
   emergencyContactName: string;

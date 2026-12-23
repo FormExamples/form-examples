@@ -12,8 +12,8 @@
       "description": "The patient chose the statement for grade 1. All eight STOP-Bang answers are no: 0/8, low risk. Normal oximetry, never smoked. No flags.",
       "state": {
         "demographics": {
-          "firstName": "Nora",
-          "lastName": "Hargreaves",
+          "givenName": "Nora",
+          "familyName": "Hargreaves",
           "dateOfBirth": "1980-05-19",
           "sex": "female",
           "weight": 70,
@@ -122,8 +122,8 @@
       "description": "The patient chose the statement for grade 3. STOP-Bang: snoring, high blood pressure, age 61 and male sex score 4/8, intermediate risk. Four medium flags: OSA risk, oral corticosteroids, FEV1 65% predicted, and FEV1/FVC 68%.",
       "state": {
         "demographics": {
-          "firstName": "Desmond",
-          "lastName": "Achebe",
+          "givenName": "Desmond",
+          "familyName": "Achebe",
           "dateOfBirth": "1965-09-02",
           "sex": "male",
           "weight": 80,
@@ -263,8 +263,8 @@
       "description": "The patient chose the statement for grade 5. STOP-Bang: snoring, tiredness, high blood pressure, BMI 41.9, age 78 and neck size score 6/8, high risk. Twenty-five flags: six high (haemoptysis, two for respiratory failure, previous PE, TB treatment unclear, anaphylaxis), sixteen medium and three low.",
       "state": {
         "demographics": {
-          "firstName": "Rita",
-          "lastName": "Vasilenko",
+          "givenName": "Rita",
+          "familyName": "Vasilenko",
           "dateOfBirth": "1948-01-22",
           "sex": "female",
           "weight": 110,
@@ -544,8 +544,8 @@
       "description": "The patient chose the published statement for grade 2, \"Short of breath when hurrying on the level or walking up a slight hill\" (Fletcher et al., BMJ 1959;2:257-66). FEV1 42% predicted, FEV1/FVC 55% and severe COPD do not raise the grade: they are flags.",
       "state": {
         "demographics": {
-          "firstName": "Agnes",
-          "lastName": "Lindqvist",
+          "givenName": "Agnes",
+          "familyName": "Lindqvist",
           "dateOfBirth": "1965-09-02",
           "sex": "female",
           "weight": 80,
@@ -679,8 +679,8 @@
       "description": "No MRC statement chosen, so no grade. Three STOP-Bang answers are yes and five are missing: at least 3/8, so at least intermediate risk.",
       "state": {
         "demographics": {
-          "firstName": "Marek",
-          "lastName": "Sobol",
+          "givenName": "Marek",
+          "familyName": "Sobol",
           "dateOfBirth": "1980-05-19",
           "sex": "male",
           "weight": 70,

@@ -69,19 +69,19 @@ still open stay in Phase 15 and are only named here.
 
 ### S3 — Raise coverage
 
-- [ ] **A8** Build `bin/test-engine-coverage` with a baseline per
-  [`spec/test-coverage/`](spec/test-coverage/index.md), and add it to CI.
-- [ ] **A8** Raise the lowest HTML engines: `care-privacy-notice`,
-  `who-surgical-safety-checklist`, `dyslexia-assessment`, `nutrition-assessment`,
-  `otolaryngology-assessment`. Then work up the list to 99%.
-- [ ] **A8** Raise the lowest Svelte engines: `endocrinology-assessment`,
-  `blood-donation-assessment`, `renal-assessment`, `genetic-assessment`,
-  `vaccinations-assessment`. Then work up the list to 99%.
+- [x] **A8** Build `bin/test-engine-coverage` with a baseline per
+  [`spec/test-coverage/`](spec/test-coverage/index.md), and add it to CI. On 2026-12-23
+  the personas run 83.4% of the HTML engines' lines and 86.7% of the Svelte engines'.
+- [ ] **A8** Raise the lowest engines: `renal-assessment`, `otolaryngology-assessment`,
+  `asthma-assessment`, `nutrition-assessment`, `endocrinology-assessment`, and the HTML
+  engine of `care-privacy-notice`. Then work up `etc/engine-coverage-baseline.tsv` to
+  99%. `--missed` lists the lines.
 - [x] **A8** Add the forms missing from `etc/mutation-baseline.tsv`. It has 380 rows;
   the other three forms have no engine.
-- [ ] **A8** Add personas for the 18 forms whose mutation score fell when their engine was
-  corrected (new rules that no persona reaches). Their baseline was lowered on
-  2026-12-23, the one time the ratchet went down: `agile-consulting-scorecard-for-hiring-help`, `ergonomic-assessment`, `pulmonology-assessment`, `cognitive-assessment`, `psychiatry-assessment`, `cardiology-request`, `cardiology-response`, `cage-alcohol-questionnaire`, `international-certificate-of-vaccination-or-prophylaxis`, `medical-information-form-for-air-travel`, `cardiac-stress-test-result`, `genetic-test-result`, `oncology-assessment`, `parkland-formula-for-burns`, `mobility-assessment`, `patient-reported-outcome-measures`, `pediatric-assessment`, `electroencephalogram-test-result`.
+- [x] **A8** Add personas for the 18 forms whose mutation score fell when their engine was
+  corrected. 172 were added on 2026-12-23, and the baseline was recorded again: the 18
+  went from 57.6% to 79.9%. What survives is mostly out of a persona's reach: display
+  text, sort numbers, item numbers and table cells.
 - [ ] **A8** Generate create, update, list and delete request tests for every table in
   every crate. Pilot on `apgar-score` (46.9% of lines today).
 - [x] **A9** Make `bin/test-coverage` find `llvm-profdata` and `llvm-cov` in the rustup
@@ -254,10 +254,9 @@ works. Both still need the fatal-setup fix in P1-06.
   targets, v2.0.0 release notes. CI fully green on 312e3563c6.
 - [x] Maintainer: merge PR #100 (AI_STATEMENT.md §6: no AI merges). Merged 2026-12-17 (23d2d2feeb), with the 2026-12-17 dependency update and the Lily Field and theme changes.
 - [x] Maintainer: merge the release-notes PR (branch `release-v2.0.0`); then tag `v2.0.0` on that merge. Merged as #107 (bdbedbdf0d); `v2.0.0` tagged and released 2026-12-17.
-- [ ] Codeberg push fails: "Forgejo: Cannot find repository:
-  formexamples/form-examples" (2026-12-17; on 2026-12-10 it was the SSH key).
-  Create the repository there or fix `origin`'s Codeberg push URL, then push
-  `main` and the tag `v2.0.0`. GitHub and GitLab have the tag.
+- [x] Replace Codeberg with Codefloe, in the documents and in `origin`'s push URLs
+  (2026-12-23). The Codeberg repository was never found. Codefloe has `main`.
+- [ ] Push the release tags (`v1.0.0`, `v2.0.0`, `v2.1.0`) to Codefloe, which has none.
 - [x] After merge: tag `v2.0.0` on main (`git tag -a v2.0.0`), push the tag,
   create the GitHub release, `make github-pages`. Done 2026-12-17; the site deploy
   succeeded (e2d2fa094f).

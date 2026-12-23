@@ -17,11 +17,11 @@
   <p class="hint">Basic patient identification and contact details.</p>
 
   <div class="field-grid">
-    <Field label="First name" inputId="firstName">
-      <TextInput id="firstName" label="First name" bind:value={d.firstName} />
+    <Field label="Given name" inputId="givenName">
+      <TextInput id="givenName" label="Given name" bind:value={d.givenName} />
     </Field>
-    <Field label="Last name" required inputId="lastName">
-      <TextInput id="lastName" label="Last name" required bind:value={d.lastName} />
+    <Field label="Family name" required inputId="familyName">
+      <TextInput id="familyName" label="Family name" required bind:value={d.familyName} />
     </Field>
   </div>
 

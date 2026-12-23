@@ -33,7 +33,7 @@ const REQUIRED_FIELD_COUNT = 18;
 function countPopulatedRequiredFields(app) {
   let n = 0;
   const d = app.donor;
-  if (d.givenNames) n++;
+  if (d.givenName) n++;
   if (d.familyName) n++;
   if (d.birthDate) n++;
   if (d.postalAddressAsFullText) n++;

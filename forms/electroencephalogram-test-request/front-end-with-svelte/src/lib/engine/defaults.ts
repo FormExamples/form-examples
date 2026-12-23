@@ -19,8 +19,8 @@ export function createDefaultRequest(): EegRequest {
       referralDate: ''
     },
     patient: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: '',
       nhsNumber: '',
       interpreterRequired: false

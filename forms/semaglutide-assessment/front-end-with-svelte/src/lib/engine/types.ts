@@ -11,8 +11,8 @@ export type SelectedFormulation = 'subcutaneous-weekly' | 'oral-daily' | '';
 export type EligibilityStatus = 'Eligible' | 'Conditional' | 'Ineligible' | '';
 
 export interface Demographics {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dob: string;
   sex: Sex;
 }

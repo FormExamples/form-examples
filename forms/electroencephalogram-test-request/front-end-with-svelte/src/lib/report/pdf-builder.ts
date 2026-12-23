@@ -24,7 +24,7 @@ export function buildPdfDocument(data: EegRequest, result: GradingResult): TDocu
           ? '#d97706'
           : '#4b5563';
 
-  const patientName = [data.patient.firstName, data.patient.lastName].filter(Boolean).join(' ');
+  const patientName = [data.patient.givenName, data.patient.familyName].filter(Boolean).join(' ');
 
   return {
     pageSize: 'A4',

@@ -17,8 +17,8 @@ use serial_test::serial;
 async fn can_create_and_read_back_patient() {
     request::<App, _, _>(|request, _ctx| async move {
         let new_patient = serde_json::json!({
-            "surname": "Test surname",
-            "givenNames": "Test givenNames",
+            "familyName": "Test surname",
+            "givenName": "Test givenName",
             "birthDate": "1990-01-01",
             "sex": "male",
             "nationalityAsIso31661Alpha3": "GBR",
@@ -72,8 +72,8 @@ async fn can_create_and_read_back_patient() {
 
         // 3. Round-trip: the fetched record echoes exactly what we sent.
         assert_eq!(fetched["id"].as_str(), Some(id.as_str()));
-        assert_eq!(fetched["surname"], "Test surname");
-        assert_eq!(fetched["givenNames"], "Test givenNames");
+        assert_eq!(fetched["familyName"], "Test surname");
+        assert_eq!(fetched["givenName"], "Test givenName");
         assert_eq!(fetched["birthDate"], "1990-01-01");
         assert_eq!(fetched["sex"], "male");
         assert_eq!(

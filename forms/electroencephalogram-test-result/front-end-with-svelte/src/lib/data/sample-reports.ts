@@ -127,5 +127,53 @@ export const sampleReports: ReportRow[] = [
     followUpUrgency: '',
     reportCompletenessPercent: 80,
     flagCount: 2
+  },
+  {
+    id: 'EEG-2026-0011',
+    patientName: 'Aisha Khan',
+    eegType: 'routine-awake',
+    reportStatus: 'final',
+    reportedDate: '2026-06-24',
+    resultClassification: '',
+    abnormalitySeverity: '',
+    followUpUrgency: '',
+    reportCompletenessPercent: 100,
+    flagCount: 1
+  },
+  {
+    id: 'EEG-2026-0012',
+    patientName: 'Brian O’Connor',
+    eegType: 'routine-awake',
+    reportStatus: 'final',
+    reportedDate: '2026-06-25',
+    resultClassification: 'abnormal',
+    abnormalitySeverity: 'minor',
+    followUpUrgency: 'recommended',
+    reportCompletenessPercent: 80,
+    flagCount: 2
+  },
+  {
+    id: 'EEG-2026-0013',
+    patientName: 'Carmen Diaz',
+    eegType: 'routine-awake',
+    reportStatus: 'final',
+    reportedDate: '2026-06-24',
+    resultClassification: 'abnormal',
+    abnormalitySeverity: 'moderate',
+    followUpUrgency: 'recommended',
+    reportCompletenessPercent: 100,
+    flagCount: 0
+  },
+  {
+    id: 'EEG-2026-0014',
+    patientName: 'David Müller',
+    eegType: 'ambulatory-24h',
+    reportStatus: 'final',
+    reportedDate: '2026-06-30',
+    resultClassification: 'critical',
+    abnormalitySeverity: 'major',
+    followUpUrgency: 'critical-alert',
+    reportCompletenessPercent: 80,
+    flagCount: 3
   }
 ];

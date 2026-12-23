@@ -1,10 +1,11 @@
-<!ELEMENT clinician (id,created_at,updated_at,deleted_at,name,email,phone,postal_address_as_full_text,country_as_iso_3166_1_alpha_2,postcode,role,registration_body,registration_number,united_kingdom_nhs_number)>
+<!ELEMENT clinician (id,created_at,updated_at,deleted_at,given_name,family_name,email,phone,postal_address_as_full_text,country_as_iso_3166_1_alpha_2,postcode,role,registration_body,registration_number,united_kingdom_nhs_number)>
 <!ATTLIST clinician xmlns CDATA #FIXED "https://formexamples.github.io/prescription-request/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
 <!ELEMENT updated_at (#PCDATA)>
 <!ELEMENT deleted_at (#PCDATA)>
-<!ELEMENT name (#PCDATA)>
+<!ELEMENT given_name (#PCDATA)>
+<!ELEMENT family_name (#PCDATA)>
 <!ELEMENT email (#PCDATA)>
 <!ELEMENT phone (#PCDATA)>
 <!ELEMENT postal_address_as_full_text (#PCDATA)>

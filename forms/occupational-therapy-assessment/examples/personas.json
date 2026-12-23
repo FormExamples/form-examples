@@ -12,8 +12,8 @@
       "description": "All 5 performance activities score 7-9 (average 8.2, Good performance) and all 5 satisfaction ratings score 7-9 (average 8.0, also labelled 'Good performance' by the shared category helper). No difficulty is worse than 'some', the home is safe and uncluttered, cognition and coordination are intact, and social support is strong. Ten fired rules (5 performance + 5 satisfaction), no flags.",
       "state": {
         "demographics": {
-          "firstName": "Marion",
-          "lastName": "Whitfield",
+          "givenName": "Marion",
+          "familyName": "Whitfield",
           "dateOfBirth": "1952-04-11",
           "sex": "female"
         },
@@ -213,8 +213,8 @@
       "description": "Performance averages 5.2 (Moderate concerns) and satisfaction averages 4.2 (Significant issues) across stair-climbing, meal preparation, shopping, housework, and community-group attendance. Functional mobility is significantly difficult (uses a stick on stairs), coordination is mildly impaired by a tremor, and pain is moderate in both knees - each independently below the 'unable'/'severe' threshold that would raise a high-priority flag. Ten fired rules, three medium flags (mobility, pain, falls/coordination).",
       "state": {
         "demographics": {
-          "firstName": "Denis",
-          "lastName": "Okoro",
+          "givenName": "Denis",
+          "familyName": "Okoro",
           "dateOfBirth": "1958-09-23",
           "sex": "male"
         },
@@ -433,8 +433,8 @@
       "description": "Performance averages 1.4 and satisfaction averages 1.2 (both Significant issues) across personal hygiene, toileting mobility, food preparation, leaving the house, and seeing friends - the patient is unable to perform self-care, functional mobility, community management, paid work, household management, active recreation, or social participation. Severe cognitive impairment, multiple home hazards, severe/chronic pain, severe lower-extremity weakness and instability, severely impaired coordination, severe vision loss, extreme fatigue, and no social support are all documented. Ten fired rules and thirteen flags: seven high (self-care, mobility, cognition, home safety, social isolation, pain, falls) and six medium (limited social support, coordination/falls, vision, fatigue, community access, unable to work).",
       "state": {
         "demographics": {
-          "firstName": "Harold",
-          "lastName": "Bekker",
+          "givenName": "Harold",
+          "familyName": "Bekker",
           "dateOfBirth": "1946-01-30",
           "sex": "male"
         },
@@ -713,8 +713,8 @@
       "description": "Hand-worked from the published method, ratings summed and divided by the number of problems: performance (3 + 5 + 4) / 3 = 4.0, Significant issues; satisfaction (2 + 6 + 8) / 3 = 5.3, Moderate concerns. Two unused activities are not missing.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": ""
         },
@@ -890,8 +890,8 @@
       "description": "Performance 8 with one activity unrated could still average 9, so it is Incomplete. Satisfaction 3 with one unrated averages at most 6.5, so it is at least moderate concerns.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": ""
         },

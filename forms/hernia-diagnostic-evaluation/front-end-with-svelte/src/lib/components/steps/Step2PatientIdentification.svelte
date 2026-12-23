@@ -12,16 +12,16 @@
 <Fieldset legend="2. Patient Identification">
   <p class="hint">Who is being examined.</p>
 
-  <Field label="First name" inputId="patient-firstName" required>
+  <Field label="Given name" inputId="patient-givenName" required>
     <TextInput
-      id="patient-firstName"
-      label="First name"
-      bind:value={d.patient.firstName}
+      id="patient-givenName"
+      label="Given name"
+      bind:value={d.patient.givenName}
       required
     />
   </Field>
-  <Field label="Last name" inputId="patient-lastName">
-    <TextInput id="patient-lastName" label="Last name" bind:value={d.patient.lastName} />
+  <Field label="Family name" inputId="patient-familyName">
+    <TextInput id="patient-familyName" label="Family name" bind:value={d.patient.familyName} />
   </Field>
   <Field
     label="Date of birth"

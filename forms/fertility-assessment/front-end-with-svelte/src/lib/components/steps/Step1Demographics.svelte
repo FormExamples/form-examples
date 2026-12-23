@@ -20,20 +20,20 @@
   <h3 class="subsection-title">Patient</h3>
 
   <div class="field-grid">
-    <Field label="First Name" required inputId="demographics-patientFirstName">
+    <Field label="Given Name" required inputId="demographics-patientGivenName">
       <TextInput
-        id="demographics-patientFirstName"
-        label="First Name"
+        id="demographics-patientGivenName"
+        label="Given Name"
         required
-        bind:value={d.patientFirstName}
+        bind:value={d.patientGivenName}
       />
     </Field>
-    <Field label="Last Name" required inputId="demographics-patientLastName">
+    <Field label="Family Name" required inputId="demographics-patientFamilyName">
       <TextInput
-        id="demographics-patientLastName"
-        label="Last Name"
+        id="demographics-patientFamilyName"
+        label="Family Name"
         required
-        bind:value={d.patientLastName}
+        bind:value={d.patientFamilyName}
       />
     </Field>
   </div>
@@ -71,18 +71,18 @@
   <h3 class="subsection-title">Partner (if applicable)</h3>
 
   <div class="field-grid">
-    <Field label="Partner First Name" inputId="demographics-partnerFirstName">
+    <Field label="Partner Given Name" inputId="demographics-partnerGivenName">
       <TextInput
-        id="demographics-partnerFirstName"
-        label="Partner First Name"
-        bind:value={d.partnerFirstName}
+        id="demographics-partnerGivenName"
+        label="Partner Given Name"
+        bind:value={d.partnerGivenName}
       />
     </Field>
-    <Field label="Partner Last Name" inputId="demographics-partnerLastName">
+    <Field label="Partner Family Name" inputId="demographics-partnerFamilyName">
       <TextInput
-        id="demographics-partnerLastName"
-        label="Partner Last Name"
-        bind:value={d.partnerLastName}
+        id="demographics-partnerFamilyName"
+        label="Partner Family Name"
+        bind:value={d.partnerFamilyName}
       />
     </Field>
   </div>

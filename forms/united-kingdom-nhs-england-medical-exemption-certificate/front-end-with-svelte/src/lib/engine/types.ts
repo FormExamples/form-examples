@@ -48,8 +48,8 @@ export interface Fp92aApplication {
   completedDate: string;
   // Step 2: patient
   patientTitle: string;
-  patientSurname: string;
-  patientForenames: string;
+  patientFamilyName: string;
+  patientGivenName: string;
   patientBirthDate: string;
   patientSex: string;
   patientNhsNumber: string;

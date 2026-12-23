@@ -94,7 +94,8 @@ async fn a_value_outside_a_check_is_unprocessable() {
     request::<App, _, _>(|request, ctx| async move {
         App::seed(&ctx).await.unwrap();
         let refused = serde_json::json!({
-            "name": "Test Patient",
+            "givenName": "Test",
+            "familyName": "Patient",
             "email": "test.patient@example.com",
             "phone": "+441234567890",
             "postalAddressAsFullText": "10 Downing Street, London",

@@ -39,8 +39,8 @@ const dateStringSchema = z.string();
 // ──────────────────────────────────────────────
 
 export const PatientInformationSchema = z.object({
-  firstName: z.string(),
-  lastName: z.string(),
+  givenName: z.string(),
+  familyName: z.string(),
   dateOfBirth: dateStringSchema,
   sex: SexSchema,
   address: z.string(),

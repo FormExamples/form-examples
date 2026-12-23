@@ -178,6 +178,6 @@ directly, and a reply within a few days is the realistic expectation.
 ## Following along
 
 - **GitHub** — <https://github.com/FormExamples/form-examples> (watch releases)
-- **Codeberg mirror** — <https://codeberg.org/formexamples/form-examples>
+- **Codefloe mirror** — <https://codefloe.com/formexamples/form-examples>
 - **GitLab mirror** — <https://gitlab.com/formexamples/form-examples>
 - **Site** — <https://formexamples.com>

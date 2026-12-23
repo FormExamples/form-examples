@@ -19,8 +19,8 @@ export function createDefaultRequest(): EyeVisionRequest {
       referralDate: ''
     },
     patient: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: '',
       nhsNumber: '',
       interpreterRequired: false

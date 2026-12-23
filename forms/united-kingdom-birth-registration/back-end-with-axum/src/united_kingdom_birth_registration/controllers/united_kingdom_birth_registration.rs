@@ -19,10 +19,10 @@ pub struct Params {
     pub clinician_id: Option<Uuid>,
     /// Child forenames.
     #[validate(length(max = TEXT_MAX))]
-    pub child_forenames: String,
+    pub child_given_name: String,
     /// Child surname.
     #[validate(length(max = TEXT_MAX))]
-    pub child_surname: String,
+    pub child_family_name: String,
     /// Sex.
     pub sex: String,
     /// Date of birth.
@@ -123,7 +123,7 @@ impl Params {
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
             "INSERT INTO united_kingdom_birth_registrations (patient_id, clinician_id, \
-            child_forenames, child_surname, sex, date_of_birth, time_of_birth, \
+            child_given_name, child_family_name, sex, date_of_birth, time_of_birth, \
             place_of_birth_type, place_of_birth, birth_country, multiple_birth, \
             stillbirth, mother_name, mother_maiden_surname, mother_date_of_birth, \
             mother_place_of_birth, mother_occupation, mother_address, \
@@ -141,8 +141,8 @@ impl Params {
         )
         .bind(self.patient_id)
         .bind(self.clinician_id)
-        .bind(&self.child_forenames)
-        .bind(&self.child_surname)
+        .bind(&self.child_given_name)
+        .bind(&self.child_family_name)
         .bind(&self.sex)
         .bind(self.date_of_birth)
         .bind(self.time_of_birth)
@@ -189,7 +189,7 @@ impl Params {
     async fn update(&self, db: &PgPool, id: Uuid) -> sqlx::Result<Option<Model>> {
         sqlx::query_as(
             "UPDATE united_kingdom_birth_registrations SET patient_id = $2, clinician_id \
-            = $3, child_forenames = $4, child_surname = $5, sex = $6, date_of_birth = \
+            = $3, child_given_name = $4, child_family_name = $5, sex = $6, date_of_birth = \
             $7, time_of_birth = $8, place_of_birth_type = $9, place_of_birth = $10, \
             birth_country = $11, multiple_birth = $12, stillbirth = $13, mother_name = \
             $14, mother_maiden_surname = $15, mother_date_of_birth = $16, \
@@ -209,8 +209,8 @@ impl Params {
         .bind(id)
         .bind(self.patient_id)
         .bind(self.clinician_id)
-        .bind(&self.child_forenames)
-        .bind(&self.child_surname)
+        .bind(&self.child_given_name)
+        .bind(&self.child_family_name)
         .bind(&self.sex)
         .bind(self.date_of_birth)
         .bind(self.time_of_birth)

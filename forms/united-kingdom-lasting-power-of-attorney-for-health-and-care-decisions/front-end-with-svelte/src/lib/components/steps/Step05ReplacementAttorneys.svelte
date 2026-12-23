@@ -51,7 +51,7 @@
         </button>
       </header>
       <div class="grid gap-3 sm:grid-cols-2">
-        <FormField label="Given names" required bind:value={r.givenNames} onchange={changed} />
+        <FormField label="Given names" required bind:value={r.givenName} onchange={changed} />
         <FormField label="Family name" required bind:value={r.familyName} onchange={changed} />
         <FormField label="Date of birth" type="date" bind:value={r.birthDate} onchange={changed} />
         <SelectField

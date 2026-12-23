@@ -351,10 +351,10 @@ function personCard(person, opts) {
   const grid = document.createElement('div');
   grid.className = 'field-grid';
   grid.appendChild(textField(person, 'title', { label: 'Title', placeholder: 'Mr / Mrs / Mx / Dr' }));
-  grid.appendChild(textField(person, 'firstNames', { label: 'First names' }));
-  grid.appendChild(textField(person, 'lastName', {
+  grid.appendChild(textField(person, 'givenName', { label: 'First names' }));
+  grid.appendChild(textField(person, 'familyName', {
     label: 'Last name',
-    id: opts.idPrefix ? `${opts.idPrefix}-lastName` : undefined
+    id: opts.idPrefix ? `${opts.idPrefix}-familyName` : undefined
   }));
   grid.appendChild(textField(person, 'otherNames', { label: 'Other names known by' }));
   grid.appendChild(textField(person, 'dateOfBirth', {
@@ -607,8 +607,8 @@ function witnessBlock(sig) {
   wrap.appendChild(subHead('Witness'));
   const grid = document.createElement('div');
   grid.className = 'field-grid';
-  grid.appendChild(textField(sig.witness.person, 'firstNames', { label: 'Witness first names' }));
-  grid.appendChild(textField(sig.witness.person, 'lastName', { label: 'Witness last name' }));
+  grid.appendChild(textField(sig.witness.person, 'givenName', { label: 'Witness first names' }));
+  grid.appendChild(textField(sig.witness.person, 'familyName', { label: 'Witness last name' }));
   wrap.appendChild(grid);
   wrap.appendChild(addressInput(sig.witness.person.address));
   wrap.appendChild(textField(sig.witness, 'witnessedOn', { label: 'Witness date', type: 'date' }));
@@ -802,8 +802,8 @@ function renderStep10() {
   const grid = document.createElement('div');
   grid.className = 'field-grid';
   grid.appendChild(textField(cp.person, 'title', { label: 'Title', placeholder: 'Mr / Mrs / Mx / Dr' }));
-  grid.appendChild(textField(cp.person, 'firstNames', { label: 'First names' }));
-  grid.appendChild(textField(cp.person, 'lastName', { label: 'Last name' }));
+  grid.appendChild(textField(cp.person, 'givenName', { label: 'First names' }));
+  grid.appendChild(textField(cp.person, 'familyName', { label: 'Last name' }));
   grid.appendChild(textField(cp.person, 'dateOfBirth', { label: 'Date of birth', type: 'date' }));
   card.appendChild(grid);
   card.appendChild(addressInput(cp.person.address));
@@ -845,7 +845,7 @@ function renderStep11() {
     const sig = ensureAttorneySignature(a.person.id, 'attorney');
     const row = document.createElement('div');
     row.className = 'list-item';
-    row.innerHTML = `<h3>Attorney #${a.ordinal} — ${esc([a.person.firstNames, a.person.lastName].filter(Boolean).join(' ')) || '(unnamed)'}</h3>`;
+    row.innerHTML = `<h3>Attorney #${a.ordinal} — ${esc([a.person.givenName, a.person.familyName].filter(Boolean).join(' ')) || '(unnamed)'}</h3>`;
     row.appendChild(textField(sig, 'signedOn', { label: 'Date signed', type: 'date' }));
     row.appendChild(witnessBlock(sig));
     card.appendChild(row);
@@ -854,7 +854,7 @@ function renderStep11() {
     const sig = ensureAttorneySignature(r.person.id, 'replacement_attorney');
     const row = document.createElement('div');
     row.className = 'list-item';
-    row.innerHTML = `<h3>Replacement #${r.ordinal} — ${esc([r.person.firstNames, r.person.lastName].filter(Boolean).join(' ')) || '(unnamed)'}</h3>`;
+    row.innerHTML = `<h3>Replacement #${r.ordinal} — ${esc([r.person.givenName, r.person.familyName].filter(Boolean).join(' ')) || '(unnamed)'}</h3>`;
     row.appendChild(textField(sig, 'signedOn', { label: 'Date signed', type: 'date' }));
     row.appendChild(witnessBlock(sig));
     card.appendChild(row);
@@ -891,7 +891,7 @@ function renderStep12() {
       const checked = hasApplicantSig(a.person.id);
       wrap.innerHTML = `
         <input type="checkbox" class="checkbox-input" id="${cid}"${checked ? ' checked' : ''}>
-        <label for="${cid}">Attorney #${a.ordinal} — ${esc([a.person.firstNames, a.person.lastName].filter(Boolean).join(' ')) || '(unnamed)'}</label>
+        <label for="${cid}">Attorney #${a.ordinal} — ${esc([a.person.givenName, a.person.familyName].filter(Boolean).join(' ')) || '(unnamed)'}</label>
       `;
       wrap.querySelector('input').addEventListener('change', (e) => {
         toggleApplicantAttorney(a.person.id, e.currentTarget.checked);
@@ -919,8 +919,8 @@ function renderStep13() {
   if (r.recipientKind === 'other') {
     const grid = document.createElement('div');
     grid.className = 'field-grid';
-    grid.appendChild(textField(r, 'otherFirstNames', { label: 'Recipient first names' }));
-    grid.appendChild(textField(r, 'otherLastName', { label: 'Recipient last name' }));
+    grid.appendChild(textField(r, 'otherGivenName', { label: 'Recipient first names' }));
+    grid.appendChild(textField(r, 'otherFamilyName', { label: 'Recipient last name' }));
     card.appendChild(grid);
     card.appendChild(textField(r, 'companyName', { label: 'Company / firm (optional)' }));
     card.appendChild(textField(r, 'otherAddressLine1', { label: 'Address line 1' }));
@@ -1001,11 +1001,11 @@ function renderStep15() {
   applicantSigs.forEach((sig) => {
     let label;
     if (sig.signatoryPersonId === state.donor.id) {
-      label = `Donor — ${[state.donor.firstNames, state.donor.lastName].filter(Boolean).join(' ')}`.trim();
+      label = `Donor — ${[state.donor.givenName, state.donor.familyName].filter(Boolean).join(' ')}`.trim();
     } else {
       const a = state.attorneys.find((x) => x.person.id === sig.signatoryPersonId);
       label = a
-        ? `Attorney #${a.ordinal} — ${[a.person.firstNames, a.person.lastName].filter(Boolean).join(' ')}`.trim()
+        ? `Attorney #${a.ordinal} — ${[a.person.givenName, a.person.familyName].filter(Boolean).join(' ')}`.trim()
         : 'Applicant';
     }
     const row = document.createElement('div');
@@ -1028,7 +1028,7 @@ const STEP_RENDERERS = [
 // ----------------------------------------------------------------------
 
 const STEP_FIELDS = {
-  1: [(d) => !!d.donor.firstNames, (d) => !!d.donor.lastName, (d) => !!d.donor.dateOfBirth],
+  1: [(d) => !!d.donor.givenName, (d) => !!d.donor.familyName, (d) => !!d.donor.dateOfBirth],
   2: [(d) => d.attorneys.length > 0],
   3: [(d) => !!d.decisionMode],
   4: [],
@@ -1038,7 +1038,7 @@ const STEP_FIELDS = {
   8: [(d) => d.legalRightsAcknowledged === true],
   9: [(d) => d.signatures.some((s) => s.role === 'donor' && s.lp1fSection === 9 && !!s.signedOn)],
   10: [
-    (d) => !!(d.certificateProvider && d.certificateProvider.person.lastName),
+    (d) => !!(d.certificateProvider && d.certificateProvider.person.familyName),
     (d) => !!(d.certificateProvider && d.certificateProvider.knowsDonorAs)
   ],
   11: [(d) =>
@@ -1142,9 +1142,9 @@ function setFieldError(id, message) {
 // produce a meaningful report: a donor name and at least one attorney.
 function validateForm() {
   const errors = [];
-  if (!String(state.donor.firstNames || '').trim() && !String(state.donor.lastName || '').trim()) {
-    errors.push({ id: 'donor-lastName', message: 'Enter the donor’s name (section 1).' });
-    setFieldError('donor-lastName', 'Enter the donor’s name.');
+  if (!String(state.donor.givenName || '').trim() && !String(state.donor.familyName || '').trim()) {
+    errors.push({ id: 'donor-familyName', message: 'Enter the donor’s name (section 1).' });
+    setFieldError('donor-familyName', 'Enter the donor’s name.');
   }
   if (state.attorneys.length === 0) {
     errors.push({ id: 'step-2', message: 'Add at least one attorney (section 2).' });
@@ -1196,7 +1196,7 @@ function renderReport() {
   const { validityBand, compositeRisk, firedRules, additionalFlags, timestamp } = lastResult;
 
   const donorName =
-    [state.donor.title, state.donor.firstNames, state.donor.lastName]
+    [state.donor.title, state.donor.givenName, state.donor.familyName]
       .filter((s) => s && s.length > 0).join(' ').trim() || '(unnamed donor)';
 
   const blockersHtml = firedRules.length === 0
@@ -1210,7 +1210,7 @@ function renderReport() {
   const attorneysHtml = state.attorneys.length === 0
     ? `<p class="muted">No attorneys listed.</p>`
     : `<ul class="summary-list">${state.attorneys.map((a) => {
-        const nm = [a.person.title, a.person.firstNames, a.person.lastName].filter(Boolean).join(' ') || '(unnamed)';
+        const nm = [a.person.title, a.person.givenName, a.person.familyName].filter(Boolean).join(' ') || '(unnamed)';
         const trust = a.person.isTrustCorporation ? ' <span class="tag">trust corporation</span>' : '';
         const dob = a.person.dateOfBirth ? ` — born ${esc(a.person.dateOfBirth)}` : '';
         return `<li><strong>${esc(nm)}</strong>${trust}<span class="muted-inline">${dob}</span></li>`;

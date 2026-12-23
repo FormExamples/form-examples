@@ -81,9 +81,9 @@ export function traineeRoleLabel(role: TraineeRole): string {
 }
 
 /** Format a "Surname, Given" display name from trainee details. */
-export function formatTraineeName(firstName: string, lastName: string): string {
-  const f = firstName.trim();
-  const l = lastName.trim();
+export function formatTraineeName(givenName: string, familyName: string): string {
+  const f = givenName.trim();
+  const l = familyName.trim();
   if (l && f) return `${l}, ${f}`;
   return l || f || '';
 }

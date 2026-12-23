@@ -12,8 +12,8 @@
       "description": "Margaret Hollis, 68, walked in the day after a 20-minute episode of right-hand clumsiness that fully resolved. Symptoms recorded as 'improving', onset 2026-09-02T15:00 (21 hours before the frozen clock) and last known well 20 minutes earlier, both outside the 4.5-hour window. Every NIHSS item examined and scored 0; no vascular risk factors, no anticoagulant or antiplatelet, no allergies. Hand-derived: nihssScore 0, category 'No stroke symptoms', firedRules [], additionalFlags [].",
       "state": {
         "demographics": {
-          "firstName": "Margaret",
-          "lastName": "Hollis",
+          "givenName": "Margaret",
+          "familyName": "Hollis",
           "dateOfBirth": "1958-03-14",
           "sex": "female"
         },
@@ -88,8 +88,8 @@
       "description": "Reference case scored by hand from the published NIHSS item table. Derek Ashworth, 74, brought by ambulance with fluctuating left-sided weakness, witnessed at 07:30, exactly 4.5 hours before the frozen clock (the window includes 4.5). Limb ataxia is 0, as the NIHSS instructions require when there is significant weakness. Items: loc 1, questions 1, commands 0, gaze 1, visual 1, facial 2, left arm 2, right arm 0, left leg 2, right leg 0, ataxia 0, sensory 2, language 1, dysarthria 1, extinction 1 = 15, the top of the moderate band, so no severe-stroke flag.",
       "state": {
         "demographics": {
-          "firstName": "Derek",
-          "lastName": "Ashworth",
+          "givenName": "Derek",
+          "familyName": "Ashworth",
           "dateOfBirth": "1952-07-02",
           "sex": "male"
         },
@@ -278,8 +278,8 @@
       "description": "Patricia Okonkwo-Reid, 81, known AF on apixaban with a previous stroke, sudden collapse at 10:48, last known well 10:45 (1.25 hours before the frozen clock). Items: 2, 2, 2, gaze 2, visual 2, facial 3, arms 3 and 3, legs 3 and 2, ataxia 0, sensory 2, language 3, dysarthria 2, extinction 2 = 33, severe stroke. Three allergies with the anaphylaxis one second, so its flag ID ends in 1. Every flag except antiplatelet use is raised.",
       "state": {
         "demographics": {
-          "firstName": "Patricia",
-          "lastName": "Okonkwo-Reid",
+          "givenName": "Patricia",
+          "familyName": "Okonkwo-Reid",
           "dateOfBirth": "1945-01-22",
           "sex": "female"
         },
@@ -561,8 +561,8 @@
       "description": "Colin Barraclough, 75, found at 11:00 (1 hour before the frozen clock), last known well at 02:00 (10 hours before). The window counts from last known well, so it is not open. NIHSS: facial 2 + left arm 2 + dysarthria 1 = 5, moderate.",
       "state": {
         "demographics": {
-          "firstName": "Colin",
-          "lastName": "Barraclough",
+          "givenName": "Colin",
+          "familyName": "Barraclough",
           "dateOfBirth": "1951-05-09",
           "sex": "male"
         },
@@ -663,8 +663,8 @@
       "description": "Partly answered: items 1a to 6b scored (facial 2 + left arm 4 + left leg 3 = 9), the other seven blank. The total is shown as at least 9 and the category as at least moderate. Last known well is blank, so the window flag asks whether the onset was witnessed.",
       "state": {
         "demographics": {
-          "firstName": "Wendy",
-          "lastName": "Lister",
+          "givenName": "Wendy",
+          "familyName": "Lister",
           "dateOfBirth": "1949-12-01",
           "sex": "female"
         },

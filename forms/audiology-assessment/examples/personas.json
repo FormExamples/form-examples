@@ -12,8 +12,8 @@
       "description": "Pure-tone averages 15/20 dB HL — both ears within 25 dB: normal hearing.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female"
         },
@@ -120,8 +120,8 @@
       "description": "Pure-tone averages 50/45 dB HL in the 41-60 dB range: moderate hearing loss.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "male"
         },
@@ -248,8 +248,8 @@
       "description": "Pure-tone averages 72/78 dB HL in the 61-80 dB range: severe hearing loss.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "male"
         },
@@ -369,8 +369,8 @@
       "description": "Right-ear average missing, left ear moderate: the grade is at least moderate and the missing ear is flagged.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "male"
         },
@@ -497,8 +497,8 @@
       "description": "Right-ear average missing, left ear normal: the grade is withheld.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female"
         },

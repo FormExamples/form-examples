@@ -27,8 +27,8 @@ export function createDefaultRequest(): BloodTestRequest {
       referralDate: ''
     },
     patient: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: '',
       nhsNumber: ''
     },

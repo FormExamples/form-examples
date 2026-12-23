@@ -37,8 +37,8 @@ export type PostOpDestination = 'ward' | 'hdu' | 'icu' | '';
 export type RiskLevel = 'low' | 'medium' | 'high' | 'critical' | '';
 
 export interface Demographics {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   sex: Sex;
   nhsNumber: string;

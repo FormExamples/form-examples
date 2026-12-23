@@ -5,7 +5,8 @@ CREATE TABLE advance_statement_about_care.assessment (
     deleted_at TIMESTAMPTZ DEFAULT NULL,
     patient_id UUID NOT NULL REFERENCES advance_statement_about_care.patient(id) ON DELETE CASCADE,
     status VARCHAR(20) NOT NULL DEFAULT 'draft' CHECK (status IN ('draft', 'submitted', 'reviewed', 'urgent')),
-    full_name VARCHAR(255) NOT NULL DEFAULT '',
+    given_name VARCHAR(255) NOT NULL DEFAULT '',
+    family_name VARCHAR(255) NOT NULL DEFAULT '',
     address TEXT NOT NULL DEFAULT '',
     postcode VARCHAR(20) NOT NULL DEFAULT '',
     date_of_birth DATE,
@@ -91,8 +92,10 @@ COMMENT ON COLUMN advance_statement_about_care.assessment.patient_id IS
     'Foreign key to the patient table.';
 COMMENT ON COLUMN advance_statement_about_care.assessment.status IS
     'Lifecycle status of this row.';
-COMMENT ON COLUMN advance_statement_about_care.assessment.full_name IS
-    'Full name.';
+COMMENT ON COLUMN advance_statement_about_care.assessment.given_name IS
+    'Given name or names. Blank if not recorded, or if the person has only one name.';
+COMMENT ON COLUMN advance_statement_about_care.assessment.family_name IS
+    'Family name, or the whole name if the person has only one name.';
 COMMENT ON COLUMN advance_statement_about_care.assessment.address IS
     'Address.';
 COMMENT ON COLUMN advance_statement_about_care.assessment.postcode IS

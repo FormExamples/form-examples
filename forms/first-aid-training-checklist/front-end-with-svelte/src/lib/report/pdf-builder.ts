@@ -12,7 +12,7 @@ export function buildPdfDocument(
   result: GradingResult
 ): TDocumentDefinitions {
   const t = data.traineeDetails;
-  const name = formatTraineeName(t.firstName, t.lastName) || 'Unnamed trainee';
+  const name = formatTraineeName(t.givenName, t.familyName) || 'Unnamed trainee';
 
   return {
     pageSize: 'A4',

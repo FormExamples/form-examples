@@ -24,8 +24,8 @@
     <Field label="Family name" required inputId="patient-familyName">
       <TextInput id="patient-familyName" label="Family name" required bind:value={d.familyName} />
     </Field>
-    <Field label="Given names" inputId="patient-givenNames">
-      <TextInput id="patient-givenNames" label="Given names" bind:value={d.givenNames} />
+    <Field label="Given names" inputId="patient-givenName">
+      <TextInput id="patient-givenName" label="Given names" bind:value={d.givenName} />
     </Field>
   </div>
 

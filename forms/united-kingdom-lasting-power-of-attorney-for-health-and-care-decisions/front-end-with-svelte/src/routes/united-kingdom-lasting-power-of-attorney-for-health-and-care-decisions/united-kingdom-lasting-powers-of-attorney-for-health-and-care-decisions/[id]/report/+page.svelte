@@ -130,7 +130,7 @@
       <h2 class="mb-2 text-lg font-bold text-base-content">Donor (s.1)</h2>
       <p class="text-base-content">
         {app.donor.title}
-        {app.donor.givenNames}
+        {app.donor.givenName}
         {app.donor.familyName}
       </p>
       <p class="text-xs text-base-content/60">
@@ -142,7 +142,7 @@
       <h2 class="mb-2 text-lg font-bold text-base-content">Certificate provider (s.10)</h2>
       {#if app.certificateProvider}
         <p class="text-base-content">
-          {app.certificateProvider.givenNames}
+          {app.certificateProvider.givenName}
           {app.certificateProvider.familyName}
         </p>
         <p class="text-xs text-base-content/60">
@@ -166,7 +166,7 @@
       <ol class="list-decimal pl-5 text-sm text-base-content">
         {#each app.attorneys as a, i (i)}
           <li>
-            {a.givenNames}
+            {a.givenName}
             {a.familyName} · DOB {a.birthDate || '—'} · {a.relationshipToDonor || '—'}
           </li>
         {/each}

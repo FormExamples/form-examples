@@ -81,8 +81,8 @@ export interface Clinician {
 
 /** Patient identification (step 2). */
 export interface Patient {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   nhsNumber: string;
 }

@@ -7,8 +7,8 @@ import {
   compositeRiskLabel
 } from '#lib/validator/labels.js';
 
-function fullName(p: { title: string; firstNames: string; lastName: string }): string {
-  return [p.title, p.firstNames, p.lastName]
+function fullName(p: { title: string; givenName: string; familyName: string }): string {
+  return [p.title, p.givenName, p.familyName]
     .filter((s) => s && s.length > 0)
     .join(' ')
     .trim();

@@ -23,8 +23,8 @@ function routineDyspepsiaRequest(): EndoscopyRequest {
   r.clinician.requesterContact = 'sarah.owen@nhs.net · 01865 000000';
   r.clinician.siteName = 'Headington Medical Practice';
   r.clinician.referralDate = '2026-06-10';
-  r.patient.firstName = 'Margaret';
-  r.patient.lastName = 'Hughes';
+  r.patient.givenName = 'Margaret';
+  r.patient.familyName = 'Hughes';
   r.patient.nhsNumber = '485 777 3456';
   r.patient.dateOfBirth = '1968-03-14';
   r.patient.bodyMassIndex = 27;
@@ -55,8 +55,8 @@ function twoWeekWaitColonoscopyRequest(): EndoscopyRequest {
   r.clinician.requesterContact = 'james.carter@nhs.net · 0121 000000';
   r.clinician.siteName = 'Selly Oak Surgery';
   r.clinician.referralDate = '2026-06-12';
-  r.patient.firstName = 'Derek';
-  r.patient.lastName = 'Mensah';
+  r.patient.givenName = 'Derek';
+  r.patient.familyName = 'Mensah';
   r.patient.nhsNumber = '402 118 9921';
   r.patient.dateOfBirth = '1957-11-02';
   r.patient.bodyMassIndex = 29;
@@ -97,8 +97,8 @@ function emergencyBleedRequest(): EndoscopyRequest {
   r.clinician.requesterContact = 'GI bleed bleep 1234';
   r.clinician.siteName = 'City General — AMU';
   r.clinician.referralDate = '2026-06-13';
-  r.patient.firstName = 'Anthony';
-  r.patient.lastName = 'Brooks';
+  r.patient.givenName = 'Anthony';
+  r.patient.familyName = 'Brooks';
   r.patient.nhsNumber = '309 552 0148';
   r.patient.dateOfBirth = '1951-07-21';
   r.patient.bodyMassIndex = 24;
@@ -136,8 +136,8 @@ function highRiskErcpRequest(): EndoscopyRequest {
   r.clinician.requesterContact = 'aisha.khan@nhs.net';
   r.clinician.siteName = 'Regional HPB Unit';
   r.clinician.referralDate = '2026-06-14';
-  r.patient.firstName = 'Eleanor';
-  r.patient.lastName = 'Whitfield';
+  r.patient.givenName = 'Eleanor';
+  r.patient.familyName = 'Whitfield';
   r.patient.nhsNumber = '601 223 7788';
   r.patient.dateOfBirth = '1949-02-08';
   r.patient.bodyMassIndex = 31;

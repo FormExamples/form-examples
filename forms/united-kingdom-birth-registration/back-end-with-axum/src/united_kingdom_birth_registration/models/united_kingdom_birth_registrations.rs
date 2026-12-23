@@ -22,9 +22,9 @@ pub struct Model {
     /// Clinician id.
     pub clinician_id: Option<Uuid>,
     /// Child forenames.
-    pub child_forenames: String,
+    pub child_given_name: String,
     /// Child surname.
-    pub child_surname: String,
+    pub child_family_name: String,
     /// Sex.
     pub sex: String,
     /// Date of birth.

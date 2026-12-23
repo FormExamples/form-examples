@@ -26,7 +26,7 @@ export function buildPdfDocument(data: EcgRequest, result: GradingResult): TDocu
           ? '#d97706'
           : '#4b5563';
 
-  const patientName = `${data.patient.firstName} ${data.patient.lastName}`.trim();
+  const patientName = `${data.patient.givenName} ${data.patient.familyName}`.trim();
 
   return {
     pageSize: 'A4',

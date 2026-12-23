@@ -18,8 +18,8 @@ function createRoutineRequest(): EegRequest {
     referralDate: '2026-06-10'
   };
   r.patient = {
-    firstName: 'Margaret',
-    lastName: 'Hughes',
+    givenName: 'Margaret',
+    familyName: 'Hughes',
     dateOfBirth: '1958-03-14',
     nhsNumber: '485 777 3456',
     interpreterRequired: false
@@ -49,8 +49,8 @@ function createRoutineRequest(): EegRequest {
 /** A recent first-seizure request escalated via the first-seizure pathway. */
 function createFirstSeizureRequest(): EegRequest {
   const r = createRoutineRequest();
-  r.patient.firstName = 'Derek';
-  r.patient.lastName = 'Mensah';
+  r.patient.givenName = 'Derek';
+  r.patient.familyName = 'Mensah';
   r.request.primaryIndication = 'first-seizure';
   r.request.clinicalQuestion = 'First unprovoked seizure — assess interictal discharges.';
   r.context.firstSeizure = true;
@@ -62,8 +62,8 @@ function createFirstSeizureRequest(): EegRequest {
 /** An emergency request: suspected status epilepticus. */
 function createStatusEpilepticusRequest(): EegRequest {
   const r = createRoutineRequest();
-  r.patient.firstName = 'Anthony';
-  r.patient.lastName = 'Brooks';
+  r.patient.givenName = 'Anthony';
+  r.patient.familyName = 'Brooks';
   r.request.primaryIndication = 'status-epilepticus';
   r.request.clinicalQuestion = 'Reduced consciousness after convulsions — assess for NCSE.';
   r.redFlags.suspectedStatusEpilepticus = true;

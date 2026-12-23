@@ -35,8 +35,8 @@ function complete(): AssessmentData {
   const d = createDefaultAssessment();
   d.patientInformation = {
     ...d.patientInformation,
-    firstName: 'John',
-    lastName: 'Smith',
+    givenName: 'John',
+    familyName: 'Smith',
     dateOfBirth: '1968-04-12',
     sex: 'male',
     address: '12 Elm Street, London, E1 6AN',
@@ -93,8 +93,8 @@ function nearlyComplete(): AssessmentData {
   const d = createDefaultAssessment();
   d.patientInformation = {
     ...d.patientInformation,
-    firstName: 'Priya',
-    lastName: 'Patel',
+    givenName: 'Priya',
+    familyName: 'Patel',
     dateOfBirth: '1959-09-30',
     sex: 'female',
     address: '4 Maple Court, Reading, RG1 2AB',
@@ -151,8 +151,8 @@ function partiallyComplete(): AssessmentData {
   const d = createDefaultAssessment();
   d.patientInformation = {
     ...d.patientInformation,
-    firstName: 'Margaret',
-    lastName: 'Jones',
+    givenName: 'Margaret',
+    familyName: 'Jones',
     dateOfBirth: '1948-01-22',
     sex: 'female',
     nhsNumber: '384 615 7230'
@@ -189,8 +189,8 @@ function incomplete(): AssessmentData {
   const d = createDefaultAssessment();
   d.patientInformation = {
     ...d.patientInformation,
-    firstName: 'David',
-    lastName: 'Williams',
+    givenName: 'David',
+    familyName: 'Williams',
     dateOfBirth: '1955-11-03',
     sex: 'male'
   };

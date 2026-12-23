@@ -13,9 +13,9 @@ pub struct Params {
     #[validate(length(max = TEXT_MAX))]
     pub title: String,
     #[validate(length(max = TEXT_MAX))]
-    pub first_names: String,
+    pub given_name: String,
     #[validate(length(max = TEXT_MAX))]
-    pub last_name: String,
+    pub family_name: String,
     #[validate(length(max = TEXT_MAX))]
     pub other_names: String,
     #[validate(custom(function = "plausible_date"))]
@@ -36,14 +36,14 @@ impl Params {
     /// Insert a row.
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
-            "INSERT INTO people (title, first_names, last_name, other_names, \
+            "INSERT INTO people (title, given_name, family_name, other_names, \
             date_of_birth, email, phone, address_id, is_trust_corporation, \
             trust_corporation_number, is_bankrupt, has_debt_relief_order) VALUES ($1, \
             $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12) RETURNING *",
         )
         .bind(&self.title)
-        .bind(&self.first_names)
-        .bind(&self.last_name)
+        .bind(&self.given_name)
+        .bind(&self.family_name)
         .bind(&self.other_names)
         .bind(self.date_of_birth)
         .bind(&self.email)
@@ -60,7 +60,7 @@ impl Params {
     /// Update the row with this id, if there is one.
     async fn update(&self, db: &PgPool, id: Uuid) -> sqlx::Result<Option<Model>> {
         sqlx::query_as(
-            "UPDATE people SET title = $2, first_names = $3, last_name = $4, other_names \
+            "UPDATE people SET title = $2, given_name = $3, family_name = $4, other_names \
             = $5, date_of_birth = $6, email = $7, phone = $8, address_id = $9, \
             is_trust_corporation = $10, trust_corporation_number = $11, is_bankrupt = \
             $12, has_debt_relief_order = $13, updated_at = now() WHERE id = $1 AND \
@@ -68,8 +68,8 @@ impl Params {
         )
         .bind(id)
         .bind(&self.title)
-        .bind(&self.first_names)
-        .bind(&self.last_name)
+        .bind(&self.given_name)
+        .bind(&self.family_name)
         .bind(&self.other_names)
         .bind(self.date_of_birth)
         .bind(&self.email)

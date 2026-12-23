@@ -10,7 +10,7 @@ export function createDefaultRequest(): HsctTypingRequest {
   return {
     subject: {
       familyName: '',
-      givenNames: '',
+      givenName: '',
       previousName: '',
       birthDate: '',
       sex: '',
@@ -37,7 +37,7 @@ export function createDefaultRequest(): HsctTypingRequest {
     },
     recipient: {
       recipientFamilyName: '',
-      recipientGivenNames: '',
+      recipientGivenName: '',
       recipientMedicalRecordNumber: '',
       recipientBirthDate: '',
       relationshipToRecipient: ''

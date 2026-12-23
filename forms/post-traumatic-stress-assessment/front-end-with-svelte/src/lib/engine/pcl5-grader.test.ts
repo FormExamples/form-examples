@@ -7,8 +7,8 @@ function makeAssessment(overrides: Partial<AssessmentData> = {}): AssessmentData
   const zero = (): PclItemScore => 0;
   return {
     demographics: {
-      firstName: 'Test',
-      lastName: 'Patient',
+      givenName: 'Test',
+      familyName: 'Patient',
       dateOfBirth: '1990-01-01',
       sex: 'other'
     },

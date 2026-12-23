@@ -13,8 +13,8 @@ export type MmrcGrade = '0' | '1' | '2' | '3' | '4' | '';
 export type SputumFrequency = 'none' | 'occasional' | 'daily' | 'copious' | '';
 
 export interface Demographics {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   sex: Sex;
   weight: number | null;

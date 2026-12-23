@@ -28,8 +28,8 @@ export interface DashboardRow {
 function normalAcuity(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
-    firstName: 'John',
-    lastName: 'Smith',
+    givenName: 'John',
+    familyName: 'Smith',
     dateOfBirth: '1972-04-12',
     sex: 'male'
   };
@@ -82,8 +82,8 @@ function normalAcuity(): AssessmentData {
 function mildImpairment(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
-    firstName: 'Priya',
-    lastName: 'Patel',
+    givenName: 'Priya',
+    familyName: 'Patel',
     dateOfBirth: '1959-09-30',
     sex: 'female'
   };
@@ -118,8 +118,8 @@ function mildImpairment(): AssessmentData {
 function moderateImpairment(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
-    firstName: 'Margaret',
-    lastName: 'Jones',
+    givenName: 'Margaret',
+    familyName: 'Jones',
     dateOfBirth: '1951-01-22',
     sex: 'female'
   };
@@ -165,8 +165,8 @@ function moderateImpairment(): AssessmentData {
 function severeImpairment(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
-    firstName: 'David',
-    lastName: 'Williams',
+    givenName: 'David',
+    familyName: 'Williams',
     dateOfBirth: '1948-11-03',
     sex: 'male'
   };

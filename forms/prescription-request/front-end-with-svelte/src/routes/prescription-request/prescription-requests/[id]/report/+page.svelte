@@ -27,7 +27,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `prescription-request-${data.patientInformation.lastName || id}.pdf`;
+        a.download = `prescription-request-${data.patientInformation.familyName || id}.pdf`;
         a.click();
         URL.revokeObjectURL(url);
       } else {
@@ -135,8 +135,8 @@
       <div class="grid grid-cols-1 gap-4 text-sm sm:grid-cols-2">
         <div>
           <span class="font-medium text-base-content/70">Patient:</span>
-          {data.patientInformation.firstName}
-          {data.patientInformation.lastName}
+          {data.patientInformation.givenName}
+          {data.patientInformation.familyName}
         </div>
         <div>
           <span class="font-medium text-base-content/70">NHS Number:</span>
@@ -144,8 +144,8 @@
         </div>
         <div>
           <span class="font-medium text-base-content/70">Clinician:</span>
-          {data.clinicianInformation.firstName}
-          {data.clinicianInformation.lastName}
+          {data.clinicianInformation.givenName}
+          {data.clinicianInformation.familyName}
         </div>
         <div>
           <span class="font-medium text-base-content/70">NHS Employee No.:</span>

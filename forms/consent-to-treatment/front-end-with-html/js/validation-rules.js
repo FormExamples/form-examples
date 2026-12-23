@@ -9,8 +9,8 @@
   /** @type {{ id: string, section: string, field: string, message: string }[]} */
   const validationRules = [
     // Patient Information
-    { id: 'REQ-PI-001', section: 'patientInformation', field: 'firstName', message: 'Patient first name is required' },
-    { id: 'REQ-PI-002', section: 'patientInformation', field: 'lastName', message: 'Patient last name is required' },
+    { id: 'REQ-PI-001', section: 'patientInformation', field: 'givenName', message: 'Patient given name is required' },
+    { id: 'REQ-PI-002', section: 'patientInformation', field: 'familyName', message: 'Patient family name is required' },
     { id: 'REQ-PI-003', section: 'patientInformation', field: 'dob', message: 'Date of birth is required' },
     { id: 'REQ-PI-004', section: 'patientInformation', field: 'sex', message: 'Sex is required' },
     { id: 'REQ-PI-005', section: 'patientInformation', field: 'nhsNumber', message: 'NHS number is required' },

@@ -65,7 +65,7 @@
     return list;
   }
 
-  const patientName = $derived(`${data.patient.firstName} ${data.patient.lastName}`.trim());
+  const patientName = $derived(`${data.patient.givenName} ${data.patient.familyName}`.trim());
 </script>
 
 {#if result}

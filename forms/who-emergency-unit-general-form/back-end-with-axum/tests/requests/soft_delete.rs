@@ -8,8 +8,8 @@ use who_emergency_unit_general_form::app::App;
 async fn delete_hides_the_row_and_keeps_it() {
     request::<App, _, _>(|request, ctx| async move {
         let row0: Uuid = sqlx::query_scalar(
-            "INSERT INTO patients (name, birth_date) VALUES ('', '2026-01-01') RETURNING \
-            id",
+            "INSERT INTO patients (given_name, family_name, birth_date) VALUES ('', '', \
+            '2026-01-01') RETURNING id",
         )
         .fetch_one(&ctx.db)
         .await

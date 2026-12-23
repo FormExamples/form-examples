@@ -23,8 +23,8 @@ function routineRequest(): HearingRequest {
   d.clinician.requesterContact = 'sarah.owen@nhs.net · 01865 000000';
   d.clinician.siteName = 'Headington Medical Practice';
   d.clinician.referralDate = '2026-06-10';
-  d.patient.firstName = 'Margaret';
-  d.patient.lastName = 'Hughes';
+  d.patient.givenName = 'Margaret';
+  d.patient.familyName = 'Hughes';
   d.patient.dateOfBirth = '1958-03-14';
   d.patient.nhsNumber = '485 777 3456';
   d.request.testType = 'pure-tone-audiometry';
@@ -55,8 +55,8 @@ function emergencySuddenRequest(): HearingRequest {
   d.clinician.requesterContact = 'ED bleep 1234';
   d.clinician.siteName = 'City General ED';
   d.clinician.referralDate = '2026-06-13';
-  d.patient.firstName = 'Anthony';
-  d.patient.lastName = 'Brooks';
+  d.patient.givenName = 'Anthony';
+  d.patient.familyName = 'Brooks';
   d.patient.dateOfBirth = '1965-07-21';
   d.patient.nhsNumber = '309 552 0148';
   d.request.testType = 'pure-tone-audiometry';
@@ -88,8 +88,8 @@ function urgentUnilateralRequest(): HearingRequest {
   d.clinician.requesterContact = 'james.carter@nhs.net · 0121 000000';
   d.clinician.siteName = 'Selly Oak ENT Clinic';
   d.clinician.referralDate = '2026-06-12';
-  d.patient.firstName = 'Derek';
-  d.patient.lastName = 'Mensah';
+  d.patient.givenName = 'Derek';
+  d.patient.familyName = 'Mensah';
   d.patient.dateOfBirth = '1971-11-02';
   d.patient.nhsNumber = '402 118 9921';
   d.request.testType = 'auditory-brainstem-response';
@@ -121,8 +121,8 @@ function queryReferrerRequest(): HearingRequest {
   d.clinician.requesterContact = 'helen.shah@nhs.net';
   d.clinician.siteName = 'Riverside Surgery';
   d.clinician.referralDate = '2026-06-14';
-  d.patient.firstName = 'Iris';
-  d.patient.lastName = 'Bennett';
+  d.patient.givenName = 'Iris';
+  d.patient.familyName = 'Bennett';
   d.patient.dateOfBirth = '1980-02-09';
   d.patient.nhsNumber = '500 221 7788';
   d.request.testType = 'newborn-hearing-screen';

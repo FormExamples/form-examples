@@ -14,17 +14,17 @@
     Who was born, when and where. A birth in England or Wales must be registered within 42 days.
   </p>
 
-  <Field label="Child's forename(s)" inputId="child-childForenames">
+  <Field label="Child's forename(s)" inputId="child-childGivenName">
     <TextInput
-      id="child-childForenames"
+      id="child-childGivenName"
       label="Child's forename(s)"
       placeholder="First and middle names"
-      bind:value={c.childForenames}
+      bind:value={c.childGivenName}
     />
   </Field>
 
-  <Field label="Child's surname" inputId="child-childSurname">
-    <TextInput id="child-childSurname" label="Child's surname" bind:value={c.childSurname} />
+  <Field label="Child's surname" inputId="child-childFamilyName">
+    <TextInput id="child-childFamilyName" label="Child's surname" bind:value={c.childFamilyName} />
   </Field>
 
   <Field label="Sex" inputId="child-sex">

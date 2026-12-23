@@ -18,8 +18,8 @@ export interface EmergencyContact {
 }
 
 export interface PatientIdentification {
-  patientLastName: string;
-  patientFirstName: string;
+  patientFamilyName: string;
+  patientGivenName: string;
   dateOfBirth: string;
   sex: Sex;
   patientContactInformation: string;

@@ -107,8 +107,8 @@ export interface ClinicianSection {
 
 /** Patient demographics. */
 export interface PatientSection {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   nhsNumber: string;
   bodyMassIndex: number | null;

@@ -13,7 +13,7 @@ import { SNOT22_ITEMS } from './types';
  */
 function createDefaultAssessment(): AssessmentData {
   return {
-    demographics: { firstName: '', lastName: '', dateOfBirth: '', sex: '', occupation: '' },
+    demographics: { givenName: '', familyName: '', dateOfBirth: '', sex: '', occupation: '' },
     presentingComplaint: {
       earSymptoms: '',
       noseSymptoms: '',

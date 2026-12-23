@@ -51,8 +51,8 @@ function address(line1: string, line3: string, postcode: string): Address {
 function person(
   id: string,
   title: string,
-  firstNames: string,
-  lastName: string,
+  givenName: string,
+  familyName: string,
   dateOfBirth: string,
   addr: Address,
   email = ''
@@ -61,8 +61,8 @@ function person(
     ...createEmptyPerson(),
     id,
     title,
-    firstNames,
-    lastName,
+    givenName,
+    familyName,
     dateOfBirth,
     email,
     address: addr
@@ -483,7 +483,7 @@ export function findSampleLpa(id: string): Lpa | undefined {
 }
 
 function donorName(d: Lpa): string {
-  const name = [d.donor.title, d.donor.firstNames, d.donor.lastName]
+  const name = [d.donor.title, d.donor.givenName, d.donor.familyName]
     .filter((s) => s && s.length > 0)
     .join(' ')
     .trim();

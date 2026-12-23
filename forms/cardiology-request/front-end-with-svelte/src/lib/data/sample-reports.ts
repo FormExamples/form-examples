@@ -28,8 +28,8 @@ function routineReferral(): CardiologyRequest {
   });
   Object.assign(d.patient, {
     nhsNumber: '485 777 3456',
-    firstName: 'Margaret',
-    lastName: 'Hughes',
+    givenName: 'Margaret',
+    familyName: 'Hughes',
     dateOfBirth: '1958-03-14'
   });
   Object.assign(d.request, {
@@ -71,8 +71,8 @@ function urgentHeartFailureReferral(): CardiologyRequest {
   });
   Object.assign(d.patient, {
     nhsNumber: '402 118 9921',
-    firstName: 'Derek',
-    lastName: 'Mensah',
+    givenName: 'Derek',
+    familyName: 'Mensah',
     dateOfBirth: '1949-11-02'
   });
   Object.assign(d.request, {
@@ -118,8 +118,8 @@ function emergencyAcsReferral(): CardiologyRequest {
   });
   Object.assign(d.patient, {
     nhsNumber: '309 552 0148',
-    firstName: 'Anthony',
-    lastName: 'Brooks',
+    givenName: 'Anthony',
+    familyName: 'Brooks',
     dateOfBirth: '1965-07-21'
   });
   Object.assign(d.request, {

@@ -83,7 +83,7 @@ const TEST_DEFINITIONS = [
 
 const PERSON_FIELDS = {
   familyName: '',
-  givenNames: '',
+  givenName: '',
   previousName: '',
   birthDate: '',
   sex: '',

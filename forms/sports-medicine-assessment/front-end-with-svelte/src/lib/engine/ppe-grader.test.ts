@@ -12,8 +12,8 @@ import type { AssessmentData } from './types';
 function createDefaultAssessment(): AssessmentData {
   return {
     demographics: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: '',
       sex: '',
       weight: null,
@@ -126,8 +126,8 @@ function healthyAthlete(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Alex',
-    lastName: 'Carter',
+    givenName: 'Alex',
+    familyName: 'Carter',
     dateOfBirth: '2002-03-14',
     sex: 'male',
     weight: 75,

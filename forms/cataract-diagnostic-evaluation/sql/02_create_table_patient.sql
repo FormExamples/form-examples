@@ -6,7 +6,8 @@ CREATE TABLE cataract_diagnostic_evaluation.patient (
     updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     deleted_at TIMESTAMPTZ DEFAULT NULL,
 
-    name VARCHAR(255) NOT NULL,
+    given_name VARCHAR(255) NOT NULL DEFAULT '',
+    family_name VARCHAR(255) NOT NULL,
     birth_date DATE,
     sex VARCHAR(20) NOT NULL DEFAULT '' CHECK (sex IN ('female', 'male', 'intersex', 'prefer-not-to-say', '')),
     email TEXT,
@@ -32,8 +33,10 @@ COMMENT ON COLUMN cataract_diagnostic_evaluation.patient.updated_at IS
     'Timestamp when the record was updated most-recently.';
 COMMENT ON COLUMN cataract_diagnostic_evaluation.patient.deleted_at IS
     'Timestamp when the record was deleted a.k.a. soft-removed.';
-COMMENT ON COLUMN cataract_diagnostic_evaluation.patient.name IS
-    'Name.';
+COMMENT ON COLUMN cataract_diagnostic_evaluation.patient.given_name IS
+    'Given name or names. Blank if not recorded, or if the person has only one name.';
+COMMENT ON COLUMN cataract_diagnostic_evaluation.patient.family_name IS
+    'Family name, or the whole name if the person has only one name.';
 COMMENT ON COLUMN cataract_diagnostic_evaluation.patient.birth_date IS
     'Birth date, such as for calculating age and for the paediatric safety flag.';
 COMMENT ON COLUMN cataract_diagnostic_evaluation.patient.sex IS
@@ -54,5 +57,5 @@ COMMENT ON COLUMN cataract_diagnostic_evaluation.patient.united_kingdom_nhs_numb
 CREATE INDEX patient_index_gto
     ON cataract_diagnostic_evaluation.patient
     USING GIN ((
-        name
+        given_name || ' ' || family_name
     ) gin_trgm_ops);

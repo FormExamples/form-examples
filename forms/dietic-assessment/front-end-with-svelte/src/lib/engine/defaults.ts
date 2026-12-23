@@ -29,8 +29,8 @@ export function createDefaultAssessment(): DieticAssessment {
       interpreterLanguage: ''
     },
     patient: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       birthDate: '',
       sex: '',
       nhsNumber: '',

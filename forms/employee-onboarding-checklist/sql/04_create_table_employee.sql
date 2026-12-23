@@ -3,8 +3,8 @@ CREATE TABLE employee_onboarding_checklist.employee (
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     deleted_at TIMESTAMPTZ DEFAULT NULL,
-    first_name VARCHAR(255) NOT NULL,
-    last_name VARCHAR(255) NOT NULL,
+    given_name VARCHAR(255) NOT NULL,
+    family_name VARCHAR(255) NOT NULL,
     date_of_birth DATE NOT NULL,
     nhs_number VARCHAR(20) UNIQUE,
     email VARCHAR(255) NOT NULL DEFAULT '',
@@ -21,9 +21,9 @@ CREATE TRIGGER trigger_employee_updated_at
 
 COMMENT ON TABLE employee_onboarding_checklist.employee IS
     'Employee demographic information for healthcare staff onboarding.';
-COMMENT ON COLUMN employee_onboarding_checklist.employee.first_name IS
+COMMENT ON COLUMN employee_onboarding_checklist.employee.given_name IS
     'Employee given name.';
-COMMENT ON COLUMN employee_onboarding_checklist.employee.last_name IS
+COMMENT ON COLUMN employee_onboarding_checklist.employee.family_name IS
     'Employee family name.';
 COMMENT ON COLUMN employee_onboarding_checklist.employee.date_of_birth IS
     'Employee date of birth.';

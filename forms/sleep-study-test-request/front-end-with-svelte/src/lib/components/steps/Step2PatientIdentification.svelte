@@ -16,12 +16,12 @@
 <Fieldset legend="2. Patient Identification">
   <p class="hint">Patient demographics, NHS number, anthropometry, and access needs.</p>
 
-  <Field label="First name" inputId="firstName" required>
-    <TextInput id="firstName" label="First name" bind:value={p.firstName} required />
+  <Field label="Given name" inputId="givenName" required>
+    <TextInput id="givenName" label="Given name" bind:value={p.givenName} required />
   </Field>
 
-  <Field label="Last name" inputId="lastName" required>
-    <TextInput id="lastName" label="Last name" bind:value={p.lastName} required />
+  <Field label="Family name" inputId="familyName" required>
+    <TextInput id="familyName" label="Family name" bind:value={p.familyName} required />
   </Field>
 
   <Field label="Date of birth" inputId="dateOfBirth">

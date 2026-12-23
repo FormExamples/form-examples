@@ -718,8 +718,8 @@ function renderStep1() {
 
   const grid = document.createElement('div');
   grid.className = 'two-col';
-  grid.appendChild(textInput({ label: 'First Name', section: 'patientDetails', field: 'firstName', required: true }));
-  grid.appendChild(textInput({ label: 'Last Name', section: 'patientDetails', field: 'lastName', required: true }));
+  grid.appendChild(textInput({ label: 'Given Name', section: 'patientDetails', field: 'givenName', required: true }));
+  grid.appendChild(textInput({ label: 'Family Name', section: 'patientDetails', field: 'familyName', required: true }));
   card.appendChild(grid);
 
   const idGrid = document.createElement('div');
@@ -1329,8 +1329,8 @@ function refreshAutoCalculatedReadouts() {
 
 const TRACKED_FIELDS = [
   // Patient details
-  ['patientDetails', 'firstName'],
-  ['patientDetails', 'lastName'],
+  ['patientDetails', 'givenName'],
+  ['patientDetails', 'familyName'],
   ['patientDetails', 'dateOfBirth'],
   ['patientDetails', 'sex'],
   ['patientDetails', 'nhsNumber'],

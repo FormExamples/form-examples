@@ -25,7 +25,7 @@ The composite cascade is: any **fatal** → `invalid`; else any **high** →
 | `R-MCA-S9-AGE` | donor age at signing ≥ 18 | fatal | MCA 2005 s.9(2)(c) |
 | `R-MCA-S10-CAP` | donor.capacity_declared = 'yes' at signing | fatal | MCA 2005 s.9(2)(b) |
 | `R-MCA-DONOR-JURISDICTION` | donor.jurisdiction ∈ {england, wales} | fatal | MCA 2005 (extent) |
-| `R-MCA-DONOR-NAME` | donor.given_names and donor.family_name both populated | high | LP1H s.1 |
+| `R-MCA-DONOR-NAME` | donor.given_name and donor.family_name both populated | high | LP1H s.1 |
 | `R-MCA-DONOR-ADDRESS` | donor.postal_address_as_full_text populated | high | LP1H s.1 |
 | `R-MCA-DONOR-DOB` | donor.birth_date populated | high | LP1H s.1 |
 

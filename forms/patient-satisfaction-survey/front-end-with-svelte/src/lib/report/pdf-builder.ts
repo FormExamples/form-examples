@@ -52,7 +52,8 @@ export function buildPdfDocument(
             [
               field(
                 'Name',
-                `${data.demographics.firstName} ${data.demographics.lastName}`.trim() || 'Anonymous'
+                `${data.demographics.givenName} ${data.demographics.familyName}`.trim() ||
+                  'Anonymous'
               ),
               field('DOB', `${data.demographics.dateOfBirth || 'N/A'}${age ? ` (Age ${age})` : ''}`)
             ],

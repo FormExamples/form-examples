@@ -15,8 +15,8 @@ export type SymptomScore = 0 | 1 | 2 | 3;
 export type AllergySeverity = 'mild' | 'moderate' | 'anaphylaxis' | '';
 
 export interface Demographics {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   sex: Sex;
   menopausalStatus: MenopausalStatus;

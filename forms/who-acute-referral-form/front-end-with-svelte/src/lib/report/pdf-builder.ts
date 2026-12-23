@@ -53,7 +53,7 @@ export function buildPdfDocument(
             [
               field(
                 'Patient',
-                `${data.patientIdentification.patientLastName}, ${data.patientIdentification.patientFirstName}`
+                `${data.patientIdentification.patientFamilyName}, ${data.patientIdentification.patientGivenName}`
               ),
               field(
                 'DOB',

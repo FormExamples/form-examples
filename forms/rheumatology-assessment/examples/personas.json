@@ -12,8 +12,8 @@
       "description": "No tender or swollen joints, low ESR, minimal patient-global score: DAS28-ESR ~1.6 — clinical remission.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female",
           "weight": null,
@@ -117,8 +117,8 @@
       "description": "Six tender, four swollen joints with raised ESR and moderate patient-global score: DAS28-ESR ~4.9 — moderate disease activity.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female",
           "weight": null,
@@ -238,8 +238,8 @@
       "description": "Sixteen tender, twelve swollen joints with markedly raised ESR and high patient-global score: DAS28-ESR ~7.2 — high disease activity.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female",
           "weight": null,

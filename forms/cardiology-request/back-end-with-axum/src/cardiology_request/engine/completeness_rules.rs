@@ -39,7 +39,9 @@ const FIELDS: &[FieldCheck] = &[
         rule_id: "R-COMPLETE-PATIENT-NAME",
         label: "patient name",
         weight: 1,
-        present: |r| !r.patient_name.trim().is_empty(),
+        present: |r| {
+            !r.given_name.trim().is_empty() && !r.family_name.trim().is_empty()
+        },
     },
     FieldCheck {
         rule_id: "R-COMPLETE-NHS-NUMBER",

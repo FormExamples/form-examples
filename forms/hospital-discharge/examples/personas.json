@@ -12,8 +12,8 @@
       "description": "All 25 mandatory and all 8 optional NICE NG27 fields are satisfied: full patient/GP/next-of-kin details, a coded primary diagnosis, an explicit no-procedures-performed note superseded by the laparoscopic appendicectomy narrative, fully-specified discharge medication with reconciliation and allergies reviewed, a scheduled GP follow-up appointment, home discharge to family care, safety-netting and written information given, full clinician sign-off with the consultant informed, and full patient acknowledgement including a written summary. completenessLevel is Complete (25/25 mandatory, 8/8 optional) with no flags.",
       "state": {
         "patientDetails": {
-          "firstName": "Nadia",
-          "lastName": "Farouk",
+          "givenName": "Nadia",
+          "familyName": "Farouk",
           "dateOfBirth": "1962-05-20",
           "sex": "female",
           "nhsNumber": "123 456 7890",
@@ -145,14 +145,14 @@
           {
             "id": "NG27-M-001",
             "category": "Patient Details",
-            "description": "Patient first name recorded.",
+            "description": "Patient given name recorded.",
             "mandatory": true,
             "satisfied": true
           },
           {
             "id": "NG27-M-002",
             "category": "Patient Details",
-            "description": "Patient last name recorded.",
+            "description": "Patient family name recorded.",
             "mandatory": true,
             "satisfied": true
           },
@@ -382,8 +382,8 @@
       "description": "All 25 mandatory fields are satisfied (fractured-neck-of-femur discharge to a care home), but every optional field is missing: no address/next-of-kin, no clinical narrative, neither diagnosis is ICD-10 coded (two diagnoses are both marked primary), no follow-up appointment scheduled alongside both GP and outpatient follow-up explicitly declined, no written information, no written summary, and patient questions not marked answered. completenessLevel is Partial (25/25 mandatory, 0/8 optional). Seven flags fire: one high (care-home discharge with carerInformed not yes), four medium (no follow-up arranged; two primary diagnoses recorded; questions not answered; no written summary), two low (no ICD-10 codes on either diagnosis; no written warning-signs information).",
       "state": {
         "patientDetails": {
-          "firstName": "Colin",
-          "lastName": "Vance",
+          "givenName": "Colin",
+          "familyName": "Vance",
           "dateOfBirth": "1940-11-02",
           "sex": "male",
           "nhsNumber": "987 654 3210",
@@ -502,14 +502,14 @@
           {
             "id": "NG27-M-001",
             "category": "Patient Details",
-            "description": "Patient first name recorded.",
+            "description": "Patient given name recorded.",
             "mandatory": true,
             "satisfied": true
           },
           {
             "id": "NG27-M-002",
             "category": "Patient Details",
-            "description": "Patient last name recorded.",
+            "description": "Patient family name recorded.",
             "mandatory": true,
             "satisfied": true
           },
@@ -782,8 +782,8 @@
       "description": "Eighteen of the 25 mandatory NICE NG27 fields are missing: no NHS number, no consultant, no diagnosis recorded at all, no procedures list and no explicit none, an incompletely-specified antibiotic (missing frequency), reconciliation and allergies both explicitly not done, follow-up decisions left blank, pending investigations with no chase plan, no discharge destination or care responsibility, no safety-netting advice text, no clinician sign-off identity, and the patient explicitly does not understand the plan. The discharge date is also recorded before the admission date (a data-entry reversal the validator's nonEmpty-only mandatory checks cannot catch, but the independent flag layer does). completenessLevel is Incomplete (7/25 mandatory, 0/8 optional). Twelve flags fire: four urgent (reconciliation not done, allergies not reviewed, discharge before admission, patient does not understand the plan), five high (incomplete medication, pending investigations with no chase plan, no primary diagnosis, consultant not informed, no safety-netting), two medium (questions not answered, no written summary), one low (no written warning-signs information).",
       "state": {
         "patientDetails": {
-          "firstName": "Thomas",
-          "lastName": "Reyes",
+          "givenName": "Thomas",
+          "familyName": "Reyes",
           "dateOfBirth": "1955-02-14",
           "sex": "male",
           "nhsNumber": "",
@@ -891,14 +891,14 @@
           {
             "id": "NG27-M-001",
             "category": "Patient Details",
-            "description": "Patient first name recorded.",
+            "description": "Patient given name recorded.",
             "mandatory": true,
             "satisfied": true
           },
           {
             "id": "NG27-M-002",
             "category": "Patient Details",
-            "description": "Patient last name recorded.",
+            "description": "Patient family name recorded.",
             "mandatory": true,
             "satisfied": true
           },

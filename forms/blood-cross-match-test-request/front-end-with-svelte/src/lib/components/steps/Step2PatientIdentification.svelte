@@ -11,11 +11,11 @@
   <p class="hint">Patient demographics and positive patient identification.</p>
 
   <div class="field-grid">
-    <Field label="First name" required inputId="patient-firstName">
-      <TextInput id="patient-firstName" label="First name" required bind:value={d.firstName} />
+    <Field label="Given name" required inputId="patient-givenName">
+      <TextInput id="patient-givenName" label="Given name" required bind:value={d.givenName} />
     </Field>
-    <Field label="Last name" required inputId="patient-lastName">
-      <TextInput id="patient-lastName" label="Last name" required bind:value={d.lastName} />
+    <Field label="Family name" required inputId="patient-familyName">
+      <TextInput id="patient-familyName" label="Family name" required bind:value={d.familyName} />
     </Field>
   </div>
 

@@ -70,7 +70,7 @@ export function buildPdfDocument(
             [
               field(
                 'Name',
-                `${data.demographics.patientFirstName} ${data.demographics.patientLastName}`
+                `${data.demographics.patientGivenName} ${data.demographics.patientFamilyName}`
               ),
               field('DOB', `${data.demographics.patientDateOfBirth}${age ? ` (Age ${age})` : ''}`)
             ],

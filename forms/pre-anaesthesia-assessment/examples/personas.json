@@ -17,8 +17,8 @@
           "assessmentTime": ""
         },
         "patient": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "nhsNumber": "",
           "sex": "male",
@@ -528,8 +528,8 @@
           "assessmentTime": ""
         },
         "patient": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "nhsNumber": "",
           "sex": "male",
@@ -1088,8 +1088,8 @@
           "assessmentTime": ""
         },
         "patient": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "nhsNumber": "",
           "sex": "male",
@@ -1740,8 +1740,8 @@
           "assessmentTime": ""
         },
         "patient": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "nhsNumber": "",
           "sex": "male",
@@ -2286,8 +2286,8 @@
           "assessmentTime": ""
         },
         "patient": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "nhsNumber": "",
           "sex": "male",

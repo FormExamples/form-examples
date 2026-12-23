@@ -11,12 +11,12 @@
 <Fieldset legend="2. Patient Identification">
   <p class="hint">Identify the patient the monitoring is requested for.</p>
 
-  <Field label="First name" inputId="firstName">
-    <TextInput id="firstName" label="First name" bind:value={p.firstName} />
+  <Field label="Given name" inputId="givenName">
+    <TextInput id="givenName" label="Given name" bind:value={p.givenName} />
   </Field>
 
-  <Field label="Last name" inputId="lastName">
-    <TextInput id="lastName" label="Last name" bind:value={p.lastName} />
+  <Field label="Family name" inputId="familyName">
+    <TextInput id="familyName" label="Family name" bind:value={p.familyName} />
   </Field>
 
   <Field label="NHS number" inputId="nhsNumber" required>

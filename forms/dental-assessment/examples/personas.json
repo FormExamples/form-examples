@@ -12,8 +12,8 @@
       "description": "Hand-worked from the DMFT definition: 1 decayed + 0 missing + 2 filled teeth = 3. Well-maintained dentition.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "1998-04-12",
           "sex": "female",
           "emergencyContactName": "",
@@ -113,8 +113,8 @@
       "description": "Hand-worked from the DMFT definition: 3 decayed + 2 missing + 7 filled teeth = 12, with gingival bleeding.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "1979-08-23",
           "sex": "male",
           "emergencyContactName": "",
@@ -226,8 +226,8 @@
       "description": "Extensive decay, several missing teeth and periodontal breakdown with poorly-controlled diabetes: 9 + 6 + 10 = 25.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "1962-01-30",
           "sex": "male",
           "emergencyContactName": "",
@@ -412,8 +412,8 @@
       "description": "Missing teeth not entered: the decayed and filled counts already make 6 + 5 = 11, so the group is at least moderate and there is no total.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "1979-08-23",
           "sex": "male",
           "emergencyContactName": "",

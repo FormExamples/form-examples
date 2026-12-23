@@ -18,8 +18,8 @@
 
 /**
  * @typedef {Object} PatientIdentification
- * @property {string} patientLastName
- * @property {string} patientFirstName
+ * @property {string} patientFamilyName
+ * @property {string} patientGivenName
  * @property {string} dateOfBirth
  * @property {Sex} sex
  * @property {string} patientContactInformation
@@ -190,8 +190,8 @@ function emptyAbcdeEntry() {
 function emptyAssessment() {
   return {
     patientIdentification: {
-      patientLastName: '',
-      patientFirstName: '',
+      patientFamilyName: '',
+      patientGivenName: '',
       dateOfBirth: '',
       sex: '',
       patientContactInformation: '',

@@ -894,6 +894,269 @@
           }
         ]
       }
+    },
+    {
+      "name": "genes-tested-missing",
+      "description": "Only the genes tested are missing. A negative result means nothing without them, so normal is withheld.",
+      "state": {
+        "reportingClinician": "Dr Helena Kowalski",
+        "originatingRequestReference": "GEN-REQ-100913",
+        "reportStatus": "final",
+        "testType": "diagnostic-single-gene",
+        "genesTested": "",
+        "sampleType": "blood",
+        "performedDate": "2026-06-30",
+        "reportedDate": "2026-06-30",
+        "clinicalHistory": "Predictive testing, known familial BRCA1 pathogenic variant",
+        "inheritancePattern": "Autosomal dominant",
+        "variantsDetected": "No pathogenic or likely-pathogenic variant identified; the known familial BRCA1 variant was specifically tested for and not detected.",
+        "variantClassification": "no-variant-detected",
+        "zygosity": "not-applicable",
+        "pathogenicVariantFound": false,
+        "vusFound": false,
+        "carrierStatusPositive": false,
+        "secondaryFinding": false,
+        "noClinicallySignificantVariant": true,
+        "interpretation": "Predictive testing for the known familial BRCA1 pathogenic variant (c.68_69delAG) is negative; the variant was not detected.",
+        "impression": "Negative predictive test for the known familial BRCA1 variant.",
+        "reportingCategory": "",
+        "recommendedCascadeTesting": false,
+        "recommendedFollowUp": "None required; population-level breast screening applies",
+        "criticalResultCommunicated": false,
+        "reportedTo": "",
+        "clinicianNotes": "",
+        "signed": true
+      },
+      "expected": {
+        "resultClassification": "",
+        "abnormalitySeverity": "",
+        "reportingCategory": "",
+        "reportCompletenessPercent": 80,
+        "followUpUrgency": "",
+        "targetTimeframe": "",
+        "recommendedAction": "",
+        "recommendation": "",
+        "firedRules": [
+          {
+            "ruleId": "R-CLASS-INCOMPLETE-01",
+            "axis": "classification",
+            "category": "incomplete-report",
+            "description": "No abnormality is recorded, but the report is incomplete; result classification withheld."
+          },
+          {
+            "ruleId": "R-SEV-INCOMPLETE-01",
+            "axis": "severity",
+            "category": "incomplete-report",
+            "description": "No finding that grades severity is recorded, but the report is incomplete; severity withheld."
+          },
+          {
+            "ruleId": "R-COMP-TEST-DETAILS-01",
+            "axis": "completeness",
+            "category": "test-details",
+            "description": "Mandatory report section missing: test details (genes tested)."
+          },
+          {
+            "ruleId": "R-FU-INCOMPLETE-01",
+            "axis": "follow-up",
+            "category": "incomplete-report",
+            "description": "No escalation rule fired, but the report is incomplete; follow-up advice withheld."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-INCOMPLETE-REPORT-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Report incomplete. Not recorded: genes tested.",
+            "suggestedAction": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
+          }
+        ]
+      }
+    },
+    {
+      "name": "pathogenic-inherited-cascade-not-ticked",
+      "description": "A pathogenic variant with a known inheritance pattern raises the cascade-testing flag although the box is not ticked. The incomplete-report flag comes before the low discrepancy flag.",
+      "state": {
+        "reportingClinician": "Dr Ingrid Solberg",
+        "originatingRequestReference": "",
+        "reportStatus": "final",
+        "testType": "diagnostic-single-gene",
+        "genesTested": "",
+        "sampleType": "blood",
+        "performedDate": "2026-07-01",
+        "reportedDate": "2026-07-01",
+        "clinicalHistory": "Severe hypercholesterolaemia identified on a routine lipid panel; opportunistic genomic testing arranged directly by the laboratory",
+        "inheritancePattern": "Autosomal dominant",
+        "variantsDetected": "LDLR c.1187-1G>A, a canonical splice-site variant",
+        "variantClassification": "pathogenic",
+        "zygosity": "heterozygous",
+        "pathogenicVariantFound": true,
+        "vusFound": false,
+        "carrierStatusPositive": false,
+        "secondaryFinding": false,
+        "noClinicallySignificantVariant": false,
+        "interpretation": "A pathogenic canonical splice-site variant in LDLR, consistent with familial hypercholesterolaemia.",
+        "impression": "Pathogenic LDLR variant identified, consistent with familial hypercholesterolaemia; no matching clinical referral located.",
+        "reportingCategory": "FH-confirmed, Simon Broome definite",
+        "recommendedCascadeTesting": false,
+        "recommendedFollowUp": "Urgent lipid clinic referral and cascade testing of first-degree relatives",
+        "criticalResultCommunicated": false,
+        "reportedTo": "",
+        "clinicianNotes": "Opportunistic finding; originating clinical referral not yet identified in the requesting system",
+        "signed": true
+      },
+      "expected": {
+        "resultClassification": "critical",
+        "abnormalitySeverity": "major",
+        "reportingCategory": "FH-confirmed, Simon Broome definite",
+        "reportCompletenessPercent": 80,
+        "followUpUrgency": "critical-alert",
+        "targetTimeframe": "immediate",
+        "recommendedAction": "Communicate the actionable result to the referrer now, arrange urgent genetics MDT / counselling, and offer cascade testing of at-risk relatives.",
+        "recommendation": "urgent-review",
+        "firedRules": [
+          {
+            "ruleId": "R-CLASS-CRITICAL-01",
+            "axis": "classification",
+            "category": "pathogenic-variant",
+            "description": "A pathogenic or likely-pathogenic actionable variant is present; classified as critical."
+          },
+          {
+            "ruleId": "R-SEV-MAJOR-01",
+            "axis": "severity",
+            "category": "pathogenic",
+            "description": "Pathogenic variant (ACMG Class 5); abnormality severity graded major."
+          },
+          {
+            "ruleId": "R-COMP-TEST-DETAILS-01",
+            "axis": "completeness",
+            "category": "test-details",
+            "description": "Mandatory report section missing: test details (genes tested)."
+          },
+          {
+            "ruleId": "R-FU-CRITICAL-01",
+            "axis": "follow-up",
+            "category": "pathogenic-variant",
+            "description": "Pathogenic / likely-pathogenic actionable variant auto-escalates follow-up urgency to critical-alert regardless of the other axes."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-PATHOGENIC-VARIANT-001",
+            "category": "pathogenic-variant-found",
+            "priority": "high",
+            "description": "A pathogenic or likely-pathogenic actionable variant is present.",
+            "suggestedAction": "Communicate the actionable result to the referrer, arrange urgent genetics MDT / counselling, and document the communication."
+          },
+          {
+            "flagId": "F-CRITICAL-RESULT-001",
+            "category": "critical-result-alert",
+            "priority": "high",
+            "description": "Actionable genomic result requiring direct communication to the referrer.",
+            "suggestedAction": "Communicate the critical result to the referrer immediately and record who was informed, with date and time."
+          },
+          {
+            "flagId": "F-CRITICAL-RESULT-002",
+            "category": "critical-result-alert",
+            "priority": "high",
+            "description": "Actionable variant present but the result has not been recorded as communicated.",
+            "suggestedAction": "Contact the referrer now and record who was informed, with date and time."
+          },
+          {
+            "flagId": "F-CASCADE-TESTING-001",
+            "category": "cascade-testing-recommended",
+            "priority": "medium",
+            "description": "Cascade (predictive) testing of at-risk relatives is recommended.",
+            "suggestedAction": "Offer cascade testing and genetic counselling to at-risk relatives."
+          },
+          {
+            "flagId": "F-INCOMPLETE-REPORT-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Report incomplete. Not recorded: genes tested.",
+            "suggestedAction": "Record the missing items. Until then a normal result is withheld, and any other result is provisional (\"at least\")."
+          },
+          {
+            "flagId": "F-DISCREPANCY-001",
+            "category": "discrepancy-with-request",
+            "priority": "low",
+            "description": "An actionable variant is present but no originating request reference is recorded.",
+            "suggestedAction": "Link the report to the originating request to support discrepancy review."
+          }
+        ]
+      }
+    },
+    {
+      "name": "vus-by-classification-only",
+      "description": "The uncertain-significance classification is enough without the tick box: inconclusive, minor, flagged.",
+      "state": {
+        "reportingClinician": "Dr Naledi Khumalo",
+        "originatingRequestReference": "GEN-REQ-100822",
+        "reportStatus": "final",
+        "testType": "gene-panel",
+        "genesTested": "BRCA1, BRCA2, PALB2, ATM, CHEK2",
+        "sampleType": "blood",
+        "performedDate": "2026-06-28",
+        "reportedDate": "2026-06-28",
+        "clinicalHistory": "Personal history of breast cancer age 45, moderate family history",
+        "inheritancePattern": "",
+        "variantsDetected": "ATM c.7271T>G (p.Val2424Gly)",
+        "variantClassification": "variant-uncertain-significance",
+        "zygosity": "heterozygous",
+        "pathogenicVariantFound": false,
+        "vusFound": false,
+        "carrierStatusPositive": false,
+        "secondaryFinding": false,
+        "noClinicallySignificantVariant": false,
+        "interpretation": "A missense variant in ATM of uncertain clinical significance per current ACMG/AMP criteria; insufficient evidence to classify as pathogenic or benign at this time.",
+        "impression": "Variant of uncertain significance in ATM; not currently actionable.",
+        "reportingCategory": "",
+        "recommendedCascadeTesting": false,
+        "recommendedFollowUp": "No cascade testing at this time; re-contact if the variant is reclassified",
+        "criticalResultCommunicated": false,
+        "reportedTo": "",
+        "clinicianNotes": "",
+        "signed": true
+      },
+      "expected": {
+        "resultClassification": "inconclusive",
+        "abnormalitySeverity": "minor",
+        "reportingCategory": "Class 3 — uncertain significance",
+        "reportCompletenessPercent": 100,
+        "followUpUrgency": "recommended",
+        "targetTimeframe": "periodic reclassification review",
+        "recommendedAction": "Recommend periodic variant reclassification review and re-contact if the classification changes.",
+        "recommendation": "further-imaging",
+        "firedRules": [
+          {
+            "ruleId": "R-CLASS-INCONCLUSIVE-01",
+            "axis": "classification",
+            "category": "variant-uncertain-significance",
+            "description": "A variant of uncertain significance (VUS) is present; classified as inconclusive."
+          },
+          {
+            "ruleId": "R-SEV-MINOR-01",
+            "axis": "severity",
+            "category": "variant-uncertain-significance",
+            "description": "Variant of uncertain significance (ACMG Class 3); abnormality severity graded minor."
+          },
+          {
+            "ruleId": "R-FU-RECOMMENDED-02",
+            "axis": "follow-up",
+            "category": "variant-uncertain-significance",
+            "description": "Variant of uncertain significance; re-contact / reclassification follow-up recommended."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-VUS-001",
+            "category": "variant-uncertain-significance",
+            "priority": "medium",
+            "description": "A variant of uncertain significance (VUS) is reported.",
+            "suggestedAction": "Do not act clinically on the VUS alone; recommend periodic reclassification review and re-contact."
+          }
+        ]
+      }
     }
   ]
 }

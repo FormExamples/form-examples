@@ -7,8 +7,8 @@ export type Sex = 'male' | 'female' | 'other' | '';
 export type DifficultyLevel = 'none' | 'some' | 'significant' | 'unable' | '';
 
 export interface Demographics {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   sex: Sex;
 }

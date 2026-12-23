@@ -184,7 +184,8 @@
       <div class="grid grid-cols-1 gap-4 text-sm sm:grid-cols-2">
         <div>
           <span class="font-medium text-base-content/70">Child:</span>
-          {[data.child.childForenames, data.child.childSurname].filter(Boolean).join(' ') || 'N/A'}
+          {[data.child.childGivenName, data.child.childFamilyName].filter(Boolean).join(' ') ||
+            'N/A'}
         </div>
         <div>
           <span class="font-medium text-base-content/70">Sex:</span>

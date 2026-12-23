@@ -12,8 +12,8 @@
       "description": "Well-conditioned athlete with clean movement patterns and minor rotary-stability limitation: FMS total 20 — Low injury risk.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "male"
         },
@@ -150,8 +150,8 @@
       "description": "Recreational runner with a low lunge and left-right asymmetry: FMS total 12 — Increased injury risk (published threshold is 14 or less).",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female"
         },
@@ -313,8 +313,8 @@
       "description": "Deconditioned patient with pain on squat and lunge and a painful trunk extension clearing test (trunk push-up set to 0): FMS total 4 — Increased injury risk.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "male"
         },
@@ -506,8 +506,8 @@
       "description": "Published rule (Cook, Burton and Hoogenboom 2006): as the 20-point athlete, but the shoulder clearing test is painful, so shoulder mobility 3 becomes 0 and the total is 17 — Moderate.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "male"
         },
@@ -651,8 +651,8 @@
       "description": "Deep squat not scored and the right hurdle step missing: a low-risk total is still possible, so the total and band are withheld.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "male"
         },
@@ -790,8 +790,8 @@
       "description": "As the 12-point runner with the trunk push-up unscored: the total stays at or below 14 whatever it scores, so increased risk is provisional.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female"
         },

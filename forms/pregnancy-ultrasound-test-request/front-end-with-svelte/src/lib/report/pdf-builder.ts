@@ -27,7 +27,7 @@ export function buildPdfDocument(
           : '#4b5563';
 
   const patientName =
-    [data.patient.firstName, data.patient.lastName].filter(Boolean).join(' ').trim() || 'N/A';
+    [data.patient.givenName, data.patient.familyName].filter(Boolean).join(' ').trim() || 'N/A';
   const gestationalAge = formatGestationalAge(
     data.dating.gestationalAgeWeeks,
     data.dating.gestationalAgeDays

@@ -11,7 +11,7 @@
         "jurisdiction": "england",
         "donor": {
           "title": "Mx",
-          "givenNames": "Jordan",
+          "givenName": "Jordan",
           "familyName": "Ashworth",
           "otherNamesUsed": "",
           "birthDate": "1950-03-15",
@@ -29,7 +29,7 @@
         "attorneys": [
           {
             "title": "Ms",
-            "givenNames": "Priya",
+            "givenName": "Priya",
             "familyName": "Chandra",
             "birthDate": "1975-06-20",
             "email": "priya.chandra@example.co.uk",
@@ -45,7 +45,7 @@
         "replacementAttorneys": [],
         "certificateProvider": {
           "title": "Dr",
-          "givenNames": "Morgan",
+          "givenName": "Morgan",
           "familyName": "Field",
           "email": "morgan.field@example.co.uk",
           "phone": "+44 7700 900333",
@@ -64,7 +64,7 @@
         "peopleToNotify": [
           {
             "title": "Mr",
-            "givenNames": "Sam",
+            "givenName": "Sam",
             "familyName": "Ashworth",
             "email": "sam.ashworth@example.co.uk",
             "phone": "+44 7700 900444",
@@ -144,7 +144,7 @@
         "jurisdiction": "england",
         "donor": {
           "title": "Mx",
-          "givenNames": "Jordan",
+          "givenName": "Jordan",
           "familyName": "Ashworth",
           "otherNamesUsed": "",
           "birthDate": "1950-03-15",
@@ -162,7 +162,7 @@
         "attorneys": [
           {
             "title": "Ms",
-            "givenNames": "Priya",
+            "givenName": "Priya",
             "familyName": "Chandra",
             "birthDate": "1975-06-20",
             "email": "priya.chandra@example.co.uk",
@@ -178,7 +178,7 @@
         "replacementAttorneys": [],
         "certificateProvider": {
           "title": "Dr",
-          "givenNames": "Morgan",
+          "givenName": "Morgan",
           "familyName": "Field",
           "email": "morgan.field@example.co.uk",
           "phone": "+44 7700 900333",
@@ -308,7 +308,7 @@
         "jurisdiction": "",
         "donor": {
           "title": "Mx",
-          "givenNames": "Alex",
+          "givenName": "Alex",
           "familyName": "Minor",
           "otherNamesUsed": "",
           "birthDate": "2010-01-01",
@@ -327,7 +327,7 @@
         "replacementAttorneys": [
           {
             "title": "",
-            "givenNames": "Sam",
+            "givenName": "Sam",
             "familyName": "Minor",
             "birthDate": "2015-01-01",
             "email": "",
@@ -345,7 +345,7 @@
         "peopleToNotify": [
           {
             "title": "",
-            "givenNames": "Person1",
+            "givenName": "Person1",
             "familyName": "Notify",
             "email": "",
             "phone": "",
@@ -356,7 +356,7 @@
           },
           {
             "title": "",
-            "givenNames": "Person2",
+            "givenName": "Person2",
             "familyName": "Notify",
             "email": "",
             "phone": "",
@@ -367,7 +367,7 @@
           },
           {
             "title": "",
-            "givenNames": "Person3",
+            "givenName": "Person3",
             "familyName": "Notify",
             "email": "",
             "phone": "",
@@ -378,7 +378,7 @@
           },
           {
             "title": "",
-            "givenNames": "Person4",
+            "givenName": "Person4",
             "familyName": "Notify",
             "email": "",
             "phone": "",
@@ -389,7 +389,7 @@
           },
           {
             "title": "",
-            "givenNames": "Person5",
+            "givenName": "Person5",
             "familyName": "Notify",
             "email": "",
             "phone": "",
@@ -400,7 +400,7 @@
           },
           {
             "title": "",
-            "givenNames": "Person6",
+            "givenName": "Person6",
             "familyName": "Notify",
             "email": "",
             "phone": "",

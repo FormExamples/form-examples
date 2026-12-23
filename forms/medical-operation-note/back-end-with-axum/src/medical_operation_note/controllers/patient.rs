@@ -12,8 +12,10 @@ use crate::support::validation::{TEXT_MAX, plausible_date, unprocessable};
 #[derive(Clone, Debug, Serialize, Deserialize, Validate)]
 #[serde(rename_all = "camelCase")]
 pub struct Params {
-    /// Name.
-    pub name: String,
+    /// Given name.
+    pub given_name: String,
+    /// Family name.
+    pub family_name: String,
     /// Birth date.
     #[validate(custom(function = "plausible_date"))]
     pub birth_date: Date,
@@ -55,13 +57,14 @@ impl Params {
     /// Insert a row.
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
-            "INSERT INTO patients (name, birth_date, sex, email, phone, \
-            postal_address_as_full_text, country_as_iso_3166_1_alpha_2, postcode, \
+            "INSERT INTO patients (given_name, family_name, birth_date, sex, email, \
+            phone, postal_address_as_full_text, country_as_iso_3166_1_alpha_2, postcode, \
             united_kingdom_nhs_number, hospital_mrn, height_as_cm, weight_as_kg, \
-            body_mass_index, allergies_summary) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, \
-            $10, $11, $12, $13, $14) RETURNING *",
+            body_mass_index, allergies_summary) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, \
+            $9, $10, $11, $12, $13, $14, $15) RETURNING *",
         )
-        .bind(&self.name)
+        .bind(&self.given_name)
+        .bind(&self.family_name)
         .bind(self.birth_date)
         .bind(&self.sex)
         .bind(&self.email)
@@ -82,15 +85,16 @@ impl Params {
     /// Update the row with this id, if there is one.
     async fn update(&self, db: &PgPool, id: Uuid) -> sqlx::Result<Option<Model>> {
         sqlx::query_as(
-            "UPDATE patients SET name = $2, birth_date = $3, sex = $4, email = $5, phone \
-            = $6, postal_address_as_full_text = $7, country_as_iso_3166_1_alpha_2 = $8, \
-            postcode = $9, united_kingdom_nhs_number = $10, hospital_mrn = $11, \
-            height_as_cm = $12, weight_as_kg = $13, body_mass_index = $14, \
-            allergies_summary = $15, updated_at = now() WHERE id = $1 AND deleted_at IS \
-            NULL RETURNING *",
+            "UPDATE patients SET given_name = $2, family_name = $3, birth_date = $4, sex \
+            = $5, email = $6, phone = $7, postal_address_as_full_text = $8, \
+            country_as_iso_3166_1_alpha_2 = $9, postcode = $10, \
+            united_kingdom_nhs_number = $11, hospital_mrn = $12, height_as_cm = $13, \
+            weight_as_kg = $14, body_mass_index = $15, allergies_summary = $16, \
+            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
         )
         .bind(id)
-        .bind(&self.name)
+        .bind(&self.given_name)
+        .bind(&self.family_name)
         .bind(self.birth_date)
         .bind(&self.sex)
         .bind(&self.email)

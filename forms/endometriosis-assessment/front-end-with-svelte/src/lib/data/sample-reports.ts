@@ -28,8 +28,8 @@ function mild(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Aisha',
-    lastName: 'Khan',
+    givenName: 'Aisha',
+    familyName: 'Khan',
     dateOfBirth: '1996-05-14',
     sex: 'female',
     weight: 62,
@@ -70,8 +70,8 @@ function moderate(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Rosa',
-    lastName: 'Martinez',
+    givenName: 'Rosa',
+    familyName: 'Martinez',
     dateOfBirth: '1990-11-02',
     sex: 'female',
     weight: 70,
@@ -129,8 +129,8 @@ function severe(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Hannah',
-    lastName: 'Oduya',
+    givenName: 'Hannah',
+    familyName: 'Oduya',
     dateOfBirth: '1988-03-21',
     sex: 'female',
     weight: 66,
@@ -216,8 +216,8 @@ function critical(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Linda',
-    lastName: 'Petrova',
+    givenName: 'Linda',
+    familyName: 'Petrova',
     dateOfBirth: '1983-07-09',
     sex: 'female',
     weight: 58,

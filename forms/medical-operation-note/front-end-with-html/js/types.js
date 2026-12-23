@@ -28,8 +28,8 @@ function emptyOperationNote() {
     patient: {
       nhsNumber: '',
       mrn: '',
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: null,
       sex: '',
       weightKg: null,

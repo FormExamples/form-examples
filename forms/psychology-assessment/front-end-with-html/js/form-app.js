@@ -345,15 +345,15 @@ function renderStep1() {
   const grid = document.createElement('div');
   grid.className = 'two-col';
   grid.appendChild(textInput({
-    label: 'First Name',
+    label: 'Given Name',
     section: 'demographics',
-    field: 'firstName',
+    field: 'givenName',
     required: true
   }));
   grid.appendChild(textInput({
-    label: 'Last Name',
+    label: 'Family Name',
     section: 'demographics',
-    field: 'lastName',
+    field: 'familyName',
     required: true
   }));
   card.appendChild(grid);
@@ -694,8 +694,8 @@ function updateConditionalSections() {
 
 const TRACKED_FIELDS = [
   // Demographics (4 required-ish fields excluding occupation)
-  ['demographics', 'firstName'],
-  ['demographics', 'lastName'],
+  ['demographics', 'givenName'],
+  ['demographics', 'familyName'],
   ['demographics', 'dateOfBirth'],
   ['demographics', 'sex'],
   // Reason for Assessment (referral + concern)

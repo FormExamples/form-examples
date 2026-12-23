@@ -14,8 +14,8 @@ export type Adherence = 'good' | 'partial' | 'poor' | '';
 export type CarerStrain = 'none' | 'minimal' | 'moderate' | 'severe' | '';
 
 export interface Demographics {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   sex: Sex;
   ageYears: number | null;

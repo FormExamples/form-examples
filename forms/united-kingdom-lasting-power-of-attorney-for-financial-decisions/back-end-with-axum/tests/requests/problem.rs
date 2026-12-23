@@ -93,8 +93,8 @@ async fn a_value_outside_a_check_is_unprocessable() {
     request::<App, _, _>(|request, _ctx| async move {
         let donor = serde_json::json!({
             "title": "Ms",
-            "firstNames": "Test",
-            "lastName": "Donor",
+            "givenName": "Test",
+            "familyName": "Donor",
             "otherNames": "",
             "dateOfBirth": "1950-01-01",
             "email": "test.donor@example.com",

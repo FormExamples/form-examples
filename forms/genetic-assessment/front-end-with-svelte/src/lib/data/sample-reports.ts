@@ -26,7 +26,12 @@ export interface DashboardRow {
 /** A low-risk assessment: routine carrier screening, no notable history. */
 function lowRisk(): AssessmentData {
   const d = createDefaultAssessment();
-  d.demographics = { firstName: 'John', lastName: 'Smith', dateOfBirth: '1985-04-12', sex: 'male' };
+  d.demographics = {
+    givenName: 'John',
+    familyName: 'Smith',
+    dateOfBirth: '1985-04-12',
+    sex: 'male'
+  };
   d.referralInformation = {
     referralReason: 'Routine carrier screening',
     referringClinician: 'Dr. Wilson',
@@ -40,8 +45,8 @@ function lowRisk(): AssessmentData {
 function moderateRisk(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
-    firstName: 'Priya',
-    lastName: 'Patel',
+    givenName: 'Priya',
+    familyName: 'Patel',
     dateOfBirth: '1979-09-30',
     sex: 'female'
   };
@@ -65,8 +70,8 @@ function moderateRisk(): AssessmentData {
 function highRisk(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
-    firstName: 'Margaret',
-    lastName: 'Jones',
+    givenName: 'Margaret',
+    familyName: 'Jones',
     dateOfBirth: '1968-01-22',
     sex: 'female'
   };
@@ -100,8 +105,8 @@ function highRisk(): AssessmentData {
 function critical(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
-    firstName: 'David',
-    lastName: 'Williams',
+    givenName: 'David',
+    familyName: 'Williams',
     dateOfBirth: '1972-11-03',
     sex: 'male'
   };

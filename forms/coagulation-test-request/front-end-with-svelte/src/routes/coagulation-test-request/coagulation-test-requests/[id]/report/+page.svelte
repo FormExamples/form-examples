@@ -176,7 +176,7 @@
         <div>
           <dt class="font-medium text-base-content/70">Patient</dt>
           <dd>
-            {[data.patient.firstName, data.patient.lastName].filter(Boolean).join(' ') || 'N/A'}
+            {[data.patient.givenName, data.patient.familyName].filter(Boolean).join(' ') || 'N/A'}
           </dd>
         </div>
         <div>

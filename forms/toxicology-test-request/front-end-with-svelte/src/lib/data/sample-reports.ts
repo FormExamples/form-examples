@@ -28,8 +28,8 @@ function routineTdmRequest(): ToxicologyRequest {
     referralDate: '2026-06-10'
   };
   r.patient = {
-    firstName: 'Margaret',
-    lastName: 'Hughes',
+    givenName: 'Margaret',
+    familyName: 'Hughes',
     dateOfBirth: '1958-03-14',
     nhsNumber: '485 777 3456'
   };
@@ -69,8 +69,8 @@ function overdoseParacetamolRequest(): ToxicologyRequest {
     referralDate: '2026-06-13'
   };
   r.patient = {
-    firstName: 'Anthony',
-    lastName: 'Brooks',
+    givenName: 'Anthony',
+    familyName: 'Brooks',
     dateOfBirth: '1995-07-21',
     nhsNumber: '309 552 0148'
   };
@@ -107,8 +107,8 @@ function earlyParacetamolRequest(): ToxicologyRequest {
     referralDate: '2026-06-14'
   };
   r.patient = {
-    firstName: 'Leah',
-    lastName: 'Donnelly',
+    givenName: 'Leah',
+    familyName: 'Donnelly',
     dateOfBirth: '2003-02-09',
     nhsNumber: '402 118 9921'
   };
@@ -144,8 +144,8 @@ function mismatchedScreenRequest(): ToxicologyRequest {
     referralDate: '2026-06-15'
   };
   r.patient = {
-    firstName: 'Raymond',
-    lastName: 'Iqbal',
+    givenName: 'Raymond',
+    familyName: 'Iqbal',
     dateOfBirth: '1980-12-01',
     nhsNumber: '601 339 2255'
   };

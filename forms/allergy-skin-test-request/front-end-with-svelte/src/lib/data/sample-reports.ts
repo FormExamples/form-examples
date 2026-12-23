@@ -46,8 +46,8 @@ function acceptable(): RequestData {
   };
   d.patient = {
     ...d.patient,
-    firstName: 'John',
-    lastName: 'Smith',
+    givenName: 'John',
+    familyName: 'Smith',
     dateOfBirth: '1990-04-12',
     nhsNumber: '485 777 3456'
   };
@@ -82,8 +82,8 @@ function caution(): RequestData {
   };
   d.patient = {
     ...d.patient,
-    firstName: 'Priya',
-    lastName: 'Patel',
+    givenName: 'Priya',
+    familyName: 'Patel',
     dateOfBirth: '1959-09-30',
     nhsNumber: '485 111 2233'
   };
@@ -114,8 +114,8 @@ function contraindicated(): RequestData {
   };
   d.patient = {
     ...d.patient,
-    firstName: 'Margaret',
-    lastName: 'Jones',
+    givenName: 'Margaret',
+    familyName: 'Jones',
     dateOfBirth: '1972-01-22',
     nhsNumber: '485 909 8877'
   };
@@ -144,7 +144,12 @@ function queryReferrer(): RequestData {
     siteName: 'Hillside Practice',
     referralDate: '2026-06-18'
   };
-  d.patient = { ...d.patient, firstName: 'David', lastName: 'Williams', dateOfBirth: '1985-11-03' };
+  d.patient = {
+    ...d.patient,
+    givenName: 'David',
+    familyName: 'Williams',
+    dateOfBirth: '1985-11-03'
+  };
   d.test = { ...d.test, testType: 'specific-ige-blood', allergenContact: true };
   d.indication = {
     ...d.indication,

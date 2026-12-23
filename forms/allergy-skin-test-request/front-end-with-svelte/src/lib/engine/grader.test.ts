@@ -9,8 +9,8 @@ function completeAppropriateRequest(): RequestData {
   const d = createDefaultRequest();
   d.clinician.clinicianName = 'Dr A. Patel';
   d.clinician.referralDate = '2026-06-01';
-  d.patient.firstName = 'Jo';
-  d.patient.lastName = 'Bloggs';
+  d.patient.givenName = 'Jo';
+  d.patient.familyName = 'Bloggs';
   d.patient.dateOfBirth = '1990-01-01';
   d.patient.nhsNumber = '123 456 7890';
   d.test.testType = 'skin-prick-test';

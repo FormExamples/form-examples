@@ -378,8 +378,8 @@ function renderStep1() {
 
   const grid = document.createElement('div');
   grid.className = 'two-col';
-  grid.appendChild(textInput({ label: 'Candidate first name', section: 'candidateExaminerScenario', field: 'candidateFirstName' }));
-  grid.appendChild(textInput({ label: 'Candidate last name', section: 'candidateExaminerScenario', field: 'candidateLastName' }));
+  grid.appendChild(textInput({ label: 'Candidate first name', section: 'candidateExaminerScenario', field: 'candidateGivenName' }));
+  grid.appendChild(textInput({ label: 'Candidate last name', section: 'candidateExaminerScenario', field: 'candidateFamilyName' }));
   card.appendChild(grid);
 
   card.appendChild(textInput({
@@ -913,7 +913,7 @@ function renderReport() {
   }
 
   const cs = state.candidateExaminerScenario;
-  const candidateName = `${cs.candidateFirstName} ${cs.candidateLastName}`.trim();
+  const candidateName = `${cs.candidateGivenName} ${cs.candidateFamilyName}`.trim();
 
   out.innerHTML = `
     <h2>NREMT Psychomotor Examination Report</h2>

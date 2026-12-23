@@ -8,8 +8,8 @@
       "description": "Wrong-patient medication near miss caught at the bedside check: WHO near-miss / MERP B, no harm — expect low overall risk.",
       "state": {
         "demographics": {
-          "reporterFirstName": "Hannah",
-          "reporterLastName": "Croft",
+          "reporterGivenName": "Hannah",
+          "reporterFamilyName": "Croft",
           "reporterRole": "staff-nurse",
           "reporterDepartment": "Ward 7B",
           "reporterContactPhone": "ext 4471",
@@ -34,8 +34,8 @@
         },
         "patientInvolvement": {
           "patientInvolved": "yes",
-          "patientFirstName": "Gordon",
-          "patientLastName": "Ashworth",
+          "patientGivenName": "Gordon",
+          "patientFamilyName": "Ashworth",
           "patientNhsNumber": "943 476 5925",
           "patientDateOfBirth": "1946-10-05",
           "patientSex": "male",
@@ -182,8 +182,8 @@
       "description": "Three days of treatment-dose enoxaparin prescribed instead of prophylaxis: WHO moderate / MERP E, extended stay 2 days, duty of candour completed — expect moderate overall risk with severity, MERP, and outcome rules fired.",
       "state": {
         "demographics": {
-          "reporterFirstName": "Owen",
-          "reporterLastName": "Pryce",
+          "reporterGivenName": "Owen",
+          "reporterFamilyName": "Pryce",
           "reporterRole": "pharmacist",
           "reporterDepartment": "Pharmacy",
           "reporterContactPhone": "ext 4471",
@@ -208,8 +208,8 @@
         },
         "patientInvolvement": {
           "patientInvolved": "yes",
-          "patientFirstName": "Gordon",
-          "patientLastName": "Ashworth",
+          "patientGivenName": "Gordon",
+          "patientFamilyName": "Ashworth",
           "patientNhsNumber": "943 476 5925",
           "patientDateOfBirth": "1946-10-05",
           "patientSex": "male",
@@ -398,8 +398,8 @@
       "description": "ABO-incompatible transfusion started in an emergency with the bedside check bypassed: WHO critical / MERP H, severe harm, ICU with renal support, duty of candour NOT yet completed — expect critical overall risk.",
       "state": {
         "demographics": {
-          "reporterFirstName": "Imogen",
-          "reporterLastName": "Vale",
+          "reporterGivenName": "Imogen",
+          "reporterFamilyName": "Vale",
           "reporterRole": "consultant",
           "reporterDepartment": "Theatres",
           "reporterContactPhone": "ext 4471",
@@ -424,8 +424,8 @@
         },
         "patientInvolvement": {
           "patientInvolved": "yes",
-          "patientFirstName": "Gordon",
-          "patientLastName": "Ashworth",
+          "patientGivenName": "Gordon",
+          "patientFamilyName": "Ashworth",
           "patientNhsNumber": "943 476 5925",
           "patientDateOfBirth": "1946-10-05",
           "patientSex": "male",
@@ -650,8 +650,8 @@
       "description": "The same near miss filed before the outcome was known: recurrence, patient outcome and similar incidents are blank — expect the overall risk withheld, not low.",
       "state": {
         "demographics": {
-          "reporterFirstName": "Hannah",
-          "reporterLastName": "Croft",
+          "reporterGivenName": "Hannah",
+          "reporterFamilyName": "Croft",
           "reporterRole": "staff-nurse",
           "reporterDepartment": "Ward 7B",
           "reporterContactPhone": "ext 4471",
@@ -676,8 +676,8 @@
         },
         "patientInvolvement": {
           "patientInvolved": "yes",
-          "patientFirstName": "Gordon",
-          "patientLastName": "Ashworth",
+          "patientGivenName": "Gordon",
+          "patientFamilyName": "Ashworth",
           "patientNhsNumber": "943 476 5925",
           "patientDateOfBirth": "1946-10-05",
           "patientSex": "male",

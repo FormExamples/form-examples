@@ -8,8 +8,8 @@
       "description": "Fit ASA I patient for a routine minor clean lesion excision, complexity 1, no comorbidities — low overall risk.",
       "state": {
         "demographics": {
-          "firstName": "George",
-          "lastName": "Hale",
+          "givenName": "George",
+          "familyName": "Hale",
           "dateOfBirth": "1990-04-05",
           "sex": "male",
           "weight": 78,
@@ -202,8 +202,8 @@
       "description": "ASA III patient with diabetes for an urgent major (complexity 3) reconstruction — high overall risk.",
       "state": {
         "demographics": {
-          "firstName": "Margaret",
-          "lastName": "Coyle",
+          "givenName": "Margaret",
+          "familyName": "Coyle",
           "dateOfBirth": "1957-10-12",
           "sex": "female",
           "weight": 84,
@@ -433,8 +433,8 @@
       "description": "ASA IV emergency trauma referral with a dirty wound and complexity-4 reconstruction — critical overall risk.",
       "state": {
         "demographics": {
-          "firstName": "Thomas",
-          "lastName": "Byrne",
+          "givenName": "Thomas",
+          "familyName": "Byrne",
           "dateOfBirth": "1968-02-28",
           "sex": "male",
           "weight": 90,
@@ -778,8 +778,8 @@
       "description": "A minor elective excision with no risk factor, but the anaesthetic review is not done: ASA class, airway and malignant hyperthermia risk are blank — expect the overall risk withheld, not low.",
       "state": {
         "demographics": {
-          "firstName": "George",
-          "lastName": "Hale",
+          "givenName": "George",
+          "familyName": "Hale",
           "dateOfBirth": "1990-04-05",
           "sex": "male",
           "weight": 78,

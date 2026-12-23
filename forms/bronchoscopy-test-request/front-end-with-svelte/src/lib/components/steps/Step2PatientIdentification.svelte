@@ -26,17 +26,22 @@
     />
   </Field>
 
-  <Field label="First name" inputId="firstName">
+  <Field label="Given name" inputId="givenName">
     <TextInput
-      id="firstName"
-      label="First name"
-      placeholder="First name"
-      bind:value={d.firstName}
+      id="givenName"
+      label="Given name"
+      placeholder="Given name"
+      bind:value={d.givenName}
     />
   </Field>
 
-  <Field label="Last name" inputId="lastName">
-    <TextInput id="lastName" label="Last name" placeholder="Last name" bind:value={d.lastName} />
+  <Field label="Family name" inputId="familyName">
+    <TextInput
+      id="familyName"
+      label="Family name"
+      placeholder="Family name"
+      bind:value={d.familyName}
+    />
   </Field>
 
   <Field label="Date of birth" inputId="dateOfBirth">

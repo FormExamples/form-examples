@@ -31,7 +31,7 @@ cd form-examples
 ```
 
 Every command below runs from the repository root unless it says otherwise. The
-history is mirrored on [Codeberg](https://codeberg.org/formexamples/form-examples)
+history is mirrored on [Codefloe](https://codefloe.com/formexamples/form-examples)
 and [GitLab](https://gitlab.com/formexamples/form-examples) if you prefer either
 host.
 

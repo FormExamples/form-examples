@@ -7,8 +7,8 @@ import type { AssessmentData, DassItem } from './types';
 function emptyAssessment(): AssessmentData {
   return {
     demographics: {
-      firstName: 'Sam',
-      lastName: 'Patient',
+      givenName: 'Sam',
+      familyName: 'Patient',
       dateOfBirth: '1990-01-01',
       sex: 'other',
       occupation: ''

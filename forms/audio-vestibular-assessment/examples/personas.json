@@ -13,8 +13,8 @@
       "description": "Air-conduction thresholds ~15 dB (PTA <20) and DHI 0: normal hearing, no vestibular handicap.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female",
           "assessmentDate": ""
@@ -376,8 +376,8 @@
       "description": "Better-ear PTA ~42 dB (moderate loss) with DHI in the 18-36 range: moderate hearing loss, mild handicap.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "male",
           "assessmentDate": ""
@@ -746,8 +746,8 @@
       "description": "Better-ear PTA ~72 dB (severe loss) with DHI above 52: severe hearing loss, severe vestibular handicap.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "male",
           "assessmentDate": ""
@@ -1128,8 +1128,8 @@
       "description": "One right-ear threshold and 15 DHI items are unanswered: the hearing grade is withheld, the raised left-ear grade and the DHI level already reached are shown.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female",
           "assessmentDate": ""

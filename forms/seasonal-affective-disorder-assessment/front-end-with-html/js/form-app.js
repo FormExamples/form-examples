@@ -341,8 +341,8 @@ function renderStep1() {
 
   const grid = document.createElement('div');
   grid.className = 'two-col';
-  grid.appendChild(textInput({ label: 'First Name', section: 'demographics', field: 'firstName', required: true }));
-  grid.appendChild(textInput({ label: 'Last Name', section: 'demographics', field: 'lastName', required: true }));
+  grid.appendChild(textInput({ label: 'Given Name', section: 'demographics', field: 'givenName', required: true }));
+  grid.appendChild(textInput({ label: 'Family Name', section: 'demographics', field: 'familyName', required: true }));
   card.appendChild(grid);
 
   card.appendChild(textInput({
@@ -911,8 +911,8 @@ function updateConditionalSections() {
 
 const TRACKED = [
   // Demographics (4)
-  ['demographics', () => state.demographics.firstName],
-  ['demographics', () => state.demographics.lastName],
+  ['demographics', () => state.demographics.givenName],
+  ['demographics', () => state.demographics.familyName],
   ['demographics', () => state.demographics.dateOfBirth],
   ['demographics', () => state.demographics.sex],
   // Seasonal pattern history (3)

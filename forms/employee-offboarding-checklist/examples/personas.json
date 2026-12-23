@@ -12,8 +12,8 @@
       "description": "Staff nurse resigning with full notice: every checklist item answered 'yes', mobile phone / uniform / parking pass 'na', data-download audit performed with nothing detected, reference consent given, forwarding address confirmed, HR + line manager + IT signed off and employee acknowledged. Expect outcome 'complete', completionPercent 100, mandatoryTotal 27, mandatorySatisfied 27, no blockers, no fired rules, and zero additional flags.",
       "state": {
         "employeeDetails": {
-          "firstName": "Priya",
-          "lastName": "Chandrasekaran",
+          "givenName": "Priya",
+          "familyName": "Chandrasekaran",
           "employeeId": "EMP-204817",
           "email": "priya.chandrasekaran@nhs.example",
           "jobTitle": "Staff Nurse (Band 5)",
@@ -141,8 +141,8 @@
       "description": "Retiring consultant who was offered but declined an exit interview, explicitly declined reference consent ('no'), whose P45 is still with payroll, and who has not yet confirmed forwarding details or acknowledged the checklist. Every blocker item is satisfied. Expect outcome 'partial' with fired rules EXI-002 (optional), PAY-003 (mandatory, non-blocker), FWD-002, SO-004 in that catalogue order; EXI-003 does NOT fire (gated on interviewCompleted === 'yes') and REF-001 does NOT fire because 'no' is an explicit answer. mandatorySatisfied 26/27 -> completionPercent 96.3, no blockers. Flags: FLAG-EXI-001 then FLAG-PAY-001 ('Payroll items outstanding (1)'), both medium, insertion order preserved by the stable sort.",
       "state": {
         "employeeDetails": {
-          "firstName": "Geoffrey",
-          "lastName": "Ashworth",
+          "givenName": "Geoffrey",
+          "familyName": "Ashworth",
           "employeeId": "EMP-100392",
           "email": "geoffrey.ashworth@nhs.example",
           "jobTitle": "Consultant Geriatrician",
@@ -312,8 +312,8 @@
       "description": "Pharmacy technician summarily dismissed for gross misconduct; the audit found unauthorised downloads. Laptop and ID badge unreturned, VPN / building / cloud access still live, no exit interview, no successor or handover, payroll untouched, NDA not reaffirmed, data not returned, no sign-offs, forwarding address blank. Expect outcome 'incomplete', 27 fired rules (EXI-001, EXI-002, KT-001, KT-002, KT-003, EQ-001, EQ-003, EQ-005, AC-003, AC-005, AC-006, PAY-001..004, REF-001, REF-002, NDA-001..004, FWD-001, FWD-002, SO-001..004), 11 blockers (EQ-001, EQ-003, AC-003, AC-005, AC-006, PAY-001, NDA-001, NDA-004, SO-001, SO-002, SO-003), mandatorySatisfied 9/27 -> completionPercent 33.3. Flags (10, sorted high > medium > low): FLAG-AC-001, FLAG-AC-002 ('3 access channel(s)... VPN, Building access, Cloud apps'), FLAG-EQ-001 ('2 item(s)... Laptop, ID badge'), FLAG-NDA-001, FLAG-NDA-002, then FLAG-KT-001 (3 outstanding), FLAG-EXI-001, FLAG-PAY-001 (3), then FLAG-FWD-001, FLAG-REF-001. FLAG-AC-003 does not fire because the audit WAS performed.",
       "state": {
         "employeeDetails": {
-          "firstName": "Callum",
-          "lastName": "Reid",
+          "givenName": "Callum",
+          "familyName": "Reid",
           "employeeId": "EMP-318804",
           "email": "callum.reid@nhs.example",
           "jobTitle": "Pharmacy Technician",

@@ -74,7 +74,7 @@ export function buildPdfDocument(
                 'Reporter',
                 data.demographics.anonymousReport === 'yes'
                   ? 'Anonymous'
-                  : `${data.demographics.reporterFirstName} ${data.demographics.reporterLastName}`.trim() ||
+                  : `${data.demographics.reporterGivenName} ${data.demographics.reporterFamilyName}`.trim() ||
                       'N/A'
               ),
               field('Report date', data.demographics.reportDate || 'N/A')

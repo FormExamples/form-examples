@@ -310,9 +310,12 @@ components:
           type: string
           format: date-time
           description: Timestamp when the record was updated most-recently.
-        name:
+        given_name:
           type: string
-          description: Name.
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        family_name:
+          type: string
+          description: Family name, or the whole name if the person has only one name.
         email:
           type: [string, 'null']
           description: Email address.
@@ -361,7 +364,8 @@ components:
       required:
         - created_at
         - updated_at
-        - name
+        - given_name
+        - family_name
         - role
         - registration_body
         - registration_number

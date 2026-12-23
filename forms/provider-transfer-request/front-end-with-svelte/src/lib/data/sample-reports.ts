@@ -59,8 +59,8 @@ function completeRoutine(): AssessmentData {
   });
   d.patientDemographics = {
     ...d.patientDemographics,
-    firstName: 'Alan',
-    lastName: 'Brookes',
+    givenName: 'Alan',
+    familyName: 'Brookes',
     dateOfBirth: '1959-03-12',
     sex: 'male',
     nhsNumber: '485 777 3456',
@@ -140,8 +140,8 @@ function partialUrgent(): AssessmentData {
   });
   d.patientDemographics = {
     ...d.patientDemographics,
-    firstName: 'Margaret',
-    lastName: 'Ellison',
+    givenName: 'Margaret',
+    familyName: 'Ellison',
     dateOfBirth: '1944-11-02',
     sex: 'female',
     hospitalNumber: 'RCH-99812'
@@ -215,8 +215,8 @@ function incompleteEmergent(): AssessmentData {
   });
   d.patientDemographics = {
     ...d.patientDemographics,
-    firstName: 'Daniel',
-    lastName: 'Forsythe',
+    givenName: 'Daniel',
+    familyName: 'Forsythe',
     dateOfBirth: '1971-06-25',
     sex: 'male',
     nhsNumber: '602 118 4477'
@@ -295,8 +295,8 @@ function completeCommunity(): AssessmentData {
   });
   d.patientDemographics = {
     ...d.patientDemographics,
-    firstName: 'Joan',
-    lastName: 'Pemberton',
+    givenName: 'Joan',
+    familyName: 'Pemberton',
     dateOfBirth: '1938-08-19',
     sex: 'female',
     nhsNumber: '311 226 9087',

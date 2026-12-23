@@ -23,7 +23,7 @@ This comprehensive two-page form captures patient registration, arrival and ambu
 | --- | --- |
 | Hospital Registration Number | Text |
 | Patient Surname | Text |
-| First Name | Text |
+| Given Name | Text |
 | Sex | Male / Female / Other |
 | Date of Birth (DD/MM/YY) | Date |
 | Age | Number (INF / CH / AD) |

@@ -264,9 +264,9 @@ def guess_fhir_value(col_name, col_type, check_values, fhir_type):
         return 0.0
 
     # String values
-    if name == 'first_name':
+    if name == 'given_name':
         return "Jane"
-    if name == 'last_name':
+    if name == 'family_name':
         return "Doe"
     if name == 'nhs_number':
         return "9434765919"
@@ -378,8 +378,8 @@ def build_patient_resource(table_name, columns):
         "name": [
             {
                 "use": "official",
-                "family": col_map.get("last_name", "Doe"),
-                "given": [col_map.get("first_name", "Jane")]
+                "family": col_map.get("family_name", "Doe"),
+                "given": [col_map.get("given_name", "Jane")]
             }
         ],
         "birthDate": col_map.get("date_of_birth", DOB_EXAMPLE),

@@ -78,8 +78,8 @@ function lowRisk(): AssessmentData {
   const d = noConditions();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Emily',
-    lastName: 'Clarke',
+    givenName: 'Emily',
+    familyName: 'Clarke',
     dateOfBirth: '2000-03-14',
     sex: 'female',
     weight: 62,
@@ -115,8 +115,8 @@ function severalRiskFactors(): AssessmentData {
   const d = noConditions();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Sofia',
-    lastName: 'Martins',
+    givenName: 'Sofia',
+    familyName: 'Martins',
     dateOfBirth: '1995-07-22',
     sex: 'female',
     weight: 88,
@@ -162,8 +162,8 @@ function highRisk(): AssessmentData {
   const d = noConditions();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Rachel',
-    lastName: 'Okafor',
+    givenName: 'Rachel',
+    familyName: 'Okafor',
     dateOfBirth: '1985-11-09',
     sex: 'female',
     weight: 96,
@@ -222,8 +222,8 @@ function critical(): AssessmentData {
   const d = noConditions();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Hannah',
-    lastName: 'Wright',
+    givenName: 'Hannah',
+    familyName: 'Wright',
     dateOfBirth: '1979-02-18',
     sex: 'female',
     weight: 78,
@@ -287,8 +287,8 @@ function unfinished(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Priya',
-    lastName: 'Nair',
+    givenName: 'Priya',
+    familyName: 'Nair',
     dateOfBirth: '1998-09-02',
     sex: 'female',
     weight: 60,

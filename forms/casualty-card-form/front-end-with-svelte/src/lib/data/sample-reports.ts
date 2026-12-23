@@ -29,8 +29,8 @@ function lowRisk(): CasualtyCardData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'John',
-    lastName: 'Smith',
+    givenName: 'John',
+    familyName: 'Smith',
     dateOfBirth: '1968-04-12',
     sex: 'male',
     nhsNumber: '943 476 5919'
@@ -70,8 +70,8 @@ function lowMedium(): CasualtyCardData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Helen',
-    lastName: 'Davies',
+    givenName: 'Helen',
+    familyName: 'Davies',
     dateOfBirth: '1972-02-18',
     sex: 'female',
     nhsNumber: '294 708 5316'
@@ -110,8 +110,8 @@ function mediumRisk(): CasualtyCardData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Robert',
-    lastName: 'Wilson',
+    givenName: 'Robert',
+    familyName: 'Wilson',
     dateOfBirth: '1949-09-30',
     sex: 'male',
     nhsNumber: '608 341 2975'
@@ -150,8 +150,8 @@ function highRisk(): CasualtyCardData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'George',
-    lastName: 'Clark',
+    givenName: 'George',
+    familyName: 'Clark',
     dateOfBirth: '1955-11-03',
     sex: 'male',
     nhsNumber: '386 219 5740'

@@ -32,8 +32,8 @@
           "registrationNumber": "6601234"
         },
         "patientDemographics": {
-          "firstName": "Rosa",
-          "lastName": "Fernandez",
+          "givenName": "Rosa",
+          "familyName": "Fernandez",
           "dateOfBirth": "1968-03-11",
           "sex": "female",
           "nhsNumber": "123 456 7890",
@@ -213,8 +213,8 @@
           "registrationNumber": "6602222"
         },
         "patientDemographics": {
-          "firstName": "Baxter",
-          "lastName": "Nguyen",
+          "givenName": "Baxter",
+          "familyName": "Nguyen",
           "dateOfBirth": "1985-07-22",
           "sex": "male",
           "nhsNumber": "987 654 3210",
@@ -548,8 +548,8 @@
           "registrationNumber": ""
         },
         "patientDemographics": {
-          "firstName": "Harold",
-          "lastName": "Pemberton",
+          "givenName": "Harold",
+          "familyName": "Pemberton",
           "dateOfBirth": "1949-12-02",
           "sex": "male",
           "nhsNumber": "",

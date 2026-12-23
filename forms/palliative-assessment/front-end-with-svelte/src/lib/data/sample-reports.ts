@@ -29,8 +29,8 @@ function noneBurden(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Dorothy',
-    lastName: 'Lewis',
+    givenName: 'Dorothy',
+    familyName: 'Lewis',
     dateOfBirth: '1942-03-08',
     sex: 'female',
     nhsOrMrnNumber: '386 219 5740',
@@ -87,8 +87,8 @@ function mildBurden(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Robert',
-    lastName: 'Hughes',
+    givenName: 'Robert',
+    familyName: 'Hughes',
     dateOfBirth: '1950-07-19',
     sex: 'male',
     nhsOrMrnNumber: '608 341 2975',
@@ -168,8 +168,8 @@ function moderateBurden(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Helen',
-    lastName: 'Davies',
+    givenName: 'Helen',
+    familyName: 'Davies',
     dateOfBirth: '1955-11-02',
     sex: 'female',
     nhsOrMrnNumber: '512 847 9063',
@@ -256,8 +256,8 @@ function severeBurden(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'George',
-    lastName: 'Clark',
+    givenName: 'George',
+    familyName: 'Clark',
     dateOfBirth: '1948-09-26',
     sex: 'male',
     nhsOrMrnNumber: '384 615 7230',

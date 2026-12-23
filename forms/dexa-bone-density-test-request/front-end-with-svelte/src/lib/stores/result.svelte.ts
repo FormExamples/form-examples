@@ -20,8 +20,8 @@ export function createDefaultRequest(): DexaRequest {
       referralDate: ''
     },
     patient: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: '',
       nhsNumber: '',
       pregnancyStatus: ''

@@ -32,8 +32,8 @@ const personas: Persona[] = JSON.parse(
 function blank(): BirthRegistration {
   return {
     child: {
-      childForenames: '',
-      childSurname: '',
+      childGivenName: '',
+      childFamilyName: '',
       sex: '',
       dateOfBirth: null,
       timeOfBirth: null,
@@ -123,7 +123,7 @@ describe('deriveReadinessClass', () => {
 
   it('incomplete takes precedence over needs-additional-evidence', () => {
     const d = ready();
-    d.child.childSurname = '';
+    d.child.childFamilyName = '';
     d.informant.identityPrimaryDocument = 'none';
     expect(deriveReadinessClass(d)).toBe('incomplete');
   });

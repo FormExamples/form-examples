@@ -23,8 +23,8 @@ function routineMsRequest(): LumbarPunctureRequest {
   r.clinician.requesterContact = 'sarah.owen@nhs.net · bleep 220';
   r.clinician.siteName = 'John Radcliffe Hospital';
   r.clinician.referralDate = '2026-06-10';
-  r.patient.firstName = 'Margaret';
-  r.patient.lastName = 'Hughes';
+  r.patient.givenName = 'Margaret';
+  r.patient.familyName = 'Hughes';
   r.patient.dateOfBirth = '1989-03-14';
   r.patient.nhsNumber = '485 777 3456';
   r.procedure.procedureIntent = 'diagnostic';
@@ -55,8 +55,8 @@ function emergencyMeningitisRequest(): LumbarPunctureRequest {
   r.clinician.requesterContact = 'AMU bleep 1234';
   r.clinician.siteName = 'City General AMU';
   r.clinician.referralDate = '2026-06-13';
-  r.patient.firstName = 'Anthony';
-  r.patient.lastName = 'Brooks';
+  r.patient.givenName = 'Anthony';
+  r.patient.familyName = 'Brooks';
   r.patient.dateOfBirth = '1995-07-21';
   r.patient.nhsNumber = '309 552 0148';
   r.procedure.procedureIntent = 'diagnostic';
@@ -86,8 +86,8 @@ function contraindicatedRaisedIcpRequest(): LumbarPunctureRequest {
   r.clinician.requesterContact = 'james.carter@nhs.net';
   r.clinician.siteName = 'Queen Elizabeth Hospital';
   r.clinician.referralDate = '2026-06-12';
-  r.patient.firstName = 'Derek';
-  r.patient.lastName = 'Mensah';
+  r.patient.givenName = 'Derek';
+  r.patient.familyName = 'Mensah';
   r.patient.dateOfBirth = '1991-11-02';
   r.patient.nhsNumber = '402 118 9921';
   r.procedure.procedureIntent = 'therapeutic';
@@ -119,8 +119,8 @@ function cautionAnticoagRequest(): LumbarPunctureRequest {
   r.clinician.requesterContact = 'aisha.khan@nhs.net';
   r.clinician.siteName = 'Churchill Hospital';
   r.clinician.referralDate = '2026-06-11';
-  r.patient.firstName = 'Eleanor';
-  r.patient.lastName = 'Price';
+  r.patient.givenName = 'Eleanor';
+  r.patient.familyName = 'Price';
   r.patient.dateOfBirth = '1958-09-30';
   r.patient.nhsNumber = '517 004 2280';
   r.procedure.procedureIntent = 'diagnostic';
@@ -170,7 +170,7 @@ export const sampleRequests: SampleRequest[] = [
 /** Grades each sample request with the live engine for the dashboard table. */
 export const sampleRequestRows: RequestRow[] = sampleRequests.map((s) => {
   const g = calculateGrade(s.request);
-  const fullName = `${s.request.patient.firstName} ${s.request.patient.lastName}`.trim();
+  const fullName = `${s.request.patient.givenName} ${s.request.patient.familyName}`.trim();
   return {
     id: s.id,
     patientName: fullName || s.patientName,

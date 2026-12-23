@@ -108,7 +108,7 @@ export function buildPdfDocument(
             [
               field(
                 'Patient',
-                `${data.patient.firstName} ${data.patient.lastName}`.trim() || 'N/A'
+                `${data.patient.givenName} ${data.patient.familyName}`.trim() || 'N/A'
               ),
               field('NHS number', data.patient.nhsNumber || 'N/A')
             ],

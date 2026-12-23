@@ -591,6 +591,917 @@
           }
         ]
       }
+    },
+    {
+      "name": "Band edges: NDI 5 of 50, mJOA 15 of 17",
+      "description": "NDI 5 is the lowest mild score (5-14). mJOA 15 is the lowest mild score (15-17).",
+      "state": {
+        "visitDetails": {
+          "subjectId": "PROM-0117",
+          "visit": "12-month post-op",
+          "assessmentDate": "2026-06-02"
+        },
+        "sf36": {
+          "generalHealth": 1,
+          "healthChangeVsYearAgo": 1,
+          "vigorousActivities": 3,
+          "moderateActivities": 3,
+          "liftingCarryingGroceries": 3,
+          "climbingSeveralFlights": 3,
+          "climbingOneFlight": 3,
+          "bendingKneelingStooping": 3,
+          "walkingMoreThanMile": 3,
+          "walkingSeveralHundredYards": 3,
+          "walkingOneHundredYards": 3,
+          "bathingDressing": 3,
+          "cutDownTimePhysical": 5,
+          "accomplishedLessPhysical": 5,
+          "limitedInKindPhysical": 5,
+          "difficultyPerformingPhysical": 5,
+          "cutDownTimeEmotional": 5,
+          "accomplishedLessEmotional": 5,
+          "lessCarefulThanUsual": 5,
+          "socialActivitiesInterference": 1,
+          "bodilyPain": 1,
+          "painInterferenceWithWork": 1,
+          "feltFullOfLife": 1,
+          "veryNervous": 5,
+          "soDownInDumps": 5,
+          "feltCalmPeaceful": 1,
+          "lotOfEnergy": 1,
+          "downheartedDepressed": 5,
+          "feltWornOut": 5,
+          "beenHappy": 1,
+          "feltTired": 5,
+          "socialActivitiesInterferenceTime": 5,
+          "getSickEasier": 5,
+          "asHealthyAsAnybody": 1,
+          "expectHealthWorse": 5,
+          "healthExcellent": 1
+        },
+        "ndi": {
+          "painIntensity": 1,
+          "personalCare": 1,
+          "lifting": 1,
+          "reading": 1,
+          "headache": 1,
+          "concentration": 0,
+          "work": 0,
+          "driving": 0,
+          "sleeping": 0,
+          "recreation": 0
+        },
+        "mjoa": {
+          "motorArms": 4,
+          "motorLegs": 2,
+          "sensationArms": 2,
+          "sensationLegs": 2,
+          "sensationTrunk": 2,
+          "bladderFunction": 3
+        },
+        "eq5d": {
+          "mobility": 1,
+          "selfCare": 1,
+          "usualActivities": 1,
+          "painDiscomfort": 1,
+          "anxietyDepression": 1,
+          "vasScore": 95
+        }
+      },
+      "expected": {
+        "sf36": {
+          "pf": 100,
+          "rp": 100,
+          "bp": 100,
+          "gh": 100,
+          "vt": 100,
+          "sf": 100,
+          "re": 100,
+          "mh": 100,
+          "pcsApprox": 100,
+          "mcsApprox": 100
+        },
+        "ndi": {
+          "rawScore": 5,
+          "answeredSections": 10,
+          "percentageScore": 10,
+          "band": "mild",
+          "provisional": false
+        },
+        "mjoa": {
+          "totalScore": 15,
+          "band": "mild",
+          "provisional": false
+        },
+        "eq5d": {
+          "healthStateDescriptor": "11111",
+          "ukIndexValue": 1,
+          "vasScore": 95
+        },
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "Band edges: NDI 15 of 50, mJOA 12 of 17",
+      "description": "NDI 15 is the lowest moderate score (15-24). mJOA 12 is the lowest moderate score (12-14).",
+      "state": {
+        "visitDetails": {
+          "subjectId": "PROM-0117",
+          "visit": "12-month post-op",
+          "assessmentDate": "2026-06-02"
+        },
+        "sf36": {
+          "generalHealth": 1,
+          "healthChangeVsYearAgo": 1,
+          "vigorousActivities": 3,
+          "moderateActivities": 3,
+          "liftingCarryingGroceries": 3,
+          "climbingSeveralFlights": 3,
+          "climbingOneFlight": 3,
+          "bendingKneelingStooping": 3,
+          "walkingMoreThanMile": 3,
+          "walkingSeveralHundredYards": 3,
+          "walkingOneHundredYards": 3,
+          "bathingDressing": 3,
+          "cutDownTimePhysical": 5,
+          "accomplishedLessPhysical": 5,
+          "limitedInKindPhysical": 5,
+          "difficultyPerformingPhysical": 5,
+          "cutDownTimeEmotional": 5,
+          "accomplishedLessEmotional": 5,
+          "lessCarefulThanUsual": 5,
+          "socialActivitiesInterference": 1,
+          "bodilyPain": 1,
+          "painInterferenceWithWork": 1,
+          "feltFullOfLife": 1,
+          "veryNervous": 5,
+          "soDownInDumps": 5,
+          "feltCalmPeaceful": 1,
+          "lotOfEnergy": 1,
+          "downheartedDepressed": 5,
+          "feltWornOut": 5,
+          "beenHappy": 1,
+          "feltTired": 5,
+          "socialActivitiesInterferenceTime": 5,
+          "getSickEasier": 5,
+          "asHealthyAsAnybody": 1,
+          "expectHealthWorse": 5,
+          "healthExcellent": 1
+        },
+        "ndi": {
+          "painIntensity": 3,
+          "personalCare": 3,
+          "lifting": 3,
+          "reading": 3,
+          "headache": 3,
+          "concentration": 0,
+          "work": 0,
+          "driving": 0,
+          "sleeping": 0,
+          "recreation": 0
+        },
+        "mjoa": {
+          "motorArms": 2,
+          "motorLegs": 2,
+          "sensationArms": 1,
+          "sensationLegs": 2,
+          "sensationTrunk": 2,
+          "bladderFunction": 3
+        },
+        "eq5d": {
+          "mobility": 1,
+          "selfCare": 1,
+          "usualActivities": 1,
+          "painDiscomfort": 1,
+          "anxietyDepression": 1,
+          "vasScore": 95
+        }
+      },
+      "expected": {
+        "sf36": {
+          "pf": 100,
+          "rp": 100,
+          "bp": 100,
+          "gh": 100,
+          "vt": 100,
+          "sf": 100,
+          "re": 100,
+          "mh": 100,
+          "pcsApprox": 100,
+          "mcsApprox": 100
+        },
+        "ndi": {
+          "rawScore": 15,
+          "answeredSections": 10,
+          "percentageScore": 30,
+          "band": "moderate",
+          "provisional": false
+        },
+        "mjoa": {
+          "totalScore": 12,
+          "band": "moderate",
+          "provisional": false
+        },
+        "eq5d": {
+          "healthStateDescriptor": "11111",
+          "ukIndexValue": 1,
+          "vasScore": 95
+        },
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "Band edge: NDI 25 of 50",
+      "description": "NDI 25 is the lowest severe score (25-34).",
+      "state": {
+        "visitDetails": {
+          "subjectId": "PROM-0117",
+          "visit": "12-month post-op",
+          "assessmentDate": "2026-06-02"
+        },
+        "sf36": {
+          "generalHealth": 1,
+          "healthChangeVsYearAgo": 1,
+          "vigorousActivities": 3,
+          "moderateActivities": 3,
+          "liftingCarryingGroceries": 3,
+          "climbingSeveralFlights": 3,
+          "climbingOneFlight": 3,
+          "bendingKneelingStooping": 3,
+          "walkingMoreThanMile": 3,
+          "walkingSeveralHundredYards": 3,
+          "walkingOneHundredYards": 3,
+          "bathingDressing": 3,
+          "cutDownTimePhysical": 5,
+          "accomplishedLessPhysical": 5,
+          "limitedInKindPhysical": 5,
+          "difficultyPerformingPhysical": 5,
+          "cutDownTimeEmotional": 5,
+          "accomplishedLessEmotional": 5,
+          "lessCarefulThanUsual": 5,
+          "socialActivitiesInterference": 1,
+          "bodilyPain": 1,
+          "painInterferenceWithWork": 1,
+          "feltFullOfLife": 1,
+          "veryNervous": 5,
+          "soDownInDumps": 5,
+          "feltCalmPeaceful": 1,
+          "lotOfEnergy": 1,
+          "downheartedDepressed": 5,
+          "feltWornOut": 5,
+          "beenHappy": 1,
+          "feltTired": 5,
+          "socialActivitiesInterferenceTime": 5,
+          "getSickEasier": 5,
+          "asHealthyAsAnybody": 1,
+          "expectHealthWorse": 5,
+          "healthExcellent": 1
+        },
+        "ndi": {
+          "painIntensity": 3,
+          "personalCare": 3,
+          "lifting": 3,
+          "reading": 3,
+          "headache": 3,
+          "concentration": 2,
+          "work": 2,
+          "driving": 2,
+          "sleeping": 2,
+          "recreation": 2
+        },
+        "mjoa": {
+          "motorArms": 4,
+          "motorLegs": 4,
+          "sensationArms": 2,
+          "sensationLegs": 2,
+          "sensationTrunk": 2,
+          "bladderFunction": 3
+        },
+        "eq5d": {
+          "mobility": 1,
+          "selfCare": 1,
+          "usualActivities": 1,
+          "painDiscomfort": 1,
+          "anxietyDepression": 1,
+          "vasScore": 95
+        }
+      },
+      "expected": {
+        "sf36": {
+          "pf": 100,
+          "rp": 100,
+          "bp": 100,
+          "gh": 100,
+          "vt": 100,
+          "sf": 100,
+          "re": 100,
+          "mh": 100,
+          "pcsApprox": 100,
+          "mcsApprox": 100
+        },
+        "ndi": {
+          "rawScore": 25,
+          "answeredSections": 10,
+          "percentageScore": 50,
+          "band": "severe",
+          "provisional": false
+        },
+        "mjoa": {
+          "totalScore": 17,
+          "band": "mild",
+          "provisional": false
+        },
+        "eq5d": {
+          "healthStateDescriptor": "11111",
+          "ukIndexValue": 1,
+          "vasScore": 95
+        },
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "Band edge: NDI 35 of 50",
+      "description": "NDI 35 is the lowest score for complete disability (35-50).",
+      "state": {
+        "visitDetails": {
+          "subjectId": "PROM-0117",
+          "visit": "12-month post-op",
+          "assessmentDate": "2026-06-02"
+        },
+        "sf36": {
+          "generalHealth": 1,
+          "healthChangeVsYearAgo": 1,
+          "vigorousActivities": 3,
+          "moderateActivities": 3,
+          "liftingCarryingGroceries": 3,
+          "climbingSeveralFlights": 3,
+          "climbingOneFlight": 3,
+          "bendingKneelingStooping": 3,
+          "walkingMoreThanMile": 3,
+          "walkingSeveralHundredYards": 3,
+          "walkingOneHundredYards": 3,
+          "bathingDressing": 3,
+          "cutDownTimePhysical": 5,
+          "accomplishedLessPhysical": 5,
+          "limitedInKindPhysical": 5,
+          "difficultyPerformingPhysical": 5,
+          "cutDownTimeEmotional": 5,
+          "accomplishedLessEmotional": 5,
+          "lessCarefulThanUsual": 5,
+          "socialActivitiesInterference": 1,
+          "bodilyPain": 1,
+          "painInterferenceWithWork": 1,
+          "feltFullOfLife": 1,
+          "veryNervous": 5,
+          "soDownInDumps": 5,
+          "feltCalmPeaceful": 1,
+          "lotOfEnergy": 1,
+          "downheartedDepressed": 5,
+          "feltWornOut": 5,
+          "beenHappy": 1,
+          "feltTired": 5,
+          "socialActivitiesInterferenceTime": 5,
+          "getSickEasier": 5,
+          "asHealthyAsAnybody": 1,
+          "expectHealthWorse": 5,
+          "healthExcellent": 1
+        },
+        "ndi": {
+          "painIntensity": 4,
+          "personalCare": 4,
+          "lifting": 4,
+          "reading": 4,
+          "headache": 4,
+          "concentration": 3,
+          "work": 3,
+          "driving": 3,
+          "sleeping": 3,
+          "recreation": 3
+        },
+        "mjoa": {
+          "motorArms": 4,
+          "motorLegs": 4,
+          "sensationArms": 2,
+          "sensationLegs": 2,
+          "sensationTrunk": 2,
+          "bladderFunction": 3
+        },
+        "eq5d": {
+          "mobility": 1,
+          "selfCare": 1,
+          "usualActivities": 1,
+          "painDiscomfort": 1,
+          "anxietyDepression": 1,
+          "vasScore": 95
+        }
+      },
+      "expected": {
+        "sf36": {
+          "pf": 100,
+          "rp": 100,
+          "bp": 100,
+          "gh": 100,
+          "vt": 100,
+          "sf": 100,
+          "re": 100,
+          "mh": 100,
+          "pcsApprox": 100,
+          "mcsApprox": 100
+        },
+        "ndi": {
+          "rawScore": 35,
+          "answeredSections": 10,
+          "percentageScore": 70,
+          "band": "complete",
+          "provisional": false
+        },
+        "mjoa": {
+          "totalScore": 17,
+          "band": "mild",
+          "provisional": false
+        },
+        "eq5d": {
+          "healthStateDescriptor": "11111",
+          "ukIndexValue": 1,
+          "vasScore": 95
+        },
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "Partly answered: two NDI sections blank",
+      "description": "Two blank NDI sections are allowed: 8 of 40 is 20%, or 10 on the 0-50 scale, which is mild. One blank SF-36 item is reported and its domain uses the answered items.",
+      "state": {
+        "visitDetails": {
+          "subjectId": "PROM-0117",
+          "visit": "12-month post-op",
+          "assessmentDate": "2026-06-02"
+        },
+        "sf36": {
+          "generalHealth": null,
+          "healthChangeVsYearAgo": 1,
+          "vigorousActivities": 3,
+          "moderateActivities": 3,
+          "liftingCarryingGroceries": 3,
+          "climbingSeveralFlights": 3,
+          "climbingOneFlight": 3,
+          "bendingKneelingStooping": 3,
+          "walkingMoreThanMile": 3,
+          "walkingSeveralHundredYards": 3,
+          "walkingOneHundredYards": 3,
+          "bathingDressing": 3,
+          "cutDownTimePhysical": 5,
+          "accomplishedLessPhysical": 5,
+          "limitedInKindPhysical": 5,
+          "difficultyPerformingPhysical": 5,
+          "cutDownTimeEmotional": 5,
+          "accomplishedLessEmotional": 5,
+          "lessCarefulThanUsual": 5,
+          "socialActivitiesInterference": 1,
+          "bodilyPain": 1,
+          "painInterferenceWithWork": 1,
+          "feltFullOfLife": 1,
+          "veryNervous": 5,
+          "soDownInDumps": 5,
+          "feltCalmPeaceful": 1,
+          "lotOfEnergy": 1,
+          "downheartedDepressed": 5,
+          "feltWornOut": 5,
+          "beenHappy": 1,
+          "feltTired": 5,
+          "socialActivitiesInterferenceTime": 5,
+          "getSickEasier": 5,
+          "asHealthyAsAnybody": 1,
+          "expectHealthWorse": 5,
+          "healthExcellent": 1
+        },
+        "ndi": {
+          "painIntensity": 1,
+          "personalCare": 1,
+          "lifting": 1,
+          "reading": 1,
+          "headache": 1,
+          "concentration": 1,
+          "work": 1,
+          "driving": null,
+          "sleeping": 1,
+          "recreation": null
+        },
+        "mjoa": {
+          "motorArms": 4,
+          "motorLegs": 4,
+          "sensationArms": 2,
+          "sensationLegs": 2,
+          "sensationTrunk": 2,
+          "bladderFunction": 3
+        },
+        "eq5d": {
+          "mobility": 1,
+          "selfCare": 1,
+          "usualActivities": 1,
+          "painDiscomfort": 1,
+          "anxietyDepression": 1,
+          "vasScore": 95
+        }
+      },
+      "expected": {
+        "sf36": {
+          "pf": 100,
+          "rp": 100,
+          "bp": 100,
+          "gh": 100,
+          "vt": 100,
+          "sf": 100,
+          "re": 100,
+          "mh": 100,
+          "pcsApprox": 100,
+          "mcsApprox": 100
+        },
+        "ndi": {
+          "rawScore": 8,
+          "answeredSections": 8,
+          "percentageScore": 20,
+          "band": "mild",
+          "provisional": false
+        },
+        "mjoa": {
+          "totalScore": 17,
+          "band": "mild",
+          "provisional": false
+        },
+        "eq5d": {
+          "healthStateDescriptor": "11111",
+          "ukIndexValue": 1,
+          "vasScore": 95
+        },
+        "flaggedIssues": [
+          {
+            "id": "SF36-INCOMPLETE",
+            "category": "SF-36v2",
+            "priority": "medium",
+            "description": "1 of 35 scored items unanswered. A domain score is the mean of its answered items.",
+            "suggestedAction": "Complete the missing answers with the patient, or record why they are missing."
+          },
+          {
+            "id": "NDI-INCOMPLETE",
+            "category": "NDI",
+            "priority": "medium",
+            "description": "2 of 10 sections unanswered. The score is scaled from the answered sections.",
+            "suggestedAction": "Complete the missing answers with the patient, or record why they are missing."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Partly answered: three NDI sections blank",
+      "description": "Three blank NDI sections are too many for a score. The 7 points so far make at least mild disability certain.",
+      "state": {
+        "visitDetails": {
+          "subjectId": "PROM-0117",
+          "visit": "12-month post-op",
+          "assessmentDate": "2026-06-02"
+        },
+        "sf36": {
+          "generalHealth": 1,
+          "healthChangeVsYearAgo": 1,
+          "vigorousActivities": 3,
+          "moderateActivities": 3,
+          "liftingCarryingGroceries": 3,
+          "climbingSeveralFlights": 3,
+          "climbingOneFlight": 3,
+          "bendingKneelingStooping": 3,
+          "walkingMoreThanMile": 3,
+          "walkingSeveralHundredYards": 3,
+          "walkingOneHundredYards": 3,
+          "bathingDressing": 3,
+          "cutDownTimePhysical": 5,
+          "accomplishedLessPhysical": 5,
+          "limitedInKindPhysical": 5,
+          "difficultyPerformingPhysical": 5,
+          "cutDownTimeEmotional": 5,
+          "accomplishedLessEmotional": 5,
+          "lessCarefulThanUsual": 5,
+          "socialActivitiesInterference": 1,
+          "bodilyPain": 1,
+          "painInterferenceWithWork": 1,
+          "feltFullOfLife": 1,
+          "veryNervous": 5,
+          "soDownInDumps": 5,
+          "feltCalmPeaceful": 1,
+          "lotOfEnergy": 1,
+          "downheartedDepressed": 5,
+          "feltWornOut": 5,
+          "beenHappy": 1,
+          "feltTired": 5,
+          "socialActivitiesInterferenceTime": 5,
+          "getSickEasier": 5,
+          "asHealthyAsAnybody": 1,
+          "expectHealthWorse": 5,
+          "healthExcellent": 1
+        },
+        "ndi": {
+          "painIntensity": 1,
+          "personalCare": 1,
+          "lifting": 1,
+          "reading": 1,
+          "headache": 1,
+          "concentration": 1,
+          "work": 1,
+          "driving": null,
+          "sleeping": null,
+          "recreation": null
+        },
+        "mjoa": {
+          "motorArms": 4,
+          "motorLegs": 4,
+          "sensationArms": 2,
+          "sensationLegs": 2,
+          "sensationTrunk": 2,
+          "bladderFunction": 3
+        },
+        "eq5d": {
+          "mobility": 1,
+          "selfCare": 1,
+          "usualActivities": 1,
+          "painDiscomfort": 1,
+          "anxietyDepression": 1,
+          "vasScore": 95
+        }
+      },
+      "expected": {
+        "sf36": {
+          "pf": 100,
+          "rp": 100,
+          "bp": 100,
+          "gh": 100,
+          "vt": 100,
+          "sf": 100,
+          "re": 100,
+          "mh": 100,
+          "pcsApprox": 100,
+          "mcsApprox": 100
+        },
+        "ndi": {
+          "rawScore": 7,
+          "answeredSections": 7,
+          "percentageScore": null,
+          "band": "mild",
+          "provisional": true
+        },
+        "mjoa": {
+          "totalScore": 17,
+          "band": "mild",
+          "provisional": false
+        },
+        "eq5d": {
+          "healthStateDescriptor": "11111",
+          "ukIndexValue": 1,
+          "vasScore": 95
+        },
+        "flaggedIssues": [
+          {
+            "id": "NDI-INCOMPLETE",
+            "category": "NDI",
+            "priority": "medium",
+            "description": "3 of 10 sections unanswered. The NDI allows two at most, so it has no score.",
+            "suggestedAction": "Complete the missing answers with the patient, or record why they are missing."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Partly answered: mJOA arm function blank",
+      "description": "The other five subscales make 10 and arm function adds 4 at most, so the total is at most 14: moderate myelopathy at least.",
+      "state": {
+        "visitDetails": {
+          "subjectId": "PROM-0117",
+          "visit": "12-month post-op",
+          "assessmentDate": "2026-06-02"
+        },
+        "sf36": {
+          "generalHealth": 1,
+          "healthChangeVsYearAgo": 1,
+          "vigorousActivities": 3,
+          "moderateActivities": 3,
+          "liftingCarryingGroceries": 3,
+          "climbingSeveralFlights": 3,
+          "climbingOneFlight": 3,
+          "bendingKneelingStooping": 3,
+          "walkingMoreThanMile": 3,
+          "walkingSeveralHundredYards": 3,
+          "walkingOneHundredYards": 3,
+          "bathingDressing": 3,
+          "cutDownTimePhysical": 5,
+          "accomplishedLessPhysical": 5,
+          "limitedInKindPhysical": 5,
+          "difficultyPerformingPhysical": 5,
+          "cutDownTimeEmotional": 5,
+          "accomplishedLessEmotional": 5,
+          "lessCarefulThanUsual": 5,
+          "socialActivitiesInterference": 1,
+          "bodilyPain": 1,
+          "painInterferenceWithWork": 1,
+          "feltFullOfLife": 1,
+          "veryNervous": 5,
+          "soDownInDumps": 5,
+          "feltCalmPeaceful": 1,
+          "lotOfEnergy": 1,
+          "downheartedDepressed": 5,
+          "feltWornOut": 5,
+          "beenHappy": 1,
+          "feltTired": 5,
+          "socialActivitiesInterferenceTime": 5,
+          "getSickEasier": 5,
+          "asHealthyAsAnybody": 1,
+          "expectHealthWorse": 5,
+          "healthExcellent": 1
+        },
+        "ndi": {
+          "painIntensity": 0,
+          "personalCare": 0,
+          "lifting": 0,
+          "reading": 0,
+          "headache": 0,
+          "concentration": 0,
+          "work": 0,
+          "driving": 0,
+          "sleeping": 0,
+          "recreation": 0
+        },
+        "mjoa": {
+          "motorArms": null,
+          "motorLegs": 2,
+          "sensationArms": 1,
+          "sensationLegs": 2,
+          "sensationTrunk": 2,
+          "bladderFunction": 3
+        },
+        "eq5d": {
+          "mobility": 1,
+          "selfCare": 1,
+          "usualActivities": 1,
+          "painDiscomfort": 1,
+          "anxietyDepression": 1,
+          "vasScore": 95
+        }
+      },
+      "expected": {
+        "sf36": {
+          "pf": 100,
+          "rp": 100,
+          "bp": 100,
+          "gh": 100,
+          "vt": 100,
+          "sf": 100,
+          "re": 100,
+          "mh": 100,
+          "pcsApprox": 100,
+          "mcsApprox": 100
+        },
+        "ndi": {
+          "rawScore": 0,
+          "answeredSections": 10,
+          "percentageScore": 0,
+          "band": "no-disability",
+          "provisional": false
+        },
+        "mjoa": {
+          "totalScore": null,
+          "band": "moderate",
+          "provisional": true
+        },
+        "eq5d": {
+          "healthStateDescriptor": "11111",
+          "ukIndexValue": 1,
+          "vasScore": 95
+        },
+        "flaggedIssues": [
+          {
+            "id": "MJOA-INCOMPLETE",
+            "category": "mJOA",
+            "priority": "medium",
+            "description": "1 of 6 subscales unanswered. The mJOA has no total.",
+            "suggestedAction": "Complete the missing answers with the patient, or record why they are missing."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Partly answered: mJOA leg function blank",
+      "description": "The other five subscales make 10 and leg function adds 4 at most, so the total is at most 14: moderate myelopathy at least.",
+      "state": {
+        "visitDetails": {
+          "subjectId": "PROM-0117",
+          "visit": "12-month post-op",
+          "assessmentDate": "2026-06-02"
+        },
+        "sf36": {
+          "generalHealth": 1,
+          "healthChangeVsYearAgo": 1,
+          "vigorousActivities": 3,
+          "moderateActivities": 3,
+          "liftingCarryingGroceries": 3,
+          "climbingSeveralFlights": 3,
+          "climbingOneFlight": 3,
+          "bendingKneelingStooping": 3,
+          "walkingMoreThanMile": 3,
+          "walkingSeveralHundredYards": 3,
+          "walkingOneHundredYards": 3,
+          "bathingDressing": 3,
+          "cutDownTimePhysical": 5,
+          "accomplishedLessPhysical": 5,
+          "limitedInKindPhysical": 5,
+          "difficultyPerformingPhysical": 5,
+          "cutDownTimeEmotional": 5,
+          "accomplishedLessEmotional": 5,
+          "lessCarefulThanUsual": 5,
+          "socialActivitiesInterference": 1,
+          "bodilyPain": 1,
+          "painInterferenceWithWork": 1,
+          "feltFullOfLife": 1,
+          "veryNervous": 5,
+          "soDownInDumps": 5,
+          "feltCalmPeaceful": 1,
+          "lotOfEnergy": 1,
+          "downheartedDepressed": 5,
+          "feltWornOut": 5,
+          "beenHappy": 1,
+          "feltTired": 5,
+          "socialActivitiesInterferenceTime": 5,
+          "getSickEasier": 5,
+          "asHealthyAsAnybody": 1,
+          "expectHealthWorse": 5,
+          "healthExcellent": 1
+        },
+        "ndi": {
+          "painIntensity": 0,
+          "personalCare": 0,
+          "lifting": 0,
+          "reading": 0,
+          "headache": 0,
+          "concentration": 0,
+          "work": 0,
+          "driving": 0,
+          "sleeping": 0,
+          "recreation": 0
+        },
+        "mjoa": {
+          "motorArms": 2,
+          "motorLegs": null,
+          "sensationArms": 1,
+          "sensationLegs": 2,
+          "sensationTrunk": 2,
+          "bladderFunction": 3
+        },
+        "eq5d": {
+          "mobility": 1,
+          "selfCare": 1,
+          "usualActivities": 1,
+          "painDiscomfort": 1,
+          "anxietyDepression": 1,
+          "vasScore": 95
+        }
+      },
+      "expected": {
+        "sf36": {
+          "pf": 100,
+          "rp": 100,
+          "bp": 100,
+          "gh": 100,
+          "vt": 100,
+          "sf": 100,
+          "re": 100,
+          "mh": 100,
+          "pcsApprox": 100,
+          "mcsApprox": 100
+        },
+        "ndi": {
+          "rawScore": 0,
+          "answeredSections": 10,
+          "percentageScore": 0,
+          "band": "no-disability",
+          "provisional": false
+        },
+        "mjoa": {
+          "totalScore": null,
+          "band": "moderate",
+          "provisional": true
+        },
+        "eq5d": {
+          "healthStateDescriptor": "11111",
+          "ukIndexValue": 1,
+          "vasScore": 95
+        },
+        "flaggedIssues": [
+          {
+            "id": "MJOA-INCOMPLETE",
+            "category": "mJOA",
+            "priority": "medium",
+            "description": "1 of 6 subscales unanswered. The mJOA has no total.",
+            "suggestedAction": "Complete the missing answers with the patient, or record why they are missing."
+          }
+        ]
+      }
     }
   ]
 }

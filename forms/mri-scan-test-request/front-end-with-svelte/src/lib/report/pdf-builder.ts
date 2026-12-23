@@ -104,7 +104,7 @@ export function buildPdfDocument(data: MriRequest, result: GradingResult): TDocu
           widths: ['*', '*'],
           body: [
             [
-              field('Name', `${data.patient.firstName} ${data.patient.lastName}`),
+              field('Name', `${data.patient.givenName} ${data.patient.familyName}`),
               field('DOB', `${data.patient.dateOfBirth}${age ? ` (Age ${age})` : ''}`)
             ],
             [

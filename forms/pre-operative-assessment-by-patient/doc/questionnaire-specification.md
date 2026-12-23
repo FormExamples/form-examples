@@ -17,8 +17,8 @@ Each step maps to a section of the `AssessmentData` TypeScript interface, ensuri
 
 | Field | Type | Required | Options/Range | Notes |
 |-------|------|----------|--------------|-------|
-| firstName | text | Yes | - | Patient's first name |
-| lastName | text | Yes | - | Patient's last name |
+| givenName | text | Yes | - | Patient's given name |
+| familyName | text | Yes | - | Patient's family name |
 | dateOfBirth | date | Yes | - | Used for age calculation |
 | sex | radio | Yes | male, female, other | Determines pregnancy step visibility |
 | weight | number | Yes | 1-400 kg | Used for BMI calculation |

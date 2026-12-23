@@ -38,8 +38,8 @@ export type ClavienDindoGradeKey =
   | '';
 
 export interface PatientDetails {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   mrn: string;
   sex: Sex;

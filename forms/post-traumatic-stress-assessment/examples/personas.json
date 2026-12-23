@@ -15,8 +15,8 @@
       "description": "Mild residual symptoms after a road traffic collision: PCL-5 total 10, below the provisional cut-off of 33; no DSM-5 pattern.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female"
         },
@@ -76,8 +76,8 @@
       "description": "Combat veteran exactly at the provisional cut-off: PCL-5 total 33 (9 + 4 + 11 + 9), DSM-5 symptom pattern met.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "male"
         },
@@ -157,8 +157,8 @@
       "description": "Assault survivor with pervasive symptoms: PCL-5 total 47, well above the cut-off, DSM-5 symptom pattern met.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female"
         },
@@ -250,8 +250,8 @@
       "description": "Reference case for the National Center for PTSD symptom-pattern rule: exactly 1 B, 1 C, 2 D and 2 E items rated 2 and the rest 0. The pattern is met although the total is only 12, below the cut-off.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female"
         },
@@ -325,8 +325,8 @@
       "description": "Eleven of 20 items answered while the trauma is still happening. The answers already total 38, so the cut-off result is provisional; there is no total and the DSM-5 pattern still depends on Cluster E.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female"
         },

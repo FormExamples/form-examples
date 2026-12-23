@@ -384,7 +384,7 @@ components:
           type: string
           maxLength: 255
           description: "When the sample is from a relative: the recipient's family name."
-        recipient_given_names:
+        recipient_given_name:
           type: string
           maxLength: 255
           description: "When the sample is from a relative: the recipient's given names."
@@ -484,7 +484,7 @@ components:
         - referrer_organization
         - copy_of_report_to
         - recipient_family_name
-        - recipient_given_names
+        - recipient_given_name
         - recipient_medical_record_number
         - relationship_to_recipient
         - urgent_testing

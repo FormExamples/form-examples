@@ -78,8 +78,8 @@
     if (!d.assessment.assessmentDate) {
       list.push({ id: 'assessment-assessmentDate', message: 'Assessment date is required' });
     }
-    if (!d.patient.firstName.trim() && !d.patient.lastName.trim()) {
-      list.push({ id: 'patient-firstName', message: 'A patient name is required' });
+    if (!d.patient.givenName.trim() && !d.patient.familyName.trim()) {
+      list.push({ id: 'patient-givenName', message: 'A patient name is required' });
     }
     if (!d.procedure.plannedProcedure.trim()) {
       list.push({ id: 'procedure-plannedProcedure', message: 'The planned procedure is required' });

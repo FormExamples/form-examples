@@ -9,7 +9,7 @@
       "state": {
         "subject": {
           "familyName": "Brennan",
-          "givenNames": "Tomas",
+          "givenName": "Tomas",
           "previousName": "",
           "birthDate": "1975-04-11",
           "sex": "male",
@@ -36,7 +36,7 @@
         },
         "recipient": {
           "recipientFamilyName": "",
-          "recipientGivenNames": "",
+          "recipientGivenName": "",
           "recipientMedicalRecordNumber": "",
           "recipientBirthDate": "",
           "relationshipToRecipient": ""
@@ -96,7 +96,7 @@
       "state": {
         "subject": {
           "familyName": "Brennan",
-          "givenNames": "Aoife",
+          "givenName": "Aoife",
           "previousName": "",
           "birthDate": "1978-09-23",
           "sex": "female",
@@ -123,7 +123,7 @@
         },
         "recipient": {
           "recipientFamilyName": "Brennan",
-          "recipientGivenNames": "Tomas",
+          "recipientGivenName": "Tomas",
           "recipientMedicalRecordNumber": "H201010",
           "recipientBirthDate": "1975-04-11",
           "relationshipToRecipient": "Sister"
@@ -183,7 +183,7 @@
       "state": {
         "subject": {
           "familyName": "Brennan",
-          "givenNames": "Aoife",
+          "givenName": "Aoife",
           "previousName": "",
           "birthDate": "1978-09-23",
           "sex": "female",
@@ -210,7 +210,7 @@
         },
         "recipient": {
           "recipientFamilyName": "",
-          "recipientGivenNames": "",
+          "recipientGivenName": "",
           "recipientMedicalRecordNumber": "",
           "recipientBirthDate": "",
           "relationshipToRecipient": ""
@@ -290,7 +290,7 @@
       "state": {
         "subject": {
           "familyName": "Brennan",
-          "givenNames": "Aoife",
+          "givenName": "Aoife",
           "previousName": "",
           "birthDate": "1978-09-23",
           "sex": "female",
@@ -317,7 +317,7 @@
         },
         "recipient": {
           "recipientFamilyName": "Brennan",
-          "recipientGivenNames": "Tomas",
+          "recipientGivenName": "Tomas",
           "recipientMedicalRecordNumber": "H201010",
           "recipientBirthDate": "1975-04-11",
           "relationshipToRecipient": "Sister"
@@ -391,7 +391,7 @@
       "state": {
         "subject": {
           "familyName": "Brennan",
-          "givenNames": "Tomas",
+          "givenName": "Tomas",
           "previousName": "",
           "birthDate": "1975-04-11",
           "sex": "male",
@@ -418,7 +418,7 @@
         },
         "recipient": {
           "recipientFamilyName": "",
-          "recipientGivenNames": "",
+          "recipientGivenName": "",
           "recipientMedicalRecordNumber": "",
           "recipientBirthDate": "",
           "relationshipToRecipient": ""
@@ -518,7 +518,7 @@
       "state": {
         "subject": {
           "familyName": "Brennan",
-          "givenNames": "Tomas",
+          "givenName": "Tomas",
           "previousName": "",
           "birthDate": "1975-04-11",
           "sex": "male",
@@ -545,7 +545,7 @@
         },
         "recipient": {
           "recipientFamilyName": "",
-          "recipientGivenNames": "",
+          "recipientGivenName": "",
           "recipientMedicalRecordNumber": "",
           "recipientBirthDate": "",
           "relationshipToRecipient": ""
@@ -619,7 +619,7 @@
       "state": {
         "subject": {
           "familyName": "Brennan",
-          "givenNames": "Tomas",
+          "givenName": "Tomas",
           "previousName": "",
           "birthDate": "1975-04-11",
           "sex": "male",
@@ -646,7 +646,7 @@
         },
         "recipient": {
           "recipientFamilyName": "",
-          "recipientGivenNames": "",
+          "recipientGivenName": "",
           "recipientMedicalRecordNumber": "",
           "recipientBirthDate": "",
           "relationshipToRecipient": ""

@@ -401,8 +401,8 @@ function renderStep1() {
 
   const grid1 = document.createElement('div');
   grid1.className = 'two-col';
-  grid1.appendChild(textInput({ label: 'First Name', section: 'demographics', field: 'patientFirstName', required: true }));
-  grid1.appendChild(textInput({ label: 'Last Name', section: 'demographics', field: 'patientLastName', required: true }));
+  grid1.appendChild(textInput({ label: 'Given Name', section: 'demographics', field: 'patientGivenName', required: true }));
+  grid1.appendChild(textInput({ label: 'Family Name', section: 'demographics', field: 'patientFamilyName', required: true }));
   card.appendChild(grid1);
 
   card.appendChild(textInput({
@@ -436,8 +436,8 @@ function renderStep1() {
 
   const grid2 = document.createElement('div');
   grid2.className = 'two-col';
-  grid2.appendChild(textInput({ label: 'Partner First Name', section: 'demographics', field: 'partnerFirstName' }));
-  grid2.appendChild(textInput({ label: 'Partner Last Name', section: 'demographics', field: 'partnerLastName' }));
+  grid2.appendChild(textInput({ label: 'Partner Given Name', section: 'demographics', field: 'partnerGivenName' }));
+  grid2.appendChild(textInput({ label: 'Partner Family Name', section: 'demographics', field: 'partnerFamilyName' }));
   card.appendChild(grid2);
 
   card.appendChild(textInput({
@@ -1170,8 +1170,8 @@ function refreshAutoCalculatedReadouts() {
 
 const TRACKED_FIELDS = [
   // Demographics
-  ['demographics', 'patientFirstName'],
-  ['demographics', 'patientLastName'],
+  ['demographics', 'patientGivenName'],
+  ['demographics', 'patientFamilyName'],
   ['demographics', 'patientDateOfBirth'],
   ['demographics', 'patientSex'],
   // Reproductive history

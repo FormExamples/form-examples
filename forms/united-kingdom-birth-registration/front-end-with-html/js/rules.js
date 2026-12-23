@@ -137,8 +137,8 @@ function missingItems(d) {
   const need = (ok, id, dimension, label) => { if (!ok) out.push({ id, dimension, label }); };
   const { child, mother, parentage: p, informant: i, certificate: c } = d;
 
-  need(nonEmpty(child.childForenames), 'child-forenames', 'child', "Child's forename(s)");
-  need(nonEmpty(child.childSurname), 'child-surname', 'child', "Child's surname");
+  need(nonEmpty(child.childGivenName), 'child-forenames', 'child', "Child's forename(s)");
+  need(nonEmpty(child.childFamilyName), 'child-surname', 'child', "Child's surname");
   need(nonEmpty(child.sex), 'child-sex', 'child', "Child's sex");
   need(nonEmpty(child.dateOfBirth), 'child-date-of-birth', 'child', 'Date of birth');
   need(nonEmpty(child.placeOfBirthType), 'place-of-birth-type', 'child', 'Type of place of birth');

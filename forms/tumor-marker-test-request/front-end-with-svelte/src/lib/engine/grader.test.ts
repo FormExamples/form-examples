@@ -11,8 +11,8 @@ function createMonitoringRequest(): TumorMarkerRequest {
   r.clinician.clinicianName = 'Dr James Carter';
   r.clinician.clinicianRole = 'oncologist';
   r.clinician.referralDate = '2026-06-11';
-  r.patient.firstName = 'Derek';
-  r.patient.lastName = 'Mensah';
+  r.patient.givenName = 'Derek';
+  r.patient.familyName = 'Mensah';
   r.patient.dateOfBirth = '1955-09-02';
   r.patient.nhsNumber = '402 118 9921';
   r.markers.carcinoembryonicAntigenCea = true;

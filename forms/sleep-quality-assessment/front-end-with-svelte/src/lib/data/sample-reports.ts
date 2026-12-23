@@ -48,7 +48,12 @@ const noMedication: AssessmentData['sleepMedicationUse'] = {
 /** A good sleeper: PSQI in the 0–5 (Good sleep quality) band. */
 function goodSleeper(): AssessmentData {
   const d = createDefaultAssessment();
-  d.demographics = { firstName: 'John', lastName: 'Smith', dateOfBirth: '1985-04-12', sex: 'male' };
+  d.demographics = {
+    givenName: 'John',
+    familyName: 'Smith',
+    dateOfBirth: '1985-04-12',
+    sex: 'male'
+  };
   d.sleepHabits = {
     usualBedtime: '22:30',
     usualWakeTime: '06:30',
@@ -85,8 +90,8 @@ function goodSleeper(): AssessmentData {
 function poorSleeper(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
-    firstName: 'Priya',
-    lastName: 'Patel',
+    givenName: 'Priya',
+    familyName: 'Patel',
     dateOfBirth: '1972-09-30',
     sex: 'female'
   };
@@ -131,8 +136,8 @@ function poorSleeper(): AssessmentData {
 function shortSleeper(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
-    firstName: 'Margaret',
-    lastName: 'Jones',
+    givenName: 'Margaret',
+    familyName: 'Jones',
     dateOfBirth: '1958-01-22',
     sex: 'female'
   };
@@ -178,8 +183,8 @@ function shortSleeper(): AssessmentData {
 function severeDisturbance(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
-    firstName: 'David',
-    lastName: 'Williams',
+    givenName: 'David',
+    familyName: 'Williams',
     dateOfBirth: '1965-11-03',
     sex: 'male'
   };

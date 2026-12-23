@@ -10,8 +10,8 @@ function createRoutineRequest(): CystoscopyRequest {
   r.clinician.clinicianName = 'Dr Anita Shah';
   r.clinician.clinicianRole = 'gp';
   r.clinician.referralDate = '2026-06-10';
-  r.patient.firstName = 'Margaret';
-  r.patient.lastName = 'Hughes';
+  r.patient.givenName = 'Margaret';
+  r.patient.familyName = 'Hughes';
   r.patient.dateOfBirth = '1972-03-14';
   r.patient.age = 54;
   r.patient.nhsNumber = '485 777 3456';

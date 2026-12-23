@@ -3,8 +3,8 @@
   id: "00000000-0000-4000-8000-0000000b1e72"
   deletedAt: null
   title: "Mr"
-  surname: "Test surname"
-  forenames: "Test forenames"
+  familyName: "Test surname"
+  givenName: "Test forenames"
   name: "Test Patient"
   birthDate: "1990-01-01"
   sex: "female"

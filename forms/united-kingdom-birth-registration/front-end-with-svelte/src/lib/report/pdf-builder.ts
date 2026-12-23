@@ -66,7 +66,7 @@ export function buildPdfDocument(
             [
               field(
                 'Name',
-                [data.child.childForenames, data.child.childSurname].filter(Boolean).join(' ') ||
+                [data.child.childGivenName, data.child.childFamilyName].filter(Boolean).join(' ') ||
                   'N/A'
               ),
               field('Sex', sexLabel(data.child.sex) || 'N/A')

@@ -29,8 +29,8 @@ function emptyAssessment() {
     },
     // Step 2 — patient and procedural demographics
     patient: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       birthDate: '',
       sex: '',
       nhsNumber: '',

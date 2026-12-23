@@ -22,12 +22,12 @@ export type Recommendation =
 export type ReferralUrgency = 'routine' | 'soon' | 'urgent' | '';
 
 export interface Demographics {
-  patientFirstName: string;
-  patientLastName: string;
+  patientGivenName: string;
+  patientFamilyName: string;
   patientDateOfBirth: string;
   patientSex: Sex;
-  partnerFirstName: string;
-  partnerLastName: string;
+  partnerGivenName: string;
+  partnerFamilyName: string;
   partnerDateOfBirth: string;
   partnerSex: Sex;
   relationshipDuration: number | null;

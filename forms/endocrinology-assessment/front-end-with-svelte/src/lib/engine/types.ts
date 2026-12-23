@@ -16,8 +16,8 @@ export type SmokingStatus = 'current' | 'ex' | 'never' | '';
 export type AxisStatus = 'normal' | 'subclinical' | 'mild' | 'moderate' | 'severe' | '';
 
 export interface Demographics {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   sex: Sex;
   weight: number | null;

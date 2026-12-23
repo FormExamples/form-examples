@@ -27,19 +27,19 @@ export interface DashboardRow {
 }
 
 function attorney(
-  givenNames: string,
+  givenName: string,
   familyName: string,
   birthDate: string,
   relationship: Attorney['relationshipToDonor']
 ): Attorney {
   return {
     title: '',
-    givenNames,
+    givenName,
     familyName,
     birthDate,
     email: '',
     phone: '',
-    postalAddressAsFullText: `${givenNames} ${familyName}, Cardiff`,
+    postalAddressAsFullText: `${givenName} ${familyName}, Cardiff`,
     countryAsIso31661Alpha2: 'GB',
     postcode: 'CF10 1AA',
     relationshipToDonor: relationship,
@@ -51,7 +51,7 @@ function attorney(
 function skillBasedCertificateProvider(): CertificateProvider {
   return {
     title: 'Dr',
-    givenNames: 'Helen',
+    givenName: 'Helen',
     familyName: 'Morgan',
     email: 'h.morgan@example.nhs.uk',
     phone: '',
@@ -115,7 +115,7 @@ function validApplication(): LpaApplication {
   app.donor = {
     ...app.donor,
     title: 'Mrs',
-    givenNames: 'Angharad',
+    givenName: 'Angharad',
     familyName: 'Pritchard',
     birthDate: '1955-06-12',
     postalAddressAsFullText: '24 Cathedral Road, Cardiff',
@@ -157,7 +157,7 @@ sample2.jurisdiction = 'england';
 sample2.donor = {
   ...sample2.donor,
   title: 'Mr',
-  givenNames: 'Benedict',
+  givenName: 'Benedict',
   familyName: 'Okafor',
   birthDate: '1948-01-30',
   jurisdiction: 'england',
@@ -189,7 +189,7 @@ sample3.jurisdiction = 'wales';
 sample3.donor = {
   ...sample3.donor,
   title: 'Ms',
-  givenNames: 'Catrin',
+  givenName: 'Catrin',
   familyName: 'Davies',
   birthDate: '1962-07-19',
   jurisdiction: 'wales',
@@ -208,7 +208,7 @@ sample4.jurisdiction = 'england';
 sample4.donor = {
   ...sample4.donor,
   title: 'Mr',
-  givenNames: 'David',
+  givenName: 'David',
   familyName: 'Smith',
   birthDate: '1940-12-01',
   jurisdiction: 'england',
@@ -246,7 +246,7 @@ export const sampleLpaRows: DashboardRow[] = sampleLpas.map(({ id, application }
   const validity = calculateLpaValidity(application);
   return {
     id,
-    donorName: `${application.donor.givenNames} ${application.donor.familyName}`.trim(),
+    donorName: `${application.donor.givenName} ${application.donor.familyName}`.trim(),
     jurisdiction: application.donor.jurisdiction,
     attorneyCount: application.attorneys.length,
     decisionRule: application.decisionRule,

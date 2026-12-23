@@ -14,8 +14,8 @@ function createRoutineRequest(): HearingRequest {
   d.clinician.requesterContact = 'sarah.owen@nhs.net';
   d.clinician.siteName = 'Headington Medical Practice';
   d.clinician.referralDate = '2026-06-10';
-  d.patient.firstName = 'Margaret';
-  d.patient.lastName = 'Hughes';
+  d.patient.givenName = 'Margaret';
+  d.patient.familyName = 'Hughes';
   d.patient.dateOfBirth = '1958-03-14';
   d.patient.nhsNumber = '485 777 3456';
   d.request.testType = 'pure-tone-audiometry';
@@ -34,8 +34,8 @@ function createRoutineRequest(): HearingRequest {
 /** An emergency request: sudden sensorineural hearing loss within 30 days. */
 function createEmergencyRequest(): HearingRequest {
   const d = createRoutineRequest();
-  d.patient.firstName = 'Anthony';
-  d.patient.lastName = 'Brooks';
+  d.patient.givenName = 'Anthony';
+  d.patient.familyName = 'Brooks';
   d.request.primaryIndication = 'sudden-hearing-loss';
   d.request.laterality = 'left';
   d.symptoms.suddenOnset = true;

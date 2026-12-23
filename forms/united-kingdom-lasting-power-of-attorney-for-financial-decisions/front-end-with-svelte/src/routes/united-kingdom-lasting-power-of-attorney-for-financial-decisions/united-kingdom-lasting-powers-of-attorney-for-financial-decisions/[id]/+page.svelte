@@ -47,8 +47,8 @@
   function validate(): boolean {
     const d = store.data;
     const found: { id: string; message: string }[] = [];
-    if (d.donor.lastName.trim() === '') {
-      found.push({ id: 'donor-lastName', message: 'Donor last name is required.' });
+    if (d.donor.familyName.trim() === '') {
+      found.push({ id: 'donor-familyName', message: 'Donor last name is required.' });
     }
     if (d.donor.dateOfBirth === '') {
       found.push({ id: 'donor-dateOfBirth', message: 'Donor date of birth is required.' });

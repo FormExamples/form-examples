@@ -8,8 +8,8 @@ import type { AssessmentData } from './types';
 /** A fully-competent candidate: every rule marked 'yes'. */
 function createCompetentCandidate(): AssessmentData {
   const d = createDefaultAssessment();
-  d.candidateDetails.firstName = 'Alex';
-  d.candidateDetails.lastName = 'Rivera';
+  d.candidateDetails.givenName = 'Alex';
+  d.candidateDetails.familyName = 'Rivera';
   d.candidateDetails.sessionDate = '2026-06-20';
   d.physicalFitnessSwim = {
     swim50mTimeSeconds: 48,

@@ -12,16 +12,21 @@
 <Fieldset legend="2. Patient Identification and Referral">
   <p class="hint">Who the patient is, who referred them, and why.</p>
 
-  <Field label="First name" inputId="patient-firstName" required>
+  <Field label="Given name" inputId="patient-givenName" required>
     <TextInput
-      id="patient-firstName"
-      label="First name"
-      bind:value={d.patient.firstName}
+      id="patient-givenName"
+      label="Given name"
+      bind:value={d.patient.givenName}
       required
     />
   </Field>
-  <Field label="Last name" inputId="patient-lastName" required>
-    <TextInput id="patient-lastName" label="Last name" bind:value={d.patient.lastName} required />
+  <Field label="Family name" inputId="patient-familyName" required>
+    <TextInput
+      id="patient-familyName"
+      label="Family name"
+      bind:value={d.patient.familyName}
+      required
+    />
   </Field>
   <Field
     label="Date of birth"

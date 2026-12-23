@@ -27,8 +27,8 @@ export type AlcoholUse = 'none' | 'occasional' | 'moderate' | 'heavy' | '';
 export type ScreenTime = 'none' | 'less-than-30-min' | '30-60-min' | 'more-than-60-min' | '';
 
 export interface Demographics {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   sex: Sex;
 }

@@ -12,8 +12,8 @@
       "description": "Outstanding experience — top ratings across access, communication, care, staff, environment and discharge (all items 5): composite 100 — excellent.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female",
           "ageRange": "45-54",
@@ -120,8 +120,8 @@
       "description": "Adequate but middling experience with neutral responses throughout (all items 3): composite 60 — satisfactory.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "male",
           "ageRange": "65-74",
@@ -242,8 +242,8 @@
       "description": "Critically deficient experience — lowest ratings across every domain (all items 1): composite 20 — very-poor.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "",
           "sex": "female",
           "ageRange": "75-84",

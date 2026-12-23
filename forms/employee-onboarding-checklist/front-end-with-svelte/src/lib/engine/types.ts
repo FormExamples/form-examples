@@ -5,8 +5,8 @@
 export type YesNo = 'yes' | 'no' | '';
 
 export interface Demographics {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   email: string;
   phone: string;

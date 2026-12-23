@@ -18,8 +18,10 @@ pub struct Model {
     /// Deleted at (soft-delete).
     #[serde(skip)]
     pub deleted_at: Option<DateTimeWithTimeZone>,
-    /// Name.
-    pub name: String,
+    /// Given name.
+    pub given_name: String,
+    /// Family name.
+    pub family_name: String,
     /// Birth date.
     pub birth_date: Date,
     /// Email address.

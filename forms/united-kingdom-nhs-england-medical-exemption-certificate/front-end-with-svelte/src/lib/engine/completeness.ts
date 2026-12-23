@@ -29,7 +29,7 @@ export const REQUIRED_ITEMS: {
   {
     id: 'PATIENT-NAME',
     label: 'patient surname and forenames',
-    isMissing: (d) => !isFilled(d.patientSurname) || !isFilled(d.patientForenames)
+    isMissing: (d) => !isFilled(d.patientFamilyName) || !isFilled(d.patientGivenName)
   },
   {
     id: 'PATIENT-DOB',

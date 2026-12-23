@@ -43,8 +43,8 @@ function buildHandoff(draft) {
     source: 'pre-operative-assessment-by-patient',
     createdAt: new Date().toISOString(),
     patient: {
-      firstName: d.firstName || '',
-      lastName: d.lastName || '',
+      givenName: d.givenName || '',
+      familyName: d.familyName || '',
       dateOfBirth: d.dateOfBirth || '',
       sex: d.sex || '',
       weightKg: num(d.weight),
@@ -63,7 +63,7 @@ function buildHandoff(draft) {
 function handoff() {
   var draft = readDraft();
   var payload = buildHandoff(draft || {});
-  if (!payload.patient.firstName && !payload.patient.lastName) {
+  if (!payload.patient.givenName && !payload.patient.familyName) {
     var go = window.confirm(
       'No patient name has been entered yet. Open the clinician assessment anyway?'
     );

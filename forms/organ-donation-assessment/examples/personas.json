@@ -12,8 +12,8 @@
       "description": "Ideal deceased donor: no medical, infectious, immunological or organ-function red flags — suitable, low risk.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "1984-03-01",
           "sex": "male",
           "weight": 78,
@@ -180,8 +180,8 @@
       "description": "Expanded-criteria deceased donor with hypertension and diabetes (two Grade-2 findings, no higher-grade flag): conditionally suitable, moderate risk.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "1978-06-12",
           "sex": "female",
           "weight": 74,
@@ -386,8 +386,8 @@
       "description": "Active non-CNS malignancy (a Grade-4 absolute contraindication) with concurrent cardiovascular disease: unsuitable, critical risk.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "1971-01-20",
           "sex": "male",
           "weight": 80,
@@ -616,8 +616,8 @@
       "description": "A deceased donor with no risk factor so far, but HIV and hepatitis C results are pending and HTLV and CJD risk are blank — expect eligibility and risk withheld, never suitable or low.",
       "state": {
         "demographics": {
-          "firstName": "",
-          "lastName": "",
+          "givenName": "",
+          "familyName": "",
           "dateOfBirth": "1984-03-01",
           "sex": "male",
           "weight": 78,

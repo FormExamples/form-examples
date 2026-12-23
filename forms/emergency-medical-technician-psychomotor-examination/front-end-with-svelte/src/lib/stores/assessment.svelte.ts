@@ -10,8 +10,8 @@ function storageKey(id: string): string {
 export function createDefaultAssessment(): AssessmentData {
   return {
     candidateExaminerScenario: {
-      candidateFirstName: '',
-      candidateLastName: '',
+      candidateGivenName: '',
+      candidateFamilyName: '',
       candidateId: '',
       attempt: '',
       examinerName: '',

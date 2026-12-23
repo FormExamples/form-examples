@@ -9,10 +9,10 @@
  */
 const validationRules = [
   // Patient Information
-  { id: 'RULE-PI-001', section: 'patientInformation', field: 'firstName',
-    description: 'Patient first name is required' },
-  { id: 'RULE-PI-002', section: 'patientInformation', field: 'lastName',
-    description: 'Patient last name is required' },
+  { id: 'RULE-PI-001', section: 'patientInformation', field: 'givenName',
+    description: 'Patient given name is required' },
+  { id: 'RULE-PI-002', section: 'patientInformation', field: 'familyName',
+    description: 'Patient family name is required' },
   { id: 'RULE-PI-003', section: 'patientInformation', field: 'dateOfBirth',
     description: 'Date of birth is required' },
   { id: 'RULE-PI-004', section: 'patientInformation', field: 'address',

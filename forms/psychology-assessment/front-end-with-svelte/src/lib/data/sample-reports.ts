@@ -78,8 +78,8 @@ function stress(v: DassItem[]): AssessmentData['dassStress'] {
 function normalRange(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
-    firstName: 'Jane',
-    lastName: 'Smith',
+    givenName: 'Jane',
+    familyName: 'Smith',
     dateOfBirth: '1991-03-22',
     sex: 'female',
     occupation: 'Teacher'
@@ -126,8 +126,8 @@ function normalRange(): AssessmentData {
 function mildModerate(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
-    firstName: 'Priya',
-    lastName: 'Patel',
+    givenName: 'Priya',
+    familyName: 'Patel',
     dateOfBirth: '1985-09-30',
     sex: 'female',
     occupation: 'Nurse'
@@ -177,8 +177,8 @@ function mildModerate(): AssessmentData {
 function severeWithRisk(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
-    firstName: 'Margaret',
-    lastName: 'Jones',
+    givenName: 'Margaret',
+    familyName: 'Jones',
     dateOfBirth: '1972-01-22',
     sex: 'female',
     occupation: 'Accountant'
@@ -228,8 +228,8 @@ function severeWithRisk(): AssessmentData {
 function extremelySevere(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
-    firstName: 'David',
-    lastName: 'Williams',
+    givenName: 'David',
+    familyName: 'Williams',
     dateOfBirth: '1968-11-03',
     sex: 'male',
     occupation: 'Driver'

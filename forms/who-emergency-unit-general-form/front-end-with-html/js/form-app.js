@@ -633,13 +633,13 @@ function renderStep1() {
   card.appendChild(twoCol(
     textInput({
       label: 'Patient surname (family name)',
-      path: 'patientRegistration.surname',
+      path: 'patientRegistration.familyName',
       placeholder: 'DOE',
       required: true
     }),
     textInput({
-      label: 'Patient first name (given name)',
-      path: 'patientRegistration.firstName',
+      label: 'Patient given name',
+      path: 'patientRegistration.givenName',
       placeholder: 'Jane',
       required: true
     })

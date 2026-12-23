@@ -12,8 +12,8 @@
       "description": "Full 6-month probation onboarding: DBS cleared, all mandatory training, IT access, induction, and sign-off complete — expect complete status and low risk, zero fired rules.",
       "state": {
         "demographics": {
-          "firstName": "Tom",
-          "lastName": "Ridley",
+          "givenName": "Tom",
+          "familyName": "Ridley",
           "dateOfBirth": "1994-02-18",
           "email": "tom.ridley@example.nhs.uk",
           "phone": "07700 900555",
@@ -167,8 +167,8 @@
       "description": "A new starter whose DBS check was never started (grade-4 DBS-001) and whose references remain incomplete (grade-2 REF-002) despite most other items being in hand — expect critical risk regardless of the 71% completion, since any grade-4 rule alone forces critical.",
       "state": {
         "demographics": {
-          "firstName": "Ola",
-          "lastName": "Adeyemi",
+          "givenName": "Ola",
+          "familyName": "Adeyemi",
           "dateOfBirth": "1994-02-18",
           "email": "tom.ridley@example.nhs.uk",
           "phone": "07700 900555",
@@ -342,8 +342,8 @@
       "description": "References came back unsatisfactory (grade-3 REF-001) and DBS is only applied-for, not cleared (grade-2 DBS-002); registration not required for this non-clinical role — expect high risk via the grade-3 rule.",
       "state": {
         "demographics": {
-          "firstName": "Marcus",
-          "lastName": "Feld",
+          "givenName": "Marcus",
+          "familyName": "Feld",
           "dateOfBirth": "1994-02-18",
           "email": "tom.ridley@example.nhs.uk",
           "phone": "07700 900555",

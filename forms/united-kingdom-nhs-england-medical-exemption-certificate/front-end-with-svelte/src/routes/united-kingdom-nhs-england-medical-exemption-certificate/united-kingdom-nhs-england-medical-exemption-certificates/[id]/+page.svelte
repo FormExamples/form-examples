@@ -47,11 +47,11 @@
     if (!isFilled(d.practitionerName)) {
       found.push({ id: 'practitionerName', message: "Practitioner's full name is required." });
     }
-    if (!isFilled(d.patientSurname)) {
-      found.push({ id: 'patientSurname', message: 'Patient surname is required.' });
+    if (!isFilled(d.patientFamilyName)) {
+      found.push({ id: 'patientFamilyName', message: 'Patient surname is required.' });
     }
-    if (!isFilled(d.patientForenames)) {
-      found.push({ id: 'patientForenames', message: 'Patient forenames are required.' });
+    if (!isFilled(d.patientGivenName)) {
+      found.push({ id: 'patientGivenName', message: 'Patient forenames are required.' });
     }
     if (!isFilled(d.patientBirthDate)) {
       found.push({ id: 'patientBirthDate', message: 'Patient date of birth is required.' });

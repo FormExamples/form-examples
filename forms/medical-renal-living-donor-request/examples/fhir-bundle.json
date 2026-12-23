@@ -219,19 +219,19 @@
                 }
               ]
             },
-            "valueString": "Example"
+            "valueString": "Doe"
           },
           {
             "code": {
               "coding": [
                 {
                   "system": "urn:form-examples:medical-renal-living-donor-request",
-                  "code": "given_names",
-                  "display": "Given Names"
+                  "code": "given_name",
+                  "display": "Given Name"
                 }
               ]
             },
-            "valueString": "Example"
+            "valueString": "Jane"
           },
           {
             "code": {
@@ -801,19 +801,19 @@
                 }
               ]
             },
-            "valueString": "Example"
+            "valueString": "Doe"
           },
           {
             "code": {
               "coding": [
                 {
                   "system": "urn:form-examples:medical-renal-living-donor-request",
-                  "code": "given_names",
-                  "display": "Given Names"
+                  "code": "given_name",
+                  "display": "Given Name"
                 }
               ]
             },
-            "valueString": "Example"
+            "valueString": "Jane"
           },
           {
             "code": {

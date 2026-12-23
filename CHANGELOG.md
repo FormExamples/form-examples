@@ -26,6 +26,9 @@ checked them: see [Questions for clinical review](docs/clinical-review.md).
   Svelte engines. `bin/test-blank-assessment` fails a form that reassures when nothing
   is answered. `bin/test-flag-priority` and `bin/test-engine-sql-values` compare the
   engines with the SQL. `bin/clinical-use-notice --check` looks for the notice.
+- **Two more checks, run in CI.** `bin/test-engine-coverage` measures how many lines of
+  each form's two engines its personas run (83.4% HTML, 86.7% Svelte on average), and no
+  form may fall. `bin/given-family-names` checks the name rule below.
 - CI also runs 32 drift checks it did not run before, ShellCheck, and a nightly job in
   a real browser.
 
@@ -38,15 +41,28 @@ checked them: see [Questions for clinical review](docs/clinical-review.md).
   SCORE2-Diabetes, REBA, UKMEC, NEWS2 Scale 2, PSQI, SNOT-22, the Oxford hip and knee
   scores, the Manchester score and Waterlow. Where no published method could be
   confirmed, the score is withheld or labelled as the form's own.
+- **Breaking: names are given name and family name, not first name and last name**, in
+  every layer of the 145 forms that ask for both ([`spec/person-names/`](spec/person-names/index.md)).
+  Their APIs take `givenName` and `familyName` instead of `name`, `firstName` or
+  `lastName`. Each crate has a migration, which moves a stored single name to
+  `family_name` whole, because no rule can divide it. Drafts and exports made before this
+  lose the name when opened. Forms that ask for one full name are unchanged.
+- **Cardiac stress test**: a positive test with no recorded finding is graded by its Duke
+  score, with a follow-up and a flag. It used to say both "abnormal" and "no follow-up".
 - **QRISK3**: two forms no longer give a percentage or statin advice from invented
   weights. They collect the inputs and link to the official calculator.
 - Flag priority `urgent` is now `critical` or `high`, as each form's SQL allows.
-- Mutation scores were recorded again: 57.5% over 380 forms, from 52.6% over 357. 18
-  corrected engines score lower, because no persona reaches their new rules yet.
+- Mutation scores were recorded again: 58.5% over 380 forms, from 52.6% over 357. 176
+  new personas cover the rules and limits of the 18 engines whose score fell when they
+  were corrected. Two still score lower than before, because their changes are mostly
+  table cells and item numbers: `ergonomic-assessment` (its REBA tables match the
+  documented ones in all 240 cells) and `agile-consulting-scorecard-for-hiring-help`.
 - CI actions are pinned to commit hashes, and Rust builds use `--locked`.
 
 ### Fixed
 
+- "Start over" in `united-kingdom-marriage-certificate-application` crashed and left the
+  answers on screen.
 - Blank test-result pages showed a hidden "critical finding" alert.
 - Checkbox and radio labels spilled over the next field in 71 forms.
 - Back-end specs and guides described a one-table design, routes and scoring engines that

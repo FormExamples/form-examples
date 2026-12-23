@@ -19,7 +19,7 @@
   let pdfError = $state('');
 
   const patientName = $derived(
-    [data.patientRegistration.surname, data.patientRegistration.firstName]
+    [data.patientRegistration.familyName, data.patientRegistration.givenName]
       .filter((s) => s.trim() !== '')
       .join(', ') || '—'
   );
@@ -33,7 +33,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `who-emergency-unit-general-${data.patientRegistration.surname || id}.pdf`;
+        a.download = `who-emergency-unit-general-${data.patientRegistration.familyName || id}.pdf`;
         a.click();
         URL.revokeObjectURL(url);
       } else {

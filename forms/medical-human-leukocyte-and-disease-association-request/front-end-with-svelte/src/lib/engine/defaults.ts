@@ -10,7 +10,7 @@ export function createDefaultRequest(): HlaAssociationRequest {
   return {
     patient: {
       familyName: '',
-      givenNames: '',
+      givenName: '',
       previousName: '',
       birthDate: '',
       sex: '',

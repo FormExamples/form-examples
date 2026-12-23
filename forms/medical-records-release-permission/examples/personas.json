@@ -12,8 +12,8 @@
       "description": "Every required field present with well-formed emails and a valid date range — expect Complete / Valid, zero fired rules.",
       "state": {
         "patientInformation": {
-          "firstName": "Grace",
-          "lastName": "Okonkwo",
+          "givenName": "Grace",
+          "familyName": "Okonkwo",
           "dateOfBirth": "1950-09-27",
           "sex": "female",
           "address": "9 Cypress Grove, Leeds LS4 2QR",
@@ -112,8 +112,8 @@
       "description": "Three required fields never completed (patient signature, its date, and the data-protection acknowledgement) — expect Nearly Complete on completeness (81%). Missing required fields populate the SAME firedRules list format errors do, so validationStatus also degrades to Minor Issues here: the two labels are computed from overlapping data, not fully independent axes (corrected after the first --update showed this).",
       "state": {
         "patientInformation": {
-          "firstName": "Walter",
-          "lastName": "Byrne",
+          "givenName": "Walter",
+          "familyName": "Byrne",
           "dateOfBirth": "1950-09-27",
           "sex": "female",
           "address": "9 Cypress Grove, Leeds LS4 2QR",
@@ -243,8 +243,8 @@
       "description": "Every required field present, but both email addresses are malformed and the authorisation end date precedes its start date — expect Complete completeness with Minor Issues validation (3 fired format/logic rules), demonstrating the axes can diverge the other way.",
       "state": {
         "patientInformation": {
-          "firstName": "Priya",
-          "lastName": "Anand",
+          "givenName": "Priya",
+          "familyName": "Anand",
           "dateOfBirth": "1950-09-27",
           "sex": "female",
           "address": "9 Cypress Grove, Leeds LS4 2QR",

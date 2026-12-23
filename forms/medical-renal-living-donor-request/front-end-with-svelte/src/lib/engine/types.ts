@@ -15,7 +15,7 @@ export type AboGroup = 'a' | 'b' | 'ab' | 'o' | 'unknown' | '';
 /** A person's identity block, used for both the donor and the recipient. */
 export interface Person {
   familyName: string;
-  givenNames: string;
+  givenName: string;
   previousName: string;
   birthDate: string;
   sex: string;

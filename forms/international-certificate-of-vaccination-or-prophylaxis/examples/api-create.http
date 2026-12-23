@@ -6,8 +6,8 @@ POST http://localhost:5150/api/international-certificate-of-vaccination-or-proph
 Content-Type: application/json
 
 {
-  "surname": "Test surname",
-  "givenNames": "Test givenNames",
+  "familyName": "Test surname",
+  "givenName": "Test givenName",
   "birthDate": "1990-01-01",
   "sex": "male",
   "nationalityAsIso31661Alpha3": "GBR",
@@ -30,8 +30,8 @@ Content-Type: application/json
   "createdAt": "2026-11-07T14:35:28.511193Z",
   "updatedAt": "2026-11-07T14:35:28.511193Z",
   "id": "829705ab-eb12-4d13-8500-b4d80bd7536c",
-  "surname": "Test surname",
-  "givenNames": "Test givenNames",
+  "familyName": "Test surname",
+  "givenName": "Test givenName",
   "birthDate": "1990-01-01",
   "sex": "male",
   "nationalityAsIso31661Alpha3": "GBR",
@@ -58,8 +58,8 @@ Content-Type: application/json
   "createdAt": "2026-11-07T14:35:28.511193Z",
   "updatedAt": "2026-11-07T14:35:28.511193Z",
   "id": "829705ab-eb12-4d13-8500-b4d80bd7536c",
-  "surname": "Test surname",
-  "givenNames": "Test givenNames",
+  "familyName": "Test surname",
+  "givenName": "Test givenName",
   "birthDate": "1990-01-01",
   "sex": "male",
   "nationalityAsIso31661Alpha3": "GBR",

@@ -12,11 +12,11 @@
   <p class="hint">Who is being assessed, by whom, and when.</p>
 
   <div class="field-grid">
-    <Field label="First name" required inputId="firstName">
-      <TextInput id="firstName" label="First name" required bind:value={d.firstName} />
+    <Field label="First name" required inputId="givenName">
+      <TextInput id="givenName" label="First name" required bind:value={d.givenName} />
     </Field>
-    <Field label="Last name" required inputId="lastName">
-      <TextInput id="lastName" label="Last name" required bind:value={d.lastName} />
+    <Field label="Last name" required inputId="familyName">
+      <TextInput id="familyName" label="Last name" required bind:value={d.familyName} />
     </Field>
   </div>
 

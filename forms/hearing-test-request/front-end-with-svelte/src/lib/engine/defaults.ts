@@ -20,8 +20,8 @@ export function createDefault(): HearingRequest {
       referralDate: ''
     },
     patient: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: '',
       nhsNumber: '',
       interpreterRequired: false

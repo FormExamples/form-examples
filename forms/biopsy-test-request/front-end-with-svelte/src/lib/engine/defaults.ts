@@ -22,8 +22,8 @@ export function createDefaultRequest(): BiopsyRequestData {
       referralDate: ''
     },
     patient: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: '',
       nhsNumber: '',
       bodyMassIndex: null

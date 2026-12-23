@@ -27,8 +27,8 @@ function routineSurveillanceRequest(): EchoRequest {
     referralDate: '2026-06-10'
   };
   d.patient = {
-    firstName: 'Margaret',
-    lastName: 'Hughes',
+    givenName: 'Margaret',
+    familyName: 'Hughes',
     dateOfBirth: '1958-03-14',
     nhsNumber: '485 777 3456',
     heightAsCm: 163,
@@ -83,8 +83,8 @@ function urgentHeartFailureRequest(): EchoRequest {
     referralDate: '2026-06-12'
   };
   d.patient = {
-    firstName: 'Derek',
-    lastName: 'Mensah',
+    givenName: 'Derek',
+    familyName: 'Mensah',
     dateOfBirth: '1949-11-02',
     nhsNumber: '402 118 9921',
     heightAsCm: 175,
@@ -139,8 +139,8 @@ function emergencyEndocarditisRequest(): EchoRequest {
     referralDate: '2026-06-13'
   };
   d.patient = {
-    firstName: 'Anthony',
-    lastName: 'Brooks',
+    givenName: 'Anthony',
+    familyName: 'Brooks',
     dateOfBirth: '1965-07-21',
     nhsNumber: '309 552 0148',
     heightAsCm: 180,
@@ -206,8 +206,8 @@ function rarelyAppropriateRequest(): EchoRequest {
     referralDate: '2026-06-14'
   };
   d.patient = {
-    firstName: 'Owen',
-    lastName: 'Davies',
+    givenName: 'Owen',
+    familyName: 'Davies',
     dateOfBirth: '1981-09-30',
     nhsNumber: '610 224 7788',
     heightAsCm: 178,

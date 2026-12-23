@@ -6,7 +6,7 @@ CREATE TABLE medical_renal_living_donor_request.recipient (
     updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     deleted_at TIMESTAMPTZ DEFAULT NULL,
     family_name VARCHAR(255) NOT NULL,
-    given_names VARCHAR(255) NOT NULL DEFAULT '',
+    given_name VARCHAR(255) NOT NULL DEFAULT '',
     previous_name VARCHAR(255) NOT NULL DEFAULT '',
     birth_date DATE NOT NULL,
     sex VARCHAR(10) NOT NULL DEFAULT '' CHECK (sex IN ('female', 'male', 'other', 'unknown', '')),
@@ -36,7 +36,7 @@ COMMENT ON COLUMN medical_renal_living_donor_request.recipient.deleted_at IS
     'Timestamp when the record was deleted a.k.a. soft-removed.';
 COMMENT ON COLUMN medical_renal_living_donor_request.recipient.family_name IS
     'Family name (surname).';
-COMMENT ON COLUMN medical_renal_living_donor_request.recipient.given_names IS
+COMMENT ON COLUMN medical_renal_living_donor_request.recipient.given_name IS
     'Given names (forenames).';
 COMMENT ON COLUMN medical_renal_living_donor_request.recipient.previous_name IS
     'Previous name, if any; aids identity matching.';
@@ -62,5 +62,5 @@ COMMENT ON COLUMN medical_renal_living_donor_request.recipient.postcode IS
 CREATE INDEX recipient_index_gto
     ON medical_renal_living_donor_request.recipient
     USING GIN ((
-        family_name || ' ' || given_names
+        family_name || ' ' || given_name
     ) gin_trgm_ops);

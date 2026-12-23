@@ -12,8 +12,8 @@
       "description": "FEV1 85% predicted with FEV1/FVC 0.67: GOLD 1. CAT 5, mMRC 1, no exacerbations: group A. No flags.",
       "state": {
         "demographics": {
-          "firstName": "Denise",
-          "lastName": "Carrow",
+          "givenName": "Denise",
+          "familyName": "Carrow",
           "dateOfBirth": "1962-08-14",
           "sex": "female",
           "weight": 68,
@@ -103,8 +103,8 @@
       "description": "FEV1 65% predicted with FEV1/FVC 0.60: GOLD 2. CAT 15 and one exacerbation without admission: group B. Two medium flags: cardiovascular disease and occupational exposure.",
       "state": {
         "demographics": {
-          "firstName": "Walter",
-          "lastName": "Pryce",
+          "givenName": "Walter",
+          "familyName": "Pryce",
           "dateOfBirth": "1958-02-27",
           "sex": "male",
           "weight": 75,
@@ -207,8 +207,8 @@
       "description": "FEV1 22% predicted with FEV1/FVC 0.56: GOLD 4. Four exacerbations and two admissions: group E. The other findings raise flags and do not change the grade.",
       "state": {
         "demographics": {
-          "firstName": "Sylvia",
-          "lastName": "Okafor",
+          "givenName": "Sylvia",
+          "familyName": "Okafor",
           "dateOfBirth": "1951-10-05",
           "sex": "female",
           "weight": 45,
@@ -467,8 +467,8 @@
       "description": "GOLD report table: FEV1/FVC 0.68 with FEV1 of 80% predicted or more is GOLD 1. mMRC 3 with one exacerbation and no admission is group B. Lung cancer, smoking and breathlessness raise flags and do not change the grade.",
       "state": {
         "demographics": {
-          "firstName": "Oskar",
-          "lastName": "Lindqvist",
+          "givenName": "Oskar",
+          "familyName": "Lindqvist",
           "dateOfBirth": "1962-08-14",
           "sex": "male",
           "weight": 68,
@@ -577,8 +577,8 @@
       "description": "A ratio of 0.70 or more gives no GOLD grade and no group, whatever the symptoms or exacerbations. FEV1 62% predicted with a preserved ratio raises its own flag.",
       "state": {
         "demographics": {
-          "firstName": "Nadia",
-          "lastName": "Farouk",
+          "givenName": "Nadia",
+          "familyName": "Farouk",
           "dateOfBirth": "1958-02-27",
           "sex": "female",
           "weight": 75,
@@ -686,8 +686,8 @@
       "description": "Without FVC there is no FEV1/FVC, so FEV1 65% predicted alone gives no grade. The resting SpO2 of 90% is flagged without waiting.",
       "state": {
         "demographics": {
-          "firstName": "Hugo",
-          "lastName": "Barnes",
+          "givenName": "Hugo",
+          "familyName": "Barnes",
           "dateOfBirth": "1958-02-27",
           "sex": "male",
           "weight": 75,
@@ -788,6 +788,1156 @@
             "id": "FLAG-INCOMPLETE-001",
             "category": "Incomplete assessment",
             "message": "GOLD grade or group withheld. Not answered: FEV1 and FVC (post-bronchodilator), hospital admissions per year",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GOLD table edge: FEV1 30% is GOLD 3",
+      "description": "GOLD 3 is 30-49%, so 30% is not very severe. CAT 10 alone gives group B. BMI 21, walk 250 m, SpO2 92% at rest and 88% on exertion are on the safe side of their limits; 40 pack-years is on the flagged side.",
+      "state": {
+        "demographics": {
+          "givenName": "Denise",
+          "familyName": "Carrow",
+          "dateOfBirth": "1962-08-14",
+          "sex": "female",
+          "weight": 68,
+          "height": 170,
+          "bmi": 21
+        },
+        "chiefComplaint": {
+          "primarySymptom": "Occasional breathlessness on exertion",
+          "symptomDuration": "6 months",
+          "dyspnoeaGradeMRC": "1"
+        },
+        "spirometry": {
+          "fev1": 0.9,
+          "fvc": 1.8,
+          "fev1FvcRatio": 0.5,
+          "fev1PercentPredicted": 30,
+          "bronchodilatorResponse": "no"
+        },
+        "symptomAssessment": {
+          "catScore": 10,
+          "mmrcDyspnoea": "1",
+          "coughFrequency": "occasional",
+          "sputumProduction": "none"
+        },
+        "exacerbationHistory": {
+          "exacerbationsPerYear": 0,
+          "hospitalizationsPerYear": 0,
+          "icuAdmissions": 0,
+          "intubationHistory": "no"
+        },
+        "currentMedications": {
+          "saba": "yes",
+          "laba": "no",
+          "lama": "no",
+          "ics": "no",
+          "oralCorticosteroids": "no",
+          "oxygenTherapy": "no",
+          "oxygenLitresPerMinute": null,
+          "nebulizers": "no",
+          "otherMedications": []
+        },
+        "allergies": [],
+        "comorbidities": {
+          "cardiovascularDisease": "no",
+          "cardiovascularDetails": "",
+          "diabetes": "no",
+          "osteoporosis": "no",
+          "depression": "no",
+          "lungCancer": "no",
+          "lungCancerDetails": "",
+          "otherComorbidities": ""
+        },
+        "smokingExposures": {
+          "smokingStatus": "ex",
+          "packYears": 40,
+          "occupationalExposures": "no",
+          "occupationalDetails": "",
+          "biomassFuelExposure": "no"
+        },
+        "functionalStatus": {
+          "exerciseTolerance": "vigorous-exercise",
+          "sixMinuteWalkDistance": 250,
+          "oxygenSaturationRest": 92,
+          "oxygenSaturationExertion": 88,
+          "adlLimitations": "no",
+          "adlDetails": ""
+        }
+      },
+      "expected": {
+        "goldStatus": "graded",
+        "goldStage": 3,
+        "firedRules": [
+          {
+            "id": "GOLD-003",
+            "system": "Spirometry",
+            "description": "FEV1/FVC < 0.70 and FEV1 30-49% predicted (Severe)",
+            "stage": 3
+          }
+        ],
+        "abcdGroup": "B",
+        "missingItems": [],
+        "additionalFlags": [
+          {
+            "id": "FLAG-PACKYEARS-001",
+            "category": "Smoking",
+            "message": "Heavy smoking history (40 pack-years)",
+            "priority": "low"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GOLD table edge: FEV1 50% is GOLD 2",
+      "description": "GOLD 2 is 50-79%. mMRC 2 alone gives group B, although CAT is blank. BMI 35 raises its flag.",
+      "state": {
+        "demographics": {
+          "givenName": "Denise",
+          "familyName": "Carrow",
+          "dateOfBirth": "1962-08-14",
+          "sex": "female",
+          "weight": 68,
+          "height": 170,
+          "bmi": 35
+        },
+        "chiefComplaint": {
+          "primarySymptom": "Occasional breathlessness on exertion",
+          "symptomDuration": "6 months",
+          "dyspnoeaGradeMRC": "1"
+        },
+        "spirometry": {
+          "fev1": 1.5,
+          "fvc": 2.5,
+          "fev1FvcRatio": 0.6,
+          "fev1PercentPredicted": 50,
+          "bronchodilatorResponse": "no"
+        },
+        "symptomAssessment": {
+          "catScore": null,
+          "mmrcDyspnoea": "2",
+          "coughFrequency": "occasional",
+          "sputumProduction": "none"
+        },
+        "exacerbationHistory": {
+          "exacerbationsPerYear": 0,
+          "hospitalizationsPerYear": 0,
+          "icuAdmissions": 0,
+          "intubationHistory": "no"
+        },
+        "currentMedications": {
+          "saba": "yes",
+          "laba": "no",
+          "lama": "no",
+          "ics": "no",
+          "oralCorticosteroids": "no",
+          "oxygenTherapy": "no",
+          "oxygenLitresPerMinute": null,
+          "nebulizers": "no",
+          "otherMedications": []
+        },
+        "allergies": [],
+        "comorbidities": {
+          "cardiovascularDisease": "no",
+          "cardiovascularDetails": "",
+          "diabetes": "no",
+          "osteoporosis": "no",
+          "depression": "no",
+          "lungCancer": "no",
+          "lungCancerDetails": "",
+          "otherComorbidities": ""
+        },
+        "smokingExposures": {
+          "smokingStatus": "ex",
+          "packYears": 10,
+          "occupationalExposures": "no",
+          "occupationalDetails": "",
+          "biomassFuelExposure": "no"
+        },
+        "functionalStatus": {
+          "exerciseTolerance": "vigorous-exercise",
+          "sixMinuteWalkDistance": 500,
+          "oxygenSaturationRest": 97,
+          "oxygenSaturationExertion": 95,
+          "adlLimitations": "no",
+          "adlDetails": ""
+        }
+      },
+      "expected": {
+        "goldStatus": "graded",
+        "goldStage": 2,
+        "firedRules": [
+          {
+            "id": "GOLD-002",
+            "system": "Spirometry",
+            "description": "FEV1/FVC < 0.70 and FEV1 50-79% predicted (Moderate)",
+            "stage": 2
+          }
+        ],
+        "abcdGroup": "B",
+        "missingItems": [],
+        "additionalFlags": [
+          {
+            "id": "FLAG-BMI-002",
+            "category": "Nutrition",
+            "message": "High BMI (35) - may add to breathlessness",
+            "priority": "low"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Group A from mMRC alone, CAT blank",
+      "description": "mMRC 1 with CAT blank: either measure is enough, so group A is given and nothing is missing.",
+      "state": {
+        "demographics": {
+          "givenName": "Denise",
+          "familyName": "Carrow",
+          "dateOfBirth": "1962-08-14",
+          "sex": "female",
+          "weight": 68,
+          "height": 170,
+          "bmi": 23.5
+        },
+        "chiefComplaint": {
+          "primarySymptom": "Occasional breathlessness on exertion",
+          "symptomDuration": "6 months",
+          "dyspnoeaGradeMRC": "1"
+        },
+        "spirometry": {
+          "fev1": 2.4,
+          "fvc": 3.6,
+          "fev1FvcRatio": 0.65,
+          "fev1PercentPredicted": 85,
+          "bronchodilatorResponse": "no"
+        },
+        "symptomAssessment": {
+          "catScore": null,
+          "mmrcDyspnoea": "1",
+          "coughFrequency": "occasional",
+          "sputumProduction": "none"
+        },
+        "exacerbationHistory": {
+          "exacerbationsPerYear": 0,
+          "hospitalizationsPerYear": 0,
+          "icuAdmissions": 0,
+          "intubationHistory": "no"
+        },
+        "currentMedications": {
+          "saba": "yes",
+          "laba": "no",
+          "lama": "no",
+          "ics": "no",
+          "oralCorticosteroids": "no",
+          "oxygenTherapy": "no",
+          "oxygenLitresPerMinute": null,
+          "nebulizers": "no",
+          "otherMedications": []
+        },
+        "allergies": [],
+        "comorbidities": {
+          "cardiovascularDisease": "no",
+          "cardiovascularDetails": "",
+          "diabetes": "no",
+          "osteoporosis": "no",
+          "depression": "no",
+          "lungCancer": "no",
+          "lungCancerDetails": "",
+          "otherComorbidities": ""
+        },
+        "smokingExposures": {
+          "smokingStatus": "ex",
+          "packYears": 10,
+          "occupationalExposures": "no",
+          "occupationalDetails": "",
+          "biomassFuelExposure": "no"
+        },
+        "functionalStatus": {
+          "exerciseTolerance": "vigorous-exercise",
+          "sixMinuteWalkDistance": 500,
+          "oxygenSaturationRest": 97,
+          "oxygenSaturationExertion": 95,
+          "adlLimitations": "no",
+          "adlDetails": ""
+        }
+      },
+      "expected": {
+        "goldStatus": "graded",
+        "goldStage": 1,
+        "firedRules": [
+          {
+            "id": "GOLD-001",
+            "system": "Spirometry",
+            "description": "FEV1/FVC < 0.70 and FEV1 >= 80% predicted (Mild)",
+            "stage": 1
+          }
+        ],
+        "abcdGroup": "A",
+        "missingItems": [],
+        "additionalFlags": []
+      }
+    },
+    {
+      "name": "Group B: CAT 20 is not high impact",
+      "description": "CAT 20 is group B (10 or more). The high-impact flag is for scores above 20.",
+      "state": {
+        "demographics": {
+          "givenName": "Denise",
+          "familyName": "Carrow",
+          "dateOfBirth": "1962-08-14",
+          "sex": "female",
+          "weight": 68,
+          "height": 170,
+          "bmi": 23.5
+        },
+        "chiefComplaint": {
+          "primarySymptom": "Occasional breathlessness on exertion",
+          "symptomDuration": "6 months",
+          "dyspnoeaGradeMRC": "1"
+        },
+        "spirometry": {
+          "fev1": 2.4,
+          "fvc": 3.6,
+          "fev1FvcRatio": 0.65,
+          "fev1PercentPredicted": 85,
+          "bronchodilatorResponse": "no"
+        },
+        "symptomAssessment": {
+          "catScore": 20,
+          "mmrcDyspnoea": "1",
+          "coughFrequency": "occasional",
+          "sputumProduction": "none"
+        },
+        "exacerbationHistory": {
+          "exacerbationsPerYear": 0,
+          "hospitalizationsPerYear": 0,
+          "icuAdmissions": 0,
+          "intubationHistory": "no"
+        },
+        "currentMedications": {
+          "saba": "yes",
+          "laba": "no",
+          "lama": "no",
+          "ics": "no",
+          "oralCorticosteroids": "no",
+          "oxygenTherapy": "no",
+          "oxygenLitresPerMinute": null,
+          "nebulizers": "no",
+          "otherMedications": []
+        },
+        "allergies": [],
+        "comorbidities": {
+          "cardiovascularDisease": "no",
+          "cardiovascularDetails": "",
+          "diabetes": "no",
+          "osteoporosis": "no",
+          "depression": "no",
+          "lungCancer": "no",
+          "lungCancerDetails": "",
+          "otherComorbidities": ""
+        },
+        "smokingExposures": {
+          "smokingStatus": "ex",
+          "packYears": 10,
+          "occupationalExposures": "no",
+          "occupationalDetails": "",
+          "biomassFuelExposure": "no"
+        },
+        "functionalStatus": {
+          "exerciseTolerance": "vigorous-exercise",
+          "sixMinuteWalkDistance": 500,
+          "oxygenSaturationRest": 97,
+          "oxygenSaturationExertion": 95,
+          "adlLimitations": "no",
+          "adlDetails": ""
+        }
+      },
+      "expected": {
+        "goldStatus": "graded",
+        "goldStage": 1,
+        "firedRules": [
+          {
+            "id": "GOLD-001",
+            "system": "Spirometry",
+            "description": "FEV1/FVC < 0.70 and FEV1 >= 80% predicted (Mild)",
+            "stage": 1
+          }
+        ],
+        "abcdGroup": "B",
+        "missingItems": [],
+        "additionalFlags": []
+      }
+    },
+    {
+      "name": "Group E from two exacerbations without admission",
+      "description": "Two exacerbations in the past year are group E, with no admission and mild symptoms.",
+      "state": {
+        "demographics": {
+          "givenName": "Denise",
+          "familyName": "Carrow",
+          "dateOfBirth": "1962-08-14",
+          "sex": "female",
+          "weight": 68,
+          "height": 170,
+          "bmi": 23.5
+        },
+        "chiefComplaint": {
+          "primarySymptom": "Occasional breathlessness on exertion",
+          "symptomDuration": "6 months",
+          "dyspnoeaGradeMRC": "1"
+        },
+        "spirometry": {
+          "fev1": 2.4,
+          "fvc": 3.6,
+          "fev1FvcRatio": 0.65,
+          "fev1PercentPredicted": 85,
+          "bronchodilatorResponse": "no"
+        },
+        "symptomAssessment": {
+          "catScore": 5,
+          "mmrcDyspnoea": "1",
+          "coughFrequency": "occasional",
+          "sputumProduction": "none"
+        },
+        "exacerbationHistory": {
+          "exacerbationsPerYear": 2,
+          "hospitalizationsPerYear": 0,
+          "icuAdmissions": 0,
+          "intubationHistory": "no"
+        },
+        "currentMedications": {
+          "saba": "yes",
+          "laba": "no",
+          "lama": "no",
+          "ics": "no",
+          "oralCorticosteroids": "no",
+          "oxygenTherapy": "no",
+          "oxygenLitresPerMinute": null,
+          "nebulizers": "no",
+          "otherMedications": []
+        },
+        "allergies": [],
+        "comorbidities": {
+          "cardiovascularDisease": "no",
+          "cardiovascularDetails": "",
+          "diabetes": "no",
+          "osteoporosis": "no",
+          "depression": "no",
+          "lungCancer": "no",
+          "lungCancerDetails": "",
+          "otherComorbidities": ""
+        },
+        "smokingExposures": {
+          "smokingStatus": "ex",
+          "packYears": 10,
+          "occupationalExposures": "no",
+          "occupationalDetails": "",
+          "biomassFuelExposure": "no"
+        },
+        "functionalStatus": {
+          "exerciseTolerance": "vigorous-exercise",
+          "sixMinuteWalkDistance": 500,
+          "oxygenSaturationRest": 97,
+          "oxygenSaturationExertion": 95,
+          "adlLimitations": "no",
+          "adlDetails": ""
+        }
+      },
+      "expected": {
+        "goldStatus": "graded",
+        "goldStage": 1,
+        "firedRules": [
+          {
+            "id": "GOLD-001",
+            "system": "Spirometry",
+            "description": "FEV1/FVC < 0.70 and FEV1 >= 80% predicted (Mild)",
+            "stage": 1
+          }
+        ],
+        "abcdGroup": "E",
+        "missingItems": [],
+        "additionalFlags": [
+          {
+            "id": "FLAG-EXAC-001",
+            "category": "Exacerbations",
+            "message": "2 exacerbations per year - frequent exacerbator phenotype",
+            "priority": "high"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Group E from one admission",
+      "description": "Any admission in the past year is group E, although one exacerbation alone is not.",
+      "state": {
+        "demographics": {
+          "givenName": "Denise",
+          "familyName": "Carrow",
+          "dateOfBirth": "1962-08-14",
+          "sex": "female",
+          "weight": 68,
+          "height": 170,
+          "bmi": 23.5
+        },
+        "chiefComplaint": {
+          "primarySymptom": "Occasional breathlessness on exertion",
+          "symptomDuration": "6 months",
+          "dyspnoeaGradeMRC": "1"
+        },
+        "spirometry": {
+          "fev1": 2.4,
+          "fvc": 3.6,
+          "fev1FvcRatio": 0.65,
+          "fev1PercentPredicted": 85,
+          "bronchodilatorResponse": "no"
+        },
+        "symptomAssessment": {
+          "catScore": 5,
+          "mmrcDyspnoea": "1",
+          "coughFrequency": "occasional",
+          "sputumProduction": "none"
+        },
+        "exacerbationHistory": {
+          "exacerbationsPerYear": 1,
+          "hospitalizationsPerYear": 1,
+          "icuAdmissions": 0,
+          "intubationHistory": "no"
+        },
+        "currentMedications": {
+          "saba": "yes",
+          "laba": "no",
+          "lama": "no",
+          "ics": "no",
+          "oralCorticosteroids": "no",
+          "oxygenTherapy": "no",
+          "oxygenLitresPerMinute": null,
+          "nebulizers": "no",
+          "otherMedications": []
+        },
+        "allergies": [],
+        "comorbidities": {
+          "cardiovascularDisease": "no",
+          "cardiovascularDetails": "",
+          "diabetes": "no",
+          "osteoporosis": "no",
+          "depression": "no",
+          "lungCancer": "no",
+          "lungCancerDetails": "",
+          "otherComorbidities": ""
+        },
+        "smokingExposures": {
+          "smokingStatus": "ex",
+          "packYears": 10,
+          "occupationalExposures": "no",
+          "occupationalDetails": "",
+          "biomassFuelExposure": "no"
+        },
+        "functionalStatus": {
+          "exerciseTolerance": "vigorous-exercise",
+          "sixMinuteWalkDistance": 500,
+          "oxygenSaturationRest": 97,
+          "oxygenSaturationExertion": 95,
+          "adlLimitations": "no",
+          "adlDetails": ""
+        }
+      },
+      "expected": {
+        "goldStatus": "graded",
+        "goldStage": 1,
+        "firedRules": [
+          {
+            "id": "GOLD-001",
+            "system": "Spirometry",
+            "description": "FEV1/FVC < 0.70 and FEV1 >= 80% predicted (Mild)",
+            "stage": 1
+          }
+        ],
+        "abcdGroup": "E",
+        "missingItems": [],
+        "additionalFlags": [
+          {
+            "id": "FLAG-HOSP-001",
+            "category": "Exacerbations",
+            "message": "1 hospital admission(s) for exacerbation in the past year",
+            "priority": "high"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Ratio exactly 0.70 is not COPD, FEV1 79%",
+      "description": "GOLD needs a ratio below 0.70, so exactly 0.70 gives no grade or group. FEV1 below 80% with a preserved ratio raises its own flag.",
+      "state": {
+        "demographics": {
+          "givenName": "Denise",
+          "familyName": "Carrow",
+          "dateOfBirth": "1962-08-14",
+          "sex": "female",
+          "weight": 68,
+          "height": 170,
+          "bmi": 23.5
+        },
+        "chiefComplaint": {
+          "primarySymptom": "Occasional breathlessness on exertion",
+          "symptomDuration": "6 months",
+          "dyspnoeaGradeMRC": "1"
+        },
+        "spirometry": {
+          "fev1": 2.1,
+          "fvc": 3,
+          "fev1FvcRatio": 0.7,
+          "fev1PercentPredicted": 79,
+          "bronchodilatorResponse": "no"
+        },
+        "symptomAssessment": {
+          "catScore": 5,
+          "mmrcDyspnoea": "1",
+          "coughFrequency": "occasional",
+          "sputumProduction": "none"
+        },
+        "exacerbationHistory": {
+          "exacerbationsPerYear": 0,
+          "hospitalizationsPerYear": 0,
+          "icuAdmissions": 0,
+          "intubationHistory": "no"
+        },
+        "currentMedications": {
+          "saba": "yes",
+          "laba": "no",
+          "lama": "no",
+          "ics": "no",
+          "oralCorticosteroids": "no",
+          "oxygenTherapy": "no",
+          "oxygenLitresPerMinute": null,
+          "nebulizers": "no",
+          "otherMedications": []
+        },
+        "allergies": [],
+        "comorbidities": {
+          "cardiovascularDisease": "no",
+          "cardiovascularDetails": "",
+          "diabetes": "no",
+          "osteoporosis": "no",
+          "depression": "no",
+          "lungCancer": "no",
+          "lungCancerDetails": "",
+          "otherComorbidities": ""
+        },
+        "smokingExposures": {
+          "smokingStatus": "ex",
+          "packYears": 10,
+          "occupationalExposures": "no",
+          "occupationalDetails": "",
+          "biomassFuelExposure": "no"
+        },
+        "functionalStatus": {
+          "exerciseTolerance": "vigorous-exercise",
+          "sixMinuteWalkDistance": 500,
+          "oxygenSaturationRest": 97,
+          "oxygenSaturationExertion": 95,
+          "adlLimitations": "no",
+          "adlDetails": ""
+        }
+      },
+      "expected": {
+        "goldStatus": "not-copd",
+        "goldStage": null,
+        "firedRules": [],
+        "abcdGroup": "",
+        "missingItems": [],
+        "additionalFlags": [
+          {
+            "id": "FLAG-SPIRO-002",
+            "category": "Spirometry",
+            "message": "FEV1 79% predicted with FEV1/FVC of 0.70 or more (preserved ratio impaired spirometry) - look for another cause",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Normal spirometry: ratio 0.75, FEV1 80%",
+      "description": "A ratio of 0.75 is not COPD, and FEV1 of 80% is not reduced, so there is no grade and no flag.",
+      "state": {
+        "demographics": {
+          "givenName": "Denise",
+          "familyName": "Carrow",
+          "dateOfBirth": "1962-08-14",
+          "sex": "female",
+          "weight": 68,
+          "height": 170,
+          "bmi": 23.5
+        },
+        "chiefComplaint": {
+          "primarySymptom": "Occasional breathlessness on exertion",
+          "symptomDuration": "6 months",
+          "dyspnoeaGradeMRC": "1"
+        },
+        "spirometry": {
+          "fev1": 3,
+          "fvc": 4,
+          "fev1FvcRatio": 0.75,
+          "fev1PercentPredicted": 80,
+          "bronchodilatorResponse": "no"
+        },
+        "symptomAssessment": {
+          "catScore": 5,
+          "mmrcDyspnoea": "1",
+          "coughFrequency": "occasional",
+          "sputumProduction": "none"
+        },
+        "exacerbationHistory": {
+          "exacerbationsPerYear": 0,
+          "hospitalizationsPerYear": 0,
+          "icuAdmissions": 0,
+          "intubationHistory": "no"
+        },
+        "currentMedications": {
+          "saba": "yes",
+          "laba": "no",
+          "lama": "no",
+          "ics": "no",
+          "oralCorticosteroids": "no",
+          "oxygenTherapy": "no",
+          "oxygenLitresPerMinute": null,
+          "nebulizers": "no",
+          "otherMedications": []
+        },
+        "allergies": [],
+        "comorbidities": {
+          "cardiovascularDisease": "no",
+          "cardiovascularDetails": "",
+          "diabetes": "no",
+          "osteoporosis": "no",
+          "depression": "no",
+          "lungCancer": "no",
+          "lungCancerDetails": "",
+          "otherComorbidities": ""
+        },
+        "smokingExposures": {
+          "smokingStatus": "ex",
+          "packYears": 10,
+          "occupationalExposures": "no",
+          "occupationalDetails": "",
+          "biomassFuelExposure": "no"
+        },
+        "functionalStatus": {
+          "exerciseTolerance": "vigorous-exercise",
+          "sixMinuteWalkDistance": 500,
+          "oxygenSaturationRest": 97,
+          "oxygenSaturationExertion": 95,
+          "adlLimitations": "no",
+          "adlDetails": ""
+        }
+      },
+      "expected": {
+        "goldStatus": "not-copd",
+        "goldStage": null,
+        "firedRules": [],
+        "abcdGroup": "",
+        "missingItems": [],
+        "additionalFlags": []
+      }
+    },
+    {
+      "name": "Partly answered: symptoms blank",
+      "description": "GOLD 1 is given, but the group waits for CAT or mMRC, because it is A or B.",
+      "state": {
+        "demographics": {
+          "givenName": "Denise",
+          "familyName": "Carrow",
+          "dateOfBirth": "1962-08-14",
+          "sex": "female",
+          "weight": 68,
+          "height": 170,
+          "bmi": 23.5
+        },
+        "chiefComplaint": {
+          "primarySymptom": "Occasional breathlessness on exertion",
+          "symptomDuration": "6 months",
+          "dyspnoeaGradeMRC": "1"
+        },
+        "spirometry": {
+          "fev1": 2.4,
+          "fvc": 3.6,
+          "fev1FvcRatio": 0.65,
+          "fev1PercentPredicted": 85,
+          "bronchodilatorResponse": "no"
+        },
+        "symptomAssessment": {
+          "catScore": null,
+          "mmrcDyspnoea": "",
+          "coughFrequency": "occasional",
+          "sputumProduction": "none"
+        },
+        "exacerbationHistory": {
+          "exacerbationsPerYear": 0,
+          "hospitalizationsPerYear": 0,
+          "icuAdmissions": 0,
+          "intubationHistory": "no"
+        },
+        "currentMedications": {
+          "saba": "yes",
+          "laba": "no",
+          "lama": "no",
+          "ics": "no",
+          "oralCorticosteroids": "no",
+          "oxygenTherapy": "no",
+          "oxygenLitresPerMinute": null,
+          "nebulizers": "no",
+          "otherMedications": []
+        },
+        "allergies": [],
+        "comorbidities": {
+          "cardiovascularDisease": "no",
+          "cardiovascularDetails": "",
+          "diabetes": "no",
+          "osteoporosis": "no",
+          "depression": "no",
+          "lungCancer": "no",
+          "lungCancerDetails": "",
+          "otherComorbidities": ""
+        },
+        "smokingExposures": {
+          "smokingStatus": "ex",
+          "packYears": 10,
+          "occupationalExposures": "no",
+          "occupationalDetails": "",
+          "biomassFuelExposure": "no"
+        },
+        "functionalStatus": {
+          "exerciseTolerance": "vigorous-exercise",
+          "sixMinuteWalkDistance": 500,
+          "oxygenSaturationRest": 97,
+          "oxygenSaturationExertion": 95,
+          "adlLimitations": "no",
+          "adlDetails": ""
+        }
+      },
+      "expected": {
+        "goldStatus": "graded",
+        "goldStage": 1,
+        "firedRules": [
+          {
+            "id": "GOLD-001",
+            "system": "Spirometry",
+            "description": "FEV1/FVC < 0.70 and FEV1 >= 80% predicted (Mild)",
+            "stage": 1
+          }
+        ],
+        "abcdGroup": "",
+        "missingItems": [
+          "CAT score or mMRC grade"
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete assessment",
+            "message": "GOLD grade or group withheld. Not answered: CAT score or mMRC grade",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Partly answered: exacerbations blank",
+      "description": "GOLD 1 is given, but group A is not: exacerbations or admissions could make it E.",
+      "state": {
+        "demographics": {
+          "givenName": "Denise",
+          "familyName": "Carrow",
+          "dateOfBirth": "1962-08-14",
+          "sex": "female",
+          "weight": 68,
+          "height": 170,
+          "bmi": 23.5
+        },
+        "chiefComplaint": {
+          "primarySymptom": "Occasional breathlessness on exertion",
+          "symptomDuration": "6 months",
+          "dyspnoeaGradeMRC": "1"
+        },
+        "spirometry": {
+          "fev1": 2.4,
+          "fvc": 3.6,
+          "fev1FvcRatio": 0.65,
+          "fev1PercentPredicted": 85,
+          "bronchodilatorResponse": "no"
+        },
+        "symptomAssessment": {
+          "catScore": 5,
+          "mmrcDyspnoea": "1",
+          "coughFrequency": "occasional",
+          "sputumProduction": "none"
+        },
+        "exacerbationHistory": {
+          "exacerbationsPerYear": null,
+          "hospitalizationsPerYear": null,
+          "icuAdmissions": 0,
+          "intubationHistory": "no"
+        },
+        "currentMedications": {
+          "saba": "yes",
+          "laba": "no",
+          "lama": "no",
+          "ics": "no",
+          "oralCorticosteroids": "no",
+          "oxygenTherapy": "no",
+          "oxygenLitresPerMinute": null,
+          "nebulizers": "no",
+          "otherMedications": []
+        },
+        "allergies": [],
+        "comorbidities": {
+          "cardiovascularDisease": "no",
+          "cardiovascularDetails": "",
+          "diabetes": "no",
+          "osteoporosis": "no",
+          "depression": "no",
+          "lungCancer": "no",
+          "lungCancerDetails": "",
+          "otherComorbidities": ""
+        },
+        "smokingExposures": {
+          "smokingStatus": "ex",
+          "packYears": 10,
+          "occupationalExposures": "no",
+          "occupationalDetails": "",
+          "biomassFuelExposure": "no"
+        },
+        "functionalStatus": {
+          "exerciseTolerance": "vigorous-exercise",
+          "sixMinuteWalkDistance": 500,
+          "oxygenSaturationRest": 97,
+          "oxygenSaturationExertion": 95,
+          "adlLimitations": "no",
+          "adlDetails": ""
+        }
+      },
+      "expected": {
+        "goldStatus": "graded",
+        "goldStage": 1,
+        "firedRules": [
+          {
+            "id": "GOLD-001",
+            "system": "Spirometry",
+            "description": "FEV1/FVC < 0.70 and FEV1 >= 80% predicted (Mild)",
+            "stage": 1
+          }
+        ],
+        "abcdGroup": "",
+        "missingItems": [
+          "exacerbations per year",
+          "hospital admissions per year"
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete assessment",
+            "message": "GOLD grade or group withheld. Not answered: exacerbations per year, hospital admissions per year",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Partly answered: spirometry blank after an admission",
+      "description": "No spirometry, so no grade. One admission already settles group E if this is COPD, so only spirometry is listed as missing.",
+      "state": {
+        "demographics": {
+          "givenName": "Denise",
+          "familyName": "Carrow",
+          "dateOfBirth": "1962-08-14",
+          "sex": "female",
+          "weight": 68,
+          "height": 170,
+          "bmi": 23.5
+        },
+        "chiefComplaint": {
+          "primarySymptom": "Occasional breathlessness on exertion",
+          "symptomDuration": "6 months",
+          "dyspnoeaGradeMRC": "1"
+        },
+        "spirometry": {
+          "fev1": null,
+          "fvc": null,
+          "fev1FvcRatio": null,
+          "fev1PercentPredicted": null,
+          "bronchodilatorResponse": "no"
+        },
+        "symptomAssessment": {
+          "catScore": null,
+          "mmrcDyspnoea": "",
+          "coughFrequency": "occasional",
+          "sputumProduction": "none"
+        },
+        "exacerbationHistory": {
+          "exacerbationsPerYear": null,
+          "hospitalizationsPerYear": 1,
+          "icuAdmissions": 0,
+          "intubationHistory": "no"
+        },
+        "currentMedications": {
+          "saba": "yes",
+          "laba": "no",
+          "lama": "no",
+          "ics": "no",
+          "oralCorticosteroids": "no",
+          "oxygenTherapy": "no",
+          "oxygenLitresPerMinute": null,
+          "nebulizers": "no",
+          "otherMedications": []
+        },
+        "allergies": [],
+        "comorbidities": {
+          "cardiovascularDisease": "no",
+          "cardiovascularDetails": "",
+          "diabetes": "no",
+          "osteoporosis": "no",
+          "depression": "no",
+          "lungCancer": "no",
+          "lungCancerDetails": "",
+          "otherComorbidities": ""
+        },
+        "smokingExposures": {
+          "smokingStatus": "ex",
+          "packYears": 10,
+          "occupationalExposures": "no",
+          "occupationalDetails": "",
+          "biomassFuelExposure": "no"
+        },
+        "functionalStatus": {
+          "exerciseTolerance": "vigorous-exercise",
+          "sixMinuteWalkDistance": 500,
+          "oxygenSaturationRest": 97,
+          "oxygenSaturationExertion": 95,
+          "adlLimitations": "no",
+          "adlDetails": ""
+        }
+      },
+      "expected": {
+        "goldStatus": "incomplete",
+        "goldStage": null,
+        "firedRules": [],
+        "abcdGroup": "",
+        "missingItems": [
+          "FEV1 and FVC (post-bronchodilator)",
+          "FEV1 % predicted"
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-HOSP-001",
+            "category": "Exacerbations",
+            "message": "1 hospital admission(s) for exacerbation in the past year",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete assessment",
+            "message": "GOLD grade or group withheld. Not answered: FEV1 and FVC (post-bronchodilator), FEV1 % predicted",
+            "priority": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Partly answered: spirometry blank after two exacerbations",
+      "description": "As above, with two exacerbations settling group E and the admissions answer blank.",
+      "state": {
+        "demographics": {
+          "givenName": "Denise",
+          "familyName": "Carrow",
+          "dateOfBirth": "1962-08-14",
+          "sex": "female",
+          "weight": 68,
+          "height": 170,
+          "bmi": 23.5
+        },
+        "chiefComplaint": {
+          "primarySymptom": "Occasional breathlessness on exertion",
+          "symptomDuration": "6 months",
+          "dyspnoeaGradeMRC": "1"
+        },
+        "spirometry": {
+          "fev1": null,
+          "fvc": null,
+          "fev1FvcRatio": null,
+          "fev1PercentPredicted": null,
+          "bronchodilatorResponse": "no"
+        },
+        "symptomAssessment": {
+          "catScore": 5,
+          "mmrcDyspnoea": "1",
+          "coughFrequency": "occasional",
+          "sputumProduction": "none"
+        },
+        "exacerbationHistory": {
+          "exacerbationsPerYear": 2,
+          "hospitalizationsPerYear": null,
+          "icuAdmissions": 0,
+          "intubationHistory": "no"
+        },
+        "currentMedications": {
+          "saba": "yes",
+          "laba": "no",
+          "lama": "no",
+          "ics": "no",
+          "oralCorticosteroids": "no",
+          "oxygenTherapy": "no",
+          "oxygenLitresPerMinute": null,
+          "nebulizers": "no",
+          "otherMedications": []
+        },
+        "allergies": [],
+        "comorbidities": {
+          "cardiovascularDisease": "no",
+          "cardiovascularDetails": "",
+          "diabetes": "no",
+          "osteoporosis": "no",
+          "depression": "no",
+          "lungCancer": "no",
+          "lungCancerDetails": "",
+          "otherComorbidities": ""
+        },
+        "smokingExposures": {
+          "smokingStatus": "ex",
+          "packYears": 10,
+          "occupationalExposures": "no",
+          "occupationalDetails": "",
+          "biomassFuelExposure": "no"
+        },
+        "functionalStatus": {
+          "exerciseTolerance": "vigorous-exercise",
+          "sixMinuteWalkDistance": 500,
+          "oxygenSaturationRest": 97,
+          "oxygenSaturationExertion": 95,
+          "adlLimitations": "no",
+          "adlDetails": ""
+        }
+      },
+      "expected": {
+        "goldStatus": "incomplete",
+        "goldStage": null,
+        "firedRules": [],
+        "abcdGroup": "",
+        "missingItems": [
+          "FEV1 and FVC (post-bronchodilator)",
+          "FEV1 % predicted"
+        ],
+        "additionalFlags": [
+          {
+            "id": "FLAG-EXAC-001",
+            "category": "Exacerbations",
+            "message": "2 exacerbations per year - frequent exacerbator phenotype",
+            "priority": "high"
+          },
+          {
+            "id": "FLAG-INCOMPLETE-001",
+            "category": "Incomplete assessment",
+            "message": "GOLD grade or group withheld. Not answered: FEV1 and FVC (post-bronchodilator), FEV1 % predicted",
             "priority": "medium"
           }
         ]

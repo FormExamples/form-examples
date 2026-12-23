@@ -12,8 +12,8 @@
       "description": "62-year-old man with occasional nocturia and mild frequency, no red-flag symptoms, PSA 1.2, eGFR 88, no relevant family history or medications. IPSS items 0,1,0,0,1,0,1 = total 3 -> 'Mild'; firedRules = IPSS-02, IPSS-05, IPSS-07 (score 1 each); no additionalFlags.",
       "state": {
         "demographics": {
-          "firstName": "Graham",
-          "lastName": "Ellis",
+          "givenName": "Graham",
+          "familyName": "Ellis",
           "dateOfBirth": "1964-02-11",
           "sex": "male"
         },
@@ -118,8 +118,8 @@
       "description": "58-year-old man on the PSA test date (neurological condition marked yes but details left blank) who skipped IPSS Q2 and Q6. Answered items 2,1,2,0,3 = 8, so no total and a provisional 'Moderate'; firedRules = IPSS-01 (2), IPSS-03 (1), IPSS-04 (2), IPSS-07 (3). PSA 4.0 is above the NICE NG12 threshold of 3.5 for ages 50-59; eGFR exactly 60 does not fire; straining with an 'intermittent' stream does not meet the retention rule. Flags: FLAG-PSA-001 (high), FLAG-NEURO-001 and FLAG-INCOMPLETE-001 (medium), FLAG-ED-001 (low).",
       "state": {
         "demographics": {
-          "firstName": "Terence",
-          "lastName": "Oyelaran",
+          "givenName": "Terence",
+          "familyName": "Oyelaran",
           "dateOfBirth": "1968-07-30",
           "sex": "male"
         },
@@ -249,8 +249,8 @@
       "description": "71-year-old man with multiple sclerosis on tamsulosin + finasteride + oxybutynin, visible haematuria, dysuria with frequency, straining with weak stream, PSA 12.6, eGFR 41, erectile dysfunction, and a family history of prostate cancer, bladder cancer and kidney disease. All seven IPSS items 5 = total 35 -> 'Severe'; firedRules = IPSS-01..IPSS-07 (score 5 each). Expect 13 additionalFlags stable-sorted by priority: high FLAG-SEVERE-001, FLAG-HEMATURIA-001, FLAG-PSA-001, FLAG-RENAL-001, FLAG-FAMILY-PC-001, FLAG-MED-002; medium FLAG-RETENTION-001, FLAG-UTI-001, FLAG-FAMILY-BC-001, FLAG-FAMILY-KD-001, FLAG-MED-001, FLAG-NEURO-001 (message names 'Multiple sclerosis'); low FLAG-ED-001.",
       "state": {
         "demographics": {
-          "firstName": "Dennis",
-          "lastName": "Ashworth",
+          "givenName": "Dennis",
+          "familyName": "Ashworth",
           "dateOfBirth": "1955-01-19",
           "sex": "male"
         },
@@ -476,8 +476,8 @@
       "description": "Worked by hand: 4+3+2+3+4+1+3 = 20, the lowest Severe total (Barry 1992). PSA 5.2 at age 72 on the test date is below the NICE NG12 threshold of 6.5 for ages 70-79, so only FLAG-SEVERE-001 is raised.",
       "state": {
         "demographics": {
-          "firstName": "Harold",
-          "lastName": "Pryce",
+          "givenName": "Harold",
+          "familyName": "Pryce",
           "dateOfBirth": "1954-03-02",
           "sex": "male"
         },
@@ -613,8 +613,8 @@
       "description": "Two of seven IPSS questions answered, sum 3: no total and no category. PSA 3.0 is above the lowest NICE threshold but the age is unknown, so FLAG-PSA-002 (medium) asks for it, and FLAG-INCOMPLETE-001 names questions 3 to 7.",
       "state": {
         "demographics": {
-          "firstName": "Graham",
-          "lastName": "Ellis",
+          "givenName": "Graham",
+          "familyName": "Ellis",
           "dateOfBirth": "",
           "sex": "male"
         },

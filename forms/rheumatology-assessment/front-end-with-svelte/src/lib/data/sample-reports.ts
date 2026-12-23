@@ -29,8 +29,8 @@ function remission(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Eleanor',
-    lastName: 'Hughes',
+    givenName: 'Eleanor',
+    familyName: 'Hughes',
     dateOfBirth: '1962-03-18',
     sex: 'female',
     weight: 68,
@@ -93,8 +93,8 @@ function lowActivity(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Thomas',
-    lastName: 'Bennett',
+    givenName: 'Thomas',
+    familyName: 'Bennett',
     dateOfBirth: '1970-07-09',
     sex: 'male',
     weight: 84,
@@ -162,8 +162,8 @@ function moderateActivity(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Priya',
-    lastName: 'Sharma',
+    givenName: 'Priya',
+    familyName: 'Sharma',
     dateOfBirth: '1958-11-22',
     sex: 'female',
     weight: 72,
@@ -236,8 +236,8 @@ function highActivity(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Margaret',
-    lastName: 'Okafor',
+    givenName: 'Margaret',
+    familyName: 'Okafor',
     dateOfBirth: '1949-09-04',
     sex: 'female',
     weight: 64,

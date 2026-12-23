@@ -173,8 +173,8 @@ function createDefaultAssessment() {
     },
     // Step 2 — patient identification
     patient: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       birthDate: '',
       sex: '',
       nhsNumber: '',

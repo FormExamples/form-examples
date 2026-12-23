@@ -3,7 +3,8 @@ import {
   hasCriticalResult,
   hasExertionalHypotension,
   hasHighRiskDukeScore,
-  hasAnyAbnormalFinding
+  hasAnyAbnormalFinding,
+  isPositiveByDukeScoreOnly
 } from './utils';
 import { missingForConclusion } from './completeness-rules';
 
@@ -48,6 +49,19 @@ export function detectFlags(r: CardiacStressResult): Flag[] {
       priority: 'high',
       description: 'Induced ischaemia or chest pain requiring timely action is present.',
       suggestedAction: 'Ensure the referrer is alerted and a clear action plan is documented.'
+    });
+  }
+
+  // ─── abnormal-requiring-action (positive test with no finding to explain it) ───
+  if (isPositiveByDukeScoreOnly(r)) {
+    flags.push({
+      flagId: 'F-ABNORMAL-ACTION-002',
+      category: 'abnormal-requiring-action',
+      priority: 'medium',
+      description:
+        'The test is marked positive, but no ST change, chest pain, arrhythmia or hypotensive response is recorded.',
+      suggestedAction:
+        'Record the finding that made the test positive, or correct the conclusion. Until then the Duke score alone sets the severity.'
     });
   }
 

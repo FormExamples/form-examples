@@ -16,7 +16,8 @@
           "respondedDate": "2026-08-20"
         },
         "patient": {
-          "patientName": "Alan Whitfield",
+          "patientGivenName": "Alan",
+          "patientFamilyName": "Whitfield",
           "patientNhsNumber": "943 476 5922",
           "patientBirthDate": "1962-04-09"
         },
@@ -98,7 +99,8 @@
           "respondedDate": "2026-08-22"
         },
         "patient": {
-          "patientName": "Doris Ademola",
+          "patientGivenName": "Doris",
+          "patientFamilyName": "Ademola",
           "patientNhsNumber": "943 476 5924",
           "patientBirthDate": "1951-09-30"
         },
@@ -188,7 +190,8 @@
           "respondedDate": ""
         },
         "patient": {
-          "patientName": "Peter Lindqvist",
+          "patientGivenName": "Peter",
+          "patientFamilyName": "Lindqvist",
           "patientNhsNumber": "",
           "patientBirthDate": "1948-02-17"
         },
@@ -311,7 +314,8 @@
           "respondedDate": "2026-08-20"
         },
         "patient": {
-          "patientName": "Alan Whitfield",
+          "patientGivenName": "Alan",
+          "patientFamilyName": "Whitfield",
           "patientNhsNumber": "943 476 5922",
           "patientBirthDate": "1962-04-09"
         },
@@ -398,6 +402,796 @@
             "suggestedAction": "Record the missing items. Until then a no-abnormality result is withheld, and any other result is provisional (\"at least\")."
           }
         ]
+      }
+    },
+    {
+      "name": "management-plan-missing",
+      "description": "The diagnosis is recorded by its category alone. Only the management plan is missing, which does not hold back the conclusion, so the flag is low.",
+      "state": {
+        "identification": {
+          "respondingClinician": "Dr Helena Vasquez",
+          "originatingRequestReference": "CR-2026-04481",
+          "responseStatus": "final",
+          "consultationType": "clinic-review",
+          "assessedDate": "2026-08-18",
+          "respondedDate": "2026-08-20"
+        },
+        "patient": {
+          "patientGivenName": "Alan",
+          "patientFamilyName": "Whitfield",
+          "patientNhsNumber": "943 476 5922",
+          "patientBirthDate": "1962-04-09"
+        },
+        "assessment": {
+          "clinicalSummary": "Reviewed in clinic for atypical chest discomfort. History suggests a musculoskeletal origin; reproducible on palpation.",
+          "examinationFindings": "Heart sounds normal, no murmurs, chest wall tenderness over costochondral junctions. BP 128/78.",
+          "investigationsPerformed": "Resting ECG normal. Transthoracic echo: structurally normal heart, EF 62%."
+        },
+        "findings": {
+          "ischaemiaOrCad": false,
+          "significantArrhythmia": false,
+          "reducedEjectionFraction": false,
+          "significantValveDisease": false,
+          "structuralAbnormality": false,
+          "uncontrolledHypertension": false,
+          "nonCardiacCause": true
+        },
+        "diagnosis": {
+          "primaryDiagnosisCategory": "non-cardiac",
+          "diagnosisNarrative": "",
+          "lvEjectionFractionPercent": 62
+        },
+        "management": {
+          "managementPlan": "",
+          "medicationChanges": "None.",
+          "recommendedFollowUp": "Discharge to GP; re-refer if symptoms change character."
+        },
+        "signOff": {
+          "criticalResult": false,
+          "criticalResultCommunicated": false,
+          "reportedTo": "",
+          "clinicianNotes": "",
+          "signed": true
+        }
+      },
+      "expected": {
+        "responseClassification": "no-abnormality",
+        "severity": "none",
+        "severityCategory": "no-abnormality",
+        "completenessPercent": 80,
+        "followUpUrgency": "routine",
+        "targetTimeframe": "no specific follow-up",
+        "recommendedAction": "No specific cardiology follow-up required; discharge back to the referrer for usual care.",
+        "recommendation": "no-action",
+        "recommendationLabel": "No action",
+        "firedRules": [
+          {
+            "ruleId": "R-CLASS-NONE-01",
+            "axis": "classification",
+            "category": "no-abnormality",
+            "description": "No structured cardiac finding and a non-cardiac / no-abnormality conclusion; classified as no abnormality."
+          },
+          {
+            "ruleId": "R-SEVERITY-NONE-01",
+            "axis": "severity",
+            "category": "no-finding",
+            "description": "No structured cardiac finding; condition severity graded none."
+          },
+          {
+            "ruleId": "R-COMP-MANAGEMENT-01",
+            "axis": "completeness",
+            "category": "management",
+            "description": "Mandatory response section missing: management plan."
+          },
+          {
+            "ruleId": "R-FOLLOWUP-ROUTINE-01",
+            "axis": "follow-up",
+            "category": "no-abnormality",
+            "description": "No escalation rule fired; routine follow-up only."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-INCOMPLETE-RESPONSE-001",
+            "category": "incomplete-response",
+            "priority": "low",
+            "description": "Response incomplete. Not recorded: management plan.",
+            "suggestedAction": "Complete the missing response sections before finalising the reply."
+          }
+        ]
+      }
+    },
+    {
+      "name": "clinical-summary-missing",
+      "description": "One item that the conclusion rests on is missing, so no abnormality, severity and follow-up are all withheld.",
+      "state": {
+        "identification": {
+          "respondingClinician": "Dr Helena Vasquez",
+          "originatingRequestReference": "CR-2026-04481",
+          "responseStatus": "final",
+          "consultationType": "clinic-review",
+          "assessedDate": "2026-08-18",
+          "respondedDate": "2026-08-20"
+        },
+        "patient": {
+          "patientGivenName": "Alan",
+          "patientFamilyName": "Whitfield",
+          "patientNhsNumber": "943 476 5922",
+          "patientBirthDate": "1962-04-09"
+        },
+        "assessment": {
+          "clinicalSummary": "",
+          "examinationFindings": "Heart sounds normal, no murmurs, chest wall tenderness over costochondral junctions. BP 128/78.",
+          "investigationsPerformed": "Resting ECG normal. Transthoracic echo: structurally normal heart, EF 62%."
+        },
+        "findings": {
+          "ischaemiaOrCad": false,
+          "significantArrhythmia": false,
+          "reducedEjectionFraction": false,
+          "significantValveDisease": false,
+          "structuralAbnormality": false,
+          "uncontrolledHypertension": false,
+          "nonCardiacCause": true
+        },
+        "diagnosis": {
+          "primaryDiagnosisCategory": "non-cardiac",
+          "diagnosisNarrative": "Costochondritis; no evidence of cardiac disease.",
+          "lvEjectionFractionPercent": 62
+        },
+        "management": {
+          "managementPlan": "Reassurance given. Simple analgesia as needed. No cardiology follow-up required.",
+          "medicationChanges": "None.",
+          "recommendedFollowUp": "Discharge to GP; re-refer if symptoms change character."
+        },
+        "signOff": {
+          "criticalResult": false,
+          "criticalResultCommunicated": false,
+          "reportedTo": "",
+          "clinicianNotes": "",
+          "signed": true
+        }
+      },
+      "expected": {
+        "responseClassification": "",
+        "severity": "",
+        "severityCategory": "",
+        "completenessPercent": 80,
+        "followUpUrgency": "",
+        "targetTimeframe": "",
+        "recommendedAction": "",
+        "recommendation": "",
+        "recommendationLabel": "Incomplete",
+        "firedRules": [
+          {
+            "ruleId": "R-CLASS-INCOMPLETE-01",
+            "axis": "classification",
+            "category": "incomplete-response",
+            "description": "No cardiac condition is recorded, but the response is incomplete; response classification withheld."
+          },
+          {
+            "ruleId": "R-SEVERITY-INCOMPLETE-01",
+            "axis": "severity",
+            "category": "incomplete-response",
+            "description": "No finding that grades severity is recorded, but the response is incomplete; severity withheld."
+          },
+          {
+            "ruleId": "R-COMP-SUMMARY-01",
+            "axis": "completeness",
+            "category": "summary",
+            "description": "Mandatory response section missing: clinical summary."
+          },
+          {
+            "ruleId": "R-FOLLOWUP-INCOMPLETE-01",
+            "axis": "follow-up",
+            "category": "incomplete-response",
+            "description": "No escalation rule fired, but the response is incomplete; follow-up advice withheld."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-INCOMPLETE-RESPONSE-001",
+            "category": "incomplete-response",
+            "priority": "medium",
+            "description": "Response incomplete. Not recorded: clinical summary.",
+            "suggestedAction": "Record the missing items. Until then a no-abnormality result is withheld, and any other result is provisional (\"at least\")."
+          }
+        ]
+      }
+    },
+    {
+      "name": "heart-failure-with-arrhythmia",
+      "description": "Reduced ejection fraction and an arrhythmia: major severity, with the high flag listed before the medium one.",
+      "state": {
+        "identification": {
+          "respondingClinician": "Dr Helena Vasquez",
+          "originatingRequestReference": "CR-2026-05112",
+          "responseStatus": "final",
+          "consultationType": "clinic-review",
+          "assessedDate": "2026-08-21",
+          "respondedDate": "2026-08-22"
+        },
+        "patient": {
+          "patientGivenName": "Doris",
+          "patientFamilyName": "Ademola",
+          "patientNhsNumber": "943 476 5924",
+          "patientBirthDate": "1951-09-30"
+        },
+        "assessment": {
+          "clinicalSummary": "Progressive exertional breathlessness and ankle swelling over three months; NYHA class III at review.",
+          "examinationFindings": "Raised JVP, bibasal crackles, mild pitting oedema to mid-shin. BP 142/88, HR 92 regular.",
+          "investigationsPerformed": "NT-proBNP 2,340 ng/L. Echo: dilated LV, global hypokinesia, EF 32%. ECG: LBBB."
+        },
+        "findings": {
+          "ischaemiaOrCad": false,
+          "significantArrhythmia": true,
+          "reducedEjectionFraction": true,
+          "significantValveDisease": false,
+          "structuralAbnormality": false,
+          "uncontrolledHypertension": false,
+          "nonCardiacCause": false
+        },
+        "diagnosis": {
+          "primaryDiagnosisCategory": "heart-failure",
+          "diagnosisNarrative": "Heart failure with reduced ejection fraction, likely non-ischaemic; awaiting angiography to exclude CAD.",
+          "lvEjectionFractionPercent": 32
+        },
+        "management": {
+          "managementPlan": "Start four-pillar HF therapy; daily weights; refer to HF specialist nurse; outpatient angiogram requested.",
+          "medicationChanges": "Started ramipril 2.5 mg od, bisoprolol 1.25 mg od, dapagliflozin 10 mg od, spironolactone 25 mg od.",
+          "recommendedFollowUp": "HF nurse review in 2 weeks with bloods; clinic review in 6 weeks with repeat echo at 3 months."
+        },
+        "signOff": {
+          "criticalResult": false,
+          "criticalResultCommunicated": false,
+          "reportedTo": "",
+          "clinicianNotes": "GP copy sent.",
+          "signed": true
+        }
+      },
+      "expected": {
+        "responseClassification": "cardiac-condition",
+        "severity": "major",
+        "severityCategory": "reduced-ejection-fraction",
+        "completenessPercent": 100,
+        "followUpUrgency": "urgent",
+        "targetTimeframe": "within 2 weeks",
+        "recommendedAction": "Arrange urgent cardiology follow-up and expedite specialist management as clinically indicated.",
+        "recommendation": "specialist-management",
+        "recommendationLabel": "Specialist management",
+        "firedRules": [
+          {
+            "ruleId": "R-CLASS-CARDIAC-01",
+            "axis": "classification",
+            "category": "cardiac-condition",
+            "description": "One or more structured cardiac findings or a cardiac diagnosis are present; classified as a cardiac condition."
+          },
+          {
+            "ruleId": "R-SEVERITY-MAJOR-03",
+            "axis": "severity",
+            "category": "reduced-ejection-fraction",
+            "description": "Reduced left-ventricular ejection fraction (HFrEF); condition severity graded major."
+          },
+          {
+            "ruleId": "R-FOLLOWUP-URGENT-01",
+            "axis": "follow-up",
+            "category": "major-condition",
+            "description": "Major cardiac condition present; follow-up urgency graded urgent."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-REDUCED-EJECTION-FRACTION-001",
+            "category": "reduced-ejection-fraction",
+            "priority": "high",
+            "description": "Reduced left-ventricular ejection fraction (heart failure with reduced ejection fraction).",
+            "suggestedAction": "Start / optimise guideline-directed heart-failure therapy and arrange heart-failure service follow-up per NICE NG106."
+          },
+          {
+            "flagId": "F-SIGNIFICANT-ARRHYTHMIA-001",
+            "category": "significant-arrhythmia",
+            "priority": "medium",
+            "description": "Significant arrhythmia present and may require management.",
+            "suggestedAction": "Arrange rhythm management, anticoagulation assessment, and arrhythmia-service follow-up as indicated."
+          }
+        ]
+      }
+    },
+    {
+      "name": "structural-abnormality-only",
+      "description": "A structural abnormality alone is a cardiac condition of moderate severity, with follow-up recommended.",
+      "state": {
+        "identification": {
+          "respondingClinician": "Dr Helena Vasquez",
+          "originatingRequestReference": "CR-2026-04481",
+          "responseStatus": "final",
+          "consultationType": "clinic-review",
+          "assessedDate": "2026-08-18",
+          "respondedDate": "2026-08-20"
+        },
+        "patient": {
+          "patientGivenName": "Alan",
+          "patientFamilyName": "Whitfield",
+          "patientNhsNumber": "943 476 5922",
+          "patientBirthDate": "1962-04-09"
+        },
+        "assessment": {
+          "clinicalSummary": "Reviewed in clinic for atypical chest discomfort. History suggests a musculoskeletal origin; reproducible on palpation.",
+          "examinationFindings": "Heart sounds normal, no murmurs, chest wall tenderness over costochondral junctions. BP 128/78.",
+          "investigationsPerformed": "Resting ECG normal. Transthoracic echo: structurally normal heart, EF 62%."
+        },
+        "findings": {
+          "ischaemiaOrCad": false,
+          "significantArrhythmia": false,
+          "reducedEjectionFraction": false,
+          "significantValveDisease": false,
+          "structuralAbnormality": true,
+          "uncontrolledHypertension": false,
+          "nonCardiacCause": false
+        },
+        "diagnosis": {
+          "primaryDiagnosisCategory": "",
+          "diagnosisNarrative": "Mild left ventricular hypertrophy.",
+          "lvEjectionFractionPercent": 62
+        },
+        "management": {
+          "managementPlan": "Reassurance given. Simple analgesia as needed. No cardiology follow-up required.",
+          "medicationChanges": "None.",
+          "recommendedFollowUp": "Discharge to GP; re-refer if symptoms change character."
+        },
+        "signOff": {
+          "criticalResult": false,
+          "criticalResultCommunicated": false,
+          "reportedTo": "",
+          "clinicianNotes": "",
+          "signed": true
+        }
+      },
+      "expected": {
+        "responseClassification": "cardiac-condition",
+        "severity": "moderate",
+        "severityCategory": "structural-abnormality",
+        "completenessPercent": 100,
+        "followUpUrgency": "recommended",
+        "targetTimeframe": "within 6 weeks",
+        "recommendedAction": "Recommend routine cardiology follow-up or onward investigation as clinically indicated.",
+        "recommendation": "further-investigation",
+        "recommendationLabel": "Further investigation",
+        "firedRules": [
+          {
+            "ruleId": "R-CLASS-CARDIAC-01",
+            "axis": "classification",
+            "category": "cardiac-condition",
+            "description": "One or more structured cardiac findings or a cardiac diagnosis are present; classified as a cardiac condition."
+          },
+          {
+            "ruleId": "R-SEVERITY-MODERATE-01",
+            "axis": "severity",
+            "category": "structural-abnormality",
+            "description": "A structured cardiac finding (ischaemia/CAD, structural abnormality, or uncontrolled hypertension) is present; severity graded moderate."
+          },
+          {
+            "ruleId": "R-FOLLOWUP-RECOMMENDED-01",
+            "axis": "follow-up",
+            "category": "cardiac-condition",
+            "description": "A cardiac condition is present; structured follow-up recommended."
+          }
+        ],
+        "flags": []
+      }
+    },
+    {
+      "name": "ejection-fraction-40",
+      "description": "LVEF 40% is mildly reduced (40-49%), not reduced (below 40%): a cardiac condition of minor severity.",
+      "state": {
+        "identification": {
+          "respondingClinician": "Dr Helena Vasquez",
+          "originatingRequestReference": "CR-2026-04481",
+          "responseStatus": "final",
+          "consultationType": "clinic-review",
+          "assessedDate": "2026-08-18",
+          "respondedDate": "2026-08-20"
+        },
+        "patient": {
+          "patientGivenName": "Alan",
+          "patientFamilyName": "Whitfield",
+          "patientNhsNumber": "943 476 5922",
+          "patientBirthDate": "1962-04-09"
+        },
+        "assessment": {
+          "clinicalSummary": "Reviewed in clinic for atypical chest discomfort. History suggests a musculoskeletal origin; reproducible on palpation.",
+          "examinationFindings": "Heart sounds normal, no murmurs, chest wall tenderness over costochondral junctions. BP 128/78.",
+          "investigationsPerformed": "Resting ECG normal. Transthoracic echo: structurally normal heart, EF 62%."
+        },
+        "findings": {
+          "ischaemiaOrCad": false,
+          "significantArrhythmia": false,
+          "reducedEjectionFraction": false,
+          "significantValveDisease": false,
+          "structuralAbnormality": false,
+          "uncontrolledHypertension": false,
+          "nonCardiacCause": false
+        },
+        "diagnosis": {
+          "primaryDiagnosisCategory": "",
+          "diagnosisNarrative": "Mildly reduced left ventricular function.",
+          "lvEjectionFractionPercent": 40
+        },
+        "management": {
+          "managementPlan": "Reassurance given. Simple analgesia as needed. No cardiology follow-up required.",
+          "medicationChanges": "None.",
+          "recommendedFollowUp": "Discharge to GP; re-refer if symptoms change character."
+        },
+        "signOff": {
+          "criticalResult": false,
+          "criticalResultCommunicated": false,
+          "reportedTo": "",
+          "clinicianNotes": "",
+          "signed": true
+        }
+      },
+      "expected": {
+        "responseClassification": "cardiac-condition",
+        "severity": "minor",
+        "severityCategory": "mildly-reduced-ejection-fraction",
+        "completenessPercent": 100,
+        "followUpUrgency": "recommended",
+        "targetTimeframe": "within 6 weeks",
+        "recommendedAction": "Recommend routine cardiology follow-up or onward investigation as clinically indicated.",
+        "recommendation": "routine-follow-up",
+        "recommendationLabel": "Routine follow-up",
+        "firedRules": [
+          {
+            "ruleId": "R-CLASS-CARDIAC-01",
+            "axis": "classification",
+            "category": "cardiac-condition",
+            "description": "One or more structured cardiac findings or a cardiac diagnosis are present; classified as a cardiac condition."
+          },
+          {
+            "ruleId": "R-SEVERITY-MINOR-01",
+            "axis": "severity",
+            "category": "mildly-reduced-ejection-fraction",
+            "description": "Mildly reduced left-ventricular ejection fraction (HFmrEF, 40–49 %); severity graded minor."
+          },
+          {
+            "ruleId": "R-FOLLOWUP-RECOMMENDED-01",
+            "axis": "follow-up",
+            "category": "cardiac-condition",
+            "description": "A cardiac condition is present; structured follow-up recommended."
+          }
+        ],
+        "flags": []
+      }
+    },
+    {
+      "name": "ejection-fraction-50",
+      "description": "LVEF 50% is not below 50%, so it is not a cardiac finding.",
+      "state": {
+        "identification": {
+          "respondingClinician": "Dr Helena Vasquez",
+          "originatingRequestReference": "CR-2026-04481",
+          "responseStatus": "final",
+          "consultationType": "clinic-review",
+          "assessedDate": "2026-08-18",
+          "respondedDate": "2026-08-20"
+        },
+        "patient": {
+          "patientGivenName": "Alan",
+          "patientFamilyName": "Whitfield",
+          "patientNhsNumber": "943 476 5922",
+          "patientBirthDate": "1962-04-09"
+        },
+        "assessment": {
+          "clinicalSummary": "Reviewed in clinic for atypical chest discomfort. History suggests a musculoskeletal origin; reproducible on palpation.",
+          "examinationFindings": "Heart sounds normal, no murmurs, chest wall tenderness over costochondral junctions. BP 128/78.",
+          "investigationsPerformed": "Resting ECG normal. Transthoracic echo: structurally normal heart, EF 62%."
+        },
+        "findings": {
+          "ischaemiaOrCad": false,
+          "significantArrhythmia": false,
+          "reducedEjectionFraction": false,
+          "significantValveDisease": false,
+          "structuralAbnormality": false,
+          "uncontrolledHypertension": false,
+          "nonCardiacCause": true
+        },
+        "diagnosis": {
+          "primaryDiagnosisCategory": "non-cardiac",
+          "diagnosisNarrative": "Costochondritis; no evidence of cardiac disease.",
+          "lvEjectionFractionPercent": 50
+        },
+        "management": {
+          "managementPlan": "Reassurance given. Simple analgesia as needed. No cardiology follow-up required.",
+          "medicationChanges": "None.",
+          "recommendedFollowUp": "Discharge to GP; re-refer if symptoms change character."
+        },
+        "signOff": {
+          "criticalResult": false,
+          "criticalResultCommunicated": false,
+          "reportedTo": "",
+          "clinicianNotes": "",
+          "signed": true
+        }
+      },
+      "expected": {
+        "responseClassification": "no-abnormality",
+        "severity": "none",
+        "severityCategory": "no-abnormality",
+        "completenessPercent": 100,
+        "followUpUrgency": "routine",
+        "targetTimeframe": "no specific follow-up",
+        "recommendedAction": "No specific cardiology follow-up required; discharge back to the referrer for usual care.",
+        "recommendation": "no-action",
+        "recommendationLabel": "No action",
+        "firedRules": [
+          {
+            "ruleId": "R-CLASS-NONE-01",
+            "axis": "classification",
+            "category": "no-abnormality",
+            "description": "No structured cardiac finding and a non-cardiac / no-abnormality conclusion; classified as no abnormality."
+          },
+          {
+            "ruleId": "R-SEVERITY-NONE-01",
+            "axis": "severity",
+            "category": "no-finding",
+            "description": "No structured cardiac finding; condition severity graded none."
+          },
+          {
+            "ruleId": "R-FOLLOWUP-ROUTINE-01",
+            "axis": "follow-up",
+            "category": "no-abnormality",
+            "description": "No escalation rule fired; routine follow-up only."
+          }
+        ],
+        "flags": []
+      }
+    },
+    {
+      "name": "non-cardiac-category-only",
+      "description": "The non-cardiac diagnosis category is enough for no abnormality, without the tick box.",
+      "state": {
+        "identification": {
+          "respondingClinician": "Dr Helena Vasquez",
+          "originatingRequestReference": "CR-2026-04481",
+          "responseStatus": "final",
+          "consultationType": "clinic-review",
+          "assessedDate": "2026-08-18",
+          "respondedDate": "2026-08-20"
+        },
+        "patient": {
+          "patientGivenName": "Alan",
+          "patientFamilyName": "Whitfield",
+          "patientNhsNumber": "943 476 5922",
+          "patientBirthDate": "1962-04-09"
+        },
+        "assessment": {
+          "clinicalSummary": "Reviewed in clinic for atypical chest discomfort. History suggests a musculoskeletal origin; reproducible on palpation.",
+          "examinationFindings": "Heart sounds normal, no murmurs, chest wall tenderness over costochondral junctions. BP 128/78.",
+          "investigationsPerformed": "Resting ECG normal. Transthoracic echo: structurally normal heart, EF 62%."
+        },
+        "findings": {
+          "ischaemiaOrCad": false,
+          "significantArrhythmia": false,
+          "reducedEjectionFraction": false,
+          "significantValveDisease": false,
+          "structuralAbnormality": false,
+          "uncontrolledHypertension": false,
+          "nonCardiacCause": false
+        },
+        "diagnosis": {
+          "primaryDiagnosisCategory": "non-cardiac",
+          "diagnosisNarrative": "Costochondritis; no evidence of cardiac disease.",
+          "lvEjectionFractionPercent": 62
+        },
+        "management": {
+          "managementPlan": "Reassurance given. Simple analgesia as needed. No cardiology follow-up required.",
+          "medicationChanges": "None.",
+          "recommendedFollowUp": "Discharge to GP; re-refer if symptoms change character."
+        },
+        "signOff": {
+          "criticalResult": false,
+          "criticalResultCommunicated": false,
+          "reportedTo": "",
+          "clinicianNotes": "",
+          "signed": true
+        }
+      },
+      "expected": {
+        "responseClassification": "no-abnormality",
+        "severity": "none",
+        "severityCategory": "no-abnormality",
+        "completenessPercent": 100,
+        "followUpUrgency": "routine",
+        "targetTimeframe": "no specific follow-up",
+        "recommendedAction": "No specific cardiology follow-up required; discharge back to the referrer for usual care.",
+        "recommendation": "no-action",
+        "recommendationLabel": "No action",
+        "firedRules": [
+          {
+            "ruleId": "R-CLASS-NONE-01",
+            "axis": "classification",
+            "category": "no-abnormality",
+            "description": "No structured cardiac finding and a non-cardiac / no-abnormality conclusion; classified as no abnormality."
+          },
+          {
+            "ruleId": "R-SEVERITY-NONE-01",
+            "axis": "severity",
+            "category": "no-finding",
+            "description": "No structured cardiac finding; condition severity graded none."
+          },
+          {
+            "ruleId": "R-FOLLOWUP-ROUTINE-01",
+            "axis": "follow-up",
+            "category": "no-abnormality",
+            "description": "No escalation rule fired; routine follow-up only."
+          }
+        ],
+        "flags": []
+      }
+    },
+    {
+      "name": "no-abnormality-category",
+      "description": "The no-abnormality diagnosis category is enough on its own.",
+      "state": {
+        "identification": {
+          "respondingClinician": "Dr Helena Vasquez",
+          "originatingRequestReference": "CR-2026-04481",
+          "responseStatus": "final",
+          "consultationType": "clinic-review",
+          "assessedDate": "2026-08-18",
+          "respondedDate": "2026-08-20"
+        },
+        "patient": {
+          "patientGivenName": "Alan",
+          "patientFamilyName": "Whitfield",
+          "patientNhsNumber": "943 476 5922",
+          "patientBirthDate": "1962-04-09"
+        },
+        "assessment": {
+          "clinicalSummary": "Reviewed in clinic for atypical chest discomfort. History suggests a musculoskeletal origin; reproducible on palpation.",
+          "examinationFindings": "Heart sounds normal, no murmurs, chest wall tenderness over costochondral junctions. BP 128/78.",
+          "investigationsPerformed": "Resting ECG normal. Transthoracic echo: structurally normal heart, EF 62%."
+        },
+        "findings": {
+          "ischaemiaOrCad": false,
+          "significantArrhythmia": false,
+          "reducedEjectionFraction": false,
+          "significantValveDisease": false,
+          "structuralAbnormality": false,
+          "uncontrolledHypertension": false,
+          "nonCardiacCause": false
+        },
+        "diagnosis": {
+          "primaryDiagnosisCategory": "no-abnormality",
+          "diagnosisNarrative": "Costochondritis; no evidence of cardiac disease.",
+          "lvEjectionFractionPercent": 62
+        },
+        "management": {
+          "managementPlan": "Reassurance given. Simple analgesia as needed. No cardiology follow-up required.",
+          "medicationChanges": "None.",
+          "recommendedFollowUp": "Discharge to GP; re-refer if symptoms change character."
+        },
+        "signOff": {
+          "criticalResult": false,
+          "criticalResultCommunicated": false,
+          "reportedTo": "",
+          "clinicianNotes": "",
+          "signed": true
+        }
+      },
+      "expected": {
+        "responseClassification": "no-abnormality",
+        "severity": "none",
+        "severityCategory": "no-abnormality",
+        "completenessPercent": 100,
+        "followUpUrgency": "routine",
+        "targetTimeframe": "no specific follow-up",
+        "recommendedAction": "No specific cardiology follow-up required; discharge back to the referrer for usual care.",
+        "recommendation": "no-action",
+        "recommendationLabel": "No action",
+        "firedRules": [
+          {
+            "ruleId": "R-CLASS-NONE-01",
+            "axis": "classification",
+            "category": "no-abnormality",
+            "description": "No structured cardiac finding and a non-cardiac / no-abnormality conclusion; classified as no abnormality."
+          },
+          {
+            "ruleId": "R-SEVERITY-NONE-01",
+            "axis": "severity",
+            "category": "no-finding",
+            "description": "No structured cardiac finding; condition severity graded none."
+          },
+          {
+            "ruleId": "R-FOLLOWUP-ROUTINE-01",
+            "axis": "follow-up",
+            "category": "no-abnormality",
+            "description": "No escalation rule fired; routine follow-up only."
+          }
+        ],
+        "flags": []
+      }
+    },
+    {
+      "name": "other-diagnosis-inconclusive",
+      "description": "A complete response with diagnosis \"other\" and no finding is inconclusive, which is not the same as normal.",
+      "state": {
+        "identification": {
+          "respondingClinician": "Dr Helena Vasquez",
+          "originatingRequestReference": "CR-2026-04481",
+          "responseStatus": "final",
+          "consultationType": "clinic-review",
+          "assessedDate": "2026-08-18",
+          "respondedDate": "2026-08-20"
+        },
+        "patient": {
+          "patientGivenName": "Alan",
+          "patientFamilyName": "Whitfield",
+          "patientNhsNumber": "943 476 5922",
+          "patientBirthDate": "1962-04-09"
+        },
+        "assessment": {
+          "clinicalSummary": "Reviewed in clinic for atypical chest discomfort. History suggests a musculoskeletal origin; reproducible on palpation.",
+          "examinationFindings": "Heart sounds normal, no murmurs, chest wall tenderness over costochondral junctions. BP 128/78.",
+          "investigationsPerformed": "Resting ECG normal. Transthoracic echo: structurally normal heart, EF 62%."
+        },
+        "findings": {
+          "ischaemiaOrCad": false,
+          "significantArrhythmia": false,
+          "reducedEjectionFraction": false,
+          "significantValveDisease": false,
+          "structuralAbnormality": false,
+          "uncontrolledHypertension": false,
+          "nonCardiacCause": false
+        },
+        "diagnosis": {
+          "primaryDiagnosisCategory": "other",
+          "diagnosisNarrative": "Costochondritis; no evidence of cardiac disease.",
+          "lvEjectionFractionPercent": 62
+        },
+        "management": {
+          "managementPlan": "Reassurance given. Simple analgesia as needed. No cardiology follow-up required.",
+          "medicationChanges": "None.",
+          "recommendedFollowUp": "Discharge to GP; re-refer if symptoms change character."
+        },
+        "signOff": {
+          "criticalResult": false,
+          "criticalResultCommunicated": false,
+          "reportedTo": "",
+          "clinicianNotes": "",
+          "signed": true
+        }
+      },
+      "expected": {
+        "responseClassification": "inconclusive",
+        "severity": "none",
+        "severityCategory": "indeterminate",
+        "completenessPercent": 100,
+        "followUpUrgency": "recommended",
+        "targetTimeframe": "within 6 weeks",
+        "recommendedAction": "Recommend further assessment or investigation to resolve the inconclusive response.",
+        "recommendation": "further-investigation",
+        "recommendationLabel": "Further investigation",
+        "firedRules": [
+          {
+            "ruleId": "R-CLASS-INCONCLUSIVE-02",
+            "axis": "classification",
+            "category": "no-diagnosis",
+            "description": "The diagnosis category is blank or \"other\", and no structured finding was recorded; classified as inconclusive."
+          },
+          {
+            "ruleId": "R-SEVERITY-NONE-02",
+            "axis": "severity",
+            "category": "inconclusive",
+            "description": "Inconclusive response; condition severity not established."
+          },
+          {
+            "ruleId": "R-FOLLOWUP-RECOMMENDED-02",
+            "axis": "follow-up",
+            "category": "inconclusive",
+            "description": "Inconclusive response; further assessment or investigation recommended."
+          }
+        ],
+        "flags": []
       }
     }
   ]

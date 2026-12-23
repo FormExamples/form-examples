@@ -17,8 +17,8 @@ function createFitRecord(): AssessmentData {
     },
     patient: {
       nhsNumber: '485 777 3456',
-      firstName: 'John',
-      lastName: 'Smith',
+      givenName: 'John',
+      familyName: 'Smith',
       dateOfBirth: '1985-03-14',
       sex: 'male',
       phone: '07700 900000',

@@ -127,5 +127,41 @@ export const sampleReports: ReportRow[] = [
     followUpUrgency: '',
     reportCompletenessPercent: 80,
     flagCount: 3
+  },
+  {
+    id: 'GEN-2026-0011',
+    patientName: 'Aisha Khan',
+    testType: 'diagnostic-single-gene',
+    reportStatus: 'final',
+    reportedDate: '2026-06-30',
+    resultClassification: '',
+    abnormalitySeverity: '',
+    followUpUrgency: '',
+    reportCompletenessPercent: 80,
+    flagCount: 1
+  },
+  {
+    id: 'GEN-2026-0012',
+    patientName: 'Brian O’Connor',
+    testType: 'diagnostic-single-gene',
+    reportStatus: 'final',
+    reportedDate: '2026-07-01',
+    resultClassification: 'critical',
+    abnormalitySeverity: 'major',
+    followUpUrgency: 'critical-alert',
+    reportCompletenessPercent: 80,
+    flagCount: 6
+  },
+  {
+    id: 'GEN-2026-0013',
+    patientName: 'Carmen Diaz',
+    testType: 'gene-panel',
+    reportStatus: 'final',
+    reportedDate: '2026-06-28',
+    resultClassification: 'inconclusive',
+    abnormalitySeverity: 'minor',
+    followUpUrgency: 'recommended',
+    reportCompletenessPercent: 100,
+    flagCount: 1
   }
 ];

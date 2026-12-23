@@ -17,10 +17,10 @@ pub struct Model {
     /// Deleted at.
     #[serde(skip)]
     pub deleted_at: Option<DateTimeWithTimeZone>,
-    /// First name.
-    pub first_name: String,
-    /// Last name.
-    pub last_name: String,
+    /// Given name.
+    pub given_name: String,
+    /// Family name.
+    pub family_name: String,
     /// Date of birth.
     pub date_of_birth: Date,
     /// Nhs number.

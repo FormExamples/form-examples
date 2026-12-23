@@ -51,8 +51,8 @@ function routineScreening(): MammographyRequest {
       referralDate: '2026-06-10'
     },
     patient: {
-      firstName: 'Margaret',
-      lastName: 'Hughes',
+      givenName: 'Margaret',
+      familyName: 'Hughes',
       dateOfBirth: '1958-03-14',
       nhsNumber: '485 777 3456',
       bodyMassIndex: 26.1
@@ -86,8 +86,8 @@ function breastLumpTwoWeekWait(): MammographyRequest {
       referralDate: '2026-06-12'
     },
     patient: {
-      firstName: 'Aisha',
-      lastName: 'Rahman',
+      givenName: 'Aisha',
+      familyName: 'Rahman',
       dateOfBirth: '1980-11-02',
       nhsNumber: '500 123 4567',
       bodyMassIndex: 24.4
@@ -122,8 +122,8 @@ function familyHistorySurveillance(): MammographyRequest {
       referralDate: '2026-06-15'
     },
     patient: {
-      firstName: 'Joanne',
-      lastName: 'Pearce',
+      givenName: 'Joanne',
+      familyName: 'Pearce',
       dateOfBirth: '1972-07-19',
       nhsNumber: '511 222 8899',
       bodyMassIndex: 29.0
@@ -156,8 +156,8 @@ function mismatchQueryReferrer(): MammographyRequest {
       referralDate: '2026-06-18'
     },
     patient: {
-      firstName: 'Laura',
-      lastName: 'Bennett',
+      givenName: 'Laura',
+      familyName: 'Bennett',
       dateOfBirth: '1995-02-08',
       nhsNumber: '',
       bodyMassIndex: 22.0

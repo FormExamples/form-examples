@@ -27,8 +27,8 @@
 
 /**
  * @typedef {Object} CandidateDetails
- * @property {string} firstName
- * @property {string} lastName
+ * @property {string} givenName
+ * @property {string} familyName
  * @property {string} candidateId
  * @property {string} dateOfBirth          // ISO date or ''
  * @property {VenueType} venueType
@@ -188,8 +188,8 @@
 function emptyAssessment() {
   return {
     candidateDetails: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       candidateId: '',
       dateOfBirth: '',
       venueType: '',

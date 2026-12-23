@@ -29,8 +29,8 @@ function noSad(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Olivia',
-    lastName: 'Bennett',
+    givenName: 'Olivia',
+    familyName: 'Bennett',
     dateOfBirth: '1990-03-14',
     sex: 'female',
     latitude: '40.7N',
@@ -79,8 +79,8 @@ function mild(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Daniel',
-    lastName: 'Foster',
+    givenName: 'Daniel',
+    familyName: 'Foster',
     dateOfBirth: '1985-11-02',
     sex: 'male',
     latitude: '47.6N',
@@ -134,8 +134,8 @@ function moderate(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Sophie',
-    lastName: 'Larsen',
+    givenName: 'Sophie',
+    familyName: 'Larsen',
     dateOfBirth: '1978-07-21',
     sex: 'female',
     latitude: '55.7N',
@@ -204,8 +204,8 @@ function critical(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Markus',
-    lastName: 'Eriksson',
+    givenName: 'Markus',
+    familyName: 'Eriksson',
     dateOfBirth: '1969-12-09',
     sex: 'male',
     latitude: '63.8N',

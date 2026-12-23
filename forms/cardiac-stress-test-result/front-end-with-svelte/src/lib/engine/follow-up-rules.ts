@@ -5,7 +5,7 @@ import type {
   FollowUpUrgency,
   FiredRule
 } from './types';
-import { hasCriticalResult } from './utils';
+import { hasCriticalResult, isPositiveByDukeScoreOnly } from './utils';
 import { missingForConclusion } from './completeness-rules';
 
 /**
@@ -93,6 +93,23 @@ export function gradeFollowUp(
       targetTimeframe: 'within 2 weeks',
       recommendedAction:
         'Recommend repeat or alternative stress / imaging testing to resolve the inconclusive study.',
+      firedRules
+    };
+  }
+
+  if (severity === 'minor' && isPositiveByDukeScoreOnly(r)) {
+    firedRules.push({
+      ruleId: 'R-FU-RECOMMENDED-04',
+      axis: 'follow-up',
+      category: 'positive-test',
+      description:
+        'Positive test with a low-risk Duke treadmill score; cardiology follow-up recommended.'
+    });
+    return {
+      followUpUrgency: 'recommended',
+      targetTimeframe: 'within 6 weeks',
+      recommendedAction:
+        'Recommend routine cardiology follow-up to decide whether further testing is needed.',
       firedRules
     };
   }

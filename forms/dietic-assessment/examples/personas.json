@@ -24,8 +24,8 @@
           "interpreterLanguage": ""
         },
         "patient": {
-          "firstName": "Grace",
-          "lastName": "Holloway",
+          "givenName": "Grace",
+          "familyName": "Holloway",
           "birthDate": "1975-05-10",
           "sex": "female",
           "nhsNumber": "482 771 0093",
@@ -366,8 +366,8 @@
           "interpreterLanguage": ""
         },
         "patient": {
-          "firstName": "Desmond",
-          "lastName": "Achebe",
+          "givenName": "Desmond",
+          "familyName": "Achebe",
           "birthDate": "1958-01-20",
           "sex": "male",
           "nhsNumber": "482 771 0093",
@@ -770,8 +770,8 @@
           "interpreterLanguage": ""
         },
         "patient": {
-          "firstName": "Wilhelmina",
-          "lastName": "Osborne",
+          "givenName": "Wilhelmina",
+          "familyName": "Osborne",
           "birthDate": "1948-03-15",
           "sex": "female",
           "nhsNumber": "601 118 2274",
@@ -1343,8 +1343,8 @@
           "interpreterLanguage": ""
         },
         "patient": {
-          "firstName": "Grace",
-          "lastName": "Holloway",
+          "givenName": "Grace",
+          "familyName": "Holloway",
           "birthDate": "1975-05-10",
           "sex": "female",
           "nhsNumber": "482 771 0093",

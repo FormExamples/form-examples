@@ -17,8 +17,8 @@ function createCompleteRequest(): DexaRequest {
       referralDate: '2026-06-10'
     },
     patient: {
-      firstName: 'Margaret',
-      lastName: 'Hughes',
+      givenName: 'Margaret',
+      familyName: 'Hughes',
       dateOfBirth: '1958-03-14',
       nhsNumber: '485 777 3456',
       pregnancyStatus: 'not-applicable'

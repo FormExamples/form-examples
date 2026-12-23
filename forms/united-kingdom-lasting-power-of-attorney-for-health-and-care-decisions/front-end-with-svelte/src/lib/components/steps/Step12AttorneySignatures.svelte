@@ -115,7 +115,7 @@
     {@const sig = ensureAtt(i, false)}
     <section class="rounded-lg border border-base-300 bg-base-200 p-4">
       <h3 class="mb-3 font-medium text-base-content">
-        Attorney #{i + 1} — {att.givenNames}
+        Attorney #{i + 1} — {att.givenName}
         {att.familyName}
       </h3>
       <div class="grid gap-3 sm:grid-cols-2">

@@ -38,8 +38,8 @@ function mild(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Jane',
-    lastName: 'Smith',
+    givenName: 'Jane',
+    familyName: 'Smith',
     preferredName: 'Janey',
     dateOfBirth: '1992-03-14',
     sex: 'female',
@@ -90,8 +90,8 @@ function moderate(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Margaret',
-    lastName: 'Jones',
+    givenName: 'Margaret',
+    familyName: 'Jones',
     dateOfBirth: '1980-07-22',
     sex: 'female',
     nhsNumber: '384 615 7230',
@@ -151,8 +151,8 @@ function severe(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Sarah',
-    lastName: 'Brown',
+    givenName: 'Sarah',
+    familyName: 'Brown',
     dateOfBirth: '1975-11-03',
     sex: 'female',
     nhsNumber: '167 293 8451',
@@ -224,8 +224,8 @@ function profound(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    firstName: 'Helen',
-    lastName: 'Davies',
+    givenName: 'Helen',
+    familyName: 'Davies',
     dateOfBirth: '1968-01-30',
     sex: 'female',
     nhsNumber: '294 708 5316',

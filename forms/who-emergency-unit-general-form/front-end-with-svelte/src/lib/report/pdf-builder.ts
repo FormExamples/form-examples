@@ -16,7 +16,7 @@ export function buildPdfDocument(
 ): TDocumentDefinitions {
   const p = data.patientRegistration;
   const age = calculateAge(p.dateOfBirth);
-  const name = [p.surname, p.firstName].filter((s) => s.trim() !== '').join(', ') || 'N/A';
+  const name = [p.familyName, p.givenName].filter((s) => s.trim() !== '').join(', ') || 'N/A';
 
   const statusHeadline =
     result.urgentCount > 0

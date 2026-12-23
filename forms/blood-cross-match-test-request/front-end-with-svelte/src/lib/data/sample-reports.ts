@@ -45,8 +45,8 @@ function acceptRoutine(): CrossMatchRequest {
   };
   d.patient = {
     ...d.patient,
-    firstName: 'John',
-    lastName: 'Smith',
+    givenName: 'John',
+    familyName: 'Smith',
     dateOfBirth: '1968-04-12',
     nhsNumber: '943 476 5919',
     positivePatientIdConfirmed: true
@@ -86,8 +86,8 @@ function queryReferrer(): CrossMatchRequest {
   };
   d.patient = {
     ...d.patient,
-    firstName: 'Priya',
-    lastName: 'Patel',
+    givenName: 'Priya',
+    familyName: 'Patel',
     dateOfBirth: '1959-09-30',
     nhsNumber: '865 209 4471',
     positivePatientIdConfirmed: true
@@ -134,8 +134,8 @@ function rejectRisk(): CrossMatchRequest {
   };
   d.patient = {
     ...d.patient,
-    firstName: 'Margaret',
-    lastName: 'Doyle',
+    givenName: 'Margaret',
+    familyName: 'Doyle',
     dateOfBirth: '1948-01-22',
     nhsNumber: '401 023 2137',
     positivePatientIdConfirmed: false
@@ -181,8 +181,8 @@ function statEmergency(): CrossMatchRequest {
   };
   d.patient = {
     ...d.patient,
-    firstName: 'David',
-    lastName: 'Williams',
+    givenName: 'David',
+    familyName: 'Williams',
     dateOfBirth: '1990-11-03',
     nhsNumber: '712 558 8841',
     positivePatientIdConfirmed: true

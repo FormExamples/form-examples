@@ -39,8 +39,8 @@ function lowRisk(): ClinicianAssessment {
   };
   d.patient = {
     ...d.patient,
-    firstName: 'David',
-    lastName: 'Brown',
+    givenName: 'David',
+    familyName: 'Brown',
     dateOfBirth: '1985-03-14',
     nhsNumber: '456 789 0123',
     sex: 'male',
@@ -123,8 +123,8 @@ function moderateRisk(): ClinicianAssessment {
   };
   d.patient = {
     ...d.patient,
-    firstName: 'Bob',
-    lastName: 'Jones',
+    givenName: 'Bob',
+    familyName: 'Jones',
     dateOfBirth: '1963-07-22',
     nhsNumber: '234 567 8901',
     sex: 'male',
@@ -197,8 +197,8 @@ function highRisk(): ClinicianAssessment {
   };
   d.patient = {
     ...d.patient,
-    firstName: 'Alice',
-    lastName: 'Smith',
+    givenName: 'Alice',
+    familyName: 'Smith',
     dateOfBirth: '1949-11-02',
     nhsNumber: '123 456 7890',
     sex: 'female',
@@ -275,8 +275,8 @@ function critical(): ClinicianAssessment {
   };
   d.patient = {
     ...d.patient,
-    firstName: 'Carol',
-    lastName: 'Lee',
+    givenName: 'Carol',
+    familyName: 'Lee',
     dateOfBirth: '1940-05-19',
     nhsNumber: '345 678 9012',
     sex: 'female',

@@ -9,8 +9,8 @@ export type ActivityLevel = 'sedentary' | 'light' | 'moderate' | 'vigorous' | 'e
 export type PainLevel = 'none' | 'mild' | 'moderate' | 'severe' | '';
 
 export interface Demographics {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   sex: Sex;
 }

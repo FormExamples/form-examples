@@ -24,8 +24,8 @@ const completenessRules = [
     description: 'Full name provided',
     required: true,
     evaluate: (d) =>
-      d.personalInformation.firstName.trim() !== '' &&
-      d.personalInformation.lastName.trim() !== ''
+      d.personalInformation.givenName.trim() !== '' &&
+      d.personalInformation.familyName.trim() !== ''
   },
   {
     id: 'PI-002',

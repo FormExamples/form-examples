@@ -11,7 +11,7 @@ use crate::support::validation::{TEXT_MAX, plausible_date, unprocessable};
 #[serde(rename_all = "camelCase")]
 pub struct Params {
     pub title: String,
-    pub given_names: String,
+    pub given_name: String,
     pub family_name: String,
     pub other_names_used: String,
     #[validate(custom(function = "plausible_date"))]
@@ -36,7 +36,7 @@ impl Params {
     /// Insert a row.
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
-            "INSERT INTO donors (title, given_names, family_name, other_names_used, \
+            "INSERT INTO donors (title, given_name, family_name, other_names_used, \
             birth_date, email, phone, postal_address_as_full_text, \
             country_as_iso_3166_1_alpha_2, postcode, united_kingdom_nhs_number, \
             jurisdiction, preferred_language, capacity_declared, capacity_declared_at) \
@@ -44,7 +44,7 @@ impl Params {
             RETURNING *",
         )
         .bind(&self.title)
-        .bind(&self.given_names)
+        .bind(&self.given_name)
         .bind(&self.family_name)
         .bind(&self.other_names_used)
         .bind(self.birth_date)
@@ -65,7 +65,7 @@ impl Params {
     /// Update the row with this id, if there is one.
     async fn update(&self, db: &PgPool, id: Uuid) -> sqlx::Result<Option<Model>> {
         sqlx::query_as(
-            "UPDATE donors SET title = $2, given_names = $3, family_name = $4, \
+            "UPDATE donors SET title = $2, given_name = $3, family_name = $4, \
             other_names_used = $5, birth_date = $6, email = $7, phone = $8, \
             postal_address_as_full_text = $9, country_as_iso_3166_1_alpha_2 = $10, \
             postcode = $11, united_kingdom_nhs_number = $12, jurisdiction = $13, \
@@ -74,7 +74,7 @@ impl Params {
         )
         .bind(id)
         .bind(&self.title)
-        .bind(&self.given_names)
+        .bind(&self.given_name)
         .bind(&self.family_name)
         .bind(&self.other_names_used)
         .bind(self.birth_date)

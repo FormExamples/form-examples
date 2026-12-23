@@ -130,8 +130,8 @@ model Person {
   updated_at: utcDateTime;
   deleted_at?: utcDateTime;
   title: string;
-  first_names: string;
-  last_name: string;
+  given_name: string;
+  family_name: string;
   other_names: string;
   date_of_birth?: plainDate;
   email: string;
@@ -332,8 +332,8 @@ model LpaRegistrationRecipient {
   prefers_welsh: boolean;
   contact_phone: string;
   contact_email: string;
-  other_first_names: string;
-  other_last_name: string;
+  other_given_name: string;
+  other_family_name: string;
   other_address_line_1: string;
   other_address_line_2: string;
   other_address_line_3: string;

@@ -15,7 +15,7 @@
     <dl class="grid grid-cols-1 gap-2 sm:grid-cols-2">
       <div>
         <dt class="font-medium text-base-content/70">Patient</dt>
-        <dd>{`${data.patient.firstName} ${data.patient.lastName}`.trim() || 'Not set'}</dd>
+        <dd>{`${data.patient.givenName} ${data.patient.familyName}`.trim() || 'Not set'}</dd>
       </div>
       <div>
         <dt class="font-medium text-base-content/70">NHS number</dt>

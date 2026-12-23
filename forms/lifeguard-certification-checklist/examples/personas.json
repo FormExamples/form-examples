@@ -13,8 +13,8 @@
       "description": "Nineteen-year-old initial candidate at a leisure-centre pool. Every one of the 46 rules is 'yes'; the timed swim (52 s) and CPR compressions (110/min, 5.5 cm) are left to the numeric fallback so the derived path is exercised. Expect outcome 'pass', criticalFailures [], deficiencies [], answeredCount 46, totalRules 46, and all 46 firedRules with status 'yes'. Unpinned flags: only the three low-priority debrief flags (examiner notes, candidate feedback, development areas all recorded); no prior certification so no expiry check.",
       "state": {
         "candidateDetails": {
-          "firstName": "Jamal",
-          "lastName": "Whitcombe",
+          "givenName": "Jamal",
+          "familyName": "Whitcombe",
           "candidateId": "NPLQ-2026-0417",
           "dateOfBirth": "2006-09-30",
           "venueType": "leisure",
@@ -505,8 +505,8 @@
       "description": "Non-critical edge case: an experienced beach lifeguard requalifying (prior certificate valid to 2027). Every critical competency is demonstrated; two non-critical rules are 'no' (burns management LIFE-FA-BURNS and RIDDOR awareness LIFE-LR-RIDDOR - different categories, so no domain-weakness flag), and two items were not assessed as 'na' (LIFE-SP-ROLL, no face-down roll indicated; LIFE-FA-OXYGEN, no oxygen kit at the beach venue). The timed swim is 58 s (within target, but inside the 5-second margin) and compressions are 118/min at exactly 5.0 cm, both via the numeric fallback. Expect outcome 'needs-development', criticalFailures [], deficiencies [LIFE-FA-BURNS, LIFE-LR-RIDDOR], answeredCount 44, totalRules 46. Unpinned flags: FLAG-MULTI-DEF (medium, exactly 2 deficiencies), FLAG-SWIM-50M-MARGIN (medium), plus low debrief flags; no expiry flag (2027 is in the future).",
       "state": {
         "candidateDetails": {
-          "firstName": "Siobhan",
-          "lastName": "Kerrigan",
+          "givenName": "Siobhan",
+          "familyName": "Kerrigan",
           "candidateId": "NPLQ-2026-0522",
           "dateOfBirth": "1994-03-12",
           "venueType": "beach",
@@ -1020,8 +1020,8 @@
       "description": "Critical-highest persona: a requalifying pool lifeguard whose certificate expired 2026-01-31, assessed 2026-03-07. Three critical competencies fail: the timed swim measures 66 s with the tri-state left blank (numeric fallback -> 'no'), the unconscious-casualty tow (LIFE-RU-TOW) is 'no', and compressions measure 90/min at 4.2 cm with the tri-state blank (both out of range -> 'no'). Four non-critical rules are 'no' (LIFE-PF-TOW, LIFE-RU-AIRWAY, LIFE-RU-HANDOVER, LIFE-CPR-QUALITY), LIFE-SP-ROLL is 'na', and the examiner halted the session after the CPR station so all twelve first-aid and legal items are '' (unanswered). Expect outcome 'fail', criticalFailures in registry order [LIFE-PF-50M-TIME, LIFE-RU-TOW, LIFE-CPR-COMPRESSIONS], deficiencies [LIFE-PF-TOW, LIFE-RU-AIRWAY, LIFE-RU-HANDOVER, LIFE-CPR-QUALITY], answeredCount 33 (46 - 12 unanswered - 1 na), totalRules 46. Unpinned flags would be extensive: high FLAG-CRIT-LIFE-PF-50M-TIME, FLAG-CRIT-LIFE-RU-TOW, FLAG-CRIT-LIFE-CPR-COMPRESSIONS, FLAG-CERT-EXPIRED (wall-clock: true on any run after 2026-01-31), FLAG-DOMAIN-UNCONSCIOUS-RESCUE (two deficiencies in one category), FLAG-MULTI-DEF (4 > 3 -> high), FLAG-SWIM-50M-SLOW; medium FLAG-CPR-RATE-RANGE, FLAG-CPR-DEPTH-RANGE, FLAG-CPR-HESITATE-DEPTH, FLAG-AED-SLOW (112 s); low FLAG-DEBRIEF-EXAMINER, FLAG-DEVELOPMENT-AREAS.",
       "state": {
         "candidateDetails": {
-          "firstName": "Marcus",
-          "lastName": "Delaney-Ford",
+          "givenName": "Marcus",
+          "familyName": "Delaney-Ford",
           "candidateId": "NPLQ-2026-0293",
           "dateOfBirth": "1988-11-21",
           "venueType": "pool",

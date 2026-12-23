@@ -21,11 +21,11 @@
         bind:value={d.recipientFamilyName}
       />
     </Field>
-    <Field label="Recipient given names" inputId="recipient-recipientGivenNames">
+    <Field label="Recipient given names" inputId="recipient-recipientGivenName">
       <TextInput
-        id="recipient-recipientGivenNames"
+        id="recipient-recipientGivenName"
         label="Recipient given names"
-        bind:value={d.recipientGivenNames}
+        bind:value={d.recipientGivenName}
       />
     </Field>
   </div>

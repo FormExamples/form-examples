@@ -27,8 +27,8 @@ function normal(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    childFirstName: 'Emma',
-    childLastName: 'Smith',
+    childGivenName: 'Emma',
+    childFamilyName: 'Smith',
     dateOfBirth: '2024-12-01',
     sex: 'female',
     parentGuardianName: 'Sarah Smith'
@@ -73,8 +73,8 @@ function concern(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    childFirstName: 'Arjun',
-    childLastName: 'Patel',
+    childGivenName: 'Arjun',
+    childFamilyName: 'Patel',
     dateOfBirth: '2024-06-15',
     sex: 'male',
     parentGuardianName: 'Priya Patel'
@@ -107,8 +107,8 @@ function delay(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    childFirstName: 'Oliver',
-    childLastName: 'Jones',
+    childGivenName: 'Oliver',
+    childFamilyName: 'Jones',
     dateOfBirth: '2023-06-10',
     sex: 'male',
     parentGuardianName: 'Margaret Jones'
@@ -153,8 +153,8 @@ function severeDelay(): AssessmentData {
   const d = createDefaultAssessment();
   d.demographics = {
     ...d.demographics,
-    childFirstName: 'Liam',
-    childLastName: 'Brown',
+    childGivenName: 'Liam',
+    childFamilyName: 'Brown',
     dateOfBirth: '2022-06-05',
     sex: 'male',
     parentGuardianName: 'Hannah Brown'

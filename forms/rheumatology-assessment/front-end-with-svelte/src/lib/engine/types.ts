@@ -11,8 +11,8 @@ export type AllergySeverity = 'mild' | 'moderate' | 'anaphylaxis' | '';
 // ──────────────────────────────────────────────
 
 export interface Demographics {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   sex: Sex;
   weight: number | null;

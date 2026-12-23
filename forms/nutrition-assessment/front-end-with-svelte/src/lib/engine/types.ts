@@ -7,8 +7,8 @@ export type Sex = 'male' | 'female' | 'other' | '';
 export type AllergySeverity = 'mild' | 'moderate' | 'anaphylaxis' | '';
 
 export interface Demographics {
-  firstName: string;
-  lastName: string;
+  givenName: string;
+  familyName: string;
   dateOfBirth: string;
   sex: Sex;
   ethnicity: string;

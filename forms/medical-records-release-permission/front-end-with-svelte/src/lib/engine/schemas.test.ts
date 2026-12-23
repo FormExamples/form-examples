@@ -18,8 +18,8 @@ import type { AssessmentData } from './types';
 
 function validPatientInformation() {
   return {
-    firstName: 'Jane',
-    lastName: 'Smith',
+    givenName: 'Jane',
+    familyName: 'Smith',
     dateOfBirth: '1985-06-15',
     sex: 'female' as const,
     address: '42 Oak Lane, London, SW1A 1AA',

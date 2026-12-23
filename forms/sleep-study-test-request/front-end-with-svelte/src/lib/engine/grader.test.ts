@@ -19,8 +19,8 @@ function createRoutineRequest(): SleepStudyRequest {
       referralDate: '2026-06-10'
     },
     patient: {
-      firstName: 'Margaret',
-      lastName: 'Hughes',
+      givenName: 'Margaret',
+      familyName: 'Hughes',
       dateOfBirth: '1958-03-14',
       nhsNumber: '485 777 3456',
       bodyMassIndex: 31.2,
@@ -55,8 +55,8 @@ function createRoutineRequest(): SleepStudyRequest {
 /** A vocational driver with severe sleepiness — auto-escalates priority + triage. */
 function createDriverRequest(): SleepStudyRequest {
   const r = createRoutineRequest();
-  r.patient.firstName = 'Derek';
-  r.patient.lastName = 'Mensah';
+  r.patient.givenName = 'Derek';
+  r.patient.familyName = 'Mensah';
   r.request.studyType = 'polysomnography';
   r.scores.epworthScore = 18;
   r.scores.stopBangScore = 6;
@@ -68,8 +68,8 @@ function createDriverRequest(): SleepStudyRequest {
 /** A suspected-narcolepsy MSLT request. */
 function createNarcolepsyRequest(): SleepStudyRequest {
   const r = createRoutineRequest();
-  r.patient.firstName = 'Anthony';
-  r.patient.lastName = 'Brooks';
+  r.patient.givenName = 'Anthony';
+  r.patient.familyName = 'Brooks';
   r.request.studyType = 'multiple-sleep-latency-test';
   r.request.primaryIndication = 'suspected-narcolepsy';
   r.scores.epworthScore = 14;

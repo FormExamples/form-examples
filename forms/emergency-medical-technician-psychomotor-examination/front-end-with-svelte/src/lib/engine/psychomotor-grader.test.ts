@@ -9,8 +9,8 @@ import type { AssessmentData, TriState } from './types';
 function createDefaultAssessment(): AssessmentData {
   return {
     candidateExaminerScenario: {
-      candidateFirstName: '',
-      candidateLastName: '',
+      candidateGivenName: '',
+      candidateFamilyName: '',
       candidateId: '',
       attempt: '',
       examinerName: '',
@@ -75,8 +75,8 @@ function createDefaultAssessment(): AssessmentData {
 /** A candidate who performed every checklist item correctly. */
 function perfectCandidate(): AssessmentData {
   const d = createDefaultAssessment();
-  d.candidateExaminerScenario.candidateFirstName = 'Yusuf';
-  d.candidateExaminerScenario.candidateLastName = 'Ahmed';
+  d.candidateExaminerScenario.candidateGivenName = 'Yusuf';
+  d.candidateExaminerScenario.candidateFamilyName = 'Ahmed';
   d.candidateExaminerScenario.attempt = 'first-attempt';
   const yes = (obj: object) => {
     const rec = obj as Record<string, unknown>;

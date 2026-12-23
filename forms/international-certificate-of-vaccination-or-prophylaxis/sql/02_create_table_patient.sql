@@ -9,8 +9,8 @@ CREATE TABLE international_certificate_of_vaccination_or_prophylaxis.patient (
     updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     deleted_at TIMESTAMPTZ DEFAULT NULL,
 
-    surname VARCHAR(255) NOT NULL DEFAULT '',
-    given_names VARCHAR(255) NOT NULL DEFAULT '',
+    family_name VARCHAR(255) NOT NULL DEFAULT '',
+    given_name VARCHAR(255) NOT NULL DEFAULT '',
     birth_date DATE,
     sex VARCHAR(15) NOT NULL DEFAULT '' CHECK (sex IN ('male', 'female', 'other', 'unspecified', '')),
     nationality_as_iso_3166_1_alpha_3 CHAR(3) NOT NULL DEFAULT '',
@@ -41,9 +41,9 @@ COMMENT ON COLUMN international_certificate_of_vaccination_or_prophylaxis.patien
     'Timestamp when the record was updated most-recently.';
 COMMENT ON COLUMN international_certificate_of_vaccination_or_prophylaxis.patient.deleted_at IS
     'Timestamp when the record was deleted a.k.a. soft-removed.';
-COMMENT ON COLUMN international_certificate_of_vaccination_or_prophylaxis.patient.surname IS
+COMMENT ON COLUMN international_certificate_of_vaccination_or_prophylaxis.patient.family_name IS
     'Surname (family name) exactly as it appears on the travel document.';
-COMMENT ON COLUMN international_certificate_of_vaccination_or_prophylaxis.patient.given_names IS
+COMMENT ON COLUMN international_certificate_of_vaccination_or_prophylaxis.patient.given_name IS
     'Given names (one or more) exactly as they appear on the travel document.';
 COMMENT ON COLUMN international_certificate_of_vaccination_or_prophylaxis.patient.birth_date IS
     'Date of birth, in the format day in figures, month in letters, year in figures.';
@@ -72,8 +72,8 @@ COMMENT ON COLUMN international_certificate_of_vaccination_or_prophylaxis.patien
 COMMENT ON COLUMN international_certificate_of_vaccination_or_prophylaxis.patient.signature_image_data_url IS
     'Vaccinee signature captured as a data URL (PNG) if signed digitally; empty if signed on paper.';
 
-CREATE INDEX patient_index_surname_given_names_gto
+CREATE INDEX patient_index_family_name_given_name_gto
     ON international_certificate_of_vaccination_or_prophylaxis.patient
     USING GIN ((
-        surname || ' ' || given_names
+        family_name || ' ' || given_name
     ) gin_trgm_ops);

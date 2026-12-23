@@ -14,8 +14,8 @@
 
 /**
  * @typedef {Object} DonorDemographics
- * @property {string} firstName
- * @property {string} lastName
+ * @property {string} givenName
+ * @property {string} familyName
  * @property {string} dateOfBirth
  * @property {Sex} sex
  * @property {number | null} weight       Kilograms
@@ -184,8 +184,8 @@
 function emptyAssessment() {
   return {
     donorDemographics: {
-      firstName: '',
-      lastName: '',
+      givenName: '',
+      familyName: '',
       dateOfBirth: '',
       sex: '',
       weight: null,
