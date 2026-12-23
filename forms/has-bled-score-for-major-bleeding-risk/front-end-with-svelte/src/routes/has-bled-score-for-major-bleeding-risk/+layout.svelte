@@ -55,7 +55,7 @@
         </a>
         <PickerBar
           class="ml-2"
-          labels={{
+          messages={{
             search: 'Search',
             searchInput: 'Search terms',
             searchSubmit: 'Search',

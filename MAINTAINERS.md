@@ -44,10 +44,9 @@ mitigated, because no mitigation is available to a one-person project without a
 legal entity behind it.
 
 Two things reduce the blast radius, and they are worth naming because they are
-real rather than promised. Nothing here is a package: no crate, no npm module,
-no container image is published from this repository, so there is no registry
-namespace to lose and no downstream install that breaks when an account goes
-quiet. And the history is mirrored to Codefloe and GitLab, so the work survives
+real rather than promised. Almost nothing here is a package: three example crates
+are on crates.io (see [`INSTALL.md`](INSTALL.md)), with no npm module and no
+container image, and nothing in this repository depends on those three. And the history is mirrored to Codefloe and GitLab, so the work survives
 the loss of any single host.
 
 ## If the maintainer is unavailable

@@ -118,7 +118,9 @@ release makes ready.
 ## Publishing crates
 
 The fleet's back-end crates default to `publish = false` — they are worked
-examples, not reusable libraries, and every one carries it today.
+examples, not reusable libraries. The exceptions are the three
+neurodiversity-adjustment crates, which are not clinical. A crate whose results
+need a clinician's check is not ready to publish until it has had one.
 
 As of 2026-09-02, the maintainer has granted Claude Code standing authority
 over publishing any crate in the fleet to crates.io: judging for itself

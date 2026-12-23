@@ -34,6 +34,8 @@ allow = [
     "Zlib",
 ]
 confidence-threshold = 0.8
+# This crate is published, so its own licence is checked too.
+exceptions = [{ allow = ["CC-BY-SA-4.0"], crate = "neurodiversity-adjustment-review-axum-crate" }]
 
 [licenses.private]
 # This crate and its migration/ sub-crate are `publish = false`; skip

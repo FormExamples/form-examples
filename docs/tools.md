@@ -2,7 +2,7 @@
 
 Auto-generated from each tool's source header by `bin/generate-tools-doc.py` — do not hand-edit. Run the generator after adding or re-documenting a tool.
 
-142 tools.
+143 tools.
 
 - [`bin/axum-api-namespace`](#axum-api-namespace)
 - [`bin/axum-axa-0-10`](#axum-axa-0-10)
@@ -95,6 +95,7 @@ Auto-generated from each tool's source header by `bin/generate-tools-doc.py` —
 - [`bin/svelte-lily-headless-0-11`](#svelte-lily-headless-0-11)
 - [`bin/svelte-lily-headless-0-19`](#svelte-lily-headless-0-19)
 - [`bin/svelte-lily-picker-bar-0-12`](#svelte-lily-picker-bar-0-12)
+- [`bin/svelte-lily-picker-bar-0-13`](#svelte-lily-picker-bar-0-13)
 - [`bin/svelte-lily-picker-bar-0-6`](#svelte-lily-picker-bar-0-6)
 - [`bin/svelte-lily-picker-bar-0-7`](#svelte-lily-picker-bar-0-7)
 - [`bin/svelte-lily-picker-defaults`](#svelte-lily-picker-defaults)
@@ -2932,6 +2933,23 @@ moved is a no-op, so the tool can be rerun.
 Usage:
   bin/svelte-lily-picker-bar-0-12 --all|<slug>...
   bin/svelte-lily-picker-bar-0-12 --check --all|<slug>...   # CI drift check
+```
+
+<h2 id="svelte-lily-picker-bar-0-13"><code>bin/svelte-lily-picker-bar-0-13</code></h2>
+
+```text
+bin/svelte-lily-picker-bar-0-13 — pass PickerBar its names as messages.
+
+bin/svelte-lily-picker-bar-0-13 [--check] --all|<slug>...
+
+@lilydesignsystem/svelte-picker-bar 0.13 renames the labels prop to messages, with no
+alias, and works with svelte-theme-picker 0.7. In each front-end-with-svelte/ this
+renames the prop and asks for theme-picker ^0.7.0 in package.json and in the override in
+pnpm-workspace.yaml, which pnpm update leaves alone. Update the other packages and
+pnpm-lock.yaml with pnpm.
+
+--check lists the forms that still pass labels, or ask for an older picker-bar or
+theme-picker, and exits 1 if there are any. A later version passes.
 ```
 
 <h2 id="svelte-lily-picker-bar-0-6"><code>bin/svelte-lily-picker-bar-0-6</code></h2>

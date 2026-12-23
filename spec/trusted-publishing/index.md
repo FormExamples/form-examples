@@ -12,18 +12,16 @@ We intend to add "Trusted Publishing" when it is production-ready across all our
 ## Why this is policy, not a task with a checklist
 
 This is a general supply-chain stance, not a form-examples-specific
-commitment. This repository does not publish a package today, and
-[`INSTALL.md`](../../INSTALL.md) is explicit that it never will — no crate to
-crates.io, no module to npm, no image to a container registry
-([`MAINTAINERS.md`](../../MAINTAINERS.md)). There is currently no publishing
-token, long-lived or otherwise, in scope for Trusted Publishing to replace
-here.
+commitment. Three example crates are published to crates.io
+([`INSTALL.md`](../../INSTALL.md)), by hand from the maintainer's machine, and
+nothing goes to npm or a container registry. CI publishes nothing, so no token in
+this repository's secrets needs Trusted Publishing to replace it.
 
 The policy is recorded anyway, in [`SECURITY.md`](../../SECURITY.md), because
 it is the kind of decision worth having made *before* it is needed: if this or
 any future project of this maintainer's does publish a package from CI,
 Trusted Publishing — not a stored API token — is the intended mechanism, and
-that should be true from the first commit that publishes anything, not
+that should be true from the first CI job that publishes anything, not
 retrofitted after a token leaks.
 
 There is nothing further to implement here unless and until that changes.

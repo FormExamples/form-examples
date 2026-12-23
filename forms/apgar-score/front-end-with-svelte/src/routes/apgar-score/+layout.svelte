@@ -42,7 +42,7 @@
         <a href="/apgar-score/apgar-scores" class={navClass('/apgar-scores')}>Dashboard</a>
         <PickerBar
           class="ml-2"
-          labels={{
+          messages={{
             search: 'Search',
             searchInput: 'Search terms',
             searchSubmit: 'Search',

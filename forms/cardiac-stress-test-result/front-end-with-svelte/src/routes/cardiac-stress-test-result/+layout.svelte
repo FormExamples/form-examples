@@ -42,7 +42,7 @@
         <a href="/cardiac-stress-test-result/reports" class={navClass('/reports')}>Reports</a>
         <PickerBar
           class="ml-2"
-          labels={{
+          messages={{
             search: 'Search',
             searchInput: 'Search terms',
             searchSubmit: 'Search',

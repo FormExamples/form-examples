@@ -29,11 +29,17 @@ checked them: see [Questions for clinical review](docs/clinical-review.md).
 - **Two more checks, run in CI.** `bin/test-engine-coverage` measures how many lines of
   each form's two engines its personas run (83.4% HTML, 86.7% Svelte on average), and no
   form may fall. `bin/given-family-names` checks the name rule below.
+- **Three example crates on crates.io**: the neurodiversity-adjustment request, response
+  and review back ends. They are workplace forms, not clinical ones.
 - CI also runs 32 drift checks it did not run before, ShellCheck, and a nightly job in
   a real browser.
 
 ### Changed
 
+- **Dependencies are current**, among them svelte 5.63, SvelteKit 3.7, vite 8.4.5, axa
+  0.27.1, tokio 1.55 and the Lily pickers. PickerBar 0.13 takes `messages`, not `labels`
+  (`bin/svelte-lily-picker-bar-0-13`). TypeScript stays at 6, and axa 0.28 waits for the
+  release-age cooldown.
 - **A form with missing answers no longer gives a reassuring result.** The score or band
   is withheld and shown as "Incomplete", and a flag names what is missing. A high result
   that no missing answer can lower still shows, as "At least".

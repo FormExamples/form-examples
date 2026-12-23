@@ -338,6 +338,7 @@ jobs:
           bin/svelte-lily-theme-picker-0-4 --check --all
           bin/svelte-lily-headless-0-19 --check --all
           bin/svelte-lily-picker-bar-0-12 --check --all
+          bin/svelte-lily-picker-bar-0-13 --check --all
           bin/browser-color-scheme-refactor --check --all
           bin/oxford-spelling-sweep --check
           bin/generate-form-skills.py --check
